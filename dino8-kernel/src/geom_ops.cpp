@@ -12,6 +12,7 @@
 #include "dino8/kernel/curve_interpolate.h"
 #include "dino8/kernel/delaunay.h"
 #include "dino8/kernel/mesh_edit.h"
+#include "dino8/kernel/surface_intersect.h"
 
 namespace dino8::kernel {
 
@@ -610,6 +611,260 @@ bool SphereTangentToThreePlanesNear(const ON_Plane& a, const ON_Plane& b, const 
       return true;
     }
   return false;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 2
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+namespace {
+
+// True when every trim of the face's outer loop is an edge of the surface's own parameter rectangle (the face is not trimmed outside).
+bool OuterLoopIsTheNaturalBoundary(const ON_Brep& b, const ON_BrepFace& face) {
+  for (int k = 0; k < face.m_li.Count(); ++k) {
+    const ON_BrepLoop& loop = b.m_L[face.m_li[k]];
+    if (loop.m_type != ON_BrepLoop::outer) continue;
+    for (int t = 0; t < loop.TrimCount(); ++t) {
+      const ON_Surface::ISO iso = loop.Trim(t)->m_iso;
+      if (iso != ON_Surface::S_iso && iso != ON_Surface::E_iso && iso != ON_Surface::W_iso && iso != ON_Surface::N_iso) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+}  // namespace
+
+int UntrimAll(Brep& brep) {
+  int removed = 0;
+  const int faces = brep.raw().m_F.Count();
+  for (int fi = 0; fi < faces; ++fi) {
+    if (brep.raw().m_F[fi].m_face_index < 0) continue;
+    if (OuterLoopIsTheNaturalBoundary(brep.raw(), brep.raw().m_F[fi])) continue;
+    if (brep.RemoveOuterTrim(fi) == Result::Ok) ++removed;
+  }
+  removed += brep.RemoveAllHoleLoopsInBrep();
+  return removed;
+}
+
+std::vector<NurbsCurve> DecomposeCurveToBeziers(const NurbsCurve& curve) {
+  std::vector<NurbsCurve> out;
+  ON_NurbsCurve w = curve.raw();
+  if (!w.IsValid() || w.CVCount() < w.Order()) return out;
+  if (!w.MakePiecewiseBezier(false)) return out;
+  const int deg = w.Degree(), order = w.Order();
+  const int spans = (w.CVCount() - 1) / deg;
+  const int stride = w.CVSize();
+  for (int k = 0; k < spans; ++k) {
+    NurbsCurve piece;
+    ON_NurbsCurve& bz = piece.raw();
+    bz.Create(w.Dimension(), w.IsRational(), order, order);
+    for (int j = 0; j < order; ++j) std::copy(w.CV(k * deg + j), w.CV(k * deg + j) + stride, bz.CV(j));
+    const double t0 = w.Knot(k * deg), t1 = w.Knot((k + 1) * deg);
+    for (int j = 0; j < deg; ++j) {
+      bz.SetKnot(j, t0);
+      bz.SetKnot(deg + j, t1);
+    }
+    out.push_back(piece);
+  }
+  return out;
+}
+
+namespace {
+
+// Joins `piece` onto the end of `chain` (reversing it when its far end is the one that meets); false when neither end meets.
+bool AppendPiece(NurbsCurve& chain, const NurbsCurve& piece, double tolerance) {
+  const Point3d end = chain.raw().PointAtEnd();
+  if (end.DistanceTo(piece.raw().PointAtStart()) > tolerance && end.DistanceTo(piece.raw().PointAtEnd()) > tolerance) return false;
+  NurbsCurve other = piece;
+  const int degree = std::max(chain.Degree(), other.Degree());
+  if (chain.Degree() < degree && chain.ElevateDegree(degree) == Result::Failed) return false;
+  if (other.Degree() < degree && other.ElevateDegree(degree) == Result::Failed) return false;
+  if (chain.IsRational() != other.IsRational()) {
+    if (!chain.IsRational()) chain.MakeRational();
+    if (!other.IsRational()) other.MakeRational();
+  }
+  return chain.Join(other, tolerance) == Result::Ok;
+}
+
+}  // namespace
+
+std::vector<NurbsCurve> DuplicateBorder(const Brep& brep, double tolerance) {
+  const ON_Brep& b = brep.raw();
+  std::vector<NurbsCurve> pieces;
+  for (int ei = 0; ei < b.m_E.Count(); ++ei) {
+    const ON_BrepEdge& e = b.m_E[ei];
+    if (e.m_edge_index < 0 || e.TrimCount() != 1) continue;
+    const ON_Curve* c = e.EdgeCurveOf();
+    if (!c) continue;
+    NurbsCurve piece;
+    if (!c->GetNurbForm(piece.raw())) continue;
+    pieces.push_back(piece);
+  }
+  std::vector<bool> used(pieces.size(), false);
+  std::vector<NurbsCurve> out;
+  for (size_t i = 0; i < pieces.size(); ++i) {
+    if (used[i]) continue;
+    used[i] = true;
+    NurbsCurve chain = pieces[i];
+    bool reversed_once = false;
+    while (chain.raw().PointAtStart().DistanceTo(chain.raw().PointAtEnd()) > tolerance) {
+      bool grew = false;
+      for (size_t j = 0; j < pieces.size() && !grew; ++j) {
+        if (used[j]) continue;
+        NurbsCurve trial = chain;
+        if (AppendPiece(trial, pieces[j], tolerance)) {
+          chain = trial;
+          used[j] = true;
+          grew = true;
+        }
+      }
+      if (grew) continue;
+      if (reversed_once) break;
+      chain.Reverse();
+      reversed_once = true;
+    }
+    out.push_back(chain);
+  }
+  return out;
+}
+
+std::vector<NurbsCurve> DuplicateBorder(const Mesh& mesh) {
+  std::vector<NurbsCurve> out;
+  for (const std::vector<int>& loop : mesh.NakedEdgeLoops()) {
+    std::vector<Point3d> pts;
+    for (int v : loop) {
+      const ON_3fPoint& p = mesh.raw().m_V[v];
+      pts.emplace_back(p.x, p.y, p.z);
+    }
+    if (pts.size() < 3) continue;
+    pts.push_back(pts.front());
+    out.push_back(NurbsCurve::FromControlPoints(pts, 1));
+  }
+  return out;
+}
+
+Result ApplyCurveToSurface(const NurbsCurve& curve, const ON_Plane& reference, double x0, double y0, double x1, double y1,
+                           const NurbsSurface& surface, NurbsCurve& out, double tolerance) {
+  if (!(x1 > x0) || !(y1 > y0) || !(tolerance > 0.0)) return Result::Failed;
+  const Interval ct = curve.Domain();
+  const Interval du = surface.Domain(0), dv = surface.Domain(1);
+  const auto map = [&](double t, Point3d& image) {
+    double x = 0.0, y = 0.0;
+    if (!reference.ClosestPointTo(curve.PointAt(t), &x, &y)) return false;
+    const double fx = (x - x0) / (x1 - x0), fy = (y - y0) / (y1 - y0);
+    const double eps = 1e-9 / std::max(x1 - x0, y1 - y0);
+    if (fx < -eps || fx > 1.0 + eps || fy < -eps || fy > 1.0 + eps) return false;
+    image = surface.PointAt(du.min + std::min(1.0, std::max(0.0, fx)) * (du.max - du.min), dv.min + std::min(1.0, std::max(0.0, fy)) * (dv.max - dv.min));
+    return true;
+  };
+  for (int count = 32; count <= 4096; count *= 2) {
+    std::vector<Point3d> pts;
+    std::vector<double> ts;
+    for (int i = 0; i <= count; ++i) {
+      Point3d q;
+      const double t = ct.min + (ct.max - ct.min) * i / count;
+      if (!map(t, q)) return Result::Failed;
+      if (!pts.empty() && pts.back().DistanceTo(q) <= 0.0) continue;
+      pts.push_back(q);
+      ts.push_back(t);
+    }
+    if (pts.size() < 4) return Result::Failed;
+    CurveInterpolationOptions opt;
+    opt.degree = 3;
+    NurbsCurve fit;
+    if (InterpolateCurve(pts, opt, fit) != Result::Ok) return Result::Failed;
+    double worst = 0.0;
+    for (size_t i = 0; i + 1 < ts.size(); ++i) {
+      Point3d q;
+      if (!map(0.5 * (ts[i] + ts[i + 1]), q)) return Result::Failed;
+      worst = std::max(worst, fit.ClosestPoint(q).DistanceTo(q));
+    }
+    if (worst <= tolerance) {
+      out = fit;
+      return Result::Ok;
+    }
+  }
+  return Result::Failed;
+}
+
+Result MoveSurfaceControlPointsUVN(NurbsSurface& surface, const std::vector<std::pair<int, int>>& points, double du, double dv, double dn) {
+  if (points.empty()) return Result::NoOpAlreadySatisfied;
+  const int nu = surface.CVCountU(), nv = surface.CVCountV();
+  std::vector<Point3d> target;
+  for (const auto& ij : points) {
+    const int i = ij.first, j = ij.second;
+    if (i < 0 || i >= nu || j < 0 || j >= nv) return Result::Failed;
+    Vector3d u(0, 0, 0), v(0, 0, 0);
+    if (nu > 1) u = surface.ControlPointAt(std::min(i + 1, nu - 1), j) - surface.ControlPointAt(std::max(i - 1, 0), j);
+    if (nv > 1) v = surface.ControlPointAt(i, std::min(j + 1, nv - 1)) - surface.ControlPointAt(i, std::max(j - 1, 0));
+    Vector3d n = ON_CrossProduct(u, v);
+    if (!u.Unitize() || !v.Unitize() || !n.Unitize()) return Result::Failed;
+    target.push_back(surface.ControlPointAt(i, j) + du * u + dv * v + dn * n);
+  }
+  ON_NurbsSurface& raw = surface.raw();
+  const bool rational = raw.IsRational();
+  for (size_t k = 0; k < points.size(); ++k) {
+    double* cv = raw.CV(points[k].first, points[k].second);
+    const double w = rational ? cv[3] : 1.0;
+    cv[0] = w * target[k].x;
+    cv[1] = w * target[k].y;
+    cv[2] = w * target[k].z;
+  }
+  return Result::Ok;
+}
+
+Brep CutPlane(const Brep& object, const ON_Plane& plane, double margin) {
+  IntersectOptions opt;
+  opt.tolerance = 1e-6;
+  opt.mesh_tolerance = 0.01;
+  const auto sections = SectionBrepByPlaneJoined(object.raw(), plane, opt);
+  double xmin = 1e300, xmax = -1e300, ymin = 1e300, ymax = -1e300;
+  for (const auto& sec : sections) {
+    const int samples = 4000;
+    const Interval d = sec.curve.Domain();
+    for (int i = 0; i <= samples; ++i) {
+      double x = 0.0, y = 0.0;
+      plane.ClosestPointTo(sec.curve.PointAt(d.min + (d.max - d.min) * i / samples), &x, &y);
+      xmin = std::min(xmin, x);
+      xmax = std::max(xmax, x);
+      ymin = std::min(ymin, y);
+      ymax = std::max(ymax, y);
+    }
+  }
+  if (!(xmax >= xmin) || sections.empty()) Bad("CutPlane", "the plane does not cut the object");
+  xmin -= margin;
+  ymin -= margin;
+  xmax += margin;
+  ymax += margin;
+  if (!(xmax > xmin) || !(ymax > ymin)) Bad("CutPlane", "the section has no extent");
+  const auto at = [&plane](double x, double y) { return Point3d(plane.PointAt(x, y)); };
+  const NurbsSurface rect = NurbsSurface::FromControlGrid({at(xmin, ymin), at(xmin, ymax), at(xmax, ymin), at(xmax, ymax)}, 2, 2, 1, 1);
+  return Brep::FromSurface(rect);
+}
+
+std::vector<SetIntersection> IntersectTwoSets(const std::vector<NurbsCurve>& a, const std::vector<NurbsCurve>& b, double tolerance) {
+  if (!(tolerance > 0.0)) Bad("IntersectTwoSets", "tolerance must be positive");
+  IntersectOptions opt;
+  opt.tolerance = tolerance;
+  std::vector<SetIntersection> out;
+  for (size_t i = 0; i < a.size(); ++i)
+    for (size_t j = 0; j < b.size(); ++j)
+      for (const CurveCurveHit& h : IntersectCurves(a[i].raw(), b[j].raw(), opt)) {
+        SetIntersection s;
+        s.a_index = static_cast<int>(i);
+        s.b_index = static_cast<int>(j);
+        s.point = h.point;
+        s.ta = h.ta;
+        s.tb = h.tb;
+        out.push_back(s);
+      }
+  std::sort(out.begin(), out.end(), [](const SetIntersection& x, const SetIntersection& y) {
+    if (x.a_index != y.a_index) return x.a_index < y.a_index;
+    if (x.b_index != y.b_index) return x.b_index < y.b_index;
+    return x.ta < y.ta;
+  });
+  return out;
 }
 
 }  // namespace dino8::kernel

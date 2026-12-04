@@ -314,6 +314,9 @@ D8_EXTRA_TEST(Sq6GeoFacesByEdgeLengthAndAspectRatioSeparateExactlyTheFacesBeyond
   const double rest = std::sqrt(3.0) + 0.5 * 1.9 * h;
   d8test::Check(std::fabs(SurfaceArea(sep.remaining) - rest) < 1e-5, Msg("the remainder keeps the area of T0 and T2", SurfaceArea(sep.remaining) - rest).c_str());
   d8test::Check(sep.extracted.VertexCount() == 7 && sep.remaining.VertexCount() == 6, "each part keeps only the vertices its faces use (3 + 4 and 3 + 3)");
+  const MeshSeparation by_aspect = SeparateFaces(m, FacesByAspectRatio(m, 1.8, AspectTest::LargerThan));
+  d8test::Check(by_aspect.faces == Idx({2, 3}) && by_aspect.extracted.FaceCount() == 2 && by_aspect.remaining.FaceCount() == 2, "separating by aspect ratio > 1.8 takes the thin triangle and the rectangle");
+  d8test::Check(std::fabs(SurfaceArea(by_aspect.extracted) - (6.0 + 0.5 * 1.9 * h)) < 1e-5 && std::fabs(SurfaceArea(by_aspect.remaining) - (std::sqrt(3.0) + 6.0)) < 1e-5, "the separated areas are 6 + area(T2) and area(T0) + 6");
   bool threw = false;
   try { SeparateFaces(m, {9}); } catch (const std::invalid_argument&) { threw = true; }
   bool threw2 = false;

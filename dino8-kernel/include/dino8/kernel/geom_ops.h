@@ -161,4 +161,57 @@ std::vector<TangentSphere> SpheresTangentToThreePlanes(const ON_Plane& a, const 
 // (a point exactly on a plane counts as the positive side). Returns false when the planes have no such sphere.
 bool SphereTangentToThreePlanesNear(const ON_Plane& a, const ON_Plane& b, const ON_Plane& c, double radius, const Point3d& near_point, ON_Sphere& out);
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 2: trims, borders, Bezier spans, wrapping, control-point moves, cutting planes, set intersections
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// Removes every exterior trim and every hole trim of every face in one call (the face becomes its whole untrimmed surface) and returns
+// how many trim loops were removed. Faces without trims are untouched; the result stays valid.
+int UntrimAll(Brep& brep);
+
+// The curves of the Bezier spans of `curve`: the knot vector is raised to full multiplicity (exact knot insertion) and every span
+// becomes its own curve of the same degree with degree + 1 control points, defined on the span's own parameter interval. Rational
+// weights are carried exactly (the weights of the span are the homogeneous coordinates of the inserted form). The pieces join end to
+// end, their domains tile the original domain, and each equals the original curve on its interval. Empty for an invalid curve.
+std::vector<NurbsCurve> DecomposeCurveToBeziers(const NurbsCurve& curve);
+
+// The border of a surface or polysurface as joined curves: every edge used by exactly one face (outer and inner borders alike, a plate with a
+// hole gives two), chained end to end within `tolerance` into closed curves where they close. A closed solid has no border (empty).
+// For a mesh the naked-edge loops become closed degree-1 curves through the loop vertices.
+std::vector<NurbsCurve> DuplicateBorder(const Brep& brep, double tolerance = 1e-6);
+std::vector<NurbsCurve> DuplicateBorder(const Mesh& mesh);
+
+// Wraps `curve` onto `surface` following the surface's own (u, v) parameters (Apply Curve): the curve is read in the plane `reference`
+// as (x, y) plane coordinates inside the rectangle [x0, x1] x [y0, y1]; the point at the fraction (fx, fy) = ((x - x0) / (x1 - x0), (y - y0) / (y1 - y0)) is sent to
+// S(u0 + fx (u1 - u0), v0 + fy (v1 - v0)) with [u0, u1] x [v0, v1] the surface domain. The result is the interpolating cubic through
+// enough mapped samples that its distance from the exact image is within `tolerance` at the sample midpoints (the sampling doubles
+// from 32 up to 4096). Returns Result::Failed when a sample falls outside the rectangle by more than 1e-9, the rectangle is empty
+// or the tolerance is not reached.
+Result ApplyCurveToSurface(const NurbsCurve& curve, const ON_Plane& reference, double x0, double y0, double x1, double y1,
+                           const NurbsSurface& surface, NurbsCurve& out, double tolerance = 1e-4);
+
+// Moves the listed control points (i, j) of `surface` along their own directions: U is the unit vector from control point
+// (i - 1, j) to (i + 1, j) (one-sided at the net's edge), V the same along j, and N the unit normal U x V; each point moves by
+// du * U + dv * V + dn * N, all directions measured on the net before any point moves. Weights are kept. Returns Result::Failed (surface
+// untouched) for an index out of range or a point whose U and V are parallel or zero; Result::NoOpAlreadySatisfied for an empty list.
+Result MoveSurfaceControlPointsUVN(NurbsSurface& surface, const std::vector<std::pair<int, int>>& points, double du, double dv, double dn);
+
+// A planar rectangle that cuts through `object` on `plane`: the section of the solid or surface with the plane is measured in plane
+// coordinates and the rectangle is its bounding rectangle grown by `margin` on every side (area (w + 2 margin) (h + 2 margin)). Throws
+// std::invalid_argument when the plane misses the object.
+Brep CutPlane(const Brep& object, const ON_Plane& plane, double margin = 0.0);
+
+// One crossing found by IntersectTwoSets: index into the first set, index into the second set, the point and the parameters.
+struct SetIntersection {
+  int a_index = -1;
+  int b_index = -1;
+  Point3d point;
+  double ta = 0.0;
+  double tb = 0.0;
+};
+
+// Intersects every curve of `a` with every curve of `b` in one call (curves inside one set are never intersected with each other) and
+// returns the crossings ordered by (a_index, b_index, ta).
+std::vector<SetIntersection> IntersectTwoSets(const std::vector<NurbsCurve>& a, const std::vector<NurbsCurve>& b, double tolerance = 1e-6);
+
 }  // namespace dino8::kernel
