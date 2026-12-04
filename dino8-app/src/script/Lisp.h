@@ -104,6 +104,10 @@ class Interp {
   // Calls the user function `name` (e.g. "c:foo") with no arguments.
   Value CallNamed(const std::string& name);
   bool IsDefined(const std::string& name) const;
+  // What the program itself has defined, upper case and sorted (the Express Tool LSP lists these on request): commands are the functions named
+  // C:NAME, functions every other defun, variables every other symbol that holds a value. The built-in constant PI is not listed.
+  enum class SymbolKind { Command, Function, Variable };
+  std::vector<std::string> DefinedSymbols(SymbolKind kind) const;
   // How a value prints at the command line (AutoLISP prin1 style).
   static std::string Format(const Value& v, bool quote_strings);
 

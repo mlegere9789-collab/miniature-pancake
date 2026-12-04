@@ -25,6 +25,17 @@ if(EXISTS ${DINO8_APP_BREP_MESHER})
   target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_APP_MESHER=1)
 endif()
 
+# SQ6 cad squad: self-contained app sources whose behaviour the drafting rows are tested against (extra/sq6_cad_app_*.cpp): the hatch pattern
+# library (drafting/HatchLibrary.cpp: needs only opennurbs and the kernel's public headers) and the Lisp interpreter (script/Lisp.cpp: standard
+# library only). Skipped, with the tests compiled out, when the app sources are not checked out next to the kernel.
+set(DINO8_APP_HATCH_LIBRARY ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/drafting/HatchLibrary.cpp)
+set(DINO8_APP_LISP ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/script/Lisp.cpp)
+if(EXISTS ${DINO8_APP_HATCH_LIBRARY} AND EXISTS ${DINO8_APP_LISP})
+  target_sources(dino8_kernel_tests PRIVATE ${DINO8_APP_HATCH_LIBRARY} ${DINO8_APP_LISP})
+  target_include_directories(dino8_kernel_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src)
+  target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_APP_DRAFTING=1)
+endif()
+
 add_test(NAME dino8_kernel_smoke COMMAND dino8_kernel_tests)
 add_executable(dino8_scratch_test scratch_test.cpp)
 target_link_libraries(dino8_scratch_test PRIVATE dino8_kernel)
