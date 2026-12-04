@@ -186,15 +186,23 @@ void AddCurvePrimitives() {
   }
   {
     NodeDef d; d.name = "Resample Curve"; d.nick = "Resample"; d.category = kCat; d.subcategory = "Curve";
-    d.description = "Count mode: replaces the poly spline with Count points evenly spaced by length. An open curve keeps both end points (spacing length / (Count - 1)); a cyclic curve starts at its first point (spacing length / Count). Count is limited to 1..100000 (2 and up for an open curve).";
-    d.inputs = {In("Curve", Kind::Curve), In("Count", Kind::Integer, Access::Item, Value::Integer(10))};
+    d.description = "Replaces the poly spline with points evenly spaced by length. Mode 0 (Count): Count points; an open curve keeps both end points (spacing length / (Count - 1)); a cyclic curve starts at its first point (spacing length / Count). Count is limited to 1..100000 (2 and up for an open curve, 3 and up for a cyclic one). Mode 1 (Length): the number of points follows from the Length input, floor(length / Length) + 1 for an open curve and floor(length / Length) for a cyclic one (so the spacing never exceeds Length), limited like Count, then spaced evenly as in Count mode. Length must be above zero.";
+    d.inputs = {In("Curve", Kind::Curve), In("Count", Kind::Integer, Access::Item, Value::Integer(10)), In("Mode", Kind::Integer, Access::Item, Value::Integer(0)),
+                In("Length", Kind::Number, Access::Item, Value::Number(0.1))};
     d.outputs = {Out("Curve", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Poly p;
       if (!CurvePoly(c.In(0), p)) { c.Fail("Resample Curve needs a curve"); return; }
-      const int n = ClampInt(c.Int(1, 10), p.closed ? 3 : 2, 100000);
       const double total = PolyLength(p);
       if (!(total > 0)) { c.Fail("The curve has zero length"); return; }
+      long long want = c.Int(1, 10);
+      if (c.Int(2, 0) == 1) {
+        const double len = c.Num(3, 0.1);
+        if (!(len > 0)) { c.Fail("Length must be above zero"); return; }
+        const double steps = std::floor(total / len);
+        want = static_cast<long long>(std::min(steps, 1e6)) + (p.closed ? 0 : 1);
+      }
+      const int n = ClampInt(static_cast<int>(std::min<long long>(want, 100000)), p.closed ? 3 : 2, 100000);
       std::vector<Point3d> ring = p.pts;
       if (p.closed) ring.push_back(p.pts.front());
       std::vector<double> cum(ring.size(), 0.0);
