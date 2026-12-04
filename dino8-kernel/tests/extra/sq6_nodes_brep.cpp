@@ -384,6 +384,58 @@ D8_EXTRA_TEST(Sq6NodesBrepXCurveIntersectionPoints) {
   Chk(!bad.node->error.empty() && bad.Out(0).ItemCount() == 0, "missing inputs are flagged and give no points");
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------
+// D8-GH-XSECT-0029 Split Brep (Intersect > Shape): Split Brep with cutters.
+// Oracle: the pieces fill the solid, so their volumes add up to the original (box [0,4] x [0,2] x [0,2], volume 16) and each piece is the volume of the slab it is:
+//  plane x = 1: pieces of 1*2*2 = 4 and 3*2*2 = 12.  planes x = 1 and x = 3: 4, 8, 4.  plane x = 10 misses: one piece of 16.
+//  Solid cutter [1,3] x [-1,3] x [-1,3] (a slab right through the box): inside it 2*2*2 = 8, outside it two separate blocks [0,1] and [3,4] of 4 each: pieces 4, 4, 8.
+// A cutter that is not a plane or a Brep, and a missing Brep, are flagged with no output.
+// Not covered here: planes that cross each other (y = 1 then z = 1 gives four pieces of 4, but the kernel's second plane split is off by about 2e-6 in volume, beyond
+// the row's 1e-9): that is the open SPLIT row of this row.
+D8_EXTRA_TEST(Sq6NodesSplitBrepWithCutters) {
+  Chk(InPalette("Split Brep", "Intersect", "Shape"), "Split Brep is in the palette under Intersect > Shape");
+  const Value target = Value::BrepV(Brep::Box(0, 0, 0, 4, 2, 2));
+  auto plane_at = [](Vector3d normal, Point3d origin) {
+    ON_Plane op(ON_3dPoint(origin.x, origin.y, origin.z), ON_3dVector(normal.x, normal.y, normal.z));
+    return Value::PlaneV(Plane::FromON(op));
+  };
+  auto volumes = [&](const std::vector<Value>& cutters, std::vector<double> want, const std::string& what) {
+    Rig r("Split Brep");
+    r.Feed(0, L({target}));
+    r.Feed(1, L(cutters));
+    BothWays(r, what, [&](Rig& x, const std::string& w) {
+      const std::vector<Value> pieces = x.Items(0);
+      std::vector<double> got;
+      bool solids = true;
+      for (const Value& p : pieces) {
+        if (!p.brep) { solids = false; continue; }
+        try { got.push_back(p.brep->VolumeOfSealedSolid()); } catch (const std::exception&) { solids = false; }
+      }
+      std::sort(got.begin(), got.end());
+      std::sort(want.begin(), want.end());
+      double total = 0;
+      for (double v : got) total += v;
+      Chk(solids && got.size() == want.size() && SameNums(got, want, 1e-9), w + ": piece volumes " + Join(want) + " (got " + Join(got) + ")");
+      Chk(Near(total, 16.0, 1e-9), w + ": the pieces fill the solid, total volume 16");
+    });
+  };
+  volumes({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0))}, {4, 12}, "Split Brep one plane");
+  volumes({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0)), plane_at(Vector3d(1, 0, 0), Point3d(3, 0, 0))}, {4, 8, 4}, "Split Brep two parallel planes");
+  volumes({plane_at(Vector3d(1, 0, 0), Point3d(10, 0, 0))}, {16}, "Split Brep plane that misses");
+  volumes({Value::BrepV(Brep::Box(1, -1, -1, 3, 3, 3))}, {4, 4, 8}, "Split Brep solid cutter");
+  {
+    Rig r("Split Brep");
+    r.Feed(0, L({target}));
+    r.Feed(1, L({N(3)}));
+    r.Solve();
+    Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "a cutter that is not a plane or a Brep is flagged");
+    Rig n("Split Brep");
+    n.Solve();
+    Chk(!n.node->error.empty() && n.Out(0).ItemCount() == 0, "a missing Brep is flagged");
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-GH-SURFACE-0055 Merge Faces (Surface > Primitive): Merge coplanar faces in a Brep.
 // Oracle: two boxes [0,2]^3 and [2,4] x [0,2] x [0,2] that share a face have the union box [0,4] x [0,2] x [0,2]: after merging it has 6 faces, area

@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "dino8/kernel/boolean_general.h"
 #include "dino8/kernel/surface_intersect.h"
 #include "flow/FlowBlenderCommon.h"
 #include "flow/FlowGraph.h"
@@ -980,6 +981,56 @@ void AddBrepComponents() {
       }
       c.OutList(0, pts);
       c.OutList(1, ts);
+    };
+    r.Add(d);
+  }
+
+  {
+    NodeDef d; d.name = "Split Brep"; d.nick = "SplitB"; d.category = "Intersect"; d.subcategory = "Shape";
+    d.description = "Cuts a solid Brep with cutters, one cutter after the other: a plane splits every piece into the part on each side of the plane (the side its normal points to is the second part), "
+                    "a closed solid cutter splits every piece into the part outside it and the part inside it. A cutter that misses a piece leaves it whole. Parts that fall apart into separate bodies are listed as separate pieces. "
+                    "Together the pieces fill the original solid (cuts by planes that cross each other are as exact as the kernel's repeated plane split, about 2e-6 in volume). Cutters must be planes or Breps.";
+    d.inputs = {In("Brep", Kind::Brep), In("Cutters", Kind::Any, Access::List)};
+    d.outputs = {Out("Pieces", Kind::Brep)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).brep) { c.Fail("Split Brep needs a Brep"); return; }
+      std::vector<kernel::Brep> pieces = {*c.In(0).brep};
+      try {
+        for (const Value& cut : c.List(1)) {
+          std::vector<kernel::Brep> next;
+          for (const kernel::Brep& piece : pieces) {
+            std::vector<kernel::Brep> parts;
+            if (cut.kind == Kind::Plane) {
+              Vector3d n = cut.plane.Normal();
+              const double nl = Len(n);
+              if (!(nl > 0)) { c.Fail("A cutter plane is degenerate"); return; }
+              n = Vector3d(n.x / nl, n.y / nl, n.z / nl);
+              const double offset = n.x * cut.plane.origin.x + n.y * cut.plane.origin.y + n.z * cut.plane.origin.z;
+              auto halves = kernel::SplitBrepByPlane(piece, n, offset);
+              parts = {halves.first, halves.second};
+            } else if (cut.kind == Kind::Brep && cut.brep) {
+              auto halves = kernel::SplitBrepBySolid(piece, *cut.brep);
+              parts = {halves.first, halves.second};
+            } else {
+              c.Fail("Split Brep cutters must be planes or Breps");
+              return;
+            }
+            int kept = 0;
+            for (kernel::Brep& part : parts) if (part.FaceCount() > 0) { next.push_back(part); ++kept; }
+            if (kept == 0) next.push_back(piece);
+          }
+          pieces = next;
+        }
+        std::vector<Value> out;
+        for (const kernel::Brep& piece : pieces) {
+          std::vector<kernel::Brep> bodies = piece.SplitDisjointPieces();
+          if (bodies.size() > 1) for (const kernel::Brep& b : bodies) out.push_back(Value::BrepV(b));
+          else out.push_back(Value::BrepV(piece));
+        }
+        c.OutList(0, out);
+      } catch (const std::exception& e) {
+        c.Fail(std::string("Split Brep failed: ") + e.what());
+      }
     };
     r.Add(d);
   }
