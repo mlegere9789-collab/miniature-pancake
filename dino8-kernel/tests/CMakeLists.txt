@@ -38,3 +38,32 @@ target_link_libraries(dino8_general_boolean_sweep PRIVATE dino8_kernel)
 add_executable(dino8_continuity2_tests continuity2_tests.cpp)
 target_link_libraries(dino8_continuity2_tests PRIVATE dino8_kernel)
 add_test(NAME dino8_continuity2_tests COMMAND dino8_continuity2_tests)
+
+# The Dino Flow graph engine (dino8-app/src/flow: data model, solver, .dflow persistence and every component of the
+# palette) has no GUI dependency apart from FlowEditor/FlowPreview, which are not listed here. Compiling the engine into
+# the kernel test binary (same arrangement as the app mesher above) lets the extra/sq6_nodes_*.cpp tests build real
+# graphs, wire nodes, solve them headlessly, save them to .dflow text, reload them and compare the outputs with closed
+# forms. A standalone kernel checkout without the app sources skips them (DINO8_TEST_HAS_FLOW_ENGINE is then undefined).
+set(DINO8_APP_SRC ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src)
+if(EXISTS ${DINO8_APP_SRC}/flow/FlowGraph.cpp AND EXISTS ${DINO8_APP_BREP_MESHER})
+  set(DINO8_FLOW_ENGINE_SOURCES
+    ${DINO8_APP_SRC}/flow/FlowData.cpp
+    ${DINO8_APP_SRC}/flow/FlowGraph.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesCore.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesVector.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesCurve.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesSurface.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesSolver.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesRows.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesRows2.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesRows3.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesBlender.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesBlender2.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesBlender3.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesIntersect.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesOutput.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesSq6.cpp
+    ${DINO8_APP_SRC}/util/json_mini.cpp)
+  target_sources(dino8_kernel_tests PRIVATE ${DINO8_FLOW_ENGINE_SOURCES})
+  target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_FLOW_ENGINE=1)
+endif()

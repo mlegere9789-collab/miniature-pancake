@@ -2,7 +2,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "commands/cmd_common.h"
 #include "dino8/kernel/boolean.h"
 #include "flow/FlowGraph.h"
 #include "geom/BrepMesher.h"

@@ -1,0 +1,756 @@
+// Register-row nodes (squad "nodes", sixth wave): Grasshopper Maths / Sets / Vector / Curve / Mesh components that were still
+// open Register rows. Every node here has a headless oracle in dino8-kernel/tests/extra/sq6_nodes_*.cpp: a closed form or a
+// hand-worked example written in the test, never read back from this code. Behaviour follows the public component descriptions;
+// where a description leaves a corner open, the choice made is stated in the node's description text.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+
+#include "flow/FlowBlenderCommon.h"
+#include "flow/FlowGraph.h"
+
+namespace dino8::flow {
+
+namespace {
+
+PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {
+  PortDef p; p.name = name; p.nick = name; p.kind = k; p.access = acc; p.def = std::move(def); p.optional = optional; return p;
+}
+PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name; p.kind = k; return p; }
+
+// Emits one value to output `port` on an explicit branch path (EvalContext::Out always uses the current branch's path).
+void EmitAt(EvalContext& c, int port, const std::vector<int>& path, const Value& v) {
+  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) + 1);
+  c.outputs[static_cast<size_t>(port)].push_back({path, v});
+}
+
+// Equality of two items: numbers by value, text by content, points and vectors by coordinates.
+bool SameItem(const Value& a, const Value& b) {
+  auto numeric = [](Kind k) { return k == Kind::Number || k == Kind::Integer || k == Kind::Boolean; };
+  if (numeric(a.kind) && numeric(b.kind)) return a.num == b.num;
+  if (a.kind != b.kind) return false;
+  switch (a.kind) {
+    case Kind::Text: return a.text == b.text;
+    case Kind::Point: case Kind::Vector: return a.point.x == b.point.x && a.point.y == b.point.y && a.point.z == b.point.z;
+    default: return false;
+  }
+}
+
+// An item as text for Concatenate: whole numbers without decimals, other numbers with up to 15 significant digits.
+std::string ItemText(const Value& v) {
+  if (v.kind == Kind::Number || v.kind == Kind::Integer) {
+    char buf[64];
+    if (std::fabs(v.num - std::round(v.num)) == 0 && std::fabs(v.num) < 1e15) std::snprintf(buf, sizeof buf, "%.0f", v.num);
+    else std::snprintf(buf, sizeof buf, "%.15g", v.num);
+    return buf;
+  }
+  return v.AsText();
+}
+
+// ------------------------------------------------------------------------------------------------------------------ Maths
+
+void AddMaths() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Number Clamp"; d.nick = "Clamp"; d.category = "Maths"; d.subcategory = "Util";
+    d.description = "Clamps a number into a domain: numbers below the domain become its lower bound, numbers above it its upper bound, "
+                    "numbers inside (bounds included) pass unchanged. A reversed domain (start above end) is read as the same interval.";
+    d.inputs = {In("Number", Kind::Number, Access::Item, Value::Number(0)), In("Domain Start", Kind::Number, Access::Item, Value::Number(0)),
+                In("Domain End", Kind::Number, Access::Item, Value::Number(1))};
+    d.outputs = {Out("Result", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const double x = c.Num(0), a = c.Num(1), b = c.Num(2);
+      if (std::isnan(x) || std::isnan(a) || std::isnan(b)) { c.Fail("Number Clamp needs numbers, not NaN"); return; }
+      const double lo = std::min(a, b), hi = std::max(a, b);
+      c.Out(0, Value::Number(std::min(std::max(x, lo), hi)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Closest Number"; d.nick = "Closest"; d.category = "Maths"; d.subcategory = "Util";
+    d.description = "The number of a set that lies nearest to a target number, and its index in the set. When two numbers are equally near, the first one in the set wins.";
+    d.inputs = {In("Number", Kind::Number, Access::Item, Value::Number(0)), In("Set", Kind::Number, Access::List)};
+    d.outputs = {Out("Closest", Kind::Number), Out("Index", Kind::Integer)};
+    d.eval = [](EvalContext& c) {
+      const double target = c.Num(0);
+      long long best = -1;
+      double best_dist = 0, best_val = 0;
+      const std::vector<Value>& set = c.List(1);
+      for (size_t i = 0; i < set.size(); ++i) {
+        double v;
+        if (!set[i].AsNumber(v) || std::isnan(v)) continue;
+        const double dist = std::fabs(v - target);
+        if (best < 0 || dist < best_dist) { best = static_cast<long long>(i); best_dist = dist; best_val = v; }
+      }
+      if (best < 0) { c.Fail("Closest Number needs a set with at least one number"); return; }
+      c.Out(0, Value::Number(best_val));
+      c.Out(1, Value::Integer(best));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Prime Test"; d.nick = "Prime"; d.category = "Maths"; d.subcategory = "Util";
+    d.description = "True when the integer is a prime number (a whole number above 1 whose only divisors are 1 and itself). 0, 1 and negative numbers are not prime. "
+                    "A number with a fraction is rounded to the nearest whole number first; the limit is 9e15.";
+    d.inputs = {In("Number", Kind::Integer, Access::Item, Value::Integer(2))};
+    d.outputs = {Out("Is Prime", Kind::Boolean)};
+    d.eval = [](EvalContext& c) {
+      const double v = c.Num(0);
+      if (!std::isfinite(v) || std::fabs(v) > 9e15) { c.Fail("Prime Test needs a whole number of at most 9e15"); return; }
+      const long long n = std::llround(v);
+      bool prime = n >= 2;
+      if (prime && n > 3 && (n % 2 == 0 || n % 3 == 0)) prime = false;
+      for (long long k = 5; prime && k * k <= n; k += 6) if (n % k == 0 || n % (k + 2) == 0) prime = false;
+      c.Out(0, Value::Boolean(prime));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Bounds 2D"; d.nick = "Bnd2D"; d.category = "Maths"; d.subcategory = "Domain";
+    d.description = "The smallest rectangle (a 2D domain: a range along U = x and a range along V = y) that encloses a set of points; the z coordinate is ignored. "
+                    "A single point gives a domain of zero width and height.";
+    d.inputs = {In("Points", Kind::Point, Access::List)};
+    d.outputs = {Out("U Min", Kind::Number), Out("U Max", Kind::Number), Out("V Min", Kind::Number), Out("V Max", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      bool any = false;
+      double u0 = 0, u1 = 0, v0 = 0, v1 = 0;
+      for (const Value& v : c.List(0)) {
+        Point3d p;
+        if (!v.AsPoint(p)) continue;
+        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }
+        u0 = std::min(u0, p.x); u1 = std::max(u1, p.x); v0 = std::min(v0, p.y); v1 = std::max(v1, p.y);
+      }
+      if (!any) { c.Fail("Bounds 2D needs at least one point"); return; }
+      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(3, Value::Number(v1));
+    };
+    r.Add(d);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------------------------- Sets
+
+// Splits a format string into literal text and {n} placeholders; false (with a message) for a malformed format.
+bool FormatText(const std::string& fmt, const std::vector<const Value*>& args, std::string& out, std::string& why) {
+  out.clear();
+  for (size_t i = 0; i < fmt.size(); ++i) {
+    const char ch = fmt[i];
+    if (ch == '{') {
+      if (i + 1 < fmt.size() && fmt[i + 1] == '{') { out += '{'; ++i; continue; }
+      size_t j = i + 1;
+      int n = 0;
+      bool digits = false;
+      while (j < fmt.size() && fmt[j] >= '0' && fmt[j] <= '9' && n < 1000) { n = n * 10 + (fmt[j] - '0'); ++j; digits = true; }
+      if (!digits || j >= fmt.size() || fmt[j] != '}') { why = "The format has a '{' that is not a placeholder like {0}"; return false; }
+      if (n >= static_cast<int>(args.size()) || !args[static_cast<size_t>(n)] || args[static_cast<size_t>(n)]->IsNull()) {
+        why = "The format uses {" + std::to_string(n) + "} but that input has no value";
+        return false;
+      }
+      out += ItemText(*args[static_cast<size_t>(n)]);
+      i = j;
+    } else if (ch == '}') {
+      if (i + 1 < fmt.size() && fmt[i + 1] == '}') { out += '}'; ++i; continue; }
+      why = "The format has a '}' with no matching '{'";
+      return false;
+    } else {
+      out += ch;
+    }
+  }
+  return true;
+}
+
+bool IsAsciiLetter(char ch) { return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'); }
+bool IsAsciiDigit(char ch) { return ch >= '0' && ch <= '9'; }
+
+void AddSets() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Longest List"; d.nick = "Longest"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "Matches the lengths of two lists to the longer one by repeating the last item of the shorter list. "
+                    "A list that is empty cannot be extended and stays empty (the other list is returned unchanged, with a warning).";
+    d.inputs = {In("List A", Kind::Any, Access::List), In("List B", Kind::Any, Access::List)};
+    d.outputs = {Out("List A", Kind::Any), Out("List B", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      std::vector<Value> a = c.List(0), b = c.List(1);
+      if (a.empty() || b.empty()) {
+        if (a.size() != b.size()) c.Warn("An empty list cannot be lengthened by repeating its last item");
+      } else {
+        const size_t n = std::max(a.size(), b.size());
+        while (a.size() < n) a.push_back(a.back());
+        while (b.size() < n) b.push_back(b.back());
+      }
+      c.OutList(0, a);
+      c.OutList(1, b);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Weave"; d.nick = "Weave"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "Weaves up to three streams into one list with a pattern. The pattern is a list of stream numbers (0, 1 or 2) that repeats over and over: "
+                    "each entry takes the next unused item of that stream. A stream that has run out is skipped; weaving ends when every stream the pattern names is used up.";
+    d.inputs = {In("Pattern", Kind::Integer, Access::List), In("Stream 0", Kind::Any, Access::List), In("Stream 1", Kind::Any, Access::List),
+                In("Stream 2", Kind::Any, Access::List, Value::Null(), true)};
+    d.outputs = {Out("Result", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      std::vector<int> pattern;
+      for (const Value& v : c.List(0)) { double x; if (v.AsNumber(x)) pattern.push_back(static_cast<int>(std::llround(std::clamp(x, -1e6, 1e6)))); }
+      if (pattern.empty()) { c.Fail("Weave needs a pattern of stream numbers"); return; }
+      for (int p : pattern) if (p < 0 || p > 2) { c.Fail("The pattern names stream " + std::to_string(p) + "; only streams 0, 1 and 2 exist"); return; }
+      const std::vector<Value>* streams[3] = {&c.List(1), &c.List(2), &c.List(3)};
+      size_t used[3] = {0, 0, 0};
+      size_t remaining = 0;
+      std::set<int> named(pattern.begin(), pattern.end());
+      for (int s : named) remaining += streams[s]->size();
+      std::vector<Value> out;
+      size_t idle = 0, k = 0;
+      while (remaining > 0 && idle < pattern.size()) {
+        const int s = pattern[k % pattern.size()];
+        ++k;
+        if (used[s] < streams[s]->size()) { out.push_back((*streams[s])[used[s]++]); --remaining; idle = 0; }
+        else ++idle;
+      }
+      c.OutList(0, out);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Repeat Data"; d.nick = "Repeat"; d.category = "Sets"; d.subcategory = "Sequence";
+    d.description = "Repeats a list over and over (first item to last, then the first again) until the result has the requested length. "
+                    "A length of 0 gives an empty list; a negative length, or a length above 1000000, is flagged.";
+    d.inputs = {In("Data", Kind::Any, Access::List), In("Length", Kind::Integer, Access::Item, Value::Integer(1))};
+    d.outputs = {Out("Data", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      const long long n = c.Int(1);
+      if (n < 0) { c.Fail("Repeat Data needs a length of 0 or more"); return; }
+      if (n > 1000000) { c.Fail("Repeat Data is limited to 1000000 items"); return; }
+      const std::vector<Value>& src = c.List(0);
+      if (n > 0 && src.empty()) { c.Fail("Repeat Data has no data to repeat"); return; }
+      std::vector<Value> out;
+      for (long long i = 0; i < n; ++i) out.push_back(src[static_cast<size_t>(i) % src.size()]);
+      c.OutList(0, out);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Set Intersection"; d.nick = "SetInt"; d.category = "Sets"; d.subcategory = "Sets";
+    d.description = "The items that are in both sets, each listed once, in the order they first appear in Set A. Numbers compare by value, text by content, points by coordinates.";
+    d.inputs = {In("Set A", Kind::Any, Access::List), In("Set B", Kind::Any, Access::List)};
+    d.outputs = {Out("Intersection", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      std::vector<Value> out;
+      for (const Value& a : c.List(0)) {
+        bool in_b = false, seen = false;
+        for (const Value& b : c.List(1)) if (SameItem(a, b)) { in_b = true; break; }
+        for (const Value& o : out) if (SameItem(a, o)) { seen = true; break; }
+        if (in_b && !seen) out.push_back(a);
+      }
+      c.OutList(0, out);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Delete Duplicate Points"; d.nick = "CullPt"; d.category = "Sets"; d.subcategory = "Sets";
+    d.description = "Removes points that lie within a tolerance (distance less than or equal to Tolerance) of a point that is already kept; the first point of each cluster is the one kept. "
+                    "Index gives, for every input point, the position of the kept point it became; Valence gives how many input points each kept point stands for.";
+    d.inputs = {In("Points", Kind::Point, Access::List), In("Tolerance", Kind::Number, Access::Item, Value::Number(0.001))};
+    d.outputs = {Out("Points", Kind::Point), Out("Index", Kind::Integer), Out("Valence", Kind::Integer)};
+    d.eval = [](EvalContext& c) {
+      const double tol = std::max(0.0, c.Num(1, 0.001));
+      const double cell = tol > 0 ? tol : 1.0;
+      using Cell = std::array<long long, 3>;
+      auto cell_of = [&](const Point3d& p) {
+        auto f = [&](double v) { return static_cast<long long>(std::floor(std::clamp(v / cell, -4e18, 4e18))); };
+        return Cell{f(p.x), f(p.y), f(p.z)};
+      };
+      std::map<Cell, std::vector<int>> grid;  // kept point numbers per cell
+      std::vector<Point3d> kept;
+      std::vector<long long> valence, index;
+      for (const Value& v : c.List(0)) {
+        Point3d p;
+        if (!v.AsPoint(p)) continue;
+        const Cell cc = cell_of(p);
+        int hit = -1;
+        for (long long dx = -1; dx <= 1 && hit < 0; ++dx)
+          for (long long dy = -1; dy <= 1 && hit < 0; ++dy)
+            for (long long dz = -1; dz <= 1 && hit < 0; ++dz) {
+              auto it = grid.find(Cell{cc[0] + dx, cc[1] + dy, cc[2] + dz});
+              if (it == grid.end()) continue;
+              for (int k : it->second) {
+                const Point3d& q = kept[static_cast<size_t>(k)];
+                const double dist = std::sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) + (p.z - q.z) * (p.z - q.z));
+                if (dist <= tol) { hit = k; break; }
+              }
+            }
+        if (hit < 0) {
+          hit = static_cast<int>(kept.size());
+          kept.push_back(p);
+          valence.push_back(0);
+          grid[cc].push_back(hit);
+        }
+        ++valence[static_cast<size_t>(hit)];
+        index.push_back(hit);
+      }
+      std::vector<Value> pts, idx, val;
+      for (const Point3d& p : kept) pts.push_back(Value::Point(p));
+      for (long long i : index) idx.push_back(Value::Integer(i));
+      for (long long n : valence) val.push_back(Value::Integer(n));
+      c.OutList(0, pts); c.OutList(1, idx); c.OutList(2, val);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Concatenate"; d.nick = "Concat"; d.category = "Sets"; d.subcategory = "Text";
+    d.description = "Builds text from a format with numbered placeholders: {0} is replaced by input A, {1} by B and {2} by C. Whole numbers print without decimals, other numbers with up to 15 significant digits. "
+                    "Write {{ and }} for a literal brace. A placeholder whose input has no value, or a malformed format, is flagged.";
+    d.inputs = {In("Format", Kind::Text, Access::Item, Value::Text("{0}")), In("A", Kind::Any, Access::Item, Value::Null(), true),
+                In("B", Kind::Any, Access::Item, Value::Null(), true), In("C", Kind::Any, Access::Item, Value::Null(), true)};
+    d.outputs = {Out("Result", Kind::Text)};
+    d.eval = [](EvalContext& c) {
+      std::string out, why;
+      const std::vector<const Value*> args = {&c.In(1), &c.In(2), &c.In(3)};
+      if (!FormatText(c.Text(0), args, out, why)) { c.Fail(why); return; }
+      c.Out(0, Value::Text(out));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Text Case"; d.nick = "Case"; d.category = "Sets"; d.subcategory = "Text";
+    d.description = "The text in upper case, in lower case and in title case. Only the ASCII letters A-Z change; other characters are kept. "
+                    "In title case a letter is capital when it is the first character or follows a character that is not a letter, a digit or an apostrophe; every other letter is lower case.";
+    d.inputs = {In("Text", Kind::Text, Access::Item, Value::Text(""))};
+    d.outputs = {Out("Upper", Kind::Text), Out("Lower", Kind::Text), Out("Title", Kind::Text)};
+    d.eval = [](EvalContext& c) {
+      const std::string s = c.Text(0);
+      std::string up = s, lo = s, ti = s;
+      for (size_t i = 0; i < s.size(); ++i) {
+        const char ch = s[i];
+        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);
+        if (ch >= 'A' && ch <= 'Z') lo[i] = static_cast<char>(ch + 32);
+        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\'');
+        if (IsAsciiLetter(ch)) ti[i] = starts ? up[i] : lo[i];
+      }
+      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(2, Value::Text(ti));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Flip Matrix"; d.nick = "Flip"; d.category = "Sets"; d.subcategory = "Tree";
+    d.description = "Transposes a tree whose branches all have the same length: item j of branch i becomes item i of the new branch {j}. "
+                    "A tree whose branches differ in length is flagged.";
+    d.inputs = {In("Tree", Kind::Any, Access::Tree)};
+    d.outputs = {Out("Tree", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      const Tree* t = c.TreeIn(0);
+      if (!t || t->branches.empty()) return;
+      const size_t n = t->branches.front().items.size();
+      for (const Branch& b : t->branches) if (b.items.size() != n) { c.Fail("Flip Matrix needs branches of equal length"); return; }
+      for (size_t j = 0; j < n; ++j)
+        for (const Branch& b : t->branches) EmitAt(c, 0, {static_cast<int>(j)}, b.items[j]);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Shift Paths"; d.nick = "ShiftP"; d.category = "Sets"; d.subcategory = "Tree";
+    d.description = "Adds an offset to every index of every branch path of a tree: with Offset 2 the branch {0;1} becomes {2;3}. The items are not changed. "
+                    "A shift that would make an index negative is flagged.";
+    d.inputs = {In("Tree", Kind::Any, Access::Tree), In("Offset", Kind::Integer, Access::Item, Value::Integer(0))};
+    d.outputs = {Out("Tree", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      const Tree* t = c.TreeIn(0);
+      if (!t) return;
+      const long long off = c.Int(1);
+      for (const Branch& b : t->branches) {
+        std::vector<int> p = b.path;
+        for (int& idx : p) {
+          const long long v = static_cast<long long>(idx) + off;
+          if (v < 0 || v > 2000000000LL) { c.Fail("The shift moves a path index below 0"); return; }
+          idx = static_cast<int>(v);
+        }
+        for (const Value& v : b.items) EmitAt(c, 0, p, v);
+      }
+    };
+    r.Add(d);
+  }
+}
+
+// ----------------------------------------------------------------------------------------------------------------- Vector
+
+Vector3d Cross(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
+double Dot(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+double Len(const Vector3d& a) { return std::sqrt(Dot(a, a)); }
+
+// Eigen decomposition of a symmetric 3x3 matrix by cyclic Jacobi rotations: eigenvalues ascending, eigenvectors as columns of v.
+void Eigen3(double a[3][3], double w[3], double v[3][3]) {
+  for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) v[i][j] = i == j ? 1.0 : 0.0;
+  for (int sweep = 0; sweep < 60; ++sweep) {
+    const double off = std::fabs(a[0][1]) + std::fabs(a[0][2]) + std::fabs(a[1][2]);
+    if (off < 1e-300) break;
+    for (int p = 0; p < 2; ++p)
+      for (int q = p + 1; q < 3; ++q) {
+        if (std::fabs(a[p][q]) < 1e-300) continue;
+        const double theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+        const double t = (theta >= 0 ? 1.0 : -1.0) / (std::fabs(theta) + std::sqrt(theta * theta + 1));
+        const double cs = 1 / std::sqrt(t * t + 1), sn = t * cs;
+        for (int k = 0; k < 3; ++k) { const double akp = a[k][p], akq = a[k][q]; a[k][p] = cs * akp - sn * akq; a[k][q] = sn * akp + cs * akq; }
+        for (int k = 0; k < 3; ++k) { const double apk = a[p][k], aqk = a[q][k]; a[p][k] = cs * apk - sn * aqk; a[q][k] = sn * apk + cs * aqk; }
+        for (int k = 0; k < 3; ++k) { const double vkp = v[k][p], vkq = v[k][q]; v[k][p] = cs * vkp - sn * vkq; v[k][q] = sn * vkp + cs * vkq; }
+      }
+  }
+  int order[3] = {0, 1, 2};
+  std::sort(order, order + 3, [&](int x, int y) { return a[x][x] < a[y][y]; });
+  double v2[3][3];
+  for (int k = 0; k < 3; ++k) { w[k] = a[order[k]][order[k]]; for (int i = 0; i < 3; ++i) v2[i][k] = v[i][order[k]]; }
+  for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) v[i][j] = v2[i][j];
+}
+
+void AddVector() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Vector Mass Addition"; d.nick = "VMassAdd"; d.category = "Vector"; d.subcategory = "Vector";
+    d.description = "The sum of a list of vectors, and the running (partial) sums after each vector. An empty list sums to the zero vector.";
+    d.inputs = {In("Vectors", Kind::Vector, Access::List)};
+    d.outputs = {Out("Result", Kind::Vector), Out("Partial Results", Kind::Vector)};
+    d.eval = [](EvalContext& c) {
+      Vector3d sum(0, 0, 0);
+      std::vector<Value> partial;
+      for (const Value& v : c.List(0)) {
+        Vector3d x;
+        if (!v.AsVector(x)) continue;
+        sum = Vector3d(sum.x + x.x, sum.y + x.y, sum.z + x.z);
+        partial.push_back(Value::Vector(sum));
+      }
+      c.Out(0, Value::Vector(sum));
+      c.OutList(1, partial);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Barycentric"; d.nick = "Bary"; d.category = "Vector"; d.subcategory = "Point";
+    d.description = "The point with barycentric coordinates (U, V, W) in the triangle A, B, C: P = (U*A + V*B + W*C) / (U + V + W). "
+                    "The weights are divided by their sum, so (1, 1, 2) and (0.25, 0.25, 0.5) give the same point; weights that sum to zero are flagged.";
+    d.inputs = {In("A", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("B", Kind::Point, Access::Item, Value::Point(Point3d(1, 0, 0))),
+                In("C", Kind::Point, Access::Item, Value::Point(Point3d(0, 1, 0))), In("U", Kind::Number, Access::Item, Value::Number(1.0 / 3.0)),
+                In("V", Kind::Number, Access::Item, Value::Number(1.0 / 3.0)), In("W", Kind::Number, Access::Item, Value::Number(1.0 / 3.0))};
+    d.outputs = {Out("Point", Kind::Point)};
+    d.eval = [](EvalContext& c) {
+      const Point3d a = c.Pt(0), b = c.Pt(1), p = c.Pt(2);
+      const double u = c.Num(3), v = c.Num(4), w = c.Num(5), s = u + v + w;
+      if (!(std::fabs(s) > 1e-300)) { c.Fail("The barycentric weights sum to zero"); return; }
+      c.Out(0, Value::Point(Point3d((u * a.x + v * b.x + w * p.x) / s, (u * a.y + v * b.y + w * p.y) / s, (u * a.z + v * b.z + w * p.z) / s)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Align Plane"; d.nick = "AlignPl"; d.category = "Vector"; d.subcategory = "Plane";
+    d.description = "Turns a plane about its own normal (its origin and normal stay) so that its X axis points along the Direction projected into the plane. "
+                    "Angle is the signed turn in radians (positive counter-clockwise seen from the normal). A direction parallel to the normal has no projection and is flagged.";
+    d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0)))};
+    d.outputs = {Out("Plane", Kind::Plane), Out("Angle", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const Plane pl = c.PlaneIn(0);
+      const Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));
+      Vector3d n = Cross(pl.x, pl.y);
+      const double nl = Len(n);
+      if (!(nl > 0)) { c.Fail("The plane is degenerate"); return; }
+      n = Vector3d(n.x / nl, n.y / nl, n.z / nl);
+      const double along = Dot(dir, n);
+      Vector3d proj(dir.x - along * n.x, dir.y - along * n.y, dir.z - along * n.z);
+      const double pn = Len(proj), dn = Len(dir);
+      if (!(pn > 1e-12 * std::max(dn, 1e-300)) || !(dn > 0)) { c.Fail("The direction is parallel to the plane normal, so it has no projection into the plane"); return; }
+      const Vector3d nx(proj.x / pn, proj.y / pn, proj.z / pn);
+      const Vector3d ny = Cross(n, nx);
+      Vector3d ox = pl.x;
+      const double ol = Len(ox);
+      if (ol > 0) ox = Vector3d(ox.x / ol, ox.y / ol, ox.z / ol);
+      const double angle = std::atan2(Dot(Cross(ox, nx), n), Dot(ox, nx));
+      Plane out;
+      out.origin = pl.origin; out.x = nx; out.y = ny;
+      c.Out(0, Value::PlaneV(out));
+      c.Out(1, Value::Number(angle));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Plane Fit"; d.nick = "PlFit"; d.category = "Vector"; d.subcategory = "Plane";
+    d.description = "The least-squares plane through a set of points: its origin is the average of the points and its normal is the direction in which the points vary least "
+                    "(the eigenvector of the smallest eigenvalue of their covariance). The normal is turned, if needed, so that its first non-zero component among Z, Y, X is positive. "
+                    "Deviation is the largest distance from any point to the plane. Fewer than three points, or points on one line, are flagged.";
+    d.inputs = {In("Points", Kind::Point, Access::List)};
+    d.outputs = {Out("Plane", Kind::Plane), Out("Deviation", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      std::vector<Point3d> pts;
+      for (const Value& v : c.List(0)) { Point3d p; if (v.AsPoint(p)) pts.push_back(p); }
+      if (pts.size() < 3) { c.Fail("Plane Fit needs at least three points"); return; }
+      Point3d cen(0, 0, 0);
+      for (const Point3d& p : pts) { cen.x += p.x; cen.y += p.y; cen.z += p.z; }
+      const double cnt = static_cast<double>(pts.size());
+      cen = Point3d(cen.x / cnt, cen.y / cnt, cen.z / cnt);
+      double m[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
+      for (const Point3d& p : pts) {
+        const double q[3] = {p.x - cen.x, p.y - cen.y, p.z - cen.z};
+        for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) m[i][j] += q[i] * q[j];
+      }
+      double w[3], e[3][3];
+      Eigen3(m, w, e);
+      if (!(w[2] > 0) || !(w[1] > 1e-12 * w[2])) { c.Fail("The points are on one line (or coincide), so they do not fix a plane"); return; }
+      Vector3d n(e[0][0], e[1][0], e[2][0]), x(e[0][2], e[1][2], e[2][2]);
+      const double eps = 1e-9;
+      const double lead = std::fabs(n.z) > eps ? n.z : std::fabs(n.y) > eps ? n.y : n.x;
+      if (lead < 0) n = Vector3d(-n.x, -n.y, -n.z);
+      const Vector3d y = Cross(n, x);
+      Plane out;
+      out.origin = cen; out.x = x; out.y = y;
+      double dev = 0;
+      for (const Point3d& p : pts) dev = std::max(dev, std::fabs((p.x - cen.x) * n.x + (p.y - cen.y) * n.y + (p.z - cen.z) * n.z));
+      c.Out(0, Value::PlaneV(out));
+      c.Out(1, Value::Number(dev));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Rectangular"; d.nick = "Grid"; d.category = "Vector"; d.subcategory = "Grid";
+    d.description = "A rectangular grid centred on the origin of a plane: Extent X and Extent Y count the cells on EACH side of the origin, so the grid has 2*Extent X by 2*Extent Y cells "
+                    "of Size X by Size Y and (2*Extent X + 1) by (2*Extent Y + 1) points. Cells are closed 4-corner polylines, points and cells are returned row by row "
+                    "(one branch {j} per row along the plane's Y axis, items running along X). Extents are limited to 100.";
+    d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("Size X", Kind::Number, Access::Item, Value::Number(1)),
+                In("Size Y", Kind::Number, Access::Item, Value::Number(1)), In("Extent X", Kind::Integer, Access::Item, Value::Integer(2)),
+                In("Extent Y", Kind::Integer, Access::Item, Value::Integer(2))};
+    d.outputs = {Out("Cells", Kind::Curve), Out("Points", Kind::Point)};
+    d.eval = [](EvalContext& c) {
+      const Plane pl = c.PlaneIn(0);
+      const double sx = c.Num(1, 1), sy = c.Num(2, 1);
+      const int ex = c.Int(3, 2), ey = c.Int(4, 2);
+      if (!(sx > 0) || !(sy > 0)) { c.Fail("The cell sizes must be positive"); return; }
+      if (ex < 0 || ey < 0 || ex > 100 || ey > 100) { c.Fail("The extents must be between 0 and 100"); return; }
+      auto at = [&](int i, int j) { return pl.At(i * sx, j * sy); };
+      for (int j = -ey; j <= ey; ++j)
+        for (int i = -ex; i <= ex; ++i) EmitAt(c, 1, {j + ey}, Value::Point(at(i, j)));
+      for (int j = -ey; j < ey; ++j)
+        for (int i = -ex; i < ex; ++i)
+          EmitAt(c, 0, {j + ey}, Value::Curve(bl::PolyCurve({at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)}, true)));
+    };
+    r.Add(d);
+  }
+}
+
+// ----------------------------------------------------------------------------------------- Display, Params, Transform, Curve
+
+// Hue/saturation/lightness to red/green/blue by the standard sextant formula (each in 0..1).
+void HslToRgb(double h, double s, double l, double& r, double& g, double& b) {
+  h = h - std::floor(h);
+  s = std::clamp(s, 0.0, 1.0);
+  l = std::clamp(l, 0.0, 1.0);
+  const double chroma = (1 - std::fabs(2 * l - 1)) * s;
+  const double hp = h * 6.0;
+  const double x = chroma * (1 - std::fabs(std::fmod(hp, 2.0) - 1));
+  double r1 = 0, g1 = 0, b1 = 0;
+  if (hp < 1) { r1 = chroma; g1 = x; }
+  else if (hp < 2) { r1 = x; g1 = chroma; }
+  else if (hp < 3) { g1 = chroma; b1 = x; }
+  else if (hp < 4) { g1 = x; b1 = chroma; }
+  else if (hp < 5) { r1 = x; b1 = chroma; }
+  else { r1 = chroma; b1 = x; }
+  const double m = l - chroma / 2;
+  r = r1 + m; g = g1 + m; b = b1 + m;
+}
+
+void AddMisc() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Colour HSL"; d.nick = "HSL"; d.category = "Display"; d.subcategory = "Colour";
+    d.description = "A colour from hue, saturation and lightness, each from 0 to 1 (hue 0 and 1 are red, 1/3 green, 2/3 blue); hue wraps around, saturation and lightness are clamped to 0..1. "
+                    "Alpha is the opacity from 0 to 1.";
+    d.inputs = {In("Hue", Kind::Number, Access::Item, Value::Number(0)), In("Saturation", Kind::Number, Access::Item, Value::Number(1)),
+                In("Lightness", Kind::Number, Access::Item, Value::Number(0.5)), In("Alpha", Kind::Number, Access::Item, Value::Number(1))};
+    d.outputs = {Out("Colour", Kind::Colour)};
+    d.eval = [](EvalContext& c) {
+      double r_, g_, b_;
+      HslToRgb(c.Num(0), c.Num(1, 1), c.Num(2, 0.5), r_, g_, b_);
+      c.Out(0, Value::ColourV(Colour{static_cast<float>(r_), static_cast<float>(g_), static_cast<float>(b_), static_cast<float>(std::clamp(c.Num(3, 1), 0.0, 1.0))}));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Text"; d.nick = "Text"; d.category = "Params"; d.subcategory = "Primitive";
+    d.description = "A text string parameter: the text typed into the node (or wired in) is passed on unchanged, including quotes, backslashes, tabs, line breaks and non-ASCII characters.";
+    d.inputs = {In("Text", Kind::Text, Access::Item, Value::Text(""))};
+    d.outputs = {Out("Text", Kind::Text)};
+    d.eval = [](EvalContext& c) { c.Out(0, Value::Text(c.Text(0))); };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Rectangular Array"; d.nick = "ArrRect"; d.category = "Transform"; d.subcategory = "Array";
+    d.description = "Copies the geometry in a 3D lattice: copy (i, j, k) is moved by i * Unit X + j * Unit Y + k * Unit Z, for i < Count X, j < Count Y, k < Count Z. "
+                    "The unit vectors carry the spacing (their lengths); copies are listed with i running fastest, then j, then k. A count of 0 or less gives an empty list; counts are limited to 100 each and 10000 copies in all.";
+    d.inputs = {In("Geometry", Kind::Any), In("Unit X", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))),
+                In("Unit Y", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0))), In("Unit Z", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1))),
+                In("Count X", Kind::Integer, Access::Item, Value::Integer(3)), In("Count Y", Kind::Integer, Access::Item, Value::Integer(3)),
+                In("Count Z", Kind::Integer, Access::Item, Value::Integer(1))};
+    d.outputs = {Out("Geometry", Kind::Any)};
+    d.eval = [](EvalContext& c) {
+      const long long nx = c.Int(4, 3), ny = c.Int(5, 3), nz = c.Int(6, 1);
+      std::vector<Value> out;
+      if (nx <= 0 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }
+      if (nx > 100 || ny > 100 || nz > 100 || nx * ny * nz > 10000) { c.Fail("Rectangular Array is limited to 100 copies per direction and 10000 in all"); return; }
+      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(0, 1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));
+      for (long long k = 0; k < nz; ++k)
+        for (long long j = 0; j < ny; ++j)
+          for (long long i = 0; i < nx; ++i) {
+            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z + k * uz.z);
+            out.push_back(c.In(0).Transformed(ON_Xform::TranslationTransformation(s)));
+          }
+      c.OutList(0, out);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Rectangle 3Pt"; d.nick = "Rec3Pt"; d.category = "Curve"; d.subcategory = "Primitive";
+    d.description = "The rectangle with one side from point A to point B; its other sides extend from A and B perpendicular to AB, as far as point C lies from the line AB (on C's side). "
+                    "Corners run A, B, B + h, A + h. Length is the perimeter; a C on the line AB, or A equal to B, is flagged.";
+    d.inputs = {In("Point A", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Point B", Kind::Point, Access::Item, Value::Point(Point3d(10, 0, 0))),
+                In("Point C", Kind::Point, Access::Item, Value::Point(Point3d(0, 5, 0)))};
+    d.outputs = {Out("Rectangle", Kind::Curve), Out("Length", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const Point3d a = c.Pt(0), b = c.Pt(1), p = c.Pt(2);
+      const Vector3d ab(b.x - a.x, b.y - a.y, b.z - a.z), ac(p.x - a.x, p.y - a.y, p.z - a.z);
+      const double abl = Len(ab);
+      if (!(abl > 1e-12)) { c.Fail("Points A and B coincide"); return; }
+      const double t = Dot(ac, ab) / (abl * abl);
+      const Vector3d h(ac.x - t * ab.x, ac.y - t * ab.y, ac.z - t * ab.z);
+      const double hl = Len(h);
+      if (!(hl > 1e-12 * std::max(abl, 1e-300))) { c.Fail("Point C is on the line through A and B"); return; }
+      const Point3d a2(a.x + h.x, a.y + h.y, a.z + h.z), b2(b.x + h.x, b.y + h.y, b.z + h.z);
+      c.Out(0, Value::Curve(bl::PolyCurve({a, b, b2, a2}, true)));
+      c.Out(1, Value::Number(2 * (abl + hl)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Arc SED"; d.nick = "ArcSED"; d.category = "Curve"; d.subcategory = "Primitive";
+    d.description = "The circular arc that starts at Start, leaves it heading along Direction (the tangent at the start) and ends at End. "
+                    "With the plane of the arc, its radius and its angle in radians. A direction along the chord (a straight line), a zero direction, or Start equal to End is flagged.";
+    d.inputs = {In("Start", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("End", Kind::Point, Access::Item, Value::Point(Point3d(10, 10, 0))),
+                In("Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0)))};
+    d.outputs = {Out("Arc", Kind::Curve), Out("Plane", Kind::Plane), Out("Radius", Kind::Number), Out("Angle", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const Point3d s = c.Pt(0), e = c.Pt(1);
+      const Vector3d dir = c.Vec(2, Vector3d(1, 0, 0));
+      ON_Arc arc;
+      if (Len(dir) < 1e-12 || !arc.Create(ON_3dPoint(s), ON_3dVector(dir), ON_3dPoint(e)) || !arc.IsValid()) {
+        c.Fail("No arc starts at Start with that direction and ends at End (the direction is zero or along the chord, or the points coincide)");
+        return;
+      }
+      ON_NurbsCurve nc;
+      arc.GetNurbForm(nc);
+      kernel::NurbsCurve out; out.raw() = nc;
+      c.Out(0, Value::Curve(out));
+      c.Out(1, Value::PlaneV(Plane::FromON(arc.plane)));
+      c.Out(2, Value::Number(arc.radius));
+      c.Out(3, Value::Number(arc.AngleRadians()));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Bezier Span"; d.nick = "BezSpan"; d.category = "Curve"; d.subcategory = "Spline";
+    d.description = "The cubic Bezier span from Start to End whose derivative (velocity vector) at its two ends is the given tangent vectors: "
+                    "control points Start, Start + Start Tangent / 3, End - End Tangent / 3, End. Parameter domain 0 to 1.";
+    d.inputs = {In("Start", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Start Tangent", Kind::Vector, Access::Item, Value::Vector(Vector3d(3, 0, 0))),
+                In("End Tangent", Kind::Vector, Access::Item, Value::Vector(Vector3d(3, 0, 0))), In("End", Kind::Point, Access::Item, Value::Point(Point3d(10, 0, 0)))};
+    d.outputs = {Out("Span", Kind::Curve)};
+    d.eval = [](EvalContext& c) {
+      const Point3d p0 = c.Pt(0), p3 = c.Pt(3);
+      const Vector3d t0 = c.Vec(1, Vector3d(3, 0, 0)), t1 = c.Vec(2, Vector3d(3, 0, 0));
+      ON_NurbsCurve nc(3, false, 4, 4);
+      nc.MakeClampedUniformKnotVector();
+      nc.SetCV(0, ON_3dPoint(p0));
+      nc.SetCV(1, ON_3dPoint(p0.x + t0.x / 3, p0.y + t0.y / 3, p0.z + t0.z / 3));
+      nc.SetCV(2, ON_3dPoint(p3.x - t1.x / 3, p3.y - t1.y / 3, p3.z - t1.z / 3));
+      nc.SetCV(3, ON_3dPoint(p3));
+      if (!nc.IsValid()) { c.Fail("The Bezier span could not be built"); return; }
+      kernel::NurbsCurve out; out.raw() = nc;
+      c.Out(0, Value::Curve(out));
+    };
+    r.Add(d);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------------------------ Mesh
+
+void AddMesh() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Mesh Area"; d.nick = "MArea"; d.category = "Mesh"; d.subcategory = "Analysis";
+    d.description = "The total area of the faces of a mesh. Every face is measured as a polygon (the area of its Newell normal vector), which is exact for flat faces; an n-gon counts once.";
+    d.inputs = {In("Mesh", Kind::Mesh)};
+    d.outputs = {Out("Area", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const kernel::Mesh* m = bl::MeshOf(c.In(0));
+      if (!m) { c.Fail("Mesh Area needs a mesh"); return; }
+      const bl::MD md = bl::ReadMesh(m->raw());
+      std::vector<std::vector<int>> rings;
+      bool wire = false;
+      if (!bl::PolygonRings(md, rings, wire)) { c.Fail("Mesh Area could not read the faces of the mesh"); return; }
+      double area = 0;
+      for (const auto& ring : rings) {
+        Vector3d n(0, 0, 0);
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const Point3d& a = md.v[static_cast<size_t>(ring[i])];
+          const Point3d& b = md.v[static_cast<size_t>(ring[(i + 1) % ring.size()])];
+          n.x += (a.y - b.y) * (a.z + b.z); n.y += (a.z - b.z) * (a.x + b.x); n.z += (a.x - b.x) * (a.y + b.y);
+        }
+        area += 0.5 * Len(n);
+      }
+      c.Out(0, Value::Number(area));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Face Normals"; d.nick = "FNorm"; d.category = "Mesh"; d.subcategory = "Analysis";
+    d.description = "The unit normal of every face of a mesh (right-hand rule along the face's vertex order) and the centre of every face (the average of its corner points). "
+                    "A face of zero area has a zero normal. An n-gon counts once.";
+    d.inputs = {In("Mesh", Kind::Mesh)};
+    d.outputs = {Out("Normals", Kind::Vector), Out("Centres", Kind::Point)};
+    d.eval = [](EvalContext& c) {
+      const kernel::Mesh* m = bl::MeshOf(c.In(0));
+      if (!m) { c.Fail("Face Normals needs a mesh"); return; }
+      const bl::MD md = bl::ReadMesh(m->raw());
+      std::vector<std::vector<int>> rings;
+      bool wire = false;
+      if (!bl::PolygonRings(md, rings, wire)) { c.Fail("Face Normals could not read the faces of the mesh"); return; }
+      std::vector<Value> normals, centres;
+      for (const auto& ring : rings) {
+        Vector3d n(0, 0, 0);
+        Point3d cen(0, 0, 0);
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const Point3d& a = md.v[static_cast<size_t>(ring[i])];
+          const Point3d& b = md.v[static_cast<size_t>(ring[(i + 1) % ring.size()])];
+          n.x += (a.y - b.y) * (a.z + b.z); n.y += (a.z - b.z) * (a.x + b.x); n.z += (a.x - b.x) * (a.y + b.y);
+          cen.x += a.x; cen.y += a.y; cen.z += a.z;
+        }
+        const double len = Len(n), k = static_cast<double>(ring.size());
+        normals.push_back(Value::Vector(len > 0 ? Vector3d(n.x / len, n.y / len, n.z / len) : Vector3d(0, 0, 0)));
+        centres.push_back(Value::Point(Point3d(cen.x / k, cen.y / k, cen.z / k)));
+      }
+      c.OutList(0, normals);
+      c.OutList(1, centres);
+    };
+    r.Add(d);
+  }
+}
+
+}  // namespace
+
+void RegisterSq6Nodes() {
+  AddMaths();
+  AddSets();
+  AddVector();
+  AddMisc();
+  AddMesh();
+}
+
+}  // namespace dino8::flow
