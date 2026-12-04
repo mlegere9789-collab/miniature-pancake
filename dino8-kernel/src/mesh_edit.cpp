@@ -939,6 +939,62 @@ std::vector<int> FlatLinkedFaces(const Mesh& mesh, int seed_face, double angle_d
   return out;
 }
 
+std::vector<int> FlatLinkedFacesFrom(const Mesh& mesh, int seed_face, double angle_degrees, FlatReference reference) {
+  if (reference == FlatReference::Neighbour) return FlatLinkedFaces(mesh, seed_face, angle_degrees);
+  const Soup s = ToSoup(mesh);
+  CheckFaceIndex(s, seed_face, "FlatLinkedFacesFrom");
+  if (!std::isfinite(angle_degrees) || angle_degrees < 0.0) throw std::invalid_argument("dino8::kernel::FlatLinkedFacesFrom: angle must be finite and >= 0");
+  std::vector<Vector3d> normals;
+  for (const auto& poly : s.f) {
+    Vector3d n = Newell(s, poly);
+    n.Unitize();
+    normals.push_back(n);
+  }
+  const double limit = angle_degrees * ON_PI / 180.0;
+  const auto ef = EdgeFaces(s);
+  std::vector<char> seen(s.f.size(), 0);
+  std::vector<int> stack{seed_face};
+  seen[static_cast<size_t>(seed_face)] = 1;
+  while (!stack.empty()) {
+    const int fi = stack.back();
+    stack.pop_back();
+    const auto& poly = s.f[static_cast<size_t>(fi)];
+    for (size_t k = 0; k < poly.size(); ++k) {
+      const auto& fl = ef.at(Key(poly[k], poly[(k + 1) % poly.size()]));
+      if (fl.size() != 2) continue;
+      const int other = fl[0] == fi ? fl[1] : fl[0];
+      if (seen[static_cast<size_t>(other)]) continue;
+      double c = normals[static_cast<size_t>(seed_face)] * normals[static_cast<size_t>(other)];
+      c = std::max(-1.0, std::min(1.0, c));
+      if (std::acos(c) <= limit + 1e-9) {
+        seen[static_cast<size_t>(other)] = 1;
+        stack.push_back(other);
+      }
+    }
+  }
+  std::vector<int> out;
+  for (size_t i = 0; i < seen.size(); ++i)
+    if (seen[i]) out.push_back(static_cast<int>(i));
+  return out;
+}
+
+ShadeSmoothResult ShadeSmoothByAngle(const Mesh& mesh, double angle_degrees, bool keep_sharp_edges, const std::vector<MeshEdgeKey>& existing_sharp) {
+  std::set<MeshEdgeKey> sharp;
+  for (const MeshEdgeKey& e : SharpMeshEdges(mesh, angle_degrees)) sharp.insert(e);
+  if (keep_sharp_edges) {
+    const Soup s = ToSoup(mesh);
+    const auto ef = EdgeFaces(s);
+    for (const MeshEdgeKey& e : existing_sharp) {
+      const MeshEdgeKey k = Key(e.first, e.second);
+      if (ef.count(k) != 0) sharp.insert(k);
+    }
+  }
+  ShadeSmoothResult r;
+  r.smooth = true;
+  r.sharp_edges.assign(sharp.begin(), sharp.end());
+  return r;
+}
+
 std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topology_distance) {
   const Soup s = ToSoup(mesh);
   const int n = static_cast<int>(s.p.size());

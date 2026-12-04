@@ -133,6 +133,21 @@ std::vector<MeshEdgeKey> NonManifoldMeshEdges(const Mesh& mesh, bool boundary = 
 // range or a negative angle.
 std::vector<int> FlatLinkedFaces(const Mesh& mesh, int seed_face, double angle_degrees);
 
+// Select Linked Flat Faces with its reference: `Neighbour` measures the angle between a face and the face it is reached from (FlatLinkedFaces); `Seed` measures every face
+// against the seed face itself, so a gently curving strip stops once its total turn from the seed exceeds the angle. Sorted; same errors as FlatLinkedFaces.
+enum class FlatReference { Neighbour, Seed };
+std::vector<int> FlatLinkedFacesFrom(const Mesh& mesh, int seed_face, double angle_degrees, FlatReference reference);
+
+// Shade Smooth by Angle: every face becomes smooth-shaded (`smooth`), and the edges between two faces whose normals differ by MORE than `angle_degrees` are marked sharp;
+// an edge exactly at the angle is not. With `keep_sharp_edges` the edges of `existing_sharp` that are edges of the mesh stay sharp as well; without it the old marking is
+// replaced. `sharp_edges` is sorted. Throws std::invalid_argument for a non-finite or negative angle.
+struct ShadeSmoothResult {
+  bool smooth = true;
+  std::vector<MeshEdgeKey> sharp_edges;
+};
+ShadeSmoothResult ShadeSmoothByAngle(const Mesh& mesh, double angle_degrees, bool keep_sharp_edges, const std::vector<MeshEdgeKey>& existing_sharp);
+
+
 // Select Shortest Path: the vertex path from `from` to `to` along mesh edges with the smallest total edge length (or the fewest
 // edges when `topology_distance`); empty when `to` cannot be reached. Throws std::invalid_argument for a vertex out of range.
 std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topology_distance = false);

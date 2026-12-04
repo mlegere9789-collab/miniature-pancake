@@ -245,4 +245,78 @@ inline Vector3d TiltNormal(Vector3d tangent, Vector3d normal, double angle) {
   return normal * std::cos(angle) + ON_CrossProduct(tangent, normal) * std::sin(angle);
 }
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Move constraints, numeric input and slide helpers of the interactive transform tools.
+
+// Axis constraint of a move: `X`, `Y`, `Z` keep the component along that axis only; `XY`, `XZ`, `YZ` name the PLANE the move stays in (the missing axis is locked).
+enum class MoveAxes { None, X, Y, Z, XY, XZ, YZ };
+
+// The axes of a constraint are the columns of the rotation part of `orientation` (identity: global axes; the object's rotation: local axes). The result is
+// the move delta with the locked components removed, expressed in the global frame.
+inline Vector3d ConstrainMove(Vector3d delta, MoveAxes axes, const ON_Xform& orientation) {
+  if (axes == MoveAxes::None) return delta;
+  Vector3d col[3];
+  for (int j = 0; j < 3; ++j) col[j] = Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]);
+  bool keep[3] = {false, false, false};
+  switch (axes) {
+    case MoveAxes::X: keep[0] = true; break;
+    case MoveAxes::Y: keep[1] = true; break;
+    case MoveAxes::Z: keep[2] = true; break;
+    case MoveAxes::XY: keep[0] = keep[1] = true; break;
+    case MoveAxes::XZ: keep[0] = keep[2] = true; break;
+    case MoveAxes::YZ: keep[1] = keep[2] = true; break;
+    default: break;
+  }
+  Vector3d out(0, 0, 0);
+  for (int j = 0; j < 3; ++j)
+    if (keep[j]) out += col[j] * ON_DotProduct(delta, col[j]);
+  return out;
+}
+
+// A typed distance along one constrained axis (X, Y or Z) of `orientation`. Throws std::invalid_argument for None or a plane constraint, which do not name one axis.
+inline Vector3d NumericMove(double value, MoveAxes axes, const ON_Xform& orientation) {
+  int j = -1;
+  if (axes == MoveAxes::X) j = 0;
+  else if (axes == MoveAxes::Y) j = 1;
+  else if (axes == MoveAxes::Z) j = 2;
+  if (j < 0) throw std::invalid_argument("dino8::kernel::NumericMove: a typed distance needs a single axis constraint");
+  return Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]) * value;
+}
+
+// Vertex Slide: of the edges at `p` (one per neighbour) the one chosen is the neighbour whose direction from `p` makes the smallest angle with the mouse direction
+// (the largest cosine); the lowest index wins a tie, a neighbour at the same place as `p` has no direction and is skipped. Returns -1 when no neighbour has a direction.
+// Throws std::invalid_argument for a mouse direction of zero length.
+inline int ChooseSlideNeighbour(const Point3d& p, const std::vector<Point3d>& neighbours, Vector3d mouse_direction) {
+  if (!mouse_direction.Unitize()) throw std::invalid_argument("dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length");
+  int best = -1;
+  double best_cos = -2.0;
+  for (size_t i = 0; i < neighbours.size(); ++i) {
+    Vector3d d = neighbours[i] - p;
+    if (!d.Unitize()) continue;
+    const double c = ON_DotProduct(d, mouse_direction);
+    if (c > best_cos + 1e-12) {
+      best_cos = c;
+      best = static_cast<int>(i);
+    }
+  }
+  return best;
+}
+
+// Edge Slide of a loop: vertex i has a rail end on each side, `positive_rail[i]` and `negative_rail[i]` (the neighbouring loop's vertices). A factor f >= 0 moves every
+// vertex the fraction f of its OWN rail towards its positive rail end, a negative factor the fraction |f| towards its negative one (so rails of different length give
+// different distances); with `clamp` the factor is limited to [-1, 1] (the vertices stop on the rail ends), without it a factor beyond 1 runs past the rail end by the
+// same fraction of the rail. Throws std::invalid_argument when the three lists differ in size or the factor is not finite.
+inline std::vector<Point3d> SlideEdgeLoop(const std::vector<Point3d>& vertices, const std::vector<Point3d>& positive_rail, const std::vector<Point3d>& negative_rail, double factor,
+                                          bool clamp) {
+  if (vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor))
+    throw std::invalid_argument("dino8::kernel::SlideEdgeLoop: one rail end per side and vertex and a finite factor are needed");
+  if (clamp) factor = std::max(-1.0, std::min(1.0, factor));
+  std::vector<Point3d> out;
+  for (size_t i = 0; i < vertices.size(); ++i) {
+    const Point3d& target = factor >= 0.0 ? positive_rail[i] : negative_rail[i];
+    out.push_back(SlideAlongEdge(vertices[i], target, std::fabs(factor)));
+  }
+  return out;
+}
+
 }  // namespace dino8::kernel
