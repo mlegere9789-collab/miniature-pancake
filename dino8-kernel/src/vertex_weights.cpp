@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cmath>
 #include <numeric>
+#include <set>
 #include <stdexcept>
 
 namespace dino8::kernel {
@@ -161,6 +162,119 @@ std::vector<int> UngroupedVertices(const VertexGroupSet& set) {
   std::vector<int> out;
   for (size_t v = 0; v < set.weights.size(); ++v)
     if (set.weights[v].empty()) out.push_back(static_cast<int>(v));
+  return out;
+}
+
+void RemoveFromGroups(VertexGroupSet& set, const std::vector<int>& vertices, bool all_groups, bool all_vertices) {
+  for (int v : vertices) CheckVertex(set, v, "RemoveFromGroups");
+  if (!all_groups && (set.active < 0 || set.active >= set.GroupCount())) throw std::invalid_argument("dino8::kernel::RemoveFromGroups: there is no active vertex group");
+  std::vector<int> targets = vertices;
+  if (all_vertices) {
+    targets.resize(static_cast<size_t>(set.VertexCount()));
+    std::iota(targets.begin(), targets.end(), 0);
+  }
+  for (int v : targets) {
+    auto& m = set.weights[static_cast<size_t>(v)];
+    if (all_groups) m.clear();
+    else m.erase(set.active);
+  }
+}
+
+void AssignSelectedToActiveGroup(VertexGroupSet& set, const std::vector<bool>& selected, float weight) {
+  if (static_cast<int>(selected.size()) != set.VertexCount()) throw std::invalid_argument("dino8::kernel::AssignSelectedToActiveGroup: one selection flag per vertex is needed");
+  if (set.active < 0 || set.active >= set.GroupCount()) throw std::invalid_argument("dino8::kernel::AssignSelectedToActiveGroup: there is no active vertex group");
+  std::vector<int> vertices;
+  for (size_t v = 0; v < selected.size(); ++v) if (selected[v]) vertices.push_back(static_cast<int>(v));
+  AssignToGroup(set, set.active, vertices, weight);
+}
+
+void CleanGroups(VertexGroupSet& set, CleanScope scope, const std::vector<int>& subset, float limit, bool keep_single) {
+  std::vector<bool> in_scope(static_cast<size_t>(set.GroupCount()), false);
+  switch (scope) {
+    case CleanScope::AllGroups: in_scope.assign(in_scope.size(), true); break;
+    case CleanScope::ActiveGroup:
+      if (set.active < 0 || set.active >= set.GroupCount()) throw std::invalid_argument("dino8::kernel::CleanGroups: there is no active vertex group");
+      in_scope[static_cast<size_t>(set.active)] = true;
+      break;
+    case CleanScope::Subset:
+      if (subset.empty()) throw std::invalid_argument("dino8::kernel::CleanGroups: the subset of groups is empty");
+      for (int g : subset) { CheckGroup(set, g, "CleanGroups"); in_scope[static_cast<size_t>(g)] = true; }
+      break;
+  }
+  for (auto& m : set.weights) {
+    std::vector<std::pair<int, float>> removed;  // in group order
+    for (const auto& [g, w] : m) if (in_scope[static_cast<size_t>(g)] && w <= limit) removed.emplace_back(g, w);
+    if (removed.empty()) continue;
+    const bool leaves_none = removed.size() == m.size();
+    for (const auto& r : removed) m.erase(r.first);
+    if (keep_single && leaves_none) {
+      auto best = removed.front();
+      for (const auto& r : removed) if (r.second > best.second) best = r;
+      m[best.first] = best.second;
+    }
+  }
+}
+
+MeshSelection SelectUngrouped(const Mesh& mesh, const VertexGroupSet& set, SelectMode mode, bool extend, const std::vector<int>& previous) {
+  const ON_Mesh& raw = mesh.raw();
+  const int nv = raw.VertexCount();
+  if (set.VertexCount() != nv) throw std::invalid_argument("dino8::kernel::SelectUngrouped: the group set needs one entry per mesh vertex");
+  std::vector<bool> sel(static_cast<size_t>(nv), false);
+  for (int v : UngroupedVertices(set)) sel[static_cast<size_t>(v)] = true;
+  if (extend) {
+    for (int v : previous) {
+      if (v < 0 || v >= nv) throw std::invalid_argument("dino8::kernel::SelectUngrouped: a previously selected vertex is out of range");
+      sel[static_cast<size_t>(v)] = true;
+    }
+  }
+  struct Face { std::vector<int> corners; };
+  std::vector<Face> faces;
+  for (int i = 0; i < raw.FaceCount(); ++i) {
+    const ON_MeshFace& f = raw.m_F[i];
+    Face fc;
+    const int n = f.IsQuad() ? 4 : 3;
+    for (int k = 0; k < n; ++k) fc.corners.push_back(f.vi[k]);
+    faces.push_back(fc);
+  }
+  std::set<MeshEdgeKey> all_edges;
+  for (const Face& f : faces)
+    for (size_t k = 0; k < f.corners.size(); ++k) {
+      const int a = f.corners[k], b = f.corners[(k + 1) % f.corners.size()];
+      all_edges.insert({std::min(a, b), std::max(a, b)});
+    }
+  std::set<MeshEdgeKey> edges;
+  for (const MeshEdgeKey& e : all_edges) if (sel[static_cast<size_t>(e.first)] && sel[static_cast<size_t>(e.second)]) edges.insert(e);
+  std::vector<int> face_ids;
+  for (size_t i = 0; i < faces.size(); ++i) {
+    bool all = true;
+    for (int c : faces[i].corners) all = all && sel[static_cast<size_t>(c)];
+    if (all) face_ids.push_back(static_cast<int>(i));
+  }
+  MeshSelection out;
+  if (mode == SelectMode::Face) {
+    std::set<MeshEdgeKey> fe;
+    std::set<int> fv;
+    for (int i : face_ids) {
+      const auto& c = faces[static_cast<size_t>(i)].corners;
+      for (size_t k = 0; k < c.size(); ++k) {
+        fe.insert({std::min(c[k], c[(k + 1) % c.size()]), std::max(c[k], c[(k + 1) % c.size()])});
+        fv.insert(c[k]);
+      }
+    }
+    out.faces = face_ids;
+    out.edges.assign(fe.begin(), fe.end());
+    out.vertices.assign(fv.begin(), fv.end());
+    return out;
+  }
+  out.edges.assign(edges.begin(), edges.end());
+  out.faces = face_ids;
+  if (mode == SelectMode::Edge) {
+    std::set<int> ev;
+    for (const MeshEdgeKey& e : edges) { ev.insert(e.first); ev.insert(e.second); }
+    out.vertices.assign(ev.begin(), ev.end());
+  } else {
+    for (int v = 0; v < nv; ++v) if (sel[static_cast<size_t>(v)]) out.vertices.push_back(v);
+  }
   return out;
 }
 
