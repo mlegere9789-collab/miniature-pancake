@@ -30,7 +30,7 @@ D8_EXTRA_TEST(Sq6NodesPiMultiples) {
     Rig r("Pi");
     Chk(r.node != nullptr, "Pi can be added to a graph");
     r.Solve();
-    Chk(r.Out(0).ItemCount() == 1 && Near(r.Numbers(0)[0], kPiDigits, 1e-12), "default Factor 1 gives pi itself (Result is a Number)");
+    Chk(r.Out(0).ItemCount() == 1 && Near(r.Num(0), kPiDigits, 1e-12), "default Factor 1 gives pi itself (Result is a Number)");
   }
   Rig r("Pi");
   r.FeedNums(0, {1, 2, 0.5, 1.0 / 180.0, 0, -1, k_third});
@@ -84,8 +84,7 @@ D8_EXTRA_TEST(Sq6NodesRoundingFamily) {
   // Negative control: the four functions differ on -2.5, so none may be a copy of another.
   Rig a("Round"), b("Floor"), c("Ceiling"), d("Truncate");
   for (Rig* r : {&a, &b, &c, &d}) { r->Set(0, N(-2.5)); r->Solve(); }
-  Chk(a.Numbers(0)[0] == -3 && b.Numbers(0)[0] == -3 && c.Numbers(0)[0] == -2 && d.Numbers(0)[0] == -2 &&
-          a.Numbers(0)[0] != c.Numbers(0)[0],
+  Chk(a.Num(0) == -3 && b.Num(0) == -3 && c.Num(0) == -2 && d.Num(0) == -2 && a.Num(0) != c.Num(0),
       "at -2.5: round -3, floor -3, ceiling -2, truncate -2 (ceiling differs from round)");
 }
 
@@ -271,7 +270,7 @@ D8_EXTRA_TEST(Sq6NodesPrimeTestAgainstSieve) {
     Rig q("Prime Test");
     q.Set(0, N(k.n));
     q.Solve();
-    Chk(q.Out(0).ItemCount() == 1 && q.Out(0).First()->kind == Kind::Boolean && (q.Numbers(0)[0] != 0) == k.prime, std::string("Prime Test says ") + (k.prime ? "prime" : "not prime") + " for " + k.why);
+    Chk(q.Out(0).ItemCount() == 1 && q.Out(0).First()->kind == Kind::Boolean && (q.Num(0) != 0) == k.prime, std::string("Prime Test says ") + (k.prime ? "prime" : "not prime") + " for " + k.why);
   }
 }
 

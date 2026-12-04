@@ -22,6 +22,8 @@ bool PtNear(const Point3d& p, double x, double y, double z, double tol = 1e-9) {
 double Dot3(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 Vector3d Cross3(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
 double Len3(const Vector3d& a) { return std::sqrt(Dot3(a, a)); }
+// The NURBS curve inside a curve value, or nullptr when the value is not a curve (a test then fails instead of crashing).
+const ON_NurbsCurve* RawCurve(const Value& v) { return v.kind == Kind::Curve && v.curve ? &v.curve->raw() : nullptr; }
 
 }  // namespace
 
@@ -41,7 +43,7 @@ D8_EXTRA_TEST(Sq6NodesVectorMassAddition) {
   Rig c("Vector Mass Addition");
   c.FeedList(0, {V(1, 0, 0), V(-1, 0, 0)});
   c.Solve();
-  Chk(c.Items(1).size() == 2 && VecIs(c.Items(1)[0], 1, 0, 0) && VecIs(c.Items(1)[1], 0, 0, 0) && VecIs(c.Items(0)[0], 0, 0, 0), "cancelling vectors: partials (1,0,0) then (0,0,0)");
+  Chk(c.Items(1).size() == 2 && VecIs(c.Items(1)[0], 1, 0, 0) && VecIs(c.Items(1)[1], 0, 0, 0) && VecIs(c.Item(0), 0, 0, 0), "cancelling vectors: partials (1,0,0) then (0,0,0)");
   Rig e("Vector Mass Addition");
   e.Solve();
   Chk(e.Items(0).size() == 1 && VecIs(e.Items(0)[0], 0, 0, 0) && e.Items(1).empty(), "an empty list sums to the zero vector with no partial sums");
@@ -103,24 +105,24 @@ D8_EXTRA_TEST(Sq6NodesAlignPlaneToDirection) {
     Chk(pl.size() == 1 && pl[0].kind == Kind::Plane, w + ": a plane comes out");
     if (pl.size() != 1) return;
     const Plane& p = pl[0].plane;
-    Chk(PtNear(p.origin, 1, 2, 3) && PtNear(p.x, 0, 1, 0, 1e-12) && PtNear(p.y, -1, 0, 0, 1e-12), w + ": origin kept, X (0,1,0), Y (-1,0,0)");
-    Chk(Near(x.Numbers(1)[0], kPiDigits / 2, 1e-12), w + ": angle +pi/2");
+    Chk(PtNear(p.origin, 1, 2, 3, 1e-12) && PtNear(p.x, 0, 1, 0, 1e-12) && PtNear(p.y, -1, 0, 0, 1e-12), w + ": origin kept, X (0,1,0), Y (-1,0,0)");
+    Chk(Near(x.Num(1), kPiDigits / 2, 1e-12), w + ": angle +pi/2");
   });
   {
     Rig q("Align Plane");
     q.Set(0, Value::PlaneV(xy));
     q.Set(1, V(1, 1, 0));
     q.Solve();
-    const std::vector<Value> out_items = q.Items(0);
-    const Plane& p = out_items[0].plane;
-    Chk(PtNear(p.x, s, s, 0, 1e-12) && Near(q.Numbers(1)[0], kPiDigits / 4, 1e-12), "direction (1,1,0): X (s,s,0) and angle pi/4");
+    const Value out_item = q.Item(0);
+    const Plane& p = out_item.plane;
+    Chk(PtNear(p.x, s, s, 0, 1e-12) && Near(q.Num(1), kPiDigits / 4, 1e-12), "direction (1,1,0): X (s,s,0) and angle pi/4");
     Rig b("Align Plane");
     b.Set(0, Value::PlaneV(xy));
     b.Set(1, V(-1, 0, 0));
     b.Solve();
-    const std::vector<Value> b_items = b.Items(0);
-    const Plane& pb = b_items[0].plane;
-    Chk(PtNear(pb.x, -1, 0, 0, 1e-12) && PtNear(pb.y, 0, -1, 0, 1e-12) && Near(std::fabs(b.Numbers(1)[0]), kPiDigits, 1e-12), "direction (-1,0,0): X (-1,0,0), Y (0,-1,0), |angle| pi");
+    const Value b_item = b.Item(0);
+    const Plane& pb = b_item.plane;
+    Chk(PtNear(pb.x, -1, 0, 0, 1e-12) && PtNear(pb.y, 0, -1, 0, 1e-12) && Near(std::fabs(b.Num(1)), kPiDigits, 1e-12), "direction (-1,0,0): X (-1,0,0), Y (0,-1,0), |angle| pi");
   }
   {
     Plane tilt;
@@ -131,9 +133,9 @@ D8_EXTRA_TEST(Sq6NodesAlignPlaneToDirection) {
     q.Set(0, Value::PlaneV(tilt));
     q.Set(1, V(0, 0, 1));
     q.Solve();
-    const std::vector<Value> out_items = q.Items(0);
-    const Plane& p = out_items[0].plane;
-    Chk(PtNear(p.x, 0, s, s, 1e-12) && PtNear(p.y, -1, 0, 0, 1e-12) && Near(q.Numbers(1)[0], kPiDigits / 2, 1e-12), "tilted plane: X (0,s,s), Y (-1,0,0), angle +pi/2");
+    const Value out_item = q.Item(0);
+    const Plane& p = out_item.plane;
+    Chk(PtNear(p.x, 0, s, s, 1e-12) && PtNear(p.y, -1, 0, 0, 1e-12) && Near(q.Num(1), kPiDigits / 2, 1e-12), "tilted plane: X (0,s,s), Y (-1,0,0), angle +pi/2");
     const Vector3d n0 = Cross3(tilt.x, tilt.y), n1 = Cross3(p.x, p.y);
     Chk(Near(n0.x, n1.x, 1e-12) && Near(n0.y, n1.y, 1e-12) && Near(n0.z, n1.z, 1e-12), "the normal of the plane is unchanged");
   }
@@ -173,8 +175,8 @@ D8_EXTRA_TEST(Sq6NodesPlaneFitLeastSquares) {
     const Plane& p = pl[0].plane;
     const Vector3d n = Cross3(p.x, p.y);
     Chk(PtNear(p.origin, 2, 4.0 / 3, 2.0 / 3, 1e-12), w + ": origin is the average of the points (2, 4/3, 2/3)");
-    Chk(Near(n.x, 2.0 / 7, 1e-9) && Near(n.y, 3.0 / 7, 1e-9) && Near(n.z, 6.0 / 7, 1e-9), w + ": normal (2,3,6)/7");
-    Chk(Near(Len3(p.x), 1, 1e-9) && Near(Len3(p.y), 1, 1e-9) && Near(Dot3(p.x, p.y), 0, 1e-9), w + ": X and Y are perpendicular unit vectors");
+    Chk(Near(n.x, 2.0 / 7, 1e-12) && Near(n.y, 3.0 / 7, 1e-12) && Near(n.z, 6.0 / 7, 1e-12), w + ": normal (2,3,6)/7");
+    Chk(Near(Len3(p.x), 1, 1e-12) && Near(Len3(p.y), 1, 1e-12) && Near(Dot3(p.x, p.y), 0, 1e-12), w + ": X and Y are perpendicular unit vectors");
     Chk(x.Numbers(1).size() == 1 && Near(x.Numbers(1)[0], 0, 1e-12), w + ": deviation 0 for coplanar points");
   });
   for (double h : {0.25, 0.5}) {
@@ -185,9 +187,9 @@ D8_EXTRA_TEST(Sq6NodesPlaneFitLeastSquares) {
     Chk(pl.size() == 1, "saddle h = " + std::to_string(h) + ": a plane comes out");
     if (pl.size() != 1) continue;
     const Vector3d n = Cross3(pl[0].plane.x, pl[0].plane.y);
-    Chk(PtNear(pl[0].plane.origin, 0, 0, 0, 1e-12) && Near(n.x, 0, 1e-9) && Near(n.y, 0, 1e-9) && Near(n.z, 1, 1e-9),
+    Chk(PtNear(pl[0].plane.origin, 0, 0, 0, 1e-12) && Near(n.x, 0, 1e-12) && Near(n.y, 0, 1e-12) && Near(n.z, 1, 1e-12),
         "saddle h = " + std::to_string(h) + ": plane z = 0 with normal +z through the origin");
-    Chk(Near(q.Numbers(1)[0], h, 1e-12), "saddle h = " + std::to_string(h) + ": deviation is h");
+    Chk(Near(q.Num(1), h, 1e-12), "saddle h = " + std::to_string(h) + ": deviation is h");
   }
   Rig two("Plane Fit");
   two.FeedList(0, {P(0, 0, 0), P(1, 0, 0)});
@@ -237,7 +239,7 @@ D8_EXTRA_TEST(Sq6NodesRectangularGridCellsAndPoints) {
       cells_ok = b.items.size() == 4;
       for (size_t col = 0; cells_ok && col < 4; ++col) {
         bl::Poly poly;
-        cells_ok = bl::CurvePoly(b.items[col], poly) && poly.pts.size() == 4 && poly.closed && Near(bl::PolyLength(poly), 10.0, 1e-9);
+        cells_ok = bl::CurvePoly(b.items[col], poly) && poly.pts.size() == 4 && poly.closed && Near(bl::PolyLength(poly), 10.0, 1e-12);
         if (!cells_ok) break;
         double cx = 0, cy = 0, area2 = 0;
         for (size_t k = 0; k < 4; ++k) {
@@ -247,7 +249,7 @@ D8_EXTRA_TEST(Sq6NodesRectangularGridCellsAndPoints) {
           area2 += a.x * bq.y - bq.x * a.y;
         }
         const double i = static_cast<int>(col) - 2, j = static_cast<int>(row) - 1;
-        cells_ok = Near(cx, 10 + 2 * (i + 0.5), 1e-9) && Near(cy, 20 + 3 * (j + 0.5), 1e-9) && Near(std::fabs(area2) / 2, 6.0, 1e-9);
+        cells_ok = Near(cx, 10 + 2 * (i + 0.5), 1e-12) && Near(cy, 20 + 3 * (j + 0.5), 1e-12) && Near(std::fabs(area2) / 2, 6.0, 1e-12);
       }
     }
     Chk(cells_ok, w + ": every cell is a closed 4-corner rectangle of perimeter 10 and area 6 at the expected centre");
@@ -384,8 +386,8 @@ D8_EXTRA_TEST(Sq6NodesRectangularArrayLattice) {
     bool ok = g.size() == 3;
     for (size_t i = 0; ok && i < 3; ++i) {
       bl::Poly poly;
-      ok = bl::CurvePoly(g[i], poly) && poly.pts.size() == 2 && PtNear(poly.pts[0], 10.0 * static_cast<double>(i), 0, 0) &&
-           PtNear(poly.pts[1], 3 + 10.0 * static_cast<double>(i), 4, 0) && Near(bl::PolyLength(poly), 5.0, 1e-9);
+      ok = bl::CurvePoly(g[i], poly) && poly.pts.size() == 2 && PtNear(poly.pts[0], 10.0 * static_cast<double>(i), 0, 0, 1e-12) &&
+           PtNear(poly.pts[1], 3 + 10.0 * static_cast<double>(i), 4, 0, 1e-12) && Near(bl::PolyLength(poly), 5.0, 1e-12);
     }
     Chk(ok, "a line is copied rigidly: three copies of length 5 shifted by 10 along X");
   }
@@ -409,22 +411,22 @@ D8_EXTRA_TEST(Sq6NodesRectangle3PtFromThreePoints) {
     Chk(ok, w + ": a closed 4-corner curve comes out");
     if (!ok) return;
     Chk(PtNear(poly.pts[0], 0, 0, 0) && PtNear(poly.pts[1], 4, 0, 0) && PtNear(poly.pts[2], 4, 3, 0) && PtNear(poly.pts[3], 0, 3, 0), w + ": corners (0,0,0) (4,0,0) (4,3,0) (0,3,0)");
-    Chk(Near(x.Numbers(1)[0], 14.0, 1e-9) && Near(bl::PolyLength(poly), 14.0, 1e-9), w + ": perimeter 14");
+    Chk(Near(x.Num(1), 14.0, 1e-9) && Near(bl::PolyLength(poly), 14.0, 1e-9), w + ": perimeter 14");
   });
   {
     Rig q("Rectangle 3Pt");
     q.Set(0, P(0, 0, 0)); q.Set(1, P(4, 0, 0)); q.Set(2, P(1, -3, 0));
     q.Solve();
     bl::Poly poly;
-    Chk(corners(q.Items(0)[0], poly) && PtNear(poly.pts[2], 4, -3, 0) && PtNear(poly.pts[3], 0, -3, 0), "C below the line puts the rectangle below it");
+    Chk(corners(q.Item(0), poly) && PtNear(poly.pts[2], 4, -3, 0) && PtNear(poly.pts[3], 0, -3, 0), "C below the line puts the rectangle below it");
   }
   {
     Rig q("Rectangle 3Pt");
     q.Set(0, P(1, 1, 1)); q.Set(1, P(1, 1, 5)); q.Set(2, P(3, 0, 2));
     q.Solve();
     bl::Poly poly;
-    Chk(q.Items(0).size() == 1 && corners(q.Items(0)[0], poly) && PtNear(poly.pts[2], 3, 0, 5) && PtNear(poly.pts[3], 3, 0, 1) &&
-            Near(q.Numbers(1)[0], 2 * (4 + std::sqrt(5.0)), 1e-9),
+    Chk(q.Items(0).size() == 1 && corners(q.Item(0), poly) && PtNear(poly.pts[2], 3, 0, 5) && PtNear(poly.pts[3], 3, 0, 1) &&
+            Near(q.Num(1), 2 * (4 + std::sqrt(5.0)), 1e-9),
         "skew rectangle in 3D: corners (3,0,5) (3,0,1), perimeter 2*(4 + sqrt 5)");
   }
   {
@@ -488,9 +490,13 @@ D8_EXTRA_TEST(Sq6NodesArcSedTangentCircle) {
     Rig r("Arc SED");
     r.Set(0, P(0, 0, 0)); r.Set(1, P(1, 1, 0)); r.Set(2, V(1, 0, 0));
     r.Solve();
-    const ON_NurbsCurve& nc = r.Items(0)[0].curve->raw();
-    const ON_3dPoint mid = nc.PointAt(nc.Domain().ParameterAt(0.5));
-    Chk(PtNear(mid, std::sqrt(0.5), 1 - std::sqrt(0.5), 0, 1e-9), "the middle of the quarter arc is (sqrt(1/2), 1 - sqrt(1/2), 0)");
+    const Value item = r.Item(0);
+    const ON_NurbsCurve* nc = RawCurve(item);
+    Chk(nc != nullptr, "the quarter arc comes out as a curve");
+    if (nc) {
+      const ON_3dPoint mid = nc->PointAt(nc->Domain().ParameterAt(0.5));
+      Chk(PtNear(mid, std::sqrt(0.5), 1 - std::sqrt(0.5), 0, 1e-9), "the middle of the quarter arc is (sqrt(1/2), 1 - sqrt(1/2), 0)");
+    }
   }
   const struct { Point3d s, e; Vector3d d; const char* why; } bad[] = {
       {Point3d(0, 0, 0), Point3d(1, 1, 0), Vector3d(1, 1, 0), "a direction along the chord"},
@@ -510,7 +516,7 @@ D8_EXTRA_TEST(Sq6NodesArcSedTangentCircle) {
 //   h00 = 2t^3 - 3t^2 + 1, h10 = t^3 - 2t^2 + t, h01 = -2t^3 + 3t^2, h11 = t^3 - t^2 (T = derivative vectors at the ends).
 // P0 (0,0,0), P1 (4,0,0), T0 (0,6,0), T1 (0,-6,0): B(0.25) = (0.625, 1.125, 0) (h = 0.84375, 0.140625, 0.15625, -0.046875), B(0.5) = (2, 1.5, 0).
 // A second span in 3D: P0 (1,2,3), P1 (-2,5,0), T0 (3,0,-3), T1 (0,6,2), compared at t = 0, 0.2, 0.5, 0.8, 1 with the same basis.
-// The derivative at t = 0 is T0 and at t = 1 is T1 (central differences within 1e-4). Zero tangents give the straight chord (negative control: the curved span differs).
+// The derivative at t = 0 is T0 and at t = 1 is T1 (exact first derivative of the curve). Zero tangents give the straight chord (negative control: the curved span differs).
 D8_EXTRA_TEST(Sq6NodesBezierSpanHermite) {
   Chk(InPalette("Bezier Span", "Curve", "Spline"), "Bezier Span is in the palette under Curve > Spline");
   auto hermite = [](double t, const Point3d& p0, const Vector3d& t0, const Vector3d& t1, const Point3d& p1) {
@@ -537,29 +543,32 @@ D8_EXTRA_TEST(Sq6NodesBezierSpanHermite) {
         if (!PtNear(p, e.x, e.y, e.z, 1e-9)) ok = false;
       }
       Chk(ok, w + ": the curve matches the Hermite form at t = 0, 0.2, 0.25, 0.5, 0.8, 1");
+      ON_3dPoint pe;
+      ON_3dVector d0, d1;
+      const bool e0 = nc.Ev1Der(dm.ParameterAt(0.0), pe, d0), e1 = nc.Ev1Der(dm.ParameterAt(1.0), pe, d1);
       const double span = dm.Length();
-      ON_3dPoint a = nc.PointAt(dm.ParameterAt(0.0)), b = nc.PointAt(dm.ParameterAt(1e-5));
-      ON_3dPoint c0 = nc.PointAt(dm.ParameterAt(1.0 - 1e-5)), c1 = nc.PointAt(dm.ParameterAt(1.0));
-      const double dt = 1e-5 * span;
-      Chk(Near((b.x - a.x) / dt * span, cs.t0.x, 1e-3) && Near((b.y - a.y) / dt * span, cs.t0.y, 1e-3) && Near((b.z - a.z) / dt * span, cs.t0.z, 1e-3),
-          w + ": the velocity at the start is the start tangent");
-      Chk(Near((c1.x - c0.x) / dt * span, cs.t1.x, 1e-3) && Near((c1.y - c0.y) / dt * span, cs.t1.y, 1e-3) && Near((c1.z - c0.z) / dt * span, cs.t1.z, 1e-3),
-          w + ": the velocity at the end is the end tangent");
+      Chk(e0 && Near(span, 1.0, 1e-12) && Near(d0.x, cs.t0.x, 1e-9) && Near(d0.y, cs.t0.y, 1e-9) && Near(d0.z, cs.t0.z, 1e-9), w + ": the velocity at the start is the start tangent");
+      Chk(e1 && Near(d1.x, cs.t1.x, 1e-9) && Near(d1.y, cs.t1.y, 1e-9) && Near(d1.z, cs.t1.z, 1e-9), w + ": the velocity at the end is the end tangent");
     });
   }
   {
     Rig r("Bezier Span");
     r.Set(0, P(0, 0, 0)); r.Set(1, V(0, 6, 0)); r.Set(2, V(0, -6, 0)); r.Set(3, P(4, 0, 0));
     r.Solve();
-    const ON_NurbsCurve& nc = r.Items(0)[0].curve->raw();
-    const ON_3dPoint m = nc.PointAt(nc.Domain().ParameterAt(0.5));
-    Chk(PtNear(m, 2, 1.5, 0, 1e-9), "B(0.5) = (2, 1.5, 0) for the first worked span");
+    const Value item = r.Item(0);
+    const ON_NurbsCurve* nc = RawCurve(item);
     Rig z("Bezier Span");
     z.Set(0, P(0, 0, 0)); z.Set(1, V(0, 0, 0)); z.Set(2, V(0, 0, 0)); z.Set(3, P(4, 0, 0));
     z.Solve();
-    const ON_NurbsCurve& zc = z.Items(0)[0].curve->raw();
-    const ON_3dPoint zm = zc.PointAt(zc.Domain().ParameterAt(0.5));
-    Chk(PtNear(zm, 2, 0, 0, 1e-9) && !PtNear(zm, m.x, m.y, m.z, 1e-3), "zero tangents give the straight chord: its middle (2,0,0) differs from the curved span's");
+    const Value zitem = z.Item(0);
+    const ON_NurbsCurve* zc = RawCurve(zitem);
+    Chk(nc != nullptr && zc != nullptr, "both spans come out as curves");
+    if (nc && zc) {
+      const ON_3dPoint m = nc->PointAt(nc->Domain().ParameterAt(0.5));
+      Chk(PtNear(m, 2, 1.5, 0, 1e-9), "B(0.5) = (2, 1.5, 0) for the first worked span");
+      const ON_3dPoint zm = zc->PointAt(zc->Domain().ParameterAt(0.5));
+      Chk(PtNear(zm, 2, 0, 0, 1e-9) && !PtNear(zm, m.x, m.y, m.z, 1e-3), "zero tangents give the straight chord: its middle (2,0,0) differs from the curved span's");
+    }
   }
 }
 

@@ -731,13 +731,13 @@ void AddGeometryExtras() {
       }
       if (!(dash_sum > 0)) { c.Fail("Dash Pattern: every dash of the pattern has length 0"); return; }
       const kernel::NurbsCurve& crv = *c.In(0).curve;
-      const double total = crv.LengthToTolerance(1e-9);
+      const double total = crv.LengthToTolerance(1e-12);
       if (!(total > 0) || !std::isfinite(total)) { c.Fail("Dash Pattern: the curve has no length"); return; }
       const kernel::Interval dm = crv.Domain();
       auto param_at = [&](double s) {
         if (s <= 0) return dm.min;
         if (s >= total) return dm.max;
-        return crv.ParameterAtArcLength(s, 1e-9);
+        return crv.ParameterAtArcLength(s, 1e-12);
       };
       std::vector<Value> dashes;
       double pos = 0;

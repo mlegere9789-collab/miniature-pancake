@@ -26,6 +26,7 @@ dino8::kernel::NurbsSurface SurfaceOf(const ON_NurbsSurface& ns) {
   return s;
 }
 // A bilinear patch over [0,1]^2 with the four corner points z(0,0), z(1,0), z(0,1), z(1,1) (x = u, y = v).
+const ON_NurbsCurve* RawCurve(const Value& v) { return v.kind == Kind::Curve && v.curve ? &v.curve->raw() : nullptr; }
 dino8::kernel::NurbsSurface Patch(double z00, double z10, double z01, double z11) {
   ON_NurbsSurface ns(3, false, 2, 2, 2, 2);
   ns.MakeClampedUniformKnotVector(0, 1.0);
@@ -192,9 +193,10 @@ D8_EXTRA_TEST(Sq6NodesDashPatternAlongLength) {
       const std::vector<Value> d = x.Items(0);
       bool ok = d.size() == want.size();
       for (size_t i = 0; ok && i < d.size(); ++i) {
-        const ON_NurbsCurve& nc = d[i].curve->raw();
-        const ON_3dPoint a = nc.PointAt(nc.Domain().Min()), b = nc.PointAt(nc.Domain().Max());
-        ok = d[i].kind == Kind::Curve && Near(a.x, want[i].a, 1e-6) && Near(b.x, want[i].b, 1e-6) && Near(a.y, 0, 1e-9) && Near(b.y, 0, 1e-9);
+        const ON_NurbsCurve* nc = RawCurve(d[i]);
+        if (!nc) { ok = false; break; }
+        const ON_3dPoint a = nc->PointAt(nc->Domain().Min()), b = nc->PointAt(nc->Domain().Max());
+        ok = Near(a.x, want[i].a, 1e-9) && Near(b.x, want[i].b, 1e-9) && Near(a.y, 0, 1e-9) && Near(b.y, 0, 1e-9);
       }
       Chk(ok, w + ": " + std::to_string(want.size()) + " dashes with the expected end points (got " + std::to_string(d.size()) + ")");
     });
@@ -214,11 +216,13 @@ D8_EXTRA_TEST(Sq6NodesDashPatternAlongLength) {
       if (d.size() != 2) return;
       const double s0[2] = {0, 4}, s1[2] = {3, 7};
       for (int i = 0; i < 2; ++i) {
-        const ON_NurbsCurve& nc = d[static_cast<size_t>(i)].curve->raw();
+        const ON_NurbsCurve* ncp = RawCurve(d[static_cast<size_t>(i)]);
+        if (!ncp) { Chk(false, w + ": dash " + std::to_string(i) + " is a curve"); continue; }
+        const ON_NurbsCurve& nc = *ncp;
         const ON_3dPoint a = nc.PointAt(nc.Domain().Min()), b = nc.PointAt(nc.Domain().Max());
-        Chk(Near(a.x, 5 * std::cos(s0[i] / 5), 1e-6) && Near(a.y, 5 * std::sin(s0[i] / 5), 1e-6) && Near(b.x, 5 * std::cos(s1[i] / 5), 1e-6) && Near(b.y, 5 * std::sin(s1[i] / 5), 1e-6),
+        Chk(Near(a.x, 5 * std::cos(s0[i] / 5), 1e-9) && Near(a.y, 5 * std::sin(s0[i] / 5), 1e-9) && Near(b.x, 5 * std::cos(s1[i] / 5), 1e-9) && Near(b.y, 5 * std::sin(s1[i] / 5), 1e-9),
             w + ": dash " + std::to_string(i) + " runs from arc length " + std::to_string(s0[i]) + " to " + std::to_string(s1[i]));
-        Chk(Near(d[static_cast<size_t>(i)].curve->LengthToTolerance(1e-9), 3.0, 1e-6), w + ": dash " + std::to_string(i) + " is 3 long");
+        Chk(Near(d[static_cast<size_t>(i)].curve ? d[static_cast<size_t>(i)].curve->LengthToTolerance(1e-12) : -1.0, 3.0, 1e-9), w + ": dash " + std::to_string(i) + " is 3 long");
       }
     });
   }
@@ -251,11 +255,11 @@ D8_EXTRA_TEST(Sq6NodesBoxRectangleExtrudesRectangle) {
       Chk(b.size() == 1 && b[0].kind == Kind::Brep && b[0].brep, w + ": a Brep comes out");
       if (b.size() != 1 || !b[0].brep) return;
       Chk(b[0].brep->raw().IsSolid(), w + ": it is a closed solid");
-      Chk(Near(std::fabs(b[0].brep->Volume()), vol, 1e-6), w + ": volume " + std::to_string(vol));
-      if (area > 0) Chk(Near(b[0].brep->Area(), area, 1e-6), w + ": surface area " + std::to_string(area));
+      Chk(Near(std::fabs(b[0].brep->Volume()), vol, 1e-9), w + ": volume " + std::to_string(vol));
+      if (area > 0) Chk(Near(b[0].brep->Area(), area, 1e-9), w + ": surface area " + std::to_string(area));
       const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
-      Chk(Near(bb.min.x, lo.x, 1e-6) && Near(bb.min.y, lo.y, 1e-6) && Near(bb.min.z, lo.z, 1e-6) && Near(bb.max.x, hi.x, 1e-6) &&
-              Near(bb.max.y, hi.y, 1e-6) && Near(bb.max.z, hi.z, 1e-6),
+      Chk(Near(bb.min.x, lo.x, 1e-9) && Near(bb.min.y, lo.y, 1e-9) && Near(bb.min.z, lo.z, 1e-9) && Near(bb.max.x, hi.x, 1e-9) &&
+              Near(bb.max.y, hi.y, 1e-9) && Near(bb.max.z, hi.z, 1e-9),
           w + ": bounding box as worked by hand");
     });
   };
@@ -300,10 +304,10 @@ D8_EXTRA_TEST(Sq6NodesCenterBoxAboutPlaneOrigin) {
       Chk(b.size() == 1 && b[0].kind == Kind::Brep && b[0].brep, w + ": a Brep comes out");
       if (b.size() != 1 || !b[0].brep) return;
       Chk(b[0].brep->raw().IsSolid(), w + ": it is a closed solid");
-      Chk(Near(b[0].brep->Volume(), vol, 1e-6) && Near(b[0].brep->Area(), area, 1e-6), w + ": volume " + std::to_string(vol) + " and surface area " + std::to_string(area));
+      Chk(Near(b[0].brep->Volume(), vol, 1e-9) && Near(b[0].brep->Area(), area, 1e-9), w + ": volume " + std::to_string(vol) + " and surface area " + std::to_string(area));
       const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
-      Chk(Near(bb.min.x, lo.x, 1e-6) && Near(bb.min.y, lo.y, 1e-6) && Near(bb.min.z, lo.z, 1e-6) && Near(bb.max.x, hi.x, 1e-6) &&
-              Near(bb.max.y, hi.y, 1e-6) && Near(bb.max.z, hi.z, 1e-6),
+      Chk(Near(bb.min.x, lo.x, 1e-9) && Near(bb.min.y, lo.y, 1e-9) && Near(bb.min.z, lo.z, 1e-9) && Near(bb.max.x, hi.x, 1e-9) &&
+              Near(bb.max.y, hi.y, 1e-9) && Near(bb.max.z, hi.z, 1e-9),
           w + ": bounding box as worked by hand");
     });
   };

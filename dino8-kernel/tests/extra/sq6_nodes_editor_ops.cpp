@@ -220,7 +220,7 @@ D8_EXTRA_TEST(Sq6NodesDeleteReconnectBridgesWire) {
 // Replacing: linking slider T = 5 into the same input replaces the wire (P = 5.0000001); one undo step puts S's wire back.
 // Refusals (each with a message, the graph's saved text unchanged and no undo step made): an unknown source node, an unknown target node,
 // an output port that does not exist, an input port that does not exist, a node to itself, a Curve into a Number input (kinds do not fit),
-// a link that would close a cycle (P -> S is impossible once S feeds P through Square), the same link twice.
+// a link that would close a cycle (a Negate -> Square chain refuses Square -> Negate), the same link twice.
 D8_EXTRA_TEST(Sq6NodesLinkNodesReportsBrokenLinks) {
   Graph g;
   Node* s = AddNode(g, "Number Slider", 0, 0);
@@ -246,17 +246,19 @@ D8_EXTRA_TEST(Sq6NodesLinkNodesReportsBrokenLinks) {
   Chk(Near(Result(g, pid), 5.0000001, 1e-12) && g.WireInto(pid, 0) && g.WireInto(pid, 0)->from == tid, "P = 5.0000001 and A is fed by T");
   Chk(g.Undo() && g.ToJson() == linked && g.WireInto(pid, 0) && g.WireInto(pid, 0)->from == sid, "one undo step puts S's wire back");
 
-  const struct { NodeId from; int fp; NodeId to; int tp; const char* why; } bad[] = {
-      {777, 0, pid, 0, "an unknown source node"}, {sid, 0, 777, 0, "an unknown target node"}, {sid, 3, pid, 0, "an output port that does not exist"},
-      {sid, 0, pid, 5, "an input port that does not exist"}, {pid, 0, pid, 0, "a node to itself"}, {lid, 0, pid, 1, "a Curve into a Number input"},
-      {sid, 0, pid, 0, "the same link twice"}};
+  // each refusal names its reason: the message holds the words in `needle`
+  const struct { NodeId from; int fp; NodeId to; int tp; const char* why; const char* needle; } bad[] = {
+      {777, 0, pid, 0, "an unknown source node", "no source node"}, {sid, 0, 777, 0, "an unknown target node", "no target node"},
+      {sid, 3, pid, 0, "an output port that does not exist", "has no output 3"}, {sid, 0, pid, 5, "an input port that does not exist", "has no input 5"},
+      {pid, 0, pid, 0, "a node to itself", "itself"}, {lid, 0, pid, 1, "a Curve into a Number input", "Curve data does not fit the Number input"},
+      {sid, 0, pid, 0, "the same link twice", "already linked"}};
   const std::string stable = g.ToJson();
   std::vector<std::string> msgs;
   for (const auto& b : bad) {
     std::string e;
     const bool ok = g.LinkNodes(b.from, b.fp, b.to, b.tp, e);
     msgs.push_back(e);
-    Chk(!ok && !e.empty(), std::string("Link Nodes refuses ") + b.why + " with a message: " + e);
+    Chk(!ok && e.find(b.needle) != std::string::npos, std::string("Link Nodes refuses ") + b.why + " and says why (\"" + b.needle + "\"): " + e);
   }
   Chk(g.ToJson() == stable && WiresValid(g), "refused links change nothing");
   Chk(g.Undo() && g.ToJson() == empty_graph && !g.CanUndo(), "and they left no undo step: one undo returns to the graph before the first successful link");
@@ -266,7 +268,7 @@ D8_EXTRA_TEST(Sq6NodesLinkNodesReportsBrokenLinks) {
   Chk(g.LinkNodes(a->id, 0, b2->id, 0, err), "Negate -> Square links");
   const std::string with_chain = g.ToJson();
   std::string cyc;
-  Chk(!g.LinkNodes(b2->id, 0, a->id, 0, cyc) && !cyc.empty() && g.ToJson() == with_chain, "closing a cycle is refused with a message and changes nothing");
+  Chk(!g.LinkNodes(b2->id, 0, a->id, 0, cyc) && cyc.find("cycle") != std::string::npos && g.ToJson() == with_chain, "closing a cycle is refused, the message says \"cycle\", and nothing changes: " + cyc);
   bool all_distinct = true;
   for (size_t i = 0; i < msgs.size(); ++i) for (size_t j = i + 1; j < msgs.size(); ++j) if (msgs[i] == msgs[j]) all_distinct = false;
   Chk(all_distinct, "each kind of failure has its own message");

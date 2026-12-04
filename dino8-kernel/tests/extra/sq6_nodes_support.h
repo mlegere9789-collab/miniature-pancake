@@ -123,6 +123,15 @@ struct Rig {
     }
     return r;
   }
+  // The k-th item of an output, or a Null value / NaN when the output is shorter (a test must fail, not crash, when a component gives nothing).
+  Value Item(int i, size_t k = 0) const {
+    const std::vector<Value> v = Items(i);
+    return k < v.size() ? v[k] : Value::Null();
+  }
+  double Num(int i, size_t k = 0) const {
+    const std::vector<double> v = Numbers(i);
+    return k < v.size() ? v[k] : std::nan("");
+  }
   std::vector<std::string> Texts(int i) const {
     std::vector<std::string> r;
     for (const Value& v : Items(i)) r.push_back(v.AsText());
