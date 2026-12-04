@@ -1,0 +1,1265 @@
+{"name": "New", "category": "File", "kind": "command", "note": "Starts a fresh project from a template or defaults"}
+{"name": "New and Reset", "category": "File", "kind": "command", "note": "Starts a new project and resets program settings to defaults"}
+{"name": "Open", "category": "File", "kind": "command", "note": "Opens a project, template, archive or other supported file"}
+{"name": "Open Recent", "category": "File", "kind": "command", "note": "Reopens a recently used project from a list"}
+{"name": "Close", "category": "File", "kind": "command", "note": "Closes the active project"}
+{"name": "Save", "category": "File", "kind": "command", "note": "Saves the current project"}
+{"name": "Save As", "category": "File", "kind": "command", "note": "Saves the project under a new name or format"}
+{"name": "Save as Template", "category": "File", "kind": "feature", "note": "Saves the project as a reusable template file"}
+{"name": "Save as Archive Project", "category": "File", "kind": "feature", "note": "Bundles project with libraries and attachments into one archive"}
+{"name": "Revert to Last Saved", "category": "File", "kind": "command", "note": "Discards changes and reloads the last saved version"}
+{"name": "Project Info", "category": "File > Info", "kind": "command", "note": "Edits project-level data used in autotext and labels"}
+{"name": "Project Notes", "category": "File > Info", "kind": "command", "note": "Free-text notes stored with the project"}
+{"name": "Open Object", "category": "File > Libraries and Objects", "kind": "command", "note": "Opens a library part in the object editor"}
+{"name": "New Object", "category": "File > Libraries and Objects", "kind": "command", "note": "Creates a new library object from scratch"}
+{"name": "Open Library Part", "category": "File > Libraries and Objects", "kind": "command", "note": "Opens any library part type for editing"}
+{"name": "Save Selection As", "category": "File > Libraries and Objects", "kind": "command", "note": "Saves selected elements as a library part or module"}
+{"name": "Page Setup", "category": "File", "kind": "command", "note": "Chooses printer, paper size and orientation"}
+{"name": "Plot", "category": "File", "kind": "command", "note": "Sends drawings to a plotter with scale and area control"}
+{"name": "Quit", "category": "File", "kind": "command", "note": "Exits the application"}
+{"name": "Publish", "category": "File > Print and Publish", "kind": "command", "note": "Runs the publisher sets to produce output files"}
+{"name": "Publisher Sets", "category": "File > Print and Publish", "kind": "feature", "note": "Named collections of items and outputs for batch publishing"}
+{"name": "Merge", "category": "File > Interoperability", "kind": "command", "note": "Inserts another project's content into the current one"}
+{"name": "Open DXF-DWG", "category": "File > Interoperability", "kind": "command", "note": "Opens a CAD exchange drawing as a new project"}
+{"name": "Save as DXF-DWG", "category": "File > Interoperability", "kind": "command", "note": "Exports views or layouts to CAD exchange format"}
+{"name": "DXF-DWG Translators", "category": "File > Interoperability", "kind": "setting", "note": "Lists and edits import/export conversion setups for CAD files"}
+{"name": "Open IFC Model", "category": "File > Interoperability > IFC", "kind": "command", "note": "Opens an IFC file as a new project"}
+{"name": "Save as IFC Model", "category": "File > Interoperability > IFC", "kind": "command", "note": "Exports the model to an IFC file"}
+{"name": "Merge IFC Model", "category": "File > Interoperability > IFC", "kind": "command", "note": "Adds an IFC file's content to the open project"}
+{"name": "Update with IFC Model", "category": "File > Interoperability > IFC", "kind": "command", "note": "Updates a previously imported model from a revised IFC file"}
+{"name": "IFC Translators", "category": "File > Interoperability > IFC", "kind": "setting", "note": "Stores import/export setups for IFC exchange"}
+{"name": "IFC Scheme Setup", "category": "File > Interoperability > IFC", "kind": "setting", "note": "Edits IFC type and property mapping tables"}
+{"name": "IFC Project Manager", "category": "File > Interoperability > IFC", "kind": "tool", "note": "Manages the structure and data of the IFC project"}
+{"name": "Hotlink Manager", "category": "File > Content Management", "kind": "tool", "note": "Manages linked modules, XREFs and IFC links in the project"}
+{"name": "Place Hotlink Module", "category": "File > Content Management", "kind": "command", "note": "Inserts a linked module into the project"}
+{"name": "Attach XREF", "category": "File > Content Management", "kind": "command", "note": "Links an external CAD drawing as a reference"}
+{"name": "Detach Hotlink", "category": "File > Content Management", "kind": "command", "note": "Breaks the link of a hotlinked module and keeps the content"}
+{"name": "Save Selection as Module", "category": "File > Content Management", "kind": "command", "note": "Saves selected elements as a linkable module file"}
+{"name": "Add-On Manager", "category": "Options", "kind": "tool", "note": "Loads and unloads add-ons"}
+{"name": "Undo", "category": "Edit", "kind": "command", "note": "Reverses the last operation"}
+{"name": "Redo", "category": "Edit", "kind": "command", "note": "Reapplies an undone operation"}
+{"name": "Cut", "category": "Edit", "kind": "command", "note": "Removes selection to the clipboard"}
+{"name": "Copy", "category": "Edit", "kind": "command", "note": "Copies selection to the clipboard"}
+{"name": "Paste", "category": "Edit", "kind": "command", "note": "Inserts clipboard content into the active window"}
+{"name": "Clear", "category": "Edit", "kind": "command", "note": "Deletes the selected elements"}
+{"name": "Select All", "category": "Edit", "kind": "command", "note": "Selects all elements in the active view"}
+{"name": "Deselect All", "category": "Edit", "kind": "command", "note": "Clears the current selection"}
+{"name": "Find and Select", "category": "Edit", "kind": "tool", "note": "Selects elements by criteria such as type, layer or property"}
+{"name": "Find Command", "category": "Help", "kind": "tool", "note": "Searches menus and commands by typed name"}
+{"name": "Drag", "category": "Edit > Move", "kind": "command", "note": "Moves selection by a vector"}
+{"name": "Rotate", "category": "Edit > Move", "kind": "command", "note": "Rotates selection about a point"}
+{"name": "Mirror", "category": "Edit > Move", "kind": "command", "note": "Mirrors selection across an axis"}
+{"name": "Elevate", "category": "Edit > Move", "kind": "command", "note": "Changes elevation of selected elements"}
+{"name": "Drag a Copy", "category": "Edit > Move", "kind": "command", "note": "Copies selection to a new position"}
+{"name": "Rotate a Copy", "category": "Edit > Move", "kind": "command", "note": "Copies and rotates selection"}
+{"name": "Mirror a Copy", "category": "Edit > Move", "kind": "command", "note": "Creates a mirrored copy of selection"}
+{"name": "Elevate a Copy", "category": "Edit > Move", "kind": "command", "note": "Copies selection at a different elevation"}
+{"name": "Multiply", "category": "Edit > Move", "kind": "command", "note": "Creates several copies at regular steps"}
+{"name": "Resize", "category": "Edit > Reshape", "kind": "command", "note": "Scales selection about an origin"}
+{"name": "Stretch", "category": "Edit > Reshape", "kind": "command", "note": "Stretches elements crossing a marquee"}
+{"name": "Trim", "category": "Edit > Reshape", "kind": "command", "note": "Trims elements to a cutting element"}
+{"name": "Intersect", "category": "Edit > Reshape", "kind": "command", "note": "Extends or trims two elements to meet at a corner"}
+{"name": "Split", "category": "Edit > Reshape", "kind": "command", "note": "Divides elements at a cut line"}
+{"name": "Adjust", "category": "Edit > Reshape", "kind": "command", "note": "Adjusts elements to the edge of another element"}
+{"name": "Fillet or Chamfer", "category": "Edit > Reshape", "kind": "command", "note": "Rounds or bevels a corner"}
+{"name": "Offset", "category": "Edit > Reshape", "kind": "command", "note": "Creates parallel offset of edges"}
+{"name": "Group", "category": "Edit > Grouping", "kind": "command", "note": "Combines selected elements into a group"}
+{"name": "Ungroup", "category": "Edit > Grouping", "kind": "command", "note": "Dissolves a group into its elements"}
+{"name": "Suspend Groups", "category": "Edit > Grouping", "kind": "command", "note": "Temporarily allows editing of individual group members"}
+{"name": "Lock", "category": "Edit", "kind": "command", "note": "Prevents elements from being modified"}
+{"name": "Unlock", "category": "Edit", "kind": "command", "note": "Allows locked elements to be modified again"}
+{"name": "Bring to Front", "category": "Edit > Display Order", "kind": "command", "note": "Moves element to the top of the draw order"}
+{"name": "Send to Back", "category": "Edit > Display Order", "kind": "command", "note": "Moves element to the bottom of the draw order"}
+{"name": "Bring Forward", "category": "Edit > Display Order", "kind": "command", "note": "Raises draw order by one step"}
+{"name": "Send Backward", "category": "Edit > Display Order", "kind": "command", "note": "Lowers draw order by one step"}
+{"name": "Element Default Settings", "category": "Edit > Element Settings", "kind": "setting", "note": "Opens settings of the active tool for new elements"}
+{"name": "Selection Settings", "category": "Edit > Element Settings", "kind": "setting", "note": "Opens settings of selected elements"}
+{"name": "Pick Up Parameters", "category": "Edit > Parameter Transfer", "kind": "command", "note": "Eyedropper reads settings from an element"}
+{"name": "Inject Parameters", "category": "Edit > Parameter Transfer", "kind": "command", "note": "Syringe writes picked settings onto another element"}
+{"name": "Convert Selection to Morph", "category": "Design", "kind": "command", "note": "Turns selected elements into morphs"}
+{"name": "Update Zones", "category": "Design", "kind": "command", "note": "Recalculates zone shapes against surrounding elements"}
+{"name": "Go to Story", "category": "Design > Stories", "kind": "command", "note": "Switches the active story"}
+{"name": "Story Settings", "category": "Design > Stories", "kind": "setting", "note": "Defines story names, elevations and heights"}
+{"name": "Create Story", "category": "Design > Stories", "kind": "command", "note": "Adds a story above or below existing"}
+{"name": "Delete Story", "category": "Design > Stories", "kind": "command", "note": "Removes a selected story"}
+{"name": "Insert Story", "category": "Design > Stories", "kind": "command", "note": "Inserts a story between existing ones"}
+{"name": "Go to Next Story", "category": "Design > Stories", "kind": "command", "note": "Moves active story up one"}
+{"name": "Go to Previous Story", "category": "Design > Stories", "kind": "command", "note": "Moves active story down one"}
+{"name": "Grid System Settings", "category": "Design", "kind": "setting", "note": "Defines grid element placement parameters"}
+{"name": "Profile Manager", "category": "Options > Element Attributes", "kind": "tool", "note": "Creates and edits complex profiles"}
+{"name": "Create Profile from Selection", "category": "Design", "kind": "command", "note": "Stores a drawn shape as a complex profile"}
+{"name": "Solid Element Operations", "category": "Design", "kind": "tool", "note": "Applies boolean operations between construction elements"}
+{"name": "Trim Elements to Roof or Shell", "category": "Design > Connect", "kind": "command", "note": "Trims walls and others to a roof or shell"}
+{"name": "Crop Elements to Single-plane Roof", "category": "Design > Connect", "kind": "command", "note": "Crops elements by a single-plane roof"}
+{"name": "Intersect Single-plane Roofs", "category": "Design > Connect", "kind": "command", "note": "Joins single-plane roofs at their meeting line"}
+{"name": "Edit Elements by Stories", "category": "Design", "kind": "command", "note": "Applies changes to elements across several stories"}
+{"name": "Design Extras", "category": "Design", "kind": "feature", "note": "Submenu of optional modeling add-ons"}
+{"name": "Zoom In", "category": "View > Zoom", "kind": "command", "note": "Enlarges the view"}
+{"name": "Zoom Out", "category": "View > Zoom", "kind": "command", "note": "Reduces the view"}
+{"name": "Fit in Window", "category": "View > Zoom", "kind": "command", "note": "Zooms to show all content"}
+{"name": "Fit Selection in Window", "category": "View > Zoom", "kind": "command", "note": "Zooms to the selected elements"}
+{"name": "Previous Zoom", "category": "View > Zoom", "kind": "command", "note": "Returns to the last zoom state"}
+{"name": "Zoom Tool", "category": "View > Zoom", "kind": "tool", "note": "Magnifier to zoom into a dragged rectangle"}
+{"name": "Pan", "category": "View", "kind": "tool", "note": "Moves the view by dragging"}
+{"name": "Redraw", "category": "View > Screen Options", "kind": "command", "note": "Refreshes the display"}
+{"name": "Rebuild", "category": "View > Screen Options", "kind": "command", "note": "Rebuilds screen content from the model"}
+{"name": "Partial Structure Display", "category": "View", "kind": "setting", "note": "Shows elements without finishes or core only"}
+{"name": "Model View Options", "category": "View", "kind": "setting", "note": "Chooses how model elements are displayed per view"}
+{"name": "On-Screen View Options", "category": "View", "kind": "setting", "note": "Toggles screen-only display aids"}
+{"name": "Grid Options", "category": "View > Grid and Editing Plane", "kind": "setting", "note": "Sets grid spacing and angle and snap behaviour"}
+{"name": "Grid Display", "category": "View > Grid and Editing Plane", "kind": "command", "note": "Shows or hides the drawing grid"}
+{"name": "Snap to Grid", "category": "View > Grid and Editing Plane", "kind": "command", "note": "Toggles snapping to grid points"}
+{"name": "Local Origin", "category": "View > Grid and Editing Plane", "kind": "command", "note": "Sets a temporary origin for input"}
+{"name": "Rotate Grid", "category": "View > Grid and Editing Plane", "kind": "command", "note": "Rotates the drawing grid"}
+{"name": "Editing Plane", "category": "View > Grid and Editing Plane", "kind": "feature", "note": "Defines the working plane for 3D input"}
+{"name": "Show Guide Lines", "category": "View", "kind": "command", "note": "Toggles display of guide lines"}
+{"name": "Layer Settings", "category": "Document > Layers", "kind": "setting", "note": "Opens the layer list for visibility and lock"}
+{"name": "Layer Combinations", "category": "Document > Layers", "kind": "setting", "note": "Stored layer visibility sets"}
+{"name": "Quick Layers", "category": "Document > Layers", "kind": "feature", "note": "Quickly toggles layers of selected elements"}
+{"name": "Set Drawing Scale", "category": "Document", "kind": "setting", "note": "Sets scale of the current floor plan or view"}
+{"name": "Floor Plan Cut Plane", "category": "Document", "kind": "setting", "note": "Sets the height of the plan cut"}
+{"name": "Graphic Overrides", "category": "Document", "kind": "setting", "note": "Applies rule-based colour and style changes to display"}
+{"name": "Renovation Filter", "category": "Document", "kind": "setting", "note": "Selects the renovation filter for the current view"}
+{"name": "Send and Receive Changes", "category": "Teamwork", "kind": "command", "note": "Synchronises local work with server"}
+{"name": "Reserve", "category": "Teamwork", "kind": "command", "note": "Claims editing rights for selected elements"}
+{"name": "Release", "category": "Teamwork", "kind": "command", "note": "Gives back reserved elements to the server"}
+{"name": "Request", "category": "Teamwork", "kind": "command", "note": "Asks the owner to release elements"}
+{"name": "Reserve Elements by Criteria", "category": "Teamwork", "kind": "command", "note": "Reserves elements via a Find and Select style rule"}
+{"name": "Reserve All Attributes", "category": "Teamwork", "kind": "command", "note": "Reserves all attribute data in one step"}
+{"name": "Share Project", "category": "Teamwork", "kind": "command", "note": "Uploads a solo project to BIMcloud as a Teamwork project"}
+{"name": "Join Teamwork Project", "category": "Teamwork", "kind": "command", "note": "Opens an existing shared project"}
+{"name": "Leave Teamwork Project", "category": "Teamwork", "kind": "command", "note": "Closes the local copy of a shared project"}
+{"name": "Show Reservation Status", "category": "Teamwork", "kind": "feature", "note": "Colour-codes elements by owner state"}
+{"name": "Work Offline", "category": "Teamwork", "kind": "command", "note": "Continues working while disconnected from the server"}
+{"name": "Teamwork Palette", "category": "Window > Palettes", "kind": "tool", "note": "Palette listing reservation, messages and workspace"}
+{"name": "Teamwork Messages", "category": "Teamwork", "kind": "feature", "note": "Short messages between project members"}
+{"name": "Navigator", "category": "Window > Palettes", "kind": "tool", "note": "Palette that lists project, views and layouts"}
+{"name": "Organizer", "category": "Window > Palettes", "kind": "tool", "note": "Dialog to arrange view and layout content"}
+{"name": "Info Box", "category": "Window > Palettes", "kind": "tool", "note": "Contextual panel showing key settings of the active tool"}
+{"name": "Tool Box", "category": "Window > Palettes", "kind": "tool", "note": "Palette holding all tool icons"}
+{"name": "Control Box", "category": "Window > Palettes", "kind": "tool", "note": "Panel for editing and selection helper controls"}
+{"name": "Quick Options", "category": "Window > Palettes", "kind": "tool", "note": "Bar with toggles for display and snapping options"}
+{"name": "Tracker", "category": "Window > Palettes", "kind": "tool", "note": "Floating coordinate input fields near the cursor"}
+{"name": "Favorites Palette", "category": "Window > Palettes", "kind": "tool", "note": "Palette of saved element settings"}
+{"name": "Renovation Palette", "category": "Window > Palettes", "kind": "tool", "note": "Palette for filter, status and visibility of renovation"}
+{"name": "Design Options Palette", "category": "Window > Palettes", "kind": "tool", "note": "Palette to create, activate and combine design options"}
+{"name": "3D Window", "category": "Window", "kind": "command", "note": "Opens the 3D view"}
+{"name": "Floor Plan Window", "category": "Window", "kind": "command", "note": "Opens the floor plan view"}
+{"name": "Layout Window", "category": "Window", "kind": "command", "note": "Opens the active layout"}
+{"name": "Schedule Window", "category": "Window", "kind": "command", "note": "Opens a schedule view"}
+{"name": "Tile Windows", "category": "Window", "kind": "command", "note": "Arranges open windows side by side"}
+{"name": "Cascade Windows", "category": "Window", "kind": "command", "note": "Arranges open windows overlapped"}
+{"name": "About Archicad", "category": "Help", "kind": "command", "note": "Shows version and licence information"}
+{"name": "Arrow Tool", "category": "Toolbox > Select", "kind": "tool", "note": "Selects and edits individual elements"}
+{"name": "Marquee Tool", "category": "Toolbox > Select", "kind": "tool", "note": "Selects by dragging an area"}
+{"name": "Rectangular Marquee", "category": "Toolbox > Select", "kind": "modifier", "note": "Marquee shaped as an axis-aligned rectangle"}
+{"name": "Rotated Marquee", "category": "Toolbox > Select", "kind": "modifier", "note": "Marquee shaped as a rotated rectangle"}
+{"name": "Polygonal Marquee", "category": "Toolbox > Select", "kind": "modifier", "note": "Marquee drawn as a free polygon"}
+{"name": "Single Story Marquee", "category": "Toolbox > Select", "kind": "modifier", "note": "Marquee limited to the active story"}
+{"name": "All Stories Marquee", "category": "Toolbox > Select", "kind": "modifier", "note": "Marquee spanning every story"}
+{"name": "Quick Selection", "category": "Toolbox > Select", "kind": "modifier", "note": "Selects by touching an element and its connected parts"}
+{"name": "Selection Info", "category": "Window", "kind": "feature", "note": "Shows count and types of selected elements"}
+{"name": "Wall Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates walls"}
+{"name": "Column Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates columns"}
+{"name": "Beam Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates beams"}
+{"name": "Window Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places windows in walls"}
+{"name": "Door Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places doors in walls"}
+{"name": "Object Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places library objects"}
+{"name": "Lamp Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places light sources"}
+{"name": "Slab Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates floors and slabs"}
+{"name": "Roof Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates roofs"}
+{"name": "Shell Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates curved shell surfaces"}
+{"name": "Skylight Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places roof windows in roofs and shells"}
+{"name": "Curtain Wall Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates curtain walls with frames and panels"}
+{"name": "Morph Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates free-form solids"}
+{"name": "Stair Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates stairs"}
+{"name": "Railing Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates railings along paths"}
+{"name": "Mesh Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates terrain surfaces"}
+{"name": "Zone Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Creates room zones with area data"}
+{"name": "Corner Window Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Places corner windows between two walls"}
+{"name": "Opening Tool", "category": "Toolbox > Design", "kind": "tool", "note": "Cuts openings in elements"}
+{"name": "Grid Element Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates structural grid lines"}
+{"name": "Linear Dimension Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates linear dimensions"}
+{"name": "Angular Dimension Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Dimensions an angle"}
+{"name": "Radial Dimension Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Dimensions radius or diameter of arcs"}
+{"name": "Level Dimension Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Marks elevation values"}
+{"name": "Text Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Writes text blocks"}
+{"name": "Label Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates labels linked to elements"}
+{"name": "Fill Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Draws hatch and solid areas"}
+{"name": "Line Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Draws 2D lines"}
+{"name": "Arc Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Draws arcs and circles"}
+{"name": "Polyline Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Draws chained lines and arcs"}
+{"name": "Spline Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Draws smooth curves"}
+{"name": "Hotspot Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Places snap points and markers"}
+{"name": "Drawing Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Places views as drawings"}
+{"name": "Figure Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Places raster images"}
+{"name": "Section Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates section viewpoints"}
+{"name": "Elevation Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates exterior elevation viewpoints"}
+{"name": "Interior Elevation Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates interior elevation viewpoints"}
+{"name": "Detail Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Marks a detail area as a new view"}
+{"name": "Worksheet Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates a blank 2D view for drafting"}
+{"name": "Change Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Marks revisions with markers or clouds"}
+{"name": "Camera Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Creates perspective cameras"}
+{"name": "Sun Tool", "category": "Toolbox > Document", "kind": "tool", "note": "Defines sun position and light"}
+{"name": "Straight Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall defined by two points"}
+{"name": "Curved Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall defined along an arc"}
+{"name": "Chained Walls", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall drawn as consecutive segments"}
+{"name": "Rectangular Walls", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Four walls drawn from two corners"}
+{"name": "Rotated Rectangular Walls", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Four walls from a rotated rectangle"}
+{"name": "Trapezoid Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall with different heights at its ends"}
+{"name": "Polygonal Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall whose plan is an arbitrary polygon"}
+{"name": "Slanted Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall inclined on one side"}
+{"name": "Double Slanted Wall", "category": "Wall Tool > Geometry Method", "kind": "modifier", "note": "Wall inclined on both sides"}
+{"name": "Wall Structure Type", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Basic, composite or complex profile wall"}
+{"name": "Wall Height", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Vertical extent of the wall"}
+{"name": "Wall Thickness", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Width of the wall"}
+{"name": "Wall Inclination Angle", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Angle off vertical for slanted walls"}
+{"name": "Reference Line Offset", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Offset of the wall from its drawn line"}
+{"name": "Link to Home Story", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Binds the element bottom to a story"}
+{"name": "Top Linked Story", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Binds the element top to another story"}
+{"name": "Base Offset", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Vertical offset of the element base"}
+{"name": "Top Offset", "category": "Wall Tool > Geometry and Positioning", "kind": "setting", "note": "Vertical offset of the element top"}
+{"name": "Show on Story", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Controls on which stories an element is shown"}
+{"name": "Floor Plan Display Projected", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Shows only what is below the cut plane"}
+{"name": "Floor Plan Display Projected with Overhead", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Adds overhead parts as dashed lines"}
+{"name": "Floor Plan Display Cut Only", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Shows only the part cut by the plane"}
+{"name": "Floor Plan Display Entire Element", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Shows the whole element regardless of cut"}
+{"name": "Floor Plan Display Outlines Only", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Draws outline without fills"}
+{"name": "Floor Plan Display Overhead All", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Shows everything above cut plane as overhead"}
+{"name": "Floor Plan Display Symbolic Cut", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Shows a simplified cut symbol"}
+{"name": "Cut Fill", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Hatch applied to the cut area of an element"}
+{"name": "Cover Fill", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Hatch drawn over an element's uncut surface"}
+{"name": "Cut Fill Pen", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Foreground pen of the cut hatch"}
+{"name": "Cut Fill Background Pen", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Background pen of the cut hatch"}
+{"name": "Cut Line Type", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Line style of the cut contour"}
+{"name": "Cut Line Pen", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Pen number of the cut contour"}
+{"name": "Uncut Line Type", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Line style of non-cut edges"}
+{"name": "Overhead Line Type", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Line style of overhead edges"}
+{"name": "Overhead Line Pen", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Pen of overhead edges"}
+{"name": "Cover Fill Orientation", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Fill pattern alignment mode for cover fills"}
+{"name": "Use Fill Origin", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Aligns fill pattern to the fill's own origin"}
+{"name": "Distorted Fill Orientation", "category": "Element Settings > Floor Plan and Section", "kind": "setting", "note": "Lets the fill follow stretched element geometry"}
+{"name": "Model Surface Reference Side", "category": "Element Settings > Model", "kind": "setting", "note": "Surface of the reference-line side"}
+{"name": "Model Surface Opposite Side", "category": "Element Settings > Model", "kind": "setting", "note": "Surface of the side opposite the reference line"}
+{"name": "Model Surface Edge", "category": "Element Settings > Model", "kind": "setting", "note": "Surface of the element's cut edges"}
+{"name": "Override Surfaces", "category": "Element Settings > Model", "kind": "setting", "note": "Replaces the building-material surface with another"}
+{"name": "Structural Function", "category": "Element Settings > Listing and Labeling", "kind": "setting", "note": "Load-bearing, non-load-bearing or undefined role"}
+{"name": "Element Position", "category": "Element Settings > Listing and Labeling", "kind": "setting", "note": "Exterior, interior or undefined placement"}
+{"name": "Renovation Status", "category": "Element Settings > Listing and Labeling", "kind": "setting", "note": "Existing, new or to-be-demolished state"}
+{"name": "Element ID", "category": "Element Settings > Listing and Labeling", "kind": "setting", "note": "User-readable identifier of the element"}
+{"name": "Column Segments", "category": "Column Tool", "kind": "setting", "note": "Splits a column into stacked parts with own sections"}
+{"name": "Column Core", "category": "Column Tool", "kind": "setting", "note": "Inner structural part of a column"}
+{"name": "Column Veneer", "category": "Column Tool", "kind": "setting", "note": "Outer finish layer around a column core"}
+{"name": "Slanted Column", "category": "Column Tool", "kind": "setting", "note": "Column tilted from vertical"}
+{"name": "Column Cross Section", "category": "Column Tool", "kind": "setting", "note": "Rectangular, circular or profile-based shape"}
+{"name": "Column Orientation", "category": "Column Tool", "kind": "setting", "note": "Rotation of the column in plan"}
+{"name": "Beam Segment", "category": "Beam Tool", "kind": "setting", "note": "One portion of a beam with own profile"}
+{"name": "Beam Hole", "category": "Beam Tool", "kind": "feature", "note": "Opening through a beam"}
+{"name": "Beam Reference Axis", "category": "Beam Tool", "kind": "setting", "note": "Line along which the beam is positioned"}
+{"name": "Beam Cross Section", "category": "Beam Tool", "kind": "setting", "note": "Rectangular or profile-based beam section"}
+{"name": "Curved Beam", "category": "Beam Tool", "kind": "modifier", "note": "Beam following an arc in plan"}
+{"name": "Slab Thickness", "category": "Slab Tool", "kind": "setting", "note": "Vertical depth of the slab"}
+{"name": "Slab Offset to Home Story", "category": "Slab Tool", "kind": "setting", "note": "Vertical position relative to its story"}
+{"name": "Slab Structure Type", "category": "Slab Tool", "kind": "setting", "note": "Basic or composite slab construction"}
+{"name": "Slab Edge Type", "category": "Slab Tool", "kind": "setting", "note": "Vertical, perpendicular or custom edge angle"}
+{"name": "Sloping Slab", "category": "Slab Tool", "kind": "feature", "note": "Slab tilted using a reference plane"}
+{"name": "Slab Hole", "category": "Slab Tool", "kind": "feature", "note": "Cutout inside a slab"}
+{"name": "Slab Rectangle Method", "category": "Slab Tool > Geometry Method", "kind": "modifier", "note": "Slab from two corner points"}
+{"name": "Slab Rotated Rectangle Method", "category": "Slab Tool > Geometry Method", "kind": "modifier", "note": "Slab from rotated rectangle input"}
+{"name": "Slab Polygonal Method", "category": "Slab Tool > Geometry Method", "kind": "modifier", "note": "Slab from polygon vertices"}
+{"name": "Roof Pivot Line", "category": "Roof Tool", "kind": "feature", "note": "Line about which a roof plane pivots"}
+{"name": "Roof Plane Pitch", "category": "Roof Tool", "kind": "setting", "note": "Slope angle of a roof plane"}
+{"name": "Roof Eaves Overhang", "category": "Roof Tool", "kind": "setting", "note": "Distance roof extends beyond wall"}
+{"name": "Roof Edge Angle", "category": "Roof Tool", "kind": "setting", "note": "Cut angle of the roof edge"}
+{"name": "Roof Thickness", "category": "Roof Tool", "kind": "setting", "note": "Thickness of roof plane"}
+{"name": "Roof Structure Type", "category": "Roof Tool", "kind": "setting", "note": "Basic, composite or profile roof construction"}
+{"name": "Roof Plane Editing", "category": "Roof Tool", "kind": "feature", "note": "Edits individual plane pitch and edges"}
+{"name": "Roof Hole", "category": "Roof Tool", "kind": "feature", "note": "Cutout inside a roof plane"}
+{"name": "Roof Level Line", "category": "Roof Tool", "kind": "feature", "note": "Reference lines for roof plane levels"}
+{"name": "Roof Trimming", "category": "Roof Tool", "kind": "feature", "note": "Trims elements to the roof surface"}
+{"name": "Pitched Roof", "category": "Roof Tool", "kind": "feature", "note": "Roof with pitched planes drawn from outline"}
+{"name": "Multi-plane Roof Method", "category": "Roof Tool > Geometry Method", "kind": "modifier", "note": "Roof with several planes at one outline"}
+{"name": "Single-plane Roof Method", "category": "Roof Tool > Geometry Method", "kind": "modifier", "note": "Roof with one plane"}
+{"name": "Polygonal Roof Method", "category": "Roof Tool > Geometry Method", "kind": "modifier", "note": "Roof whose outline is a polygon"}
+{"name": "Shell Base Line", "category": "Shell Tool", "kind": "feature", "note": "Reference line used to build a shell"}
+{"name": "Shell Thickness", "category": "Shell Tool", "kind": "setting", "note": "Thickness of shell"}
+{"name": "Shell Hole", "category": "Shell Tool", "kind": "feature", "note": "Cutout inside a shell"}
+{"name": "Shell Profile", "category": "Shell Tool", "kind": "feature", "note": "Profile curve along which a shell is built"}
+{"name": "Shell Contour Edge Angle", "category": "Shell Tool", "kind": "setting", "note": "Angle of the shell edge cut"}
+{"name": "Push Pull", "category": "Morph Tool", "kind": "command", "note": "Moves a morph face or edge along its normal"}
+{"name": "Pull Face", "category": "Morph Tool", "kind": "command", "note": "Extrudes a face of a morph"}
+{"name": "Extrude Edge", "category": "Morph Tool", "kind": "command", "note": "Pulls a new face from an edge"}
+{"name": "Offset Face", "category": "Morph Tool", "kind": "command", "note": "Offsets a face of a morph"}
+{"name": "Divide Edge", "category": "Morph Tool", "kind": "command", "note": "Splits an edge at a point"}
+{"name": "Flip Face", "category": "Morph Tool", "kind": "command", "note": "Reverses face normal direction"}
+{"name": "Split Morph", "category": "Morph Tool", "kind": "command", "note": "Cuts a morph with a plane or line"}
+{"name": "Morph Pet Palette", "category": "Morph Tool", "kind": "feature", "note": "Context menu listing morph editing operations"}
+{"name": "Polygon Morph", "category": "Morph Tool > Geometry Method", "kind": "modifier", "note": "Morph created from a drawn polygon outline"}
+{"name": "Box Morph", "category": "Morph Tool > Geometry Method", "kind": "modifier", "note": "Morph created as a box"}
+{"name": "Extruded Morph", "category": "Morph Tool > Geometry Method", "kind": "modifier", "note": "Morph made by extruding a profile"}
+{"name": "Mesh Skirt Height", "category": "Mesh Tool", "kind": "setting", "note": "Vertical extent of mesh side skirt"}
+{"name": "Mesh Base Level", "category": "Mesh Tool", "kind": "setting", "note": "Elevation of the mesh bottom"}
+{"name": "Mesh Level Lines", "category": "Mesh Tool", "kind": "feature", "note": "Contour lines at chosen steps on the mesh"}
+{"name": "Mesh Ridge", "category": "Mesh Tool", "kind": "command", "note": "Adds a ridge or valley line to the mesh"}
+{"name": "Mesh Point Elevation", "category": "Mesh Tool", "kind": "setting", "note": "Height value at a mesh vertex"}
+{"name": "Delete Mesh Points", "category": "Mesh Tool", "kind": "command", "note": "Removes vertices from the mesh"}
+{"name": "Mesh Edge Surface", "category": "Mesh Tool", "kind": "setting", "note": "Surface applied to the mesh skirt"}
+{"name": "Zone Name and Number", "category": "Zone Tool", "kind": "setting", "note": "Label data for each zone"}
+{"name": "Zone Category", "category": "Zone Tool", "kind": "setting", "note": "Classification of a zone with colour"}
+{"name": "Zone Inner Edge Method", "category": "Zone Tool > Geometry Method", "kind": "modifier", "note": "Zone detected inside bounding elements"}
+{"name": "Zone Reference Line Method", "category": "Zone Tool > Geometry Method", "kind": "modifier", "note": "Zone bounded by wall reference lines"}
+{"name": "Zone Manual Method", "category": "Zone Tool > Geometry Method", "kind": "modifier", "note": "Zone outlined by hand"}
+{"name": "Zone Calculated Area", "category": "Zone Tool", "kind": "setting", "note": "Area computed from geometry and rules"}
+{"name": "Zone Manual Area", "category": "Zone Tool", "kind": "setting", "note": "Area typed in by the user"}
+{"name": "Zone Reduced Area", "category": "Zone Tool", "kind": "setting", "note": "Area after applying reduction rules"}
+{"name": "Stair Flights", "category": "Stair Tool", "kind": "feature", "note": "Runs of steps between landings"}
+{"name": "Stair Landings", "category": "Stair Tool", "kind": "feature", "note": "Flat platforms between flights"}
+{"name": "Stair Winders", "category": "Stair Tool", "kind": "feature", "note": "Turning treads at corners"}
+{"name": "Stair Walking Line", "category": "Stair Tool", "kind": "feature", "note": "Line showing the travel path"}
+{"name": "Stair Break Mark", "category": "Stair Tool", "kind": "feature", "note": "Symbol marking the plan cut on stairs"}
+{"name": "Stair Riser Type", "category": "Stair Tool", "kind": "setting", "note": "Open, closed or slanted riser"}
+{"name": "Stair Nosing", "category": "Stair Tool", "kind": "setting", "note": "Tread projection beyond the riser"}
+{"name": "Stair Stringer", "category": "Stair Tool", "kind": "feature", "note": "Side support running along flights"}
+{"name": "Stair Reference Line", "category": "Stair Tool", "kind": "setting", "note": "Line to which the stair is anchored"}
+{"name": "Stair Number of Risers", "category": "Stair Tool", "kind": "setting", "note": "Count of steps in a flight"}
+{"name": "Stair Riser Height", "category": "Stair Tool", "kind": "setting", "note": "Vertical rise per step"}
+{"name": "Stair Tread Depth", "category": "Stair Tool", "kind": "setting", "note": "Horizontal run of each step"}
+{"name": "Stair Width", "category": "Stair Tool", "kind": "setting", "note": "Clear width of the flight"}
+{"name": "Stair Symbol", "category": "Stair Tool", "kind": "feature", "note": "2D plan symbol with arrow and number"}
+{"name": "Railing Toprail", "category": "Railing Tool", "kind": "component", "note": "Top part of a railing"}
+{"name": "Railing Handrail", "category": "Railing Tool", "kind": "component", "note": "Graspable rail along a railing"}
+{"name": "Railing Rail", "category": "Railing Tool", "kind": "component", "note": "Intermediate horizontal rail"}
+{"name": "Railing Baluster", "category": "Railing Tool", "kind": "component", "note": "Vertical infill bars"}
+{"name": "Railing Post", "category": "Railing Tool", "kind": "component", "note": "Main vertical supports at nodes"}
+{"name": "Railing Inner Post", "category": "Railing Tool", "kind": "component", "note": "Posts between nodes in a segment"}
+{"name": "Railing Panel", "category": "Railing Tool", "kind": "component", "note": "Infill panel between posts"}
+{"name": "Railing Pattern", "category": "Railing Tool", "kind": "setting", "note": "Repeating arrangement of posts and balusters"}
+{"name": "Railing Node", "category": "Railing Tool", "kind": "feature", "note": "Corner point joining railing segments"}
+{"name": "Railing Segment", "category": "Railing Tool", "kind": "feature", "note": "Run between two nodes"}
+{"name": "Railing Height", "category": "Railing Tool", "kind": "setting", "note": "Overall height of railing"}
+{"name": "Railing Along Stair", "category": "Railing Tool", "kind": "feature", "note": "Railing generated to follow a stair edge"}
+{"name": "Mullion", "category": "Curtain Wall Tool", "kind": "component", "note": "Vertical frame in a curtain wall"}
+{"name": "Transom", "category": "Curtain Wall Tool", "kind": "component", "note": "Horizontal frame in a curtain wall"}
+{"name": "Boundary Frame", "category": "Curtain Wall Tool", "kind": "component", "note": "Frame at the curtain wall outer edge"}
+{"name": "Division Frame", "category": "Curtain Wall Tool", "kind": "component", "note": "Frame at internal grid lines"}
+{"name": "Custom Frame", "category": "Curtain Wall Tool", "kind": "component", "note": "Manually placed frame element"}
+{"name": "Main Panel", "category": "Curtain Wall Tool", "kind": "component", "note": "Standard infill panel"}
+{"name": "Boundary Panel", "category": "Curtain Wall Tool", "kind": "component", "note": "Panel along the curtain wall edge"}
+{"name": "Custom Panel", "category": "Curtain Wall Tool", "kind": "component", "note": "Panel with manually overridden settings"}
+{"name": "Curtain Wall Scheme", "category": "Curtain Wall Tool", "kind": "feature", "note": "Grid layout definition for panels and frames"}
+{"name": "Curtain Wall Accessory", "category": "Curtain Wall Tool", "kind": "component", "note": "Connection piece such as a bracket"}
+{"name": "Curtain Wall Junction", "category": "Curtain Wall Tool", "kind": "component", "note": "Joint element at frame crossings"}
+{"name": "Door Opening Direction", "category": "Door Tool", "kind": "setting", "note": "Hand and swing of the door"}
+{"name": "Door Swing Arc", "category": "Door Tool", "kind": "setting", "note": "2D plan symbol of door opening"}
+{"name": "Window Sill Height", "category": "Window Tool", "kind": "setting", "note": "Height from floor to window bottom"}
+{"name": "Door Head Height", "category": "Door Tool", "kind": "setting", "note": "Height from floor to door top"}
+{"name": "Opening Reveal", "category": "Door and Window Tool", "kind": "setting", "note": "Depth of wall inset around a door or window"}
+{"name": "Door Window Anchor Point", "category": "Door and Window Tool", "kind": "setting", "note": "Reference point in wall for placement"}
+{"name": "Window Orientation Flip", "category": "Door and Window Tool", "kind": "command", "note": "Mirrors element across wall plane"}
+{"name": "Single Door", "category": "Library > Doors", "kind": "component", "note": "One-leaf swing door"}
+{"name": "Double Door", "category": "Library > Doors", "kind": "component", "note": "Two-leaf swing door"}
+{"name": "Sliding Door", "category": "Library > Doors", "kind": "component", "note": "Door running on a track"}
+{"name": "Garage Door", "category": "Library > Doors", "kind": "component", "note": "Overhead sectional door"}
+{"name": "Casement Window", "category": "Library > Windows", "kind": "component", "note": "Side-hinged window"}
+{"name": "Double-hung Window", "category": "Library > Windows", "kind": "component", "note": "Window with two vertically sliding sashes"}
+{"name": "Fixed Window", "category": "Library > Windows", "kind": "component", "note": "Non-opening window"}
+{"name": "Midpoint Hotspot", "category": "Hotspot Tool", "kind": "feature", "note": "Hotspot at the midpoint of an edge"}
+{"name": "Dimension Chain", "category": "Dimension Tool", "kind": "feature", "note": "Row of connected dimension segments"}
+{"name": "Dimension Witness Line", "category": "Dimension Tool", "kind": "component", "note": "Extension line from measured point"}
+{"name": "Dimension Marker", "category": "Dimension Tool", "kind": "component", "note": "Tick, arrow or slash at dimension ends"}
+{"name": "Dimension Text Override", "category": "Dimension Tool", "kind": "setting", "note": "Replaces measured value with custom text"}
+{"name": "Dimension Prefix Suffix", "category": "Dimension Tool", "kind": "setting", "note": "Text before or after measured value"}
+{"name": "Dimension Tolerance", "category": "Dimension Tool", "kind": "setting", "note": "Plus-minus tolerance display (uncertain)"}
+{"name": "Text Block Width", "category": "Text Tool", "kind": "setting", "note": "Fixed or auto width of a text block"}
+{"name": "Text Frame", "category": "Text Tool", "kind": "setting", "note": "Border around text block"}
+{"name": "Text Justification", "category": "Text Tool", "kind": "setting", "note": "Left, centre, right or justified alignment"}
+{"name": "Bullet and Numbered Lists", "category": "Text Tool", "kind": "feature", "note": "List formatting in text blocks"}
+{"name": "Text Tab Stops", "category": "Text Tool", "kind": "feature", "note": "Tab positions inside text blocks"}
+{"name": "Text Line Spacing", "category": "Text Tool", "kind": "setting", "note": "Distance between text lines"}
+{"name": "Associative Label", "category": "Label Tool", "kind": "feature", "note": "Label tied to element data"}
+{"name": "Simple Label", "category": "Label Tool", "kind": "feature", "note": "Label not tied to an element"}
+{"name": "Symbol Label", "category": "Label Tool", "kind": "feature", "note": "Label showing a symbol and data"}
+{"name": "Label Leader Line", "category": "Label Tool", "kind": "setting", "note": "Pointer line from label to element"}
+{"name": "Label Frame", "category": "Label Tool", "kind": "setting", "note": "Border around label content"}
+{"name": "Drafting Fill", "category": "Fill Tool", "kind": "feature", "note": "2D fill drawn in the plan, not belonging to a model element"}
+{"name": "Solid Fill", "category": "Fill Types", "kind": "feature", "note": "Fill painted in a single colour"}
+{"name": "Vector Fill", "category": "Fill Types", "kind": "feature", "note": "Fill made of line patterns"}
+{"name": "Symbol Fill", "category": "Fill Types", "kind": "feature", "note": "Fill made of repeated symbols"}
+{"name": "Image Fill", "category": "Fill Types", "kind": "feature", "note": "Fill using a raster image tile"}
+{"name": "Fill Frame", "category": "Fill Tool", "kind": "setting", "note": "Outline pen and line of a fill"}
+{"name": "Fill Foreground Pen", "category": "Fill Tool", "kind": "setting", "note": "Pen of the pattern lines"}
+{"name": "Fill Background Pen", "category": "Fill Tool", "kind": "setting", "note": "Pen of the area behind the pattern"}
+{"name": "Free Spline", "category": "Spline Tool", "kind": "modifier", "note": "Spline passing through placed points"}
+{"name": "Bezier Spline", "category": "Spline Tool", "kind": "modifier", "note": "Spline defined by control handles"}
+{"name": "Ellipse", "category": "Arc Tool", "kind": "modifier", "note": "Draws a full ellipse"}
+{"name": "Elliptical Arc", "category": "Arc Tool", "kind": "modifier", "note": "Draws part of an ellipse"}
+{"name": "Circle by Three Points", "category": "Arc Tool", "kind": "modifier", "note": "Circle through three picked points"}
+{"name": "Circle by Diameter", "category": "Arc Tool", "kind": "modifier", "note": "Circle defined by two diameter ends"}
+{"name": "Arc by Center", "category": "Arc Tool", "kind": "modifier", "note": "Arc from centre, start and end"}
+{"name": "Polyline Arc Segment", "category": "Polyline Tool", "kind": "modifier", "note": "Arc portion inside a polyline"}
+{"name": "Polyline Bezier Segment", "category": "Polyline Tool", "kind": "modifier", "note": "Bezier portion inside a polyline"}
+{"name": "Closed Polyline", "category": "Polyline Tool", "kind": "feature", "note": "Polyline whose end joins its start"}
+{"name": "Section Marker", "category": "Section Tool", "kind": "component", "note": "Symbol showing section cut and direction"}
+{"name": "Section Depth Range", "category": "Section Tool", "kind": "setting", "note": "Horizontal and vertical extent seen in a section"}
+{"name": "Elevation Marker", "category": "Elevation Tool", "kind": "component", "note": "Symbol showing elevation direction"}
+{"name": "Detail Marker", "category": "Detail Tool", "kind": "component", "note": "Symbol marking detail callout"}
+{"name": "Callout Detail Boundary", "category": "Detail Tool", "kind": "setting", "note": "Shape outlining the detail area"}
+{"name": "Change Marker", "category": "Change Tool", "kind": "component", "note": "Marker connecting a change to the change list"}
+{"name": "Change Cloud", "category": "Change Tool", "kind": "component", "note": "Cloud outline that highlights revised area"}
+{"name": "Camera Path", "category": "Camera Tool", "kind": "feature", "note": "Route of cameras for animation"}
+{"name": "Camera Set", "category": "Camera Tool", "kind": "feature", "note": "Group of cameras forming a flythrough"}
+{"name": "Camera Field of View", "category": "Camera Tool", "kind": "setting", "note": "Lens angle of a perspective camera"}
+{"name": "Camera Clipping Planes", "category": "Camera Tool", "kind": "setting", "note": "Near and far cutoffs for the view"}
+{"name": "Sun Position", "category": "Sun Tool", "kind": "setting", "note": "Azimuth and altitude of sunlight"}
+{"name": "Sun Intensity", "category": "Sun Tool", "kind": "setting", "note": "Light strength of the sun"}
+{"name": "Grid Line Marker", "category": "Grid Element Tool", "kind": "component", "note": "Bubble marker at grid line ends"}
+{"name": "Grid Line Spacing", "category": "Grid Element Tool", "kind": "setting", "note": "Distance between grid lines"}
+{"name": "Grid Element Offset", "category": "Grid Element Tool", "kind": "setting", "note": "Offset of grid lines from origin"}
+{"name": "Line Types", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits dashed and symbol line styles"}
+{"name": "Dashed Line Type", "category": "Line Types", "kind": "feature", "note": "Line style built from dash and gap lengths"}
+{"name": "Symbol Line Type", "category": "Line Types", "kind": "feature", "note": "Line style built from repeating symbols"}
+{"name": "Line Type Scale Mode", "category": "Line Types", "kind": "setting", "note": "Scale with drawing or fixed on paper"}
+{"name": "Fill Types", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits hatch and pattern fills"}
+{"name": "Fill Origin", "category": "Fill Types", "kind": "setting", "note": "Anchor point of a fill pattern"}
+{"name": "Fill Scaling Mode", "category": "Fill Types", "kind": "setting", "note": "Pattern scales with drawing or stays fixed on paper"}
+{"name": "Fill Display Mode", "category": "Fill Types", "kind": "setting", "note": "Vectorial or bitmap appearance of fills"}
+{"name": "Composites", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits layered wall, slab and roof structures"}
+{"name": "Composite Skin", "category": "Composites", "kind": "component", "note": "One layer within a composite structure"}
+{"name": "Skin Thickness", "category": "Composites", "kind": "setting", "note": "Thickness of a composite skin"}
+{"name": "Skin Building Material", "category": "Composites", "kind": "setting", "note": "Material assigned to a skin"}
+{"name": "Skin Separator Line", "category": "Composites", "kind": "setting", "note": "Line drawn between adjacent skins"}
+{"name": "Core Skin", "category": "Composites", "kind": "feature", "note": "Skin flagged as structural core"}
+{"name": "Finish Skin", "category": "Composites", "kind": "feature", "note": "Skin flagged as surface finish"}
+{"name": "Other Skin", "category": "Composites", "kind": "feature", "note": "Skin flagged neither core nor finish"}
+{"name": "Surfaces", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits materials with colour, texture and rendering data"}
+{"name": "Surface Texture", "category": "Surfaces", "kind": "setting", "note": "Bitmap applied to a surface"}
+{"name": "Texture Alignment", "category": "Surfaces", "kind": "setting", "note": "Size, rotation and mirror of a texture"}
+{"name": "Surface Vectorial Hatching", "category": "Surfaces", "kind": "setting", "note": "Hatch used to represent a surface in shaded 2D views"}
+{"name": "Surface Transparency", "category": "Surfaces", "kind": "setting", "note": "How see-through a surface is"}
+{"name": "Surface Shininess", "category": "Surfaces", "kind": "setting", "note": "Specular strength of a surface"}
+{"name": "Surface Glow", "category": "Surfaces", "kind": "setting", "note": "Self-illumination colour of a surface"}
+{"name": "Surface Preview", "category": "Surfaces", "kind": "feature", "note": "Preview shape showing the material appearance"}
+{"name": "Building Materials", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits materials that carry priority, fill and physical data"}
+{"name": "Building Material Cut Fill", "category": "Building Materials", "kind": "setting", "note": "Hatch used when the material is cut"}
+{"name": "Building Material Thermal Conductivity", "category": "Building Materials", "kind": "setting", "note": "Heat conductivity value for energy calculation"}
+{"name": "Building Material Density", "category": "Building Materials", "kind": "setting", "note": "Mass density value for the material"}
+{"name": "Building Material Heat Capacity", "category": "Building Materials", "kind": "setting", "note": "Specific heat value for the material"}
+{"name": "Layers", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits layer names, visibility and lock status"}
+{"name": "Intersection Group Number", "category": "Layers", "kind": "setting", "note": "Group controlling which layers intersect each other"}
+{"name": "Layer Lock", "category": "Layers", "kind": "setting", "note": "Prevents changes to elements on a layer"}
+{"name": "Layer Visibility", "category": "Layers", "kind": "setting", "note": "Shows or hides all elements on a layer"}
+{"name": "Pen Sets", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits colour and weight of numbered pens"}
+{"name": "Pens and Colors", "category": "Options > Element Attributes", "kind": "editor", "note": "Dialog to edit the pens of the current pen set"}
+{"name": "Pen Weight", "category": "Pens and Colors", "kind": "setting", "note": "Printed line width of a pen"}
+{"name": "Pen Color", "category": "Pens and Colors", "kind": "setting", "note": "Colour of a pen"}
+{"name": "Zone Categories", "category": "Options > Element Attributes", "kind": "editor", "note": "Edits zone type names and colours"}
+{"name": "Profile Manager Parametric Profiles", "category": "Profile Manager", "kind": "feature", "note": "Profiles with adjustable dimension parameters"}
+{"name": "Profile Origin", "category": "Profile Manager", "kind": "setting", "note": "Insertion point of a profile"}
+{"name": "Stretch Zone", "category": "Profile Manager", "kind": "feature", "note": "Region of a profile that stretches with element size"}
+{"name": "Profile Preview", "category": "Profile Manager", "kind": "feature", "note": "Shows profile in element context"}
+{"name": "MEP System Attributes", "category": "Options > Element Attributes", "kind": "editor", "note": "Defines MEP system types with colours and data"}
+{"name": "Text Style Attribute", "category": "Options > Element Attributes", "kind": "editor", "note": "Named text formats with font and size"}
+{"name": "Attribute Manager Copy", "category": "Options > Attribute Manager", "kind": "command", "note": "Copies attributes between open projects"}
+{"name": "Attribute Manager Merge", "category": "Options > Attribute Manager", "kind": "command", "note": "Merges duplicate attributes"}
+{"name": "Attribute Manager Delete", "category": "Options > Attribute Manager", "kind": "command", "note": "Removes unused attributes"}
+{"name": "Attribute Manager Import", "category": "Options > Attribute Manager", "kind": "command", "note": "Brings attributes in from a project or template"}
+{"name": "Project Preferences", "category": "Options", "kind": "setting", "note": "Dialog holding project-wide units and rule pages"}
+{"name": "Working Units and Levels", "category": "Options > Project Preferences", "kind": "setting", "note": "Length, angle and level units"}
+{"name": "Reference Levels", "category": "Options > Project Preferences", "kind": "setting", "note": "Project zero and user reference levels"}
+{"name": "Project Zero", "category": "Options > Project Preferences", "kind": "setting", "note": "Elevation base value of the project"}
+{"name": "Sea Level Reference", "category": "Options > Project Preferences", "kind": "setting", "note": "Elevation of project zero above sea level"}
+{"name": "Legacy Preferences", "category": "Options > Project Preferences", "kind": "setting", "note": "Compatibility settings for older projects"}
+{"name": "Project Location", "category": "Options", "kind": "setting", "note": "Latitude, longitude, altitude and time zone of the site"}
+{"name": "Project North", "category": "Options", "kind": "setting", "note": "Angle between plan up direction and true north"}
+{"name": "Site Elevation", "category": "Options > Project Location", "kind": "setting", "note": "Elevation of project origin above sea"}
+{"name": "Work Environment", "category": "Options", "kind": "setting", "note": "Dialog for user interface profiles"}
+{"name": "Autosave Interval", "category": "Options > Work Environment", "kind": "setting", "note": "Time between automatic project saves"}
+{"name": "Backup Interval", "category": "Options > Work Environment", "kind": "setting", "note": "Time between automatic backups"}
+{"name": "Mouse Settings", "category": "Options > Work Environment", "kind": "setting", "note": "Mouse wheel and button behaviour"}
+{"name": "Mouse Wheel Zoom", "category": "Options > Work Environment", "kind": "setting", "note": "Whether wheel scrolls or zooms"}
+{"name": "Selection Highlight", "category": "Options > Work Environment", "kind": "setting", "note": "Colour of selected elements"}
+{"name": "Pre-Selection Highlight", "category": "Options > Work Environment", "kind": "setting", "note": "Highlight of the element under the cursor"}
+{"name": "Tracker Settings", "category": "Options > Work Environment", "kind": "setting", "note": "Which fields the tracker shows"}
+{"name": "Input Constraints", "category": "Options > Work Environment", "kind": "setting", "note": "Options for angle and length snapping while drawing"}
+{"name": "Display Quality", "category": "Options > Work Environment", "kind": "setting", "note": "Anti-aliasing and rendering display options"}
+{"name": "Toolbar Schemes", "category": "Options > Work Environment", "kind": "setting", "note": "Stored arrangements of toolbars"}
+{"name": "Standard Toolbar", "category": "Window > Toolbars", "kind": "tool", "note": "Main row of commonly used commands"}
+{"name": "Toolbar Customization", "category": "Options > Work Environment", "kind": "editor", "note": "Chooses toolbar buttons and layout"}
+{"name": "Menu Customization", "category": "Options > Work Environment", "kind": "editor", "note": "Rearranges and hides menu entries"}
+{"name": "Shortcut Customization", "category": "Options > Work Environment", "kind": "editor", "note": "Assigns keyboard shortcuts to commands"}
+{"name": "Info Box Customization", "category": "Options > Work Environment", "kind": "editor", "note": "Chooses which fields appear in the info box"}
+{"name": "Work Environment Profile", "category": "Options > Work Environment", "kind": "feature", "note": "Saved set of interface customizations"}
+{"name": "Preferences Language", "category": "Options", "kind": "setting", "note": "User interface language choice"}
+{"name": "Dark Mode", "category": "Options > Work Environment", "kind": "setting", "note": "Dark user interface theme"}
+{"name": "Property Group", "category": "Options > Properties", "kind": "feature", "note": "Named container for property definitions"}
+{"name": "Property Definition", "category": "Options > Properties", "kind": "feature", "note": "Defines a data field attached to elements"}
+{"name": "Property Value Type", "category": "Options > Properties", "kind": "setting", "note": "String, number, length, area, volume, angle, boolean or choice type"}
+{"name": "Single Choice Property", "category": "Options > Properties", "kind": "feature", "note": "Property with one pick from an option list"}
+{"name": "Multiple Choice Property", "category": "Options > Properties", "kind": "feature", "note": "Property with several picks from an option list"}
+{"name": "Property Option Set", "category": "Options > Properties", "kind": "feature", "note": "List of allowed values for choice properties"}
+{"name": "Property Availability", "category": "Options > Properties", "kind": "setting", "note": "Which element types and classifications show a property"}
+{"name": "Property Export Import", "category": "Options > Properties", "kind": "command", "note": "Moves property definitions between projects"}
+{"name": "Classification System", "category": "Options > Classification Manager", "kind": "feature", "note": "Standard hierarchy of codes assigned to elements"}
+{"name": "Classification Item", "category": "Options > Classification Manager", "kind": "feature", "note": "One code and name within a classification system"}
+{"name": "Import Classification System", "category": "Options > Classification Manager", "kind": "command", "note": "Loads a classification system from a file"}
+{"name": "Export Classification System", "category": "Options > Classification Manager", "kind": "command", "note": "Saves a classification system to a file"}
+{"name": "Classification Reference Annotation", "category": "Options > Classification Manager", "kind": "setting", "note": "Free text attached to a classification item"}
+{"name": "Element ID Format", "category": "Options > Element IDs", "kind": "setting", "note": "Rules for composing automatic element IDs"}
+{"name": "Element ID Prefix", "category": "Options > Element IDs", "kind": "setting", "note": "Leading characters of element IDs"}
+{"name": "Favorites", "category": "Window > Palettes", "kind": "tool", "note": "Saved element setting sets"}
+{"name": "Favorites Folder", "category": "Favorites Palette", "kind": "feature", "note": "Folders organising saved favorites"}
+{"name": "Favorite Import Export", "category": "Favorites Palette", "kind": "command", "note": "Shares favorites through files"}
+{"name": "Navigator Project Map Tab", "category": "Navigator", "kind": "tool", "note": "Tree of stories, sections and 3D views"}
+{"name": "Navigator View Map Tab", "category": "Navigator", "kind": "tool", "note": "Saved views with their own settings"}
+{"name": "Navigator Layout Book Tab", "category": "Navigator", "kind": "tool", "note": "Layouts, master layouts and subsets"}
+{"name": "Navigator Publisher Sets Tab", "category": "Navigator", "kind": "tool", "note": "Publishing sets and their items"}
+{"name": "Saved View", "category": "Navigator View Map", "kind": "feature", "note": "View storing layers, scale, overrides and window area"}
+{"name": "View Folder", "category": "Navigator View Map", "kind": "feature", "note": "Folder grouping saved views"}
+{"name": "View Settings", "category": "Navigator View Map", "kind": "setting", "note": "Layer, scale, pens and options bound to a view"}
+{"name": "Layout", "category": "Navigator Layout Book", "kind": "feature", "note": "Sheet holding placed drawings"}
+{"name": "Subset", "category": "Navigator Layout Book", "kind": "feature", "note": "Group of layouts with shared numbering"}
+{"name": "Master Layout Items", "category": "Navigator Layout Book", "kind": "feature", "note": "Header, footer and frames repeated on layouts"}
+{"name": "Layout Settings", "category": "Navigator Layout Book", "kind": "setting", "note": "Size, margins, ID and master layout of a sheet"}
+{"name": "Layout Number", "category": "Navigator Layout Book", "kind": "setting", "note": "Sheet identifier automatically numbered"}
+{"name": "Custom Layout Size", "category": "Layout Settings", "kind": "setting", "note": "User-defined paper dimensions"}
+{"name": "Drawing Manager", "category": "Document", "kind": "tool", "note": "Lists placed drawings and their update state"}
+{"name": "Drawing Update", "category": "Document", "kind": "command", "note": "Refreshes drawings from their source views"}
+{"name": "Drawing Transformation", "category": "Drawing Settings", "kind": "setting", "note": "Scale, rotation and crop of a placed drawing"}
+{"name": "Drawing Title", "category": "Drawing Tool", "kind": "component", "note": "Title element attached to a drawing"}
+{"name": "Revision History", "category": "Document > Revision Management", "kind": "feature", "note": "Records issues and changes per layout"}
+{"name": "Revision Issue", "category": "Document > Revision Management", "kind": "feature", "note": "One published set of revisions"}
+{"name": "Revision Change", "category": "Document > Revision Management", "kind": "feature", "note": "A recorded modification with ID and description"}
+{"name": "Autotext Placeholder", "category": "Text Tool", "kind": "feature", "note": "Field replaced by project or element data"}
+{"name": "Autotext Insert", "category": "Text Tool", "kind": "command", "note": "Inserts a data field into text or labels"}
+{"name": "Project Index", "category": "Document", "kind": "feature", "note": "Lists of drawings, layouts and views"}
+{"name": "Transmittal Set", "category": "Document", "kind": "feature", "note": "List of drawings issued to a recipient"}
+{"name": "Schedule Scheme", "category": "Document > Schedules", "kind": "feature", "note": "Stored definition of criteria and fields for a schedule"}
+{"name": "Element Schedule", "category": "Document > Schedules", "kind": "feature", "note": "List of elements with chosen data columns"}
+{"name": "Component Schedule", "category": "Document > Schedules", "kind": "feature", "note": "List of building material components"}
+{"name": "Surface Schedule", "category": "Document > Schedules", "kind": "feature", "note": "List of surface areas by material"}
+{"name": "Schedule Criteria", "category": "Document > Schedules", "kind": "setting", "note": "Filter rules for schedule rows"}
+{"name": "Schedule Fields", "category": "Document > Schedules", "kind": "setting", "note": "Chosen data columns for a schedule"}
+{"name": "Schedule Header", "category": "Document > Schedules", "kind": "setting", "note": "Titles above columns and groups"}
+{"name": "Schedule Totals", "category": "Document > Schedules", "kind": "setting", "note": "Sums displayed per group or whole table"}
+{"name": "Schedule Export Excel", "category": "Document > Schedules", "kind": "command", "note": "Saves schedule as spreadsheet file"}
+{"name": "Schedule Export CSV", "category": "Document > Schedules", "kind": "command", "note": "Saves schedule as comma-separated text"}
+{"name": "Schedule Export XML", "category": "Document > Schedules", "kind": "command", "note": "Saves schedule as XML file"}
+{"name": "Schedule Export HTML", "category": "Document > Schedules", "kind": "command", "note": "Saves schedule as web page"}
+{"name": "Schedule Picture Field", "category": "Document > Schedules", "kind": "feature", "note": "Column showing element previews"}
+{"name": "Keynote Legend", "category": "Document > Keynotes", "kind": "feature", "note": "List of keynotes used in a drawing"}
+{"name": "Keynote Import Export", "category": "Document > Keynotes", "kind": "command", "note": "Moves keynote tables to and from files"}
+{"name": "Model Compare", "category": "Document", "kind": "tool", "note": "Highlights differences between two model states"}
+{"name": "Virtual Trace", "category": "View", "kind": "tool", "note": "Overlays reference views for tracing and comparison"}
+{"name": "Trace Reference", "category": "View > Trace and Reference", "kind": "command", "note": "Shows a chosen view as a faint reference"}
+{"name": "Cutting Planes 3D", "category": "View > 3D", "kind": "tool", "note": "Clips the 3D model with planes"}
+{"name": "3D Cutaway", "category": "View > 3D", "kind": "feature", "note": "Shows a section cut within the 3D window"}
+{"name": "3D Style", "category": "View > 3D", "kind": "setting", "note": "Named set of 3D display options"}
+{"name": "3D Style Engine", "category": "View > 3D", "kind": "setting", "note": "Chooses the rendering engine for a 3D style"}
+{"name": "Shaded Engine", "category": "View > 3D", "kind": "feature", "note": "Standard shaded 3D display"}
+{"name": "Sketch Engine", "category": "View > 3D", "kind": "feature", "note": "Hand-drawn look 3D display"}
+{"name": "Internal Engine", "category": "View > 3D", "kind": "feature", "note": "Legacy renderer with Phong shading and shadows"}
+{"name": "Parallel Projection Settings", "category": "View > 3D", "kind": "setting", "note": "Axonometry and oblique parameters of 3D view"}
+{"name": "Perspective Settings", "category": "View > 3D", "kind": "setting", "note": "Camera position, target and angle for 3D view"}
+{"name": "Isometric Projection", "category": "View > 3D", "kind": "modifier", "note": "Parallel projection with equal axis angles"}
+{"name": "Military Axonometry", "category": "View > 3D", "kind": "modifier", "note": "Plan-preserving axonometric projection"}
+{"name": "Orbit", "category": "View > 3D", "kind": "tool", "note": "Rotates the 3D view about a point"}
+{"name": "Fly Through", "category": "View > 3D", "kind": "tool", "note": "Walks the 3D camera through the model"}
+{"name": "Look Around", "category": "View > 3D", "kind": "tool", "note": "Rotates the camera in place"}
+{"name": "Pan Around", "category": "View > 3D", "kind": "tool", "note": "Moves the 3D view sideways"}
+{"name": "3D Window Marquee", "category": "View > 3D", "kind": "modifier", "note": "Selects elements in 3D by area"}
+{"name": "Show Selection in 3D", "category": "View > 3D", "kind": "command", "note": "Isolates selected elements in the 3D window"}
+{"name": "3D Document", "category": "View > 3D", "kind": "feature", "note": "Placeable 3D view with 2D drawing lines"}
+{"name": "IFC Export Geometry as Brep", "category": "IFC Translator", "kind": "setting", "note": "Exports elements as boundary-representation solids"}
+{"name": "IFC Export Geometry as Extrusion", "category": "IFC Translator", "kind": "setting", "note": "Exports elements as extruded profiles where possible"}
+{"name": "IFC Export Tessellated Geometry", "category": "IFC Translator", "kind": "setting", "note": "Exports surfaces as triangle meshes"}
+{"name": "Coordination View 2.0", "category": "IFC Translator", "kind": "setting", "note": "IFC2x3 model view definition for design coordination"}
+{"name": "IFC4 Reference View", "category": "IFC Translator", "kind": "setting", "note": "IFC4 model view definition with reference geometry"}
+{"name": "IFC4 Design Transfer View", "category": "IFC Translator", "kind": "setting", "note": "IFC4 model view definition for editable exchange"}
+{"name": "IFC Base Quantities Export", "category": "IFC Translator", "kind": "setting", "note": "Writes standard quantity sets for exported elements"}
+{"name": "IFC Export Space Boundaries", "category": "IFC Translator", "kind": "setting", "note": "Writes boundaries between spaces and elements"}
+{"name": "Split Multi-storey Elements for IFC", "category": "IFC Translator", "kind": "setting", "note": "Cuts elements at story boundaries on export"}
+{"name": "IFC GUID Handling", "category": "IFC Translator", "kind": "setting", "note": "Chooses which element identifiers are kept on exchange"}
+{"name": "IFC Property Set Export", "category": "IFC Translator", "kind": "setting", "note": "Chooses which property sets are written"}
+{"name": "IFC Classification Export", "category": "IFC Translator", "kind": "setting", "note": "Writes classification references on export"}
+{"name": "IFC Export Hotlink Content", "category": "IFC Translator", "kind": "setting", "note": "Includes hotlinked modules in IFC export"}
+{"name": "IFC Surface Style Export", "category": "IFC Translator", "kind": "setting", "note": "Writes surface colours and textures to IFC"}
+{"name": "IFC Site Handling", "category": "IFC Translator", "kind": "setting", "note": "Sets how site and building placement is written"}
+{"name": "IFC Import Reference Model", "category": "IFC Translator", "kind": "setting", "note": "Opens an IFC model as a reference geometry source"}
+{"name": "IFC Element Mapping Table", "category": "IFC Scheme Setup", "kind": "editor", "note": "Maps Archicad element types to IFC entity types"}
+{"name": "IFC Property Mapping Table", "category": "IFC Scheme Setup", "kind": "editor", "note": "Maps Archicad properties to IFC property sets"}
+{"name": "IFC Type Product Mapping", "category": "IFC Scheme Setup", "kind": "editor", "note": "Maps element types to IFC type products"}
+{"name": "IFC Entity Override", "category": "IFC Scheme Setup", "kind": "setting", "note": "Assigns an individual IFC type to an element"}
+{"name": "IFC Property Set Editor", "category": "IFC Scheme Setup", "kind": "editor", "note": "Edits custom IFC property set templates"}
+{"name": "IFC Element ID", "category": "Properties", "kind": "setting", "note": "Keeps the element's exchange identifier for round trips"}
+{"name": "IDS Import", "category": "Interoperability", "kind": "command", "note": "Reads an information delivery specification into properties"}
+{"name": "BCF Export", "category": "Issue Handling", "kind": "command", "note": "Writes issues to a BCF file"}
+{"name": "BCF Import", "category": "Issue Handling", "kind": "command", "note": "Reads issues from a BCF file"}
+{"name": "Issue Viewpoint", "category": "Issue Handling", "kind": "feature", "note": "Saved camera and element selection attached to an issue"}
+{"name": "Issue Status", "category": "Issue Handling", "kind": "setting", "note": "Open, assigned, closed state of an issue"}
+{"name": "Issue Comment", "category": "Issue Handling", "kind": "feature", "note": "Message thread attached to an issue"}
+{"name": "Issue Assignee", "category": "Issue Handling", "kind": "setting", "note": "User responsible for an issue"}
+{"name": "DWG Translator Setup", "category": "Interoperability > DXF-DWG", "kind": "editor", "note": "Edits layer, pen, line and fill conversion tables"}
+{"name": "DWG Layer Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Maps CAD layers to Archicad layers"}
+{"name": "DWG Pen Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Maps CAD colours to Archicad pens"}
+{"name": "DWG Line Type Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Maps CAD line types to Archicad line types"}
+{"name": "DWG Font Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Maps CAD fonts to Archicad fonts"}
+{"name": "DWG Block Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Controls how CAD blocks become library parts or groups"}
+{"name": "DWG Units Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Sets drawing units and scale on import and export"}
+{"name": "DWG Version Choice", "category": "DWG Translator Setup", "kind": "setting", "note": "Chooses the AutoCAD release format for saving"}
+{"name": "DWG 3D Conversion", "category": "DWG Translator Setup", "kind": "setting", "note": "Controls export of 3D geometry to CAD"}
+{"name": "DWG Paper Space Export", "category": "DWG Translator Setup", "kind": "setting", "note": "Writes layouts as paper space sheets"}
+{"name": "DXF-DWG Layer Translation", "category": "Interoperability > DXF-DWG", "kind": "feature", "note": "Layer name mapping on exchange"}
+{"name": "DXF-DWG XREF Handling", "category": "Interoperability > DXF-DWG", "kind": "feature", "note": "How external references are treated on exchange"}
+{"name": "Save as SketchUp", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports geometry to SketchUp file"}
+{"name": "Open SketchUp", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Imports SketchUp file geometry"}
+{"name": "Save as Collada", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as COLLADA file"}
+{"name": "Save as OBJ", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as Wavefront OBJ"}
+{"name": "Save as 3DS", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as 3D Studio file"}
+{"name": "Save as STL", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as STL mesh"}
+{"name": "Save as VRML", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as VRML file"}
+{"name": "Save as U3D", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as U3D for PDF embedding"}
+{"name": "Save as Rhino 3DM", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Exports model as Rhino file"}
+{"name": "Open Rhino 3DM", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Imports Rhino geometry"}
+{"name": "Open 3DS", "category": "Interoperability > Model 3D Formats", "kind": "command", "note": "Imports 3D Studio file"}
+{"name": "Save as PDF", "category": "File", "kind": "command", "note": "Exports views or layouts as PDF"}
+{"name": "Save as JPEG", "category": "File > Image Formats", "kind": "command", "note": "Saves a view as JPEG image"}
+{"name": "Save as PNG", "category": "File > Image Formats", "kind": "command", "note": "Saves a view as PNG image"}
+{"name": "Save as TIFF", "category": "File > Image Formats", "kind": "command", "note": "Saves a view as TIFF image"}
+{"name": "Save as BMP", "category": "File > Image Formats", "kind": "command", "note": "Saves a view as BMP image"}
+{"name": "Save as PSD", "category": "File > Image Formats", "kind": "command", "note": "Saves a rendered view as layered Photoshop file"}
+{"name": "Save as Targa", "category": "File > Image Formats", "kind": "command", "note": "Saves a view as TGA image"}
+{"name": "Point Cloud Import", "category": "Interoperability", "kind": "command", "note": "Brings in scan data as a point cloud element"}
+{"name": "Point Cloud Display", "category": "Interoperability", "kind": "setting", "note": "Point size and colour mode of imported scans"}
+{"name": "Import OBJ as Library Part", "category": "Interoperability", "kind": "command", "note": "Converts an OBJ file into a GDL object"}
+{"name": "Rhino Hotlink", "category": "Interoperability", "kind": "feature", "note": "Live link to a Rhino file"}
+{"name": "Grasshopper Live Connection", "category": "Interoperability", "kind": "feature", "note": "Two-way data exchange with Grasshopper"}
+{"name": "Twinmotion Direct Link", "category": "Interoperability", "kind": "feature", "note": "Live synchronisation with a real-time renderer"}
+{"name": "Enscape Live Link", "category": "Interoperability", "kind": "feature", "note": "Live synchronisation with Enscape"}
+{"name": "Solibri Connection", "category": "Interoperability", "kind": "feature", "note": "Sends the model to Solibri for checking"}
+{"name": "BIMx Hyper-model", "category": "BIMx", "kind": "feature", "note": "Interactive model combined with 2D drawings for viewers"}
+{"name": "BIMx Model Transfer", "category": "BIMx", "kind": "feature", "note": "Uploads the project to the viewer service"}
+{"name": "BIMx Desktop Viewer", "category": "BIMx", "kind": "tool", "note": "Windows and Mac application opening hyper-models"}
+{"name": "BIMx Mobile App", "category": "BIMx", "kind": "tool", "note": "Phone and tablet viewer for hyper-models"}
+{"name": "BIMx Project Sharing", "category": "BIMx", "kind": "feature", "note": "Share link access to published models"}
+{"name": "BIMx Hyper-model Wizard", "category": "BIMx", "kind": "tool", "note": "Guided steps to publish a hyper-model"}
+{"name": "BIMx Layout Selection", "category": "BIMx", "kind": "setting", "note": "Which layouts and views become hyper-model content"}
+{"name": "BIMx 3D Navigation Mode", "category": "BIMx", "kind": "setting", "note": "Walk and fly control modes in the viewer"}
+{"name": "BIMx Measurement", "category": "BIMx", "kind": "feature", "note": "Distance measuring inside viewer"}
+{"name": "BIMx Section Tool", "category": "BIMx", "kind": "feature", "note": "Cut section planes in the viewer"}
+{"name": "BIMx Element Info", "category": "BIMx", "kind": "feature", "note": "Show element properties inside viewer"}
+{"name": "Open Archicad Archive", "category": "File", "kind": "command", "note": "Opens an archive project with libraries and attachments"}
+{"name": "Merge Teamwork Hotlinks", "category": "Hotlink Manager", "kind": "feature", "note": "Hotlinks resolved inside shared projects"}
+{"name": "Hotlink Update", "category": "Hotlink Manager", "kind": "command", "note": "Refreshes content of linked modules"}
+{"name": "Hotlink Break Link", "category": "Hotlink Manager", "kind": "command", "note": "Converts a linked module into plain elements"}
+{"name": "Hotlink Source File", "category": "Hotlink Manager", "kind": "setting", "note": "File location of a linked module"}
+{"name": "Hotlink Story Mapping", "category": "Hotlink Manager", "kind": "setting", "note": "How module stories map to host stories"}
+{"name": "Hotlink Layer Mapping", "category": "Hotlink Manager", "kind": "setting", "note": "How module layers appear in host project"}
+{"name": "Hotlink Offset and Rotation", "category": "Hotlink Manager", "kind": "setting", "note": "Insertion offset and angle for a module instance"}
+{"name": "Hotlink Instance", "category": "Hotlink Manager", "kind": "feature", "note": "One placement of a module in the project"}
+{"name": "Hotlinked IFC", "category": "Hotlink Manager", "kind": "feature", "note": "IFC file linked as read-only content"}
+{"name": "Hotlinked DWG XREF", "category": "Hotlink Manager", "kind": "feature", "note": "CAD drawing linked as reference"}
+{"name": "Hotlinked Point Cloud", "category": "Hotlink Manager", "kind": "feature", "note": "Scan data linked as a reference"}
+{"name": "Place Drawing from Hotlink", "category": "Hotlink Manager", "kind": "feature", "note": "Drawing placed from linked module view"}
+{"name": "Export to Energy Analysis", "category": "Interoperability", "kind": "command", "note": "Writes model data for energy simulation tools"}
+{"name": "gbXML Export", "category": "Interoperability", "kind": "command", "note": "Exports building geometry for energy analysis in gbXML"}
+{"name": "Export Structural Analysis Format", "category": "Interoperability", "kind": "command", "note": "Writes the analytical model to an exchange file"}
+{"name": "SAF Export", "category": "Interoperability", "kind": "command", "note": "Exports the analytical model in the structural analysis format"}
+{"name": "Data Exchange via Excel", "category": "Interoperability", "kind": "feature", "note": "Property export and import through spreadsheets"}
+{"name": "Round-Trip Smart Merge", "category": "Interoperability", "kind": "feature", "note": "Merges changes from an external tool while keeping edits"}
+{"name": "Open Spreadsheet Data", "category": "Interoperability", "kind": "command", "note": "Reads schedule data from spreadsheet file"}
+{"name": "Import Image", "category": "Interoperability", "kind": "command", "note": "Places raster picture in a drawing"}
+{"name": "Import Terrain XYZ", "category": "Interoperability", "kind": "command", "note": "Creates a mesh from survey points"}
+{"name": "Geolocation Map Import", "category": "Interoperability", "kind": "feature", "note": "Places map imagery for the project site"}
+{"name": "Duct Route", "category": "MEP", "kind": "tool", "note": "Models air ducts as routes with fittings"}
+{"name": "Pipe Route", "category": "MEP", "kind": "tool", "note": "Models pipes as routes with fittings"}
+{"name": "Cable Carrier Route", "category": "MEP", "kind": "tool", "note": "Models cable trays and conduits as routes"}
+{"name": "MEP Elbow", "category": "MEP", "kind": "component", "note": "Direction change fitting between route segments"}
+{"name": "MEP Branch", "category": "MEP", "kind": "component", "note": "Fitting joining a smaller route to a main route"}
+{"name": "MEP Transition", "category": "MEP", "kind": "component", "note": "Fitting changing size or shape between segments"}
+{"name": "MEP Node", "category": "MEP", "kind": "component", "note": "Point where route segments or fittings meet"}
+{"name": "MEP Port", "category": "MEP", "kind": "component", "note": "Connection point on equipment, terminals or fittings"}
+{"name": "MEP Terminal", "category": "MEP", "kind": "component", "note": "End device such as diffuser or fixture"}
+{"name": "MEP Accessory", "category": "MEP", "kind": "component", "note": "Inline device such as valve or damper"}
+{"name": "MEP Equipment", "category": "MEP", "kind": "component", "note": "Larger device such as air handler or boiler"}
+{"name": "Flexible Duct", "category": "MEP", "kind": "component", "note": "Bendable duct segment between route points"}
+{"name": "Flexible Pipe", "category": "MEP", "kind": "component", "note": "Bendable pipe segment"}
+{"name": "MEP Insulation", "category": "MEP", "kind": "setting", "note": "Insulation layer around ducts and pipes"}
+{"name": "MEP Route Slope", "category": "MEP", "kind": "setting", "note": "Gradient assigned to a pipe route"}
+{"name": "MEP Flow Direction", "category": "MEP", "kind": "setting", "note": "Direction of medium flow in a part"}
+{"name": "MEP Flow Rate", "category": "MEP", "kind": "setting", "note": "Volume of medium moved per time"}
+{"name": "MEP Pressure Loss", "category": "MEP", "kind": "setting", "note": "Drop in pressure along a route"}
+{"name": "MEP Cross Section Shape", "category": "MEP", "kind": "setting", "note": "Round, rectangular or oval profile of a route"}
+{"name": "MEP Connection Check", "category": "MEP", "kind": "command", "note": "Verifies routes and parts connect correctly"}
+{"name": "MEP Systems Browser", "category": "MEP", "kind": "tool", "note": "Lists systems and their elements with data"}
+{"name": "MEP Auto-Sizing", "category": "MEP", "kind": "feature", "note": "Calculates duct or pipe sizes from flow rates"}
+{"name": "Hydronics Optimizer", "category": "MEP", "kind": "tool", "note": "Balances pipe network flow"}
+{"name": "Duct Size Optimizer", "category": "MEP", "kind": "tool", "note": "Chooses duct dimensions for target velocity or loss"}
+{"name": "Electrical Circuit", "category": "MEP > Electrical", "kind": "feature", "note": "Group of electrical devices on one supply"}
+{"name": "Electrical Panel", "category": "MEP > Electrical", "kind": "component", "note": "Distribution board feeding circuits"}
+{"name": "MEP Custom Part Creation", "category": "MEP", "kind": "command", "note": "Turns an object into a part with MEP ports"}
+{"name": "MEP Route Specification", "category": "MEP", "kind": "feature", "note": "Preset rules for sizes and fittings in a route"}
+{"name": "MEP Route Settings", "category": "MEP", "kind": "setting", "note": "Defaults for routing such as branches and offsets"}
+{"name": "MEP Zone Ventilation Check", "category": "MEP", "kind": "feature", "note": "Checks supply and exhaust against zone requirements"}
+{"name": "MEP Model View Options", "category": "MEP", "kind": "setting", "note": "Display mode for MEP elements"}
+{"name": "Structural Analytical Model", "category": "Structure", "kind": "feature", "note": "Simplified member model derived from physical model"}
+{"name": "Analytical Member", "category": "Structure", "kind": "component", "note": "Line or surface representing beam, column, wall or slab"}
+{"name": "Analytical Node", "category": "Structure", "kind": "component", "note": "Junction of analytical members"}
+{"name": "Structural Support", "category": "Structure", "kind": "component", "note": "Point, line or surface restraint in the analytical model"}
+{"name": "Structural Link", "category": "Structure", "kind": "component", "note": "Connection between analytical members with eccentricity"}
+{"name": "Member End Release", "category": "Structure", "kind": "setting", "note": "Frees rotation or translation at member ends"}
+{"name": "Member Eccentricity", "category": "Structure", "kind": "setting", "note": "Offset between member axis and analytical line"}
+{"name": "Analytical Adjustment Rule", "category": "Structure", "kind": "feature", "note": "Rule to snap or merge analytical members"}
+{"name": "Structural Load Tool", "category": "Structure", "kind": "tool", "note": "Places point, line or surface loads"}
+{"name": "Point Load", "category": "Structure > Loads", "kind": "component", "note": "Concentrated force on a point"}
+{"name": "Line Load", "category": "Structure > Loads", "kind": "component", "note": "Force distributed along a line"}
+{"name": "Surface Load", "category": "Structure > Loads", "kind": "component", "note": "Force distributed over an area"}
+{"name": "Load Case", "category": "Structure > Loads", "kind": "feature", "note": "Named set of loads of one origin"}
+{"name": "Load Group", "category": "Structure > Loads", "kind": "feature", "note": "Collection of load cases with rules"}
+{"name": "Load Combination", "category": "Structure > Loads", "kind": "feature", "note": "Factored mix of load cases for design"}
+{"name": "Live Load Generation", "category": "Structure > Loads", "kind": "feature", "note": "Creates loads automatically from zone use"}
+{"name": "Structural Model Check", "category": "Structure", "kind": "command", "note": "Reports issues in the analytical model"}
+{"name": "Physical Model Quality Check", "category": "Structure", "kind": "command", "note": "Reports geometry problems in structural elements"}
+{"name": "Structural Function Filter", "category": "Structure", "kind": "setting", "note": "Selects load-bearing or non-load-bearing elements"}
+{"name": "Steel Profile Library", "category": "Structure", "kind": "feature", "note": "Standard steel sections in complex profiles"}
+{"name": "Energy Evaluation", "category": "Analysis", "kind": "tool", "note": "Early energy performance calculation from the model"}
+{"name": "Thermal Block", "category": "Analysis", "kind": "component", "note": "Group of zones sharing conditions in energy model"}
+{"name": "Energy Model Review", "category": "Analysis", "kind": "tool", "note": "Palette to check geometry sent to energy analysis"}
+{"name": "Structure Property Settings", "category": "Analysis", "kind": "setting", "note": "Thermal data for wall, roof and slab types"}
+{"name": "Operation Profile", "category": "Analysis", "kind": "setting", "note": "Schedule of occupancy and equipment use"}
+{"name": "Climate Data", "category": "Analysis", "kind": "setting", "note": "Weather file selection for energy analysis"}
+{"name": "Building Systems", "category": "Analysis", "kind": "setting", "note": "Heating and cooling plant definitions"}
+{"name": "Energy Source Factors", "category": "Analysis", "kind": "setting", "note": "Primary energy and cost factors by fuel"}
+{"name": "Energy Report PDF", "category": "Analysis", "kind": "command", "note": "Generates a report of energy performance"}
+{"name": "Sun Study", "category": "Analysis", "kind": "feature", "note": "Shadow animation over date and time"}
+{"name": "Shadow Casting", "category": "Analysis", "kind": "setting", "note": "Shows shadows in 3D from sun position"}
+{"name": "Collision Detection", "category": "Analysis", "kind": "tool", "note": "Finds clashes between selected element groups"}
+{"name": "Clash Report", "category": "Analysis", "kind": "feature", "note": "List of clashes with severity"}
+{"name": "Clash Rule Sets", "category": "Analysis", "kind": "feature", "note": "Pairs of element groups checked for clashes"}
+{"name": "Model Check", "category": "Analysis", "kind": "tool", "note": "Checks for model quality issues"}
+{"name": "Reserve Element", "category": "Teamwork", "kind": "command", "note": "Takes editing control of one element"}
+{"name": "Reservation Colors", "category": "Teamwork", "kind": "setting", "note": "Colour coding for ownership state in views"}
+{"name": "Teamwork Workspace", "category": "Teamwork", "kind": "feature", "note": "Tab showing reservation and sharing status"}
+{"name": "Reservation Request", "category": "Teamwork", "kind": "feature", "note": "Message asking another user to release elements"}
+{"name": "Teamwork Change Tracking", "category": "Teamwork", "kind": "feature", "note": "Highlights elements modified by others"}
+{"name": "Subscribe to Changed Elements", "category": "Teamwork", "kind": "command", "note": "Notifies on changes to elements under criteria"}
+{"name": "Reserved by Me Filter", "category": "Teamwork", "kind": "setting", "note": "Highlights elements owned by current user"}
+{"name": "Reserved by Others Filter", "category": "Teamwork", "kind": "setting", "note": "Highlights elements owned by other users"}
+{"name": "Unreserved Elements Filter", "category": "Teamwork", "kind": "setting", "note": "Highlights elements nobody owns"}
+{"name": "Teamwork Travel Pack", "category": "Teamwork", "kind": "feature", "note": "Packs project and libraries for offline transfer"}
+{"name": "Teamwork Local Copy", "category": "Teamwork", "kind": "feature", "note": "Offline copy of a shared project"}
+{"name": "Teamwork Messages Panel", "category": "Teamwork", "kind": "tool", "note": "Panel for sending and reading notes"}
+{"name": "Teamwork Force Leave", "category": "Teamwork", "kind": "command", "note": "Server admin forces a user to leave"}
+{"name": "Teamwork Project Lock", "category": "Teamwork", "kind": "command", "note": "Blocks access to a project on the server"}
+{"name": "BIMcloud Manager", "category": "BIMcloud", "kind": "tool", "note": "Web interface managing server, projects and users"}
+{"name": "BIMcloud Server", "category": "BIMcloud", "kind": "tool", "note": "Server component hosting shared projects"}
+{"name": "BIMcloud Basic", "category": "BIMcloud", "kind": "tool", "note": "Free entry level server edition"}
+{"name": "BIMcloud SaaS", "category": "BIMcloud", "kind": "tool", "note": "Cloud hosted collaboration service"}
+{"name": "BIMcloud Delta Cache", "category": "BIMcloud", "kind": "feature", "note": "Speeds sending and receiving between distant sites"}
+{"name": "BIMcloud Snapshot", "category": "BIMcloud", "kind": "feature", "note": "Stored project state for restore"}
+{"name": "BIMcloud Backup", "category": "BIMcloud", "kind": "feature", "note": "Scheduled backup of server data"}
+{"name": "BIMcloud Roles", "category": "BIMcloud", "kind": "feature", "note": "Named sets of permissions"}
+{"name": "BIMcloud Users and Groups", "category": "BIMcloud", "kind": "feature", "note": "Accounts and group membership management"}
+{"name": "BIMcloud Folders", "category": "BIMcloud", "kind": "feature", "note": "Folder tree of projects on a server"}
+{"name": "BIMcloud Library Management", "category": "BIMcloud", "kind": "feature", "note": "Server-managed library sets"}
+{"name": "BIMcloud Public Links", "category": "BIMcloud", "kind": "feature", "note": "Links for outside viewing of models"}
+{"name": "BIMcloud Activity Monitoring", "category": "BIMcloud", "kind": "feature", "note": "Logs of server and project events"}
+{"name": "Issue Management Palette", "category": "Collaboration", "kind": "tool", "note": "Palette for creating and tracking issues"}
+{"name": "BLOCK", "category": "GDL 3D Shapes", "kind": "command", "note": "Rectangular box solid from three lengths"}
+{"name": "BRICK", "category": "GDL 3D Shapes", "kind": "command", "note": "Box solid anchored at its centre-based corner"}
+{"name": "CYLIND", "category": "GDL 3D Shapes", "kind": "command", "note": "Cylinder solid from height and radius"}
+{"name": "SPHERE", "category": "GDL 3D Shapes", "kind": "command", "note": "Sphere solid from radius"}
+{"name": "ELLIPS", "category": "GDL 3D Shapes", "kind": "command", "note": "Ellipsoid solid from radius and axis ratios"}
+{"name": "CONE", "category": "GDL 3D Shapes", "kind": "command", "note": "Truncated cone with two radii and end angles"}
+{"name": "PRISM", "category": "GDL 3D Shapes", "kind": "command", "note": "Extrudes a polygon along its normal"}
+{"name": "CPRISM_", "category": "GDL 3D Shapes", "kind": "command", "note": "Prism with separate material for top, bottom and sides"}
+{"name": "BPRISM_", "category": "GDL 3D Shapes", "kind": "command", "note": "Prism with bevelled top"}
+{"name": "FPRISM_", "category": "GDL 3D Shapes", "kind": "command", "note": "Prism with chamfered top"}
+{"name": "HPRISM_", "category": "GDL 3D Shapes", "kind": "command", "note": "Prism with a hatch-like sloping top"}
+{"name": "SPRISM_", "category": "GDL 3D Shapes", "kind": "command", "note": "Prism with a sloped top and bottom plane"}
+{"name": "CSLAB_", "category": "GDL 3D Shapes", "kind": "command", "note": "Slab polygon with sloping edges and separate surfaces"}
+{"name": "EXTRUDE", "category": "GDL 3D Shapes", "kind": "command", "note": "Extrusion of a polygon using a sequence of transforms"}
+{"name": "REVOLVE", "category": "GDL 3D Shapes", "kind": "command", "note": "Solid of revolution from a profile"}
+{"name": "SWEEP", "category": "GDL 3D Shapes", "kind": "command", "note": "Solid from a polygon swept along a path"}
+{"name": "TUBE", "category": "GDL 3D Shapes", "kind": "command", "note": "Tube along a path with a circular cross section"}
+{"name": "TUBEA", "category": "GDL 3D Shapes", "kind": "command", "note": "Tube with profile defined by status codes"}
+{"name": "RULED", "category": "GDL 3D Shapes", "kind": "command", "note": "Surface stretched between two curves"}
+{"name": "COONS", "category": "GDL 3D Shapes", "kind": "command", "note": "Coons patch surface from boundary curves"}
+{"name": "MESH", "category": "GDL 3D Shapes", "kind": "command", "note": "Terrain-like grid surface from heights"}
+{"name": "MASS", "category": "GDL 3D Shapes", "kind": "command", "note": "Solid with different top and bottom surfaces"}
+{"name": "ARMC", "category": "GDL 3D Shapes", "kind": "command", "note": "Circular arc cylinder segment"}
+{"name": "ARME", "category": "GDL 3D Shapes", "kind": "command", "note": "Elliptical arc segment"}
+{"name": "ELBOW", "category": "GDL 3D Shapes", "kind": "command", "note": "Pipe bend with circular cross section"}
+{"name": "POLYROOF", "category": "GDL 3D Shapes", "kind": "command", "note": "Roof from polygon with per-edge slopes"}
+{"name": "CROOF_", "category": "GDL 3D Shapes", "kind": "command", "note": "Roof plane solid with sloping edges"}
+{"name": "PLANE", "category": "GDL 3D Shapes", "kind": "command", "note": "Planar polygon surface from vertex coordinates"}
+{"name": "POLY", "category": "GDL 3D Shapes", "kind": "command", "note": "Polygon surface with arcs"}
+{"name": "VERT", "category": "GDL 3D Shapes", "kind": "command", "note": "Defines a vertex for BODY or PGON surfaces"}
+{"name": "EDGE", "category": "GDL 3D Shapes", "kind": "command", "note": "Defines an edge between vertices"}
+{"name": "PGON", "category": "GDL 3D Shapes", "kind": "command", "note": "Defines a polygon from edges"}
+{"name": "BODY", "category": "GDL 3D Shapes", "kind": "command", "note": "Combines vertices, edges and polygons into a body"}
+{"name": "TEVE", "category": "GDL 3D Shapes", "kind": "command", "note": "Defines texture coordinate for a vertex"}
+{"name": "LIN_", "category": "GDL 3D Shapes", "kind": "command", "note": "Straight 3D line"}
+{"name": "TEXT", "category": "GDL 3D Text", "kind": "command", "note": "Three dimensional text string"}
+{"name": "RICHTEXT", "category": "GDL 3D Text", "kind": "command", "note": "Three dimensional formatted text"}
+{"name": "ENDGROUP", "category": "GDL Groups", "kind": "command", "note": "Ends the group definition"}
+{"name": "ADDGROUP", "category": "GDL Groups", "kind": "command", "note": "Boolean union of two groups"}
+{"name": "SUBGROUP", "category": "GDL Groups", "kind": "command", "note": "Boolean subtraction of two groups"}
+{"name": "ISECTGROUP", "category": "GDL Groups", "kind": "command", "note": "Boolean intersection of two groups"}
+{"name": "ISECTLINES", "category": "GDL Groups", "kind": "command", "note": "Intersection lines of two groups"}
+{"name": "PLACEGROUP", "category": "GDL Groups", "kind": "command", "note": "Places a stored group into the model"}
+{"name": "KILLGROUP", "category": "GDL Groups", "kind": "command", "note": "Discards a stored group"}
+{"name": "ADD", "category": "GDL Transformations", "kind": "command", "note": "Translates in 3D"}
+{"name": "ADDX", "category": "GDL Transformations", "kind": "command", "note": "Translates along X"}
+{"name": "ADDY", "category": "GDL Transformations", "kind": "command", "note": "Translates along Y"}
+{"name": "ADDZ", "category": "GDL Transformations", "kind": "command", "note": "Translates along Z"}
+{"name": "ADD2", "category": "GDL Transformations", "kind": "command", "note": "Translates in 2D"}
+{"name": "MUL", "category": "GDL Transformations", "kind": "command", "note": "Scales in 3D"}
+{"name": "MULX", "category": "GDL Transformations", "kind": "command", "note": "Scales along X"}
+{"name": "MULY", "category": "GDL Transformations", "kind": "command", "note": "Scales along Y"}
+{"name": "MULZ", "category": "GDL Transformations", "kind": "command", "note": "Scales along Z"}
+{"name": "MUL2", "category": "GDL Transformations", "kind": "command", "note": "Scales in 2D"}
+{"name": "ROT", "category": "GDL Transformations", "kind": "command", "note": "Rotates about an arbitrary axis"}
+{"name": "ROTX", "category": "GDL Transformations", "kind": "command", "note": "Rotates about X axis"}
+{"name": "ROTY", "category": "GDL Transformations", "kind": "command", "note": "Rotates about Y axis"}
+{"name": "ROTZ", "category": "GDL Transformations", "kind": "command", "note": "Rotates about Z axis"}
+{"name": "ROT2", "category": "GDL Transformations", "kind": "command", "note": "Rotates in 2D"}
+{"name": "XFORM", "category": "GDL Transformations", "kind": "command", "note": "Applies a full transformation matrix"}
+{"name": "DEL", "category": "GDL Transformations", "kind": "command", "note": "Removes the last transformations"}
+{"name": "NTR", "category": "GDL Transformations", "kind": "command", "note": "Returns the number of active transformations"}
+{"name": "LINE2", "category": "GDL 2D Shapes", "kind": "command", "note": "Straight 2D line"}
+{"name": "RECT2", "category": "GDL 2D Shapes", "kind": "command", "note": "2D rectangle"}
+{"name": "POLY2", "category": "GDL 2D Shapes", "kind": "command", "note": "2D polygon outline or fill"}
+{"name": "POLY2_A", "category": "GDL 2D Shapes", "kind": "command", "note": "2D polygon with area attributes"}
+{"name": "POLY2_B", "category": "GDL 2D Shapes", "kind": "command", "note": "2D polygon with fill pens and orientation"}
+{"name": "ARC2", "category": "GDL 2D Shapes", "kind": "command", "note": "2D arc by centre, radius and angles"}
+{"name": "CIRCLE2", "category": "GDL 2D Shapes", "kind": "command", "note": "2D circle"}
+{"name": "SPLINE2", "category": "GDL 2D Shapes", "kind": "command", "note": "2D spline through points"}
+{"name": "SPLINE2A", "category": "GDL 2D Shapes", "kind": "command", "note": "2D spline with tangent control"}
+{"name": "HOTSPOT2", "category": "GDL 2D Shapes", "kind": "command", "note": "Placed snap and edit point in 2D"}
+{"name": "HOTSPOT", "category": "GDL 3D Shapes", "kind": "command", "note": "Placed snap and edit point in 3D"}
+{"name": "HOTLINE2", "category": "GDL 2D Shapes", "kind": "command", "note": "Snap line in 2D"}
+{"name": "HOTLINE", "category": "GDL 3D Shapes", "kind": "command", "note": "Snap line in 3D"}
+{"name": "HOTARC2", "category": "GDL 2D Shapes", "kind": "command", "note": "Snap arc in 2D"}
+{"name": "TEXT2", "category": "GDL 2D Text", "kind": "command", "note": "2D text string"}
+{"name": "RICHTEXT2", "category": "GDL 2D Text", "kind": "command", "note": "2D formatted text block"}
+{"name": "PROJECT2", "category": "GDL 2D Shapes", "kind": "command", "note": "Projects the 3D model to 2D symbol"}
+{"name": "FRAGMENT2", "category": "GDL 2D Shapes", "kind": "command", "note": "Places a stored fill fragment"}
+{"name": "PICTURE2", "category": "GDL 2D Shapes", "kind": "command", "note": "Places a picture in the 2D symbol"}
+{"name": "SECT_FILL", "category": "GDL 2D Shapes", "kind": "command", "note": "Defines section fill for cut surfaces"}
+{"name": "SECT_ATTRS", "category": "GDL 2D Shapes", "kind": "command", "note": "Defines pens and line types for section view"}
+{"name": "FILL", "category": "GDL Attributes", "kind": "command", "note": "Selects fill type for subsequent commands"}
+{"name": "PEN", "category": "GDL Attributes", "kind": "command", "note": "Selects pen"}
+{"name": "MATERIAL", "category": "GDL Attributes", "kind": "command", "note": "Selects material"}
+{"name": "LINE_TYPE", "category": "GDL Attributes", "kind": "command", "note": "Selects line type"}
+{"name": "STYLE", "category": "GDL Attributes", "kind": "command", "note": "Selects text style"}
+{"name": "SET FILL", "category": "GDL Attributes", "kind": "command", "note": "Stores the current fill for later use"}
+{"name": "SET MATERIAL", "category": "GDL Attributes", "kind": "command", "note": "Stores a material for later reference"}
+{"name": "SET STYLE", "category": "GDL Attributes", "kind": "command", "note": "Stores text style for later reference"}
+{"name": "DEFINE FILL", "category": "GDL Attributes", "kind": "command", "note": "Defines a pattern fill in the script"}
+{"name": "DEFINE FILLA", "category": "GDL Attributes", "kind": "command", "note": "Defines a fill with angle and spacing"}
+{"name": "DEFINE LINE_TYPE", "category": "GDL Attributes", "kind": "command", "note": "Defines a dashed line type in the script"}
+{"name": "DEFINE SYMBOL_LINE", "category": "GDL Attributes", "kind": "command", "note": "Defines a line type made of symbols"}
+{"name": "DEFINE MATERIAL", "category": "GDL Attributes", "kind": "command", "note": "Defines a surface in the script"}
+{"name": "DEFINE TEXTURE", "category": "GDL Attributes", "kind": "command", "note": "Defines a texture in the script"}
+{"name": "DEFINE STYLE", "category": "GDL Attributes", "kind": "command", "note": "Defines text style in the script"}
+{"name": "RESOL", "category": "GDL 3D Settings", "kind": "command", "note": "Sets circle approximation segments"}
+{"name": "TOLER", "category": "GDL 3D Settings", "kind": "command", "note": "Sets arc approximation tolerance"}
+{"name": "SHADOW", "category": "GDL 3D Settings", "kind": "command", "note": "Controls shadow casting of shapes"}
+{"name": "MODEL", "category": "GDL 3D Settings", "kind": "command", "note": "Switches wireframe, surface or solid model type"}
+{"name": "LIGHT", "category": "GDL Lighting", "kind": "command", "note": "Defines a light source"}
+{"name": "IF", "category": "GDL Control", "kind": "command", "note": "Conditional branch"}
+{"name": "ELSE", "category": "GDL Control", "kind": "command", "note": "Alternative branch of a conditional"}
+{"name": "ENDIF", "category": "GDL Control", "kind": "command", "note": "Ends a conditional block"}
+{"name": "FOR", "category": "GDL Control", "kind": "command", "note": "Counting loop"}
+{"name": "NEXT", "category": "GDL Control", "kind": "command", "note": "Ends a FOR loop"}
+{"name": "WHILE", "category": "GDL Control", "kind": "command", "note": "Loop while condition holds"}
+{"name": "ENDWHILE", "category": "GDL Control", "kind": "command", "note": "Ends a WHILE loop"}
+{"name": "REPEAT", "category": "GDL Control", "kind": "command", "note": "Loop until condition becomes true"}
+{"name": "UNTIL", "category": "GDL Control", "kind": "command", "note": "Condition ending a REPEAT loop"}
+{"name": "GOSUB", "category": "GDL Control", "kind": "command", "note": "Calls a labelled subroutine"}
+{"name": "RETURN", "category": "GDL Control", "kind": "command", "note": "Returns from a subroutine"}
+{"name": "GOTO", "category": "GDL Control", "kind": "command", "note": "Jumps to a label"}
+{"name": "CALL", "category": "GDL Control", "kind": "command", "note": "Calls another library part"}
+{"name": "DEFINE", "category": "GDL Control", "kind": "command", "note": "Defines a macro-like constant"}
+{"name": "DIM", "category": "GDL Control", "kind": "command", "note": "Declares an array variable"}
+{"name": "PARAMETERS", "category": "GDL Control", "kind": "command", "note": "Assigns parameter values in the parameter script"}
+{"name": "VALUES", "category": "GDL Control", "kind": "command", "note": "Defines allowed values for a parameter"}
+{"name": "HIDEPARAMETER", "category": "GDL Control", "kind": "command", "note": "Hides a parameter in the settings dialog"}
+{"name": "INPUT", "category": "GDL I/O", "kind": "command", "note": "Reads values from an open channel"}
+{"name": "OUTPUT", "category": "GDL I/O", "kind": "command", "note": "Writes values to an open channel"}
+{"name": "PRINT", "category": "GDL I/O", "kind": "command", "note": "Writes values to the report window"}
+{"name": "APPLICATION_QUERY", "category": "GDL Queries", "kind": "command", "note": "Queries application, library or project data"}
+{"name": "LIBRARYGLOBAL", "category": "GDL Queries", "kind": "command", "note": "Reads a global value from another library part"}
+{"name": "STR", "category": "GDL Functions", "kind": "command", "note": "Formats a number as a string"}
+{"name": "STRLEN", "category": "GDL Functions", "kind": "command", "note": "Returns string length"}
+{"name": "STRSTR", "category": "GDL Functions", "kind": "command", "note": "Finds a substring position"}
+{"name": "STRSUB", "category": "GDL Functions", "kind": "command", "note": "Extracts part of a string"}
+{"name": "VARDIM1", "category": "GDL Functions", "kind": "command", "note": "Returns the first dimension of an array"}
+{"name": "VARDIM2", "category": "GDL Functions", "kind": "command", "note": "Returns the second dimension of an array"}
+{"name": "ROUND_INT", "category": "GDL Functions", "kind": "command", "note": "Rounds to nearest integer"}
+{"name": "GLOB_SCALE", "category": "GDL Globals", "kind": "setting", "note": "Drawing scale in effect"}
+{"name": "GLOB_CONTEXT", "category": "GDL Globals", "kind": "setting", "note": "Context where the object is evaluated"}
+{"name": "GLOB_VIEW_TYPE", "category": "GDL Globals", "kind": "setting", "note": "Kind of view being drawn"}
+{"name": "GLOB_ID", "category": "GDL Globals", "kind": "setting", "note": "Library part identifier"}
+{"name": "GLOB_ELEVATION", "category": "GDL Globals", "kind": "setting", "note": "Elevation of the placed object"}
+{"name": "GLOB_STRUCTURE_DISPLAY", "category": "GDL Globals", "kind": "setting", "note": "Partial structure display state"}
+{"name": "GLOB_SCRIPT_TYPE", "category": "GDL Globals", "kind": "setting", "note": "Which script is currently running"}
+{"name": "GLOB_NORTH_DIR", "category": "GDL Globals", "kind": "setting", "note": "North direction angle"}
+{"name": "GLOB_USER_ID", "category": "GDL Globals", "kind": "setting", "note": "Id of the user in teamwork"}
+{"name": "WALLHOLE", "category": "GDL Opening", "kind": "command", "note": "Defines a hole to cut in the host wall"}
+{"name": "WALLBLOCK", "category": "GDL Opening", "kind": "command", "note": "Defines a block added to the wall"}
+{"name": "WALLLINE2", "category": "GDL Opening", "kind": "command", "note": "Wall relative 2D line"}
+{"name": "WALLARC2", "category": "GDL Opening", "kind": "command", "note": "Wall relative 2D arc"}
+{"name": "WALLPOLY2", "category": "GDL Opening", "kind": "command", "note": "Wall relative 2D polygon"}
+{"name": "CUTPLANE", "category": "GDL Cutting", "kind": "command", "note": "Cuts the shape with an infinite plane"}
+{"name": "CUTPOLY", "category": "GDL Cutting", "kind": "command", "note": "Cuts shapes with a polygonal prism"}
+{"name": "CUTFORM", "category": "GDL Cutting", "kind": "command", "note": "Cuts shapes with a defined form"}
+{"name": "CUTSHAPE", "category": "GDL Cutting", "kind": "command", "note": "Cuts shapes with a body"}
+{"name": "CUTEND", "category": "GDL Cutting", "kind": "command", "note": "Ends a cut region"}
+{"name": "Master Script", "category": "GDL Scripts", "kind": "editor", "note": "Script run before all others in the object"}
+{"name": "2D Script", "category": "GDL Scripts", "kind": "editor", "note": "Script generating the floor plan symbol"}
+{"name": "3D Script", "category": "GDL Scripts", "kind": "editor", "note": "Script generating the model geometry"}
+{"name": "Parameter Script", "category": "GDL Scripts", "kind": "editor", "note": "Script setting parameter values and ranges"}
+{"name": "Interface Script", "category": "GDL Scripts", "kind": "editor", "note": "Script building the custom settings dialog"}
+{"name": "Property Script", "category": "GDL Scripts", "kind": "editor", "note": "Script exposing property data for listing"}
+{"name": "Forward Migration Script", "category": "GDL Scripts", "kind": "editor", "note": "Script upgrading old objects to new parameters"}
+{"name": "Backward Migration Script", "category": "GDL Scripts", "kind": "editor", "note": "Script downgrading objects to old parameters"}
+{"name": "Parameter Type Length", "category": "GDL Parameters", "kind": "setting", "note": "Length value type"}
+{"name": "Parameter Type Angle", "category": "GDL Parameters", "kind": "setting", "note": "Angle value type"}
+{"name": "Parameter Type Integer", "category": "GDL Parameters", "kind": "setting", "note": "Whole number value type"}
+{"name": "Parameter Type Real Number", "category": "GDL Parameters", "kind": "setting", "note": "Decimal number value type"}
+{"name": "Parameter Type Boolean", "category": "GDL Parameters", "kind": "setting", "note": "On/off value type"}
+{"name": "Parameter Type String", "category": "GDL Parameters", "kind": "setting", "note": "Text value type"}
+{"name": "Parameter Type Material", "category": "GDL Parameters", "kind": "setting", "note": "Surface chooser value type"}
+{"name": "Parameter Type Fill", "category": "GDL Parameters", "kind": "setting", "note": "Fill chooser value type"}
+{"name": "Parameter Type Line Type", "category": "GDL Parameters", "kind": "setting", "note": "Line type chooser value type"}
+{"name": "Parameter Type Pen Color", "category": "GDL Parameters", "kind": "setting", "note": "Pen chooser value type"}
+{"name": "Parameter Type Building Material", "category": "GDL Parameters", "kind": "setting", "note": "Building material chooser value type"}
+{"name": "Parameter Type Profile", "category": "GDL Parameters", "kind": "setting", "note": "Profile chooser value type"}
+{"name": "Parameter Type Separator", "category": "GDL Parameters", "kind": "setting", "note": "Visual divider in parameter list"}
+{"name": "Parameter Type Title", "category": "GDL Parameters", "kind": "setting", "note": "Heading row in parameter list"}
+{"name": "Parameter Array", "category": "GDL Parameters", "kind": "feature", "note": "One or two dimensional list of values"}
+{"name": "Parameter Flags", "category": "GDL Parameters", "kind": "setting", "note": "Child, bold, unique or hidden marks"}
+{"name": "Library Part Preview Picture", "category": "GDL Object Editor", "kind": "feature", "note": "Image used in the library list"}
+{"name": "Library Part Keywords", "category": "GDL Object Editor", "kind": "feature", "note": "Search words stored with a library part"}
+{"name": "Library Part Description", "category": "GDL Object Editor", "kind": "feature", "note": "Descriptive text stored with a library part"}
+{"name": "Library Part Subtype", "category": "GDL Object Editor", "kind": "setting", "note": "Role of the object such as door or label"}
+{"name": "Library Part Placeable Flag", "category": "GDL Object Editor", "kind": "setting", "note": "Whether the object can be placed with the tool"}
+{"name": "Library Part Password Protection", "category": "GDL Object Editor", "kind": "setting", "note": "Locks scripts of a library part"}
+{"name": "Library Part Check Script", "category": "GDL Object Editor", "kind": "command", "note": "Reports script errors"}
+{"name": "Library Part Maker", "category": "Library", "kind": "tool", "note": "Utility converting library parts to current versions and checking"}
+{"name": "Library Part Maker Save Format", "category": "Library Part Maker", "kind": "setting", "note": "Chooses binary or XML library part save"}
+{"name": "Library Container File", "category": "Library", "kind": "feature", "note": "Packed library archive format"}
+{"name": "Component Assignment", "category": "Library Part Maker", "kind": "feature", "note": "Assigns building material and quantities to parts"}
+{"name": "Custom Property Scheme", "category": "Library Part Maker", "kind": "feature", "note": "Defines data columns for library part listing"}
+{"name": "Library Part Property Import Excel", "category": "Library Part Maker", "kind": "command", "note": "Reads property data from spreadsheet"}
+{"name": "Library Part 3D View Window", "category": "GDL Object Editor", "kind": "tool", "note": "Window showing the model result of a script"}
+{"name": "Library Part 2D View Window", "category": "GDL Object Editor", "kind": "tool", "note": "Window showing the plan symbol result"}
+{"name": "PARAM-O", "category": "Library", "kind": "tool", "note": "Graphical editor to build parametric library parts"}
+{"name": "PARAM-O Node Types", "category": "PARAM-O", "kind": "feature", "note": "Building blocks combined in its graph"}
+{"name": "Archicad Library", "category": "Library", "kind": "feature", "note": "Standard library of objects and attributes"}
+{"name": "Embedded Library", "category": "Library", "kind": "feature", "note": "Library stored inside the project file"}
+{"name": "Linked Library", "category": "Library", "kind": "feature", "note": "External library folder or file linked to a project"}
+{"name": "BIMcloud Library", "category": "Library", "kind": "feature", "note": "Library hosted on the server for teams"}
+{"name": "Library Loading Report", "category": "Library", "kind": "feature", "note": "List of problems found when libraries load"}
+{"name": "Object Subtype Door", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a door"}
+{"name": "Object Subtype Window", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a window"}
+{"name": "Object Subtype Zone Stamp", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a zone label"}
+{"name": "Object Subtype Label", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a label"}
+{"name": "Object Subtype Marker", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a view marker"}
+{"name": "Object Subtype Light", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part acting as a lamp"}
+{"name": "Object Subtype Stair Component", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part used inside stair parts"}
+{"name": "Object Subtype Railing Component", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part used inside railing parts"}
+{"name": "Object Subtype Curtain Wall Component", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part used inside curtain wall"}
+{"name": "Object Subtype Dimension Marker", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part used as dimension end marker"}
+{"name": "Object Subtype Level Dimension", "category": "Library Part Subtypes", "kind": "feature", "note": "Library part used as a level dimension"}
+{"name": "Library Furniture", "category": "Archicad Library", "kind": "feature", "note": "Seating, tables, storage and similar objects (uncertain)"}
+{"name": "Library Lighting", "category": "Archicad Library", "kind": "feature", "note": "Light fixtures and lamps (uncertain)"}
+{"name": "Library Plants", "category": "Archicad Library", "kind": "feature", "note": "Trees and shrubs (uncertain)"}
+{"name": "Library People", "category": "Archicad Library", "kind": "feature", "note": "Human figures (uncertain)"}
+{"name": "Library Vehicles", "category": "Archicad Library", "kind": "feature", "note": "Cars and other vehicles (uncertain)"}
+{"name": "Library Bathroom Fixtures", "category": "Archicad Library", "kind": "feature", "note": "Sanitary equipment (uncertain)"}
+{"name": "Library Kitchen Equipment", "category": "Archicad Library", "kind": "feature", "note": "Cabinets and appliances (uncertain)"}
+{"name": "Library Structural Elements", "category": "Archicad Library", "kind": "feature", "note": "Footings, steel and concrete parts (uncertain)"}
+{"name": "Library Site Elements", "category": "Archicad Library", "kind": "feature", "note": "Fences, roads and landscape parts (uncertain)"}
+{"name": "Library Annotation Symbols", "category": "Archicad Library", "kind": "feature", "note": "Markers, stamps, north arrows (uncertain)"}
+{"name": "Library MEP Parts", "category": "Archicad Library", "kind": "feature", "note": "HVAC, plumbing and electrical parts (uncertain)"}
+{"name": "Library Stair Parts", "category": "Archicad Library", "kind": "feature", "note": "Treads, risers, posts for stair tool (uncertain)"}
+{"name": "Library Railing Parts", "category": "Archicad Library", "kind": "feature", "note": "Rails and balusters for railing tool (uncertain)"}
+{"name": "Library Curtain Wall Parts", "category": "Archicad Library", "kind": "feature", "note": "Frames and panels for curtain wall (uncertain)"}
+{"name": "Library Door Types", "category": "Archicad Library", "kind": "feature", "note": "Entrance, interior, garage and special doors (uncertain)"}
+{"name": "Library Window Types", "category": "Archicad Library", "kind": "feature", "note": "Casement, fixed, sliding windows (uncertain)"}
+{"name": "Library Skylights", "category": "Archicad Library", "kind": "feature", "note": "Roof window objects (uncertain)"}
+{"name": "Library Textures", "category": "Archicad Library", "kind": "feature", "note": "Bitmap files used by surfaces (uncertain)"}
+{"name": "API.IsAlive", "category": "JSON API", "kind": "command", "note": "Checks whether the application answers commands"}
+{"name": "API.GetProductInfo", "category": "JSON API", "kind": "command", "note": "Returns version and language of the running program"}
+{"name": "API.GetArchicadLocation", "category": "JSON API", "kind": "command", "note": "Returns the folder the program is installed in"}
+{"name": "API.QuitArchicad", "category": "JSON API", "kind": "command", "note": "Closes the program remotely"}
+{"name": "API.GetAllElements", "category": "JSON API", "kind": "command", "note": "Lists identifiers of all elements"}
+{"name": "API.GetElementsByType", "category": "JSON API", "kind": "command", "note": "Lists identifiers of elements of one type"}
+{"name": "API.GetSelectedElements", "category": "JSON API", "kind": "command", "note": "Lists identifiers of the current selection"}
+{"name": "API.GetElementsByClassification", "category": "JSON API", "kind": "command", "note": "Lists elements assigned to a classification item (uncertain)"}
+{"name": "API.GetTypesOfElements", "category": "JSON API", "kind": "command", "note": "Returns element types for given identifiers"}
+{"name": "API.GetDetailsOfElements", "category": "JSON API", "kind": "command", "note": "Returns geometry details of elements"}
+{"name": "API.GetSubelementsOfHierarchicalElements", "category": "JSON API", "kind": "command", "note": "Returns parts of stairs, railings or curtain walls"}
+{"name": "API.Get2DBoundingBoxes", "category": "JSON API", "kind": "command", "note": "Returns plan bounding boxes of elements"}
+{"name": "API.Get3DBoundingBoxes", "category": "JSON API", "kind": "command", "note": "Returns model bounding boxes of elements"}
+{"name": "API.GetGDLParametersOfElements", "category": "JSON API", "kind": "command", "note": "Reads library part parameters of elements"}
+{"name": "API.SetGDLParametersOfElements", "category": "JSON API", "kind": "command", "note": "Writes library part parameters of elements"}
+{"name": "API.GetAllPropertyIds", "category": "JSON API", "kind": "command", "note": "Lists identifiers of built-in and user properties"}
+{"name": "API.GetPropertyIds", "category": "JSON API", "kind": "command", "note": "Finds property identifiers by name"}
+{"name": "API.GetPropertyValuesOfElements", "category": "JSON API", "kind": "command", "note": "Reads property values of elements"}
+{"name": "API.SetPropertyValuesOfElements", "category": "JSON API", "kind": "command", "note": "Writes property values of elements"}
+{"name": "API.CreatePropertyGroups", "category": "JSON API", "kind": "command", "note": "Creates property groups"}
+{"name": "API.CreatePropertyDefinitions", "category": "JSON API", "kind": "command", "note": "Creates property definitions"}
+{"name": "API.DeletePropertyGroups", "category": "JSON API", "kind": "command", "note": "Removes property groups"}
+{"name": "API.DeletePropertyDefinitions", "category": "JSON API", "kind": "command", "note": "Removes property definitions"}
+{"name": "API.GetAllClassificationSystems", "category": "JSON API", "kind": "command", "note": "Lists available classification systems"}
+{"name": "API.GetAllClassificationsInSystem", "category": "JSON API", "kind": "command", "note": "Lists items of one classification system"}
+{"name": "API.GetClassificationsOfElements", "category": "JSON API", "kind": "command", "note": "Reads classification assignment of elements"}
+{"name": "API.SetClassificationsOfElements", "category": "JSON API", "kind": "command", "note": "Writes classification assignment of elements"}
+{"name": "API.GetAttributesByType", "category": "JSON API", "kind": "command", "note": "Lists attributes of a given kind"}
+{"name": "API.GetLayerAttributes", "category": "JSON API", "kind": "command", "note": "Reads layer attribute data"}
+{"name": "API.GetBuildingMaterialAttributes", "category": "JSON API", "kind": "command", "note": "Reads building material attribute data"}
+{"name": "API.GetCompositeAttributes", "category": "JSON API", "kind": "command", "note": "Reads composite attribute data"}
+{"name": "API.GetFillAttributes", "category": "JSON API", "kind": "command", "note": "Reads fill attribute data"}
+{"name": "API.GetLineAttributes", "category": "JSON API", "kind": "command", "note": "Reads line type attribute data"}
+{"name": "API.GetSurfaceAttributes", "category": "JSON API", "kind": "command", "note": "Reads surface attribute data"}
+{"name": "API.GetProfileAttributes", "category": "JSON API", "kind": "command", "note": "Reads profile attribute data"}
+{"name": "API.GetPenTableAttributes", "category": "JSON API", "kind": "command", "note": "Reads pen set attribute data"}
+{"name": "API.GetZoneCategoryAttributes", "category": "JSON API", "kind": "command", "note": "Reads zone category attribute data"}
+{"name": "API.GetLayerCombinationAttributes", "category": "JSON API", "kind": "command", "note": "Reads layer combination attribute data (uncertain)"}
+{"name": "API.CreateLayerAttributes", "category": "JSON API", "kind": "command", "note": "Creates layers"}
+{"name": "API.CreateBuildingMaterialAttributes", "category": "JSON API", "kind": "command", "note": "Creates building materials"}
+{"name": "API.CreateCompositeAttributes", "category": "JSON API", "kind": "command", "note": "Creates composites"}
+{"name": "API.CreateSurfaceAttributes", "category": "JSON API", "kind": "command", "note": "Creates surfaces"}
+{"name": "API.GetStories", "category": "JSON API", "kind": "command", "note": "Reads story definitions"}
+{"name": "API.SetStories", "category": "JSON API", "kind": "command", "note": "Writes story definitions"}
+{"name": "API.GetNavigatorItemTree", "category": "JSON API", "kind": "command", "note": "Reads project map and view map trees"}
+{"name": "API.GetViewSettings", "category": "JSON API", "kind": "command", "note": "Reads settings of navigator views"}
+{"name": "API.SetViewSettings", "category": "JSON API", "kind": "command", "note": "Writes settings of navigator views"}
+{"name": "API.GetPublisherSetNames", "category": "JSON API", "kind": "command", "note": "Lists names of publisher sets"}
+{"name": "API.PublishPublisherSet", "category": "JSON API", "kind": "command", "note": "Publishes a named publisher set"}
+{"name": "API.UpdateDrawings", "category": "JSON API", "kind": "command", "note": "Refreshes placed drawings"}
+{"name": "API.CreateColumns", "category": "JSON API", "kind": "command", "note": "Creates column elements"}
+{"name": "API.CreateSlabs", "category": "JSON API", "kind": "command", "note": "Creates slab elements"}
+{"name": "API.CreateZones", "category": "JSON API", "kind": "command", "note": "Creates zone elements"}
+{"name": "API.CreateMeshes", "category": "JSON API", "kind": "command", "note": "Creates mesh elements"}
+{"name": "API.CreatePolylines", "category": "JSON API", "kind": "command", "note": "Creates polyline elements"}
+{"name": "API.CreateObjects", "category": "JSON API", "kind": "command", "note": "Creates library object elements"}
+{"name": "API.DeleteElements", "category": "JSON API", "kind": "command", "note": "Deletes elements by identifier"}
+{"name": "API.MoveElements", "category": "JSON API", "kind": "command", "note": "Moves elements by a vector"}
+{"name": "API.ChangeSelectionOfElements", "category": "JSON API", "kind": "command", "note": "Adds or removes elements from the selection"}
+{"name": "API.HighlightElements", "category": "JSON API", "kind": "command", "note": "Colours given elements for visual feedback"}
+{"name": "API.GetConnectedElements", "category": "JSON API", "kind": "command", "note": "Lists elements connected to a given element (uncertain)"}
+{"name": "API.GetElementsRelatedToZones", "category": "JSON API", "kind": "command", "note": "Lists elements bounding or inside zones (uncertain)"}
+{"name": "API.GetZoneBoundaries", "category": "JSON API", "kind": "command", "note": "Returns the boundary of zones (uncertain)"}
+{"name": "API.GetProjectInfo", "category": "JSON API", "kind": "command", "note": "Reads project information fields"}
+{"name": "API.SetProjectInfoField", "category": "JSON API", "kind": "command", "note": "Writes a project information field"}
+{"name": "API.GetLibraries", "category": "JSON API", "kind": "command", "note": "Lists loaded libraries"}
+{"name": "API.ReloadLibraries", "category": "JSON API", "kind": "command", "note": "Reloads libraries from disk"}
+{"name": "API.GetHotlinks", "category": "JSON API", "kind": "command", "note": "Lists hotlink modules and instances"}
+{"name": "API.TeamworkReceive", "category": "JSON API", "kind": "command", "note": "Receives changes in a shared project"}
+{"name": "API.TeamworkSend", "category": "JSON API", "kind": "command", "note": "Sends changes in a shared project"}
+{"name": "Python ACConnection", "category": "Python API", "kind": "feature", "note": "Entry object connecting to a running program"}
+{"name": "Python ACConnection connect", "category": "Python API", "kind": "command", "note": "Connects to a program instance on a port"}
+{"name": "Python commands object", "category": "Python API", "kind": "feature", "note": "Object exposing each JSON command as a method"}
+{"name": "Python types object", "category": "Python API", "kind": "feature", "note": "Object exposing typed data classes"}
+{"name": "Python utilities object", "category": "Python API", "kind": "feature", "note": "Helper functions wrapping common command sequences"}
+{"name": "Python ElementId", "category": "Python API", "kind": "feature", "note": "Wrapper type for element identifiers"}
+{"name": "Python PropertyId", "category": "Python API", "kind": "feature", "note": "Wrapper type for property identifiers"}
+{"name": "Python AttributeId", "category": "Python API", "kind": "feature", "note": "Wrapper type for attribute identifiers"}
+{"name": "Python ElementType", "category": "Python API", "kind": "feature", "note": "Enumeration of element kinds"}
+{"name": "Python releases submodule", "category": "Python API", "kind": "feature", "note": "Command sets pinned to specific program versions (uncertain)"}
+{"name": "JSON command schema", "category": "JSON API", "kind": "feature", "note": "Machine-readable description of each command"}
+{"name": "JSON API Port 19723", "category": "JSON API", "kind": "setting", "note": "Default network port of the command interface"}
+{"name": "Add-On API Development Kit", "category": "Add-On API", "kind": "tool", "note": "SDK to build native add-ons"}
+{"name": "ACAPI_Element_Create", "category": "Add-On API", "kind": "command", "note": "Creates an element from a data structure"}
+{"name": "ACAPI_Element_Change", "category": "Add-On API", "kind": "command", "note": "Modifies existing element"}
+{"name": "ACAPI_Element_Get", "category": "Add-On API", "kind": "command", "note": "Reads an element"}
+{"name": "ACAPI_Element_Delete", "category": "Add-On API", "kind": "command", "note": "Deletes elements"}
+{"name": "ACAPI_Element_Select", "category": "Add-On API", "kind": "command", "note": "Changes the selection"}
+{"name": "ACAPI_Element_GetMemo", "category": "Add-On API", "kind": "command", "note": "Reads variable length element data"}
+{"name": "ACAPI_Element_GetDefaults", "category": "Add-On API", "kind": "command", "note": "Reads default settings of a tool"}
+{"name": "ACAPI_Element_Tool", "category": "Add-On API", "kind": "command", "note": "Applies tool operations such as group or lock"}
+{"name": "ACAPI_Selection_Get", "category": "Add-On API", "kind": "command", "note": "Reads the current selection"}
+{"name": "ACAPI_Attribute_Get", "category": "Add-On API", "kind": "command", "note": "Reads an attribute"}
+{"name": "ACAPI_Attribute_Create", "category": "Add-On API", "kind": "command", "note": "Creates an attribute"}
+{"name": "ACAPI_LibraryPart_Search", "category": "Add-On API", "kind": "command", "note": "Searches library parts by name (uncertain)"}
+{"name": "ACAPI_LibraryPart_GetParams", "category": "Add-On API", "kind": "command", "note": "Reads parameters of a library part (uncertain)"}
+{"name": "ACAPI_LibraryPart_Create", "category": "Add-On API", "kind": "command", "note": "Creates a library part (uncertain)"}
+{"name": "ACAPI_Property_GetPropertyDefinition", "category": "Add-On API", "kind": "command", "note": "Reads a property definition"}
+{"name": "ACAPI_Property_GetPropertyValue", "category": "Add-On API", "kind": "command", "note": "Reads a property value of an element"}
+{"name": "ACAPI_Classification_GetClassificationSystems", "category": "Add-On API", "kind": "command", "note": "Lists classification systems"}
+{"name": "ACAPI_CallUndoableCommand", "category": "Add-On API", "kind": "command", "note": "Wraps changes as one undo step"}
+{"name": "ACAPI_Notification_CatchSelectionChange", "category": "Add-On API", "kind": "command", "note": "Registers a callback for selection changes"}
+{"name": "ACAPI_Element_AttachObserver", "category": "Add-On API", "kind": "command", "note": "Receives notifications about element changes"}
+{"name": "ACAPI_Teamwork", "category": "Add-On API", "kind": "feature", "note": "Functions for reservation and project sharing"}
+{"name": "ACAPI_Navigator", "category": "Add-On API", "kind": "feature", "note": "Functions for navigator tree access"}
+{"name": "ACAPI_Database", "category": "Add-On API", "kind": "feature", "note": "Functions for switching drawing databases"}
+{"name": "ACAPI_Automate", "category": "Add-On API", "kind": "feature", "note": "Functions that run built-in commands from add-ons"}
+{"name": "ACAPI_Interface", "category": "Add-On API", "kind": "feature", "note": "Functions for dialog and palette integration"}
+{"name": "ACAPI_Environment", "category": "Add-On API", "kind": "feature", "note": "Functions to read program environment data"}
+{"name": "ACAPI_Goodies", "category": "Add-On API", "kind": "feature", "note": "Miscellaneous helper functions"}
+{"name": "Add-On Command Registration", "category": "Add-On API", "kind": "feature", "note": "Exposes add-on functions to the JSON interface"}
+{"name": "Add-On Custom Element Type", "category": "Add-On API", "kind": "feature", "note": "Add-on defined element kinds"}
+{"name": "Add-On Palette", "category": "Add-On API", "kind": "feature", "note": "Floating panel provided by an add-on"}
+{"name": "Add-On Dialog Resources", "category": "Add-On API", "kind": "feature", "note": "Resource files describing add-on dialogs"}
+{"name": "GDL Add-On Interface", "category": "Add-On API", "kind": "feature", "note": "Lets scripts call add-on functions"}
+{"name": "Grasshopper Archicad Components", "category": "Python API", "kind": "feature", "note": "Components that read and write elements from Grasshopper"}
+{"name": "MCP Server", "category": "AI", "kind": "feature", "note": "Model Context Protocol interface for assistants"}
+{"name": "AI Assistant", "category": "AI", "kind": "tool", "note": "Chat helper integrated in the program"}
+{"name": "AI Visualizer", "category": "AI", "kind": "tool", "note": "Generates concept images from model views"}
+{"name": "Offset Edge", "category": "Pet Palette > Polygon", "kind": "command", "note": "Moves a polygon edge parallel to itself"}
+{"name": "Insert Node", "category": "Pet Palette > Polygon", "kind": "command", "note": "Adds a vertex on an edge"}
+{"name": "Delete Node", "category": "Pet Palette > Polygon", "kind": "command", "note": "Removes a vertex of a polygon"}
+{"name": "Curved Edge Editing", "category": "Pet Palette > Polygon", "kind": "command", "note": "Turns a straight edge into an arc and adjusts it"}
+{"name": "Add to Polygon", "category": "Pet Palette > Polygon", "kind": "command", "note": "Merges another area into the polygon"}
+{"name": "Subtract from Polygon", "category": "Pet Palette > Polygon", "kind": "command", "note": "Removes an area from the polygon"}
+{"name": "Polygon Corner Fillet", "category": "Pet Palette > Polygon", "kind": "command", "note": "Rounds a polygon corner"}
+{"name": "Polygon Corner Chamfer", "category": "Pet Palette > Polygon", "kind": "command", "note": "Bevels a polygon corner"}
+{"name": "Move Node", "category": "Pet Palette > Polygon", "kind": "command", "note": "Moves a vertex"}
+{"name": "Pet Palette Move Edge", "category": "Pet Palette > Polygon", "kind": "command", "note": "Drags an edge perpendicular to its direction"}
+{"name": "Perpendicular Guide Line", "category": "Snap Guides", "kind": "feature", "note": "Guide perpendicular to an edge from the cursor"}
+{"name": "Parallel Guide Line", "category": "Snap Guides", "kind": "feature", "note": "Guide parallel to an edge from the cursor"}
+{"name": "Tangent Guide Line", "category": "Snap Guides", "kind": "feature", "note": "Guide tangent to a circle or arc"}
+{"name": "Intersection Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps to crossing of two edges"}
+{"name": "Perpendicular Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps to perpendicular foot on an edge"}
+{"name": "Midpoint Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps to the centre of an edge"}
+{"name": "Tangent Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps to tangent point on a curve"}
+{"name": "Nearest Point on Edge Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps to any point along an edge"}
+{"name": "Gravity Snap", "category": "Snap Points", "kind": "feature", "note": "Snaps cursor to nearest hot edge or node"}
+{"name": "Coordinate Input Relative Polar", "category": "Tracker", "kind": "feature", "note": "Typed distance and angle from last point"}
+{"name": "Coordinate Input Absolute", "category": "Tracker", "kind": "feature", "note": "Typed X and Y coordinate values"}
+{"name": "Tracker Origin Reset", "category": "Tracker", "kind": "command", "note": "Resets relative input origin"}
+{"name": "Ghost Story", "category": "View", "kind": "feature", "note": "Shows contents of other stories as faint overlay"}
+{"name": "Layer Combination Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses layer combination from the bar"}
+{"name": "Scale Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses drawing scale from the bar"}
+{"name": "Pen Set Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses pen set from the bar"}
+{"name": "Structure Display Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses partial structure display from the bar"}
+{"name": "Model View Options Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses model view options combination"}
+{"name": "Graphic Override Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses graphic override combination"}
+{"name": "Renovation Filter Selector", "category": "Quick Options Bar", "kind": "setting", "note": "Chooses renovation filter from the bar"}
+{"name": "Floor Plan Cut Plane Quick Setting", "category": "Quick Options Bar", "kind": "setting", "note": "Edits cut plane height from the bar"}
+{"name": "Elevation to Project Zero", "category": "Story Settings", "kind": "setting", "note": "Story elevation measured from project zero"}
+{"name": "Story Height", "category": "Story Settings", "kind": "setting", "note": "Distance between adjacent story levels"}
+{"name": "Story Name", "category": "Story Settings", "kind": "setting", "note": "Label of a story"}
+{"name": "Fly-Through Frame Rate", "category": "Fly Through", "kind": "setting", "note": "Frames per second for animation output"}
+{"name": "Render Animation", "category": "Fly Through", "kind": "command", "note": "Produces frames or video from a camera path"}
+{"name": "Render Region", "category": "Photorendering", "kind": "feature", "note": "Renders only part of the view"}
+{"name": "Image Output Size", "category": "Photorendering", "kind": "setting", "note": "Pixel dimensions of render"}
+{"name": "Anti-Aliasing", "category": "Photorendering", "kind": "setting", "note": "Smooths edges in renders"}
+{"name": "Render Output Format", "category": "Photorendering", "kind": "setting", "note": "File format of rendered image"}
+{"name": "Depth of Field", "category": "Photorendering", "kind": "feature", "note": "Camera blur effect with focus distance"}
+{"name": "Ambient Occlusion", "category": "Photorendering", "kind": "feature", "note": "Darkening in creases and contacts"}
+{"name": "Exposure Settings", "category": "Photorendering", "kind": "setting", "note": "ISO, shutter and aperture style brightness control"}
+{"name": "Photorendering Scene", "category": "Photorendering", "kind": "feature", "note": "Named set of render settings"}
+{"name": "Cineware Standard Renderer", "category": "Photorendering", "kind": "feature", "note": "Default engine for fast rendering"}
+{"name": "Cineware Physical Renderer", "category": "Photorendering", "kind": "feature", "note": "Engine simulating real camera and light"}
+{"name": "Render Image Window", "category": "Photorendering", "kind": "tool", "note": "Window showing progressive render"}
+{"name": "Sky Background", "category": "Photorendering", "kind": "setting", "note": "Procedural sky behind the model"}
+{"name": "Image Background", "category": "Photorendering", "kind": "setting", "note": "Picture used behind the model"}
+{"name": "Print Scale", "category": "Print", "kind": "setting", "note": "Output scale of a print"}
+{"name": "Fit to Page", "category": "Print", "kind": "setting", "note": "Scales printout to the page size"}
+{"name": "Print Selected Area", "category": "Print", "kind": "setting", "note": "Prints only a marked area"}
+{"name": "Print Pen Set Choice", "category": "Print", "kind": "setting", "note": "Pen set used when printing"}
+{"name": "Print Black and White", "category": "Print", "kind": "setting", "note": "Outputs colours as black and white"}
+{"name": "PDF Page Size Options", "category": "Publisher", "kind": "setting", "note": "Page size and orientation for each PDF output"}
+{"name": "Selection Set", "category": "Selections Palette", "kind": "feature", "note": "Stored list of selected elements"}
+{"name": "Selection Set Recall", "category": "Selections Palette", "kind": "command", "note": "Reselects elements of a stored set"}
+{"name": "Element Highlight in 3D", "category": "View", "kind": "feature", "note": "Shows selected elements highlighted in the 3D window"}
+{"name": "Cursor Eyedropper", "category": "Edit", "kind": "feature", "note": "Cursor state for picking up settings"}
+{"name": "Cursor Syringe", "category": "Edit", "kind": "feature", "note": "Cursor state for applying picked settings"}
+{"name": "Tooltips", "category": "Options > Work Environment", "kind": "setting", "note": "Hover help display options"}
+{"name": "Show Hairlines", "category": "On-Screen View Options", "kind": "setting", "note": "Draws lines at minimal width"}
+{"name": "Show Line Weights", "category": "On-Screen View Options", "kind": "setting", "note": "Draws pen thickness on screen"}
+{"name": "Show Fills", "category": "On-Screen View Options", "kind": "setting", "note": "Toggles hatch display on screen"}
+{"name": "Trace Opacity", "category": "Trace and Reference", "kind": "setting", "note": "Transparency of the traced reference"}
+{"name": "Trace Color", "category": "Trace and Reference", "kind": "setting", "note": "Tint colour of the trace reference"}
+{"name": "Reference Offset", "category": "Trace and Reference", "kind": "setting", "note": "Shifts reference relative to active view"}
+{"name": "Reference Drag", "category": "Trace and Reference", "kind": "command", "note": "Moves the reference content"}
+{"name": "Reference Compare Colors", "category": "Trace and Reference", "kind": "setting", "note": "Colours showing differences between active and reference"}
+{"name": "Calculation Rules", "category": "Options > Calculation Units and Rules", "kind": "setting", "note": "Rounding and calculation methods for quantities"}
+{"name": "Calculation Units Preferences", "category": "Options > Calculation Units and Rules", "kind": "setting", "note": "Units used in schedules and area calculation"}
+{"name": "Dimension Preferences", "category": "Options > Dimensions", "kind": "setting", "note": "Dimension units and standard rules"}
+{"name": "Zone Preferences", "category": "Options > Zones", "kind": "setting", "note": "Rules for zone area and volume calculation"}
+{"name": "Element Display Order", "category": "Edit", "kind": "setting", "note": "Draw order of overlapping elements"}
+{"name": "Display Order by Pen Number", "category": "Document", "kind": "setting", "note": "Orders overlapping elements by pen colour priority"}
+{"name": "Use Pen Color Priority", "category": "Document", "kind": "setting", "note": "Pen-based draw order switch"}
+{"name": "Cover Hidden Elements", "category": "Document", "kind": "feature", "note": "Fill covering elements below"}
+{"name": "Wall Skin Intersection Priority", "category": "Wall Tool", "kind": "setting", "note": "Priority ordering for skin intersection"}
+{"name": "Wall Junction Cleanup", "category": "Wall Tool", "kind": "feature", "note": "Automatic joining of intersecting walls"}
+{"name": "Basic Intersection Principle", "category": "Elements", "kind": "feature", "note": "Rule deciding how elements cut each other"}
+{"name": "Element Intersection Priority", "category": "Elements", "kind": "feature", "note": "Priority of building materials at crossings"}
+{"name": "Add Opening to Wall", "category": "Opening Tool", "kind": "command", "note": "Cuts a hole in a wall with given shape"}
+{"name": "Roof Accessory Dormer", "category": "Roof Tool", "kind": "feature", "note": "Pre-made dormer and skylight roof opening"}
+{"name": "RoofMaker", "category": "Design Extras", "kind": "tool", "note": "Creates special roofs from rules"}
+{"name": "Shell Contour Definition", "category": "Shell Tool", "kind": "feature", "note": "Defines the boundary of a shell"}
+{"name": "Composite Skin Priority", "category": "Composites", "kind": "setting", "note": "Order in which skins win at intersections"}
+{"name": "Zone Stamp", "category": "Zone Tool", "kind": "component", "note": "Label symbol showing zone data"}
+{"name": "Zone Stamp Content", "category": "Zone Tool", "kind": "setting", "note": "Fields displayed in a stamp"}
+{"name": "Label Text Autotext", "category": "Label Tool", "kind": "feature", "note": "Label content generated from fields"}
+{"name": "Keynote Label", "category": "Label Tool", "kind": "feature", "note": "Label showing keynote number and text"}
+{"name": "Keynote Autotext", "category": "Label Tool", "kind": "feature", "note": "Field showing keynote data"}
+{"name": "Open Closed Door Symbol", "category": "Floor Plan Display", "kind": "setting", "note": "Door swing shown in plan"}
+{"name": "Interior Elevation Group", "category": "Interior Elevation Tool", "kind": "feature", "note": "Four related elevations around a room"}
+{"name": "Detail Level of Door and Window Symbols", "category": "Model View Options", "kind": "setting", "note": "Simplified or detailed symbol display"}
+{"name": "Construction Elements Display", "category": "Model View Options", "kind": "setting", "note": "Show or hide joints and finishes"}
+{"name": "Curtain Wall Display Options", "category": "Model View Options", "kind": "setting", "note": "Display of frames and panels"}
+{"name": "Skin Separator Display", "category": "Model View Options", "kind": "setting", "note": "Show or hide skin separator lines"}
+{"name": "Graphic Override Rule Criteria", "category": "Graphic Overrides", "kind": "setting", "note": "Conditions of a rule"}
+{"name": "Graphic Override Style", "category": "Graphic Overrides", "kind": "setting", "note": "Appearance applied when a rule matches"}
+{"name": "Graphic Override Legend", "category": "Graphic Overrides", "kind": "feature", "note": "Legend showing rule colours"}
+{"name": "Override Combination", "category": "Graphic Overrides", "kind": "feature", "note": "Stored ordered set of rules"}
+{"name": "Renovation Status Override", "category": "Renovation", "kind": "feature", "note": "Display override per renovation status"}
+{"name": "Renovation Filter Option", "category": "Renovation", "kind": "setting", "note": "Per-status display rule inside a filter"}
+{"name": "Renovation Mapping Table", "category": "Renovation", "kind": "feature", "note": "Table mapping renovation status to element appearance"}
+{"name": "Geometry and Positioning Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page for size, position and story link"}
+{"name": "Floor Plan and Section Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page for 2D display, pens and fills"}
+{"name": "Model Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page for 3D surfaces and display"}
+{"name": "Listing and Labeling Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page for IDs, layer and structural role"}
+{"name": "Custom Settings Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page of door, window and object-specific options"}
+{"name": "Parameters Panel", "category": "Tool Settings", "kind": "setting", "note": "Settings page listing library part parameters"}
+{"name": "Find and Select Criterion Element Type", "category": "Find and Select", "kind": "setting", "note": "Filters by kind of element"}
+{"name": "Find and Select Criterion Layer", "category": "Find and Select", "kind": "setting", "note": "Filters by layer"}
+{"name": "Find and Select Criterion Pen", "category": "Find and Select", "kind": "setting", "note": "Filters by pen number"}
+{"name": "Find and Select Criterion Building Material", "category": "Find and Select", "kind": "setting", "note": "Filters by building material"}
+{"name": "Find and Select Criterion Surface", "category": "Find and Select", "kind": "setting", "note": "Filters by surface"}
+{"name": "Find and Select Criterion Story", "category": "Find and Select", "kind": "setting", "note": "Filters by story"}
+{"name": "Find and Select Criterion Library Part Name", "category": "Find and Select", "kind": "setting", "note": "Filters by name of used library part"}
+{"name": "Find and Select Criterion Property", "category": "Find and Select", "kind": "setting", "note": "Filters by property value"}
+{"name": "Find and Select Criterion Classification", "category": "Find and Select", "kind": "setting", "note": "Filters by classification item"}
+{"name": "Find and Select Add to Selection", "category": "Find and Select", "kind": "command", "note": "Adds matched elements to the current selection"}
+{"name": "Find and Select Subtract from Selection", "category": "Find and Select", "kind": "command", "note": "Removes matched elements from the current selection"}
+{"name": "Find and Select Save Criteria Set", "category": "Find and Select", "kind": "command", "note": "Stores a set of criteria for reuse"}
+{"name": "Home Story", "category": "Story Settings", "kind": "setting", "note": "Story an element is assigned to"}
+{"name": "Story Visibility", "category": "Story Settings", "kind": "setting", "note": "Which stories are shown in the floor plan window"}
+{"name": "Zone Boundary Display", "category": "Zone Tool", "kind": "setting", "note": "Shows or hides outline of zone area"}
+{"name": "Composite Skin Fill Orientation", "category": "Composites", "kind": "setting", "note": "Alignment mode of the hatch in a skin"}
+{"name": "Grid Snap Angle", "category": "Grid Options", "kind": "setting", "note": "Angle of snapping grid"}
+{"name": "Grid Spacing", "category": "Grid Options", "kind": "setting", "note": "Distance between grid points"}
+{"name": "Fine Cursor", "category": "Work Environment", "kind": "setting", "note": "Cursor size and style options"}
+{"name": "Selection Marquee Display", "category": "Work Environment", "kind": "setting", "note": "Look of the selection rectangle"}
+{"name": "Element Transparency Display", "category": "Work Environment", "kind": "setting", "note": "Opacity of pre-selected and selected elements"}
+{"name": "Door Marker", "category": "Door Tool", "kind": "component", "note": "Plan marker showing door ID and size"}
+{"name": "Window Marker", "category": "Window Tool", "kind": "component", "note": "Plan marker showing window ID and size"}
+{"name": "Door and Window Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing openings"}
+{"name": "Wall Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing walls"}
+{"name": "Zone Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing zones and areas"}
+{"name": "Column Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing columns"}
+{"name": "Beam Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing beams"}
+{"name": "Slab Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing slabs"}
+{"name": "Object Schedule", "category": "Document > Schedules", "kind": "feature", "note": "Standard scheme listing library objects"}
+{"name": "Lamp Light Distribution", "category": "Lamp Tool", "kind": "setting", "note": "Beam and cone shape of a light fixture"}
+{"name": "Light Intensity", "category": "Lamp Tool", "kind": "setting", "note": "Brightness of a light source"}
+{"name": "Light Color Temperature", "category": "Lamp Tool", "kind": "setting", "note": "Warmth of light colour"}
+{"name": "Light Cone Angle", "category": "Lamp Tool", "kind": "setting", "note": "Opening angle of a spotlight"}
+{"name": "Window Sash", "category": "Window Tool", "kind": "component", "note": "Moving frame element of a window"}
+{"name": "Window Frame", "category": "Window Tool", "kind": "component", "note": "Fixed frame around a window"}
+{"name": "Door Leaf", "category": "Door Tool", "kind": "component", "note": "Moving panel of a door"}
+{"name": "Door Frame", "category": "Door Tool", "kind": "component", "note": "Fixed frame around a door"}
+{"name": "Window Interior Sill", "category": "Window Tool", "kind": "component", "note": "Sill on the inside of the wall opening"}
+{"name": "Window Exterior Sill", "category": "Window Tool", "kind": "component", "note": "Sill on the outside of the wall opening"}
+{"name": "Door Threshold", "category": "Door Tool", "kind": "component", "note": "Bottom edge piece of a door opening"}
+{"name": "Window Shutter", "category": "Window Tool", "kind": "component", "note": "Optional shutter on a window"}
+{"name": "Window Blind", "category": "Window Tool", "kind": "component", "note": "Optional blind or screen on a window"}
