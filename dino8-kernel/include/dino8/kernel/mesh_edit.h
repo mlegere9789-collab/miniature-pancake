@@ -152,6 +152,11 @@ ShadeSmoothResult ShadeSmoothByAngle(const Mesh& mesh, double angle_degrees, boo
 // edges when `topology_distance`); empty when `to` cannot be reached. Throws std::invalid_argument for a vertex out of range.
 std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topology_distance = false);
 
+// Select Shortest Path with Face Stepping: as ShortestEdgePath, but one step may go from a vertex to ANY other vertex of a face it belongs to (the diagonals of a quad
+// included), the step costing the distance between the two vertices (or 1 when `topology_distance`). Empty when `to` cannot be reached; throws std::invalid_argument for a
+// vertex out of range.
+std::vector<int> ShortestVertexPathAcrossFaces(const Mesh& mesh, int from, int to, bool topology_distance = false);
+
 // Loop Select: the edge loop through the edge (a, b) as a vertex sequence. At a vertex with four edges the loop continues along
 // the edge that shares no face with the edge it came in on; along a boundary it continues along the next boundary edge; anywhere
 // else it stops. `closed` is true when the walk returns to its start. Throws std::invalid_argument for an edge that is not in

@@ -1032,6 +1032,42 @@ std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topol
   return path;
 }
 
+std::vector<int> ShortestVertexPathAcrossFaces(const Mesh& mesh, int from, int to, bool topology_distance) {
+  const Soup s = ToSoup(mesh);
+  const int n = static_cast<int>(s.p.size());
+  if (from < 0 || from >= n || to < 0 || to >= n) throw std::invalid_argument("dino8::kernel::ShortestVertexPathAcrossFaces: vertex index out of range");
+  std::vector<std::set<int>> nb(static_cast<size_t>(n));
+  for (const auto& poly : s.f)
+    for (int a : poly)
+      for (int b : poly)
+        if (a != b) nb[static_cast<size_t>(a)].insert(b);
+  const double inf = std::numeric_limits<double>::infinity();
+  std::vector<double> dist(static_cast<size_t>(n), inf);
+  std::vector<int> prev(static_cast<size_t>(n), -1);
+  std::set<std::pair<double, int>> queue;
+  dist[static_cast<size_t>(from)] = 0.0;
+  queue.insert({0.0, from});
+  while (!queue.empty()) {
+    const auto [d, v] = *queue.begin();
+    queue.erase(queue.begin());
+    if (v == to) break;
+    for (int w : nb[static_cast<size_t>(v)]) {
+      const double step = topology_distance ? 1.0 : s.p[static_cast<size_t>(v)].DistanceTo(s.p[static_cast<size_t>(w)]);
+      if (d + step < dist[static_cast<size_t>(w)] - 1e-12) {
+        queue.erase({dist[static_cast<size_t>(w)], w});
+        dist[static_cast<size_t>(w)] = d + step;
+        prev[static_cast<size_t>(w)] = v;
+        queue.insert({dist[static_cast<size_t>(w)], w});
+      }
+    }
+  }
+  std::vector<int> path;
+  if (dist[static_cast<size_t>(to)] == inf) return path;
+  for (int v = to; v >= 0; v = prev[static_cast<size_t>(v)]) path.push_back(v);
+  std::reverse(path.begin(), path.end());
+  return path;
+}
+
 MeshEdgeLoop EdgeLoopThrough(const Mesh& mesh, int a, int b) {
   const Soup s = ToSoup(mesh);
   const auto ef = EdgeFaces(s);

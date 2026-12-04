@@ -193,3 +193,32 @@ D8_EXTRA_TEST(Sq6SplMeshShadeSmoothByAngleSharpMarking) {
   d8test::Check(ShadeSmoothByAngle(sheet, 0.0, false, {}).sharp_edges.empty(), "a flat sheet has no sharp edge, even at angle 0");
   d8test::Check(Throws([&] { ShadeSmoothByAngle(cube, -1.0, false, {}); }), "a negative angle is refused");
 }
+
+// D8-BLENDER-MESH-0147 (Select Shortest Path with Face Stepping). A lattice of 4 x 3 unit quads (5 x 4 vertices, vertex (i, j) = 5 j + i). Along edges only, the corner (0,0) to
+// the corner (4,3) takes 7 steps of total length 7. With face stepping a step may cross a quad to its opposite corner (length sqrt 2): three diagonals advance both coordinates, one
+// step along x finishes: 4 steps of total length 3 sqrt 2 + 1 = 5.242640687119285 (no path can do better: each step moves y by at most 1 and the 3 diagonal steps are the cheapest
+// way to cover them while x needs one more unit). By hop count the face-stepping path is 4 steps (the larger of 4 and 3), the edge path 7. Vertices of two disjoint squares have no
+// path; the path of a vertex to itself is that vertex; a vertex out of range is refused.
+D8_EXTRA_TEST(Sq6SplMeshShortestPathFaceStepping) {
+  std::vector<std::vector<double>> v;
+  for (int j = 0; j <= 3; ++j)
+    for (int i = 0; i <= 4; ++i) v.push_back({static_cast<double>(i), static_cast<double>(j), 0.0});
+  std::vector<std::vector<int>> faces;
+  for (int j = 0; j < 3; ++j)
+    for (int i = 0; i < 4; ++i) faces.push_back({j * 5 + i, j * 5 + i + 1, (j + 1) * 5 + i + 1, (j + 1) * 5 + i});
+  const Mesh grid = Build(v, faces);
+  auto length_of = [&](const std::vector<int>& path) {
+    double len = 0;
+    for (size_t i = 0; i + 1 < path.size(); ++i) len += P(v[static_cast<size_t>(path[i])][0], v[static_cast<size_t>(path[i])][1], 0).DistanceTo(P(v[static_cast<size_t>(path[i + 1])][0], v[static_cast<size_t>(path[i + 1])][1], 0));
+    return len;
+  };
+  const std::vector<int> edge_path = ShortestEdgePath(grid, 0, 19), face_path = ShortestVertexPathAcrossFaces(grid, 0, 19);
+  d8test::Check(edge_path.size() == 8 && Near(length_of(edge_path), 7.0, 1e-9), "edges only: 7 steps, length 7");
+  d8test::Check(face_path.size() == 5 && face_path.front() == 0 && face_path.back() == 19 && Near(length_of(face_path), 3.0 * std::sqrt(2.0) + 1.0, 1e-9), "face stepping: 4 steps, length 3 sqrt 2 + 1");
+  d8test::Check(ShortestVertexPathAcrossFaces(grid, 0, 19, true).size() == 5 && ShortestEdgePath(grid, 0, 19, true).size() == 8, "by hop count: 4 steps with face stepping, 7 along edges");
+  d8test::Check(ShortestVertexPathAcrossFaces(grid, 7, 7) == std::vector<int>({7}), "a vertex to itself is the one-vertex path");
+  const Mesh two = Build({{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {5, 0, 0}, {6, 0, 0}, {6, 1, 0}, {5, 1, 0}}, {{0, 1, 2, 3}, {4, 5, 6, 7}});
+  d8test::Check(ShortestVertexPathAcrossFaces(two, 0, 6).empty() && ShortestVertexPathAcrossFaces(two, 0, 2) == std::vector<int>({0, 2}), "disjoint squares: no path between them; across one square the diagonal is one step");
+  d8test::Check(Throws([&] { ShortestVertexPathAcrossFaces(grid, 0, 99); }), "a vertex out of range is refused");
+  d8test::Check(ShortestEdgePath(two, 0, 2).size() == 3, "negative control: along edges the same corners take two steps");
+}
