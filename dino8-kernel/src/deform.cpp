@@ -89,6 +89,33 @@ PointMap MakeBend(Point3d spine_start, Point3d spine_end, Point3d through) {
   };
 }
 
+PointMap MakeBendByAngle(Point3d spine_start, Point3d spine_end, Point3d toward, double angle_radians) {
+  Vector3d u = spine_end - spine_start;
+  const double len = u.Length();
+  if (!(len > 1e-12)) throw std::invalid_argument("dino8::kernel::MakeBendByAngle: the spine must have non-zero length");
+  if (!std::isfinite(angle_radians) || std::fabs(angle_radians) >= 2.0 * ON_PI) throw std::invalid_argument("dino8::kernel::MakeBendByAngle: the angle must be finite and below a full turn");
+  u.Unitize();
+  const Vector3d d = toward - spine_start;
+  Vector3d n = d - u * ON_DotProduct(d, u);
+  if (!n.Unitize()) throw std::invalid_argument("dino8::kernel::MakeBendByAngle: the point that gives the bend side must lie off the spine line");
+  if (angle_radians == 0.0) return [](Point3d p) { return p; };
+  const double theta = std::fabs(angle_radians);
+  if (angle_radians < 0.0) n = -n;
+  const double radius = len / theta;
+  const Point3d a = spine_start;
+  return [=](Point3d p) {
+    const Vector3d rel = p - a;
+    const double s = ON_DotProduct(rel, u), h = ON_DotProduct(rel, n);
+    if (s <= 0.0) return p;
+    const Vector3d other = rel - u * s - n * h;
+    const double phi = theta * std::min(s, len) / len;
+    const Point3d center = a + n * radius;
+    Point3d bent = center + (u * std::sin(phi) - n * std::cos(phi)) * (radius - h) + other;
+    if (s > len) bent += (u * std::cos(theta) + n * std::sin(theta)) * (s - len);
+    return bent;
+  };
+}
+
 PointMap MakeTaper(Point3d axis_start, Point3d axis_end, double d0, double d1, bool infinite) {
   Vector3d u = axis_end - axis_start;
   const double len = u.Length();

@@ -31,6 +31,12 @@ PointMap MakeTwist(Point3d axis_start, Point3d axis_end, double angle_radians, b
 // Throws std::invalid_argument when `through` lies on (or behind) the spine, or the spine has zero length.
 PointMap MakeBend(Point3d spine_start, Point3d spine_end, Point3d through);
 
+// Bend of the straight spine `spine_start -> spine_end` through a TYPED angle (radians) towards the side of `toward`: the spine keeps its length, so the arc has
+// radius |spine| / |angle|, the point at spine coordinate s <= |spine| goes onto the arc at angle |angle| s / |spine|, and the offsets and the continuation
+// beyond the end are as in MakeBend. A negative angle bends to the opposite side, an angle of 0 is the identity map. Throws std::invalid_argument for a spine of
+// zero length, a `toward` point on the spine line, a non-finite angle or |angle| >= 2 pi.
+PointMap MakeBendByAngle(Point3d spine_start, Point3d spine_end, Point3d toward, double angle_radians);
+
 // Radius and angle (radians) of the arc MakeBend() builds, for callers that report them. Same preconditions.
 void BendRadiusAndAngle(Point3d spine_start, Point3d spine_end, Point3d through, double& radius, double& angle_radians);
 

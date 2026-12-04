@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "dino8/kernel/mesh.h"
+#include "dino8/kernel/mesh_edit.h"
 #include "dino8/kernel/types.h"
 
 namespace dino8::kernel {
@@ -61,6 +62,40 @@ void SortGroupsByName(VertexGroupSet& set);
 
 // Select Ungrouped: the vertices that are in no group, sorted.
 std::vector<int> UngroupedVertices(const VertexGroupSet& set);
+
+// ---- operator options -------------------------------------------------------------------------------------------------------------
+
+// Remove from Vertex Group with the operator's two options. The listed vertices leave the ACTIVE group; `all_groups` makes them leave every group
+// instead; `all_vertices` ignores the list and applies to every vertex (so the active group, or every group, is emptied). Throws
+// std::invalid_argument for a vertex index out of range, and when the active group is needed but there is none (active < 0 or out of range).
+void RemoveFromGroups(VertexGroupSet& set, const std::vector<int>& vertices, bool all_groups, bool all_vertices);
+
+// Assign to Vertex Group in edit mode: the SELECTED vertices (`selected` holds one flag per vertex) are assigned to the ACTIVE group with `weight`
+// (the tool weight, default 1). Unselected vertices and other groups are unchanged. Throws std::invalid_argument for a flag list of the wrong
+// length, a weight outside [0, 1], or no active group.
+void AssignSelectedToActiveGroup(VertexGroupSet& set, const std::vector<bool>& selected, float weight = 1.0f);
+
+// Clean Vertex Group Weights over more than one group: `ActiveGroup` the active group only, `AllGroups` every group, `Subset` the listed groups.
+// For every vertex each in-scope membership whose weight is AT MOST `limit` (the comparison is inclusive) is removed. With `keep_single` a vertex
+// that would then be in no group at all (counting groups outside the scope too) keeps its largest removed weight (the lowest group index on a tie).
+// For a one-group scope this is CleanGroup. Throws std::invalid_argument for a group index out of range, a Subset list that is empty, or no
+// active group for ActiveGroup.
+enum class CleanScope { ActiveGroup, AllGroups, Subset };
+void CleanGroups(VertexGroupSet& set, CleanScope scope, const std::vector<int>& subset, float limit, bool keep_single);
+
+// Select Ungrouped with its Extend option and the three select modes. The vertices that are in no group are selected; without `extend` the selection
+// held before is cleared first, with `extend` the vertices of `previous` stay selected. Then the selection is flushed to the select mode, as in an
+// edit-mode mesh: Vertex mode keeps the selected vertices and selects every edge whose two vertices are selected and every face whose corners all
+// are; Edge mode keeps only the vertices that belong to a selected (complete) edge, with those edges and the faces whose edges are all selected;
+// Face mode keeps only the faces whose corners are all selected, with their edges and corners. Every list is sorted, edges are (smaller, larger).
+// Throws std::invalid_argument when the set does not have one entry per mesh vertex or `previous` names a vertex out of range.
+enum class SelectMode { Vertex, Edge, Face };
+struct MeshSelection {
+  std::vector<int> vertices;
+  std::vector<MeshEdgeKey> edges;
+  std::vector<int> faces;
+};
+MeshSelection SelectUngrouped(const Mesh& mesh, const VertexGroupSet& set, SelectMode mode, bool extend, const std::vector<int>& previous);
 
 // WeightVG Edit falloff curves applied to a weight (0..1): Linear w, Sharp w^2, Smooth 3w^2 - 2w^3, Root sqrt(w), Sphere sqrt(2w - w^2),
 // Invert 1 - w, Step (w >= 0.5 ? 1 : 0).

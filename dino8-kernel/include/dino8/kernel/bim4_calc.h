@@ -402,6 +402,44 @@ inline Member3 MemberBetween(double run, double z0, double z1) {
   m.slope = run > 0 ? dz / run : 0.0;
   return m;
 }
+// Beam section placement: the reference line of a beam (its location line) runs along the beam axis; the section of width `width` (local y, to the right looking along
+// the beam from its start) and depth `depth` (local z, up) is justified so that a chosen point of the section lies on the reference line: y justification Left /
+// Center / Right is the section side or middle at y = -width/2, 0, +width/2, z justification Top / Middle / Bottom is z = +depth/2, 0, -depth/2. The cross-section
+// is then turned about the reference line by `rotation_deg` (counter-clockwise looking along the beam from its start, i.e. from local y towards local z). The
+// result is the offset of the section centroid from the reference line, in the same local axes, and the vertical and horizontal extents of the turned section.
+enum class BeamJustY { Left, Center, Right };
+enum class BeamJustZ { Top, Middle, Bottom };
+struct BeamSectionPlacement {
+  double centroid_y = 0, centroid_z = 0;  // centroid relative to the reference line after the rotation
+  double extent_y = 0, extent_z = 0;      // width and height of the bounding box of the turned section
+};
+inline BeamSectionPlacement PlaceBeamSection(double width, double depth, BeamJustY jy, BeamJustZ jz, double rotation_deg) {
+  const double yj = jy == BeamJustY::Left ? -width / 2 : jy == BeamJustY::Right ? width / 2 : 0.0;
+  const double zj = jz == BeamJustZ::Top ? depth / 2 : jz == BeamJustZ::Bottom ? -depth / 2 : 0.0;
+  const double g = rotation_deg * kPi / 180.0, c = std::cos(g), s = std::sin(g);
+  BeamSectionPlacement p;
+  const double oy = -yj, oz = -zj;  // centroid relative to the justification point before turning
+  p.centroid_y = oy * c - oz * s;
+  p.centroid_z = oy * s + oz * c;
+  p.extent_y = std::fabs(width * c) + std::fabs(depth * s);
+  p.extent_z = std::fabs(width * s) + std::fabs(depth * c);
+  return p;
+}
+
+// Insulation on fittings (thickness t measured radially, outer diameter D of the bare pipe or duct):
+//  * an elbow of centre-line radius R turning through `angle_deg`: the annulus of area pi t (D + t) swept along the arc length R x angle (Pappus); not valid
+//    (returns a negative number) when the insulated section would overlap itself, R <= D/2 + t, or for a non-positive angle or thickness;
+//  * a reducer of length L from outer diameter D1 to D2: the annulus swept along the straight axis with its radius changing linearly,
+//    integral of pi ((r + t)^2 - r^2) dx = pi L t (r1 + r2 + t) with r1 = D1/2, r2 = D2/2.
+inline double InsulationVolumeElbow(double outer_diameter, double thickness, double bend_radius, double angle_deg) {
+  if (!(thickness > 0) || !(angle_deg > 0) || !(outer_diameter > 0) || bend_radius <= outer_diameter / 2 + thickness) return -1.0;
+  return kPi * thickness * (outer_diameter + thickness) * bend_radius * (angle_deg * kPi / 180.0);
+}
+inline double InsulationVolumeReducer(double d_start, double d_end, double thickness, double length) {
+  if (!(thickness > 0) || !(length > 0) || !(d_start > 0) || !(d_end > 0)) return -1.0;
+  return kPi * length * thickness * (d_start / 2 + d_end / 2 + thickness);
+}
+
 // Sloped slab: plan area from the boundary offset by `edge_offset` (mitred), thickness measured vertically or normal to the face.
 struct SlabVolume {
   double plan_area = 0, surface_area = 0, volume = 0;
@@ -482,6 +520,16 @@ inline std::vector<double> ApplySlopeFromReference(const std::vector<P2>& pts, c
   }
   for (size_t i = 0; i < n; ++i)
     if (dist[i] >= 0) out[i] = z[reference] + slope * dist[i];
+  return out;
+}
+// A new branch added to a sloped route inherits the route's slope: its far end is at the junction elevation plus slope x (plan length of the branch), the same rule the
+// network gets from ApplySlopeFromReference() when the slope is applied from the reference node. AddBranchInheritingSlope appends the branch end point to the network and
+// returns the elevations of all points, the new one last; an invalid junction index gives an empty list.
+inline double InheritedBranchElevation(double z_junction, double route_slope, double branch_plan_length) { return z_junction + route_slope * branch_plan_length; }
+inline std::vector<double> AddBranchInheritingSlope(const std::vector<P2>& pts, const std::vector<double>& z, int junction, P2 branch_end, double route_slope) {
+  if (junction < 0 || static_cast<size_t>(junction) >= pts.size() || z.size() != pts.size()) return {};
+  std::vector<double> out = z;
+  out.push_back(InheritedBranchElevation(z[static_cast<size_t>(junction)], route_slope, std::hypot(branch_end.x - pts[static_cast<size_t>(junction)].x, branch_end.y - pts[static_cast<size_t>(junction)].y)));
   return out;
 }
 inline int LowestPoint(const std::vector<double>& z) {

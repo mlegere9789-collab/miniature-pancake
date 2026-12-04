@@ -151,6 +151,32 @@ RoofPitch PitchFromRiseRun(double rise, double run) {
 }
 RoofPitch PitchFromElevation(double z_ref, double z_point, double distance) { return PitchFromRiseRun(z_point - z_ref, distance); }
 
+RoofPlane RoofPlaneFromPitch(ArchPt2 a, ArchPt2 b, double z_eave, const RoofPitch& pitch, bool rise_to_left) {
+  RoofPlane p;
+  const double dx = b.x - a.x, dy = b.y - a.y, len = std::hypot(dx, dy);
+  if (!pitch.valid || !(len > 0.0) || !std::isfinite(z_eave)) return p;
+  p.valid = true;
+  p.z_eave = z_eave;
+  p.origin = a;
+  p.up_slope = rise_to_left ? ArchPt2{-dy / len, dx / len} : ArchPt2{dy / len, -dx / len};
+  p.rise_per_run = pitch.rise_per_run;
+  return p;
+}
+
+double RoofPlaneElevationAt(const RoofPlane& plane, double x, double y) {
+  if (!plane.valid) return std::nan("");
+  return plane.z_eave + plane.rise_per_run * ((x - plane.origin.x) * plane.up_slope.x + (y - plane.origin.y) * plane.up_slope.y);
+}
+
+void RoofPlaneNormal(const RoofPlane& plane, double out[3]) {
+  out[0] = out[1] = out[2] = 0.0;
+  if (!plane.valid) return;
+  const double k = 1.0 / std::sqrt(1.0 + plane.rise_per_run * plane.rise_per_run);
+  out[0] = -plane.rise_per_run * plane.up_slope.x * k;
+  out[1] = -plane.rise_per_run * plane.up_slope.y * k;
+  out[2] = k;
+}
+
 // --- polygons and zones ----------------------------------------------------------------------------------------------------
 
 double PolygonAreaSigned(const std::vector<ArchPt2>& poly) {

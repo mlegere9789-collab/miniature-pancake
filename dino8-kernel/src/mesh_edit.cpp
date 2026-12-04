@@ -254,6 +254,48 @@ Mesh MergeVerticesAt(const Mesh& mesh, const std::vector<int>& vertices, MergeTa
   return FromSoup(s);
 }
 
+Mesh DissolveDegenerateEdges(const Mesh& mesh, double threshold) {
+  if (!(threshold >= 0.0) || !std::isfinite(threshold)) throw std::invalid_argument("dino8::kernel::DissolveDegenerateEdges: threshold must be a finite distance >= 0");
+  Soup s = ToSoup(mesh);
+  const int n = static_cast<int>(s.p.size());
+  std::vector<int> parent(static_cast<size_t>(n));
+  std::iota(parent.begin(), parent.end(), 0);
+  const auto find = [&parent](int v) {
+    while (parent[static_cast<size_t>(v)] != v) {
+      parent[static_cast<size_t>(v)] = parent[static_cast<size_t>(parent[static_cast<size_t>(v)])];
+      v = parent[static_cast<size_t>(v)];
+    }
+    return v;
+  };
+  for (const auto& poly : s.f)
+    for (size_t k = 0; k < poly.size(); ++k) {
+      const int a = poly[k], b = poly[(k + 1) % poly.size()];
+      if (a == b || s.p[static_cast<size_t>(a)].DistanceTo(s.p[static_cast<size_t>(b)]) > threshold) continue;
+      const int ra = find(a), rb = find(b);
+      if (ra != rb) parent[static_cast<size_t>(std::max(ra, rb))] = std::min(ra, rb);
+    }
+  std::map<int, std::vector<int>> clusters;
+  for (int v = 0; v < n; ++v) clusters[find(v)].push_back(v);
+  for (const auto& kv : clusters) {
+    if (kv.second.size() < 2) continue;
+    Vector3d sum(0, 0, 0);
+    for (int v : kv.second) sum += s.p[static_cast<size_t>(v)] - Point3d::Origin;
+    sum /= static_cast<double>(kv.second.size());
+    s.p[static_cast<size_t>(kv.first)] = Point3d::Origin + sum;
+  }
+  std::vector<std::vector<int>> faces;
+  for (auto poly : s.f) {
+    for (int& v : poly) v = find(v);
+    std::vector<int> cleaned;
+    for (int v : poly)
+      if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v);
+    while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleaned.pop_back();
+    if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end()).size() == cleaned.size()) faces.push_back(cleaned);
+  }
+  s.f = faces;
+  return FromSoup(s);
+}
+
 Mesh PokeFaces(const Mesh& mesh, const std::vector<int>& faces, double offset, PokeCenter center) {
   if (!std::isfinite(offset)) throw std::invalid_argument("dino8::kernel::PokeFaces: offset must be finite");
   Soup s = ToSoup(mesh);
@@ -897,6 +939,62 @@ std::vector<int> FlatLinkedFaces(const Mesh& mesh, int seed_face, double angle_d
   return out;
 }
 
+std::vector<int> FlatLinkedFacesFrom(const Mesh& mesh, int seed_face, double angle_degrees, FlatReference reference) {
+  if (reference == FlatReference::Neighbour) return FlatLinkedFaces(mesh, seed_face, angle_degrees);
+  const Soup s = ToSoup(mesh);
+  CheckFaceIndex(s, seed_face, "FlatLinkedFacesFrom");
+  if (!std::isfinite(angle_degrees) || angle_degrees < 0.0) throw std::invalid_argument("dino8::kernel::FlatLinkedFacesFrom: angle must be finite and >= 0");
+  std::vector<Vector3d> normals;
+  for (const auto& poly : s.f) {
+    Vector3d n = Newell(s, poly);
+    n.Unitize();
+    normals.push_back(n);
+  }
+  const double limit = angle_degrees * ON_PI / 180.0;
+  const auto ef = EdgeFaces(s);
+  std::vector<char> seen(s.f.size(), 0);
+  std::vector<int> stack{seed_face};
+  seen[static_cast<size_t>(seed_face)] = 1;
+  while (!stack.empty()) {
+    const int fi = stack.back();
+    stack.pop_back();
+    const auto& poly = s.f[static_cast<size_t>(fi)];
+    for (size_t k = 0; k < poly.size(); ++k) {
+      const auto& fl = ef.at(Key(poly[k], poly[(k + 1) % poly.size()]));
+      if (fl.size() != 2) continue;
+      const int other = fl[0] == fi ? fl[1] : fl[0];
+      if (seen[static_cast<size_t>(other)]) continue;
+      double c = normals[static_cast<size_t>(seed_face)] * normals[static_cast<size_t>(other)];
+      c = std::max(-1.0, std::min(1.0, c));
+      if (std::acos(c) <= limit + 1e-9) {
+        seen[static_cast<size_t>(other)] = 1;
+        stack.push_back(other);
+      }
+    }
+  }
+  std::vector<int> out;
+  for (size_t i = 0; i < seen.size(); ++i)
+    if (seen[i]) out.push_back(static_cast<int>(i));
+  return out;
+}
+
+ShadeSmoothResult ShadeSmoothByAngle(const Mesh& mesh, double angle_degrees, bool keep_sharp_edges, const std::vector<MeshEdgeKey>& existing_sharp) {
+  std::set<MeshEdgeKey> sharp;
+  for (const MeshEdgeKey& e : SharpMeshEdges(mesh, angle_degrees)) sharp.insert(e);
+  if (keep_sharp_edges) {
+    const Soup s = ToSoup(mesh);
+    const auto ef = EdgeFaces(s);
+    for (const MeshEdgeKey& e : existing_sharp) {
+      const MeshEdgeKey k = Key(e.first, e.second);
+      if (ef.count(k) != 0) sharp.insert(k);
+    }
+  }
+  ShadeSmoothResult r;
+  r.smooth = true;
+  r.sharp_edges.assign(sharp.begin(), sharp.end());
+  return r;
+}
+
 std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topology_distance) {
   const Soup s = ToSoup(mesh);
   const int n = static_cast<int>(s.p.size());
@@ -907,6 +1005,42 @@ std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topol
     nb[static_cast<size_t>(edge.first)].push_back(edge.second);
     nb[static_cast<size_t>(edge.second)].push_back(edge.first);
   }
+  const double inf = std::numeric_limits<double>::infinity();
+  std::vector<double> dist(static_cast<size_t>(n), inf);
+  std::vector<int> prev(static_cast<size_t>(n), -1);
+  std::set<std::pair<double, int>> queue;
+  dist[static_cast<size_t>(from)] = 0.0;
+  queue.insert({0.0, from});
+  while (!queue.empty()) {
+    const auto [d, v] = *queue.begin();
+    queue.erase(queue.begin());
+    if (v == to) break;
+    for (int w : nb[static_cast<size_t>(v)]) {
+      const double step = topology_distance ? 1.0 : s.p[static_cast<size_t>(v)].DistanceTo(s.p[static_cast<size_t>(w)]);
+      if (d + step < dist[static_cast<size_t>(w)] - 1e-12) {
+        queue.erase({dist[static_cast<size_t>(w)], w});
+        dist[static_cast<size_t>(w)] = d + step;
+        prev[static_cast<size_t>(w)] = v;
+        queue.insert({dist[static_cast<size_t>(w)], w});
+      }
+    }
+  }
+  std::vector<int> path;
+  if (dist[static_cast<size_t>(to)] == inf) return path;
+  for (int v = to; v >= 0; v = prev[static_cast<size_t>(v)]) path.push_back(v);
+  std::reverse(path.begin(), path.end());
+  return path;
+}
+
+std::vector<int> ShortestVertexPathAcrossFaces(const Mesh& mesh, int from, int to, bool topology_distance) {
+  const Soup s = ToSoup(mesh);
+  const int n = static_cast<int>(s.p.size());
+  if (from < 0 || from >= n || to < 0 || to >= n) throw std::invalid_argument("dino8::kernel::ShortestVertexPathAcrossFaces: vertex index out of range");
+  std::vector<std::set<int>> nb(static_cast<size_t>(n));
+  for (const auto& poly : s.f)
+    for (int a : poly)
+      for (int b : poly)
+        if (a != b) nb[static_cast<size_t>(a)].insert(b);
   const double inf = std::numeric_limits<double>::infinity();
   std::vector<double> dist(static_cast<size_t>(n), inf);
   std::vector<int> prev(static_cast<size_t>(n), -1);

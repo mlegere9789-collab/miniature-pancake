@@ -41,6 +41,12 @@ enum class MergeTarget { Center, First, Last, Point };
 // distinct corners is removed. Throws std::invalid_argument for an empty list or an index out of range.
 Mesh MergeVerticesAt(const Mesh& mesh, const std::vector<int>& vertices, MergeTarget target, Point3d point = Point3d::Origin);
 
+// Degenerate Dissolve, the zero-length edge part: every edge of a face whose length is AT MOST `threshold` (a distance, 0 or more) is collapsed. Vertices joined by such
+// edges, directly or through a chain of them, become one vertex at their mean position; faces that name the merged vertex twice lose the repeated corner (a quad
+// becomes a triangle) and a face left with fewer than three distinct corners is removed. `threshold` 0 collapses only edges whose two vertices coincide. Throws
+// std::invalid_argument for a negative or non-finite threshold.
+Mesh DissolveDegenerateEdges(const Mesh& mesh, double threshold);
+
 enum class PokeCenter { MedianWeighted, Median, Bounds };
 
 // Poke: every listed face is replaced by a fan of triangles around one new vertex placed at the face's center (the centroid of
@@ -127,9 +133,29 @@ std::vector<MeshEdgeKey> NonManifoldMeshEdges(const Mesh& mesh, bool boundary = 
 // range or a negative angle.
 std::vector<int> FlatLinkedFaces(const Mesh& mesh, int seed_face, double angle_degrees);
 
+// Select Linked Flat Faces with its reference: `Neighbour` measures the angle between a face and the face it is reached from (FlatLinkedFaces); `Seed` measures every face
+// against the seed face itself, so a gently curving strip stops once its total turn from the seed exceeds the angle. Sorted; same errors as FlatLinkedFaces.
+enum class FlatReference { Neighbour, Seed };
+std::vector<int> FlatLinkedFacesFrom(const Mesh& mesh, int seed_face, double angle_degrees, FlatReference reference);
+
+// Shade Smooth by Angle: every face becomes smooth-shaded (`smooth`), and the edges between two faces whose normals differ by MORE than `angle_degrees` are marked sharp;
+// an edge exactly at the angle is not. With `keep_sharp_edges` the edges of `existing_sharp` that are edges of the mesh stay sharp as well; without it the old marking is
+// replaced. `sharp_edges` is sorted. Throws std::invalid_argument for a non-finite or negative angle.
+struct ShadeSmoothResult {
+  bool smooth = true;
+  std::vector<MeshEdgeKey> sharp_edges;
+};
+ShadeSmoothResult ShadeSmoothByAngle(const Mesh& mesh, double angle_degrees, bool keep_sharp_edges, const std::vector<MeshEdgeKey>& existing_sharp);
+
+
 // Select Shortest Path: the vertex path from `from` to `to` along mesh edges with the smallest total edge length (or the fewest
 // edges when `topology_distance`); empty when `to` cannot be reached. Throws std::invalid_argument for a vertex out of range.
 std::vector<int> ShortestEdgePath(const Mesh& mesh, int from, int to, bool topology_distance = false);
+
+// Select Shortest Path with Face Stepping: as ShortestEdgePath, but one step may go from a vertex to ANY other vertex of a face it belongs to (the diagonals of a quad
+// included), the step costing the distance between the two vertices (or 1 when `topology_distance`). Empty when `to` cannot be reached; throws std::invalid_argument for a
+// vertex out of range.
+std::vector<int> ShortestVertexPathAcrossFaces(const Mesh& mesh, int from, int to, bool topology_distance = false);
 
 // Loop Select: the edge loop through the edge (a, b) as a vertex sequence. At a vertex with four edges the loop continues along
 // the edge that shares no face with the edge it came in on; along a boundary it continues along the next boundary edge; anywhere
