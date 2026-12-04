@@ -1,0 +1,356 @@
+# Analyze tab @analysis-site
+Energy Settings | s | configures building type, location and analysis options for energy models
+Create Energy Model | c | generates analytical spaces and surfaces for energy simulation
+Optimize | c | sends the energy model to a cloud analysis for design optimisation
+Energy Optimization | c | sends the energy model to a cloud analysis
+Run Energy Simulation | c | runs an energy simulation of the analytical model
+Analytical Spaces | s | analytical volumes derived from rooms and spaces for energy analysis
+Analytical Surfaces | s | analytical boundary faces for energy analysis
+Show Analytical Model | c | displays analytical elements in the view
+Energy Analysis Model Display | s | settings for how the energy model is drawn
+Conceptual Types | s | simplified wall, roof and floor definitions used by the energy model
+Conceptual Constructions | s | simplified assemblies used by the energy model
+Building Elements Update | c | updates building elements to reflect changes in mass
+Update Building Elements | uncertain | c | uncertain
+Mass Energy Analysis | c | analyses energy performance of conceptual masses
+Create Energy Model: Massing | c | creates an energy model from mass floors
+Heating and Cooling Loads (Analyze) | c | calculates peak heating and cooling loads of spaces
+Load Report Options | uncertain | s | uncertain
+Duct Pressure Loss Report | c | generates a pressure loss report for ducts
+Pipe Pressure Loss Report | c | generates a pressure loss report for pipes
+Panel Schedules (Analyze) | c | creates electrical panel schedules
+Check Duct Systems | c | checks the duct system connection state
+Check Pipe Systems | c | checks the pipe system connection state
+Show Isolated Elements | uncertain | c | uncertain
+Measure Between Two References | c | measures distance between two picked references
+Measure Along an Element | c | measures the length of an edge or line
+Total Length | s | sum of measured lengths displayed in the measure options
+Interference Check | c | finds elements that intersect or clash
+Run Interference Check | c | finds elements that intersect between two categories sets
+Show Last Report | c | reopens the last interference report
+Interference Report | s | list of conflicts with refresh and show options
+Export Interference Report | c | exports the interference report as an HTML file
+Coordination Review | c | reviews changes in linked models and responds
+Copy/Monitor | c | copies and monitors elements of a linked model
+Copy/Monitor: Select Link | c | picks the link to monitor
+Copy/Monitor: Copy | c | copies an element from a link and monitors it
+Copy/Monitor: Monitor | c | monitors existing host elements against link elements
+Coordination Settings | s | sets rules for monitored categories and offsets
+Reconcile Hosting | c | resolves mismatched hosting between copied elements
+Monitor Settings | s | settings for monitored element types
+Selecting Monitored Elements | uncertain | s | uncertain
+Warnings | c | lists warnings in the project
+Review Warnings | c | lists model warnings and lets users select affected elements
+Export Warnings | c | saves the warning list to an HTML file
+Solar Study | c | creates a sun-position study in views
+Sun Settings | c | configures solar study type, location, date and time
+Sun Path | s | draws the path of the sun in the view
+Cast Shadows | s | toggles shadows from sun in view
+Single Day Study | s | sun study running across a single day
+Multi-Day Study | s | sun study running across several days
+Still Sun Study | s | sun study showing a single moment
+Lighting Study | s | sun study for lighting effects
+Solar Study Settings | uncertain | s | uncertain
+Sun Settings: Solar Study | s | solar study types in the dialog
+Analysis Display Style | s | defines how analysis results are shown in views
+Display Styles | s | analysis visualization style list
+Analysis Display: Surface | s | analysis display style for surfaces
+Analysis Display: Markers with Text | s | analysis display style with markers
+Analysis Display: Diagram | s | analysis display style for diagrams
+Analysis Display Legend | s | legend for analysis result colours
+Analysis Display Settings | s | colour settings for analysis display
+Edit Analysis Display Style | uncertain | c | uncertain
+Spatial Field | s | analysis result distributed across a surface
+Analysis Display Style Colour Settings | uncertain | s | uncertain
+Analysis Results | uncertain | s | uncertain
+Analysis Visualization Framework | s | feature that lets add-ins display analysis data in views
+Path of Travel | c | analyses travel path between points
+Route Analysis | c | analyses the egress routes between points
+Path of Travel Styles | s | styles for travel path display
+Path of Travel: Shortest Path | uncertain | s | uncertain
+Path of Travel Analysis Style | uncertain | s | uncertain
+Daylighting Analysis | uncertain | c | uncertain
+Lighting Analysis | c | analyses lighting levels in a 3D view
+Lighting Analysis for Revit | c | cloud service that computes illuminance and daylight metrics
+Insight | c | cloud service for energy and daylighting
+Solar Analysis | c | cloud service for solar radiation on surfaces
+Autodesk Insight | c | cloud service for energy and daylighting
+Autodesk Generative Design | uncertain | c | uncertain
+Generative Design | c | explores design options through goals and constraints
+Carbon Analysis | uncertain | c | uncertain
+Embodied Carbon Calculator | c | estimates embodied carbon of materials with EC3 data
+EC3 | c | tool that links Revit to a building materials carbon database
+Building Performance Analysis | uncertain | c | uncertain
+Wind Analysis | uncertain | c | uncertain
+Structural Analysis Toolkit | uncertain | c | uncertain
+Revit Live | uncertain | c | uncertain
+Autodesk Rendering | c | cloud rendering service of Autodesk
+# Massing and Site tab @analysis-site
+Show Mass | c | toggles display of mass families
+Show Mass by View Settings | c | follows view settings to show mass
+Show Mass Form and Floors | c | shows mass forms and floors regardless of view settings
+In-Place Mass | c | creates a mass element directly in the project
+Place Mass | c | places a loaded mass family instance
+Mass Floor | c | creates floors inside a mass at selected levels
+Mass Floors | c | creates floors inside a mass at selected levels
+Mass Floor Schedule | c | schedule of mass floor area by level
+Mass Instance Properties | s | parameters like gross volume and surface area of mass
+Mass Visibility | s | visibility of mass category in views
+Curtain System by Face (Mass) | c | applies a curtain system to a mass face
+Wall by Face (Mass) | c | applies a wall to a mass face
+Roof by Face (Mass) | c | applies a roof to a mass face
+Floor by Face (Mass) | c | applies a floor to a mass face
+Update to Face | c | updates a face-based element after mass edits
+Mass Conceptual Design | s | environment for editing mass forms
+Create Form | c | creates a solid or void form from a selected sketch
+Solid Form | c | creates a solid form from selected profiles
+Void Form | c | creates a void form from selected profiles
+Form Element | s | geometry made by lofting or extruding profiles
+Dissolve Form | c | converts a form into editable sketch lines and planes
+Add Profile | c | adds an intermediate profile to a form
+Add Edge | c | adds an edge to a form for editing
+Edit Profile (Form) | c | edits a profile of a form
+Show Form in X-Ray | uncertain | c | uncertain
+Edit in X-Ray | c | shows sketch and profile of a form
+Show Skeleton | uncertain | c | uncertain
+Pick Path | c | picks path of a sweep in form creation
+Form Open Profile | uncertain | s | uncertain
+Divide Surface | c | divides a surface into patterned cells
+Divided Surface | s | surface subdivided into a grid or pattern
+Divided Surface Pattern | s | pattern for subdivided surface
+Surface Representation | s | controls display of surface, nodes, grid lines of a divided surface
+Pattern Based Curtain Panel | s | panel family used for patterns on divided surfaces
+Pattern Component | s | adaptive family placed on a pattern
+Rectangular Checkerboard | s | pattern for divided surface
+Triangle (Flat) | s | pattern for divided surface
+Hexagon | s | pattern for divided surface
+Rhomb | s | pattern for divided surface
+Octagon | s | pattern for divided surface
+Parallelogram | s | pattern for divided surface
+Diagonal Pattern | uncertain | s | uncertain
+Divided Surface Fill Pattern | uncertain | s | uncertain
+Adaptive Component | s | family that adapts to placement points
+Adaptive Point | s | placement point of an adaptive family
+Make Adaptive | c | converts a reference point to an adaptive point
+Place Point on Face | uncertain | c | uncertain
+Model Pattern | uncertain | s | uncertain
+Pattern Application | c | applies a pattern component family to a surface
+Toposurface | c | creates a terrain surface from points or imports
+Toposolid | c | creates a 3D terrain body with thickness and layers
+Place Point | c | adds spot elevation points to a toposurface
+Specify Points | c | places points using a coordinates file
+Create from Import | c | creates a surface from a CAD file
+Create from Import: Select Import Instance | c | uses an imported CAD instance to make a topo surface
+Create from Import: Specify Points File | c | uses a points file to make a topo surface
+Select Import Instance | c | picks an import instance for surface creation
+Specify Points File | c | picks a coordinates file for surface creation
+Create from Mass Face | c | creates a toposolid from a mass face
+Site Component | c | places trees, plants and site equipment
+Parking Component | c | places parking stall elements on a toposurface
+Building Pad | c | creates a flat area on a toposurface for a building
+Split Surface | c | divides a toposurface into separate surfaces
+Merge Surface | c | joins two toposurfaces
+Subregion | c | creates a surface subregion with a different material
+Property Line | c | creates a property line by sketch or from survey data
+Property Line Create by Distances and Bearings | c | creates a property line from survey distances and bearings
+Property Line Create by Sketching | c | creates a property line by sketching
+Property Line Label | c | adds a label with bearing and distance to a property line
+Property Line Segment Tag | uncertain | c | uncertain
+Property Line Data Settings | s | defines units and style of property line labels
+Graded Region | c | creates a graded copy of a surface for cut and fill
+Label Contours | c | adds elevation labels along contour lines
+Contour Line Settings | s | settings for interval and display of contours
+Contour Lines | s | topographic lines at defined intervals
+Site Settings | s | settings for contour intervals, section graphics and property data
+Contour Line Interval | s | spacing of contours
+Elevation Base | s | measures contour from sea level or project datum
+Section Graphics | s | settings for the display of materials below the surface
+Section Cut Pattern | uncertain | s | uncertain
+Simplify Surface | c | reduces the number of points of a toposurface
+Simplify Topography | c | reduces the number of points of a toposurface
+Edit Surface | c | edits the points of a toposurface
+Toposolid Subdivide | c | splits a toposolid into subdivisions
+Subdivide Toposolid | c | splits a toposolid into subdivisions
+Excavate | c | removes volume from a toposolid
+Remove Excavation | c | removes an excavation
+Toposolid Edit Subdivide | uncertain | c | uncertain
+Toposolid Structure | s | layered structure of a toposolid
+Toposolid Type | s | type holding layers of a toposolid
+Toposolid Slope Arrow | uncertain | c | uncertain
+Toposolid Points | s | points that define toposolid elevation
+Toposolid Shape Editing | s | modify toposolid elevations by points
+Cut Fill Report | c | calculates cut and fill volumes between surfaces
+Cut Fill Schedule | uncertain | c | uncertain
+Cut/Fill Calculation | uncertain | c | uncertain
+Cut and Fill Volume | s | volume between existing and proposed topography
+Project Base Point | s | reference point for project coordinates
+Survey Point | s | reference point for survey coordinate system
+Internal Origin | s | internal zero point of the project
+True North | s | geographic north direction
+Project North | s | orientation of the project drawing
+Rotate True North | c | rotates project relative to true north
+Rotate Project North | c | rotates the project to align with true north
+Reorient View | uncertain | c | uncertain
+Reorient to True North | uncertain | c | uncertain
+Reload Latest | c | gets the latest central file changes
+Site Location | s | geographic location of the project
+Location | c | opens location and site dialog to define geographic location
+Location and Site | s | dialog with location, site and weather settings
+Weather | s | weather station data for a location
+Weather Station | s | weather data station set with location
+Use Weather Data Online | uncertain | s | uncertain
+Internet Mapping Service | s | map service used to locate a project
+Define Location by: Default City List | s | selects location using the list of cities
+Define Location by: Internet Mapping Service | s | selects location using a map
+Default City List | s | list of cities offering latitude and longitude
+Latitude | s | north-south geographic coordinate
+Longitude | s | east-west geographic coordinate
+Time Zone | s | time zone used for sun position
+Daylight Savings | uncertain | s | uncertain
+Acquire Coordinates | c | takes coordinates from a linked model
+Publish Coordinates | c | writes the shared coordinates into a linked model
+Specify Coordinates at Point | c | assigns coordinates to a point
+Report Shared Coordinates | c | reports coordinates of a picked point
+Relocate Project | c | moves the model relative to survey point
+Shared Coordinates | s | coordinate system shared among linked models
+Coordinates: Clip | uncertain | c | uncertain
+Position | c | choose how project is placed in the shared coordinates
+Duplicate Position | uncertain | c | uncertain
+Rename Position | uncertain | c | uncertain
+Positioning Name | s | name of saved shared coordinate position
+Project Position | s | position saved in coordinate system
+Site Elevation | s | elevation of site point
+Northing | s | northing coordinate value
+Easting | s | easting coordinate value
+Elevation (Site) | s | elevation coordinate
+Angle to True North | s | angle between project north and true north
+Clip Project Base Point | s | locks project base point
+Pin Project Base Point | s | locks base point from move
+Clip Survey Point | s | locks survey point from move
+Project Base Point Visibility | uncertain | s | uncertain
+# Collaborate tab @collab-cloud
+Collaborate | c | starts collaboration on cloud or network project
+Collaborate: Collaborate in the Cloud | c | enables cloud collaboration with Autodesk Docs
+Collaborate: Collaborate Across Network | c | enables worksharing on a local or network server
+Worksets | c | opens the worksets dialog
+Active Workset | s | workset that receives newly created elements
+Gray Inactive Worksets | s | greys elements of non-active worksets
+Synchronize and Modify Settings | c | syncs with central with options to relinquish and comment
+Synchronize Now | c | syncs with central using current settings
+Reload Latest | c | gets the latest changes from central
+Relinquish All Mine | c | gives up all ownership held in the local file
+Show History | c | lists the synchronization history for the central model
+Restore Backup | c | restores a prior version from central backups
+Editing Requests | c | shows requests from other users to edit owned elements
+Place Request | c | asks the owner for permission to edit
+Grant | c | grants a editing request
+Deny | c | denies an editing request
+Worksharing Display Options | c | colours elements by owner, checkout status, model updates or worksets
+Worksharing Display: Checkout Status | s | colour by who owns an element
+Worksharing Display: Owners | s | colour by owner
+Worksharing Display: Model Updates | s | colour by update status relative to central
+Worksharing Display: Worksets | s | colour by workset
+Worksharing Display Settings | s | controls colours of the worksharing display modes
+Worksharing Monitor | c | monitors user activity and sync times
+Workset Visibility | s | visibility of workset in view
+Workset Editable | s | state allowing editing of a workset
+Workset Owner | s | user who owns the workset
+Workset Opened | s | indicates whether the workset is loaded
+Workset Visible in All Views | s | display state of a workset for all views
+Default Worksets | s | worksets created automatically with worksharing
+Shared Levels and Grids | s | default workset for levels and grids
+Workset1 | s | default user-created workset name
+View Workset | s | workset assigned to views
+Create New Workset | c | adds a new workset
+Delete Workset | c | deletes a workset with element handling options
+Rename Workset | c | renames a workset
+Save As Central | c | saves a model as a central model
+Create New Local | c | creates a local copy of the central file
+Detach from Central | c | opens a model independent of the central file
+Detach and Preserve Worksets | s | detach option keeping worksets as user-created
+Detach and Discard Worksets | s | detach option dropping worksets
+Open with Specified Worksets | c | opens a model with chosen worksets loaded
+Open: Audit | s | open option that scans the file for corruption
+Open: Specify | s | open option that lets choose worksets
+Open: New Local | s | open option that creates a local file
+Open: All Worksets | s | open option for worksets all open
+Open: Last Viewed | s | open option for last used worksets
+Open: Editable | s | open option for worksets editable
+Open: Closed | s | open option leaves worksets closed
+Compact File | s | save option that reduces file size
+Maximum Backups | s | number of backup versions kept
+Save Reminder Interval | s | reminder frequency to save the file
+Synchronize Reminder Interval | s | reminder frequency to sync with central
+Make Elements Editable | c | requests ownership of elements to edit
+Borrow Elements | c | borrow permission to edit elements owned by others
+Make Worksets Editable | c | claims ownership of all elements in worksets
+Reload Latest Version of Central | c | refreshes local file with changes from central
+Element Ownership | s | which user can edit the element
+Editable Elements Only | s | status bar filter that restricts selection
+Show Only Editable | uncertain | s | uncertain
+Editable Only | s | status bar option limiting selection to owned elements
+Linked Revit Model Worksets | s | worksets of a linked model
+Cloud Models | c | Revit models stored in Autodesk Docs
+Revit Cloud Worksharing | s | worksharing for models stored in the cloud
+Publish Settings | s | which views and sheets publish to a cloud
+Publish Cloud Models | c | creates a viewable of a cloud model for web viewing
+Publish Model | c | publishes cloud model to project viewers
+Publish Latest Version | uncertain | c | uncertain
+Share Model | c | shares the model to Docs viewers
+Share View | c | shares a view on the web
+Share a View From Revit | c | shares a view by a web link
+Collaboration for Revit | s | service for cloud worksharing
+Autodesk Docs | s | cloud document management platform
+Autodesk Construction Cloud | s | platform that hosts design collaboration
+BIM 360 | s | former cloud platform for design collaboration
+Docs for Revit | uncertain | s | uncertain
+Autodesk Docs Add-in | uncertain | c | uncertain
+Coordination Space | s | cloud workspace for model coordination
+Model Coordination | s | cloud service that runs clash detection
+Issues | c | tracks coordination issues linked to views
+Create Issue | c | creates an issue on an element or view
+Export Issues | c | exports issues to a spreadsheet
+Issue Markers | uncertain | s | uncertain
+Revit Home | s | start page with recent projects and families
+Revit Home: Cloud Models | s | Revit home area listing cloud models
+Revit Home: Recent Files | s | Revit home area with recent files
+Revit Home: Models | s | model section on the home page
+Revit Home: Families | s | families section on the home page
+Revit Home: Resources | s | resources section on the home page
+Revit Home: What's New | s | features list on home page
+Revit Home: Learn | uncertain | s | uncertain
+Revit Home: Open | s | open section on home page
+Revit Home: New | s | new section on home page
+Revit Home: Help | uncertain | s | uncertain
+Revit Home: Sample Files | uncertain | s | uncertain
+Save to Cloud | c | saves a model to Autodesk Docs
+Open from Cloud | c | opens a model from Autodesk Docs
+Upload Model | uncertain | c | uncertain
+Revit Server | s | server for worksharing across WAN
+Revit Server Accelerator | s | local caching component of Revit Server
+Revit Server Administrator | s | tool that manages Revit Server
+Central File Path | s | path of the central file
+Model Updates Reminder | uncertain | s | uncertain
+Model Update Visualisation | s | visual indicator for out of date elements
+Outdated Element | s | element changed in central but not reloaded
+Element Borrowing | s | process of temporary ownership of elements
+Element Borrow Request | s | request to borrow element
+Grant Editing Request | uncertain | c | uncertain
+Deny Editing Request | uncertain | c | uncertain
+Relinquish Ownership | c | gives up ownership of elements
+Relinquish All Mine: Worksets | s | option for giving up worksets
+Relinquish All Mine: Elements | s | option for giving up elements
+Relinquish All Mine: Borrowed | s | option for giving up borrowed elements
+Compact Central Model | s | reduces central file size on sync
+Compact Central | s | reduces central file size
+Sync with Central Options | s | settings for syncing with central
+Synchronize with Central | c | merges local changes to central model
+Comment (Synchronize) | s | text comment attached to sync entry
+Save Local File Before Sync | s | sync option for saving local
+Save Local File After Sync | s | sync option saving local after sync
+Local File | s | user's copy of central model
+Central Model | s | master file in worksharing
+Backup Folder | s | folder with backup copies of central
+Backup | s | backup copy of file
+Journal File | s | text log of actions in session
+Journal | s | log of user commands in session

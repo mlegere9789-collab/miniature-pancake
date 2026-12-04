@@ -1,0 +1,293 @@
+# Ribbon tabs and panels @ux-access-i18n
+Architecture Tab | f | ribbon tab with building element tools
+Structure Tab | f | ribbon tab with structural framing and reinforcement tools
+Steel Tab | f | ribbon tab with steel connections and fabrication elements
+Precast Tab | f | ribbon tab with precast tools from the precast extension
+Systems Tab | f | ribbon tab with mechanical, electrical and plumbing tools
+Insert Tab | f | ribbon tab for links and imports
+Annotate Tab | f | ribbon tab for dimensions, tags and text
+Analyze Tab | f | ribbon tab for analysis tools
+Massing & Site Tab | f | ribbon tab for mass and site tools
+Collaborate Tab | f | ribbon tab for worksharing and coordination
+View Tab | f | ribbon tab for view creation and graphics
+Manage Tab | f | ribbon tab for settings and project management
+Add-Ins Tab | f | ribbon tab for external tools and macros
+Modify Tab | f | ribbon tab with editing tools
+Autodesk Docs Tab | f | ribbon tab for Autodesk Docs actions
+Concrete Detailing Tab | f | ribbon tab for reinforcement detailing
+Contextual Ribbon Tab: Modify | Place Wall | f | contextual tab shown while placing a wall
+Contextual Ribbon Tab: Modify | Create Floor Boundary | f | contextual tab shown while sketching a floor
+Contextual Ribbon Tab: Modify | Multi-Select | f | contextual tab shown with mixed selection
+Select Panel | f | ribbon panel with the selection modes
+Properties Panel | f | ribbon panel with properties tools
+Clipboard Panel | f | ribbon panel with copy and paste tools
+Geometry Panel | f | ribbon panel with join and cut tools
+Modify Panel | f | ribbon panel with move, copy, rotate and similar tools
+View Panel | f | ribbon panel with hide and override tools
+Measure Panel | f | ribbon panel with measure tools
+Create Panel | f | ribbon panel with create similar and group tools
+Mode Panel | f | ribbon panel with finish and cancel buttons
+Draw Panel | f | ribbon panel with sketch drawing tools
+Build Panel | f | ribbon panel on the Architecture tab
+Circulation Panel | f | ribbon panel with stair, ramp and railing tools
+Model Panel | f | ribbon panel with model text, line and group
+Room & Area Panel | f | ribbon panel with room and area tools
+Opening Panel | f | ribbon panel with opening tools
+Datum Panel | f | ribbon panel with level, grid and reference plane
+Work Plane Panel | f | ribbon panel with work plane tools
+Foundation Panel | f | ribbon panel with foundation tools
+Reinforcement Panel | f | ribbon panel with rebar tools
+Connection Panel | f | ribbon panel with steel connection tools
+Analysis Panel | f | ribbon panel with analytical model tools
+Link Panel | f | ribbon panel with link tools
+Import Panel | f | ribbon panel with import tools
+Load from Library Panel | f | ribbon panel with family load tools
+Dimension Panel | f | ribbon panel with dimension tools
+Detail Panel | f | ribbon panel with detail drafting tools
+Tag Panel | f | ribbon panel with tag tools
+Text Panel | f | ribbon panel with text tools
+Symbol Panel | f | ribbon panel with symbol tools
+Color Fill Panel | f | ribbon panel with colour fill legends
+Conceptual Mass Panel | f | ribbon panel with mass tools
+Model by Face Panel | f | ribbon panel with face-based model tools
+Model Site Panel | f | ribbon panel with topography and site tools
+Modify Site Panel | f | ribbon panel with site modification tools
+Site Settings Panel | f | ribbon panel with site settings
+Manage Collaboration Panel | f | ribbon panel with worksharing tools
+Synchronize Panel | f | ribbon panel with synchronize tools
+Coordinate Panel | f | ribbon panel with coordination tools
+Graphics Panel | f | ribbon panel with view graphics tools
+Presentation Panel | f | ribbon panel with render tools
+Sheet Composition Panel | f | ribbon panel with sheet tools
+Windows Panel | f | ribbon panel with window arrangement tools
+Settings Panel | f | ribbon panel with project settings
+Project Location Panel | f | ribbon panel with location tools
+Design Options Panel | f | ribbon panel with design option tools
+Manage Project Panel | f | ribbon panel with project management tools
+Inquiry Panel | f | ribbon panel with inquiry tools
+Macros Panel | f | ribbon panel with macro tools
+Visual Programming Panel | f | ribbon panel with Dynamo tools
+Phasing Panel | f | ribbon panel with phase tools
+Selection Panel | f | ribbon panel with selection set tools
+Energy Analysis Panel | f | ribbon panel with energy analysis tools
+Reports & Schedules Panel | f | ribbon panel with analysis reports
+Check Systems Panel | f | ribbon panel with system check tools
+HVAC Panel | f | ribbon panel with duct and air tools
+Mechanical Panel | f | ribbon panel with mechanical tools
+Plumbing & Piping Panel | f | ribbon panel with pipe tools
+Electrical Panel | f | ribbon panel with electrical tools
+Fabrication Panel | f | ribbon panel with fabrication tools
+Spaces & Zones Panel | f | ribbon panel with space and zone tools
+Structure Panel | f | ribbon panel with structural member tools
+# Object styles and settings dialogs @bim-arch
+Object Styles: Model Objects | s | tab listing line weight and colour of model categories
+Object Styles: Annotation Objects | s | tab listing annotation categories
+Object Styles: Analytical Model Objects | s | tab listing analytical categories
+Object Styles: Imported Objects | s | tab listing imported categories
+Line Weights: Model Line Weights | s | table of model line widths by scale
+Line Weights: Perspective Line Weights | s | table of perspective line widths
+Line Weights: Annotation Line Weights | s | table of annotation line widths
+Line Pattern: Dash | s | line pattern element drawn as a stroke
+Line Pattern: Dot | s | line pattern element drawn as a dot
+Line Pattern: Space | s | line pattern element drawn as a gap
+Arrow Style: Arrow | s | arrowhead style with filled arrow
+Arrow Style: Open Arrow | uncertain | s | uncertain
+Arrow Style: Diagonal | s | arrowhead style with slash
+Arrow Style: Heavy End Tick | s | arrowhead style with thick tick
+Arrow Style: Dot | s | arrowhead style with a dot
+Arrow Style: Loop | s | arrowhead style with loop
+Arrow Style: Datum Triangle | s | arrowhead style with datum triangle
+Arrow Style: Elevation Target | s | arrowhead style with elevation target
+Arrow Style: Tick | s | arrowhead style with a short tick
+Project Information: Project Name | s | field naming the project
+Project Information: Project Number | s | field with the project number
+Project Information: Project Address | s | field with the project address
+Project Information: Client Name | s | field with the client name
+Project Information: Project Issue Date | s | field with the issue date
+Project Information: Project Status | s | field with the project status
+Project Information: Author | s | field with the author
+Project Information: Building Name | s | field with the building name
+Project Information: Organization Name | s | field with the organisation name
+Project Information: Organization Description | s | field with the organisation description
+Project Information: Energy Analysis | s | button that opens energy settings from project information
+Temporary Dimension Settings: Walls | s | chooses what temporary dimensions measure to for walls
+Temporary Dimension Settings: Doors and Windows | s | chooses temporary dimension references for openings
+Transfer Project Standards: Select All | s | selects all items to transfer
+Transfer Project Standards: Check None | s | clears the selection of items to transfer
+Purge Unused: Check None | s | clears the selection of items to purge
+Purge Unused: Check All | s | selects all unused items
+Starting View: Select View | s | chooses which view opens first
+Model Text Settings | uncertain | s | uncertain
+Level: Story Above | s | level parameter naming the next level up
+Level: Building Story | s | level parameter marking it as a story
+Level: Computation Height | s | level parameter used for room volume calculations
+Level: Structural | s | level parameter marking structural levels
+Level: Elevation | s | level parameter giving its height
+Level: Project Elevation | uncertain | s | uncertain
+Level: Show Level Head | uncertain | s | uncertain
+Basic Wall | s | wall system family with a simple compound structure
+Stacked Wall (Type) | s | wall system family composed of wall types stacked vertically
+Basic Roof | s | roof system family with layered construction
+Sloped Glazing | s | roof type with glass and mullions
+Glazed Roof | uncertain | s | uncertain
+Generic Foundation Slab | uncertain | s | uncertain
+Mark | s | identity parameter for numbering an element instance
+Comments | s | free text instance parameter
+Type Comments | s | free text type parameter
+Description | s | type text parameter
+Manufacturer | s | type parameter holding the manufacturer
+Model (Parameter) | s | type parameter holding the model name
+Cost | s | type parameter with a cost value
+URL | s | type parameter holding a web link
+Assembly Description | s | text description from the assembly code
+Keynote (Parameter) | s | type parameter that holds a keynote value
+Fire Rating | s | type parameter for fire resistance
+Workset (Parameter) | s | parameter that shows the workset of an element
+Edited By | s | read-only parameter showing who owns an element
+Design Option (Parameter) | s | parameter that shows the design option of an element
+Image | s | type parameter that holds an image
+Family Name | s | read-only parameter giving family name
+Type Name | s | read-only parameter giving type name
+Family and Type | s | read-only parameter giving family and type name
+Perimeter | s | computed perimeter of an area or room
+Unbounded Height | s | computed unbounded height of a room or space
+Department | s | room parameter for the department
+Occupant | s | room parameter naming the occupant
+Occupancy (Room) | s | room parameter for occupant load
+Base Finish | s | room parameter for base finish material
+Ceiling Finish | s | room parameter for ceiling finish material
+Wall Finish | s | room parameter for wall finish material
+Floor Finish | s | room parameter for floor finish material
+Room Number | s | room number parameter
+Room Name | s | room name parameter
+Area Type | s | area parameter for classification
+Area Scheme Name | uncertain | s | uncertain
+Phase Created (Parameter) | uncertain | s | uncertain
+# IFC and CAD export dialogs @interop-migration
+IFC Version | s | selects the IFC schema version for export
+IFC Export: File Type | s | selects IFC, IFCXML or zipped IFC output
+IFC Export: Phase to Export | s | selects the phase that is exported
+IFC Export: Space Boundaries | s | selects level of space boundary export
+IFC Export: Split Walls and Columns by Level | s | splits tall elements by level
+IFC Export: Export Base Quantities | s | writes quantity sets to the model
+IFC Export: Export Schedules as Property Sets | s | writes schedules as property sets
+IFC Export: Export Only Elements Visible in View | s | limits export to what is visible in a view
+IFC Export: Export Revit Property Sets | s | writes Revit parameters as property sets
+IFC Export: Export IFC Common Property Sets | s | writes standard IFC property sets
+IFC Export: Export Rooms in 3D Views | s | exports rooms from 3D views
+IFC Export: Include Steel Elements | s | exports steel fabrication elements
+IFC Export: Use 2D Room Boundaries | s | uses 2D boundaries for room volumes
+IFC Export: Use Family and Type Name for Reference | s | names references from family and type
+IFC Export: Export Parts as Building Elements | s | exports parts as elements
+IFC Export: Use Active View When Creating Geometry | s | uses the active view for geometry detail
+IFC Export: Store IFC GUID in Parameter | s | stores the global id in a parameter
+IFC Export: Export Bounding Box | s | exports bounding box representation
+IFC Export: Export Linked Files as Separate IFCs | s | exports links as separate IFC files
+IFC Export: Export Solid Models | uncertain | s | uncertain
+IFC Export: Export User Defined Property Sets | s | writes property sets from a mapping file
+IFC Export: Level of Detail | s | selects low, medium or high detail
+IFC Export: Sites Elevation | uncertain | s | uncertain
+IFC Export: Project Origin | uncertain | s | uncertain
+IFC Export: Geographic Reference | s | writes site location and map conversion
+IFC Export: Classification Settings | s | writes classification data
+IFC Export: Property Mapping File | s | maps parameters to property sets
+IFC Export: Category Mapping | s | maps Revit categories to IFC classes
+IFC Export: Additional Content | s | adds Revit links and extra elements
+IFC Export: Export Planar Elements | uncertain | s | uncertain
+IFC Export: Use Type Name Only | uncertain | s | uncertain
+IFC Export: IFC Entity Override | s | parameter that sets the IFC class of an element
+IFC Export: IfcExportAs | s | parameter that sets the IFC class of an element
+IFC Export: IfcExportType | s | parameter that sets the IFC predefined type
+IFC Export: IfcGUID | s | parameter that stores the IFC global id
+IFC Export: IfcDescription | uncertain | s | uncertain
+IFC Export: IfcName | uncertain | s | uncertain
+IFC Export: IfcObjectType | uncertain | s | uncertain
+IFC Export: IfcTag | uncertain | s | uncertain
+IFC Export: IfcSpatialContainer | uncertain | s | uncertain
+IFC Export: Export to IFC | uncertain | c | uncertain
+IFC Export: Modify Setup | s | opens the setup editor
+IFC Export: New Setup | s | creates a named export setup
+IFC Export: Rename Setup | s | renames an export setup
+IFC Export: Delete Setup | s | deletes an export setup
+IFC Link Options | s | options for linking IFC files
+IFC Open Options | s | options for opening IFC files
+IFC Class Mapping File | s | table mapping IFC classes to Revit categories
+IFC Mapping Table | s | table mapping IFC types to Revit families
+DWG Export: Layers | s | tab for layer mapping
+DWG Export: Lines | s | tab for line scaling and patterns
+DWG Export: Patterns | s | tab for hatch pattern mapping
+DWG Export: Text & Fonts | s | tab for text and font mapping
+DWG Export: Colors | s | tab for colour mapping
+DWG Export: Solids | s | tab for solid export mode
+DWG Export: Units & Coordinates | s | tab for units and coordinate basis
+DWG Export: General | s | tab for general export options
+DWG Export: AIA Layer Standard | s | layer standard of the American Institute of Architects
+DWG Export: ISO 13567 Layer Standard | s | layer standard from ISO 13567
+DWG Export: BS1192 Layer Standard | s | layer standard from BS 1192
+DWG Export: CP83 Layer Standard | uncertain | s | uncertain
+DWG Export: Load Layers From Standard | s | loads layers from standard files
+DWG Export: Export Layers Options | s | layers with category and modifier
+DWG Export: Layer Modifiers | s | layer suffixes for overrides
+DWG Export: True Color | s | exports colours as true colour
+DWG Export: Index Colors (255 Colors) | s | exports colours as indexed
+DWG Export: Export Rooms Spaces and Areas as Polylines | s | exports room boundaries as polylines
+DWG Export: Export Views on Sheets and Links as External References | s | exports as xrefs
+DWG Export: Hide Scope Boxes | s | hides scope boxes in export
+DWG Export: Hide Reference Planes | s | hides reference planes in export
+DWG Export: Hide Unreferenced View Tags | s | hides unused view tags in export
+DWG Export: Preserve Coincident Lines | s | keeps coincident lines in export
+DWG Export: Coordinate System Basis | s | picks shared or internal origin
+DWG Export: Export Solids as ACIS Solids | s | exports solids as 3D solids
+DWG Export: Export Solids as Polymesh | s | exports solids as meshes
+DWG Export: Non-plotting Layers | s | marks layers as non-plotting
+DWG Export: Export Format (AutoCAD Version) | s | selects AutoCAD file version
+DWG Export: Naming | s | file naming rule for export
+DWG Export: Export to Separate Files for Each View/Sheet | s | exports each view as a file
+DWG Import Options | s | options for DWG import
+DGN Export Settings | s | settings for DGN export
+SAT Export Settings | uncertain | s | uncertain
+Image Export: Output Path | s | folder for image output
+Image Export: Pixel Size | s | image resolution by pixels
+Image Export: Zoom to | s | image export zoom setting
+Image Export: Format | s | image file format
+Image Export: View/Sheet to Export | s | selects views for image export
+Image Export: Options | s | image export options
+Image Export: Show Hidden | uncertain | s | uncertain
+Image Export: Raster Quality | s | quality setting of raster export
+NWC Export Options | s | settings for Navisworks export
+NWC Export: Convert Element Properties | s | converts parameters to properties
+NWC Export: Convert Linked Files | s | converts linked models
+NWC Export: Coordinates | s | coordinate system for export
+NWC Export: Divide File into Levels | s | splits export by level
+NWC Export: Export Elements' IDs | uncertain | s | uncertain
+NWC Export: Convert Lights | uncertain | s | uncertain
+NWC Export: Export Room Geometry | s | exports room geometry
+NWC Export: Find Missing Materials | uncertain | s | uncertain
+NWC Export: Export Parts | s | exports parts
+NWC Export: Export URLs | uncertain | s | uncertain
+FBX Export | c | exports 3D view to FBX
+Export to Twinmotion | c | live sync or export to Twinmotion
+Twinmotion Direct Link | c | live link between Revit and Twinmotion
+Export to FormIt | c | sends model to FormIt
+Export to 3ds Max | uncertain | c | uncertain
+Export to Civil 3D | uncertain | c | uncertain
+Export to Rhino | uncertain | c | uncertain
+Export to Robot | c | sends analytical model to Robot Structural Analysis
+Export to Advance Steel | uncertain | c | uncertain
+Export to Navisworks | c | exports model to Navisworks file
+Export to AutoCAD Architecture | uncertain | c | uncertain
+Export to Autodesk Docs | uncertain | c | uncertain
+Export to Excel | uncertain | c | uncertain
+Export to Unreal | uncertain | c | uncertain
+Export to Maya | uncertain | c | uncertain
+Revit Extensions | uncertain | f | uncertain
+Autodesk Interoperability Tools | uncertain | f | uncertain
+Steel Connections for Revit | f | extension adding steel connections
+Precast for Revit | f | extension for precast concrete design
+Revit Extension for Reinforcement | uncertain | f | uncertain
+Autodesk Revit Model Review | uncertain | f | uncertain
+Revit Batch Print | uncertain | f | uncertain
+Worksharing Monitor | f | tool showing sync activity
+Model Review | uncertain | f | uncertain
+Revit LT | uncertain | f | uncertain
+Revit Live | uncertain | f | uncertain

@@ -1,0 +1,144 @@
+# Structure tab > Structure @bim-struct-mep
+Beam | c | places a horizontal structural framing member between supports
+Brace | c | places a diagonal structural framing member
+Structural Column | c | places a vertical load-bearing column
+Slanted Structural Column | c | places a column tilted from the vertical
+Structural Wall | c | places a load-bearing wall with analytical data
+Structural Floor | c | creates a floor with structural properties
+Truss | c | places a truss family between two points
+Beam System | c | fills a boundary with a repeating pattern of beams
+Beam System: Automatic | c | creates a beam system automatically within a closed loop
+Beam System: Sketch | c | creates a beam system from a sketched boundary
+Beam System: Layout Rule | s | spacing rule of beams (fixed distance, fixed number, maximum spacing, clear spacing)
+Beam System: 3D | s | beam system option producing 3D beam elements
+Beam Annotations | c | places beam tags and elevations in plan views
+Span Direction Symbol | c | places a symbol showing the direction of a deck
+Structural Framing Tag | c | tags framing members
+Structural Column Tag | c | tags structural columns
+Structural Usage | s | classifies framing as girder, horizontal bracing, joist, purlin and similar
+Start Join Cutback | s | distance trimming a framing member at its start
+End Join Cutback | s | distance trimming a framing member at its end
+z-Justification | s | vertical alignment of beam relative to its placement line
+y-Justification | s | horizontal alignment of beam relative to its placement line
+yz Justification | s | combined justification for a beam along its axis
+Cross-Section Rotation | s | rotates the profile of a framing member
+Start Extension | s | extends a beam beyond its start support
+End Extension | s | extends a beam beyond its end support
+Moment Connection | s | indicates a beam end is a moment connection
+3D Snapping | s | option that snaps framing to elements at different elevations
+Structural Material | s | material assigned to a structural member
+Structural Material Type | s | type of structural material such as steel or concrete
+Cut Length | s | computed length of framing after cuts
+# Structure tab > Foundation @bim-struct-mep
+Isolated Foundation | c | places a pad footing under a column
+Wall Foundation | c | creates a continuous footing under a wall
+Foundation Slab | c | creates a structural slab used as foundation
+Slab Edge | c | adds an edge profile to a foundation slab
+Eccentricity | s | offset of a wall foundation from wall centre
+# Structure tab > Reinforcement @bim-struct-mep
+Rebar | c | places a reinforcing bar in a concrete host
+Rebar: Free Form Rebar | c | creates a bar of freeform shape inside a host
+Area Reinforcement | c | fills a slab or wall with rebar layers
+Path Reinforcement | c | places bars along a sketched path
+Fabric Area | c | places welded wire fabric over an area
+Fabric Sheet | c | places an individual welded wire fabric sheet
+Rebar Cover | c | sets cover distance of reinforcement to host faces
+Rebar Shape Browser | c | opens a dialog to browse rebar shapes
+Rebar Shape | s | defined geometry template for bent bars
+Rebar Set | s | group of bars distributed with a layout rule
+Rebar Set Layout: Single | s | layout that places one bar only
+Rebar Set Layout: Fixed Number | s | layout with a fixed number of bars
+Rebar Set Layout: Maximum Spacing | s | layout with a maximum spacing between bars
+Rebar Set Layout: Number with Spacing | s | layout with number of bars and set spacing
+Rebar Set Layout: Minimum Clear Spacing | s | layout with minimum clear gap between bars
+Rebar Set Presentation | s | controls which bars of a set display
+Rebar Coupler | c | places a mechanical coupler between bars
+Splice Rebar | c | creates a splice between two bars
+Rebar Crank | c | adds a crank to a bar
+Bending Detail | c | annotates the shape and dimensions of a bent bar
+Rebar Number | s | number of rebar instance for scheduling
+Rebar Partition | s | partition name used to group bars for numbering
+Reinforcement Numbering | c | opens numbering sequences for reinforcement
+Reinforcement Settings | s | project-wide reinforcement settings
+View Unobscured | s | rebar view setting drawing bars unobscured
+Multi-Rebar Annotation | c | annotates parallel bars with a dimension and tag
+Rebar Tag | c | tags bars with their mark
+Fabric Sheet Type | s | type properties for welded wire fabric sheet
+Fabric Area Type | s | type properties of fabric area
+Concrete Detailing | c | opens the detailing tab for concrete
+Modify | Rebar Set | s | contextual tab for editing rebar sets
+Rebar Style | s | standard or stirrup/tie style of a bar
+Rebar Style: Standard | s | bar style that is a regular bar
+Rebar Style: Stirrup / Tie | s | bar style that is a closed stirrup
+# Steel tab @bim-struct-mep
+Structural Connection | c | places a pre-defined steel connection at joined members
+Structural Connection Settings | s | configures categories and options for steel connections
+Standard Connections | c | place of predefined steel joint types
+Custom Connections | c | place user-defined steel joint types from a family
+Plate | c | places a steel plate element
+Bolts | c | places bolts through steel parts
+Anchors | c | places anchor bolts in a foundation
+Welds | c | places weld symbols and weld data
+Shear Studs | c | places shear studs on steel parts
+Corner Cut | c | cuts the corner of a steel plate or section
+Chamfer | c | bevels the edge of a steel plate
+Cope | c | trims a steel beam flange to fit another member
+Shorten | c | shortens a steel member by a set amount
+Stiffener | c | adds stiffening plates to custom connections
+# Structure tab > Analysis @bim-struct-mep
+Boundary Conditions | c | places supports on analytical members
+Point Boundary Conditions | c | places a point support condition
+Line Boundary Conditions | c | places a line support condition
+Area Boundary Conditions | c | places a surface support condition
+Boundary Conditions Settings | s | symbol and representation settings for supports
+Boundary Condition Type | s | fixed, pinned, roller or user defined support
+Loads | c | places loads on structural elements
+Point Load | c | places a point load
+Line Load | c | places a line load
+Area Load | c | places an area load
+Hosted Point Load | c | places a point load hosted on an element
+Hosted Line Load | c | places a line load hosted on an element
+Hosted Area Load | c | places an area load hosted on an element
+Load Cases | c | opens the dialog for defining load cases
+Load Case Nature | s | category such as dead, live, wind or seismic
+Load Combinations | c | opens the dialog that combines load cases
+Load Combination Usage | s | marks combinations for steel, concrete, or other design use
+Load Combination State | s | strength or serviceability state of a combination
+Load Combination Type | s | combination or envelope type
+Analytical Model | s | structural analysis model of a physical element
+Analytical Model Settings | s | settings for analytical model generation
+Analytical Member | c | places a standalone analytical member
+Analytical Panel | c | places a standalone analytical surface
+Analytical Opening | c | adds an opening to an analytical panel
+Analytical Link | c | links analytical nodes with a rigid connection
+Analytical Node | s | joint point of analytical elements
+Analytical Surface | s | analytical surface representing slabs or walls
+Analytical Alignment Method | s | way analytical lines align to the physical element
+Analytical Projection | s | method of projecting analytical member onto a plane
+Analytical Release | s | member end release of degrees of freedom
+Member Releases | s | releases of degrees of freedom at beam ends
+Reset Analytical Model | c | restores the analytical model to the default alignment
+Check Supports | c | checks analytical model for sufficient supports
+Consistency Checks | c | checks analytical model for consistency
+Analytical Automation | s | automatic creation of analytical elements from physical ones
+Physical to Analytical Automation | s | automatic updates of analytical elements from physical elements
+Structural Settings | c | opens project-level structural settings dialog
+Symbolic Cutback | s | cutback shown in plan for steel framing
+Symbolic Representation Settings | s | controls how framing is shown in plan, section and elevation views
+Structural Plan Region | c | adds a region to a structural plan with different view range
+View Direction (Structural Plan) | s | choice between looking down or up in a structural plan
+Robot Structural Analysis Integration | c | exchanges the analytical model with an analysis application
+Footing-Rectangular | s | default rectangular pad footing family used for isolated foundations
+Sketch Beam System | c | creates a beam system from a sketched boundary
+Automatic Beam System | c | creates a beam system automatically inside a closed loop of supports
+Analytical Model Categories | s | visibility graphics tab listing analytical element categories
+Edit Constraints (Rebar) | c | edits the constraints of rebar to hosts and other reinforcement
+Adjust Analytical Model | c | adjusts analytical lines to match support conditions
+Release/Member Forces | s | analytical releases at member ends
+Rebar Element View Visibility States | s | per-view options for showing rebar as solid or unobscured
+Rebar Bar Type: Bend Diameter | s | rebar type property giving bend diameter
+Load Combinations: Usage | s | usage assignment of a load combination to design checks
+Shorten (Steel) | c | shortens a steel member by a set length
+Corner Cut (Steel) | c | cuts a corner of a steel plate or shape
+Chamfer (Steel) | s | uncertain: bevel of steel plate edges
+Cope (Steel) | c | removes part of a steel flange so a beam fits another member
