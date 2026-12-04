@@ -492,3 +492,42 @@ D8_EXTRA_TEST(Sq6GeoPlaceHoleProjectsTheOutlineOntoTheFaceAndPunchesItOut) {
   try { PlaceHole(keep, 3, square, Vector3d(0, 0, -1)); } catch (const std::out_of_range&) { threw = true; }
   d8test::Check(threw, "a face index out of range is rejected");
 }
+
+// CURVE-0015 Contour (points): "Slice objects with evenly spaced planes and return contour points instead of curves." (curves; hatches are not covered) Oracle: the circle of radius 2 in the xy plane cut by
+// planes x = a with the base at x = -1.75 and the spacing 0.5 (a = -1.75, -1.25, ..., 1.75, eight planes) gives two points (a, +-sqrt(4 - a^2), 0) on each plane: 16 points;
+// the straight line from (0,0,0) to (10,5,0) cut by planes with the normal +x from x = 1.25 every 2.5 gives the four points (1.25, 0.625), (3.75, 1.875), (6.25, 3.125), (8.75, 4.375).
+// Negative controls: a base plane whose planes all miss the curve (the line at z = 0 cut along +z at z = -1, 3, 7) gives none, and a non-positive spacing is rejected.
+D8_EXTRA_TEST(Sq6GeoContourPointsOfACurveAreTheCrossingsWithTheEvenlySpacedPlanes) {
+  using dino8::kernel::ContourCurvePoints;
+  ON_NurbsCurve circle_nurbs;
+  ON_ArcCurve(ON_Circle(ON_Plane::World_xy, 2.0)).GetNurbForm(circle_nurbs);
+  NurbsCurve circle;
+  circle.raw() = circle_nurbs;
+  const ON_Plane base(ON_3dPoint(-1.75, 0, 0), ON_3dVector(1, 0, 0));
+  const auto pts = ContourCurvePoints(circle, base, 0.5);
+  d8test::Check(pts.size() == 16, Msg("two points on each of eight planes", double(pts.size())).c_str());
+  int matched = 0;
+  double worst = 0.0;
+  for (int k = 0; k < 8; ++k) {
+    const double a = -1.75 + 0.5 * k, y = std::sqrt(4.0 - a * a);
+    for (const double sign : {1.0, -1.0}) {
+      for (const auto& p : pts)
+        if (std::fabs(p.offset - 0.5 * k) < 1e-9 && p.point.DistanceTo(P(a, sign * y, 0)) < 1e-6) {
+          ++matched;
+          worst = std::max(worst, p.point.DistanceTo(P(a, sign * y, 0)));
+          break;
+        }
+    }
+  }
+  d8test::Check(matched == 16, Msg("each of the 16 expected points is found with its plane offset", worst).c_str());
+  const NurbsCurve line = NurbsCurve::FromControlPoints({P(0, 0, 0), P(10, 5, 0)}, 1);
+  const auto lp = ContourCurvePoints(line, ON_Plane(ON_3dPoint(1.25, 0, 0), ON_3dVector(1, 0, 0)), 2.5);
+  d8test::Check(lp.size() == 4, Msg("four points on the line", double(lp.size())).c_str());
+  bool on_line = lp.size() == 4;
+  for (size_t i = 0; i < lp.size() && on_line; ++i) on_line = lp[i].point.DistanceTo(P(1.25 + 2.5 * double(i), 0.625 + 1.25 * double(i), 0)) < 1e-6;
+  d8test::Check(on_line, "they are (1.25, 0.625), (3.75, 1.875), (6.25, 3.125), (8.75, 4.375)");
+  d8test::Check(ContourCurvePoints(line, ON_Plane(ON_3dPoint(0, 0, 3), ON_3dVector(0, 0, 1)), 4.0).empty(), "planes along +z every 4 from z = 3 (z = -1, 3, ...) never meet the line at z = 0");
+  bool threw = false;
+  try { ContourCurvePoints(line, base, 0.0); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "a non-positive spacing is rejected");
+}

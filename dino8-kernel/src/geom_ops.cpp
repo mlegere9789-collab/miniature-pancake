@@ -264,6 +264,38 @@ Mesh MeshFromPoints(const std::vector<Point3d>& points) {
     s.f.push_back({renumber[static_cast<size_t>(T.a)], renumber[static_cast<size_t>(T.b)], renumber[static_cast<size_t>(T.c)]});
   }
   if (s.f.empty()) Bad("MeshFromPoints", "the points are collinear in (x, y)");
+  // Self-check: the triangles must tile the convex hull exactly (area of the triangles = area of the hull by Andrew's monotone chain). A hull edge lost to
+  // near-collinear input would leave a gap, which is reported instead of returned.
+  {
+    std::vector<std::pair<double, double>> pts;
+    for (const Point3d& p : s.p) pts.push_back({p.x, p.y});
+    std::sort(pts.begin(), pts.end());
+    const auto cross = [](const std::pair<double, double>& o, const std::pair<double, double>& a, const std::pair<double, double>& b) {
+      return (a.first - o.first) * (b.second - o.second) - (a.second - o.second) * (b.first - o.first);
+    };
+    std::vector<std::pair<double, double>> hull(2 * pts.size());
+    size_t k = 0;
+    for (size_t i = 0; i < pts.size(); ++i) {
+      while (k >= 2 && cross(hull[k - 2], hull[k - 1], pts[i]) <= 0) --k;
+      hull[k++] = pts[i];
+    }
+    for (size_t i = pts.size() - 1, t = k + 1; i > 0; --i) {
+      while (k >= t && cross(hull[k - 2], hull[k - 1], pts[i - 1]) <= 0) --k;
+      hull[k++] = pts[i - 1];
+    }
+    hull.resize(k - 1);
+    double hull_area = 0.0, tri_area = 0.0;
+    for (size_t i = 0; i < hull.size(); ++i) {
+      const auto& a = hull[i];
+      const auto& b = hull[(i + 1) % hull.size()];
+      hull_area += 0.5 * (a.first * b.second - b.first * a.second);
+    }
+    for (const Poly& f : s.f) {
+      const Point3d &a = s.p[static_cast<size_t>(f[0])], &b = s.p[static_cast<size_t>(f[1])], &c = s.p[static_cast<size_t>(f[2])];
+      tri_area += 0.5 * ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+    }
+    if (std::fabs(tri_area - hull_area) > 1e-9 * std::max(1.0, std::fabs(hull_area))) Bad("MeshFromPoints", "the triangulation does not tile the convex hull (points too close to collinear along a hull edge)");
+  }
   return FromSoup(s);
 }
 
@@ -1077,6 +1109,44 @@ Mesh MatchVertexPositions(const Mesh& mesh, int a, int b, MatchMode mode) {
 Mesh ExtractRenderMesh(const Brep& brep, double chord_tolerance) {
   if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad("ExtractRenderMesh", "chord_tolerance must be positive and finite");
   return brep.TessellateToClosedMeshAdaptive(chord_tolerance);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 6
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_Plane& base_plane, double spacing, double tolerance) {
+  if (!(spacing > 0.0) || !Finite(spacing) || !(tolerance > 0.0) || !Finite(tolerance)) Bad("ContourCurvePoints", "spacing and tolerance must be positive and finite");
+  std::vector<ContourPoint> out;
+  Vector3d n = base_plane.zaxis;
+  if (!n.Unitize()) return out;
+  double lo = 1e300, hi = -1e300;
+  for (int i = 0; i < curve.ControlPointCount(); ++i) {
+    const double h = (curve.ControlPointAt(i) - base_plane.origin) * n;
+    lo = std::min(lo, h);
+    hi = std::max(hi, h);
+  }
+  if (!(hi >= lo)) return out;
+  IntersectOptions opt;
+  opt.tolerance = tolerance;
+  const long first = static_cast<long>(std::ceil(lo / spacing - 1e-9)), last = static_cast<long>(std::floor(hi / spacing + 1e-9));
+  if (last - first > 100000) Bad("ContourCurvePoints", "the spacing is too small for the extent of the curve");
+  for (long k = first; k <= last; ++k) {
+    const double offset = static_cast<double>(k) * spacing;
+    ON_Plane plane = base_plane;
+    plane.origin = base_plane.origin + offset * n;
+    plane.UpdateEquation();
+    std::vector<CurvePlaneHit> hits = IntersectCurvePlane(curve.raw(), plane, opt);
+    std::sort(hits.begin(), hits.end(), [](const CurvePlaneHit& a, const CurvePlaneHit& b) { return a.t < b.t; });
+    for (const CurvePlaneHit& h : hits) {
+      ContourPoint cp;
+      cp.offset = offset;
+      cp.point = h.point;
+      cp.t = h.t;
+      out.push_back(cp);
+    }
+  }
+  return out;
 }
 
 }  // namespace dino8::kernel

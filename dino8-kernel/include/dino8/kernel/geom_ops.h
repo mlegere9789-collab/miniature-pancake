@@ -43,7 +43,8 @@ Mesh MeshFromClosedPolyline(const std::vector<Point3d>& corners, double planarit
 // strictly inside the circumcircle of a triangle, the triangles tile the convex hull of the points, and the vertices are the input
 // points in input order (z is kept). Duplicate (x, y) locations within 1e-12 of the extent are merged into the first one. For n distinct
 // points of which h lie on the boundary of the hull (corners and points on hull edges) there are exactly 2 n - 2 - h triangles.
-// Throws std::invalid_argument for fewer than three points or points that are all collinear in (x, y).
+// Throws std::invalid_argument for fewer than three points or points that are all collinear in (x, y), and std::invalid_argument also when the finished
+// triangles do not tile the convex hull within 1e-9 relative (a hull edge lost to points that are almost, but not exactly, collinear along it).
 Mesh MeshFromPoints(const std::vector<Point3d>& points);
 Mesh MeshFromPoints(const PointCloud& cloud);
 
@@ -297,5 +298,21 @@ Mesh MatchVertexPositions(const Mesh& mesh, int a, int b, MatchMode mode);
 // into one closed mesh that shares nothing with the Brep (editing the mesh leaves the Brep alone). Throws std::invalid_argument for a tolerance that is not positive
 // and finite.
 Mesh ExtractRenderMesh(const Brep& brep, double chord_tolerance);
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 6: contour points
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// One contour point of a curve: the plane's signed distance from the base plane (`offset`, a multiple of the spacing), the point, and the curve parameter.
+struct ContourPoint {
+  double offset = 0.0;
+  Point3d point;
+  double t = 0.0;
+};
+
+// The points where evenly spaced parallel planes cut a curve: the planes are the base plane moved along its normal by k * spacing for every integer k whose plane can meet the
+// curve (the control polygon's extent along the normal bounds the curve), and each crossing is a point of the curve on the plane (to within `tolerance`). Ordered by offset, then parameter.
+// A plane that touches the curve at an end point counts when the end point lies on it. Throws std::invalid_argument for a spacing or tolerance that is not positive and finite.
+std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_Plane& base_plane, double spacing, double tolerance = 1e-9);
 
 }  // namespace dino8::kernel

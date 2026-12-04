@@ -245,6 +245,55 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
   dino8::kernel::PointCloud cloud;
   for (const Point3d& p : pts) cloud.AppendPoint(p);
   d8test::Check(MeshFromPoints(cloud).FaceCount() == 9, "the same points as a point cloud give the same nine triangles");
+  // A scatter of 60 pseudo-random points (linear congruential generator): the same properties hold in general position, with the hull found here by gift wrapping.
+  {
+    std::vector<Point3d> scatter;
+    unsigned long long state = 12345ULL;
+    const auto next = [&state]() {
+      state = state * 6364136223846793005ULL + 1442695040888963407ULL;
+      return double((state >> 33) & 0xFFFFFF) / double(0x1000000) * 10.0;
+    };
+    for (int i = 0; i < 60; ++i) {
+      const double x = next(), y = next();
+      scatter.push_back(Point3d(x, y, 0.0));
+    }
+    const Mesh sm = MeshFromPoints(scatter);
+    // hull by gift wrapping: start at the leftmost point, always turn to the most clockwise point
+    size_t start = 0;
+    for (size_t i = 1; i < scatter.size(); ++i)
+      if (scatter[i].x < scatter[start].x) start = i;
+    std::vector<size_t> hull;
+    size_t cur = start;
+    do {
+      hull.push_back(cur);
+      size_t nxt = (cur + 1) % scatter.size();
+      for (size_t i = 0; i < scatter.size(); ++i) {
+        const double cr = (scatter[nxt].x - scatter[cur].x) * (scatter[i].y - scatter[cur].y) - (scatter[nxt].y - scatter[cur].y) * (scatter[i].x - scatter[cur].x);
+        if (cr < 0) nxt = i;
+      }
+      cur = nxt;
+    } while (cur != start && hull.size() <= scatter.size());
+    double hull_area = 0.0;
+    for (size_t i = 0; i < hull.size(); ++i) {
+      const Point3d &a = scatter[hull[i]], &b = scatter[hull[(i + 1) % hull.size()]];
+      hull_area += 0.5 * (a.x * b.y - b.x * a.y);
+    }
+    d8test::Check(sm.FaceCount() == 2 * 60 - 2 - int(hull.size()), Msg("60 scattered points give 2 n - 2 - h triangles", double(sm.FaceCount())).c_str());
+    double tri_area = 0.0;
+    bool delaunay = true;
+    for (const Face& f : FacesOf(sm)) {
+      const double ax = V(sm, f.v[0]).x, ay = V(sm, f.v[0]).y, bx = V(sm, f.v[1]).x, by = V(sm, f.v[1]).y, cx = V(sm, f.v[2]).x, cy = V(sm, f.v[2]).y;
+      const double area2 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+      tri_area += 0.5 * area2;
+      const double d = 2.0 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+      const double ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+      const double uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+      const double r2 = (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy);
+      for (int i = 0; i < sm.VertexCount(); ++i)
+        if (i != f.v[0] && i != f.v[1] && i != f.v[2]) delaunay = delaunay && (V(sm, i).x - ux) * (V(sm, i).x - ux) + (V(sm, i).y - uy) * (V(sm, i).y - uy) >= r2 * (1.0 - 1e-5);
+    }
+    d8test::Check(std::fabs(tri_area - hull_area) < 1e-4 && delaunay, Msg("the scatter is tiled exactly over its hull, with empty circles", tri_area - hull_area).c_str());
+  }
   // Negative controls: a 4 x 3 grid (n = 12, h = 10) has 2 n - 2 - h = 12 triangles of total area 6, a wrong count for the set above;
   // collinear points and fewer than three points are rejected.
   std::vector<Point3d> grid;
