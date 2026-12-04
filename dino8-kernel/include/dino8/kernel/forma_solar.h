@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdint>
 #include <string>
+#include <stdexcept>
 #include <vector>
 
 namespace dino8 {
@@ -506,6 +507,26 @@ inline GuidanceReport GuidanceCheck(const std::vector<double>& values, double le
     }
   }
   if (!values.empty()) r.passShare = static_cast<double>(r.pass) / values.size();
+  return r;
+}
+
+// The two-part daylight guideline of the BRE 209 note: a point of the proposed development passes when its value is at least `level` (the absolute test above)
+// OR is at least `ratio` times the value the same point has before the development (the reduction test; 0.8 in the note). `existing` holds the values before, one
+// per point. A point with an existing value of 0 passes the reduction test with any value of at least 0. Throws std::invalid_argument when the two lists have
+// different sizes or `ratio` is outside [0, 1].
+inline GuidanceReport GuidanceCheckWithReduction(const std::vector<double>& proposed, const std::vector<double>& existing, double level, double ratio) {
+  if (proposed.size() != existing.size()) throw std::invalid_argument("GuidanceCheckWithReduction: one existing value per proposed value is needed");
+  if (!(ratio >= 0.0 && ratio <= 1.0)) throw std::invalid_argument("GuidanceCheckWithReduction: the ratio must be in [0, 1]");
+  GuidanceReport r;
+  for (size_t i = 0; i < proposed.size(); ++i) {
+    if (proposed[i] >= level || proposed[i] >= ratio * existing[i]) {
+      ++r.pass;
+    } else {
+      ++r.fail;
+      r.failing.push_back(static_cast<int>(i));
+    }
+  }
+  if (!proposed.empty()) r.passShare = static_cast<double>(r.pass) / proposed.size();
   return r;
 }
 

@@ -254,6 +254,48 @@ Mesh MergeVerticesAt(const Mesh& mesh, const std::vector<int>& vertices, MergeTa
   return FromSoup(s);
 }
 
+Mesh DissolveDegenerateEdges(const Mesh& mesh, double threshold) {
+  if (!(threshold >= 0.0) || !std::isfinite(threshold)) throw std::invalid_argument("dino8::kernel::DissolveDegenerateEdges: threshold must be a finite distance >= 0");
+  Soup s = ToSoup(mesh);
+  const int n = static_cast<int>(s.p.size());
+  std::vector<int> parent(static_cast<size_t>(n));
+  std::iota(parent.begin(), parent.end(), 0);
+  const auto find = [&parent](int v) {
+    while (parent[static_cast<size_t>(v)] != v) {
+      parent[static_cast<size_t>(v)] = parent[static_cast<size_t>(parent[static_cast<size_t>(v)])];
+      v = parent[static_cast<size_t>(v)];
+    }
+    return v;
+  };
+  for (const auto& poly : s.f)
+    for (size_t k = 0; k < poly.size(); ++k) {
+      const int a = poly[k], b = poly[(k + 1) % poly.size()];
+      if (a == b || s.p[static_cast<size_t>(a)].DistanceTo(s.p[static_cast<size_t>(b)]) > threshold) continue;
+      const int ra = find(a), rb = find(b);
+      if (ra != rb) parent[static_cast<size_t>(std::max(ra, rb))] = std::min(ra, rb);
+    }
+  std::map<int, std::vector<int>> clusters;
+  for (int v = 0; v < n; ++v) clusters[find(v)].push_back(v);
+  for (const auto& kv : clusters) {
+    if (kv.second.size() < 2) continue;
+    Vector3d sum(0, 0, 0);
+    for (int v : kv.second) sum += s.p[static_cast<size_t>(v)] - Point3d::Origin;
+    sum /= static_cast<double>(kv.second.size());
+    s.p[static_cast<size_t>(kv.first)] = Point3d::Origin + sum;
+  }
+  std::vector<std::vector<int>> faces;
+  for (auto poly : s.f) {
+    for (int& v : poly) v = find(v);
+    std::vector<int> cleaned;
+    for (int v : poly)
+      if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v);
+    while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleaned.pop_back();
+    if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end()).size() == cleaned.size()) faces.push_back(cleaned);
+  }
+  s.f = faces;
+  return FromSoup(s);
+}
+
 Mesh PokeFaces(const Mesh& mesh, const std::vector<int>& faces, double offset, PokeCenter center) {
   if (!std::isfinite(offset)) throw std::invalid_argument("dino8::kernel::PokeFaces: offset must be finite");
   Soup s = ToSoup(mesh);

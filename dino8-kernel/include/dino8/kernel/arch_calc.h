@@ -100,6 +100,22 @@ RoofPitch PitchFromRiseRun(double rise, double run);  // run must be non-zero
 // z_point, horizontal distance `distance` (> 0) from the axis.
 RoofPitch PitchFromElevation(double z_ref, double z_point, double distance);
 
+// A roof plane from a pitch. The plane contains the eave line from `eave_a` to `eave_b` at elevation `z_eave` and rises, for a positive pitch, by
+// pitch.rise_per_run per unit of horizontal distance measured perpendicular to the eave on the left of the direction a -> b (`rise_to_left`, else on the right);
+// a negative pitch makes the plane fall that way. Not valid for coincident eave points or an invalid pitch.
+struct RoofPlane {
+  bool valid = false;
+  double z_eave = 0;
+  ArchPt2 origin;           // a point of the eave line
+  ArchPt2 up_slope;         // unit plan vector perpendicular to the eave, pointing the way a positive pitch rises
+  double rise_per_run = 0;  // elevation gained per unit of plan distance along up_slope
+};
+RoofPlane RoofPlaneFromPitch(ArchPt2 eave_a, ArchPt2 eave_b, double z_eave, const RoofPitch& pitch, bool rise_to_left = true);
+// Elevation of the plane at a plan point (an invalid plane gives NaN).
+double RoofPlaneElevationAt(const RoofPlane& plane, double x, double y);
+// Unit normal of the plane, pointing up (z > 0): (-slope ux, -slope uy, 1) / sqrt(1 + slope^2). An invalid plane gives zeros.
+void RoofPlaneNormal(const RoofPlane& plane, double out[3]);
+
 // ---------------------------------------------------------------------------------------------------------------------------
 // Polygons and zones.
 double PolygonAreaSigned(const std::vector<ArchPt2>& poly);  // shoelace; counter-clockwise positive

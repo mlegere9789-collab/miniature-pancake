@@ -41,6 +41,12 @@ enum class MergeTarget { Center, First, Last, Point };
 // distinct corners is removed. Throws std::invalid_argument for an empty list or an index out of range.
 Mesh MergeVerticesAt(const Mesh& mesh, const std::vector<int>& vertices, MergeTarget target, Point3d point = Point3d::Origin);
 
+// Degenerate Dissolve, the zero-length edge part: every edge of a face whose length is AT MOST `threshold` (a distance, 0 or more) is collapsed. Vertices joined by such
+// edges, directly or through a chain of them, become one vertex at their mean position; faces that name the merged vertex twice lose the repeated corner (a quad
+// becomes a triangle) and a face left with fewer than three distinct corners is removed. `threshold` 0 collapses only edges whose two vertices coincide. Throws
+// std::invalid_argument for a negative or non-finite threshold.
+Mesh DissolveDegenerateEdges(const Mesh& mesh, double threshold);
+
 enum class PokeCenter { MedianWeighted, Median, Bounds };
 
 // Poke: every listed face is replaced by a fan of triangles around one new vertex placed at the face's center (the centroid of
