@@ -214,4 +214,52 @@ struct SetIntersection {
 // returns the crossings ordered by (a_index, b_index, ta).
 std::vector<SetIntersection> IntersectTwoSets(const std::vector<NurbsCurve>& a, const std::vector<NurbsCurve>& b, double tolerance = 1e-6);
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 3: UV mesh, mesh splitting, SubD cone, line construction options
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// The UV mesh of a mesh: the same faces (same indices) on vertices moved to (u, v, 0) from the mesh's per-vertex texture coordinates, so
+// its area is the area in texture space. Throws std::invalid_argument for a mesh without texture coordinates.
+Mesh ExtractUvMesh(const Mesh& mesh);
+
+// Pieces of mesh `target` split by the closed mesh `cutter`: `outside` is the part of the target outside the cutter (target minus cutter) and
+// `inside` the part inside it (target intersect cutter), both closed meshes; a part with no volume is left empty (FaceCount 0). Their volumes
+// add up to the target's. Throws std::runtime_error for an input that is not a closed manifold (as BooleanCombine does).
+struct MeshSplitPieces {
+  Mesh outside;
+  Mesh inside;
+};
+MeshSplitPieces MeshSplitByMesh(const Mesh& target, const Mesh& cutter);
+
+// Split and close two closed meshes at their intersection: three closed pieces, `a_only` (a minus b), `common` (a intersect b) and `b_only`
+// (b minus a); an empty piece has FaceCount 0. a_only + common is a, common + b_only is b, and the three together are the union.
+struct MeshBooleanSplitPieces {
+  Mesh a_only;
+  Mesh common;
+  Mesh b_only;
+};
+MeshBooleanSplitPieces MeshBooleanSplitOfMeshes(const Mesh& a, const Mesh& b);
+
+// A SubD cone: the Catmull-Clark control cage is the cone mesh of MakeConeMeshByCounts (`radial` faces around, `vertical` rows, apex on +z, a base
+// fan of triangles when `cap_base`). Same argument checks as MakeConeMeshByCounts.
+class SubD;  // declared in subd.h
+SubD MakeSubDCone(int vertical, int radial, double radius, double height, bool cap_base = true);
+
+// Line options. All angles are in radians and lengths are model units; the result runs from the start to the end.
+// LineFromAngle: from `start` along `reference` turned by `angle` about the axis `plane_normal` (right-hand rule), `length` long.
+ON_Line LineFromAngle(const Point3d& start, const Vector3d& reference, double angle, double length, const Vector3d& plane_normal = Vector3d(0, 0, 1));
+// LineBisector: from `vertex` along the bisector of the angle between the rays to `a` and `b`, `length` long; false when the rays are
+// opposite (no unique bisector) or degenerate.
+bool LineBisector(const Point3d& vertex, const Point3d& a, const Point3d& b, double length, ON_Line& out);
+// LinePerpendicularToCurve: from `from` to the foot of the perpendicular on `curve` (the closest point, which must be perpendicular: a closest
+// point at an end of the curve whose tangent is not perpendicular to the line gives false), and false when `from` lies on the curve.
+bool LinePerpendicularToCurve(const Point3d& from, const NurbsCurve& curve, ON_Line& out);
+// LinesTangentFromPoint: every line from `from` to a point of the planar `curve` where it touches the curve (the line is tangent there), found by sign
+// changes of ((C(t) - P) x T(t)) . plane_normal on 720 samples and refined to 1e-12 in t.
+std::vector<ON_Line> LinesTangentFromPoint(const Point3d& from, const NurbsCurve& curve, const Vector3d& plane_normal = Vector3d(0, 0, 1));
+// LineVertical: straight up (along `up`) from `start`.
+ON_Line LineVertical(const Point3d& start, double length, const Vector3d& up = Vector3d(0, 0, 1));
+// LineFromMidpoint: the line whose midpoint is `mid` and which ends in `end` (the other end is 2 mid - end).
+ON_Line LineFromMidpoint(const Point3d& mid, const Point3d& end);
+
 }  // namespace dino8::kernel

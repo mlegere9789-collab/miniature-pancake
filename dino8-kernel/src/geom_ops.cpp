@@ -9,9 +9,11 @@
 #include <stdexcept>
 #include <string>
 
+#include "dino8/kernel/boolean.h"
 #include "dino8/kernel/curve_interpolate.h"
 #include "dino8/kernel/delaunay.h"
 #include "dino8/kernel/mesh_edit.h"
+#include "dino8/kernel/subd.h"
 #include "dino8/kernel/surface_intersect.h"
 
 namespace dino8::kernel {
@@ -866,5 +868,109 @@ std::vector<SetIntersection> IntersectTwoSets(const std::vector<NurbsCurve>& a, 
   });
   return out;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 3
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+Mesh ExtractUvMesh(const Mesh& mesh) {
+  if (!mesh.HasTextureCoordinates()) Bad("ExtractUvMesh", "the mesh has no texture coordinates");
+  Soup s = ToSoup(mesh);
+  for (size_t i = 0; i < s.p.size(); ++i) {
+    const Point2d uv = mesh.TextureCoordinateAt(static_cast<int>(i));
+    s.p[i] = Point3d(uv.x, uv.y, 0.0);
+  }
+  return FromSoup(s);
+}
+
+MeshSplitPieces MeshSplitByMesh(const Mesh& target, const Mesh& cutter) {
+  MeshSplitPieces out;
+  out.outside = BooleanCombine(target, cutter, BooleanOp::Difference);
+  out.inside = BooleanCombine(target, cutter, BooleanOp::Intersection);
+  return out;
+}
+
+MeshBooleanSplitPieces MeshBooleanSplitOfMeshes(const Mesh& a, const Mesh& b) {
+  MeshBooleanSplitPieces out;
+  out.a_only = BooleanCombine(a, b, BooleanOp::Difference);
+  out.common = BooleanCombine(a, b, BooleanOp::Intersection);
+  out.b_only = BooleanCombine(b, a, BooleanOp::Difference);
+  return out;
+}
+
+SubD MakeSubDCone(int vertical, int radial, double radius, double height, bool cap_base) {
+  return SubD::FromControlMesh(MakeConeMeshByCounts(vertical, radial, radius, height, cap_base));
+}
+
+ON_Line LineFromAngle(const Point3d& start, const Vector3d& reference, double angle, double length, const Vector3d& plane_normal) {
+  Vector3d r = reference, n = plane_normal;
+  if (!r.Unitize() || !n.Unitize() || !Finite(angle) || !Finite(length)) Bad("LineFromAngle", "reference, plane normal, angle and length must be finite and non-zero vectors");
+  const Vector3d d = std::cos(angle) * r + std::sin(angle) * ON_CrossProduct(n, r) + (1.0 - std::cos(angle)) * (n * r) * n;
+  return ON_Line(start, start + length * d);
+}
+
+bool LineBisector(const Point3d& vertex, const Point3d& a, const Point3d& b, double length, ON_Line& out) {
+  Vector3d u = a - vertex, v = b - vertex;
+  if (!u.Unitize() || !v.Unitize()) return false;
+  Vector3d d = u + v;
+  if (!d.Unitize() || d.Length() < 0.5) return false;
+  out = ON_Line(vertex, vertex + length * d);
+  return true;
+}
+
+bool LinePerpendicularToCurve(const Point3d& from, const NurbsCurve& curve, ON_Line& out) {
+  const double t = curve.ClosestPointParameter(from);
+  const Point3d foot = curve.PointAt(t);
+  const Vector3d v = foot - from;
+  if (v.Length() <= 1e-12) return false;
+  Vector3d u = v;
+  u.Unitize();
+  if (std::fabs(u * curve.TangentAt(t)) > 1e-6) return false;
+  out = ON_Line(from, foot);
+  return true;
+}
+
+std::vector<ON_Line> LinesTangentFromPoint(const Point3d& from, const NurbsCurve& curve, const Vector3d& plane_normal) {
+  std::vector<ON_Line> out;
+  Vector3d n = plane_normal;
+  if (!n.Unitize()) return out;
+  const Interval d = curve.Domain();
+  const auto g = [&](double t) { return ON_CrossProduct(curve.PointAt(t) - from, curve.TangentAt(t)) * n; };
+  const int samples = 720;
+  double t0 = d.min, g0 = g(t0);
+  for (int i = 1; i <= samples; ++i) {
+    const double t1 = d.min + (d.max - d.min) * i / samples, g1 = g(t1);
+    if (g0 == 0.0 || (g0 < 0.0) != (g1 < 0.0)) {
+      double lo = t0, hi = t1, glo = g0;
+      for (int k = 0; k < 80; ++k) {
+        const double mid = 0.5 * (lo + hi), gm = g(mid);
+        if ((gm < 0.0) == (glo < 0.0)) {
+          lo = mid;
+          glo = gm;
+        } else {
+          hi = mid;
+        }
+      }
+      const double t = 0.5 * (lo + hi);
+      const Point3d touch = curve.PointAt(t);
+      if (touch.DistanceTo(from) > 1e-9) {
+        bool duplicate = false;
+        for (const ON_Line& l : out) duplicate = duplicate || l.to.DistanceTo(touch) < 1e-7;
+        if (!duplicate) out.push_back(ON_Line(from, touch));
+      }
+    }
+    t0 = t1;
+    g0 = g1;
+  }
+  return out;
+}
+
+ON_Line LineVertical(const Point3d& start, double length, const Vector3d& up) {
+  Vector3d u = up;
+  if (!u.Unitize() || !Finite(length)) Bad("LineVertical", "up must be a non-zero vector and length finite");
+  return ON_Line(start, start + length * u);
+}
+
+ON_Line LineFromMidpoint(const Point3d& mid, const Point3d& end) { return ON_Line(mid + (mid - end), end); }
 
 }  // namespace dino8::kernel
