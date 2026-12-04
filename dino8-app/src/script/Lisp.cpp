@@ -2681,6 +2681,23 @@ bool Interp::IsDefined(const std::string& name) const {
   return it != globals_.end() && it->second.t == Value::T::Lambda;
 }
 
+std::vector<std::string> Interp::DefinedSymbols(SymbolKind kind) const {
+  std::vector<std::string> out;
+  for (const auto& kv : globals_) {
+    const std::string& n = kv.first;
+    if (n == "pi") continue;  // the constant every interpreter starts with
+    const bool lambda = kv.second.t == Value::T::Lambda;
+    const bool command = lambda && n.size() > 2 && n.compare(0, 2, "c:") == 0;
+    const SymbolKind k = command ? SymbolKind::Command : lambda ? SymbolKind::Function : SymbolKind::Variable;
+    if (k != kind) continue;
+    std::string u = n;
+    for (char& c : u) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    out.push_back(u);
+  }
+  std::sort(out.begin(), out.end());
+  return out;
+}
+
 Value Interp::CallNamed(const std::string& name) {
   auto it = globals_.find(Lower(name));
   if (it == globals_.end() || it->second.t != Value::T::Lambda) Fail("no function definition: " + Upper(name));
