@@ -172,7 +172,11 @@ D8_EXTRA_TEST(Sq6CadExtractionOutput) {
                 "extraction: no target, an unknown format and more than 255 spreadsheet or database columns are refused");
   c2::ExtractedData wide;
   for (int i = 0; i < 300; ++i) wide.headers.push_back("c" + std::to_string(i));
-  d8test::Check(!c2::OutputExtraction(wide, false, true, "xlsx").ok && c2::OutputExtraction(wide, false, true, "csv").ok, "extraction: a 300 column table goes to CSV but not to a spreadsheet file");
+  c2::ExtractedData narrow;
+  for (int i = 0; i < 200; ++i) narrow.headers.push_back("c" + std::to_string(i));
+  d8test::Check(c2::OutputExtraction(wide, false, true, "xlsx").error == "too many columns for this format" && c2::OutputExtraction(wide, false, true, "mdb").error == "too many columns for this format" && c2::OutputExtraction(wide, false, true, "csv").ok &&
+                    c2::OutputExtraction(narrow, false, true, "xlsx").error != "too many columns for this format",
+                "extraction: a 300 column table goes to CSV, is refused for a spreadsheet or database file for its column count, while 200 columns are not refused for that reason");
 }
 
 // D8-AUTOCAD-BLOCK-0094 (named and unnamed groups, selection) and D8-AUTOCAD-BLOCK-0078 (-GROUP options).
