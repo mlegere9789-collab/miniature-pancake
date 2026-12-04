@@ -27,7 +27,8 @@ double Rad(double deg) { return deg * c2::kPi / 180.0; }
 // with hyphens and drops the spaces: 1'3-1/2" and 2-3/4. Angles: 45.5 deg at 2 places is 45.50; with the zero angle at 90 deg, 135 deg is 45 deg
 // from it; clockwise positive turns 30 deg into 330 deg; both together turn 0 deg into 90 deg and 90 deg into 0 deg. 45 deg 30' 15" = 45 + 30/60 +
 // 15/3600 degrees: precision 0 rounds to 46d, precisions 1 and 2 print minutes (45d30'), 3 and 4 seconds (45d30'15"), 5 one decimal of seconds (45d30'15.0"), 6 two; 359.9999 deg rounds to a full turn, which
-// is 0d. Grads: 90 deg = 100 g. Radians: 180 deg = 3.14 at 2 places. Surveyor: 45 deg is N 45d E, 135 deg is N 45d W (from north toward west), 225 deg is
+// is 0d. Rounding carries: 45d30'45" is 2730.75 minutes, shown as 45d31' at precisions 1 and 2; 45d59'45" is 2759.75 minutes = 46d0'; 45d59'59.6" is 165599.6 seconds, shown as 46d0'0" at
+// precision 4. Grads: 90 deg = 100 g. Radians: 180 deg = 3.14 at 2 places. Surveyor: 45 deg is N 45d E, 135 deg is N 45d W (from north toward west), 225 deg is
 // S 45d W, 315 deg is S 45d E; 30 deg is N 60d E; 30d30'15" is N 59d29'45" E (90 - 30d30'15"); the four axis directions are E, N, W and S.
 D8_EXTRA_TEST(Sq6CadUnitSettingsAndFormats) {
   c2::DrawingUnits u;
@@ -90,6 +91,9 @@ D8_EXTRA_TEST(Sq6CadUnitSettingsAndFormats) {
   const double dms = Rad(45 + 30.0 / 60 + 15.0 / 3600);
   auto at = [&](int prec) { c2::SetAuprec(d, prec); return c2::FormatAngle(dms, d); };
   d8test::Check(at(0) == "46d" && at(1) == "45d30'" && at(2) == "45d30'" && at(3) == "45d30'15\"" && at(4) == "45d30'15\"" && at(5) == "45d30'15.0\"" && at(6) == "45d30'15.00\"", "angles: 45d30'15\" at precision 0 to 6 (46d, minutes, minutes, seconds, seconds, 0.1 s, 0.01 s)");
+  auto deg_at = [&](int prec, double deg) { c2::SetAuprec(d, prec); return c2::FormatAngle(Rad(deg), d); };
+  d8test::Check(deg_at(2, 45 + 30.0 / 60 + 45.0 / 3600) == "45d31'" && deg_at(1, 45 + 30.0 / 60 + 45.0 / 3600) == "45d31'" && deg_at(2, 45 + 59.0 / 60 + 45.0 / 3600) == "46d0'" && deg_at(4, 45 + 59.0 / 60 + 59.6 / 3600) == "46d0'0\"",
+                "angles: minutes and seconds round to the nearest and carry into the next unit (45d31', 46d0', 46d0'0\")");
   c2::SetAuprec(d, 0);
   d8test::Check(c2::FormatAngle(Rad(359.9999), d) == "0d", "angles: 359.9999 degrees rounds to a full turn and shows 0d");
   c2::DrawingUnits g;
