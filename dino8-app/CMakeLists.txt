@@ -184,7 +184,7 @@ endif()
 FetchContent_Declare(
   libredwg
   GIT_REPOSITORY https://github.com/LibreDWG/libredwg.git
-  GIT_TAG        d9468ae948b8f07a08efa756c19f8916052358c0  # 0.14 release (was the dev tag 0.14.8594, which upstream deleted)
+  GIT_TAG        7eb90a9f933623729f82781cb1d68de2e50593f3  # newest upstream commit before 2026-09-09, when the dev tag 0.14.8594 was first pinned; upstream later deleted that tag and the 0.14 release (d9468ae9) fails the DWG round-trip app sections
   # See cmake/patch_libredwg.cmake for what this fixes and why: a real,
   # platform-dependent (Windows-only) memory-corruption bug in LibreDWG
   # 0.14.8594's own decode.c, root-caused by this project's own multi-round
