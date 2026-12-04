@@ -109,6 +109,16 @@ D8_EXTRA_TEST(Sq6CadSketchRecordAndConvert) {
   const P2 first = rec_pts.front(), last = rec_pts.back();
   const P2 mid = c2::sketch_detail::BezierPoint(piece, 0.5);
   d8test::Check(huge[0].pts.size() == 2 && huge[0].pieces.size() == 1 && Near(mid.x, (first.x + last.x) / 2) && Near(mid.y, (first.y + last.y) / 2), "SKTOLERANCE 10: only the two end points remain and the piece runs along the chord");
+  // A stroke with a corner: the three corner points alone would let the spline bow away from the recorded points on the legs, so the fit adds points until every recorded point is within the tolerance.
+  c2::SketchRecorder ell(0.5);
+  ell.PenDown({0, 0});
+  for (const P2& q : {P2{1, 0}, P2{2, 0}, P2{3, 0}, P2{3, 1}, P2{3, 2}, P2{3, 3}}) ell.Move(q);
+  ell.PenUp();
+  sp.sktolerance = 0.01;
+  const auto corner = c2::ConvertSketch(ell.strokes(), sp);
+  const double bow = Deviation(c2::sketch_detail::CatmullRom({P2{0, 0}, P2{3, 0}, P2{3, 3}}), ell.strokes()[0]);
+  d8test::Check(ell.strokes()[0].size() == 7 && bow > 0.05 && corner.size() == 1 && corner[0].pts.size() > 3 && Deviation(corner[0].pieces, ell.strokes()[0]) <= 0.01 + 1e-6,
+                "SKTOLERANCE 0.01 on an L-shaped stroke: the corner points alone would bow more than 0.05 from the legs, so more fit points are used and every recorded point ends within 0.01");
   d8test::Check(c2::ConvertSketch({}, sp).empty() && c2::ConvertSketch({{P2{1, 1}}}, sp).empty(), "sketch: nothing recorded, or a single point, gives no object");
 }
 
