@@ -1,0 +1,470 @@
+name: Replay linux,windows,windows-arm,macos,release-tooling
+env:
+  BUILD_TYPE: Release
+permissions:
+  contents: read
+jobs:
+  linux:
+    name: Linux (build, smoke test, .deb)
+    runs-on: ubuntu-22.04
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install dependencies
+      run: '# The runner image preinstalls a Google Chrome apt source we never use
+
+        # (nothing below comes from it); its mirror has been repeatedly failing
+
+        # "Hash Sum mismatch" on `apt-get update`, which aborts the whole step -
+
+        # drop it first so a third-party repo we don''t need can''t break a build
+
+        # that has nothing to do with it. The exact filename varies by runner
+
+        # image, so find it by content instead of guessing a path.
+
+        sudo grep -rl "dl.google.com/linux/chrome" /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+
+        sudo rm -f /etc/apt/sources.list.d/google-chrome.list
+
+        sudo apt-get update
+
+        sudo apt-get install -y ninja-build libgl1-mesa-dev libglu1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev xvfb mesa-utils ffmpeg
+
+        '
+    - name: Configure
+      run: cmake -S dino8-app -B dino8-app/build -G Ninja -DCMAKE_BUILD_TYPE=$BUILD_TYPE
+    - name: Build
+      run: cmake --build dino8-app/build
+    - name: Unit tests
+      run: cd dino8-app/build && ctest --output-on-failure
+    - name: Install Dino 8 Touch test dependencies (node, Playwright, Chromium)
+      working-directory: dino8-app/touch
+      run: 'node --version
+
+        node -e ''const major = Number(process.versions.node.split(".")[0]); if (major < 20) { console.error("node >= 20 is required for Playwright, found " + process.version); process.exit(1); }''
+
+        npm ci
+
+        npx playwright install --with-deps chromium
+
+        node -e ''require("playwright"); console.log("playwright resolves from dino8-app/touch")''
+
+        '
+    - name: Smoke test (headless)
+      shell: bash
+      timeout-minutes: 90
+      env:
+        DINO8_REQUIRE_TOUCH: '1'
+        DINO8_REQUIRE_TUTORIALS: '1'
+        DINO8_TUTORIAL_VIDEO_DIR: ${{ github.workspace }}/tutorial-videos
+      run: dino8-app/tests/smoke.sh dino8-app/build/Dino8 2>&1 | tee smoke.log
+    - name: Check that the touch and tutorial checks ran
+      shell: bash
+      run: 'grep -E ''^ok +TCH_touch: .* passed \([0-9]+ checks'' smoke.log
+
+        if grep -E ''^skip (TCH_|TUT_|TUTV_)'' smoke.log; then echo "a required check was skipped"; exit 1; fi
+
+        grep -E ''^ok +TUTV_count: all 10 tutorials'' smoke.log
+
+        grep -E ''^ok +TUT_selftest'' smoke.log
+
+        test "$(grep -cE ''^ok +TUTV_[0-9]{2}-'' smoke.log)" -eq 10
+
+        echo "touch test + tutorial pipeline ran (see smoke.log in the artifact)"
+
+        '
+    - name: Package
+      run: cd dino8-app/build && cpack
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Dino8-tutorial-videos
+        path: 'tutorial-videos/
+
+          smoke.log
+
+          '
+        retention-days: 14
+        if-no-files-found: warn
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Dino8-linux
+        path: 'dino8-app/build/*.deb
+
+          dino8-app/build/*.tar.gz
+
+          '
+        if-no-files-found: error
+  windows:
+    name: Windows (build, installer .exe)
+    runs-on: windows-latest
+    env:
+      WINDOWS_SIGN_METHOD: ${{ ('' != '' && '' != '' && '' != '' && '' != '' && 'signpath') || ('' != '' && '' != '' && '' != '' && '' != '' && '' != '' && '' != '' && 'azure') || ('' != '' && 'pfx') || 'none' }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+    - name: Configure (Ninja + MSVC)
+      run: cmake -S dino8-app -B dino8-app/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    - name: Build
+      run: cmake --build dino8-app/build --parallel
+    - name: Unit tests
+      run: cd dino8-app/build && ctest --output-on-failure -C Release
+    - name: Version check
+      run: dino8-app\build\Dino8.exe --version
+    - name: Install Mesa (software OpenGL) for the headless smoke test
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: '# Authenticated: the anonymous api.github.com quota is shared by
+
+        # Pinned to 26.2.5: 26.2.6 (released 2026-11) ships a WGL driver that
+
+        # cannot create a GL 3.3 window on the runner ("WGL: The driver does
+
+        # not appear to support OpenGL"); 26.2.5 passed every earlier run.
+
+        # Unpinned "latest" made the build depend on upstream timing.
+
+        # every runner behind the same egress IP and has already failed a
+
+        # build outright ("API rate limit exceeded for 172.185.150.240",
+
+        # run 531). GITHUB_TOKEN is per-job and gets the authenticated quota.
+
+        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/pal1000/mesa-dist-win/releases/tags/26.2.5" -Headers @{ "User-Agent" = "dino8-ci"; "Authorization" = "Bearer $env:GITHUB_TOKEN" }
+
+        $asset = $release.assets | Where-Object { $_.name -match "release-msvc\.7z$" } | Select-Object -First 1
+
+        if (-not $asset) { throw "mesa-dist-win: no release-msvc .7z asset found in latest release $($release.tag_name)" }
+
+        Write-Host "Using $($asset.name) from mesa-dist-win $($release.tag_name)"
+
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "$env:RUNNER_TEMP\mesa.7z"
+
+        7z x "$env:RUNNER_TEMP\mesa.7z" -o"$env:RUNNER_TEMP\mesa" -y | Out-Null
+
+        $x64 = Get-ChildItem -Path "$env:RUNNER_TEMP\mesa" -Recurse -Directory -Filter "x64" | Select-Object -First 1
+
+        if (-not $x64) { throw "mesa-dist-win archive had no x64 directory" }
+
+        Copy-Item "$($x64.FullName)\*.dll" -Destination "dino8-app\build" -Force
+
+        "MESA_GL_VERSION_OVERRIDE=3.3" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+        "MESA_GLSL_VERSION_OVERRIDE=330" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+        "GALLIUM_DRIVER=llvmpipe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+        '
+    - name: Exclude build/temp dirs from Windows Defender
+      shell: pwsh
+      run: 'Add-MpPreference -ExclusionPath (Resolve-Path "dino8-app\build").Path
+
+        Add-MpPreference -ExclusionPath $env:TEMP
+
+        Add-MpPreference -ExclusionProcess "Dino8.exe"
+
+        '
+    - name: Smoke test (headless)
+      shell: bash
+      timeout-minutes: 150
+      run: dino8-app/tests/smoke.sh dino8-app/build/Dino8.exe
+    - name: Sign Dino8.exe (Authenticode)
+      if: ${{ github.event_name != 'pull_request' && env.WINDOWS_SIGN_METHOD != 'none' }}
+      uses: ./.github/actions/sign-windows
+      with:
+        method: ${{ env.WINDOWS_SIGN_METHOD }}
+        label: windows-exe
+        files: dino8-app/build/Dino8.exe
+        pfx-base64: 
+        pfx-password: 
+        azure-tenant-id: 
+        azure-client-id: 
+        azure-client-secret: 
+        azure-endpoint: 
+        azure-account: 
+        azure-profile: 
+        signpath-api-token: 
+        signpath-organization-id: 
+        signpath-project-slug: 
+        signpath-policy-slug: 
+    - name: Install tree
+      run: cmake --install dino8-app/build --prefix dino8-app/build/install --component app
+    - name: Dependents check (installed exe imports only OS DLLs)
+      shell: pwsh
+      run: '$out = & dumpbin /NOLOGO /DEPENDENTS dino8-app\build\install\Dino8.exe
+
+        if ($LASTEXITCODE -ne 0) { throw "dumpbin failed ($LASTEXITCODE)" }
+
+        $dlls = $out | Where-Object { $_ -match ''^\s+\S+\.dll\s*$'' } | ForEach-Object { $_.Trim().ToLowerInvariant() }
+
+        Write-Host "Dino8.exe imports:"; $dlls | ForEach-Object { Write-Host "  $_" }
+
+        # Denylist, not an allowlist: an allowlist has to enumerate every
+
+        # legitimate OS DLL a GUI app can pull in (dwrite, d3d11,
+
+        # windowscodecs, combase, ...) and missed one on its first run
+
+        # (dwrite.dll, from GDI/ImGui text rendering, broke a real
+
+        # Windows-on-ARM build here). What this check actually needs to
+
+        # catch is the two concrete failure modes that shipped broken
+
+        # exes before: a dynamically-linked CRT/C++ runtime (meaning the
+
+        # static-CRT build in CMakeLists.txt regressed) and a bundled
+
+        # interpreter/sanitizer runtime nothing installs
+
+        # (python*.dll from an accidentally-enabled DINO8_ENABLE_PYTHON,
+
+        # clang_rt.*.dll from AddressSanitizer). A denylist for exactly
+
+        # those stays correct without having to predict every OS DLL a
+
+        # future code change might legitimately start importing.
+
+        $denied = ''^(python\d.*|vcruntime\d+(_1)?|msvcp\d+|msvcr\d*|concrt\d+|vcomp\d*|mfc\d+u?|clang_rt\..*|ucrtbased)\.dll$''
+
+        $bad = $dlls | Where-Object { $_ -match $denied }
+
+        if ($bad) { throw "Dino8.exe imports a bundled runtime DLL the installer does not ship: $($bad -join '', '')" }
+
+        '
+    - name: Install Inno Setup
+      run: choco install innosetup --no-progress -y
+    - name: Compile installer
+      run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" dino8-app\packaging\windows\Dino8.iss
+
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        '
+    - name: Sign Windows installer (Authenticode)
+      if: ${{ github.event_name != 'pull_request' && env.WINDOWS_SIGN_METHOD != 'none' }}
+      uses: ./.github/actions/sign-windows
+      with:
+        method: ${{ env.WINDOWS_SIGN_METHOD }}
+        label: windows-installer
+        files: dino8-app/dist/*.exe
+        pfx-base64: 
+        pfx-password: 
+        azure-tenant-id: 
+        azure-client-id: 
+        azure-client-secret: 
+        azure-endpoint: 
+        azure-account: 
+        azure-profile: 
+        signpath-api-token: 
+        signpath-organization-id: 
+        signpath-project-slug: 
+        signpath-policy-slug: 
+    - name: Authenticode self-test 1/4 - create throwaway TEST certificate and scratch copies
+      shell: pwsh
+      run: '& "$env:GITHUB_WORKSPACE\dino8-app\packaging\windows\test-signing.ps1" -Mode prepare -Source ''dino8-app\build\Dino8.exe'', ''dino8-app\dist\*.exe''
+
+        '
+    - name: Authenticode self-test 2/4 - sign the scratch copies (real sign-windows action, method test-pfx)
+      uses: ./.github/actions/sign-windows
+      with:
+        method: test-pfx
+        label: windows-selftest
+        files: ${{ runner.temp }}\dino8-signtest\signed\*.exe
+        pfx-base64: ${{ env.DINO8_TEST_PFX_BASE64 }}
+        pfx-password: ${{ env.DINO8_TEST_PFX_PASSWORD }}
+    - name: Authenticode self-test 3/4 - assert signature present, untrusted, tamper-evident (TEST certificate, NOT trusted)
+      shell: pwsh
+      run: '& "$env:GITHUB_WORKSPACE\dino8-app\packaging\windows\test-signing.ps1" -Mode verify
+
+        '
+    - name: Authenticode self-test 4/4 - remove the throwaway certificate and scratch copies
+      if: ${{ always() }}
+      shell: pwsh
+      run: '& "$env:GITHUB_WORKSPACE\dino8-app\packaging\windows\test-signing.ps1" -Mode cleanup
+
+        '
+    - name: verify-release.ps1 negative (tamper) test
+      shell: pwsh
+      run: scripts\test-verify-release.ps1
+    - name: Portable zip
+      run: cd dino8-app/build && cpack
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Dino8-windows-installer
+        path: dino8-app/dist/*.exe
+        if-no-files-found: error
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Dino8-windows-portable
+        path: dino8-app/build/*.zip
+        if-no-files-found: error
+  windows-arm:
+    name: Windows on ARM (build, portable zip)
+    runs-on: windows-11-arm
+    continue-on-error: true
+    env:
+      WINDOWS_SIGN_METHOD: ${{ ('' != '' && '' != '' && '' != '' && '' != '' && 'signpath') || ('' != '' && '' != '' && '' != '' && '' != '' && '' != '' && '' != '' && 'azure') || ('' != '' && 'pfx') || 'none' }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: arm64
+    - name: Configure (Ninja + MSVC arm64)
+      run: cmake -S dino8-app -B dino8-app/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCPACK_SYSTEM_NAME=win-arm64
+    - name: Build
+      run: cmake --build dino8-app/build --parallel
+    - name: Version check
+      run: dino8-app\build\Dino8.exe --version
+    - name: Dependents check (exe imports only OS DLLs)
+      shell: pwsh
+      run: '$out = & dumpbin /NOLOGO /DEPENDENTS dino8-app\build\Dino8.exe
+
+        if ($LASTEXITCODE -ne 0) { throw "dumpbin failed ($LASTEXITCODE)" }
+
+        $dlls = $out | Where-Object { $_ -match ''^\s+\S+\.dll\s*$'' } | ForEach-Object { $_.Trim().ToLowerInvariant() }
+
+        Write-Host "Dino8.exe imports:"; $dlls | ForEach-Object { Write-Host "  $_" }
+
+        # Denylist, see the x64 job''s own "Dependents check" step for why
+
+        # (an allowlist here already broke a real build once, on the
+
+        # legitimate dwrite.dll).
+
+        $denied = ''^(python\d.*|vcruntime\d+(_1)?|msvcp\d+|msvcr\d*|concrt\d+|vcomp\d*|mfc\d+u?|clang_rt\..*|ucrtbased)\.dll$''
+
+        $bad = $dlls | Where-Object { $_ -match $denied }
+
+        if ($bad) { throw "Dino8.exe imports a bundled runtime DLL the portable zip does not ship: $($bad -join '', '')" }
+
+        '
+    - name: Sign Dino8.exe (Authenticode)
+      if: ${{ github.event_name != 'pull_request' && env.WINDOWS_SIGN_METHOD != 'none' }}
+      uses: ./.github/actions/sign-windows
+      with:
+        method: ${{ env.WINDOWS_SIGN_METHOD }}
+        label: windows-arm-exe
+        files: dino8-app/build/Dino8.exe
+        pfx-base64: 
+        pfx-password: 
+        azure-tenant-id: 
+        azure-client-id: 
+        azure-client-secret: 
+        azure-endpoint: 
+        azure-account: 
+        azure-profile: 
+        signpath-api-token: 
+        signpath-organization-id: 
+        signpath-project-slug: 
+        signpath-policy-slug: 
+    - name: Portable zip
+      run: cd dino8-app/build && cpack
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Dino8-windows-arm64
+        path: dino8-app/build/*.zip
+        if-no-files-found: error
+  macos:
+    name: macOS (build, .dmg)
+    runs-on: macos-15
+    env:
+      HAS_APPLE_CERT: ${{ '' != '' && '' != '' && '' != '' && '' != '' }}
+      HAS_APPLE_NOTARY: ${{ '' != '' && '' != '' && '' != '' }}
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install Ninja
+      run: brew install ninja
+    - name: Configure
+      run: cmake -S dino8-app -B dino8-app/build -G Ninja -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+    - name: Build
+      run: cmake --build dino8-app/build
+    - name: Unit tests
+      run: cd dino8-app/build && ctest --output-on-failure
+    - name: Package
+      run: cd dino8-app/build && cpack
+    - name: Import Developer ID certificate
+      if: ${{ github.event_name != 'pull_request' && env.HAS_APPLE_CERT == 'true' }}
+      env:
+        APPLE_CERT_BASE64: 
+        APPLE_CERT_PASSWORD: 
+        APPLE_KEYCHAIN_PASSWORD: 
+      run: 'CERT_PATH="$RUNNER_TEMP/dino8-signing.p12"
+
+        KEYCHAIN_PATH="$RUNNER_TEMP/dino8-signing.keychain-db"
+
+        echo -n "$APPLE_CERT_BASE64" | base64 --decode -o "$CERT_PATH"
+
+        security create-keychain -p "$APPLE_KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+        security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+
+        security unlock-keychain -p "$APPLE_KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+        security import "$CERT_PATH" -P "$APPLE_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+
+        security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | sed ''s/"//g'')
+
+        security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$APPLE_KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+        rm -f "$CERT_PATH"
+
+        '
+    - name: Code-sign the app inside the disk image (hardened runtime)
+      if: ${{ github.event_name != 'pull_request' && env.HAS_APPLE_CERT == 'true' }}
+      env:
+        APPLE_SIGNING_IDENTITY: 
+      run: 'DMG="$(ls dino8-app/build/*.dmg | head -1)"
+
+        dino8-app/packaging/macos/sign-dmg.sh sign "$DMG"
+
+        '
+    - name: Notarize and staple the disk image
+      if: ${{ github.event_name != 'pull_request' && env.HAS_APPLE_CERT == 'true' && env.HAS_APPLE_NOTARY == 'true' }}
+      env:
+        APPLE_ID: 
+        APPLE_TEAM_ID: 
+        APPLE_APP_SPECIFIC_PASSWORD: 
+      run: 'DMG="$(ls dino8-app/build/*.dmg | head -1)"
+
+        dino8-app/packaging/macos/sign-dmg.sh notarize "$DMG"
+
+        '
+    - name: Warn - signed but not notarized
+      if: ${{ github.event_name != 'pull_request' && env.HAS_APPLE_CERT == 'true' && env.HAS_APPLE_NOTARY != 'true' }}
+      run: echo "::warning::The .dmg is Developer-ID signed but NOT notarized (APPLE_ID / APPLE_TEAM_ID / APPLE_APP_SPECIFIC_PASSWORD missing). Gatekeeper will still warn users."
+    - name: Remove the temporary signing keychain
+      if: ${{ always() && github.event_name != 'pull_request' && env.HAS_APPLE_CERT == 'true' }}
+      run: security delete-keychain "$RUNNER_TEMP/dino8-signing.keychain-db" || true
+    - name: macOS ad-hoc signing self-test (copy of the .dmg; not Developer ID, not notarized)
+      run: 'echo "::notice title=macOS signing self-test::Ad-hoc signature on a COPY of the disk image to prove the sign-dmg.sh code path and tamper detection. Not Developer ID, not notarized (no Apple credentials); the published .dmg is unaffected."
+
+        dino8-app/packaging/macos/test-adhoc-signing.sh "$(ls dino8-app/build/*.dmg | head -1)"
+
+        '
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Dino8-macos
+        path: dino8-app/build/*.dmg
+        if-no-files-found: error
+  release-tooling:
+    name: Release tooling negative tests (verify-release must reject tampering)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Install cosign
+      uses: sigstore/cosign-installer@v3
+      with:
+        cosign-release: v2.4.1
+    - name: verify-release.sh negative (tamper) test
+      run: scripts/test-verify-release.sh
+    - name: macOS signing script helpers (platform independent)
+      run: dino8-app/packaging/macos/test-adhoc-signing.sh --check-helpers
+on:
+  push:
+    branches:
+    - kvrep/**
