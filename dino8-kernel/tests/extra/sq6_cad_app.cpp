@@ -1,0 +1,376 @@
+// SQ6 cad squad: drafting rows tested against the application's own self-contained sources, compiled into this test binary (tests/CMakeLists.txt): the hatch pattern library
+// (drafting/HatchLibrary.cpp), the dimension geometry builders (commands/DimGeometry.h) and the Lisp interpreter (script/Lisp.cpp). The expected values come from the PAT line
+// definition written out as a membership test, from the 3-4-5 triangle and plain offsets, and from what the AutoLISP program defined, not from the code under test.
+#include <cmath>
+#include <cstdio>
+#include <string>
+#include <vector>
+
+#include "test_registry.h"
+
+#ifdef DINO8_TEST_HAS_APP_DRAFTING
+#include "commands/DimGeometry.h"
+#include "drafting/HatchLibrary.h"
+#include "script/Lisp.h"
+
+namespace dino8::app {
+// DimGeometry.h declares these two (defined in commands/CommandEngine.cpp, which needs the whole application): same behaviour as the application's FormatNumber without the
+// decimal-comma setting, the same arrangement tests/test_dim_precision.cpp uses.
+std::string FormatNumber(double v) {
+  char buf[64];
+  if (std::abs(v - std::round(v)) < 1e-9) {
+    double r = std::round(v);
+    if (r == 0) r = 0;
+    std::snprintf(buf, sizeof(buf), "%.0f", r);
+  } else {
+    std::snprintf(buf, sizeof(buf), "%.4g", v);
+  }
+  return buf;
+}
+bool DecimalComma() { return false; }
+}  // namespace dino8::app
+
+namespace {
+
+namespace hl = dino8::app::drafting;
+using dino8::kernel::NurbsCurve;
+using dino8::kernel::Point3d;
+using dino8::kernel::Vector3d;
+
+bool Near(double a, double b, double tol = 1e-9) { return std::fabs(a - b) <= tol; }
+bool NearPt(const Point3d& p, double x, double y, double z = 0, double tol = 1e-9) { return Near(p.x, x, tol) && Near(p.y, y, tol) && Near(p.z, z, tol); }
+
+struct Seg {
+  double x0, y0, x1, y1;
+};
+// The two end points of a segment curve.
+Seg SegOf(const NurbsCurve& c) {
+  const Point3d a = c.ControlPointAt(0), b = c.ControlPointAt(c.ControlPointCount() - 1);
+  return {a.x, a.y, b.x, b.y};
+}
+std::vector<Seg> Generate(const hl::HatchPattern& pat, double x0, double y0, double x1, double y1, double scale = 1.0, double rot = 0.0, double bx = 0.0, double by = 0.0) {
+  const ON_Plane plane(ON_origin, ON_xaxis, ON_yaxis);
+  hl::Loop loop = {Point3d(x0, y0, 0), Point3d(x1, y0, 0), Point3d(x1, y1, 0), Point3d(x0, y1, 0)};
+  const auto curves = hl::HatchPatternCurves(pat, {loop}, plane, scale, rot, Point3d(bx, by, 0));
+  std::vector<Seg> out;
+  for (const NurbsCurve& c : curves) out.push_back(SegOf(c));
+  return out;
+}
+double DistToSeg(const Seg& s, double x, double y) {
+  const double dx = s.x1 - s.x0, dy = s.y1 - s.y0, l2 = dx * dx + dy * dy;
+  double t = l2 > 0 ? ((x - s.x0) * dx + (y - s.y0) * dy) / l2 : 0;
+  t = std::max(0.0, std::min(1.0, t));
+  return std::hypot(s.x0 + t * dx - x, s.y0 + t * dy - y);
+}
+bool Covered(const std::vector<Seg>& segs, double x, double y, double tol = 1e-6) {
+  for (const Seg& s : segs) if (DistToSeg(s, x, y) < tol) return true;
+  return false;
+}
+
+// The PAT line definition as a membership test: the point is on line k of the family when its distance across the lines from the family origin is k x dy; the dashes of line k start k x dx along
+// the line from the origin and repeat with the period of the dash list; a positive element is drawn, a negative one is a gap. `margin` is the distance to the nearest end of the dash it is in.
+bool OnFamily(const hl::HatchFamily& f, double x, double y, double scale, double rot_deg, double bx, double by, double& margin) {
+  margin = 1e9;
+  const double r = rot_deg * 3.14159265358979323846 / 180.0;
+  // Back into the pattern's own space: undo the base point, the rotation and the scale.
+  const double px = x - bx, py = y - by;
+  const double qx = (std::cos(-r) * px - std::sin(-r) * py) / scale, qy = (std::sin(-r) * px + std::cos(-r) * py) / scale;
+  const double a = f.angle * 3.14159265358979323846 / 180.0;
+  const double ux = std::cos(a), uy = std::sin(a), nx = -std::sin(a), ny = std::cos(a);
+  const double dx = qx - f.x0, dy = qy - f.y0;
+  const double v = dx * nx + dy * ny;
+  const double kf = v / f.dy;
+  const double k = std::round(kf);
+  if (std::fabs(kf - k) > 1e-9) return false;
+  if (f.dashes.empty()) return true;
+  const double s = dx * ux + dy * uy - k * f.dx;
+  double period = 0;
+  for (double d : f.dashes) period += std::fabs(d);
+  double m = std::fmod(s, period);
+  if (m < 0) m += period;
+  double acc = 0;
+  for (double d : f.dashes) {
+    const double len = std::fabs(d);
+    if (m < acc + len) {
+      margin = std::min(m - acc, acc + len - m) * scale;
+      return d > 0;
+    }
+    acc += len;
+  }
+  return false;
+}
+
+// Checks one family: every point of every generated segment is on the family (soundness), and every grid point the definition puts on the family is on some segment (completeness).
+struct FamilyCheck {
+  bool sound = true, complete = true;
+  int segments = 0, grid_hits = 0;
+};
+FamilyCheck CheckFamily(const hl::HatchFamily& fam, double x0, double y0, double x1, double y1, double scale, double rot, double bx, double by) {
+  hl::HatchPattern one;
+  one.name = "one";
+  one.families = {fam};
+  const std::vector<Seg> segs = Generate(one, x0, y0, x1, y1, scale, rot, bx, by);
+  FamilyCheck r;
+  r.segments = static_cast<int>(segs.size());
+  for (const Seg& s : segs) {
+    for (int i = 1; i <= 7; ++i) {
+      const double t = i / 8.0, x = s.x0 + t * (s.x1 - s.x0), y = s.y0 + t * (s.y1 - s.y0);
+      double m;
+      if (!OnFamily(fam, x, y, scale, rot, bx, by, m) && !(m < 1e-6)) r.sound = false;
+    }
+  }
+  for (double x = x0; x <= x1 + 1e-9; x += 0.5)
+    for (double y = y0; y <= y1 + 1e-9; y += 0.5) {
+      double m;
+      if (OnFamily(fam, x, y, scale, rot, bx, by, m) && m > 1e-6) {
+        ++r.grid_hits;
+        if (!Covered(segs, x, y)) r.complete = false;
+      }
+    }
+  return r;
+}
+
+// D8-AUTOCAD-HATCH-0029: "Dino 8 must support PAT patterns composed of several definition lines with differing angles, non-zero origins and offsets, so each line family is positioned independently
+// and the combined pattern (such as AR-B816 or an inverted-U) tiles correctly."
+// Two patterns of my own: a brick (courses 0, origin (0,0), spacing 8; vertical joints 90, spacing 16, offset 8 along the line, dashes 8 on / 8 off) and an inverted U in 12 x 12 cells (a bar at
+// y = 10 from x = 2 for 8 on / 4 off; legs at x = 2 and x = 10 for 10 on / 2 off). Closed form for the brick in the region [3,35]^2: courses at y = 8, 16, 24, 32 span the region (4 segments); the
+// joints are on the lines x = -16 k: x = 16 (k = -1) has dashes starting at -8 + 16 m, so [8,16] and [24,32]; x = 32 (k = -2) has dashes at -16 + 16 m: [0,8] cut to [3,8], [16,24], [32,40] cut to [32,35]:
+// 5 segments, 9 in all. A 45 degree line family with origin (1,2) and spacing 5 lies on y - x = 1 + 5 sqrt2 k: for k = -1, 0, 1 the three lines cross [0,10]^2 (from (6.071,0) to (10,3.929), from (0,1) to
+// (9,10) and from (0,8.071) to (1.929,10)); with origin (0,0) the middle line is y = x. Each family on its own is then compared with the membership test above, in the region, scaled by 2, rotated by
+// 90 degrees (the family origins turn with the pattern) and moved to a base point. Tiling: the coverage of the cell [0,12]^2 equals the coverage of [12,24] x [0,12] and [0,12] x [12,24] moved back, and
+// equals the definition. A line family with a negative offset numbers its lines the other way: the dash stagger (dx) changes sign.
+D8_EXTRA_TEST(Sq6CadHatchMultiLinePatterns) {
+  std::vector<hl::HatchPattern> pats;
+  std::string err;
+  const int n = hl::ParsePatText(
+      "*SQ6BRICK, brick courses with staggered joints\n0, 0,0, 0,8\n90, 0,0, 8,16, 8,-8\n"
+      "*SQ6INVU, inverted U cells of 12 by 12\n0, 2,10, 0,12, 8,-4\n90, 2,0, 0,12, 10,-2\n90, 10,0, 0,12, 10,-2\n"
+      "*SQ6SLASH, one slanted family with an origin\n45, 1,2, 0,5\n"
+      "*SQ6NEG, negative offset\n90, 0,0, 4,-16, 8,-8\n",
+      pats, &err);
+  d8test::Check(n == 4 && pats.size() == 4 && pats[0].families.size() == 2 && pats[1].families.size() == 3 && pats[1].families[0].x0 == 2 && pats[1].families[0].y0 == 10 && pats[1].families[2].x0 == 10 && pats[0].families[1].dx == 8 && pats[0].families[1].dy == 16 &&
+                    pats[0].families[1].dashes.size() == 2 && pats[3].families[0].dy == -16,
+                "PAT: four patterns with 2, 3, 1 and 1 definition lines parse with their angles, origins, offsets and dashes");
+  const hl::HatchPattern& brick = pats[0];
+  const std::vector<Seg> b = Generate(brick, 3, 3, 35, 35);
+  int horizontals = 0, verticals = 0;
+  bool v16a = false, v16b = false, v32a = false, v32b = false, v32c = false;
+  for (const Seg& s : b) {
+    if (Near(s.y0, s.y1) && Near(std::min(s.x0, s.x1), 3) && Near(std::max(s.x0, s.x1), 35)) ++horizontals;
+    if (Near(s.x0, s.x1)) {
+      ++verticals;
+      const double lo = std::min(s.y0, s.y1), hi = std::max(s.y0, s.y1);
+      if (Near(s.x0, 16) && Near(lo, 8) && Near(hi, 16)) v16a = true;
+      if (Near(s.x0, 16) && Near(lo, 24) && Near(hi, 32)) v16b = true;
+      if (Near(s.x0, 32) && Near(lo, 3) && Near(hi, 8)) v32a = true;
+      if (Near(s.x0, 32) && Near(lo, 16) && Near(hi, 24)) v32b = true;
+      if (Near(s.x0, 32) && Near(lo, 32) && Near(hi, 35)) v32c = true;
+    }
+  }
+  d8test::Check(b.size() == 9 && horizontals == 4 && verticals == 5 && v16a && v16b && v32a && v32b && v32c, "PAT brick in [3,35]^2: 4 courses and the 5 staggered joint dashes at x = 16 and x = 32, anchored at the pattern origin");
+  const auto slash = Generate(pats[2], 0, 0, 10, 10);
+  const double off = 5 * std::sqrt(2.0);
+  bool mid = false, up = false, down = false;
+  for (const Seg& s : slash) {
+    const double c = (s.y0 - s.x0);
+    if (Near(c, 1, 1e-9) && Near(s.x0 + s.x1, 9, 1e-9)) mid = true;
+    if (Near(c, 1 + off, 1e-9)) up = true;
+    if (Near(c, 1 - off, 1e-9)) down = true;
+  }
+  d8test::Check(slash.size() == 3 && mid && up && down, "PAT slanted family with origin (1,2): three lines on y - x = 1 + 5 sqrt2 k (k = -1, 0, 1)");
+  hl::HatchPattern origin0 = pats[2];
+  origin0.families[0].x0 = 0;
+  origin0.families[0].y0 = 0;
+  const auto diag = Generate(origin0, 0, 0, 10, 10);
+  bool is_diag = false;
+  for (const Seg& s : diag) if (Near(s.y0 - s.x0, 0) && Near(s.x1 - s.x0, 10)) is_diag = true;
+  d8test::Check(is_diag && !slash.empty(), "PAT slanted family with origin (0,0): the middle line is y = x; moving the origin to (1,2) moves the lines");
+
+  bool all_sound = true, all_complete = true;
+  int hits = 0, segs_total = 0;
+  for (size_t pi = 0; pi < pats.size(); ++pi) {
+    for (const hl::HatchFamily& f : pats[pi].families) {
+      for (int variant = 0; variant < 4; ++variant) {
+        const double scale = variant == 1 ? 2.0 : 1.0, rot = variant == 2 ? 90.0 : 0.0;
+        const double bx = variant == 3 ? 5.0 : 0.0, by = variant == 3 ? 7.0 : 0.0;
+        const FamilyCheck fc = CheckFamily(f, 3, 3, 35, 35, scale, rot, bx, by);
+        all_sound = all_sound && fc.sound;
+        all_complete = all_complete && fc.complete;
+        hits += fc.grid_hits;
+        segs_total += fc.segments;
+      }
+    }
+  }
+  d8test::Check(all_sound && all_complete && hits > 500 && segs_total > 40, "PAT: every family, on its own and at scale 2, rotated 90 degrees and at a base point, draws exactly the lines its definition gives");
+
+  // Tiling: the inverted-U cell looks the same in every cell.
+  const hl::HatchPattern& u = pats[1];
+  const auto cell = Generate(u, 0, 0, 12, 12), right = Generate(u, 12, 0, 24, 12), above = Generate(u, 0, 12, 12, 24);
+  bool tile = true;
+  int on_points = 0;
+  for (double x = 0.5; x < 12; x += 0.5)
+    for (double y = 0.5; y < 12; y += 0.5) {
+      const bool c0 = Covered(cell, x, y), c1 = Covered(right, x + 12, y), c2 = Covered(above, x, y + 12);
+      if (c0 != c1 || c0 != c2) tile = false;
+      if (c0) ++on_points;
+      // And all three agree with the definition itself (a point near the end of a dash is skipped).
+      bool def_on = false, near_end = false;
+      for (const hl::HatchFamily& f : u.families) {
+        double m;
+        if (OnFamily(f, x, y, 1.0, 0.0, 0.0, 0.0, m)) def_on = true;
+        if (m < 1e-6) near_end = true;
+      }
+      if (!near_end && def_on != c0) tile = false;
+    }
+  d8test::Check(tile && on_points > 20 && !cell.empty(), "PAT: the inverted-U pattern covers the same points in the cell, the cell to its right and the cell above (it tiles)");
+  // Soundness of the U shape itself: the bar y = 10 runs x = 2..10 in this cell, the legs x = 2 and x = 10 run y = 0..10.
+  bool bar = false, leg_a = false, leg_b = false;
+  for (const Seg& s : cell) {
+    if (Near(s.y0, 10) && Near(s.y1, 10) && Near(std::min(s.x0, s.x1), 2) && Near(std::max(s.x0, s.x1), 10)) bar = true;
+    if (Near(s.x0, 2) && Near(s.x1, 2) && Near(std::min(s.y0, s.y1), 0) && Near(std::max(s.y0, s.y1), 10)) leg_a = true;
+    if (Near(s.x0, 10) && Near(s.x1, 10) && Near(std::min(s.y0, s.y1), 0) && Near(std::max(s.y0, s.y1), 10)) leg_b = true;
+  }
+  d8test::Check(bar && leg_a && leg_b, "PAT: the cell [0,12]^2 holds the bar (2,10)-(10,10) and the legs (2,0)-(2,10), (10,0)-(10,10): an inverted U");
+  // A negative offset numbers the lines the other way: the stagger flips; on the lines x = 16 and x = 32 the joints are the mirror of the brick's.
+  const auto neg = Generate(pats[3], 3, 3, 35, 35);
+  bool neg_a = false, neg_b = false;
+  int neg16 = 0;
+  for (const Seg& s : neg) if (Near(s.x0, 16) && Near(s.x1, 16)) {
+    ++neg16;
+    const double lo = std::min(s.y0, s.y1), hi = std::max(s.y0, s.y1);
+    if (Near(lo, 4) && Near(hi, 12)) neg_a = true;
+    if (Near(lo, 20) && Near(hi, 28)) neg_b = true;
+  }
+  // dy = -16, dx = 4: the line at x = 16 is line k = +1 (its origin is O + k (dx u + dy n), n = (-1,0)), so its dashes start at +4 and are on [4 + 16 m, 12 + 16 m]: [4,12] and [20,28] in the region.
+  d8test::Check(neg16 == 2 && neg_a && neg_b, "PAT: with dy = -16 and dx = 4 the line x = 16 is line 1: its dashes are [4,12] and [20,28]");
+}
+
+// D8-RHINO-ANNOT-0003: "Draw horizontal or vertical linear dimensions." (Narrowed to the dimension geometry the command builds; picking the points and placing the dimension line is a separate row.)
+// Points (1,2) and (7,6), text height 0.5. Horizontal with the dimension line at y = 10: the line runs (1,10)-(7,10), the extension lines (1,2)-(1,10) and (7,6)-(7,10), the measured value is
+// |7 - 1| = 6, the label "6" sits at the middle (4,10) raised 0.6 x 0.5 = 0.3 to (4,10.3), and the two arrowheads have their tips on the ends of the line; each arrowhead's near corner is
+// sqrt(0.5^2 + 0.15^2) = 0.5220 from its tip. Vertical with the line at x = 12: (12,2)-(12,6), extension lines (1,2)-(12,2) and (7,6)-(12,6), value |6 - 2| = 4, label "4". Two points at the same x
+// give a horizontal dimension of zero length: refused.
+D8_EXTRA_TEST(Sq6CadLinearDimensionGeometry) {
+  using namespace dino8::app;
+  LinearDimLayout h;
+  h.aligned = false;
+  h.horizontal = true;
+  h.offset = 10;
+  h.plane = ON_Plane(ON_origin, ON_xaxis, ON_yaxis);
+  std::vector<NurbsCurve> curves;
+  DimGlyphSpec text;
+  std::map<std::string, std::string> tags;
+  double len = 0;
+  const bool ok = BuildLinearDimensionGeometry(Point3d(1, 2, 0), Point3d(7, 6, 0), h, 0.5, curves, text, tags, &len);
+  d8test::Check(ok && curves.size() == 5 && Near(len, 6) && text.text == "6" && Near(text.height, 0.5), "linear dimension, horizontal: five curves, value 6, label \"6\"");
+  const Seg dim = SegOf(curves[0]), e0 = SegOf(curves[1]), e1 = SegOf(curves[2]);
+  d8test::Check(Near(dim.x0, 1) && Near(dim.y0, 10) && Near(dim.x1, 7) && Near(dim.y1, 10) && Near(e0.x0, 1) && Near(e0.y0, 2) && Near(e0.x1, 1) && Near(e0.y1, 10) && Near(e1.x0, 7) && Near(e1.y0, 6) && Near(e1.x1, 7) && Near(e1.y1, 10),
+                "linear dimension, horizontal: dimension line (1,10)-(7,10), extension lines up to it from both points");
+  const Point3d tip0 = curves[3].ControlPointAt(1), tip1 = curves[4].ControlPointAt(1);
+  d8test::Check(NearPt(tip0, 1, 10) && NearPt(tip1, 7, 10) && Near(curves[3].ControlPointAt(0).DistanceTo(tip0), std::sqrt(0.25 + 0.0225), 1e-9) && NearPt(text.plane.origin, 4, 10.3), "linear dimension, horizontal: arrow tips on the line ends, label at (4,10.3)");
+  LinearDimLayout v = h;
+  v.horizontal = false;
+  v.offset = 12;
+  curves.clear();
+  const bool okv = BuildLinearDimensionGeometry(Point3d(1, 2, 0), Point3d(7, 6, 0), v, 0.5, curves, text, tags, &len);
+  const Seg vl = SegOf(curves[0]), ve0 = SegOf(curves[1]), ve1 = SegOf(curves[2]);
+  d8test::Check(okv && Near(len, 4) && text.text == "4" && Near(vl.x0, 12) && Near(vl.y0, 2) && Near(vl.x1, 12) && Near(vl.y1, 6) && Near(ve0.x0, 1) && Near(ve0.x1, 12) && Near(ve0.y1, 2) && Near(ve1.x0, 7) && Near(ve1.y0, 6) && Near(ve1.x1, 12) && Near(ve1.y1, 6),
+                "linear dimension, vertical: dimension line (12,2)-(12,6), value 4, extension lines run sideways to it");
+  std::vector<NurbsCurve> none;
+  d8test::Check(!BuildLinearDimensionGeometry(Point3d(3, 2, 0), Point3d(3, 9, 0), h, 0.5, none, text, tags) && none.empty() && BuildLinearDimensionGeometry(Point3d(3, 2, 0), Point3d(3, 9, 0), v, 0.5, none, text, tags, &len) && Near(len, 7),
+                "linear dimension: two points above each other have no horizontal length (refused) but a vertical one of 7");
+}
+
+// D8-RHINO-ANNOT-0009 (DimDiameter) and D8-RHINO-ANNOT-0011 (DimRadius): a circle or arc of centre (2,3), radius 5, text height 0.5, the dimension line along +x with 3 extra beyond the circle.
+// Radius: the line runs from the centre to (2 + 5 + 3, 3) = (10,3), one arrowhead with its tip on the circle at (7,3), value 5, label "R 5", label at (10.5,3). Diameter: the line runs from
+// (2 - 5, 3) = (-3,3) through the centre to (10,3), arrowheads on both circle points (-3,3) and (7,3), value 10, label "D 10". Along +y the radius line is (2,3)-(2,11) with the tip at (2,8). An arc of
+// the same centre and radius (quarter circle) gives the same dimension. A style with 2 decimals prints "D 10.00" and with a suffix "D 10.00 mm". A radius of zero or less is refused.
+D8_EXTRA_TEST(Sq6CadDimDiameterGeometry) {
+  using namespace dino8::app;
+  RadiusDimLayout d;
+  d.diameter = true;
+  d.plane = ON_Plane(ON_origin, ON_xaxis, ON_yaxis);
+  d.dir = Vector3d(1, 0, 0);
+  d.extra = 3;
+  std::vector<NurbsCurve> curves;
+  DimGlyphSpec text;
+  std::map<std::string, std::string> tags;
+  double val = 0;
+  const bool ok = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, d, 0.5, curves, text, tags, &val);
+  const Seg line = SegOf(curves[0]);
+  d8test::Check(ok && curves.size() == 3 && Near(val, 10) && text.text == "D 10" && Near(line.x0, -3) && Near(line.y0, 3) && Near(line.x1, 10) && Near(line.y1, 3) && NearPt(curves[1].ControlPointAt(1), -3, 3) && NearPt(curves[2].ControlPointAt(1), 7, 3),
+                "diameter dimension: line (-3,3)-(10,3), arrowheads on (-3,3) and (7,3), value 10, label \"D 10\"");
+  const ON_Arc arc(ON_Circle(ON_Plane(ON_origin, ON_xaxis, ON_yaxis), ON_3dPoint(2, 3, 0), 5.0), ON_Interval(0.0, ON_PI / 2));
+  curves.clear();
+  const bool okarc = BuildRadiusDimensionGeometry(Point3d(arc.Center().x, arc.Center().y, arc.Center().z), arc.Radius(), d, 0.5, curves, text, tags, &val);
+  d8test::Check(okarc && Near(val, 10) && text.text == "D 10" && NearPt(curves[2].ControlPointAt(1), 7, 3), "diameter dimension: an arc of the same centre and radius gives the same dimension");
+  DimStyleParams st;
+  st.precision = 2;
+  curves.clear();
+  BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, d, 0.5, curves, text, tags, &val, st);
+  const std::string two = text.text;
+  st.suffix = "mm";
+  BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, d, 0.5, curves, text, tags, &val, st);
+  d8test::Check(two == "D 10.00" && text.text == "D 10.00 mm", "diameter dimension: the style's precision and suffix reach the label");
+  d8test::Check(!BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 0, d, 0.5, curves, text, tags) && !BuildRadiusDimensionGeometry(Point3d(2, 3, 0), -1, d, 0.5, curves, text, tags), "diameter dimension: a radius of zero or less is refused");
+  RadiusDimLayout up = d;
+  up.diameter = false;
+  up.dir = Vector3d(0, 1, 0);
+  curves.clear();
+  const bool okr = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, up, 0.5, curves, text, tags, &val);
+  const Seg ru = SegOf(curves[0]);
+  d8test::Check(okr && curves.size() == 2 && Near(val, 5) && text.text == "R 5" && Near(ru.x0, 2) && Near(ru.y0, 3) && Near(ru.x1, 2) && Near(ru.y1, 11) && NearPt(curves[1].ControlPointAt(1), 2, 8), "diameter and radius share the builder: the radius along +y is (2,3)-(2,11) with the tip at (2,8)");
+}
+
+D8_EXTRA_TEST(Sq6CadDimRadiusGeometry) {
+  using namespace dino8::app;
+  RadiusDimLayout r;
+  r.diameter = false;
+  r.plane = ON_Plane(ON_origin, ON_xaxis, ON_yaxis);
+  r.dir = Vector3d(1, 0, 0);
+  r.extra = 3;
+  std::vector<NurbsCurve> curves;
+  DimGlyphSpec text;
+  std::map<std::string, std::string> tags;
+  double val = 0;
+  const bool ok = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, r, 0.5, curves, text, tags, &val);
+  const Seg line = SegOf(curves[0]);
+  d8test::Check(ok && curves.size() == 2 && Near(val, 5) && text.text == "R 5" && Near(line.x0, 2) && Near(line.y0, 3) && Near(line.x1, 10) && Near(line.y1, 3) && NearPt(curves[1].ControlPointAt(1), 7, 3) && NearPt(text.plane.origin, 10.5, 3),
+                "radius dimension: line (2,3)-(10,3), one arrowhead on the circle at (7,3), value 5, label \"R 5\" at (10.5,3)");
+  const ON_Arc arc(ON_Circle(ON_Plane(ON_origin, ON_xaxis, ON_yaxis), ON_3dPoint(2, 3, 0), 5.0), ON_Interval(0.0, ON_PI / 2));
+  curves.clear();
+  const bool okarc = BuildRadiusDimensionGeometry(Point3d(arc.Center().x, arc.Center().y, arc.Center().z), arc.Radius(), r, 0.5, curves, text, tags, &val);
+  d8test::Check(okarc && Near(val, 5) && text.text == "R 5" && curves.size() == 2, "radius dimension: an arc of the same centre and radius gives the same dimension");
+  RadiusDimLayout up = r;
+  up.dir = Vector3d(0, 3, 0);  // not a unit vector: it is normalised
+  curves.clear();
+  const bool oku = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, up, 0.5, curves, text, tags, &val);
+  const Seg ru = SegOf(curves[0]);
+  d8test::Check(oku && Near(ru.x1, 2) && Near(ru.y1, 11) && NearPt(curves[1].ControlPointAt(1), 2, 8), "radius dimension: a direction that is not a unit vector is normalised (line to (2,11), tip at (2,8))");
+  const bool big = BuildRadiusDimensionGeometry(Point3d(0, 0, 0), 12.5, r, 0.5, curves, text, tags, &val);
+  d8test::Check(big && Near(val, 12.5) && text.text == "R 12.5" && !BuildRadiusDimensionGeometry(Point3d(0, 0, 0), 0, r, 0.5, curves, text, tags), "radius dimension: a radius of 12.5 reads \"R 12.5\"; zero is refused");
+}
+
+// D8-AUTOCAD-EXPRESS-0035: "The program must provide an Express Tool that lists the AutoLISP-defined commands, functions or variables on request, or opens the application loader." (Narrowed to the lists.)
+// After (defun c:hello ...), (defun add2 ...), (setq counter 7), (setq label "abc") and (defun c:Zeta ...) the commands are C:HELLO and C:ZETA, the functions ADD2 and the variables COUNTER and LABEL,
+// each list sorted. A fresh interpreter lists nothing (the constant PI and the built-in functions are not the program's). Defining add2 again does not duplicate it; a variable that becomes a function
+// moves from the variables to the functions.
+D8_EXTRA_TEST(Sq6CadLspListsDefinitions) {
+  using dino8::lisp::Interp;
+  Interp in;
+  d8test::Check(in.DefinedSymbols(Interp::SymbolKind::Command).empty() && in.DefinedSymbols(Interp::SymbolKind::Function).empty() && in.DefinedSymbols(Interp::SymbolKind::Variable).empty(), "LSP: a fresh interpreter has no defined commands, functions or variables");
+  in.EvalText("(defun c:hello () (princ \"hi\"))");
+  in.EvalText("(defun add2 (x) (+ x 2))");
+  in.EvalText("(setq counter 7)");
+  in.EvalText("(setq label \"abc\")");
+  in.EvalText("(defun c:Zeta () nil)");
+  const auto cmds = in.DefinedSymbols(Interp::SymbolKind::Command), fns = in.DefinedSymbols(Interp::SymbolKind::Function), vars = in.DefinedSymbols(Interp::SymbolKind::Variable);
+  d8test::Check(cmds == std::vector<std::string>({"C:HELLO", "C:ZETA"}) && fns == std::vector<std::string>({"ADD2"}) && vars == std::vector<std::string>({"COUNTER", "LABEL"}), "LSP: commands C:HELLO and C:ZETA, function ADD2, variables COUNTER and LABEL");
+  in.EvalText("(defun add2 (x) (+ x 3))");
+  in.EvalText("(defun counter () 1)");
+  const auto fns2 = in.DefinedSymbols(Interp::SymbolKind::Function), vars2 = in.DefinedSymbols(Interp::SymbolKind::Variable);
+  d8test::Check(fns2 == std::vector<std::string>({"ADD2", "COUNTER"}) && vars2 == std::vector<std::string>({"LABEL"}) && in.DefinedSymbols(Interp::SymbolKind::Command).size() == 2, "LSP: redefining a function does not duplicate it; a variable that became a function moves lists");
+}
+
+}  // namespace
+#endif  // DINO8_TEST_HAS_APP_DRAFTING

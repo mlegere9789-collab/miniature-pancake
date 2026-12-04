@@ -242,7 +242,10 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
   const double angle = (fam.angle + rotation_deg) * ON_PI / 180.0;
   const kernel::Vector3d dir = plane.xaxis * std::cos(angle) + plane.yaxis * std::sin(angle);
   const kernel::Vector3d perp = ON_CrossProduct(plane.zaxis, dir);
-  const kernel::Point3d origin = plane.ClosestPointTo(base) + plane.xaxis * (fam.x0 * scale) + plane.yaxis * (fam.y0 * scale);
+  // The family origin is a point of the pattern, so it turns with the pattern rotation (a rotation of 0 leaves it as it was).
+  const double ox = fam.x0 * scale * std::cos(rotation_deg * ON_PI / 180.0) - fam.y0 * scale * std::sin(rotation_deg * ON_PI / 180.0);
+  const double oy = fam.x0 * scale * std::sin(rotation_deg * ON_PI / 180.0) + fam.y0 * scale * std::cos(rotation_deg * ON_PI / 180.0);
+  const kernel::Point3d origin = plane.ClosestPointTo(base) + plane.xaxis * ox + plane.yaxis * oy;
   const double spacing = std::fabs(fam.dy) * scale;
   if (spacing <= 1e-12 && !segs2d) return;  // degenerate family (thumbnail still shows the one line)
 
@@ -269,7 +272,8 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
   int line_index = static_cast<int>(std::floor((tmin - 1e-9) / step)) - 1;
   for (double t = line_index * step; t <= tmax + step; t += step, ++line_index) {
     if (t < tmin - step || t > tmax + step) continue;
-    const double along_shift = shift_per_line * line_index;
+    // Line k of the family starts k offsets (dx along the line, dy across it) from the family origin; a negative dy numbers the lines the other way round.
+    const double along_shift = shift_per_line * line_index * (fam.dy < 0 ? -1.0 : 1.0);
     // Even-odd crossings with every loop at this t.
     std::vector<double> xs;
     for (const auto& p2 : polys2d) {
@@ -296,11 +300,11 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
         for (double d : fam.dashes) period += std::fabs(d) * scale;
         if (period <= 1e-9) { runs.push_back({s0, s1}); }
         else {
-          double phase = std::fmod(along_shift, period);
-          if (phase < 0) phase += period;
-          double pos = s0 - phase;
+          // The dashes of this line begin at the line's own origin (along_shift along the line), not at wherever the boundary happens to cut it, so
+          // hatches next to each other line up. Start at the beginning of the dash period that contains s0 and walk forward.
+          double pos = along_shift + std::floor((s0 - along_shift) / period) * period;
           size_t di = 0;
-          // Walk back to align dash index 0 at `pos`.
+          // Walk forward through the dashes before the boundary (they are clipped away or cut at s0).
           while (pos < s0) {
             const double len = std::fabs(fam.dashes[di % fam.dashes.size()]) * scale;
             const bool draw = fam.dashes[di % fam.dashes.size()] > 0;
