@@ -490,3 +490,62 @@ D8_EXTRA_TEST(Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordToleranc
   try { ExtractRenderMesh(box, 0.0); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a non-positive chord tolerance is rejected");
 }
+
+// SCULPT-0016 Init Face Sets (loose parts and flat regions): "Initialise face sets: every face gets the id of its connected part or of its flat region." Oracle by counting: two separate
+// boxes (12 triangles each) are two loose parts: the face-set ids are 1 for the 12 faces of the first box and 2 for the 12 of the second; one box is one loose part, but by flat regions at 30
+// degrees its six sides (two triangles each, 90 degrees apart) are six sets of 2 faces, and at 100 degrees (the 90 degree edges are crossed) one set. A strip of four quads folded by 10 degrees at
+// each shared edge is one set at 12 degrees and four sets (ids 1 .. 4 in face order) at 5 degrees. A negative angle is rejected.
+D8_EXTRA_TEST(Sq6GeoInitFaceSetsGroupsFacesByLoosePartsAndFlatRegions) {
+  using dino8::kernel::FaceSetInit;
+  using dino8::kernel::InitFaceSets;
+  Mesh two = Box(0, 0, 0, 1, 1, 1);
+  const Mesh other = Box(5, 5, 5, 6, 6, 6);
+  const int base = two.VertexCount();
+  for (int i = 0; i < other.VertexCount(); ++i) two.raw().m_V.Append(other.raw().m_V[i]);
+  for (int f = 0; f < other.FaceCount(); ++f) {
+    ON_MeshFace face = other.raw().m_F[f];
+    for (int k = 0; k < 4; ++k) face.vi[k] += base;
+    two.raw().m_F.Append(face);
+  }
+  const auto parts = InitFaceSets(two, FaceSetInit::LooseParts);
+  int ones = 0, twos = 0;
+  for (int i = 0; i < 12; ++i) ones += parts[static_cast<size_t>(i)] == 1 ? 1 : 0;
+  for (int i = 12; i < 24; ++i) twos += parts[static_cast<size_t>(i)] == 2 ? 1 : 0;
+  d8test::Check(parts.size() == 24 && ones == 12 && twos == 12, "two separate boxes are two loose parts with ids 1 and 2");
+  const Mesh one = Box(0, 0, 0, 1, 1, 1);
+  const auto single = InitFaceSets(one, FaceSetInit::LooseParts);
+  d8test::Check(*std::max_element(single.begin(), single.end()) == 1 && *std::min_element(single.begin(), single.end()) == 1, "one box is one loose part");
+  const auto sides = InitFaceSets(one, FaceSetInit::FlatRegions, 30.0);
+  std::map<int, int> sizes;
+  for (int id : sides) ++sizes[id];
+  bool two_each = sizes.size() == 6;
+  for (const auto& kv : sizes) two_each = two_each && kv.second == 2;
+  d8test::Check(two_each, "at 30 degrees the six sides of a box are six sets of two triangles");
+  const auto merged = InitFaceSets(one, FaceSetInit::FlatRegions, 100.0);
+  d8test::Check(*std::max_element(merged.begin(), merged.end()) == 1, "at 100 degrees the 90 degree edges are crossed and the box is one set");
+  // A strip of four quads folded about the lines x = i by 10 degrees each: the profile turns by `step` per segment.
+  const double step = 10.0 * kPi / 180.0;
+  Mesh strip;
+  double x = 0.0, z = 0.0, angle = 0.0;
+  strip.raw().m_V.Append(ON_3fPoint(0.0f, 0.0f, 0.0f));
+  strip.raw().m_V.Append(ON_3fPoint(0.0f, 1.0f, 0.0f));
+  for (int i = 1; i <= 4; ++i) {
+    x += std::cos(angle);
+    z += std::sin(angle);
+    angle += step;
+    strip.raw().m_V.Append(ON_3fPoint(float(x), 0.0f, float(z)));
+    strip.raw().m_V.Append(ON_3fPoint(float(x), 1.0f, float(z)));
+    ON_MeshFace f;
+    f.vi[0] = 2 * (i - 1);
+    f.vi[1] = 2 * i;
+    f.vi[2] = 2 * i + 1;
+    f.vi[3] = 2 * (i - 1) + 1;
+    strip.raw().m_F.Append(f);
+  }
+  const auto gentle = InitFaceSets(strip, FaceSetInit::FlatRegions, 12.0), sharp = InitFaceSets(strip, FaceSetInit::FlatRegions, 5.0);
+  d8test::Check(*std::max_element(gentle.begin(), gentle.end()) == 1, "four quads bent by 10 degrees at each edge are one set at 12 degrees");
+  d8test::Check(*std::max_element(sharp.begin(), sharp.end()) == 4 && sharp[0] == 1 && sharp[3] == 4, "and four sets at 5 degrees");
+  bool threw = false;
+  try { InitFaceSets(one, FaceSetInit::FlatRegions, -1.0); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "a negative angle is rejected");
+}

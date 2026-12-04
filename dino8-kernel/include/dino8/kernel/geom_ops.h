@@ -315,4 +315,14 @@ struct ContourPoint {
 // A plane that touches the curve at an end point counts when the end point lies on it. Throws std::invalid_argument for a spacing or tolerance that is not positive and finite.
 std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_Plane& base_plane, double spacing, double tolerance = 1e-9);
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 7: face sets
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// Initialise sculpt face sets: one id per face, numbered 1, 2, ... in the order of the first face of each set. LooseParts: faces connected across shared edges
+// (edges used by more than two faces are not crossed, as FlatLinkedFaces) share an id, so every separate piece is one set. FlatRegions: faces connected across edges whose
+// two faces have normals at most `angle_degrees` apart share an id, so the flat patches of a faceted body are sets. Throws std::invalid_argument for a negative or non-finite angle.
+enum class FaceSetInit { LooseParts, FlatRegions };
+std::vector<int> InitFaceSets(const Mesh& mesh, FaceSetInit mode, double angle_degrees = 30.0);
+
 }  // namespace dino8::kernel

@@ -1149,4 +1149,24 @@ std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_P
   return out;
 }
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 7
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+std::vector<int> InitFaceSets(const Mesh& mesh, FaceSetInit mode, double angle_degrees) {
+  if (!(angle_degrees >= 0.0) || !Finite(angle_degrees)) Bad("InitFaceSets", "the angle must be finite and not negative");
+  const int faces = mesh.FaceCount();
+  std::vector<int> ids(static_cast<size_t>(faces), 0);
+  int next = 1;
+  for (int f = 0; f < faces; ++f) {
+    if (ids[static_cast<size_t>(f)] != 0) continue;
+    // LooseParts is the same flood fill with a angle large enough to cross every manifold edge.
+    const std::vector<int> region = mode == FaceSetInit::LooseParts ? FlatLinkedFaces(mesh, f, 180.0) : FlatLinkedFaces(mesh, f, angle_degrees);
+    for (int r : region)
+      if (ids[static_cast<size_t>(r)] == 0) ids[static_cast<size_t>(r)] = next;
+    ++next;
+  }
+  return ids;
+}
+
 }  // namespace dino8::kernel
