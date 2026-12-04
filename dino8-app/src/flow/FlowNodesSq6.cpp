@@ -609,6 +609,71 @@ void AddMisc() {
     };
     r.Add(d);
   }
+
+  {
+    NodeDef d; d.name = "Offset Curve Loose"; d.nick = "OffLoose"; d.category = "Curve"; d.subcategory = "Util";
+    d.description = "Offsets a curve by moving its control points: every control point of the control polygon moves sideways so that the polygon's edges shift by Distance "
+                    "(mitred at the corners: a point moves along the bisector of its two edges' normals). The curve keeps its degree, knots and number of control points. "
+                    "Sideways is the left of the direction of travel, seen from the tip of the plane's normal (a negative Distance goes right); a closed curve's polygon is closed. "
+                    "The result is a loose offset, not an exact one. Rational curves, a polygon that doubles back on itself, and an edge parallel to the plane normal are flagged.";
+    d.inputs = {In("Curve", Kind::Curve), In("Distance", Kind::Number, Access::Item, Value::Number(1)), In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{}))};
+    d.outputs = {Out("Curve", Kind::Curve)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).curve) { c.Fail("Offset Curve Loose needs a curve"); return; }
+      ON_NurbsCurve nc = c.In(0).curve->raw();
+      if (nc.IsRational()) { c.Fail("Offset Curve Loose does not offset rational curves (move the control points of a curve without weights)"); return; }
+      const double dist = c.Num(1, 1);
+      const Plane pl = c.PlaneIn(2);
+      Vector3d n = Cross(pl.x, pl.y);
+      const double nl = Len(n);
+      if (!(nl > 0)) { c.Fail("The plane is degenerate"); return; }
+      n = Vector3d(n.x / nl, n.y / nl, n.z / nl);
+      const int cnt = nc.CVCount();
+      if (cnt < 2) { c.Fail("The curve has too few control points"); return; }
+      std::vector<Point3d> p(static_cast<size_t>(cnt));
+      for (int i = 0; i < cnt; ++i) { ON_3dPoint q; nc.GetCV(i, q); p[static_cast<size_t>(i)] = Point3d(q.x, q.y, q.z); }
+      const bool closed = cnt > 2 && p.front().DistanceTo(p.back()) < 1e-12;
+      // unit left normals of the polygon's edges (edges of zero length are skipped)
+      std::vector<Vector3d> left;
+      std::vector<int> edge_from(static_cast<size_t>(cnt), -1);  // index in `left` of the edge starting at each point (-1 if none)
+      std::vector<int> edge_to(static_cast<size_t>(cnt), -1);    // index in `left` of the edge ending at each point
+      for (int i = 0; i + 1 < cnt; ++i) {
+        const Vector3d e(p[static_cast<size_t>(i + 1)].x - p[static_cast<size_t>(i)].x, p[static_cast<size_t>(i + 1)].y - p[static_cast<size_t>(i)].y, p[static_cast<size_t>(i + 1)].z - p[static_cast<size_t>(i)].z);
+        const double el = Len(e);
+        if (!(el > 1e-12)) continue;
+        Vector3d ln = Cross(n, Vector3d(e.x / el, e.y / el, e.z / el));
+        const double ll = Len(ln);
+        if (!(ll > 1e-9)) { c.Fail("A control polygon edge is parallel to the plane normal"); return; }
+        left.push_back(Vector3d(ln.x / ll, ln.y / ll, ln.z / ll));
+        edge_from[static_cast<size_t>(i)] = static_cast<int>(left.size()) - 1;
+        edge_to[static_cast<size_t>(i + 1)] = static_cast<int>(left.size()) - 1;
+      }
+      if (left.empty()) { c.Fail("The control polygon has no length"); return; }
+      // a point with no edge of its own on one side (a repeated control point) takes the nearest edge on that side
+      for (int i = 1; i < cnt; ++i) if (edge_to[static_cast<size_t>(i)] < 0) edge_to[static_cast<size_t>(i)] = edge_to[static_cast<size_t>(i - 1)];
+      for (int i = cnt - 2; i >= 0; --i) if (edge_from[static_cast<size_t>(i)] < 0) edge_from[static_cast<size_t>(i)] = edge_from[static_cast<size_t>(i + 1)];
+      std::vector<Point3d> q = p;
+      for (int i = 0; i < cnt; ++i) {
+        int a = edge_to[static_cast<size_t>(i)], b = edge_from[static_cast<size_t>(i)];
+        if (closed && (i == 0 || i == cnt - 1)) { a = edge_to[static_cast<size_t>(cnt - 1)]; b = edge_from[0]; }
+        Vector3d shift;
+        if (a < 0 && b < 0) continue;
+        if (a < 0 || b < 0) { const Vector3d& l = left[static_cast<size_t>(a < 0 ? b : a)]; shift = l; }
+        else {
+          const Vector3d& l0 = left[static_cast<size_t>(a)];
+          const Vector3d& l1 = left[static_cast<size_t>(b)];
+          const double den = 1 + Dot(l0, l1);
+          if (!(den > 1e-9)) { c.Fail("The control polygon doubles back on itself at control point " + std::to_string(i)); return; }
+          shift = Vector3d((l0.x + l1.x) / den, (l0.y + l1.y) / den, (l0.z + l1.z) / den);
+        }
+        q[static_cast<size_t>(i)] = Point3d(p[static_cast<size_t>(i)].x + dist * shift.x, p[static_cast<size_t>(i)].y + dist * shift.y, p[static_cast<size_t>(i)].z + dist * shift.z);
+      }
+      for (int i = 0; i < cnt; ++i) nc.SetCV(i, ON_3dPoint(q[static_cast<size_t>(i)]));
+      kernel::NurbsCurve out; out.raw() = nc;
+      c.Out(0, Value::Curve(out));
+    };
+    r.Add(d);
+  }
   {
     NodeDef d; d.name = "Rectangle 3Pt"; d.nick = "Rec3Pt"; d.category = "Curve"; d.subcategory = "Primitive";
     d.description = "The rectangle with one side from point A to point B; its other sides extend from A and B perpendicular to AB, as far as point C lies from the line AB (on C's side). "
@@ -987,6 +1052,79 @@ void AddMesh() {
         area += 0.5 * Len(n);
       }
       c.Out(0, Value::Number(area));
+    };
+    r.Add(d);
+  }
+
+  {
+    NodeDef d; d.name = "Mesh Curvature"; d.nick = "MCurv"; d.category = "Mesh"; d.subcategory = "Analysis";
+    d.description = "Discrete curvature at every vertex of a closed, consistently wound mesh. Gaussian = angle defect / vertex area, the defect being 2*pi minus the sum of the face angles at the vertex; "
+                    "Mean = (1/4 of the sum over its edges of edge length * signed dihedral angle) / vertex area, positive where the surface is convex (normals pointing out); "
+                    "Area = one share of every face around the vertex (a face of k corners gives 1/k of its area to each corner). Vertices on a boundary edge are not measured and give 0 (the node warns). "
+                    "Faces may have any number of corners; an edge shared by more than two faces, or faces wound against each other, is flagged.";
+    d.inputs = {In("Mesh", Kind::Mesh)};
+    d.outputs = {Out("Gaussian", Kind::Number), Out("Mean", Kind::Number), Out("Area", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const kernel::Mesh* m = bl::MeshOf(c.In(0));
+      if (!m) { c.Fail("Mesh Curvature needs a mesh"); return; }
+      const bl::MD md = bl::ReadMesh(m->raw());
+      std::vector<std::vector<int>> rings;
+      bool wire = false;
+      if (!bl::PolygonRings(md, rings, wire) || rings.empty()) { c.Fail("Mesh Curvature could not read the faces of the mesh"); return; }
+      const size_t nv = md.v.size();
+      std::vector<double> angle_sum(nv, 0.0), area(nv, 0.0), mean_acc(nv, 0.0);
+      std::vector<bool> boundary(nv, false), used(nv, false);
+      std::vector<Vector3d> normal(rings.size());
+      struct Use { size_t ring; int a, b; };
+      std::map<std::pair<int, int>, std::vector<Use>> edges;
+      auto sub = [](const Point3d& a, const Point3d& b) { return Vector3d(a.x - b.x, a.y - b.y, a.z - b.z); };
+      for (size_t r = 0; r < rings.size(); ++r) {
+        const std::vector<int>& ring = rings[r];
+        Vector3d nsum(0, 0, 0);
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const Point3d& a = md.v[static_cast<size_t>(ring[i])];
+          const Point3d& b = md.v[static_cast<size_t>(ring[(i + 1) % ring.size()])];
+          nsum.x += (a.y - b.y) * (a.z + b.z); nsum.y += (a.z - b.z) * (a.x + b.x); nsum.z += (a.x - b.x) * (a.y + b.y);
+        }
+        const double nl = Len(nsum);
+        if (!(nl > 1e-300)) { c.Fail("Mesh Curvature found a face of zero area"); return; }
+        normal[r] = Vector3d(nsum.x / nl, nsum.y / nl, nsum.z / nl);
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const int cur = ring[i], prev = ring[(i + ring.size() - 1) % ring.size()], next = ring[(i + 1) % ring.size()];
+          used[static_cast<size_t>(cur)] = true;
+          const Vector3d vn = sub(md.v[static_cast<size_t>(next)], md.v[static_cast<size_t>(cur)]), vp = sub(md.v[static_cast<size_t>(prev)], md.v[static_cast<size_t>(cur)]);
+          double ang = std::atan2(Dot(Cross(vn, vp), normal[r]), Dot(vn, vp));  // interior angle, turning from the next edge to the previous one
+          if (ang < 0) ang += 2 * 3.14159265358979323846;
+          angle_sum[static_cast<size_t>(cur)] += ang;
+          area[static_cast<size_t>(cur)] += 0.5 * nl / static_cast<double>(ring.size());
+          edges[{std::min(cur, next), std::max(cur, next)}].push_back({r, cur, next});
+        }
+      }
+      for (const auto& kv : edges) {
+        const std::vector<Use>& u = kv.second;
+        if (u.size() == 1) { boundary[static_cast<size_t>(kv.first.first)] = boundary[static_cast<size_t>(kv.first.second)] = true; continue; }
+        if (u.size() != 2) { c.Fail("Mesh Curvature found an edge shared by " + std::to_string(u.size()) + " faces"); return; }
+        if (u[0].a != u[1].b || u[0].b != u[1].a) { c.Fail("Mesh Curvature found two faces wound against each other"); return; }
+        const Point3d& pa = md.v[static_cast<size_t>(u[0].a)];
+        const Point3d& pb = md.v[static_cast<size_t>(u[0].b)];
+        const Vector3d e = sub(pb, pa);
+        const double len = Len(e);
+        const Vector3d eh(e.x / len, e.y / len, e.z / len);
+        const double theta = std::atan2(Dot(Cross(normal[u[0].ring], normal[u[1].ring]), eh), Dot(normal[u[0].ring], normal[u[1].ring]));
+        mean_acc[static_cast<size_t>(kv.first.first)] += 0.25 * len * theta;
+        mean_acc[static_cast<size_t>(kv.first.second)] += 0.25 * len * theta;
+      }
+      std::vector<Value> gauss, mean, areas;
+      bool skipped = false;
+      for (size_t i = 0; i < nv; ++i) {
+        if (!used[i]) { gauss.push_back(Value::Number(0)); mean.push_back(Value::Number(0)); areas.push_back(Value::Number(0)); continue; }
+        areas.push_back(Value::Number(area[i]));
+        if (boundary[i] || !(area[i] > 0)) { skipped = true; gauss.push_back(Value::Number(0)); mean.push_back(Value::Number(0)); continue; }
+        gauss.push_back(Value::Number((2 * 3.14159265358979323846 - angle_sum[i]) / area[i]));
+        mean.push_back(Value::Number(mean_acc[i] / area[i]));
+      }
+      if (skipped) c.Warn("Vertices on a boundary edge are not measured and give 0");
+      c.OutList(0, gauss); c.OutList(1, mean); c.OutList(2, areas);
     };
     r.Add(d);
   }
