@@ -352,3 +352,71 @@ D8_EXTRA_TEST(Sq6GeoMergeFacesJoinsAConnectedSetIntoOneFaceWhenTheOutlineHasFour
   d8test::Check(stay.FaceCount() == 2 && std::fabs(Area(stay) - 1.0) < 1e-6, "two triangles that do not touch stay two faces");
   d8test::Check(DissolveFaces(two, {0}).FaceCount() == 2, "a single listed face is not merged with its unlisted neighbour");
 }
+
+// CURVE-0004 ArcBlend: "Join two curves with a curve made of two arcs that matches the end positions and end tangents." Oracle (closed forms worked out before running): (1) the half circle:
+// from (1,0,0) heading +y to (-1,0,0) heading -y the equal-tangent biarc is the unit circle's two quarter arcs (d = 1, joint (0,1,0)), so every point has |p| = 1 and the length is pi.
+// (2) The S-curve between the line ending at (0,0,0) heading +x and the line starting at (4,2,0) heading +x: V = (4,2,0), V . t = 8, d = V.V / (2 V.t) = 1.25, joint (2,1,0), joint tangent
+// (0.6, 0.8, 0), each arc has radius 2.5 and sweep atan2(0.8, 0.6) = 0.927295, so each arc is 2.318238 long. (3) In 3D (a start along +z, an end along +x) the curve still starts and ends at the
+// given points with the given unit tangents, is G1 at the joint and has constant curvature on each of its two arcs. Negative controls: coincident end points, and parallel tangents with the end point behind the start, have no blend.
+D8_EXTRA_TEST(Sq6GeoArcBlendJoinsTwoCurvesWithTwoArcsMatchingEndPositionsAndTangents) {
+  using dino8::kernel::ArcBlend;
+  using dino8::kernel::ArcBlendCurves;
+  NurbsCurve half;
+  d8test::Check(ArcBlend(P(1, 0, 0), Vector3d(0, 1, 0), P(-1, 0, 0), Vector3d(0, -1, 0), half) == Result::Ok, "the half circle data have a blend");
+  double on_circle = 0.0;
+  for (int i = 0; i <= 100; ++i) on_circle = std::max(on_circle, std::fabs(Vector3d(half.PointAt(half.Domain().min + (half.Domain().max - half.Domain().min) * i / 100.0)).Length() - 1.0));
+  d8test::Check(on_circle < 1e-12 && std::fabs(half.LengthToTolerance(1e-9) - kPi) < 1e-8, Msg("the blend is the unit half circle (|p| = 1, length pi)", on_circle).c_str());
+  d8test::Check(half.PointAt(1.0).DistanceTo(P(0, 1, 0)) < 1e-12, "the joint is the top of the circle (0,1,0)");
+
+  const NurbsCurve left = NurbsCurve::FromControlPoints({P(-5, 0, 0), P(0, 0, 0)}, 1), right = NurbsCurve::FromControlPoints({P(4, 2, 0), P(9, 2, 0)}, 1);
+  NurbsCurve s;
+  d8test::Check(ArcBlendCurves(left, true, right, false, s) == Result::Ok, "the two lines have an S blend");
+  d8test::Check(s.PointAt(s.Domain().min).DistanceTo(P(0, 0, 0)) < 1e-12 && s.PointAt(s.Domain().max).DistanceTo(P(4, 2, 0)) < 1e-12 && s.PointAt(1.0).DistanceTo(P(2, 1, 0)) < 1e-12, "it runs from (0,0,0) to (4,2,0) through the joint (2,1,0)");
+  Vector3d tj_left, tj_right;
+  Point3d pj;
+  s.raw().Ev1Der(1.0, pj, tj_left, -1);
+  s.raw().Ev1Der(1.0, pj, tj_right, +1);
+  tj_left.Unitize();
+  tj_right.Unitize();
+  d8test::Check((tj_left - Vector3d(0.6, 0.8, 0)).Length() < 1e-9 && (tj_right - Vector3d(0.6, 0.8, 0)).Length() < 1e-9, "G1 at the joint with the tangent (0.6, 0.8, 0)");
+  double r1 = 0.0, r2 = 0.0;
+  for (int i = 1; i < 20; ++i) {
+    r1 = std::max(r1, std::fabs(1.0 / s.CurvatureAt(i / 20.0).Length() - 2.5));
+    r2 = std::max(r2, std::fabs(1.0 / s.CurvatureAt(1.0 + i / 20.0).Length() - 2.5));
+  }
+  d8test::Check(r1 < 1e-9 && r2 < 1e-9, "both arcs have the radius 2.5");
+  const double arc_length = 2.5 * std::atan2(0.8, 0.6);
+  d8test::Check(std::fabs(s.LengthToTolerance(1e-9) - 2.0 * arc_length) < 1e-7, Msg("the two arcs are 2 * 2.5 * atan2(0.8, 0.6) long", s.LengthToTolerance(1e-9) - 2.0 * arc_length).c_str());
+  // The same blend from the reversed curves: leaving the start of `a` backwards and arriving at the end of `b` against its direction.
+  NurbsCurve left_r = left, right_r = right;
+  left_r.Reverse();
+  right_r.Reverse();
+  NurbsCurve s_rev;
+  d8test::Check(ArcBlendCurves(left_r, false, right_r, true, s_rev) == Result::Ok, "the reversed curves give a blend");
+  double same_blend = 0.0;
+  for (int i = 0; i <= 40; ++i) same_blend = std::max(same_blend, s.PointAt(s.Domain().min + (s.Domain().max - s.Domain().min) * i / 40.0).DistanceTo(s_rev.PointAt(s_rev.Domain().min + (s_rev.Domain().max - s_rev.Domain().min) * i / 40.0)));
+  d8test::Check(same_blend < 1e-9, Msg("choosing the other ends of the reversed curves gives the same blend", same_blend).c_str());
+  const Vector3d start_t = s.TangentAt(s.Domain().min), end_t = s.TangentAt(s.Domain().max);
+  d8test::Check((start_t - Vector3d(1, 0, 0)).Length() < 1e-9 && (end_t - Vector3d(1, 0, 0)).Length() < 1e-9, "the end tangents are the tangents of the two lines");
+
+  NurbsCurve spatial;
+  const Point3d a0 = P(0, 0, 0), a1 = P(2, 1, 3);
+  Vector3d ta(0, 0, 1), tb(1, 0, 0);
+  d8test::Check(ArcBlend(a0, ta, a1, tb, spatial) == Result::Ok, "a spatial blend exists");
+  Vector3d e0 = spatial.TangentAt(spatial.Domain().min), e1 = spatial.TangentAt(spatial.Domain().max);
+  d8test::Check(spatial.PointAt(spatial.Domain().min).DistanceTo(a0) < 1e-12 && spatial.PointAt(spatial.Domain().max).DistanceTo(a1) < 1e-12 && (e0 - ta).Length() < 1e-9 && (e1 - tb).Length() < 1e-9, "spatial blend: end points and end tangents match");
+  Vector3d sl, sr;
+  spatial.raw().Ev1Der(1.0, pj, sl, -1);
+  spatial.raw().Ev1Der(1.0, pj, sr, +1);
+  sl.Unitize();
+  sr.Unitize();
+  double kv = 0.0;
+  for (int i = 1; i < 20; ++i) {
+    kv = std::max(kv, std::fabs(spatial.CurvatureAt(i / 20.0).Length() - spatial.CurvatureAt(0.5).Length()));
+    kv = std::max(kv, std::fabs(spatial.CurvatureAt(1.0 + i / 20.0).Length() - spatial.CurvatureAt(1.5).Length()));
+  }
+  d8test::Check((sl - sr).Length() < 1e-9 && kv < 1e-9, "spatial blend: G1 at the joint and constant curvature on each arc");
+  NurbsCurve none;
+  d8test::Check(ArcBlend(P(1, 1, 1), Vector3d(1, 0, 0), P(1, 1, 1), Vector3d(0, 1, 0), none) == Result::Failed, "coincident end points have no blend");
+  d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(-3, 1, 0), Vector3d(1, 0, 0), none) == Result::Failed, "parallel tangents with the end point behind the start have no blend");
+}

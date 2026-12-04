@@ -973,4 +973,55 @@ ON_Line LineVertical(const Point3d& start, double length, const Vector3d& up) {
 
 ON_Line LineFromMidpoint(const Point3d& mid, const Point3d& end) { return ON_Line(mid + (mid - end), end); }
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 4
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+Result ArcBlend(const Point3d& p0, const Vector3d& t0_in, const Point3d& p1, const Vector3d& t1_in, NurbsCurve& out) {
+  Vector3d t0 = t0_in, t1 = t1_in;
+  if (!t0.Unitize() || !t1.Unitize()) return Result::Failed;
+  const Vector3d v = p1 - p0;
+  const double vv = v * v;
+  if (!(vv > 0.0) || !Finite(vv)) return Result::Failed;
+  const Vector3d t = t0 + t1;
+  const double c = t0 * t1, vt = v * t;
+  const double a = 2.0 * (1.0 - c);
+  double d;
+  if (a < 1e-12) {
+    if (!(vt > 0.0)) return Result::Failed;
+    d = vv / (2.0 * vt);
+  } else {
+    d = (-vt + std::sqrt(vt * vt + a * vv)) / a;
+  }
+  if (!(d > 0.0) || !Finite(d)) return Result::Failed;
+  const Point3d q0 = p0 + d * t0, q1 = p1 - d * t1;
+  const Point3d joint = Point3d(0.5 * (q0.x + q1.x), 0.5 * (q0.y + q1.y), 0.5 * (q0.z + q1.z));
+  Vector3d tj = q1 - q0;
+  if (!tj.Unitize()) return Result::Failed;
+  const auto weight = [](const Vector3d& from, const Vector3d& to) {
+    const double dot = std::max(-1.0, std::min(1.0, from * to));
+    return std::cos(0.5 * std::acos(dot));
+  };
+  const double w1 = weight(t0, tj), w2 = weight(tj, t1);
+  if (!(w1 > 1e-9) || !(w2 > 1e-9)) return Result::Failed;  // an arc sweeping a half turn or more is not a quadratic
+  ON_NurbsCurve c3;
+  c3.Create(3, true, 3, 5);
+  const Point3d cps[5] = {p0, q0, joint, q1, p1};
+  const double ws[5] = {1.0, w1, 1.0, w2, 1.0};
+  for (int i = 0; i < 5; ++i) c3.SetCV(i, ON_4dPoint(ws[i] * cps[i].x, ws[i] * cps[i].y, ws[i] * cps[i].z, ws[i]));
+  const double knots[6] = {0, 0, 1, 1, 2, 2};
+  for (int i = 0; i < 6; ++i) c3.SetKnot(i, knots[i]);
+  out.raw() = c3;
+  return Result::Ok;
+}
+
+Result ArcBlendCurves(const NurbsCurve& a, bool a_at_end, const NurbsCurve& b, bool b_at_end, NurbsCurve& out) {
+  const Interval da = a.Domain(), db = b.Domain();
+  const double ta = a_at_end ? da.max : da.min, tb = b_at_end ? db.max : db.min;
+  Vector3d t0 = a.TangentAt(ta), t1 = b.TangentAt(tb);
+  if (!a_at_end) t0 = -t0;  // leave the start of `a` backwards along the curve
+  if (b_at_end) t1 = -t1;   // arrive at the end of `b` against its direction
+  return ArcBlend(a.PointAt(ta), t0, b.PointAt(tb), t1, out);
+}
+
 }  // namespace dino8::kernel

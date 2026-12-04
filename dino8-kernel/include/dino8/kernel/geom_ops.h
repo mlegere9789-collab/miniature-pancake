@@ -262,4 +262,20 @@ ON_Line LineVertical(const Point3d& start, double length, const Vector3d& up = V
 // LineFromMidpoint: the line whose midpoint is `mid` and which ends in `end` (the other end is 2 mid - end).
 ON_Line LineFromMidpoint(const Point3d& mid, const Point3d& end);
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 4: arc blend
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// The curve of two circular arcs (a biarc) from `p0` leaving along the unit tangent `t0` to `p1` arriving along the unit tangent `t1`, as one degree-2
+// rational curve with a double knot at the joint (G1 there). With c = t0 . t1, V = p1 - p0 and t = t0 + t1, the arcs are the ones whose tangent lines meet
+// at Q0 = p0 + d t0 and Q1 = p1 - d t1 with the SAME length d, the joint being the midpoint of Q0 Q1 and d the positive root of
+// 2 (1 - c) d^2 + 2 (V . t) d - V . V = 0 (equal tangent lengths, which gives |Q0 Q1| = 2 d and so two isosceles tangent triangles, hence true circular arcs). Each arc is the
+// rational quadratic with weights (1, cos(sweep / 2), 1). Returns Result::Failed when the data have no such blend: coincident end points, a zero tangent,
+// or the degenerate case t0 = t1 with V . t <= 0 (an S-curve needs the end point ahead of the start).
+Result ArcBlend(const Point3d& p0, const Vector3d& t0, const Point3d& p1, const Vector3d& t1, NurbsCurve& out);
+
+// The arc blend that joins two curves: from the end of `a` (or its start when `a_at_end` is false, leaving backwards along the curve) to the start of `b` (or its end when
+// `b_at_end` is true, arriving against the curve's direction). The end tangents are those of the curves.
+Result ArcBlendCurves(const NurbsCurve& a, bool a_at_end, const NurbsCurve& b, bool b_at_end, NurbsCurve& out);
+
 }  // namespace dino8::kernel
