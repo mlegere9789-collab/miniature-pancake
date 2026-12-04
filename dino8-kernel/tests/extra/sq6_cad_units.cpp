@@ -26,7 +26,7 @@ double Rad(double deg) { return deg * c2::kPi / 180.0; }
 // Fractional at 4 (denominator 16): 2.75 = 44/16 = 2 12/16 = 2 3/4; 3.0 = 3; 0.5 = 1/2; at precision 0, 2.75 -> 3. Input format joins the parts
 // with hyphens and drops the spaces: 1'3-1/2" and 2-3/4. Angles: 45.5 deg at 2 places is 45.50; with the zero angle at 90 deg, 135 deg is 45 deg
 // from it; clockwise positive turns 30 deg into 330 deg; both together turn 0 deg into 90 deg and 90 deg into 0 deg. 45 deg 30' 15" = 45 + 30/60 +
-// 15/3600 degrees: precision 2 prints 45d30'15", 1 prints 45d30', 0 rounds to 46d, 3 prints 45d30'15.0"; 359.9999 deg rounds to a full turn, which
+// 15/3600 degrees: precision 0 rounds to 46d, precisions 1 and 2 print minutes (45d30'), 3 and 4 seconds (45d30'15"), 5 one decimal of seconds (45d30'15.0"), 6 two; 359.9999 deg rounds to a full turn, which
 // is 0d. Grads: 90 deg = 100 g. Radians: 180 deg = 3.14 at 2 places. Surveyor: 45 deg is N 45d E, 135 deg is N 45d W (from north toward west), 225 deg is
 // S 45d W, 315 deg is S 45d E; 30 deg is N 60d E; 30d30'15" is N 59d29'45" E (90 - 30d30'15"); the four axis directions are E, N, W and S.
 D8_EXTRA_TEST(Sq6CadUnitSettingsAndFormats) {
@@ -88,15 +88,8 @@ D8_EXTRA_TEST(Sq6CadUnitSettingsAndFormats) {
   c2::DrawingUnits d;
   c2::SetAunits(d, 1);
   const double dms = Rad(45 + 30.0 / 60 + 15.0 / 3600);
-  c2::SetAuprec(d, 2);
-  const std::string s2 = c2::FormatAngle(dms, d);
-  c2::SetAuprec(d, 1);
-  const std::string s1 = c2::FormatAngle(dms, d);
-  c2::SetAuprec(d, 0);
-  const std::string s0 = c2::FormatAngle(dms, d);
-  c2::SetAuprec(d, 3);
-  const std::string s3 = c2::FormatAngle(dms, d);
-  d8test::Check(s2 == "45d30'15\"" && s1 == "45d30'" && s0 == "46d" && s3 == "45d30'15.0\"", "angles: 45d30'15\" at precision 2, 1, 0 and 3");
+  auto at = [&](int prec) { c2::SetAuprec(d, prec); return c2::FormatAngle(dms, d); };
+  d8test::Check(at(0) == "46d" && at(1) == "45d30'" && at(2) == "45d30'" && at(3) == "45d30'15\"" && at(4) == "45d30'15\"" && at(5) == "45d30'15.0\"" && at(6) == "45d30'15.00\"", "angles: 45d30'15\" at precision 0 to 6 (46d, minutes, minutes, seconds, seconds, 0.1 s, 0.01 s)");
   c2::SetAuprec(d, 0);
   d8test::Check(c2::FormatAngle(Rad(359.9999), d) == "0d", "angles: 359.9999 degrees rounds to a full turn and shows 0d");
   c2::DrawingUnits g;
@@ -113,7 +106,7 @@ D8_EXTRA_TEST(Sq6CadUnitSettingsAndFormats) {
                 "angles: surveyor bearings N 45d E, N 45d W, S 45d W, S 45d E, N 60d E");
   d8test::Check(c2::FormatAngle(0, sv) == "E" && c2::FormatAngle(Rad(90), sv) == "N" && c2::FormatAngle(Rad(180), sv) == "W" && c2::FormatAngle(Rad(270), sv) == "S",
                 "angles: surveyor axis directions E, N, W, S");
-  c2::SetAuprec(sv, 2);
+  c2::SetAuprec(sv, 4);
   const double d30 = Rad(30 + 30.0 / 60 + 15.0 / 3600);
   d8test::Check(c2::FormatAngle(d30, sv) == "N 59d29'45\" E", "angles: surveyor 30d30'15\" is N 59d29'45\" E");
   c2::SetUnitmode(sv, 1);

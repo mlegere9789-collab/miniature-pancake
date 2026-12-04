@@ -111,28 +111,20 @@ inline std::string FormatLength(double value, const DrawingUnits& u) {
 }
 
 namespace detail {
-// Degrees / minutes / seconds with the precision rule 0: d, 1: d m, 2: d m s, n >= 3: seconds with n - 2 decimals.
+// Degrees / minutes / seconds. The precision picks the finest part shown: 0 whole degrees, 1 and 2 minutes, 3 and 4 seconds, 5 and more seconds with prec - 4 decimals (at most 6).
 inline std::string Dms(double deg, int prec) {
   const double a = std::fabs(deg);
-  long long d, m = 0;
-  double s = 0;
-  if (prec == 0) {
-    d = std::llround(a);
-    return std::to_string(d) + "d";
-  }
-  if (prec == 1) {
+  if (prec <= 0) return std::to_string(std::llround(a)) + "d";
+  if (prec <= 2) {
     const long long tm = std::llround(a * 60.0);
-    d = tm / 60; m = tm % 60;
-    return std::to_string(d) + "d" + std::to_string(m) + "'";
+    return std::to_string(tm / 60) + "d" + std::to_string(tm % 60) + "'";
   }
-  const int q = prec - 2;
-  const double sc = Pow10(q);
-  const long long ts = std::llround(a * 3600.0 * sc);
-  const long long per_min = static_cast<long long>(std::llround(60.0 * sc));
-  const long long per_deg = per_min * 60;
-  d = ts / per_deg;
-  m = (ts % per_deg) / per_min;
-  s = static_cast<double>(ts % per_min) / sc;
+  const int q = prec <= 4 ? 0 : std::min(prec - 4, 6);
+  const long long sc = static_cast<long long>(Pow10(q));
+  const long long ts = std::llround(a * 3600.0 * static_cast<double>(sc));
+  const long long per_min = 60 * sc, per_deg = 3600 * sc;
+  const long long d = ts / per_deg, m = (ts % per_deg) / per_min;
+  const double s = static_cast<double>(ts % per_min) / static_cast<double>(sc);
   char b[64];
   std::snprintf(b, sizeof b, "%lldd%lld'%.*f\"", d, m, q, s);
   return b;
