@@ -598,4 +598,40 @@ inline std::map<std::string, std::string> RefreshSheetStatus(const std::vector<s
   return m;
 }
 
+
+// ===========================================================================================================================
+// Signatures of loadable code. Executable code and scripts (ARX, DLL, LSP, FAS, VLX and similar) are checked against a signature file "<name>.sig" next to them before they load: a verified file reports
+// its signer; a file with no signature is reported unsigned; a file whose signature does not fit it (edited after signing, signed by another key, damaged signature file) is reported modified.
+// Other files are not code and are not checked. The cryptographic check itself is supplied by the caller.
+enum class SignatureStatus { NotCode, Signed, Unsigned, Tampered };
+struct SignatureCheck {
+  SignatureStatus status = SignatureStatus::NotCode;
+  std::string signer;   // for a verified file: the fingerprint of the signing key
+  std::string warning;  // for an unsigned or modified file
+};
+inline bool IsLoadableCode(const std::string& path) {
+  const size_t dot = path.find_last_of('.');
+  const size_t slash = path.find_last_of("/\\");
+  if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) return false;
+  std::string ext = path.substr(dot + 1);
+  for (char& c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+  static const char* const kinds[] = {"arx", "dbx", "crx", "dll", "so", "dylib", "exe", "lsp", "fas", "vlx", "mnl", "scr", "dvb", "lua", "py"};
+  for (const char* k : kinds) if (ext == k) return true;
+  return false;
+}
+using SidecarVerifier = std::function<bool(const std::string& path, std::string& signer, std::string& error)>;
+inline SignatureCheck CheckLoadableCode(const std::string& path, const SidecarVerifier& verify) {
+  SignatureCheck r;
+  if (!IsLoadableCode(path)) return r;
+  {
+    std::ifstream sig(path + ".sig");
+    if (!sig.good()) { r.status = SignatureStatus::Unsigned; r.warning = "unsigned code: " + path; return r; }
+  }
+  std::string signer, error;
+  if (verify && verify(path, signer, error)) { r.status = SignatureStatus::Signed; r.signer = signer; return r; }
+  r.status = SignatureStatus::Tampered;
+  r.warning = "modified or unverifiable code: " + path + " (" + error + ")";
+  return r;
+}
+
 }  // namespace dino8::kernel::cad2d

@@ -32,6 +32,11 @@ set(DINO8_APP_HATCH_LIBRARY ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/draf
 set(DINO8_APP_LISP ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/script/Lisp.cpp)
 if(EXISTS ${DINO8_APP_HATCH_LIBRARY} AND EXISTS ${DINO8_APP_LISP})
   target_sources(dino8_kernel_tests PRIVATE ${DINO8_APP_HATCH_LIBRARY} ${DINO8_APP_LISP})
+  # The code-signature check (io/DigitalSignature.cpp) with the big-number and SHA-256 sources it is built on; app/Settings.h's ConfigDirectory() is
+  # stubbed in extra/sq6_cad_app.cpp, as the application's own tests/test_digital_signature.cpp does.
+  set(DINO8_APP_SIGNATURE ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/io/DigitalSignature.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/util/BigUint.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/util/Sha256.cpp)
+  target_sources(dino8_kernel_tests PRIVATE ${DINO8_APP_SIGNATURE})
   target_include_directories(dino8_kernel_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src)
   target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_APP_DRAFTING=1)
 endif()

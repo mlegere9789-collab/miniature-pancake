@@ -3,6 +3,8 @@
 // definition written out as a membership test, from the 3-4-5 triangle and plain offsets, and from what the AutoLISP program defined, not from the code under test.
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -10,7 +12,9 @@
 
 #ifdef DINO8_TEST_HAS_APP_DRAFTING
 #include "commands/DimGeometry.h"
+#include "dino8/kernel/cad2d_text.h"
 #include "drafting/HatchLibrary.h"
+#include "io/DigitalSignature.h"
 #include "script/Lisp.h"
 
 namespace dino8::app {
@@ -28,6 +32,8 @@ std::string FormatNumber(double v) {
   return buf;
 }
 bool DecimalComma() { return false; }
+// io/DigitalSignature.cpp names the configuration folder only for its stored signing key, which this test never reads (the same stub tests/test_digital_signature.cpp uses).
+std::string ConfigDirectory() { return "/tmp/dino8_test_config_unused"; }
 }  // namespace dino8::app
 
 namespace {
@@ -380,6 +386,60 @@ D8_EXTRA_TEST(Sq6CadLspListsDefinitions) {
   in.EvalText("(defun counter () 1)");
   const auto fns2 = in.DefinedSymbols(Interp::SymbolKind::Function), vars2 = in.DefinedSymbols(Interp::SymbolKind::Variable);
   d8test::Check(fns2 == std::vector<std::string>({"ADD2", "COUNTER"}) && vars2 == std::vector<std::string>({"LABEL"}) && in.DefinedSymbols(Interp::SymbolKind::Command).size() == 2, "LSP: redefining a function does not duplicate it; a variable that became a function moves lists");
+}
+
+
+// D8-AUTOCAD-CMDLINE-0201: "Dino 8 must verify digital signatures of its loadable executable code (ARX, DLL, LSP, FAS, VLX, scripts and similar), reporting signer and modification, and warn on unsigned
+// or tampered files." (Narrowed to the check and its report; running it when code loads, and trusted publishers, are a separate row.)
+// The fixture comes from OpenSSL, not from this code: a throwaway 1024-bit RSA key signed the file "(defun c:signed () 1)\n" with `openssl dgst -sha256 -sign` (PKCS#1 v1.5), `openssl dgst -verify`
+// answered "Verified OK", and only the public modulus and the signature were kept. The signer fingerprint is sha256("<n>:10001") computed with Python's hashlib. A file with that signature file beside it
+// is Signed with that fingerprint; after one more byte is appended it is Tampered (the warning says modified); without a signature file it is Unsigned; with the modulus changed in the last digit (another
+// key) or a damaged signature file it is Tampered; a text file is not code and is never checked, signed or not. ARX, DLL, LSP, FAS, VLX, SCR (any case) are code; TXT and DWG are not.
+D8_EXTRA_TEST(Sq6CadSignedLoadableCode) {
+  namespace c2 = dino8::kernel::cad2d;
+  namespace fs = std::filesystem;
+  const std::string n_hex = "c08fede6b11e46623dde5701641d467cb384fcfc8a1bfcbf391bb48d7e279ed2b121577ddcf33b6f4e96837e783859a8214448ca85c9380dc892b78665edd1a6743529064ebea0cbeac10757c55d21710b9245f870a76396ef2c7e6df6e641b764e3190b8c4baf6e679f0d91e68f6cf598c1f0866bd2280c2d06ca43a4a122a3";
+  const std::string sig_hex = "ad316942c6fd4f48de5d3ab3eca040ee2634920d504018962c71b3cbd2baa28ae21c72b7b6a09e35e90ecd46d9d3d16d53107bdb088503dc67e7104294eaad1e95870b53885a9ad71865f583db7a370a56ee6cc95e16339a83fcaa0dd3ecea9b887d166a00eb28b10c905d7f22016fd57dc53a75ea51d1931cb42f4848673a30";
+  const std::string fingerprint = "140ca912fb1699a385ea4afb5f94278a5c5051297a6ae1c2f5b60623e058a22f";
+  const std::string content = "(defun c:signed () 1)\n";
+  const fs::path dir = fs::temp_directory_path() / ("d8_sq6_cad_sig_" + std::to_string(static_cast<long long>(std::hash<std::string>()(std::string(__TIME__) + "sig"))));
+  fs::remove_all(dir);
+  fs::create_directories(dir);
+  auto write = [](const fs::path& p, const std::string& t) { std::ofstream f(p, std::ios::binary); f << t; };
+  auto sidecar = [&](const std::string& n, const std::string& sig) {
+    return "{\n  \"algorithm\": \"RSA-1024/SHA256/PKCS1v1.5\",\n  \"file\": \"tool.lsp\",\n  \"sha256\": \"858721bbb525e8b7f8db3371feba7f9dee4925aa6646fe5b3d68c3d675449733\",\n  \"public_key\": { \"n\": \"" + n +
+           "\", \"e\": \"10001\" },\n  \"signature\": \"" + sig + "\"\n}\n";
+  };
+  const c2::SidecarVerifier verify = [](const std::string& path, std::string& signer, std::string& error) { return dino8::app::VerifySignatureSidecar(path, "", signer, error); };
+  const std::string tool = (dir / "tool.lsp").string();
+  write(tool, content);
+  write(tool + ".sig", sidecar(n_hex, sig_hex));
+  c2::SignatureCheck ok = c2::CheckLoadableCode(tool, verify);
+  d8test::Check(ok.status == c2::SignatureStatus::Signed && ok.signer == fingerprint && ok.warning.empty(), "code signature: a file with a valid OpenSSL signature is Signed and reports the signer's fingerprint");
+  write(tool, content + "x");
+  const c2::SignatureCheck edited = c2::CheckLoadableCode(tool, verify);
+  d8test::Check(edited.status == c2::SignatureStatus::Tampered && edited.signer.empty() && edited.warning.find("modified") != std::string::npos, "code signature: a file edited after signing is Tampered and the warning says modified");
+  write(tool, content);
+  const std::string other = (dir / "other.lsp").string();
+  write(other, content);
+  const c2::SignatureCheck unsigned_check = c2::CheckLoadableCode(other, verify);
+  d8test::Check(unsigned_check.status == c2::SignatureStatus::Unsigned && unsigned_check.warning.find("unsigned") != std::string::npos && unsigned_check.signer.empty(), "code signature: code with no signature file is Unsigned with a warning");
+  std::string n_other = n_hex;
+  n_other.back() = n_other.back() == '3' ? '5' : '3';
+  write(tool + ".sig", sidecar(n_other, sig_hex));
+  const c2::SignatureCheck wrong_key = c2::CheckLoadableCode(tool, verify);
+  write(tool + ".sig", "not a signature file");
+  const c2::SignatureCheck damaged = c2::CheckLoadableCode(tool, verify);
+  d8test::Check(wrong_key.status == c2::SignatureStatus::Tampered && damaged.status == c2::SignatureStatus::Tampered && !damaged.warning.empty(), "code signature: a signature that does not fit the key, and a damaged signature file, are Tampered (they fail closed)");
+  const std::string note = (dir / "notes.txt").string();
+  write(note, "hello");
+  const c2::SignatureCheck text = c2::CheckLoadableCode(note, verify);
+  write(note + ".sig", "junk");
+  const c2::SignatureCheck text_sig = c2::CheckLoadableCode(note, verify);
+  d8test::Check(text.status == c2::SignatureStatus::NotCode && text.warning.empty() && text_sig.status == c2::SignatureStatus::NotCode, "code signature: a text file is not code and is not checked, signed or not");
+  d8test::Check(c2::IsLoadableCode("a.arx") && c2::IsLoadableCode("B.DLL") && c2::IsLoadableCode("dir.v1/c.Lsp") && c2::IsLoadableCode("d.fas") && c2::IsLoadableCode("e.vlx") && c2::IsLoadableCode("f.scr") && !c2::IsLoadableCode("g.txt") && !c2::IsLoadableCode("h.dwg") && !c2::IsLoadableCode("dir.lsp/noext") && !c2::IsLoadableCode("lsp"),
+                "code signature: ARX, DLL, LSP, FAS, VLX and SCR files (any case) are code; TXT, DWG and a name without an extension are not");
+  fs::remove_all(dir);
 }
 
 }  // namespace
