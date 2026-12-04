@@ -57,7 +57,7 @@ D8_EXTRA_TEST(Sq6CadFindReplaceWildcards) {
                 "wildcards: sets, negated sets and ranges, with and without case matching");
   d8test::Check(WildMatch("xyz", "~*a*") && !WildMatch("bar", "~*a*") && WildMatch("*", "`*") && !WildMatch("a", "`*") && WildMatch("A#", "A`#") && !WildMatch("A1", "A`#"), "wildcards: ~ negates the pattern, the reverse quote takes the next character literally");
   d8test::Check(!WildMatch("abc", "[abc") && !WildMatch("abc", "`") && !WildMatch("", "[]") && !WildMatch("a", "[b-a]"), "wildcards: broken patterns match nothing");
-  // Differential check against std::regex: each pair is a wildcard pattern and its regular expression written out by hand.
+  // Differential check against std::regex (case sensitive, so no engine's case folding is involved): each pair is a wildcard pattern and its regular expression written out by hand.
   const std::pair<const char*, const char*> pairs[] = {{"#", "[0-9]"}, {"@", "[A-Za-z]"}, {".", "[^A-Za-z0-9]"}, {"*", ".*"}, {"?", "."}, {"[abc]", "[abc]"}, {"[~abc]", "[^abc]"}, {"[a-f]", "[a-f]"},
                                                        {"`*", "\\*"}, {"A#?", "A[0-9]."}, {"*#@", ".*[0-9][A-Za-z]"}, {"@@*.", "[A-Za-z][A-Za-z].*[^A-Za-z0-9]"}, {"[1-3]#*", "[1-3][0-9].*"}, {"a?b", "a.b"}};
   const std::string alphabet = "abcABC123.- *";
@@ -70,8 +70,8 @@ D8_EXTRA_TEST(Sq6CadFindReplaceWildcards) {
     const int len = static_cast<int>((seed >> 24) % 6);
     for (int k = 0; k < len; ++k) { seed = seed * 1664525u + 1013904223u; s += alphabet[(seed >> 16) % alphabet.size()]; }
     for (const auto& pr : pairs) {
-      const std::regex re(pr.second, std::regex::icase | std::regex::ECMAScript);
-      all_same = all_same && (c2::WildMatch(s, pr.first) == std::regex_match(s, re));
+      const std::regex re(pr.second, std::regex::ECMAScript);  // case sensitive on both sides, so no regex engine's case folding is involved
+      all_same = all_same && (c2::WildMatch(s, pr.first, true) == std::regex_match(s, re));
       ++compared;
     }
   }
