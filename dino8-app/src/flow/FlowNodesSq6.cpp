@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "dino8/kernel/surface_intersect.h"
 #include "flow/FlowBlenderCommon.h"
 #include "flow/FlowGraph.h"
 
@@ -815,6 +816,150 @@ void AddGeometryExtras() {
   }
 }
 
+// ------------------------------------------------------------------------------------------- Brep components (second batch)
+
+// A component that already exists under another name, registered again under the Grasshopper name, tab and sub-tab.
+void AliasNode(const char* from, const char* name, const char* nick, const char* category, const char* sub) {
+  Registry& r = Registry::Get();
+  const NodeDef* src = r.Find(from);
+  if (!src) return;
+  NodeDef d = *src;
+  d.name = name; d.nick = nick; d.category = category; d.subcategory = sub;
+  r.Add(d);
+}
+
+void AddBrepComponents() {
+  Registry& r = Registry::Get();
+  AliasNode("Subdivision Surface", "Mesh Subdivide", "MSubd", "Mesh", "Util");
+  AliasNode("Boolean Union", "Solid Union", "SUnion", "Intersect", "Shape");
+  {
+    NodeDef d; d.name = "Brep Wireframe"; d.nick = "Wire"; d.category = "Surface"; d.subcategory = "Util";
+    d.description = "The edge curves of a Brep, one curve per edge (an edge shared by two faces is listed once); a single surface gives its four boundary edges. "
+                    "Edges of zero length (the collapsed edge at a pole) are left out.";
+    d.inputs = {In("Brep", Kind::Brep)};
+    d.outputs = {Out("Edges", Kind::Curve)};
+    d.eval = [](EvalContext& c) {
+      const Value& v = c.In(0);
+      kernel::Brep local;
+      const kernel::Brep* br = v.brep.get();
+      if (!br && v.surface) {
+        try { local = kernel::Brep::FromSurface(*v.surface); br = &local; } catch (const std::exception&) { br = nullptr; }
+      }
+      if (!br) { c.Fail("Brep Wireframe needs a Brep or a surface"); return; }
+      const ON_Brep& b = br->raw();
+      std::vector<kernel::NurbsCurve> found;
+      for (int i = 0; i < b.m_E.Count(); ++i) {
+        ON_NurbsCurve nc;
+        if (b.m_E[i].GetNurbForm(nc) <= 0 || !nc.IsValid()) continue;
+        kernel::NurbsCurve out; out.raw() = nc;
+        found.push_back(out);
+      }
+      if (found.empty()) {
+        // A Brep made of separate untrimmed faces (the Box component's kind) has no edge objects: its edges are the boundaries of its faces.
+        for (int f = 0; f < b.m_F.Count(); ++f) {
+          const ON_Surface* srf = b.m_F[f].SurfaceOf();
+          if (!srf) continue;
+          for (int dir = 0; dir < 2; ++dir) {
+            const ON_Interval across = srf->Domain(1 - dir);
+            for (double cst : {across.Min(), across.Max()}) {
+              ON_Curve* iso = srf->IsoCurve(dir, cst);
+              if (!iso) continue;
+              ON_NurbsCurve nc;
+              if (iso->GetNurbForm(nc) > 0 && nc.IsValid()) { kernel::NurbsCurve out; out.raw() = nc; found.push_back(out); }
+              delete iso;
+            }
+          }
+        }
+      }
+      std::vector<Value> edges;
+      std::vector<std::array<Point3d, 3>> keep;  // start, end, middle of each curve listed so far
+      for (const kernel::NurbsCurve& cv : found) {
+        if (!(cv.Length(64) > 1e-12)) continue;  // collapsed edge at a pole
+        const kernel::Interval dm = cv.Domain();
+        const Point3d a = cv.PointAt(dm.min), e = cv.PointAt(dm.max), m = cv.PointAt(0.5 * (dm.min + dm.max));
+        bool dup = false;
+        for (const auto& k : keep) {
+          const bool same_dir = a.DistanceTo(k[0]) < 1e-7 && e.DistanceTo(k[1]) < 1e-7;
+          const bool flipped = a.DistanceTo(k[1]) < 1e-7 && e.DistanceTo(k[0]) < 1e-7;
+          if ((same_dir || flipped) && m.DistanceTo(k[2]) < 1e-7) { dup = true; break; }
+        }
+        if (dup) continue;
+        keep.push_back({a, e, m});
+        edges.push_back(Value::Curve(cv));
+      }
+      c.OutList(0, edges);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Brep x Curve"; d.nick = "BxC"; d.category = "Intersect"; d.subcategory = "Mathematical";
+    d.description = "The points where a curve passes through the faces of a Brep (trimmed faces only), in order along the curve, with the curve parameter of each. "
+                    "A point where the curve meets two faces at once (an edge or corner) is listed once.";
+    d.inputs = {In("Brep", Kind::Brep), In("Curve", Kind::Curve)};
+    d.outputs = {Out("Points", Kind::Point), Out("Parameters", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).brep || !c.In(1).curve) { c.Fail("Brep x Curve needs a Brep and a curve"); return; }
+      kernel::IntersectOptions opt;
+      opt.tolerance = 1e-11;
+      opt.mesh_tolerance = 1e-3;
+      std::vector<kernel::CurveBrepHit> hits = kernel::IntersectCurveBrep(c.In(1).curve->raw(), c.In(0).brep->raw(), opt);
+      std::sort(hits.begin(), hits.end(), [](const kernel::CurveBrepHit& a, const kernel::CurveBrepHit& b) { return a.hit.t < b.hit.t; });
+      std::vector<Value> pts, ts;
+      Point3d last(0, 0, 0);
+      for (const kernel::CurveBrepHit& h : hits) {
+        if (!pts.empty() && last.DistanceTo(h.hit.point) < 1e-7) continue;
+        last = h.hit.point;
+        pts.push_back(Value::Point(h.hit.point));
+        ts.push_back(Value::Number(h.hit.t));
+      }
+      c.OutList(0, pts);
+      c.OutList(1, ts);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Merge Faces"; d.nick = "MergeF"; d.category = "Surface"; d.subcategory = "Primitive";
+    d.description = "Joins faces of a Brep that lie in the same plane and share an edge into one face, repeatedly, until no such pair is left. "
+                    "Merged is the number of joins made (the face count drops by that many). Faces further out of plane than the tolerance are not joined.";
+    d.inputs = {In("Brep", Kind::Brep), In("Tolerance", Kind::Number, Access::Item, Value::Number(1e-6))};
+    d.outputs = {Out("Brep", Kind::Brep), Out("Merged", Kind::Integer)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).brep) { c.Fail("Merge Faces needs a Brep"); return; }
+      const double tol = c.Num(1, 1e-6);
+      if (!(tol > 0) || !std::isfinite(tol)) { c.Fail("Merge Faces needs a tolerance above 0"); return; }
+      kernel::Brep copy = *c.In(0).brep;
+      int merged = 0;
+      try { merged = copy.MergeCoplanarFaces(tol); } catch (const std::exception& e) { c.Fail(std::string("Merge Faces failed: ") + e.what()); return; }
+      c.Out(0, Value::BrepV(copy));
+      c.Out(1, Value::Integer(merged));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Rebuild Surface"; d.nick = "RebuildS"; d.category = "Surface"; d.subcategory = "Util";
+    d.description = "Refits a surface as a non-rational NURBS surface with exactly U Count by V Count control points of degree U Degree by V Degree over the same parameter domain "
+                    "(least squares through a 64 by 64 grid of samples, corners interpolated). A surface the new net can represent comes back unchanged in shape; Deviation is the largest distance between the "
+                    "old and the new surface found on a finer grid. A count that is not above its degree, or a degree below 1, is flagged.";
+    d.inputs = {In("Surface", Kind::Surface), In("U Count", Kind::Integer, Access::Item, Value::Integer(4)), In("V Count", Kind::Integer, Access::Item, Value::Integer(4)),
+                In("U Degree", Kind::Integer, Access::Item, Value::Integer(3)), In("V Degree", Kind::Integer, Access::Item, Value::Integer(3))};
+    d.outputs = {Out("Surface", Kind::Surface), Out("Deviation", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).surface) { c.Fail("Rebuild Surface needs a surface"); return; }
+      const int uc = c.Int(1, 4), vc = c.Int(2, 4), ud = c.Int(3, 3), vd = c.Int(4, 3);
+      if (ud < 1 || vd < 1 || uc <= ud || vc <= vd) { c.Fail("Rebuild Surface needs degrees of 1 or more and more control points than the degree in each direction"); return; }
+      if (uc > 200 || vc > 200 || ud > 11 || vd > 11) { c.Fail("Rebuild Surface is limited to 200 control points and degree 11 per direction"); return; }
+      kernel::NurbsSurface out;
+      double dev = 0;
+      try {
+        if (c.In(0).surface->Rebuild(uc, vc, ud, vd, out, &dev, std::max(64, uc + 1), std::max(64, vc + 1)) == kernel::Result::Failed) { c.Fail("The refit failed (singular system)"); return; }
+      } catch (const std::exception& e) { c.Fail(std::string("Rebuild Surface failed: ") + e.what()); return; }
+      c.Out(0, Value::Surface(out));
+      c.Out(1, Value::Number(dev));
+    };
+    r.Add(d);
+  }
+}
+
 // ------------------------------------------------------------------------------------------------------------------ Mesh
 
 void AddMesh() {
@@ -888,6 +1033,7 @@ void RegisterSq6Nodes() {
   AddMisc();
   AddGeometryExtras();
   AddMesh();
+  AddBrepComponents();
 }
 
 }  // namespace dino8::flow

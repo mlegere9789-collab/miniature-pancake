@@ -51,7 +51,7 @@ void AddParams() {
     r.Add(d);
   }
   {
-    NodeDef d; d.name = "Construct Point"; d.nick = "Pt"; d.category = "Params"; d.subcategory = "Geometry";
+    NodeDef d; d.name = "Construct Point"; d.nick = "Pt"; d.category = "Vector"; d.subcategory = "Point";
     d.inputs = {In("X", Kind::Number, Access::Item, Value::Number(0)), In("Y", Kind::Number, Access::Item, Value::Number(0)), In("Z", Kind::Number, Access::Item, Value::Number(0))};
     d.outputs = {Out("Pt", Kind::Point)};
     d.eval = [](EvalContext& c) { c.Out(0, Value::Point(Point3d(c.Num(0), c.Num(1), c.Num(2)))); };
