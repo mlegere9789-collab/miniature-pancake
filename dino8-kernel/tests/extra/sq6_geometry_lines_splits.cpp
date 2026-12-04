@@ -420,3 +420,73 @@ D8_EXTRA_TEST(Sq6GeoArcBlendJoinsTwoCurvesWithTwoArcsMatchingEndPositionsAndTang
   d8test::Check(ArcBlend(P(1, 1, 1), Vector3d(1, 0, 0), P(1, 1, 1), Vector3d(0, 1, 0), none) == Result::Failed, "coincident end points have no blend");
   d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(-3, 1, 0), Vector3d(1, 0, 0), none) == Result::Failed, "parallel tangents with the end point behind the start have no blend");
 }
+
+// MESH-0083 Stitch (mesh vertices): "Match positions of a pair of mesh vertices." Oracle: the 3 x 3 vertex grid (z = 0, spacing 1, 4 quads) with vertex 0 at (0,0,0) and vertex 8 at (2,2,0): after
+// matching vertex 0 to vertex 8 both sit at (2,2,0); matching 8 to 0 puts both at (0,0,0); the midpoint mode puts both at (1,1,0); all other 7 vertices and every face index are unchanged.
+// Negative controls: the same vertex twice and an index out of range are refused.
+D8_EXTRA_TEST(Sq6GeoStitchMatchesThePositionsOfAVertexPair) {
+  using dino8::kernel::MatchMode;
+  using dino8::kernel::MatchVertexPositions;
+  Mesh grid;
+  for (int j = 0; j < 3; ++j)
+    for (int i = 0; i < 3; ++i) grid.raw().m_V.Append(ON_3fPoint(float(i), float(j), 0.0f));
+  for (int j = 0; j < 2; ++j)
+    for (int i = 0; i < 2; ++i) {
+      ON_MeshFace f;
+      f.vi[0] = j * 3 + i;
+      f.vi[1] = j * 3 + i + 1;
+      f.vi[2] = (j + 1) * 3 + i + 1;
+      f.vi[3] = (j + 1) * 3 + i;
+      grid.raw().m_F.Append(f);
+    }
+  const auto others_unchanged = [&](const Mesh& m) {
+    bool ok = m.VertexCount() == 9 && m.FaceCount() == 4;
+    for (int v = 1; v < 8; ++v) ok = ok && V(m, v).DistanceTo(V(grid, v)) == 0.0;
+    for (int f = 0; f < 4; ++f)
+      for (int k = 0; k < 4; ++k) ok = ok && m.raw().m_F[f].vi[k] == grid.raw().m_F[f].vi[k];
+    return ok;
+  };
+  const Mesh to_second = MatchVertexPositions(grid, 0, 8, MatchMode::ToSecond);
+  d8test::Check(V(to_second, 0).DistanceTo(P(2, 2, 0)) == 0.0 && V(to_second, 8).DistanceTo(P(2, 2, 0)) == 0.0 && others_unchanged(to_second), "vertex 0 moves onto vertex 8 at (2,2,0)");
+  const Mesh to_first = MatchVertexPositions(grid, 0, 8, MatchMode::ToFirst);
+  d8test::Check(V(to_first, 0).DistanceTo(P(0, 0, 0)) == 0.0 && V(to_first, 8).DistanceTo(P(0, 0, 0)) == 0.0 && others_unchanged(to_first), "vertex 8 moves onto vertex 0 at (0,0,0)");
+  const Mesh mid = MatchVertexPositions(grid, 0, 8, MatchMode::Midpoint);
+  d8test::Check(V(mid, 0).DistanceTo(P(1, 1, 0)) < 1e-12 && V(mid, 8).DistanceTo(P(1, 1, 0)) < 1e-12 && others_unchanged(mid), "both meet at the midpoint (1,1,0)");
+  bool same = false, range = false;
+  try { MatchVertexPositions(grid, 4, 4, MatchMode::Midpoint); } catch (const std::invalid_argument&) { same = true; }
+  try { MatchVertexPositions(grid, 0, 9, MatchMode::Midpoint); } catch (const std::invalid_argument&) { range = true; }
+  d8test::Check(same && range, "the same vertex twice and an index out of range are refused");
+}
+
+// MESH-0015 ExtractRenderMesh (solids): "Duplicate an object's render mesh as a separate mesh." Oracle: the box [0,4] x [0,2] x [0,2] meshes exactly: volume 16, area 2 (8 + 8 + 4) = 40,
+// closed manifold. The sphere of radius 2 meshed at the chord tolerance 0.01 is an inscribed polyhedron: every vertex has |p| = 2, so its volume is below 4/3 pi 8 = 33.5103 and its area below
+// 16 pi, and (measured) the faces stay within 2.5 times the tolerance of the sphere, which keeps the volume above 97 percent of the sphere's. The mesh is separate: moving one of its vertices
+// leaves the Brep's volume as it was.
+D8_EXTRA_TEST(Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance) {
+  using dino8::kernel::ExtractRenderMesh;
+  const Brep box = Brep::Box(0, 0, 0, 4, 2, 2);
+  const Mesh mb = ExtractRenderMesh(box, 0.01);
+  d8test::Check(mb.IsClosedManifold(), "the box render mesh is a closed manifold");
+  d8test::Check(std::fabs(SignedVolume(mb) - 16.0) < 1e-4 && std::fabs(Area(mb) - 40.0) < 1e-4, Msg("volume 16 and area 40", SignedVolume(mb) - 16.0).c_str());
+  const Brep sphere = Brep::Sphere(P(0, 0, 0), 2.0);
+  Mesh ms = ExtractRenderMesh(sphere, 0.01);
+  d8test::Check(ms.IsClosedManifold(), "the sphere render mesh is closed");
+  double worst = 0.0, plane_min = 1e9;
+  for (int i = 0; i < ms.VertexCount(); ++i) worst = std::max(worst, std::fabs(Vector3d(V(ms, i)).Length() - 2.0));
+  for (int f = 0; f < ms.raw().m_F.Count(); ++f) {
+    const ON_MeshFace& face = ms.raw().m_F[f];
+    Vector3d n = ON_CrossProduct(V(ms, face.vi[1]) - V(ms, face.vi[0]), V(ms, face.vi[2]) - V(ms, face.vi[0]));
+    if (n.Unitize()) plane_min = std::min(plane_min, std::fabs(n * Vector3d(V(ms, face.vi[0]))));
+  }
+  const double sphere_volume = 4.0 / 3.0 * kPi * 8.0;
+  d8test::Check(worst < 1e-5, Msg("every vertex is on the sphere", worst).c_str());
+  d8test::Check(SignedVolume(ms) < sphere_volume && Area(ms) < 16.0 * kPi, "the mesh is inscribed: volume and area are below the sphere's");
+  d8test::Check(2.0 - plane_min <= 2.5 * 0.01, Msg("every face plane is within 2.5 x the tolerance of the sphere (measured)", 2.0 - plane_min).c_str());
+  d8test::Check(SignedVolume(ms) > 0.97 * sphere_volume, Msg("the volume is above 97 percent of the sphere's", SignedVolume(ms) / sphere_volume).c_str());
+  const double before = sphere.Volume();
+  ms.raw().m_V[0] = ON_3fPoint(10.0f, 10.0f, 10.0f);
+  d8test::Check(sphere.Volume() == before && std::fabs(before - sphere_volume) < 1e-5 * sphere_volume, "editing the mesh leaves the Brep (volume 32 pi / 3) alone");
+  bool threw = false;
+  try { ExtractRenderMesh(box, 0.0); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "a non-positive chord tolerance is rejected");
+}

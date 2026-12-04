@@ -1024,4 +1024,59 @@ Result ArcBlendCurves(const NurbsCurve& a, bool a_at_end, const NurbsCurve& b, b
   return ArcBlend(a.PointAt(ta), t0, b.PointAt(tb), t1, out);
 }
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 5
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+Result PlaceHole(Brep& brep, int face_index, const std::vector<Point3d>& outline_in, const Vector3d& direction, double tolerance) {
+  if (face_index < 0 || face_index >= brep.raw().m_F.Count()) throw std::out_of_range("dino8::kernel::PlaceHole: face_index out of range");
+  std::vector<Point3d> outline = outline_in;
+  if (outline.size() >= 2 && outline.front().DistanceTo(outline.back()) <= tolerance) outline.pop_back();
+  if (outline.size() < 3) return Result::Failed;
+  const ON_Surface* surface = brep.raw().m_F[face_index].SurfaceOf();
+  ON_Plane plane;
+  if (!surface || !surface->IsPlanar(&plane, tolerance)) return Result::Failed;
+  Vector3d d = direction;
+  if (!d.Unitize()) return Result::Failed;
+  const double denom = d * plane.zaxis;
+  if (std::fabs(denom) < 1e-9) return Result::Failed;
+  std::vector<Point3d> projected;
+  for (const Point3d& p : outline) projected.push_back(p + (((plane.origin - p) * plane.zaxis) / denom) * d);
+  std::vector<NurbsCurve> edges;
+  for (size_t i = 0; i < projected.size(); ++i) {
+    const Point3d& a = projected[i];
+    const Point3d& b = projected[(i + 1) % projected.size()];
+    if (a.DistanceTo(b) <= tolerance) return Result::Failed;
+    edges.push_back(NurbsCurve::FromControlPoints({a, b}, 1));
+  }
+  Brep copy = brep;
+  const Brep wire = Brep::WireBody(edges, tolerance);
+  if (copy.AddHoleLoop(face_index, wire, tolerance).result != Result::Ok) return Result::Failed;
+  brep = copy;
+  return Result::Ok;
+}
+
+Mesh MatchVertexPositions(const Mesh& mesh, int a, int b, MatchMode mode) {
+  Soup s = ToSoup(mesh);
+  const int n = static_cast<int>(s.p.size());
+  if (a < 0 || b < 0 || a >= n || b >= n) Bad("MatchVertexPositions", "vertex index out of range");
+  if (a == b) Bad("MatchVertexPositions", "the two vertices are the same");
+  const Point3d pa = s.p[static_cast<size_t>(a)], pb = s.p[static_cast<size_t>(b)];
+  const Point3d mid(0.5 * (pa.x + pb.x), 0.5 * (pa.y + pb.y), 0.5 * (pa.z + pb.z));
+  if (mode == MatchMode::ToSecond) {
+    s.p[static_cast<size_t>(a)] = pb;
+  } else if (mode == MatchMode::ToFirst) {
+    s.p[static_cast<size_t>(b)] = pa;
+  } else {
+    s.p[static_cast<size_t>(a)] = mid;
+    s.p[static_cast<size_t>(b)] = mid;
+  }
+  return FromSoup(s);
+}
+
+Mesh ExtractRenderMesh(const Brep& brep, double chord_tolerance) {
+  if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad("ExtractRenderMesh", "chord_tolerance must be positive and finite");
+  return brep.TessellateToClosedMeshAdaptive(chord_tolerance);
+}
+
 }  // namespace dino8::kernel

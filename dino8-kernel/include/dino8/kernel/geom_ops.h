@@ -278,4 +278,24 @@ Result ArcBlend(const Point3d& p0, const Vector3d& t0, const Point3d& p1, const 
 // `b_at_end` is true, arriving against the curve's direction). The end tangents are those of the curves.
 Result ArcBlendCurves(const NurbsCurve& a, bool a_at_end, const NurbsCurve& b, bool b_at_end, NurbsCurve& out);
 
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 5: hole placement, vertex matching, render mesh
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// Places a hole in face `face_index` of `brep`: the closed polyline `outline` (a repeated first point is dropped) is projected along `direction` onto the
+// face's plane and punched out as a new inner loop (Brep::AddHoleLoop). The face must be planar; the projected outline must lie inside the face and
+// cross no existing hole. Returns Result::Failed (brep untouched) for a face that is not planar, a direction parallel to the plane, fewer than three distinct points or
+// any refusal of AddHoleLoop; throws std::out_of_range for a face index out of range. Straight-edged outlines only.
+Result PlaceHole(Brep& brep, int face_index, const std::vector<Point3d>& outline, const Vector3d& direction, double tolerance = 1e-6);
+
+// Matches the positions of the vertex pair (a, b) of a mesh: `ToSecond` puts a on b, `ToFirst` puts b on a, `Midpoint` puts both at the midpoint. The faces
+// (indices) and every other vertex stay. Throws std::invalid_argument for a == b or an index out of range.
+enum class MatchMode { ToSecond, ToFirst, Midpoint };
+Mesh MatchVertexPositions(const Mesh& mesh, int a, int b, MatchMode mode);
+
+// The render mesh of a solid as a separate mesh: its surface tessellated so that every face is within `chord_tolerance` of the surface (adaptive per face) and welded
+// into one closed mesh that shares nothing with the Brep (editing the mesh leaves the Brep alone). Throws std::invalid_argument for a tolerance that is not positive
+// and finite.
+Mesh ExtractRenderMesh(const Brep& brep, double chord_tolerance);
+
 }  // namespace dino8::kernel

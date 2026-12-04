@@ -455,3 +455,40 @@ D8_EXTRA_TEST(Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly) {
   try { IntersectTwoSets(a, b, 0.0); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a non-positive tolerance is rejected");
 }
+
+// SURF-0066 PlaceHole (straight-edged outlines): "Project a closed curve onto a surface to define a hole at a picked location." Oracle: the octagon plate (area 8 sqrt 2, plane z = 0)
+// with the unit square 1 x 1 at height 5, corners (4.5,4.5,5) .. (5.5,5.5,5), projected straight down gives a hole of area 1: the area is 8 sqrt 2 - 1 and the plate stays valid. Projected along
+// the oblique direction (0.1, 0, -1) the square lands shifted by +0.5 in x (the offset 5 * 0.1) and is still a unit square: area 8 sqrt 2 - 1 and the hole is at x in [5, 6]. A second hole 0.8 x 0.5 (area 0.4) beside it
+// gives 8 sqrt 2 - 1.4. Negative controls: an outline that projects outside the plate, a direction parallel to the plane and two points are refused and leave the plate unchanged.
+D8_EXTRA_TEST(Sq6GeoPlaceHoleProjectsTheOutlineOntoTheFaceAndPunchesItOut) {
+  using dino8::kernel::PlaceHole;
+  const std::vector<Point3d> square = {P(4.5, 4.5, 5), P(5.5, 4.5, 5), P(5.5, 5.5, 5), P(4.5, 5.5, 5)};
+  Brep plate = OctagonPlate({});
+  d8test::Check(std::fabs(plate.Area() - kOctagon) < 1e-6, "the plate has the area 8 sqrt 2");
+  d8test::Check(PlaceHole(plate, 0, square, Vector3d(0, 0, -1)) == Result::Ok, "the square is placed as a hole");
+  d8test::Check(plate.raw().IsValid() && std::fabs(plate.Area() - (kOctagon - 1.0)) < 1e-6, Msg("the plate has the area 8 sqrt 2 - 1", plate.Area() - (kOctagon - 1.0)).c_str());
+  Brep oblique = OctagonPlate({});
+  d8test::Check(PlaceHole(oblique, 0, square, Vector3d(0.1, 0, -1)) == Result::Ok && oblique.raw().IsValid() && std::fabs(oblique.Area() - (kOctagon - 1.0)) < 1e-6, "an oblique projection direction punches a unit hole too");
+  // Where the hole is: the plate's hole loop, in the plane z = 0, spans x in [5, 6] (shifted by 0.5) and y in [4.5, 5.5].
+  double xmin = 1e9, xmax = -1e9;
+  for (int ei = 0; ei < oblique.raw().m_E.Count(); ++ei) {
+    const ON_BrepEdge& e = oblique.raw().m_E[ei];
+    if (e.m_edge_index < 0 || e.PointAtStart().DistanceTo(e.PointAtEnd()) > 1.5 || e.PointAtStart().z != 0.0) continue;
+    for (const ON_3dPoint& q : {e.PointAtStart(), e.PointAtEnd()}) {
+      if (std::fabs(q.y - 4.5) < 0.6 && q.x > 4.9 && q.x < 6.1) {
+        xmin = std::min(xmin, q.x);
+        xmax = std::max(xmax, q.x);
+      }
+    }
+  }
+  d8test::Check(std::fabs(xmin - 5.0) < 1e-6 && std::fabs(xmax - 6.0) < 1e-6, Msg("the oblique hole spans x in [5, 6]", xmin).c_str());
+  const std::vector<Point3d> bar = {P(3.6, 4.0, 2), P(4.4, 4.0, 2), P(4.4, 4.5, 2), P(3.6, 4.5, 2)};
+  d8test::Check(PlaceHole(plate, 0, bar, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(plate.Area() - (kOctagon - 1.4)) < 1e-6, "a second 0.8 x 0.5 hole gives the area 8 sqrt 2 - 1.4");
+  Brep keep = OctagonPlate({});
+  d8test::Check(PlaceHole(keep, 0, {P(20, 20, 5), P(21, 20, 5), P(21, 21, 5)}, Vector3d(0, 0, -1)) == Result::Failed && std::fabs(keep.Area() - kOctagon) < 1e-6, "an outline that projects outside the plate is refused");
+  d8test::Check(PlaceHole(keep, 0, square, Vector3d(1, 0, 0)) == Result::Failed, "a direction parallel to the plane is refused");
+  d8test::Check(PlaceHole(keep, 0, {P(4.5, 4.5, 5), P(5.5, 4.5, 5)}, Vector3d(0, 0, -1)) == Result::Failed, "two points are no outline");
+  bool threw = false;
+  try { PlaceHole(keep, 3, square, Vector3d(0, 0, -1)); } catch (const std::out_of_range&) { threw = true; }
+  d8test::Check(threw, "a face index out of range is rejected");
+}
