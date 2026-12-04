@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cctype>
 #include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <limits>
 #include <random>
@@ -604,22 +606,45 @@ std::string JEsc(const std::string& s) {
       case '"': out += "\\\""; break;
       case '\\': out += "\\\\"; break;
       case '\n': out += "\\n"; break;
-      default: out += c;
+      case '\r': out += "\\r"; break;
+      case '\t': out += "\\t"; break;
+      default:
+        // RFC 8259 section 7: every character below U+0020 inside a string must be escaped.
+        if (static_cast<unsigned char>(c) < 0x20) {
+          char buf[8];
+          std::snprintf(buf, sizeof buf, "\\u%04x", static_cast<unsigned>(static_cast<unsigned char>(c)));
+          out += buf;
+        } else {
+          out += c;
+        }
     }
   }
   return out;
 }
 
+// A double as JSON text that reads back to the same double: the shortest of 15, 16 or 17 significant digits that does.
+// (A plain stream insertion keeps 6 digits, so a typed 0.1234567891 came back as 0.123457 after Save and Open.)
+// JSON has no inf or nan; they are written as 0 so the file stays readable.
+std::string JNum(double x) {
+  if (!std::isfinite(x)) return "0";
+  char buf[40];
+  for (int digits = 15; digits <= 17; ++digits) {
+    std::snprintf(buf, sizeof buf, "%.*g", digits, x);
+    if (std::strtod(buf, nullptr) == x) break;
+  }
+  return buf;
+}
+
 void WriteValue(std::ostream& os, const Value& v) {
   os << "{\"kind\":\"" << KindName(v.kind) << "\"";
   switch (v.kind) {
-    case Kind::Number: case Kind::Integer: case Kind::Boolean: os << ",\"num\":" << v.num; break;
+    case Kind::Number: case Kind::Integer: case Kind::Boolean: os << ",\"num\":" << JNum(v.num); break;
     case Kind::Text: os << ",\"text\":\"" << JEsc(v.text) << "\""; break;
-    case Kind::Point: case Kind::Vector: os << ",\"x\":" << v.point.x << ",\"y\":" << v.point.y << ",\"z\":" << v.point.z; break;
+    case Kind::Point: case Kind::Vector: os << ",\"x\":" << JNum(v.point.x) << ",\"y\":" << JNum(v.point.y) << ",\"z\":" << JNum(v.point.z); break;
     case Kind::Plane:
-      os << ",\"ox\":" << v.plane.origin.x << ",\"oy\":" << v.plane.origin.y << ",\"oz\":" << v.plane.origin.z
-         << ",\"xx\":" << v.plane.x.x << ",\"xy\":" << v.plane.x.y << ",\"xz\":" << v.plane.x.z
-         << ",\"yx\":" << v.plane.y.x << ",\"yy\":" << v.plane.y.y << ",\"yz\":" << v.plane.y.z;
+      os << ",\"ox\":" << JNum(v.plane.origin.x) << ",\"oy\":" << JNum(v.plane.origin.y) << ",\"oz\":" << JNum(v.plane.origin.z)
+         << ",\"xx\":" << JNum(v.plane.x.x) << ",\"xy\":" << JNum(v.plane.x.y) << ",\"xz\":" << JNum(v.plane.x.z)
+         << ",\"yx\":" << JNum(v.plane.y.x) << ",\"yy\":" << JNum(v.plane.y.y) << ",\"yz\":" << JNum(v.plane.y.z);
       break;
     case Kind::Colour: os << ",\"r\":" << v.colour.r << ",\"g\":" << v.colour.g << ",\"b\":" << v.colour.b; break;
     default: break;  // geometry values are not persisted; they are re-solved on load
@@ -657,13 +682,13 @@ std::string Graph::ToJson(const std::vector<NodeId>* only) const {
     if (!first) os << ","; first = false;
     os << "{\"id\":" << n->id << ",\"type\":\"" << JEsc(n->type) << "\",\"x\":" << n->x << ",\"y\":" << n->y
        << ",\"enabled\":" << (n->enabled ? "true" : "false") << ",\"preview\":" << (n->preview ? "true" : "false")
-       << ",\"slider_min\":" << n->slider_min << ",\"slider_max\":" << n->slider_max << ",\"slider_value\":" << n->slider_value
+       << ",\"slider_min\":" << JNum(n->slider_min) << ",\"slider_max\":" << JNum(n->slider_max) << ",\"slider_value\":" << JNum(n->slider_value)
        << ",\"slider_integer\":" << (n->slider_integer ? "true" : "false")
        << ",\"toggle\":" << (n->toggle ? "true" : "false")
        << ",\"text\":\"" << JEsc(n->text) << "\""
        << ",\"colour\":[" << n->colour.r << "," << n->colour.g << "," << n->colour.b << "]"
        << ",\"gene_count\":" << n->gene_count << ",\"gene_values\":[";
-    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? "," : "") << n->gene_values[i];
+    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? "," : "") << JNum(n->gene_values[i]);
     os << "],\"refs\":[";
     for (size_t i = 0; i < n->refs.size(); ++i) os << (i ? "," : "") << n->refs[i];
     os << "],\"inputs\":[";
