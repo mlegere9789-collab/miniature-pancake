@@ -231,6 +231,16 @@ D8_EXTRA_TEST(Sq6CadHatchMultiLinePatterns) {
     if (Near(s.x0, 10) && Near(s.x1, 10) && Near(std::min(s.y0, s.y1), 0) && Near(std::max(s.y0, s.y1), 10)) leg_b = true;
   }
   d8test::Check(bar && leg_a && leg_b, "PAT: the cell [0,12]^2 holds the bar (2,10)-(10,10) and the legs (2,0)-(2,10), (10,0)-(10,10): an inverted U");
+  // The thumbnail preview (pattern units in the square [0,10]^2) gives plane coordinates: the 45 degree family with origin (1,2) gives lines at 45 degrees on y - x = 1 + 5 sqrt2 k.
+  const std::vector<double> pv = hl::HatchPatternPreview(pats[2], 10.0, 1.0, 0.0);
+  bool preview_ok = pv.size() == 12;
+  for (size_t i = 0; i + 3 < pv.size(); i += 4) {
+    const double dxv = pv[i + 2] - pv[i], dyv = pv[i + 3] - pv[i + 1];
+    const double c = (pv[i + 1] - pv[i]) / 5.0 / std::sqrt(2.0);  // (y - x) / (5 sqrt2) should be an integer plus 1 / (5 sqrt2) since the origin is (1,2)
+    const double k = c - 1.0 / (5.0 * std::sqrt(2.0));
+    preview_ok = preview_ok && Near(dxv, dyv, 1e-9) && dxv > 0 && Near(k, std::round(k), 1e-9) && pv[i] >= -1e-9 && pv[i + 2] <= 10 + 1e-9 && pv[i + 1] >= -1e-9 && pv[i + 3] <= 10 + 1e-9;
+  }
+  d8test::Check(preview_ok, "PAT preview: a 45 degree family with origin (1,2) previews as three 45 degree lines on y - x = 1 + 5 sqrt2 k inside the square");
   // A negative offset numbers the lines the other way: the stagger flips; on the lines x = 16 and x = 32 the joints are the mirror of the brick's.
   const auto neg = Generate(pats[3], 3, 3, 35, 35);
   bool neg_a = false, neg_b = false;

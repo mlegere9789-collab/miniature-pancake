@@ -329,7 +329,9 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
           if (out3d->size() >= max_segments) { if (truncated) *truncated = true; return; }
           out3d->push_back(MakeSegment(origin + dir * a + perp * t, origin + dir * b + perp * t));
         } else if (segs2d) {
-          segs2d->push_back(a); segs2d->push_back(t); segs2d->push_back(b); segs2d->push_back(t);
+          // Plane coordinates of the two ends (the preview plane is the XY plane, so these are x and y), not the along / across frame of the line.
+          const kernel::Point3d pa = origin + dir * a + perp * t, pb = origin + dir * b + perp * t;
+          segs2d->push_back(pa.x); segs2d->push_back(pa.y); segs2d->push_back(pb.x); segs2d->push_back(pb.y);
         }
       }
     }
