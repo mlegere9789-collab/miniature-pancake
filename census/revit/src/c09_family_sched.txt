@@ -1,0 +1,433 @@
+# Family Editor > Create @bim-arch
+Extrusion | tool | creates a solid by extruding a closed profile
+Blend | tool | creates a solid between two profiles on parallel planes
+Revolve | tool | creates a solid by revolving a profile around an axis
+Sweep | tool | creates a solid by sweeping a profile along a path
+Swept Blend | tool | creates a solid that morphs between two profiles along a path
+Void Forms | tool | cuts away solid geometry using void versions of the form tools
+Void Extrusion | tool | cuts a void by extruding a profile
+Void Blend | tool | cuts a void between two profiles
+Void Revolve | tool | cuts a void by revolving a profile
+Void Sweep | tool | cuts a void by sweeping a profile along a path
+Void Swept Blend | tool | cuts a void between two profiles along a path
+Model Line (Family) | tool | draws a model line in a family
+Reference Line (Family) | tool | draws a reference line that drives parametric movement
+Reference Plane (Family) | tool | draws a plane that constrains family geometry
+Symbolic Line | tool | draws 2D lines that appear in plan or elevation views
+Symbolic Lines | tool | draws 2D lines visible in orthogonal views of a family
+Symbolic Region | uncertain | tool | uncertain
+Masking Region (Family) | tool | draws a 2D region that hides what is behind
+Filled Region (Family) | tool | draws a 2D area with a fill pattern in a family
+Model Text (Family) | tool | creates 3D text within a family
+Text (Family) | tool | creates 2D text in a family
+Label | tool | adds text driven by a parameter in an annotation family
+Control | tool | adds a flip or shape control to a family
+Control: Single Vertical | s | control arrow for vertical flip
+Control: Double Vertical | s | double arrow for vertical flip
+Control: Single Horizontal | s | control arrow for horizontal flip
+Control: Double Horizontal | s | double arrow for horizontal flip
+Set Work Plane (Family) | uncertain | tool | uncertain
+Opening (Family) | uncertain | tool | uncertain
+Family Category and Parameters | c | sets family category and behaviour parameters
+Family Types | c | opens the dialog for family types and parameters
+Family Types Dialog | s | table of types, parameters and formulas
+New Type | c | adds a new type in a family
+Rename Type (Family) | c | renames a family type
+Delete Type | c | deletes a family type
+Add Parameter | c | adds a family parameter
+Modify Parameter | c | edits a parameter definition
+Lookup Table Manager | c | manages lookup tables for family parameters
+Lookup Table | s | CSV table of values referenced by family formulas
+size_lookup | s | function used in a formula to read from a lookup table
+Type Catalog | s | text file listing type values for a family
+Type Catalog Generator | uncertain | c | uncertain
+Load into Project | c | loads the family into an open project
+Load into Project and Close | c | loads the family and closes the editor
+Load into Project and Close | c | loads the family and closes the editor
+Reload Family | uncertain | c | uncertain
+Flex | c | tests family parameters by changing values and regenerating
+Parameter Type: Length | s | parameter value type for lengths
+Parameter Type: Area | s | parameter value type for areas
+Parameter Type: Volume | s | parameter value type for volumes
+Parameter Type: Angle | s | parameter value type for angles
+Parameter Type: Number | s | parameter value type for plain numbers
+Parameter Type: Integer | s | parameter value type for whole numbers
+Parameter Type: Yes/No | s | parameter value type for boolean
+Parameter Type: Text | s | parameter value type for text
+Parameter Type: Material | s | parameter value type for material choice
+Parameter Type: URL | s | parameter value type for web address
+Parameter Type: Image | s | parameter value type for images
+Parameter Type: Family Type | s | parameter value type that selects nested family types
+Parameter Type: Multiline Text | s | parameter value type for long text
+Parameter Type: Currency | s | parameter value type for money
+Parameter Type: Slope | s | parameter value type for slopes
+Parameter Type: Force | s | parameter value type for forces
+Parameter Type: Electrical | s | parameter value types for electrical quantities
+Parameter Type: HVAC | s | parameter value types for HVAC quantities
+Parameter Type: Piping | s | parameter value types for piping quantities
+Parameter Type: Structural | s | parameter value types for structure quantities
+Parameter Type: Energy | s | parameter value types for energy quantities
+Parameter Type: Common | s | parameter value types for common quantities
+Instance Parameter | s | parameter whose value varies per instance
+Type Parameter | s | parameter whose value is shared by type
+Reporting Parameter | s | read-only parameter that reports a dimension value
+Shared Parameter | s | parameter stored in a file and shared among families and projects
+Family Parameter | s | parameter defined in a family
+Project Parameter | s | parameter defined in a project and applied to categories
+Global Parameter | s | project-wide parameter that drives dimensions
+Parameter Group | s | group in which a parameter displays in properties
+Parameter Data Type | s | kind of data a parameter stores
+Parameter Discipline | s | discipline of a parameter data type
+Parameter Formula | s | formula that drives a parameter by others
+Parameter Value | s | value of a parameter
+Parameter Visibility | s | whether a parameter shows in the properties
+Parameter Tooltip | s | description shown when hovering over a parameter
+Parameter Order | s | position of a parameter in the properties list
+Associate Family Parameter | c | links a nested family parameter to a host family parameter
+Modify Family Parameter Association | uncertain | c | uncertain
+Family Parameter Association | uncertain | s | uncertain
+Parameter Binding | uncertain | s | uncertain
+Label Dimension | c | links a dimension to a family parameter
+Dimension Label | s | parameter assigned to a dimension
+Add Parameter (Family) | uncertain | c | uncertain
+Visibility Settings | s | choice of views and detail levels where family geometry appears
+Visible | s | parameter that drives the visibility of geometry
+Visible Parameter | uncertain | s | uncertain
+Visibility/Graphics Overrides (Family) | uncertain | s | uncertain
+Subcategory | s | family geometry category used for graphics
+Object Styles (Family) | uncertain | s | uncertain
+Family Origin | s | point where the family is inserted
+Lock Origin | uncertain | c | uncertain
+Defines Origin | s | reference plane property that sets the family origin
+Is Reference | s | reference plane property enabling dimensions and alignments
+Is Reference: Strong Reference | s | strong reference plane used for snapping and dimensions
+Is Reference: Weak Reference | s | weak reference plane used for dimensions
+Is Reference: Not a Reference | s | plane excluded from references
+Is Reference: Left | s | named reference position left
+Is Reference: Center (Left/Right) | s | named reference position centre
+Is Reference: Right | s | named reference position right
+Is Reference: Front | s | named reference position front
+Is Reference: Back | s | named reference position back
+Is Reference: Center (Front/Back) | s | named reference position centre front and back
+Is Reference: Bottom | s | named reference position bottom
+Is Reference: Top | s | named reference position top
+Is Reference: Center (Elevation) | s | named reference position centre elevation
+Name (Reference) | s | name assigned to a reference plane or line
+Family Template | s | file that defines the starting state of a family
+Family Template: Generic Model | s | template for generic model family
+Family Template: Wall Based | s | template for wall hosted families
+Family Template: Floor Based | s | template for floor hosted families
+Family Template: Ceiling Based | s | template for ceiling hosted families
+Family Template: Roof Based | s | template for roof hosted families
+Family Template: Face Based | s | template for face hosted families
+Family Template: Work Plane Based | s | template for work plane hosted families
+Family Template: Line Based | s | template for line based families
+Family Template: Adaptive Component | s | template for adaptive families
+Family Template: Metric Door | s | template for doors
+Family Template: Metric Window | s | template for windows
+Family Template: Metric Column | s | template for architectural columns
+Family Template: Metric Structural Column | s | template for structural columns
+Family Template: Metric Structural Framing | s | template for structural beams
+Family Template: Metric Structural Foundation | s | template for footings
+Family Template: Metric Furniture | s | template for furniture
+Family Template: Metric Casework | s | template for casework
+Family Template: Metric Lighting Fixture | s | template for lighting fixtures
+Family Template: Metric Mechanical Equipment | s | template for mechanical equipment
+Family Template: Metric Plumbing Fixture | s | template for plumbing fixtures
+Family Template: Metric Electrical Fixture | s | template for electrical fixtures
+Family Template: Metric Generic Annotation | s | template for generic annotation
+Family Template: Metric Generic Model Pattern Based | s | template for pattern-based components
+Family Template: Metric Mass | s | template for mass families
+Family Template: Metric Profile | s | template for profile families
+Family Template: Metric Detail Component | s | template for detail components
+Family Template: Metric Detail Component Line Based | s | template for line-based detail components
+Family Template: Metric Title Block | s | template for title blocks
+Family Template: Metric Tag | s | template for tag families
+Family Template: Metric Door Tag | s | template for door tags
+Family Template: Metric Level Head | s | template for level heads
+Family Template: Metric Grid Head | s | template for grid heads
+Family Template: Metric Section Head | s | template for section heads
+Family Template: Metric Callout Head | s | template for callout heads
+Family Template: Metric Elevation Mark | s | template for elevation marks
+Family Template: Metric Spot Elevation Symbol | s | template for spot elevation symbols
+Family Template: Metric Rebar Shape | s | template for rebar shapes
+Family Template: Metric Entourage | s | template for entourage components
+Family Template: Metric Planting | s | template for planting
+Family Template: Metric Site | s | template for site components
+Family Template: Metric Specialty Equipment | s | template for specialty equipment
+Family Template: Metric Railing Baluster | uncertain | s | uncertain
+Family Template: Metric Curtain Wall Panel | s | template for curtain panels
+Family Template: Metric Mullion Profile | uncertain | s | uncertain
+Family Template: Metric Window Opening | uncertain | s | uncertain
+Family Template: Metric Pipe Accessory | s | template for pipe accessories
+Family Template: Metric Duct Accessory | s | template for duct accessories
+Family Template: Metric Air Terminal | s | template for air terminals
+Family Template: Metric Communication Device | uncertain | s | uncertain
+Family Template: Metric Fire Alarm Device | uncertain | s | uncertain
+Family Template: Metric Data Device | uncertain | s | uncertain
+Family Template: Metric Sprinkler | s | template for sprinklers
+Family Template: Metric Parking | s | template for parking
+Family Template: Metric Railing | uncertain | s | uncertain
+Family Template: Metric Truss | uncertain | s | uncertain
+Family Template: Metric Ceiling Based Lighting | uncertain | s | uncertain
+Family Template: Metric Wall Based Lighting | uncertain | s | uncertain
+Family Template: Metric Pattern Based Curtain Panel | uncertain | s | uncertain
+Family Template: Metric Fabrication Part | uncertain | s | uncertain
+Family Template: Metric Annotation Symbol | s | template for annotation symbols
+Family Template: Metric Keynote Tag | s | template for keynote tags
+Family Template: Metric Multi-Category Tag | s | template for multi-category tags
+Family Template: Metric Material Tag | s | template for material tags
+Family Template: Metric Room Tag | s | template for room tags
+Family Template: Metric Area Tag | s | template for area tags
+Family Template: Metric Space Tag | s | template for space tags
+Family Template: Metric Stair | uncertain | s | uncertain
+Family Template: Metric Duct Fitting | uncertain | s | uncertain
+Family Template: Metric Pipe Fitting | uncertain | s | uncertain
+Family Template: Metric Conduit Fitting | uncertain | s | uncertain
+Family Template: Metric Cable Tray Fitting | uncertain | s | uncertain
+Family Template: Metric Electrical Equipment | s | template for electrical equipment
+Family Template: Metric Plumbing Equipment | uncertain | s | uncertain
+Family Template: Metric Security Device | uncertain | s | uncertain
+Family Template: Metric Lighting Device | uncertain | s | uncertain
+Family Template: Metric Nurse Call Device | uncertain | s | uncertain
+Family Template: Metric Telephone Device | uncertain | s | uncertain
+Family Template: Metric Curtain Wall Mullion | uncertain | s | uncertain
+Family Template: Metric Structural Stiffener | uncertain | s | uncertain
+Family Template: Metric Structural Connection | uncertain | s | uncertain
+Family Template: Metric Detail Item | uncertain | s | uncertain
+Family Template: Metric Line Based Adaptive Component | uncertain | s | uncertain
+Family Template: Metric Window with Sill | uncertain | s | uncertain
+Family Template: Metric Door Opening | uncertain | s | uncertain
+Family Template: Metric Generic Annotation Tag | uncertain | s | uncertain
+Always Vertical | s | family parameter that keeps a component upright on a sloped host
+Work Plane-Based | s | family behaviour attaching to any work plane
+Room Calculation Point | s | family point used to compute the room containing the component
+Shared (Family) | s | family parameter that lets nested families be scheduled and tagged separately
+Can Host Rebar | s | family option letting rebar be placed in the family
+Cut with Voids When Loaded | s | family option letting loaded voids cut host geometry
+Part Type | s | family parameter classifying the component type
+OmniClass Number | s | family parameter for omniclass classification
+OmniClass Title | s | family parameter for omniclass title
+Assembly Code (Family) | s | family parameter for assembly code
+Keynote (Family) | uncertain | s | uncertain
+Material (Family) | uncertain | s | uncertain
+Nested Family | s | family placed inside another family
+Shared Nested Family | s | nested family exposed for scheduling
+Family Parameters: Formula | uncertain | s | uncertain
+Formula Functions: if | s | conditional function in family formulas
+Formula Functions: and | s | boolean operator function
+Formula Functions: or | s | boolean operator function
+Formula Functions: not | s | boolean operator function
+Formula Functions: round | s | rounds a number in formulas
+Formula Functions: roundup | s | rounds up a number in formulas
+Formula Functions: rounddown | s | rounds down a number in formulas
+Formula Functions: sqrt | s | square root in formulas
+Formula Functions: abs | s | absolute value in formulas
+Formula Functions: pi | s | constant pi in formulas
+Formula Functions: exp | s | exponential in formulas
+Formula Functions: log | s | logarithm base ten in formulas
+Formula Functions: ln | s | natural logarithm in formulas
+Formula Functions: sin | s | sine in formulas
+Formula Functions: cos | s | cosine in formulas
+Formula Functions: tan | s | tangent in formulas
+Formula Functions: asin | s | inverse sine in formulas
+Formula Functions: acos | s | inverse cosine in formulas
+Formula Functions: atan | s | inverse tangent in formulas
+Formula Functions: sign | uncertain | s | uncertain
+Formula Functions: min | uncertain | s | uncertain
+Formula Functions: max | uncertain | s | uncertain
+Formula Functions: x^y | s | power operator in formulas
+Formula Functions: size_lookup | s | reads values from a lookup table
+Formula Functions: text operations | uncertain | s | uncertain
+Family Editor: Properties | uncertain | s | uncertain
+Family Editor: Project Browser | uncertain | s | uncertain
+Align (Family) | uncertain | c | uncertain
+Lock (Family) | uncertain | c | uncertain
+Lock Constraint | c | locks alignments between family geometry and reference planes
+Equality Constraint (Family) | uncertain | c | uncertain
+EQ | s | equal-spacing constraint indicator on a dimension
+Multi-Segment Dimension | s | dimension with several references that can be made equal
+Array (Family) | uncertain | c | uncertain
+Array: Number (Family) | uncertain | s | uncertain
+Array: Label | s | assigns a parameter to the count of an array
+Array: Group and Associate | s | makes array members a group so count is controllable
+Array: Move-To Last | s | places array members spacing relative to last
+Array: Move-To 2nd | s | places array members spacing relative to the second
+Array: Measure Between Members | uncertain | s | uncertain
+Connectors | tool | adds connection points to a family for systems
+Duct Connector (Family) | uncertain | tool | uncertain
+Pipe Connector (Family) | uncertain | tool | uncertain
+Electrical Connector (Family) | uncertain | tool | uncertain
+Cable Tray Connector (Family) | uncertain | tool | uncertain
+Conduit Connector (Family) | uncertain | tool | uncertain
+Connector Properties | s | sets flow, direction and system for a connector
+Connector Properties: System Type | uncertain | s | uncertain
+Reference Point | tool | adds a reference point for adaptive and mass families
+Adaptive Points | tool | defines adaptive placement points
+Make Adaptive (Family) | uncertain | c | uncertain
+Model by Face | uncertain | c | uncertain
+Create Form (Family) | uncertain | c | uncertain
+Place Point on Face | tool | places a reference point on a face
+Place Point on Work Plane | tool | places a reference point on a work plane
+Place Point on Line | uncertain | tool | uncertain
+Dividing Surface | uncertain | c | uncertain
+Repeat | tool | creates a repeated pattern of a component on a divided surface
+Repeat Component | tool | repeats an adaptive component on a divided surface
+Rig | uncertain | s | uncertain
+Reference Plane Name | uncertain | s | uncertain
+Profile Family | s | family describing a 2D profile used by sweeps
+Detail Component Family | s | family of 2D detail content
+Annotation Family | s | family of annotation content
+Title Block Family | s | family of sheet border content
+Mass Family | s | family describing building massing
+Generic Model | s | catch-all family category
+Specialty Equipment | s | category for equipment families
+Casework | s | category for built-in cabinets
+Furniture | s | category for furnishing families
+Furniture System | s | category for furniture grouped as systems
+Planting | s | category for plant families
+Entourage | s | category for site entourage families
+Parking | s | category for parking families
+Site | s | category for site families
+Roads | uncertain | s | uncertain
+Topography | s | category for terrain surfaces
+Mass | s | category for mass families
+Curtain Panels | s | category for curtain wall panel families
+Curtain Wall Mullions | s | category for mullions
+Stairs | s | category for stair families
+Railings | s | category for railing families
+Ramps | s | category for ramps
+Walls | s | category for walls
+Floors | s | category for floors
+Roofs | s | category for roofs
+Ceilings | s | category for ceilings
+Columns | s | category for architectural columns
+Doors | s | category for doors
+Windows | s | category for windows
+Rooms | s | category for rooms
+Areas | s | category for areas
+Spaces | s | category for MEP spaces
+Zones | s | category for HVAC zones
+Levels | s | category for levels
+Grids | s | category for grids
+Reference Planes | s | category for reference planes
+Scope Boxes | s | category for scope boxes
+Lines | s | category for lines
+Detail Items | s | category for detail items
+Generic Annotations | s | category for generic annotation families
+Text Notes | s | category for text notes
+Dimensions | s | category for dimensions
+Spot Dimensions | s | category for spot dimensions
+Tags | s | category for tags
+Keynote Tags | s | category for keynote tags
+Matchline | s | category for matchlines
+Revision Clouds | s | category for revision clouds
+Sheets | s | category for sheets
+Title Blocks | s | category for title blocks
+Views | s | category for views
+Viewports | s | category for viewports
+Schedules | s | category for schedules
+Cameras | s | category for cameras
+Callouts | s | category for callouts
+Sections | s | category for sections
+Elevations | s | category for elevations
+Lighting Fixtures | s | category for lighting fixtures
+Electrical Equipment (Category) | uncertain | s | uncertain
+Plumbing Fixtures | s | category for plumbing fixtures
+Mechanical Equipment (Category) | uncertain | s | uncertain
+Air Terminals | s | category for air terminals
+Duct Systems | s | category for duct systems
+Piping Systems | s | category for piping systems
+Pipe Segments (Category) | uncertain | s | uncertain
+Structural Columns | s | category for structural columns
+Structural Framing | s | category for beams, braces and trusses
+Structural Foundations | s | category for footings and slabs
+Structural Rebar | s | category for rebar
+Structural Connections | s | category for connections
+Structural Stiffeners | s | category for stiffeners
+Structural Trusses | s | category for trusses
+Structural Beam Systems | s | category for beam systems
+Structural Loads | s | category for loads
+Structural Fabric Areas | s | category for fabric areas
+Structural Fabric Reinforcement | s | category for fabric sheets
+Structural Area Reinforcement | s | category for area reinforcement
+Structural Path Reinforcement | s | category for path reinforcement
+Structural Rebar Couplers | s | category for couplers
+Structural Internal Loads | uncertain | s | uncertain
+Assemblies | s | category for assemblies
+Parts | s | category for parts
+Model Groups (Category) | uncertain | s | uncertain
+Detail Groups | s | category for detail groups
+Topography Link | uncertain | s | uncertain
+Point Clouds | s | category for point clouds
+Raster Images | s | category for raster images
+RVT Links | s | category for linked models
+Imports in Families | s | category for imported content in families
+Coordination Model | uncertain | s | uncertain
+Decals | s | category for decals
+Toposolid | uncertain | s | uncertain
+# Schedules and Quantities @drafting-docs
+Schedule: Fields | s | tab for choosing parameters shown as columns
+Schedule: Filter | s | tab for restricting rows by rules
+Schedule: Sorting/Grouping | s | tab for ordering and grouping rows
+Schedule: Formatting | s | tab for column heading, alignment, units and calculation
+Schedule: Appearance | s | tab for grid lines, header and body text
+Schedule: Itemize Every Instance | s | option showing each instance on its own row
+Schedule: Grand Totals | s | option adding overall totals
+Schedule: Header Footer Blank Line | s | options for header, footer and blank lines
+Schedule: Show Grid Lines | s | draws grid lines in the schedule
+Schedule: Outline | s | draws an outline around the schedule
+Schedule: Grid in Headers/Footers/Spacers | s | extends grid lines through headers and spacers
+Schedule: Show Title | s | shows the schedule title
+Schedule: Show Headers | s | shows column headers
+Schedule: Blank Row Before Data | s | adds a blank row before the data rows
+Schedule: Embedded | uncertain | s | uncertain
+Schedule: Calculated Value | s | formula-based schedule field
+Schedule: Percentage | s | field calculated as a percentage of a total
+Schedule: Combine Parameters | s | joins several parameters into one column
+Schedule: Insert Data Row | c | adds a row in a key schedule
+Schedule: Insert Column | c | inserts a column into a schedule
+Schedule: Delete Column | c | deletes a column from a schedule
+Schedule: Hide Column | c | hides a column in a schedule
+Schedule: Unhide All Columns | c | reveals hidden columns
+Schedule: Insert Image | c | inserts an image into a schedule cell
+Schedule: Clear Cell | c | clears the value of a cell
+Schedule: Resize Column | c | resizes a column
+Schedule: Group Headers | c | groups column headers under a parent header
+Schedule: Ungroup Headers | c | ungroups column headers
+Schedule: Insert Blank Row | uncertain | c | uncertain
+Schedule: Highlight in Model | c | highlights elements of selected rows in the model
+Schedule: Highlight in Model | c | highlights elements of selected rows
+Schedule: Reset Column Width | uncertain | c | uncertain
+Schedule: Totals | s | totals options in sorting dialog
+Schedule: Totals Only | s | shows only totals rows
+Schedule: Title | s | title of the schedule
+Schedule Properties | s | properties of the schedule view
+Schedule Phase | s | phase on which the schedule is based
+Schedule Phase Filter | s | phase filter applied in the schedule
+Schedule on Sheet | s | placed instance of a schedule on a sheet
+Schedule Split | c | divides a long schedule into sections on a sheet
+Split Schedule | c | splits a schedule across a sheet
+Key Schedule | c | creates a schedule that defines keys for other schedules
+Schedule Key | s | row of a key schedule assigned as a parameter
+Key Name | s | name of a row in a key schedule
+Building Component Schedule | c | schedule of components in a category
+Multi-Category Schedule | c | schedule that lists several categories
+Material Takeoff Schedule | c | schedule of materials with quantities
+Graphical Column Schedule (Structure) | uncertain | c | uncertain
+Revision Schedule (Sheet) | c | schedule of revision information in a title block
+Sheet List Schedule | uncertain | c | uncertain
+Note Block Schedule | c | schedule of notes taken from annotation families
+Room Schedule | uncertain | c | uncertain
+Door Schedule | uncertain | c | uncertain
+Window Schedule | uncertain | c | uncertain
+Area Schedule | uncertain | c | uncertain
+Room Finish Schedule | uncertain | c | uncertain
+Space Schedule | uncertain | c | uncertain
+Revision Table | uncertain | c | uncertain
+View List Schedule | uncertain | c | uncertain
+Schedule Template | uncertain | s | uncertain
+Schedule Link | uncertain | s | uncertain
+Schedule Update | uncertain | c | uncertain
+Schedule Export Options | s | field delimiter and header export options
+Schedule Export Delimiter | uncertain | s | uncertain

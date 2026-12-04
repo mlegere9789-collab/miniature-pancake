@@ -1,0 +1,33 @@
+{
+ "program": "revit",
+ "method": "Lincoln-Petersen capture-recapture N = n1*n2/m",
+ "n1_register": 892,
+ "n2_recalled": 3069,
+ "m_overlap": 353,
+ "m_definition": "distinct Register names (normalised source.ref, aliases) that a recalled name matches by exact, alias or same-word-set match, plus manual cover decisions in curation.py",
+ "m_alt_recalled_names_matched": 493,
+ "N_estimate": 7755,
+ "N_range": [
+  5553,
+  10082
+ ],
+ "union_A_or_B": 3608,
+ "unseen_estimate": 4147,
+ "unseen_range": [
+  2085,
+  6474
+ ],
+ "unseen_pct_of_N": 53.5,
+ "unseen_pct_range": [
+  38,
+  64
+ ],
+ "gaps_found": 2468,
+ "uncertain_recall_excluded": 190,
+ "caveats": [
+  "Register names are documentation topic titles; recall names are command/setting/class names, so granularity differs and matching is deliberately conservative (m is low, N is high).",
+  "Both lists follow the same ribbon and menu structure, so they are positively dependent, which makes Lincoln-Petersen underestimate N; the high end of the range is widened by 30 percent for that.",
+  "Dynamo nodes, Revit API classes, view-template and export-dialog settings are almost absent from the Register, so they dominate the gaps.",
+  "Recall was written without web access and some items are exact-name guesses; items marked uncertain are in recall.jsonl but excluded from n2, gaps and Register rows."
+ ]
+}
