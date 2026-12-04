@@ -1,0 +1,164 @@
+#pragma once
+
+// Construction, extraction and editing operators on meshes, curves, surfaces and solids that the Parity Register asks for and that
+// the older headers do not have yet. Every function is a plain value operation (inputs are never changed unless the name says so),
+// every closed form the operator must reproduce is stated in its comment, and every failure is std::invalid_argument or a
+// Result::Failed, never a silent wrong answer. Kept in its own header so that adding one does not recompile the big ones.
+
+#include <vector>
+
+#include <opennurbs.h>
+
+#include "dino8/kernel/brep.h"
+#include "dino8/kernel/curve.h"
+#include "dino8/kernel/mesh.h"
+#include "dino8/kernel/point_cloud.h"
+#include "dino8/kernel/surface.h"
+#include "dino8/kernel/types.h"
+
+namespace dino8::kernel {
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Meshes
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// A mesh cone with `vertical` rows of faces along its height and `radial` faces around it. The base ring is at z = 0 with
+// the given radius, the apex at (0, 0, height); ring k (k = 0 .. vertical - 1) has radius radius * (1 - k / vertical) at height
+// height * k / vertical, so every row between two rings is a ring of `radial` planar trapezoids (quads) and the top row is a fan of
+// `radial` triangles to the apex. With `cap_base` the base is a fan of `radial` triangles around a centre vertex (normal -z). Faces
+// are wound outward. Vertex count radial * vertical + 1 (+ 1 with the cap); face count radial * (vertical - 1) quads + radial
+// triangles (+ radial cap triangles). Because every horizontal section is the regular radial-gon scaled linearly to zero, the volume
+// is exactly (1/3) * (radial / 2) * radius^2 * sin(2 pi / radial) * height. Throws std::invalid_argument for vertical < 1,
+// radial < 3 or a radius or height that is not positive and finite.
+Mesh MakeConeMeshByCounts(int vertical, int radial, double radius, double height, bool cap_base = true);
+
+// A mesh of the planar region bounded by the closed polyline `corners` (the closing edge is implied; a repeated first corner at the
+// end is dropped). The mesh uses exactly the polyline's corners as vertices and n - 2 triangles whose normals follow the right-hand
+// rule of the polyline's direction (the Newell normal), so its area equals the polygon area for convex and concave outlines alike.
+// Throws std::invalid_argument for fewer than three distinct corners, a corner farther than `planarity_tolerance` from the plane of
+// the polygon, a zero-area polygon or a self-crossing outline.
+Mesh MeshFromClosedPolyline(const std::vector<Point3d>& corners, double planarity_tolerance = 1e-6);
+
+// The Delaunay triangulation of `points` seen from +z: the triangles are counter-clockwise in the (x, y) plane, no input point lies
+// strictly inside the circumcircle of a triangle, the triangles tile the convex hull of the points, and the vertices are the input
+// points in input order (z is kept). Duplicate (x, y) locations within 1e-12 of the extent are merged into the first one. For n distinct
+// points of which h lie on the boundary of the hull (corners and points on hull edges) there are exactly 2 n - 2 - h triangles.
+// Throws std::invalid_argument for fewer than three points or points that are all collinear in (x, y).
+Mesh MeshFromPoints(const std::vector<Point3d>& points);
+Mesh MeshFromPoints(const PointCloud& cloud);
+
+// Faces selected by edge length. LongerThan: the face's longest edge is greater than `length`; ShorterThan: its shortest edge is
+// less than `length`. Sorted face indices. Throws std::invalid_argument for a length that is not positive and finite.
+enum class EdgeLengthTest { LongerThan, ShorterThan };
+std::vector<int> FacesByEdgeLength(const Mesh& mesh, double length, EdgeLengthTest test);
+
+// Faces selected by aspect ratio, the longest edge divided by the shortest edge of the face (1 for an equilateral triangle or a
+// square; the same measure as MeshQuadQuality::max_aspect). LargerThan: ratio greater than `ratio`; SmallerThan: ratio less than
+// `ratio`. Faces with a zero-length edge have an infinite ratio. Sorted. Throws std::invalid_argument for a ratio below 1.
+enum class AspectTest { LargerThan, SmallerThan };
+std::vector<int> FacesByAspectRatio(const Mesh& mesh, double ratio, AspectTest test);
+
+// Separates the listed faces from a mesh into their own mesh: `extracted` holds those faces (with only the vertices they use) and
+// `remaining` all the others; nothing moves, so the areas of the two add up to the area of the input. `faces` lists the original
+// indices, sorted and without repeats. Either side may be empty (a mesh with no faces). Throws std::invalid_argument for an index
+// out of range.
+struct MeshSeparation {
+  Mesh extracted;
+  Mesh remaining;
+  std::vector<int> faces;
+};
+MeshSeparation SeparateFaces(const Mesh& mesh, const std::vector<int>& faces);
+
+// Unweld: every listed vertex is split so that each face around it owns its own copy at the same position (the first face keeps the
+// original index). Vertices that are not listed, and the faces themselves, are unchanged; the vertex count grows by the sum over the
+// listed vertices of (faces around it - 1). Throws std::invalid_argument for an index out of range.
+Mesh UnweldVertices(const Mesh& mesh, const std::vector<int>& vertices);
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Curves
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// Smooth the control points of a curve in place: every control point that is not held fixed moves to
+// (1 - factor) * p + factor * (mean of its neighbours along the control polygon), simultaneously (every point reads the old
+// positions). An inner control point has two neighbours, an end control point one. The displacement is limited to the enabled axes
+// (a disabled axis keeps its old coordinate). With `keep_ends` the first and last control point do not move. The knots, the degree and the
+// weights are untouched; a rational curve keeps its weights and moves its Euclidean control points. `factor` must lie in [0, 1]
+// (throws std::invalid_argument otherwise). Result::NoOpAlreadySatisfied when nothing can move (factor 0, no axis, or
+// fewer control points than the rule needs), Result::Failed for a curve without control points.
+Result SmoothCurveControlPoints(NurbsCurve& curve, double factor, bool x = true, bool y = true, bool z = true, bool keep_ends = true);
+
+// The least-squares line through points (total least squares: it minimises the sum of squared distances of the points to the line, so it passes
+// through the centroid along the principal axis of the covariance matrix). `line` is the segment between the projections of the
+// outermost points onto that axis; `rms` (if given) is the root-mean-square distance of the points from the line. Returns false
+// for fewer than two points, non-finite input, or points that all coincide (no direction); points whose two largest covariance
+// eigenvalues are equal (a round scatter) have no unique line and are refused as well (relative gap below 1e-12).
+bool BestFitLine(const std::vector<Point3d>& points, ON_Line& line, double* rms = nullptr);
+bool BestFitLineThroughControlPoints(const NurbsCurve& curve, ON_Line& line, double* rms = nullptr);
+bool BestFitLineThroughPointCloud(const PointCloud& cloud, ON_Line& line, double* rms = nullptr);
+
+// Replaces the part of `curve` between the parameters t0 and t1 (either order, strictly inside the domain's ends or at them) by the
+// straight segment from C(t0) to C(t1): the result is curve[min, t0], then the line, then curve[t1, max]; its length is
+// L(curve) - L(curve[t0, t1]) + |C(t0) - C(t1)|. Returns Result::Failed (out untouched) for t0 == t1 within 1e-12 of the domain, a
+// parameter outside the domain, a closed curve, or a join that fails.
+Result InsertLineIntoCurve(const NurbsCurve& curve, double t0, double t1, NurbsCurve& out);
+
+// One anchor of a chained cubic Bezier curve: the anchor point and its two handles as offsets from the anchor (the control points
+// of the neighbouring spans are anchor + in_handle on the span that arrives and anchor + out_handle on the span that leaves).
+struct BezierAnchor {
+  Point3d point;
+  Vector3d in_handle;   // ignored on the first anchor
+  Vector3d out_handle;  // ignored on the last anchor
+};
+
+// The chained cubic Bezier curve through `anchors`: degree 3, 3 * (n - 1) + 1 control points
+// (a0, a0 + out0, a1 + in1, a1, a1 + out1, ...), interior anchors with knot multiplicity 3, domain [0, n - 1] so that span k is
+// the Bezier cubic of its four control points over [k, k + 1]. At an anchor the curve is G1 when in_handle and out_handle are
+// antiparallel, C1 when in_handle = -out_handle, and has a corner otherwise. Throws std::invalid_argument for fewer than two anchors.
+NurbsCurve HandleCurve(const std::vector<BezierAnchor>& anchors);
+
+// Moves the control points of `curve` that lie inside the axis-aligned window [lo, hi] (inclusive, a point on the window boundary
+// is inside) by `offset`; every other control point and the knots stay. Returns the number of control points moved through
+// `moved` and Result::Ok, or Result::NoOpAlreadySatisfied (curve unchanged) when the window holds none. Throws std::invalid_argument for
+// a window with lo > hi on some axis. Weights are kept.
+Result StretchCurve(NurbsCurve& curve, const Point3d& lo, const Point3d& hi, const Vector3d& offset, int* moved = nullptr);
+
+// The curves through the rows (`along_u` true: one curve per v index, through the CVCountU() control points of that row) or columns of
+// the control net of `surface`: each is the clamped interpolating curve of the given degree (default 3, reduced to
+// points - 1 for short rows) through the control points in net order, chord-length parameterised. Returns the curves in
+// index order; empty when the surface has fewer than two control points along the chosen direction.
+std::vector<NurbsCurve> CurvesThroughSurfaceControlPoints(const NurbsSurface& surface, bool along_u, int degree = 3);
+
+// A freehand stroke as a curve: with `smooth` the cubic interpolating the samples (chord-length parameterised, through every sample), without it
+// the degree-1 polyline through the samples (its control points are the samples). Throws std::invalid_argument for fewer than two samples
+// or two equal consecutive samples.
+NurbsCurve SketchToCurve(const std::vector<Point3d>& samples, bool smooth);
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Surfaces and solids
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+// A paraboloid of revolution: the surface z = r^2 / (4 f) about the axis through `focus` along `direction`, with the vertex a distance
+// `focal_length` f behind the focus (vertex = focus - f * d) and the depth `depth` h measured from the vertex along d, so the opening
+// has radius R = sqrt(4 f h). The profile is the exact quadratic Bezier parabola, revolved exactly. Closed forms: every surface point
+// is as far from the focus as from the directrix plane through focus - 2 f d (the focus property); the capped solid has volume
+// (1/2) pi R^2 h = 2 pi f h^2 and the sheet (without cap) the area (pi R / (6 h^2)) ((R^2 + 4 h^2)^(3/2) - R^3). With `solid` the
+// opening is closed by a flat disc. Throws std::invalid_argument for a zero direction or a focal length or depth that is not
+// positive and finite.
+Brep MakeParaboloid(const Point3d& focus, const Vector3d& direction, double focal_length, double depth, bool solid);
+
+// The spheres of the given radius tangent to three planes (plane i has a unit normal n_i and the points x with n_i . x = d_i). A
+// sphere centre x is on the side s_i = +1 or -1 of plane i at distance r when n_i . x = d_i + s_i r, so three planes with linearly
+// independent normals have exactly eight such spheres, one per choice of the three sides. `sides` holds each sphere's choice
+// (+1 on the side the plane's normal points to). The result is empty for planes whose normals are dependent (within 1e-12) and
+// throws std::invalid_argument for a radius that is not positive and finite.
+struct TangentSphere {
+  ON_Sphere sphere;
+  int sides[3] = {1, 1, 1};
+};
+std::vector<TangentSphere> SpheresTangentToThreePlanes(const ON_Plane& a, const ON_Plane& b, const ON_Plane& c, double radius);
+
+// Of the eight spheres of SpheresTangentToThreePlanes the one that lies on the same side of each plane as `near_point`
+// (a point exactly on a plane counts as the positive side). Returns false when the planes have no such sphere.
+bool SphereTangentToThreePlanesNear(const ON_Plane& a, const ON_Plane& b, const ON_Plane& c, double radius, const Point3d& near_point, ON_Sphere& out);
+
+}  // namespace dino8::kernel
