@@ -63,7 +63,7 @@ include(FetchContent)
 FetchContent_Declare(
   glfw
   GIT_REPOSITORY https://github.com/glfw/glfw.git
-  GIT_TAG        3.4
+  GIT_TAG        7b6aead9fb88b3623e3b3725ebb42670cbe4c579  # 3.4
 )
 # Wayland needs wayland-scanner at build time; X11 (with XWayland) covers Linux desktops.
 set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
@@ -77,7 +77,7 @@ FetchContent_MakeAvailable(glfw)
 FetchContent_Declare(
   imgui
   GIT_REPOSITORY https://github.com/ocornut/imgui.git
-  GIT_TAG        v1.92.9b-docking
+  GIT_TAG        b48d1afbe8ee8b238e2961dc363a949dd7304e23  # v1.92.9b-docking
 )
 FetchContent_MakeAvailable(imgui)
 
@@ -90,7 +90,7 @@ FetchContent_MakeAvailable(imgui)
 FetchContent_Declare(
   lua
   GIT_REPOSITORY https://github.com/lua/lua.git
-  GIT_TAG        v5.4.7
+  GIT_TAG        1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3  # v5.4.7
 )
 FetchContent_MakeAvailable(lua)
 # Upstream ships no CMakeLists (it's built via a plain Makefile); list the
@@ -158,7 +158,7 @@ if(Python3_FOUND)
   FetchContent_Declare(
     pybind11
     GIT_REPOSITORY https://github.com/pybind/pybind11.git
-    GIT_TAG        v2.13.6
+    GIT_TAG        a2e59f0e7065404b44dfe92a28aca47ba1378dc4  # v2.13.6
   )
   FetchContent_MakeAvailable(pybind11)
 elseif(DINO8_ENABLE_PYTHON)
@@ -184,7 +184,7 @@ endif()
 FetchContent_Declare(
   libredwg
   GIT_REPOSITORY https://github.com/LibreDWG/libredwg.git
-  GIT_TAG        0.14.8594
+  GIT_TAG        d9468ae948b8f07a08efa756c19f8916052358c0  # 0.14 release (was the dev tag 0.14.8594, which upstream deleted)
   # See cmake/patch_libredwg.cmake for what this fixes and why: a real,
   # platform-dependent (Windows-only) memory-corruption bug in LibreDWG
   # 0.14.8594's own decode.c, root-caused by this project's own multi-round

@@ -40,7 +40,7 @@ set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   opennurbs
   GIT_REPOSITORY https://github.com/mcneel/opennurbs.git
-  GIT_TAG        v8.34.26223.11001
+  GIT_TAG        23fc677ba06e49212296ca75fab7fb6c2851b4ce  # v8.34.26223.11001
   PATCH_COMMAND  ${CMAKE_COMMAND}
                    -DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/opennurbs-8.34.26223-thread-safety.patch
                    -DPATCH_NAME=opennurbs-thread-safety
@@ -72,7 +72,7 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   manifold
   GIT_REPOSITORY https://github.com/elalish/manifold.git
-  GIT_TAG        v3.5.2
+  GIT_TAG        11235e6b8ebea2dbed8aec4285685aafd3d95667  # v3.5.2
 )
 FetchContent_MakeAvailable(manifold)
 
