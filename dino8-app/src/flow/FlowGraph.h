@@ -192,6 +192,7 @@ struct Wire {
   int from_port = 0;
   NodeId to = kNoNode;
   int to_port = 0;
+  bool muted = false;  // a muted wire stays in the graph (and in the file) but carries no data: the input falls back to its own value
 };
 
 struct SolveStats {
@@ -249,6 +250,22 @@ class Graph {
                 std::vector<NodeId>* created = nullptr);
   bool SaveFile(const std::string& path, std::string& error) const;
   bool LoadFile(const std::string& path, std::string& error);
+
+  // Node-editor operations. Each one is exactly ONE undo step when it succeeds and changes nothing (no undo step) when it fails, with the
+  // reason in `error`.
+  // DuplicateNodes: copies the nodes of `ids` with every setting (typed values, modifiers, slider, text, switches) and the wires that join
+  // two of them (wires to nodes outside `ids` are not copied); the copies sit (dx, dy) away from their sources and become the selection.
+  // The sources are not touched. `created` receives the new ids in the order of `ids`.
+  bool DuplicateNodes(const std::vector<NodeId>& ids, float dx, float dy, std::vector<NodeId>* created, std::string& error);
+  // DeleteReconnect: removes the node and, for every wire that left it, links that wire's target to the source that fed the node (an
+  // output takes the first wired input of its own kind, else the first wired input whose data its target accepts). An output with no such
+  // input just loses its wires. Nothing else changes.
+  bool DeleteReconnect(NodeId id, std::string& error);
+  // LinkNodes: Connect() with the reason spelled out (unknown node, port out of range, kinds that do not fit, a cycle, the same link twice).
+  // A wire already running into that input is replaced.
+  bool LinkNodes(NodeId from, int from_port, NodeId to, int to_port, std::string& error);
+  // SetLinkMuted: mutes or unmutes the wire running into an input; the target is solved again.
+  bool SetLinkMuted(NodeId to, int to_port, bool muted, std::string& error);
 
   // Undo of graph edits: call Snapshot() before a mutation.
   void Snapshot();

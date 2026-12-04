@@ -80,3 +80,12 @@ code do not change, with or without the variable. Everything lives in `tests/evi
 `python3 parity/tools/evidence_summary.py --log kernel=shard.log --log kernel=shard.err --tests <file>` prints the counts per test
 and verifies them: summaries against lines, and the JSONL totals against the printed `ok` / `FAILED` line counts (a test that
 threw prints one `FAILED` line too).
+
+## Flow-engine tests: `extra/sq6_nodes_*.cpp`
+
+When the app sources sit next to the kernel (`dino8-app/src/flow`, `src/util/json_mini.cpp`, `src/geom/BrepMesher.cpp`), `tests/CMakeLists.txt` compiles the
+Dino Flow graph engine (data model, solver, `.dflow` persistence and every component of the palette; not the ImGui editor or preview) into
+`dino8_kernel_tests` and defines `DINO8_TEST_HAS_FLOW_ENGINE`. The tests in `sq6_nodes_*.cpp` use `extra/sq6_nodes_support.h`: a `Rig` builds a real
+graph around the component under test, feeds prepared data trees through wires from a test-only source node, solves the graph headlessly, saves it with
+`Graph::ToJson`, reloads that text into a fresh graph and solves again, so one test checks the palette placement, the evaluation and the save/reload of a
+component against hand-worked expected values. A standalone kernel checkout skips these tests (the files compile to nothing).
