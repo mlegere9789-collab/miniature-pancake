@@ -217,6 +217,7 @@ std::vector<Node*> Graph::TopologicalOrder() {
 void Graph::GatherInput(Node& n, int port, Tree& out) {
   out.Clear();
   const Wire* w = WireInto(n.id, port);
+  if (w && w->muted) w = nullptr;  // Mute Links: the wire is kept but the input falls back to its own value
   if (w) {
     if (Node* src = Find(w->from)) {
       if (w->from_port < static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;
@@ -709,7 +710,7 @@ std::string Graph::ToJson(const std::vector<NodeId>* only) const {
   for (const Wire& w : wires_) {
     if (only && (std::find(only->begin(), only->end(), w.from) == only->end() || std::find(only->begin(), only->end(), w.to) == only->end())) continue;
     if (!wfirst) os << ","; wfirst = false;
-    os << "{\"from\":" << w.from << ",\"fp\":" << w.from_port << ",\"to\":" << w.to << ",\"tp\":" << w.to_port << "}";
+    os << "{\"from\":" << w.from << ",\"fp\":" << w.from_port << ",\"to\":" << w.to << ",\"tp\":" << w.to_port << (w.muted ? ",\"muted\":true" : "") << "}";
   }
   os << "]}";
   return os.str();
@@ -766,7 +767,9 @@ bool Graph::FromJson(const std::string& text, std::string& error, bool merge, fl
     auto fi = remap.find(static_cast<std::uint64_t>(jw["from"].number));
     auto ti = remap.find(static_cast<std::uint64_t>(jw["to"].number));
     if (fi == remap.end() || ti == remap.end()) continue;
-    Connect(fi->second, static_cast<int>(jw["fp"].number), ti->second, static_cast<int>(jw["tp"].number));
+    if (Connect(fi->second, static_cast<int>(jw["fp"].number), ti->second, static_cast<int>(jw["tp"].number)) &&
+        jw["muted"].type == json::Value::Type::Bool && jw["muted"].boolean)
+      wires_.back().muted = true;
   }
   // "dflow1" files (written before the Grasshopper transform components took radians and the Linear Array spacing from the
   // Direction vector) are migrated so that they keep doing what they did: see MigrateDflow1 above FromJson.
@@ -832,6 +835,94 @@ bool Graph::LoadFile(const std::string& file_path, std::string& error) {
   const bool ok = FromJson(ss.str(), error, false);
   if (ok) path = file_path;
   return ok;
+}
+
+// ---------------------------------------------------------------------
+// Node-editor operations (one undo step each)
+// ---------------------------------------------------------------------
+bool Graph::DuplicateNodes(const std::vector<NodeId>& ids, float dx, float dy, std::vector<NodeId>* created, std::string& error) {
+  std::vector<NodeId> use;
+  for (NodeId id : ids) {
+    if (!Find(id)) { error = "Duplicate Nodes: no node #" + std::to_string(id); return false; }
+    if (std::find(use.begin(), use.end(), id) == use.end()) use.push_back(id);
+  }
+  if (use.empty()) { error = "Duplicate Nodes: nothing is selected"; return false; }
+  const std::string text = ToJson(&use);
+  Snapshot();
+  std::vector<NodeId> made;
+  std::string err;
+  if (!FromJson(text, err, true, dx, dy, &made) || made.size() != use.size()) {
+    undo_.pop_back();  // the failed copy is not an undo step
+    error = "Duplicate Nodes: " + (err.empty() ? std::string("the copy could not be made") : err);
+    return false;
+  }
+  for (NodeId id : use) if (Node* n = Find(id)) n->selected = false;
+  for (NodeId id : made) if (Node* n = Find(id)) n->selected = true;
+  if (created) *created = made;
+  return true;
+}
+
+bool Graph::DeleteReconnect(NodeId id, std::string& error) {
+  Node* n = Find(id);
+  if (!n) { error = "Delete with Reconnect: no node #" + std::to_string(id); return false; }
+  std::vector<Wire> in_wires, out_wires;
+  for (const Wire& w : wires_) {
+    if (w.to == id) in_wires.push_back(w);
+    if (w.from == id) out_wires.push_back(w);
+  }
+  struct Join { NodeId from; int from_port; NodeId to; int to_port; };
+  std::vector<Join> joins;
+  for (const Wire& out : out_wires) {
+    const Node* target = Find(out.to);
+    if (!target || out.from_port >= static_cast<int>(n->outputs.size())) continue;
+    const Kind out_kind = n->outputs[static_cast<size_t>(out.from_port)].kind;
+    const Kind want = target->inputs[static_cast<size_t>(out.to_port)].kind;
+    const Wire* pick = nullptr;
+    for (const Wire& in : in_wires) if (!pick && n->inputs[static_cast<size_t>(in.to_port)].kind == out_kind) pick = &in;
+    for (const Wire& in : in_wires) {
+      if (pick) break;
+      const Node* src = Find(in.from);
+      if (src && KindCompatible(src->outputs[static_cast<size_t>(in.from_port)].kind, want)) pick = &in;
+    }
+    if (pick) joins.push_back({pick->from, pick->from_port, out.to, out.to_port});
+  }
+  Snapshot();
+  Remove(id);
+  for (const Join& j : joins) Connect(j.from, j.from_port, j.to, j.to_port);
+  return true;
+}
+
+bool Graph::LinkNodes(NodeId from, int from_port, NodeId to, int to_port, std::string& error) {
+  const Node* fn = Find(from);
+  const Node* tn = Find(to);
+  if (!fn) { error = "Link Nodes: no source node #" + std::to_string(from); return false; }
+  if (!tn) { error = "Link Nodes: no target node #" + std::to_string(to); return false; }
+  if (from_port < 0 || from_port >= static_cast<int>(fn->outputs.size())) { error = "Link Nodes: " + fn->type + " has no output " + std::to_string(from_port); return false; }
+  if (to_port < 0 || to_port >= static_cast<int>(tn->inputs.size())) { error = "Link Nodes: " + tn->type + " has no input " + std::to_string(to_port); return false; }
+  const Kind fk = fn->outputs[static_cast<size_t>(from_port)].kind, tk = tn->inputs[static_cast<size_t>(to_port)].kind;
+  if (from == to) { error = "Link Nodes: a node cannot be linked to itself"; return false; }
+  if (!KindCompatible(fk, tk)) { error = std::string("Link Nodes: ") + KindName(fk) + " data does not fit the " + KindName(tk) + " input of " + tn->type; return false; }
+  if (WouldCycle(from, to)) { error = "Link Nodes: the link would make a cycle"; return false; }
+  if (const Wire* old = WireInto(to, to_port)) {
+    if (old->from == from && old->from_port == from_port) { error = "Link Nodes: these two ports are already linked"; return false; }
+  }
+  Snapshot();
+  if (!Connect(from, from_port, to, to_port)) { undo_.pop_back(); error = "Link Nodes: the link could not be made"; return false; }
+  return true;
+}
+
+bool Graph::SetLinkMuted(NodeId to, int to_port, bool muted, std::string& error) {
+  const Node* tn = Find(to);
+  if (!tn) { error = "Mute Links: no node #" + std::to_string(to); return false; }
+  Wire* wire = nullptr;
+  for (Wire& w : wires_) if (w.to == to && w.to_port == to_port) wire = &w;
+  if (!wire) { error = "Mute Links: no link runs into input " + std::to_string(to_port) + " of " + tn->type; return false; }
+  if (wire->muted == muted) { error = std::string("Mute Links: the link is already ") + (muted ? "muted" : "active"); return false; }
+  Snapshot();
+  wire->muted = muted;
+  MarkDirty(to);
+  SetModified();
+  return true;
 }
 
 // ---------------------------------------------------------------------

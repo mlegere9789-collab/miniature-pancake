@@ -679,6 +679,142 @@ void AddMisc() {
   }
 }
 
+// ---------------------------------------------------------------------------------------------- Surface, Curve (dash, boxes)
+
+// The right-hand normal of a closed polygon's point order (Newell), unit length; false for a degenerate polygon.
+bool PolygonNormal(const std::vector<Point3d>& pts, Vector3d& n) {
+  Vector3d s(0, 0, 0);
+  for (size_t i = 0; i < pts.size(); ++i) {
+    const Point3d& a = pts[i];
+    const Point3d& b = pts[(i + 1) % pts.size()];
+    s.x += (a.y - b.y) * (a.z + b.z); s.y += (a.z - b.z) * (a.x + b.x); s.z += (a.x - b.x) * (a.y + b.y);
+  }
+  const double l = Len(s);
+  if (!(l > 1e-300)) return false;
+  n = Vector3d(s.x / l, s.y / l, s.z / l);
+  return true;
+}
+
+void AddGeometryExtras() {
+  Registry& r = Registry::Get();
+  {
+    NodeDef d; d.name = "Is Planar"; d.nick = "IsPlanar"; d.category = "Surface"; d.subcategory = "Analysis";
+    d.description = "True when every point of a surface lies within the tolerance of one plane; Plane is that plane (through a point of the surface, normal along the surface normal). "
+                    "A surface that is not planar gives False and no plane.";
+    d.inputs = {In("Surface", Kind::Surface), In("Tolerance", Kind::Number, Access::Item, Value::Number(1e-6))};
+    d.outputs = {Out("Planar", Kind::Boolean), Out("Plane", Kind::Plane)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).surface) { c.Fail("Is Planar needs a surface"); return; }
+      const double tol = std::max(1e-12, c.Num(1, 1e-6));
+      ON_Plane plane;
+      const bool planar = c.In(0).surface->raw().IsPlanar(&plane, tol);
+      c.Out(0, Value::Boolean(planar));
+      if (planar) c.Out(1, Value::PlaneV(Plane::FromON(plane)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Dash Pattern"; d.nick = "Dash"; d.category = "Curve"; d.subcategory = "Division";
+    d.description = "Cuts a curve into dashes along its length. Pattern lists the lengths dash, gap, dash, gap, ... and repeats; a pattern with an odd count repeats twice over, "
+                    "so [2] means dash 2, gap 2. The last dash is cut off where the curve ends. A negative length, a pattern whose dashes all have length 0, or more than 20000 dashes is flagged.";
+    d.inputs = {In("Curve", Kind::Curve), In("Pattern", Kind::Number, Access::List)};
+    d.outputs = {Out("Dashes", Kind::Curve)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).curve) { c.Fail("Dash Pattern needs a curve"); return; }
+      std::vector<double> pat;
+      for (const Value& v : c.List(1)) { double x; if (v.AsNumber(x)) pat.push_back(x); }
+      if (pat.empty()) { c.Fail("Dash Pattern needs a pattern of lengths"); return; }
+      double dash_sum = 0;
+      for (size_t i = 0; i < pat.size(); ++i) {
+        if (!(pat[i] >= 0) || !std::isfinite(pat[i])) { c.Fail("Dash Pattern lengths must be 0 or more"); return; }
+        if (i % 2 == 0 || pat.size() % 2 == 1) dash_sum += pat[i];
+      }
+      if (!(dash_sum > 0)) { c.Fail("Dash Pattern: every dash of the pattern has length 0"); return; }
+      const kernel::NurbsCurve& crv = *c.In(0).curve;
+      const double total = crv.LengthToTolerance(1e-9);
+      if (!(total > 0) || !std::isfinite(total)) { c.Fail("Dash Pattern: the curve has no length"); return; }
+      const kernel::Interval dm = crv.Domain();
+      auto param_at = [&](double s) {
+        if (s <= 0) return dm.min;
+        if (s >= total) return dm.max;
+        return crv.ParameterAtArcLength(s, 1e-9);
+      };
+      std::vector<Value> dashes;
+      double pos = 0;
+      for (size_t k = 0; pos < total; ++k) {
+        const double len = pat[k % pat.size()];
+        const bool is_dash = k % 2 == 0;
+        if (is_dash && len > 0) {
+          if (dashes.size() >= 20000) { c.Fail("Dash Pattern is limited to 20000 dashes"); return; }
+          const double t0 = param_at(pos), t1 = param_at(std::min(pos + len, total));
+          kernel::NurbsCurve piece = crv;
+          if (t1 > t0 && piece.Trim(t0, t1) != kernel::Result::Failed) dashes.push_back(Value::Curve(piece));
+        }
+        pos += len;
+      }
+      c.OutList(0, dashes);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Box Rectangle"; d.nick = "BoxRec"; d.category = "Surface"; d.subcategory = "Primitive";
+    d.description = "A closed solid box from a rectangle and a height: the rectangle is pushed by Height along its right-hand normal (the rectangle's corners counter-clockwise seen from the normal; "
+                    "a negative Height pushes the other way). Any closed planar curve gives the prism over it. An open or non-planar curve and a zero height are flagged.";
+    d.inputs = {In("Rectangle", Kind::Curve), In("Height", Kind::Number, Access::Item, Value::Number(10))};
+    d.outputs = {Out("Box", Kind::Brep)};
+    d.eval = [](EvalContext& c) {
+      bl::Poly poly;
+      if (!c.In(0).curve || !bl::CurvePoly(c.In(0), poly)) { c.Fail("Box Rectangle needs a rectangle curve"); return; }
+      const double h = c.Num(1, 10);
+      if (!(std::fabs(h) > 1e-12)) { c.Fail("Box Rectangle needs a height other than 0"); return; }
+      ON_Plane plane;
+      Vector3d n;
+      if (!c.In(0).curve->raw().IsClosed() || !c.In(0).curve->raw().IsPlanar(&plane, 1e-6) || !PolygonNormal(poly.pts, n)) {
+        c.Fail("Box Rectangle needs a closed planar curve");
+        return;
+      }
+      try {
+        c.Out(0, Value::BrepV(kernel::Brep::Extrude(*c.In(0).curve, Vector3d(n.x * h, n.y * h, n.z * h), true)));
+      } catch (const std::exception& e) {
+        c.Fail(std::string("Box Rectangle could not build the box: ") + e.what());
+      }
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Center Box"; d.nick = "CBox"; d.category = "Surface"; d.subcategory = "Primitive";
+    d.description = "A closed solid box centred on the origin of a plane: X Size along the plane's X axis, Y Size along its Y axis and Z Size along its normal, each measured across the whole box "
+                    "(half on each side of the origin). The plane's axes are taken as perpendicular unit directions. A size of 0 or less is flagged.";
+    d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("X Size", Kind::Number, Access::Item, Value::Number(10)),
+                In("Y Size", Kind::Number, Access::Item, Value::Number(10)), In("Z Size", Kind::Number, Access::Item, Value::Number(10))};
+    d.outputs = {Out("Box", Kind::Brep)};
+    d.eval = [](EvalContext& c) {
+      const Plane pl = c.PlaneIn(0);
+      const double sx = c.Num(1, 10), sy = c.Num(2, 10), sz = c.Num(3, 10);
+      if (!(sx > 0) || !(sy > 0) || !(sz > 0)) { c.Fail("Center Box needs sizes above 0"); return; }
+      const Vector3d ux = pl.x, uy = pl.y;
+      const double lx = Len(ux), ly = Len(uy);
+      if (!(lx > 0) || !(ly > 0)) { c.Fail("The plane is degenerate"); return; }
+      const Vector3d ex(ux.x / lx, ux.y / lx, ux.z / lx), ey(uy.x / ly, uy.y / ly, uy.z / ly);
+      Vector3d n = Cross(ex, ey);
+      const double nl = Len(n);
+      if (!(nl > 1e-12)) { c.Fail("The plane is degenerate"); return; }
+      n = Vector3d(n.x / nl, n.y / nl, n.z / nl);
+      const double hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      auto at = [&](double u, double v, double w) {
+        return Point3d(pl.origin.x + ex.x * u + ey.x * v + n.x * w, pl.origin.y + ex.y * u + ey.y * v + n.y * w, pl.origin.z + ex.z * u + ey.z * v + n.z * w);
+      };
+      const kernel::NurbsCurve rect = bl::PolyCurve({at(-hx, -hy, -hz), at(hx, -hy, -hz), at(hx, hy, -hz), at(-hx, hy, -hz)}, true);
+      try {
+        c.Out(0, Value::BrepV(kernel::Brep::Extrude(rect, Vector3d(n.x * sz, n.y * sz, n.z * sz), true)));
+      } catch (const std::exception& e) {
+        c.Fail(std::string("Center Box could not build the box: ") + e.what());
+      }
+    };
+    r.Add(d);
+  }
+}
+
 // ------------------------------------------------------------------------------------------------------------------ Mesh
 
 void AddMesh() {
@@ -750,6 +886,7 @@ void RegisterSq6Nodes() {
   AddSets();
   AddVector();
   AddMisc();
+  AddGeometryExtras();
   AddMesh();
 }
 
