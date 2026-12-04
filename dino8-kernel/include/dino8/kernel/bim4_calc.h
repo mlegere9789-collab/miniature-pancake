@@ -522,6 +522,16 @@ inline std::vector<double> ApplySlopeFromReference(const std::vector<P2>& pts, c
     if (dist[i] >= 0) out[i] = z[reference] + slope * dist[i];
   return out;
 }
+// A new branch added to a sloped route inherits the route's slope: its far end is at the junction elevation plus slope x (plan length of the branch), the same rule the
+// network gets from ApplySlopeFromReference() when the slope is applied from the reference node. AddBranchInheritingSlope appends the branch end point to the network and
+// returns the elevations of all points, the new one last; an invalid junction index gives an empty list.
+inline double InheritedBranchElevation(double z_junction, double route_slope, double branch_plan_length) { return z_junction + route_slope * branch_plan_length; }
+inline std::vector<double> AddBranchInheritingSlope(const std::vector<P2>& pts, const std::vector<double>& z, int junction, P2 branch_end, double route_slope) {
+  if (junction < 0 || static_cast<size_t>(junction) >= pts.size() || z.size() != pts.size()) return {};
+  std::vector<double> out = z;
+  out.push_back(InheritedBranchElevation(z[static_cast<size_t>(junction)], route_slope, std::hypot(branch_end.x - pts[static_cast<size_t>(junction)].x, branch_end.y - pts[static_cast<size_t>(junction)].y)));
+  return out;
+}
 inline int LowestPoint(const std::vector<double>& z) {
   int k = 0;
   for (size_t i = 1; i < z.size(); ++i)

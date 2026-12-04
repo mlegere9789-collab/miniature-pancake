@@ -201,3 +201,31 @@ D8_EXTRA_TEST(Sq6SplFormaDaylightReductionRatio) {
   try { GuidanceCheckWithReduction(proposed, existing, 27.0, 1.5); } catch (const std::invalid_argument&) { ratio = true; }
   d8test::Check(size && ratio, "a list of the wrong size and a ratio outside [0, 1] are refused");
 }
+
+// D8-ARCHICAD-MEP-0030 (new branches inherit the slope). A route of three plan points (0,0), (4,0), (8,0) with the slope 0.02 applied from the first node (elevation 1): elevations
+// 1, 1.08, 1.16. A new branch from the middle node to (4,3), plan length 3, inherits the slope: its end is at 1.08 + 0.02 x 3 = 1.14; a branch of plan length 5
+// to (4,-5) ends at 1.08 + 0.1 = 1.18. With the slope -0.01 applied from the same node the middle node is at 0.96 and the same branch (length 3) ends at 0.93. Applying the slope from
+// the reference to the extended network gives the same elevations (a second derivation). A junction index out of range gives no result.
+D8_EXTRA_TEST(Sq6SplMepNewBranchInheritsTheSlope) {
+  using namespace dino8::kernel::bim4;
+  using dino8::kernel::bim3::P2;
+  const std::vector<P2> pts = {{0, 0}, {4, 0}, {8, 0}};
+  const std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}};
+  const std::vector<double> z = ApplySlopeFromReference(pts, {1.0, 1.0, 1.0}, edges, 0, 0.02);
+  d8test::Check(Near(z[1], 1.08, 1e-12) && Near(z[2], 1.16, 1e-12), "the route rises 0.02 per metre from the reference: 1, 1.08, 1.16");
+  const std::vector<double> ext = AddBranchInheritingSlope(pts, z, 1, {4, 3}, 0.02);
+  d8test::Check(ext.size() == 4 && Near(ext[3], 1.14, 1e-12) && Near(ext[0], 1.0, 1e-15) && Near(ext[2], 1.16, 1e-15), "a branch of 3 m from the middle node ends at 1.08 + 0.06 = 1.14, the other elevations are kept");
+  const std::vector<double> ext2 = AddBranchInheritingSlope(pts, z, 1, {4, -5}, 0.02);
+  d8test::Check(ext2.size() == 4 && Near(ext2[3], 1.18, 1e-12), "a branch of 5 m ends at 1.18");
+  std::vector<P2> pts3 = pts;
+  pts3.push_back({4, 3});
+  std::vector<std::pair<int, int>> edges3 = edges;
+  edges3.push_back({1, 3});
+  const std::vector<double> again = ApplySlopeFromReference(pts3, {1.0, 1.0, 1.0, 1.0}, edges3, 0, 0.02);
+  d8test::Check(Near(again[3], ext[3], 1e-12), "applying the slope from the reference to the network with the branch gives the same elevation");
+  const std::vector<double> zn = ApplySlopeFromReference(pts, {1.0, 1.0, 1.0}, edges, 0, -0.01);
+  const std::vector<double> extn = AddBranchInheritingSlope(pts, zn, 1, {4, 3}, -0.01);
+  d8test::Check(Near(zn[1], 0.96, 1e-12) && Near(extn[3], 0.93, 1e-12), "a falling route (-0.01): the middle node at 0.96, the 3 m branch ends at 0.93");
+  d8test::Check(AddBranchInheritingSlope(pts, z, 7, {4, 3}, 0.02).empty() && AddBranchInheritingSlope(pts, z, -1, {4, 3}, 0.02).empty(), "a junction index out of range gives no result");
+  d8test::Check(!Near(ext[3], z[1], 1e-3), "negative control: the branch end is not at the junction elevation");
+}
