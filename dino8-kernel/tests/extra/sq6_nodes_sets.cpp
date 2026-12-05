@@ -46,6 +46,20 @@ D8_EXTRA_TEST(Sq6NodesLongestListRepeatsLast) {
     Chk(SameStrs(Strs(r, 0), {"x", "x", "x"}) && SameStrs(Strs(r, 1), {"10", "20", "30"}), "B longer: A = [x] becomes [x, x, x]");
   }
   {
+    // H7 hardening. A two-item list A is continued with ITS OWN last item (not its first, not B's): A = [1, 2], B = [a, b, c, d]
+    // -> A' = [1, 2, 2, 2]. An empty List A (nothing to repeat) stays empty, B is unchanged and the node warns.
+    Rig r("Longest List");
+    r.FeedNums(0, {1, 2});
+    r.FeedList(1, {T("a"), T("b"), T("c"), T("d")});
+    r.Solve();
+    Chk(SameStrs(Strs(r, 0), {"1", "2", "2", "2"}) && SameStrs(Strs(r, 1), {"a", "b", "c", "d"}), "A = [1,2] against four items becomes [1,2,2,2], B unchanged: " + Show(Strs(r, 0)));
+    Rig e("Longest List");
+    e.FeedNums(1, {1, 2});
+    e.Solve();
+    Chk(e.Out(0).ItemCount() == 0 && SameStrs(Strs(e, 1), {"1", "2"}) && !e.node->warning.empty() && e.node->error.empty(),
+        "an empty List A stays empty, B is unchanged and the node warns without an error");
+  }
+  {
     Rig r("Longest List");
     r.FeedNums(0, {1, 2});
     r.FeedNums(1, {7, 8});
@@ -112,6 +126,13 @@ D8_EXTRA_TEST(Sq6NodesWeaveByPattern) {
     auto r = weave({0, 3}, {1, 2}, {10}, nullptr);
     r->Solve();
     Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, "a pattern entry naming stream 3 is flagged and gives no output");
+    auto neg = weave({0, -1}, {1, 2}, {10}, nullptr);
+    neg->Solve();
+    Chk(!neg->node->error.empty() && neg->Out(0).ItemCount() == 0, "a pattern entry naming stream -1 is flagged and gives no output");
+    // H7 hardening. A fractional pattern entry is read as the nearest stream number: 0.6 -> stream 1 gives [10] (a truncation to 0 would give [1]).
+    auto fr = weave({0.6}, {1}, {10}, nullptr);
+    fr->Solve();
+    Chk(SameNums(fr->Numbers(0), {10}, 0.0), "pattern entry 0.6 is rounded to stream 1: " + Join(fr->Numbers(0)));
     Rig empty("Weave");
     empty.FeedNums(1, {1, 2});
     empty.Solve();
@@ -161,6 +182,16 @@ D8_EXTRA_TEST(Sq6NodesRepeatDataToLength) {
     e.Set(1, I(3));
     e.Solve();
     Chk(!e.node->error.empty() && e.Out(0).ItemCount() == 0, "empty data with a positive length is flagged and gives no output");
+    // H7 hardening. Empty data with length 0 is an empty list without an error; a length above the 1000000 limit is flagged.
+    Rig z("Repeat Data");
+    z.Set(1, I(0));
+    z.Solve();
+    Chk(z.node->error.empty() && z.Out(0).ItemCount() == 0, "empty data with length 0 gives an empty list and no error");
+    Rig big("Repeat Data");
+    big.FeedNums(0, {1});
+    big.Set(1, I(1000001));
+    big.Solve();
+    Chk(!big.node->error.empty() && big.Out(0).ItemCount() == 0, "a length of 1000001 is over the limit: flagged, no output");
   }
 }
 
@@ -194,6 +225,35 @@ D8_EXTRA_TEST(Sq6NodesSetIntersectionBothOnly) {
     r.FeedList(1, {P(1, 1, 1)});
     r.Solve();
     Chk(r.Items(0).size() == 1 && PointIs(r.Items(0)[0], 1, 1, 1), "points are compared by coordinates");
+  }
+  {
+    // H7 hardening. Points that differ in exactly ONE coordinate are different points; equal points match.
+    const Value a = P(1, 2, 3);
+    const Value off[] = {P(0, 2, 3), P(1, 0, 3), P(1, 2, 0)};
+    for (const Value& o : off) {
+      Rig r("Set Intersection");
+      r.FeedList(0, {a});
+      r.FeedList(1, {o});
+      r.Solve();
+      Chk(r.Out(0).ItemCount() == 0, "points that differ in one coordinate are not the same point");
+    }
+    Rig same("Set Intersection");
+    same.FeedList(0, {a});
+    same.FeedList(1, {off[0], off[1], off[2], P(1, 2, 3)});
+    same.Solve();
+    Chk(same.Items(0).size() == 1 && PointIs(same.Items(0)[0], 1, 2, 3), "the equal point among three near misses is found");
+    // numbers compare by value exactly: 1 and 1.0000001 are different numbers
+    Rig num("Set Intersection");
+    num.FeedNums(0, {1, 1.0000001});
+    num.FeedNums(1, {1.0000001});
+    num.Solve();
+    Chk(SameNums(num.Numbers(0), {1.0000001}, 0.0), "1 and 1.0000001 are different numbers: " + Join(num.Numbers(0)));
+    // text compares by content: "ab" and "cd" have the same length, "cd" is the only common item
+    Rig txt("Set Intersection");
+    txt.FeedList(0, {T("ab"), T("cd")});
+    txt.FeedList(1, {T("cd"), T("ac")});
+    txt.Solve();
+    Chk(SameStrs(Strs(txt, 0), {"cd"}), "texts of equal length are compared by content: " + Show(Strs(txt, 0)));
   }
   {
     Rig r("Set Intersection");
@@ -265,6 +325,28 @@ D8_EXTRA_TEST(Sq6NodesDeleteDuplicatePointsWithinTolerance) {
     Chk(r.Items(0).size() == 1, "points on either side of a cell edge, 0.0008 apart, still merge");
   }
   {
+    // H7 hardening. A pair 0.0008 apart across a grid-cell edge merges in EVERY axis and in BOTH list orders (tolerance 0.001):
+    // the low point first and the high point first, along x, y and z.
+    const double lo = 0.00099, hi = 0.00179;
+    for (int axis = 0; axis < 3; ++axis)
+      for (int order = 0; order < 2; ++order) {
+        Point3d a(0, 0, 0), b(0, 0, 0);
+        (axis == 0 ? a.x : axis == 1 ? a.y : a.z) = order == 0 ? lo : hi;
+        (axis == 0 ? b.x : axis == 1 ? b.y : b.z) = order == 0 ? hi : lo;
+        Rig r("Delete Duplicate Points");
+        r.FeedList(0, {Value::Point(a), Value::Point(b)});
+        r.Set(1, N(0.001));
+        r.Solve();
+        Chk(r.Items(0).size() == 1 && SameNums(r.Numbers(1), {0, 0}, 0.0) && SameNums(r.Numbers(2), {2}, 0.0),
+            "a pair 0.0008 apart across a cell edge merges (axis " + std::to_string(axis) + ", order " + std::to_string(order) + ")");
+      }
+    // Default Tolerance is 0.001: points 0.0005 apart merge, points 0.002 apart do not.
+    Rig d("Delete Duplicate Points");
+    d.FeedList(0, {P(0, 0, 0), P(0.0005, 0, 0), P(0.0025, 0, 0)});
+    d.Solve();
+    Chk(SameNums(d.Numbers(1), {0, 0, 1}, 0.0), "with no tolerance typed the default 0.001 merges 0.0005 and keeps 0.002 apart: " + Join(d.Numbers(1)));
+  }
+  {
     Rig r("Delete Duplicate Points");
     r.FeedList(0, {P(1, 2, 3), P(1, 2, 3), P(1, 2, 3.0000001)});
     r.Set(1, N(0));
@@ -326,7 +408,14 @@ D8_EXTRA_TEST(Sq6NodesConcatenatePlaceholders) {
     n.Solve();
     Chk(SameStrs(Strs(n, 0), {"0.3|0.333333333333333"}), "numbers print with 15 significant digits: " + Show(Strs(n, 0)));
   }
-  const char* bad[] = {"{3}", "{0}{x}", "}", "{0"};
+  {
+    // H7 hardening. Default Format is "{0}": with only A = 5 typed the result is "5".
+    Rig d("Concatenate");
+    d.Set(1, N(5));
+    d.Solve();
+    Chk(SameStrs(Strs(d, 0), {"5"}), "the default format {0} gives the text of input A: " + Show(Strs(d, 0)));
+  }
+  const char* bad[] = {"{3}", "{0}{x}", "}", "{0", "{}", "{ 0}", "{-1}", "{0,5}", "ab{"};
   for (const char* fmt : bad) {
     Rig r("Concatenate");
     r.Set(0, T(fmt));
@@ -355,6 +444,12 @@ D8_EXTRA_TEST(Sq6NodesTextCaseUpperLowerTitle) {
       {"naive caf\xC3\xA9 BAR", "NAIVE CAF\xC3\xA9 BAR", "naive caf\xC3\xA9 bar", "Naive Caf\xC3\xA9 Bar"},
       {"", "", "", ""},
       {"MiXeD123abc", "MIXED123ABC", "mixed123abc", "Mixed123abc"},
+      // H7 hardening. The ASCII letter range ends exactly at a/z and A/Z; the neighbours @ [ ` { are not letters and stay as they are.
+      // Title: a, z, A, Z in one word give A z a z; after the space z starts a word (Z) and the Z after it is lower (z).
+      {"azAZ@[`{ zZ", "AZAZ@[`{ ZZ", "azaz@[`{ zz", "Azaz@[`{ Zz"},
+      // Word starts after a tab, a line feed and an underscore; a letter after a non-ASCII byte also starts a word (only A-Z a-z are letters).
+      {"ab\tcd\nef_gh", "AB\tCD\nEF_GH", "ab\tcd\nef_gh", "Ab\tCd\nEf_Gh"},
+      {"\xC3\xA9tude \xC3\x89" "COLE", "\xC3\xA9TUDE \xC3\x89" "COLE", "\xC3\xA9tude \xC3\x89" "cole", "\xC3\xA9Tude \xC3\x89" "Cole"},
   };
   for (const Row& row : rows) {
     Rig r("Text Case");
@@ -399,6 +494,29 @@ D8_EXTRA_TEST(Sq6NodesFlipMatrixTransposes) {
     Chk(Dump(r.Out(0)) == "{0}[a,d];{1}[b,e];{2}[c,f]", "2x3 matrix with nested paths: " + Dump(r.Out(0)));
   }
   {
+    // H7 hardening. A LATER branch that is longer than the first is flagged too ({0}=[1,2], {1}=[3,4,5]); a single branch [7,8,9]
+    // flips to three branches of one item ({0}=[7], {1}=[8], {2}=[9]); three one-item branches flip to ONE branch {0}=[4,5,6].
+    Tree longer;
+    longer.Add(N(1), {0}); longer.Add(N(2), {0});
+    longer.Add(N(3), {1}); longer.Add(N(4), {1}); longer.Add(N(5), {1});
+    Rig lr("Flip Matrix");
+    lr.Feed(0, longer);
+    lr.Solve();
+    Chk(!lr.node->error.empty() && lr.Out(0).ItemCount() == 0, "a later branch that is longer than the first is flagged and gives no output");
+    Tree row;
+    row.Add(N(7), {0}); row.Add(N(8), {0}); row.Add(N(9), {0});
+    Rig rr("Flip Matrix");
+    rr.Feed(0, row);
+    rr.Solve();
+    Chk(Dump(rr.Out(0)) == "{0}[7];{1}[8];{2}[9]", "a single branch flips to one item per branch: " + Dump(rr.Out(0)));
+    Tree col;
+    col.Add(N(4), {0}); col.Add(N(5), {1}); col.Add(N(6), {2});
+    Rig cr("Flip Matrix");
+    cr.Feed(0, col);
+    cr.Solve();
+    Chk(Dump(cr.Out(0)) == "{0}[4,5,6]", "three one-item branches flip to one branch: " + Dump(cr.Out(0)));
+  }
+  {
     Tree t;
     t.Add(N(1), {0}); t.Add(N(2), {0});
     t.Add(N(3), {1});
@@ -430,6 +548,11 @@ D8_EXTRA_TEST(Sq6NodesShiftPathsAddsOffset) {
     r.Set(1, I(0));
     r.Solve();
     Chk(Dump(r.Out(0)) == Dump(t), "Offset 0 leaves the tree as it was");
+    // H7 hardening. The default Offset is 0: with no offset typed the tree comes out as it went in.
+    Rig dflt("Shift Paths");
+    dflt.Feed(0, t);
+    dflt.Solve();
+    Chk(Dump(dflt.Out(0)) == Dump(t), "with no Offset typed the tree is unchanged (default Offset 0)");
   }
   {
     Tree u;
@@ -468,6 +591,35 @@ D8_EXTRA_TEST(Sq6NodesTextParameterKeepsText) {
   bool raw_control = false;
   for (unsigned char ch : json) if (ch < 0x20) raw_control = true;
   Chk(!json.empty() && !raw_control, "the saved .dflow text holds no unescaped control character (RFC 8259 section 7)");
+  {
+    // H7 hardening. More awkward text, byte for byte through solve, save and reload: leading and trailing spaces (not trimmed), the control
+    // characters U+0002 U+0008 (backspace) U+000B U+000C (form feed) U+001F and DEL, a 4-byte UTF-8 emoji (U+1F600), Hebrew and Arabic
+    // right-to-left runs, and an embedded NUL byte.
+    const std::string awkward = std::string("  padded \x02\x08\x0b\x0c\x1f\x7f \xF0\x9F\x98\x80 \xD7\xA9\xD7\x9C\xD7\x95\xD7\x9D \xD8\xB3\xD9\x84\xD8\xA7\xD9\x85 nul") +
+                                std::string(1, '\0') + "end  ";
+    Rig a("Text");
+    a.Set(0, T(awkward));
+    std::string ajson;
+    BothWays(a, "Text parameter, awkward characters", [&](Rig& x, const std::string& w) {
+      Chk(x.Items(0).size() == 1 && x.Items(0)[0].kind == Kind::Text && x.Items(0)[0].text == awkward, w + ": the output is the typed text, byte for byte");
+    });
+    a.Reload(&ajson);
+    bool raw = false;
+    for (unsigned char ch : ajson) if (ch < 0x20) raw = true;
+    Chk(!ajson.empty() && !raw, "the saved .dflow text of the awkward text holds no unescaped control character");
+    const std::string spaces = "   ";
+    Rig sp("Text");
+    sp.Set(0, T(spaces));
+    BothWays(sp, "Text parameter, only spaces", [&](Rig& x, const std::string& w) {
+      Chk(x.Items(0).size() == 1 && x.Items(0)[0].text == spaces, w + ": a text of three spaces is not trimmed");
+    });
+    // a wired list with awkward items goes through save and reload item by item
+    Rig wl("Text");
+    wl.FeedList(0, {T("tab\there"), T(" lead"), T("trail "), T("q\"b\\s")});
+    BothWays(wl, "Text parameter, wired list", [&](Rig& x, const std::string& w) {
+      Chk(SameStrs(Strs(x, 0), {"tab\there", " lead", "trail ", "q\"b\\s"}), w + ": the wired texts pass through unchanged");
+    });
+  }
   Rig other("Text");
   other.Set(0, T("another"));
   other.Solve();

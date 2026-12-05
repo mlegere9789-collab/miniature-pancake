@@ -518,7 +518,7 @@ void AddVector() {
   {
     NodeDef d; d.name = "Rectangular"; d.nick = "Grid"; d.category = "Vector"; d.subcategory = "Grid";
     d.description = "A rectangular grid centred on the origin of a plane: Extent X and Extent Y count the cells on EACH side of the origin, so the grid has 2*Extent X by 2*Extent Y cells "
-                    "of Size X by Size Y and (2*Extent X + 1) by (2*Extent Y + 1) points. Cells are closed 4-corner polylines, points and cells are returned row by row "
+                    "of Size X by Size Y and (2*Extent X + 1) by (2*Extent Y + 1) points. Cells are closed 4-corner polylines wound counter-clockwise seen from the plane's normal, starting at the corner with the lowest indices; points and cells are returned row by row "
                     "(one branch {j} per row along the plane's Y axis, items running along X). Extents are limited to 100.";
     d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("Size X", Kind::Number, Access::Item, Value::Number(1)),
                 In("Size Y", Kind::Number, Access::Item, Value::Number(1)), In("Extent X", Kind::Integer, Access::Item, Value::Integer(2)),
@@ -987,7 +987,7 @@ void AddBrepComponents() {
 
   {
     NodeDef d; d.name = "Split Brep"; d.nick = "SplitB"; d.category = "Intersect"; d.subcategory = "Shape";
-    d.description = "Cuts a solid Brep with cutters, one cutter after the other: a plane splits every piece into the part on each side of the plane (the side its normal points to is the second part), "
+    d.description = "Cuts a solid Brep with cutters, one cutter after the other: a plane splits every piece into the part on each side of the plane (the part on the side its normal points to comes first, the part on the other side second), "
                     "a closed solid cutter splits every piece into the part outside it and the part inside it. A cutter that misses a piece leaves it whole. Parts that fall apart into separate bodies are listed as separate pieces. "
                     "Together the pieces fill the original solid (cuts by planes that cross each other are as exact as the kernel's repeated plane split, about 2e-6 in volume). Cutters must be planes or Breps.";
     d.inputs = {In("Brep", Kind::Brep), In("Cutters", Kind::Any, Access::List)};
