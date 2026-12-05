@@ -68,6 +68,45 @@ D8_EXTRA_TEST(Sq6GeoSmoothCurveAveragesControlPointsByTheFactorOnTheChosenAxesAn
   bool threw = false;
   try { SmoothCurveControlPoints(none, 1.5); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a factor above 1 is rejected");
+
+  // H7 hardening. Factor 1/4: (1 - f) p + f mean with f = 1/4 over the OLD points, ends fixed: i=1: 3/4 (1,3,2) + 1/4 (1,0,0) = (1, 2.25, 1.5); i=2: 3/4 (2,0,0) + 1/4 (2,3,2) = (2, 0.75, 0.5);
+  // i=3: 3/4 (3,3,2) + 1/4 (3,0,0) = (3, 2.25, 1.5) (a swap of f and 1 - f would give 1/4 p + 3/4 mean).
+  NurbsCurve quarter = original;
+  SmoothCurveControlPoints(quarter, 0.25);
+  const Point3d want_q[5] = {P(0, 0, 0), P(1, 2.25, 1.5), P(2, 0.75, 0.5), P(3, 2.25, 1.5), P(4, 0, 0)};
+  dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, quarter.ControlPointAt(i).DistanceTo(want_q[i]));
+  d8test::Check(dev < 1e-12, Msg("H7: factor 1/4 keeps 3/4 of the old position", dev).c_str());
+  // Only z enabled: z becomes (0, 1, 1, 1, 0) (factor 1/2 over (0, 2, 0, 2, 0)), x and y keep their old values.
+  NurbsCurve only_z = original;
+  SmoothCurveControlPoints(only_z, 0.5, false, false, true);
+  const Point3d want_z[5] = {P(0, 0, 0), P(1, 3, 1), P(2, 0, 1), P(3, 3, 1), P(4, 0, 0)};
+  dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, only_z.ControlPointAt(i).DistanceTo(want_z[i]));
+  d8test::Check(dev < 1e-12, Msg("H7: with only z enabled, x and y keep their old values", dev).c_str());
+  // Only x enabled on a curve whose x is not already evenly spread: x = (0, 4, 1, 5, 2), factor 1, ends fixed: x_i becomes the mean of its old neighbours: (0, 0.5, 4.5, 1.5, 2); y = (0,1,2,3,4) stays.
+  NurbsCurve skew = NurbsCurve::FromControlPoints({P(0, 0, 0), P(4, 1, 0), P(1, 2, 0), P(5, 3, 0), P(2, 4, 0)}, 3);
+  SmoothCurveControlPoints(skew, 1.0, true, false, false);
+  const Point3d want_x[5] = {P(0, 0, 0), P(0.5, 1, 0), P(4.5, 2, 0), P(1.5, 3, 0), P(2, 4, 0)};
+  dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, skew.ControlPointAt(i).DistanceTo(want_x[i]));
+  d8test::Check(dev < 1e-12, Msg("H7: with only x enabled the x coordinates become the means of the old neighbours", dev).c_str());
+  // Two control points: with the ends fixed nothing can move; free ends with factor 1 move each onto its only neighbour (they swap).
+  NurbsCurve two = NurbsCurve::FromControlPoints({P(0, 0, 0), P(2, 0, 0)}, 1);
+  d8test::Check(SmoothCurveControlPoints(two, 0.5) == Result::NoOpAlreadySatisfied && Near(two.ControlPointAt(0), P(0, 0, 0), 0.0) && Near(two.ControlPointAt(1), P(2, 0, 0), 0.0), "H7: two control points with fixed ends: nothing moves");
+  d8test::Check(SmoothCurveControlPoints(two, 1.0, true, true, true, false) == Result::Ok && Near(two.ControlPointAt(0), P(2, 0, 0), 1e-12) && Near(two.ControlPointAt(1), P(0, 0, 0), 1e-12), "H7: two free control points with factor 1 swap");
+  // A rational curve keeps its weights and moves its Euclidean control points by the same rule.
+  NurbsCurve rat = original;
+  rat.SetWeightKeepingPositionAt(1, 2.0);
+  rat.SetWeightKeepingPositionAt(3, 0.5);
+  d8test::Check(SmoothCurveControlPoints(rat, 0.5) == Result::Ok, "H7: a rational curve can be smoothed");
+  dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, rat.ControlPointAt(i).DistanceTo(want[i]));
+  d8test::Check(dev < 1e-12 && rat.IsRational() && std::fabs(rat.WeightAt(1) - 2.0) < 1e-15 && std::fabs(rat.WeightAt(2) - 1.0) < 1e-15 && std::fabs(rat.WeightAt(3) - 0.5) < 1e-15,
+                Msg("H7: the Euclidean control points follow the hand-averaged rule and the weights 1, 2, 1, 0.5, 1 are kept", dev).c_str());
+  bool nan_threw = false;
+  try { SmoothCurveControlPoints(none, std::nan("")); } catch (const std::invalid_argument&) { nan_threw = true; }
+  d8test::Check(nan_threw, "H7: a NaN factor is rejected");
 }
 
 // CURVE-0077 LineThroughPt: "Fit a best-fit line through points, control points or point-cloud points." Oracle: (1) four points (0,0) (1,0)
@@ -149,6 +188,21 @@ D8_EXTRA_TEST(Sq6GeoInsertLineIntoCurveReplacesTheSegmentBetweenTwoPointsByTheir
   NurbsCurve circle;
   circle_curve.GetNurbForm(circle.raw());
   d8test::Check(InsertLineIntoCurve(circle, 0.2, 0.6, keep) == Result::Failed, "a closed curve is refused");
+
+  // H7 hardening. Parameters at the ends of the domain are allowed ('strictly inside the ends or at them'). The polyline (0,0) (4,0) (4,3) (8,3) (8,0): from the start to the vertex (8,3) the chord is
+  // |(8,3)| = sqrt 73 and the tail (8,3) (8,0) is 3 long: sqrt 73 + 3 = 11.5440037; from the vertex (4,0) to the end the result is the two segments 4 + 4 = 8; from the start to the end it is the chord of length 8.
+  NurbsCurve head, tail, whole;
+  d8test::Check(InsertLineIntoCurve(poly, poly.Domain().min, t3, head) == Result::Ok && std::fabs(head.LengthToTolerance(1e-9) - (std::sqrt(73.0) + 3.0)) < 1e-7 && Near(head.PointAt(head.Domain().min), P(0, 0, 0), 1e-9) && Near(head.PointAt(head.Domain().max), P(8, 0, 0), 1e-9),
+                "H7: a parameter at the start of the domain replaces the head: sqrt 73 + 3");
+  d8test::Check(InsertLineIntoCurve(poly, t1, poly.Domain().max, tail) == Result::Ok && std::fabs(tail.LengthToTolerance(1e-9) - 8.0) < 1e-7 && Near(tail.PointAt(tail.Domain().min), P(0, 0, 0), 1e-9) && Near(tail.PointAt(tail.Domain().max), P(8, 0, 0), 1e-9),
+                "H7: a parameter at the end of the domain replaces the tail: 4 + 4");
+  d8test::Check(InsertLineIntoCurve(poly, poly.Domain().min, poly.Domain().max, whole) == Result::Ok && std::fabs(whole.LengthToTolerance(1e-9) - 8.0) < 1e-7 && whole.Degree() == 1, "H7: both ends: the chord (0,0) (8,0) of length 8");
+  // No silent degree change: the polyline stays degree 1 and the arc result keeps the arc's degree 2 (rational quadratic).
+  d8test::Check(out.Degree() == 1 && cut.Degree() == half.Degree(), "H7: the result keeps the degree of the input curve");
+  // The replaced part really is the straight chord: the middle of the new segment on the half circle is the midpoint of C(45 degrees) and C(90 degrees).
+  const Point3d c45 = P(5 * std::cos(kPi / 4), 5 * std::sin(kPi / 4), 0), c90 = P(0, 5, 0), chord_mid = P(0.5 * (c45.x + c90.x), 0.5 * (c45.y + c90.y), 0);
+  const double chord_gap = cut.ClosestPoint(chord_mid).DistanceTo(chord_mid);
+  d8test::Check(chord_gap < 1e-6, Msg("H7: the midpoint of the two picked points is on the new curve", chord_gap).c_str());
 }
 
 // CURVE-0057 HandleCurve: "Draw chained Bezier curves with editable tangent handles." Oracle: three anchors with handles give two cubic
@@ -207,6 +261,19 @@ D8_EXTRA_TEST(Sq6GeoHandleCurveIsTheChainOfCubicBezierSpansOfTheAnchorsAndHandle
   bool threw = false;
   try { HandleCurve({a[0]}); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "one anchor is not a curve");
+  // H7: the handles that belong to no span are ignored: the in handle of the first anchor and the out handle of the last one change nothing.
+  std::vector<BezierAnchor> ends_noise = a;
+  ends_noise[0].in_handle = Vector3d(7, -3, 2);
+  ends_noise[2].out_handle = Vector3d(-5, 4, 9);
+  const NurbsCurve noisy = HandleCurve(ends_noise);
+  double noise = 0.0;
+  for (int i = 0; i <= 40; ++i) noise = std::max(noise, noisy.PointAt(2.0 * i / 40.0).DistanceTo(c.PointAt(2.0 * i / 40.0)));
+  d8test::Check(noise < 1e-12 && noisy.ControlPointCount() == 7, Msg("H7: the first in handle and the last out handle belong to no span and are ignored", noise).c_str());
+  // The curve starts at the first anchor and ends at the last, and passes through the middle anchor at the parameter 1.
+  d8test::Check(c.PointAt(0.0).DistanceTo(a[0].point) < 1e-12 && c.PointAt(2.0).DistanceTo(a[2].point) < 1e-12 && c.PointAt(1.0).DistanceTo(a[1].point) < 1e-12, "H7: the curve runs through the anchors at the parameters 0, 1 and 2");
+  // Two anchors are one span (4 control points, domain [0, 1]).
+  const NurbsCurve one_span = HandleCurve({a[0], a[1]});
+  d8test::Check(one_span.ControlPointCount() == 4 && one_span.Domain().min == 0.0 && one_span.Domain().max == 1.0 && one_span.PointAt(0.0).DistanceTo(a[0].point) < 1e-12 && one_span.PointAt(1.0).DistanceTo(a[1].point) < 1e-12, "H7: two anchors make one cubic span over [0, 1]");
 }
 
 // CURVE-0146 StretchCrv: "select curve control points with a crossing window and move them to stretch the curve." Oracle: a degree 3
@@ -235,6 +302,26 @@ D8_EXTRA_TEST(Sq6GeoStretchCurveMovesOnlyTheControlPointsInsideTheWindowByTheOff
   bool threw = false;
   try { StretchCurve(untouched, P(3, 0, 0), P(1, 0, 0), Vector3d(0, 0, 1)); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a window with lo > hi is rejected");
+
+  // H7 hardening. The y and the z bounds of the window count: control points (i, 0, 0) except point 2 = (2, 3, 0) (outside in y) and point 3 = (3, 0, 3) (outside in z). The window
+  // [0.5, 4.5] x [-1, 1] x [-1, 1] holds the points 1 and 4 only; the offset (0.25, -0.5, 2) moves each by all three components exactly.
+  std::vector<Point3d> bent;
+  for (int i = 0; i < 6; ++i) bent.push_back(P(i, i == 2 ? 3.0 : 0.0, i == 3 ? 3.0 : 0.0));
+  NurbsCurve bc = NurbsCurve::FromControlPoints(bent, 3);
+  d8test::Check(StretchCurve(bc, P(0.5, -1, -1), P(4.5, 1, 1), Vector3d(0.25, -0.5, 2), &moved) == Result::Ok && moved == 2, "H7: only the two points inside in x, y and z move");
+  bool exact_bent = Near(bc.ControlPointAt(1), P(1.25, -0.5, 2), 0.0) && Near(bc.ControlPointAt(4), P(4.25, -0.5, 2), 0.0) && Near(bc.ControlPointAt(0), bent[0], 0.0) && Near(bc.ControlPointAt(2), bent[2], 0.0) && Near(bc.ControlPointAt(3), bent[3], 0.0) && Near(bc.ControlPointAt(5), bent[5], 0.0);
+  d8test::Check(exact_bent, "H7: moved points are shifted by the full offset (0.25, -0.5, 2) and the points outside in y or z stay exactly");
+  // A flat window (lo.x == hi.x) is legal and holds the control points on that plane; one hit moves.
+  NurbsCurve slab = original;
+  d8test::Check(StretchCurve(slab, P(2, -1, -1), P(2, 1, 1), Vector3d(0, 0, 1), &moved) == Result::Ok && moved == 1 && Near(slab.ControlPointAt(2), P(2, 0, 1), 0.0), "H7: a window of zero width in x is legal");
+  // A rational curve keeps its weights: the Euclidean control point moves by the offset.
+  NurbsCurve rat_c = original;
+  rat_c.SetWeightKeepingPositionAt(2, 2.0);
+  d8test::Check(StretchCurve(rat_c, P(1.5, -1, -1), P(2.5, 1, 1), Vector3d(0, 0, 1), &moved) == Result::Ok && moved == 1 && Near(rat_c.ControlPointAt(2), P(2, 0, 1), 1e-12) && std::fabs(rat_c.WeightAt(2) - 2.0) < 1e-15 && Near(rat_c.ControlPointAt(3), cp[3], 0.0),
+                "H7: a rational control point moves by the offset and keeps its weight");
+  // The window may be given in any position relative to the points: a window below all of them holds none.
+  NurbsCurve below = original;
+  d8test::Check(StretchCurve(below, P(-9, -9, -9), P(-8, -8, -8), Vector3d(1, 1, 1), &moved) == Result::NoOpAlreadySatisfied && moved == 0, "H7: a window below every control point moves none");
 }
 
 // CURVE-0027 CurveThroughSrfControlPt: "Fit curves through the rows or columns of surface control points to recover guide curves." Oracle: a
@@ -264,6 +351,26 @@ D8_EXTRA_TEST(Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn
   d8test::Check(s.PointAt(uv.x, uv.y).DistanceTo(s.ControlPointAt(1, 1)) > 0.01, "the surface does not pass through its interior control point (the curves are not isocurves)");
   NurbsSurface thin = NurbsSurface::FromControlGrid({P(0, 0, 0), P(0, 1, 0), P(1, 0, 0), P(1, 1, 0)}, 2, 2, 1, 1);
   d8test::Check(CurvesThroughSurfaceControlPoints(thin, true).size() == 2, "a 2 x 2 net gives two straight rows");
+
+  // H7 hardening. Each curve visits its control points IN NET ORDER: it starts at the first, ends at the last, and the closest-point parameters of the control points increase along it.
+  bool ordered = true;
+  for (size_t j = 0; j < rows.size(); ++j) {
+    ordered = ordered && rows[j].PointAt(rows[j].Domain().min).DistanceTo(s.ControlPointAt(0, static_cast<int>(j))) < 1e-9 && rows[j].PointAt(rows[j].Domain().max).DistanceTo(s.ControlPointAt(3, static_cast<int>(j))) < 1e-9;
+    for (int i = 0; i + 1 < 4; ++i) ordered = ordered && rows[j].ClosestPointParameter(s.ControlPointAt(i, static_cast<int>(j))) < rows[j].ClosestPointParameter(s.ControlPointAt(i + 1, static_cast<int>(j)));
+  }
+  for (size_t i = 0; i < cols.size(); ++i) {
+    ordered = ordered && cols[i].PointAt(cols[i].Domain().min).DistanceTo(s.ControlPointAt(static_cast<int>(i), 0)) < 1e-9 && cols[i].PointAt(cols[i].Domain().max).DistanceTo(s.ControlPointAt(static_cast<int>(i), 2)) < 1e-9;
+    for (int j = 0; j + 1 < 3; ++j) ordered = ordered && cols[i].ClosestPointParameter(s.ControlPointAt(static_cast<int>(i), j)) < cols[i].ClosestPointParameter(s.ControlPointAt(static_cast<int>(i), j + 1));
+  }
+  d8test::Check(ordered, "H7: every row and column runs from its first control point to its last in net order");
+  // The degree argument: degree 2 gives quadratics with one control point per data point, degree 1 the polyline through the row.
+  const auto quad = CurvesThroughSurfaceControlPoints(s, true, 2), poly = CurvesThroughSurfaceControlPoints(s, true, 1);
+  bool degrees = quad.size() == 3 && poly.size() == 3;
+  for (size_t j = 0; j < quad.size() && degrees; ++j)
+    degrees = quad[j].Degree() == 2 && quad[j].ControlPointCount() == 4 && poly[j].Degree() == 1 && poly[j].ControlPointCount() == 4;
+  d8test::Check(degrees, "H7: the degree argument sets the degree of every curve (2 and 1), one control point per data point");
+  // The data of a column of 3 points with degree 3 asked: the degree is reduced to 2 (points - 1), as for a short row.
+  d8test::Check(CurvesThroughSurfaceControlPoints(s, false, 3)[0].Degree() == 2, "H7: degree 3 over three points is reduced to 2");
 }
 
 // CURVE-0150 Sketch (smooth_polyline): "sketch freehand but get a polyline instead of a smooth curve when the Smooth option is off."
@@ -292,4 +399,23 @@ D8_EXTRA_TEST(Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhen
   try { SketchToCurve({P(0, 0, 0)}, false); } catch (const std::invalid_argument&) { threw = true; }
   try { SketchToCurve({P(0, 0, 0), P(0, 0, 0), P(1, 0, 0)}, true); } catch (const std::invalid_argument&) { threw2 = true; }
   d8test::Check(threw && threw2, "one sample and repeated samples are rejected");
+
+  // H7 hardening. Repeated consecutive samples are rejected without smoothing too, at the start and at the end of the list; a repeat that is not consecutive is allowed.
+  int rejected = 0;
+  try { SketchToCurve({P(0, 0, 0), P(0, 0, 0), P(1, 0, 0)}, false); } catch (const std::invalid_argument&) { ++rejected; }
+  try { SketchToCurve({P(0, 0, 0), P(1, 0, 0), P(1, 0, 0)}, false); } catch (const std::invalid_argument&) { ++rejected; }
+  try { SketchToCurve({P(0, 0, 0), P(1, 0, 0), P(1, 0, 0)}, true); } catch (const std::invalid_argument&) { ++rejected; }
+  try { SketchToCurve({P(2, 2, 2), P(2, 2, 2)}, false); } catch (const std::invalid_argument&) { ++rejected; }
+  d8test::Check(rejected == 4, "H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke");
+  const NurbsCurve back = SketchToCurve({P(0, 0, 0), P(1, 0, 0), P(0, 0, 0)}, false);
+  d8test::Check(back.Degree() == 1 && back.ControlPointCount() == 3 && Near(back.ControlPointAt(2), P(0, 0, 0), 0.0) && std::fabs(back.LengthToTolerance(1e-9) - 2.0) < 1e-9, "H7: a stroke that returns to an earlier sample is a polyline of length 2");
+  // Three samples with smoothing: a quadratic through the samples, 3 control points (degree = samples - 1 up to 3).
+  const NurbsCurve three = SketchToCurve({P(0, 0, 0), P(1, 1, 0), P(2, 0, 0)}, true);
+  d8test::Check(three.Degree() == 2 && three.ControlPointCount() == 3 && three.ClosestPoint(P(1, 1, 0)).DistanceTo(P(1, 1, 0)) < 1e-9 && three.PointAt(three.Domain().min).DistanceTo(P(0, 0, 0)) < 1e-12 && three.PointAt(three.Domain().max).DistanceTo(P(2, 0, 0)) < 1e-12,
+                "H7: three smooth samples give a quadratic through them");
+  // Two samples are one straight segment in either mode.
+  const NurbsCurve seg = SketchToCurve({P(0, 0, 0), P(3, 4, 0)}, true);
+  d8test::Check(seg.Degree() == 1 && seg.ControlPointCount() == 2 && std::fabs(seg.LengthToTolerance(1e-9) - 5.0) < 1e-9, "H7: two samples are one segment of length 5 in the smooth mode too");
+  // The smooth curve's first and last points are the first and last samples (it starts and ends where the stroke does).
+  d8test::Check(smooth.PointAt(smooth.Domain().min).DistanceTo(s.front()) < 1e-12 && smooth.PointAt(smooth.Domain().max).DistanceTo(s.back()) < 1e-12 && smooth.ControlPointCount() == 6, "H7: the smooth curve starts and ends at the stroke's ends with one control point per sample");
 }

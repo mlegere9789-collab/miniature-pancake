@@ -4,6 +4,7 @@
 // closed-form line directions.
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <map>
 #include <string>
 #include <vector>
@@ -299,6 +300,21 @@ D8_EXTRA_TEST(Sq6GeoLineOptionsGiveTheClosedFormEndPoints) {
   for (const ON_Line& t : pt) para_ok = para_ok && std::fabs(std::fabs(t.to.x) - 1.0) < 1e-6 && std::fabs(t.to.y - 1.0) < 1e-6;
   d8test::Check(para_ok, "tangent: from (0,-1,0) to the parabola y = x^2 the touch points are (+-1, 1)");
   d8test::Check(Point3d(LineVertical(P(1, 1, 1), 5.0).to).DistanceTo(P(1, 1, 6)) < 1e-12, "vertical: 5 up from (1,1,1)");
+  // H7: rotation about an arbitrary axis (Rodrigues: v cos a + (n x v) sin a + n (n . v)(1 - cos a)), reference length ignored, unit-normalised normal.
+  // Turning (1,0,1)/sqrt 2 by 90 degrees about +z keeps the z part and gives (0,1,1)/sqrt 2: with length 2 the end is (0, sqrt 2, sqrt 2).
+  d8test::Check(Point3d(LineFromAngle(P(0, 0, 0), Vector3d(1, 0, 1), kPi / 2, 2.0).to).DistanceTo(P(0, std::sqrt(2.0), std::sqrt(2.0))) < 1e-12, "H7: angle: the axial part of the reference is kept (90 degrees about z of (1,0,1))");
+  // +x turned 90 degrees about +y goes to -z (right-hand rule); a normal of length 2 and a reference of length 3 change nothing: the end is start + length * direction.
+  d8test::Check(Point3d(LineFromAngle(P(1, 1, 1), Vector3d(3, 0, 0), kPi / 2, 3.0, Vector3d(0, 2, 0)).to).DistanceTo(P(1, 1, -2)) < 1e-12, "H7: angle: 90 degrees about +y takes +x to -z, lengths of the reference and the normal do not matter");
+  d8test::Check(Point3d(LineFromAngle(P(0, 0, 0), Vector3d(3, 0, 0), 0.0, 4.0).to).DistanceTo(P(4, 0, 0)) < 1e-12 && Point3d(LineFromAngle(P(0, 0, 0), Vector3d(1, 0, 0), kPi, 2.0).to).DistanceTo(P(-2, 0, 0)) < 1e-12, "H7: angle 0 keeps the direction and 180 degrees reverses it");
+  // Bisector: unequal ray lengths and an obtuse pair: from (1,1,0) the rays along -x (length 2) and +z (length 7) have the bisector (-1,0,1)/sqrt 2.
+  ON_Line b2;
+  d8test::Check(LineBisector(P(1, 1, 0), P(-1, 1, 0), P(1, 1, 7), 3.0, b2) && Point3d(b2.from).DistanceTo(P(1, 1, 0)) < 1e-12 && Point3d(b2.to).DistanceTo(P(1 - 3 / std::sqrt(2.0), 1, 3 / std::sqrt(2.0))) < 1e-12, "H7: bisector of rays of unequal length is independent of the lengths");
+  d8test::Check(!LineBisector(P(1, 1, 0), P(1, 1, 0), P(1, 5, 0), 2.0, b2), "H7: bisector: a ray of length zero has none");
+  // Tangent: from a point on the circle the only 'tangent' is the zero-length one, which is not a line.
+  d8test::Check(LinesTangentFromPoint(P(2, 0, 0), circle).empty(), "H7: tangent: from a point on the circle there is no tangent line");
+  // Vertical: along a non-unit up vector the direction is normalised: 2 along (3,0,0)... gives (+2, 0, 0).
+  d8test::Check(Point3d(LineVertical(P(1, 1, 1), 2.0, Vector3d(0, 0, 2)).to).DistanceTo(P(1, 1, 3)) < 1e-12 && Point3d(LineVertical(P(1, 1, 1), 2.0, Vector3d(3, 0, 0)).to).DistanceTo(P(3, 1, 1)) < 1e-12 && Point3d(LineVertical(P(1, 1, 1), -2.0).to).DistanceTo(P(1, 1, -1)) < 1e-12,
+                "H7: vertical: 'up' is normalised and a negative length goes down");
   const ON_Line m = LineFromMidpoint(P(2, 3, 0), P(5, 7, 0));
   d8test::Check(Point3d(m.from).DistanceTo(P(-1, -1, 0)) < 1e-12 && Point3d(m.to).DistanceTo(P(5, 7, 0)) < 1e-12 && Point3d(m.PointAt(0.5)).DistanceTo(P(2, 3, 0)) < 1e-12, "from midpoint: (2,3,0) with the end (5,7,0) gives the other end (-1,-1,0)");
 }
@@ -351,6 +367,65 @@ D8_EXTRA_TEST(Sq6GeoMergeFacesJoinsAConnectedSetIntoOneFaceWhenTheOutlineHasFour
   const Mesh stay = DissolveFaces(apart, {0, 1});
   d8test::Check(stay.FaceCount() == 2 && std::fabs(Area(stay) - 1.0) < 1e-6, "two triangles that do not touch stay two faces");
   d8test::Check(DissolveFaces(two, {0}).FaceCount() == 2, "a single listed face is not merged with its unlisted neighbour");
+  // H7: the merged quad's corners are the square's four corners in counter-clockwise order from some start, the faces that are not listed are kept untouched, and a bad index is refused.
+  {
+    const ON_MeshFace& q = one.raw().m_F[0];
+    const Point3d ring[4] = {P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)};
+    int start = -1;
+    for (int i = 0; i < 4; ++i)
+      if (V(one, q.vi[0]).DistanceTo(ring[i]) < 1e-9) start = i;
+    bool cyclic = start >= 0;
+    for (int k = 0; k < 4 && cyclic; ++k) cyclic = V(one, q.vi[k]).DistanceTo(ring[(start + k) % 4]) < 1e-9;
+    d8test::Check(cyclic, "H7: the merged face runs (0,0) (1,0) (1,1) (0,1) counter-clockwise from some corner");
+  }
+  Mesh mixed = two;
+  const int m0 = mixed.VertexCount();
+  mixed.raw().m_V.Append(ON_3fPoint(7.0f, 0.0f, 0.0f));
+  mixed.raw().m_V.Append(ON_3fPoint(8.0f, 0.0f, 0.0f));
+  mixed.raw().m_V.Append(ON_3fPoint(7.0f, 2.0f, 0.0f));
+  {
+    ON_MeshFace face;
+    face.vi[0] = m0; face.vi[1] = m0 + 1; face.vi[2] = m0 + 2; face.vi[3] = m0 + 2;
+    mixed.raw().m_F.Append(face);
+  }
+  const Mesh part = DissolveFaces(mixed, {0, 1});
+  d8test::Check(part.FaceCount() == 2 && part.VertexCount() == 7 && std::fabs(Area(part) - 2.0) < 1e-6, "H7: the face that is not listed is kept: a quad of area 1 and the triangle of area 1, 7 vertices");
+  bool bad_index = false;
+  try { DissolveFaces(two, {5}); } catch (const std::invalid_argument&) { bad_index = true; }
+  d8test::Check(bad_index, "H7: a face index out of range is refused");
+  // H7: a single listed face stays exactly as it was (same corners in the same order, and the faces keep their order); faces whose outline is not one simple loop (a ring of eight triangles around a
+  // square hole has two boundary loops) are refused.
+  const Mesh same_two = DissolveFaces(two, {0});
+  bool unchanged = same_two.FaceCount() == 2 && same_two.VertexCount() == 4;
+  for (int f = 0; f < 2 && unchanged; ++f)
+    for (int k = 0; k < 4; ++k) unchanged = unchanged && same_two.raw().m_F[f].vi[k] == two.raw().m_F[f].vi[k];
+  d8test::Check(unchanged, "H7: one listed face leaves the mesh exactly as it was, faces in the same order");
+  Mesh ring;
+  for (const Point3d& p : {P(0, 0, 0), P(3, 0, 0), P(3, 3, 0), P(0, 3, 0), P(1, 1, 0), P(2, 1, 0), P(2, 2, 0), P(1, 2, 0)}) ring.raw().m_V.Append(ON_3fPoint(float(p.x), float(p.y), float(p.z)));
+  const int rt[8][3] = {{0, 1, 5}, {0, 5, 4}, {1, 2, 6}, {1, 6, 5}, {2, 3, 7}, {2, 7, 6}, {3, 0, 4}, {3, 4, 7}};
+  for (const auto& f : rt) {
+    ON_MeshFace face;
+    face.vi[0] = f[0]; face.vi[1] = f[1]; face.vi[2] = f[2]; face.vi[3] = f[2];
+    ring.raw().m_F.Append(face);
+  }
+  bool ring_refused = false;
+  try { DissolveFaces(ring, {0, 1, 2, 3, 4, 5, 6, 7}); } catch (const std::invalid_argument&) { ring_refused = true; }
+  d8test::Check(ring_refused, "H7: eight triangles around a hole have two boundary loops and are not merged");
+  // Faces that are only connected through an UNLISTED face are not merged with each other: the fan of three triangles (c, p0, p1), (c, p1, p2), (c, p2, p3) around c with the first and the third listed
+  // stays three faces (they share only the vertex c; the middle one is not listed).
+  Mesh fan3;
+  for (const Point3d& p : {P(0, 0, 0), P(2, 0, 0), P(2, 2, 0), P(0, 2, 0), P(-2, 0, 0)}) fan3.raw().m_V.Append(ON_3fPoint(float(p.x), float(p.y), float(p.z)));
+  const int ft3[3][3] = {{0, 1, 2}, {0, 2, 3}, {0, 3, 4}};
+  for (const auto& f : ft3) {
+    ON_MeshFace face;
+    face.vi[0] = f[0]; face.vi[1] = f[1]; face.vi[2] = f[2]; face.vi[3] = f[2];
+    fan3.raw().m_F.Append(face);
+  }
+  const Mesh through = DissolveFaces(fan3, {0, 2});
+  bool through_same = through.FaceCount() == 3 && through.VertexCount() == 5;
+  for (int f = 0; f < 3 && through_same; ++f)
+    for (int k = 0; k < 4; ++k) through_same = through_same && through.raw().m_F[f].vi[k] == fan3.raw().m_F[f].vi[k];
+  d8test::Check(through_same, "H7: two listed faces that are connected only through an unlisted face are not merged: the mesh is unchanged");
 }
 
 // CURVE-0004 ArcBlend: "Join two curves with a curve made of two arcs that matches the end positions and end tangents." Oracle (closed forms worked out before running): (1) the half circle:
@@ -419,6 +494,44 @@ D8_EXTRA_TEST(Sq6GeoArcBlendJoinsTwoCurvesWithTwoArcsMatchingEndPositionsAndTang
   NurbsCurve none;
   d8test::Check(ArcBlend(P(1, 1, 1), Vector3d(1, 0, 0), P(1, 1, 1), Vector3d(0, 1, 0), none) == Result::Failed, "coincident end points have no blend");
   d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(-3, 1, 0), Vector3d(1, 0, 0), none) == Result::Failed, "parallel tangents with the end point behind the start have no blend");
+
+  // H7 hardening. The defining equation of the header, checked on data where the tangents are neither parallel nor opposite: the control points of the curve are p0, Q0 = p0 + d t0,
+  // the joint, Q1 = p1 - d t1 and p1 with d the positive root of 2 (1 - c) d^2 + 2 (V . t) d - V . V = 0 (c = t0 . t1, V = p1 - p0, t = t0 + t1); the joint is the midpoint of Q0 Q1, |Q0 Q1| = 2 d,
+  // and each arc has the radius d / tan(sweep / 2) with sweep the angle between its end tangents. Case A: t0 = +x, t1 = +y, V = (3,2,0): c = 0, 2 d^2 + 10 d - 13 = 0, d = (-10 + sqrt 204) / 4.
+  // Case B (c < 0): t0 = +x, t1 = (-0.6, 0.8, 0), V = (1,3,0): c = -0.6, t = (0.4, 0.8, 0), V . t = 2.8, V . V = 10, 3.2 d^2 + 5.6 d - 10 = 0.
+  struct BlendCase { Point3d p0; Vector3d t0; Point3d p1; Vector3d t1; };
+  const BlendCase cases[2] = {{P(0, 0, 0), Vector3d(1, 0, 0), P(3, 2, 0), Vector3d(0, 1, 0)}, {P(0, 0, 0), Vector3d(1, 0, 0), P(1, 3, 0), Vector3d(-0.6, 0.8, 0)}};
+  const double d_case[2] = {(-10.0 + std::sqrt(204.0)) / 4.0, (-5.6 + std::sqrt(5.6 * 5.6 + 4.0 * 3.2 * 10.0)) / (2.0 * 3.2)};
+  for (int k = 0; k < 2; ++k) {
+    const BlendCase& bc = cases[k];
+    NurbsCurve bl;
+    d8test::Check(ArcBlend(bc.p0, bc.t0, bc.p1, bc.t1, bl) == Result::Ok && bl.ControlPointCount() == 5 && bl.Degree() == 2, "H7: the blend is one degree-2 curve with 5 control points");
+    if (bl.ControlPointCount() != 5) continue;
+    const double d = d_case[k];
+    const Point3d q0 = bc.p0 + d * bc.t0, q1 = bc.p1 - d * bc.t1, joint = Point3d(0.5 * (q0.x + q1.x), 0.5 * (q0.y + q1.y), 0.5 * (q0.z + q1.z));
+    d8test::Check(bl.ControlPointAt(0).DistanceTo(bc.p0) < 1e-12 && bl.ControlPointAt(1).DistanceTo(q0) < 1e-9 && bl.ControlPointAt(2).DistanceTo(joint) < 1e-9 && bl.ControlPointAt(3).DistanceTo(q1) < 1e-9 && bl.ControlPointAt(4).DistanceTo(bc.p1) < 1e-12,
+                  Msg("H7: control points are p0, Q0, the joint, Q1, p1 with the equal tangent length d from the quadratic", bl.ControlPointAt(1).DistanceTo(q0)).c_str());
+    d8test::Check(std::fabs(q0.DistanceTo(q1) - 2.0 * d) < 1e-9 && bl.PointAt(0.0).DistanceTo(bc.p0) < 1e-12 && bl.PointAt(2.0).DistanceTo(bc.p1) < 1e-12, "H7: |Q0 Q1| = 2 d and the curve runs from p0 to p1 over [0, 2]");
+    Vector3d tj = q1 - q0;
+    tj.Unitize();
+    const double r1 = d / std::tan(0.5 * std::acos(bc.t0 * tj)), r2 = d / std::tan(0.5 * std::acos(tj * bc.t1));
+    double e1 = 0.0, e2 = 0.0;
+    for (int i = 1; i < 10; ++i) {
+      e1 = std::max(e1, std::fabs(1.0 / bl.CurvatureAt(i / 10.0).Length() - r1));
+      e2 = std::max(e2, std::fabs(1.0 / bl.CurvatureAt(1.0 + i / 10.0).Length() - r2));
+    }
+    d8test::Check(e1 < 1e-9 && e2 < 1e-9, Msg("H7: arc radii d / tan(sweep / 2)", std::max(e1, e2)).c_str());
+    const Vector3d s0 = bl.TangentAt(0.0), s1 = bl.TangentAt(2.0);
+    d8test::Check((s0 - bc.t0).Length() < 1e-9 && (s1 - bc.t1).Length() < 1e-9, "H7: the end tangents are the given ones");
+  }
+  // The tangents need not be unit vectors, a zero tangent has no blend, and an arc that would turn by a half circle or more is no quadratic: from (0,0,0) heading +x to (-2,0,0) heading -x.
+  NurbsCurve scaled;
+  d8test::Check(ArcBlend(cases[0].p0, 5.0 * cases[0].t0, cases[0].p1, 0.25 * cases[0].t1, scaled) == Result::Ok && scaled.ControlPointAt(1).DistanceTo(cases[0].p0 + d_case[0] * cases[0].t0) < 1e-9, "H7: tangents are normalised");
+  d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(0, 0, 0), P(3, 2, 0), Vector3d(0, 1, 0), none) == Result::Failed && ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(3, 2, 0), Vector3d(0, 0, 0), none) == Result::Failed, "H7: a zero tangent has no blend");
+  d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(-2, 0, 0), Vector3d(-1, 0, 0), none) == Result::Failed, "H7: arcs of a half turn or more are refused");
+  // Collinear heading, end ahead: the straight-through limit c = 1 is an S blend (the case above with an offset) and with the end point exactly beside the start (V . t = 0) there is none.
+  NurbsCurve beside;
+  d8test::Check(ArcBlend(P(0, 0, 0), Vector3d(1, 0, 0), P(0, 4, 0), Vector3d(1, 0, 0), beside) == Result::Failed, "H7: parallel tangents with the end point exactly beside the start have no blend");
 }
 
 // MESH-0083 Stitch (mesh vertices): "Match positions of a pair of mesh vertices." Oracle: the 3 x 3 vertex grid (z = 0, spacing 1, 4 quads) with vertex 0 at (0,0,0) and vertex 8 at (2,2,0): after
@@ -456,6 +569,20 @@ D8_EXTRA_TEST(Sq6GeoStitchMatchesThePositionsOfAVertexPair) {
   try { MatchVertexPositions(grid, 4, 4, MatchMode::Midpoint); } catch (const std::invalid_argument&) { same = true; }
   try { MatchVertexPositions(grid, 0, 9, MatchMode::Midpoint); } catch (const std::invalid_argument&) { range = true; }
   d8test::Check(same && range, "the same vertex twice and an index out of range are refused");
+  // H7: every bound of the index check (a above, b below, a below zero, b below zero) and an off-diagonal pair with an asymmetric midpoint: vertices 1 (1,0,0) and 5 (2,1,0).
+  int refused = 0;
+  for (const auto& ab : std::vector<std::pair<int, int>>{{9, 0}, {0, 9}, {-1, 0}, {0, -1}, {8, 9}}) {
+    try { MatchVertexPositions(grid, ab.first, ab.second, MatchMode::Midpoint); } catch (const std::invalid_argument&) { ++refused; }
+  }
+  d8test::Check(refused == 5, "H7: an index of 9 or -1 in either place is refused");
+  const Mesh m15 = MatchVertexPositions(grid, 1, 5, MatchMode::Midpoint), a15 = MatchVertexPositions(grid, 5, 1, MatchMode::ToSecond), b15 = MatchVertexPositions(grid, 5, 1, MatchMode::ToFirst);
+  d8test::Check(V(m15, 1).DistanceTo(P(1.5, 0.5, 0)) < 1e-12 && V(m15, 5).DistanceTo(P(1.5, 0.5, 0)) < 1e-12, "H7: the midpoint of (1,0,0) and (2,1,0) is (1.5, 0.5, 0)");
+  d8test::Check(V(a15, 5).DistanceTo(P(1, 0, 0)) == 0.0 && V(a15, 1).DistanceTo(P(1, 0, 0)) == 0.0 && V(b15, 1).DistanceTo(P(2, 1, 0)) == 0.0 && V(b15, 5).DistanceTo(P(2, 1, 0)) == 0.0,
+                "H7: (5, 1) ToSecond puts vertex 5 on vertex 1 and ToFirst puts vertex 1 on vertex 5, the other end staying");
+  bool rest_same = true;
+  for (int v = 0; v < 9; ++v)
+    if (v != 1 && v != 5) rest_same = rest_same && V(m15, v).DistanceTo(V(grid, v)) == 0.0 && V(a15, v).DistanceTo(V(grid, v)) == 0.0 && V(b15, v).DistanceTo(V(grid, v)) == 0.0;
+  d8test::Check(rest_same, "H7: all other vertices stay where they were");
 }
 
 // MESH-0015 ExtractRenderMesh (solids): "Duplicate an object's render mesh as a separate mesh." Oracle: the box [0,4] x [0,2] x [0,2] meshes exactly: volume 16, area 2 (8 + 8 + 4) = 40,
@@ -468,6 +595,10 @@ D8_EXTRA_TEST(Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordToleranc
   const Mesh mb = ExtractRenderMesh(box, 0.01);
   d8test::Check(mb.IsClosedManifold(), "the box render mesh is a closed manifold");
   d8test::Check(std::fabs(SignedVolume(mb) - 16.0) < 1e-4 && std::fabs(Area(mb) - 40.0) < 1e-4, Msg("volume 16 and area 40", SignedVolume(mb) - 16.0).c_str());
+  // H7: the row says the box is exact: its corners are exact in single precision, so volume and area agree to 1e-9 and the mesh has exactly the 8 corner vertices of the box.
+  d8test::Check(std::fabs(SignedVolume(mb) - 16.0) < 1e-9 && std::fabs(Area(mb) - 40.0) < 1e-9, Msg("H7: box volume 16 and area 40 to 1e-9", SignedVolume(mb) - 16.0).c_str());
+  const ON_BoundingBox bbox = mb.raw().BoundingBox();
+  d8test::Check(bbox.Min().DistanceTo(ON_3dPoint(0, 0, 0)) < 1e-12 && bbox.Max().DistanceTo(ON_3dPoint(4, 2, 2)) < 1e-12, "H7: the box mesh spans exactly [0,4] x [0,2] x [0,2]");
   const Brep sphere = Brep::Sphere(P(0, 0, 0), 2.0);
   Mesh ms = ExtractRenderMesh(sphere, 0.01);
   d8test::Check(ms.IsClosedManifold(), "the sphere render mesh is closed");
@@ -489,6 +620,39 @@ D8_EXTRA_TEST(Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordToleranc
   bool threw = false;
   try { ExtractRenderMesh(box, 0.0); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a non-positive chord tolerance is rejected");
+  int bad_tol = 0;
+  for (const double tol : {-0.5, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {
+    try { ExtractRenderMesh(box, tol); } catch (const std::invalid_argument&) { ++bad_tol; }
+  }
+  d8test::Check(bad_tol == 3, "H7: a negative, NaN or infinite chord tolerance is rejected");
+  // H7: the chord tolerance option takes effect. At each of the tolerances 0.1, 0.01 and 0.002 the sphere mesh is closed, inscribed (every vertex at |p| = 2, volume below 4/3 pi 8),
+  // every face plane stays within 2.5 x the tolerance of the sphere (the row's measured band), and the volume deficit stays below the sphere area times that band (16 pi x 2.5 tol);
+  // a finer tolerance gives strictly more faces and a strictly larger volume.
+  int previous_faces = 0;
+  double previous_volume = 0.0;
+  for (const double tol : {0.1, 0.01, 0.002}) {
+    const Mesh m = ExtractRenderMesh(sphere, tol);
+    double vertex_error = 0.0, gap = 1e9;
+    for (int i = 0; i < m.VertexCount(); ++i) vertex_error = std::max(vertex_error, std::fabs(Vector3d(V(m, i)).Length() - 2.0));
+    for (int f = 0; f < m.raw().m_F.Count(); ++f) {
+      const ON_MeshFace& face = m.raw().m_F[f];
+      Vector3d n = ON_CrossProduct(V(m, face.vi[1]) - V(m, face.vi[0]), V(m, face.vi[2]) - V(m, face.vi[0]));
+      if (n.Unitize()) gap = std::min(gap, std::fabs(n * Vector3d(V(m, face.vi[0]))));
+    }
+    const double volume = SignedVolume(m);
+    d8test::Check(m.IsClosedManifold() && vertex_error < 1e-5 && volume < sphere_volume, Msg("H7: the sphere mesh is closed and inscribed at this chord tolerance", tol).c_str());
+    d8test::Check(2.0 - gap <= 2.5 * tol, Msg("H7: every face plane is within 2.5 x the chord tolerance", 2.0 - gap).c_str());
+    d8test::Check(volume > sphere_volume - 16.0 * kPi * 2.5 * tol, Msg("H7: the volume deficit is below the sphere area times the band", sphere_volume - volume).c_str());
+    d8test::Check(m.FaceCount() > previous_faces && volume > previous_volume, Msg("H7: a finer tolerance gives more faces and a larger volume", m.FaceCount()).c_str());
+    previous_faces = m.FaceCount();
+    previous_volume = volume;
+  }
+  // The extraction is a separate copy: two extractions share no vertex buffer and editing one leaves the other and the Brep alone.
+  Mesh first = ExtractRenderMesh(sphere, 0.05), second = ExtractRenderMesh(sphere, 0.05);
+  d8test::Check(first.raw().m_V.Array() != second.raw().m_V.Array() && first.VertexCount() == second.VertexCount(), "H7: two extractions own separate vertex buffers");
+  const double second_volume = SignedVolume(second);
+  first.raw().m_V[3] = ON_3fPoint(7.0f, 7.0f, 7.0f);
+  d8test::Check(SignedVolume(second) == second_volume && sphere.Volume() == before, "H7: editing one extraction leaves the other and the Brep alone");
 }
 
 // SCULPT-0016 Init Face Sets (loose parts and flat regions): "Initialise face sets: every face gets the id of its connected part or of its flat region." Oracle by counting: two separate
@@ -548,4 +712,66 @@ D8_EXTRA_TEST(Sq6GeoInitFaceSetsGroupsFacesByLoosePartsAndFlatRegions) {
   bool threw = false;
   try { InitFaceSets(one, FaceSetInit::FlatRegions, -1.0); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a negative angle is rejected");
+
+  // H7 hardening. Full id vectors (not only their maxima), written from the box's face table: the triangles come in pairs per side in the order z = 0, z = 1, y = 0,
+  // y = 1, x = 0, x = 1, so numbering by first face gives 1 1 2 2 3 3 4 4 5 5 6 6 at 30 degrees.
+  using Ids = std::vector<int>;
+  const Ids six_sets = {1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6};
+  Ids want_two(24, 1);
+  for (int i = 12; i < 24; ++i) want_two[static_cast<size_t>(i)] = 2;
+  d8test::Check(parts == want_two, "H7: two boxes: faces 0..11 have the id 1 and faces 12..23 the id 2, exactly");
+  d8test::Check(single == Ids(12, 1) && merged == Ids(12, 1), "H7: one box is the id 1 on all 12 faces, as loose part and at 100 degrees");
+  d8test::Check(sides == six_sets, "H7: at 30 degrees the ids are 1 1 2 2 3 3 4 4 5 5 6 6 (the pairs on one side, numbered by first face)");
+  d8test::Check(gentle == Ids(4, 1) && sharp == Ids({1, 2, 3, 4}), "H7: the strip is 1 1 1 1 at 12 degrees and 1 2 3 4 at 5 degrees");
+  // The edge angle itself is inside ('at most'): the box edges are exactly 90 degrees, so 90 joins the six sides and 89.9 does not; angle 0 joins only coplanar faces.
+  d8test::Check(InitFaceSets(one, FaceSetInit::FlatRegions, 90.0) == Ids(12, 1), "H7: an angle equal to the 90 degree edge angle crosses the edge (inclusive)");
+  d8test::Check(InitFaceSets(one, FaceSetInit::FlatRegions, 89.9) == six_sets, "H7: 89.9 degrees does not cross the 90 degree edges");
+  d8test::Check(InitFaceSets(one, FaceSetInit::FlatRegions, 0.0) == six_sets, "H7: angle 0 is legal and joins exactly the coplanar triangle pairs");
+  // Numbering is by the first face of each set, not by the size or the last face: faces of two boxes interleaved give 1 2 1 2 ...
+  Mesh woven = two;
+  woven.raw().m_F.SetCount(0);
+  for (int k = 0; k < 12; ++k) {
+    woven.raw().m_F.Append(two.raw().m_F[k]);
+    woven.raw().m_F.Append(two.raw().m_F[12 + k]);
+  }
+  Ids want_woven;
+  for (int k = 0; k < 12; ++k) {
+    want_woven.push_back(1);
+    want_woven.push_back(2);
+  }
+  d8test::Check(InitFaceSets(woven, FaceSetInit::LooseParts) == want_woven, "H7: interleaved faces of two boxes are numbered 1 2 1 2 ... by their first face");
+  // Two triangles folded back by 170 degrees at their shared edge (normals 170 degrees apart): one loose part (every manifold edge is crossed), two flat regions at 30 degrees.
+  Mesh fold;
+  const double back = 10.0 * kPi / 180.0;
+  fold.raw().m_V.Append(ON_3fPoint(0.0f, 0.0f, 0.0f));
+  fold.raw().m_V.Append(ON_3fPoint(1.0f, 0.0f, 0.0f));
+  fold.raw().m_V.Append(ON_3fPoint(0.0f, 1.0f, 0.0f));
+  fold.raw().m_V.Append(ON_3fPoint(0.0f, float(std::cos(back)), float(std::sin(back))));
+  ON_MeshFace fa, fb;
+  fa.vi[0] = 0; fa.vi[1] = 1; fa.vi[2] = 2; fa.vi[3] = 2;
+  fb.vi[0] = 1; fb.vi[1] = 0; fb.vi[2] = 3; fb.vi[3] = 3;
+  fold.raw().m_F.Append(fa);
+  fold.raw().m_F.Append(fb);
+  d8test::Check(InitFaceSets(fold, FaceSetInit::LooseParts) == Ids({1, 1}), "H7: a 170 degree crease is crossed by the loose-part rule");
+  d8test::Check(InitFaceSets(fold, FaceSetInit::FlatRegions, 30.0) == Ids({1, 2}) && InitFaceSets(fold, FaceSetInit::FlatRegions, 165.0) == Ids({1, 2}) && InitFaceSets(fold, FaceSetInit::FlatRegions, 175.0) == Ids({1, 1}),
+                "H7: the same fold is two flat regions at 30 and 165 degrees and one at 175 degrees");
+  // Three triangles on one edge (a non-manifold edge, used by three faces) are not crossed, as documented: three sets in either mode.
+  Mesh book;
+  book.raw().m_V.Append(ON_3fPoint(0.0f, 0.0f, 0.0f));
+  book.raw().m_V.Append(ON_3fPoint(1.0f, 0.0f, 0.0f));
+  const float tips[3][3] = {{0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}};
+  for (int k = 0; k < 3; ++k) {
+    book.raw().m_V.Append(ON_3fPoint(tips[k][0], tips[k][1], tips[k][2]));
+    ON_MeshFace f;
+    f.vi[0] = 0; f.vi[1] = 1; f.vi[2] = 2 + k; f.vi[3] = 2 + k;
+    book.raw().m_F.Append(f);
+  }
+  d8test::Check(InitFaceSets(book, FaceSetInit::LooseParts) == Ids({1, 2, 3}) && InitFaceSets(book, FaceSetInit::FlatRegions, 180.0) == Ids({1, 2, 3}), "H7: faces on a non-manifold edge (three faces) are not joined");
+  // Bad angles: NaN and infinity are rejected as well, for both modes; the loose-part mode rejects a negative angle too although it does not use it.
+  int rejected = 0;
+  for (const double bad : {std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity(), -0.5})
+    for (const FaceSetInit mode : {FaceSetInit::FlatRegions, FaceSetInit::LooseParts}) {
+      try { InitFaceSets(one, mode, bad); } catch (const std::invalid_argument&) { ++rejected; }
+    }
+  d8test::Check(rejected == 6, "H7: NaN, infinite and negative angles are rejected in both modes");
 }

@@ -5,6 +5,7 @@
 // hand-listed face table. Each test names the Register row it supports and has negative controls.
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <map>
 #include <set>
 #include <string>
@@ -152,6 +153,33 @@ D8_EXTRA_TEST(Sq6GeoMeshConeHasTheVerticalAndRadialCountsAndTheClosedFormVolumeA
       }
     d8test::Check(rings, "ring k sits at radius R (1 - k / vertical) and height H k / vertical");
   }
+  // H7: "faces are wound outward" and the base cap faces -z. Every directed edge is used once and its reverse once (a consistently oriented closed surface), every face normal (right-hand rule of
+  // the corner order) points away from the interior point (0, 0, H/4) of the convex cone, and the cap triangles have the normal -z exactly.
+  for (const auto& c : cases) {
+    const Mesh m = MakeConeMeshByCounts(c.vertical, c.radial, c.R, c.H, true);
+    std::map<std::pair<int, int>, int> directed;
+    bool outward = true, cap_down = true;
+    int cap_faces = 0;
+    for (const Face& f : FacesOf(m)) {
+      for (size_t k = 0; k < f.v.size(); ++k) ++directed[{f.v[k], f.v[(k + 1) % f.v.size()]}];
+      const Vector3d n = ON_CrossProduct(V(m, f.v[1]) - V(m, f.v[0]), V(m, f.v[2]) - V(m, f.v[0]));
+      Point3d mid(0, 0, 0);
+      for (int v : f.v) mid += V(m, v);
+      mid /= static_cast<double>(f.v.size());
+      outward = outward && n * (mid - Point3d(0, 0, 0.25 * c.H)) > 0.0;
+      if (std::fabs(mid.z) < 1e-9 && std::fabs(V(m, f.v[0]).z) < 1e-9 && std::fabs(V(m, f.v[1]).z) < 1e-9 && std::fabs(V(m, f.v[2]).z) < 1e-9) {
+        ++cap_faces;
+        Vector3d u = n;
+        u.Unitize();
+        cap_down = cap_down && std::fabs(u.x) < 1e-6 && std::fabs(u.y) < 1e-6 && u.z < -0.999999;
+      }
+    }
+    bool paired = true;
+    for (const auto& e : directed) paired = paired && e.second == 1 && directed.count({e.first.second, e.first.first}) == 1;
+    d8test::Check(paired, "H7: every directed edge is used once and its reverse once (a consistently oriented closed surface)");
+    d8test::Check(outward, "H7: every face normal points away from the inside of the cone");
+    d8test::Check(cap_faces == c.radial && cap_down, "H7: the base cap is radial triangles with the normal -z");
+  }
   // Negative controls: other counts give other counts and without the cap the base is open (radial naked edges).
   const Mesh open = MakeConeMeshByCounts(3, 8, 2.0, 3.0, false);
   int naked = 0;
@@ -206,6 +234,22 @@ D8_EXTRA_TEST(Sq6GeoMeshFromClosedPolylineGivesTheShoelaceAreaWithTheCornersAsVe
   d8test::Check(bent_throws, "a non-planar polyline is rejected");
   d8test::Check(bow_throws, "a self-crossing bow-tie outline is rejected");
   d8test::Check(few_throws, "fewer than three corners are rejected");
+  // H7 hardening. A closed input (first corner repeated) gives exactly the six corners as vertices (the repeat is not a vertex); a zero-area outline (three corners on a line) and an outline that returns
+  // to itself with two distinct corners are rejected; exactly three corners give one triangle with the right-hand normal: (0,0,0) (2,0,0) (0,3,0) has the area 3 and the normal +z.
+  const Mesh closed_mesh = MeshFromClosedPolyline(closed);
+  d8test::Check(closed_mesh.VertexCount() == 6 && closed_mesh.FaceCount() == 4, "H7: a closed input has the six corners as vertices and 4 triangles");
+  int degenerate = 0;
+  try { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0)}); } catch (const std::invalid_argument&) { ++degenerate; }
+  try { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 1, 1), Point3d(0, 0, 0)}); } catch (const std::invalid_argument&) { ++degenerate; }
+  try { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 1, 1), Point3d(2, 2, 2), Point3d(3, 3, 3)}); } catch (const std::invalid_argument&) { ++degenerate; }
+  d8test::Check(degenerate == 3, "H7: collinear corners and a polyline that returns to its start are rejected");
+  const Mesh tri = MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(2, 0, 0), Point3d(0, 3, 0)});
+  d8test::Check(tri.VertexCount() == 3 && tri.FaceCount() == 1 && std::fabs(SurfaceArea(tri) - 3.0) < 1e-6 && ON_CrossProduct(V(tri, tri.raw().m_F[0].vi[1]) - V(tri, tri.raw().m_F[0].vi[0]), V(tri, tri.raw().m_F[0].vi[2]) - V(tri, tri.raw().m_F[0].vi[0])).z > 0.0, "H7: three corners give one triangle of area 3 with the normal +z");
+  // The planarity tolerance is a parameter: a corner 0.01 above the plane is accepted at the tolerance 0.05 and rejected at the default 1e-6.
+  std::vector<Point3d> slight = {Point3d(0, 0, 0), Point3d(2, 0, 0), Point3d(2, 2, 0.01), Point3d(0, 2, 0)};
+  bool slight_default = false;
+  try { MeshFromClosedPolyline(slight); } catch (const std::invalid_argument&) { slight_default = true; }
+  d8test::Check(slight_default && MeshFromClosedPolyline(slight, 0.05).FaceCount() == 2, "H7: a corner 0.01 off the plane is refused by default and accepted with the tolerance 0.05");
 }
 
 // MESH-0048 MeshFromPoints: "Create a mesh from point objects or point clouds." Oracle: the Delaunay triangulation is DEFINED by the
@@ -242,6 +286,15 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
   d8test::Check(std::fabs(projected - 12.0) < 1e-5, Msg("the triangles tile the hull: total area 12", projected - 12.0).c_str());
   d8test::Check(empty_circle, "no input point lies inside the circumcircle of a triangle (Delaunay)");
   d8test::Check(up && heights, "triangles are counter-clockwise seen from +z and the heights z = x + y are kept");
+  bool in_order = true;
+  for (int i = 0; i < 8; ++i) in_order = in_order && std::fabs(V(m, i).x - xy[i][0]) < 1e-6 && std::fabs(V(m, i).y - xy[i][1]) < 1e-6;
+  d8test::Check(in_order, "H7: the vertices are the input points in input order");
+  {
+    std::vector<Point3d> dup = pts;
+    dup.push_back(Point3d(xy[0][0], xy[0][1], 99.0));  // a second point at the (x, y) of point 0 is merged into it
+    const Mesh dm = MeshFromPoints(dup);
+    d8test::Check(dm.VertexCount() == 8 && dm.FaceCount() == 9 && std::fabs(V(dm, 0).z) < 1e-6, "H7: a duplicate (x, y) location is merged into the first point");
+  }
   dino8::kernel::PointCloud cloud;
   for (const Point3d& p : pts) cloud.AppendPoint(p);
   d8test::Check(MeshFromPoints(cloud).FaceCount() == 9, "the same points as a point cloud give the same nine triangles");
@@ -278,6 +331,12 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
       const Point3d &a = scatter[hull[i]], &b = scatter[hull[(i + 1) % hull.size()]];
       hull_area += 0.5 * (a.x * b.y - b.x * a.y);
     }
+    // H7: the mesh stores single-precision vertices, so the hull area of the stored vertices (same gift wrapping order, the vertices are the input points in input order) is compared at 1e-9.
+    double stored_hull_area = 0.0;
+    for (size_t i = 0; i < hull.size(); ++i) {
+      const Point3d a = V(sm, static_cast<int>(hull[i])), b = V(sm, static_cast<int>(hull[(i + 1) % hull.size()]));
+      stored_hull_area += 0.5 * (a.x * b.y - b.x * a.y);
+    }
     d8test::Check(sm.FaceCount() == 2 * 60 - 2 - int(hull.size()), Msg("60 scattered points give 2 n - 2 - h triangles", double(sm.FaceCount())).c_str());
     double tri_area = 0.0;
     bool delaunay = true;
@@ -293,6 +352,19 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
         if (i != f.v[0] && i != f.v[1] && i != f.v[2]) delaunay = delaunay && (V(sm, i).x - ux) * (V(sm, i).x - ux) + (V(sm, i).y - uy) * (V(sm, i).y - uy) >= r2 * (1.0 - 1e-5);
     }
     d8test::Check(std::fabs(tri_area - hull_area) < 1e-4 && delaunay, Msg("the scatter is tiled exactly over its hull, with empty circles", tri_area - hull_area).c_str());
+    d8test::Check(std::fabs(tri_area - stored_hull_area) < 1e-9, Msg("H7: the triangles tile the hull of the stored vertices to 1e-9", tri_area - stored_hull_area).c_str());
+    d8test::Check(std::fabs(stored_hull_area - hull_area) < 1e-5, "H7: the single-precision hull is within the row's 1e-5 of the input hull");
+    bool empty6 = true;
+    for (const Face& f : FacesOf(sm)) {
+      const double ax = V(sm, f.v[0]).x, ay = V(sm, f.v[0]).y, bx = V(sm, f.v[1]).x, by = V(sm, f.v[1]).y, cx = V(sm, f.v[2]).x, cy = V(sm, f.v[2]).y;
+      const double d = 2.0 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+      const double ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+      const double uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+      const double r2 = (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy);
+      for (int i = 0; i < sm.VertexCount(); ++i)
+        if (i != f.v[0] && i != f.v[1] && i != f.v[2]) empty6 = empty6 && (V(sm, i).x - ux) * (V(sm, i).x - ux) + (V(sm, i).y - uy) * (V(sm, i).y - uy) >= r2 * (1.0 - 1e-6);
+    }
+    d8test::Check(empty6, "H7: the empty-circle property holds at the row's 1e-6 relative");
   }
   // Negative controls: a 4 x 3 grid (n = 12, h = 10) has 2 n - 2 - h = 12 triangles of total area 6, a wrong count for the set above;
   // collinear points and fewer than three points are rejected.
@@ -305,6 +377,99 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
   try { MeshFromPoints({Point3d(0, 0, 0), Point3d(1, 1, 0), Point3d(2, 2, 0), Point3d(3, 3, 5)}); } catch (const std::invalid_argument&) { line = true; }
   try { MeshFromPoints({Point3d(0, 0, 0), Point3d(1, 1, 0)}); } catch (const std::invalid_argument&) { two = true; }
   d8test::Check(line && two, "collinear points and two points are rejected");
+  // H7 hardening. Points that are nearly cocircular (24 points on a circle of radius 5 with a deterministic radial jitter of up to 1e-4 relative, taken from a linear congruential generator): the empty-circle
+  // property must hold for every triangle to 1e-6 relative, with 2 n - 2 - h = 22 triangles (all 24 points are on the hull), tiling the polygon of the points (shoelace area).
+  {
+    std::vector<Point3d> ring;
+    unsigned long long st = 4242ULL;
+    for (int i = 0; i < 24; ++i) {
+      st = st * 6364136223846793005ULL + 1442695040888963407ULL;
+      const double jitter = (double((st >> 40) & 0xFFFF) / 65535.0 - 0.5) * 2e-4;
+      const double a = 2.0 * kPi * i / 24.0 + 0.1;
+      ring.push_back(Point3d(5.0 * (1.0 + jitter) * std::cos(a), 5.0 * (1.0 + jitter) * std::sin(a), 0.0));
+    }
+    const Mesh rm = MeshFromPoints(ring);
+    d8test::Check(rm.FaceCount() == 22, Msg("H7: 24 near-cocircular points on the hull give 22 triangles", rm.FaceCount()).c_str());
+    bool ring_empty = true;
+    double ring_area = 0.0, poly_area = 0.0;
+    for (const Face& f : FacesOf(rm)) {
+      const double ax = V(rm, f.v[0]).x, ay = V(rm, f.v[0]).y, bx = V(rm, f.v[1]).x, by = V(rm, f.v[1]).y, cx = V(rm, f.v[2]).x, cy = V(rm, f.v[2]).y;
+      const double d = 2.0 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+      const double ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+      const double uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+      const double r2 = (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy);
+      ring_area += 0.5 * ((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+      for (int i = 0; i < rm.VertexCount(); ++i)
+        if (i != f.v[0] && i != f.v[1] && i != f.v[2]) ring_empty = ring_empty && (V(rm, i).x - ux) * (V(rm, i).x - ux) + (V(rm, i).y - uy) * (V(rm, i).y - uy) >= r2 * (1.0 - 1e-6);
+    }
+    for (int i = 0; i < 24; ++i) poly_area += 0.5 * (V(rm, i).x * V(rm, (i + 1) % 24).y - V(rm, (i + 1) % 24).x * V(rm, i).y);
+    d8test::Check(ring_empty, "H7: no point of the near-cocircular ring is inside the circumcircle of a triangle (1e-6 relative)");
+    d8test::Check(std::fabs(ring_area - poly_area) < 1e-9, Msg("H7: the triangles tile the polygon of the points", ring_area - poly_area).c_str());
+  }
+  // H7: a deterministic sweep over 600 subsets of the 5 x 5 integer grid (many collinear and cocircular points, shuffled order): the triangle count is 2 n - 2 - h (h counts the points on the boundary of
+  // the hull, corners and points on edges, by exact integer arithmetic), the triangles are counter-clockwise, tile the hull (area from the integer hull) and are empty-circle triangles.
+  {
+    unsigned long long gs = 99ULL;
+    const auto grnd = [&gs](int n) {
+      gs = gs * 6364136223846793005ULL + 1442695040888963407ULL;
+      return int((gs >> 33) % static_cast<unsigned long long>(n));
+    };
+    const auto cr = [](long ox, long oy, long ax, long ay, long bx, long by) { return (ax - ox) * (by - oy) - (ay - oy) * (bx - ox); };
+    int swept = 0, wrong = 0;
+    for (int c = 0; c < 600; ++c) {
+      std::set<std::pair<int, int>> chosen;
+      const int n = 4 + grnd(8);
+      while (static_cast<int>(chosen.size()) < n) chosen.insert({grnd(5), grnd(5)});
+      std::vector<std::pair<int, int>> v(chosen.begin(), chosen.end());
+      for (int i = static_cast<int>(v.size()) - 1; i > 0; --i) std::swap(v[static_cast<size_t>(i)], v[static_cast<size_t>(grnd(i + 1))]);
+      std::vector<std::pair<int, int>> sorted(v);
+      std::sort(sorted.begin(), sorted.end());
+      std::vector<std::pair<int, int>> hull(2 * sorted.size());
+      size_t k = 0;
+      for (size_t i = 0; i < sorted.size(); ++i) {
+        while (k >= 2 && cr(hull[k - 2].first, hull[k - 2].second, hull[k - 1].first, hull[k - 1].second, sorted[i].first, sorted[i].second) <= 0) --k;
+        hull[k++] = sorted[i];
+      }
+      for (size_t i = sorted.size() - 1, t = k + 1; i > 0; --i) {
+        while (k >= t && cr(hull[k - 2].first, hull[k - 2].second, hull[k - 1].first, hull[k - 1].second, sorted[i - 1].first, sorted[i - 1].second) <= 0) --k;
+        hull[k++] = sorted[i - 1];
+      }
+      hull.resize(k - 1);
+      if (hull.size() < 3) continue;
+      long twice_area = 0;
+      for (size_t i = 0; i < hull.size(); ++i) twice_area += hull[i].first * hull[(i + 1) % hull.size()].second - hull[(i + 1) % hull.size()].first * hull[i].second;
+      int on_boundary = 0;
+      for (const auto& p : v) {
+        bool on = false;
+        for (size_t i = 0; i < hull.size(); ++i) {
+          const auto a = hull[i], b = hull[(i + 1) % hull.size()];
+          on = on || (cr(a.first, a.second, b.first, b.second, p.first, p.second) == 0 && std::min(a.first, b.first) <= p.first && p.first <= std::max(a.first, b.first) && std::min(a.second, b.second) <= p.second && p.second <= std::max(a.second, b.second));
+        }
+        on_boundary += on ? 1 : 0;
+      }
+      std::vector<Point3d> gp;
+      for (const auto& p : v) gp.push_back(Point3d(p.first, p.second, 0.0));
+      const Mesh gm2 = MeshFromPoints(gp);
+      double tri_area = 0.0;
+      bool ccw = true;
+      for (const Face& f : FacesOf(gm2)) {
+        const double a2 = (V(gm2, f.v[1]).x - V(gm2, f.v[0]).x) * (V(gm2, f.v[2]).y - V(gm2, f.v[0]).y) - (V(gm2, f.v[1]).y - V(gm2, f.v[0]).y) * (V(gm2, f.v[2]).x - V(gm2, f.v[0]).x);
+        ccw = ccw && a2 > 0.0;
+        tri_area += 0.5 * a2;
+      }
+      ++swept;
+      if (gm2.FaceCount() != 2 * static_cast<int>(v.size()) - 2 - on_boundary || std::fabs(tri_area - 0.5 * double(twice_area)) > 1e-9 || !ccw) ++wrong;
+    }
+    d8test::Check(swept > 500 && wrong == 0, Msg("H7: 600 grid subsets give 2 n - 2 - h counter-clockwise triangles tiling the integer hull", wrong).c_str());
+  }
+  // Several points on one hull edge: the rectangle [0,6] x [0,2] with the extra boundary points (2,0), (4,0), (6,1) and (3,2) (n = 8, h = 8) has 2 n - 2 - h = 6 triangles of total area 12, whatever the input order.
+  for (int order = 0; order < 3; ++order) {
+    std::vector<Point3d> edge = {Point3d(0, 0, 0), Point3d(6, 0, 0), Point3d(6, 2, 0), Point3d(0, 2, 0), Point3d(2, 0, 0), Point3d(4, 0, 0), Point3d(6, 1, 0), Point3d(3, 2, 0)};
+    if (order == 1) std::reverse(edge.begin(), edge.end());
+    if (order == 2) std::rotate(edge.begin(), edge.begin() + 3, edge.end());
+    const Mesh em = MeshFromPoints(edge);
+    d8test::Check(em.VertexCount() == 8 && em.FaceCount() == 6 && std::fabs(SurfaceArea(em) - 12.0) < 1e-6, Msg("H7: boundary points on hull edges give 2 n - 2 - h = 6 triangles of area 12 in any input order", em.FaceCount()).c_str());
+  }
 }
 
 // MESH-0066 PointCloud: "Create a point cloud from point objects." Oracle: the cloud holds exactly the points given, in order, duplicates
@@ -371,6 +536,57 @@ D8_EXTRA_TEST(Sq6GeoFacesByEdgeLengthAndAspectRatioSeparateExactlyTheFacesBeyond
   bool threw2 = false;
   try { FacesByAspectRatio(m, 0.5, AspectTest::LargerThan); } catch (const std::invalid_argument&) { threw2 = true; }
   d8test::Check(threw && threw2, "a face index out of range and an aspect ratio below 1 are rejected");
+
+  // H7 hardening. (1) 'Longer than' and 'shorter than' are strict: the 3-4-5 triangle has the longest edge exactly 5 and the shortest exactly 3, the rectangle the longest exactly 6 (all coordinates
+  // are exact in single precision). Longer than 5 leaves out the triangle, longer than 4.9999 takes it; shorter than 3 leaves it out, shorter than 3.001 takes it; longer than 6 selects nothing.
+  d8test::Check(FacesByEdgeLength(m, 5.0, EdgeLengthTest::LongerThan) == Idx({3}) && FacesByEdgeLength(m, 4.9999, EdgeLengthTest::LongerThan) == Idx({1, 3}), "H7: longer than 5 excludes the face whose longest edge is exactly 5");
+  d8test::Check(FacesByEdgeLength(m, 6.0, EdgeLengthTest::LongerThan).empty(), "H7: longer than 6 excludes the rectangle whose longest edge is exactly 6");
+  d8test::Check(FacesByEdgeLength(m, 3.0, EdgeLengthTest::ShorterThan) == Idx({0, 2, 3}) && FacesByEdgeLength(m, 3.001, EdgeLengthTest::ShorterThan) == Idx({0, 1, 2, 3}), "H7: shorter than 3 excludes the face whose shortest edge is exactly 3");
+  // (2) The aspect ratio is strict as well: the rectangle's ratio is exactly 6 and a unit square's exactly 1; ratio 1 is a legal argument.
+  d8test::Check(FacesByAspectRatio(m, 6.0, AspectTest::LargerThan).empty() && FacesByAspectRatio(m, 5.999, AspectTest::LargerThan) == Idx({3}), "H7: aspect larger than 6 excludes the rectangle of ratio exactly 6");
+  d8test::Check(FacesByAspectRatio(m, 6.0, AspectTest::SmallerThan) == Idx({0, 1, 2}) && FacesByAspectRatio(m, 6.001, AspectTest::SmallerThan) == Idx({0, 1, 2, 3}), "H7: aspect smaller than 6 excludes the rectangle");
+  Mesh unit;
+  {
+    const int q0 = AddV(unit, 0, 0, 0), q1 = AddV(unit, 1, 0, 0), q2 = AddV(unit, 1, 1, 0), q3 = AddV(unit, 0, 1, 0);
+    AddQuad(unit, q0, q1, q2, q3);
+  }
+  d8test::Check(FacesByAspectRatio(unit, 1.0, AspectTest::LargerThan).empty() && FacesByAspectRatio(unit, 1.0, AspectTest::SmallerThan).empty(), "H7: the ratio 1.0 is legal and a unit square (ratio exactly 1) is neither larger nor smaller");
+  d8test::Check(FacesByAspectRatio(unit, 1.0001, AspectTest::SmallerThan) == Idx({0}) && FacesByAspectRatio(unit, 1.0, AspectTest::LargerThan).empty(), "H7: a unit square is smaller than the ratio 1.0001");
+  d8test::Check(FacesByEdgeLength(unit, 1.0, EdgeLengthTest::LongerThan).empty() && FacesByEdgeLength(unit, 1.0, EdgeLengthTest::ShorterThan).empty() &&
+                    FacesByEdgeLength(unit, 0.9999, EdgeLengthTest::LongerThan) == Idx({0}) && FacesByEdgeLength(unit, 1.0001, EdgeLengthTest::ShorterThan) == Idx({0}),
+                "H7: edge length 1.0 of the unit square is neither longer nor shorter than 1.0");
+  // (3) A face with a zero-length edge has the infinite ratio: larger than any ratio, never smaller than one, and its shortest edge is 0.
+  Mesh sliver;
+  {
+    const int s0 = AddV(sliver, 0, 0, 0), s1 = AddV(sliver, 0, 0, 0), s2 = AddV(sliver, 1, 0, 0);
+    AddTri(sliver, s0, s1, s2);
+  }
+  d8test::Check(FacesByAspectRatio(sliver, 1e9, AspectTest::LargerThan) == Idx({0}) && FacesByAspectRatio(sliver, 1e9, AspectTest::SmallerThan).empty(), "H7: a face with a zero-length edge has an infinite aspect ratio");
+  d8test::Check(FacesByEdgeLength(sliver, 0.5, EdgeLengthTest::ShorterThan) == Idx({0}) && FacesByEdgeLength(sliver, 0.5, EdgeLengthTest::LongerThan) == Idx({0}), "H7: the sliver has a shortest edge 0 and a longest edge 1");
+  // (4) Arguments: a zero, negative, NaN or infinite length and an aspect ratio below 1, NaN or infinite are rejected (ratio exactly 1 is accepted, above).
+  int bad = 0;
+  for (const double v : {0.0, -1.0, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {
+    try { FacesByEdgeLength(m, v, EdgeLengthTest::LongerThan); } catch (const std::invalid_argument&) { ++bad; }
+  }
+  for (const double v : {0.999, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {
+    try { FacesByAspectRatio(m, v, AspectTest::LargerThan); } catch (const std::invalid_argument&) { ++bad; }
+  }
+  d8test::Check(bad == 7, "H7: lengths 0, -1, NaN, infinity and ratios 0.999, NaN, infinity are rejected");
+  // (5) Separation: the index list is returned sorted without repeats, an empty selection extracts nothing, all faces leave nothing, a negative index is rejected,
+  // the extracted vertices are the original ones in first-use order (positions exact) and the input is unchanged.
+  const MeshSeparation two_of = SeparateFaces(m, {3, 1, 3});
+  d8test::Check(two_of.faces == Idx({1, 3}), "H7: the separated face list is sorted without repeats");
+  d8test::Check(V(two_of.extracted, 0).DistanceTo(Point3d(10, 0, 0)) == 0.0 && V(two_of.extracted, 1).DistanceTo(Point3d(14, 0, 0)) == 0.0 && V(two_of.extracted, 2).DistanceTo(Point3d(10, 3, 0)) == 0.0 &&
+                    V(two_of.extracted, 3).DistanceTo(Point3d(30, 0, 0)) == 0.0 && V(two_of.extracted, 6).DistanceTo(Point3d(30, 1, 0)) == 0.0 && two_of.extracted.raw().m_F[0].vi[0] == 0 && two_of.extracted.raw().m_F[1].vi[0] == 3,
+                "H7: the extracted mesh keeps the original positions in first-use order and renumbered faces");
+  const MeshSeparation none_of = SeparateFaces(m, {}), all_of = SeparateFaces(m, {0, 1, 2, 3});
+  d8test::Check(none_of.extracted.FaceCount() == 0 && none_of.remaining.FaceCount() == 4 && none_of.faces.empty() && all_of.extracted.FaceCount() == 4 && all_of.remaining.FaceCount() == 0, "H7: an empty list extracts nothing and the full list leaves nothing");
+  bool neg = false;
+  try { SeparateFaces(m, {-1}); } catch (const std::invalid_argument&) { neg = true; }
+  d8test::Check(neg && m.FaceCount() == 4 && m.VertexCount() == 13, "H7: a negative face index is rejected and the input mesh is unchanged");
+  bool at_count = false;
+  try { SeparateFaces(m, {4}); } catch (const std::invalid_argument&) { at_count = true; }
+  d8test::Check(at_count, "H7: a face index equal to the face count is rejected");
 }
 
 // MESH-0091 UnweldVertex: "Unweld selected mesh vertices." Oracle: in the quad cube (8 vertices, 6 faces, every edge used by two faces)
@@ -403,6 +619,27 @@ D8_EXTRA_TEST(Sq6GeoUnweldVertexGivesEachFaceItsOwnCopyAtTheSamePosition) {
   bool threw = false;
   try { UnweldVertices(cube, {8}); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a vertex index out of range is rejected");
+  // H7: each face keeps its own corner positions (same geometry face by face), the faces away from an unwelded corner keep their indices, the three faces at the corner own three distinct vertices
+  // (the first face keeps the original index), and a negative index is rejected too.
+  bool same_geometry = true, untouched_indices = true;
+  for (int f = 0; f < 6; ++f)
+    for (int k = 0; k < 4; ++k) {
+      same_geometry = same_geometry && V(one, one.raw().m_F[f].vi[k]).DistanceTo(V(cube, cube.raw().m_F[f].vi[k])) == 0.0 && V(all, all.raw().m_F[f].vi[k]).DistanceTo(V(cube, cube.raw().m_F[f].vi[k])) == 0.0;
+      if (f == 1 || f == 3 || f == 5) untouched_indices = untouched_indices && one.raw().m_F[f].vi[k] == cube.raw().m_F[f].vi[k];
+    }
+  d8test::Check(same_geometry && untouched_indices, "H7: every face keeps its corner positions and the faces away from the corner keep their vertex indices");
+  std::set<int> corner_owners;
+  for (int f : {0, 2, 4})
+    for (int k = 0; k < 4; ++k)
+      if (V(one, one.raw().m_F[f].vi[k]).DistanceTo(Point3d(-1, -1, -1)) < 1e-9) corner_owners.insert(one.raw().m_F[f].vi[k]);
+  d8test::Check(corner_owners.size() == 3 && corner_owners.count(0) == 1 && one.raw().m_F[0].vi[0] == 0, "H7: the three faces at the corner own three distinct vertices and the first face keeps the original index");
+  std::set<int> distinct;
+  for (int f = 0; f < 6; ++f)
+    for (int k = 0; k < 4; ++k) distinct.insert(all.raw().m_F[f].vi[k]);
+  d8test::Check(distinct.size() == 24, "H7: with all corners unwelded the 24 face corners are 24 distinct vertices");
+  bool negative = false;
+  try { UnweldVertices(cube, {-1}); } catch (const std::invalid_argument&) { negative = true; }
+  d8test::Check(negative, "H7: a negative vertex index is rejected");
 }
 
 // MESH-0099 CollapseMeshEdge: "Collapse a mesh edge to a single vertex." Oracle: the octahedron with vertices +-x, +-y, +-z (|a| = 1)
@@ -438,4 +675,53 @@ D8_EXTRA_TEST(Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFace
   const Mesh other = MergeVerticesAt(oct, {px, pz}, MergeTarget::Center);
   d8test::Check(other.VertexCount() == 5 && other.FaceCount() == 6, "any edge of the octahedron collapses to 5 vertices and 6 faces");
   d8test::Check(std::fabs(SignedVolume(MergeVerticesAt(oct, {px, nx}, MergeTarget::Center)) - 2.0 / 3.0) > 0.05, "merging opposite corners is not an edge collapse and gives another volume");
+  // H7: the surviving faces are exactly these six oriented triangles (the originals with the two ends replaced by the merged vertex M = (1/2, 1/2, 0)), written by hand from the face table:
+  // (py nx pz) -> (M nx pz), (nx ny pz), (ny px pz) -> (ny M pz), (nx py nz) -> (nx M nz), (ny nx nz), (px ny nz) -> (M ny nz); the two faces on the edge (px py pz) and (py px nz) are gone.
+  const auto key = [](const Mesh& m, const std::vector<int>& f) {
+    std::vector<std::string> pts;
+    for (int v : f) pts.push_back(std::to_string(int(std::lround(2 * V(m, v).x))) + "," + std::to_string(int(std::lround(2 * V(m, v).y))) + "," + std::to_string(int(std::lround(2 * V(m, v).z))));
+    size_t lo = 0;
+    for (size_t i = 1; i < pts.size(); ++i)
+      if (pts[i] < pts[lo]) lo = i;
+    std::string out;
+    for (size_t i = 0; i < pts.size(); ++i) out += pts[(lo + i) % pts.size()] + ";";
+    return out;
+  };
+  std::set<std::string> have, want;
+  for (const Face& f : FacesOf(c)) have.insert(key(c, f.v));
+  const std::string M = "1,1,0", NX = "-2,0,0", NY = "0,-2,0", PZ = "0,0,2", NZ = "0,0,-2";
+  const auto tri = [](const std::string& a, const std::string& b, const std::string& d) {
+    const std::vector<std::string> pts = {a, b, d};
+    size_t lo = 0;
+    for (size_t i = 1; i < 3; ++i)
+      if (pts[i] < pts[lo]) lo = i;
+    std::string out;
+    for (size_t i = 0; i < 3; ++i) out += pts[(lo + i) % 3] + ";";
+    return out;
+  };
+  want = {tri(M, NX, PZ), tri(NX, NY, PZ), tri(NY, M, PZ), tri(NX, M, NZ), tri(NY, NX, NZ), tri(M, NY, NZ)};
+  d8test::Check(have == want, "H7: the six surviving faces are the six hand-listed oriented triangles");
+  // The edge (+x, +z) collapses to its midpoint (1/2, 0, 1/2) with the same counts and the volume 2/3 (symmetric to the first by the swap of y and z... checked by the integral, not assumed).
+  bool mid_xz = false;
+  for (int i = 0; i < other.VertexCount(); ++i) mid_xz = mid_xz || V(other, i).DistanceTo(Point3d(0.5, 0, 0.5)) < 1e-6;
+  d8test::Check(mid_xz && EdgeUse(other).size() == 9 && std::fabs(SignedVolume(other) - 2.0 / 3.0) < 1e-5, "H7: collapsing (+x, +z) puts the vertex at (1/2, 0, 1/2): 9 edges and the volume 2/3");
+  // H7: the other targets: First puts the merged vertex on the first listed vertex, Last on the last one and Point on the given point; Center of three vertices is their mean.
+  const auto vertex_at = [](const Mesh& m, const Point3d& p) {
+    for (int i = 0; i < m.VertexCount(); ++i)
+      if (V(m, i).DistanceTo(p) < 1e-6) return true;
+    return false;
+  };
+  d8test::Check(vertex_at(MergeVerticesAt(oct, {px, py}, MergeTarget::First), Point3d(1, 0, 0)) && !vertex_at(MergeVerticesAt(oct, {px, py}, MergeTarget::First), Point3d(0, 1, 0)), "H7: First puts the merged vertex at the first listed vertex");
+  d8test::Check(vertex_at(MergeVerticesAt(oct, {px, py}, MergeTarget::Last), Point3d(0, 1, 0)) && !vertex_at(MergeVerticesAt(oct, {px, py}, MergeTarget::Last), Point3d(1, 0, 0)), "H7: Last puts it at the last listed vertex");
+  d8test::Check(vertex_at(MergeVerticesAt(oct, {px, py}, MergeTarget::Point, Point3d(0.25, 0.75, 0)), Point3d(0.25, 0.75, 0)), "H7: Point puts it at the given point");
+  d8test::Check(vertex_at(MergeVerticesAt(oct, {px, py, pz}, MergeTarget::Center), Point3d(1.0 / 3, 1.0 / 3, 1.0 / 3)), "H7: the centre of three vertices is their mean");
+  // H7: on a quad cube collapsing the edge (0, 1) (corners (-1,-1,-1) and (1,-1,-1)) turns the two quads that held the whole edge into triangles (the corner that wraps around from the last to the first
+  // position is removed too): 7 vertices, 6 faces of which 2 are triangles and 4 quads, 11 edges (7 - 11 + 6 = 2) each used twice, and the merged vertex at (0,-1,-1).
+  const Mesh cube = QuadCube();
+  const Mesh q = MergeVerticesAt(cube, {0, 1}, MergeTarget::Center);
+  int tris = 0, quads = 0;
+  for (const Face& f : FacesOf(q)) (f.v.size() == 3 ? tris : quads) += 1;
+  bool each_twice = true;
+  for (const auto& e : EdgeUse(q)) each_twice = each_twice && e.second == 2;
+  d8test::Check(q.VertexCount() == 7 && q.FaceCount() == 6 && tris == 2 && quads == 4 && EdgeUse(q).size() == 11 && each_twice && vertex_at(q, Point3d(0, -1, -1)), Msg("H7: the quad cube edge collapse gives 7 vertices, 2 triangles, 4 quads, 11 edges", q.VertexCount()).c_str());
 }

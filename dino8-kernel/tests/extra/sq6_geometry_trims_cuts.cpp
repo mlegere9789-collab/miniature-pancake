@@ -50,6 +50,40 @@ double WholeSurfaceArea(const Brep& b) {
   return c00.DistanceTo(c10) * c00.DistanceTo(c01);
 }
 
+// Live face / loop / trim / edge / vertex counts of a Brep, and the box of the end points of the edges of its inner (hole) loops.
+struct LiveCounts {
+  int faces = 0, loops = 0, outer = 0, inner = 0, trims = 0, edges = 0, vertices = 0;
+};
+LiveCounts CountLive(const Brep& b) {
+  const ON_Brep& r = b.raw();
+  LiveCounts c;
+  for (int i = 0; i < r.m_F.Count(); ++i) c.faces += r.m_F[i].m_face_index >= 0 ? 1 : 0;
+  for (int i = 0; i < r.m_L.Count(); ++i)
+    if (r.m_L[i].m_loop_index >= 0) {
+      ++c.loops;
+      c.outer += r.m_L[i].m_type == ON_BrepLoop::outer ? 1 : 0;
+      c.inner += r.m_L[i].m_type == ON_BrepLoop::inner ? 1 : 0;
+    }
+  for (int i = 0; i < r.m_T.Count(); ++i) c.trims += r.m_T[i].m_trim_index >= 0 ? 1 : 0;
+  for (int i = 0; i < r.m_E.Count(); ++i) c.edges += r.m_E[i].m_edge_index >= 0 ? 1 : 0;
+  for (int i = 0; i < r.m_V.Count(); ++i) c.vertices += r.m_V[i].m_vertex_index >= 0 ? 1 : 0;
+  return c;
+}
+ON_BoundingBox InnerLoopBox(const Brep& b) {
+  const ON_Brep& r = b.raw();
+  ON_BoundingBox box;
+  for (int i = 0; i < r.m_L.Count(); ++i) {
+    if (r.m_L[i].m_loop_index < 0 || r.m_L[i].m_type != ON_BrepLoop::inner) continue;
+    for (int t = 0; t < r.m_L[i].TrimCount(); ++t) {
+      const ON_BrepEdge* e = r.m_L[i].Trim(t)->Edge();
+      if (!e) continue;
+      box.Set(e->PointAtStart(), true);
+      box.Set(e->PointAtEnd(), true);
+    }
+  }
+  return box;
+}
+
 }  // namespace
 
 // SURF-0107 UntrimAll: "Remove all interior and exterior trims from surfaces in one step." Oracle: the octagon plate with a 1 x 1 hole (area
@@ -69,6 +103,16 @@ D8_EXTRA_TEST(Sq6GeoUntrimAllRemovesTheExteriorAndEveryHoleInOneCall) {
   d8test::Check(UntrimAll(two) == 3 && two.raw().IsValid() && std::fabs(two.Area() - whole2) < 1e-6, "one call removes the exterior and both holes (3 loops)");
   Brep clean = Brep::FromSurface(NurbsSurface::FromControlGrid({P(0, 0, 0), P(0, 3, 0), P(2, 0, 0), P(2, 3, 0)}, 2, 2, 1, 1));
   d8test::Check(UntrimAll(clean) == 0 && std::fabs(clean.Area() - 6.0) < 1e-9, "an untrimmed face loses nothing and keeps its area 6");
+  // H7 hardening. Structure after the call: one face with ONE outer loop, no inner loop, and the 4 trims / 4 edges / 4 vertices of the natural boundary of its surface (a rectangle).
+  const LiveCounts after_one = CountLive(one), after_two = CountLive(two), after_clean = CountLive(clean);
+  d8test::Check(after_one.faces == 1 && after_one.outer == 1 && after_one.inner == 0 && after_one.trims == 4 && after_one.edges == 4 && after_one.vertices == 4, Msg("H7: after UntrimAll of the one-hole plate: 1 face, 1 outer loop, 4 trims, 4 edges, 4 vertices", after_one.edges).c_str());
+  d8test::Check(after_two.faces == 1 && after_two.outer == 1 && after_two.inner == 0 && after_two.trims == 4 && after_two.edges == 4 && after_two.vertices == 4, Msg("H7: after UntrimAll of the two-hole plate: the same four edges", after_two.edges).c_str());
+  d8test::Check(after_clean.faces == 1 && after_clean.loops == 1 && after_clean.trims == 4 && after_clean.edges == 4 && after_clean.vertices == 4, "H7: an untrimmed face is left exactly as it was (1 loop, 4 trims, 4 edges, 4 vertices)");
+  // Two calls give the same: the second removes nothing.
+  d8test::Check(UntrimAll(one) == 0 && UntrimAll(two) == 0 && std::fabs(one.Area() - whole1) < 1e-6 && std::fabs(two.Area() - whole2) < 1e-6, "H7: a second call removes nothing");
+  // Every face of a polysurface is untrimmed: two plates side by side are not available as a polysurface here, but a closed box has natural boundaries only: nothing is removed and it stays a solid.
+  Brep solid = Brep::BoxWelded(0, 0, 0, 4, 2, 2);
+  d8test::Check(UntrimAll(solid) == 0 && solid.raw().IsSolid() && std::fabs(solid.Volume() - 16.0) < 1e-9, "H7: a closed box has nothing to untrim and stays a solid of volume 16");
 }
 
 // SURF-0106 Untrim: "Remove selected trim curves from trimmed surfaces." Oracle: the octagon plate with two holes A (0.5 x 1, area 0.5, the
@@ -95,6 +139,28 @@ D8_EXTRA_TEST(Sq6GeoUntrimRemovesExactlyTheSelectedTrimLoops) {
   d8test::Check(both.RemoveAllHoleLoopsInBrep() == 2 && both.raw().IsValid() && std::fabs(both.Area() - kOctagon) < 1e-6, "removing both holes leaves the octagon, area 8 sqrt 2");
   d8test::Check(outer.RemoveOuterTrim(0) == Result::Ok && outer.raw().IsValid() && std::fabs(outer.Area() - (whole - 1.5)) < 1e-6, "removing only the exterior trim keeps both holes: whole - 1.5");
   d8test::Check(std::fabs(plate.Area() - (kOctagon - 1.5)) < 1e-6, "the original plate is unchanged by the copies");
+  // H7 hardening. Structure by hand: the octagon plate is 8 trims / 8 edges / 8 vertices on the outer loop plus 4 per hole. Removing one hole leaves outer + 1 inner loop with 12 trims, 12 edges, 12 vertices;
+  // removing both leaves the outer loop alone (8); removing only the exterior leaves the two holes on the 4-edge natural boundary: 4 + 8 = 12 each. And the hole that stays is the OTHER one: its edges
+  // span the u of the hole that was not selected.
+  Brep face_all = plate;
+  d8test::Check(face_all.RemoveAllHoleLoops(0) == 2 && face_all.raw().IsValid() && std::fabs(face_all.Area() - kOctagon) < 1e-6 && CountLive(face_all).inner == 0 && CountLive(face_all).edges == 8, "H7: removing the holes of one face removes both and leaves the octagon (8 edges)");
+  const LiveCounts c0 = CountLive(plate), ca = CountLive(a), cb = CountLive(b), cboth = CountLive(both), cout = CountLive(outer);
+  d8test::Check(c0.outer == 1 && c0.inner == 2 && c0.trims == 16 && c0.edges == 16 && c0.vertices == 16, Msg("H7: the plate has 16 trims, edges and vertices", c0.edges).c_str());
+  d8test::Check(ca.outer == 1 && ca.inner == 1 && ca.trims == 12 && ca.edges == 12 && ca.vertices == 12 && cb.outer == 1 && cb.inner == 1 && cb.trims == 12 && cb.edges == 12 && cb.vertices == 12, "H7: removing one hole leaves one outer and one inner loop, 12 trims, edges and vertices");
+  d8test::Check(cboth.outer == 1 && cboth.inner == 0 && cboth.trims == 8 && cboth.edges == 8 && cboth.vertices == 8, "H7: removing both holes leaves the octagon loop alone (8)");
+  d8test::Check(cout.outer == 1 && cout.inner == 2 && cout.trims == 12 && cout.edges == 12 && cout.vertices == 12, "H7: removing the exterior leaves the two holes on the 4-edge natural boundary (12)");
+  const ON_BoundingBox kept_after_a = InnerLoopBox(a), kept_after_b = InnerLoopBox(b);
+  // Hole A is u in [0.42, 0.47] (x in [4.2, 4.7]) and hole B u in [0.53, 0.58] (x in [5.3, 5.8]) on the 10 x 10 plane: the one that stays is the other.
+  d8test::Check(std::fabs(kept_after_a.Min().x - 5.3) < 1e-6 && std::fabs(kept_after_a.Max().x - 5.8) < 1e-6 && std::fabs(kept_after_b.Min().x - 4.2) < 1e-6 && std::fabs(kept_after_b.Max().x - 4.7) < 1e-6,
+                Msg("H7: the hole that stays is the unselected one", kept_after_a.Min().x).c_str());
+  // The selected loop index is what counts: a loop that is not a hole of the face is refused and nothing changes.
+  Brep refuse = plate;
+  int outer_loop = -1;
+  for (int k = 0; k < face.m_li.Count(); ++k)
+    if (plate.raw().m_L[face.m_li[k]].m_type == ON_BrepLoop::outer) outer_loop = face.m_li[k];
+  d8test::Check(outer_loop >= 0 && refuse.RemoveHoleLoop(outer_loop) == Result::Failed, "H7: asking to remove the outer loop as a hole is refused");
+
+  d8test::Check(refuse.raw().IsValid() && std::fabs(refuse.Area() - (kOctagon - 1.5)) < 1e-6, "H7: the plate is intact after that request");
 }
 
 // SURF-0008 ConvertToBeziers (curve part, with the existing surface test): "Convert a NURBS curve or surface into Bezier spans without changing
@@ -195,6 +261,32 @@ D8_EXTRA_TEST(Sq6GeoContourSlicesSphereBoxAndCylinderAlongTheChosenBasePointAndD
   }
   const auto s2b = dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(0.5, 0, 0), ON_3dVector(1, 0, 0)), 3.0, opt);
   d8test::Check(s2b.size() == 2, "spacing 3 from x = 0.5 gives the two sections at x = 0.5 and 3.5");
+  // H7 hardening. The planes are the base plane moved by 0, 1, 2, ... times the spacing: the reported offsets are exactly k * spacing (not a drifting or shifted value), the plane at offset 3 on the
+  // box is x = 3.5, and a base plane that faces the other way (normal -x at x = 3.5) numbers the planes the other way.
+  const auto offsets_are = [](const auto& sections, const std::vector<double>& want) {
+    if (sections.size() != want.size()) return false;
+    for (size_t i = 0; i < want.size(); ++i)
+      if (std::fabs(sections[i].offset - want[i]) > 1e-12) return false;
+    return true;
+  };
+  d8test::Check(offsets_are(s1, {0, 1, 2, 3, 4, 5}) && offsets_are(s2, {0, 1, 2, 3}) && offsets_are(s2b, {0, 3}), "H7: the section offsets are exactly 0, 1, 2, ... times the spacing (box 3: 0 and 3)");
+  const auto flipped = dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(3.5, 0, 0), ON_3dVector(-1, 0, 0)), 1.0, opt);
+  bool flipped_ok = offsets_are(flipped, {0, 1, 2, 3});
+  for (const auto& sec : flipped)
+    for (const auto& hit : sec.hits)
+      for (const Point3d& p : hit.curve.points) flipped_ok = flipped_ok && std::fabs(p.x - (3.5 - sec.offset)) < 1e-6;
+  d8test::Check(flipped_ok, "H7: a base plane with the normal -x at x = 3.5 gives sections at x = 3.5, 2.5, 1.5, 0.5 with offsets 0 .. 3");
+  // The row's tolerance for the sphere is 0.3 percent of the circle length 2 pi sqrt(9 - d^2) (the polyline is inscribed, so it is a little short): every section within 0.3 percent.
+  bool tight = s1.size() == 6;
+  for (const auto& sec : s1) {
+    const double dd = -2.5 + sec.offset, rr = std::sqrt(9.0 - dd * dd);
+    double len = 0.0;
+    for (const auto& hit : sec.hits) len += hit.curve.Length();
+    tight = tight && std::fabs(len / (2.0 * kPi * rr) - 1.0) < 0.003;
+  }
+  d8test::Check(tight, "H7: every sphere section length is within 0.3 percent of 2 pi sqrt(9 - d^2)");
+  d8test::Check(dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(0.0, 0, 0), ON_3dVector(1, 0, 0)), -1.0, opt).empty() && dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(0.0, 0, 0), ON_3dVector(1, 0, 0)), -0.0, opt).empty(), "H7: a negative spacing with a base plane on the box gives no sections");
+  d8test::Check(dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(0.5, 0, 0), ON_3dVector(1, 0, 0)), 0.0, opt).empty() && dino8::kernel::ContourBrep(box.raw(), ON_Plane(ON_3dPoint(0.5, 0, 0), ON_3dVector(1, 0, 0)), -1.0, opt).empty(), "H7: a zero or negative spacing gives no sections");
   const Brep cyl = Brep::CylinderWelded(P(0, 0, 0), Vector3d(0, 0, 1), 2.0, 4.0);
   const auto s3 = dino8::kernel::ContourBrep(cyl.raw(), ON_Plane(ON_3dPoint(0, 0, 0.5), ON_3dVector(0, 0, 1)), 1.0, opt);
   d8test::Check(s3.size() == 4, Msg("four sections of the cylinder", double(s3.size())).c_str());
@@ -310,6 +402,30 @@ D8_EXTRA_TEST(Sq6GeoApplyCrvSendsEachPointOfTheCurveThroughTheSurfaceParameters)
   NurbsCurve unused;
   d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(0, 0, 0), P(5, 1, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed, "a curve leaving the rectangle is refused");
   d8test::Check(ApplyCurveToSurface(diagonal, xy, 0, 0, 0, 2, patch, unused) == Result::Failed, "an empty rectangle is refused");
+
+  // H7 hardening. (1) Leaving the rectangle in y, or below zero, is refused as well as leaving it in x; an empty rectangle in y and a zero tolerance are refused.
+  d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(0, 0, 0), P(2, 3, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed, "H7: a curve leaving the rectangle above in y is refused");
+  d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(1, 1, 0), P(2, -0.5, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed && ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(1, 1, 0), P(-0.5, 1, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed, "H7: leaving below zero in y or in x is refused");
+  d8test::Check(ApplyCurveToSurface(diagonal, xy, 0, 0, 4, 0, patch, unused) == Result::Failed && ApplyCurveToSurface(diagonal, xy, 0, 0, 4, 2, patch, unused, 0.0) == Result::Failed, "H7: an empty rectangle in y and a zero tolerance are refused");
+  // (2) The rectangle need not start at the origin and the reference plane need not be the world plane: the plane with the origin (1,2,3), x axis +Y and y axis -X (normal +Z) reads the
+  // world point (X, Y, Z) as plane coordinates (Y - 2, 1 - X). The segment from (1,2,3) to (-1,6,3) is the plane segment (0,0) -> (4,2), so it is wrapped like the diagonal above: S(s, s).
+  ON_Plane turned(ON_3dPoint(1, 2, 3), ON_3dVector(0, 1, 0), ON_3dVector(-1, 0, 0));
+  NurbsCurve wrapped_turned;
+  d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(1, 2, 3), P(-1, 6, 3)}, 1), turned, 0, 0, 4, 2, patch, wrapped_turned) == Result::Ok, "H7: a curve read in a turned reference plane wraps");
+  worst = 0.0;
+  for (int i = 0; i <= 50; ++i) worst = std::max(worst, wrapped_turned.ClosestPoint(S(i / 50.0, i / 50.0)).DistanceTo(S(i / 50.0, i / 50.0)));
+  d8test::Check(worst < 1e-4, Msg("H7: the segment through the turned plane goes through S(s, s)", worst).c_str());
+  // A rectangle that does not start at the origin: x in [2,6], y in [1,3]: the plane point (2,1) is the surface corner S(0,0) and (6,3) is S(1,1): the segment from (2,1,0) to (6,3,0) wraps like the diagonal.
+  NurbsCurve wrapped_shifted;
+  d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(2, 1, 0), P(6, 3, 0)}, 1), xy, 2, 1, 6, 3, patch, wrapped_shifted) == Result::Ok, "H7: a rectangle that starts at (2,1) wraps");
+  worst = 0.0;
+  for (int i = 0; i <= 50; ++i) worst = std::max(worst, wrapped_shifted.ClosestPoint(S(i / 50.0, i / 50.0)).DistanceTo(S(i / 50.0, i / 50.0)));
+  d8test::Check(worst < 1e-4, Msg("H7: the shifted rectangle maps (2,1) to S(0,0) and (6,3) to S(1,1)", worst).c_str());
+  // A curve that leaves the rectangle by 0.05 only (x up to 4.05) is refused too (the limit is 1e-9, not a tenth of a unit).
+  d8test::Check(ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(0, 0, 0), P(4.05, 2, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed && ApplyCurveToSurface(NurbsCurve::FromControlPoints({P(0, 0, 0), P(4, 2.05, 0)}, 1), xy, 0, 0, 4, 2, patch, unused) == Result::Failed,
+                "H7: a curve that leaves the rectangle by 0.05 in x or in y is refused");
+  // (3) The ends of the wrapped curve are the images of the ends of the drawn curve.
+  d8test::Check(wrapped.PointAt(wrapped.Domain().min).DistanceTo(S(0, 0)) < 1e-6 && wrapped.PointAt(wrapped.Domain().max).DistanceTo(S(1, 1)) < 1e-6, "H7: the wrapped diagonal runs from S(0,0) to S(1,1)");
 }
 
 // SURF-0126 MoveUVN: "Rhino 9: move control points along their own U, V or normal directions." Oracle: U at a control point is the unit vector from its
@@ -354,6 +470,34 @@ D8_EXTRA_TEST(Sq6GeoMoveUvnMovesControlPointsAlongTheirOwnNetDirections) {
     for (int j = 0; j < 4; ++j) line.push_back(P(i, i, 0.5 * i));  // every row of the net lies on one line: V is zero
   NurbsSurface degenerate = NurbsSurface::FromControlGrid(line, 4, 4, 3, 3);
   d8test::Check(MoveSurfaceControlPointsUVN(degenerate, {{1, 1}}, 1, 1, 1) == Result::Failed, "a net without a V direction is refused");
+
+  // H7 hardening. (1) All directions are measured on the net BEFORE any point moves: on the bent net (i, j, i^2) moving (1,1) and (2,1) along U by 1 sends (1,1,1) to (1,1,1) + (2,0,4)/sqrt 20
+  // (central difference of (0,1,0) and (2,1,4)) and (2,1,4) to (2,1,4) + (2,0,8)/sqrt 68 (central difference of (1,1,1) and (3,1,9) on the OLD net, not on the moved point).
+  NurbsSurface pair = net([](int i, int) { return double(i * i); });
+  d8test::Check(MoveSurfaceControlPointsUVN(pair, {{1, 1}, {2, 1}}, 1.0, 0.0, 0.0) == Result::Ok, "H7: two points can be moved at once");
+  const Vector3d u1 = Vector3d(2, 0, 4) / std::sqrt(20.0), u2 = Vector3d(2, 0, 8) / std::sqrt(68.0);
+  d8test::Check(pair.ControlPointAt(1, 1).DistanceTo(P(1, 1, 1) + u1) < 1e-12 && pair.ControlPointAt(2, 1).DistanceTo(P(2, 1, 4) + u2) < 1e-12, "H7: both points use the directions of the net before the move");
+  // (2) V, and all three components at once: on the sloped net (i, j, i): V = (0,1,0), U = (1,0,1)/sqrt 2, N = (-1,0,1)/sqrt 2; du = 1, dv = 2, dn = 3 from (1,2,1) gives
+  // (1,2,1) + (1,0,1)/sqrt 2 + (0,2,0) + 3 (-1,0,1)/sqrt 2 = (1 - 2/sqrt 2, 4, 1 + 4/sqrt 2).
+  NurbsSurface all3 = net([](int i, int) { return double(i); });
+  MoveSurfaceControlPointsUVN(all3, {{1, 2}}, 1.0, 2.0, 3.0);
+  d8test::Check(all3.ControlPointAt(1, 2).DistanceTo(P(1.0 - 2.0 * r, 4.0, 1.0 + 4.0 * r)) < 1e-12, "H7: du = 1, dv = 2, dn = 3 together from (1,2,1) give (1 - sqrt 2, 4, 1 + 2 sqrt 2)");
+  // V at the far edge is one-sided: control point (1,3) of the net (i, j, 0.5 j) has V = (0,1,0.5)/sqrt 1.25.
+  NurbsSurface far_edge = net([](int, int j) { return 0.5 * double(j); });
+  MoveSurfaceControlPointsUVN(far_edge, {{1, 3}}, 0.0, 1.0, 0.0);
+  d8test::Check(far_edge.ControlPointAt(1, 3).DistanceTo(P(1, 3, 1.5) + Vector3d(0, 1, 0.5) / std::sqrt(1.25)) < 1e-12, "H7: at the far edge V is the one-sided difference");
+  // (3) Argument handling: an empty list changes nothing and reports it; every index bound is checked (4 is out of a 4 x 4 net, -1 too, in i and in j) and a failure leaves the surface untouched.
+  NurbsSurface guard = net([](int, int) { return 0.0; });
+  d8test::Check(MoveSurfaceControlPointsUVN(guard, {}, 1, 1, 1) == Result::NoOpAlreadySatisfied, "H7: an empty list is a no-op");
+  int refused = 0;
+  for (const std::pair<int, int> ij : std::vector<std::pair<int, int>>{{4, 0}, {0, 4}, {-1, 0}, {0, -1}}) refused += MoveSurfaceControlPointsUVN(guard, {ij}, 1, 1, 1) == Result::Failed ? 1 : 0;
+  d8test::Check(refused == 4 && guard.ControlPointAt(1, 1).DistanceTo(P(1, 1, 0)) == 0.0 && guard.ControlPointAt(0, 0).DistanceTo(P(0, 0, 0)) == 0.0, "H7: an index of 4 or -1 in i or j is refused and nothing moves");
+  // A bad point after a good one: the whole call fails and the good point does not move either.
+  d8test::Check(MoveSurfaceControlPointsUVN(guard, {{1, 1}, {9, 9}}, 1, 1, 1) == Result::Failed && guard.ControlPointAt(1, 1).DistanceTo(P(1, 1, 0)) == 0.0, "H7: a bad index anywhere fails the call before anything moves");
+  // (4) A rational net keeps its weights and moves the Euclidean control point.
+  NurbsSurface weighted = net([](int, int) { return 0.0; });
+  weighted.SetWeightKeepingPositionAt(1, 1, 2.0);
+  d8test::Check(MoveSurfaceControlPointsUVN(weighted, {{1, 1}}, 0.3, -0.2, 0.5) == Result::Ok && weighted.ControlPointAt(1, 1).DistanceTo(P(1.3, 0.8, 0.5)) < 1e-12 && std::fabs(weighted.WeightAt(1, 1) - 2.0) < 1e-15, "H7: a weighted control point moves by the same vector and keeps its weight");
 }
 
 // SURF-0011 CutPlane: "Create planar surfaces cutting through objects at specified locations." Oracle: the section of the sphere of radius 3 with
@@ -373,6 +517,22 @@ D8_EXTRA_TEST(Sq6GeoCutPlaneIsTheBoundingRectangleOfTheSectionInThePlane) {
   const ON_Plane x15(ON_3dPoint(1.5, 0, 0), ON_3dVector(1, 0, 0));
   d8test::Check(std::fabs(CutPlane(box, x15).Area() - 4.0) < 1e-6, "the box at x = 1.5 gives the 2 x 2 square, area 4");
   d8test::Check(std::fabs(CutPlane(box, x15, 0.5).Area() - 9.0) < 1e-6, "with margin 0.5 the rectangle is 3 x 3, area 9");
+  // H7 hardening. Where the rectangle is: the section of the box with x = 1.5 is the square y in [0,2], z in [0,2]; the rectangle covers it exactly (no margin) or grows by 0.5 on every side.
+  const ON_BoundingBox r0 = CutPlane(box, x15).raw().BoundingBox(), r1 = CutPlane(box, x15, 0.5).raw().BoundingBox();
+  d8test::Check(std::fabs(r0.Min().x - 1.5) < 1e-9 && std::fabs(r0.Max().x - 1.5) < 1e-9 && std::fabs(r0.Min().y) < 1e-6 && std::fabs(r0.Max().y - 2.0) < 1e-6 && std::fabs(r0.Min().z) < 1e-6 && std::fabs(r0.Max().z - 2.0) < 1e-6, "H7: with no margin the rectangle is exactly y in [0,2], z in [0,2] at x = 1.5");
+  d8test::Check(std::fabs(r1.Min().y + 0.5) < 1e-6 && std::fabs(r1.Max().y - 2.5) < 1e-6 && std::fabs(r1.Min().z + 0.5) < 1e-6 && std::fabs(r1.Max().z - 2.5) < 1e-6, "H7: with margin 0.5 it is y in [-0.5, 2.5], z in [-0.5, 2.5]");
+  // A plane that cuts only a corner region: z = 1 through the sphere gives a rectangle centred on the axis (bounding box symmetric about x = 0 and y = 0), and a plane offset from the origin keeps its position.
+  const ON_BoundingBox rs = cut.raw().BoundingBox();
+  d8test::Check(std::fabs(rs.Min().x + std::sqrt(8.0)) < 2e-3 && std::fabs(rs.Max().x - std::sqrt(8.0)) < 2e-3 && std::fabs(rs.Min().y + std::sqrt(8.0)) < 2e-3 && std::fabs(rs.Max().y - std::sqrt(8.0)) < 2e-3, "H7: the sphere section at z = 1 is bounded by +-sqrt 8 in x and y");
+  // A section that is not a square: the box cut by y = 1 is the rectangle x in [0,4] (4 long) and z in [0,2] (2 high), so its cutting rectangle spans exactly x in [0,4], z in [0,2] at y = 1 (a swap of the
+  // plane's own axes would give a 2 x 4 rectangle on the other side), and with margin 0.5 x in [-0.5, 4.5], z in [-0.5, 2.5].
+  const ON_Plane y1(ON_3dPoint(0, 1, 0), ON_3dVector(0, 1, 0));
+  const ON_BoundingBox ry = CutPlane(box, y1).raw().BoundingBox(), rym = CutPlane(box, y1, 0.5).raw().BoundingBox();
+  d8test::Check(std::fabs(ry.Min().x) < 1e-6 && std::fabs(ry.Max().x - 4.0) < 1e-6 && std::fabs(ry.Min().z) < 1e-6 && std::fabs(ry.Max().z - 2.0) < 1e-6 && std::fabs(ry.Min().y - 1.0) < 1e-9 && std::fabs(ry.Max().y - 1.0) < 1e-9, "H7: the section of the box at y = 1 gets the rectangle x in [0,4], z in [0,2]");
+  d8test::Check(std::fabs(rym.Min().x + 0.5) < 1e-6 && std::fabs(rym.Max().x - 4.5) < 1e-6 && std::fabs(rym.Min().z + 0.5) < 1e-6 && std::fabs(rym.Max().z - 2.5) < 1e-6 && std::fabs(CutPlane(box, y1, 0.5).Area() - 5.0 * 3.0) < 1e-6, "H7: with margin 0.5 it is 5 x 3 = 15");
+  const ON_Plane x3(ON_3dPoint(3, 0, 0), ON_3dVector(1, 0, 0));
+  const ON_BoundingBox r3 = CutPlane(box, x3, 0.25).raw().BoundingBox();
+  d8test::Check(std::fabs(r3.Min().x - 3.0) < 1e-9 && std::fabs(r3.Max().x - 3.0) < 1e-9 && std::fabs(CutPlane(box, x3, 0.25).Area() - 2.5 * 2.5) < 1e-6, "H7: a cutting plane at x = 3 keeps its position and sizes the rectangle 2.5 x 2.5 with margin 0.25");
   bool threw = false;
   try { CutPlane(box, ON_Plane(ON_3dPoint(10, 0, 0), ON_3dVector(1, 0, 0))); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a plane that misses the object is refused");
@@ -421,6 +581,39 @@ D8_EXTRA_TEST(Sq6GeoInfinitePlaneGivesCurvesForSolidsAndSurfacesAndPointsForCurv
   const NurbsCurve crossing = NurbsCurve::FromControlPoints({P(0, 0, 0), P(2, 2, 0), P(3, 0, 1)}, 1);
   const auto one = dino8::kernel::IntersectCurvePlane(crossing.raw(), x1, opt);
   d8test::Check(one.size() == 1 && one[0].point.DistanceTo(P(1, 1, 0)) < 1e-6, "a polyline crossing the plane once gives that point (1,1,0)");
+
+  // H7 hardening. (1) Where the section is, not only how long: every point of the box section lies on the plane x + y = 3 (to 1e-6, the row says 1e-4) and on the surface of the box (some coordinate at
+  // 0 or 4 for x, 0 or 2 for y or z, all inside the box), and the four corners (3,0,0), (3,0,2), (1,2,2), (1,2,0) of the rectangle (the plane meets y = 0 at x = 3 and y = 2 at x = 1) are on the curve.
+  double off_plane = 0.0, off_box = 0.0;
+  bool corners[4] = {false, false, false, false};
+  const Point3d rect[4] = {P(3, 0, 0), P(3, 0, 2), P(1, 2, 2), P(1, 2, 0)};
+  for (const auto& sec : c2) {
+    for (int i = 0; i <= 400; ++i) {
+      const Point3d p = sec.curve.PointAt(At(sec.curve, i / 400.0));
+      off_plane = std::max(off_plane, std::fabs(p.x + p.y - 3.0));
+      const double inside = std::max({-p.x, p.x - 4.0, -p.y, p.y - 2.0, -p.z, p.z - 2.0});
+      const double to_surface = std::min({std::fabs(p.x), std::fabs(p.x - 4.0), std::fabs(p.y), std::fabs(p.y - 2.0), std::fabs(p.z), std::fabs(p.z - 2.0)});
+      off_box = std::max(off_box, std::max(inside, to_surface));
+    }
+    for (int k = 0; k < 4; ++k) corners[k] = corners[k] || sec.curve.ClosestPoint(rect[k]).DistanceTo(rect[k]) < 1e-4;
+  }
+  d8test::Check(off_plane < 1e-6 && off_box < 1e-6, Msg("H7: every box section point lies on the plane x + y = 3 and on the surface of the box", std::max(off_plane, off_box)).c_str());
+  d8test::Check(corners[0] && corners[1] && corners[2] && corners[3], "H7: the corners (3,0,0), (3,0,2), (1,2,2) and (1,2,0) of the box section are on the curve");
+  // The patch section is the segment from (2,0,0) to (2,4,0) (its ends are those points) lying in the plane x = 2.
+  bool ends_ok = c3.size() == 1;
+  if (ends_ok) {
+    const Point3d s0 = c3[0].curve.PointAt(c3[0].curve.Domain().min), s1 = c3[0].curve.PointAt(c3[0].curve.Domain().max);
+    ends_ok = (s0.DistanceTo(P(2, 0, 0)) < 1e-6 && s1.DistanceTo(P(2, 4, 0)) < 1e-6) || (s0.DistanceTo(P(2, 4, 0)) < 1e-6 && s1.DistanceTo(P(2, 0, 0)) < 1e-6);
+  }
+  d8test::Check(ends_ok, "H7: the flat patch section runs from (2,0,0) to (2,4,0)");
+  // (2) A plane through an end point of a curve meets it there: the segment (1,0,0)-(3,0,0) and (0,0,0)-(2,0,0) with the plane x = 1 (the start, and the middle at a sample) give one point each, (1,0,0); the
+  // end point (3,0,0) on the plane x = 3 counts as well.
+  const NurbsCurve seg_a = NurbsCurve::FromControlPoints({P(1, 0, 0), P(3, 0, 0)}, 1), seg_b = NurbsCurve::FromControlPoints({P(0, 0, 0), P(2, 0, 0)}, 1);
+  const auto at_start = dino8::kernel::IntersectCurvePlane(seg_a.raw(), x1, opt);
+  const auto at_mid = dino8::kernel::IntersectCurvePlane(seg_b.raw(), x1, opt);
+  const auto at_end = dino8::kernel::IntersectCurvePlane(seg_a.raw(), ON_Plane(ON_3dPoint(3, 0, 0), ON_3dVector(1, 0, 0)), opt);
+  d8test::Check(at_start.size() == 1 && at_start[0].point.DistanceTo(P(1, 0, 0)) < 1e-6 && at_mid.size() == 1 && at_mid[0].point.DistanceTo(P(1, 0, 0)) < 1e-6 && at_end.size() == 1 && at_end[0].point.DistanceTo(P(3, 0, 0)) < 1e-6,
+                "H7: a plane through the start, the middle (a sample) or the end of a segment gives exactly one point");
 }
 
 // CURVE-0070 IntersectTwoSets: "Find intersections of one set of objects against another set in one operation." Oracle (curves): set A holds the lines y = 0 and
@@ -450,6 +643,19 @@ D8_EXTRA_TEST(Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly) {
   bool ordered = true;
   for (size_t i = 1; i < hits.size(); ++i) ordered = ordered && (hits[i - 1].a_index < hits[i].a_index || (hits[i - 1].a_index == hits[i].a_index && hits[i - 1].b_index <= hits[i].b_index));
   d8test::Check(ordered, "the crossings are ordered by set indices");
+  // H7: the list is exactly in the order of want[] (a index, b index, then the parameter along the curve of A): position by position, each crossing has its pair and its point, and the reported
+  // parameters are the parameters of that point on each curve.
+  bool exact_order = hits.size() == 6;
+  for (size_t i = 0; i < hits.size() && exact_order; ++i)
+    exact_order = hits[i].a_index == want[i].ia && hits[i].b_index == want[i].ib && hits[i].point.DistanceTo(P(want[i].x, want[i].y, 0)) < 1e-5;
+  d8test::Check(exact_order, "H7: crossings come out in the order (0,0) x = -1, (0,0) x = 1, (0,1), (1,0) x = -0.8, (1,0) x = 0.8, (1,1)");
+  bool params = hits.size() == 6;
+  for (size_t i = 0; i < hits.size() && params; ++i)
+    params = a[static_cast<size_t>(hits[i].a_index)].PointAt(hits[i].ta).DistanceTo(hits[i].point) < 1e-5 && b[static_cast<size_t>(hits[i].b_index)].PointAt(hits[i].tb).DistanceTo(hits[i].point) < 1e-5;
+  d8test::Check(params, "H7: ta is the parameter on the curve of the first set and tb the one on the second set");
+  d8test::Check(IntersectTwoSets(b, a).size() == 6 && IntersectTwoSets(b, a)[0].a_index == 0 && IntersectTwoSets(b, a)[0].b_index == 0, "H7: swapping the sets gives the same six crossings with the roles of the indices exchanged");
+  std::vector<NurbsCurve> far_set = {NurbsCurve::FromControlPoints({P(5, 5, 0), P(6, 5, 0)}, 1)};
+  d8test::Check(IntersectTwoSets(a, far_set).empty(), "H7: sets whose curves do not meet give no crossing");
   d8test::Check(IntersectTwoSets(a, {}).empty() && IntersectTwoSets({}, b).empty(), "an empty set gives no crossing");
   bool threw = false;
   try { IntersectTwoSets(a, b, 0.0); } catch (const std::invalid_argument&) { threw = true; }
@@ -491,6 +697,48 @@ D8_EXTRA_TEST(Sq6GeoPlaceHoleProjectsTheOutlineOntoTheFaceAndPunchesItOut) {
   bool threw = false;
   try { PlaceHole(keep, 3, square, Vector3d(0, 0, -1)); } catch (const std::out_of_range&) { threw = true; }
   d8test::Check(threw, "a face index out of range is rejected");
+
+  // H7 hardening. (1) Where the hole is, not only its area: an asymmetric 1.2 x 0.5 outline at x in [4.2, 5.4], y in [4.0, 4.5] (height 7) projected straight down punches the hole at
+  // exactly that x and y (a swap of x and y, or a shift, would move or reshape it); obliquely along (0.1, 0, -1) from height 7 the hole is shifted by +0.7 in x.
+  const std::vector<Point3d> slab = {P(4.2, 4.0, 7), P(5.4, 4.0, 7), P(5.4, 4.5, 7), P(4.2, 4.5, 7)};
+  Brep down = OctagonPlate({});
+  d8test::Check(PlaceHole(down, 0, slab, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(down.Area() - (kOctagon - 0.6)) < 1e-6, "H7: the 1.2 x 0.5 hole removes the area 0.6");
+  const ON_BoundingBox hb = InnerLoopBox(down);
+  d8test::Check(std::fabs(hb.Min().x - 4.2) < 1e-6 && std::fabs(hb.Max().x - 5.4) < 1e-6 && std::fabs(hb.Min().y - 4.0) < 1e-6 && std::fabs(hb.Max().y - 4.5) < 1e-6 && std::fabs(hb.Min().z) < 1e-9 && std::fabs(hb.Max().z) < 1e-9, Msg("H7: the hole is exactly x in [4.2, 5.4], y in [4, 4.5] in the plane z = 0", hb.Min().x).c_str());
+  Brep slanted = OctagonPlate({});
+  d8test::Check(PlaceHole(slanted, 0, slab, Vector3d(0.1, 0, -1)) == Result::Ok, "H7: the oblique projection places the slab hole");
+  const ON_BoundingBox sb = InnerLoopBox(slanted);
+  d8test::Check(std::fabs(sb.Min().x - 4.9) < 1e-6 && std::fabs(sb.Max().x - 6.1) < 1e-6 && std::fabs(sb.Min().y - 4.0) < 1e-6 && std::fabs(sb.Max().y - 4.5) < 1e-6, Msg("H7: along (0.1, 0, -1) from z = 7 the hole shifts by 0.7 in x and not in y", sb.Min().x).c_str());
+  Brep upward = OctagonPlate({});
+  d8test::Check(PlaceHole(upward, 0, {P(4.5, 4.5, -3), P(5.5, 4.5, -3), P(5.5, 5.5, -3), P(4.5, 5.5, -3)}, Vector3d(0, 0, 1)) == Result::Ok && std::fabs(upward.Area() - (kOctagon - 1.0)) < 1e-6, "H7: an outline below the plate projects up along +z just as well");
+  // (2) A closed polyline with its first point repeated at the end is the same outline; a repeated point inside the list, an outline that is only partly inside the plate and an outline that
+  // crosses an existing hole are refused and leave the plate as it was.
+  Brep closed_outline = OctagonPlate({});
+  std::vector<Point3d> repeated = square;
+  repeated.push_back(square.front());
+  d8test::Check(PlaceHole(closed_outline, 0, repeated, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(closed_outline.Area() - (kOctagon - 1.0)) < 1e-6, "H7: a repeated first point at the end closes the outline");
+  Brep guard = OctagonPlate({});
+  const std::vector<Point3d> stutter = {P(4.5, 4.5, 5), P(5.5, 4.5, 5), P(5.5, 4.5, 5), P(5.5, 5.5, 5), P(4.5, 5.5, 5)};
+  d8test::Check(PlaceHole(guard, 0, stutter, Vector3d(0, 0, -1)) == Result::Failed && std::fabs(guard.Area() - kOctagon) < 1e-6, "H7: a repeated point inside the outline is refused");
+  d8test::Check(PlaceHole(guard, 0, {P(6.5, 4.5, 5), P(7.5, 4.5, 5), P(7.5, 5.5, 5), P(6.5, 5.5, 5)}, Vector3d(0, 0, -1)) == Result::Failed && std::fabs(guard.Area() - kOctagon) < 1e-6 && guard.raw().IsValid(), "H7: an outline that sticks out of the octagon is refused and the plate is unchanged");
+  d8test::Check(PlaceHole(guard, 0, square, Vector3d(0, 0, -1)) == Result::Ok && PlaceHole(guard, 0, {P(5.2, 4.8, 5), P(6.2, 4.8, 5), P(6.2, 5.8, 5), P(5.2, 5.8, 5)}, Vector3d(0, 0, -1)) == Result::Failed && std::fabs(guard.Area() - (kOctagon - 1.0)) < 1e-6,
+                "H7: an outline that overlaps an existing hole is refused and the first hole stays");
+  // (3) A plane that is not z = 0: a plate in the plane z = 2 and a plate in the plane z = x / 5. Straight down onto z = 2 the area is the same; onto the tilted plane (x, y, x / 5) the hole of
+  // footprint 1 has the area sqrt(1 + 0.04) (a projection along z of a planar region of area A has the area A / cos(tilt) = A sqrt(1.04)) and the plate area is (8 sqrt 2 - 1) sqrt 1.04.
+  const auto plate_in = [](const Point3d& c00, const Point3d& c01, const Point3d& c10, const Point3d& c11) {
+    NurbsSurface plane = NurbsSurface::FromControlGrid({c00, c01, c10, c11}, 2, 2, 1, 1);
+    std::vector<Point2d> octagon;
+    for (int k = 0; k < 8; ++k) octagon.push_back(Point2d(0.5 + 0.2 * std::cos(k * kPi / 4.0), 0.5 + 0.2 * std::sin(k * kPi / 4.0)));
+    return Brep::TrimmedPlanarFaceWelded(plane, octagon, {});
+  };
+  Brep high = plate_in(P(0, 0, 2), P(0, 10, 2), P(10, 0, 2), P(10, 10, 2));
+  d8test::Check(PlaceHole(high, 0, square, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(high.Area() - (kOctagon - 1.0)) < 1e-6 && std::fabs(InnerLoopBox(high).Min().z - 2.0) < 1e-9 && std::fabs(InnerLoopBox(high).Max().z - 2.0) < 1e-9, "H7: on the plate at z = 2 the hole lies in the plane z = 2");
+  const double tilt = std::sqrt(1.04);
+  Brep tilted = plate_in(P(0, 0, 0), P(0, 10, 0), P(10, 0, 2), P(10, 10, 2));
+  d8test::Check(std::fabs(tilted.Area() - kOctagon * tilt) < 1e-6, "H7: the tilted plate has the area 8 sqrt 2 sqrt 1.04");
+  d8test::Check(PlaceHole(tilted, 0, {P(4.5, 4.5, 20), P(5.5, 4.5, 20), P(5.5, 5.5, 20), P(4.5, 5.5, 20)}, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(tilted.Area() - (kOctagon - 1.0) * tilt) < 1e-6 && tilted.raw().IsValid(), Msg("H7: a straight-down hole of footprint 1 in the tilted plate removes sqrt 1.04", tilted.Area() - (kOctagon - 1.0) * tilt).c_str());
+  const ON_BoundingBox tb = InnerLoopBox(tilted);
+  d8test::Check(std::fabs(tb.Min().x - 4.5) < 1e-6 && std::fabs(tb.Max().x - 5.5) < 1e-6 && std::fabs(tb.Min().z - 0.9) < 1e-6 && std::fabs(tb.Max().z - 1.1) < 1e-6, "H7: the tilted hole is at x in [4.5, 5.5] and z = x / 5 in [0.9, 1.1]");
 }
 
 // CURVE-0015 Contour (points): "Slice objects with evenly spaced planes and return contour points instead of curves." (curves; hatches are not covered) Oracle: the circle of radius 2 in the xy plane cut by
@@ -530,4 +778,144 @@ D8_EXTRA_TEST(Sq6GeoContourPointsOfACurveAreTheCrossingsWithTheEvenlySpacedPlane
   bool threw = false;
   try { ContourCurvePoints(line, base, 0.0); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a non-positive spacing is rejected");
+
+  // H7 hardening. (1) Order: by plane offset, and within a plane by curve parameter: the circle starts at (2,0) and runs counter-clockwise, so on each plane the point with y > 0 (angle below pi)
+  // comes before the one with y < 0.
+  bool ordered = pts.size() == 16;
+  for (size_t i = 0; i + 1 < pts.size() && ordered; ++i) ordered = pts[i].offset <= pts[i + 1].offset + 1e-12 && (pts[i].offset < pts[i + 1].offset - 1e-12 || pts[i].t < pts[i + 1].t);
+  for (size_t k = 0; k + 1 < pts.size() && ordered; k += 2) ordered = pts[k].point.y > 0.0 && pts[k + 1].point.y < 0.0 && std::fabs(pts[k].offset - 0.5 * double(k / 2)) < 1e-9;
+  d8test::Check(ordered, "H7: points are ordered by plane offset 0, 0.5, ... and on each plane by the curve parameter (y > 0 before y < 0)");
+  // (2) A plane that touches an end point counts: the line (0,0,0)-(10,5,0) from the base x = 0 with the spacing 2.5 has the planes x = 0, 2.5, 5, 7.5, 10 and five points, both ends included.
+  const auto ends = ContourCurvePoints(line, ON_Plane(ON_3dPoint(0, 0, 0), ON_3dVector(1, 0, 0)), 2.5);
+  bool end_ok = ends.size() == 5;
+  for (size_t i = 0; i < ends.size() && end_ok; ++i) end_ok = ends[i].point.DistanceTo(P(2.5 * double(i), 1.25 * double(i), 0)) < 1e-6 && std::fabs(ends[i].offset - 2.5 * double(i)) < 1e-9;
+  d8test::Check(end_ok, "H7: planes through the two end points count: five points (0,0) (2.5,1.25) (5,2.5) (7.5,3.75) (10,5)");
+  // (3) The curve parameter reported with a point is the parameter of that point on the curve; a plane normal pointing the other way numbers the planes the other way.
+  bool param_ok = true;
+  for (const auto& hit : pts) param_ok = param_ok && circle.PointAt(hit.t).DistanceTo(hit.point) < 1e-6;
+  const auto reversed = ContourCurvePoints(line, ON_Plane(ON_3dPoint(10, 0, 0), ON_3dVector(-1, 0, 0)), 2.5);
+  bool rev_ok = reversed.size() == 5;
+  for (size_t i = 0; i < reversed.size() && rev_ok; ++i) rev_ok = std::fabs(reversed[i].point.x - (10.0 - 2.5 * double(i))) < 1e-6 && std::fabs(reversed[i].offset - 2.5 * double(i)) < 1e-9;
+  d8test::Check(param_ok && rev_ok, "H7: each point carries its curve parameter, and the base normal -x at x = 10 gives x = 10, 7.5, ... with offsets 0, 2.5, ...");
+  bool nan_threw = false, tol_threw = false;
+  try { ContourCurvePoints(line, base, std::nan("")); } catch (const std::invalid_argument&) { nan_threw = true; }
+  try { ContourCurvePoints(line, base, 1.0, 0.0); } catch (const std::invalid_argument&) { tol_threw = true; }
+  d8test::Check(nan_threw && tol_threw, "H7: a NaN spacing and a zero tolerance are rejected");
+}
+
+// SURF-0008 ConvertToBeziers (rational, multi-knot surface; unclamped and polyline curves): "Convert a NURBS curve or surface into Bezier spans without changing its shape." Oracle: the surface with the 7 x 4
+// control net of degree 3 x 2, three weights different from 1 and the knots u = (0,0,0,1,1,3,4,4,4) (the knot 1 doubled, spans [0,1] [1,3] [3,4]) and v = (0,0,1,2,2) (spans [0,1] [1,2]) falls into 3 x 2 = 6
+// single-span 4 x 3 patches, vi outer / ui inner, each on its own span. A patch is the rational Bernstein tensor S = sum B3_i(s) B2_j(t) w_ij P_ij / sum B3_i(s) B2_j(t) w_ij with B3 = ((1-s)^3, 3 s (1-s)^2, 3 s^2 (1-s), s^3) and
+// B2 = ((1-t)^2, 2 t (1-t), t^2) written out here; it equals the original surface at the same parameters (1e-9). A single-span surface is already a Bezier patch (nothing to do). For curves: a polyline of four
+// segments gives four two-point pieces, each the straight chord (1 - s) P0 + s P1 (1e-12) and chained end to start, and an UNCLAMPED uniform cubic B-spline with knots 0 .. 8 (domain [2,6], 7 control points) gives 4
+// cubic pieces on [2,3] [3,4] [4,5] [5,6] that equal the curve (1e-12).
+D8_EXTRA_TEST(Sq6GeoConvertSurfaceToBeziersKeepsRationalMultiKnotSurfacesAndUnclampedCurves) {
+  using dino8::kernel::DecomposeCurveToBeziers;
+  std::vector<Point3d> grid;
+  for (int i = 0; i < 7; ++i)
+    for (int j = 0; j < 4; ++j) grid.push_back(P(i, j, double((i * j) % 3) + 0.3 * i - 0.2 * j + double((i + j) % 2)));
+  NurbsSurface surf = NurbsSurface::FromControlGrid(grid, 7, 4, 3, 2);
+  surf.SetWeightKeepingPositionAt(2, 1, 2.0);
+  surf.SetWeightKeepingPositionAt(3, 2, 0.5);
+  surf.SetWeightKeepingPositionAt(5, 3, 1.5);
+  const double uk[9] = {0, 0, 0, 1, 1, 3, 4, 4, 4}, vk[5] = {0, 0, 1, 2, 2};
+  for (int i = 0; i < 9; ++i) surf.raw().SetKnot(0, i, uk[i]);
+  for (int i = 0; i < 5; ++i) surf.raw().SetKnot(1, i, vk[i]);
+  std::vector<NurbsSurface> patches;
+  d8test::Check(surf.DecomposeToBeziers(patches) == Result::Ok && patches.size() == 6, "H7: the multi-span rational surface gives 3 x 2 = 6 patches and reports a change");
+  const double spans_u[3][2] = {{0, 1}, {1, 3}, {3, 4}}, spans_v[2][2] = {{0, 1}, {1, 2}};
+  double bern = 0.0, orig = 0.0, dom = 0.0;
+  bool shapes = patches.size() == 6;
+  for (size_t k = 0; k < patches.size() && shapes; ++k) {
+    const NurbsSurface& pt = patches[k];
+    const size_t ui = k % 3, vi = k / 3;
+    shapes = shapes && pt.DegreeU() == 3 && pt.DegreeV() == 2 && pt.CVCountU() == 4 && pt.CVCountV() == 3;
+    dom = std::max(dom, std::fabs(pt.Domain(0).min - spans_u[ui][0]) + std::fabs(pt.Domain(0).max - spans_u[ui][1]) + std::fabs(pt.Domain(1).min - spans_v[vi][0]) + std::fabs(pt.Domain(1).max - spans_v[vi][1]));
+    for (int a = 0; a <= 4; ++a)
+      for (int b = 0; b <= 4; ++b) {
+        const double sv = a / 4.0, tv = b / 4.0;
+        const double bu[4] = {(1 - sv) * (1 - sv) * (1 - sv), 3 * sv * (1 - sv) * (1 - sv), 3 * sv * sv * (1 - sv), sv * sv * sv};
+        const double bv[3] = {(1 - tv) * (1 - tv), 2 * tv * (1 - tv), tv * tv};
+        Vector3d num(0, 0, 0);
+        double den = 0.0;
+        for (int i = 0; i < 4; ++i)
+          for (int j = 0; j < 3; ++j) {
+            const double wgt = bu[i] * bv[j] * pt.WeightAt(i, j);
+            num += wgt * Vector3d(pt.ControlPointAt(i, j));
+            den += wgt;
+          }
+        const Point3d q(num.x / den, num.y / den, num.z / den);
+        const double uu = spans_u[ui][0] + sv * (spans_u[ui][1] - spans_u[ui][0]), vv = spans_v[vi][0] + tv * (spans_v[vi][1] - spans_v[vi][0]);
+        bern = std::max(bern, q.DistanceTo(pt.PointAt(uu, vv)));
+        orig = std::max(orig, surf.PointAt(uu, vv).DistanceTo(pt.PointAt(uu, vv)));
+      }
+  }
+  d8test::Check(shapes && dom < 1e-12, Msg("H7: every patch is 4 x 3 of degree 3 x 2 on its own span (u spans [0,1] [1,3] [3,4], v spans [0,1] [1,2])", dom).c_str());
+  d8test::Check(bern < 1e-9 && orig < 1e-9, Msg("H7: every patch equals its rational Bernstein form and the original surface", std::max(bern, orig)).c_str());
+  NurbsSurface single = NurbsSurface::FromControlGrid({P(0, 0, 0), P(0, 1, 1), P(0, 2, 0), P(1, 0, 1), P(1, 1, 3), P(1, 2, 0), P(2, 0, 0), P(2, 1, 1), P(2, 2, 2)}, 3, 3, 2, 2);
+  std::vector<NurbsSurface> one;
+  d8test::Check(single.DecomposeToBeziers(one) == Result::NoOpAlreadySatisfied && one.size() == 1 && one[0].PointAt(0.5, 0.5).DistanceTo(single.PointAt(0.5, 0.5)) < 1e-12 && one[0].CVCountU() == 3 && one[0].CVCountV() == 3, "H7: a single-span surface is already a Bezier patch: no change reported, one equal patch");
+  // Curves.
+  const auto segs = DecomposeCurveToBeziers(NurbsCurve::FromControlPoints({P(0, 0, 0), P(1, 1, 0), P(2, 0, 0), P(3, 1, 0), P(4, 0, 0)}, 1));
+  const Point3d corners[5] = {P(0, 0, 0), P(1, 1, 0), P(2, 0, 0), P(3, 1, 0), P(4, 0, 0)};
+  double chord = 0.0, chain = 0.0;
+  for (size_t k = 0; k < segs.size(); ++k) {
+    for (int i = 0; i <= 10; ++i) {
+      const double sv = i / 10.0;
+      const Point3d want = corners[k] + sv * (corners[k + 1] - corners[k]);
+      chord = std::max(chord, segs[k].PointAt(segs[k].Domain().min + sv * (segs[k].Domain().max - segs[k].Domain().min)).DistanceTo(want));
+    }
+    if (k + 1 < segs.size()) chain = std::max(chain, segs[k].PointAt(segs[k].Domain().max).DistanceTo(segs[k + 1].PointAt(segs[k + 1].Domain().min)));
+  }
+  d8test::Check(segs.size() == 4 && chord < 1e-12 && chain < 1e-12, Msg("H7: the four polyline pieces are the straight chords and chain end to start", chord).c_str());
+  ON_NurbsCurve open_raw;
+  open_raw.Create(3, false, 4, 7);
+  for (int i = 0; i < 9; ++i) open_raw.SetKnot(i, double(i));
+  for (int i = 0; i < 7; ++i) open_raw.SetCV(i, ON_3dPoint(double(i), double((i * 7) % 5), double((i * 3) % 4)));
+  NurbsCurve open_curve;
+  open_curve.raw() = open_raw;
+  const auto open_pieces = DecomposeCurveToBeziers(open_curve);
+  double open_dev = 0.0, open_dom = 0.0;
+  for (size_t k = 0; k < open_pieces.size(); ++k) {
+    open_dom = std::max(open_dom, std::fabs(open_pieces[k].Domain().min - (2.0 + double(k))) + std::fabs(open_pieces[k].Domain().max - (3.0 + double(k))));
+    for (int i = 0; i <= 10; ++i) {
+      const double t = 2.0 + double(k) + i / 10.0;
+      open_dev = std::max(open_dev, open_pieces[k].PointAt(t).DistanceTo(open_curve.PointAt(t)));
+    }
+  }
+  d8test::Check(open_pieces.size() == 4 && open_dom < 1e-12 && open_dev < 1e-12 && open_curve.Domain().min == 2.0 && open_curve.Domain().max == 6.0, Msg("H7: an unclamped cubic gives 4 pieces on [2,3] .. [5,6] equal to the curve", open_dev).c_str());
+}
+
+// SURF-0108 UntrimBorder: "Remove only exterior trims from surfaces, keeping holes." Oracle: the octagon plate with one 1 x 1 hole has the area 8 sqrt 2 - 1; removing the exterior trim leaves the hole on the whole
+// clip surface: area whole - 1 (whole = width x height from the corner points). Structure by hand: the face keeps ONE outer loop (the 4 natural boundary trims / edges / vertices of its surface rectangle) and
+// every hole loop (4 trims / edges / vertices each), so one hole gives 8 / 8 / 8 and two holes 12 / 12 / 12, and the hole is where it was (x and y in [4.5, 5.5]). A face without holes ends as the plain rectangle
+// (4 / 4 / 4, area whole), a second call changes nothing, an outer loop whose edges are shared with another face (a box face) is refused and the box stays a valid solid of volume 16, and a face index out of range is rejected.
+D8_EXTRA_TEST(Sq6GeoUntrimBorderRemovesTheExteriorTrimAndKeepsEveryHole) {
+  Brep one = OctagonPlate({Hole(0.45, 0.55, 0.45, 0.55)});
+  const double whole = WholeSurfaceArea(one);
+  const LiveCounts before = CountLive(one);
+  d8test::Check(before.faces == 1 && before.outer == 1 && before.inner == 1 && before.trims == 12 && before.edges == 12 && before.vertices == 12, Msg("H7: the plate with one hole has 12 trims, edges and vertices", before.edges).c_str());
+  d8test::Check(one.RemoveOuterTrim(0) == Result::Ok && one.raw().IsValid() && std::fabs(one.Area() - (whole - 1.0)) < 1e-6, Msg("H7: removing the exterior leaves whole - 1", one.Area() - (whole - 1.0)).c_str());
+  const LiveCounts after = CountLive(one);
+  d8test::Check(after.faces == 1 && after.outer == 1 && after.inner == 1 && after.trims == 8 && after.edges == 8 && after.vertices == 8, Msg("H7: one outer loop (4 natural edges) and the hole (4 edges): 8 trims, 8 edges, 8 vertices", after.edges).c_str());
+  const ON_BoundingBox hole_box = InnerLoopBox(one);
+  d8test::Check(std::fabs(hole_box.Min().x - 4.5) < 1e-6 && std::fabs(hole_box.Max().x - 5.5) < 1e-6 && std::fabs(hole_box.Min().y - 4.5) < 1e-6 && std::fabs(hole_box.Max().y - 5.5) < 1e-6, "H7: the hole stays at x and y in [4.5, 5.5]");
+  Brep two = OctagonPlate({Hole(0.42, 0.47, 0.45, 0.55), Hole(0.53, 0.58, 0.40, 0.60)});
+  const double whole2 = WholeSurfaceArea(two);
+  d8test::Check(two.RemoveOuterTrim(0) == Result::Ok && two.raw().IsValid() && std::fabs(two.Area() - (whole2 - 1.5)) < 1e-6, "H7: with two holes the area is whole - 1.5");
+  const LiveCounts after2 = CountLive(two);
+  d8test::Check(after2.outer == 1 && after2.inner == 2 && after2.trims == 12 && after2.edges == 12 && after2.vertices == 12, "H7: the two holes and the natural boundary: 12 trims, edges and vertices");
+  Brep bare = OctagonPlate({});
+  const double whole0 = WholeSurfaceArea(bare);
+  d8test::Check(bare.RemoveOuterTrim(0) == Result::Ok && bare.raw().IsValid() && std::fabs(bare.Area() - whole0) < 1e-6, "H7: a face without a hole becomes the whole rectangle");
+  const LiveCounts after0 = CountLive(bare);
+  d8test::Check(after0.outer == 1 && after0.inner == 0 && after0.trims == 4 && after0.edges == 4 && after0.vertices == 4, "H7: and has 4 trims, 4 edges and 4 vertices");
+  d8test::Check(one.RemoveOuterTrim(0) == Result::Ok && std::fabs(one.Area() - (whole - 1.0)) < 1e-6 && CountLive(one).edges == 8, "H7: a second call changes nothing");
+  Brep box = Brep::BoxWelded(0, 0, 0, 4, 2, 2);
+  d8test::Check(box.RemoveOuterTrim(0) == Result::Failed && box.raw().IsValid() && box.raw().IsSolid() && std::fabs(box.Volume() - 16.0) < 1e-9, "H7: an outer loop shared with a neighbouring face is refused and the box is untouched");
+  bool threw = false;
+  try { one.RemoveOuterTrim(5); } catch (const std::out_of_range&) { threw = true; }
+  bool threw_neg = false;
+  try { one.RemoveOuterTrim(-1); } catch (const std::out_of_range&) { threw_neg = true; }
+  d8test::Check(threw && threw_neg, "H7: a face index out of range is rejected");
 }

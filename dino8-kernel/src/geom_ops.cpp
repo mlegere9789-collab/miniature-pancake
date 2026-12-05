@@ -966,6 +966,9 @@ std::vector<ON_Line> LinesTangentFromPoint(const Point3d& from, const NurbsCurve
   std::vector<ON_Line> out;
   Vector3d n = plane_normal;
   if (!n.Unitize()) return out;
+  // A point on the curve has only the degenerate tangent through itself (a zero-length line): no tangent line. (Without this guard the sign-change search below
+  // treats g = 0 at a sample as a root and returns a spurious short line to a point about one sample step away.)
+  if (curve.PointAt(curve.ClosestPointParameter(from)).DistanceTo(from) <= 1e-9) return out;
   const Interval d = curve.Domain();
   const auto g = [&](double t) { return ON_CrossProduct(curve.PointAt(t) - from, curve.TangentAt(t)) * n; };
   const int samples = 720;
