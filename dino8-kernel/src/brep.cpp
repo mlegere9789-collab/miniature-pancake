@@ -6010,7 +6010,17 @@ BoundingBox Brep::GetTightBoundingBox() const {
   return BoundingBox{box.Min(), box.Max()};
 }
 
+// KD1: NurbsSurface::SuggestedDivisions() bounds the sagitta of the isocurve chords in EACH parametric direction by the tolerance it is given. A flat
+// triangle of a cell of a doubly curved face deviates from the surface by the sagitta of BOTH directions at once: for a quadratic patch
+// z = (k1 x^2 + k2 y^2) / 2 and the right triangle with legs a, b through (0,0), (a,0), (0,b), the deviation is largest at the middle of the hypotenuse
+// and equals (k1 a^2 + k2 b^2) / 8 = s_u + s_v, the sum of the two chord sagittas (a sphere: (a^2 + b^2) / (8 r)). Given the whole tolerance per direction
+// the facets were therefore up to twice the tolerance away (measured: a sphere of radius 2 at 0.01 had triangles 0.0199 from it, a torus 0.0193), and given
+// exactly half per direction they still overshoot by the higher-order terms (0.6 % measured at 0.003). Each direction gets this share of the tolerance:
+// half, less 10 % for those terms.
+constexpr double kFacetShareOfChordTolerance = 0.45;
+
 std::vector<Mesh> Brep::TessellateAdaptive(double chord_tolerance) const {
+  const double facet_tolerance = kFacetShareOfChordTolerance * chord_tolerance;
   std::vector<Mesh> result;
   result.reserve(static_cast<size_t>(brep_.m_F.Count()));
   for (int i = 0; i < brep_.m_F.Count(); ++i) {
@@ -6020,12 +6030,12 @@ std::vector<Mesh> Brep::TessellateAdaptive(double chord_tolerance) const {
     NurbsSurface wrapper;
     wrapper.raw() = fg.surface;
     if (fg.outer.empty()) {
-      result.push_back(wrapper.TessellateGridAdaptive(chord_tolerance));
+      result.push_back(wrapper.TessellateGridAdaptive(facet_tolerance));
     } else if (fg.exact_clip) {
-      result.push_back(wrapper.TessellateGridClippedExactAdaptive(chord_tolerance, fg.outer, fg.pinch_tolerance));
+      result.push_back(wrapper.TessellateGridClippedExactAdaptive(facet_tolerance, fg.outer, fg.pinch_tolerance));
     } else {
       const std::vector<std::vector<Point2d>>* holes = fg.holes.empty() ? nullptr : &fg.holes;
-      result.push_back(wrapper.TessellateGridAdaptive(chord_tolerance, &fg.outer, holes));
+      result.push_back(wrapper.TessellateGridAdaptive(facet_tolerance, &fg.outer, holes));
     }
     if (brep_.m_F[i].m_bRev) result.back() = result.back().FlipNormals();
   }
@@ -8956,20 +8966,9 @@ Mesh Brep::ConformingClosedMeshAtAdaptiveDivisions(Mesh welded,
 // ConformingClosedMeshAtAdaptiveDivisions above). Both steps leave an
 // already-closed weld untouched.
 Mesh Brep::TessellateToClosedMeshAdaptive(double chord_tolerance) const {
-  // KD1: this entry point is named for chord_tolerance, so it must deliver it. The divisions NurbsSurface::SuggestedDivisions() suggests bound the sagitta
-  // of the isocurve chords in each parametric direction; a flat facet of a doubly curved face (a sphere, a torus) is off the surface by the sagitta of both
-  // directions at once, so the facets of that mesh were up to twice the tolerance away (measured: a sphere of radius 2 at 0.01 had triangles 0.0199 from
-  // it; halving the tolerance given to SuggestedDivisions() was tried and still leaves 0.00302 at 0.003: the sum of the two sagittas is not the whole
-  // deviation of a triangle). The certified mesher measures the facets and refines until the measured deviation is within the tolerance
-  // (TessellateToClosedMeshCertifiedAdaptive), so that is what is returned. If it cannot certify (it refuses after its refinements, or a face it
-  // cannot measure), the mesh below is returned as before: the suggested divisions, with no bound claimed beyond them.
-  try {
-    return TessellateToClosedMeshCertifiedAdaptive(chord_tolerance);
-  } catch (const std::exception&) {
-  }
   return ConformingClosedMeshAtAdaptiveDivisions(
       StitchedIfThatClosesIt(brep_, Mesh::MergeAndWeld(TessellateAdaptive(chord_tolerance))),
-      [chord_tolerance](const NurbsSurface& s) { return s.SuggestedDivisions(chord_tolerance); }, 0.0, 0,
+      [chord_tolerance](const NurbsSurface& s) { return s.SuggestedDivisions(kFacetShareOfChordTolerance * chord_tolerance); }, 0.0, 0,
       chord_tolerance);
 }
 

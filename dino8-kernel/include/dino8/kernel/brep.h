@@ -3682,13 +3682,17 @@ class Brep {
   // rounding (see TestBrepAdaptiveClosedMeshesCloseBoxMinusCylinder,
   // tests/test_basic.cpp).
   //
-  // The facet deviation from the surface is bounded by `chord_tolerance`: this
-  // returns TessellateToClosedMeshCertifiedAdaptive(chord_tolerance) whenever
-  // that certifies (the suggested per-face divisions alone bound only the
-  // chord sagitta of each parametric direction, so the flat facets of a
-  // doubly curved face were up to twice the tolerance off: measured 0.0199 at
-  // 0.01 for a sphere of radius 2), and only if it refuses falls back to the
-  // suggested-divisions mesh, for which no bound beyond them is claimed.
+  // `chord_tolerance` bounds the deviation of the FACETS from the surface,
+  // not only the sagitta of the isocurve chords: each face's divisions come
+  // from NurbsSurface::SuggestedDivisions() given 0.45 of the tolerance per
+  // parametric direction, because a flat triangle of a doubly curved cell
+  // deviates by the sum of the two directions' chord sagittas (measured:
+  // given the whole tolerance, a sphere of radius 2 at 0.01 had triangles
+  // 0.0199 from the sphere and a torus 0.0193; now 0.0090 and 0.0088 at 0.01
+  // for the sphere and the torus of the tests). That is a derived and
+  // measured bound, not a certified one: TessellateToClosedMeshCertifiedAdaptive()
+  // measures the facets and is the entry point to use when the bound must be
+  // proven (at a cost that grows quickly as the tolerance tightens).
   Mesh TessellateToClosedMeshAdaptive(double chord_tolerance) const;
 
   // TessellateAdaptive(), but using NurbsSurface::

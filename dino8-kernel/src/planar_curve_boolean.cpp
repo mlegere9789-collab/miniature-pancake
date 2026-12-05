@@ -138,8 +138,11 @@ Fail CutAt(const Boundary& bd, std::vector<double> ts, double tolerance, std::ve
   const double len = dom.Length();
   std::vector<ON_3dPoint> pts;
   for (double t : ts) pts.push_back(bd.curve.PointAt(t));
-  // Put the seam at the first cut so no piece wraps.
-  if (w.ChangeSeam(ts[0]) == Result::Failed) return Fail(Kind::ConstructionFailed, "the seam could not be moved to a crossing");
+  // Put the seam at the first cut so no piece wraps. A first cut that already IS the seam (the crossing sits exactly at the start of the closed
+  // curve's domain, as an exact crossing at a corner of a polyline does: the square inscribed in a circle, whose first corner is the seam) needs no
+  // move; ChangeSeam() refuses a parameter at the domain end, and until the crossings were located to the floor of the residual (KD1) none ever landed there.
+  const bool cut_is_seam = std::fabs(ts[0] - dom.Min()) <= 1e-12 * std::max(len, 1.0);
+  if (!cut_is_seam && w.ChangeSeam(ts[0]) == Result::Failed) return Fail(Kind::ConstructionFailed, "the seam could not be moved to a crossing");
   const ON_Interval nd = w.raw().Domain();
   std::vector<double> s(ts.size());
   for (size_t i = 0; i < ts.size(); ++i) {
