@@ -2031,6 +2031,17 @@ class Brep {
   // see IsWatertightForIntegration() in brep.cpp. Throws
   // std::invalid_argument if both checks fail.
   //
+  // Numerics of a face that covers its whole domain: each knot span is
+  // integrated by the 5 x 5 Gauss-Legendre rule and refined (quadrant by
+  // quadrant, to 6 halvings) until the rule agrees with its own four-
+  // quadrant split to 1e-10 of the span's value, so the rational faces of
+  // the analytic quadrants are exact to about 1e-15 relative (measured:
+  // sphere, torus, cylinder and cone frustum against 4/3 pi r^3,
+  // 2 pi^2 R r^2, pi r^2 h and pi h (r1^2 + r1 r2 + r2^2) / 3, every one
+  // below 1e-14). One fixed pass per span, as this used to be, was
+  // 1.8e-6 off for a sphere. A bilinear non-rational span keeps its single
+  // pass, which is exact for it.
+  //
   // A face that does NOT cover its entire surface parameter domain is
   // not automatically rejected, the same extension Area() already makes
   // (see its own doc comment for the full detail): a face with genuine
@@ -3670,6 +3681,14 @@ class Brep {
   // any vertex weld, so its certified bound stays true up to float
   // rounding (see TestBrepAdaptiveClosedMeshesCloseBoxMinusCylinder,
   // tests/test_basic.cpp).
+  //
+  // The facet deviation from the surface is bounded by `chord_tolerance`: this
+  // returns TessellateToClosedMeshCertifiedAdaptive(chord_tolerance) whenever
+  // that certifies (the suggested per-face divisions alone bound only the
+  // chord sagitta of each parametric direction, so the flat facets of a
+  // doubly curved face were up to twice the tolerance off: measured 0.0199 at
+  // 0.01 for a sphere of radius 2), and only if it refuses falls back to the
+  // suggested-divisions mesh, for which no bound beyond them is claimed.
   Mesh TessellateToClosedMeshAdaptive(double chord_tolerance) const;
 
   // TessellateAdaptive(), but using NurbsSurface::
@@ -6004,6 +6023,14 @@ class Brep {
   // deliberately narrow: an ordinary closed, simple, all-edged outer
   // boundary only, not a periodic/pole-touching patch (a trimmed
   // sphere/cone).
+  //
+  // Returns Result::NoOpAlreadySatisfied, the status the rest of this
+  // family uses for "nothing to do", when the outer loop already is the
+  // natural boundary (one trim along each of the four sides of the surface's
+  // domain, each running its whole side): the Brep is left untouched. This
+  // used to return Result::Ok after rebuilding an identical loop, reporting
+  // a change that had not happened. The refusals above come first, so a face
+  // whose natural boundary is shared with a neighbour still reports Failed.
   //
   // Throws std::out_of_range if `face_index` is out of range, or
   // std::invalid_argument if it refers to an already-deleted face.

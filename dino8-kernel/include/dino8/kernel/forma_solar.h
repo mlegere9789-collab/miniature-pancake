@@ -2,9 +2,9 @@
 //
 // Header-only, standard library only. Frame: x east, y north, z up (metres); azimuth is measured from north, clockwise.
 //
-//  * SunPosition: the public NOAA solar-position equations (Meeus-based): geometric mean longitude and anomaly, equation of the
-//    centre, apparent longitude, obliquity, declination, equation of time, true solar time, hour angle, zenith and azimuth. The
-//    elevation is geometric (no refraction). Stated accuracy of the method is about 0.01 degree for years 1800 to 2100.
+//  * SunPosition: the solar position algorithm of Reda and Andreas (NREL/TP-560-34302, 2004): VSOP87 periodic terms for the Earth, nutation,
+//    aberration, apparent sidereal time, topocentric parallax; stated uncertainty +-0.0003 degree (the NOAA equations this replaced are good
+//    to about 0.01 degree). The elevation is geometric (no refraction).
 //  * SunSamples: a study as a list of sun directions for a date or date range, a local-time window and a sampling rate.
 //  * SunHoursAt: direct sun hours at a point (optionally with a surface normal) against triangle occluders.
 //  * SkyFactor: sky visibility seen from a point: cosine-weighted (uniform sky, the sky view factor on a horizontal plane) or CIE
@@ -88,55 +88,223 @@ inline V3 DirFromAzEl(double azimuthDeg, double elevationDeg) {
   return {std::cos(e) * std::sin(a), std::cos(e) * std::cos(a), std::sin(e)};
 }
 
-// latitude north positive, longitude east positive (degrees); (y, m, d, utcHours) the UTC instant.
-inline SunPos SunPositionAt(double latDeg, double lonDeg, double julianDay) {
-  const double T = (julianDay - 2451545.0) / 36525.0;
-  double L0 = std::fmod(280.46646 + T * (36000.76983 + T * 0.0003032), 360.0);
-  if (L0 < 0) L0 += 360.0;
-  const double M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
-  const double e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
-  const double Mr = Rad(M);
-  const double C = std::sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + std::sin(2 * Mr) * (0.019993 - 0.000101 * T) +
-                   std::sin(3 * Mr) * 0.000289;
-  const double trueLong = L0 + C;
-  const double omega = 125.04 - 1934.136 * T;
-  const double lambdaApp = trueLong - 0.00569 - 0.00478 * std::sin(Rad(omega));
-  const double eps0 = 23.0 + (26.0 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60.0) / 60.0;
-  const double eps = eps0 + 0.00256 * std::cos(Rad(omega));
-  const double decl = std::asin(std::sin(Rad(eps)) * std::sin(Rad(lambdaApp)));
-  const double y = std::tan(Rad(eps) / 2) * std::tan(Rad(eps) / 2);
-  const double L0r = Rad(L0);
-  const double eot = 4.0 * Deg(y * std::sin(2 * L0r) - 2 * e * std::sin(Mr) + 4 * e * y * std::sin(Mr) * std::cos(2 * L0r) -
-                               0.5 * y * y * std::sin(4 * L0r) - 1.25 * e * e * std::sin(2 * Mr));
-  // minutes of the UTC day (the Julian day starts at noon: add one half)
-  const double jd05 = julianDay + 0.5;
-  const double minutesOfDay = (jd05 - std::floor(jd05)) * 1440.0;
-  double tst = std::fmod(minutesOfDay + eot + 4.0 * lonDeg, 1440.0);
-  if (tst < 0) tst += 1440.0;
-  double ha = tst / 4.0 - 180.0;
-  if (ha < -180.0) ha += 360.0;
-  const double lat = Rad(latDeg), har = Rad(ha);
-  double cosZen = std::sin(lat) * std::sin(decl) + std::cos(lat) * std::cos(decl) * std::cos(har);
-  cosZen = std::max(-1.0, std::min(1.0, cosZen));
-  const double zen = std::acos(cosZen);
-  double az;
-  const double den = std::cos(lat) * std::sin(zen);
-  if (std::fabs(den) < 1e-12) {
-    az = 180.0;
-  } else {
-    double c = (std::sin(lat) * cosZen - std::sin(decl)) / den;
-    c = std::max(-1.0, std::min(1.0, c));
-    const double a = Deg(std::acos(c));
-    az = ha > 0 ? std::fmod(a + 180.0, 360.0) : std::fmod(540.0 - a, 360.0);
+// ------------------------------------------------------------------------------------------------------------------------------
+// The sun position algorithm of Reda and Andreas (2004), "Solar position algorithm for solar radiation applications", Solar Energy 76(5),
+// 577-589 (NREL/TP-560-34302), uncertainty +-0.0003 degree for the years -2000 to 6000. Its steps:
+//   1. Julian day, ephemeris day (JDE = JD + deltaT) and the millennium JME of the ephemeris time;
+//   2. the heliocentric longitude L, latitude B and radius R of the Earth from the periodic terms of Bretagnon and Francou's VSOP87 theory (the
+//      truncation of Meeus 1998, Astronomical Algorithms 2nd ed., Appendix III: 64 + 34 + 20 + 7 + 3 + 1 terms for L, 5 + 2 for B, 40 + 10 + 6 + 2 + 1 for R);
+//   3. the geocentric longitude and latitude (L + 180 degrees, -B), the nutation in longitude and obliquity from the IAU 1980 series (Meeus Table 22.A),
+//      the mean obliquity (Laskar 1986), the aberration -20.4898" / R and the apparent longitude;
+//   4. the apparent sidereal time at Greenwich, the geocentric right ascension and declination, the local hour angle;
+//   5. the topocentric correction for the observer's parallax (equatorial horizontal parallax 8.794" / R), and the topocentric zenith and azimuth.
+// The nutation series is cut after its 35 largest terms (the 28 omitted ones are each below 0.0007", together below 0.003"); everything
+// else is the published procedure. The elevation stays geometric (no refraction); RefractionDeg() below adds it.
+// ------------------------------------------------------------------------------------------------------------------------------
+namespace spa_detail {
+struct Term {
+  double a, b, c;
+};
+// Earth heliocentric longitude, in 1e-8 radian: sum over i of tau^i * sum of a cos(b + c tau), tau = JME.
+inline const std::vector<std::vector<Term>>& EarthL() {
+  static const std::vector<std::vector<Term>> t = {
+      {{175347046, 0, 0}, {3341656, 4.6692568, 6283.07585}, {34894, 4.6261, 12566.1517}, {3497, 2.7441, 5753.3849}, {3418, 2.8289, 3.5231},
+       {3136, 3.6277, 77713.7715}, {2676, 4.4181, 7860.4194}, {2343, 6.1352, 3930.2097}, {1324, 0.7425, 11506.7698}, {1273, 2.0371, 529.691},
+       {1199, 1.1096, 1577.3435}, {990, 5.233, 5884.927}, {902, 2.045, 26.298}, {857, 3.508, 398.149}, {780, 1.179, 5223.694},
+       {753, 2.533, 5507.553}, {505, 4.583, 18849.228}, {492, 4.205, 775.523}, {357, 2.92, 0.067}, {317, 5.849, 11790.629},
+       {284, 1.899, 796.298}, {271, 0.315, 10977.079}, {243, 0.345, 5486.778}, {206, 4.806, 2544.314}, {205, 1.869, 5573.143},
+       {202, 2.458, 6069.777}, {156, 0.833, 213.299}, {132, 3.411, 2942.463}, {126, 1.083, 20.775}, {115, 0.645, 0.98},
+       {103, 0.636, 4694.003}, {102, 0.976, 15720.839}, {102, 4.267, 7.114}, {99, 6.21, 2146.17}, {98, 0.68, 155.42},
+       {86, 5.98, 161000.69}, {85, 1.3, 6275.96}, {85, 3.67, 71430.7}, {80, 1.81, 17260.15}, {79, 3.04, 12036.46},
+       {75, 1.76, 5088.63}, {74, 3.5, 3154.69}, {74, 4.68, 801.82}, {70, 0.83, 9437.76}, {62, 3.98, 8827.39},
+       {61, 1.82, 7084.9}, {57, 2.78, 6286.6}, {56, 4.39, 14143.5}, {56, 3.47, 6279.55}, {52, 0.19, 12139.55},
+       {52, 1.33, 1748.02}, {51, 0.28, 5856.48}, {49, 0.49, 1194.45}, {41, 5.37, 8429.24}, {41, 2.4, 19651.05},
+       {39, 6.17, 10447.39}, {37, 6.04, 10213.29}, {37, 2.57, 1059.38}, {36, 1.71, 2352.87}, {36, 1.78, 6812.77},
+       {33, 0.59, 17789.85}, {30, 0.44, 83996.85}, {30, 2.74, 1349.87}, {25, 3.16, 4690.48}},
+      {{628331966747.0, 0, 0}, {206059, 2.678235, 6283.07585}, {4303, 2.6351, 12566.1517}, {425, 1.59, 3.523}, {119, 5.796, 26.298},
+       {109, 2.966, 1577.344}, {93, 2.59, 18849.23}, {72, 1.14, 529.69}, {68, 1.87, 398.15}, {67, 4.41, 5507.55},
+       {59, 2.89, 5223.69}, {56, 2.17, 155.42}, {45, 0.4, 796.3}, {36, 0.47, 775.52}, {29, 2.65, 7.11}, {21, 5.34, 0.98},
+       {19, 1.85, 5486.78}, {19, 4.97, 213.3}, {17, 2.99, 6275.96}, {16, 0.03, 2544.31}, {16, 1.43, 2146.17}, {15, 1.21, 10977.08},
+       {12, 2.83, 1748.02}, {12, 3.26, 5088.63}, {12, 5.27, 1194.45}, {12, 2.08, 4694.0}, {11, 0.77, 553.57}, {10, 1.3, 6286.6},
+       {10, 4.24, 1349.87}, {9, 2.7, 242.73}, {9, 5.64, 951.72}, {8, 5.3, 2352.87}, {6, 2.65, 9437.76}, {6, 4.67, 4690.48}},
+      {{52919, 0, 0}, {8720, 1.0721, 6283.0758}, {309, 0.867, 12566.152}, {27, 0.05, 3.52}, {16, 5.19, 26.3}, {16, 3.68, 155.42},
+       {10, 0.76, 18849.23}, {9, 2.06, 77713.77}, {7, 0.83, 775.52}, {5, 4.66, 1577.34}, {4, 1.03, 7.11}, {4, 3.44, 5573.14},
+       {3, 5.14, 796.3}, {3, 6.05, 5507.55}, {3, 1.19, 242.73}, {3, 6.12, 529.69}, {3, 0.31, 398.15}, {3, 2.28, 553.57},
+       {2, 4.38, 5223.69}, {2, 3.75, 0.98}},
+      {{289, 5.844, 6283.076}, {35, 0, 0}, {17, 5.49, 12566.15}, {3, 5.2, 155.42}, {1, 4.72, 3.52}, {1, 5.3, 18849.23}, {1, 5.97, 242.73}},
+      {{114, 3.142, 0}, {8, 4.13, 6283.08}, {1, 3.84, 12566.15}},
+      {{1, 3.14, 0}}};
+  return t;
+}
+inline const std::vector<std::vector<Term>>& EarthB() {
+  static const std::vector<std::vector<Term>> t = {
+      {{280, 3.199, 84334.662}, {102, 5.422, 5507.553}, {80, 3.88, 5223.69}, {44, 3.7, 2352.87}, {32, 4.0, 1577.34}},
+      {{9, 3.9, 5507.55}, {6, 1.73, 5223.69}}};
+  return t;
+}
+inline const std::vector<std::vector<Term>>& EarthR() {
+  static const std::vector<std::vector<Term>> t = {
+      {{100013989, 0, 0}, {1670700, 3.0984635, 6283.07585}, {13956, 3.05525, 12566.1517}, {3084, 5.1985, 77713.7715},
+       {1628, 1.1739, 5753.3849}, {1576, 2.8469, 7860.4194}, {925, 5.453, 11506.77}, {542, 4.564, 3930.21}, {472, 3.661, 5884.927},
+       {346, 0.964, 5507.553}, {329, 5.9, 5223.694}, {307, 0.299, 5573.143}, {243, 4.273, 11790.629}, {212, 5.847, 1577.344},
+       {186, 5.022, 10977.079}, {175, 3.012, 18849.228}, {110, 5.055, 5486.778}, {98, 0.89, 6069.78}, {86, 5.69, 15720.84},
+       {86, 1.27, 161000.69}, {65, 0.27, 17260.15}, {63, 0.92, 529.69}, {57, 2.01, 83996.85}, {56, 5.24, 71430.7},
+       {49, 3.25, 2544.31}, {47, 2.58, 775.52}, {45, 5.54, 9437.76}, {43, 6.01, 6275.96}, {39, 5.36, 4694.0}, {38, 2.39, 8827.39},
+       {37, 0.83, 19651.05}, {37, 4.9, 12139.55}, {36, 1.67, 12036.46}, {35, 1.84, 2942.46}, {33, 0.24, 7084.9}, {32, 0.18, 5088.63},
+       {32, 1.78, 398.15}, {28, 1.21, 6286.6}, {28, 1.9, 6279.55}, {26, 4.59, 10447.39}},
+      {{103019, 1.10749, 6283.07585}, {1721, 1.0644, 12566.1517}, {702, 3.142, 0}, {32, 1.02, 18849.23}, {31, 2.84, 5507.55},
+       {25, 1.32, 5223.69}, {18, 1.42, 1577.34}, {10, 5.91, 10977.08}, {9, 1.42, 6275.96}, {9, 0.27, 5486.78}},
+      {{4359, 5.7846, 6283.0758}, {124, 5.579, 12566.152}, {12, 3.14, 0}, {9, 3.63, 77713.77}, {6, 1.87, 5573.14}, {3, 5.47, 18849.23}},
+      {{145, 4.273, 6283.076}, {7, 3.92, 12566.15}},
+      {{4, 2.56, 6283.08}}};
+  return t;
+}
+inline double SeriesSum(const std::vector<std::vector<Term>>& table, double tau) {
+  double total = 0, tp = 1;
+  for (const std::vector<Term>& row : table) {
+    double s = 0;
+    for (const Term& t : row) s += t.a * std::cos(t.b + t.c * tau);
+    total += s * tp;
+    tp *= tau;
   }
+  return total;  // in 1e-8 rad (or 1e-8 AU for R)
+}
+// IAU 1980 nutation (Meeus Table 22.A): multipliers of (D, M, M', F, Omega), then the sine coefficients of the longitude (a + b T) and the cosine
+// coefficients of the obliquity (c + d T), in units of 0.0001 arcsecond.
+struct NutRow {
+  int d, m, mp, f, om;
+  double a, b, c, e;
+};
+inline const std::vector<NutRow>& Nutation() {
+  static const std::vector<NutRow> t = {
+      {0, 0, 0, 0, 1, -171996, -174.2, 92025, 8.9}, {-2, 0, 0, 2, 2, -13187, -1.6, 5736, -3.1}, {0, 0, 0, 2, 2, -2274, -0.2, 977, -0.5},
+      {0, 0, 0, 0, 2, 2062, 0.2, -895, 0.5},        {0, 1, 0, 0, 0, 1426, -3.4, 54, -0.1},      {0, 0, 1, 0, 0, 712, 0.1, -7, 0},
+      {-2, 1, 0, 2, 2, -517, 1.2, 224, -0.6},       {0, 0, 0, 2, 1, -386, -0.4, 200, 0},        {0, 0, 1, 2, 2, -301, 0, 129, -0.1},
+      {-2, -1, 0, 2, 2, 217, -0.5, -95, 0.3},       {-2, 0, 1, 0, 0, -158, 0, 0, 0},            {-2, 0, 0, 2, 1, 129, 0.1, -70, 0},
+      {0, 0, -1, 2, 2, 123, 0, -53, 0},             {2, 0, 0, 0, 0, 63, 0, 0, 0},               {0, 0, 1, 0, 1, 63, 0.1, -33, 0},
+      {2, 0, -1, 2, 2, -59, 0, 26, 0},              {0, 0, -1, 0, 1, -58, -0.1, 32, 0},         {0, 0, 1, 2, 1, -51, 0, 27, 0},
+      {-2, 0, 2, 0, 0, 48, 0, 0, 0},                {0, 0, -2, 2, 1, 46, 0, -24, 0},            {2, 0, 0, 2, 2, -38, 0, 16, 0},
+      {0, 0, 2, 2, 2, -31, 0, 13, 0},               {0, 0, 2, 0, 0, 29, 0, 0, 0},               {-2, 0, 1, 2, 2, 29, 0, -12, 0},
+      {0, 0, 0, 2, 0, 26, 0, 0, 0},                 {-2, 0, 0, 2, 0, -22, 0, 0, 0},             {0, 0, -1, 2, 1, 21, 0, -10, 0},
+      {0, 2, 0, 0, 0, 17, -0.1, 0, 0},              {2, 0, -1, 0, 1, 16, 0, -8, 0},             {-2, 2, 0, 2, 2, -16, 0.1, 7, 0},
+      {0, 1, 0, 0, 1, -15, 0, 9, 0},                {-2, 0, 1, 0, 1, -13, 0, 7, 0},             {0, -1, 0, 0, 1, -12, 0, 6, 0},
+      {0, 0, 2, -2, 0, 11, 0, 0, 0},                {2, 0, -1, 2, 1, -10, 0, 5, 0}};
+  return t;
+}
+inline double Wrap360(double d) {
+  d = std::fmod(d, 360.0);
+  return d < 0 ? d + 360.0 : d;
+}
+// deltaT = TT - UT1 in seconds (Espenak and Meeus polynomial fits, NASA "Five Millennium Canon of Solar Eclipses"), for a decimal year.
+inline double DeltaTSeconds(double year) {
+  if (year >= 2050) { const double u = (year - 1820) / 100; return -20 + 32 * u * u - 0.5628 * (2150 - year); }
+  if (year >= 2005) { const double t = year - 2000; return 62.92 + 0.32217 * t + 0.005589 * t * t; }
+  if (year >= 1986) { const double t = year - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t + 0.000651814 * t * t * t * t + 0.00002373599 * t * t * t * t * t; }
+  if (year >= 1961) { const double t = year - 1975; return 45.45 + 1.067 * t - t * t / 260.0 - t * t * t / 718.0; }
+  if (year >= 1941) { const double t = year - 1950; return 29.07 + 0.407 * t - t * t / 233.0 + t * t * t / 2547.0; }
+  if (year >= 1920) { const double t = year - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * t * t * t; }
+  if (year >= 1900) { const double t = year - 1900; return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * t * t * t - 0.000197 * t * t * t * t; }
+  const double u = (year - 1820) / 100;
+  return -20 + 32 * u * u;
+}
+}  // namespace spa_detail
+
+// The intermediate quantities of the algorithm, for tests and for callers that want the geocentric values.
+struct SpaDetail {
+  double jd = 0, jde = 0;
+  double heliocentricLongitudeDeg = 0, heliocentricLatitudeDeg = 0, radiusAu = 0;
+  double nutationLongitudeDeg = 0, nutationObliquityDeg = 0, trueObliquityDeg = 0;
+  double aberrationDeg = 0, apparentLongitudeDeg = 0, apparentSiderealDeg = 0;
+  double rightAscensionDeg = 0, declinationDeg = 0, hourAngleDeg = 0;
+  double topocentricRightAscensionDeg = 0, topocentricDeclinationDeg = 0, topocentricHourAngleDeg = 0;
+};
+
+// latitude north positive, longitude east positive (degrees); julianDay the UT instant (UT1 taken as UTC); deltaTSeconds = TT - UT1 (negative: the
+// built-in estimate for that date); elevationM the observer's height above sea level (it only enters the parallax, by 1e-5 degree per 3 km).
+inline SunPos SunPositionSpa(double latDeg, double lonDeg, double julianDay, double deltaTSeconds = -1e300, double elevationM = 0.0, SpaDetail* detail = nullptr) {
+  using namespace spa_detail;
+  if (deltaTSeconds < -1e200) {
+    int y, m, d;
+    CivilFromDays(static_cast<long>(std::floor(julianDay - 2440587.5)), y, m, d);
+    deltaTSeconds = DeltaTSeconds(y + (m - 0.5) / 12.0);
+  }
+  const double jd = julianDay, jde = jd + deltaTSeconds / 86400.0;
+  const double jc = (jd - 2451545.0) / 36525.0, jce = (jde - 2451545.0) / 36525.0, jme = jce / 10.0;
+  // heliocentric position of the Earth
+  const double L = Wrap360(Deg(SeriesSum(EarthL(), jme) / 1e8));
+  const double B = Deg(SeriesSum(EarthB(), jme) / 1e8);
+  const double R = SeriesSum(EarthR(), jme) / 1e8;
+  // geocentric
+  const double theta = Wrap360(L + 180.0), beta = -B;
+  // nutation: the five fundamental arguments (degrees), T = JCE
+  const double T = jce;
+  const double X0 = 297.85036 + 445267.111480 * T - 0.0019142 * T * T + T * T * T / 189474.0;
+  const double X1 = 357.52772 + 35999.050340 * T - 0.0001603 * T * T - T * T * T / 300000.0;
+  const double X2 = 134.96298 + 477198.867398 * T + 0.0086972 * T * T + T * T * T / 56250.0;
+  const double X3 = 93.27191 + 483202.017538 * T - 0.0036825 * T * T + T * T * T / 327270.0;
+  const double X4 = 125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000.0;
+  double dpsi = 0, deps = 0;
+  for (const NutRow& r : Nutation()) {
+    const double arg = Rad(r.d * X0 + r.m * X1 + r.mp * X2 + r.f * X3 + r.om * X4);
+    dpsi += (r.a + r.b * T) * std::sin(arg);
+    deps += (r.c + r.e * T) * std::cos(arg);
+  }
+  dpsi /= 10000.0 * 3600.0;  // 0.0001 arcsecond -> degree
+  deps /= 10000.0 * 3600.0;
+  const double U = jme / 10.0;
+  const double eps0 = 84381.448 + U * (-4680.93 + U * (-1.55 + U * (1999.25 + U * (-51.38 + U * (-249.67 + U * (-39.05 + U * (7.12 + U * (27.87 + U * (5.79 + U * 2.45)))))))));
+  const double eps = eps0 / 3600.0 + deps;
+  const double aberr = -20.4898 / (3600.0 * R);
+  const double lambda = theta + dpsi + aberr;
+  // apparent sidereal time at Greenwich
+  const double nu0 = Wrap360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * jc * jc - jc * jc * jc / 38710000.0);
+  const double nu = nu0 + dpsi * std::cos(Rad(eps));
+  const double lamR = Rad(lambda), epsR = Rad(eps), betR = Rad(beta);
+  const double alpha = Wrap360(Deg(std::atan2(std::sin(lamR) * std::cos(epsR) - std::tan(betR) * std::sin(epsR), std::cos(lamR))));
+  const double delta = Deg(std::asin(std::sin(betR) * std::cos(epsR) + std::cos(betR) * std::sin(epsR) * std::sin(lamR)));
+  const double H = Wrap360(nu + lonDeg - alpha);
+  // topocentric parallax
+  const double xi = 8.794 / (3600.0 * R);
+  const double lat = Rad(latDeg);
+  const double u = std::atan(0.99664719 * std::tan(lat));
+  const double xp = std::cos(u) + elevationM / 6378140.0 * std::cos(lat);
+  const double yp = 0.99664719 * std::sin(u) + elevationM / 6378140.0 * std::sin(lat);
+  const double xiR = Rad(xi), HR = Rad(H), dR = Rad(delta);
+  const double dAlpha = std::atan2(-xp * std::sin(xiR) * std::sin(HR), std::cos(dR) - xp * std::sin(xiR) * std::cos(HR));
+  const double dPrime = std::atan2((std::sin(dR) - yp * std::sin(xiR)) * std::cos(dAlpha), std::cos(dR) - xp * std::sin(xiR) * std::cos(HR));
+  const double HPrime = HR - dAlpha;
+  const double e0 = std::asin(std::sin(lat) * std::sin(dPrime) + std::cos(lat) * std::cos(dPrime) * std::cos(HPrime));
+  // azimuth from north, clockwise: the astronomers' azimuth (from south, westward) plus 180 degrees
+  const double gamma = Deg(std::atan2(std::sin(HPrime), std::cos(HPrime) * std::sin(lat) - std::tan(dPrime) * std::cos(lat)));
+  const double az = Wrap360(gamma + 180.0);
+  // equation of time (minutes): E = M - 0.0057183 - alpha + dpsi cos(eps), M the sun's mean longitude
+  const double Mean = Wrap360(280.4664567 + 360007.6982779 * jme + 0.03032028 * jme * jme + jme * jme * jme / 49931.0 - jme * jme * jme * jme / 15300.0 -
+                              jme * jme * jme * jme * jme / 2000000.0);
+  double E = Mean - 0.0057183 - alpha + dpsi * std::cos(epsR);
+  E = std::fmod(E, 360.0);
+  if (E > 180.0) E -= 360.0;
+  if (E < -180.0) E += 360.0;
   SunPos p;
   p.azimuthDeg = az;
-  p.elevationDeg = 90.0 - Deg(zen);
-  p.declinationDeg = Deg(decl);
-  p.equationOfTimeMin = eot;
+  p.elevationDeg = Deg(e0);
+  p.declinationDeg = delta;
+  p.equationOfTimeMin = 4.0 * E;
   p.dir = DirFromAzEl(p.azimuthDeg, p.elevationDeg);
+  if (detail) {
+    detail->jd = jd; detail->jde = jde;
+    detail->heliocentricLongitudeDeg = L; detail->heliocentricLatitudeDeg = B; detail->radiusAu = R;
+    detail->nutationLongitudeDeg = dpsi; detail->nutationObliquityDeg = deps; detail->trueObliquityDeg = eps;
+    detail->aberrationDeg = aberr; detail->apparentLongitudeDeg = lambda; detail->apparentSiderealDeg = nu;
+    detail->rightAscensionDeg = alpha; detail->declinationDeg = delta; detail->hourAngleDeg = H;
+    detail->topocentricRightAscensionDeg = Wrap360(alpha + Deg(dAlpha)); detail->topocentricDeclinationDeg = Deg(dPrime);
+    detail->topocentricHourAngleDeg = Deg(HPrime);
+  }
   return p;
 }
+
+// latitude north positive, longitude east positive (degrees); julianDay the UT instant. The sun position of Reda and Andreas (2004), see above:
+// topocentric azimuth and geometric elevation, geocentric declination.
+inline SunPos SunPositionAt(double latDeg, double lonDeg, double julianDay) { return SunPositionSpa(latDeg, lonDeg, julianDay); }
 
 inline SunPos SunPosition(double latDeg, double lonDeg, int y, int m, int d, double utcHours) {
   return SunPositionAt(latDeg, lonDeg, JulianDay(y, m, d, utcHours));

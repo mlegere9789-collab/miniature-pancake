@@ -418,6 +418,18 @@ bool NewtonSolve(const Residual& residual, std::vector<double>& x, const std::ve
   return norm <= tol;
 }
 
+// KD1: NewtonSolve() returns as soon as the residual is within `tol`, so `tol` doubles as a stopping rule and the root it returns is only as good as the
+// tolerance (a curve/curve crossing seeded from a polyline chord of a circle, 5e-5 off, stayed 4e-4 off at tolerance 1e-3). For a crossing the tolerance
+// is the bound on what counts as a hit, not the accuracy of the hit: iterate to the floor of the residual (NewtonSolve ends by itself when a step no
+// longer reduces it), then accept when the residual is within `accept_tol`. Returns that acceptance; `*final_norm` is the residual reached.
+bool NewtonSolvePolished(const Residual& residual, std::vector<double>& x, const std::vector<double>& lo, const std::vector<double>& hi, double accept_tol,
+                         int max_iter, double* final_norm) {
+  double reached = 0.0;
+  NewtonSolve(residual, x, lo, hi, std::min(accept_tol, 1e-13), max_iter, &reached);
+  if (final_norm) *final_norm = reached;
+  return reached <= accept_tol;
+}
+
 bool RefineSurfaceSurfacePoint(const ON_Surface& a, const ON_Surface& b, double& ua, double& va, double& ub, double& vb, double tol, int max_iter) {
   std::vector<double> x = {ua, va, ub, vb};
   const std::vector<double> lo = {a.Domain(0).Min(), a.Domain(1).Min(), b.Domain(0).Min(), b.Domain(1).Min()};
@@ -3600,7 +3612,7 @@ std::vector<CurveCurveHit> IntersectCurves(const ON_Curve& a, const ON_Curve& b,
       return std::vector<double>{pa.x - pb.x, pa.y - pb.y, pa.z - pb.z};
     };
     double err = 0;
-    if (!NewtonSolve(res, x, lo, hi, opt.tolerance, 40, &err)) continue;
+    if (!NewtonSolvePolished(res, x, lo, hi, opt.tolerance, 40, &err)) continue;
     CurveCurveHit h;
     h.ta = x[0];
     h.tb = x[1];
@@ -3664,7 +3676,7 @@ std::vector<CurveCurveHit> IntersectCurveSelfIntersections(const ON_Curve& c, co
       return std::vector<double>{pa.x - pb.x, pa.y - pb.y, pa.z - pb.z};
     };
     double err = 0;
-    if (!NewtonSolve(res, x, lo, hi, opt.tolerance, 40, &err)) continue;
+    if (!NewtonSolvePolished(res, x, lo, hi, opt.tolerance, 40, &err)) continue;
     // Re-check the same "not a real crossing" separation post-refinement -
     // Newton is free to walk its seed back toward the trivial diagonal
     // (ta == tb), which min_gap's pre-seed filter above cannot catch once

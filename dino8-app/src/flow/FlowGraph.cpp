@@ -237,19 +237,43 @@ void Graph::GatherInput(Node& n, int port, Tree& out) {
 // Longest-list data matching: when an input has fewer items than the longest list, its LAST item is repeated.
 static const Value& MatchedItem(const std::vector<Value>& src, size_t item) { return src[std::min(item, src.size() - 1)]; }
 
+// The branch paths a component with the data matching of Access::Item inputs is evaluated over.
+// KD1 (D8-GH-SPLIT-5001): these are the paths of the TREE inputs. An input that holds a single value (a typed value sits in its own branch {0}) is
+// matched against every branch of a multi-branch input, exactly as the last-item repeat does for items (the longest-list rule applied to branches), so
+// it must not add a path of its own: a typed number beside three grafted lists used to give the branch {0} on top of {0;0}..{0;3} (5 branches
+// instead of 4). With no multi-branch input, every input's paths are kept as before; with no path at all the result is the single path {0}.
+static std::vector<std::vector<int>> MatchedBranchPaths(const Node& n, const std::vector<Tree>& inputs) {
+  std::vector<std::vector<int>> paths;
+  auto add_path = [&](const std::vector<int>& p) { if (std::find(paths.begin(), paths.end(), p) == paths.end()) paths.push_back(p); };
+  auto count = [&](size_t i, size_t& branches, size_t& items) {
+    branches = items = 0;
+    for (const Branch& b : inputs[i].branches) if (!b.items.empty()) { ++branches; items += b.items.size(); }
+  };
+  size_t most_branches = 0;
+  for (size_t i = 0; i < inputs.size() && i < n.def->inputs.size(); ++i) {
+    if (n.def->inputs[i].access != Access::Item) continue;
+    size_t nb, ni;
+    count(i, nb, ni);
+    most_branches = std::max(most_branches, nb);
+  }
+  for (size_t i = 0; i < inputs.size() && i < n.def->inputs.size(); ++i) {
+    if (n.def->inputs[i].access != Access::Item) continue;
+    size_t nb, ni;
+    count(i, nb, ni);
+    if (nb == 1 && ni == 1 && most_branches > 1) continue;  // one value: broadcast, no path of its own
+    for (const Branch& b : inputs[i].branches) if (!b.items.empty()) add_path(b.path);
+  }
+  if (paths.empty()) paths.push_back({0});
+  return paths;
+}
+
 void RunMatched(Graph& g, Node& n, app::Document* doc, const std::vector<Tree>& inputs) {
   if (!n.def || !n.def->eval) return;
   n.error.clear();
   n.warning.clear();
   for (Port& o : n.outputs) o.data.Clear();
 
-  std::vector<std::vector<int>> paths;
-  auto add_path = [&](const std::vector<int>& p) { if (std::find(paths.begin(), paths.end(), p) == paths.end()) paths.push_back(p); };
-  for (size_t i = 0; i < inputs.size() && i < n.def->inputs.size(); ++i) {
-    if (n.def->inputs[i].access != Access::Item) continue;
-    for (const Branch& b : inputs[i].branches) if (!b.items.empty()) add_path(b.path);
-  }
-  if (paths.empty()) paths.push_back({0});
+  std::vector<std::vector<int>> paths = MatchedBranchPaths(n, inputs);
 
   const size_t out_count = n.def->outputs.size();
   std::vector<std::vector<std::pair<std::vector<int>, Value>>> gathered(out_count);
@@ -518,16 +542,7 @@ void Graph::Evaluate(Node& n, app::Document* doc) {
   n.warning.clear();
   for (Port& o : n.outputs) o.data.Clear();
 
-  std::vector<std::vector<int>> paths;
-  auto add_path = [&](const std::vector<int>& p) { if (std::find(paths.begin(), paths.end(), p) == paths.end()) paths.push_back(p); };
-  bool any_item_input = false;
-  for (size_t i = 0; i < inputs.size() && i < n.def->inputs.size(); ++i) {
-    if (n.def->inputs[i].access != Access::Item) continue;
-    any_item_input = true;
-    for (const Branch& b : inputs[i].branches) if (!b.items.empty()) add_path(b.path);
-  }
-  if (paths.empty()) paths.push_back({0});
-  (void)any_item_input;
+  const std::vector<std::vector<int>> paths = MatchedBranchPaths(n, inputs);
 
   const size_t out_count = n.def->outputs.size();
   std::vector<std::vector<std::pair<std::vector<int>, Value>>> gathered(out_count);
