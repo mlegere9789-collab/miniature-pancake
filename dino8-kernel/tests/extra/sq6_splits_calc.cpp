@@ -100,6 +100,35 @@ D8_EXTRA_TEST(Sq6SplMeshDissolveDegenerateEdgesThreshold) {
   try { DissolveDegenerateEdges(two(e), -1.0); } catch (const std::invalid_argument&) { neg = true; }
   try { DissolveDegenerateEdges(two(e), std::nan("")); } catch (const std::invalid_argument&) { nan = true; }
   d8test::Check(neg && nan, "a negative or non-finite threshold is refused");
+  // H7 hardening. (1) infinity is refused as well. (2) A sliver quad P0 (0,0) P1 (0,e) P2 (1,e) P3 (1,0): the edges P0P1 and P2P3 are short (e), P1P2 and P3P0 long (1):
+  // collapsing both leaves two distinct corners, so the face is removed (nothing left); a face with 3 corners of which one edge is short (triangle (0,0) (e,0) (0,1)) collapses
+  // to two corners and goes too; at a threshold below e the sliver stays as it was (4 vertices, area e).
+  bool inf = false;
+  try { DissolveDegenerateEdges(two(e), INFINITY); } catch (const std::invalid_argument&) { inf = true; }
+  d8test::Check(inf, "an infinite threshold is refused");
+  const Mesh sliver = Build({{0, 0, 0}, {0, e, 0}, {1, e, 0}, {1, 0, 0}}, {{0, 1, 2, 3}});
+  m = DissolveDegenerateEdges(sliver, 1e-4);
+  d8test::Check(m.raw().FaceCount() == 0, "a sliver quad whose two short edges collapse is left with two corners and removed");
+  m = DissolveDegenerateEdges(sliver, 6e-5);
+  d8test::Check(m.raw().FaceCount() == 1 && m.raw().VertexCount() == 4 && Near(Area(m), e, 1e-9), "below the short edge length the sliver stays: 4 vertices, area e");
+  const Mesh wedge = Build({{0, 0, 0}, {e, 0, 0}, {0, 1, 0}}, {{0, 1, 2}});
+  m = DissolveDegenerateEdges(wedge, 1e-4);
+  d8test::Check(m.raw().FaceCount() == 0, "a triangle with one short edge collapses to two corners and is removed");
+  // (3) a cluster of three vertices in three dimensions: the tiny triangle (0,0,0) (h,0,0) (0,h,h) with h = 1/1024 (all sides at most h sqrt 2 = 0.00138) and the big triangle
+  // (0,0,0) (1,0,0) (0,1,0) sharing the corner 0; threshold 0.002: the three small-triangle vertices become one at the mean (h/3, h/3, h/3); the tiny triangle goes (one corner),
+  // the big one stays (its sides are 1, 1.414 and 1): 1 face, 3 vertices, one of them at the mean.
+  const double h = 1.0 / 1024.0;
+  const Mesh cluster = Build({{0, 0, 0}, {h, 0, 0}, {0, h, h}, {1, 0, 0}, {0, 1, 0}}, {{0, 1, 2}, {0, 3, 4}});
+  m = DissolveDegenerateEdges(cluster, 0.002);
+  bool mean3 = false;
+  for (int i = 0; i < m.raw().VertexCount(); ++i) mean3 = mean3 || (Near(m.raw().m_V[i].x, h / 3, 1e-9) && Near(m.raw().m_V[i].y, h / 3, 1e-9) && Near(m.raw().m_V[i].z, h / 3, 1e-9));
+  d8test::Check(m.raw().FaceCount() == 1 && m.raw().VertexCount() == 3 && Triangles(m) == 1 && mean3, "three vertices joined by short edges become one at their mean (h/3, h/3, h/3); the long triangle stays");
+  // threshold 0.001: only the edge (0,1) of length h = 0.000977 is short (the others are h sqrt 2 = 0.00138 and h sqrt 3 = 0.00169): vertices 0 and 1 meet at (h/2, 0, 0); the
+  // tiny triangle keeps two distinct corners and goes, the big one stays: 1 face, 3 vertices.
+  m = DissolveDegenerateEdges(cluster, 1e-3);
+  bool mid2 = false;
+  for (int i = 0; i < m.raw().VertexCount(); ++i) mid2 = mid2 || (Near(m.raw().m_V[i].x, h / 2, 1e-9) && Near(m.raw().m_V[i].y, 0.0, 1e-9) && Near(m.raw().m_V[i].z, 0.0, 1e-9));
+  d8test::Check(m.raw().FaceCount() == 1 && m.raw().VertexCount() == 3 && mid2, "threshold 0.001: only the edge of length 0.000977 collapses, to its midpoint (h/2, 0, 0)");
 }
 
 // D8-ARCHICAD-TOOLBOX-0141 (applying the pitch to a roof plane). Eave from (0,0) to (10,0) at elevation 3, rising to the left (+y):
@@ -133,6 +162,59 @@ D8_EXTRA_TEST(Sq6SplArchRoofPlaneFromPitch) {
                 "the 45 degree plane's normal is (0, -1, 1)/sqrt 2, perpendicular to the eave and to the rise direction");
   d8test::Check(!RoofPlaneFromPitch({1, 1}, {1, 1}, 3.0, PitchFromDegrees(30.0)).valid && !RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(90.0)).valid, "coincident eave points or a vertical pitch give no plane");
   d8test::Check(!Near(RoofPlaneElevationAt(p30, 4, 5), RoofPlaneElevationAt(down, 4, 5), 1e-3), "negative control: a 30 degree plane and a -45 degree plane differ at (4,5)");
+  // H7 hardening. (1) The eave line itself is at the eave elevation everywhere along it, both end points and beyond them (the plane is infinite): z = 3 at (0,0), (10,0), (-7,0), (25,0).
+  d8test::Check(Near(RoofPlaneElevationAt(p30, 0, 0), 3.0) && Near(RoofPlaneElevationAt(p30, 10, 0), 3.0) && Near(RoofPlaneElevationAt(p30, -7, 0), 3.0) && Near(RoofPlaneElevationAt(p30, 25, 0), 3.0) &&
+                    Near(RoofPlaneElevationAt(down, 10, 0), 3.0) && Near(RoofPlaneElevationAt(right, 0, 0), 3.0),
+                "the eave line is at the eave elevation along its whole length and beyond its end points, for every pitch and side");
+  // (2) the rise is proportional to the plan distance on either side of the eave and independent of the position along it: 30 degrees, left: (-3,5) and (40,5) 5.886751345948129,
+  // (4,1) 3.5773502691896257 (3 + tan 30), (4,10) 8.773502691896258 (3 + 10 tan 30); below the eave on the left side: (4,-1) 2.4226497308103743.
+  d8test::Check(Near(RoofPlaneElevationAt(p30, -3, 5), 5.886751345948129) && Near(RoofPlaneElevationAt(p30, 40, 5), 5.886751345948129) && Near(RoofPlaneElevationAt(p30, 4, 1), 3.5773502691896257) &&
+                    Near(RoofPlaneElevationAt(p30, 4, 10), 8.773502691896258) && Near(RoofPlaneElevationAt(p30, 4, -1), 2.4226497308103743),
+                "30 degrees: 3 + tan 30 per unit of distance from the eave, whatever the position along it");
+  // (3) a 100 percent pitch (rise = run) is 45 degrees: PitchFromRiseRun(5, 5) from the eave at 0: z at distance 2 is 2; rise 3 over run 4 (pitch 3/4): z = 3 + 0.75 x 4 at distance 4
+  const RoofPlane rr = RoofPlaneFromPitch(a, b, 0.0, PitchFromRiseRun(5.0, 5.0));
+  const RoofPlane r34 = RoofPlaneFromPitch(a, b, 3.0, PitchFromRiseRun(3.0, 4.0));
+  d8test::Check(rr.valid && Near(RoofPlaneElevationAt(rr, 1, 2), 2.0) && r34.valid && Near(RoofPlaneElevationAt(r34, 1, 4), 6.0) && Near(RoofPlaneElevationAt(r34, 1, -4), 0.0),
+                "rise 5 over run 5 gives 2 at distance 2; rise 3 over run 4 gives 6 at distance 4 (and 0 at distance -4)");
+  // (4) a typed elevation: z_ref 3, clicked point 1 at distance 2 from the eave: the plane falls 2 over 2 (-45 degrees): at distance 2 it is at 1, at distance 4 at -1; clicked on the RIGHT side
+  // of the eave (rise to the right): the point (x, -2) is at 1; a typed distance 0 or a negative one is no pitch
+  const RoofPlane fall = RoofPlaneFromPitch(a, b, 3.0, PitchFromElevation(3.0, 1.0, 2.0));
+  const RoofPlane fall_right = RoofPlaneFromPitch(a, b, 3.0, PitchFromElevation(3.0, 1.0, 2.0), false);
+  d8test::Check(fall.valid && Near(RoofPlaneElevationAt(fall, 5, 2), 1.0) && Near(RoofPlaneElevationAt(fall, 5, 4), -1.0) && fall_right.valid && Near(RoofPlaneElevationAt(fall_right, 5, -2), 1.0) &&
+                    Near(RoofPlaneElevationAt(fall_right, 5, 2), 5.0),
+                "typed elevation 1 at distance 2 from a 3 m eave: the plane falls to 1 there, to -1 at distance 4; chosen on the right side it is the mirror image");
+  d8test::Check(!RoofPlaneFromPitch(a, b, 3.0, PitchFromElevation(3.0, 4.0, 0.0)).valid && !RoofPlaneFromPitch(a, b, 3.0, PitchFromElevation(3.0, 4.0, -2.0)).valid, "a typed elevation at distance 0 or less gives no plane");
+  // (5) the unit normal (z > 0, perpendicular to the eave direction (1,0,0) and to the rise direction (0, 1, tan p)): 30 degrees (0, -1/2, sqrt 3 / 2); rising to the right (0, +1/2, sqrt 3 / 2);
+  // -45 degrees (falling to the left) (0, +sqrt(1/2), sqrt(1/2)); flat (0,0,1); the slanted eave (0,0)-(3,4) with rise 0.5 per run: left unit direction (-0.8, 0.6), the normal
+  // (0.4, -0.3, 1)/sqrt(1.25) = (0.35777087639996635, -0.2683281572999748, 0.8944271909999159).
+  double n30[3], nr[3], nd[3], nf[3], ns[3];
+  RoofPlaneNormal(p30, n30);
+  RoofPlaneNormal(right, nr);
+  RoofPlaneNormal(down, nd);
+  RoofPlaneNormal(RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(0.0)), nf);
+  RoofPlaneNormal(slanted, ns);
+  d8test::Check(Near(n30[0], 0.0) && Near(n30[1], -0.5) && Near(n30[2], std::sqrt(3.0) / 2.0) && Near(nr[0], 0.0) && Near(nr[1], 0.5) && Near(nr[2], std::sqrt(3.0) / 2.0),
+                "normal of the 30 degree plane (0, -1/2, sqrt 3/2), of the plane rising to the right (0, 1/2, sqrt 3/2)");
+  d8test::Check(Near(nd[0], 0.0) && Near(nd[1], std::sqrt(0.5)) && Near(nd[2], std::sqrt(0.5)) && Near(nf[0], 0.0) && Near(nf[1], 0.0) && Near(nf[2], 1.0),
+                "normal of the -45 degree plane (0, 0.7071, 0.7071) points up; the flat plane's normal is (0,0,1)");
+  d8test::Check(Near(ns[0], 0.35777087639996635) && Near(ns[1], -0.2683281572999748) && Near(ns[2], 0.8944271909999159) && Near(ns[0] * 0.6 + ns[1] * 0.8, 0.0) && Near(ns[0] * -0.8 + ns[1] * 0.6 + ns[2] * 0.5, 0.0),
+                "the slanted eave's normal (0.35777, -0.26833, 0.89443) is perpendicular to the eave (0.6, 0.8, 0) and to the rise direction (-0.8, 0.6, 0.5)");
+  d8test::Check(Near(n30[0] * n30[0] + n30[1] * n30[1] + n30[2] * n30[2], 1.0) && Near(nd[0] * nd[0] + nd[1] * nd[1] + nd[2] * nd[2], 1.0), "the normals are unit vectors");
+  // (6) refusals: an eave of zero length, a vertical or beyond-vertical pitch of either sign, a NaN pitch and a NaN eave elevation give no plane, and an invalid plane has NaN elevations and zero normal
+  d8test::Check(!RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(-90.0)).valid && !RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(120.0)).valid && !RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(std::nan(""))).valid &&
+                    !RoofPlaneFromPitch(a, b, std::nan(""), PitchFromDegrees(30.0)).valid && RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(89.0)).valid && RoofPlaneFromPitch(a, b, 3.0, PitchFromDegrees(-89.0)).valid,
+                "-90, 120 and NaN degrees and a NaN eave elevation give no plane; 89 and -89 degrees do");
+  const RoofPlane none = RoofPlaneFromPitch({2, 2}, {2, 2}, 3.0, PitchFromDegrees(30.0));
+  double nn[3] = {9, 9, 9};
+  RoofPlaneNormal(none, nn);
+  d8test::Check(std::isnan(RoofPlaneElevationAt(none, 0, 0)) && nn[0] == 0.0 && nn[1] == 0.0 && nn[2] == 0.0, "an invalid plane: elevation NaN, normal (0,0,0)");
+  // (7) a vertical eave (0,0)-(0,10) at 1: rising to the left is rising towards -x (the left of the direction +y is -x): at (-2, 5) z = 1 + 2 tan 30; at (2, 5) z = 1 - 2 tan 30
+  const RoofPlane vert = RoofPlaneFromPitch({0, 0}, {0, 10}, 1.0, PitchFromDegrees(30.0));
+  d8test::Check(Near(RoofPlaneElevationAt(vert, -2, 5), 1.0 + 2.0 * 0.5773502691896257) && Near(RoofPlaneElevationAt(vert, 2, 5), 1.0 - 2.0 * 0.5773502691896257) && Near(RoofPlaneElevationAt(vert, 0, 7), 1.0),
+                "an eave along +y: the left side is -x: rises towards -x, falls towards +x, 1 on the eave");
+  // reversing the eave direction turns left into right: the same plane as rising to the right
+  const RoofPlane flip = RoofPlaneFromPitch(b, a, 3.0, PitchFromDegrees(30.0));
+  d8test::Check(Near(RoofPlaneElevationAt(flip, 4, -5), 5.886751345948129) && Near(RoofPlaneElevationAt(flip, 4, 5), 0.11324865405187), "an eave drawn from (10,0) to (0,0): its left is -y, the plane rises towards -y");
 }
 
 // D8-REVIT-STRUCT-0045 (beam section justification and rotation). Section width 0.3 (local y, right), depth 0.5 (local z, up); the justification point lies on the
@@ -157,6 +239,47 @@ D8_EXTRA_TEST(Sq6SplBeamSectionJustificationRotation) {
   d8test::Check(Near(p.centroid_y, 0.2549038105676658, 1e-12) && Near(p.centroid_z, -0.14150635094610965, 1e-12), "Left/Top turned 30 degrees: centroid (0.25490, -0.14151)");
   const BeamSectionPlacement opp = PlaceBeamSection(0.3, 0.5, BeamJustY::Right, BeamJustZ::Bottom, 30.0);
   d8test::Check(Near(opp.centroid_y, -p.centroid_y, 1e-12) && Near(opp.centroid_z, -p.centroid_z, 1e-12), "negative control: Right/Bottom gives the opposite offset of Left/Top");
+  // H7 hardening. (1) All nine justifications without rotation: the centroid is at minus the justification point (y: Left -0.15, Center 0, Right +0.15; z: Top +0.25, Middle 0, Bottom -0.25),
+  // the extents are the width and the depth for every one of them.
+  struct J { BeamJustY y; BeamJustZ z; double cy, cz; };
+  const J nine[9] = {{BeamJustY::Left, BeamJustZ::Top, 0.15, -0.25},     {BeamJustY::Left, BeamJustZ::Middle, 0.15, 0.0},     {BeamJustY::Left, BeamJustZ::Bottom, 0.15, 0.25},
+                     {BeamJustY::Center, BeamJustZ::Top, 0.0, -0.25},    {BeamJustY::Center, BeamJustZ::Middle, 0.0, 0.0},    {BeamJustY::Center, BeamJustZ::Bottom, 0.0, 0.25},
+                     {BeamJustY::Right, BeamJustZ::Top, -0.15, -0.25},   {BeamJustY::Right, BeamJustZ::Middle, -0.15, 0.0},   {BeamJustY::Right, BeamJustZ::Bottom, -0.15, 0.25}};
+  bool all9 = true;
+  for (const J& j : nine) {
+    const BeamSectionPlacement q = PlaceBeamSection(0.3, 0.5, j.y, j.z, 0.0);
+    all9 = all9 && Near(q.centroid_y, j.cy) && Near(q.centroid_z, j.cz) && Near(q.extent_y, 0.3) && Near(q.extent_z, 0.5);
+  }
+  d8test::Check(all9, "the nine justification combinations at rotation 0: centroid at minus the justification point, extents 0.3 and 0.5");
+  // (2) Rotations past 90 degrees and negative ones, section 0.3 x 0.5, Left/Top (centroid before turning (0.15, -0.25)); (y', z') = (y c - z s, y s + z c):
+  //   -30:  c = sqrt 3/2, s = -1/2: y' = 0.15 sqrt 3/2 - 0.125 = 0.004903810567665797, z' = -0.075 - 0.25 sqrt 3/2 = -0.29150635094610965; extents 0.3 c + 0.5 |s| = 0.5098076211353316 and 0.3 |s| + 0.5 c = 0.5830127018922193
+  //   120:  c = -1/2, s = sqrt 3/2: y' = -0.075 + 0.125 sqrt 3 = 0.14150635094610965, z' = 0.075 sqrt 3 + 0.125 = 0.2549038105676658; extents 0.3 |c| + 0.5 s = 0.5830127018922193 and 0.3 s + 0.5 |c| = 0.5098076211353316
+  //   180:  (-0.15, 0.25), extents 0.3 and 0.5;   210: c = -sqrt 3/2, s = -1/2: y' = -0.15 sqrt 3/2 - 0.125, z' = -0.075 + 0.25 sqrt 3/2;   270: (-0.25, -0.15), extents 0.5 and 0.3.
+  const double r3 = std::sqrt(3.0) / 2.0;
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, -30.0);
+  d8test::Check(Near(p.centroid_y, 0.15 * r3 - 0.125) && Near(p.centroid_z, -0.075 - 0.25 * r3) && Near(p.extent_y, 0.3 * r3 + 0.25) && Near(p.extent_z, 0.15 + 0.5 * r3), "Left/Top turned -30 degrees: centroid (0.00490, -0.29151), extents 0.50981 and 0.58301");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, 120.0);
+  d8test::Check(Near(p.centroid_y, -0.075 + 0.25 * r3) && Near(p.centroid_z, 0.15 * r3 + 0.125) && Near(p.extent_y, 0.15 + 0.5 * r3) && Near(p.extent_z, 0.3 * r3 + 0.25), "Left/Top turned 120 degrees: centroid (0.14151, 0.25490), extents 0.58301 and 0.50981");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, 180.0);
+  d8test::Check(Near(p.centroid_y, -0.15) && Near(p.centroid_z, 0.25) && Near(p.extent_y, 0.3) && Near(p.extent_z, 0.5), "Left/Top turned 180 degrees: the centroid at (-0.15, 0.25), extents unchanged");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, 210.0);
+  d8test::Check(Near(p.centroid_y, -0.15 * r3 - 0.125) && Near(p.centroid_z, -0.075 + 0.25 * r3) && Near(p.extent_y, 0.3 * r3 + 0.25) && Near(p.extent_z, 0.15 + 0.5 * r3), "Left/Top turned 210 degrees: centroid (-0.25490, 0.14151), extents 0.50981 and 0.58301");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, 270.0);
+  d8test::Check(Near(p.centroid_y, -0.25) && Near(p.centroid_z, -0.15) && Near(p.extent_y, 0.5) && Near(p.extent_z, 0.3), "Left/Top turned 270 degrees: centroid (-0.25, -0.15), extents 0.5 and 0.3");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Left, BeamJustZ::Top, 90.0);
+  d8test::Check(Near(p.centroid_y, 0.25) && Near(p.centroid_z, 0.15) && Near(p.extent_y, 0.5) && Near(p.extent_z, 0.3), "Left/Top turned 90 degrees: centroid (0.25, 0.15), extents swapped");
+  p = PlaceBeamSection(0.3, 0.5, BeamJustY::Right, BeamJustZ::Bottom, -90.0);
+  d8test::Check(Near(p.centroid_y, 0.25) && Near(p.centroid_z, 0.15) && Near(p.extent_y, 0.5) && Near(p.extent_z, 0.3), "Right/Bottom turned -90 degrees: centroid (0.25, 0.15): the opposite point turned the opposite way");
+  // (3) the extents do not depend on the justification: at 30 degrees all nine give the extents 0.50981 and 0.58301
+  bool ext30 = true;
+  for (const J& j : nine) {
+    const BeamSectionPlacement q = PlaceBeamSection(0.3, 0.5, j.y, j.z, 30.0);
+    ext30 = ext30 && Near(q.extent_y, 0.5098076211353316) && Near(q.extent_z, 0.5830127018922193);
+  }
+  d8test::Check(ext30, "at 30 degrees every justification has the extents 0.50981 and 0.58301");
+  // (4) a square section 0.4 x 0.4 turned 45 degrees: extents 0.4 (cos 45 + sin 45) = 0.4 sqrt 2 = 0.565685424949238 both ways; Center/Middle stays at the reference line
+  p = PlaceBeamSection(0.4, 0.4, BeamJustY::Center, BeamJustZ::Middle, 45.0);
+  d8test::Check(Near(p.extent_y, 0.4 * std::sqrt(2.0)) && Near(p.extent_z, 0.4 * std::sqrt(2.0)) && Near(p.centroid_y, 0.0) && Near(p.centroid_z, 0.0), "a square section turned 45 degrees: extents 0.4 sqrt 2");
 }
 
 // D8-ARCHICAD-MEP-0012 (insulation on fittings). Elbow of a pipe of outer diameter D = 0.1 with insulation t = 0.02, centre-line radius R = 0.3: a part of a torus
@@ -200,6 +323,31 @@ D8_EXTRA_TEST(Sq6SplFormaDaylightReductionRatio) {
   try { GuidanceCheckWithReduction({1.0}, {1.0, 2.0}, 27.0, 0.8); } catch (const std::invalid_argument&) { size = true; }
   try { GuidanceCheckWithReduction(proposed, existing, 27.0, 1.5); } catch (const std::invalid_argument&) { ratio = true; }
   d8test::Check(size && ratio, "a list of the wrong size and a ratio outside [0, 1] are refused");
+  // H7 hardening. (1) The level test is inclusive: a point exactly at the level passes by the level alone (27 with a former value 100: 0.8 x 100 = 80 would fail it). (2) The ratio
+  // bounds: 0 and 1 are valid, -0.01, 1.01 and NaN are not. Ratio 0: every non-negative value passes (6 pass). Ratio 1: a point must reach the level or its former value: points 0 and
+  // 5 pass, 1 2 3 4 fail (22 < 26, 20 < 30, 26.9 < 27 and < 27.0, 10 < 20): share 2/6. (3) Ratio 0.95 pass count and share: 0 3 5 pass (3 of 6, 0.5). (4) No points: no pass or fail,
+  // share 0.
+  r = GuidanceCheckWithReduction({27.0, 26.99}, {100.0, 100.0}, 27.0, 0.8);
+  d8test::Check(r.pass == 1 && r.fail == 1 && r.failing == std::vector<int>({1}) && Near(r.passShare, 0.5, 1e-12), "27 at the level 27 passes by the level; 26.99 against 0.8 x 100 fails");
+  r = GuidanceCheckWithReduction(proposed, existing, 27.0, 0.0);
+  d8test::Check(r.pass == 6 && r.fail == 0 && r.failing.empty() && Near(r.passShare, 1.0, 1e-12), "ratio 0: every point passes");
+  r = GuidanceCheckWithReduction(proposed, existing, 27.0, 1.0);
+  d8test::Check(r.pass == 2 && r.fail == 4 && r.failing == std::vector<int>({1, 2, 3, 4}) && Near(r.passShare, 2.0 / 6.0, 1e-12), "ratio 1: only points 0 and 5 pass (the level, and no loss)");
+  r = GuidanceCheckWithReduction(proposed, existing, 27.0, 0.95);
+  d8test::Check(r.pass == 3 && r.fail == 3 && Near(r.passShare, 0.5, 1e-12), "ratio 0.95: three points pass, share 0.5");
+  bool lo = false, hi = false, nan2 = false, shortlist = false;
+  try { GuidanceCheckWithReduction(proposed, existing, 27.0, -0.01); } catch (const std::invalid_argument&) { lo = true; }
+  try { GuidanceCheckWithReduction(proposed, existing, 27.0, 1.01); } catch (const std::invalid_argument&) { hi = true; }
+  try { GuidanceCheckWithReduction(proposed, existing, 27.0, std::nan("")); } catch (const std::invalid_argument&) { nan2 = true; }
+  try { GuidanceCheckWithReduction({1.0, 2.0}, {1.0}, 27.0, 0.8); } catch (const std::invalid_argument&) { shortlist = true; }
+  d8test::Check(lo && hi && nan2 && shortlist, "ratios -0.01, 1.01 and NaN are refused, and so is a former list that is shorter than the proposed list");
+  r = GuidanceCheckWithReduction({}, {}, 27.0, 0.8);
+  d8test::Check(r.pass == 0 && r.fail == 0 && r.failing.empty() && r.passShare == 0.0, "no points: nothing passes or fails, share 0");
+  // (5) the level can be raised or lowered: level 20 with ratio 0.8: points 0 1 2 (20 >= 20) 3 pass by level; 4 (10 < 16) fails, 5 passes by the ratio (0 >= 0): failing {4}; level 0 passes all
+  r = GuidanceCheckWithReduction(proposed, existing, 20.0, 0.8);
+  d8test::Check(r.failing == std::vector<int>({4}) && r.pass == 5, "level 20, ratio 0.8: only point 4 fails");
+  r = GuidanceCheckWithReduction(proposed, existing, 0.0, 0.8);
+  d8test::Check(r.pass == 6, "level 0: every point passes by the level");
 }
 
 // D8-ARCHICAD-MEP-0030 (new branches inherit the slope). A route of three plan points (0,0), (4,0), (8,0) with the slope 0.02 applied from the first node (elevation 1): elevations
@@ -228,4 +376,31 @@ D8_EXTRA_TEST(Sq6SplMepNewBranchInheritsTheSlope) {
   d8test::Check(Near(zn[1], 0.96, 1e-12) && Near(extn[3], 0.93, 1e-12), "a falling route (-0.01): the middle node at 0.96, the 3 m branch ends at 0.93");
   d8test::Check(AddBranchInheritingSlope(pts, z, 7, {4, 3}, 0.02).empty() && AddBranchInheritingSlope(pts, z, -1, {4, 3}, 0.02).empty(), "a junction index out of range gives no result");
   d8test::Check(!Near(ext[3], z[1], 1e-3), "negative control: the branch end is not at the junction elevation");
+  // H7 hardening. (1) The plan length is the straight distance, also for an oblique branch: from the middle node (4,0) to (7,4) the plan length is 5 (3-4-5), not 4 (|dy|), 7 or 3:
+  // 1.08 + 0.02 x 5 = 1.18; to (0,3) the length is 5 as well (4 across, 3 along); to (10, 0) it is 6 (|dx| alone): 1.08 + 0.12 = 1.20; the route itself at a negative slope (-0.01) with the (7,4) branch ends
+  // at 0.96 - 0.05 = 0.91.
+  const std::vector<double> o1 = AddBranchInheritingSlope(pts, z, 1, {7, 4}, 0.02), o2 = AddBranchInheritingSlope(pts, z, 1, {0, 3}, 0.02), o3 = AddBranchInheritingSlope(pts, z, 1, {10, 0}, 0.02);
+  d8test::Check(o1.size() == 4 && Near(o1[3], 1.18, 1e-12) && o2.size() == 4 && Near(o2[3], 1.18, 1e-12) && o3.size() == 4 && Near(o3[3], 1.20, 1e-12) && Near(AddBranchInheritingSlope(pts, zn, 1, {7, 4}, -0.01)[3], 0.91, 1e-12),
+                "an oblique branch (3 m across, 4 m along) has plan length 5: 1.08 + 0.1; a branch along x of 6 m ends at 1.20; at -0.01 the oblique branch ends at 0.91");
+  std::vector<P2> pts4 = pts;
+  pts4.push_back({7, 4});
+  std::vector<std::pair<int, int>> edges4 = edges;
+  edges4.push_back({1, 3});
+  d8test::Check(Near(ApplySlopeFromReference(pts4, {1.0, 1.0, 1.0, 1.0}, edges4, 0, 0.02)[3], o1[3], 1e-12), "applying the slope from the reference to the network with the oblique branch gives the same elevation");
+  // (2) Every real node can be the junction, including the first (index 0, elevation 1: a branch of 6 m to (0, 6) ends at 1.12) and the last (index 2, 1.16: a 3 m branch ends at 1.22);
+  // the index equal to the node count (3) and one far beyond, and -1, give no result.
+  auto last_of = [](const std::vector<double>& v) { return v.empty() ? std::nan("") : v.back(); };
+  d8test::Check(Near(last_of(AddBranchInheritingSlope(pts, z, 0, {0, 6}, 0.02)), 1.12, 1e-12) && Near(last_of(AddBranchInheritingSlope(pts, z, 2, {8, 3}, 0.02)), 1.22, 1e-12) &&
+                    AddBranchInheritingSlope(pts, z, 3, {4, 3}, 0.02).empty() && AddBranchInheritingSlope(pts, z, 100, {4, 3}, 0.02).empty() && AddBranchInheritingSlope(pts, z, -1, {4, 3}, 0.02).empty(),
+                "junction 0 and the last node work (1.12, 1.22); junction 3 (the count), 100 and -1 give no result");
+  // (3) the elevation list must match the points: one elevation too few or too many gives no result
+  d8test::Check(AddBranchInheritingSlope(pts, {1.0, 1.08}, 1, {4, 3}, 0.02).empty() && AddBranchInheritingSlope(pts, {1.0, 1.08, 1.16, 9.0}, 1, {4, 3}, 0.02).empty() && AddBranchInheritingSlope({}, {}, 0, {1, 1}, 0.02).empty(),
+                "an elevation list of the wrong size (2 or 4 for 3 points) and an empty network give no result");
+  // (4) a branch of length 0 ends at the junction elevation; slope 0 keeps the junction elevation; the elevations of the other nodes are returned unchanged and in order, the new one last;
+  // a steep slope: 0.5 x 3 = 1.5 above 1.08
+  const std::vector<double> zero_len = AddBranchInheritingSlope(pts, z, 1, {4, 0}, 0.02), flat = AddBranchInheritingSlope(pts, z, 1, {9, 9}, 0.0), steep = AddBranchInheritingSlope(pts, z, 1, {4, 3}, 0.5);
+  d8test::Check(zero_len.size() == 4 && Near(zero_len[3], 1.08, 1e-12) && flat.size() == 4 && Near(flat[3], 1.08, 1e-12) && Near(steep[3], 2.58, 1e-12) && flat[0] == 1.0 && Near(flat[1], 1.08, 1e-15) && Near(flat[2], 1.16, 1e-15),
+                "a zero-length branch and a zero slope end at the junction elevation; slope 0.5 over 3 m adds 1.5; the old elevations stay in order");
+  d8test::Check(Near(InheritedBranchElevation(1.08, 0.02, 5.0), 1.18, 1e-12) && Near(InheritedBranchElevation(1.08, -0.02, 5.0), 0.98, 1e-12) && Near(InheritedBranchElevation(-2.0, 0.1, 10.0), -1.0, 1e-12),
+                "the inherited elevation: z + slope x length, for either sign of the slope and a junction below zero");
 }
