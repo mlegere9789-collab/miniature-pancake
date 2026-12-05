@@ -250,14 +250,15 @@ D8_EXTRA_TEST(Sq6GeoFilletOfTwoPlanesAtOtherAnglesIsTheRollingBallOfTheWedge) {
 
 // CURVE-0090 OffsetMultiple (kernel offset only): "Create parallel offsets of a curve at several distances on both sides." Oracle: for a circle of radius 5 traversed counter-clockwise about +z, offsetting by +d
 // gives the concentric circle of radius 5 + d (the side tangent x normal, outward) and by -d the circle of radius 5 - d; every one of 64 samples is at that radius from the centre, within 1e-3, and the
-// centre is unchanged; the same circle traversed clockwise (its own arc plane turns with it) gives the same: +d is away from the centre. Several offsets at the steps 0.75, 1.5, 2.25, 3 have the radii 5.75, 6.5, 7.25, 8 (each 0.75 from the last). A line from (0,0,0) to (10,0,0)
+// centre is unchanged; the same circle traversed clockwise gives the same through the plane-free overload (its own arc plane turns with it: +d is away from the centre) and the opposite through an explicit plane with the normal +z
+// (the side is tangent x normal). Several offsets at the steps 0.75, 1.5, 2.25, 3 have the radii 5.75, 6.5, 7.25, 8 (each 0.75 from the last). A line from (0,0,0) to (10,0,0)
 // offset in the plane z = 0 by +d lies at y = -d (the direction x the plane normal is -y), from end to end (both end points, x kept) within 1e-9, and with the normal -z at y = +d. The offset of an arc by its
 // full radius is refused (radius 0), and a distance of 0 returns the curve.
 D8_EXTRA_TEST(Sq6GeoKernelOffsetsOfACircleAndALineAreConcentricAndParallelOnTheDocumentedSide) {
-  const Point3d c = P(1, 1, 0);
+  const Point3d c = P(10, 10, 0);
   const double r = 5.0;
   ON_NurbsCurve ccw_raw, cw_raw;
-  ON_ArcCurve(ON_Circle(ON_Plane(ON_3dPoint(1, 1, 0), ON_3dVector(0, 0, 1)), r)).GetNurbForm(ccw_raw);
+  ON_ArcCurve(ON_Circle(ON_Plane(ON_3dPoint(10, 10, 0), ON_3dVector(0, 0, 1)), r)).GetNurbForm(ccw_raw);
   cw_raw = ccw_raw;
   cw_raw.Reverse();
   NurbsCurve ccw, cw;
@@ -288,6 +289,19 @@ D8_EXTRA_TEST(Sq6GeoKernelOffsetsOfACircleAndALineAreConcentricAndParallelOnTheD
     radii_of(cw_plus, &lo, &hi, &ce);
     d8test::Check(std::fabs(lo - (r + d)) < 1e-3 && std::fabs(hi - (r + d)) < 1e-3, "H7: +d is outward on the clockwise circle too (the side of an arc follows its own orientation): radius r + d");
   }
+  // The explicit-plane overload: the same circles with the plane z = 0 through the centre, both orientations, both signs.
+  const ON_Plane xy_plane(ON_3dPoint(10, 10, 0), ON_3dVector(0, 0, 1));
+  for (const double d : {0.5, 2.0}) {
+    NurbsCurve outer, inner, cw_outer;
+    d8test::Check(ccw.OffsetInPlane(xy_plane, d, outer) == Result::Ok && ccw.OffsetInPlane(xy_plane, -d, inner) == Result::Ok && cw.OffsetInPlane(xy_plane, d, cw_outer) == Result::Ok, "H7: the plane overload offsets a circle on both sides");
+    double lo, hi, ce;
+    radii_of(outer, &lo, &hi, &ce);
+    const bool plus_ok = std::fabs(lo - (r + d)) < 1e-3 && std::fabs(hi - (r + d)) < 1e-3;
+    radii_of(inner, &lo, &hi, &ce);
+    const bool minus_ok = std::fabs(lo - (r - d)) < 1e-3 && std::fabs(hi - (r - d)) < 1e-3;
+    radii_of(cw_outer, &lo, &hi, &ce);
+    d8test::Check(plus_ok && minus_ok && std::fabs(lo - (r - d)) < 1e-3 && std::fabs(hi - (r - d)) < 1e-3, "H7: through the explicit plane (normal +z) +d is radius r + d and -d is r - d for the counter-clockwise circle and the other way round for the clockwise one (tangent x normal)");
+  }
   double prev = r;
   bool steps_ok = true;
   for (int k = 1; k <= 4; ++k) {
@@ -300,7 +314,16 @@ D8_EXTRA_TEST(Sq6GeoKernelOffsetsOfACircleAndALineAreConcentricAndParallelOnTheD
   }
   d8test::Check(steps_ok, "H7: four offsets at the steps 0.75 have the radii 5.75, 6.5, 7.25, 8, each 0.75 from the last");
   NurbsCurve whole_radius, same;
-  d8test::Check(ccw.OffsetInPlane(-r, whole_radius) == Result::Failed, "H7: the offset by the whole radius toward the centre is refused");
+  std::string why;
+  d8test::Check(ccw.OffsetInPlane(-r, whole_radius, -1.0, dino8::kernel::CurveOffsetCornerStyle::Sharp, &why) == Result::Failed && !why.empty(), "H7: the offset by the whole radius toward the centre is refused and says why");
+  std::string why_plane;
+  NurbsCurve folded;
+  d8test::Check(ccw.OffsetInPlane(xy_plane, -r, folded, -1.0, dino8::kernel::CurveOffsetCornerStyle::Sharp, &why_plane) == Result::Failed && why_plane.find("zero or below") != std::string::npos, "H7: the explicit-plane overload also refuses the offset by the whole radius toward the centre and names the reason (the radius would reach zero or below)");
+  NurbsCurve almost;
+  d8test::Check(ccw.OffsetInPlane(-(r - 1e-3), almost) == Result::Ok && std::fabs(almost.Length() - 2.0 * kPi * 1e-3) < 1e-6, "H7: an offset that leaves the radius 1e-3 is still built (a circle of length 2 pi 1e-3)");
+  std::string why_ok = "stale";
+  NurbsCurve fine_offset;
+  d8test::Check(ccw.OffsetInPlane(1.0, fine_offset, -1.0, dino8::kernel::CurveOffsetCornerStyle::Sharp, &why_ok) == Result::Ok && why_ok.empty(), "H7: a successful offset clears the reason");
   d8test::Check(ccw.OffsetInPlane(0.0, same) == Result::Ok && std::fabs(same.Length() - ccw.Length()) < 1e-9, "H7: offset 0 returns the curve");
   const NurbsCurve line = NurbsCurve::FromControlPoints({P(0, 0, 0), P(10, 0, 0)}, 1);
   for (const double d : {0.5, 2.0}) {
@@ -310,6 +333,33 @@ D8_EXTRA_TEST(Sq6GeoKernelOffsetsOfACircleAndALineAreConcentricAndParallelOnTheD
                   "H7: +d in the plane z = 0 moves the line to y = -d from end to end (direction x normal)");
     d8test::Check(down.PointAt(down.Domain().min).DistanceTo(P(0, d, 0)) < 1e-9 && down.PointAt(down.Domain().max).DistanceTo(P(10, d, 0)) < 1e-9, "H7: with the plane normal -z the same distance moves it to y = +d");
   }
+  // A line that does not start at the origin: from (3,2,0) to (13,2,0) the offsets by 1.5 are at y = 2 -+ 1.5 (an offset direction taken from p1 + p0 instead of p1 - p0 would tilt it).
+  const NurbsCurve far_line = NurbsCurve::FromControlPoints({P(3, 2, 0), P(13, 2, 0)}, 1);
+  NurbsCurve far_up, far_self;
+  d8test::Check(far_line.OffsetInPlane(ON_Plane::World_xy, 1.5, far_up) == Result::Ok && far_up.PointAt(far_up.Domain().min).DistanceTo(P(3, 0.5, 0)) < 1e-9 && far_up.PointAt(far_up.Domain().max).DistanceTo(P(13, 0.5, 0)) < 1e-9, "H7: the line from (3,2,0) to (13,2,0) offsets in the plane z = 0 by 1.5 to y = 0.5 from end to end");
+  d8test::Check(far_line.OffsetInPlane(1.5, far_self) == Result::Ok && std::fabs(far_self.PointAt(far_self.Domain().min).x - 3.0) < 1e-9 && std::fabs(far_self.PointAt(far_self.Domain().max).x - 13.0) < 1e-9 && std::fabs(std::fabs(far_self.PointAt(far_self.Domain().min).y - 2.0) - 1.5) < 1e-9 && std::fabs(far_self.PointAt(far_self.Domain().max).y - far_self.PointAt(far_self.Domain().min).y) < 1e-9,
+                "H7: the same line by its own plane is parallel at distance 1.5 over the same x range");
+  // A polyline with right-angle corners, offset with the sharp (mitred) corners: the path (0,0) (4,0) (4,3) (8,3) (8,0) travelling +x, +y, +x, -y has its right-hand side at y = -d, x = 4 + d, y = 3 - d, x = 8 - d, so
+  // the offset corners are (0,-d) (4+d,-d) (4+d,3-d) (8-d,3-d) (8-d,0) (the right-hand offset in the plane z = 0; by its own plane it is that or the left-hand set).
+  const NurbsCurve path = NurbsCurve::FromControlPoints({P(0, 0, 0), P(4, 0, 0), P(4, 3, 0), P(8, 3, 0), P(8, 0, 0)}, 1);
+  const double dd = 0.5;
+  const Point3d right[5] = {P(0, -dd, 0), P(4 + dd, -dd, 0), P(4 + dd, 3 - dd, 0), P(8 - dd, 3 - dd, 0), P(8 - dd, 0, 0)}, left[5] = {P(0, dd, 0), P(4 - dd, dd, 0), P(4 - dd, 3 + dd, 0), P(8 + dd, 3 + dd, 0), P(8 + dd, 0, 0)};
+  NurbsCurve pr, ps;
+  d8test::Check(path.OffsetInPlane(ON_Plane::World_xy, dd, pr) == Result::Ok && pr.ControlPointCount() == 5 && pr.Degree() == 1, "H7: the polyline offset through the plane z = 0 succeeds with five corners");
+  double right_err = 1e9, left_err = 1e9, plane_err = 0.0;
+  for (int k = 0; k < 5 && pr.ControlPointCount() == 5; ++k) plane_err = std::max(plane_err, pr.ControlPointAt(k).DistanceTo(right[k]));
+  d8test::Check(plane_err < 1e-9, Msg("H7: the polyline's offset corners are the right-hand mitred ones", plane_err).c_str());
+  if (path.OffsetInPlane(dd, ps) == Result::Ok && ps.ControlPointCount() == 5) {
+    right_err = 0.0;
+    left_err = 0.0;
+    for (int k = 0; k < 5; ++k) {
+      right_err = std::max(right_err, ps.ControlPointAt(k).DistanceTo(right[k]));
+      left_err = std::max(left_err, ps.ControlPointAt(k).DistanceTo(left[k]));
+    }
+  }
+  d8test::Check(std::min(right_err, left_err) < 1e-9, Msg("H7: through its own plane the polyline offset is one of the two mitred sides exactly", std::min(right_err, left_err)).c_str());
+  NurbsCurve  neg_pr;
+  d8test::Check(path.OffsetInPlane(ON_Plane::World_xy, -dd, neg_pr) == Result::Ok && neg_pr.ControlPointAt(1).DistanceTo(left[1]) < 1e-9 && neg_pr.ControlPointAt(3).DistanceTo(left[3]) < 1e-9, "H7: the negative distance is the left-hand side");
   NurbsCurve self_up, self_down;
   d8test::Check(line.OffsetInPlane(2.0, self_up) == Result::Ok && line.OffsetInPlane(-2.0, self_down) == Result::Ok, "H7: the line offsets by its own plane succeed");
   d8test::Check(std::fabs(self_up.PointAt(self_up.Domain().min).x) < 1e-9 && std::fabs(self_up.PointAt(self_up.Domain().max).x - 10.0) < 1e-9 && std::fabs(self_up.PointAt(self_up.Domain().min).y - self_up.PointAt(self_up.Domain().max).y) < 1e-9 &&
@@ -352,6 +402,27 @@ D8_EXTRA_TEST(Sq6GeoRebuildRefitKnotsEndConditionsAndLimitsFollowTheCurveFitForm
   // The best cubic through the two end points cannot follow the quarter circle closer than about 2.4e-3 r (= 9.8e-3 here) with the end tangents kept, so for the 4 control point refit the row claims the end
   // points and the end tangent directions (dot > 0.999), not the 1e-3 distance; the measured distance is pinned only as a regression bound.
   d8test::Check(worst4 < 1.1e-2 && s0 * Vector3d(0, 1, 0) > 0.999 && s1 * Vector3d(-1, 0, 0) > 0.999, Msg("H7: the 4 control point refit keeps the end tangent directions (dot > 0.999) and stays within the measured 1.1e-2", worst4).c_str());
+  // Three-dimensional data: 30 unevenly spaced samples of the straight segment from (1,2,3) to (4,-1,2) (a line lies in every spline space, so the least-squares curve must reproduce it, in all three coordinates, from
+  // end to end), with 6 control points of degree 3; and a two control point fit of degree 1 is the segment between the end samples.
+  std::vector<Point3d> seg3;
+  for (int i = 0; i <= 30; ++i) {
+    const double t = std::pow(double(i) / 30.0, 1.5);
+    seg3.push_back(P(1.0 + 3.0 * t, 2.0 - 3.0 * t, 3.0 - 1.0 * t));
+  }
+  NurbsCurve fit3, fit2;
+  d8test::Check(NurbsCurve::FitLeastSquares(seg3, 3, 6, fit3) == Result::Ok && NurbsCurve::FitLeastSquares(seg3, 1, 2, fit2) == Result::Ok, "H7: the 3D line samples are fitted");
+  double line_dev = 0.0, line2_dev = 0.0;
+  for (int i = 0; i <= 100; ++i) {
+    const Point3d q = fit3.PointAt(fit3.Domain().min + (fit3.Domain().max - fit3.Domain().min) * i / 100.0);
+    // the point of the segment at the parameter s with the same x: s = (x - 1) / 3
+    const double s = (q.x - 1.0) / 3.0;
+    line_dev = std::max(line_dev, q.DistanceTo(P(1.0 + 3.0 * s, 2.0 - 3.0 * s, 3.0 - s)));
+    const Point3d q2 = fit2.PointAt(fit2.Domain().min + (fit2.Domain().max - fit2.Domain().min) * i / 100.0);
+    const double s2 = (q2.x - 1.0) / 3.0;
+    line2_dev = std::max(line2_dev, q2.DistanceTo(P(1.0 + 3.0 * s2, 2.0 - 3.0 * s2, 3.0 - s2)));
+  }
+  d8test::Check(line_dev < 1e-9 && line2_dev < 1e-9 && fit3.PointAt(fit3.Domain().min).DistanceTo(P(1, 2, 3)) < 1e-12 && fit3.PointAt(fit3.Domain().max).DistanceTo(P(4, -1, 2)) < 1e-12, Msg("H7: a line is reproduced in all three coordinates", std::max(line_dev, line2_dev)).c_str());
+  d8test::Check(fit2.Degree() == 1 && fit2.ControlPointCount() == 2 && !fit2.IsRational() && fit2.ControlPointAt(0).DistanceTo(P(1, 2, 3)) < 1e-12 && fit2.ControlPointAt(1).DistanceTo(P(4, -1, 2)) < 1e-12, "H7: two control points of degree 1 are the end samples (polynomial, not rational)");
   // Limits.
   NurbsCurve junk;
   d8test::Check(NurbsCurve::FitLeastSquares(pts, 3, 3, junk) == Result::Failed && NurbsCurve::FitLeastSquares(pts, 3, 62, junk) == Result::Failed && NurbsCurve::FitLeastSquares(pts, 0, 8, junk) == Result::Failed, "H7: fewer control points than the order, more than samples, and degree 0 are refused");
@@ -375,4 +446,11 @@ D8_EXTRA_TEST(Sq6GeoRebuildRefitKnotsEndConditionsAndLimitsFollowTheCurveFitForm
     worst_u = std::max(worst_u, std::fabs(std::hypot(q.x, q.y) - r));
   }
   d8test::Check(worst_u < 1e-3, Msg("H7: the curve fitted to unevenly spaced samples is within 1e-3 of the circle", worst_u).c_str());
+  // The chord-length parameters of these samples are u_k = (k/40)^2 (a chord is 2 r sin(da/2), a shortening of da^2/24 only), so with m + 1 = 41 and n = 7, p = 3 the averaging formula (d = 8.2, i = 8, 16, 24, 32,
+  // alpha = 0.2, 0.4, 0.6, 0.8) gives the interior knots 0.8 (7/40)^2 + 0.2 (8/40)^2 = 0.0325, 0.6 (15/40)^2 + 0.4 (16/40)^2 = 0.148375, 0.4 (23/40)^2 + 0.6 (24/40)^2 = 0.34825 and
+  // 0.2 (31/40)^2 + 0.8 (32/40)^2 = 0.632125 (uniform parameters would give 0.18, 0.41, 0.64, 0.87).
+  const double want_u[4] = {0.0325, 0.148375, 0.34825, 0.632125};
+  double knot_u = 0.0;
+  for (int i = 0; i < 4; ++i) knot_u = std::max(knot_u, std::fabs(ku.raw().Knot(3 + i) - want_u[i]));
+  d8test::Check(ku.raw().KnotCount() == 10 && knot_u < 1e-3, Msg("H7: the interior knots of the uneven fit are the chord-length averages 0.0325, 0.148375, 0.34825, 0.632125", knot_u).c_str());
 }

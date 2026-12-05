@@ -312,9 +312,25 @@ D8_EXTRA_TEST(Sq6GeoLineOptionsGiveTheClosedFormEndPoints) {
   d8test::Check(!LineBisector(P(1, 1, 0), P(1, 1, 0), P(1, 5, 0), 2.0, b2), "H7: bisector: a ray of length zero has none");
   // Tangent: from a point on the circle the only 'tangent' is the zero-length one, which is not a line.
   d8test::Check(LinesTangentFromPoint(P(2, 0, 0), circle).empty(), "H7: tangent: from a point on the circle there is no tangent line");
+  // Tangent in a plane other than xy: the circle of radius 2 in the plane x = 0 (normal +x) and the point (0,5,0): the touch points are (0, r^2/d, +-r sqrt(d^2 - r^2)/d) = (0, 0.8, +-1.8330) with tangent length sqrt 21;
+  // the search needs the plane normal (+x), with the default normal +z the construction does not apply.
+  ON_NurbsCurve yz_nurbs;
+  ON_ArcCurve(ON_Circle(ON_Plane(ON_3dPoint(0, 0, 0), ON_3dVector(1, 0, 0)), 2.0)).GetNurbForm(yz_nurbs);
+  NurbsCurve yz_circle;
+  yz_circle.raw() = yz_nurbs;
+  const auto yz_tangents = LinesTangentFromPoint(P(0, 5, 0), yz_circle, Vector3d(1, 0, 0));
+  bool yz_ok = yz_tangents.size() == 2;
+  for (const ON_Line& t : yz_tangents) yz_ok = yz_ok && std::fabs(t.to.x) < 1e-6 && std::fabs(t.to.y - 0.8) < 1e-6 && std::fabs(std::fabs(t.to.z) - 2.0 * std::sqrt(21.0) / 5.0) < 1e-6 && std::fabs(t.Length() - std::sqrt(21.0)) < 1e-6;
+  d8test::Check(yz_ok, "H7: tangent from (0,5,0) to the circle in the plane x = 0 with the plane normal +x: touch points (0, 0.8, +-1.8330)");
+  d8test::Check(LinesTangentFromPoint(P(0, 5, 0), yz_circle, Vector3d(0, 0, 0)).empty(), "H7: a zero plane normal gives no tangent");
   // Vertical: along a non-unit up vector the direction is normalised: 2 along (3,0,0)... gives (+2, 0, 0).
   d8test::Check(Point3d(LineVertical(P(1, 1, 1), 2.0, Vector3d(0, 0, 2)).to).DistanceTo(P(1, 1, 3)) < 1e-12 && Point3d(LineVertical(P(1, 1, 1), 2.0, Vector3d(3, 0, 0)).to).DistanceTo(P(3, 1, 1)) < 1e-12 && Point3d(LineVertical(P(1, 1, 1), -2.0).to).DistanceTo(P(1, 1, -1)) < 1e-12,
                 "H7: vertical: 'up' is normalised and a negative length goes down");
+  int vertical_bad = 0;
+  try { LineVertical(P(0, 0, 0), std::numeric_limits<double>::quiet_NaN()); } catch (const std::invalid_argument&) { ++vertical_bad; }
+  try { LineVertical(P(0, 0, 0), std::numeric_limits<double>::infinity()); } catch (const std::invalid_argument&) { ++vertical_bad; }
+  try { LineVertical(P(0, 0, 0), 2.0, Vector3d(0, 0, 0)); } catch (const std::invalid_argument&) { ++vertical_bad; }
+  d8test::Check(vertical_bad == 3, "H7: vertical: a NaN or infinite length and a zero up vector are rejected");
   const ON_Line m = LineFromMidpoint(P(2, 3, 0), P(5, 7, 0));
   d8test::Check(Point3d(m.from).DistanceTo(P(-1, -1, 0)) < 1e-12 && Point3d(m.to).DistanceTo(P(5, 7, 0)) < 1e-12 && Point3d(m.PointAt(0.5)).DistanceTo(P(2, 3, 0)) < 1e-12, "from midpoint: (2,3,0) with the end (5,7,0) gives the other end (-1,-1,0)");
 }
@@ -426,6 +442,21 @@ D8_EXTRA_TEST(Sq6GeoMergeFacesJoinsAConnectedSetIntoOneFaceWhenTheOutlineHasFour
   for (int f = 0; f < 3 && through_same; ++f)
     for (int k = 0; k < 4; ++k) through_same = through_same && through.raw().m_F[f].vi[k] == fan3.raw().m_F[f].vi[k];
   d8test::Check(through_same, "H7: two listed faces that are connected only through an unlisted face are not merged: the mesh is unchanged");
+  // H7: an outline that touches itself at one vertex is not one simple loop either. Seven unit squares of a 3 x 3 block, the centre and the corner (2,2) left out: the squares (1,2) and (2,1) touch only at the
+  // grid point (2,2), where two outline edges leave, so the dissolve is refused (and no face is changed).
+  Mesh pinch;
+  for (int y = 0; y < 4; ++y)
+    for (int x = 0; x < 4; ++x) pinch.raw().m_V.Append(ON_3fPoint(float(x), float(y), 0.0f));
+  for (int cy = 0; cy < 3; ++cy)
+    for (int cx = 0; cx < 3; ++cx) {
+      if ((cx == 1 && cy == 1) || (cx == 2 && cy == 2)) continue;
+      ON_MeshFace face;
+      face.vi[0] = cy * 4 + cx; face.vi[1] = cy * 4 + cx + 1; face.vi[2] = (cy + 1) * 4 + cx + 1; face.vi[3] = (cy + 1) * 4 + cx;
+      pinch.raw().m_F.Append(face);
+    }
+  bool pinch_refused = false;
+  try { DissolveFaces(pinch, {0, 1, 2, 3, 4, 5, 6}); } catch (const std::invalid_argument&) { pinch_refused = true; }
+  d8test::Check(pinch_refused, "H7: seven squares whose outline touches itself at one vertex are not merged into one face");
 }
 
 // CURVE-0004 ArcBlend: "Join two curves with a curve made of two arcs that matches the end positions and end tangents." Oracle (closed forms worked out before running): (1) the half circle:

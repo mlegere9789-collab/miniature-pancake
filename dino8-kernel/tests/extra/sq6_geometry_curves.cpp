@@ -3,6 +3,7 @@
 // its closed form, lengths of polylines and circle arcs, the cubic Bernstein form, and interpolation through given points.
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -149,6 +150,11 @@ D8_EXTRA_TEST(Sq6GeoBestFitLineIsThePrincipalAxisThroughTheCentroidForPointsCont
   d8test::Check(!BestFitLine({P(1, 2, 3)}, line), "one point has no line");
   d8test::Check(!BestFitLine({P(1, 2, 3), P(1, 2, 3), P(1, 2, 3)}, line), "coincident points have no line");
   d8test::Check(!BestFitLine({P(1, 1, 0), P(-1, 1, 0), P(-1, -1, 0), P(1, -1, 0)}, line), "the corners of a square have no unique axis");
+  // H7: 'no unique axis' is a relative gap of the two largest eigenvalues below 1e-12: a rectangle (+-1, +-(1 + 2e-13)) has the gap about 4e-13 of the larger and is refused, one (+-1, +-1.001) has a real axis.
+  d8test::Check(!BestFitLine({P(1, 1 + 2e-13, 0), P(-1, 1 + 2e-13, 0), P(-1, -(1 + 2e-13), 0), P(1, -(1 + 2e-13), 0)}, line), "H7: a rectangle whose sides differ by 2e-13 relative is a round scatter: no axis");
+  d8test::Check(BestFitLine({P(1, 1.001, 0), P(-1, 1.001, 0), P(-1, -1.001, 0), P(1, -1.001, 0)}, line) && std::fabs(std::fabs(line.Direction().y) / line.Direction().Length() - 1.0) < 1e-12, "H7: a rectangle whose sides differ by 0.1 percent has its long axis along y");
+  // H7: non-finite input has no line: a NaN or infinite coordinate in any place is refused.
+  d8test::Check(!BestFitLine({P(0, 0, 0), P(1, std::nan(""), 0), P(2, 1, 0)}, line) && !BestFitLine({P(0, 0, 0), P(1, 1, 0), P(2, 1, std::numeric_limits<double>::infinity())}, line) && !BestFitLine({P(std::nan(""), 0, 0), P(1, 1, 0)}, line), "H7: a NaN or infinite coordinate gives no line");
 }
 
 // CURVE-0065 InsertLineIntoCrv: "Replace the curve segment between two picked points with a straight line." Oracle: (1) the polyline
@@ -261,6 +267,7 @@ D8_EXTRA_TEST(Sq6GeoHandleCurveIsTheChainOfCubicBezierSpansOfTheAnchorsAndHandle
   bool threw = false;
   try { HandleCurve({a[0]}); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "one anchor is not a curve");
+  d8test::Check(!c.IsRational() && c.raw().IsValid(), "H7: the handle curve is a plain polynomial cubic (no weights are introduced)");
   // H7: the handles that belong to no span are ignored: the in handle of the first anchor and the out handle of the last one change nothing.
   std::vector<BezierAnchor> ends_noise = a;
   ends_noise[0].in_handle = Vector3d(7, -3, 2);
@@ -418,4 +425,30 @@ D8_EXTRA_TEST(Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhen
   d8test::Check(seg.Degree() == 1 && seg.ControlPointCount() == 2 && std::fabs(seg.LengthToTolerance(1e-9) - 5.0) < 1e-9, "H7: two samples are one segment of length 5 in the smooth mode too");
   // The smooth curve's first and last points are the first and last samples (it starts and ends where the stroke does).
   d8test::Check(smooth.PointAt(smooth.Domain().min).DistanceTo(s.front()) < 1e-12 && smooth.PointAt(smooth.Domain().max).DistanceTo(s.back()) < 1e-12 && smooth.ControlPointCount() == 6, "H7: the smooth curve starts and ends at the stroke's ends with one control point per sample");
+}
+
+// H7: InsertLineIntoCurve refuses a parameter gap that is not larger than 1e-12 of the whole domain length, whatever the domain is: on the domain [500, 1500] (length 1000) the limit is 1e-9, so a gap of
+// 1.5e-9 is accepted and a gap of 5e-10 is refused. A parameter that is not a number is refused.
+D8_EXTRA_TEST(Sq6GeoInsertLineIntoCurveGapLimitScalesWithTheDomainLength) {
+  using dino8::kernel::InsertLineIntoCurve;
+  NurbsCurve poly = NurbsCurve::FromControlPoints({P(0, 0, 0), P(4, 0, 0), P(4, 3, 0), P(8, 3, 0)}, 1);
+  d8test::Check(poly.SetDomain(500.0, 1500.0) == Result::Ok, "the polyline gets the domain [500, 1500]");
+  NurbsCurve out;
+  d8test::Check(InsertLineIntoCurve(poly, 700.0, 700.0 + 1.5e-9, out) == Result::Ok, "H7: a gap of 1.5e-9 on a domain of length 1000 is above the limit 1e-9 and is accepted");
+  d8test::Check(InsertLineIntoCurve(poly, 700.0, 700.0 + 5e-10, out) == Result::Failed, "H7: a gap of 5e-10 on a domain of length 1000 is below the limit 1e-9 and is refused");
+  d8test::Check(InsertLineIntoCurve(poly, std::nan(""), 900.0, out) == Result::Failed && InsertLineIntoCurve(poly, 700.0, std::nan(""), out) == Result::Failed, "H7: a parameter that is not a number is refused");
+}
+
+// H7: BestFitLine on points whose spread is along the diagonal (1,0,1): (-2,0,-2), (2,0,2), (0,0.1,0), (0,-0.1,0). The covariance sums are xx = zz = xz = 8, yy = 0.02 and no other term, so the principal
+// axis is exactly (1,0,1)/sqrt 2 (eigenvalue 16), the centroid is the origin and the distances to the line are 0, 0, 0.1, 0.1: rms = sqrt(0.02 / 4) = 0.0707107.
+D8_EXTRA_TEST(Sq6GeoBestFitLineFindsADiagonalAxisWhoseOffDiagonalTermsDominate) {
+  using dino8::kernel::BestFitLine;
+  ON_Line line;
+  double rms = -1;
+  d8test::Check(BestFitLine({P(-2, 0, -2), P(2, 0, 2), P(0, 0.1, 0), P(0, -0.1, 0)}, line, &rms), "H7: a line is found for the diagonal spread");
+  Vector3d unit = line.Direction();
+  unit.Unitize();
+  const double s = std::sqrt(0.5);
+  d8test::Check(std::fabs(std::fabs(unit.x) - s) < 1e-9 && std::fabs(unit.y) < 1e-9 && std::fabs(std::fabs(unit.z) - s) < 1e-9 && unit.x * unit.z > 0.0, "H7: the direction is (1,0,1)/sqrt 2");
+  d8test::Check(line.DistanceTo(P(0, 0, 0)) < 1e-9 && std::fabs(rms - std::sqrt(0.005)) < 1e-9, Msg("H7: through the centroid with rms sqrt(0.005)", rms - std::sqrt(0.005)).c_str());
 }

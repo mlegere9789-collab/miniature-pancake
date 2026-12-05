@@ -191,6 +191,13 @@ D8_EXTRA_TEST(Sq6GeoMeshConeHasTheVerticalAndRadialCountsAndTheClosedFormVolumeA
   bool threw2 = false;
   try { MakeConeMeshByCounts(2, 2, 1.0, 1.0); } catch (const std::invalid_argument&) { threw2 = true; }
   d8test::Check(threw && threw2, "zero rows and fewer than three faces around are rejected");
+  // H7: the radius and the height must each be positive and finite: 0, -1, NaN and infinity are rejected for either one.
+  int bad_dims = 0;
+  for (const double v : {0.0, -1.0, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {
+    try { MakeConeMeshByCounts(2, 8, v, 1.0); } catch (const std::invalid_argument&) { ++bad_dims; }
+    try { MakeConeMeshByCounts(2, 8, 1.0, v); } catch (const std::invalid_argument&) { ++bad_dims; }
+  }
+  d8test::Check(bad_dims == 8, "H7: a radius or a height of 0, -1, NaN or infinity is rejected");
 }
 
 // MESH-0053 MeshPolyline: "Create a mesh from a closed polyline." Oracle: an L-shaped polygon with the corners (0,0) (4,0) (4,2) (2,2)
@@ -377,6 +384,9 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
   try { MeshFromPoints({Point3d(0, 0, 0), Point3d(1, 1, 0), Point3d(2, 2, 0), Point3d(3, 3, 5)}); } catch (const std::invalid_argument&) { line = true; }
   try { MeshFromPoints({Point3d(0, 0, 0), Point3d(1, 1, 0)}); } catch (const std::invalid_argument&) { two = true; }
   d8test::Check(line && two, "collinear points and two points are rejected");
+  bool nan_point = false;
+  try { MeshFromPoints({Point3d(0, 0, 0), Point3d(1, std::nan(""), 0), Point3d(2, 1, 0), Point3d(0, 2, 0)}); } catch (const std::invalid_argument&) { nan_point = true; }
+  d8test::Check(nan_point, "H7: a point with a NaN coordinate is rejected");
   // H7 hardening. Points that are nearly cocircular (24 points on a circle of radius 5 with a deterministic radial jitter of up to 1e-4 relative, taken from a linear congruential generator): the empty-circle
   // property must hold for every triangle to 1e-6 relative, with 2 n - 2 - h = 22 triangles (all 24 points are on the hull), tiling the polygon of the points (shoelace area).
   {
@@ -461,6 +471,16 @@ D8_EXTRA_TEST(Sq6GeoMeshFromPointsIsTheEmptyCircleTriangulationOfTheHull) {
       if (gm2.FaceCount() != 2 * static_cast<int>(v.size()) - 2 - on_boundary || std::fabs(tri_area - 0.5 * double(twice_area)) > 1e-9 || !ccw) ++wrong;
     }
     d8test::Check(swept > 500 && wrong == 0, Msg("H7: 600 grid subsets give 2 n - 2 - h counter-clockwise triangles tiling the integer hull", wrong).c_str());
+  }
+  // H7: exactly three points are a triangle (one counter-clockwise face, three vertices), and the same eight points scaled by 1000 (a super triangle that is a fixed multiple of the extent) triangulate the same way:
+  // 9 triangles of total area 12 * 1e6.
+  {
+    const Mesh three = MeshFromPoints({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(0, 3, 0)});
+    d8test::Check(three.VertexCount() == 3 && three.FaceCount() == 1 && std::fabs(SurfaceArea(three) - 6.0) < 1e-6, "H7: three points are one triangle of area 6");
+    std::vector<Point3d> big_pts;
+    for (const auto& q : xy) big_pts.push_back(Point3d(1000.0 * q[0], 1000.0 * q[1], 0.0));
+    const Mesh big = MeshFromPoints(big_pts);
+    d8test::Check(big.VertexCount() == 8 && big.FaceCount() == 9 && std::fabs(SurfaceArea(big) - 12.0e6) < 1.0, Msg("H7: the same eight points scaled by 1000 give 9 triangles of area 12e6", SurfaceArea(big) - 12.0e6).c_str());
   }
   // Several points on one hull edge: the rectangle [0,6] x [0,2] with the extra boundary points (2,0), (4,0), (6,1) and (3,2) (n = 8, h = 8) has 2 n - 2 - h = 6 triangles of total area 12, whatever the input order.
   for (int order = 0; order < 3; ++order) {
@@ -563,6 +583,14 @@ D8_EXTRA_TEST(Sq6GeoFacesByEdgeLengthAndAspectRatioSeparateExactlyTheFacesBeyond
   }
   d8test::Check(FacesByAspectRatio(sliver, 1e9, AspectTest::LargerThan) == Idx({0}) && FacesByAspectRatio(sliver, 1e9, AspectTest::SmallerThan).empty(), "H7: a face with a zero-length edge has an infinite aspect ratio");
   d8test::Check(FacesByEdgeLength(sliver, 0.5, EdgeLengthTest::ShorterThan) == Idx({0}) && FacesByEdgeLength(sliver, 0.5, EdgeLengthTest::LongerThan) == Idx({0}), "H7: the sliver has a shortest edge 0 and a longest edge 1");
+  // A face whose three corners coincide has the longest edge 0 as well: its ratio is still infinite (not 0 / 0), so it is larger than any ratio and shorter than any length.
+  Mesh point_face;
+  {
+    const int p0 = AddV(point_face, 2, 2, 2), p1 = AddV(point_face, 2, 2, 2), p2 = AddV(point_face, 2, 2, 2);
+    AddTri(point_face, p0, p1, p2);
+  }
+  d8test::Check(FacesByAspectRatio(point_face, 1e9, AspectTest::LargerThan) == Idx({0}) && FacesByAspectRatio(point_face, 1e9, AspectTest::SmallerThan).empty() && FacesByEdgeLength(point_face, 0.001, EdgeLengthTest::ShorterThan) == Idx({0}) && FacesByEdgeLength(point_face, 0.001, EdgeLengthTest::LongerThan).empty(),
+                "H7: a face of three coincident corners has an infinite ratio and a zero longest edge");
   // (4) Arguments: a zero, negative, NaN or infinite length and an aspect ratio below 1, NaN or infinite are rejected (ratio exactly 1 is accepted, above).
   int bad = 0;
   for (const double v : {0.0, -1.0, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {

@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "dino8/kernel/boolean.h"
 #include "dino8/kernel/brep.h"
 #include "dino8/kernel/curve.h"
 #include "dino8/kernel/geom_ops.h"
@@ -144,6 +145,7 @@ D8_EXTRA_TEST(Sq6GeoUntrimRemovesExactlyTheSelectedTrimLoops) {
   // span the u of the hole that was not selected.
   Brep face_all = plate;
   d8test::Check(face_all.RemoveAllHoleLoops(0) == 2 && face_all.raw().IsValid() && std::fabs(face_all.Area() - kOctagon) < 1e-6 && CountLive(face_all).inner == 0 && CountLive(face_all).edges == 8, "H7: removing the holes of one face removes both and leaves the octagon (8 edges)");
+  d8test::Check(a.raw().m_F[0].m_li.Count() == 2 && b.raw().m_F[0].m_li.Count() == 2 && both.raw().m_F[0].m_li.Count() == 1 && outer.raw().m_F[0].m_li.Count() == 3 && plate.raw().m_F[0].m_li.Count() == 3, "H7: the face lists outer + one hole after one removal, the outer alone after both, and three loops after the exterior removal");
   const LiveCounts c0 = CountLive(plate), ca = CountLive(a), cb = CountLive(b), cboth = CountLive(both), cout = CountLive(outer);
   d8test::Check(c0.outer == 1 && c0.inner == 2 && c0.trims == 16 && c0.edges == 16 && c0.vertices == 16, Msg("H7: the plate has 16 trims, edges and vertices", c0.edges).c_str());
   d8test::Check(ca.outer == 1 && ca.inner == 1 && ca.trims == 12 && ca.edges == 12 && ca.vertices == 12 && cb.outer == 1 && cb.inner == 1 && cb.trims == 12 && cb.edges == 12 && cb.vertices == 12, "H7: removing one hole leaves one outer and one inner loop, 12 trims, edges and vertices");
@@ -220,6 +222,7 @@ D8_EXTRA_TEST(Sq6GeoConvertCurveToBeziersGivesSpansThatReproduceTheCurve) {
   d8test::Check(std::fabs(len - 2.0 * kPi * 2.5) < 1e-6, "the four arcs add up to 2 pi r");
   const auto segs = DecomposeCurveToBeziers(NurbsCurve::FromControlPoints({P(0, 0, 0), P(1, 1, 0), P(2, 0, 0), P(3, 1, 0), P(4, 0, 0)}, 1));
   d8test::Check(segs.size() == 4 && segs[0].Degree() == 1 && segs[0].ControlPointCount() == 2, "a 4-segment polyline gives 4 two-point pieces");
+  d8test::Check(DecomposeCurveToBeziers(NurbsCurve()).empty(), "H7: an invalid (default) curve has no Bezier pieces");
   const auto single = DecomposeCurveToBeziers(NurbsCurve::FromControlPoints({P(0, 0, 0), P(1, 2, 0), P(3, 2, 1), P(4, 0, 1)}, 3));
   d8test::Check(single.size() == 1 && single[0].ControlPointCount() == 4, "a single Bezier span stays one piece");
 }
@@ -355,6 +358,16 @@ D8_EXTRA_TEST(Sq6GeoDupBorderGivesTheOuterAndInnerBordersOfSurfacesPolysurfacesA
     cube.raw().m_F.Append(face);
   }
   d8test::Check(DuplicateBorder(cube).empty(), "a closed mesh has no border");
+  // H7: a mesh of a single 3-4-5 triangle has ONE border, the closed loop of its three vertices, of length 3 + 4 + 5 = 12 (a loop of three vertices is a loop).
+  dino8::kernel::Mesh one_tri;
+  one_tri.raw().m_V.Append(ON_3fPoint(0.0f, 0.0f, 0.0f));
+  one_tri.raw().m_V.Append(ON_3fPoint(4.0f, 0.0f, 0.0f));
+  one_tri.raw().m_V.Append(ON_3fPoint(0.0f, 3.0f, 0.0f));
+  ON_MeshFace tface;
+  tface.vi[0] = 0; tface.vi[1] = 1; tface.vi[2] = 2; tface.vi[3] = 2;
+  one_tri.raw().m_F.Append(tface);
+  const auto tri_border = DuplicateBorder(one_tri);
+  d8test::Check(tri_border.size() == 1 && tri_border[0].IsClosed() && std::fabs(tri_border[0].LengthToTolerance(1e-9) - 12.0) < 1e-9, "H7: a single triangle has one closed border of length 12");
 }
 
 // SURF-0001 ApplyCrv: "Wrap a curve onto a surface so it follows the surface's parametrization." Oracle: the bilinear patch with the corners
@@ -530,6 +543,11 @@ D8_EXTRA_TEST(Sq6GeoCutPlaneIsTheBoundingRectangleOfTheSectionInThePlane) {
   const ON_BoundingBox ry = CutPlane(box, y1).raw().BoundingBox(), rym = CutPlane(box, y1, 0.5).raw().BoundingBox();
   d8test::Check(std::fabs(ry.Min().x) < 1e-6 && std::fabs(ry.Max().x - 4.0) < 1e-6 && std::fabs(ry.Min().z) < 1e-6 && std::fabs(ry.Max().z - 2.0) < 1e-6 && std::fabs(ry.Min().y - 1.0) < 1e-9 && std::fabs(ry.Max().y - 1.0) < 1e-9, "H7: the section of the box at y = 1 gets the rectangle x in [0,4], z in [0,2]");
   d8test::Check(std::fabs(rym.Min().x + 0.5) < 1e-6 && std::fabs(rym.Max().x - 4.5) < 1e-6 && std::fabs(rym.Min().z + 0.5) < 1e-6 && std::fabs(rym.Max().z - 2.5) < 1e-6 && std::fabs(CutPlane(box, y1, 0.5).Area() - 5.0 * 3.0) < 1e-6, "H7: with margin 0.5 it is 5 x 3 = 15");
+  // A section whose plane coordinates are all negative: the box [-5,-1]^3 cut by x = -3 is the square y in [-5,-1], z in [-5,-1] (area 16), and the rectangle covers exactly it (not the part up to 0).
+  const Brep neg_box = Brep::Box(-5, -5, -5, -1, -1, -1);
+  const Brep neg_cut = CutPlane(neg_box, ON_Plane(ON_3dPoint(-3, 0, 0), ON_3dVector(1, 0, 0)));
+  const ON_BoundingBox nb = neg_cut.raw().BoundingBox();
+  d8test::Check(std::fabs(neg_cut.Area() - 16.0) < 1e-6 && std::fabs(nb.Min().y + 5.0) < 1e-6 && std::fabs(nb.Max().y + 1.0) < 1e-6 && std::fabs(nb.Min().z + 5.0) < 1e-6 && std::fabs(nb.Max().z + 1.0) < 1e-6, Msg("H7: the section of a box at negative coordinates gets exactly its own 4 x 4 rectangle", neg_cut.Area() - 16.0).c_str());
   const ON_Plane x3(ON_3dPoint(3, 0, 0), ON_3dVector(1, 0, 0));
   const ON_BoundingBox r3 = CutPlane(box, x3, 0.25).raw().BoundingBox();
   d8test::Check(std::fabs(r3.Min().x - 3.0) < 1e-9 && std::fabs(r3.Max().x - 3.0) < 1e-9 && std::fabs(CutPlane(box, x3, 0.25).Area() - 2.5 * 2.5) < 1e-6, "H7: a cutting plane at x = 3 keeps its position and sizes the rectangle 2.5 x 2.5 with margin 0.25");
@@ -606,6 +624,34 @@ D8_EXTRA_TEST(Sq6GeoInfinitePlaneGivesCurvesForSolidsAndSurfacesAndPointsForCurv
     ends_ok = (s0.DistanceTo(P(2, 0, 0)) < 1e-6 && s1.DistanceTo(P(2, 4, 0)) < 1e-6) || (s0.DistanceTo(P(2, 4, 0)) < 1e-6 && s1.DistanceTo(P(2, 0, 0)) < 1e-6);
   }
   d8test::Check(ends_ok, "H7: the flat patch section runs from (2,0,0) to (2,4,0)");
+  // (1b) The welded box (shared straight edges): the same oblique plane gives the same rectangle, now exactly: on the plane and on the box to 1e-9, with its four corners, perimeter 2 (2 sqrt 2 + 2).
+  const Brep wbox = Brep::BoxWelded(0, 0, 0, 4, 2, 2);
+  const auto cw = dino8::kernel::SectionBrepByPlaneJoined(wbox.raw(), ON_Plane(ON_3dPoint(2, 1, 1), ON_3dVector(1, 1, 0)), opt);
+  double w_plane = 0.0, w_perimeter = 0.0;
+  bool w_corners[4] = {false, false, false, false};
+  for (const auto& sec : cw) {
+    w_perimeter += sec.curve.LengthToTolerance(1e-9);
+    for (int i = 0; i <= 400; ++i) {
+      const Point3d p = sec.curve.PointAt(At(sec.curve, i / 400.0));
+      w_plane = std::max(w_plane, std::fabs(p.x + p.y - 3.0));
+    }
+    for (int k = 0; k < 4; ++k) w_corners[k] = w_corners[k] || sec.curve.ClosestPoint(rect[k]).DistanceTo(rect[k]) < 1e-9;
+  }
+  d8test::Check(!cw.empty() && w_plane < 1e-9 && std::fabs(w_perimeter - 2.0 * (2.0 * std::sqrt(2.0) + 2.0)) < 1e-9 && w_corners[0] && w_corners[1] && w_corners[2] && w_corners[3],
+                Msg("H7: the welded box is cut exactly: on the plane x + y = 3 to 1e-9, perimeter 2 (2 sqrt 2 + 2) and the four corners", w_perimeter - 2.0 * (2.0 * std::sqrt(2.0) + 2.0)).c_str());
+  // (1c) A solid with a through hole: the cube [0,10]^3 minus the square prism [4,6] x [4,6] x [-1,11] (a Boolean difference, whose top and bottom faces carry the hole as a stitched loop). The plane x = 5 runs through
+  // the hole and cuts the block in two rectangles y in [0,4] and y in [6,10], each 10 high: two closed curves of perimeter 2 (4 + 10) = 28 each, 56 in all, all points on the plane x = 5.
+  const Brep holed = dino8::kernel::BooleanCombinePlanar(Brep::BoxWelded(0, 0, 0, 10, 10, 10), Brep::BoxWelded(4, 4, -1, 6, 6, 11), dino8::kernel::BooleanOp::Difference);
+  const auto ch = dino8::kernel::SectionBrepByPlaneJoined(holed.raw(), ON_Plane(ON_3dPoint(5, 5, 5), ON_3dVector(1, 0, 0)), opt);
+  double h_perimeter = 0.0, h_plane = 0.0;
+  int h_closed = 0;
+  for (const auto& sec : ch) {
+    h_perimeter += sec.curve.LengthToTolerance(1e-9);
+    h_closed += sec.closed ? 1 : 0;
+    for (int i = 0; i <= 200; ++i) h_plane = std::max(h_plane, std::fabs(sec.curve.PointAt(At(sec.curve, i / 200.0)).x - 5.0));
+  }
+  d8test::Check(ch.size() == 2 && h_closed == 2 && std::fabs(h_perimeter - 56.0) < 1e-6 && h_plane < 1e-9, Msg("H7: the plane through the hole of a block gives two closed rectangles, perimeter 28 each", h_perimeter - 56.0).c_str());
+  d8test::Check(cw.size() == 1 && cw[0].closed, "H7: the welded box is cut in ONE closed curve");
   // (2) A plane through an end point of a curve meets it there: the segment (1,0,0)-(3,0,0) and (0,0,0)-(2,0,0) with the plane x = 1 (the start, and the middle at a sample) give one point each, (1,0,0); the
   // end point (3,0,0) on the plane x = 3 counts as well.
   const NurbsCurve seg_a = NurbsCurve::FromControlPoints({P(1, 0, 0), P(3, 0, 0)}, 1), seg_b = NurbsCurve::FromControlPoints({P(0, 0, 0), P(2, 0, 0)}, 1);
@@ -694,6 +740,9 @@ D8_EXTRA_TEST(Sq6GeoPlaceHoleProjectsTheOutlineOntoTheFaceAndPunchesItOut) {
   d8test::Check(PlaceHole(keep, 0, {P(20, 20, 5), P(21, 20, 5), P(21, 21, 5)}, Vector3d(0, 0, -1)) == Result::Failed && std::fabs(keep.Area() - kOctagon) < 1e-6, "an outline that projects outside the plate is refused");
   d8test::Check(PlaceHole(keep, 0, square, Vector3d(1, 0, 0)) == Result::Failed, "a direction parallel to the plane is refused");
   d8test::Check(PlaceHole(keep, 0, {P(4.5, 4.5, 5), P(5.5, 4.5, 5)}, Vector3d(0, 0, -1)) == Result::Failed, "two points are no outline");
+  // H7: a triangle (three points) is a legal outline: a triangular hole of area 0.5.
+  Brep tri_plate = OctagonPlate({});
+  d8test::Check(PlaceHole(tri_plate, 0, {P(4.5, 4.5, 5), P(5.5, 4.5, 5), P(5.5, 5.5, 5)}, Vector3d(0, 0, -1)) == Result::Ok && std::fabs(tri_plate.Area() - (kOctagon - 0.5)) < 1e-6, "H7: three points make a triangular hole of area 0.5");
   bool threw = false;
   try { PlaceHole(keep, 3, square, Vector3d(0, 0, -1)); } catch (const std::out_of_range&) { threw = true; }
   d8test::Check(threw, "a face index out of range is rejected");
@@ -868,6 +917,25 @@ D8_EXTRA_TEST(Sq6GeoConvertSurfaceToBeziersKeepsRationalMultiKnotSurfacesAndUncl
     if (k + 1 < segs.size()) chain = std::max(chain, segs[k].PointAt(segs[k].Domain().max).DistanceTo(segs[k + 1].PointAt(segs[k + 1].Domain().min)));
   }
   d8test::Check(segs.size() == 4 && chord < 1e-12 && chain < 1e-12, Msg("H7: the four polyline pieces are the straight chords and chain end to start", chord).c_str());
+  // A rational curve keeps its homogeneous coordinates exactly: the circle with every homogeneous coordinate doubled (the same circle, end weights 2) gives four rational quadratic pieces whose end weights are
+  // 2 and middle weights 2 * sqrt(2)/2 = sqrt 2, still on the circle.
+  ON_NurbsCurve doubled;
+  ON_ArcCurve(ON_Circle(ON_Plane::World_xy, 2.5)).GetNurbForm(doubled);
+  for (int i = 0; i < doubled.CVCount(); ++i)
+    for (int k = 0; k < doubled.CVSize(); ++k) doubled.CV(i)[k] *= 2.0;
+  NurbsCurve doubled_curve;
+  doubled_curve.raw() = doubled;
+  const auto doubled_pieces = DecomposeCurveToBeziers(doubled_curve);
+  bool weights_kept = doubled_pieces.size() == 4;
+  double on_doubled = 0.0;
+  for (const auto& piece : doubled_pieces) {
+    weights_kept = weights_kept && std::fabs(piece.WeightAt(0) - 2.0) < 1e-12 && std::fabs(piece.WeightAt(2) - 2.0) < 1e-12 && std::fabs(piece.WeightAt(1) - std::sqrt(2.0)) < 1e-12;
+    for (int i = 0; i <= 10; ++i) {
+      const Point3d q = piece.PointAt(piece.Domain().min + (piece.Domain().max - piece.Domain().min) * i / 10.0);
+      on_doubled = std::max(on_doubled, std::fabs(std::hypot(q.x, q.y) - 2.5));
+    }
+  }
+  d8test::Check(weights_kept && on_doubled < 1e-12, Msg("H7: the pieces of the circle with doubled homogeneous coordinates keep the weights 2, sqrt 2, 2 and stay on the circle", on_doubled).c_str());
   ON_NurbsCurve open_raw;
   open_raw.Create(3, false, 4, 7);
   for (int i = 0; i < 9; ++i) open_raw.SetKnot(i, double(i));
@@ -896,6 +964,28 @@ D8_EXTRA_TEST(Sq6GeoUntrimBorderRemovesTheExteriorTrimAndKeepsEveryHole) {
   const LiveCounts before = CountLive(one);
   d8test::Check(before.faces == 1 && before.outer == 1 && before.inner == 1 && before.trims == 12 && before.edges == 12 && before.vertices == 12, Msg("H7: the plate with one hole has 12 trims, edges and vertices", before.edges).c_str());
   d8test::Check(one.RemoveOuterTrim(0) == Result::Ok && one.raw().IsValid() && std::fabs(one.Area() - (whole - 1.0)) < 1e-6, Msg("H7: removing the exterior leaves whole - 1", one.Area() - (whole - 1.0)).c_str());
+  // The new outer loop is the whole surface rectangle: its parameter box is the surface domain (set by the edit's final box update).
+  {
+    const ON_Surface* surf = one.raw().m_F[0].SurfaceOf();
+    bool pbox_ok = false;
+    for (int k = 0; k < one.raw().m_F[0].m_li.Count(); ++k) {
+      const ON_BrepLoop& lp = one.raw().m_L[one.raw().m_F[0].m_li[k]];
+      if (lp.m_type != ON_BrepLoop::outer) continue;
+      pbox_ok = lp.m_pbox.IsValid() && std::fabs(lp.m_pbox.Min().x - surf->Domain(0).Min()) < 1e-9 && std::fabs(lp.m_pbox.Max().x - surf->Domain(0).Max()) < 1e-9 && std::fabs(lp.m_pbox.Min().y - surf->Domain(1).Min()) < 1e-9 && std::fabs(lp.m_pbox.Max().y - surf->Domain(1).Max()) < 1e-9;
+    }
+    d8test::Check(pbox_ok, "H7: the new outer loop has the parameter box of the whole surface");
+    // Its four trims are the isoparametric sides of the surface (south, east, north, west): the flags the edit's final update sets, which UntrimAll relies on to see a natural boundary.
+    int isos = 0;
+    for (int k = 0; k < one.raw().m_F[0].m_li.Count(); ++k) {
+      const ON_BrepLoop& lp = one.raw().m_L[one.raw().m_F[0].m_li[k]];
+      if (lp.m_type != ON_BrepLoop::outer) continue;
+      for (int t = 0; t < lp.TrimCount(); ++t) {
+        const ON_Surface::ISO iso = lp.Trim(t)->m_iso;
+        isos += (iso == ON_Surface::S_iso || iso == ON_Surface::E_iso || iso == ON_Surface::N_iso || iso == ON_Surface::W_iso) ? 1 : 0;
+      }
+    }
+    d8test::Check(isos == 4, Msg("H7: the four trims of the new outer loop are flagged as the isoparametric sides of the surface", isos).c_str());
+  }
   const LiveCounts after = CountLive(one);
   d8test::Check(after.faces == 1 && after.outer == 1 && after.inner == 1 && after.trims == 8 && after.edges == 8 && after.vertices == 8, Msg("H7: one outer loop (4 natural edges) and the hole (4 edges): 8 trims, 8 edges, 8 vertices", after.edges).c_str());
   const ON_BoundingBox hole_box = InnerLoopBox(one);
@@ -918,4 +1008,13 @@ D8_EXTRA_TEST(Sq6GeoUntrimBorderRemovesTheExteriorTrimAndKeepsEveryHole) {
   bool threw_neg = false;
   try { one.RemoveOuterTrim(-1); } catch (const std::out_of_range&) { threw_neg = true; }
   d8test::Check(threw && threw_neg, "H7: a face index out of range is rejected");
+}
+
+// H7: ContourCurvePoints of a curve whose control points all sit at one height (the line from (0,0,2) to (4,0,2), base plane at z = 2, spacing 1): the only plane that meets it contains it, so there is no
+// isolated crossing and the answer is the empty list (it must not throw and must not report points).
+D8_EXTRA_TEST(Sq6GeoContourPointsOfACurveInsideOneContourPlaneAreNoCrossings) {
+  using dino8::kernel::ContourCurvePoints;
+  const NurbsCurve flat = NurbsCurve::FromControlPoints({P(0, 0, 2), P(4, 0, 2)}, 1);
+  const auto pts = ContourCurvePoints(flat, ON_Plane(ON_3dPoint(0, 0, 2), ON_3dVector(0, 0, 1)), 1.0);
+  d8test::Check(pts.empty(), Msg("H7: a curve lying in a contour plane has no crossings", double(pts.size())).c_str());
 }
