@@ -1,0 +1,50 @@
+{
+  "program": "archicad",
+  "method": "Lincoln-Petersen N = n1*n2/m; A = Register (domains PAIN, REQ, UX excluded; distinct normalised source.ref); B = census/archicad/recall.jsonl",
+  "n1": 773,
+  "n2": 1265,
+  "m": 528,
+  "N": 1852,
+  "union_A_or_B": 1510,
+  "unseen": 342,
+  "unseen_pct_of_N": 18.5,
+  "match_types": {
+    "exact": 133,
+    "subset": 100,
+    "manual": 142,
+    "phrase": 112,
+    "tokenset": 21,
+    "keyword": 20
+  },
+  "variants": {
+    "strict_no_manual_alias": {
+      "m": 386,
+      "N": 2533,
+      "unseen": 881,
+      "unseen_pct_of_N": 34.8
+    },
+    "confident_only_recall": {
+      "n2": 1237,
+      "m": 528,
+      "N": 1811
+    }
+  },
+  "range": {
+    "N": [
+      1852,
+      3000
+    ],
+    "unseen": [
+      342,
+      1350
+    ],
+    "unseen_pct_of_N": [
+      18.5,
+      45.0
+    ],
+    "reason": "both lists favour well-known features (positive dependence pushes N up); Register is page-level and recall is command-level (granularity mismatch pushes the strict N up)"
+  },
+  "gaps_after_dedup": 737,
+  "recalled_flagged_uncertain": 28,
+  "manual_aliases_used": 142
+}

@@ -1,0 +1,336 @@
+{"name": "Rendering Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Quality presets"}
+{"name": "Custom Rendering Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Custom quality"}
+{"name": "Render Resolution", "uncertain": false, "match_kind": "semantic", "register_ref": "Resolution scale"}
+{"name": "Auto Resolution", "uncertain": false, "match_kind": "semantic", "register_ref": "Adaptive resolution"}
+{"name": "Reflection Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Ray-traced reflections"}
+{"name": "Global Illumination Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Global illumination"}
+{"name": "Ambient Occlusion Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Ambient occlusion"}
+{"name": "Shadow Quality", "uncertain": false, "match_kind": "strict", "register_ref": "Shadow quality"}
+{"name": "Hardware Ray Tracing", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "GPU Selection", "uncertain": false, "match_kind": "semantic", "register_ref": "GPU choice"}
+{"name": "Rendering Quality Per View", "uncertain": false, "match_kind": "semantic", "register_ref": "Quality kept per view"}
+{"name": "Exposure", "uncertain": false, "match_kind": "semantic", "register_ref": "Manual exposure value"}
+{"name": "Auto Exposure", "uncertain": false, "match_kind": "semantic", "register_ref": "Automatic exposure"}
+{"name": "Brightness", "uncertain": false, "match_kind": "semantic", "register_ref": "Brightness offset"}
+{"name": "Contrast", "uncertain": false, "match_kind": "strict", "register_ref": "Contrast"}
+{"name": "Saturation", "uncertain": false, "match_kind": "strict", "register_ref": "Saturation"}
+{"name": "White Balance Temperature", "uncertain": false, "match_kind": "strict", "register_ref": "White balance temperature"}
+{"name": "White Balance Tint", "uncertain": true, "match_kind": "strict", "register_ref": "White balance tint"}
+{"name": "Tone Mapping", "uncertain": true, "match_kind": "semantic", "register_ref": "Tone curve selection"}
+{"name": "Depth of Field", "uncertain": false, "match_kind": "semantic", "register_ref": "Depth of field switch"}
+{"name": "Depth of Field Auto Focus", "uncertain": false, "match_kind": "semantic", "register_ref": "Autofocus pick"}
+{"name": "Depth of Field Focus Distance", "uncertain": false, "match_kind": "semantic", "register_ref": "Focus distance range"}
+{"name": "Depth of Field Aperture", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Vignette", "uncertain": false, "match_kind": "semantic", "register_ref": "Vignette strength"}
+{"name": "Chromatic Aberration", "uncertain": false, "match_kind": "strict", "register_ref": "Chromatic aberration"}
+{"name": "Lens Flare", "uncertain": true, "match_kind": "strict", "register_ref": "Lens flare"}
+{"name": "Motion Blur", "uncertain": true, "match_kind": "semantic", "register_ref": "Motion blur switch"}
+{"name": "Field of View", "uncertain": false, "match_kind": "semantic", "register_ref": "Angle of view"}
+{"name": "Perspective Correction", "uncertain": false, "match_kind": "strict", "register_ref": "Perspective correction"}
+{"name": "Orthographic Projection", "uncertain": false, "match_kind": "strict", "register_ref": "Orthographic projection"}
+{"name": "Lens Shift", "uncertain": true, "match_kind": "strict", "register_ref": "Lens shift"}
+{"name": "Camera Height", "uncertain": false, "match_kind": "semantic", "register_ref": "Eye height"}
+{"name": "Resolution Presets", "uncertain": false, "match_kind": "strict", "register_ref": "Resolution presets"}
+{"name": "Visual Settings Presets", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Reset Visual Settings", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Visual Settings Window", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Time of Day", "uncertain": false, "match_kind": "strict", "register_ref": "Time of day"}
+{"name": "Date", "uncertain": false, "match_kind": "strict", "register_ref": "Date"}
+{"name": "Project Location", "uncertain": false, "match_kind": "semantic", "register_ref": "Geographic location"}
+{"name": "Sun Azimuth Offset", "uncertain": true, "match_kind": "semantic", "register_ref": "Project north"}
+{"name": "Sun Brightness", "uncertain": false, "match_kind": "strict", "register_ref": "Sun brightness"}
+{"name": "Sun Size", "uncertain": true, "match_kind": "semantic", "register_ref": "Sun disc size"}
+{"name": "Sky Brightness", "uncertain": false, "match_kind": "strict", "register_ref": "Sky brightness"}
+{"name": "Haze", "uncertain": true, "match_kind": "strict", "register_ref": "Haze"}
+{"name": "Horizon Blending", "uncertain": true, "match_kind": "strict", "register_ref": "Horizon blending"}
+{"name": "Ground Colour", "uncertain": true, "match_kind": "strict", "register_ref": "Ground colour"}
+{"name": "Show Ground", "uncertain": true, "match_kind": "semantic", "register_ref": "Horizon and ground visibility"}
+{"name": "Custom Skybox", "uncertain": false, "match_kind": "semantic", "register_ref": "Environment image sky"}
+{"name": "Skybox Rotation", "uncertain": false, "match_kind": "semantic", "register_ref": "Environment image rotation"}
+{"name": "Skybox Brightness", "uncertain": true, "match_kind": "semantic", "register_ref": "Sky brightness"}
+{"name": "Cloud Density", "uncertain": false, "match_kind": "strict", "register_ref": "Cloud density"}
+{"name": "Cloud Variety", "uncertain": false, "match_kind": "strict", "register_ref": "Cloud variety"}
+{"name": "Cloud Altitude", "uncertain": true, "match_kind": "strict", "register_ref": "Cloud altitude"}
+{"name": "Cloud Shadows", "uncertain": true, "match_kind": "strict", "register_ref": "Cloud shadows"}
+{"name": "Fog Density", "uncertain": false, "match_kind": "strict", "register_ref": "Fog density"}
+{"name": "Fog Height", "uncertain": false, "match_kind": "strict", "register_ref": "Height fog"}
+{"name": "Fog Colour", "uncertain": true, "match_kind": "strict", "register_ref": "Fog colour"}
+{"name": "Night Sky", "uncertain": true, "match_kind": "strict", "register_ref": "Night sky"}
+{"name": "Artificial Light Brightness", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Ambient Brightness", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Sun Shadows", "uncertain": false, "match_kind": "strict", "register_ref": "Sun shadows"}
+{"name": "Use Host Sun Settings", "uncertain": false, "match_kind": "semantic", "register_ref": "Sun position anchors"}
+{"name": "Walk Mode", "uncertain": false, "match_kind": "strict", "register_ref": "Walk mode"}
+{"name": "Fly Mode", "uncertain": false, "match_kind": "strict", "register_ref": "Fly mode"}
+{"name": "Orbit Mode", "uncertain": false, "match_kind": "semantic", "register_ref": "Orbit, pan and zoom"}
+{"name": "Look Around", "uncertain": false, "match_kind": "semantic", "register_ref": "Walk mode"}
+{"name": "Pan", "uncertain": false, "match_kind": "semantic", "register_ref": "Orbit, pan and zoom"}
+{"name": "Zoom", "uncertain": false, "match_kind": "semantic", "register_ref": "Orbit, pan and zoom"}
+{"name": "Teleport to Point", "uncertain": false, "match_kind": "semantic", "register_ref": "Jump to point"}
+{"name": "Home View", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Top View", "uncertain": false, "match_kind": "semantic", "register_ref": "Orthographic standard views"}
+{"name": "Standard Views", "uncertain": false, "match_kind": "semantic", "register_ref": "Orthographic standard views"}
+{"name": "Movement Speed", "uncertain": false, "match_kind": "strict", "register_ref": "Movement speed"}
+{"name": "Sprint Key", "uncertain": false, "match_kind": "semantic", "register_ref": "Movement speed"}
+{"name": "Slow Movement Key", "uncertain": false, "match_kind": "semantic", "register_ref": "Movement speed"}
+{"name": "Mouse Sensitivity", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Invert Mouse Y", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Collision Detection", "uncertain": false, "match_kind": "semantic", "register_ref": "Collision"}
+{"name": "Gravity Toggle", "uncertain": false, "match_kind": "semantic", "register_ref": "Walk mode"}
+{"name": "Eye Height Setting", "uncertain": false, "match_kind": "strict", "register_ref": "Eye height"}
+{"name": "Smooth Camera Movement", "uncertain": false, "match_kind": "semantic", "register_ref": "Movement smoothing"}
+{"name": "Gamepad Navigation", "uncertain": false, "match_kind": "semantic", "register_ref": "Game controller"}
+{"name": "3D Mouse Support", "uncertain": true, "match_kind": "semantic", "register_ref": "Game controller"}
+{"name": "Measure Tool", "uncertain": true, "match_kind": "semantic", "register_ref": "Distance measuring"}
+{"name": "Help Overlay", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Hide UI", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Fullscreen Toggle", "uncertain": false, "match_kind": "semantic", "register_ref": "Full screen"}
+{"name": "Statistics Display", "uncertain": false, "match_kind": "semantic", "register_ref": "Statistics overlay"}
+{"name": "Interface Language", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Automatic Updates", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Usage Data Sharing", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Chaos Account Sign-in", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Floating Licence", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Screenshot Key", "uncertain": false, "match_kind": "semantic", "register_ref": "Screenshot shortcut"}
+{"name": "Escape to Exit", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Move Keys WASD", "uncertain": false, "match_kind": "semantic", "register_ref": "Key bindings"}
+{"name": "Vertical Movement Keys", "uncertain": false, "match_kind": "semantic", "register_ref": "Key bindings"}
+{"name": "Saved View Hotkeys", "uncertain": true, "match_kind": "semantic", "register_ref": "Saved view"}
+{"name": "Walk and Fly Toggle Key", "uncertain": false, "match_kind": "semantic", "register_ref": "Key bindings"}
+{"name": "Views Panel", "uncertain": false, "match_kind": "semantic", "register_ref": "View list management"}
+{"name": "Add View", "uncertain": false, "match_kind": "semantic", "register_ref": "Saved view"}
+{"name": "Update View", "uncertain": false, "match_kind": "semantic", "register_ref": "View list management"}
+{"name": "Rename View", "uncertain": false, "match_kind": "semantic", "register_ref": "View list management"}
+{"name": "Delete View", "uncertain": false, "match_kind": "semantic", "register_ref": "View list management"}
+{"name": "Reorder Views", "uncertain": false, "match_kind": "semantic", "register_ref": "View list management"}
+{"name": "View Thumbnails", "uncertain": false, "match_kind": "strict", "register_ref": "View thumbnails"}
+{"name": "Views Synchronised With Host", "uncertain": false, "match_kind": "semantic", "register_ref": "Named views from host"}
+{"name": "Per-View Visual Settings", "uncertain": false, "match_kind": "semantic", "register_ref": "Per-view atmosphere"}
+{"name": "Per-View Visibility", "uncertain": false, "match_kind": "strict", "register_ref": "Per-view visibility"}
+{"name": "Section Box", "uncertain": false, "match_kind": "semantic", "register_ref": "Clipping planes from host"}
+{"name": "Section Planes", "uncertain": false, "match_kind": "semantic", "register_ref": "Clipping planes from host"}
+{"name": "Sync Views", "uncertain": false, "match_kind": "semantic", "register_ref": "Camera sync both ways"}
+{"name": "Aspect Ratio Frame", "uncertain": false, "match_kind": "semantic", "register_ref": "Image aspect ratio"}
+{"name": "Export Image", "uncertain": false, "match_kind": "strict", "register_ref": "Image export"}
+{"name": "Export Image Format", "uncertain": false, "match_kind": "semantic", "register_ref": "Image formats"}
+{"name": "Export Image Quality", "uncertain": true, "match_kind": "semantic", "register_ref": "Image formats"}
+{"name": "Export Folder", "uncertain": false, "match_kind": "semantic", "register_ref": "File naming"}
+{"name": "Export File Name Pattern", "uncertain": false, "match_kind": "semantic", "register_ref": "File naming"}
+{"name": "Batch Export", "uncertain": false, "match_kind": "semantic", "register_ref": "Batch export of views"}
+{"name": "Export Depth Map", "uncertain": false, "match_kind": "semantic", "register_ref": "Depth pass"}
+{"name": "Export Material ID", "uncertain": false, "match_kind": "semantic", "register_ref": "Object and material identifier passes"}
+{"name": "Export Transparent Background", "uncertain": false, "match_kind": "semantic", "register_ref": "Transparent background"}
+{"name": "Export Alpha Channel", "uncertain": true, "match_kind": "semantic", "register_ref": "Alpha channel"}
+{"name": "Export Panorama", "uncertain": false, "match_kind": "semantic", "register_ref": "Equirectangular panorama"}
+{"name": "Panorama Resolution", "uncertain": false, "match_kind": "semantic", "register_ref": "Panorama size"}
+{"name": "Stereo Panorama", "uncertain": true, "match_kind": "strict", "register_ref": "Stereo panorama"}
+{"name": "Export Video", "uncertain": false, "match_kind": "semantic", "register_ref": "Video file output"}
+{"name": "Video Editor", "uncertain": false, "match_kind": "semantic", "register_ref": "Camera path"}
+{"name": "Add Keyframe", "uncertain": false, "match_kind": "semantic", "register_ref": "Keyframe editing"}
+{"name": "Delete Keyframe", "uncertain": false, "match_kind": "semantic", "register_ref": "Keyframe editing"}
+{"name": "Keyframe Time", "uncertain": false, "match_kind": "semantic", "register_ref": "Keyframe editing"}
+{"name": "Keyframe Visual Settings", "uncertain": false, "match_kind": "semantic", "register_ref": "Per-key field of view"}
+{"name": "Camera Path Smoothing", "uncertain": false, "match_kind": "semantic", "register_ref": "Smooth path"}
+{"name": "Video Duration", "uncertain": false, "match_kind": "semantic", "register_ref": "Frame count"}
+{"name": "Video Frame Rate", "uncertain": false, "match_kind": "semantic", "register_ref": "Frame rate presets"}
+{"name": "Video Resolution", "uncertain": false, "match_kind": "semantic", "register_ref": "Video resolution presets"}
+{"name": "Video Quality", "uncertain": false, "match_kind": "semantic", "register_ref": "Video file output"}
+{"name": "Video Preview Playback", "uncertain": false, "match_kind": "semantic", "register_ref": "Clip preview"}
+{"name": "Multiple Videos", "uncertain": false, "match_kind": "semantic", "register_ref": "Batch clips"}
+{"name": "Video Time of Day Animation", "uncertain": false, "match_kind": "semantic", "register_ref": "Sun animation"}
+{"name": "Export Image Sequence", "uncertain": true, "match_kind": "semantic", "register_ref": "Image sequence output"}
+{"name": "Video Field of View Key", "uncertain": false, "match_kind": "semantic", "register_ref": "Per-key field of view"}
+{"name": "Video Export 360", "uncertain": true, "match_kind": "semantic", "register_ref": "Panorama clip"}
+{"name": "Material Editor", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Material List", "uncertain": true, "match_kind": "semantic", "register_ref": "Material library presets"}
+{"name": "Material Type", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Standard Material", "uncertain": false, "match_kind": "semantic", "register_ref": "Generic material"}
+{"name": "Glass Material", "uncertain": false, "match_kind": "strict", "register_ref": "Glass material"}
+{"name": "Water Material", "uncertain": false, "match_kind": "strict", "register_ref": "Water material"}
+{"name": "Foliage Material", "uncertain": false, "match_kind": "strict", "register_ref": "Foliage material"}
+{"name": "Grass Material", "uncertain": false, "match_kind": "strict", "register_ref": "Grass material"}
+{"name": "Self-Illuminated Material", "uncertain": false, "match_kind": "semantic", "register_ref": "Self-illumination"}
+{"name": "Decal Material", "uncertain": true, "match_kind": "semantic", "register_ref": "Decal projection"}
+{"name": "Albedo Colour", "uncertain": false, "match_kind": "semantic", "register_ref": "Generic material"}
+{"name": "Albedo Texture", "uncertain": false, "match_kind": "semantic", "register_ref": "Generic material"}
+{"name": "Texture Tint", "uncertain": false, "match_kind": "strict", "register_ref": "Texture tint"}
+{"name": "Image Fade", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Roughness", "uncertain": false, "match_kind": "semantic", "register_ref": "Roughness scale"}
+{"name": "Roughness Map", "uncertain": false, "match_kind": "semantic", "register_ref": "Roughness scale"}
+{"name": "Metallic", "uncertain": false, "match_kind": "semantic", "register_ref": "Metallic behaviour"}
+{"name": "Metallic Map", "uncertain": false, "match_kind": "semantic", "register_ref": "Metallic behaviour"}
+{"name": "Specular", "uncertain": false, "match_kind": "semantic", "register_ref": "Specular level"}
+{"name": "Normal Map", "uncertain": false, "match_kind": "strict", "register_ref": "Normal map"}
+{"name": "Normal Map Strength", "uncertain": false, "match_kind": "strict", "register_ref": "Normal map strength"}
+{"name": "Bump Map", "uncertain": false, "match_kind": "strict", "register_ref": "Bump map"}
+{"name": "Height Map", "uncertain": true, "match_kind": "semantic", "register_ref": "Parallax height"}
+{"name": "Transparency Amount", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Cutout", "uncertain": false, "match_kind": "semantic", "register_ref": "Cutout transparency"}
+{"name": "Opacity Map", "uncertain": false, "match_kind": "semantic", "register_ref": "Cutout transparency"}
+{"name": "Translucency", "uncertain": true, "match_kind": "strict", "register_ref": "Translucency"}
+{"name": "Emission Colour", "uncertain": false, "match_kind": "semantic", "register_ref": "Self-illumination"}
+{"name": "Emission Luminance", "uncertain": false, "match_kind": "semantic", "register_ref": "Emissive luminance units"}
+{"name": "Emission Texture", "uncertain": false, "match_kind": "semantic", "register_ref": "Emissive texture"}
+{"name": "Emissive Light Casting", "uncertain": false, "match_kind": "semantic", "register_ref": "Emissive as area light"}
+{"name": "Texture Scale", "uncertain": false, "match_kind": "semantic", "register_ref": "Texture size in real units"}
+{"name": "Texture Rotation", "uncertain": false, "match_kind": "semantic", "register_ref": "Texture rotation and flip"}
+{"name": "Texture Offset", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Texture Flip", "uncertain": true, "match_kind": "semantic", "register_ref": "Texture rotation and flip"}
+{"name": "Texture Mapping Projection", "uncertain": true, "match_kind": "semantic", "register_ref": "Mapping projection"}
+{"name": "Two-Sided Material", "uncertain": false, "match_kind": "semantic", "register_ref": "Two-sided shading"}
+{"name": "Glass Colour", "uncertain": false, "match_kind": "semantic", "register_ref": "Glass tint with thickness"}
+{"name": "Glass Roughness", "uncertain": false, "match_kind": "semantic", "register_ref": "Frosted glass"}
+{"name": "Glass Thickness", "uncertain": true, "match_kind": "semantic", "register_ref": "Thin and solid glass"}
+{"name": "Glass Index of Refraction", "uncertain": true, "match_kind": "semantic", "register_ref": "Glass reflection and refraction"}
+{"name": "Water Colour", "uncertain": false, "match_kind": "semantic", "register_ref": "Water depth colour"}
+{"name": "Water Wave Height", "uncertain": false, "match_kind": "semantic", "register_ref": "Water waves"}
+{"name": "Water Ripples", "uncertain": true, "match_kind": "semantic", "register_ref": "Water ripples strength"}
+{"name": "Water Direction", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Water Transparency", "uncertain": true, "match_kind": "semantic", "register_ref": "Water depth colour"}
+{"name": "Grass Height", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Grass Density", "uncertain": false, "match_kind": "strict", "register_ref": "Grass density"}
+{"name": "Grass Colour", "uncertain": true, "match_kind": "semantic", "register_ref": "Grass colour variation"}
+{"name": "Foliage Translucency", "uncertain": false, "match_kind": "semantic", "register_ref": "Leaf translucency"}
+{"name": "Mirror Material", "uncertain": true, "match_kind": "strict", "register_ref": "Mirror material"}
+{"name": "Material Library", "uncertain": false, "match_kind": "semantic", "register_ref": "Material library presets"}
+{"name": "Material Reset", "uncertain": false, "match_kind": "strict", "register_ref": "Material reset"}
+{"name": "Material Picker", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Material Preview Sphere", "uncertain": false, "match_kind": "semantic", "register_ref": "Material preview"}
+{"name": "Material Search", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Used Materials Filter", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Material Sync to Host", "uncertain": false, "match_kind": "semantic", "register_ref": "Material edits persist"}
+{"name": "Sun Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Sun light direction"}
+{"name": "Sky Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Skylight ambient"}
+{"name": "Point Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Point light illuminance"}
+{"name": "Spot Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Spot light cone"}
+{"name": "Rectangle Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Area light"}
+{"name": "Disc Light", "uncertain": false, "match_kind": "semantic", "register_ref": "Disc area light illuminance"}
+{"name": "Sphere Light", "uncertain": false, "match_kind": "strict", "register_ref": "Sphere light"}
+{"name": "Line Light", "uncertain": false, "match_kind": "strict", "register_ref": "Line light"}
+{"name": "IES Profile", "uncertain": false, "match_kind": "semantic", "register_ref": "Photometric file parsing"}
+{"name": "Light Intensity", "uncertain": false, "match_kind": "semantic", "register_ref": "Light power units"}
+{"name": "Light Colour", "uncertain": false, "match_kind": "strict", "register_ref": "Light colour"}
+{"name": "Light Colour Temperature", "uncertain": false, "match_kind": "semantic", "register_ref": "Blackbody chromaticity"}
+{"name": "Light Size", "uncertain": false, "match_kind": "semantic", "register_ref": "Point light radius"}
+{"name": "Spot Angle", "uncertain": false, "match_kind": "semantic", "register_ref": "Spot light cone"}
+{"name": "Spot Blend", "uncertain": false, "match_kind": "semantic", "register_ref": "Spot light falloff"}
+{"name": "Light Shadows Toggle", "uncertain": false, "match_kind": "semantic", "register_ref": "Light shadows switch"}
+{"name": "Light Source Visibility", "uncertain": true, "match_kind": "semantic", "register_ref": "Lamp bulb visibility"}
+{"name": "Light Falloff", "uncertain": false, "match_kind": "semantic", "register_ref": "Physical light falloff"}
+{"name": "Lights From Host Families", "uncertain": false, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Emissive Materials As Lights", "uncertain": false, "match_kind": "semantic", "register_ref": "Emissive as area light"}
+{"name": "Light Dimming", "uncertain": true, "match_kind": "strict", "register_ref": "Light dimming"}
+{"name": "Light Linking To Asset", "uncertain": false, "match_kind": "strict", "register_ref": "Light linking to assets"}
+{"name": "Light Proxy Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Assets that carry lights"}
+{"name": "Light Groups", "uncertain": true, "match_kind": "semantic", "register_ref": "Light switch states"}
+{"name": "Day and Night Switch", "uncertain": true, "match_kind": "semantic", "register_ref": "Interior at night exposure"}
+{"name": "Artificial Lights Only", "uncertain": true, "match_kind": "semantic", "register_ref": "Sun-only and lamps-only modes"}
+{"name": "Sun Only", "uncertain": true, "match_kind": "semantic", "register_ref": "Sun-only and lamps-only modes"}
+{"name": "IES Rotation", "uncertain": true, "match_kind": "semantic", "register_ref": "Photometric rotation"}
+{"name": "Lumen Override", "uncertain": true, "match_kind": "semantic", "register_ref": "Photometric lumen override"}
+{"name": "Asset Library Window", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset library"}
+{"name": "Asset Categories", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset library"}
+{"name": "People Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Animated people"}
+{"name": "Animated People", "uncertain": false, "match_kind": "strict", "register_ref": "Animated people"}
+{"name": "Vegetation Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Vegetation scale and age"}
+{"name": "Trees", "uncertain": false, "match_kind": "semantic", "register_ref": "Vegetation scale and age"}
+{"name": "Vehicle Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Vehicles"}
+{"name": "Furniture Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset library"}
+{"name": "Lamp Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Assets that carry lights"}
+{"name": "Sound Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Positional sound sources"}
+{"name": "Chaos Cosmos Assets", "uncertain": true, "match_kind": "semantic", "register_ref": "Asset library"}
+{"name": "Asset Search Box", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset search"}
+{"name": "Place Asset", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset placement on surface"}
+{"name": "Asset Proxy Placeholder", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset proxy"}
+{"name": "Asset Variation", "uncertain": false, "match_kind": "semantic", "register_ref": "Asset variants"}
+{"name": "Asset Walk Path", "uncertain": true, "match_kind": "semantic", "register_ref": "Asset path motion"}
+{"name": "Custom Assets", "uncertain": false, "match_kind": "semantic", "register_ref": "Custom asset creation"}
+{"name": "Custom Asset Export", "uncertain": false, "match_kind": "semantic", "register_ref": "Custom asset creation"}
+{"name": "Custom Asset Import", "uncertain": false, "match_kind": "semantic", "register_ref": "Custom asset formats"}
+{"name": "Custom Asset Lights", "uncertain": true, "match_kind": "semantic", "register_ref": "Assets that carry lights"}
+{"name": "Sound Source", "uncertain": false, "match_kind": "semantic", "register_ref": "Positional sound sources"}
+{"name": "Sound Volume", "uncertain": true, "match_kind": "semantic", "register_ref": "Master volume"}
+{"name": "Sound Radius", "uncertain": true, "match_kind": "semantic", "register_ref": "Sound distance attenuation"}
+{"name": "Custom Sound File", "uncertain": false, "match_kind": "semantic", "register_ref": "Custom sound files"}
+{"name": "Sound Loop", "uncertain": true, "match_kind": "semantic", "register_ref": "Looping and start time"}
+{"name": "Export Standalone", "uncertain": false, "match_kind": "semantic", "register_ref": "Standalone viewer"}
+{"name": "Standalone Navigation Controls", "uncertain": false, "match_kind": "semantic", "register_ref": "Standalone navigation"}
+{"name": "Standalone Texture Compression", "uncertain": true, "match_kind": "semantic", "register_ref": "Standalone size"}
+{"name": "Standalone Includes Views", "uncertain": false, "match_kind": "semantic", "register_ref": "Standalone contents"}
+{"name": "Standalone Includes Visual Settings", "uncertain": false, "match_kind": "semantic", "register_ref": "Standalone contents"}
+{"name": "Web Standalone", "uncertain": true, "match_kind": "semantic", "register_ref": "Web export"}
+{"name": "Virtual Reality Mode", "uncertain": false, "match_kind": "semantic", "register_ref": "Headset view"}
+{"name": "Supported VR Headsets", "uncertain": false, "match_kind": "semantic", "register_ref": "Headset view"}
+{"name": "VR Teleport Navigation", "uncertain": false, "match_kind": "semantic", "register_ref": "Headset controllers"}
+{"name": "VR Controller Menu", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "VR Time of Day Control", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "VR Walk Navigation", "uncertain": true, "match_kind": "semantic", "register_ref": "Headset controllers"}
+{"name": "Video With Sound", "uncertain": true, "match_kind": "semantic", "register_ref": "Sound in exports"}
+{"name": "Revit Enscape Ribbon Tab", "uncertain": false, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "Revit Light Families", "uncertain": false, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Revit Material Appearance Import", "uncertain": false, "match_kind": "semantic", "register_ref": "Material import"}
+{"name": "Revit Design Options", "uncertain": true, "match_kind": "semantic", "register_ref": "Per-view visibility"}
+{"name": "Revit Phase Filters", "uncertain": true, "match_kind": "semantic", "register_ref": "Per-view visibility"}
+{"name": "Revit Worksets Visibility", "uncertain": true, "match_kind": "semantic", "register_ref": "Layer visibility sync"}
+{"name": "Revit Linked Models", "uncertain": false, "match_kind": "semantic", "register_ref": "Linked files"}
+{"name": "Revit 3D View Camera", "uncertain": false, "match_kind": "semantic", "register_ref": "Camera sync both ways"}
+{"name": "Revit Section Box Cut", "uncertain": false, "match_kind": "semantic", "register_ref": "Clipping planes from host"}
+{"name": "Revit Sun Settings Link", "uncertain": false, "match_kind": "semantic", "register_ref": "Location from host"}
+{"name": "Revit Asset Family Proxies", "uncertain": true, "match_kind": "semantic", "register_ref": "Asset proxy"}
+{"name": "Revit Decals", "uncertain": true, "match_kind": "semantic", "register_ref": "Decal projection"}
+{"name": "Revit Selection Highlight", "uncertain": true, "match_kind": "semantic", "register_ref": "Selection sync"}
+{"name": "SketchUp Enscape Toolbar", "uncertain": false, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "SketchUp Scenes As Views", "uncertain": false, "match_kind": "semantic", "register_ref": "Named views from host"}
+{"name": "SketchUp Shadow Settings Link", "uncertain": false, "match_kind": "semantic", "register_ref": "Location from host"}
+{"name": "SketchUp Geolocation Link", "uncertain": false, "match_kind": "semantic", "register_ref": "Location from host"}
+{"name": "SketchUp Tags Visibility", "uncertain": false, "match_kind": "semantic", "register_ref": "Layer visibility sync"}
+{"name": "SketchUp Section Planes", "uncertain": false, "match_kind": "semantic", "register_ref": "Clipping planes from host"}
+{"name": "SketchUp Components Instancing", "uncertain": false, "match_kind": "semantic", "register_ref": "Block instancing"}
+{"name": "SketchUp Enscape Object Attributes", "uncertain": true, "match_kind": "semantic", "register_ref": "Object render attributes"}
+{"name": "SketchUp Light Objects", "uncertain": true, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Rhino Enscape Toolbar", "uncertain": false, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "Rhino Named Views Link", "uncertain": false, "match_kind": "semantic", "register_ref": "Named views from host"}
+{"name": "Rhino Layer Visibility", "uncertain": false, "match_kind": "semantic", "register_ref": "Layer visibility sync"}
+{"name": "Rhino Block Instances", "uncertain": false, "match_kind": "semantic", "register_ref": "Block instancing"}
+{"name": "Rhino Clipping Planes", "uncertain": false, "match_kind": "semantic", "register_ref": "Clipping planes from host"}
+{"name": "Rhino Lights", "uncertain": false, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Rhino Render Materials", "uncertain": false, "match_kind": "semantic", "register_ref": "Material import"}
+{"name": "Rhino Object Properties Page", "uncertain": true, "match_kind": "semantic", "register_ref": "Object render attributes"}
+{"name": "Archicad Enscape Toolbar", "uncertain": true, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "Archicad Surfaces Import", "uncertain": false, "match_kind": "semantic", "register_ref": "Material import"}
+{"name": "Archicad Lamp Objects", "uncertain": true, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Archicad Camera Sync", "uncertain": false, "match_kind": "semantic", "register_ref": "Camera sync both ways"}
+{"name": "Archicad Layer Visibility", "uncertain": true, "match_kind": "semantic", "register_ref": "Layer visibility sync"}
+{"name": "Archicad Sun Location Link", "uncertain": false, "match_kind": "semantic", "register_ref": "Location from host"}
+{"name": "Vectorworks Enscape Menu", "uncertain": true, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "Vectorworks Saved Views Link", "uncertain": true, "match_kind": "semantic", "register_ref": "Named views from host"}
+{"name": "Vectorworks Textures Import", "uncertain": true, "match_kind": "semantic", "register_ref": "Material import"}
+{"name": "Vectorworks Class Visibility", "uncertain": true, "match_kind": "semantic", "register_ref": "Layer visibility sync"}
+{"name": "Vectorworks Light Objects", "uncertain": true, "match_kind": "semantic", "register_ref": "Host light mapping"}
+{"name": "Vectorworks Heliodon", "uncertain": true, "match_kind": "semantic", "register_ref": "Location from host"}
+{"name": "Live Update Of Model", "uncertain": false, "match_kind": "semantic", "register_ref": "Live link to the model"}
+{"name": "General Settings Window", "uncertain": false, "match_kind": null, "register_ref": null}
+{"name": "Help Button", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Feedback Button", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Export Standalone Button", "uncertain": false, "match_kind": "semantic", "register_ref": "Standalone viewer"}
+{"name": "Start Enscape Button", "uncertain": false, "match_kind": "semantic", "register_ref": "Start from the host"}
+{"name": "Wind Animation For Vegetation", "uncertain": false, "match_kind": "semantic", "register_ref": "Foliage wind"}
+{"name": "Animated Water", "uncertain": false, "match_kind": "semantic", "register_ref": "Water animation determinism"}
+{"name": "Window Reflections", "uncertain": false, "match_kind": "strict", "register_ref": "Window reflections"}
+{"name": "Soft Shadows", "uncertain": false, "match_kind": "semantic", "register_ref": "Soft shadow width"}
+{"name": "Volumetric Light", "uncertain": true, "match_kind": "semantic", "register_ref": "Volumetric light shafts"}
+{"name": "Sky Reflection On Glass", "uncertain": false, "match_kind": "semantic", "register_ref": "Sky in glass"}
+{"name": "Illumination Of Emissive Panels", "uncertain": false, "match_kind": "semantic", "register_ref": "Ceiling light panels"}
+{"name": "Two Point Perspective Mode", "uncertain": false, "match_kind": "semantic", "register_ref": "Perspective correction"}
+{"name": "Lens Distortion Control", "uncertain": true, "match_kind": "semantic", "register_ref": "Lens distortion"}
+{"name": "Render Style White", "uncertain": false, "match_kind": "semantic", "register_ref": "White mode"}
+{"name": "Render Style Clay", "uncertain": true, "match_kind": "semantic", "register_ref": "Clay mode"}
+{"name": "Render Style Outline", "uncertain": true, "match_kind": "semantic", "register_ref": "Outline style"}
+{"name": "Render Style Depth", "uncertain": true, "match_kind": "semantic", "register_ref": "Depth view"}
+{"name": "Render Style Material ID", "uncertain": true, "match_kind": "semantic", "register_ref": "Material identifier view"}
+{"name": "Background Colour", "uncertain": true, "match_kind": "semantic", "register_ref": "Solid colour background"}
+{"name": "Background Image", "uncertain": true, "match_kind": "strict", "register_ref": "Background image"}
+{"name": "Pause Rendering When Idle", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Render Window On Second Monitor", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Update Notification", "uncertain": true, "match_kind": null, "register_ref": null}
+{"name": "Rhino Render Mesh Settings", "uncertain": false, "match_kind": "semantic", "register_ref": "Mesh tolerance"}

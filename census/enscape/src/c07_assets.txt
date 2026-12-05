@@ -1,0 +1,25 @@
+Asset Library Window|Asset Library|editor|Browser of ready-made objects|Asset library|
+Asset Categories|Asset Library|feature|Grouping of assets by type|Asset library|
+People Assets|Asset Library|feature|Standing, sitting and walking human figures|Animated people|
+Animated People|Asset Library|feature|Human figures with looped movement|Animated people|
+Vegetation Assets|Asset Library|feature|Trees, shrubs, flowers and plants|Vegetation scale and age|
+Trees|Asset Library|feature|Large plants in several species and sizes|Vegetation scale and age|
+Vehicle Assets|Asset Library|feature|Cars and other vehicles|Vehicles|
+Furniture Assets|Asset Library|feature|Chairs, tables, sofas, beds and storage|Asset library|
+Lamp Assets|Asset Library|feature|Ceiling, wall, floor and street lamps|Assets that carry lights|
+Sound Assets|Asset Library|feature|Placed audio emitters such as birds or traffic|Positional sound sources|
+Chaos Cosmos Assets|Asset Library|feature|Models from the Chaos Cosmos library|Asset library|U
+Asset Search Box|Asset Library|feature|Type to find assets by name|Asset search|
+Place Asset|Asset Library|command|Click in the view to set an asset|Asset placement on surface|
+Asset Proxy Placeholder|Asset Library|feature|Light stand-in in the host for a full asset|Asset proxy|
+Asset Variation|Asset Library|setting|Choose a different look of the same asset|Asset variants|
+Asset Walk Path|Asset Library|tool|Draw a path for a figure to follow|Asset path motion|U
+Custom Assets|Asset Library|feature|Own models saved as reusable assets|Custom asset creation|
+Custom Asset Export|Asset Library|command|Save selected host objects as a custom asset|Custom asset creation|
+Custom Asset Import|Asset Library|command|Add a custom asset file to the library|Custom asset formats|
+Custom Asset Lights|Asset Library|feature|Custom assets can include light sources|Assets that carry lights|U
+Sound Source|Sound|feature|Positional audio emitter placed in the scene|Positional sound sources|
+Sound Volume|Sound|setting|Loudness of an emitter|Master volume|U
+Sound Radius|Sound|setting|Distance range over which the sound is heard|Sound distance attenuation|U
+Custom Sound File|Sound|feature|Use own audio file for an emitter|Custom sound files|
+Sound Loop|Sound|setting|Repeat the sound continuously|Looping and start time|U

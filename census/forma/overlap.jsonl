@@ -1,0 +1,347 @@
+{"name": "Project overview page", "how": "manual", "row": "D8-FORMA-SITE-0021"}
+{"name": "Project templates", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0001"}
+{"name": "Orbit", "how": "manual", "row": "D8-FORMA-SITE-0019"}
+{"name": "Pan", "how": "manual", "row": "D8-FORMA-SITE-0019"}
+{"name": "Zoom", "how": "manual", "row": "D8-FORMA-SITE-0019"}
+{"name": "Swivel", "how": "manual", "row": "D8-FORMA-SITE-0019"}
+{"name": "Quick access menu", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0019"}
+{"name": "Keyboard shortcuts", "how": "manual", "row": "D8-FORMA-SITE-0019"}
+{"name": "Shadow display", "how": "manual", "row": "D8-FORMA-ANALYSIS-0004"}
+{"name": "Date and time control", "how": "manual", "row": "D8-FORMA-ANALYSIS-0004"}
+{"name": "Element colour overrides", "how": "manual", "row": "D8-FORMA-EXT-0021"}
+{"name": "Create proposal", "how": "manual", "row": "D8-FORMA-SITE-0006"}
+{"name": "Duplicate proposal", "how": "manual", "row": "D8-FORMA-SITE-0006"}
+{"name": "Delete proposal", "how": "manual", "row": "D8-FORMA-SITE-0006"}
+{"name": "Switch proposal", "how": "manual", "row": "D8-FORMA-SITE-0006"}
+{"name": "Proposal comparison", "how": "manual", "row": "D8-FORMA-SITE-0007"}
+{"name": "Line building", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0008"}
+{"name": "Line building width", "how": "manual", "row": "D8-FORMA-SITE-0008"}
+{"name": "Line building alignment", "how": "manual", "row": "D8-FORMA-SITE-0008"}
+{"name": "Section length", "how": "auto-fuzzy-words", "row": "D8-FORMA-SITE-0008"}
+{"name": "Basic structure", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0008"}
+{"name": "House", "how": "manual", "row": "D8-FORMA-SITE-0008"}
+{"name": "Building function", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0028"}
+{"name": "Number of floors", "how": "manual", "row": "D8-FORMA-SITE-0008"}
+{"name": "Floor height", "how": "auto-name", "row": "D8-FORMA-SITE-0008"}
+{"name": "Building footprint tool", "how": "manual", "row": "D8-FORMA-BLDG-0002"}
+{"name": "Levels editor", "how": "manual", "row": "D8-FORMA-BLDG-0003"}
+{"name": "Typical floors", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0003"}
+{"name": "Basement levels", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0003"}
+{"name": "Level area report", "how": "manual", "row": "D8-FORMA-BLDG-0003"}
+{"name": "Facade editing", "how": "manual", "row": "D8-FORMA-BLDG-0002"}
+{"name": "Split facade", "how": "manual", "row": "D8-FORMA-BLDG-0016"}
+{"name": "Roof editing", "how": "manual", "row": "D8-FORMA-BLDG-0002"}
+{"name": "Dimension display", "how": "manual", "row": "D8-FORMA-BLDG-0015"}
+{"name": "Driving dimensions", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0002"}
+{"name": "Custom dimension", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0015"}
+{"name": "Add window", "how": "manual", "row": "D8-FORMA-BLDG-0004"}
+{"name": "Add door", "how": "manual", "row": "D8-FORMA-BLDG-0004"}
+{"name": "Add balcony", "how": "manual", "row": "D8-FORMA-BLDG-0004"}
+{"name": "Add wall", "how": "manual", "row": "D8-FORMA-BLDG-0004"}
+{"name": "Window types", "how": "manual", "row": "D8-FORMA-BLDG-0007"}
+{"name": "Slab types", "how": "manual", "row": "D8-FORMA-BLDG-0007"}
+{"name": "Wall types", "how": "manual", "row": "D8-FORMA-BLDG-0007"}
+{"name": "Floor plan editor", "how": "manual", "row": "D8-FORMA-BLDG-0005"}
+{"name": "Core placement", "how": "manual", "row": "D8-FORMA-BLDG-0006"}
+{"name": "Stair placement", "how": "manual", "row": "D8-FORMA-BLDG-0006"}
+{"name": "Corridor drawing", "how": "manual", "row": "D8-FORMA-BLDG-0006"}
+{"name": "Egress sanity checks", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0006"}
+{"name": "Apartment units", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0029"}
+{"name": "Unit mix", "how": "auto-name", "row": "D8-FORMA-LAYOUT-0002"}
+{"name": "Area schedule", "how": "manual", "row": "D8-FORMA-BLDG-0011"}
+{"name": "Plan, elevation and perspective views", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0004"}
+{"name": "Room autocomplete", "how": "manual", "row": "D8-FORMA-BLDG-0012"}
+{"name": "Zone tool", "how": "manual", "row": "D8-FORMA-SITE-0010"}
+{"name": "Zone type", "how": "manual", "row": "D8-FORMA-SITE-0010"}
+{"name": "Landscape area", "how": "manual", "row": "D8-FORMA-SITE-0010"}
+{"name": "Paving area", "how": "manual", "row": "D8-FORMA-SITE-0010"}
+{"name": "Water area", "how": "manual", "row": "D8-FORMA-SITE-0010"}
+{"name": "Parking area", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0013"}
+{"name": "Play area", "how": "auto-fuzzy-words", "row": "D8-FORMA-SITE-0010"}
+{"name": "Parking space count", "how": "manual", "row": "D8-FORMA-SITE-0013"}
+{"name": "Tree tool", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Tree line", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Tree area", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Tree species", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Tree crown size", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Tree influence on analyses", "how": "manual", "row": "D8-FORMA-SITE-0011"}
+{"name": "Road tool", "how": "manual", "row": "D8-FORMA-SITE-0012"}
+{"name": "Road width", "how": "manual", "row": "D8-FORMA-SITE-0012"}
+{"name": "Road traffic data", "how": "manual", "row": "D8-FORMA-SITE-0012"}
+{"name": "Rail line", "how": "manual", "row": "D8-FORMA-ANALYSIS-0020"}
+{"name": "Site limit", "how": "auto-name", "row": "D8-FORMA-SITE-0002"}
+{"name": "Building limit", "how": "manual", "row": "D8-FORMA-SITE-0015"}
+{"name": "Height limit", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0015"}
+{"name": "Constraint violation highlight", "how": "manual", "row": "D8-FORMA-SITE-0015"}
+{"name": "Coverage limit", "how": "manual", "row": "D8-FORMA-SITE-0015"}
+{"name": "Floor area ratio limit", "how": "manual", "row": "D8-FORMA-SITE-0015"}
+{"name": "Analysis area circle", "how": "manual", "row": "D8-FORMA-SITE-0016"}
+{"name": "Terrain layer", "how": "manual", "row": "D8-FORMA-SITE-0003"}
+{"name": "Terrain editing", "how": "manual", "row": "D8-FORMA-SITE-0003"}
+{"name": "Terrain pad", "how": "auto-fuzzy-words", "row": "D8-FORMA-EXT-0005"}
+{"name": "Replace terrain", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0005"}
+{"name": "Terrain elevation query", "how": "manual", "row": "D8-FORMA-EXT-0005"}
+{"name": "Starter pack", "how": "auto-name", "row": "D8-FORMA-SITE-0004"}
+{"name": "Order data window", "how": "auto-name", "row": "D8-FORMA-MARKET-0001"}
+{"name": "Data coverage map", "how": "manual", "row": "D8-FORMA-MARKET-0005"}
+{"name": "Context buildings", "how": "manual", "row": "D8-FORMA-SITE-0004"}
+{"name": "Building height estimation", "how": "manual", "row": "D8-FORMA-MARKET-0002"}
+{"name": "Context roads", "how": "manual", "row": "D8-FORMA-MARKET-0001"}
+{"name": "Property boundaries", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0022"}
+{"name": "Higher resolution terrain", "how": "manual", "row": "D8-FORMA-MARKET-0003"}
+{"name": "Data Marketplace", "how": "manual", "row": "D8-FORMA-MARKET-0004"}
+{"name": "Context data attribution", "how": "manual", "row": "D8-FORMA-EXT-0022"}
+{"name": "IFC import", "how": "manual", "row": "D8-FORMA-BLDG-0013"}
+{"name": "SketchUp import", "how": "manual", "row": "D8-FORMA-BLDG-0013"}
+{"name": "Rhino 3DM import", "how": "manual", "row": "D8-FORMA-BLDG-0013"}
+{"name": "Revit link", "how": "auto-fuzzy-words", "row": "D8-FORMA-BLDG-0013"}
+{"name": "GeoJSON import", "how": "manual", "row": "D8-FORMA-MARKET-0006"}
+{"name": "Shapefile import", "how": "manual", "row": "D8-FORMA-MARKET-0006"}
+{"name": "GeoTIFF import", "how": "manual", "row": "D8-FORMA-MARKET-0006"}
+{"name": "CityGML import", "how": "manual", "row": "D8-FORMA-MARKET-0006"}
+{"name": "Imported mesh as element", "how": "manual", "row": "D8-FORMA-BLDG-0013"}
+{"name": "OBJ export", "how": "manual", "row": "D8-FORMA-SITE-0017"}
+{"name": "IFC export", "how": "manual", "row": "D8-FORMA-SITE-0017"}
+{"name": "Terrain OBJ export", "how": "manual", "row": "D8-FORMA-SITE-0017"}
+{"name": "Send to Revit", "how": "manual", "row": "D8-FORMA-INTEROP-0007"}
+{"name": "Forma add-in for Revit", "how": "manual", "row": "D8-FORMA-BLDG-0009"}
+{"name": "Area table export", "how": "manual", "row": "D8-FORMA-BLDG-0011"}
+{"name": "Analysis result export", "how": "manual", "row": "D8-FORMA-ANALYSIS-0035"}
+{"name": "Image export", "how": "manual", "row": "D8-FORMA-ANALYSIS-0035"}
+{"name": "BCF export", "how": "manual", "row": "D8-FORMA-INTEROP-0008"}
+{"name": "Library panel", "how": "manual", "row": "D8-FORMA-SITE-0018"}
+{"name": "Add item to library", "how": "manual", "row": "D8-FORMA-EXT-0024"}
+{"name": "Drag library item into scene", "how": "manual", "row": "D8-FORMA-SITE-0018"}
+{"name": "Sun hours analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0001"}
+{"name": "Sun hours on ground", "how": "manual", "row": "D8-FORMA-ANALYSIS-0001"}
+{"name": "Sun hours on facades and roofs", "how": "manual", "row": "D8-FORMA-ANALYSIS-0002"}
+{"name": "Sun analysis date range", "how": "manual", "row": "D8-FORMA-ANALYSIS-0003"}
+{"name": "Sun analysis time window", "how": "manual", "row": "D8-FORMA-ANALYSIS-0003"}
+{"name": "Samples per hour", "how": "manual", "row": "D8-FORMA-ANALYSIS-0001"}
+{"name": "Ground resolution", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0039"}
+{"name": "Sun hour thresholds", "how": "manual", "row": "D8-FORMA-ANALYSIS-0005"}
+{"name": "Shadow study", "how": "auto-name", "row": "D8-FORMA-EXT-0037"}
+{"name": "Daylight potential analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0006"}
+{"name": "Vertical sky component", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0006"}
+{"name": "Sky view factor", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0007"}
+{"name": "Daylight guidance levels", "how": "manual", "row": "D8-FORMA-ANALYSIS-0008"}
+{"name": "Daylight on windows", "how": "manual", "row": "D8-FORMA-BLDG-0008"}
+{"name": "Wind analysis", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0009"}
+{"name": "Rapid wind analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0009"}
+{"name": "Detailed wind analysis", "how": "auto-name", "row": "D8-FORMA-ANALYSIS-0010"}
+{"name": "Wind direction selection", "how": "manual", "row": "D8-FORMA-ANALYSIS-0011"}
+{"name": "Wind rose", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0018"}
+{"name": "Surface roughness", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0018"}
+{"name": "Wind speed ratio", "how": "manual", "row": "D8-FORMA-ANALYSIS-0009"}
+{"name": "Lawson LDDC comfort scale", "how": "manual", "row": "D8-FORMA-ANALYSIS-0012"}
+{"name": "Lawson 2001 comfort scale", "how": "manual", "row": "D8-FORMA-ANALYSIS-0013"}
+{"name": "Davenport comfort scale", "how": "manual", "row": "D8-FORMA-ANALYSIS-0013"}
+{"name": "NEN 8100 comfort scale", "how": "manual", "row": "D8-FORMA-ANALYSIS-0013"}
+{"name": "CSTB comfort scale", "how": "manual", "row": "D8-FORMA-ANALYSIS-0013"}
+{"name": "Wind at multiple heights", "how": "manual", "row": "D8-FORMA-ANALYSIS-0014"}
+{"name": "Wind vectors", "how": "manual", "row": "D8-FORMA-ANALYSIS-0015"}
+{"name": "Microclimate analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0016"}
+{"name": "Universal thermal climate index", "how": "manual", "row": "D8-FORMA-ANALYSIS-0016"}
+{"name": "Thermal stress categories", "how": "manual", "row": "D8-FORMA-ANALYSIS-0017"}
+{"name": "Microclimate season selection", "how": "manual", "row": "D8-FORMA-ANALYSIS-0017"}
+{"name": "Rapid noise analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0018"}
+{"name": "Detailed noise analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0019"}
+{"name": "Traffic noise sources", "how": "manual", "row": "D8-FORMA-ANALYSIS-0020"}
+{"name": "Facade noise levels", "how": "manual", "row": "D8-FORMA-ANALYSIS-0019"}
+{"name": "Noise limit values", "how": "manual", "row": "D8-FORMA-ANALYSIS-0021"}
+{"name": "Solar energy analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0022"}
+{"name": "Incident solar radiation", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0022"}
+{"name": "Photovoltaic potential", "how": "manual", "row": "D8-FORMA-ANALYSIS-0023"}
+{"name": "PV system settings", "how": "manual", "row": "D8-FORMA-ANALYSIS-0023"}
+{"name": "Weather file selection", "how": "manual", "row": "D8-FORMA-ANALYSIS-0024"}
+{"name": "EPW weather file", "how": "manual", "row": "D8-FORMA-ANALYSIS-0024"}
+{"name": "Visual impact analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0030"}
+{"name": "View analysis", "how": "manual", "row": "D8-FORMA-ANALYSIS-0030"}
+{"name": "Cost analysis", "how": "auto-name", "row": "D8-FORMA-ANALYSIS-0032"}
+{"name": "Parking analysis", "how": "manual", "row": "D8-FORMA-SITE-0013"}
+{"name": "Analysis overlay", "how": "manual", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Analysis legend", "how": "manual", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Legend range adjustment", "how": "manual", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Result opacity", "how": "manual", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Result probe", "how": "manual", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Analysis status and progress", "how": "manual", "row": "D8-FORMA-ANALYSIS-0034"}
+{"name": "Analysis refresh", "how": "auto-prefix", "row": "D8-FORMA-ANALYSIS-0034"}
+{"name": "Analysis history list", "how": "manual", "row": "D8-FORMA-ANALYSIS-0040"}
+{"name": "Analysis detail view", "how": "manual", "row": "D8-FORMA-BOARD-0016"}
+{"name": "Analysis screenshot", "how": "manual", "row": "D8-FORMA-BOARD-0016"}
+{"name": "Analysis comparison", "how": "manual", "row": "D8-FORMA-SITE-0007"}
+{"name": "Analysis on selection", "how": "manual", "row": "D8-FORMA-ANALYSIS-0038"}
+{"name": "Analysis context inclusion", "how": "manual", "row": "D8-FORMA-ANALYSIS-0038"}
+{"name": "Validity mask", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0041"}
+{"name": "Analysis method documentation", "how": "manual", "row": "D8-FORMA-ANALYSIS-0036"}
+{"name": "Custom analysis extension", "how": "manual", "row": "D8-FORMA-ANALYSIS-0037"}
+{"name": "Regulatory rule checks", "how": "manual", "row": "D8-FORMA-ANALYSIS-0031"}
+{"name": "Operational energy analysis", "how": "auto-name", "row": "D8-FORMA-ANALYSIS-0025"}
+{"name": "Energy use intensity", "how": "manual", "row": "D8-FORMA-ANALYSIS-0025"}
+{"name": "Energy inputs", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0026"}
+{"name": "Energy target standard", "how": "manual", "row": "D8-FORMA-ANALYSIS-0026"}
+{"name": "Energy variant comparison", "how": "manual", "row": "D8-FORMA-ANALYSIS-0026"}
+{"name": "Operational carbon", "how": "auto-prefix", "row": "D8-FORMA-ANALYSIS-0027"}
+{"name": "Grid carbon factor", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0027"}
+{"name": "Embodied carbon analysis", "how": "manual", "row": "D8-FORMA-CARBON-0002"}
+{"name": "Total carbon", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0008"}
+{"name": "Life-cycle stage split", "how": "manual", "row": "D8-FORMA-CARBON-0002"}
+{"name": "Material carbon database", "how": "auto-name", "row": "D8-FORMA-CARBON-0003"}
+{"name": "Custom emission factors", "how": "manual", "row": "D8-FORMA-CARBON-0003"}
+{"name": "Carbon Insights dashboard", "how": "auto-name", "row": "D8-FORMA-CARBON-0004"}
+{"name": "Carbon scenario comparison", "how": "auto-name", "row": "D8-FORMA-CARBON-0005"}
+{"name": "Carbon report export", "how": "manual", "row": "D8-FORMA-CARBON-0007"}
+{"name": "Area metrics", "how": "auto-prefix", "row": "D8-FORMA-ANALYSIS-0028"}
+{"name": "Gross floor area by function", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0006"}
+{"name": "Building coverage", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0028"}
+{"name": "Site area", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0028"}
+{"name": "Floor area ratio", "how": "manual", "row": "D8-FORMA-SITE-0015"}
+{"name": "Custom metrics", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0028"}
+{"name": "Unit statistics", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0029"}
+{"name": "Building function definitions", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0023"}
+{"name": "Proposal metrics table", "how": "manual", "row": "D8-FORMA-SITE-0007"}
+{"name": "Layout generation", "how": "auto-name", "row": "D8-FORMA-SITE-0014"}
+{"name": "Layout rules", "how": "manual", "row": "D8-FORMA-SITE-0014"}
+{"name": "Layout ranking", "how": "manual", "row": "D8-FORMA-LAYOUT-0002"}
+{"name": "Building Layout Explorer", "how": "auto-name", "row": "D8-FORMA-LAYOUT-0001"}
+{"name": "Layout goals", "how": "auto-prefix", "row": "D8-FORMA-LAYOUT-0002"}
+{"name": "Layout editing", "how": "manual", "row": "D8-FORMA-LAYOUT-0003"}
+{"name": "Layout daylight scoring", "how": "manual", "row": "D8-FORMA-LAYOUT-0004"}
+{"name": "Apply layout to building", "how": "auto-name", "row": "D8-FORMA-LAYOUT-0005"}
+{"name": "Street Design", "how": "auto-phrase-in-statement", "row": "D8-FORMA-STREET-0001"}
+{"name": "Intersection generation", "how": "manual", "row": "D8-FORMA-STREET-0002"}
+{"name": "Curb radius", "how": "manual", "row": "D8-FORMA-STREET-0001"}
+{"name": "Street standards checks", "how": "auto-name", "row": "D8-FORMA-STREET-0003"}
+{"name": "Street hand-off to Civil 3D", "how": "auto-name", "row": "D8-FORMA-STREET-0004"}
+{"name": "Streets in site model", "how": "auto-fuzzy-words", "row": "D8-FORMA-STREET-0005"}
+{"name": "Board canvas", "how": "manual", "row": "D8-FORMA-BOARD-0001"}
+{"name": "Boards list", "how": "manual", "row": "D8-FORMA-BOARD-0009"}
+{"name": "Create board", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BOARD-0009"}
+{"name": "Frame tool", "how": "manual", "row": "D8-FORMA-BOARD-0001"}
+{"name": "Shape tool", "how": "manual", "row": "D8-FORMA-BOARD-0001"}
+{"name": "Pen tool", "how": "manual", "row": "D8-FORMA-BOARD-0001"}
+{"name": "Sticky note", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BOARD-0001"}
+{"name": "Image upload", "how": "manual", "row": "D8-FORMA-BOARD-0012"}
+{"name": "Video embed", "how": "manual", "row": "D8-FORMA-BOARD-0012"}
+{"name": "Analysis widget", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BOARD-0016"}
+{"name": "Proposal widget", "how": "manual", "row": "D8-FORMA-BOARD-0006"}
+{"name": "File widget", "how": "manual", "row": "D8-FORMA-BOARD-0010"}
+{"name": "Extract sheets", "how": "manual", "row": "D8-FORMA-BOARD-0010"}
+{"name": "Metric cards", "how": "manual", "row": "D8-FORMA-BOARD-0003"}
+{"name": "Issue cards", "how": "manual", "row": "D8-FORMA-BOARD-0011"}
+{"name": "Board comments", "how": "manual", "row": "D8-FORMA-BOARD-0004"}
+{"name": "Slideshow", "how": "manual", "row": "D8-FORMA-BOARD-0005"}
+{"name": "Board PDF export", "how": "manual", "row": "D8-FORMA-BOARD-0014"}
+{"name": "AI rendering", "how": "auto-prefix", "row": "D8-FORMA-BOARD-0013"}
+{"name": "Board assistant", "how": "manual", "row": "D8-FORMA-BOARD-0015"}
+{"name": "Board roles", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BOARD-0007"}
+{"name": "Files tool", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0010"}
+{"name": "Project folder structure", "how": "manual", "row": "D8-FORMA-DATA-0001"}
+{"name": "Upload files", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0019"}
+{"name": "File versions", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0003"}
+{"name": "Set current version", "how": "manual", "row": "D8-FORMA-DATA-0003"}
+{"name": "Folder permissions", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0004"}
+{"name": "Permission levels", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0004"}
+{"name": "File activity log", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0004"}
+{"name": "Search files", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0007"}
+{"name": "Saved searches", "how": "auto-name", "row": "D8-FORMA-DATA-0017"}
+{"name": "Custom attributes", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0007"}
+{"name": "File naming standard", "how": "auto-fuzzy-words", "row": "D8-FORMA-DATA-0012"}
+{"name": "Smart controls", "how": "auto-name", "row": "D8-FORMA-DATA-0014"}
+{"name": "File packages", "how": "auto-name", "row": "D8-FORMA-DATA-0015"}
+{"name": "Lock files", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0016"}
+{"name": "Transmittals", "how": "manual", "row": "D8-FORMA-DATA-0019"}
+{"name": "Bridge", "how": "manual", "row": "D8-FORMA-DATA-0020"}
+{"name": "Compare versions", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0003"}
+{"name": "Bulk upload tool", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0018"}
+{"name": "Desktop Connector", "how": "auto-prefix", "row": "D8-FORMA-DATA-0006"}
+{"name": "Mobile app offline files", "how": "manual", "row": "D8-FORMA-DATA-0010"}
+{"name": "Public link sharing", "how": "manual", "row": "D8-FORMA-DATA-0008"}
+{"name": "Folder permission report", "how": "auto-name", "row": "D8-FORMA-DATA-0011"}
+{"name": "Region of storage", "how": "manual", "row": "D8-FORMA-DATA-0009"}
+{"name": "Review status", "how": "auto-phrase-in-statement", "row": "D8-FORMA-DATA-0007"}
+{"name": "Extension management page", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0001"}
+{"name": "Add extension dialog", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0033"}
+{"name": "Extension identifier", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0013"}
+{"name": "Extension sharing", "how": "manual", "row": "D8-FORMA-EXT-0013"}
+{"name": "Extension project allow list", "how": "manual", "row": "D8-FORMA-EXT-0033"}
+{"name": "Extension store listing", "how": "manual", "row": "D8-FORMA-EXT-0014"}
+{"name": "Extension design guidelines", "how": "manual", "row": "D8-FORMA-EXT-0032"}
+{"name": "Extension configuration file", "how": "manual", "row": "D8-FORMA-EXT-0026"}
+{"name": "Extension button", "how": "manual", "row": "D8-FORMA-EXT-0026"}
+{"name": "Floating panel", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0026"}
+{"name": "Left menu panel", "how": "auto-name", "row": "D8-FORMA-SITE-0018"}
+{"name": "Right menu analysis panel", "how": "auto-name", "row": "D8-FORMA-ANALYSIS-0031"}
+{"name": "Preferred panel size", "how": "manual", "row": "D8-FORMA-EXT-0026"}
+{"name": "Extension endpoint", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0008"}
+{"name": "Endpoint secret", "how": "manual", "row": "D8-FORMA-EXT-0028"}
+{"name": "Extension script", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0008"}
+{"name": "Extension service account", "how": "manual", "row": "D8-FORMA-EXT-0027"}
+{"name": "Extension storage", "how": "manual", "row": "D8-FORMA-EXT-0024"}
+{"name": "Embedded view SDK", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0001"}
+{"name": "Authentication module", "how": "manual", "row": "D8-FORMA-EXT-0034"}
+{"name": "Token acquire overlay", "how": "manual", "row": "D8-FORMA-EXT-0034"}
+{"name": "Auth configure", "how": "manual", "row": "D8-FORMA-EXT-0034"}
+{"name": "Project module", "how": "manual", "row": "D8-FORMA-EXT-0023"}
+{"name": "Project id lookup", "how": "manual", "row": "D8-FORMA-EXT-0023"}
+{"name": "Proposal module", "how": "auto-prefix", "row": "D8-FORMA-SITE-0006"}
+{"name": "Elements module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0003"}
+{"name": "Element world transform", "how": "manual", "row": "D8-FORMA-EXT-0003"}
+{"name": "Element batch operations", "how": "manual", "row": "D8-FORMA-EXT-0020"}
+{"name": "Floor stack creation", "how": "manual", "row": "D8-FORMA-EXT-0035"}
+{"name": "Geometry module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0004"}
+{"name": "Triangle mesh read", "how": "manual", "row": "D8-FORMA-EXT-0004"}
+{"name": "Footprint read", "how": "manual", "row": "D8-FORMA-EXT-0004"}
+{"name": "Render module", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0007"}
+{"name": "Mesh overlay", "how": "manual", "row": "D8-FORMA-EXT-0021"}
+{"name": "GLB overlay", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0021"}
+{"name": "GeoJSON overlay", "how": "manual", "row": "D8-FORMA-EXT-0021"}
+{"name": "Element colouring", "how": "manual", "row": "D8-FORMA-EXT-0021"}
+{"name": "Hide elements", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0021"}
+{"name": "Colorbar module", "how": "auto-prefix", "row": "D8-FORMA-ANALYSIS-0033"}
+{"name": "Selection module", "how": "manual", "row": "D8-FORMA-EXT-0007"}
+{"name": "Camera module", "how": "manual", "row": "D8-FORMA-EXT-0025"}
+{"name": "Sun module", "how": "auto-phrase-in-statement", "row": "D8-FORMA-ANALYSIS-0004"}
+{"name": "Terrain module", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0005"}
+{"name": "Analysis module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0017"}
+{"name": "Predictive analysis module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0018"}
+{"name": "Area metrics module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0006"}
+{"name": "Design tool module", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0036"}
+{"name": "Library module", "how": "manual", "row": "D8-FORMA-EXT-0024"}
+{"name": "Integrate module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0019"}
+{"name": "Geodata module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0022"}
+{"name": "Settings module", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0023"}
+{"name": "Generators module", "how": "auto-prefix", "row": "D8-FORMA-EXT-0008"}
+{"name": "Integrate API", "how": "auto-name", "row": "D8-FORMA-EXT-0011"}
+{"name": "Batch ingest", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0011"}
+{"name": "Signed upload link", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0029"}
+{"name": "Element revision urn", "how": "manual", "row": "D8-FORMA-EXT-0030"}
+{"name": "FormaElement", "how": "auto-prefix", "row": "D8-FORMA-EXT-0012"}
+{"name": "Element representations", "how": "manual", "row": "D8-FORMA-EXT-0012"}
+{"name": "Virtual elements", "how": "manual", "row": "D8-FORMA-EXT-0031"}
+{"name": "Element category", "how": "manual", "row": "D8-FORMA-EXT-0031"}
+{"name": "Analysis figures", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0031"}
+{"name": "Three-legged authorisation", "how": "manual", "row": "D8-FORMA-EXT-0010"}
+{"name": "Two-legged authorisation", "how": "manual", "row": "D8-FORMA-EXT-0010"}
+{"name": "OpenAPI specification", "how": "manual", "row": "D8-FORMA-EXT-0011"}
+{"name": "Exchange revision", "how": "manual", "row": "D8-FORMA-INTEROP-0001"}
+{"name": "Exchange subset", "how": "manual", "row": "D8-FORMA-INTEROP-0001"}
+{"name": "Revit connector", "how": "manual", "row": "D8-FORMA-INTEROP-0003"}
+{"name": "Rhino connector", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0016"}
+{"name": "Grasshopper connector", "how": "auto-phrase-in-statement", "row": "D8-FORMA-EXT-0016"}
+{"name": "Inventor connector", "how": "manual", "row": "D8-FORMA-INTEROP-0003"}
+{"name": "Dynamo connector", "how": "manual", "row": "D8-FORMA-INTEROP-0003"}
+{"name": "Power Automate connector", "how": "manual", "row": "D8-FORMA-INTEROP-0003"}
+{"name": "IFC cloud connector", "how": "manual", "row": "D8-FORMA-INTEROP-0002"}
+{"name": "Datasets", "how": "manual", "row": "D8-FORMA-INTEROP-0004"}
+{"name": "Connected Clients", "how": "auto-phrase-in-statement", "row": "D8-FORMA-BLDG-0010"}
+{"name": "Autodesk Assistant", "how": "auto-prefix", "row": "D8-FORMA-BOARD-0015"}
+{"name": "Assistant MCP tools", "how": "manual", "row": "D8-FORMA-EXT-0015"}
+{"name": "Create site", "how": "auto-phrase-in-statement", "row": "D8-FORMA-SITE-0021"}
+{"name": "Address search", "how": "manual", "row": "D8-FORMA-SITE-0001"}
+{"name": "Map area selection", "how": "manual", "row": "D8-FORMA-SITE-0001"}
+{"name": "Project units", "how": "manual", "row": "D8-FORMA-SITE-0020"}
+{"name": "Project time zone", "how": "manual", "row": "D8-FORMA-EXT-0023"}
+{"name": "Site reference point", "how": "manual", "row": "D8-FORMA-EXT-0023"}
+{"name": "Spatial reference identifier", "how": "manual", "row": "D8-FORMA-EXT-0023"}
+{"name": "Hub region", "how": "manual", "row": "D8-FORMA-DATA-0009"}

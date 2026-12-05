@@ -1,0 +1,295 @@
+// Register rows of the kernel-geometry factory (curve part), squad 6 geometry. Every oracle is written in the comment above its test
+// before the code under test is looked at: control-point averaging worked out by hand, the principal axis of a covariance matrix from
+// its closed form, lengths of polylines and circle arcs, the cubic Bernstein form, and interpolation through given points.
+#include <algorithm>
+#include <cmath>
+#include <string>
+#include <vector>
+
+#include "dino8/kernel/curve.h"
+#include "dino8/kernel/geom_ops.h"
+#include "dino8/kernel/surface.h"
+#include "test_registry.h"
+
+namespace {
+
+using dino8::kernel::NurbsCurve;
+using dino8::kernel::Point3d;
+using dino8::kernel::Result;
+using dino8::kernel::Vector3d;
+
+const double kPi = 3.14159265358979323846;
+
+Point3d P(double x, double y, double z) { return Point3d(x, y, z); }
+std::string Msg(const std::string& what, double v) { return what + " (" + std::to_string(v) + ")"; }
+bool Near(const Point3d& a, const Point3d& b, double tol) { return a.DistanceTo(b) <= tol; }
+
+double At(const NurbsCurve& k, double fraction) {
+  const auto d = k.Domain();
+  return d.min + fraction * (d.max - d.min);
+}
+
+}  // namespace
+
+// CURVE-0113 Smooth (curve): "Average control point positions of a curve with a factor and axis constraints, optionally keeping ends
+// fixed." Oracle by hand: five control points (0,0,0) (1,3,2) (2,0,0) (3,3,2) (4,0,0), factor 1/2. With the ends fixed the new inner points are
+// (1-f) p_i + f (p_{i-1} + p_{i+1}) / 2 over the OLD points: i=1: mean of (0,0,0),(2,0,0) = (1,0,0), new (1,1.5,1); i=2: mean of
+// (1,3,2),(3,3,2) = (2,3,2), new (2,1.5,1); i=3: mean of (2,0,0),(4,0,0) = (3,0,0), new (3,1.5,1) (a sequential update would give i=2 the new
+// value of i=1 and a different answer). With only y enabled x and z stay. With the ends free and f = 1 the end points go to their single
+// neighbour: p0 -> (1,3,2) and p4 -> (3,3,2).
+D8_EXTRA_TEST(Sq6GeoSmoothCurveAveragesControlPointsByTheFactorOnTheChosenAxesAndKeepsTheEnds) {
+  using dino8::kernel::SmoothCurveControlPoints;
+  const std::vector<Point3d> cp = {P(0, 0, 0), P(1, 3, 2), P(2, 0, 0), P(3, 3, 2), P(4, 0, 0)};
+  const NurbsCurve original = NurbsCurve::FromControlPoints(cp, 3);
+  NurbsCurve c = original;
+  d8test::Check(SmoothCurveControlPoints(c, 0.5) == Result::Ok, "smoothing with factor 1/2 changes the curve");
+  const Point3d want[5] = {P(0, 0, 0), P(1, 1.5, 1), P(2, 1.5, 1), P(3, 1.5, 1), P(4, 0, 0)};
+  double dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, c.ControlPointAt(i).DistanceTo(want[i]));
+  d8test::Check(dev < 1e-12, Msg("control points equal the hand-averaged positions (simultaneous update, ends fixed)", dev).c_str());
+  d8test::Check(c.Degree() == 3 && c.ControlPointCount() == 5 && c.Domain().min == original.Domain().min && c.Domain().max == original.Domain().max, "degree, count and domain are unchanged");
+
+  NurbsCurve only_y = original;
+  SmoothCurveControlPoints(only_y, 0.5, false, true, false);
+  const Point3d want_y[5] = {P(0, 0, 0), P(1, 1.5, 2), P(2, 1.5, 0), P(3, 1.5, 2), P(4, 0, 0)};
+  dev = 0.0;
+  for (int i = 0; i < 5; ++i) dev = std::max(dev, only_y.ControlPointAt(i).DistanceTo(want_y[i]));
+  d8test::Check(dev < 1e-12, Msg("with only y enabled, x and z keep their old values", dev).c_str());
+
+  NurbsCurve free_ends = original;
+  d8test::Check(SmoothCurveControlPoints(free_ends, 1.0, true, true, true, false) == Result::Ok, "smoothing with free ends and factor 1");
+  d8test::Check(Near(free_ends.ControlPointAt(0), P(1, 3, 2), 1e-12) && Near(free_ends.ControlPointAt(4), P(3, 3, 2), 1e-12), "free end points move onto their single neighbour");
+  d8test::Check(Near(free_ends.ControlPointAt(1), P(1, 0, 0), 1e-12) && Near(free_ends.ControlPointAt(2), P(2, 3, 2), 1e-12), "inner points move onto the mean of their old neighbours (factor 1)");
+
+  // Negative controls: factor 0, no axis and a factor outside [0, 1] do not change or are refused.
+  NurbsCurve none = original;
+  d8test::Check(SmoothCurveControlPoints(none, 0.0) == Result::NoOpAlreadySatisfied && Near(none.ControlPointAt(1), cp[1], 0), "factor 0 moves nothing");
+  d8test::Check(SmoothCurveControlPoints(none, 0.5, false, false, false) == Result::NoOpAlreadySatisfied && Near(none.ControlPointAt(2), cp[2], 0), "no enabled axis moves nothing");
+  bool threw = false;
+  try { SmoothCurveControlPoints(none, 1.5); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "a factor above 1 is rejected");
+}
+
+// CURVE-0077 LineThroughPt: "Fit a best-fit line through points, control points or point-cloud points." Oracle: (1) four points (0,0) (1,0)
+// (2,1) (3,1): mean (1.5,0.5), Sxx = 5, Syy = 1, Sxy = 2, so tan 2 theta = 2 Sxy / (Sxx - Syy) = 1, theta = 22.5 degrees; the smaller
+// eigenvalue is 3 - 2 sqrt 2, so the rms distance is sqrt((3 - 2 sqrt 2) / 4) = (sqrt 2 - 1) / 2. (2) The corners (+-2, +-1) of a rectangle in the
+// tilted frame e1 = (1,2,2)/3, e2 = (2,1,-2)/3 around the centre (1,1,1): the line is the long axis, through the centre along e1, from -2 to
+// +2, rms 1. (3) The same line comes from the control points of a curve and from the points of a point cloud. Negative controls: a single
+// point, coincident points, and the corners of a square (no unique axis) have no line.
+D8_EXTRA_TEST(Sq6GeoBestFitLineIsThePrincipalAxisThroughTheCentroidForPointsControlPointsAndClouds) {
+  using dino8::kernel::BestFitLine;
+  ON_Line line;
+  double rms = -1;
+  const std::vector<Point3d> pts = {P(0, 0, 0), P(1, 0, 0), P(2, 1, 0), P(3, 1, 0)};
+  d8test::Check(BestFitLine(pts, line, &rms), "a line is found for the four points");
+  const double theta = 22.5 * kPi / 180.0;
+  const Vector3d dir = line.Direction();
+  Vector3d unit = dir;
+  unit.Unitize();
+  d8test::Check(std::fabs(std::fabs(unit.x) - std::cos(theta)) < 1e-12 && std::fabs(std::fabs(unit.y) - std::sin(theta)) < 1e-12 && std::fabs(unit.z) < 1e-12, "the direction is 22.5 degrees from the x axis");
+  d8test::Check(line.DistanceTo(P(1.5, 0.5, 0)) < 1e-12, "the line passes through the centroid (1.5, 0.5)");
+  d8test::Check(std::fabs(rms - (std::sqrt(2.0) - 1.0) / 2.0) < 1e-12, Msg("rms distance is (sqrt 2 - 1) / 2", rms - (std::sqrt(2.0) - 1.0) / 2.0).c_str());
+
+  const Vector3d e1(1.0 / 3, 2.0 / 3, 2.0 / 3), e2(2.0 / 3, 1.0 / 3, -2.0 / 3);
+  const Point3d centre(1, 1, 1);
+  const std::vector<Point3d> rect = {centre + 2 * e1 + e2, centre - 2 * e1 + e2, centre - 2 * e1 - e2, centre + 2 * e1 - e2};
+  d8test::Check(BestFitLine(rect, line, &rms), "a line is found for the tilted rectangle corners");
+  Vector3d u = line.Direction();
+  u.Unitize();
+  d8test::Check(std::fabs(std::fabs(u * e1) - 1.0) < 1e-12, "the line runs along the long axis e1");
+  d8test::Check(line.DistanceTo(centre) < 1e-12 && std::fabs(line.Length() - 4.0) < 1e-12 && std::fabs(rms - 1.0) < 1e-12, "through the centre, 4 long, rms distance 1");
+  // Control points and point cloud give the same line.
+  ON_Line from_curve, from_cloud;
+  NurbsCurve curve = NurbsCurve::FromControlPoints(rect, 3);
+  d8test::Check(dino8::kernel::BestFitLineThroughControlPoints(curve, from_curve), "a line through the control points of a curve");
+  dino8::kernel::PointCloud cloud;
+  for (const Point3d& p : rect) cloud.AppendPoint(p);
+  d8test::Check(dino8::kernel::BestFitLineThroughPointCloud(cloud, from_cloud), "a line through the points of a cloud");
+  d8test::Check(std::fabs(from_curve.Length() - 4.0) < 1e-12 && from_curve.DistanceTo(centre) < 1e-12 && std::fabs(from_cloud.Length() - 4.0) < 1e-12 && from_cloud.DistanceTo(centre) < 1e-12, "both inputs give the same line as the points");
+  // Negative controls.
+  d8test::Check(!BestFitLine({P(1, 2, 3)}, line), "one point has no line");
+  d8test::Check(!BestFitLine({P(1, 2, 3), P(1, 2, 3), P(1, 2, 3)}, line), "coincident points have no line");
+  d8test::Check(!BestFitLine({P(1, 1, 0), P(-1, 1, 0), P(-1, -1, 0), P(1, -1, 0)}, line), "the corners of a square have no unique axis");
+}
+
+// CURVE-0065 InsertLineIntoCrv: "Replace the curve segment between two picked points with a straight line." Oracle: (1) the polyline
+// (0,0) (4,0) (4,3) (8,3) (8,0) has the segments 4, 3, 4, 3; replacing the part between its vertices 1 and 3 (the points (4,0) and (8,3)) by
+// their chord of length sqrt(16 + 9) = 5 leaves 4 + 5 + 3 = 12, and the removed vertex (4,3) is 12/5 = 2.4 away from the new curve. (2) For the
+// half circle of radius 5, picking the points at 45 and 90 degrees keeps the arcs 0..45 (5 pi / 4) and 90..180 (5 pi / 2) and adds the chord
+// 2 * 5 * sin(22.5 degrees): 3.75 pi + 3.8268343. Negative controls: equal parameters, a parameter outside the domain and a closed curve
+// are refused and leave the output alone.
+D8_EXTRA_TEST(Sq6GeoInsertLineIntoCurveReplacesTheSegmentBetweenTwoPointsByTheirChord) {
+  using dino8::kernel::InsertLineIntoCurve;
+  const NurbsCurve poly = NurbsCurve::FromControlPoints({P(0, 0, 0), P(4, 0, 0), P(4, 3, 0), P(8, 3, 0), P(8, 0, 0)}, 1);
+  const double t1 = poly.ClosestPointParameter(P(4, 0, 0)), t3 = poly.ClosestPointParameter(P(8, 3, 0));
+  NurbsCurve out;
+  d8test::Check(InsertLineIntoCurve(poly, t1, t3, out) == Result::Ok, "the segment between the two vertices is replaced");
+  d8test::Check(std::fabs(out.LengthToTolerance(1e-9) - 12.0) < 1e-7, Msg("the length is 4 + 5 + 3", out.LengthToTolerance(1e-9) - 12.0).c_str());
+  d8test::Check(Near(out.PointAt(out.Domain().min), P(0, 0, 0), 1e-9) && Near(out.PointAt(out.Domain().max), P(8, 0, 0), 1e-9), "the end points are kept");
+  double nearest = 1e9;
+  for (int i = 0; i <= 400; ++i) nearest = std::min(nearest, out.PointAt(At(out, i / 400.0)).DistanceTo(P(4, 3, 0)));
+  d8test::Check(nearest > 2.3 && nearest < 2.5, Msg("the dropped vertex (4,3) is about 2.4 from the new curve", nearest).c_str());
+  NurbsCurve swapped;
+  d8test::Check(InsertLineIntoCurve(poly, t3, t1, swapped) == Result::Ok && std::fabs(swapped.LengthToTolerance(1e-9) - 12.0) < 1e-7, "the two parameters may be given in either order");
+
+  ON_ArcCurve arc_curve(ON_Arc(ON_Circle(ON_Plane::World_xy, 5.0), ON_Interval(0.0, kPi)));
+  NurbsCurve half;
+  arc_curve.GetNurbForm(half.raw());
+  const double ta = half.ClosestPointParameter(P(5 * std::cos(kPi / 4), 5 * std::sin(kPi / 4), 0)), tb = half.ClosestPointParameter(P(0, 5, 0));
+  NurbsCurve cut;
+  d8test::Check(InsertLineIntoCurve(half, ta, tb, cut) == Result::Ok, "the arc between 45 and 90 degrees is replaced");
+  const double want = 3.75 * kPi + 10.0 * std::sin(kPi / 8);
+  d8test::Check(std::fabs(cut.LengthToTolerance(1e-9) - want) < 1e-4, Msg("length is 3.75 pi + 10 sin(22.5 degrees)", cut.LengthToTolerance(1e-9) - want).c_str());
+  d8test::Check(Near(cut.PointAt(cut.Domain().min), P(5, 0, 0), 1e-9) && Near(cut.PointAt(cut.Domain().max), P(-5, 0, 0), 1e-9), "the half circle still runs from (5,0) to (-5,0)");
+  // Negative controls.
+  NurbsCurve keep = out;
+  d8test::Check(InsertLineIntoCurve(poly, t1, t1, keep) == Result::Failed && Near(keep.PointAt(keep.Domain().max), P(8, 0, 0), 1e-9) && std::fabs(keep.LengthToTolerance(1e-9) - 12.0) < 1e-7, "equal parameters are refused and leave the output alone");
+  d8test::Check(InsertLineIntoCurve(poly, -1.0, t3, keep) == Result::Failed && InsertLineIntoCurve(poly, t1, 99.0, keep) == Result::Failed, "parameters outside the domain are refused");
+  ON_ArcCurve circle_curve(ON_Circle(ON_Plane::World_xy, 5.0));
+  NurbsCurve circle;
+  circle_curve.GetNurbForm(circle.raw());
+  d8test::Check(InsertLineIntoCurve(circle, 0.2, 0.6, keep) == Result::Failed, "a closed curve is refused");
+}
+
+// CURVE-0057 HandleCurve: "Draw chained Bezier curves with editable tangent handles." Oracle: three anchors with handles give two cubic
+// Bezier spans over [0,1] and [1,2]; span k has the control points anchor_k, anchor_k + out_k, anchor_{k+1} + in_{k+1}, anchor_{k+1}, and its value at
+// k + s is the Bernstein form (1-s)^3 P0 + 3 s (1-s)^2 P1 + 3 s^2 (1-s) P2 + s^3 P3 written out here. At an anchor with in = -out the one-sided
+// derivatives agree (3 * out), with a bent handle they do not. Editing the out handle of the middle anchor moves span 1 only.
+D8_EXTRA_TEST(Sq6GeoHandleCurveIsTheChainOfCubicBezierSpansOfTheAnchorsAndHandles) {
+  using dino8::kernel::BezierAnchor;
+  using dino8::kernel::HandleCurve;
+  std::vector<BezierAnchor> a(3);
+  a[0] = {P(0, 0, 0), Vector3d(0, 0, 0), Vector3d(1, 2, 0)};
+  a[1] = {P(4, 0, 0), Vector3d(-1.5, 1, 0), Vector3d(1.5, -1, 0)};
+  a[2] = {P(8, 2, 1), Vector3d(-1, 0.5, 0.25), Vector3d(0, 0, 0)};
+  const NurbsCurve c = HandleCurve(a);
+  d8test::Check(c.Degree() == 3 && c.ControlPointCount() == 7 && c.Domain().min == 0.0 && c.Domain().max == 2.0, "degree 3, 3 (n - 1) + 1 = 7 control points, domain [0, 2]");
+  const auto bez = [](const Point3d p[4], double s) {
+    const double b0 = (1 - s) * (1 - s) * (1 - s), b1 = 3 * s * (1 - s) * (1 - s), b2 = 3 * s * s * (1 - s), b3 = s * s * s;
+    return Point3d(b0 * p[0].x + b1 * p[1].x + b2 * p[2].x + b3 * p[3].x, b0 * p[0].y + b1 * p[1].y + b2 * p[2].y + b3 * p[3].y, b0 * p[0].z + b1 * p[1].z + b2 * p[2].z + b3 * p[3].z);
+  };
+  const Point3d span0[4] = {a[0].point, a[0].point + a[0].out_handle, a[1].point + a[1].in_handle, a[1].point};
+  const Point3d span1[4] = {a[1].point, a[1].point + a[1].out_handle, a[2].point + a[2].in_handle, a[2].point};
+  double dev = 0.0;
+  for (int i = 0; i <= 20; ++i) {
+    const double s = i / 20.0;
+    dev = std::max(dev, c.PointAt(s).DistanceTo(bez(span0, s)));
+    dev = std::max(dev, c.PointAt(1.0 + s).DistanceTo(bez(span1, s)));
+  }
+  d8test::Check(dev < 1e-12, Msg("both spans equal their Bernstein forms", dev).c_str());
+  Point3d p;
+  Vector3d left, right;
+  c.raw().Ev1Der(1.0, p, left, -1);
+  c.raw().Ev1Der(1.0, p, right, +1);
+  d8test::Check((left - Vector3d(4.5, -3, 0)).Length() < 1e-12 && (right - Vector3d(4.5, -3, 0)).Length() < 1e-12, "at the middle anchor both one-sided derivatives are 3 * out = (4.5, -3, 0)");
+  // Negative control: a bent in-handle gives a corner; the same anchor with in = -out is smooth.
+  std::vector<BezierAnchor> bent = a;
+  bent[1].in_handle = Vector3d(-1.5, -1, 0);
+  const NurbsCurve corner = HandleCurve(bent);
+  Vector3d cl, cr;
+  corner.raw().Ev1Der(1.0, p, cl, -1);
+  corner.raw().Ev1Der(1.0, p, cr, +1);
+  Vector3d ul = cl, ur = cr;
+  ul.Unitize();
+  ur.Unitize();
+  d8test::Check((cr - Vector3d(4.5, -3, 0)).Length() < 1e-12 && ul * ur < 0.99, "a bent handle keeps the right derivative and makes a corner on the left");
+  // Editing: changing the out handle of anchor 1 changes span 1 and leaves span 0.
+  std::vector<BezierAnchor> edited = a;
+  edited[1].out_handle = Vector3d(0.5, 3, 0);
+  const NurbsCurve e = HandleCurve(edited);
+  double span0_change = 0.0, span1_change = 0.0;
+  for (int i = 0; i <= 20; ++i) {
+    const double s = i / 20.0;
+    span0_change = std::max(span0_change, e.PointAt(s).DistanceTo(c.PointAt(s)));
+    span1_change = std::max(span1_change, e.PointAt(1.0 + s).DistanceTo(c.PointAt(1.0 + s)));
+  }
+  d8test::Check(span0_change < 1e-12 && span1_change > 0.1, Msg("editing a handle moves only the span it belongs to", span1_change).c_str());
+  bool threw = false;
+  try { HandleCurve({a[0]}); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "one anchor is not a curve");
+}
+
+// CURVE-0146 StretchCrv: "select curve control points with a crossing window and move them to stretch the curve." Oracle: a degree 3
+// curve with six control points on the x axis at x = 0..5; the window [1.5, 3.5] x [-1, 1] x [-1, 1] holds exactly the control points at x = 2
+// and x = 3, which move by (0, 0, 2); the others and the knots stay, a control point exactly on the window boundary counts as inside, and by
+// the local support of a B-spline the curve ends do not move while the curve between rises (z > 0) by less than the full offset.
+D8_EXTRA_TEST(Sq6GeoStretchCurveMovesOnlyTheControlPointsInsideTheWindowByTheOffset) {
+  using dino8::kernel::StretchCurve;
+  std::vector<Point3d> cp;
+  for (int i = 0; i < 6; ++i) cp.push_back(P(i, 0, 0));
+  const NurbsCurve original = NurbsCurve::FromControlPoints(cp, 3);
+  NurbsCurve c = original;
+  int moved = -1;
+  d8test::Check(StretchCurve(c, P(1.5, -1, -1), P(3.5, 1, 1), Vector3d(0, 0, 2), &moved) == Result::Ok && moved == 2, "two control points are inside the window");
+  bool exact = true;
+  for (int i = 0; i < 6; ++i) exact = exact && Near(c.ControlPointAt(i), (i == 2 || i == 3) ? P(i, 0, 2) : cp[static_cast<size_t>(i)], 0.0);
+  d8test::Check(exact, "the two inside points moved by exactly (0,0,2), the other four did not move");
+  d8test::Check(c.Degree() == original.Degree() && c.KnotCount() == original.KnotCount() && c.Domain().min == original.Domain().min, "degree, knots and domain are unchanged");
+  const double mid = c.PointAt(At(c, 0.5)).z;
+  d8test::Check(Near(c.PointAt(c.Domain().min), P(0, 0, 0), 1e-12) && Near(c.PointAt(c.Domain().max), P(5, 0, 0), 1e-12) && mid > 0.5 && mid < 2.0, Msg("the ends stay and the middle rises by less than the offset", mid).c_str());
+  NurbsCurve edge = original;
+  d8test::Check(StretchCurve(edge, P(2, -1, -1), P(3, 1, 1), Vector3d(1, 0, 0), &moved) == Result::Ok && moved == 2, "points exactly on the window boundary are inside");
+  // Negative controls: an empty window leaves the curve alone; an inverted window is rejected.
+  NurbsCurve untouched = original;
+  d8test::Check(StretchCurve(untouched, P(10, 10, 10), P(11, 11, 11), Vector3d(0, 0, 5), &moved) == Result::NoOpAlreadySatisfied && moved == 0 && Near(untouched.ControlPointAt(2), cp[2], 0.0), "a window with no control point changes nothing");
+  bool threw = false;
+  try { StretchCurve(untouched, P(3, 0, 0), P(1, 0, 0), Vector3d(0, 0, 1)); } catch (const std::invalid_argument&) { threw = true; }
+  d8test::Check(threw, "a window with lo > hi is rejected");
+}
+
+// CURVE-0027 CurveThroughSrfControlPt: "Fit curves through the rows or columns of surface control points to recover guide curves." Oracle: a
+// bicubic-by-quadratic surface with a 4 x 3 control net (u index i = 0..3, v index j = 0..2) at x = i, y = j, z = (i - 1.5)(j - 1) (a
+// saddle net). The rows along u are 3 curves through 4 points, the columns along v are 4 curves through 3 points, and every curve passes
+// through each of its control points (distance 0). Negative control: the surface itself does NOT pass through its interior control points
+// (they lie off it by more than 0.01), so the recovered curves are different from the surface's isocurves.
+D8_EXTRA_TEST(Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn) {
+  using dino8::kernel::CurvesThroughSurfaceControlPoints;
+  using dino8::kernel::NurbsSurface;
+  std::vector<Point3d> grid;
+  for (int i = 0; i < 4; ++i)
+    for (int j = 0; j < 3; ++j) grid.push_back(P(i, j, (i - 1.5) * (j - 1.0) + 0.5 * (i == 1 && j == 1 ? 1 : 0) + (i == 2 && j == 1 ? 0.4 : 0)));
+  const NurbsSurface s = NurbsSurface::FromControlGrid(grid, 4, 3, 3, 2);
+  const auto rows = CurvesThroughSurfaceControlPoints(s, true);
+  const auto cols = CurvesThroughSurfaceControlPoints(s, false);
+  d8test::Check(rows.size() == 3 && cols.size() == 4, "three rows along u and four columns along v");
+  double worst = 0.0;
+  for (size_t j = 0; j < rows.size(); ++j)
+    for (int i = 0; i < 4; ++i) worst = std::max(worst, rows[j].ClosestPoint(s.ControlPointAt(i, static_cast<int>(j))).DistanceTo(s.ControlPointAt(i, static_cast<int>(j))));
+  for (size_t i = 0; i < cols.size(); ++i)
+    for (int j = 0; j < 3; ++j) worst = std::max(worst, cols[i].ClosestPoint(s.ControlPointAt(static_cast<int>(i), j)).DistanceTo(s.ControlPointAt(static_cast<int>(i), j)));
+  d8test::Check(worst < 1e-9, Msg("every curve passes through each control point of its row or column", worst).c_str());
+  d8test::Check(rows[0].Degree() == 3 && cols[0].Degree() == 2, "degree 3 through four points, degree 2 through three");
+  d8test::Check(rows[0].ControlPointCount() == 4 && cols[0].ControlPointCount() == 3, "one control point per data point");
+  const auto uv = s.ClosestPointParameter(s.ControlPointAt(1, 1));
+  d8test::Check(s.PointAt(uv.x, uv.y).DistanceTo(s.ControlPointAt(1, 1)) > 0.01, "the surface does not pass through its interior control point (the curves are not isocurves)");
+  NurbsSurface thin = NurbsSurface::FromControlGrid({P(0, 0, 0), P(0, 1, 0), P(1, 0, 0), P(1, 1, 0)}, 2, 2, 1, 1);
+  d8test::Check(CurvesThroughSurfaceControlPoints(thin, true).size() == 2, "a 2 x 2 net gives two straight rows");
+}
+
+// CURVE-0150 Sketch (smooth_polyline): "sketch freehand but get a polyline instead of a smooth curve when the Smooth option is off."
+// Oracle: six samples; without smoothing the curve is the degree-1 polyline whose control points ARE the samples, so its length is the sum
+// of the five chords (computed here); with smoothing it is a cubic that passes through every sample but is not the polyline (its control
+// points differ and it leaves the chords between samples by more than 0.01).
+D8_EXTRA_TEST(Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn) {
+  using dino8::kernel::SketchToCurve;
+  const std::vector<Point3d> s = {P(0, 0, 0), P(1, 0.2, 0), P(2, -0.3, 0), P(3, 0.1, 0), P(4, 0, 0), P(5, 0.4, 0)};
+  const NurbsCurve poly = SketchToCurve(s, false);
+  double chords = 0.0;
+  for (size_t i = 0; i + 1 < s.size(); ++i) chords += s[i].DistanceTo(s[i + 1]);
+  d8test::Check(poly.Degree() == 1 && poly.ControlPointCount() == 6, "smooth off: degree 1 with one control point per sample");
+  bool same = true;
+  for (int i = 0; i < 6; ++i) same = same && Near(poly.ControlPointAt(i), s[static_cast<size_t>(i)], 0.0);
+  d8test::Check(same && std::fabs(poly.LengthToTolerance(1e-9) - chords) < 1e-7, Msg("the control points are the samples and the length is the sum of chords", poly.LengthToTolerance(1e-9) - chords).c_str());
+  const NurbsCurve smooth = SketchToCurve(s, true);
+  d8test::Check(smooth.Degree() == 3, "smooth on: a cubic");
+  double through = 0.0;
+  for (const Point3d& q : s) through = std::max(through, smooth.ClosestPoint(q).DistanceTo(q));
+  d8test::Check(through < 1e-9, Msg("the cubic passes through every sample", through).c_str());
+  double off = 0.0;
+  for (int i = 0; i <= 200; ++i) off = std::max(off, poly.ClosestPoint(smooth.PointAt(At(smooth, i / 200.0))).DistanceTo(smooth.PointAt(At(smooth, i / 200.0))));
+  d8test::Check(off > 0.01, Msg("the smooth curve leaves the polyline between samples", off).c_str());
+  bool threw = false, threw2 = false;
+  try { SketchToCurve({P(0, 0, 0)}, false); } catch (const std::invalid_argument&) { threw = true; }
+  try { SketchToCurve({P(0, 0, 0), P(0, 0, 0), P(1, 0, 0)}, true); } catch (const std::invalid_argument&) { threw2 = true; }
+  d8test::Check(threw && threw2, "one sample and repeated samples are rejected");
+}

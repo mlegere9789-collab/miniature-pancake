@@ -1,0 +1,48 @@
+Revit Enscape Ribbon Tab|Host: Revit|editor|Ribbon group holding Enscape commands in Revit|Start from the host|
+Revit Light Families|Host: Revit|feature|Revit light fixture families drive Enscape lights|Host light mapping|
+Revit Material Appearance Import|Host: Revit|feature|Revit render appearance assets become Enscape materials|Material import|
+Revit Design Options|Host: Revit|feature|Only the active design option appears|Per-view visibility|U
+Revit Phase Filters|Host: Revit|feature|Phase filters of the 3D view decide what shows|Per-view visibility|U
+Revit Worksets Visibility|Host: Revit|feature|Closed or hidden worksets are not rendered|Layer visibility sync|U
+Revit Linked Models|Host: Revit|feature|Linked Revit files are rendered with the host|Linked files|
+Revit 3D View Camera|Host: Revit|feature|Enscape follows the active 3D view camera|Camera sync both ways|
+Revit Section Box Cut|Host: Revit|feature|The 3D view section box cuts the render|Clipping planes from host|
+Revit Sun Settings Link|Host: Revit|feature|Revit sun and location feed Enscape|Location from host|
+Revit Asset Family Proxies|Host: Revit|feature|Placed assets appear as families in Revit|Asset proxy|U
+Revit Decals|Host: Revit|feature|Revit decal types appear in Enscape|Decal projection|U
+Revit Selection Highlight|Host: Revit|feature|Selected Revit elements are marked in Enscape|Selection sync|U
+SketchUp Enscape Toolbar|Host: SketchUp|editor|Toolbar of Enscape commands in SketchUp|Start from the host|
+SketchUp Scenes As Views|Host: SketchUp|feature|SketchUp scenes become Enscape views|Named views from host|
+SketchUp Shadow Settings Link|Host: SketchUp|feature|Date and time of SketchUp shadows drive the sun|Location from host|
+SketchUp Geolocation Link|Host: SketchUp|feature|Model location sets sun position|Location from host|
+SketchUp Tags Visibility|Host: SketchUp|feature|Hidden tags are not rendered|Layer visibility sync|
+SketchUp Section Planes|Host: SketchUp|feature|Section cuts apply in Enscape|Clipping planes from host|
+SketchUp Components Instancing|Host: SketchUp|feature|Repeated components render as instances|Block instancing|
+SketchUp Enscape Object Attributes|Host: SketchUp|feature|Per-object flags such as proxy or hidden in Enscape|Object render attributes|U
+SketchUp Light Objects|Host: SketchUp|tool|Place Enscape lights inside the model|Host light mapping|U
+Rhino Enscape Toolbar|Host: Rhino|editor|Toolbar of Enscape commands in Rhino|Start from the host|
+Rhino Named Views Link|Host: Rhino|feature|Named views become Enscape views|Named views from host|
+Rhino Layer Visibility|Host: Rhino|feature|Hidden layers are not rendered|Layer visibility sync|
+Rhino Block Instances|Host: Rhino|feature|Block instances render as instances|Block instancing|
+Rhino Clipping Planes|Host: Rhino|feature|Clipping planes cut the render|Clipping planes from host|
+Rhino Lights|Host: Rhino|feature|Rhino lights become Enscape lights|Host light mapping|
+Rhino Render Materials|Host: Rhino|feature|Rhino render materials carry into Enscape|Material import|
+Rhino Object Properties Page|Host: Rhino|feature|Per-object Enscape options in object properties|Object render attributes|U
+Archicad Enscape Toolbar|Host: Archicad|editor|Toolbar of Enscape commands in Archicad|Start from the host|U
+Archicad Surfaces Import|Host: Archicad|feature|Archicad surface settings become Enscape materials|Material import|
+Archicad Lamp Objects|Host: Archicad|feature|Archicad lamp objects become Enscape lights|Host light mapping|U
+Archicad Camera Sync|Host: Archicad|feature|Archicad perspective camera is followed|Camera sync both ways|
+Archicad Layer Visibility|Host: Archicad|feature|Layer combinations decide what is rendered|Layer visibility sync|U
+Archicad Sun Location Link|Host: Archicad|feature|Project location and sun settings feed Enscape|Location from host|
+Vectorworks Enscape Menu|Host: Vectorworks|editor|Menu of Enscape commands in Vectorworks|Start from the host|U
+Vectorworks Saved Views Link|Host: Vectorworks|feature|Saved views become Enscape views|Named views from host|U
+Vectorworks Textures Import|Host: Vectorworks|feature|Vectorworks textures carry into Enscape|Material import|U
+Vectorworks Class Visibility|Host: Vectorworks|feature|Hidden classes and layers are not rendered|Layer visibility sync|U
+Vectorworks Light Objects|Host: Vectorworks|feature|Vectorworks lights become Enscape lights|Host light mapping|U
+Vectorworks Heliodon|Host: Vectorworks|feature|Heliodon sun settings feed Enscape|Location from host|U
+Live Update Of Model|Plug-in|feature|Changes in host appear in Enscape without restart|Live link to the model|
+General Settings Window|Plug-in toolbar|editor|Dialog with general program options such as language, navigation and graphics|
+Help Button|Plug-in toolbar|command|Opens online help from the toolbar||U
+Feedback Button|Plug-in toolbar|command|Opens a form to report issues or ideas||U
+Export Standalone Button|Plug-in toolbar|command|Starts a standalone export|Standalone viewer|
+Start Enscape Button|Plug-in toolbar|command|Launches the Enscape render window|Start from the host|

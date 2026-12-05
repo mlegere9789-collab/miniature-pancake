@@ -1,0 +1,501 @@
+name	tier	row	category
+Open...	semantic	D8-SKETCHUP-IO-0001	SketchUp > File menu
+Save	strict	D8-SKETCHUP-IO-0001	SketchUp > File menu
+Save As...	semantic	D8-SKETCHUP-IO-0001	SketchUp > File menu
+Send to LayOut...	semantic	D8-SKETCHUP-IO-0021	SketchUp > File menu
+Generate Report...	semantic	D8-SKETCHUP-ORG-0021	SketchUp > File menu
+Share Component...	semantic	D8-SKETCHUP-ORG-0010	SketchUp > File menu
+Add Location...	semantic	D8-SKETCHUP-SITE-0009	SketchUp > File menu
+Undo	strict	D8-SKETCHUP-DRAW-0016	SketchUp > Edit menu
+Redo	strict	D8-SKETCHUP-DRAW-0016	SketchUp > Edit menu
+Delete Guides	strict	D8-SKETCHUP-DRAW-0020	SketchUp > Edit menu
+Select All	strict	D8-SKETCHUP-DRAW-0031	SketchUp > Edit menu
+Invert Selection	strict	D8-SKETCHUP-DRAW-0031	SketchUp > Edit menu
+Hide	strict	D8-SKETCHUP-DRAW-0015	SketchUp > Edit menu
+Lock	strict	D8-SKETCHUP-ORG-0013	SketchUp > Edit menu
+Make Component...	semantic	D8-SKETCHUP-ORG-0003	SketchUp > Edit menu
+Make Group	strict	D8-SKETCHUP-ORG-0001	SketchUp > Edit menu
+Intersect Faces With Model	semantic	D8-SKETCHUP-DRAW-0041	SketchUp > Edit menu
+Intersect Faces With Selection	semantic	D8-SKETCHUP-DRAW-0041	SketchUp > Edit menu
+Intersect Faces With Context	semantic	D8-SKETCHUP-DRAW-0041	SketchUp > Edit menu
+Toolbars...	semantic	D8-SKETCHUP-UX-0003	SketchUp > View menu
+Scene Tabs	strict	D8-SKETCHUP-SCENE-0005	SketchUp > View menu
+Hidden Geometry	strict	D8-SKETCHUP-DRAW-0039	SketchUp > View menu
+Hidden Objects	statement	D8-SKETCHUP-DRAW-0039	SketchUp > View menu
+Section Planes	semantic	D8-SKETCHUP-DRAW-0026	SketchUp > View menu
+Section Cuts	strict	D8-SKETCHUP-SCENE-0029	SketchUp > View menu
+Section Fill	strict	D8-SKETCHUP-DRAW-0027	SketchUp > View menu
+Axes	strict	D8-SKETCHUP-SCENE-0013	SketchUp > View menu
+Guides	strict	D8-SKETCHUP-DRAW-0017	SketchUp > View menu
+Shadows	strict	D8-SKETCHUP-UX-0004	SketchUp > View menu
+Fog	strict	D8-SKETCHUP-UX-0004	SketchUp > View menu
+Edge Style	statement	D8-SKETCHUP-SCENE-0008	SketchUp > View menu
+Face Style	statement	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Component Edit	statement	D8-SKETCHUP-EDIT-0035	SketchUp > View menu
+Animation	statement	D8-SKETCHUP-EDIT-0037	SketchUp > View menu
+Profiles	strict	D8-SKETCHUP-SCENE-0008	SketchUp > View menu
+Depth Cue	strict	D8-SKETCHUP-SCENE-0008	SketchUp > View menu
+Extension	strict	D8-SKETCHUP-SCENE-0008	SketchUp > View menu
+X-Ray	strict	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Back Edges	strict	D8-SKETCHUP-SCENE-0008	SketchUp > View menu
+Wireframe	strict	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Hidden Line	strict	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Shaded	strict	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Shaded With Textures	statement	D8-SKETCHUP-SCENE-0009	SketchUp > View menu
+Add Scene	statement	D8-SKETCHUP-SCENE-0005	SketchUp > View menu
+Standard Views	strict	D8-SKETCHUP-DRAW-0038	SketchUp > Camera menu
+Parallel Projection	strict	D8-SKETCHUP-DRAW-0037	SketchUp > Camera menu
+Perspective	strict	D8-SKETCHUP-DRAW-0037	SketchUp > Camera menu
+Two-Point Perspective	strict	D8-SKETCHUP-DRAW-0037	SketchUp > Camera menu
+Field of View	strict	D8-SKETCHUP-DRAW-0037	SketchUp > Camera menu
+Arcs	strict	D8-SKETCHUP-EDIT-0029	SketchUp > Draw menu
+Solid Tools	semantic	D8-SKETCHUP-SOLID-0008	SketchUp > Tools menu
+Model Info	strict	D8-SKETCHUP-SCENE-0031	SketchUp > Window menu
+Preferences	strict	D8-SKETCHUP-UX-0006	SketchUp > Window menu
+Ruby Console	strict	D8-SKETCHUP-ECO-0006	SketchUp > Window menu
+Component Options	semantic	D8-SKETCHUP-ORG-0008	SketchUp > Window menu
+Component Attributes	statement	D8-SKETCHUP-DYNCOMP-0001	SketchUp > Window menu
+Default Tray	semantic	D8-SKETCHUP-UX-0004	SketchUp > Window menu
+Extension Warehouse	strict	D8-SKETCHUP-ECO-0001	SketchUp > Window menu
+3D Warehouse	strict	D8-SKETCHUP-COLLAB-0007	SketchUp > Window menu
+Extension Manager	strict	D8-SKETCHUP-ECO-0002	SketchUp > Extensions menu
+Dynamic Components	statement	D8-SKETCHUP-DYNCOMP-0001	SketchUp > Extensions menu
+Instructor	strict	D8-SKETCHUP-UX-0004	SketchUp > Help menu
+Preferences (Mac)	strict	D8-SKETCHUP-UX-0006	SketchUp > Mac application menu
+Shadows toolbar	statement	D8-SKETCHUP-ANALYS-0013	SketchUp > Toolbars
+Solid Tools toolbar	statement	D8-SKETCHUP-SOLID-0011	SketchUp > Toolbars
+Measurements box	statement	D8-SKETCHUP-EDIT-0014	SketchUp > Status bar
+Crossing selection (right to left)	statement	D8-SKETCHUP-DRAW-0028	SketchUp > Select tool
+Select Connected Faces	semantic	D8-SKETCHUP-DRAW-0030	SketchUp > Select tool
+Select Bounding Edges	semantic	D8-SKETCHUP-DRAW-0030	SketchUp > Select tool
+Select All Connected	semantic	D8-SKETCHUP-DRAW-0030	SketchUp > Select tool
+Lasso Select	strict	D8-SKETCHUP-DRAW-0029	SketchUp > Select tool
+Paint Bucket	strict	D8-SKETCHUP-DRAW-0032	SketchUp > Paint Bucket
+Replace material (Shift)	strict	D8-SKETCHUP-SCENE-0022	SketchUp > Paint Bucket
+Eraser	strict	D8-SKETCHUP-DRAW-0015	SketchUp > Eraser
+Line	strict	D8-SKETCHUP-DRAW-0001	SketchUp > Draw tools
+Freehand	strict	D8-SKETCHUP-DRAW-0003	SketchUp > Draw tools
+Rectangle	strict	D8-SKETCHUP-DRAW-0004	SketchUp > Draw tools
+Rotated Rectangle	strict	D8-SKETCHUP-DRAW-0005	SketchUp > Draw tools
+Circle	strict	D8-SKETCHUP-DRAW-0006	SketchUp > Draw tools
+Polygon	strict	D8-SKETCHUP-DRAW-0007	SketchUp > Draw tools
+Arc	strict	D8-SKETCHUP-DRAW-0009	SketchUp > Draw tools
+2 Point Arc	strict	D8-SKETCHUP-DRAW-0010	SketchUp > Draw tools
+3 Point Arc	strict	D8-SKETCHUP-DRAW-0011	SketchUp > Draw tools
+Pie	strict	D8-SKETCHUP-DRAW-0008	SketchUp > Draw tools
+Move	strict	D8-SKETCHUP-EDIT-0001	SketchUp > Edit tools
+Rotate	strict	D8-SKETCHUP-EDIT-0009	SketchUp > Edit tools
+Scale	strict	D8-SKETCHUP-EDIT-0013	SketchUp > Edit tools
+Push/Pull	strict	D8-SKETCHUP-EDIT-0019	SketchUp > Edit tools
+Follow Me	strict	D8-SKETCHUP-EDIT-0024	SketchUp > Edit tools
+Offset	strict	D8-SKETCHUP-EDIT-0028	SketchUp > Edit tools
+Outer Shell	strict	D8-SKETCHUP-SOLID-0002	SketchUp > Edit tools
+Interact	semantic	D8-SKETCHUP-DYNCOMP-0002	SketchUp > Edit tools
+Auto-fold toggle (Alt)	strict	D8-SKETCHUP-EDIT-0004	SketchUp > Edit tools
+Shift inference lock	semantic	D8-SKETCHUP-INFER-0013	SketchUp > Edit tools
+Scale from center (Ctrl)	statement	D8-SKETCHUP-EDIT-0013	SketchUp > Edit tools
+Scale grips (corner, edge, face)	semantic	D8-SKETCHUP-EDIT-0013	SketchUp > Edit tools
+Scale typed values (1.5, 2m, 3x)	semantic	D8-SKETCHUP-EDIT-0014	SketchUp > Edit tools
+Flip Along (Red, Green, Blue)	strict	D8-SKETCHUP-EDIT-0018	SketchUp > Edit tools
+Intersect Faces	strict	D8-SKETCHUP-DRAW-0041	SketchUp > Edit tools
+Explode	strict	D8-SKETCHUP-EDIT-0030	SketchUp > Edit tools
+Explode Curve	statement	D8-SKETCHUP-DRAW-0042	SketchUp > Edit tools
+Divide	strict	D8-SKETCHUP-DRAW-0042	SketchUp > Edit tools
+Soften/Smooth Edges	semantic	D8-SKETCHUP-DRAW-0040	SketchUp > Edit tools
+Smooth	strict	D8-SKETCHUP-DRAW-0015	SketchUp > Edit tools
+Soften	strict	D8-SKETCHUP-DRAW-0015	SketchUp > Edit tools
+Reverse Faces	strict	D8-SKETCHUP-DRAW-0043	SketchUp > Edit tools
+Orient Faces	statement	D8-SKETCHUP-DRAW-0043	SketchUp > Edit tools
+Align View	statement	D8-SKETCHUP-DRAW-0026	SketchUp > Edit tools
+Edit Group	strict	D8-SKETCHUP-ORG-0002	SketchUp > Edit tools
+Make Unique	strict	D8-SKETCHUP-ORG-0005	SketchUp > Edit tools
+Reset Scale	strict	D8-SKETCHUP-EDIT-0016	SketchUp > Edit tools
+Reset Skew	strict	D8-SKETCHUP-EDIT-0016	SketchUp > Edit tools
+Reload...	semantic	D8-SKETCHUP-ORG-0009	SketchUp > Edit tools
+Save As... (Edit tools)	semantic	D8-SKETCHUP-IO-0001	SketchUp > Edit tools
+Replace Selected	strict	D8-SKETCHUP-ORG-0009	SketchUp > Edit tools
+Texture > Position	semantic	D8-SKETCHUP-EDIT-0033	SketchUp > Edit tools
+Make Unique Texture	statement	D8-SKETCHUP-EDIT-0034	SketchUp > Edit tools
+Tape Measure	statement	D8-SKETCHUP-DRAW-0017	SketchUp > Construction tools
+Dimensions	strict	D8-SKETCHUP-EDIT-0037	SketchUp > Construction tools
+Protractor	statement	D8-SKETCHUP-DRAW-0021	SketchUp > Construction tools
+Axes (Construction tools)	strict	D8-SKETCHUP-SCENE-0013	SketchUp > Construction tools
+Text	strict	D8-SKETCHUP-DRAW-0023	SketchUp > Construction tools
+3D Text	strict	D8-SKETCHUP-DRAW-0024	SketchUp > Construction tools
+Section Plane	semantic	D8-SKETCHUP-DRAW-0026	SketchUp > Construction tools
+Tape Measure resize model	semantic	D8-SKETCHUP-DRAW-0019	SketchUp > Construction tools
+Leader Text	strict	D8-SKETCHUP-DRAW-0023	SketchUp > Construction tools
+Screen Text	strict	D8-SKETCHUP-DRAW-0023	SketchUp > Construction tools
+Orbit	strict	D8-SKETCHUP-DRAW-0033	SketchUp > Camera tools
+Pan	strict	D8-SKETCHUP-DRAW-0033	SketchUp > Camera tools
+Zoom	strict	D8-SKETCHUP-DRAW-0033	SketchUp > Camera tools
+Zoom Window	statement	D8-SKETCHUP-DRAW-0033	SketchUp > Camera tools
+Zoom Extents	statement	D8-SKETCHUP-DRAW-0033	SketchUp > Camera tools
+Position Camera	strict	D8-SKETCHUP-DRAW-0034	SketchUp > Camera tools
+Walk	semantic	D8-SKETCHUP-DRAW-0035	SketchUp > Camera tools
+Look Around	strict	D8-SKETCHUP-DRAW-0034	SketchUp > Camera tools
+Match Photo	strict	D8-SKETCHUP-DRAW-0036	SketchUp > Camera tools
+Guide Line	statement	D8-SKETCHUP-DRAW-0017	SketchUp > Construction tools
+Guide Point	strict	D8-SKETCHUP-INFER-0004	SketchUp > Construction tools
+Align View (axes)	statement	D8-SKETCHUP-DRAW-0026	SketchUp > Construction tools
+Align View (section plane)	statement	D8-SKETCHUP-DRAW-0026	SketchUp > Construction tools
+Fixed Pins	strict	D8-SKETCHUP-EDIT-0033	SketchUp > Edit tools
+Flip (texture)	strict	D8-SKETCHUP-EDIT-0032	SketchUp > Edit tools
+Eye Height	statement	D8-SKETCHUP-DRAW-0034	SketchUp > Camera tools
+Endpoint	strict	D8-SKETCHUP-INFER-0001	SketchUp > Inference engine
+Midpoint	strict	D8-SKETCHUP-INFER-0001	SketchUp > Inference engine
+Intersection	strict	D8-SKETCHUP-INFER-0002	SketchUp > Inference engine
+On Edge	strict	D8-SKETCHUP-INFER-0002	SketchUp > Inference engine
+On Face	strict	D8-SKETCHUP-INFER-0002	SketchUp > Inference engine
+Center	strict	D8-SKETCHUP-DRAW-0009	SketchUp > Inference engine
+Origin	strict	D8-SKETCHUP-INFER-0003	SketchUp > Inference engine
+From Point	strict	D8-SKETCHUP-INFER-0007	SketchUp > Inference engine
+Parallel to Edge	statement	D8-SKETCHUP-DRAW-0017	SketchUp > Inference engine
+Perpendicular to Edge	strict	D8-SKETCHUP-INFER-0008	SketchUp > Inference engine
+Tangent at Vertex	strict	D8-SKETCHUP-INFER-0009	SketchUp > Inference engine
+Perpendicular to Face	strict	D8-SKETCHUP-INFER-0009	SketchUp > Inference engine
+Golden Section	statement	D8-SKETCHUP-INFER-0010	SketchUp > Inference engine
+Square	strict	D8-SKETCHUP-INFER-0010	SketchUp > Inference engine
+On Guide	semantic	D8-SKETCHUP-DRAW-0017	SketchUp > Inference engine
+Inference lock (Shift)	semantic	D8-SKETCHUP-INFER-0013	SketchUp > Inference engine
+Entity Info	strict	D8-SKETCHUP-UX-0004	SketchUp > Entity Info
+Model Info (Model Info)	strict	D8-SKETCHUP-SCENE-0031	SketchUp > Model Info
+Scene Delay	statement	D8-SKETCHUP-SCENE-0003	SketchUp > Model Info
+Model Info Components	semantic	D8-SKETCHUP-EDIT-0037	SketchUp > Model Info
+Model Info Credits	semantic	D8-SKETCHUP-SCENE-0031	SketchUp > Model Info
+Model Info Dimensions	semantic	D8-SKETCHUP-EDIT-0037	SketchUp > Model Info
+Longitude	statement	D8-SKETCHUP-SITE-0012	SketchUp > Model Info
+Location	strict	D8-SKETCHUP-SCENE-0031	SketchUp > Model Info
+Model Info Rendering	semantic	D8-SKETCHUP-SCENE-0031	SketchUp > Model Info
+Model Info Statistics	semantic	D8-SKETCHUP-EDIT-0037	SketchUp > Model Info
+Fix Problems	statement	D8-SKETCHUP-EDIT-0038	SketchUp > Model Info
+Purge Unused	strict	D8-SKETCHUP-EDIT-0038	SketchUp > Model Info
+Model Info Text	semantic	D8-SKETCHUP-EDIT-0037	SketchUp > Model Info
+Model Info Units	semantic	D8-SKETCHUP-EDIT-0037	SketchUp > Model Info
+Format (Architectural, Decimal, Engineering, Fractional)	semantic	D8-SKETCHUP-UX-0017	SketchUp > Model Info
+Auto-save	strict	D8-SKETCHUP-IO-0002	SketchUp > Preferences
+Materials panel	strict	D8-SKETCHUP-SCENE-0018	SketchUp > Tray panels
+Components panel	strict	D8-SKETCHUP-ORG-0027	SketchUp > Tray panels
+Styles panel	semantic	D8-SKETCHUP-UX-0004	SketchUp > Tray panels
+Tags panel	strict	D8-SKETCHUP-ORG-0014	SketchUp > Tray panels
+Scenes panel	semantic	D8-SKETCHUP-UX-0004	SketchUp > Tray panels
+Shadows panel	semantic	D8-SKETCHUP-UX-0004	SketchUp > Tray panels
+Fog panel	semantic	D8-SKETCHUP-UX-0004	SketchUp > Tray panels
+Soften Edges panel	strict	D8-SKETCHUP-DRAW-0040	SketchUp > Tray panels
+Outliner panel	semantic	D8-SKETCHUP-ORG-0012	SketchUp > Tray panels
+Instructor panel	semantic	D8-SKETCHUP-UX-0004	SketchUp > Tray panels
+Match Photo panel	semantic	D8-SKETCHUP-DRAW-0036	SketchUp > Tray panels
+Layers panel	semantic	D8-SKETCHUP-DRAW-0030	SketchUp > Tray panels
+Materials Select tab	semantic	D8-SKETCHUP-SCENE-0018	SketchUp > Materials panel
+Materials Edit tab	semantic	D8-SKETCHUP-SCENE-0019	SketchUp > Materials panel
+In Model	strict	D8-SKETCHUP-SCENE-0018	SketchUp > Materials panel
+Create Material	semantic	D8-SKETCHUP-SCENE-0021	SketchUp > Materials panel
+Purge Unused (materials)	strict	D8-SKETCHUP-EDIT-0038	SketchUp > Materials panel
+Cut opening	strict	D8-SKETCHUP-ORG-0007	SketchUp > Components panel
+Always face camera	strict	D8-SKETCHUP-ORG-0007	SketchUp > Components panel
+Set Component Axes	statement	D8-SKETCHUP-ORG-0006	SketchUp > Components panel
+Replace selected (Components panel)	strict	D8-SKETCHUP-ORG-0009	SketchUp > Components panel
+Solid Group	statement	D8-SKETCHUP-SOLID-0003	SketchUp > Inference engine
+Sketchy Edges	statement	D8-SKETCHUP-SCENE-0006	SketchUp > Styles panel
+Edges (style)	strict	D8-SKETCHUP-EDIT-0003	SketchUp > Styles panel
+Back Edges (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Profiles (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Depth Cue (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Extension (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Endpoints (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Jitter (style)	strict	D8-SKETCHUP-SCENE-0008	SketchUp > Styles panel
+Back Color	statement	D8-SKETCHUP-SCENE-0009	SketchUp > Styles panel
+Transparency quality	statement	D8-SKETCHUP-SCENE-0009	SketchUp > Styles panel
+Camera Location (scene property)	statement	D8-SKETCHUP-SCENE-0002	SketchUp > Scenes panel
+Hidden Geometry (scene property)	strict	D8-SKETCHUP-DRAW-0039	SketchUp > Scenes panel
+Visible Tags (scene property)	statement	D8-SKETCHUP-ORG-0016	SketchUp > Scenes panel
+Active Section Planes (scene property)	statement	D8-SKETCHUP-SCENE-0002	SketchUp > Scenes panel
+Style and Fog (scene property)	statement	D8-SKETCHUP-SCENE-0002	SketchUp > Scenes panel
+Shadow Settings (scene property)	statement	D8-SKETCHUP-SCENE-0002	SketchUp > Scenes panel
+Use sun for shading	statement	D8-SKETCHUP-SCENE-0015	SketchUp > Shadows panel
+On faces	strict	D8-SKETCHUP-SCENE-0015	SketchUp > Shadows panel
+On ground	strict	D8-SKETCHUP-SCENE-0015	SketchUp > Shadows panel
+From edges	semantic	D8-SKETCHUP-EDIT-0003	SketchUp > Shadows panel
+Smooth normals	statement	D8-SKETCHUP-DRAW-0040	SketchUp > Soften Edges panel
+Color by Tag	semantic	D8-SKETCHUP-ORG-0017	SketchUp > Tags panel
+Show New Tags	strict	D8-SKETCHUP-ORG-0018	SketchUp > Tags panel
+Time (shadows)	strict	D8-SKETCHUP-ANALYS-0013	SketchUp > Shadows panel
+Date (shadows)	strict	D8-SKETCHUP-ANALYS-0013	SketchUp > Shadows panel
+Light (shadows)	strict	D8-SKETCHUP-SCENE-0015	SketchUp > Shadows panel
+Dark (shadows)	strict	D8-SKETCHUP-SCENE-0015	SketchUp > Shadows panel
+Weld Edges	statement	D8-SKETCHUP-DRAW-0044	SketchUp > Context menu
+Explode Curve (Context menu)	statement	D8-SKETCHUP-DRAW-0042	SketchUp > Context menu
+Interact tool	strict	D8-SKETCHUP-DYNCOMP-0002	SketchUp > Dynamic Components
+LenX	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+RotX	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Hidden (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Copies (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Copy (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Material (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Name (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Summary (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+Description (DC attribute)	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+ItemCode	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+ImageURL	strict	D8-SKETCHUP-DYNCOMP-0003	SketchUp > Dynamic Components > attributes
+ABS	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+AND	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+ANIMATE	strict	D8-SKETCHUP-DYNCOMP-0012	SketchUp > Dynamic Components
+CEILING	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+CHOOSE	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+CONCATENATE	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+CURRENT	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+EXP	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+FIND	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+FLOOR	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+IF	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+INT	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+LARGE	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+LEFT (Dynamic Components)	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+LEN	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+LN	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+LOG10	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+LOOKUP	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+LOWER	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+MID	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+MOD	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+NEAREST	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+NOT	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+OPTIONINDEX	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+OPTIONLABEL	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+OR	strict	D8-SKETCHUP-DYNCOMP-0008	SketchUp > Dynamic Components
+PI	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+RAND	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+ROUND	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+SMALL	strict	D8-SKETCHUP-DYNCOMP-0011	SketchUp > Dynamic Components
+SQRT	strict	D8-SKETCHUP-DYNCOMP-0007	SketchUp > Dynamic Components
+UPPER	strict	D8-SKETCHUP-DYNCOMP-0009	SketchUp > Dynamic Components
+Union	strict	D8-SKETCHUP-SOLID-0003	SketchUp > Solid Tools
+Subtract	strict	D8-SKETCHUP-SOLID-0005	SketchUp > Solid Tools
+Intersect	strict	D8-SKETCHUP-SOLID-0008	SketchUp > Solid Tools
+Trim (Solid Tools)	strict	D8-SKETCHUP-SOLID-0007	SketchUp > Solid Tools
+Split	strict	D8-SKETCHUP-DRAW-0042	SketchUp > Solid Tools
+From Contours	statement	D8-SKETCHUP-SITE-0001	SketchUp > Sandbox
+From Scratch	statement	D8-SKETCHUP-SITE-0002	SketchUp > Sandbox
+Smoove	strict	D8-SKETCHUP-SITE-0003	SketchUp > Sandbox
+Stamp	strict	D8-SKETCHUP-SITE-0006	SketchUp > Sandbox
+Drape	strict	D8-SKETCHUP-SITE-0007	SketchUp > Sandbox
+Add Detail	strict	D8-SKETCHUP-SITE-0004	SketchUp > Sandbox
+Flip Edge	strict	D8-SKETCHUP-SITE-0005	SketchUp > Sandbox
+Dynamic Components (context submenu)	statement	D8-SKETCHUP-DYNCOMP-0001	SketchUp > Context menu
+3DS import	strict	D8-SKETCHUP-IO-0012	SketchUp > Import and Export
+DAE import	statement	D8-SKETCHUP-IO-0011	SketchUp > Import and Export
+DXF import	strict	D8-SKETCHUP-IO-0004	SketchUp > Import and Export
+IFC import	strict	D8-SKETCHUP-IO-0005	SketchUp > Import and Export
+IFC export	strict	D8-SKETCHUP-IO-0006	SketchUp > Import and Export
+KMZ export	statement	D8-SKETCHUP-IO-0015	SketchUp > Import and Export
+STL import	strict	D8-SKETCHUP-IO-0010	SketchUp > Import and Export
+OBJ import	strict	D8-SKETCHUP-IO-0008	SketchUp > Import and Export
+FBX export	strict	D8-SKETCHUP-IO-0009	SketchUp > Import and Export
+XSI export	strict	D8-SKETCHUP-IO-0016	SketchUp > Import and Export
+USD import	statement	D8-SKETCHUP-IO-0014	SketchUp > Import and Export
+PDF import	strict	D8-SKETCHUP-IO-0018	SketchUp > Import and Export
+Image Set export	semantic	D8-SKETCHUP-SCENE-0004	SketchUp > Import and Export
+Anti-alias (export)	statement	D8-SKETCHUP-SCENE-0004	SketchUp > Import and Export
+Sketchup::AppObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::ModelObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::SelectionObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::ToolsObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::ViewObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::EntityObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::EntitiesObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::InstanceObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::DefinitionObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::DefinitionsObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::DimensionObserver	strict	D8-SKETCHUP-RUBY-0132	Ruby API > Observers
+Sketchup::PagesObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::LayersObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::MaterialsObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::EnvironmentsObserver	strict	D8-SKETCHUP-RUBY-0133	Ruby API > Observers
+Sketchup::RenderingOptionsObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::ShadowInfoObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::OptionsProviderObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::FrameChangeObserver	strict	D8-SKETCHUP-RUBY-0134	Ruby API > Observers
+Sketchup::Entity	strict	D8-SKETCHUP-RUBY-0070	Ruby API > Core
+Sketchup::Drawingelement	strict	D8-SKETCHUP-RUBY-0065	Ruby API > Core
+Sketchup::Edge	strict	D8-SKETCHUP-RUBY-0066	Ruby API > Core
+Sketchup::Face	strict	D8-SKETCHUP-RUBY-0074	Ruby API > Core
+Sketchup::Vertex	strict	D8-SKETCHUP-RUBY-0123	Ruby API > Core
+Sketchup::Loop	strict	D8-SKETCHUP-RUBY-0094	Ruby API > Core
+Sketchup::Curve	strict	D8-SKETCHUP-RUBY-0060	Ruby API > Core
+Sketchup::ArcCurve	strict	D8-SKETCHUP-RUBY-0044	Ruby API > Core
+Sketchup::ComponentDefinition	strict	D8-SKETCHUP-RUBY-0055	Ruby API > Core
+Sketchup::ComponentInstance	strict	D8-SKETCHUP-RUBY-0056	Ruby API > Core
+Sketchup::Group	strict	D8-SKETCHUP-RUBY-0075	Ruby API > Core
+Sketchup::Image	strict	D8-SKETCHUP-RUBY-0081	Ruby API > Core
+Sketchup::SectionPlane	strict	D8-SKETCHUP-RUBY-0109	Ruby API > Core
+Sketchup::Text	strict	D8-SKETCHUP-RUBY-0117	Ruby API > Core
+Sketchup::Dimension	strict	D8-SKETCHUP-RUBY-0062	Ruby API > Core
+Sketchup::DimensionLinear	strict	D8-SKETCHUP-RUBY-0063	Ruby API > Core
+Sketchup::DimensionRadial	strict	D8-SKETCHUP-RUBY-0064	Ruby API > Core
+Sketchup::ConstructionLine	strict	D8-SKETCHUP-RUBY-0058	Ruby API > Core
+Sketchup::ConstructionPoint	strict	D8-SKETCHUP-RUBY-0059	Ruby API > Core
+Sketchup::Model	strict	D8-SKETCHUP-RUBY-0098	Ruby API > Core
+Sketchup::Selection	strict	D8-SKETCHUP-RUBY-0110	Ruby API > Core
+Sketchup::Entities	strict	D8-SKETCHUP-RUBY-0068	Ruby API > Core
+Sketchup::EntitiesBuilder	strict	D8-SKETCHUP-RUBY-0069	Ruby API > Core
+Sketchup::Camera	strict	D8-SKETCHUP-RUBY-0051	Ruby API > Core
+Sketchup::View	strict	D8-SKETCHUP-RUBY-0124	Ruby API > Core
+Sketchup::Pages	strict	D8-SKETCHUP-RUBY-0104	Ruby API > Core
+Sketchup::Page	strict	D8-SKETCHUP-RUBY-0103	Ruby API > Core
+Sketchup::Layers	strict	D8-SKETCHUP-RUBY-0088	Ruby API > Core
+Sketchup::Layer	strict	D8-SKETCHUP-RUBY-0086	Ruby API > Core
+Sketchup::LayerFolder	strict	D8-SKETCHUP-RUBY-0087	Ruby API > Core
+Sketchup::Materials	strict	D8-SKETCHUP-RUBY-0096	Ruby API > Core
+Sketchup::Material	strict	D8-SKETCHUP-RUBY-0095	Ruby API > Core
+Sketchup::Texture	strict	D8-SKETCHUP-RUBY-0118	Ruby API > Core
+Sketchup::TextureWriter	strict	D8-SKETCHUP-RUBY-0119	Ruby API > Core
+Sketchup::Styles	strict	D8-SKETCHUP-RUBY-0116	Ruby API > Core
+Sketchup::Style	strict	D8-SKETCHUP-RUBY-0115	Ruby API > Core
+Sketchup::ShadowInfo	strict	D8-SKETCHUP-RUBY-0112	Ruby API > Core
+Sketchup::RenderingOptions	strict	D8-SKETCHUP-RUBY-0108	Ruby API > Core
+Sketchup::OptionsManager	strict	D8-SKETCHUP-RUBY-0099	Ruby API > Core
+Sketchup::OptionsProvider	strict	D8-SKETCHUP-RUBY-0100	Ruby API > Core
+Sketchup::Classifications	strict	D8-SKETCHUP-RUBY-0053	Ruby API > Core
+Sketchup::ClassificationSchema	strict	D8-SKETCHUP-RUBY-0052	Ruby API > Core
+Sketchup::AttributeDictionaries	strict	D8-SKETCHUP-RUBY-0045	Ruby API > Core
+Sketchup::AttributeDictionary	strict	D8-SKETCHUP-RUBY-0046	Ruby API > Core
+Sketchup::InputPoint	strict	D8-SKETCHUP-RUBY-0084	Ruby API > Core
+Sketchup::PickHelper	strict	D8-SKETCHUP-RUBY-0105	Ruby API > Core
+Sketchup::Tool	strict	D8-SKETCHUP-RUBY-0120	Ruby API > Core
+Sketchup::Tools	strict	D8-SKETCHUP-RUBY-0121	Ruby API > Core
+Sketchup::Animation	strict	D8-SKETCHUP-RUBY-0043	Ruby API > Core
+Sketchup::Axes	strict	D8-SKETCHUP-RUBY-0047	Ruby API > Core
+Sketchup::Behavior	strict	D8-SKETCHUP-RUBY-0048	Ruby API > Core
+Sketchup::Color	strict	D8-SKETCHUP-RUBY-0054	Ruby API > Core
+Sketchup::DefinitionList	strict	D8-SKETCHUP-RUBY-0061	Ruby API > Core
+Sketchup::EdgeUse	strict	D8-SKETCHUP-RUBY-0067	Ruby API > Core
+Sketchup::Environment	strict	D8-SKETCHUP-RUBY-0071	Ruby API > Core
+Sketchup::Environments	strict	D8-SKETCHUP-RUBY-0072	Ruby API > Core
+Sketchup::ExtensionsManager	strict	D8-SKETCHUP-RUBY-0073	Ruby API > Core
+Sketchup::HatchPattern	strict	D8-SKETCHUP-RUBY-0076	Ruby API > Core
+Sketchup::HatchPatterns	strict	D8-SKETCHUP-RUBY-0078	Ruby API > Core
+Sketchup::ImageRep	strict	D8-SKETCHUP-RUBY-0082	Ruby API > Core
+Sketchup::InstancePath	strict	D8-SKETCHUP-RUBY-0085	Ruby API > Core
+Sketchup::LineStyle	strict	D8-SKETCHUP-RUBY-0091	Ruby API > Core
+Sketchup::LineStyles	strict	D8-SKETCHUP-RUBY-0092	Ruby API > Core
+Sketchup::Menu	strict	D8-SKETCHUP-RUBY-0097	Ruby API > Core
+Sketchup::Importer	strict	D8-SKETCHUP-RUBY-0083	Ruby API > Core
+Sketchup::Console	strict	D8-SKETCHUP-RUBY-0057	Ruby API > Core
+Sketchup::Licensing	strict	D8-SKETCHUP-RUBY-0089	Ruby API > Core
+Sketchup::Http::Request	strict	D8-SKETCHUP-RUBY-0079	Ruby API > Core
+Sketchup::Http::Response	strict	D8-SKETCHUP-RUBY-0080	Ruby API > Core
+Sketchup::Overlay	strict	D8-SKETCHUP-RUBY-0101	Ruby API > Core
+Sketchup::OverlaysManager	strict	D8-SKETCHUP-RUBY-0102	Ruby API > Core
+Sketchup::RegionalSettings	strict	D8-SKETCHUP-RUBY-0107	Ruby API > Core
+Sketchup::UVHelper	strict	D8-SKETCHUP-RUBY-0122	Ruby API > Core
+SketchupExtension	strict	D8-SKETCHUP-ECO-0007	Ruby API > Core
+UI	strict	D8-SKETCHUP-RUBY-0126	Ruby API > UI
+UI::Command	strict	D8-SKETCHUP-RUBY-0127	Ruby API > UI
+UI::Toolbar	strict	D8-SKETCHUP-RUBY-0130	Ruby API > UI
+UI::HtmlDialog	strict	D8-SKETCHUP-RUBY-0128	Ruby API > UI
+UI::WebDialog	strict	D8-SKETCHUP-RUBY-0131	Ruby API > UI
+UI::Notification	strict	D8-SKETCHUP-RUBY-0129	Ruby API > UI
+Layout	strict	D8-SKETCHUP-RUBY-0009	Ruby API > Layout
+Layout::Document	strict	D8-SKETCHUP-RUBY-0014	Ruby API > Layout
+Layout::Page	strict	D8-SKETCHUP-RUBY-0027	Ruby API > Layout
+Layout::Pages	strict	D8-SKETCHUP-RUBY-0029	Ruby API > Layout
+Layout::Layer	strict	D8-SKETCHUP-RUBY-0023	Ruby API > Layout
+Layout::Layers	strict	D8-SKETCHUP-RUBY-0025	Ruby API > Layout
+Layout::SketchUpModel	strict	D8-SKETCHUP-RUBY-0033	Ruby API > Layout
+Layout::Table	strict	D8-SKETCHUP-RUBY-0035	Ruby API > Layout
+Layout::Label	strict	D8-SKETCHUP-RUBY-0022	Ruby API > Layout
+Layout::FormattedText	strict	D8-SKETCHUP-RUBY-0018	Ruby API > Layout
+Layout::LinearDimension	strict	D8-SKETCHUP-RUBY-0026	Ruby API > Layout
+Layout::AngularDimension	strict	D8-SKETCHUP-RUBY-0009	Ruby API > Layout
+Layout::Path	strict	D8-SKETCHUP-RUBY-0030	Ruby API > Layout
+Layout::Rectangle	strict	D8-SKETCHUP-RUBY-0031	Ruby API > Layout
+Layout::Ellipse	strict	D8-SKETCHUP-RUBY-0015	Ruby API > Layout
+Layout::Group	strict	D8-SKETCHUP-RUBY-0020	Ruby API > Layout
+Layout::Image	strict	D8-SKETCHUP-RUBY-0021	Ruby API > Layout
+Layout::Style	strict	D8-SKETCHUP-RUBY-0034	Ruby API > Layout
+Layout::AutoTextDefinition	strict	D8-SKETCHUP-RUBY-0010	Ruby API > Layout
+Layout::Grid	strict	D8-SKETCHUP-RUBY-0019	Ruby API > Layout
+Layout::ConnectionPoint	strict	D8-SKETCHUP-RUBY-0012	Ruby API > Layout
+Open... (LayOut)	semantic	D8-SKETCHUP-IO-0001	LayOut > File menu
+Save (LayOut)	strict	D8-SKETCHUP-IO-0001	LayOut > File menu
+Save As... (LayOut)	semantic	D8-SKETCHUP-IO-0001	LayOut > File menu
+Export as PDF...	semantic	D8-SKETCHUP-LAYOUT-0055	LayOut > File menu
+Export as DWG/DXF...	semantic	D8-SKETCHUP-IO-0004	LayOut > File menu
+Copy (LayOut)	strict	D8-SKETCHUP-LAYOUT-0022	LayOut > Edit menu
+Paste (LayOut)	strict	D8-SKETCHUP-LAYOUT-0022	LayOut > Edit menu
+Paste In Place (LayOut)	statement	D8-SKETCHUP-LAYOUT-0022	LayOut > Edit menu
+Delete (LayOut)	strict	D8-SKETCHUP-LAYOUT-0004	LayOut > Edit menu
+Preferences... (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0059	LayOut > Edit menu
+Group (LayOut)	strict	D8-SKETCHUP-LAYOUT-0019	LayOut > Arrange menu
+Ungroup (LayOut)	strict	D8-SKETCHUP-LAYOUT-0019	LayOut > Arrange menu
+Lock (LayOut)	strict	D8-SKETCHUP-LAYOUT-0005	LayOut > Arrange menu
+Zoom In (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0040	LayOut > View menu
+Presentation Mode	strict	D8-SKETCHUP-LAYOUT-0054	LayOut > View menu
+Pages panel	semantic	D8-SKETCHUP-LAYOUT-0004	LayOut > Window menu
+Layers panel (Window menu)	strict	D8-SKETCHUP-LAYOUT-0005	LayOut > Window menu
+Scrapbooks panel	strict	D8-SKETCHUP-LAYOUT-0035	LayOut > Window menu
+SketchUp Model panel	semantic	D8-SKETCHUP-IO-0022	LayOut > Window menu
+Shape Style panel	semantic	D8-SKETCHUP-LAYOUT-0050	LayOut > Window menu
+Text Style panel	semantic	D8-SKETCHUP-LAYOUT-0027	LayOut > Window menu
+Dimension Style panel	semantic	D8-SKETCHUP-LAYOUT-0031	LayOut > Window menu
+Pattern Fill panel	semantic	D8-SKETCHUP-LAYOUT-0051	LayOut > Window menu
+Instructor (LayOut)	strict	D8-SKETCHUP-UX-0004	LayOut > Window menu
+Paper size	statement	D8-SKETCHUP-LAYOUT-0001	LayOut > Document Setup
+Margins	strict	D8-SKETCHUP-LAYOUT-0001	LayOut > Document Setup
+Page Number	statement	D8-SKETCHUP-LAYOUT-0026	LayOut > Auto-Text
+Preferences Shortcuts (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0059	LayOut > Preferences
+Select (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0006	LayOut > Tools
+Line (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0007	LayOut > Tools
+Freehand (LayOut)	strict	D8-SKETCHUP-LAYOUT-0008	LayOut > Tools
+Arc (LayOut)	strict	D8-SKETCHUP-LAYOUT-0009	LayOut > Tools
+2 Point Arc (LayOut)	strict	D8-SKETCHUP-LAYOUT-0009	LayOut > Tools
+3 Point Arc (LayOut)	strict	D8-SKETCHUP-LAYOUT-0009	LayOut > Tools
+Pie (LayOut)	strict	D8-SKETCHUP-LAYOUT-0009	LayOut > Tools
+Rectangle (LayOut)	strict	D8-SKETCHUP-LAYOUT-0010	LayOut > Tools
+Rounded Rectangle (LayOut)	strict	D8-SKETCHUP-LAYOUT-0010	LayOut > Tools
+Polygon (LayOut)	strict	D8-SKETCHUP-LAYOUT-0011	LayOut > Tools
+Circle (LayOut)	strict	D8-SKETCHUP-LAYOUT-0011	LayOut > Tools
+Ellipse (LayOut)	strict	D8-SKETCHUP-LAYOUT-0011	LayOut > Tools
+Offset (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0013	LayOut > Tools
+Split (LayOut)	strict	D8-SKETCHUP-LAYOUT-0018	LayOut > Tools
+Join (LayOut)	strict	D8-SKETCHUP-LAYOUT-0018	LayOut > Tools
+Text (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0025	LayOut > Tools
+Label (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0028	LayOut > Tools
+Linear Dimension (LayOut)	strict	D8-SKETCHUP-LAYOUT-0029	LayOut > Tools
+Angular Dimension (LayOut)	strict	D8-SKETCHUP-LAYOUT-0030	LayOut > Tools
+Table (LayOut)	semantic	D8-SKETCHUP-LAYOUT-0033	LayOut > Tools
+Style (LayOut)	strict	D8-SKETCHUP-LAYOUT-0043	LayOut > Tools
+Pan (LayOut)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Zoom (LayOut)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Orbit (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Pan (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Zoom (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Walk (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Look Around (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Zoom Window (viewport)	strict	D8-SKETCHUP-LAYOUT-0040	LayOut > Tools
+Open with SketchUp	semantic	D8-SKETCHUP-LAYOUT-0047	LayOut > Entities
+Update Model Reference	semantic	D8-SKETCHUP-LAYOUT-0046	LayOut > Entities
+Line scale	statement	D8-SKETCHUP-LAYOUT-0043	LayOut > Entities
+Render mode Raster	semantic	D8-SKETCHUP-LAYOUT-0042	LayOut > Entities
+Render mode Vector	semantic	D8-SKETCHUP-LAYOUT-0042	LayOut > Entities
+Render mode Hybrid	semantic	D8-SKETCHUP-LAYOUT-0042	LayOut > Entities
+Auto render	strict	D8-SKETCHUP-LAYOUT-0042	LayOut > Entities
+Viewport Scene	statement	D8-SKETCHUP-LAYOUT-0039	LayOut > Entities
+Fill (shape)	strict	D8-SKETCHUP-LAYOUT-0050	LayOut > Shape Style panel
+Stroke (shape)	strict	D8-SKETCHUP-LAYOUT-0050	LayOut > Shape Style panel
+Stroke Width	statement	D8-SKETCHUP-LAYOUT-0050	LayOut > Shape Style panel
+Pattern Fill	strict	D8-SKETCHUP-LAYOUT-0051	LayOut > Shape Style panel
+Extension lines	statement	D8-SKETCHUP-LAYOUT-0029	LayOut > Dimension Style panel
+Title Blocks scrapbook	semantic	D8-SKETCHUP-LAYOUT-0037	LayOut > Scrapbooks panel
+Object snap	strict	D8-SKETCHUP-LAYOUT-0024	LayOut > Edit tools
+DWG Export Layers	semantic	D8-SKETCHUP-LAYOUT-0056	LayOut > Export
+Insert image	semantic	D8-SKETCHUP-LAYOUT-0049	LayOut > Import
+Insert SketchUp model	semantic	D8-SKETCHUP-LAYOUT-0038	LayOut > Import
+Stroke Dash style	semantic	D8-SKETCHUP-LAYOUT-0050	LayOut > Shape Style panel
+Style Builder	strict	D8-SKETCHUP-STYLEB-0001	Style Builder > Interface
+Frame Rate	statement	D8-SKETCHUP-SCENE-0004	SketchUp > Animation export
+Trimble Connect (SketchUp)	semantic	D8-SKETCHUP-EXT-0054	SketchUp > Cloud and platform
+Collaboration Bar	strict	D8-SKETCHUP-COLLAB-0001	SketchUp > Cloud and platform
+Comment tool	strict	D8-SKETCHUP-COLLAB-0004	SketchUp > Cloud and platform
+Comments panel	semantic	D8-SKETCHUP-COLLAB-0002	SketchUp > Cloud and platform
+Install Extension (RBZ)	semantic	D8-SKETCHUP-ECO-0002	SketchUp > Cloud and platform
