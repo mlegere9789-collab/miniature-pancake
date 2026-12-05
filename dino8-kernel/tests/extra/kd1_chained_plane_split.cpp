@@ -131,3 +131,21 @@ D8_EXTRA_TEST(Kd1ObliqueThenHorizontalPlaneSplitGivesExactVolumes) {
   d8test::Check(worst < 1e-9, F("halves 5.75 and 2.25 and their z = 1 halves, to 1e-9 (worst error)", worst).c_str());
   d8test::Check(std::fabs(sum - 8.0) < 1e-9, F("the four pieces add to 8", sum - 8.0).c_str());
 }
+
+// A plane through the cube's own edges: x + y = 2 contains the edges x = 2, y = 0 and x = 0, y = 2 of [0,2]^3 (normal (1,1,0)/sqrt 2, offset 2/sqrt 2). Each half is the
+// prism of the right triangle with legs 2 and 2 (area 2*2/2 = 2) and height 2: volume 4, and the two add to 8. The general boolean engine refused this cut
+// ("an edge is claimed by 3 or more fragment loops"); the exact planar route that SplitBrepByPlane now takes for an all-planar target does not.
+D8_EXTRA_TEST(Kd1PlaneThroughTheCubesOwnEdgesSplitsItIntoTwoPrismsOfVolume4) {
+  const Brep cube = Brep::Box(0, 0, 0, 2, 2, 2);
+  const double r2 = std::sqrt(2.0);
+  try {
+    const auto halves = dino8::kernel::SplitBrepByPlane(cube, Vector3d(1, 1, 0), 2.0 / r2);
+    d8test::Check(halves.first.FaceCount() > 0 && halves.second.FaceCount() > 0, "both prisms exist");
+    if (halves.first.FaceCount() == 0 || halves.second.FaceCount() == 0) return;
+    d8test::Check(Closed(halves.first) && Closed(halves.second), "both prisms are closed valid solids");
+    const double va = halves.first.VolumeOfSealedSolid(), vb = halves.second.VolumeOfSealedSolid();
+    d8test::Check(std::fabs(va - 4.0) < 1e-9 && std::fabs(vb - 4.0) < 1e-9, F("each prism has volume 4 to 1e-9 (error of the first)", va - 4.0).c_str());
+  } catch (const std::exception& e) {
+    d8test::Check(false, (std::string("the split through the cube's own edges threw: ") + e.what()).c_str());
+  }
+}
