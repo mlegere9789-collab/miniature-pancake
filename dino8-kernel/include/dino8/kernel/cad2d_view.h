@@ -94,15 +94,18 @@ struct SnapObject {
   V3 insertion;     // the insertion point (blocks, text, attributes)
   bool visible = true;
 };
-// The nearest insertion point of a block, text or attribute within `radius_px` pixels of the cursor (a pixel is `units_per_px` drawing units); lines and circles have none.
+// The nearest insertion point of a block, text or attribute inside the snap box around the cursor: a square of half side `radius_px` pixels (a pixel is `units_per_px` drawing units), edges included, measured in the
+// drawing plane (x and y); lines and circles have none. Of several points inside the box the one nearest to the cursor wins.
 inline bool NearestInsertionSnap(const std::vector<SnapObject>& objs, V3 cursor, double radius_px, double units_per_px, V3& out) {
   const double r = radius_px * units_per_px;
   double best = 1e300;
   bool found = false;
   for (const SnapObject& o : objs) {
     if (!o.visible || o.kind == SnapObject::Line || o.kind == SnapObject::Circle) continue;
-    const double d = Len(o.insertion - cursor);
-    if (d <= r && d < best) { best = d; out = o.insertion; found = true; }
+    const double dx = std::fabs(o.insertion.x - cursor.x), dy = std::fabs(o.insertion.y - cursor.y);
+    if (dx > r || dy > r) continue;
+    const double d = std::hypot(dx, dy);
+    if (d < best) { best = d; out = o.insertion; found = true; }
   }
   return found;
 }
