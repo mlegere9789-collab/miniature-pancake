@@ -98,6 +98,19 @@ D8_EXTRA_TEST(Sq13MeshSelectMirrorEdgesAndFacesFollowTheCounterparts) {
   d8test::Check(MirroredEdges(skew, {E(5, 6)}, 0).empty(), "counterpart 0.3 off: no image at the default threshold");
   d8test::Check(MirroredEdges(skew, {E(5, 6)}, 0, 1e-4, true) == Edges{E(5, 6)}, "with extend only the selection remains");
   d8test::Check(MirroredEdges(skew, {E(5, 6)}, 0, 0.5) == Edges{E(8, 9)}, "threshold 0.5 finds it");
+  // A vertex without a counterpart must not borrow one: vertex 0 (-2,-2) moved 0.3 in x leaves the vertices 0 and 4 (2,-2) without a mirror partner in x. The edges and
+  // cells that use vertex 4 or 0 have no image, whatever the vertices 0 and 1 around the missing one are joined to; the others still map.
+  Mesh skew0 = CenteredSheet(4);
+  skew0.raw().m_V[0].x += 0.3f;
+  d8test::Check(MirroredEdges(skew0, {E(3, 4)}, 0).empty() && MirroredEdges(skew0, {E(4, 9)}, 0).empty(), "edges 3-4 and 4-9 touch the vertex 4 without a counterpart: no image");
+  d8test::Check(MirroredEdges(skew0, {E(4, 9), E(5, 6)}, 0) == Edges{E(8, 9)}, "a missing image in the list does not stop the others: 5-6 still maps to 8-9");
+  d8test::Check(MirroredFaces(skew0, {3}, 0).empty(), "cell 3 has the corner 4 without a counterpart: no image");
+  d8test::Check(MirroredFaces(skew0, {3, 1}, 0) == std::vector<int>{2}, "a cell without an image does not stop the next one: cell 1 still maps to cell 2");
+  d8test::Check(MirroredFaces(skew0, {3}, 0, 0.5) == std::vector<int>{0}, "threshold 0.5 finds the counterpart of 4: cell 3 maps to cell 0");
+  // The same with vertex 3 (1,-2) moved 0.3 in y: it has no counterpart, and the edge 3-4 has no image (4 itself mirrors to the vertex 0, which is joined to 1).
+  Mesh skew3 = CenteredSheet(4);
+  skew3.raw().m_V[3].y += 0.3f;
+  d8test::Check(MirroredEdges(skew3, {E(3, 4)}, 0).empty() && MirroredEdges(skew3, {E(3, 4)}, 0, 1e-4, true) == Edges{E(3, 4)}, "vertex 3 moved: the edge 3-4 has no image (with extend only itself)");
   // Counterparts that are not joined by an edge: the diagonal A-D of two triangles (A, B, D) (A, D, C) maps to B-C, which is not an edge.
   Mesh tri;
   const float pts[4][2] = {{-1, 0}, {1, 0}, {-1, 1}, {1, 1}};
@@ -171,10 +184,41 @@ D8_EXTRA_TEST(Sq13MeshSymmetrizePlainMeshMirrorsTheSourceHalf) {
   d8test::Check(CountAt(SymmetrizeMesh(drift, 0, true, 1e-3), 0.0, 0.0, 0.0, 1e-9) == 1, "the welded seam vertex sits exactly on the plane");
   d = CountsOf(SymmetrizeMesh(drift, 0, true, 1e-9));
   d8test::Check(d.v == 16 && d.e == 24 && d.f == 10, "drift 1e-4, threshold 1e-9: not welded (V 16, E 24)");
+  // The threshold is inclusive: a seam exactly 0.5 off the plane (exact in float) is on it at threshold 0.5, not at 0.4999.
+  d = CountsOf(SymmetrizeMesh(HalfBox(0, 1, false, 0.5), 0, true, 0.5));
+  d8test::Check(d.v == 12 && d.e == 20 && d.f == 10, "seam 0.5 off, threshold 0.5: on the plane (inclusive), welded");
+  d = CountsOf(SymmetrizeMesh(HalfBox(0, 1, false, 0.5), 0, true, 0.4999));
+  d8test::Check(d.v == 16 && d.e == 24 && d.f == 10, "seam 0.5 off, threshold 0.4999: not on the plane, V 16, E 24");
   d = CountsOf(SymmetrizeMesh(HalfBox(0, 1, false, 1e-2), 0, true, 1e-3));
   d8test::Check(d.v == 16 && d.e == 24, "drift 1e-2, threshold 1e-3: not welded");
   d = CountsOf(SymmetrizeMesh(HalfBox(0, 1, false, -1e-4), 0, true, 1e-3));
   d8test::Check(d.v == 12 && d.e == 20 && d.f == 10, "a seam vertex 1e-4 on the wrong side is still on the plane at threshold 1e-3");
+  // The drifted seam is welded and put exactly on the plane for every axis and both source sides; a seam 0.5 beyond the plane on the wrong side is still on it
+  // at threshold 0.5 (inclusive) and its faces are kept.
+  for (int axis = 0; axis < 3; ++axis)
+    for (int sign : {1, -1}) {
+      const Mesh welded = SymmetrizeMesh(HalfBox(axis, sign, false, 1e-4), axis, sign > 0, 1e-3);
+      int exact = 0;
+      for (int v = 0; v < welded.raw().m_V.Count(); ++v) {
+        const double a = axis == 0 ? welded.raw().m_V[v].x : axis == 1 ? welded.raw().m_V[v].y : welded.raw().m_V[v].z;
+        if (a == 0.0) ++exact;
+      }
+      const Counts w = CountsOf(welded);
+      d8test::Check(w.v == 12 && w.e == 20 && w.f == 10 && exact == 4, W("axis %.0f sign %.0f: drift 1e-4 welded, 4 vertices exactly on the plane", axis, sign));
+      const Counts wrong = CountsOf(SymmetrizeMesh(HalfBox(axis, sign, false, -0.5), axis, sign > 0, 0.5));
+      d8test::Check(wrong.v == 12 && wrong.f == 10, W("axis %.0f sign %.0f: seam 0.5 on the wrong side, threshold 0.5: kept and welded", axis, sign));
+      const Counts wrong2 = CountsOf(SymmetrizeMesh(HalfBox(axis, sign, false, -0.5), axis, sign > 0, 0.4999));
+      d8test::Check(wrong2.f == 2 && wrong2.v == 8, "seam 0.5 on the wrong side, threshold 0.4999: only the far face (4 vertices) qualifies, it and its image remain (V 8, F 2)");
+    }
+  // An unused vertex in front of the used ones does not stop the numbering of the rest.
+  Mesh loose_first;
+  loose_first.raw().m_V.Append(ON_3fPoint(9, 9, 9));
+  loose_first.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+  loose_first.raw().m_V.Append(ON_3fPoint(1, 0, 0));
+  loose_first.raw().m_V.Append(ON_3fPoint(1, 1, 0));
+  AddTri(loose_first, 1, 2, 3);
+  const Mesh lf = SymmetrizeMesh(loose_first, 0, true);
+  d8test::Check(lf.raw().m_V.Count() == 5 && lf.raw().m_F.Count() == 2 && Near(TotalArea(lf), 1.0, 1e-6), "a loose vertex before the face vertices is dropped, the rest is kept: V 5, F 2");
   // A triangle with one vertex on the plane: A(0,0,0) B(1,0,0) C(1,1,0) -> two triangles sharing A, mirror B'(-1,0,0), C'(-1,1,0), both facing +z.
   Mesh tri;
   tri.raw().m_V.Append(ON_3fPoint(0, 0, 0));

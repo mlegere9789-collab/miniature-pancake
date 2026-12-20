@@ -117,6 +117,16 @@ D8_EXTRA_TEST(Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly) {
   const Mesh twice = FlipQuadTessellation(m, {2, 2, 2});
   d8test::Check(Ring(twice, 2) == std::vector<int>({2, 1, 0, 3}) && Ring(twice, 0) == Ring(m, 0), "a face listed three times in one call is turned once");
   d8test::Check(Ring(FlipQuadTessellation(m, {}), 0) == Ring(m, 0), "an empty list changes nothing");
+  // A triangle in the middle of the list does not stop the quads after it.
+  const Mesh mixed = FlipQuadTessellation(m, {0, 1, 2});
+  d8test::Check(Ring(mixed, 0) == std::vector<int>({1, 2, 3, 0}) && Ring(mixed, 1) == Ring(m, 1) && Ring(mixed, 2) == std::vector<int>({2, 1, 0, 3}), "faces 0, 1, 2 listed: both quads turn, the triangle between them stays");
+  // Cached normals of the result are dropped (they would describe the old corner order).
+  Mesh cached = one;
+  cached.raw().ComputeFaceNormals();
+  cached.raw().ComputeVertexNormals();
+  d8test::Check(cached.raw().m_FN.Count() == 1 && cached.raw().m_N.Count() == 4, "fixture: cached face and vertex normals exist");
+  const Mesh dropped = FlipQuadTessellation(cached, {0});
+  d8test::Check(dropped.raw().m_FN.Count() == 0 && dropped.raw().m_N.Count() == 0, "the result carries no cached normals");
   // A closed planar box: all six quads flipped keeps the solid.
   const Mesh box = QuadBox(0, 0, 0, 1, 2, 3);
   const Mesh fbox = FlipQuadTessellation(box, {0, 1, 2, 3, 4, 5});
@@ -224,6 +234,15 @@ D8_EXTRA_TEST(Sq13MeshMergeByDistanceHonoursSelectionAndUnselected) {
   AddTri(deg, 0, 1, 4);
   const Mesh dm = MergeVerticesByDistance(deg, 0.001);
   d8test::Check(dm.raw().m_V.Count() == 3 && dm.raw().m_F.Count() == 1 && QuadsIn(dm) == 0, "neighbour corners merge: the quad becomes a triangle, the collapsed triangle goes, its apex is dropped");
+  // The last and the first corner merge (the closing edge of the ring): the quad becomes a triangle as well.
+  Mesh wrap;
+  wrap.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+  wrap.raw().m_V.Append(ON_3fPoint(1, 0, 0));
+  wrap.raw().m_V.Append(ON_3fPoint(1, 1, 0));
+  wrap.raw().m_V.Append(ON_3fPoint(0.0004f, 0, 0));
+  AddQuad(wrap, 0, 1, 2, 3);
+  const Mesh wm = MergeVerticesByDistance(wrap, 0.001);
+  d8test::Check(wm.raw().m_V.Count() == 3 && wm.raw().m_F.Count() == 1 && QuadsIn(wm) == 0 && Near(TotalArea(wm), 0.5, 1e-6), "last and first corner merge: the quad becomes the triangle (0,0) (1,0) (1,1) of area 1/2");
   Mesh pinch;
   pinch.raw().m_V.Append(ON_3fPoint(0, 0, 0));
   pinch.raw().m_V.Append(ON_3fPoint(1, 0, 0));
@@ -266,6 +285,9 @@ D8_EXTRA_TEST(Sq13MeshMergeAtPointFirstLastUsesTheListOrder) {
   d8test::Check(CountAt(first3, 2, 0, 0, 1e-6) == 1 && CountAt(first3, 1, 0, 0, 1e-6) == 0, "list {2, 0, 1}, First: at vertex 2");
   const Mesh centre = MergeVerticesAt(sheet, {0, 1}, MergeTarget::Center);
   d8test::Check(CountAt(centre, 0.5, 0, 0, 1e-6) == 1 && CountAt(centre, 0, 0, 0, 1e-6) == 0, "Center: the mean (0.5, 0, 0)");
+  // Opposite corners of a cell (0 and 4) merged: that cell would touch the merged vertex twice apart from itself, it is removed; the other three stay quads.
+  const Mesh diag = MergeVerticesAt(sheet, {0, 4}, MergeTarget::Point, P);
+  d8test::Check(diag.raw().m_V.Count() == 8 && diag.raw().m_F.Count() == 3 && QuadsIn(diag) == 3 && CountAt(diag, 7, 8, 9, 1e-6) == 1, "merging opposite corners 0 and 4 of a cell removes that cell (V 8, three quads)");
   const Mesh lone = MergeVerticesAt(sheet, {4}, MergeTarget::Point, P);
   d8test::Check(lone.raw().m_V.Count() == 9 && lone.raw().m_F.Count() == 4 && CountAt(lone, 7, 8, 9, 1e-6) == 1 && CountAt(lone, 1, 1, 0, 1e-6) == 0, "one listed vertex moves to the point");
   d8test::Check(Throws([&] { MergeVerticesAt(sheet, {}, MergeTarget::Point, P); }) && Throws([&] { MergeVerticesAt(sheet, {9}, MergeTarget::First); }) && Throws([&] { MergeVerticesAt(sheet, {-1}, MergeTarget::Last); }),
@@ -308,6 +330,11 @@ D8_EXTRA_TEST(Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals) {
   const Mesh w = ShrinkFattenMesh(tet, d, {1.0, 0.0, -1.0, 2.0});
   d8test::Check(Vtx(w, 0).DistanceTo(Vtx(f, 0)) < 1e-6 && Vtx(w, 1).DistanceTo(Point3d(4, 0, 0)) < 1e-6 && Vtx(w, 2).DistanceTo(Point3d(0, 3 - d, 0)) < 1e-5 && Vtx(w, 3).DistanceTo(Point3d(0, 0, 2 + 2 * d)) < 1e-5,
                 "weights 1, 0, -1, 2: A as before, B stays, C goes the other way, D twice as far");
+  // Weights and even thickness together: each step is d * weight / c.
+  const Mesh we = ShrinkFattenMesh(tet, d, {1.0, 0.0, -1.0, 2.0}, true);
+  d8test::Check(Vtx(we, 0).DistanceTo(Point3d(-9.0 * d / 13.0, -12.0 * d / 13.0, -18.0 * d / 13.0)) < 1e-5 && Vtx(we, 1).DistanceTo(Point3d(4, 0, 0)) < 1e-6 &&
+                    Vtx(we, 2).DistanceTo(Point3d(0, 3 - d * 3.0 * s61 / 4.0, 0)) < 1e-4 && Vtx(we, 3).DistanceTo(Point3d(0, 0, 2 + d * s61)) < 1e-4,
+                "weights 1, 0, -1, 2 with even thickness: A as before, B stays, C goes back by d 3 sqrt 61 / 4, D forward by d sqrt 61");
   // Faces and vertex count unchanged.
   d8test::Check(f.raw().m_V.Count() == 4 && f.raw().m_F.Count() == 4 && Ring(f, 3) == Ring(tet, 3), "faces and vertex order are kept");
 

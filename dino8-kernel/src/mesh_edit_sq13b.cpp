@@ -206,4 +206,43 @@ Mesh MakeUvSphereMesh(int segments, int rings, double radius) {
   return out;
 }
 
+MeshEdgeRing EdgeRingThrough(const Mesh& mesh, int a, int b) {
+  const std::vector<std::vector<int>> rings = Rings(mesh);
+  std::map<MeshEdgeKey, std::vector<int>> faces_of;
+  for (size_t f = 0; f < rings.size(); ++f)
+    for (size_t k = 0; k < rings[f].size(); ++k) faces_of[Key(rings[f][k], rings[f][(k + 1) % rings[f].size()])].push_back(static_cast<int>(f));
+  const MeshEdgeKey start = Key(a, b);
+  if (!faces_of.count(start)) Bad("EdgeRingThrough", "edge is not in the mesh");
+  // The edge of quad f opposite the edge `e` (which must be one of its edges).
+  const auto opposite = [&](int f, const MeshEdgeKey& e) {
+    const std::vector<int>& r = rings[static_cast<size_t>(f)];
+    for (size_t k = 0; k < 4; ++k)
+      if (Key(r[k], r[(k + 1) % 4]) == e) return Key(r[(k + 2) % 4], r[(k + 3) % 4]);
+    return e;
+  };
+  MeshEdgeRing out;
+  std::set<MeshEdgeKey> seen{start};
+  // Walk away from the start edge across each of its faces in turn.
+  for (int first : faces_of[start]) {
+    int f = first;
+    MeshEdgeKey e = start;
+    while (true) {
+      if (rings[static_cast<size_t>(f)].size() != 4) break;
+      const MeshEdgeKey next = opposite(f, e);
+      if (next == start) {
+        out.closed = true;
+        break;
+      }
+      if (!seen.insert(next).second) break;
+      const std::vector<int>& fl = faces_of[next];
+      if (fl.size() != 2) break;
+      f = fl[0] == f ? fl[1] : fl[0];
+      e = next;
+    }
+  }
+  out.edges.assign(seen.begin(), seen.end());
+  return out;
+}
+
 }  // namespace dino8::kernel
+

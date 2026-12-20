@@ -98,6 +98,17 @@ D8_EXTRA_TEST(Sq13MeshSelectInteriorFacesFindsTheInnerWalls) {
   // Faces 3 + 6 * c and 4 + 6 * c are x = c and x = c + 1: the wall x = 1 is face 4 (cube 0, +x) and face 9 (cube 1, -x).
   const std::vector<int> inner = InteriorMeshFaces(joined);
   d8test::Check(Is(inner, {4, 9}), "the two coincident wall faces 4 and 9 are interior");
+  // A single wall in a box: the same vertices, the two coincident wall faces replaced by ONE wall quad. Each of its edges lies on the wall and on the two
+  // side faces that meet there: exactly 3 faces (the threshold is 3, not 4). The side half-faces have only one such edge each.
+  Mesh tee;
+  for (int v = 0; v < joined.raw().m_V.Count(); ++v) tee.raw().m_V.Append(joined.raw().m_V[v]);
+  for (int f = 0; f < joined.raw().m_F.Count(); ++f) {
+    if (f == 4 || f == 9) continue;
+    const std::vector<int> r = Ring(joined, f);
+    AddQuad(tee, r[0], r[1], r[2], r[3]);
+  }
+  AddQuad(tee, id(1, 0, 0), id(1, 1, 0), id(1, 1, 1), id(1, 0, 1));
+  d8test::Check(tee.raw().m_F.Count() == 11 && Is(InteriorMeshFaces(tee), {10}), "one wall in a box: only the wall (edges of exactly 3 faces) is interior");
   const Mesh one = QuadBox(0, 0, 0, 1, 1, 1);
   d8test::Check(InteriorMeshFaces(one).empty(), "a single cube has no interior face");
   d8test::Check(InteriorMeshFaces(FlatSheet(3, 1.0)).empty(), "an open sheet has no interior face");
@@ -219,4 +230,63 @@ D8_EXTRA_TEST(Sq13MeshAddUvSphereHasTheClosedFormBands) {
   d8test::Check(oct.raw().m_V.Count() == 6 && oct.raw().m_F.Count() == 8 && Near(SignedVolume(oct), 4.0 / 3.0, 1e-5) && Near(TotalArea(oct), 4.0 * std::sqrt(3.0), 1e-5), "4 segments, 2 rings: the octahedron of volume 4/3 and area 4 sqrt 3");
   d8test::Check(Throws([] { MakeUvSphereMesh(2, 4, 1.0); }) && Throws([] { MakeUvSphereMesh(8, 1, 1.0); }) && Throws([] { MakeUvSphereMesh(8, 4, 0.0); }) && Throws([] { MakeUvSphereMesh(8, 4, -1.0); }) && Throws([] { MakeUvSphereMesh(8, 4, std::nan("")); }),
                 "fewer than 3 segments, fewer than 2 rings or a bad radius is refused");
+}
+
+// Edge Ring Select (D8-BLENDER-MESH-0036).
+// Clause list: (1) the ring of an edge is the edges reached by stepping across quads to the opposite edge, in both directions from an interior edge and in the one
+// direction from a boundary edge; (2) the start edge is included; (3) a ring that comes back to its start is closed; (4) the walk stops at a triangle, at a boundary
+// edge and at an edge of three faces (that edge is listed but not crossed); (5) the key order of the edge does not matter; (6) an edge not in the mesh is refused.
+// Oracle: on the 4 x 4 cell sheet (vertex id 5 j + i) the ring of the horizontal edge (1, j)-(2, j) is the column of 5 horizontal edges at i = 1 and the ring of the vertical edge
+// (i, 1)-(i, 2) the row of 5 vertical edges at j = 1; an open 8-sided tube has the closed ring of 8 vertical edges and the open ring of 2 edges for a rim edge; the three edges parallel
+// to an axis of a cube form a closed ring of 4.
+D8_EXTRA_TEST(Sq13MeshEdgeRingSelectCrossesOppositeEdgesOfQuads) {
+  const Mesh sheet = FlatSheet(4, 1.0);
+  const auto V = [](int i, int j) { return 5 * j + i; };
+  Edges column, row;
+  for (int j = 0; j <= 4; ++j) column.push_back(E(V(1, j), V(2, j)));
+  for (int i = 0; i <= 4; ++i) row.push_back(E(V(i, 1), V(i, 2)));
+  std::sort(column.begin(), column.end());
+  std::sort(row.begin(), row.end());
+  const MeshEdgeRing bottom = EdgeRingThrough(sheet, V(1, 0), V(2, 0));
+  d8test::Check(bottom.edges == column && !bottom.closed, "boundary edge (1,0)-(2,0): the 5 horizontal edges of the column i = 1, open");
+  const MeshEdgeRing middle = EdgeRingThrough(sheet, V(1, 2), V(2, 2));
+  d8test::Check(middle.edges == column && !middle.closed, "interior edge (1,2)-(2,2): the same column, both directions");
+  d8test::Check(EdgeRingThrough(sheet, V(2, 2), V(1, 2)).edges == column, "the key order does not matter");
+  const MeshEdgeRing vert = EdgeRingThrough(sheet, V(3, 1), V(3, 2));
+  d8test::Check(vert.edges == row && !vert.closed, "vertical edge (3,1)-(3,2): the 5 vertical edges of the row j = 1");
+  // Open 8-sided tube: bottom ring 0..7, top ring 8..15, quad i = (i, i + 1, 8 + i + 1, 8 + i).
+  Mesh tube;
+  for (int z = 0; z < 2; ++z)
+    for (int i = 0; i < 8; ++i) tube.raw().m_V.Append(ON_3fPoint(float(std::cos(kPi * i / 4.0)), float(std::sin(kPi * i / 4.0)), float(z)));
+  for (int i = 0; i < 8; ++i) AddQuad(tube, i, (i + 1) % 8, 8 + (i + 1) % 8, 8 + i);
+  Edges verticals;
+  for (int i = 0; i < 8; ++i) verticals.push_back(E(i, 8 + i));
+  std::sort(verticals.begin(), verticals.end());
+  const MeshEdgeRing around = EdgeRingThrough(tube, 0, 8);
+  d8test::Check(around.edges == verticals && around.closed, "tube: the ring of a vertical edge is the 8 vertical edges, closed");
+  const MeshEdgeRing rim = EdgeRingThrough(tube, 0, 1);
+  d8test::Check(rim.edges == (Edges{E(0, 1), E(8, 9)}) && !rim.closed, "tube: a rim edge reaches the opposite rim edge and stops at the boundary");
+  // Cube: the 4 edges parallel to x (ids x + 2 y + 4 z): 0-1, 2-3, 4-5, 6-7.
+  const Mesh cube = QuadBox(0, 0, 0, 1, 1, 1);
+  const MeshEdgeRing cr = EdgeRingThrough(cube, 0, 1);
+  d8test::Check(cr.edges == (Edges{E(0, 1), E(2, 3), E(4, 5), E(6, 7)}) && cr.closed, "cube: the ring of the edge 0-1 is the 4 edges parallel to it, closed");
+  // A triangle stops the walk: replace the cell (0,1) of the 2 x 2 sheet (vertex id 3 j + i) by two triangles.
+  Mesh tri;
+  for (int j = 0; j < 3; ++j)
+    for (int i = 0; i < 3; ++i) tri.raw().m_V.Append(ON_3fPoint(float(i), float(j), 0.0f));
+  AddQuad(tri, 0, 1, 4, 3);
+  AddQuad(tri, 1, 2, 5, 4);
+  AddTri(tri, 3, 4, 7);
+  AddTri(tri, 3, 7, 6);
+  AddQuad(tri, 4, 5, 8, 7);
+  d8test::Check(EdgeRingThrough(tri, 0, 1).edges == (Edges{E(0, 1), E(3, 4)}), "triangle above: the ring from 0-1 reaches the edge 3-4 and stops at the triangle");
+  d8test::Check(EdgeRingThrough(tri, 3, 4).edges == (Edges{E(0, 1), E(3, 4)}), "starting at 3-4 (a quad below and a triangle above) the ring is the same pair");
+  d8test::Check(EdgeRingThrough(tri, 1, 2).edges == (Edges{E(1, 2), E(4, 5), E(7, 8)}), "the column on the right is not interrupted: 1-2, 4-5, 7-8");
+  // An edge of three faces is listed but not crossed: glue an extra quad on the edge 3-4 of the plain 2 x 2 sheet.
+  Mesh tee = FlatSheet(2, 1.0);
+  tee.raw().m_V.Append(ON_3fPoint(0, 1, 1));
+  tee.raw().m_V.Append(ON_3fPoint(1, 1, 1));
+  AddQuad(tee, 3, 4, 10, 9);
+  d8test::Check(EdgeRingThrough(tee, 0, 1).edges == (Edges{E(0, 1), E(3, 4)}), "an edge shared by three faces ends the ring (it is listed, not crossed)");
+  d8test::Check(Throws([&] { EdgeRingThrough(sheet, 0, 6); }) && Throws([&] { EdgeRingThrough(sheet, 0, 99); }), "an edge that is not in the mesh is refused");
 }

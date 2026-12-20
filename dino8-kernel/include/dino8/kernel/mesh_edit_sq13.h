@@ -52,7 +52,7 @@ Mesh MakeGridMesh(int x_cells = 10, int y_cells = 10, double size = 2.0);
 
 // Flip Quad Tessellation: every listed quad (corners a b c d) is rewritten as (b c d a): it is the same polygon with the same winding, but the
 // triangle split diagonal a-c becomes b-d. Triangles, unlisted faces, vertices and the face order are unchanged; a face listed twice is turned
-// once. Throws std::invalid_argument for a face out of range.
+// once. Cached face and vertex normals of the result are dropped. Throws std::invalid_argument for a face out of range.
 Mesh FlipQuadTessellation(const Mesh& mesh, const std::vector<int>& faces);
 
 // Select More / Select Less on an edge selection (sorted edge keys in and out; an edge key lists the smaller vertex id first). Without

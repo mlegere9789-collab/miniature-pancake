@@ -42,4 +42,14 @@ std::vector<MeshEdgeKey> RegionBoundaryEdges(const Mesh& mesh, const std::vector
 // quads, all wound outward. Throws std::invalid_argument for fewer than 3 segments, fewer than 2 rings or a radius that is not finite and positive.
 Mesh MakeUvSphereMesh(int segments = 32, int rings = 16, double radius = 1.0);
 
+// Edge Ring Select: the edges reached from the edge (a, b) by stepping across quads to the opposite edge, in both directions. The edge (p0 p1) of a quad
+// (p0 p1 p2 p3) is opposite (p3 p2). The edge reached across a quad is listed; the walk goes on across it only when it has exactly two faces and stops at a boundary edge, at an edge of
+// three or more faces and at a face that is not a quad. The start edge is left across every face it has. `closed` is true when the walk comes back to the start edge. The edges are returned sorted. Throws
+// std::invalid_argument for an edge that is not in the mesh.
+struct MeshEdgeRing {
+  std::vector<MeshEdgeKey> edges;
+  bool closed = false;
+};
+MeshEdgeRing EdgeRingThrough(const Mesh& mesh, int a, int b);
+
 }  // namespace dino8::kernel
