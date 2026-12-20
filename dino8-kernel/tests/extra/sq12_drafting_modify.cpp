@@ -339,6 +339,9 @@ D8_EXTRA_TEST(Sq12DraftingTextOrientation) {
     s12::TorientReadable(one);
     d8test::Check(Near(one[0].rot_deg, r.out, 1e-9) && NearP(middle(one[0]), m0.x, m0.y, 1e-9), (std::string("readable: ") + std::to_string(r.in) + " becomes " + std::to_string(r.out) + " about the same middle").c_str());
   }
+  // the rotation rule on its own (degrees reduced to 0..360 first): above 90 up to and including 270 is turned by 180, the result is again in 0..360
+  for (const R& r : {R{91, 271}, R{100, 280}, R{200, 20}, R{180, 0}, R{270, 90}, R{0, 0}, R{90, 90}, R{271, 271}, R{359, 359}, R{-45, 315}, R{450, 90}, R{-100, 80}, R{540, 0}, R{630, 90}, R{0.5, 0.5}, R{-0.5, 359.5}, R{720, 0}, R{360, 0}, R{90.5, 270.5}, R{269.5, 89.5}, R{270.5, 270.5}})
+    d8test::Check(Near(s12::ReadableRotation(r.in), r.out, 1e-9), (std::string("the readable rotation of ") + std::to_string(r.in) + " is " + std::to_string(r.out)).c_str());
   // the text that is already readable keeps its insertion point exactly
   v = {make(c2::TextKind::Text, 7, 8, 0), make(c2::TextKind::Text, 7, 8, 90)};
   s12::TorientReadable(v);
@@ -353,6 +356,11 @@ D8_EXTRA_TEST(Sq12DraftingTextOrientation) {
   v = {make(c2::TextKind::Text, 1, 1, 10)};
   s12::TorientAbsolute(v, 725);
   d8test::Check(Near(v[0].rot_deg, 5), "absolute 725 is 5");
+  for (const R& r : {R{450, 90}, R{360, 0}, R{-0.5, 359.5}, R{1080.5, 0.5}, R{-450, 270}, R{0, 0}}) {
+    v = {make(c2::TextKind::Text, 1, 1, 10)};
+    s12::TorientAbsolute(v, r.in);
+    d8test::Check(Near(v[0].rot_deg, r.out, 1e-9), (std::string("absolute ") + std::to_string(r.in) + " is " + std::to_string(r.out)).c_str());
+  }
   v = {make(c2::TextKind::Text, 10, 5, 180, 2, 2)};
   s12::TorientReadable(v);
   d8test::Check(Near(v[0].rot_deg, 0) && NearP(v[0].ins, 14, 6), "top-right justification: insertion (14,6)");
