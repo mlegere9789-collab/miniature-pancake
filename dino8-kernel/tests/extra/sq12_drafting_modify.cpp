@@ -417,6 +417,7 @@ D8_EXTRA_TEST(Sq12DraftingTextOrientation) {
 // Engineering units: one paper inch stands for 1 / (12 z) feet. Other units: the ratio again.
 //  z = 1/48: ratio 1:48; 12/48 = 1/4 inch: 1/4" = 1'-0"; engineering 1/(12/48) = 4 feet: 1" = 4'.
 //  1/96 -> 1/8"; 1/24 -> 1/2"; 1/16 -> 3/4"; 1/12 -> 1"; 1/8 -> 1 1/2"; 1/4 -> 3"; 1/192 -> 1/16"; 1/384 -> 1/32"; 1/768 -> 1/64"; 1 -> 12"; 2 -> 24".
+//  4.0005/768: 12 z = 4.0005/64 inch, 0.0005/64 inch away from the multiple 4/64 = 1/16: not a multiple of 1/64, so the ratio 768/4.0005 = 191.976003 (6 decimals) stands.
 //  1/50: 12/50 = 0.24 inch = 15.36/64: not a multiple of 1/64, so the ratio 1:50 stands. Engineering 1/240 -> 1" = 20'; 1/120 -> 10'; 1/30 -> 2.5'; 1/12 -> 1'.
 //  plain: 1/50 -> 1:50; 0.5 -> 1:2; 2 -> 2:1; 1 -> 1:1; 0.08 -> 1:12.5; 2.5 -> 2.5:1.
 D8_EXTRA_TEST(Sq12DraftingViewportScaleText) {
@@ -425,7 +426,8 @@ D8_EXTRA_TEST(Sq12DraftingViewportScaleText) {
   const A arch[] = {{1.0 / 48, "1:48", "1/4\" = 1'-0\""}, {1.0 / 96, "1:96", "1/8\" = 1'-0\""}, {1.0 / 24, "1:24", "1/2\" = 1'-0\""}, {1.0 / 16, "1:16", "3/4\" = 1'-0\""},
                     {1.0 / 12, "1:12", "1\" = 1'-0\""}, {1.0 / 8, "1:8", "1 1/2\" = 1'-0\""}, {1.0 / 4, "1:4", "3\" = 1'-0\""}, {1.0 / 192, "1:192", "1/16\" = 1'-0\""},
                     {1.0 / 384, "1:384", "1/32\" = 1'-0\""}, {1.0 / 768, "1:768", "1/64\" = 1'-0\""}, {1.0, "1:1", "12\" = 1'-0\""}, {2.0, "2:1", "24\" = 1'-0\""},
-                    {1.0 / 50, "1:50", "1:50"}, {1.0 / 3, "1:3", "4\" = 1'-0\""}};
+                    {1.0 / 50, "1:50", "1:50"}, {1.0 / 3, "1:3", "4\" = 1'-0\""},
+                    {4.0005 / 768, "1:191.976003", "1:191.976003"}};
   for (const A& a : arch) {
     const s12::ScaleReport r = s12::ViewportScaleText(a.z, SU::Architectural);
     d8test::Check(r.ok && r.ratio == a.ratio && r.text == a.arch, (std::string("architectural ") + a.ratio + " -> " + a.arch).c_str());
