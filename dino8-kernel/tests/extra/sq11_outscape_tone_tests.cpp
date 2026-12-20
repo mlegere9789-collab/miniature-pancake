@@ -50,6 +50,13 @@ D8_EXTRA_TEST(Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder
   Chk(Near(os::FilmicToneMap(0.05, soft), 0.064978, 1e-6) && os::FilmicToneMap(0.05, soft) > 0.05, "filmic: toe 0.8 lifts 0.05 to 0.064978, above the straight line");
   Chk(Near(os::FilmicToneMap(0.02, soft), 0.032021, 1e-6) && os::FilmicToneMap(0.02, soft) > 0.02, "filmic: toe 0.8 lifts 0.02 to 0.032021");
   Chk(Near(os::FilmicToneMap(0.05, hard), 0.016444, 1e-6) && Near(os::FilmicToneMap(0.02, hard), 0.002242, 1e-6), "filmic: toe 2 crushes harder, 0.016444 and 0.002242");
+  {
+    const double h = 1e-5;
+    auto slope = [&](double x, const os::FilmicCurve& c) { return (os::FilmicToneMap(x + h, c) - os::FilmicToneMap(x - h, c)) / (2 * h); };
+    Chk(Near(slope(0.18, def), 1.06813, 2e-4), "filmic: the slope at middle grey 0.18 is 1.0681 with the default toe, close to 1");
+    Chk(Near(slope(0.18, soft), 0.95552, 2e-4) && Near(slope(0.18, hard), 1.18824, 2e-4), "filmic: the slope at middle grey is 0.9555 for toe 0.8 and 1.1882 for toe 2");
+    Chk(slope(0.18, def) > 0.9 && slope(0.18, def) < 1.15 && slope(0.3, def) > 0.9999999 && slope(0.3, def) < 1.0000001, "filmic: slope within 0.9 to 1.15 at middle grey and 1 across the middle");
+  }
   Chk(Near(os::FilmicToneMap(0.1, def), 0.086988, 1e-6) && Near(os::FilmicToneMap(0.18, def), 0.178995, 1e-6), "filmic: 0.1 gives 0.086988 and middle grey 0.18 gives 0.178995");
   for (double x : {0.001, 0.02, 0.05, 0.1, 0.18, 0.219}) {
     Chk(Near(os::FilmicToneMap(x, straight), x, 1e-12), "filmic: toe 1 leaves the dark end straight at " + std::to_string(x));
@@ -270,6 +277,7 @@ D8_EXTRA_TEST(Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage) {
   Chk(Near(toXyz.a[1][0], 0.2126, 5e-5) && Near(toXyz.a[1][1], 0.7152, 5e-5) && Near(toXyz.a[1][2], 0.0722, 5e-5), "greyscale: the Y row of the Rec.709 matrix is 0.2126, 0.7152, 0.0722");
   const os::Rgb3 r = os::GreyscaleDisplay({1, 0, 0}), g = os::GreyscaleDisplay({0, 1, 0}), b = os::GreyscaleDisplay({0, 0, 1});
   Chk(r.r == r.g && r.g == r.b && Near(r.r, 0.49844, 2e-5), "greyscale: pure red gives grey 0.49844 in every channel");
+  Chk(Near(SrgbDecode(r.r), 0.2126, 1e-9) && Near(SrgbDecode(g.g), 0.7152, 1e-9) && Near(SrgbDecode(b.b), 0.0722, 1e-9), "greyscale: pure red keeps the linear luminance 0.2126 (green 0.7152, blue 0.0722)");
   Chk(g.r == g.g && g.g == g.b && Near(g.g, 0.86248, 2e-5), "greyscale: pure green gives grey 0.86248");
   Chk(b.r == b.g && b.g == b.b && Near(b.b, 0.29789, 2e-5), "greyscale: pure blue gives grey 0.29789");
   const os::Rgb3 w = os::GreyscaleDisplay({1, 1, 1}), k = os::GreyscaleDisplay({0, 0, 0});

@@ -78,6 +78,8 @@ D8_EXTRA_TEST(Sq11OutscapeSoundPansLeftAndRightWithEqualPower) {
   // geometry: listener at the origin, facing north (0,1): left is -x, right is +x
   os::StereoGain g = os::SourceStereoGains(0, 0, 0, 0, 1, -5, 0, 0, 1.0);
   Chk(Near(g.left, 0.2, 1e-12) && Near(g.right, 0.0, 1e-12), "sound: a source 5 m to the left of a north-facing listener is all left at 0.2");
+  g = os::SourceStereoGains(0, 0, 0, 0, 1, -1, 0, 0, 1.0);
+  Chk(Near(g.left, 1.0, 1e-12) && Near(g.right, 0.0, 1e-12), "sound: a source 1 m to the left (at the reference distance) has left gain 1 and right gain 0");
   g = os::SourceStereoGains(0, 0, 0, 0, 1, 5, 0, 0, 1.0);
   Chk(Near(g.left, 0.0, 1e-12) && Near(g.right, 0.2, 1e-12), "sound: a source 5 m to the right is all right at 0.2");
   g = os::SourceStereoGains(0, 0, 0, 0, 1, 0, 5, 0, 1.0);

@@ -35,6 +35,7 @@ bool Same(const std::vector<os::Pt2>& a, const std::vector<os::Pt2>& b) {
 // non-finite density or area is refused with -1 (no points); the count of a larger rectangle equals the sum of the counts of the halves
 // for a whole-number product.
 D8_EXTRA_TEST(Sq11OutscapeScatterCountIsDensityTimesArea) {
+  Chk(os::ScatterCount(50.0, 10.0) == 500 && os::ScatterInRect(0, 0, 5.0, 2.0, 50.0, 7).size() == 500, "scatter: a 10 m2 patch at 50 per m2 holds 500 blades");
   Chk(os::ScatterCount(25.0, 0.4) == 10, "scatter: 25 per m2 over 0.4 m2 is 10 blades");
   Chk(os::ScatterCount(4.0, 2.5) == 10, "scatter: 4 per m2 over 2.5 m2 is 10");
   Chk(os::ScatterCount(3.5, 1.0) == 4, "scatter: 3.5 rounds up to 4");
@@ -88,6 +89,7 @@ D8_EXTRA_TEST(Sq11OutscapeScatterWithASeedIsRepeatableAndUniform) {
     }
     Chk(ok, "scatter: point i is built from reference outputs 2i and 2i+1");
   }
+  Chk(Same(os::ScatterInRect(0, 0, 5.0, 2.0, 50.0, 7), os::ScatterInRect(0, 0, 5.0, 2.0, 50.0, 7)), "scatter: two scatters with seed 7 are identical");
   const std::vector<os::Pt2> a = os::ScatterInRect(0.0, 0.0, 10.0, 10.0, 2.0, 42), a2 = os::ScatterInRect(0.0, 0.0, 10.0, 10.0, 2.0, 42);
   Chk(a.size() == 200 && Same(a, a2), "scatter: the same seed gives bitwise the same 200 points");
   const std::vector<os::Pt2> o = os::ScatterInRect(0.0, 0.0, 10.0, 10.0, 2.0, 43);

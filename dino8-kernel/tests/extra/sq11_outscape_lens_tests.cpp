@@ -164,6 +164,28 @@ D8_EXTRA_TEST(Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount) {
     Chk(dRot < 1e-12, "aperture: the " + std::to_string(n) + "-blade kernel repeats under the n-fold rotation");
     if (n % 2 == 1 || n >= 3) Chk(dHalf > 1e-4 || n % 2 == 0, "aperture: an odd polygon turned by half a step is a different kernel");
   }
+  // a point of light out of focus with six blades has a hexagon outline: the lit pixels follow the cross-product test of the hexagon, away from its edge
+  {
+    const int Wd = 81, Hd = 81;
+    std::vector<double> pt(static_cast<size_t>(Wd) * Hd, 0.0);
+    pt[40 * Wd + 40] = 1000.0;
+    const std::vector<double> hex = os::BokehBlur(pt, Wd, Hd, 25.0, 6, 0.0);
+    bool outline = true;
+    int litInside = 0;
+    for (int y = 0; y < Hd; ++y)
+      for (int x = 0; x < Wd; ++x) {
+        const double px = x - 40.0, py = y - 40.0;
+        const bool inCore = RefInsidePolygon(px * 1.045, py * 1.045, 25.0, 6, 0.0), outFar = !RefInsidePolygon(px * 0.955, py * 0.955, 25.0, 6, 0.0);
+        const double v = hex[static_cast<size_t>(y) * Wd + x];
+        if (inCore) { ++litInside; if (!(v > 0.0)) outline = false; }
+        if (outFar && v != 0.0) outline = false;
+      }
+    Chk(outline && litInside > 1000, "aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it");
+    const std::vector<double> disc = os::BokehBlur(pt, Wd, Hd, 25.0, 0, 0.0);
+    // the hexagon has corners where the disc does not reach: along the corner direction (x axis) the hexagon is lit out to R, the disc too, but at 30 degrees the hexagon ends at R cos(30 degrees)
+    const double ax = 40.0 + 24.0 * std::cos(kPi / 6.0), ay = 40.0 + 24.0 * std::sin(kPi / 6.0);
+    Chk(disc[static_cast<size_t>(ay) * Wd + static_cast<size_t>(ax)] > 0.0 && hex[static_cast<size_t>(ay) * Wd + static_cast<size_t>(ax)] == 0.0, "aperture: where the hexagon is flat (30 degrees off a corner) it stops short of the disc");
+  }
   Chk(std::fabs(0.5 * 3 * std::sin(2.0 * kPi / 3) - 1.299038) < 1e-5 && std::fabs(0.5 * 4 * std::sin(2.0 * kPi / 4) - 2.0) < 1e-12 && std::fabs(0.5 * 6 * std::sin(2.0 * kPi / 6) - 2.598076) < 1e-5,
       "aperture: the areas of the triangle, square and hexagon are 1.299 R^2, 2 R^2, 2.598 R^2");
   // rotation: the first corner of the triangle points along the rotation angle
@@ -323,6 +345,7 @@ D8_EXTRA_TEST(Sq11OutscapeUnsharpMaskSteepensEdgesAndLeavesFlatRegionsAlone) {
 D8_EXTRA_TEST(Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth) {
   const os::CameraPose north = os::LookAtFrame({0, 0, 0}, {0, 10, 0}, 0.0);
   Chk(Near(os::FocusDistanceOfPoint(north, {0, 5, 0}), 5.0, 1e-12), "focus: a point 5 m straight ahead gives 5");
+  Chk(Near(os::FocusDistanceOfPoint(north, {0, 6, 0}), 6.0, 1e-12), "focus: a point picked at 6 m reads 6 m");
   Chk(Near(os::FocusDistanceOfPoint(north, {3, 5, 2}), 5.0, 1e-12), "focus: a point 5 m ahead, 3 m aside and 2 m up still gives 5");
   Chk(Near(os::FocusDistanceOfPoint(north, {-40, 0.5, 11}), 0.5, 1e-12), "focus: a point far to the side but 0.5 m ahead gives 0.5");
   Chk(Near(os::FocusDistanceOfPoint(north, {3, 5, 2}), 5.0, 1e-9) && std::sqrt(9.0 + 25.0 + 4.0) > 6.1, "focus: the straight-line distance would be 6.16");

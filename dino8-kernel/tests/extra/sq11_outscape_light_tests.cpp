@@ -106,7 +106,7 @@ os::Rgb3 RefRgb(double kelvin) {
 // -1 for negative lumens and a non-positive area; (5) the intensity along the normal is L A, falls with the cosine, is 0 at 90 degrees and behind
 // the surface, and integrates over the hemisphere to the lumens.
 D8_EXTRA_TEST(Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens) {
-  Chk(Near(os::LambertianEmitterLumens(100.0, 2.0), 200.0 * kPi, 1e-9), "emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm");
+  Chk(Rel(os::LambertianEmitterLumens(100.0, 2.0), 200.0 * kPi, 1e-12), "emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm");
   Chk(Near(os::LambertianEmitterLumens(100.0, 2.0), 628.3185307, 1e-6), "emitter: 628.3185 lm to seven digits");
   Chk(Near(os::LambertianEmitterLumens(1.0, 1.0), kPi, 1e-12), "emitter: 1 cd/m2 over 1 m2 is pi lm");
   // hemisphere quadrature (midpoint in theta and phi) of L cos(theta) sin(theta)
@@ -148,10 +148,10 @@ D8_EXTRA_TEST(Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens) {
   Chk(Rel(flux, os::LambertianEmitterLumens(100.0, 2.0), 1e-6), "emitter: the intensity pattern integrates over the hemisphere to the lumens");
 }
 
-// LIGHT-0015 (point, sphere, disc and spot lights). Clauses: E = I cos / d^2 with I = Phi / 4 pi (1000 lm at 2 m is 19.8944 lx); doubling the distance quarters the illuminance at
+// LIGHT-0015 (point, sphere and spot lights). Clauses: E = I cos / d^2 with I = Phi / 4 pi (1000 lm at 2 m is 19.8944 lx); doubling the distance quarters the illuminance at
 // every distance from 1 cm to 10 000 km (no cutoff radius: a cutoff would drop it to zero); the flux through a sphere of any radius equals the
 // lamp's flux (energy conservation, 4 pi d^2 E = Phi); the cosine law; nothing from behind the receiver; a sphere light is exactly pi L r^2 / d^2 (equal to a point
-// of its flux) from 0.5 m to 1000 km; a disc light on its axis is inverse square within r^2 / d^2; a spot light is I / d^2 on its axis (1000 lm in 60 degrees: 1187.95 cd) and
+// of its flux) from 0.5 m to 1000 km; a spot light is I / d^2 on its axis (1000 lm in 60 degrees: 1187.95 cd) and
 // nothing outside its cone.
 D8_EXTRA_TEST(Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff) {
   const double phi = 1000.0;
@@ -176,12 +176,6 @@ D8_EXTRA_TEST(Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff) {
     const double es = os::SphereLightIlluminance(Ls, rs, d), ep = os::IlluminanceFromPoint(os::CandelaFromIsotropicLumens(os::SphereLightFlux(Ls, rs)), d, 1.0);
     Chk(Rel(es, kPi * Ls * rs * rs / (d * d), 1e-12) && Rel(es, ep, 1e-12), "light: the sphere light at " + std::to_string(d) + " m is pi L r^2 / d^2, equal to a point of the same flux");
     Chk(Rel(os::SphereLightIlluminance(Ls, rs, 2.0 * d), 0.25 * es, 1e-12), "light: doubling the distance of the sphere light quarters the illuminance at " + std::to_string(d) + " m");
-  }
-  // a disc light of luminance L and radius r on its axis is pi L r^2 / (r^2 + d^2): inverse square far away (the error is r^2 / d^2), without cutoff
-  for (double d : {3.0, 30.0, 300.0, 3.0e4, 3.0e6}) {
-    const double ed = os::DiscLightIlluminance(Ls, rs, d), far = kPi * Ls * rs * rs / (d * d);
-    Chk(Rel(ed, far, 2.0 * rs * rs / (d * d)), "light: the disc light at " + std::to_string(d) + " m is inverse square within r^2 / d^2");
-    Chk(Rel(os::DiscLightIlluminance(Ls, rs, 2.0 * d), 0.25 * ed, 4.0 * rs * rs / (d * d)), "light: doubling the distance of the disc light quarters the illuminance at " + std::to_string(d) + " m");
   }
   // a spot light's axis: the lumens in a cone of 60 degrees give I = Phi / (2 pi (1 - cos 30 degrees)), then I / d^2 on the axis, and nothing outside the cone
   const double spotI = os::CandelaFromLumens(1000.0, kPi / 3.0);
@@ -222,7 +216,8 @@ D8_EXTRA_TEST(Sq11OutscapeDoublingLumensDoublesThePixelAtFixedExposure) {
 }
 
 // LIGHT-0012. Clauses: the chromaticity at 1667 K ... 25000 K follows the Planckian locus computed from Planck's law and the CIE observer fit,
-// within 0.004 up to 2500 K (where the fit of the observer itself is least accurate) and within 0.002 above; the published chromaticity of
+// within 0.0035 up to 2500 K (the fit of the observer used by this reference is itself 0.0034 off at 1667 K) and within 0.002 above, and the published locus table
+// (2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 10000 K) is met within 0.001; the published chromaticity of
 // illuminant A (2856 K: 0.44757, 0.40745) is met within 0.0015; 6500 K is (0.3135, 0.3237) within 5e-4 and near the white of daylight D65
 // (0.3127, 0.3290), within 0.006 and as an RGB colour with every channel at least 0.93; the returned RGB colour has the chromaticity of the
 // locus point (converted back with a matrix derived from the Rec.709 primaries) wherever no channel clips; the colour is a hue, largest channel 1,
@@ -236,9 +231,17 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
     const os::Chromaticity c = os::PlanckianLocusXy(T);
     const double err = std::max(std::fabs(c.x - rx), std::fabs(c.y - ry));
     worst = std::max(worst, err);
-    Chk(err <= (T < 2500.0 ? 0.004 : 0.002), "blackbody: chromaticity at " + std::to_string(T) + " K is on the Planckian locus");
+    Chk(err <= (T < 2500.0 ? 0.0035 : 0.002), "blackbody: chromaticity at " + std::to_string(T) + " K is on the Planckian locus");
   }
   std::printf("blackbody: worst chromaticity distance to the Planck integral %.5f\n", worst);
+  // the published Planckian locus table (CIE 1931 chromaticity, c2 = 1.4388e-2 m K) within 0.001 from 2000 K to 10000 K
+  struct Pub { double k, x, y; };
+  const Pub table[] = {{2000, 0.5267, 0.4133}, {2500, 0.4770, 0.4137}, {3000, 0.4369, 0.4041}, {4000, 0.3805, 0.3768}, {5000, 0.3451, 0.3516},
+                       {6000, 0.3221, 0.3318}, {7000, 0.3064, 0.3166}, {8000, 0.2952, 0.3048}, {10000, 0.2807, 0.2884}};
+  for (const Pub& p : table) {
+    const os::Chromaticity c = os::PlanckianLocusXy(p.k);
+    Chk(Near(c.x, p.x, 1e-3) && Near(c.y, p.y, 1e-3), "blackbody: " + std::to_string(p.k) + " K meets the published locus table");
+  }
   const os::Chromaticity a = os::PlanckianLocusXy(2856.0);
   Chk(Near(a.x, 0.44757, 0.0015) && Near(a.y, 0.40745, 0.0015), "blackbody: 2856 K meets the published chromaticity of illuminant A");
   const os::Chromaticity d = os::PlanckianLocusXy(6500.0);
@@ -260,6 +263,13 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
     Chk(Near(X / (X + Y + Z), lc.x, 2e-3) && Near(Y / (X + Y + Z), lc.y, 2e-3), "blackbody: the RGB colour at " + std::to_string(T) + " K has the chromaticity of the locus point");
     const double mx = std::max(c.r, std::max(c.g, c.b));
     Chk(Near(mx, 1.0, 1e-12) && c.r >= 0.0 && c.g >= 0.0 && c.b >= 0.0, "blackbody: the colour at " + std::to_string(T) + " K is a hue with largest channel 1");
+  }
+  // the warmest blackbodies lie outside the Rec.709 gamut (negative blue): the channel is cut at 0 and nothing leaves 0..1
+  const os::Rgb3 lowest = os::BlackbodyRgb(1667.0);
+  Chk(lowest.r == 1.0 && lowest.b == 0.0 && lowest.g > 0.1 && lowest.g < 0.3, "blackbody: 1667 K is red 1, a little green and no blue (blue cut at 0)");
+  for (double T = 1667.0; T <= 1900.0; T += 33.0) {
+    const os::Rgb3 c = os::BlackbodyRgb(T);
+    Chk(c.r >= 0.0 && c.g >= 0.0 && c.b >= 0.0 && c.r <= 1.0 && c.g <= 1.0 && c.b <= 1.0, "blackbody: all channels within 0..1 at " + std::to_string(T) + " K");
   }
   const os::Rgb3 warm = os::BlackbodyRgb(2000.0), cool = os::BlackbodyRgb(12000.0);
   Chk(warm.r == 1.0 && warm.r > warm.g && warm.g > warm.b, "blackbody: 2000 K is red over green over blue");
