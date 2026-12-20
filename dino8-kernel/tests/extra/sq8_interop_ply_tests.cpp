@@ -385,6 +385,22 @@ D8_EXTRA_TEST(Sq8InteropPlyRoundTripAllEncodings) {
     d8test::Check(s.ok && s.vertex.size() == 5 && s.face.size() == 2, (tag + ": the independent scanner reads the same 5 + 2 rows").c_str());
     std::remove(path.c_str());
   }
+  // coordinates that need more than six significant digits survive save and load in every encoding
+  {
+    const double lit[4][3] = {{12345.678, -0.00012345, 7.123456}, {98765.4321, 1e-5, -3.14159265}, {1, 2, 3}, {-4096.0625, 0.1, 33333.333}};
+    const Mesh big = MakeMesh({{lit[0][0], lit[0][1], lit[0][2]}, {lit[1][0], lit[1][1], lit[1][2]}, {lit[2][0], lit[2][1], lit[2][2]}, {lit[3][0], lit[3][1], lit[3][2]}},
+                              {{0, 1, 2}, {0, 2, 3}});
+    for (int enc = 0; enc < 3; ++enc) {
+      const std::string p = TempPath("rt_big.ply");
+      Mesh back;
+      d8test::Check(big.SavePly(p, enc > 0, enc == 2) == Result::Ok && Mesh::LoadPly(p, back) == Result::Ok, (std::string("PLY ") + names[enc] + ": large-coordinate mesh saved and loaded").c_str());
+      std::remove(p.c_str());
+      bool exact = back.VertexCount() == 4;
+      for (int i = 0; exact && i < 4; ++i)
+        for (int c = 0; c < 3; ++c) exact = exact && back.raw().m_V[i][c] == static_cast<float>(lit[i][c]);
+      d8test::Check(exact, (std::string("PLY ") + names[enc] + ": every coordinate is the same float after save then load").c_str());
+    }
+  }
   // a file that another tool wrote (hand-assembled here) saves again and still loads equal: load -> save -> load is stable
   {
     const std::string t = "ply\nformat ascii 1.0\nelement vertex 4\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n"

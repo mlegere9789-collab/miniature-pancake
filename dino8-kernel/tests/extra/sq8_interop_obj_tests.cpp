@@ -521,6 +521,21 @@ D8_EXTRA_TEST(Sq8InteropObjCubeNetRoundTrip) {
            NearF(again.TextureCoordinateAt(v).x, m.TextureCoordinateAt(v).x, 1e-6) && NearF(again.TextureCoordinateAt(v).y, m.TextureCoordinateAt(v).y, 1e-6);
   }
   d8test::Check(same, "load, save, load returns the same vertices, uvs and face corner lists");
+
+  // coordinates that need more than six significant digits survive a save and a load unchanged (12345.678 stays 12345.678, not 12345.7)
+  {
+    const double lit[4][3] = {{12345.678, -0.00012345, 7.123456}, {98765.4321, 1e-5, -3.14159265}, {1, 2, 3}, {-4096.0625, 0.1, 33333.333}};
+    const Mesh big = MakeMesh({{lit[0][0], lit[0][1], lit[0][2]}, {lit[1][0], lit[1][1], lit[1][2]}, {lit[2][0], lit[2][1], lit[2][2]}, {lit[3][0], lit[3][1], lit[3][2]}},
+                              {{0, 1, 2}, {0, 2, 3}});
+    const std::string p = TempPath("net_big.obj");
+    Mesh back;
+    d8test::Check(big.SaveObj(p) == Result::Ok && Mesh::LoadObj(p, back) == Result::Ok, "a large-coordinate mesh is saved and loaded");
+    std::remove(p.c_str());
+    bool exact = back.VertexCount() == 4;
+    for (int i = 0; exact && i < 4; ++i)
+      for (int c = 0; c < 3; ++c) exact = exact && back.raw().m_V[i][c] == static_cast<float>(lit[i][c]);
+    d8test::Check(exact, "every coordinate comes back as exactly the same float after save then load (12345.678, 98765.4321, 33333.333, ...)");
+  }
 }
 
 }  // namespace
