@@ -455,6 +455,17 @@ D8_EXTRA_TEST(Sq10MeshTriangulateQuadMethodsAndMinimumVertices) {
     d8test::Check(TriangleSets(TriangulateFaces(w, QuadTriangulation::ShortestDiagonal, 4)) == d02 && TriangleSets(TriangulateFaces(w, QuadTriangulation::LongestDiagonal, 4)) == d13, "warped quad (P3 at z = 5): the shortest diagonal is 0-2, the longest 1-3 (3D lengths sqrt 32 and sqrt 42)");
   }
   {
+    // Beauty on six more convex counter-clockwise quads with integer corners: the diagonal whose two triangles have the larger smallest interior angle (angles by the law of
+    // cosines, worked out separately): true = 0-2, false = 1-3; every pair of smallest angles differs by more than 0.08 rad
+    struct BQ { int p[4][2]; bool d02; };
+    const BQ quads[] = {{{{3, -2}, {5, -1}, {6, 5}, {5, 4}}, false}, {{{2, -6}, {1, 6}, {-3, 4}, {-6, -4}}, true}, {{{1, 5}, {-3, -6}, {5, -3}, {6, -2}}, true},
+                        {{{-5, 4}, {1, -6}, {5, -3}, {2, 3}}, false}, {{{-1, 3}, {-3, 1}, {-5, -4}, {-1, -5}}, false}, {{{5, 3}, {4, 5}, {-4, -5}, {6, -6}}, true}};
+    for (const BQ& q : quads) {
+      const Point3d pq[4] = {Point3d(q.p[0][0], q.p[0][1], 0), Point3d(q.p[1][0], q.p[1][1], 0), Point3d(q.p[2][0], q.p[2][1], 0), Point3d(q.p[3][0], q.p[3][1], 0)};
+      d8test::Check(TriangleSets(TriangulateFaces(OneQuad(pq), QuadTriangulation::Beauty, 4)) == (q.d02 ? d02 : d13), W("beauty on quad (%.0f,%.0f) ... : the diagonal with the larger smallest angle", q.p[0][0], q.p[0][1]));
+    }
+  }
+  {
     // a square: both diagonals are equal, so the first one (0-2 of the face ring) is taken by shortest, longest and beauty
     const Mesh box = QuadBox(0, 0, 0, 10, 10, 10);
     for (QuadTriangulation m : {QuadTriangulation::Fixed, QuadTriangulation::FixedAlternate, QuadTriangulation::ShortestDiagonal, QuadTriangulation::LongestDiagonal, QuadTriangulation::Beauty}) {

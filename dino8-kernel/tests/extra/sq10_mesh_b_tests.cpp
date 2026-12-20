@@ -129,6 +129,24 @@ D8_EXTRA_TEST(Sq10MeshNonManifoldVerticesAndInteriorFaces) {
   }
   d8test::Check(NonManifoldMeshVertices(FlatSheet(3, 1.0)).empty(), "an open sheet (boundary vertices, one fan each) has none");
   {
+    // a fin written first (face 0): its own fan at the edge's end vertices (3 and 7) is found; two triangles meeting only at vertex 0 (a bow tie, two faces and two fans) list it
+    Mesh fin_first;
+    const Mesh c0 = Cube(0, 0, 0);
+    for (int i = 0; i < 8; ++i) fin_first.raw().m_V.Append(c0.raw().m_V[i]);
+    fin_first.raw().m_V.Append(ON_3fPoint(2.0f, 2.0f, 0.0f));
+    fin_first.raw().m_V.Append(ON_3fPoint(2.0f, 2.0f, 1.0f));
+    AddQuad(fin_first, 3, 8, 9, 7);
+    for (int f = 0; f < 6; ++f) { const std::vector<int> r = Ring(c0, f); AddQuad(fin_first, r[0], r[1], r[2], r[3]); }
+    const std::vector<int> ff = NonManifoldMeshVertices(fin_first);
+    d8test::Check(ff == std::vector<int>({3, 7}), "a fin that is face 0: the two end vertices of the edge it is glued to");
+    Mesh bow;
+    const float bv[5][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {-1, 0, 0}, {0, -1, 0}};
+    for (const auto& q : bv) bow.raw().m_V.Append(ON_3fPoint(q[0], q[1], q[2]));
+    AddTri(bow, 0, 1, 2);
+    AddTri(bow, 0, 3, 4);
+    d8test::Check(NonManifoldMeshVertices(bow) == std::vector<int>{0}, "two triangles meeting only at vertex 0: a vertex with two faces and two fans is listed");
+  }
+  {
     // triangle fans: a tetrahedron has none; two tetrahedra touching at a corner give that corner
     Mesh tet;
     const float tv[4][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};

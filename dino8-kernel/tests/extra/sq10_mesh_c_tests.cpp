@@ -278,6 +278,18 @@ D8_EXTRA_TEST(Sq10MeshShrinkFattenWeightsAndEvenThickness) {
     d8test::Check(Vtx(even, 1).DistanceTo(Point3d(0.5, 0, 1.5)) < 1e-5 && Vtx(even, 0).DistanceTo(Point3d(-3, 0, 1)) < 1e-5, "even thickness at the ridge: the step is divided by the mean cosine 0.632456: (0.5, 0, 1.5); a one-face vertex moves by d");
   }
   {
+    // a zero-area triangle written first is ignored: the even step of the octahedron is the same with it
+    Mesh with_degenerate;
+    for (int i = 0; i < oct.raw().m_V.Count(); ++i) with_degenerate.raw().m_V.Append(oct.raw().m_V[i]);
+    AddTri(with_degenerate, 0, 0, 1);
+    for (int f = 0; f < oct.raw().m_F.Count(); ++f) { const std::vector<int> r = Ring(oct, f); AddTri(with_degenerate, r[0], r[1], r[2]); }
+    const Mesh out = ShrinkFattenMesh(with_degenerate, 0.5, {}, true);
+    const double R2 = 2.0 + 0.5 * s3;
+    bool ok = true;
+    for (int i = 0; i < 6; ++i) ok = ok && Near((Vtx(out, i) - Point3d::Origin).Length(), R2, 1e-5);
+    d8test::Check(ok, "a zero-area triangle in front of the faces changes nothing: every octahedron vertex still moves by d sqrt 3");
+  }
+  {
     Mesh cached = QuadBox(0, 0, 0, 10, 10, 10);
     cached.raw().ComputeFaceNormals();
     cached.raw().ComputeVertexNormals();
