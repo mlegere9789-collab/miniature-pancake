@@ -1618,7 +1618,7 @@ struct Builtins {
   }
 
   static Value Arith(const char* name, char op, List& a) {
-    if (a.empty()) { if (op == '+' || op == '/') return Int(0); if (op == '*') return Int(1); Fail(std::string("too few arguments to ") + name); }
+    if (a.empty()) return Int(0);   // AutoLISP: no argument at all gives 0 for + - * and /
     for (const Value& v : a) NeedNum(name, v);
     bool all_int = std::all_of(a.begin(), a.end(), [](const Value& v) { return v.t == Value::T::Int; });
     if (all_int) {
@@ -1650,8 +1650,8 @@ struct Builtins {
   }
 
   static Value Cmp(const char* name, List& a, int kind) {
-    if (a.size() == 1 && kind == 0) return True();   // (= x) is T: nothing to differ from
-    if (a.size() < 2) Fail(std::string("too few arguments to ") + name);
+    if (a.size() == 1) return True();   // (= x), (< x), (/= x) ...: one argument has no neighbour to differ from, so T
+    if (a.empty()) Fail(std::string("too few arguments to ") + name);
     for (size_t k = 0; k + 1 < a.size(); ++k) {
       const Value& x = a[k];
       const Value& y = a[k + 1];
@@ -1868,7 +1868,8 @@ struct Builtins {
         case Value::T::Error: return Sym("vl-catch-all-apply-error");
         case Value::T::Vla: return Sym("vla-object");
         case Value::T::File: return Sym("file");
-        default: return Sym("subr");
+        case Value::T::Lambda: return Sym("usubr");   // a function the program defined (defun / lambda)
+        default: return Sym("subr");                  // a built-in function
       }
     };
     // lists
@@ -1927,9 +1928,43 @@ struct Builtins {
       NeedArgs("distance", a, 2, 2);
       const List& p = NeedList("distance", a[0]); const List& q = NeedList("distance", a[1]);
       if (p.size() < 2 || q.size() < 2) Fail("bad point argument");
+      // two 3D points: the straight-line distance; when either point is 2D the z of the other is dropped (the distance projected on the XY plane)
+      const size_t dims = p.size() >= 3 && q.size() >= 3 ? 3 : 2;
       double s = 0;
-      for (size_t k = 0; k < 3; ++k) { const double u = k < p.size() ? NeedNum("distance", p[k]) : 0, w = k < q.size() ? NeedNum("distance", q[k]) : 0; s += (u - w) * (u - w); }
+      for (size_t k = 0; k < dims; ++k) { const double u = NeedNum("distance", p[k]), w = NeedNum("distance", q[k]); s += (u - w) * (u - w); }
       return Real(std::sqrt(s));
+    };
+    // (inters p1 p2 p3 p4 [onseg]): where the line p1-p2 meets the line p3-p4. Without onseg, or with a non-nil onseg, the meeting point must lie on both
+    // segments (end points count); with onseg nil the lines are infinite. Four 3D points are intersected in space (the lines must be coplanar and not
+    // parallel), anything else is projected on the XY plane and gives (x y). Parallel, collinear and zero-length lines never meet (nil).
+    t["inters"] = [](Interp&, List& a) {
+      NeedArgs("inters", a, 4, 5);
+      std::array<std::array<double, 3>, 4> p{};
+      bool all3d = true;
+      for (size_t k = 0; k < 4; ++k) {
+        const List& q = NeedList("inters", a[k]);
+        if (q.size() < 2 || q.size() > 3) Fail("bad point argument");
+        for (size_t c = 0; c < q.size(); ++c) p[k][c] = NeedNum("inters", q[c]);
+        if (q.size() < 3) all3d = false;
+      }
+      const bool on_segments = a.size() == 4 || !IsNil(a[4]);
+      const double eps = 1e-10;
+      std::array<double, 3> d1{}, d2{}, w{};
+      for (size_t c = 0; c < 3; ++c) { d1[c] = p[1][c] - p[0][c]; d2[c] = p[3][c] - p[2][c]; w[c] = p[2][c] - p[0][c]; }
+      auto cross = [](const std::array<double, 3>& u, const std::array<double, 3>& v) {
+        return std::array<double, 3>{u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]};
+      };
+      auto dot = [](const std::array<double, 3>& u, const std::array<double, 3>& v) { return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; };
+      if (!all3d) { d1[2] = d2[2] = w[2] = 0; }   // projected on the XY plane
+      const std::array<double, 3> n = cross(d1, d2);
+      const double nn = dot(n, n), l1 = std::sqrt(dot(d1, d1)), l2 = std::sqrt(dot(d2, d2));
+      if (l1 == 0 || l2 == 0 || std::sqrt(nn) <= eps * l1 * l2) return Nil();   // a point, or parallel / collinear lines
+      if (all3d && std::fabs(dot(w, n)) > eps * std::sqrt(nn) * std::max(1.0, std::sqrt(dot(w, w)))) return Nil();   // skew lines
+      const double t1 = dot(cross(w, d2), n) / nn, t2 = dot(cross(w, d1), n) / nn;
+      if (on_segments && (t1 < -eps || t1 > 1 + eps || t2 < -eps || t2 > 1 + eps)) return Nil();
+      List out{Real(p[0][0] + t1 * d1[0]), Real(p[0][1] + t1 * d1[1])};
+      if (all3d) out.push_back(Real(p[0][2] + t1 * d1[2]));
+      return MakeList(out);
     };
     t["polar"] = [](Interp&, List& a) {
       NeedArgs("polar", a, 3, 3);
@@ -1988,7 +2023,8 @@ struct Builtins {
     // evaluation
     t["eval"] = [](Interp& in, List& a) { NeedArgs("eval", a, 1, 1); return in.Eval(a[0]); };
     t["read"] = [](Interp&, List& a) {
-      NeedArgs("read", a, 1, 1);
+      NeedArgs("read", a, 0, 1);
+      if (a.empty()) return Nil();   // (read) with nothing to read gives nil
       Parser p(NeedStr("read", a[0]));
       if (p.AtEnd()) return Nil();
       return p.ParseOne();
@@ -2256,7 +2292,11 @@ struct Builtins {
       NeedArgs("boundp", a, 1, 1);
       if (a[0].t != Value::T::Sym) Fail("bad argument type: symbolp: " + Interp::Format(a[0], true) + " in boundp");
       auto it = in.Globals().find(a[0].s);
-      return Bool(it != in.Globals().end() && !IsNil(it->second));
+      if (it == in.Globals().end()) {   // asking about a symbol the program never used creates it, bound to nil (as AutoLISP does)
+        if (!IsBuiltinName(a[0].s)) in.Globals()[a[0].s] = Nil();
+        return IsBuiltinName(a[0].s) ? True() : Nil();
+      }
+      return Bool(!IsNil(it->second));
     };
     t["angle"] = [](Interp&, List& a) {
       NeedArgs("angle", a, 2, 2);
@@ -3246,6 +3286,7 @@ Value Interp::Eval(const Value& v) {
     case Value::T::Sym: {
       auto it = globals_.find(v.s);
       if (it != globals_.end()) return it->second;
+      if (IsBuiltinName(v.s)) { Value f; f.t = Value::T::Subr; f.s = v.s; return f; }   // a built-in function evaluates to itself: (type +) is SUBR
       return Nil();
     }
     case Value::T::List: return EvalList(v);
@@ -3330,7 +3371,7 @@ Value Interp::EvalList(const Value& form) {
   }
   if (n == "progn") { Value r = Nil(); for (size_t k = 1; k < items.size(); ++k) r = Eval(items[k]); return r; }
   if (n == "and") { for (size_t k = 1; k < items.size(); ++k) if (!Truthy(Eval(items[k]))) return Nil(); return True(); }
-  if (n == "or") { for (size_t k = 1; k < items.size(); ++k) { Value r = Eval(items[k]); if (Truthy(r)) return r; } return Nil(); }
+  if (n == "or") { for (size_t k = 1; k < items.size(); ++k) if (Truthy(Eval(items[k]))) return True(); return Nil(); }
   if (n == "cond") {
     for (size_t k = 1; k < items.size(); ++k) {
       if (!IsList(items[k])) Fail("bad cond clause");
