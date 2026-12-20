@@ -1192,19 +1192,22 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
   c.origin = {0.5, 0.5, 0};
   c.axis_z = {0, 1, 0};
   c.ref_x = {1, 1, 1};
-  // beam in L1: axis +x, reference direction parallel to it (any perpendicular unit vector is right)
+  // beam in L1: axis +x, reference direction (1,1,1) made perpendicular -> (0,1,1)/sqrt(2)
   IfcElementSpec b = Elem(IfcElementKind::Beam, "B", 0.2, 0.5, 6);
   b.origin = {0, 0, 2.5};
   b.axis_z = {1, 0, 0};
-  b.ref_x = {2, 0, 0};
+  b.ref_x = {1, 1, 1};
   b.extra_quantities = {{IfcQuantityKind::Area, "Extra", 7.5}};
   // extreme numbers in L1
   IfcElementSpec x = Elem(IfcElementKind::Column, "X", 1e-7, 123456789012345.0, 0.5);
   x.origin = {std::nan(""), HUGE_VAL, 0};
   // tilted reference direction: (1,1,1) made perpendicular to the axis +z is (1,1,0)/sqrt(2)
+  // reference direction parallel to the axis: any unit vector perpendicular to the axis is right
+  IfcElementSpec pa = Elem(IfcElementKind::Column, "P", 1, 1, 1);
+  pa.ref_x = {0, 0, 5};
   IfcElementSpec tl = Elem(IfcElementKind::Wall, "T", 1, 1, 1);
   tl.ref_x = {1, 1, 1};
-  l1.elements = {c, b, x, tl};
+  l1.elements = {c, b, x, tl, pa};
   l2.elements = {w, sl};
   m.storeys = {l1, l2};
 
@@ -1284,10 +1287,13 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
       d8test::Check(pS.ok && Vec3Near(pS.loc, 1, 2, 0) && Vec3Near(pS.z, 0, 0, -1) && Vec3Near(pS.x, 0, 1, 0), (tag + ": slab S at (1,2,0): axis (0,0,-2) written as (0,0,-1), direction +y (f5)").c_str());
       d8test::Check(pc.ok && Vec3Near(pc.loc, 0.5, 0.5, 0) && Vec3Near(pc.z, 0, 1, 0) && Vec3Near(pc.x, 0.7071067811865476, 0, 0.7071067811865476) && pc.rel_to == RefId(f.ents.at(sto[0]).args[5]),
                     (tag + ": column C: axis +y, direction (1,1,1) made perpendicular to it is (1,0,1)/sqrt(2), placed in L1 (f5)").c_str());
-      const double dotb = pbm.ok ? pbm.z[0] * pbm.x[0] + pbm.z[1] * pbm.x[1] + pbm.z[2] * pbm.x[2] : 1;
-      const double lenx = pbm.ok ? std::sqrt(pbm.x[0] * pbm.x[0] + pbm.x[1] * pbm.x[1] + pbm.x[2] * pbm.x[2]) : 0;
-      d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && std::fabs(dotb) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
-                    (tag + ": beam B: axis +x, a reference direction parallel to it is replaced by a unit vector perpendicular to the axis (f5)").c_str());
+      const Placed pp = element_placement("P");
+      const double dotp = pp.ok ? pp.z[0] * pp.x[0] + pp.z[1] * pp.x[1] + pp.z[2] * pp.x[2] : 1;
+      const double lenx = pp.ok ? std::sqrt(pp.x[0] * pp.x[0] + pp.x[1] * pp.x[1] + pp.x[2] * pp.x[2]) : 0;
+      d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && Vec3Near(pbm.x, 0, 0.7071067811865476, 0.7071067811865476),
+                    (tag + ": beam B: axis +x, direction (1,1,1) made perpendicular to it is (0,1,1)/sqrt(2) (f5)").c_str());
+      d8test::Check(pp.ok && Vec3Near(pp.z, 0, 0, 1) && std::fabs(dotp) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
+                    (tag + ": element P: a reference direction parallel to the axis is replaced by a unit vector perpendicular to the axis (f5)").c_str());
       const Placed px = element_placement("X");
       d8test::Check(px.ok && Vec3Near(px.loc, 0, 0, 0), (tag + ": element X with a NaN and an infinite coordinate of its origin is placed at (0,0,0): a non-finite number is written as 0. (f3)").c_str());
       const Placed pt = element_placement("T");
