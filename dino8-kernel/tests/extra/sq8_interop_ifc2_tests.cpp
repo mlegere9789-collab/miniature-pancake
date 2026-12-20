@@ -96,10 +96,10 @@ Placement PlacementOf(const std::map<int, Entity>& ents, const Entity& element) 
 
 // Model: project / site / building with accents and a quote, two storeys (0 and 3 m), five elements.
 //   Level 1: Wall W (origin (2.5, 1, 0), 5 x 0.2, height 2.4); Slab S (origin (3,2,0), axis (0,0,-1), 6 x 4, thickness 0.25)
-//   Level 2 (elevation 3): Column C (origin (1,2,3.5), 0.4 x 0.3, height 3, axis_z (0,0,2) i.e. not unit, ref_x (3,0,4) i.e. not orthogonal, not unit)
+//   Level 2 (elevation 3): Column C (origin (1,2,3.5), 0.4 x 0.3, height 3, axis_z (0,0,2) i.e. not unit, ref_x (3,0,1) i.e. not orthogonal, not unit)
 //                           Beam B (origin (0,0,5.8), axis (1,0,0), ref_x (0,0,1), 0.2 x 0.4, length 5.5)
 //   Expected placements relative to the storey: Wall (2.5,1,0) Z (0,0,1) X (1,0,0); Slab (3,2,0) Z (0,0,-1) X (1,0,0);
-//   Column (1,2,0.5): Z = (0,0,2)/2 = (0,0,1); X = (3,0,4) - ((3,0,4).(0,0,1)) (0,0,1) = (3,0,0) -> (1,0,0);
+//   Column (1,2,0.5): Z = (0,0,2)/2 = (0,0,1); X = (3,0,1) - ((3,0,1).(0,0,1)) (0,0,1) = (3,0,0) -> (1,0,0);
 //   Beam (0,0,5.8-3 = 2.8): Z (1,0,0) X (0,0,1)
 IfcModelSpec Model() {
   IfcModelSpec m;
@@ -121,7 +121,7 @@ IfcModelSpec Model() {
   IfcElementSpec col = Elem(IfcElementKind::Column, "C", 0.4, 0.3, 3);
   col.origin = {1, 2, 3.5};
   col.axis_z = {0, 0, 2};
-  col.ref_x = {3, 0, 4};
+  col.ref_x = {3, 0, 1};
   IfcElementSpec beam = Elem(IfcElementKind::Beam, "B", 0.2, 0.4, 5.5);
   beam.origin = {0, 0, 5.8};
   beam.axis_z = {1, 0, 0};
