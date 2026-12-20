@@ -147,9 +147,46 @@ D8_EXTRA_TEST(Sq12DraftingXrefLayerOverrides) {
     LayerProps none;
     d8test::Check(!w.Effective("DOOR", none) && Is(w, "WALL", true, "2", "HIDDEN", 30, "Dark", "walls v2"), "a stored override of a layer that is not in the reference is ignored");
     LayerOverride empty;
-    std::map<std::string, LayerOverride> er = {{"WALL", empty}};
+    std::map<std::string, LayerOverride> er = {{"WALL", empty}, {"NOSUCH", LayerOverride()}};
+    er["NOSUCH"].color = "1";
     w.RestoreHost(er);
-    d8test::Check(Is(w, "WALL", true, "2", "HIDDEN", 30, "Dark", "walls v2"), "an empty record changes nothing");
+    s.SetText("VISRETAIN", "1");
+    d8test::Check(Is(w, "WALL", true, "2", "HIDDEN", 30, "Dark", "walls v2") && w.HostRecord(s).empty(), "an empty record and a record for a layer that is not there are not kept");
+  }
+  // restoring a record replaces what was overridden before; restoring each single property
+  {
+    s.SetText("VISRETAIN", "1");
+    s12::XrefLayers x;
+    x.Attach(v1);
+    LayerOverride o;
+    o.color = "5";
+    x.SetOverride("WALL", o);
+    x.SetDescription("WALL", "host");
+    LayerOverride only_door;
+    only_door.color = "8";
+    x.RestoreHost({{"DOOR", only_door}});
+    x.RestoreDescriptions({});
+    d8test::Check(Is(x, "WALL", true, "1", "CONTINUOUS", 25, "Normal", "xref walls") && Is(x, "DOOR", true, "8", "CONTINUOUS", 18, "Normal", "xref doors"), "a restored record replaces the earlier overrides and descriptions");
+    struct One { LayerOverride o; bool vis; const char* color; const char* lt; int lw; const char* ps; };
+    One ones[5];
+    ones[0].o.visible = false; ones[0].vis = false; ones[0].color = "1"; ones[0].lt = "CONTINUOUS"; ones[0].lw = 25; ones[0].ps = "Normal";
+    ones[1].o.color = "9"; ones[1].vis = true; ones[1].color = "9"; ones[1].lt = "CONTINUOUS"; ones[1].lw = 25; ones[1].ps = "Normal";
+    ones[2].o.linetype = "DASHED"; ones[2].vis = true; ones[2].color = "1"; ones[2].lt = "DASHED"; ones[2].lw = 25; ones[2].ps = "Normal";
+    ones[3].o.lineweight = 70; ones[3].vis = true; ones[3].color = "1"; ones[3].lt = "CONTINUOUS"; ones[3].lw = 70; ones[3].ps = "Normal";
+    ones[4].o.plotstyle = "Gray"; ones[4].vis = true; ones[4].color = "1"; ones[4].lt = "CONTINUOUS"; ones[4].lw = 25; ones[4].ps = "Gray";
+    for (const One& one : ones) {
+      s12::XrefLayers y;
+      y.Attach(v1);
+      y.RestoreHost({{"WALL", one.o}});
+      d8test::Check(Is(y, "WALL", one.vis, one.color, one.lt, one.lw, one.ps, "xref walls") && y.HostRecord(s).size() == 1, "a stored record with one property is restored and kept");
+    }
+    // attaching another reference drops overrides and descriptions
+    s12::XrefLayers z;
+    z.Attach(v1);
+    z.SetOverride("WALL", o);
+    z.SetDescription("WALL", "host");
+    z.Attach(v2);
+    d8test::Check(Is(z, "WALL", true, "2", "HIDDEN", 30, "Dark", "walls v2") && z.HostRecord(s).empty() && z.HostDescriptions().empty(), "attaching a reference starts without overrides and descriptions");
   }
 }
 
