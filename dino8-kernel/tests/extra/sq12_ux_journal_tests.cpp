@@ -119,6 +119,18 @@ D8_EXTRA_TEST(Sq12UxJournalAtomicSaveAndSnapshots) {
   Put(s, WithFooter("good2").substr(0, 10));                // the file is torn
   SafeSave(s, "good3", 2);
   d8test::Check(CheckFooter(Slurp(s), c) && c == "good3" && CheckFooter(Slurp(s + ".v1"), c) && c == "good1" && !Exists(s + ".v2"), "saving over a damaged file keeps the older versions (v1 is still good1) instead of shifting the damaged file in");
+  // A save that cannot write fails and says so; a version that cannot be shifted aborts the save with the old file intact.
+  TempDir y;
+  d8test::Check(!SafeSave(y.P("no_such_dir/m.d8"), "x", 2) && !Exists(y.P("no_such_dir")), "a save into a folder that does not exist fails and creates nothing");
+  EditJournal nowhere(y.P("no_such_dir/j.journal"));
+  d8test::Check(!nowhere.Begin("x") && !nowhere.Append("e") && !nowhere.Read().exists, "a journal that cannot be written reports failure from Begin and from Append");
+  const std::string blocked = y.P("b.d8");
+  SafeSave(blocked, "one", 3);
+  SafeSave(blocked, "two", 3);
+  SafeSave(blocked, "three", 3);                                   // file three, v1 two, v2 one
+  fs::create_directories(blocked + ".v3");
+  Put(blocked + ".v3/keep.txt", "occupied");                       // v3 is now a folder that is not empty: v2 cannot move onto it
+  d8test::Check(!SafeSave(blocked, "four", 3) && CheckFooter(Slurp(blocked), c) && c == "three", "when an older version cannot be moved the save fails and the file is still the old version");
   // The content may be large and binary.
   std::string big(300000, 'q');
   big[1234] = '\0';
@@ -266,6 +278,22 @@ D8_EXTRA_TEST(Sq12UxJournalEditsRecordedAsTheyHappen) {
   Put(jp, "H 00000000\nX 1 00000000\nx\n");
   c = j.Read();
   d8test::Check(c.entries.empty() && c.damaged_tail, "a record that does not start with E is a damaged tail");
+  // The header must be "H " + 8 hex digits + a line break; the records "E " + length + crc.
+  Put(jp, "H 00000000X");
+  d8test::Check(j.Read().exists && !j.Read().header_ok, "a header without its line break is no header");
+  Put(jp, "X 00000000\nE 0 00000000\n\n");
+  d8test::Check(!j.Read().header_ok && j.Read().entries.empty(), "a header that does not start with H is no header");
+  char good[16];
+  std::snprintf(good, sizeof good, "%08x", static_cast<unsigned>(Crc32("x")));
+  Put(jp, std::string("H 00000000\nX 1 ") + good + "\nx\n");
+  c = j.Read();
+  d8test::Check(c.header_ok && c.entries.empty() && c.damaged_tail, "a record with a good length and checksum but not starting with E is a damaged tail");
+  Put(jp, std::string("H 00000000\nE 1x ") + good + "\nx\n");
+  c = j.Read();
+  d8test::Check(c.header_ok && c.entries.empty() && c.damaged_tail, "a record whose length is not all digits is a damaged tail");
+  Put(jp, std::string("H 00000000\nE 1 ") + good + "\nx\n");
+  c = j.Read();
+  d8test::Check(c.header_ok && c.entries == std::vector<std::string>({"x"}) && !c.damaged_tail, "the same record written correctly reads back (control)");
   // A clean close deletes the journal; beginning again replaces an old one.
   j.Begin("a");
   j.Append("one");

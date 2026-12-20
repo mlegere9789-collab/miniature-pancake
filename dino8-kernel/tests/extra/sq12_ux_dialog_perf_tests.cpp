@@ -22,6 +22,8 @@ using namespace dino8::kernel::ux;
 using dino8::kernel::Point3d;
 using A = DialogOutcome::Action;
 
+bool Near(double a, double b, double tol = 1e-9) { return std::fabs(a - b) <= tol; }
+
 DialogControl C(const std::string& id, ControlKind k, bool enabled = true, bool visible = true, bool def = false) {
   DialogControl c;
   c.id = id;
@@ -387,4 +389,59 @@ D8_EXTRA_TEST(Sq12UxSnapIndexEdgesTiesAndMoves) {
   PointSnapIndex z(0.0);
   z.Insert(1, Point3d(2, 2, 0));
   d8test::Check(z.Query(Point3d(2.1, 2, 0), 0.2) && z.Query(Point3d(2.1, 2, 0), 0.2)->id == 1, "a cell size of 0 is taken as 1");
+}
+
+// How much work a query does follows the cell geometry exactly: the points looked at are those in the cells the snap circle touches, and when the circle
+// touches more cells than there are points the points themselves are looked at (never more than a scan).
+D8_EXTRA_TEST(Sq12UxSnapIndexCellGeometryAndWork) {
+  // Cells of 10: one point in each cell centre (5 + 10 i, 5 + 10 j), i and j from -3 to 3, plus point 999 exactly on a cell edge at (10, 5, 0).
+  PointSnapIndex idx(10.0);
+  int id = 0;
+  for (int i = -3; i <= 3; ++i) for (int j = -3; j <= 3; ++j) d8test::Check(idx.Insert(id++, Point3d(5 + 10 * i, 5 + 10 * j, 0)), "a new point is inserted");
+  d8test::Check(idx.Insert(999, Point3d(10, 5, 0)) && idx.Size() == 50, "a point on a cell edge is inserted too: 50 points");
+  // Cursor (8.5, 5), radius 1: x from 7.5 to 9.5, y from 4 to 6: one cell (cell 0, 0) holding the point (5, 5): looked at 1.
+  auto h = idx.Query(Point3d(8.5, 5, 0), 1.0);
+  d8test::Check(!h && idx.LastExamined() == 1, "a circle inside one cell looks at the one point of that cell and finds nothing within 1 of it");
+  // Cursor (9.5, 5), radius 1: x from 8.5 to 10.5 touches cells 0 and 1: the points (5, 5), (15, 5) and 999 at (10, 5): 3 looked at; 999 is 0.5 away.
+  h = idx.Query(Point3d(9.5, 5, 0), 1.0);
+  d8test::Check(h && h->id == 999 && Near(h->distance, 0.5) && idx.LastExamined() == 3, "a circle across a cell edge looks at the points of both cells (3) and finds 999 at 0.5");
+  // Cursor (9, 5), radius 1: the circle's edge reaches x = 10 exactly: the edge point 999 is found at distance exactly 1 and the next cell is looked at.
+  h = idx.Query(Point3d(9, 5, 0), 1.0);
+  d8test::Check(h && h->id == 999 && h->distance == 1.0 && idx.LastExamined() == 3, "a circle whose edge touches the cell edge looks at the next cell too and finds the edge point at distance 1");
+  // Cursor (8.9, 5), radius 1: x from 7.9 to 9.9: only cell 0: 1 looked at (999 is 1.1 away and not looked at).
+  h = idx.Query(Point3d(8.9, 5, 0), 1.0);
+  d8test::Check(!h && idx.LastExamined() == 1, "a circle that stops 0.1 short of the cell edge does not look at the next cell");
+  // Cursor in the middle of the lattice with radius 12: x from -7 to 17 touches cells -1, 0, 1: 3 x 3 = 9 cells: 9 lattice points plus 999 (in cell 1, 0): 10.
+  h = idx.Query(Point3d(5, 5, 0), 12.0);
+  d8test::Check(h && Near(h->distance, 0.0) && idx.LastExamined() == 10, "radius 12 about a lattice point touches 3 x 3 cells and looks at their 10 points");
+  // Cell geometry in a small index: cells of 2, points at x = 0.5 and 1.5 share cell 0, the point at 2.5 is in cell 1.
+  PointSnapIndex two(2.0);
+  two.Insert(1, Point3d(0.5, 0.5, 0));
+  two.Insert(2, Point3d(1.5, 0.5, 0));
+  two.Insert(3, Point3d(2.5, 0.5, 0));
+  h = two.Query(Point3d(0.5, 0.5, 0), 0.2);
+  d8test::Check(h && h->id == 1 && two.LastExamined() == 2, "with cells of 2 the points at 0.5 and 1.5 share a cell: a query there looks at both and not at 2.5");
+  // A cell size of 0 or below is taken as 1: points at 0.5 and 1.5 are in different cells.
+  for (double cell : {0.0, -3.0}) {
+    PointSnapIndex one(cell);
+    d8test::Check(one.Insert(1, Point3d(0.5, 0.5, 0)) && one.Insert(2, Point3d(1.5, 0.5, 0)), "points inserted into an index with a bad cell size");
+    h = one.Query(Point3d(1.5, 0.5, 0), 0.2);
+    d8test::Check(h && h->id == 2 && one.LastExamined() == 1, "a cell size of 0 or below is taken as 1: a query at 1.5 looks at one point only and finds it");
+    h = one.Query(Point3d(-0.2, 0.4, 0), 0.9);
+    d8test::Check(h && h->id == 1, "and finds points at negative cursor positions too");
+  }
+  // When the circle touches more cells than there are points, the points are looked at directly. Cells of 1; 7 points far apart; circle radius 1.2 about
+  // (0.5, 0.5) touches x from -0.7 to 1.7 = cells -1, 0, 1 and the same in y: 9 cells > 7 points: all 7 are looked at.
+  PointSnapIndex sparse(1.0);
+  sparse.Insert(0, Point3d(0.5, 0.5, 0));
+  for (int k = 1; k < 7; ++k) sparse.Insert(k, Point3d(100.0 * k, 100.0 * k, 0));
+  h = sparse.Query(Point3d(0.5, 0.5, 0), 1.2);
+  d8test::Check(h && h->id == 0 && sparse.LastExamined() == 7, "9 cells for 7 points: the points themselves are looked at (7)");
+  // With 9 points the 9 cells are not more than the points: only the cell walk is used and just the one point in those cells is looked at.
+  sparse.Insert(7, Point3d(700, 700, 0));
+  sparse.Insert(8, Point3d(800, 800, 0));
+  h = sparse.Query(Point3d(0.5, 0.5, 0), 1.2);
+  d8test::Check(h && h->id == 0 && sparse.Size() == 9 && sparse.LastExamined() == 1, "9 cells for 9 points: the cell walk is kept and only 1 point is looked at");
+  // A miss in an empty region looks at nothing.
+  d8test::Check(!sparse.Query(Point3d(50, -50, 0), 0.5) && sparse.LastExamined() == 0, "a circle over empty cells looks at no point");
 }
