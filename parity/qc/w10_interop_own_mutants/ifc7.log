@@ -1,0 +1,4 @@
+KILLED g1-line119-dot-minus-y | D8-REVIT-IFC-0001 | FAILED: IFC4: column C: axis +y, direction (1,1,1) made perpendicular to it is (1,0,1)/sqrt(2), placed in L1 (
+KILLED g1-line119-dot-minus-z | D8-REVIT-IFC-0001 | FAILED: IFC4: element T: the direction (1,1,1) made perpendicular to the axis +z is (1,1,0)/sqrt(2) (f5)
+SURVIVED g1-line119-dot-minus-x | D8-REVIT-IFC-0001 | 
+summary 2 killed of 3

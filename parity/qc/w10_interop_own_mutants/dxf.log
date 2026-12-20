@@ -1,0 +1,12 @@
+KILLED dxf-blocks-read | FAILED: dxf: two 3DFACEs of the ENTITIES section give 2 faces and 7 vertices (4 + 3): the BLOCKS face, the LIN
+KILLED dxf-eof-ignored | FAILED: dxf: the foreign R2000-style file loads (r1)
+KILLED dxf-malformed-ignored | FAILED: refusals: a garbage group code line inside ENTITIES is refused (r4)
+KILLED dxf-write-precision-6 | FAILED: face 0: every coordinate reads back as the float of the input corner, in the face's corner order (w2, 
+KILLED dxf-name-any-code2 | FAILED: refusals: ENTITIES only as a layer name in TABLES is refused (r4)
+KILLED dxf-tri-fourth-wrong | FAILED: face 1: every coordinate reads back as the float of the input corner, in the face's corner order (w2, 
+SURVIVED dxf-section-not-cleared | 
+KILLED dxf-quad-fourth-dropped | FAILED: dxf: two 3DFACEs of the ENTITIES section give 2 faces and 7 vertices (4 + 3): the BLOCKS face, the LIN
+KILLED dxf-missing-coord-allowed | FAILED: refusals: a 3DFACE without group code 10 is refused (r4)
+KILLED dxf-layer-code-as-coord | FAILED: dxf: the foreign R2000-style file loads (r1)
+SURVIVED dxf-bad-number-skipped | 
+summary 9 killed of 11

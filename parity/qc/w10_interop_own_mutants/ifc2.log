@@ -1,0 +1,31 @@
+KILLED class-ref-not-shared | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: four distinct (system, code) pairs give four references and four associations (c2, c6,
+SURVIVED class-2x3-empty-source-dollar | D8-ARCHICAD-CENSUS-0274 | 
+KILLED style-side-positive | D8-ARCHICAD-CENSUS-0276 | FAILED: W1: the style is an IfcSurfaceStyle, unnamed, both sides (s2)
+KILLED style-no-transparency-clamp | D8-ARCHICAD-CENSUS-0276 | FAILED: B1: Transparency equals the element's (clamped to 0..1) transparency (s3, s6)
+KILLED style-key-ignores-transparency | D8-ARCHICAD-CENSUS-0276 | FAILED: style: the same colour with a different transparency is a different style (s7)
+KILLED override-case-sensitive | D8-REVIT-CENSUS-2412 | FAILED: W1: written as IFCPLATE (o1, o2, o3)
+KILLED override-tail-notdefined | D8-REVIT-CENSUS-2412 | FAILED: W1: an overridden element has PredefinedType unset (o4)
+KILLED override-qto-name-kept | D8-REVIT-CENSUS-2412 | FAILED: W1: an overridden element's quantity set is BaseQuantities (o5)
+KILLED visible-ignores-option | D8-REVIT-CENSUS-2393 | FAILED: visible: without the option all five elements are written, hidden flags ignored (v1)
+KILLED visible-guid-shift | D8-REVIT-CENSUS-2393 | FAILED: visible: the remaining elements keep the GlobalIds they have in the full export (v3)
+KILLED schema-2x3-slab-no-predefined | D8-REVIT-IFC-0001 | FAILED: schema: the IFC2x3 file has the IFC2x3 attribute count on every entity and resolves every reference (x
+KILLED schema-2x3-quantity-formula | D8-REVIT-IFC-0001 | FAILED: schema: the IFC2x3 file has the IFC2x3 attribute count on every entity and resolves every reference (x
+KILLED schema-2x3-changeaction | D8-REVIT-IFC-0001 | FAILED: schema: the owner history has ChangeAction ADDED and a CreationDate (x2)
+KILLED schema-2x3-no-oh-on-storey | D8-REVIT-IFC-0001 | FAILED: schema: every rooted entity of the 2x3 file references the owner history (x2)
+KILLED split-owner-strict | D8-ARCHICAD-CENSUS-0271 | FAILED: Col [2/3]: bottom 3, depth 3, in storey L2 (k1, k2)
+KILLED split-name-zero-based | D8-ARCHICAD-CENSUS-0271 | FAILED: Col [1/3]: bottom 0, depth 3, in storey L1 (k1, k2)
+KILLED split-slab-cut | D8-ARCHICAD-CENSUS-0271 | FAILED: split: slabs, beams, non-vertical and downward elements are never cut (k5)
+KILLED split-order-ignored | D8-ARCHICAD-CENSUS-0271 | FAILED: split: with storeys listed 6, 0, 3 the pieces land in the storeys of their elevations (k2, k5)
+KILLED preset-refview-schema | D8-REVIT-IFC-0029 | FAILED: ifc4-reference-view: schema, view definition and label are as listed (p1, p6)
+KILLED preset-apply-keeps-view | D8-REVIT-IFC-0029 | FAILED: ifc2x3-coordination-v2: applying sets schema and view only, other fields stay (p2)
+KILLED setup-text-schema | D8-REVIT-CENSUS-1087 | FAILED: setup: a changed setup is written with each value in its line (t2)
+KILLED setup-apply-missing-switch | D8-REVIT-CENSUS-1087 | FAILED: setup: applying sets schema, view and the four switches (t5)
+KILLED setup-duplicate-allowed | D8-REVIT-CENSUS-1087 | FAILED: setup: repeated key is refused, the setup stays and the message names line 4 (t4)
+KILLED setup-bool-lenient | D8-REVIT-CENSUS-1087 | FAILED: setup: boolean yes is refused, the setup stays and the message names line 2 (t4)
+KILLED map-real-trailing-junk | D8-REVIT-CENSUS-2405 | FAILED: mapping: exactly two report lines: S1 (text 'abc') and S2 (text '12.5kN'), each naming the parameter L
+KILLED map-kind-filter-off | D8-REVIT-CENSUS-2405 | FAILED: mapping: the column gets only Pset_All (m5, m7)
+KILLED map-empty-set-added | D8-REVIT-CENSUS-2405 | FAILED: mapping: the beam without parameters gets no property set (m5)
+KILLED map-existing-sets-behind | D8-REVIT-CENSUS-2405 | FAILED: mapping: W1 gets Pset_FireData (2 properties) and Pset_All in the mapping's order (m2)
+KILLED quantities-switch-ignored | D8-REVIT-SPLIT-8001 | FAILED: setup: base_quantities=false: no quantity set, no quantity, 2 relations left for the property sets (t6
+KILLED psets-switch-ignored | D8-REVIT-SPLIT-8001 | FAILED: setup: property_sets=false: no property set or property, the quantity set and its relation stay (t6)
+summary 29 killed of 30

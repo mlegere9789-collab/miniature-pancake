@@ -24,10 +24,13 @@ namespace dino8::kernel {
 //          winding); the primitive's material (name, pbrMetallicRoughness factors, emissiveFactor, alphaMode / alphaCutoff, doubleSided) and
 //          the node / mesh name.
 //   write: one node + mesh + triangle primitive per part (POSITION with min / max as the specification requires, NORMAL, uint32 indices),
-//          one material per distinct GltfMaterial, a single scene; `.gltf` with an embedded base64 buffer, `.gltf` with an external `.bin`
+//          TEXCOORD_0 (VEC2 FLOAT, v written as 1 - v: glTF's origin is the top left of the image) when the mesh has texture coordinates and
+//          COLOR_0 (VEC3 FLOAT, linear RGB from the mesh's 8-bit sRGB colours) when it has vertex colours, one material per distinct GltfMaterial, a single scene; `.gltf` with an embedded base64 buffer, `.gltf` with an external `.bin`
 //          next to it, or `.glb`.
-//   not handled (ignored on read, never written): texture coordinates, textures (a material keeps its factors only), vertex colours,
-//          tangents, cameras, lights, animations, skins, morph targets, extensions (a file REQUIRING an extension, `extensionsRequired`, is
+//          TEXCOORD_0 and COLOR_0 are read from FLOAT, UNSIGNED_BYTE normalized or UNSIGNED_SHORT normalized accessors (COLOR_0 as VEC3 or VEC4, the
+//          alpha dropped); v is read back as 1 - v and colours go linear -> sRGB, rounded to a byte. A malformed one (count, type, component type,
+//          range) refuses the file like a malformed NORMAL does.
+//   not handled (ignored on read, never written): other texture coordinate sets, textures (a material keeps its factors only), COLOR_1.., tangents, cameras, lights, animations, skins, morph targets, extensions (a file REQUIRING an extension, `extensionsRequired`, is
 //          refused, so Draco / meshopt compressed geometry is not silently misread), sparse accessors (refused), points and lines.
 // glTF is in metres and Y-up; `scale` and the axis option convert from / to the caller's units and Z-up.
 

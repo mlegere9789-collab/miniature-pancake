@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace dino8::kernel {
@@ -47,6 +48,20 @@ struct IfcPropertySetSpec {
 //   Column: x_dim, y_dim = section, depth = height; origin = centre of the base.
 //   Beam:   x_dim = width, y_dim = height of the section, depth = length; the local z axis runs along the beam.
 // axis_z is the extrusion axis, ref_x the local x direction (any vector not parallel to axis_z; it is orthogonalised).
+// A classification reference an element carries: `system` names the classification system (a model-level IfcClassificationSpec with that
+// name supplies its source and edition when one is listed), `identification` is the code inside the system (for example "21.2"), `name`
+// the code's title.
+struct IfcClassRef {
+  std::string system;
+  std::string identification;
+  std::string name;
+};
+struct IfcClassificationSpec {
+  std::string name;     // the system's name; element references are matched to it exactly
+  std::string source;   // publisher, "" = not stated
+  std::string edition;  // "" = not stated
+};
+
 struct IfcElementSpec {
   IfcElementKind kind = IfcElementKind::Wall;
   std::string name;
@@ -57,6 +72,24 @@ struct IfcElementSpec {
   // Quantities written in addition to the standard base quantities the writer derives from the geometry (see below).
   std::vector<IfcQuantity> extra_quantities;
   std::vector<IfcPropertySetSpec> property_sets;
+
+  // --- export controls (all default to "write exactly as before") ---
+  // Class override: "" writes the class of `kind`; otherwise the element is written as this class (case-insensitive name, see
+  // IfcClassOverrideSupported). An unsupported name is reported and the element keeps the class of its kind. An overridden element
+  // carries no PredefinedType and its quantity set is named "BaseQuantities" (the Qto_ names belong to the standard classes).
+  std::string ifc_class;
+  // false: the element is hidden in the view being exported (see IfcModelSpec::visible_only).
+  bool visible = true;
+  // Classification references; elements sharing (system, identification) share one IfcClassificationReference and one
+  // IfcRelAssociatesClassification.
+  std::vector<IfcClassRef> classifications;
+  // Surface colour (components 0..1, clamped) and transparency (0 opaque .. 1 clear, clamped), written as an IfcSurfaceStyle
+  // with IfcSurfaceStyleRendering on the body when has_colour is set.
+  bool has_colour = false;
+  double colour_r = 0.8, colour_g = 0.8, colour_b = 0.8;
+  double transparency = 0;
+  // Named parameters of the element (name, value text), the source a property mapping reads (see IfcApplyPropertyMapping).
+  std::vector<std::pair<std::string, std::string>> parameters;
 };
 
 struct IfcStoreySpec {
@@ -65,7 +98,26 @@ struct IfcStoreySpec {
   std::vector<IfcElementSpec> elements;
 };
 
+enum class IfcSchema { Ifc4, Ifc2x3 };
+
 struct IfcModelSpec {
+  // Schema of the file. Ifc4 writes FILE_SCHEMA(('IFC4')) and optional owner history; Ifc2x3 writes FILE_SCHEMA(('IFC2X3')), one
+  // IfcOwnerHistory referenced by every rooted entity, no PredefinedType on walls, columns and beams, and four-attribute quantities
+  // (no Formula), wraps styles in IfcPresentationStyleAssignment, and writes the 2x3 classification attribute lists.
+  IfcSchema schema = IfcSchema::Ifc4;
+  // The model view named in FILE_DESCRIPTION ("ViewDefinition [<this>]"); "" = the default of the schema (IFC4: CoordinationView,
+  // IFC2x3: CoordinationView_V2.0).
+  std::string view_definition;
+  // true: only elements with visible == true are written (every other entity, relation and quantity of a hidden element is
+  // omitted; the GlobalIds of the remaining elements are the same as in a full export).
+  bool visible_only = false;
+  // true: a wall or column that crosses storey elevations is cut at each of them (see IfcSplitAtStoreys).
+  bool split_multistorey = false;
+  // false: no IfcElementQuantity (and no relation to one) is written for any element.
+  bool write_quantities = true;
+  // false: the elements' property sets (IfcElementSpec::property_sets) are not written.
+  bool write_property_sets = true;
+  std::vector<IfcClassificationSpec> classifications;
   std::string project_name = "Project";
   std::string site_name = "Site";
   std::string building_name = "Building";
@@ -83,11 +135,74 @@ struct IfcModelSpec {
 //   Beam   (Qto_BeamBaseQuantities):   Length = depth, CrossSectionArea = x_dim * y_dim, GrossVolume
 std::vector<IfcQuantity> IfcBaseQuantities(const IfcElementSpec& e);
 
-// Writes the IFC4 STEP text. Entity ids are consecutive from #1 in a fixed order, GlobalIds are derived deterministically from the
-// names and positions, so the same model always yields the same bytes.
-std::string WriteIfc4(const IfcModelSpec& model);
+// True when `name` (case-insensitive, with or without the Ifc prefix case) is a class IfcElementSpec::ifc_class may name in `schema`:
+// IfcWall, IfcSlab, IfcColumn, IfcBeam, IfcCovering, IfcMember, IfcPlate, IfcBuildingElementProxy and, in IFC4 only, IfcFooting.
+bool IfcClassOverrideSupported(const std::string& name, IfcSchema schema);
 
-// Formats a real in STEP syntax (always with a decimal point, "1.E-05" style exponents, shortest round-trip-safe 12 digits).
+// Cuts walls and columns (vertical extrusions, axis_z = +z) at the elevations of the storeys they cross. The pieces of an element are
+// placed in the storey whose elevation is the highest one at or below the piece's bottom (the lowest storey when the piece starts
+// below all of them); an elevation within 1e-6 m of an end of the element is not a cut. A piece keeps every field of the element
+// except origin.z, depth and name ("<name> [k/n]", 1-based, bottom to top); an uncut element is returned unchanged. Slabs, beams and
+// elements whose axis is not +z are never cut.
+std::vector<IfcStoreySpec> IfcSplitAtStoreys(const std::vector<IfcStoreySpec>& storeys);
+
+// The export choices offered for the schema and model view: key, label, schema, view definition string.
+struct IfcExportPreset {
+  std::string key;
+  std::string label;
+  IfcSchema schema;
+  std::string view_definition;
+};
+const std::vector<IfcExportPreset>& IfcExportPresets();
+// Sets model.schema and model.view_definition from the preset with this key; false (model untouched) for an unknown key.
+bool IfcApplyExportPreset(IfcModelSpec& model, const std::string& key);
+
+// A saved set of export choices. Text form (UTF-8, one `key=value` per line, the first line `ifc-export-setup 1`, `#` lines are comments, keys
+// in any order, each at most once, missing keys keep the defaults below): name, schema (IFC4 | IFC2X3), view (a view definition, empty = the schema's
+// default), visible_only, split_multistorey, base_quantities, property_sets (true | false).
+struct IfcExportSetup {
+  std::string name = "Default";
+  IfcSchema schema = IfcSchema::Ifc4;
+  std::string view_definition;
+  bool visible_only = false;
+  bool split_multistorey = false;
+  bool base_quantities = true;
+  bool property_sets = true;
+};
+std::string IfcExportSetupToText(const IfcExportSetup& setup);
+// Parses the text form; false (setup untouched, `error` says why and on which line) for a wrong first line, an unknown key, a repeated key, a line
+// without `=`, a value that is not valid for its key (booleans are exactly true or false), or a name that is empty.
+bool IfcExportSetupFromText(const std::string& text, IfcExportSetup& setup, std::string* error = nullptr);
+// Copies the setup's choices into the model (schema, view definition, the four switches); nothing else of the model changes.
+void IfcApplyExportSetup(IfcModelSpec& model, const IfcExportSetup& setup);
+
+// Property mapping: which property sets an element gets from its parameters. Text form: `#` comments and blank lines are ignored; `set <Pset
+// name>: <kinds>` opens a set, <kinds> = `*` or a comma list of wall, slab, column, beam; the indented lines after it are `<Property name> = <type>
+// <parameter>` with type `label` (text) or `real` (a number written as the parameter's value text).
+struct IfcPropertyMappingEntry {
+  std::string name;
+  bool is_real = false;
+  std::string parameter;
+};
+struct IfcPropertyMappingSet {
+  std::string name;
+  std::vector<IfcElementKind> kinds;  // empty = every kind
+  std::vector<IfcPropertyMappingEntry> entries;
+};
+// false (`sets` untouched, `error` names the line) for a property line before any set, a set without a name or kinds, an unknown kind or type, an
+// empty property or parameter name, a set without any property, or a line that is neither a comment, a set nor a property.
+bool ParseIfcPropertyMapping(const std::string& text, std::vector<IfcPropertyMappingSet>& sets, std::string* error = nullptr);
+// Adds to every element of a mapped kind one IfcPropertySetSpec per set: the properties whose parameter the element has (a real whose value text is
+// not a number is left out and reported); a set with no property left is not added. Existing property sets of the element are kept in front.
+void IfcApplyPropertyMapping(IfcModelSpec& model, const std::vector<IfcPropertyMappingSet>& sets, std::vector<std::string>* report = nullptr);
+
+// Writes the IFC STEP text (IFC4 unless model.schema says otherwise). `report`, when given, receives one line for every
+// refused or notable choice (unsupported class override, hidden elements left out, elements cut at storeys). Entity ids are consecutive from #1 in a fixed order, GlobalIds are derived deterministically from the
+// names and positions, so the same model always yields the same bytes.
+std::string WriteIfc4(const IfcModelSpec& model, std::vector<std::string>* report = nullptr);
+
+// Formats a real in STEP syntax (always with a decimal point, "1.E-05" style exponents, shortest round-trip-safe 12 digits). A non-finite value is
+// written as 0. (STEP has no literal for it) and so is a negative zero.
 std::string IfcReal(double v);
 // STEP string literal: quotes doubled, backslash doubled, non-ASCII characters written as \X2\....\X0\ (BMP only; others '?').
 std::string IfcString(const std::string& utf8);
