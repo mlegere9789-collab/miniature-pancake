@@ -1,0 +1,401 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0034",
+ "tests": [
+  "extra::Sq9DraftingLimitsAndExtents"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 19,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 1,
+  "unresolved": 0,
+  "first_pass_rate": 0.95,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   19
+  ],
+  "own": [
+   9,
+   9
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   671,
+   "0 -> 1",
+   "the corner values are overwritten by GetPoint, which always finds LIMMIN and LIMMAX, before they are read"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 683,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    x1 = std::max(x1, p.first);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 670,
+   "function": "dino8::kernel::cad2d::sv::PointWithinLimits(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (s.Num(\"LIMCHECK\") == 0) return true;",
+   "mutated": "  if (s.Num(\"LIMCHECK\") != 0) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 678,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (points.empty()) return;",
+   "mutated": "  if (!(points.empty())) return;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 672,
+   "function": "dino8::kernel::cad2d::sv::PointWithinLimits(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"LIMMIN\", x0, y0);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 687,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(b, sizeof b, \"%.17g,%.17g\", x0, y0);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 674,
+   "function": "dino8::kernel::cad2d::sv::PointWithinLimits(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  return x >= x0 && x <= x1 && y >= y0 && y <= y1;",
+   "mutated": "  return x >= x0 && x <= x1 && y > y0 && y <= y1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 690,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"EXTMAX\", b);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 673,
+   "function": "dino8::kernel::cad2d::sv::PointWithinLimits(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"LIMMAX\", x1, y1);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 679,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double x0 = points[0].first, y0 = points[0].second, x1 = x0, y1 = y0;",
+   "mutated": "  double x0 = points[1].first, y0 = points[0].second, x1 = x0, y1 = y0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 671,
+   "function": "dino8::kernel::cad2d::sv::PointWithinLimits(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double x0 = 0, y0 = 0, x1 = 0, y1 = 0;",
+   "mutated": "  double x0 = 0, y0 = 1, x1 = 0, y1 = 0;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 689,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(b, sizeof b, \"%.17g,%.17g\", x1, y1);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 682,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    y0 = std::min(y0, p.second);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 688,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"EXTMIN\", b);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 684,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    y1 = std::max(y1, p.second);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 681,
+   "function": "dino8::kernel::cad2d::sv::RecordExtents(dino8::kernel::cad2d::sv::Store&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    x0 = std::min(x0, p.first);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 211,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 420",
+   "original": "      MkPt(\"LIMMAX\", 12, 9).MetricPt(420, 297).PerSpace().Saved(),",
+   "mutated": "      MkPt(\"LIMMAX\", 12, 9).MetricPt(-420, 297).PerSpace().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 214,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "      MkPt(\"EXTMAX\", -1e20, -1e20).Ro(),",
+   "mutated": "      MkPt(\"EXTMAX\", -1e20, 1e20).Ro(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"LIMCHECK\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"LIMCHECK\", 0).Min(0).Max(-1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 213,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e20",
+   "original": "      MkPt(\"EXTMIN\", 1e20, 1e20).Ro(),",
+   "mutated": "      MkPt(\"EXTMIN\", 1e20, -1e20).Ro(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 210,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkPt(\"LIMMIN\", 0, 0).PerSpace().Saved(),",
+   "mutated": "      MkPt(\"LIMMIN\", 1, 0).PerSpace().Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return x >= x0 && x <= x1 && y >= y0 && y <= y1;",
+   "new": "return x > x0 && x <= x1 && y >= y0 && y <= y1;",
+   "desc": "lower edge outside",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LIMCHECK 1: the corners and the inside of 0,0 to 12,9 are allowed"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (s.Num(\"LIMCHECK\") == 0) return true;",
+   "new": "if (false) return true;",
+   "desc": "LIMCHECK ignored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LIMCHECK 0: any point may be used"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"LIMMAX\", 12, 9).MetricPt(420, 297).PerSpace().Saved(),",
+   "new": "MkPt(\"LIMMAX\", 12, 9).MetricPt(297, 420).PerSpace().Saved(),",
+   "desc": "metric limits swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LIMMAX default 420,297 metric"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"LIMMAX\", 12, 9).MetricPt(420, 297).PerSpace().Saved(),",
+   "new": "MkPt(\"LIMMAX\", 12, 9).MetricPt(420, 297).Saved(),",
+   "desc": "limits not per space",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the paper-space limits are still the default after the model-space limits were changed"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "x0 = std::min(x0, p.first);",
+   "new": "x0 = std::max(x0, p.first);",
+   "desc": "extent minimum is a maximum",
+   "status": "KILLED",
+   "first": [
+    "FAILED: extents of (3,4), (-2,9), (7,-1): (-2,-1) and (7,9)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"EXTMIN\", 1e20, 1e20).Ro(),",
+   "new": "MkPt(\"EXTMIN\", 1e20, 1e20),",
+   "desc": "EXTMIN writable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: EXTMIN and EXTMAX are read-only"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"LIMMIN\", 0, 0).PerSpace().Saved(),",
+   "new": "MkPt(\"LIMMIN\", 0, 0).PerSpace(),",
+   "desc": "LIMMIN not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LIMCHECK, LIMMIN and LIMMAX are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "y1 = std::max(y1, p.second);",
+   "new": "y1 = std::min(y1, p.second);",
+   "desc": "extent maximum y is a minimum",
+   "status": "KILLED",
+   "first": [
+    "FAILED: extents of (3,4), (-2,9), (7,-1): (-2,-1) and (7,9)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0034",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLimitsAndExtents",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"EXTMAX\", -1e20, -1e20).Ro(),",
+   "new": "MkPt(\"EXTMAX\", 1e20, 1e20).Ro(),",
+   "desc": "empty extent sentinel wrong sign",
+   "status": "KILLED",
+   "first": [
+    "FAILED: empty drawing: EXTMIN 1e20,1e20 and EXTMAX -1e20,-1e20"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

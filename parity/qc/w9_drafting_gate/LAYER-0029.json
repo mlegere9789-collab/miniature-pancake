@@ -1,0 +1,373 @@
+{
+ "row": "D8-AUTOCAD-LAYER-0029",
+ "tests": [
+  "extra::Sq9DraftingColorCommandLine"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 19,
+  "killed_first_pass": 15,
+  "fixed_by_new_assertions": 2,
+  "equivalent": 2,
+  "unresolved": 0,
+  "first_pass_rate": 0.7894736842105263,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   19,
+   15
+  ],
+  "own": [
+   6,
+   6
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   111,
+   "0 -> 1",
+   "n is overwritten by ParseInt before it is used, and a failed parse returns false"
+  ],
+  [
+   "cad2d_sysvars.h",
+   117,
+   "0 -> 1",
+   "each part is overwritten by ParseInt before it is used, and a failed parse returns false"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_sysvars.h",
+   114,
+   "delete statement"
+  ],
+  [
+   "cad2d_sysvars.h",
+   126,
+   "delete statement"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 109,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int i = 0; i < 7; ++i)",
+   "mutated": "  for (int i = 0; i + 1 < 7; ++i)",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 122,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (k == 2 && comma != std::string::npos) return false;",
+   "mutated": "    if (k == 2 && comma != std::string::npos) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" + std::to_string(c[2]);",
+   "mutated": "  out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" - std::to_string(c[2]);",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 119,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int k = 0; k < 3; ++k) {",
+   "mutated": "  for (int k = 1; k < 3; ++k) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 110,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    if (u == names[i]) { out = std::to_string(i + 1); return true; }",
+   "mutated": "    if (u == names[i]) { out = std::to_string(i + -1); return true; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (t.find(',') == std::string::npos) {",
+   "mutated": "  if (!(t.find(',') == std::string::npos)) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "mutated": "    if (ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t pos = 0;",
+   "mutated": "  size_t pos = 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 124,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    pos = comma == std::string::npos ? t.size() : comma + 1;",
+   "mutated": "    pos = comma == std::string::npos ? t.size() : comma + 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 121,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    const std::string part = t.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);",
+   "mutated": "    const std::string part = t.substr(pos, comma != std::string::npos ? std::string::npos : comma - pos);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 111,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long n = 0;",
+   "mutated": "  long long n = 1;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 114,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out = std::to_string(n);",
+   "mutated": "    ;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  if (u == \"BYLAYER\" || u == \"BYBLOCK\") { out = u; return true; }",
+   "mutated": "  if (u == \"BYLAYER\" || u == \"BYBLOCK\") { out = u; return false; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long c[3] = {0, 0, 0};",
+   "mutated": "  long long c[3] = {0, 0, 1};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "    if (!ParseInt(part, c[k]) || c[k] < 0 || c[k] > 255) return false;",
+   "mutated": "    if (!ParseInt(part, c[k]) || c[k] < 0 || c[k] < 255) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 109,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int i = 0; i < 7; ++i)",
+   "mutated": "  for (int i = 0; i > 7; ++i)",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 122,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "    if (k == 2 && comma != std::string::npos) return false;",
+   "mutated": "    if (k == 3 && comma != std::string::npos) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" + std::to_string(c[2]);",
+   "mutated": "  ;",
+   "status": "SURVIVED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (!ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "new": "if (!ParseInt(t, n) || n < 1 || n > 256) return false;",
+   "desc": "index 256 accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR '256' is refused and the colour stays 12,34,56"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (!ParseInt(part, c[k]) || c[k] < 0 || c[k] > 255) return false;",
+   "new": "if (!ParseInt(part, c[k]) || c[k] < 0 || c[k] > 256) return false;",
+   "desc": "true colour part 256 accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR '12,34,256' is refused and the colour stays 12,34,56"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "    if (k == 2 && comma != std::string::npos) return false;\n",
+   "new": "",
+   "desc": "four-part colour accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR '12,34,56,78' is refused and the colour stays 12,34,56"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "for (int i = 0; i < 7; ++i)\n    if (u == names[i])",
+   "new": "for (int i = 0; i < 6; ++i)\n    if (u == names[i])",
+   "desc": "white not a name",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR white: new objects get '7'"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (u == \"BYLAYER\" || u == \"BYBLOCK\") { out = u; return true; }",
+   "new": "if (u == \"BYLAYER\") { out = u; return true; }",
+   "desc": "BYBLOCK not accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR BYBLOCK: new objects get 'BYBLOCK'"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0029",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingColorCommandLine",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" + std::to_string(c[2]);",
+   "new": "out = std::to_string(c[2]) + \",\" + std::to_string(c[1]) + \",\" + std::to_string(c[0]);",
+   "desc": "red and blue swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: -COLOR 12,34,56: new objects get '12,34,56'"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

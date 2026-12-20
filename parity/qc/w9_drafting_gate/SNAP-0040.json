@@ -1,0 +1,401 @@
+{
+ "row": "D8-AUTOCAD-SNAP-0040",
+ "tests": [
+  "extra::Sq9DraftingIsometricPlanes"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
+ ],
+ "summary": {
+  "tried": 41,
+  "killed_first_pass": 35,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 6,
+  "unresolved": 0,
+  "first_pass_rate": 0.8536585365853658,
+  "final_rate": 1.0,
+  "official": [
+   21,
+   18
+  ],
+  "mini": [
+   20,
+   17
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_draft_extra.h",
+   140,
+   "return <expr> -> return {}",
+   "return {} on this enum class value-initialises to Left, the value the original returns"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   157,
+   "0 -> 1",
+   "a1 and a2 are overwritten by CursorAxesDeg before they are read"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   170,
+   "0 -> 1",
+   "a1 and a2 are overwritten by CursorAxesDeg before they are read"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   157,
+   "0 -> 1",
+   "a1 and a2 are overwritten by CursorAxesDeg before they are read"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   140,
+   "return <expr> -> return {}",
+   "return {} on this enum class value-initialises to Left, the value the original returns"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   170,
+   "0 -> 1",
+   "a1 and a2 are overwritten by CursorAxesDeg before they are read"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::dx::PolarAnglesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "original": "  return {a1, a2, a1 + 180.0, a2 + 180.0};",
+   "mutated": "  return {a1, a2, a1 + -180.0, a2 + 180.0};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 146,
+   "function": "dino8::kernel::cad2d::dx::IsIsoPlaneKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  return k == \"ctrl+e\" || k == \"f5\";",
+   "mutated": "  return k == \"ctrl+e\" || k != \"f5\";",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 150,
+   "function": "dino8::kernel::cad2d::dx::CursorAxesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "90 -> 91",
+   "original": "  if (!isometric) { a1 = 0; a2 = 90; return; }",
+   "mutated": "  if (!isometric) { a1 = 0; a2 = 91; return; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 166,
+   "function": "dino8::kernel::cad2d::dx::IsocircleMajorAxisDeg(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return 120;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::dx::NextIsoPlane(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (p == IsoPlane::Top) return IsoPlane::Right;",
+   "mutated": "  if (p == IsoPlane::Top) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  if (std::fabs(d1) >= std::fabs(d2)) { ox = bx + d1 * std::cos(a1 * r); oy = by + d1 * std::sin(a1 * r); }",
+   "mutated": "  if (std::fabs(d1) >= std::fabs(d2)) { ox = bx + d1 * std::cos(a1 * r); oy = by + d1 / std::sin(a1 * r); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 157,
+   "function": "dino8::kernel::cad2d::dx::PolarAnglesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double a1 = 0, a2 = 0;",
+   "mutated": "  double a1 = 1, a2 = 0;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 151,
+   "function": "dino8::kernel::cad2d::dx::CursorAxesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "150 -> 149",
+   "original": "  if (p == IsoPlane::Top) { a1 = 30; a2 = 150; }",
+   "mutated": "  if (p == IsoPlane::Top) { a1 = 30; a2 = 149; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::dx::IsocircleMajorAxisDeg(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (p == IsoPlane::Right) return 60;",
+   "mutated": "  if (p == IsoPlane::Right) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::dx::NextIsoPlane(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return IsoPlane::Left;",
+   "mutated": "  return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  else { ox = bx + d2 * std::cos(a2 * r); oy = by + d2 * std::sin(a2 * r); }",
+   "mutated": "  else { ox = bx + d2 * std::cos(a2 * r); oy = by + d2 * std::sin(a2 / r); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 158,
+   "function": "dino8::kernel::cad2d::dx::PolarAnglesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CursorAxesDeg(isometric, p, a1, a2);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 152,
+   "function": "dino8::kernel::cad2d::dx::CursorAxesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "150 -> 151",
+   "original": "  else if (p == IsoPlane::Left) { a1 = 90; a2 = 150; }",
+   "mutated": "  else if (p == IsoPlane::Left) { a1 = 90; a2 = 151; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::dx::IsocircleMajorAxisDeg(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (p == IsoPlane::Top) return 0;",
+   "mutated": "  if (p != IsoPlane::Top) return 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::dx::NextIsoPlane(dino8::kernel::cad2d::dx::IsoPlane)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (p == IsoPlane::Left) return IsoPlane::Top;",
+   "mutated": "  if (!(p == IsoPlane::Left)) return IsoPlane::Top;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 174,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double d1 = dx * std::cos(a1 * r) + dy * std::sin(a1 * r), d2 = dx * std::cos(a2 * r) + dy * std::sin(a2 * r);",
+   "mutated": "  const double d1 = dx * std::cos(a1 * r) + dy * std::sin(a1 * r), d2 = dx * std::cos(a2 / r) + dy * std::sin(a2 * r);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 153,
+   "function": "dino8::kernel::cad2d::dx::CursorAxesDeg(bool, dino8::kernel::cad2d::dx::IsoPlane, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "30 -> 31",
+   "original": "  else { a1 = 30; a2 = 90; }",
+   "mutated": "  else { a1 = 31; a2 = 90; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 172,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "original": "  const double r = 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double r = 3.14159265358979323846 / -180.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 170,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double a1 = 0, a2 = 0;",
+   "mutated": "  double a1 = 0, a2 = 1;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 171,
+   "function": "dino8::kernel::cad2d::dx::IsoConstrain(bool, dino8::kernel::cad2d::dx::IsoPlane, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CursorAxesDeg(isometric, p, a1, a2);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "else if (p == IsoPlane::Left) { a1 = 90; a2 = 150; }",
+   "new": "else if (p == IsoPlane::Left) { a1 = 30; a2 = 90; }",
+   "desc": "Left plane has the Right plane axes",
+   "status": "KILLED",
+   "first": [
+    "FAILED: isometric plane axes 90.000000 and 150.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (p == IsoPlane::Left) return IsoPlane::Top;",
+   "new": "if (p == IsoPlane::Left) return IsoPlane::Right;",
+   "desc": "cycle order Left -> Right",
+   "status": "KILLED",
+   "first": [
+    "FAILED: planes cycle Left -> Top -> Right -> Left"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (p == IsoPlane::Right) return 60;",
+   "new": "if (p == IsoPlane::Right) return 120;",
+   "desc": "Right isocircle at 120",
+   "status": "KILLED",
+   "first": [
+    "FAILED: isocircle major axes: Top 0, Right 60, Left 120 degrees"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "return k == \"ctrl+e\" || k == \"f5\";",
+   "new": "return k == \"ctrl+e\" || k == \"f5\" || k == \"f6\";",
+   "desc": "F6 cycles",
+   "status": "KILLED",
+   "first": [
+    "FAILED: Ctrl+E and F5 cycle the plane; F4, F6, Ctrl+R, E and nothing do not"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (std::fabs(d1) >= std::fabs(d2))",
+   "new": "if (std::fabs(d1) > std::fabs(d2))",
+   "desc": "tie goes to the second axis",
+   "status": "KILLED",
+   "first": [
+    "FAILED: Top plane, offset (0,10): a tie between 30 and 150 degrees goes to the first axis: (4.330127, 2.5)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (!isometric) { a1 = 0; a2 = 90; return; }",
+   "new": "if (false) { a1 = 0; a2 = 90; return; }",
+   "desc": "isometric axes without isometric snap",
+   "status": "KILLED",
+   "first": [
+    "FAILED: without isometric snap the axes are 0 and 90 whatever the plane"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SNAP-0040",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingIsometricPlanes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (p == IsoPlane::Top) return 0;",
+   "new": "if (p == IsoPlane::Top) return 90;",
+   "desc": "Top isocircle vertical",
+   "status": "KILLED",
+   "first": [
+    "FAILED: isocircle major axes: Top 0, Right 60, Left 120 degrees"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

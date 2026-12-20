@@ -1,0 +1,439 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0018",
+ "tests": [
+  "extra::Sq9DraftingMeasurementAndInsertUnits"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   12,
+   12
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 496,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 3: return 5280 * foot;",
+   "mutated": "    case 3: return 5280 / foot;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 171,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "20 -> 19",
+   "original": "      MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(20),",
+   "mutated": "      MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(19),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 525,
+   "function": "dino8::kernel::cad2d::sv::HatchPatternFile[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline std::string HatchPatternFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 0 ? \"metric.pat\" : \"imperial.pat\"; }",
+   "mutated": "inline std::string HatchPatternFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 1 ? \"metric.pat\" : \"imperial.pat\"; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 521,
+   "function": "dino8::kernel::cad2d::sv::InsertionScale(dino8::kernel::cad2d::sv::Store const&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (c <= 0 || d <= 0) return 1;",
+   "mutated": "  if (c >= 0 || d <= 0) return 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 526,
+   "function": "dino8::kernel::cad2d::sv::LinetypeFile[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline std::string LinetypeFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 0 ? \"metric.lin\" : \"imperial.lin\"; }",
+   "mutated": "inline std::string LinetypeFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 1 ? \"metric.lin\" : \"imperial.lin\"; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 512,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 19: return 299792458.0 * 31557600.0;",
+   "mutated": "    case 19: return 299792458.0 / 31557600.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 522,
+   "function": "dino8::kernel::cad2d::sv::InsertionScale(dino8::kernel::cad2d::sv::Store const&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return c / d;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 492,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "12 -> 11",
+   "original": "  const double inch = 0.0254, foot = 12 * inch, au = 149597870700.0;",
+   "mutated": "  const double inch = 0.0254, foot = 11 * inch, au = 149597870700.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 502,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 9: return 1e-3 * inch;",
+   "mutated": "    case 9: return 1e-3 / inch;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 501,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 8: return 1e-6 * inch;",
+   "mutated": "    case 8: return 1e-6 / inch;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 513,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case 20: return 648000.0 / pi * au;",
+   "mutated": "    case 20: return 648000.0 * pi * au;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 503,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 10: return 3 * foot;",
+   "mutated": "    case 10: return 3 / foot;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 170,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "      MkInt(\"INSUNITS\", 1).Metric(4).Min(0).Max(20).Saved(),",
+   "mutated": "      MkInt(\"INSUNITS\", 1).Metric(3).Min(0).Max(20).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 169,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"MEASUREMENT\", 0).Metric(1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"MEASUREMENT\", 0).Metric(2).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 492,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 12",
+   "original": "  const double inch = 0.0254, foot = 12 * inch, au = 149597870700.0;",
+   "mutated": "  const double inch = 0.0254, foot = -12 * inch, au = 149597870700.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 171,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 20",
+   "original": "      MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(20),",
+   "mutated": "      MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(-20),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 525,
+   "function": "dino8::kernel::cad2d::sv::HatchPatternFile[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline std::string HatchPatternFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 0 ? \"metric.pat\" : \"imperial.pat\"; }",
+   "mutated": "inline std::string HatchPatternFile(const Store& s) { return s.Num(\"MEASUREMENT\") == 0 ? \"metric.pat\" : \"imperial.pat\"; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 521,
+   "function": "dino8::kernel::cad2d::sv::InsertionScale(dino8::kernel::cad2d::sv::Store const&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (c <= 0 || d <= 0) return 1;",
+   "mutated": "  if (c <= 0 || d <= 0) return 2;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 526,
+   "function": "dino8::kernel::cad2d::sv::LinetypeFile[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline std::string LinetypeFile(const Store& s) { return s.Num(\"MEASUREMENT\") != 0 ? \"metric.lin\" : \"imperial.lin\"; }",
+   "mutated": "inline std::string LinetypeFile(const Store& s) { return s.Num(\"MEASUREMENT\") == 0 ? \"metric.lin\" : \"imperial.lin\"; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 513,
+   "function": "dino8::kernel::cad2d::sv::UnitMetres(int)",
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case 20: return 648000.0 / pi * au;",
+   "mutated": "    case 20: return 648000.0 / pi / au;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"MEASUREMENT\", 0).Metric(1)",
+   "new": "MkInt(\"MEASUREMENT\", 0).Metric(0)",
+   "desc": "metric MEASUREMENT default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREMENT: metric default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"MEASUREMENT\") != 0 ? \"metric.pat\" : \"imperial.pat\"; }",
+   "new": "return s.Num(\"MEASUREMENT\") != 0 ? \"imperial.pat\" : \"metric.pat\"; }",
+   "desc": "pattern files swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREMENT 0: imperial pattern and linetype files"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"MEASUREMENT\") != 0 ? \"metric.lin\" : \"imperial.lin\"; }",
+   "new": "return s.Num(\"MEASUREMENT\") != 0 ? \"imperial.lin\" : \"metric.lin\"; }",
+   "desc": "linetype files swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREMENT 0: imperial pattern and linetype files"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return c / d;",
+   "new": "return d / c;",
+   "desc": "scale inverted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: insert unit 1 into a millimetre drawing scales by metres/0.001"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "case 10: return 3 * foot;",
+   "new": "case 10: return 3 * inch;",
+   "desc": "yard = 3 inches",
+   "status": "KILLED",
+   "first": [
+    "FAILED: insert unit 10 into a millimetre drawing scales by metres/0.001"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "case 19: return 299792458.0 * 31557600.0;",
+   "new": "case 19: return 299792458.0 * 31536000.0;",
+   "desc": "light year with a 365-day year",
+   "status": "KILLED",
+   "first": [
+    "FAILED: insert unit 19 into a millimetre drawing scales by metres/0.001"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"INSUNITS\", 1).Metric(4)",
+   "new": "MkInt(\"INSUNITS\", 1).Metric(6)",
+   "desc": "metric INSUNITS default 6",
+   "status": "KILLED",
+   "first": [
+    "FAILED: INSUNITS: metric default 4.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c <= 0 || d <= 0) return 1;",
+   "new": "if (c <= 0) return 1;",
+   "desc": "INSUNITS 0 divides",
+   "status": "KILLED",
+   "first": [
+    "FAILED: INSUNITS 0 (unspecified): nothing is scaled"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "case 20: return 648000.0 / pi * au;",
+   "new": "case 20: return 648000.0 * pi * au;",
+   "desc": "parsec formula",
+   "status": "KILLED",
+   "first": [
+    "FAILED: insert unit 20 into a millimetre drawing scales by metres/0.001"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(20),",
+   "new": "MkInt(\"INSUNITSDEFSOURCE\", 0).Min(0).Max(24),",
+   "desc": "DEFSOURCE up to 24",
+   "status": "KILLED",
+   "first": [
+    "FAILED: INSUNITSDEFSOURCE: 21.000000 above the range refused, value kept"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"INSUNITS\", 1).Metric(4).Min(0).Max(20).Saved(),",
+   "new": "MkInt(\"INSUNITS\", 1).Metric(4).Min(0).Max(20),",
+   "desc": "INSUNITS not drawing-saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREMENT and INSUNITS are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0018",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingMeasurementAndInsertUnits",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "case 3: return 5280 * foot;",
+   "new": "case 3: return 5280 * inch;",
+   "desc": "mile = 5280 inches",
+   "status": "KILLED",
+   "first": [
+    "FAILED: insert unit 3 into a millimetre drawing scales by metres/0.001"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}
