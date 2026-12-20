@@ -240,6 +240,11 @@ D8_EXTRA_TEST(Sq12Interop3dsReadForms) {
   d8test::Check(Load(File(Chunk(0x3D3E, U32(3)) + Object("a", Verts(v) + Faces(f, 0))), m0) == Result::Ok && Load(File(Object("a", Verts(v) + Faces(f, 7))), m7) == Result::Ok && m0.raw().m_F.Count() == 4 &&
                     m7.raw().m_F.Count() == 4 && m0.raw().m_F[3].vi[0] == 1 && m7.raw().m_F[3].vi[2] == 3,
                 "3ds r1: flags 0 and flags 7 give the same faces; no MESH_VERSION chunk is needed");
+  // r1b: a TRI_OBJECT that holds its VERTICES and its FACES twice uses the first of each (the repeated chunks are skipped, not appended).
+  Mesh dup;
+  d8test::Check(Load(File(Object("a", Verts(v) + Verts(v2) + Faces(f) + Faces(f2))), dup) == Result::Ok && dup.raw().m_V.Count() == 4 && dup.raw().m_F.Count() == 4 &&
+                    dup.raw().m_V[3].z == 1.0f && dup.raw().m_F[3].vi[0] == 1,
+                "3ds r1: a repeated VERTICES or FACES chunk inside one TRI_OBJECT is skipped, the first of each is used");
   // r2: the last vertex.
   Mesh last;
   d8test::Check(Load(File(Object("a", Verts(v) + Faces({{3, 3, 3}, {0, 1, 3}}))), last) == Result::Ok && last.raw().m_F.Count() == 2 && last.raw().m_F[0].vi[0] == 3, "3ds r2: a face that names the last vertex (n - 1) is accepted");
