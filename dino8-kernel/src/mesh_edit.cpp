@@ -2084,4 +2084,60 @@ std::vector<int> InteriorMeshFaces(const Mesh& mesh) {
   return out;
 }
 
+Mesh FlipFaces(const Mesh& mesh, const std::vector<int>& faces) {
+  Mesh out = mesh;
+  const int n = out.raw().m_F.Count();
+  std::set<int> unique;
+  for (int fi : faces) {
+    if (fi < 0 || fi >= n) throw std::invalid_argument("dino8::kernel::FlipFaces: face index out of range");
+    unique.insert(fi);
+  }
+  for (int fi : unique) FlipFaceInPlace(out.raw().m_F[fi]);
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
+  return out;
+}
+
+Mesh ShrinkFattenMesh(const Mesh& mesh, double distance, const std::vector<double>& weights, bool even) {
+  if (!std::isfinite(distance)) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: distance must be finite");
+  const int nv = mesh.raw().m_V.Count();
+  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: one weight per vertex or none");
+  for (double w : weights)
+    if (!std::isfinite(w)) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: weights must be finite");
+  const Soup s = ToSoup(mesh);
+  // Vertex normal: the unit sum of the area-weighted normals (Newell vectors) of the faces around the vertex, a quad counting as one face.
+  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));
+  for (const auto& poly : s.f) {
+    const Vector3d fn = Newell(s, poly);
+    for (int v : poly) normals[static_cast<size_t>(v)] += fn;
+  }
+  for (auto& n : normals) n.Unitize();
+  std::vector<double> factor(static_cast<size_t>(nv), 1.0);
+  if (even) {
+    std::vector<double> sum(static_cast<size_t>(nv), 0.0);
+    std::vector<int> count(static_cast<size_t>(nv), 0);
+    for (const auto& poly : s.f) {
+      Vector3d fn = Newell(s, poly);
+      if (!fn.Unitize()) continue;
+      for (int v : poly) {
+        sum[static_cast<size_t>(v)] += fn * normals[static_cast<size_t>(v)];
+        ++count[static_cast<size_t>(v)];
+      }
+    }
+    for (int v = 0; v < nv; ++v) {
+      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;
+      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;
+    }
+  }
+  Mesh out = mesh;
+  for (int v = 0; v < nv; ++v) {
+    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];
+    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];
+    out.raw().m_V[v] = ON_3fPoint(moved);
+  }
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
+  return out;
+}
+
 }  // namespace dino8::kernel

@@ -308,6 +308,17 @@ D8_EXTRA_TEST(Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll) {
   d8test::Check(four.raw().m_V.Count() == all.raw().m_V.Count(), "no vertex is added (the caps use the rim vertices)");
   Mesh lidded = QuadBox(0, 0, 0, 10, 10, 10);
   d8test::Check(FillHolesBySides(lidded, 0).raw().m_F.Count() == 6, "a closed mesh has no hole: unchanged");
+  {
+    // two triangles meeting at one vertex: the boundary touches itself there, so neither loop is a simple hole and both stay open
+    Mesh bow;
+    const float v[5][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {-1, 0, 0}, {0, -1, 0}};
+    for (const auto& p : v) bow.raw().m_V.Append(ON_3fPoint(p[0], p[1], p[2]));
+    AddTri(bow, 0, 1, 2);
+    AddTri(bow, 0, 3, 4);
+    d8test::Check(FillHolesBySides(bow, 0).raw().m_F.Count() == 2, "a boundary that touches itself at a vertex is left open");
+    Mesh tri_hole = MakeCylinderMesh(3, 1.0, 2.0, CapFill::Nothing);
+    d8test::Check(FillHolesBySides(tri_hole, 3).raw().m_F.Count() == 3 + 2 && FillHolesBySides(tri_hole, 2).raw().m_F.Count() == 3, "a prism of 3 sides has two triangular holes: limit 3 closes both with one triangle each (3 + 2 faces), limit 2 leaves them open");
+  }
   d8test::Check(Throws([&] { (void)FillHolesBySides(all, -1); }), "a negative limit is refused");
 }
 

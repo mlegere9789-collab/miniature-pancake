@@ -333,4 +333,17 @@ std::vector<int> NonManifoldMeshVertices(const Mesh& mesh);
 // Select Non-Manifold, Interior Faces: the faces all of whose edges are shared by three or more faces. Sorted.
 std::vector<int> InteriorMeshFaces(const Mesh& mesh);
 
+// Flip Normals on a selection: the corner order of every listed face is reversed exactly as Mesh::FlipNormals does for the whole mesh (a quad 0 1 2 3 becomes 3 2 1 0,
+// a triangle 0 1 2 becomes 2 1 0), all other faces
+// and all vertices are unchanged. A face listed twice is reversed once. An empty list changes nothing. Throws std::invalid_argument for an index out of range.
+Mesh FlipFaces(const Mesh& mesh, const std::vector<int>& faces);
+
+// Shrink/Fatten with per-vertex weights and the even-thickness option: vertex i moves along its vertex normal n_i (the unit sum of the area-weighted normals of the faces
+// around it, a quad counting as one face, so the corners of a cube or the vertices of a regular solid get the symmetric normal) by distance * weights[i] (`weights` empty means 1 for
+// every vertex; a weight of 0 keeps the vertex, a negative weight moves it the other way). With `even`, the step of a vertex is multiplied by 1 / c_i, c_i the mean of the
+// dot products of n_i with the unit normals of the faces around the vertex (when c_i is below 1e-6 the factor stays 1): at a corner where all faces make the same angle
+// with the vertex normal every face plane then moves by exactly `distance` (a cube grows to (a + 2 d)^3). Faces and vertex order are unchanged. Throws
+// std::invalid_argument for a non-finite distance, a weight list whose size is not 0 or the vertex count, or a non-finite weight.
+Mesh ShrinkFattenMesh(const Mesh& mesh, double distance, const std::vector<double>& weights = {}, bool even = false);
+
 }  // namespace dino8::kernel
