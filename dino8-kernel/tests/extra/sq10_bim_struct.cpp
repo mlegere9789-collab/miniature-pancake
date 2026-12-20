@@ -78,7 +78,10 @@ D8_EXTRA_TEST(Sq10StructRebarFixedNumberLayout) {
   d8test::Check(ComputeBarLayout(single).ok && ComputeBarLayout(single).count == 1, "single rule: always one bar, whatever number is typed");
   BarLayoutInput maxsp = other;
   maxsp.rule = BarLayoutRule::MaximumSpacing;
-  d8test::Check(ComputeBarLayout(maxsp).count == 5, "negative control: the maximum-spacing rule on the same input gives 5 bars (3.0 / 0.9 = 3.33 -> 4 gaps), not the typed 4");
+  const BarLayout ms = ComputeBarLayout(maxsp);
+  d8test::Check(ms.ok && ms.count == 5 && Near(ms.spacing, 0.75, 1e-12) && Near(ms.span, 3.0, 1e-12), "negative control: the maximum-spacing rule on the same input gives 5 bars at 0.75 m (3.0 / 0.9 = 3.33 -> 4 gaps of 0.75), not the typed 4 at 1.0");
+  maxsp.array_length = -1.0;
+  d8test::Check(!ComputeBarLayout(maxsp).ok, "negative control: the maximum-spacing rule refuses a negative array length too");
 }
 
 // D8-REVIT-CENSUS-0172 (narrowed): a layout with a number of bars and a spacing has exactly that number of bars at exactly that centre spacing; the
