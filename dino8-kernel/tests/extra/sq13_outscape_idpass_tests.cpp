@@ -67,6 +67,7 @@ D8_EXTRA_TEST(Sq13OutscapeCryptomatteIdIsMurmur3WithTheExponentFix) {
   // The seed is part of the hash (published vectors): "" seed 1 = 0x514e28b7, "" seed 0xffffffff = 0x81f16f39.
   d8test::Check(os::Murmur3X86_32("", 1) == 0x514e28b7u && os::Murmur3X86_32("", 0xffffffffu) == 0x81f16f39u,
                 "murmur3 with a seed: the published empty-input vectors");
+  d8test::Check(os::Murmur3X86_32("test") == 0xba6bd213u && os::Murmur3X86_32("") == 0u, "the seed defaults to 0");
   // Negative controls: a one-letter change changes the id; case matters; the id is never the empty-slot value 0.
   d8test::Check(os::IdBitsOfName("MatWood") != os::IdBitsOfName("MatWooD") && os::IdBitsOfName("a") != os::IdBitsOfName("b"),
                 "different names give different ids");

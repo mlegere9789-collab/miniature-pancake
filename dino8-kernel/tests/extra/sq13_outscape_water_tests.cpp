@@ -46,6 +46,14 @@ D8_EXTRA_TEST(Sq13OutscapeWaterHasIndex133ReflectsAndRefractsAccordingly) {
   Chk(Near(os::CriticalAngle(w.refractiveIndex, 1.0), 48.753466631327235 * kPi / 180.0, 1e-12), "light from below is totally reflected beyond 48.7535 degrees");
   Chk(Near(os::ApparentDepth(2.0, w.refractiveIndex), 2.0 / 1.33, 1e-12) && Near(os::ApparentDepth(1.33, w.refractiveIndex), 1.0, 1e-12), "a 2 m bed looks 1.5038 m deep from the air");
   Chk(os::WaterSurfaceMix(one, zero, 1.0, 1.5).r > down.r, "a denser medium reflects more at normal incidence (negative control)");
+  // Every channel is mixed by its own value: reflected (0.9, 0.6, 0.3), below (0.1, 0.2, 0.4), F = 0.0200593122 at normal incidence.
+  const double F = (0.33 / 2.33) * (0.33 / 2.33);
+  const os::Rgb3 mix = os::WaterSurfaceMix({0.9, 0.6, 0.3}, {0.1, 0.2, 0.4}, 1.0, w.refractiveIndex);
+  Chk(Near(mix.r, F * 0.9 + (1.0 - F) * 0.1, 1e-12) && Near(mix.g, F * 0.6 + (1.0 - F) * 0.2, 1e-12) && Near(mix.b, F * 0.3 + (1.0 - F) * 0.4, 1e-12),
+      "the surface colour is F x reflected + (1 - F) x below in each channel");
+  // Apparent depth: depth x viewer index / water index, also for a viewer in glass; refused (-1) for a negative depth or a non-positive index.
+  Chk(Near(os::ApparentDepth(2.0, 1.33, 1.5), 2.0 * 1.5 / 1.33, 1e-12) && Near(os::ApparentDepth(1.0, 0.5), 2.0, 1e-12), "a viewer in glass (1.5) sees a 2 m bed at 2.2556 m; an index below 1 is accepted");
+  Chk(os::ApparentDepth(-1.0, 1.33) == -1.0 && os::ApparentDepth(1.0, 0.0) == -1.0 && os::ApparentDepth(1.0, 1.33, 0.0) == -1.0 && Near(os::ApparentDepth(0.0, 1.33), 0.0), "a negative depth or a non-positive index is refused with -1; zero depth stays 0");
 }
 
 D8_EXTRA_TEST(Sq13OutscapeWaterAbsorptionColourDarkensByTheExponentialLaw) {
@@ -76,7 +84,7 @@ D8_EXTRA_TEST(Sq13OutscapeWaterRippleNormalIsTheNormalOfASineHeightField) {
   const os::Dir3 flat = os::RippleNormal(0.0, lam, 0.1);
   Chk(flat.x == 0.0 && flat.y == 0.0 && Near(flat.z, 1.0), "zero amplitude is a flat surface");
   const os::Dir3 bad = os::RippleNormal(A, 0.0, 0.1), neg = os::RippleNormal(A, -1.0, 0.1);
-  Chk(bad.x == 0.0 && bad.z == 1.0 && neg.x == 0.0 && neg.z == 1.0, "a non-positive wavelength gives the flat normal");
+  Chk(bad.x == 0.0 && bad.y == 0.0 && bad.z == 1.0 && neg.x == 0.0 && neg.y == 0.0 && neg.z == 1.0, "a non-positive wavelength gives the flat normal");
   // Independent slope: central finite difference of h(x) = A sin(k x).
   bool ok = true;
   for (double x : {0.013, 0.07, 0.19, 0.33, 0.41}) {

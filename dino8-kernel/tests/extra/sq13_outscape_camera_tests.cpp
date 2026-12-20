@@ -64,6 +64,12 @@ D8_EXTRA_TEST(Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFoca
   Chk(Near(edge.x, 1.0, 1e-12) && Near(inside.x, 0.9, 1e-12) && Near(outside.x, 1.1, 1e-12),
       "the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1");
   Chk(Near(os::HorizontalFov(cam), fov, 1e-12), "the camera's horizontal field of view is the same angle");
+  // The vertical edge ray (tan(v / 2) = tan(h / 2) * 9 / 16) lands on the top frame edge; depth does not matter; a point behind
+  // the camera (or in its plane) is not in front.
+  const double vhalf = std::tan(os::VerticalFov(cam) / 2.0);
+  Chk(Near(os::ProjectPinhole(cam, 0.0, vhalf, 1.0).y, 1.0, 1e-12) && Near(os::ProjectPinhole(cam, 0.0, -vhalf, 1.0).y, -1.0, 1e-12) && Near(os::ProjectPinhole(cam, 0.0, 2.0 * vhalf, 2.0).y, 1.0, 1e-12),
+      "the vertical edge rays land at ndc y = +-1, at any depth");
+  Chk(os::ProjectPinhole(cam, 0.1, 0.0, 1.0).inFront && !os::ProjectPinhole(cam, 0.1, 0.0, 0.0).inFront && !os::ProjectPinhole(cam, 0.1, 0.0, -1.0).inFront, "only points with positive depth are in front of the camera");
   // Vertical angle at 16:9: tan(v/2) = tan(h/2) * 9 / 16.
   Chk(Near(os::VerticalFov(cam), 2.0 * std::atan(std::tan(fov / 2.0) * 9.0 / 16.0), 1e-12), "vertical angle at 16:9 from the aspect ratio");
 }
