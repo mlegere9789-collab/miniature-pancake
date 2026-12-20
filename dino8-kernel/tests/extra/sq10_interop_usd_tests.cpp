@@ -17,7 +17,7 @@
 //     the sum of the counts and every index is below the vertex count;
 //  w4 an empty mesh is written as a prim with three empty arrays and reads back empty;
 //  w5 the file written to an unwritable path is refused;
-//  r1 files in the form other tools write are read: layer metadata block, nested prims with metadata, comments, tabs, CRLF line ends, arrays over several
+//  r1 files in the form other tools write are read (also after a UTF-8 byte order mark): layer metadata block, nested prims with metadata, comments, tabs, CRLF line ends, arrays over several
 //     lines with trailing commas, other attributes (normals with their own `[...]` and metadata, primvars, strings) before or after the three;
 //  r2 a quad face is kept as one quad, a pentagon becomes 3 triangles whose areas add up to the pentagon's area (shoelace 21), no vertex added;
 //  r3 an attribute name only counts as a whole identifier: `primvars:points` and the word `points` inside a comment or a string are not the points;
@@ -283,6 +283,10 @@ D8_EXTRA_TEST(Sq10InteropUsdReadFileForms) {
     d8test::Check(tri && std::fabs(area - 21.0) < 1e-4, "usda: the three triangles are triangles and their areas add up to the pentagon's 21 (r2)");
     d8test::Check(std::fabs(p.raw().m_V[1].x - 4.0) < 1e-6 && std::fabs(p.raw().m_V[0].z - 0.001) < 1e-7 && std::fabs(p.raw().m_V[2].y - 3.0) < 1e-6, "usda: 4e0 reads as 4, 1e-3 as 0.001, 3.0 as 3 (r4)");
   }
+
+  // A UTF-8 byte order mark before the header line is allowed (text editors add it).
+  Mesh bom;
+  d8test::Check(LoadFrom(std::string("\xEF\xBB\xBF") + pent, bom) && bom.VertexCount() == 5 && bom.FaceCount() == 3, "usda: a UTF-8 byte order mark before '#usda 1.0' is accepted (r1)");
 
   // r3: the real attribute is found after look-alikes (a comment line, a longer name, the word inside a string).
   const std::string decoy =
