@@ -126,6 +126,7 @@ add_library(dino8_kernel STATIC
   src/tessellation_refine.cpp
   src/arch_calc.cpp
   src/struct_calc.cpp
+  src/sq13_bim.cpp
   src/ifc_writer.cpp
   src/geom_ops.cpp
   src/units.cpp
