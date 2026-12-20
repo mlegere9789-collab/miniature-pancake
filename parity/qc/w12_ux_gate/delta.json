@@ -9,14 +9,14 @@
  "files": [
   "dino8-kernel/src/ux_history.cpp"
  ],
- "commit": "94a3f96334813591c6eac5ba0218355bb3bd3361",
+ "commit": "422f2ba404480c5724c7d52074be67fbb313397a",
  "seed": "1",
  "executed_line_count": 53,
  "candidate_mutants": 52,
  "baseline": {
   "extra::Sq12UxDeltaCostFollowsTheChange": {
-   "seconds": 0.04,
-   "checks_ok": 18,
+   "seconds": 0.05,
+   "checks_ok": 22,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -34,22 +34,13 @@
   }
  },
  "mutants_tried": 40,
- "killed": 37,
- "survived": 3,
+ "killed": 39,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 3,
- "kill_rate": 0.925,
+ "kill_rate": 0.975,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/ux_history.cpp",
-   "line": 107,
-   "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
-   "original": "    if (ch.second.first == ch.second.second) continue;",
-   "mutated": "    if (ch.second.first == ch.second.second) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
    "line": 112,
@@ -58,15 +49,6 @@
    "mutated": "  if (kept.empty()) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/ux_history.cpp",
-   "line": 113,
-   "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
-   "original": "  rec.changes = kept;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
   }
  ],
  "kills": [
@@ -171,6 +153,18 @@
    "line": 107,
    "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
    "original": "    if (ch.second.first == ch.second.second) continue;",
+   "mutated": "    if (ch.second.first == ch.second.second) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edit mixing unchanged entries with one change records only that change in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
+  },
+  {
+   "file": "dino8-kernel/src/ux_history.cpp",
+   "line": 107,
+   "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
+   "original": "    if (ch.second.first == ch.second.second) continue;",
    "mutated": "    if (ch.second.first != ch.second.second) continue;",
    "operator": "relational",
    "desc": "== -> !=",
@@ -252,6 +246,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
+   "original": "  rec.changes = kept;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edit mixing unchanged entries with one change records only that change in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
+  },
+  {
+   "file": "dino8-kernel/src/ux_history.cpp",
    "line": 114,
    "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
    "original": "  redo_.clear();",
@@ -295,8 +301,8 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: extra::Sq12UxDeltaCostFollowsTheChange threw an uncaught exception instead of completing (map::at)",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -307,8 +313,8 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -331,8 +337,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -343,8 +349,8 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -355,8 +361,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -379,8 +385,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -403,8 +409,8 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -415,8 +421,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -427,8 +433,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -463,8 +469,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState"
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange"
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -518,8 +524,8 @@
  "compile_failures": [],
  "by_operator": {
   "delete-statement": {
-   "killed": 14,
-   "survived": 1,
+   "killed": 15,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -533,8 +539,8 @@
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
@@ -560,8 +566,8 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_history.cpp :: dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)": {
-   "killed": 18,
-   "survived": 3,
+   "killed": 20,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_history.cpp :: dino8::kernel::ux::DeltaDocument::Swap(dino8::kernel::ux::DeltaDocument::Record const&, bool)": {
@@ -586,17 +592,17 @@
   }
  },
  "seconds": {
-  "wall_total": 229.6,
-  "per_mutant_wall": 5.7,
-  "per_mutant_worker_mean": 5.7,
-  "build_mean": 5.7,
+  "wall_total": 111.2,
+  "per_mutant_wall": 2.8,
+  "per_mutant_worker_mean": 2.8,
+  "build_mean": 2.7,
   "test_mean": 0.0,
   "baseline_tests": 0.1,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -606,13 +612,13 @@
    "desc": "delete statement",
    "original": "  rec.label = label;",
    "mutated": "  ;",
-   "build_seconds": 5.44,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after 'rename' the document is the reference state",
-   "test_seconds": 0.04,
-   "seconds": 5.49
+   "test_seconds": 0.05,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -622,13 +628,13 @@
    "desc": "== -> !=",
    "original": "    const std::optional<std::string> old = it == contents_.end() ? std::nullopt : std::optional<std::string>(it->second);",
    "mutated": "    const std::optional<std::string> old = it != contents_.end() ? std::nullopt : std::optional<std::string>(it->second);",
-   "build_seconds": 5.0,
+   "build_seconds": 2.62,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 5.06
+   "test_seconds": 0.01,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -638,13 +644,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (ix == index.end()) {",
    "mutated": "    if (!(ix == index.end())) {",
-   "build_seconds": 4.89,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 4.92
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -654,13 +660,13 @@
    "desc": "== -> !=",
    "original": "    if (ix == index.end()) {",
    "mutated": "    if (ix != index.end()) {",
-   "build_seconds": 4.97,
+   "build_seconds": 2.67,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 5.0
+   "seconds": 2.7
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -670,13 +676,13 @@
    "desc": "delete statement",
    "original": "      index[c.key] = rec.changes.size();",
    "mutated": "      ;",
-   "build_seconds": 4.9,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a key named twice is one entry with the last value in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 4.96
+   "test_seconds": 0.05,
+   "seconds": 2.71
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -686,13 +692,13 @@
    "desc": "delete statement",
    "original": "      rec.changes.push_back({c.key, {old, c.value}});",
    "mutated": "      ;",
-   "build_seconds": 5.06,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
    "test_seconds": 0.01,
-   "seconds": 5.37
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -702,13 +708,13 @@
    "desc": "delete statement",
    "original": "      rec.changes[ix->second].second.second = c.value;",
    "mutated": "      ;",
-   "build_seconds": 5.68,
+   "build_seconds": 2.37,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a key named twice is one entry with the last value in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 5.74
+   "test_seconds": 0.05,
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -718,13 +724,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (c.value) contents_[c.key] = *c.value;",
    "mutated": "    if (!(c.value)) contents_[c.key] = *c.value;",
-   "build_seconds": 4.91,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq12UxDeltaCostFollowsTheChange threw an uncaught exception instead of completing (map::at)",
-   "test_seconds": 0.02,
-   "seconds": 4.95
+   "test_seconds": 0.01,
+   "seconds": 2.29
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -734,12 +740,13 @@
    "desc": "continue -> break",
    "original": "    if (ch.second.first == ch.second.second) continue;",
    "mutated": "    if (ch.second.first == ch.second.second) break;",
-   "build_seconds": 5.29,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edit mixing unchanged entries with one change records only that change in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.35
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -749,13 +756,13 @@
    "desc": "== -> !=",
    "original": "    if (ch.second.first == ch.second.second) continue;",
    "mutated": "    if (ch.second.first != ch.second.second) continue;",
-   "build_seconds": 5.65,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 5.72
+   "test_seconds": 0.06,
+   "seconds": 2.85
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -765,13 +772,13 @@
    "desc": "delete statement",
    "original": "    cost.entries += 1;",
    "mutated": "    ;",
-   "build_seconds": 6.66,
+   "build_seconds": 2.41,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
-   "test_seconds": 0.03,
-   "seconds": 6.71
+   "test_seconds": 0.05,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -781,13 +788,13 @@
    "desc": "1 -> 2",
    "original": "    cost.entries += 1;",
    "mutated": "    cost.entries += 2;",
-   "build_seconds": 5.56,
+   "build_seconds": 2.55,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.65
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -797,13 +804,13 @@
    "desc": "+ -> -",
    "original": "    cost.bytes += ch.first.size() + (ch.second.first ? ch.second.first->size() : 0) + (ch.second.second ? ch.second.second->size() : 0);",
    "mutated": "    cost.bytes += ch.first.size() - (ch.second.first ? ch.second.first->size() : 0) + (ch.second.second ? ch.second.second->size() : 0);",
-   "build_seconds": 6.52,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 6.57
+   "test_seconds": 0.06,
+   "seconds": 2.51
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -813,13 +820,13 @@
    "desc": "0 -> 1",
    "original": "    cost.bytes += ch.first.size() + (ch.second.first ? ch.second.first->size() : 0) + (ch.second.second ? ch.second.second->size() : 0);",
    "mutated": "    cost.bytes += ch.first.size() + (ch.second.first ? ch.second.first->size() : 1) + (ch.second.second ? ch.second.second->size() : 0);",
-   "build_seconds": 6.51,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a replace, a removal and an addition cost 49 + 48 + 14 = 111 bytes in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 6.58
+   "test_seconds": 0.05,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -829,13 +836,13 @@
    "desc": "delete statement",
    "original": "    kept.push_back(ch);",
    "mutated": "    ;",
-   "build_seconds": 5.58,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.65
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -845,13 +852,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (kept.empty()) return cost;",
    "mutated": "  if (!(kept.empty())) return cost;",
-   "build_seconds": 6.69,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
-   "test_seconds": 0.05,
-   "seconds": 6.76
+   "test_seconds": 0.06,
+   "seconds": 3.37
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -861,12 +868,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (kept.empty()) return cost;",
    "mutated": "  if (kept.empty()) return {};",
-   "build_seconds": 6.69,
+   "build_seconds": 2.76,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.06,
-   "seconds": 6.82
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -876,12 +883,13 @@
    "desc": "delete statement",
    "original": "  rec.changes = kept;",
    "mutated": "  ;",
-   "build_seconds": 5.48,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.43,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edit mixing unchanged entries with one change records only that change in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.55
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -891,13 +899,13 @@
    "desc": "delete statement",
    "original": "  redo_.clear();",
    "mutated": "  ;",
-   "build_seconds": 5.9,
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a new edit after two undos ends the redo chain",
-   "test_seconds": 0.05,
-   "seconds": 5.98
+   "test_seconds": 0.06,
+   "seconds": 2.31
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -907,13 +915,13 @@
    "desc": "delete statement",
    "original": "  undo_.push_back(rec);",
    "mutated": "  ;",
-   "build_seconds": 6.33,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 6.41
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -923,13 +931,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return cost;",
    "mutated": "  return {};",
-   "build_seconds": 6.33,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one value replaced costs 8 + 40 + 10 = 58 bytes in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 6.4
+   "test_seconds": 0.07,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -939,13 +947,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (target) contents_[ch.first] = *target;",
    "mutated": "    if (!(target)) contents_[ch.first] = *target;",
-   "build_seconds": 6.13,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.47,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "test_seconds": 0.07,
-   "seconds": 6.22
+   "first_failing_check": "FAILED: extra::Sq12UxDeltaCostFollowsTheChange threw an uncaught exception instead of completing (map::at)",
+   "test_seconds": 0.02,
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -955,13 +963,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (undo_.empty()) return false;",
    "mutated": "  if (!(undo_.empty())) return false;",
-   "build_seconds": 5.54,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.75,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.61
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -971,13 +979,13 @@
    "desc": "false -> true",
    "original": "  if (undo_.empty()) return false;",
    "mutated": "  if (undo_.empty()) return true;",
-   "build_seconds": 4.99,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a sixth undo is refused",
-   "test_seconds": 0.05,
-   "seconds": 5.08
+   "test_seconds": 0.08,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -987,13 +995,13 @@
    "desc": "delete statement",
    "original": "  Swap(undo_.back(), false);",
    "mutated": "  ;",
-   "build_seconds": 5.56,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.94,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "test_seconds": 0.06,
-   "seconds": 5.64
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.08,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1003,13 +1011,13 @@
    "desc": "false -> true",
    "original": "  Swap(undo_.back(), false);",
    "mutated": "  Swap(undo_.back(), true);",
-   "build_seconds": 5.96,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 3.05,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "test_seconds": 0.05,
-   "seconds": 6.03
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.04,
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1019,13 +1027,13 @@
    "desc": "delete statement",
    "original": "  redo_.push_back(undo_.back());",
    "mutated": "  ;",
-   "build_seconds": 5.82,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 3.19,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
-   "test_seconds": 0.06,
-   "seconds": 5.91
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.05,
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1035,13 +1043,13 @@
    "desc": "delete statement",
    "original": "  undo_.pop_back();",
    "mutated": "  ;",
-   "build_seconds": 5.58,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
    "test_seconds": 0.06,
-   "seconds": 5.65
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1051,13 +1059,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.55,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.73,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five undos pass through every earlier state exactly and end at the loaded one",
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
    "test_seconds": 0.06,
-   "seconds": 5.63
+   "seconds": 2.83
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1067,13 +1075,13 @@
    "desc": "false -> true",
    "original": "  if (redo_.empty()) return false;",
    "mutated": "  if (redo_.empty()) return true;",
-   "build_seconds": 5.41,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.05,
-   "seconds": 5.49
+   "test_seconds": 0.07,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1083,13 +1091,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (redo_.empty()) return false;",
    "mutated": "  if (!(redo_.empty())) return false;",
-   "build_seconds": 4.88,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.04,
-   "seconds": 4.94
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.05,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1099,13 +1107,13 @@
    "desc": "delete statement",
    "original": "  Swap(redo_.back(), true);",
    "mutated": "  ;",
-   "build_seconds": 5.24,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 3.05,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.05,
-   "seconds": 5.3
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.08,
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1115,13 +1123,13 @@
    "desc": "true -> false",
    "original": "  Swap(redo_.back(), true);",
    "mutated": "  Swap(redo_.back(), false);",
-   "build_seconds": 6.56,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.78,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.04,
-   "seconds": 6.62
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.05,
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1131,13 +1139,13 @@
    "desc": "delete statement",
    "original": "  undo_.push_back(redo_.back());",
    "mutated": "  ;",
-   "build_seconds": 5.58,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: five redos pass through every later state exactly",
    "test_seconds": 0.06,
-   "seconds": 5.66
+   "seconds": 2.85
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1147,13 +1155,13 @@
    "desc": "delete statement",
    "original": "  redo_.pop_back();",
    "mutated": "  ;",
-   "build_seconds": 5.74,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.07,
-   "seconds": 5.84
+   "test_seconds": 0.06,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1163,13 +1171,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.83,
-   "killed_by": "extra::Sq12UxDeltaUndoRedoRestoresExactState",
+   "build_seconds": 2.67,
+   "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: five redos pass through every later state exactly",
-   "test_seconds": 0.06,
-   "seconds": 5.92
+   "first_failing_check": "FAILED: and undo and redo restore that entry in a scene of 100",
+   "test_seconds": 0.05,
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1179,13 +1187,13 @@
    "desc": "0 -> 1",
    "original": "  std::uint64_t total = 0;",
    "mutated": "  std::uint64_t total = 1;",
-   "build_seconds": 6.19,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 6.25
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1195,13 +1203,13 @@
    "desc": "+ -> -",
    "original": "        total += ch.first.size() + (ch.second.first ? ch.second.first->size() : 0) + (ch.second.second ? ch.second.second->size() : 0);",
    "mutated": "        total += ch.first.size() + (ch.second.first ? ch.second.first->size() : 0) - (ch.second.second ? ch.second.second->size() : 0);",
-   "build_seconds": 5.53,
+   "build_seconds": 2.37,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
    "test_seconds": 0.05,
-   "seconds": 5.61
+   "seconds": 2.45
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1211,13 +1219,13 @@
    "desc": "0 -> 1",
    "original": "        total += ch.first.size() + (ch.second.first ? ch.second.first->size() : 0) + (ch.second.second ? ch.second.second->size() : 0);",
    "mutated": "        total += ch.first.size() + (ch.second.first ? ch.second.first->size() : 1) + (ch.second.second ? ch.second.second->size() : 0);",
-   "build_seconds": 5.04,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history is the sum of the records in a scene of 100",
-   "test_seconds": 0.04,
-   "seconds": 5.1
+   "test_seconds": 0.05,
+   "seconds": 2.52
   },
   {
    "file": "dino8-kernel/src/ux_history.cpp",
@@ -1227,13 +1235,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return total;",
    "mutated": "  return {};",
-   "build_seconds": 5.43,
+   "build_seconds": 2.57,
    "killed_by": "extra::Sq12UxDeltaCostFollowsTheChange",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the history holds exactly that in a scene of 100",
    "test_seconds": 0.03,
-   "seconds": 5.47
+   "seconds": 2.62
   }
  ]
 }

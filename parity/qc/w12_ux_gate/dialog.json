@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/src/ux_dialog.cpp"
  ],
- "commit": "7ac931c15ed476f8842adf58aaf5af0a8018e417",
+ "commit": "422f2ba404480c5724c7d52074be67fbb313397a",
  "seed": "1",
  "executed_line_count": 47,
  "candidate_mutants": 91,
  "baseline": {
   "extra::Sq12UxDialogEnterEscapeTabRules": {
    "seconds": 0.01,
-   "checks_ok": 35,
+   "checks_ok": 44,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,12 +24,12 @@
   }
  },
  "mutants_tried": 48,
- "killed": 39,
- "survived": 8,
+ "killed": 43,
+ "survived": 4,
  "compile_failed": 1,
  "timeout_killed": 0,
  "crash_killed": 5,
- "kill_rate": 0.8298,
+ "kill_rate": 0.9149,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -57,42 +57,6 @@
    "mutated": "  int cur = -2;",
    "operator": "literal-int",
    "desc": "1 -> 2"
-  },
-  {
-   "file": "dino8-kernel/src/ux_dialog.cpp",
-   "line": 29,
-   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
-   "original": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
-   "mutated": "  for (int i = 1; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/ux_dialog.cpp",
-   "line": 30,
-   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
-   "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "mutated": "  const DialogControl* fc = cur > 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "operator": "relational",
-   "desc": ">= -> >"
-  },
-  {
-   "file": "dino8-kernel/src/ux_dialog.cpp",
-   "line": 30,
-   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
-   "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "mutated": "  const DialogControl* fc = cur >= 1 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/ux_dialog.cpp",
-   "line": 40,
-   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
-   "original": "      if (start < 0) start = step > 0 ? -1 : n;",
-   "mutated": "      if (start < 0) start = step > 1 ? -1 : n;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -218,11 +182,47 @@
    "line": 29,
    "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
    "original": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
+   "mutated": "  for (int i = 1; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_dialog.cpp",
+   "line": 29,
+   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
+   "original": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
    "mutated": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ || !focus_.empty()) cur = i;",
    "operator": "logical",
    "desc": "&& -> ||",
    "tag": "check",
    "first_failing_check": "FAILED: Tab skips the disabled field (id)",
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_dialog.cpp",
+   "line": 30,
+   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
+   "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
+   "mutated": "  const DialogControl* fc = cur > 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_dialog.cpp",
+   "line": 30,
+   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
+   "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
+   "mutated": "  const DialogControl* fc = cur >= 1 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
   },
   {
@@ -283,6 +283,18 @@
    "desc": "1 -> 0",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_dialog.cpp",
+   "line": 40,
+   "function": "dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)",
+   "original": "      if (start < 0) start = step > 0 ? -1 : n;",
+   "mutated": "      if (start < 0) start = step > 1 ? -1 : n;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Tab from nothing focuses the very first control when it can take the focus",
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules"
   },
   {
@@ -591,8 +603,8 @@
    "compile_failed": 1
   },
   "relational": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -616,8 +628,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 2,
-   "survived": 4,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -653,23 +665,23 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_dialog.cpp :: dino8::kernel::ux::DialogKeys::Press(dino8::kernel::ux::DialogKey)": {
-   "killed": 31,
-   "survived": 6,
+   "killed": 35,
+   "survived": 2,
    "compile_failed": 1
   }
  },
  "seconds": {
-  "wall_total": 112.7,
-  "per_mutant_wall": 2.3,
-  "per_mutant_worker_mean": 2.3,
-  "build_mean": 2.3,
+  "wall_total": 148.7,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 3.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -679,13 +691,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  for (DialogControl& c : controls_) if (c.id == id) return &c;",
    "mutated": "  for (DialogControl& c : controls_) if (!(c.id == id)) return &c;",
-   "build_seconds": 2.97,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
-   "test_seconds": 0.01,
-   "seconds": 3.03
+   "test_seconds": 0.02,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -695,13 +707,13 @@
    "desc": "== -> !=",
    "original": "  for (DialogControl& c : controls_) if (c.id == id) return &c;",
    "mutated": "  for (DialogControl& c : controls_) if (c.id != id) return &c;",
-   "build_seconds": 2.72,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
-   "test_seconds": 0.01,
-   "seconds": 2.74
+   "test_seconds": 0.02,
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -711,12 +723,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "build_seconds": 2.65,
+   "build_seconds": 2.85,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.68
+   "test_seconds": 0.02,
+   "seconds": 2.89
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -726,13 +738,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (c == nullptr || !Focusable(*c)) return false;",
    "mutated": "  if (!(c == nullptr || !Focusable(*c))) return false;",
-   "build_seconds": 2.88,
+   "build_seconds": 3.05,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
    "test_seconds": 0.01,
-   "seconds": 2.91
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -742,13 +754,13 @@
    "desc": "|| -> &&",
    "original": "  if (c == nullptr || !Focusable(*c)) return false;",
    "mutated": "  if (c == nullptr && !Focusable(*c)) return false;",
-   "build_seconds": 2.63,
+   "build_seconds": 3.14,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a label, a disabled control, a hidden control and an unknown one cannot take the focus",
-   "test_seconds": 0.01,
-   "seconds": 2.67
+   "test_seconds": 0.02,
+   "seconds": 3.19
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -758,13 +770,13 @@
    "desc": "delete statement",
    "original": "  focus_ = id;",
    "mutated": "  ;",
-   "build_seconds": 2.12,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
-   "test_seconds": 0.01,
-   "seconds": 2.13
+   "test_seconds": 0.02,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -774,13 +786,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.63,
+   "build_seconds": 3.59,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an enabled visible control can",
-   "test_seconds": 0.01,
-   "seconds": 1.65
+   "test_seconds": 0.02,
+   "seconds": 3.63
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -790,13 +802,13 @@
    "desc": "&& -> ||",
    "original": "    if (c.kind == ControlKind::Button && c.is_default && c.enabled && c.visible) return &c;",
    "mutated": "    if (c.kind == ControlKind::Button && c.is_default && c.enabled || c.visible) return &c;",
-   "build_seconds": 2.78,
+   "build_seconds": 3.5,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter in a one-line field presses the default button",
-   "test_seconds": 0.01,
-   "seconds": 2.81
+   "test_seconds": 0.02,
+   "seconds": 3.55
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -806,13 +818,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (c.kind == ControlKind::Button && c.is_default && c.enabled && c.visible) return &c;",
    "mutated": "    if (!(c.kind == ControlKind::Button && c.is_default && c.enabled && c.visible)) return &c;",
-   "build_seconds": 3.06,
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter in a one-line field presses the default button",
    "test_seconds": 0.01,
-   "seconds": 3.1
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -822,12 +834,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "build_seconds": 1.67,
+   "build_seconds": 2.97,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.69
+   "test_seconds": 0.02,
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -837,12 +849,12 @@
    "desc": "1 -> 2",
    "original": "  int cur = -1;",
    "mutated": "  int cur = -2;",
-   "build_seconds": 2.22,
+   "build_seconds": 3.43,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.24
+   "test_seconds": 0.02,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -852,13 +864,13 @@
    "desc": "remove unary minus",
    "original": "  int cur = -1;",
    "mutated": "  int cur = 1;",
-   "build_seconds": 1.98,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.0
+   "test_seconds": 0.02,
+   "seconds": 3.84
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -868,12 +880,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
    "mutated": "  for (int i = 1; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
-   "build_seconds": 2.67,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.7
+   "build_seconds": 3.72,
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
+   "test_seconds": 0.02,
+   "seconds": 3.77
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -883,13 +896,13 @@
    "desc": "&& -> ||",
    "original": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ && !focus_.empty()) cur = i;",
    "mutated": "  for (int i = 0; i < n; ++i) if (controls_[static_cast<size_t>(i)].id == focus_ || !focus_.empty()) cur = i;",
-   "build_seconds": 2.76,
+   "build_seconds": 3.46,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab skips the disabled field (id)",
-   "test_seconds": 0.01,
-   "seconds": 2.79
+   "test_seconds": 0.03,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -899,12 +912,13 @@
    "desc": ">= -> >",
    "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
    "mutated": "  const DialogControl* fc = cur > 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "build_seconds": 1.96,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.99
+   "build_seconds": 3.2,
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
+   "test_seconds": 0.02,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -914,12 +928,13 @@
    "desc": "0 -> 1",
    "original": "  const DialogControl* fc = cur >= 0 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
    "mutated": "  const DialogControl* fc = cur >= 1 ? &controls_[static_cast<size_t>(cur)] : nullptr;",
-   "build_seconds": 1.86,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.89
+   "build_seconds": 3.01,
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Enter on the first control (a button that is not the default) presses it",
+   "test_seconds": 0.02,
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -929,13 +944,13 @@
    "desc": "remove !",
    "original": "  if (fc != nullptr && !Focusable(*fc)) fc = nullptr;   // the focused control was disabled or hidden meanwhile",
    "mutated": "  if (fc != nullptr && Focusable(*fc)) fc = nullptr;   // the focused control was disabled or hidden meanwhile",
-   "build_seconds": 2.28,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
-   "test_seconds": 0.01,
-   "seconds": 2.32
+   "test_seconds": 0.02,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -945,13 +960,13 @@
    "desc": "&& -> ||",
    "original": "  if (fc != nullptr && !Focusable(*fc)) fc = nullptr;   // the focused control was disabled or hidden meanwhile",
    "mutated": "  if (fc != nullptr || !Focusable(*fc)) fc = nullptr;   // the focused control was disabled or hidden meanwhile",
-   "build_seconds": 2.99,
+   "build_seconds": 3.23,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter on a button that is not the default presses that button",
-   "test_seconds": 0.01,
-   "seconds": 3.01
+   "test_seconds": 0.02,
+   "seconds": 3.29
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -961,13 +976,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return out;",
    "mutated": "      return {};",
-   "build_seconds": 2.27,
+   "build_seconds": 3.54,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Escape cancels whatever has the focus, and with nothing focused; the focus stays",
-   "test_seconds": 0.01,
-   "seconds": 2.3
+   "test_seconds": 0.02,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -977,13 +992,13 @@
    "desc": "remove unary minus",
    "original": "      const int step = key == DialogKey::Tab ? 1 : -1;",
    "mutated": "      const int step = key == DialogKey::Tab ? 1 : 1;",
-   "build_seconds": 2.01,
+   "build_seconds": 3.69,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Shift+Tab from the first wraps to the last",
-   "test_seconds": 0.01,
-   "seconds": 2.03
+   "test_seconds": 0.02,
+   "seconds": 3.75
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -993,13 +1008,13 @@
    "desc": "1 -> 0",
    "original": "      const int step = key == DialogKey::Tab ? 1 : -1;",
    "mutated": "      const int step = key == DialogKey::Tab ? 0 : -1;",
-   "build_seconds": 1.99,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.01
+   "test_seconds": 0.02,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1009,12 +1024,13 @@
    "desc": "0 -> 1",
    "original": "      if (start < 0) start = step > 0 ? -1 : n;",
    "mutated": "      if (start < 0) start = step > 1 ? -1 : n;",
-   "build_seconds": 2.09,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.11
+   "build_seconds": 2.98,
+   "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Tab from nothing focuses the very first control when it can take the focus",
+   "test_seconds": 0.02,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1024,13 +1040,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (start < 0) start = step > 0 ? -1 : n;",
    "mutated": "      if (!(start < 0)) start = step > 0 ? -1 : n;",
-   "build_seconds": 1.99,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab skips the disabled field (id)",
-   "test_seconds": 0.01,
-   "seconds": 2.01
+   "test_seconds": 0.02,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1040,13 +1056,13 @@
    "desc": "1 -> 0",
    "original": "      for (int k = 1; k <= n; ++k) {",
    "mutated": "      for (int k = 0; k <= n; ++k) {",
-   "build_seconds": 2.79,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8: FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.83
+   "test_seconds": 0.02,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1056,13 +1072,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 <= n)",
    "original": "      for (int k = 1; k <= n; ++k) {",
    "mutated": "      for (int k = 1; k + 1 <= n; ++k) {",
-   "build_seconds": 2.66,
+   "build_seconds": 2.8,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with one focusable control Tab and Shift+Tab stay on it",
    "test_seconds": 0.01,
-   "seconds": 2.68
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1072,13 +1088,13 @@
    "desc": "+ -> -",
    "original": "        const int i = ((start + step * k) % n + n) % n;",
    "mutated": "        const int i = ((start + step * k) % n - n) % n;",
-   "build_seconds": 2.27,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq12UxDialogEnterEscapeTabRules threw an uncaught exception instead of completing (basic_string::_M_create)",
-   "test_seconds": 0.01,
-   "seconds": 2.31
+   "test_seconds": 0.02,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1088,13 +1104,13 @@
    "desc": "* -> /",
    "original": "        const int i = ((start + step * k) % n + n) % n;",
    "mutated": "        const int i = ((start + step / k) % n + n) % n;",
-   "build_seconds": 2.46,
+   "build_seconds": 3.13,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.49
+   "test_seconds": 0.02,
+   "seconds": 3.19
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1104,13 +1120,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (Focusable(controls_[static_cast<size_t>(i)])) {",
    "mutated": "        if (!(Focusable(controls_[static_cast<size_t>(i)]))) {",
-   "build_seconds": 2.31,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1120,13 +1136,13 @@
    "desc": "delete statement",
    "original": "          focus_ = controls_[static_cast<size_t>(i)].id;",
    "mutated": "          ;",
-   "build_seconds": 2.34,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
    "test_seconds": 0.01,
-   "seconds": 2.37
+   "seconds": 3.13
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1136,13 +1152,13 @@
    "desc": "delete statement",
    "original": "          out.action = A::MoveFocus;",
    "mutated": "          ;",
-   "build_seconds": 2.97,
+   "build_seconds": 2.95,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
    "test_seconds": 0.02,
-   "seconds": 3.01
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1152,13 +1168,13 @@
    "desc": "delete statement",
    "original": "          out.target = focus_;",
    "mutated": "          ;",
-   "build_seconds": 2.41,
+   "build_seconds": 3.03,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.44
+   "test_seconds": 0.02,
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1168,13 +1184,13 @@
    "desc": "return <expr> -> return {}",
    "original": "          return out;",
    "mutated": "          return {};",
-   "build_seconds": 2.13,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Tab from nothing focuses the first control that can take it (name), not the label",
-   "test_seconds": 0.01,
-   "seconds": 2.17
+   "test_seconds": 0.02,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1184,12 +1200,12 @@
    "desc": "return <expr> -> return {}",
    "original": "      return out;",
    "mutated": "      return {};",
-   "build_seconds": 2.31,
+   "build_seconds": 3.85,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 2.35
+   "seconds": 3.9
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1199,13 +1215,13 @@
    "desc": "!= -> ==",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; }",
    "mutated": "      if (fc == nullptr && fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; }",
-   "build_seconds": 2.75,
+   "build_seconds": 3.41,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space presses the focused button",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.02,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1215,13 +1231,13 @@
    "desc": "&& -> ||",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; }",
    "mutated": "      if (fc != nullptr || fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; }",
-   "build_seconds": 2.74,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
    "test_seconds": 0.01,
-   "seconds": 2.79
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1231,13 +1247,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      else if (fc != nullptr && fc->kind == ControlKind::CheckBox) {",
    "mutated": "      else if (!(fc != nullptr && fc->kind == ControlKind::CheckBox)) {",
-   "build_seconds": 2.57,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
    "test_seconds": 0.01,
-   "seconds": 2.61
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1247,13 +1263,13 @@
    "desc": "== -> !=",
    "original": "      else if (fc != nullptr && fc->kind == ControlKind::CheckBox) {",
    "mutated": "      else if (fc != nullptr && fc->kind != ControlKind::CheckBox) {",
-   "build_seconds": 2.08,
+   "build_seconds": 2.33,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
    "test_seconds": 0.01,
-   "seconds": 2.11
+   "seconds": 2.36
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1263,13 +1279,13 @@
    "desc": "delete statement",
    "original": "        controls_[static_cast<size_t>(cur)].checked = !controls_[static_cast<size_t>(cur)].checked;",
    "mutated": "        ;",
-   "build_seconds": 2.19,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
    "test_seconds": 0.02,
-   "seconds": 2.21
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1279,13 +1295,13 @@
    "desc": "remove !",
    "original": "        controls_[static_cast<size_t>(cur)].checked = !controls_[static_cast<size_t>(cur)].checked;",
    "mutated": "        controls_[static_cast<size_t>(cur)].checked = controls_[static_cast<size_t>(cur)].checked;",
-   "build_seconds": 2.3,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
-   "test_seconds": 0.01,
-   "seconds": 2.33
+   "test_seconds": 0.02,
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1295,13 +1311,13 @@
    "desc": "delete statement",
    "original": "        out.action = A::Toggle;",
    "mutated": "        ;",
-   "build_seconds": 2.52,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
-   "test_seconds": 0.01,
-   "seconds": 2.56
+   "test_seconds": 0.02,
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1311,13 +1327,13 @@
    "desc": "delete statement",
    "original": "        out.target = fc->id;",
    "mutated": "        ;",
-   "build_seconds": 1.5,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space flips the focused check box on",
    "test_seconds": 0.01,
-   "seconds": 1.52
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1327,13 +1343,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return out;",
    "mutated": "      return {};",
-   "build_seconds": 1.34,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Space presses the focused button",
-   "test_seconds": 0.03,
-   "seconds": 1.41
+   "test_seconds": 0.01,
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1343,13 +1359,13 @@
    "desc": "== -> !=",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; return out; }",
    "mutated": "      if (fc != nullptr && fc->kind != ControlKind::Button) { out.action = A::Press; out.target = fc->id; return out; }",
-   "build_seconds": 2.3,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter in a one-line field presses the default button",
-   "test_seconds": 0.01,
-   "seconds": 2.37
+   "test_seconds": 0.02,
+   "seconds": 2.89
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1359,13 +1375,13 @@
    "desc": "&& -> ||",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; return out; }",
    "mutated": "      if (fc != nullptr || fc->kind == ControlKind::Button) { out.action = A::Press; out.target = fc->id; return out; }",
-   "build_seconds": 1.83,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Enter in a one-line field presses the default button",
    "test_seconds": 0.01,
-   "seconds": 1.85
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1375,13 +1391,13 @@
    "desc": "&& -> ||",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::TextMulti) { out.action = A::InsertLineBreak; out.target = fc->id; return out; }",
    "mutated": "      if (fc != nullptr || fc->kind == ControlKind::TextMulti) { out.action = A::InsertLineBreak; out.target = fc->id; return out; }",
-   "build_seconds": 2.69,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Enter in a one-line field presses the default button",
    "test_seconds": 0.01,
-   "seconds": 2.71
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1391,13 +1407,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (fc != nullptr && fc->kind == ControlKind::TextMulti) { out.action = A::InsertLineBreak; out.target = fc->id; return out; }",
    "mutated": "      if (!(fc != nullptr && fc->kind == ControlKind::TextMulti)) { out.action = A::InsertLineBreak; out.target = fc->id; return out; }",
-   "build_seconds": 2.37,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Enter in a one-line field presses the default button",
-   "test_seconds": 0.01,
-   "seconds": 2.41
+   "test_seconds": 0.02,
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1407,10 +1423,10 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (const DialogControl* d = DefaultButton()) { out.action = A::Accept; out.target = d->id; }",
    "mutated": "      if (!(const DialogControl* d = DefaultButton())) { out.action = A::Accept; out.target = d->id; }",
-   "build_seconds": 0.65,
+   "build_seconds": 1.05,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_dialog.cpp:63:13: error: expected primary-expression before \u2018const\u2019",
-   "seconds": 0.68
+   "seconds": 1.14
   },
   {
    "file": "dino8-kernel/src/ux_dialog.cpp",
@@ -1420,13 +1436,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return out;",
    "mutated": "      return {};",
-   "build_seconds": 2.48,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq12UxDialogEnterEscapeTabRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Enter in a one-line field presses the default button",
    "test_seconds": 0.01,
-   "seconds": 2.51
+   "seconds": 2.92
   }
  ]
 }

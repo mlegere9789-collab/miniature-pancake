@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/src/ux_perf.cpp"
  ],
- "commit": "7ac931c15ed476f8842adf58aaf5af0a8018e417",
+ "commit": "422f2ba404480c5724c7d52074be67fbb313397a",
  "seed": "1",
  "executed_line_count": 60,
  "candidate_mutants": 121,
  "baseline": {
   "extra::Sq12UxPerfGateSlowdownLimit": {
-   "seconds": 0.01,
-   "checks_ok": 19,
+   "seconds": 0.02,
+   "checks_ok": 23,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,12 +24,12 @@
   }
  },
  "mutants_tried": 55,
- "killed": 45,
- "survived": 7,
+ "killed": 50,
+ "survived": 2,
  "compile_failed": 3,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.8654,
+ "kill_rate": 0.9615,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -42,57 +42,12 @@
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
-   "line": 28,
-   "function": "dino8::kernel::ux::MedianSeconds(std::vector<double, std::allocator<double> >)",
-   "original": "  return n % 2 == 1 ? v[n / 2] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
-   "mutated": "  return n % 2 == 1 ? v[n / 3] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
-   "operator": "literal-int",
-   "desc": "2 -> 3"
-  },
-  {
-   "file": "dino8-kernel/src/ux_perf.cpp",
-   "line": 35,
-   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
-   "original": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; break; }",
-   "mutated": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; continue; }",
-   "operator": "break-continue",
-   "desc": "break -> continue"
-  },
-  {
-   "file": "dino8-kernel/src/ux_perf.cpp",
-   "line": 36,
-   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
-   "original": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
-   "mutated": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); break; }",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
-  {
-   "file": "dino8-kernel/src/ux_perf.cpp",
-   "line": 41,
-   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
-   "original": "    if (slow > max_slowdown + 1e-12) r.slower.push_back({b.name, base, cur, slow});",
-   "mutated": "    if (slow > max_slowdown + 1e-9) r.slower.push_back({b.name, base, cur, slow});",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  },
-  {
-   "file": "dino8-kernel/src/ux_perf.cpp",
    "line": 45,
    "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
    "original": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = true; break; }",
    "mutated": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = true; continue; }",
    "operator": "break-continue",
    "desc": "break -> continue"
-  },
-  {
-   "file": "dino8-kernel/src/ux_perf.cpp",
-   "line": 70,
-   "function": "dino8::kernel::ux::BaselineFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> >&)",
-   "original": "    if (line.empty()) continue;",
-   "mutated": "    if (line.empty()) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
   }
  ],
  "kills": [
@@ -177,7 +132,7 @@
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -189,7 +144,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -201,7 +156,19 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
+  },
+  {
+   "file": "dino8-kernel/src/ux_perf.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::MedianSeconds(std::vector<double, std::allocator<double> >)",
+   "original": "  return n % 2 == 1 ? v[n / 2] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
+   "mutated": "  return n % 2 == 1 ? v[n / 3] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -218,6 +185,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
+   "line": 35,
+   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
+   "original": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; break; }",
+   "mutated": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; continue; }",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: a benchmark that appears twice in a run counts with its first entry",
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
+  },
+  {
+   "file": "dino8-kernel/src/ux_perf.cpp",
    "line": 36,
    "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
    "original": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
@@ -226,6 +205,18 @@
    "desc": "|| -> &&",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
+  },
+  {
+   "file": "dino8-kernel/src/ux_perf.cpp",
+   "line": 36,
+   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
+   "original": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
+   "mutated": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: a missing benchmark does not stop the check: c, after the missing a, is still found slower",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -286,6 +277,18 @@
    "desc": "> -> <",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark exactly 5 percent slower (1.00 to 1.05) passes",
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
+  },
+  {
+   "file": "dino8-kernel/src/ux_perf.cpp",
+   "line": 41,
+   "function": "dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)",
+   "original": "    if (slow > max_slowdown + 1e-12) r.slower.push_back({b.name, base, cur, slow});",
+   "mutated": "    if (slow > max_slowdown + 1e-9) r.slower.push_back({b.name, base, cur, slow});",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1.0500000001 against 1.0 (5.00000001 percent) fails",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -466,6 +469,18 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
+  },
+  {
+   "file": "dino8-kernel/src/ux_perf.cpp",
+   "line": 70,
+   "function": "dino8::kernel::ux::BaselineFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> >&)",
+   "original": "    if (line.empty()) continue;",
+   "mutated": "    if (line.empty()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: a blank line between benchmarks is skipped, the lines after it are read",
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit"
   },
   {
@@ -680,8 +695,8 @@
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 2,
-   "survived": 4,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 0
   },
   "return-default": {
@@ -695,8 +710,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -715,8 +730,8 @@
    "compile_failed": 3
   },
   "literal-tolerance": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -732,13 +747,13 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_perf.cpp :: dino8::kernel::ux::MedianSeconds(std::vector<double, std::allocator<double> >)": {
-   "killed": 3,
-   "survived": 2,
+   "killed": 4,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_perf.cpp :: dino8::kernel::ux::CheckRegression(std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&, double)": {
-   "killed": 13,
-   "survived": 4,
+   "killed": 16,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_perf.cpp :: dino8::kernel::ux::BaselineToText[abi:cxx11](std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> > const&)": {
@@ -747,16 +762,16 @@
    "compile_failed": 3
   },
   "dino8-kernel/src/ux_perf.cpp :: dino8::kernel::ux::BaselineFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::BenchTiming, std::allocator<dino8::kernel::ux::BenchTiming> >&)": {
-   "killed": 15,
-   "survived": 1,
+   "killed": 16,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 171.7,
-  "per_mutant_wall": 3.1,
-  "per_mutant_worker_mean": 3.1,
-  "build_mean": 3.1,
+  "wall_total": 125.1,
+  "per_mutant_wall": 2.3,
+  "per_mutant_worker_mean": 2.3,
+  "build_mean": 2.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -773,13 +788,13 @@
    "desc": "<= -> >=",
    "original": "  for (int p = 1; p <= 17; ++p) {",
    "mutated": "  for (int p = 1; p >= 17; ++p) {",
-   "build_seconds": 4.24,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 4.28
+   "test_seconds": 0.03,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -789,13 +804,13 @@
    "desc": "insert unary minus before 17",
    "original": "  for (int p = 1; p <= 17; ++p) {",
    "mutated": "  for (int p = 1; p <= -17; ++p) {",
-   "build_seconds": 3.54,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 3.57
+   "test_seconds": 0.03,
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -805,13 +820,13 @@
    "desc": "delete statement",
    "original": "    std::snprintf(buf, sizeof buf, \"%.*g\", p, v);",
    "mutated": "    ;",
-   "build_seconds": 4.65,
+   "build_seconds": 2.42,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.02,
-   "seconds": 4.69
+   "test_seconds": 0.01,
+   "seconds": 2.45
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -821,13 +836,13 @@
    "desc": "break -> continue",
    "original": "    if (std::strtod(buf, nullptr) == v) break;",
    "mutated": "    if (std::strtod(buf, nullptr) == v) continue;",
-   "build_seconds": 4.44,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
    "test_seconds": 0.01,
-   "seconds": 4.46
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -837,13 +852,13 @@
    "desc": "== -> !=",
    "original": "    if (std::strtod(buf, nullptr) == v) break;",
    "mutated": "    if (std::strtod(buf, nullptr) != v) break;",
-   "build_seconds": 3.18,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 3.2
+   "test_seconds": 0.02,
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -853,13 +868,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return buf;",
    "mutated": "  return {};",
-   "build_seconds": 3.47,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
    "test_seconds": 0.01,
-   "seconds": 3.49
+   "seconds": 2.16
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -869,13 +884,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (v.empty()) return 0.0;",
    "mutated": "  if (v.empty()) return 1.0;",
-   "build_seconds": 3.42,
+   "build_seconds": 2.16,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "test_seconds": 0.01,
-   "seconds": 3.44
+   "seconds": 2.19
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -885,12 +900,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (v.empty()) return 0.0;",
    "mutated": "  if (v.empty()) return {};",
-   "build_seconds": 4.15,
+   "build_seconds": 2.38,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 4.18
+   "test_seconds": 0.01,
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -900,13 +915,13 @@
    "desc": "delete statement",
    "original": "  std::sort(v.begin(), v.end());",
    "mutated": "  ;",
-   "build_seconds": 3.16,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "test_seconds": 0.01,
-   "seconds": 3.18
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -916,13 +931,13 @@
    "desc": "== -> !=",
    "original": "  return n % 2 == 1 ? v[n / 2] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
    "mutated": "  return n % 2 != 1 ? v[n / 2] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
-   "build_seconds": 3.46,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "test_seconds": 0.01,
-   "seconds": 3.49
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -932,12 +947,13 @@
    "desc": "2 -> 3",
    "original": "  return n % 2 == 1 ? v[n / 2] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
    "mutated": "  return n % 2 == 1 ? v[n / 3] : 0.5 * (v[n / 2 - 1] + v[n / 2]);",
-   "build_seconds": 3.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.14,
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored",
    "test_seconds": 0.01,
-   "seconds": 3.29
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -947,13 +963,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; break; }",
    "mutated": "    for (const BenchTiming& t : run) if (!(t.name == b.name)) { now = &t; break; }",
-   "build_seconds": 3.27,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark exactly 5 percent slower (1.00 to 1.05) passes",
    "test_seconds": 0.01,
-   "seconds": 3.29
+   "seconds": 2.23
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -963,12 +979,13 @@
    "desc": "break -> continue",
    "original": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; break; }",
    "mutated": "    for (const BenchTiming& t : run) if (t.name == b.name) { now = &t; continue; }",
-   "build_seconds": 3.22,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a benchmark that appears twice in a run counts with its first entry",
    "test_seconds": 0.01,
-   "seconds": 3.24
+   "seconds": 2.22
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -978,13 +995,13 @@
    "desc": "|| -> &&",
    "original": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
    "mutated": "    if (now == nullptr && now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
-   "build_seconds": 3.47,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.5
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -994,12 +1011,13 @@
    "desc": "continue -> break",
    "original": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); continue; }",
    "mutated": "    if (now == nullptr || now->seconds.empty()) { r.missing.push_back(b.name); break; }",
-   "build_seconds": 3.48,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.02,
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a missing benchmark does not stop the check: c, after the missing a, is still found slower",
    "test_seconds": 0.01,
-   "seconds": 3.52
+   "seconds": 2.07
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1009,13 +1027,13 @@
    "desc": "> -> >=",
    "original": "    if (!(base > 0.0)) { r.unusable.push_back(b.name); continue; }",
    "mutated": "    if (!(base >= 0.0)) { r.unusable.push_back(b.name); continue; }",
-   "build_seconds": 2.85,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a baseline with median 0 (or no timings) is unusable and fails the gate",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1025,13 +1043,13 @@
    "desc": "continue -> break",
    "original": "    if (!(base > 0.0)) { r.unusable.push_back(b.name); continue; }",
    "mutated": "    if (!(base > 0.0)) { r.unusable.push_back(b.name); break; }",
-   "build_seconds": 3.32,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a baseline with median 0 (or no timings) is unusable and fails the gate",
-   "test_seconds": 0.01,
-   "seconds": 3.36
+   "test_seconds": 0.02,
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1041,13 +1059,13 @@
    "desc": "/ -> *",
    "original": "    const double slow = cur / base - 1.0;",
    "mutated": "    const double slow = cur * base - 1.0;",
-   "build_seconds": 3.64,
+   "build_seconds": 2.37,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark exactly 5 percent slower (1.00 to 1.05) passes",
-   "test_seconds": 0.01,
-   "seconds": 3.67
+   "test_seconds": 0.02,
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1057,13 +1075,13 @@
    "desc": "1.0 -> 0.0",
    "original": "    const double slow = cur / base - 1.0;",
    "mutated": "    const double slow = cur / base - 0.0;",
-   "build_seconds": 2.83,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark exactly 5 percent slower (1.00 to 1.05) passes",
    "test_seconds": 0.01,
-   "seconds": 2.86
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1073,13 +1091,13 @@
    "desc": "> -> <",
    "original": "    if (slow > max_slowdown + 1e-12) r.slower.push_back({b.name, base, cur, slow});",
    "mutated": "    if (slow < max_slowdown + 1e-12) r.slower.push_back({b.name, base, cur, slow});",
-   "build_seconds": 2.75,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark exactly 5 percent slower (1.00 to 1.05) passes",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.02,
+   "seconds": 2.31
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1089,12 +1107,13 @@
    "desc": "1e-12 -> 1e-9",
    "original": "    if (slow > max_slowdown + 1e-12) r.slower.push_back({b.name, base, cur, slow});",
    "mutated": "    if (slow > max_slowdown + 1e-9) r.slower.push_back({b.name, base, cur, slow});",
-   "build_seconds": 2.53,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 2.57
+   "build_seconds": 2.25,
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1.0500000001 against 1.0 (5.00000001 percent) fails",
+   "test_seconds": 0.01,
+   "seconds": 2.28
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1104,13 +1123,13 @@
    "desc": "false -> true",
    "original": "    bool known = false;",
    "mutated": "    bool known = true;",
-   "build_seconds": 2.63,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark that is not in the baseline is listed as added and does not fail",
    "test_seconds": 0.01,
-   "seconds": 2.66
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1120,13 +1139,13 @@
    "desc": "true -> false",
    "original": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = true; break; }",
    "mutated": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = false; break; }",
-   "build_seconds": 3.19,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark that is not in the baseline is listed as added and does not fail",
-   "test_seconds": 0.01,
-   "seconds": 3.21
+   "test_seconds": 0.02,
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1136,12 +1155,12 @@
    "desc": "break -> continue",
    "original": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = true; break; }",
    "mutated": "    for (const BenchTiming& b : baseline) if (b.name == t.name) { known = true; continue; }",
-   "build_seconds": 2.95,
+   "build_seconds": 2.05,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.96
+   "seconds": 2.11
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1151,13 +1170,13 @@
    "desc": "remove !",
    "original": "    if (!known) r.added.push_back(t.name);",
    "mutated": "    if (known) r.added.push_back(t.name);",
-   "build_seconds": 2.6,
+   "build_seconds": 2.0,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a benchmark that is not in the baseline is listed as added and does not fail",
-   "test_seconds": 0.01,
-   "seconds": 2.63
+   "test_seconds": 0.02,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1167,13 +1186,13 @@
    "desc": "delete statement",
    "original": "  r.pass = r.slower.empty() && r.missing.empty() && r.unusable.empty();",
    "mutated": "  ;",
-   "build_seconds": 2.71,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1.0501 against 1.00 is slower than 5 percent: the build fails",
    "test_seconds": 0.01,
-   "seconds": 2.73
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1183,13 +1202,13 @@
    "desc": "&& -> ||",
    "original": "  r.pass = r.slower.empty() && r.missing.empty() && r.unusable.empty();",
    "mutated": "  r.pass = r.slower.empty() || r.missing.empty() && r.unusable.empty();",
-   "build_seconds": 2.75,
+   "build_seconds": 2.16,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1.0501 against 1.00 is slower than 5 percent: the build fails",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.02,
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1199,13 +1218,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 2.52,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1.0501 against 1.00 is slower than 5 percent: the build fails",
    "test_seconds": 0.01,
-   "seconds": 2.55
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1215,10 +1234,10 @@
    "desc": "+ -> -",
    "original": "    s += t.name + \"=\";",
    "mutated": "    s += t.name - \"=\";",
-   "build_seconds": 0.85,
+   "build_seconds": 1.35,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_perf.cpp:55:17: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
-   "seconds": 0.86
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1228,13 +1247,13 @@
    "desc": "delete statement",
    "original": "    s += t.name + \"=\";",
    "mutated": "    ;",
-   "build_seconds": 2.65,
+   "build_seconds": 2.62,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
    "test_seconds": 0.01,
-   "seconds": 2.68
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1244,13 +1263,13 @@
    "desc": "< -> >",
    "original": "    for (size_t i = 0; i < t.seconds.size(); ++i) {",
    "mutated": "    for (size_t i = 0; i > t.seconds.size(); ++i) {",
-   "build_seconds": 2.64,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.02,
-   "seconds": 2.68
+   "test_seconds": 0.01,
+   "seconds": 2.19
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1260,13 +1279,13 @@
    "desc": "0 -> 1",
    "original": "    for (size_t i = 0; i < t.seconds.size(); ++i) {",
    "mutated": "    for (size_t i = 1; i < t.seconds.size(); ++i) {",
-   "build_seconds": 2.75,
+   "build_seconds": 2.36,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.02,
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1276,13 +1295,13 @@
    "desc": "> -> >=",
    "original": "      if (i > 0) s += \" \";",
    "mutated": "      if (i >= 0) s += \" \";",
-   "build_seconds": 3.05,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 3.08
+   "test_seconds": 0.02,
+   "seconds": 2.85
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1292,13 +1311,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (i > 0) s += \" \";",
    "mutated": "      if (!(i > 0)) s += \" \";",
-   "build_seconds": 2.51,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
    "test_seconds": 0.01,
-   "seconds": 2.54
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1308,13 +1327,13 @@
    "desc": "delete statement",
    "original": "      s += ShortestDouble(t.seconds[i]);",
    "mutated": "      ;",
-   "build_seconds": 2.69,
+   "build_seconds": 2.47,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 2.72
+   "test_seconds": 0.02,
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1324,10 +1343,10 @@
    "desc": "+= -> -=",
    "original": "      s += ShortestDouble(t.seconds[i]);",
    "mutated": "      s -= ShortestDouble(t.seconds[i]);",
-   "build_seconds": 0.65,
+   "build_seconds": 1.18,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_perf.cpp:58:9: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 0.67
+   "seconds": 1.22
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1337,10 +1356,10 @@
    "desc": "+= -> -=",
    "original": "    s += \"\\n\";",
    "mutated": "    s -= \"\\n\";",
-   "build_seconds": 0.87,
+   "build_seconds": 1.58,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_perf.cpp:60:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
-   "seconds": 0.9
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1350,13 +1369,13 @@
    "desc": "delete statement",
    "original": "    s += \"\\n\";",
    "mutated": "    ;",
-   "build_seconds": 3.02,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
    "test_seconds": 0.01,
-   "seconds": 3.05
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1366,13 +1385,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 3.68,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: baseline text: name=timings, shortest form that reads back",
-   "test_seconds": 0.01,
-   "seconds": 3.71
+   "test_seconds": 0.02,
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1382,13 +1401,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (line.empty()) continue;",
    "mutated": "    if (!(line.empty())) continue;",
-   "build_seconds": 3.32,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
-   "test_seconds": 0.02,
-   "seconds": 3.36
+   "test_seconds": 0.01,
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1398,12 +1417,13 @@
    "desc": "continue -> break",
    "original": "    if (line.empty()) continue;",
    "mutated": "    if (line.empty()) break;",
-   "build_seconds": 2.67,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.7
+   "build_seconds": 2.44,
+   "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a blank line between benchmarks is skipped, the lines after it are read",
+   "test_seconds": 0.02,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1413,13 +1433,13 @@
    "desc": "== -> !=",
    "original": "    if (eq == std::string::npos || eq == 0) return false;",
    "mutated": "    if (eq == std::string::npos || eq != 0) return false;",
-   "build_seconds": 2.95,
+   "build_seconds": 2.25,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 2.97
+   "seconds": 2.27
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1429,13 +1449,13 @@
    "desc": "0 -> 1",
    "original": "    if (eq == std::string::npos || eq == 0) return false;",
    "mutated": "    if (eq == std::string::npos || eq == 1) return false;",
-   "build_seconds": 3.32,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.35
+   "seconds": 2.23
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1445,13 +1465,13 @@
    "desc": "delete statement",
    "original": "    t.name = line.substr(0, eq);",
    "mutated": "    ;",
-   "build_seconds": 3.29,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
-   "test_seconds": 0.02,
-   "seconds": 3.33
+   "test_seconds": 0.01,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1461,13 +1481,13 @@
    "desc": "0 -> 1",
    "original": "    t.name = line.substr(0, eq);",
    "mutated": "    t.name = line.substr(1, eq);",
-   "build_seconds": 3.06,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
-   "test_seconds": 0.01,
-   "seconds": 3.11
+   "test_seconds": 0.02,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1477,13 +1497,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    for (const BenchTiming& o : v) if (o.name == t.name) return false;",
    "mutated": "    for (const BenchTiming& o : v) if (!(o.name == t.name)) return false;",
-   "build_seconds": 3.18,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
-   "test_seconds": 0.01,
-   "seconds": 3.2
+   "test_seconds": 0.02,
+   "seconds": 2.67
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1493,13 +1513,13 @@
    "desc": "false -> true",
    "original": "    for (const BenchTiming& o : v) if (o.name == t.name) return false;",
    "mutated": "    for (const BenchTiming& o : v) if (o.name == t.name) return true;",
-   "build_seconds": 3.66,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a line without =, an empty name, a repeated name, a non-number, nan or inf is refused",
-   "test_seconds": 0.01,
-   "seconds": 3.69
+   "test_seconds": 0.02,
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1509,13 +1529,13 @@
    "desc": "1 -> 2",
    "original": "    std::istringstream vals(line.substr(eq + 1));",
    "mutated": "    std::istringstream vals(line.substr(eq + 2));",
-   "build_seconds": 3.2,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.22
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1525,13 +1545,13 @@
    "desc": "+ -> -",
    "original": "    std::istringstream vals(line.substr(eq + 1));",
    "mutated": "    std::istringstream vals(line.substr(eq - 1));",
-   "build_seconds": 3.45,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.49
+   "seconds": 2.54
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1541,13 +1561,13 @@
    "desc": "!= -> ==",
    "original": "      if (end == tok.c_str() || *end != '\\0' || !std::isfinite(d)) return false;",
    "mutated": "      if (end == tok.c_str() || *end == '\\0' || !std::isfinite(d)) return false;",
-   "build_seconds": 3.31,
+   "build_seconds": 2.49,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.33
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1557,13 +1577,13 @@
    "desc": "|| -> &&",
    "original": "      if (end == tok.c_str() || *end != '\\0' || !std::isfinite(d)) return false;",
    "mutated": "      if (end == tok.c_str() && *end != '\\0' || !std::isfinite(d)) return false;",
-   "build_seconds": 3.22,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a line without =, an empty name, a repeated name, a non-number, nan or inf is refused",
-   "test_seconds": 0.01,
-   "seconds": 3.24
+   "test_seconds": 0.02,
+   "seconds": 2.44
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1573,13 +1593,13 @@
    "desc": "delete statement",
    "original": "      t.seconds.push_back(d);",
    "mutated": "      ;",
-   "build_seconds": 3.73,
+   "build_seconds": 2.58,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
-   "test_seconds": 0.01,
-   "seconds": 3.75
+   "test_seconds": 0.02,
+   "seconds": 2.63
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1589,13 +1609,13 @@
    "desc": "delete statement",
    "original": "    v.push_back(t);",
    "mutated": "    ;",
-   "build_seconds": 3.57,
+   "build_seconds": 2.4,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.6
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1605,13 +1625,13 @@
    "desc": "delete statement",
    "original": "  out = v;",
    "mutated": "  ;",
-   "build_seconds": 3.59,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.61
+   "seconds": 2.67
   },
   {
    "file": "dino8-kernel/src/ux_perf.cpp",
@@ -1621,13 +1641,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 3.63,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq12UxPerfGateSlowdownLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the text reads back exactly",
    "test_seconds": 0.01,
-   "seconds": 3.65
+   "seconds": 2.24
   }
  ]
 }

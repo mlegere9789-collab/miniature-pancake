@@ -19,13 +19,13 @@
  "files": [
   "dino8-kernel/src/ux_prefs.cpp"
  ],
- "commit": "0c7be28cd33b28090f86f14f542bce7af375e5bc",
+ "commit": "422f2ba404480c5724c7d52074be67fbb313397a",
  "seed": "1",
  "executed_line_count": 127,
  "candidate_mutants": 342,
  "baseline": {
   "extra::Sq12UxLocationComponents": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -34,7 +34,7 @@
    ]
   },
   "extra::Sq12UxLocationMaterials": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -43,7 +43,7 @@
    ]
   },
   "extra::Sq12UxLocationStyles": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -79,7 +79,7 @@
    ]
   },
   "extra::Sq12UxLocationTextAllKinds": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 4,
    "status": "survived",
    "first_fail": null,
@@ -88,8 +88,8 @@
    ]
   },
   "extra::Sq12UxColourBackground": {
-   "seconds": 0.02,
-   "checks_ok": 12,
+   "seconds": 0.01,
+   "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -106,7 +106,7 @@
    ]
   },
   "extra::Sq12UxColourLockedObjects": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -115,7 +115,7 @@
    ]
   },
   "extra::Sq12UxColourUnselectedGrips": {
-   "seconds": 0.01,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -125,7 +125,7 @@
   },
   "extra::Sq12UxColourTranslucentSelection": {
    "seconds": 0.01,
-   "checks_ok": 16,
+   "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -134,12 +134,12 @@
   }
  },
  "mutants_tried": 112,
- "killed": 85,
- "survived": 15,
+ "killed": 90,
+ "survived": 10,
  "compile_failed": 12,
  "timeout_killed": 0,
  "crash_killed": 4,
- "kill_rate": 0.85,
+ "kill_rate": 0.9,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -170,27 +170,9 @@
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
-   "line": 87,
-   "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
-   "original": "  background_ = Rgb{0xF0, 0xF0, 0xF0};",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/ux_prefs.cpp",
    "line": 88,
    "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
    "original": "  thick_grid_ = Rgb{0x80, 0x80, 0x80};",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/ux_prefs.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
-   "original": "  thin_grid_ = Rgb{0xC8, 0xC8, 0xC8};",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement"
@@ -212,15 +194,6 @@
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/ux_prefs.cpp",
-   "line": 111,
-   "function": "dino8::kernel::ux::DisplayColours::Highlighted(dino8::kernel::ux::Rgb) const::{lambda(int, int)#1}::operator()(int, int) const",
-   "original": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 50) / 100); };",
-   "mutated": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 51) / 100); };",
-   "operator": "literal-int",
-   "desc": "50 -> 51"
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -257,24 +230,6 @@
    "mutated": "  int te = 1, tr = 0, op = 0;",
    "operator": "literal-int",
    "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/ux_prefs.cpp",
-   "line": 153,
-   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)::{lambda(char const*, int&)#1}::operator()(char const*, int&) const",
-   "original": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return false;",
-   "mutated": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true"
-  },
-  {
-   "file": "dino8-kernel/src/ux_prefs.cpp",
-   "line": 137,
-   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
-   "original": "    if (Trim(line).empty()) continue;",
-   "mutated": "    if (Trim(line).empty()) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
   }
  ],
  "kills": [
@@ -712,6 +667,30 @@
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 87,
+   "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
+   "original": "  background_ = Rgb{0xF0, 0xF0, 0xF0};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: by default the background is lighter than the thin grid lines and the thin lines are lighter than the thick ones",
+   "killed_by": "extra::Sq12UxColourBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
+   "original": "  thin_grid_ = Rgb{0xC8, 0xC8, 0xC8};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: by default the background is lighter than the thin grid lines and the thin lines are lighter than the thick ones",
+   "killed_by": "extra::Sq12UxColourBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
    "line": 92,
    "function": "dino8::kernel::ux::DisplayColours::DisplayColours()",
    "original": "  grips_ = {Rgb{0x00, 0x00, 0xFF}, Rgb{0xFF, 0x80, 0x00}, Rgb{0xFF, 0x00, 0x00}};",
@@ -827,7 +806,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: opacity 0 percent leaves the object colour",
+   "first_failing_check": "FAILED: 49 percent of 1 over 0 is 0.49: rounded down to 0",
    "killed_by": "extra::Sq12UxColourTranslucentSelection"
   },
   {
@@ -864,6 +843,18 @@
    "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: with translucency off the selection colour covers the object",
+   "killed_by": "extra::Sq12UxColourTranslucentSelection"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 111,
+   "function": "dino8::kernel::ux::DisplayColours::Highlighted(dino8::kernel::ux::Rgb) const::{lambda(int, int)#1}::operator()(int, int) const",
+   "original": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 50) / 100); };",
+   "mutated": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 51) / 100); };",
+   "operator": "literal-int",
+   "desc": "50 -> 51",
+   "tag": "check",
+   "first_failing_check": "FAILED: 49 percent of 1 over 0 is 0.49: rounded down to 0",
    "killed_by": "extra::Sq12UxColourTranslucentSelection"
   },
   {
@@ -1276,6 +1267,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 153,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)::{lambda(char const*, int&)#1}::operator()(char const*, int&) const",
+   "original": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return false;",
+   "mutated": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: leaving out any one of the eleven saved lines refuses the text",
+   "killed_by": "extra::Sq12UxColourBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
    "line": 160,
    "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
    "original": "  if (!colour(\"colour.background\", d.background_) || !colour(\"colour.grid_thick\", d.thick_grid_) || !colour(\"colour.grid_thin\", d.thin_grid_) ||",
@@ -1284,6 +1287,18 @@
    "desc": "|| -> &&",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
+   "killed_by": "extra::Sq12UxColourBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
+   "original": "    if (Trim(line).empty()) continue;",
+   "mutated": "    if (Trim(line).empty()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: blank lines between the saved lines are skipped and all eleven settings are read",
    "killed_by": "extra::Sq12UxColourBackground"
   },
   {
@@ -1399,8 +1414,8 @@
  ],
  "by_operator": {
   "literal-int": {
-   "killed": 8,
-   "survived": 6,
+   "killed": 9,
+   "survived": 5,
    "compile_failed": 0
   },
   "logical": {
@@ -1434,13 +1449,13 @@
    "compile_failed": 0
   },
   "bool-literal": {
-   "killed": 13,
-   "survived": 2,
+   "killed": 14,
+   "survived": 1,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 14,
-   "survived": 5,
+   "killed": 16,
+   "survived": 3,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -1449,8 +1464,8 @@
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   }
  },
@@ -1496,8 +1511,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::DisplayColours()": {
-   "killed": 1,
-   "survived": 5,
+   "killed": 3,
+   "survived": 3,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::SetThickEvery(int)": {
@@ -1521,8 +1536,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::Highlighted(dino8::kernel::ux::Rgb) const::{lambda(int, int)#1}::operator()(int, int) const": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::ToText[abi:cxx11]() const": {
@@ -1531,8 +1546,8 @@
    "compile_failed": 8
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)": {
-   "killed": 14,
-   "survived": 3,
+   "killed": 15,
+   "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)::{lambda(char const*, dino8::kernel::ux::Rgb&)#1}::operator()(char const*, dino8::kernel::ux::Rgb&) const": {
@@ -1541,23 +1556,23 @@
    "compile_failed": 1
   },
   "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)::{lambda(char const*, int&)#1}::operator()(char const*, int&) const": {
-   "killed": 4,
-   "survived": 3,
+   "killed": 5,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 679.5,
-  "per_mutant_wall": 6.1,
-  "per_mutant_worker_mean": 6.1,
-  "build_mean": 6.0,
+  "wall_total": 335.3,
+  "per_mutant_wall": 3.0,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 2.9,
   "test_mean": 0.1,
   "baseline_tests": 0.2,
   "jobs": 1
  },
  "jobs": 1,
  "max": 100,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1567,13 +1582,13 @@
    "desc": "0 -> 1",
    "original": "  size_t b = 0, e = s.size();",
    "mutated": "  size_t b = 1, e = s.size();",
-   "build_seconds": 5.91,
+   "build_seconds": 3.24,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.01,
-   "seconds": 5.95
+   "test_seconds": 0.02,
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1583,13 +1598,13 @@
    "desc": "&& -> ||",
    "original": "  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
    "mutated": "  while (b < e || std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
-   "build_seconds": 5.27,
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.02,
-   "seconds": 5.32
+   "test_seconds": 0.0,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1599,13 +1614,13 @@
    "desc": "&& -> ||",
    "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
    "mutated": "  while (e > b || std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
-   "build_seconds": 6.49,
+   "build_seconds": 3.24,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
    "test_seconds": 0.02,
-   "seconds": 6.54
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1615,13 +1630,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s.substr(b, e - b);",
    "mutated": "  return {};",
-   "build_seconds": 5.95,
+   "build_seconds": 3.18,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.02,
-   "seconds": 5.99
+   "test_seconds": 0.01,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1631,13 +1646,13 @@
    "desc": "- -> +",
    "original": "  return s.substr(b, e - b);",
    "mutated": "  return s.substr(b, e + b);",
-   "build_seconds": 5.94,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: blanks around are removed and every closing slash dropped",
-   "test_seconds": 0.01,
-   "seconds": 5.97
+   "test_seconds": 0.02,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1647,13 +1662,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (p.size() >= 1 && p[0] == '/') return true;",
    "mutated": "  if (!(p.size() >= 1 && p[0] == '/')) return true;",
-   "build_seconds": 6.47,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.01,
-   "seconds": 6.52
+   "test_seconds": 0.02,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1663,13 +1678,13 @@
    "desc": ">= -> <=",
    "original": "  if (p.size() >= 1 && p[0] == '/') return true;",
    "mutated": "  if (p.size() <= 1 && p[0] == '/') return true;",
-   "build_seconds": 5.55,
+   "build_seconds": 2.71,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
    "test_seconds": 0.02,
-   "seconds": 5.61
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1679,13 +1694,13 @@
    "desc": "insert unary minus before 2",
    "original": "  if (p.size() >= 2 && p[0] == '\\\\' && p[1] == '\\\\') return true;",
    "mutated": "  if (p.size() >= -2 && p[0] == '\\\\' && p[1] == '\\\\') return true;",
-   "build_seconds": 6.83,
+   "build_seconds": 3.76,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a network path is absolute",
-   "test_seconds": 0.01,
-   "seconds": 6.87
+   "test_seconds": 0.02,
+   "seconds": 3.81
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1695,13 +1710,13 @@
    "desc": "== -> !=",
    "original": "  if (p.size() >= 3 && std::isalpha(static_cast<unsigned char>(p[0])) && p[1] == ':' && (p[2] == '\\\\' || p[2] == '/')) return true;",
    "mutated": "  if (p.size() >= 3 && std::isalpha(static_cast<unsigned char>(p[0])) && p[1] != ':' && (p[2] == '\\\\' || p[2] == '/')) return true;",
-   "build_seconds": 6.15,
+   "build_seconds": 3.87,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a drive path keeps its backslashes and joins with one",
-   "test_seconds": 0.01,
-   "seconds": 6.19
+   "test_seconds": 0.02,
+   "seconds": 3.92
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1711,13 +1726,13 @@
    "desc": "false -> true",
    "original": "  return false;",
    "mutated": "  return true;",
-   "build_seconds": 6.01,
+   "build_seconds": 3.41,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a relative path, a bare drive, blanks only or an empty path is refused and the folder stays",
-   "test_seconds": 0.01,
-   "seconds": 6.04
+   "test_seconds": 0.02,
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1727,13 +1742,13 @@
    "desc": "insert unary minus before 3",
    "original": "bool IsRoot(const std::string& p) { return p == \"/\" || (p.size() == 3 && p[1] == ':'); }",
    "mutated": "bool IsRoot(const std::string& p) { return p == \"/\" || (p.size() == -3 && p[1] == ':'); }",
-   "build_seconds": 6.56,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the drive root keeps its backslash",
-   "test_seconds": 0.02,
-   "seconds": 6.62
+   "test_seconds": 0.01,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1743,13 +1758,13 @@
    "desc": "== -> !=",
    "original": "bool IsRoot(const std::string& p) { return p == \"/\" || (p.size() == 3 && p[1] == ':'); }",
    "mutated": "bool IsRoot(const std::string& p) { return p == \"/\" || (p.size() != 3 && p[1] == ':'); }",
-   "build_seconds": 6.3,
+   "build_seconds": 3.81,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a drive path keeps its backslashes and joins with one",
-   "test_seconds": 0.03,
-   "seconds": 6.35
+   "test_seconds": 0.01,
+   "seconds": 3.85
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1759,13 +1774,13 @@
    "desc": "> -> <",
    "original": "  while (p.size() > 1 && (p.back() == '/' || p.back() == '\\\\') && !IsRoot(p)) p.pop_back();",
    "mutated": "  while (p.size() < 1 && (p.back() == '/' || p.back() == '\\\\') && !IsRoot(p)) p.pop_back();",
-   "build_seconds": 6.24,
+   "build_seconds": 3.63,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
    "test_seconds": 0.02,
-   "seconds": 6.27
+   "seconds": 3.68
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1775,13 +1790,13 @@
    "desc": "remove !",
    "original": "  while (p.size() > 1 && (p.back() == '/' || p.back() == '\\\\') && !IsRoot(p)) p.pop_back();",
    "mutated": "  while (p.size() > 1 && (p.back() == '/' || p.back() == '\\\\') && IsRoot(p)) p.pop_back();",
-   "build_seconds": 6.15,
+   "build_seconds": 3.8,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
    "test_seconds": 0.02,
-   "seconds": 6.2
+   "seconds": 3.86
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1791,13 +1806,13 @@
    "desc": "false -> true",
    "original": "  if (!IsAbsolute(p)) return false;",
    "mutated": "  if (!IsAbsolute(p)) return true;",
-   "build_seconds": 6.36,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a relative path, a bare drive, blanks only or an empty path is refused and the folder stays",
-   "test_seconds": 0.02,
-   "seconds": 6.4
+   "test_seconds": 0.03,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1807,13 +1822,13 @@
    "desc": "delete statement",
    "original": "  custom_[static_cast<size_t>(k)] = p;",
    "mutated": "  ;",
-   "build_seconds": 4.84,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.01,
-   "seconds": 4.86
+   "test_seconds": 0.02,
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1823,13 +1838,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 4.64,
+   "build_seconds": 3.65,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.02,
-   "seconds": 4.7
+   "test_seconds": 0.01,
+   "seconds": 3.69
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1839,13 +1854,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!c.empty()) return c;",
    "mutated": "  if (!c.empty()) return {};",
-   "build_seconds": 6.46,
+   "build_seconds": 3.57,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
-   "test_seconds": 0.02,
-   "seconds": 6.5
+   "test_seconds": 0.01,
+   "seconds": 3.61
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1855,13 +1870,13 @@
    "desc": "remove !",
    "original": "  if (!c.empty()) return c;",
    "mutated": "  if (c.empty()) return c;",
-   "build_seconds": 6.61,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: by default the folder is <data root>/Components",
    "test_seconds": 0.01,
-   "seconds": 6.66
+   "seconds": 3.37
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1871,10 +1886,10 @@
    "desc": "+ -> -",
    "original": "  return root_ + \"/\" + kNames[static_cast<size_t>(k)];",
    "mutated": "  return root_ + \"/\" - kNames[static_cast<size_t>(k)];",
-   "build_seconds": 1.38,
+   "build_seconds": 1.55,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:46:22: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char* const\u2019)",
-   "seconds": 1.41
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1884,12 +1899,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (file_name.empty()) return \"\";",
    "mutated": "  if (file_name.empty()) return {};",
-   "build_seconds": 6.03,
+   "build_seconds": 3.09,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 6.19
+   "test_seconds": 0.15,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1899,13 +1914,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (file_name.empty()) return \"\";",
    "mutated": "  if (!(file_name.empty())) return \"\";",
-   "build_seconds": 4.47,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: by default the folder is <data root>/Components",
-   "test_seconds": 0.01,
-   "seconds": 4.51
+   "test_seconds": 0.02,
+   "seconds": 3.35
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1915,13 +1930,13 @@
    "desc": "== -> !=",
    "original": "  if (f.back() == '/' || f.back() == '\\\\') return f + file_name;",
    "mutated": "  if (f.back() != '/' || f.back() == '\\\\') return f + file_name;",
-   "build_seconds": 6.18,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: by default the folder is <data root>/Components",
    "test_seconds": 0.02,
-   "seconds": 6.25
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1931,13 +1946,13 @@
    "desc": "== -> !=",
    "original": "  const char sep = (f.find('\\\\') != std::string::npos && f.find('/') == std::string::npos) ? '\\\\' : '/';",
    "mutated": "  const char sep = (f.find('\\\\') != std::string::npos && f.find('/') != std::string::npos) ? '\\\\' : '/';",
-   "build_seconds": 5.98,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a drive path keeps its backslashes and joins with one",
-   "test_seconds": 0.02,
-   "seconds": 6.02
+   "test_seconds": 0.01,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1947,13 +1962,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return f + sep + file_name;",
    "mutated": "  return {};",
-   "build_seconds": 6.71,
+   "build_seconds": 3.59,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: by default the folder is <data root>/Components",
    "test_seconds": 0.02,
-   "seconds": 6.76
+   "seconds": 3.65
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1963,13 +1978,13 @@
    "desc": "< -> <=",
    "original": "  for (int i = 0; i < kLocationKindCount; ++i) {",
    "mutated": "  for (int i = 0; i <= kLocationKindCount; ++i) {",
-   "build_seconds": 6.11,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.02,
-   "seconds": 6.16
+   "test_seconds": 0.01,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1979,13 +1994,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < kLocationKindCount; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < kLocationKindCount; ++i) {",
-   "build_seconds": 7.26,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq12UxLocationWatermarks",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: watermark images: the saved line is location.watermarks=<folder>",
-   "test_seconds": 0.09,
-   "seconds": 7.38
+   "test_seconds": 0.07,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -1995,13 +2010,13 @@
    "desc": "remove !",
    "original": "    if (!custom_[static_cast<size_t>(i)].empty()) s += std::string(\"location.\") + kKeys[i] + \"=\" + custom_[static_cast<size_t>(i)] + \"\\n\";",
    "mutated": "    if (custom_[static_cast<size_t>(i)].empty()) s += std::string(\"location.\") + kKeys[i] + \"=\" + custom_[static_cast<size_t>(i)] + \"\\n\";",
-   "build_seconds": 6.12,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: nothing is saved while the folder is the default",
-   "test_seconds": 0.01,
-   "seconds": 6.15
+   "test_seconds": 0.02,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2011,13 +2026,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 5.67,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved line is location.components=<folder>",
    "test_seconds": 0.01,
-   "seconds": 5.7
+   "seconds": 2.98
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2027,13 +2042,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (Trim(line).empty()) continue;",
    "mutated": "    if (!(Trim(line).empty())) continue;",
-   "build_seconds": 5.18,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
    "test_seconds": 0.01,
-   "seconds": 5.21
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2043,12 +2058,12 @@
    "desc": "0 -> 1",
    "original": "    if (eq == std::string::npos || line.rfind(\"location.\", 0) != 0) return false;",
    "mutated": "    if (eq == std::string::npos || line.rfind(\"location.\", 1) != 0) return false;",
-   "build_seconds": 5.29,
+   "build_seconds": 2.79,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 5.46
+   "test_seconds": 0.16,
+   "seconds": 2.98
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2058,13 +2073,13 @@
    "desc": "9 -> 8",
    "original": "    const std::string key = line.substr(9, eq - 9);",
    "mutated": "    const std::string key = line.substr(9, eq - 8);",
-   "build_seconds": 5.59,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
-   "test_seconds": 0.01,
-   "seconds": 5.62
+   "test_seconds": 0.02,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2074,13 +2089,13 @@
    "desc": "- -> +",
    "original": "    const std::string key = line.substr(9, eq - 9);",
    "mutated": "    const std::string key = line.substr(9, eq + 9);",
-   "build_seconds": 5.45,
+   "build_seconds": 2.57,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
-   "test_seconds": 0.02,
-   "seconds": 5.49
+   "test_seconds": 0.01,
+   "seconds": 2.61
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2090,12 +2105,12 @@
    "desc": "1 -> 2",
    "original": "    int idx = -1;",
    "mutated": "    int idx = -2;",
-   "build_seconds": 5.68,
+   "build_seconds": 2.32,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 5.84
+   "test_seconds": 0.15,
+   "seconds": 2.49
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2105,13 +2120,13 @@
    "desc": "< -> >",
    "original": "    for (int i = 0; i < kLocationKindCount; ++i) if (key == kKeys[i]) idx = i;",
    "mutated": "    for (int i = 0; i > kLocationKindCount; ++i) if (key == kKeys[i]) idx = i;",
-   "build_seconds": 6.02,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
    "test_seconds": 0.02,
-   "seconds": 6.06
+   "seconds": 2.47
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2121,13 +2136,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (idx < 0 || seen[idx]) return false;",
    "mutated": "    if (!(idx < 0 || seen[idx])) return false;",
-   "build_seconds": 6.99,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
-   "test_seconds": 0.02,
-   "seconds": 7.04
+   "test_seconds": 0.01,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2137,13 +2152,13 @@
    "desc": "true -> false",
    "original": "    seen[idx] = true;",
    "mutated": "    seen[idx] = false;",
-   "build_seconds": 8.03,
+   "build_seconds": 2.66,
    "killed_by": "extra::Sq12UxLocationTextAllKinds",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an unknown kind, a repeated kind, a relative path, a line without = or without the location. prefix is refused and the target stays",
-   "test_seconds": 0.12,
-   "seconds": 8.19
+   "test_seconds": 0.08,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2153,13 +2168,13 @@
    "desc": "false -> true",
    "original": "    if (!f.Set(static_cast<LocationKind>(idx), line.substr(eq + 1))) return false;",
    "mutated": "    if (!f.Set(static_cast<LocationKind>(idx), line.substr(eq + 1))) return true;",
-   "build_seconds": 8.28,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq12UxLocationTextAllKinds",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an unknown kind, a repeated kind, a relative path, a line without = or without the location. prefix is refused and the target stays",
-   "test_seconds": 0.12,
-   "seconds": 8.44
+   "test_seconds": 0.08,
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2169,13 +2184,13 @@
    "desc": "delete statement",
    "original": "  out = f;",
    "mutated": "  ;",
-   "build_seconds": 8.1,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
-   "test_seconds": 0.02,
-   "seconds": 8.15
+   "test_seconds": 0.01,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2185,13 +2200,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.05,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: the saved text reads back",
-   "test_seconds": 0.02,
-   "seconds": 7.1
+   "test_seconds": 0.01,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2201,12 +2216,13 @@
    "desc": "delete statement",
    "original": "  background_ = Rgb{0xF0, 0xF0, 0xF0};",
    "mutated": "  ;",
-   "build_seconds": 7.03,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.21,
-   "seconds": 7.27
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq12UxColourBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: by default the background is lighter than the thin grid lines and the thin lines are lighter than the thick ones",
+   "test_seconds": 0.12,
+   "seconds": 3.29
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2216,12 +2232,12 @@
    "desc": "delete statement",
    "original": "  thick_grid_ = Rgb{0x80, 0x80, 0x80};",
    "mutated": "  ;",
-   "build_seconds": 7.1,
+   "build_seconds": 3.09,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.24,
-   "seconds": 7.35
+   "test_seconds": 0.14,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2231,12 +2247,13 @@
    "desc": "delete statement",
    "original": "  thin_grid_ = Rgb{0xC8, 0xC8, 0xC8};",
    "mutated": "  ;",
-   "build_seconds": 7.12,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 7.37
+   "build_seconds": 2.58,
+   "killed_by": "extra::Sq12UxColourBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: by default the background is lighter than the thin grid lines and the thin lines are lighter than the thick ones",
+   "test_seconds": 0.08,
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2246,12 +2263,12 @@
    "desc": "delete statement",
    "original": "  locked_ = Rgb{0x96, 0x96, 0x96};",
    "mutated": "  ;",
-   "build_seconds": 7.21,
+   "build_seconds": 2.8,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.11,
-   "seconds": 7.34
+   "test_seconds": 0.16,
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2261,12 +2278,12 @@
    "desc": "delete statement",
    "original": "  selection_ = Rgb{0xFF, 0xA5, 0x00};",
    "mutated": "  ;",
-   "build_seconds": 6.24,
+   "build_seconds": 3.49,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 6.41
+   "test_seconds": 0.19,
+   "seconds": 3.72
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2276,13 +2293,13 @@
    "desc": "delete statement",
    "original": "  grips_ = {Rgb{0x00, 0x00, 0xFF}, Rgb{0xFF, 0x80, 0x00}, Rgb{0xFF, 0x00, 0x00}};",
    "mutated": "  ;",
-   "build_seconds": 6.56,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq12UxColourUnselectedGrips",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the three states start with three different colours",
-   "test_seconds": 0.16,
-   "seconds": 6.73
+   "test_seconds": 0.14,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2292,13 +2309,13 @@
    "desc": "insert unary minus before 100",
    "original": "  if (n < 1 || n > 100) return false;",
    "mutated": "  if (n < 1 || n > -100) return false;",
-   "build_seconds": 8.28,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.18,
-   "seconds": 8.49
+   "test_seconds": 0.09,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2308,13 +2325,13 @@
    "desc": "|| -> &&",
    "original": "  if (n < 1 || n > 100) return false;",
    "mutated": "  if (n < 1 && n > 100) return false;",
-   "build_seconds": 8.18,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq12UxColourThickGridLines",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8: FAILED: an interval of 0, 101 or below zero is refused and the interval stays",
    "test_seconds": 0.09,
-   "seconds": 8.32
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2324,13 +2341,13 @@
    "desc": "delete statement",
    "original": "  thick_every_ = n;",
    "mutated": "  ;",
-   "build_seconds": 6.83,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq12UxColourThickGridLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every third line can be chosen",
-   "test_seconds": 0.07,
-   "seconds": 6.92
+   "test_seconds": 0.12,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2340,13 +2357,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.03,
+   "build_seconds": 3.23,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.12,
-   "seconds": 7.17
+   "test_seconds": 0.13,
+   "seconds": 3.38
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2356,13 +2373,13 @@
    "desc": "== -> !=",
    "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
    "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ != 0 ? thick_grid_ : thin_grid_; }",
-   "build_seconds": 6.45,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq12UxColourThickGridLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: lines 0 to 20: 0, 5, 10, 15 and 20 are thick, all others thin",
-   "test_seconds": 0.12,
-   "seconds": 6.6
+   "test_seconds": 0.11,
+   "seconds": 3.12
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2372,13 +2389,13 @@
    "desc": "0 -> 1",
    "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
    "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 1 ? thick_grid_ : thin_grid_; }",
-   "build_seconds": 5.63,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq12UxColourThickGridLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: lines 0 to 20: 0, 5, 10, 15 and 20 are thick, all others thin",
-   "test_seconds": 0.1,
-   "seconds": 5.76
+   "test_seconds": 0.15,
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2388,13 +2405,13 @@
    "desc": "100 -> 101",
    "original": "  if (percent < 0 || percent > 100) return false;",
    "mutated": "  if (percent < 0 || percent > 101) return false;",
-   "build_seconds": 6.21,
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: opacity -1 and 101 are refused and 20 stays",
-   "test_seconds": 0.15,
-   "seconds": 6.4
+   "test_seconds": 0.16,
+   "seconds": 3.79
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2404,13 +2421,13 @@
    "desc": "< -> <=",
    "original": "  if (percent < 0 || percent > 100) return false;",
    "mutated": "  if (percent <= 0 || percent > 100) return false;",
-   "build_seconds": 5.45,
+   "build_seconds": 3.39,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: opacity 0 percent leaves the object colour",
-   "test_seconds": 0.1,
-   "seconds": 5.57
+   "test_seconds": 0.15,
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2420,13 +2437,13 @@
    "desc": "delete statement",
    "original": "  opacity_ = percent;",
    "mutated": "  ;",
-   "build_seconds": 5.86,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: opacity 0 percent leaves the object colour",
-   "test_seconds": 0.13,
-   "seconds": 6.02
+   "first_failing_check": "FAILED: 49 percent of 1 over 0 is 0.49: rounded down to 0",
+   "test_seconds": 0.16,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2436,13 +2453,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 6.13,
+   "build_seconds": 2.77,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 6.26
+   "test_seconds": 0.13,
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2452,13 +2469,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!translucent_) return selection_;",
    "mutated": "  if (!translucent_) return {};",
-   "build_seconds": 6.43,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with translucency off the selection colour covers the object",
    "test_seconds": 0.12,
-   "seconds": 6.59
+   "seconds": 3.12
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2468,13 +2485,13 @@
    "desc": "remove !",
    "original": "  if (!translucent_) return selection_;",
    "mutated": "  if (translucent_) return selection_;",
-   "build_seconds": 6.96,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with translucency off the selection colour covers the object",
-   "test_seconds": 0.16,
-   "seconds": 7.14
+   "test_seconds": 0.14,
+   "seconds": 2.79
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2484,12 +2501,13 @@
    "desc": "50 -> 51",
    "original": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 50) / 100); };",
    "mutated": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 51) / 100); };",
-   "build_seconds": 7.48,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.19,
-   "seconds": 7.69
+   "build_seconds": 3.34,
+   "killed_by": "extra::Sq12UxColourTranslucentSelection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 49 percent of 1 over 0 is 0.49: rounded down to 0",
+   "test_seconds": 0.15,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2499,13 +2517,13 @@
    "desc": "* -> /",
    "original": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) * obj + 50) / 100); };",
    "mutated": "  auto mix = [this](int sel, int obj) { return static_cast<std::uint8_t>((opacity_ * sel + (100 - opacity_) / obj + 50) / 100); };",
-   "build_seconds": 7.16,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8",
-   "test_seconds": 0.11,
-   "seconds": 7.31
+   "test_seconds": 0.13,
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2515,13 +2533,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return Rgb{mix(selection_.r, object.r), mix(selection_.g, object.g), mix(selection_.b, object.b)};",
    "mutated": "  return {};",
-   "build_seconds": 6.42,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 50 percent white over black is 127.5 per channel, rounded up to 128",
-   "test_seconds": 0.18,
-   "seconds": 6.64
+   "test_seconds": 0.13,
+   "seconds": 3.41
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2531,13 +2549,13 @@
    "desc": "delete statement",
    "original": "  s += \"colour.background=\" + FormatHexColour(background_) + \"\\n\";",
    "mutated": "  ;",
-   "build_seconds": 7.08,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the saved text has the line colour.background=#102030",
-   "test_seconds": 0.08,
-   "seconds": 7.2
+   "test_seconds": 0.09,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2547,10 +2565,10 @@
    "desc": "+= -> -=",
    "original": "  s += \"colour.grid_thick=\" + FormatHexColour(thick_grid_) + \"\\n\";",
    "mutated": "  s -= \"colour.grid_thick=\" + FormatHexColour(thick_grid_) + \"\\n\";",
-   "build_seconds": 1.18,
+   "build_seconds": 1.43,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:118:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.23
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2560,13 +2578,13 @@
    "desc": "delete statement",
    "original": "  s += \"colour.grid_thin=\" + FormatHexColour(thin_grid_) + \"\\n\";",
    "mutated": "  ;",
-   "build_seconds": 6.42,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.15,
-   "seconds": 6.59
+   "test_seconds": 0.1,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2576,10 +2594,10 @@
    "desc": "+= -> -=",
    "original": "  s += \"colour.locked=\" + FormatHexColour(locked_) + \"\\n\";",
    "mutated": "  s -= \"colour.locked=\" + FormatHexColour(locked_) + \"\\n\";",
-   "build_seconds": 1.74,
+   "build_seconds": 1.36,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:120:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.77
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2589,13 +2607,13 @@
    "desc": "delete statement",
    "original": "  s += \"colour.selection=\" + FormatHexColour(selection_) + \"\\n\";",
    "mutated": "  ;",
-   "build_seconds": 6.55,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.05,
-   "seconds": 6.63
+   "test_seconds": 0.09,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2605,10 +2623,10 @@
    "desc": "+ -> -",
    "original": "  s += \"colour.grip_unselected=\" + FormatHexColour(grips_[0]) + \"\\n\";",
    "mutated": "  s += \"colour.grip_unselected=\" - FormatHexColour(grips_[0]) + \"\\n\";",
-   "build_seconds": 1.52,
+   "build_seconds": 1.36,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:122:34: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [24]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.54
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2618,10 +2636,10 @@
    "desc": "+= -> -=",
    "original": "  s += \"colour.grip_hover=\" + FormatHexColour(grips_[1]) + \"\\n\";",
    "mutated": "  s -= \"colour.grip_hover=\" + FormatHexColour(grips_[1]) + \"\\n\";",
-   "build_seconds": 1.62,
+   "build_seconds": 1.37,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:123:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.65
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2631,13 +2649,13 @@
    "desc": "1 -> 2",
    "original": "  s += \"colour.grip_hover=\" + FormatHexColour(grips_[1]) + \"\\n\";",
    "mutated": "  s += \"colour.grip_hover=\" + FormatHexColour(grips_[2]) + \"\\n\";",
-   "build_seconds": 6.34,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq12UxColourUnselectedGrips",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: three saved lines",
-   "test_seconds": 0.14,
-   "seconds": 6.5
+   "test_seconds": 0.12,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2647,13 +2665,13 @@
    "desc": "delete statement",
    "original": "  s += \"colour.grip_selected=\" + FormatHexColour(grips_[2]) + \"\\n\";",
    "mutated": "  ;",
-   "build_seconds": 6.66,
+   "build_seconds": 2.65,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.11,
-   "seconds": 6.82
+   "test_seconds": 0.09,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2663,13 +2681,13 @@
    "desc": "delete statement",
    "original": "  s += \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
    "mutated": "  ;",
-   "build_seconds": 6.75,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.1,
-   "seconds": 6.9
+   "test_seconds": 0.11,
+   "seconds": 3.18
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2679,10 +2697,10 @@
    "desc": "+= -> -=",
    "original": "  s += \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
    "mutated": "  s -= \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
-   "build_seconds": 1.81,
+   "build_seconds": 1.33,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:125:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.84
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2692,10 +2710,10 @@
    "desc": "+= -> -=",
    "original": "  s += std::string(\"selection.translucent=\") + (translucent_ ? \"1\" : \"0\") + \"\\n\";",
    "mutated": "  s -= std::string(\"selection.translucent=\") + (translucent_ ? \"1\" : \"0\") + \"\\n\";",
-   "build_seconds": 1.44,
+   "build_seconds": 1.26,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:126:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.48
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2705,10 +2723,10 @@
    "desc": "+ -> -",
    "original": "  s += \"selection.opacity=\" + std::to_string(opacity_) + \"\\n\";",
    "mutated": "  s += \"selection.opacity=\" - std::to_string(opacity_) + \"\\n\";",
-   "build_seconds": 1.68,
+   "build_seconds": 1.46,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:127:29: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [19]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.73
+   "seconds": 1.49
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2718,13 +2736,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 6.92,
+   "build_seconds": 3.34,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the saved text has the line colour.background=#102030",
-   "test_seconds": 0.08,
-   "seconds": 7.03
+   "test_seconds": 0.12,
+   "seconds": 3.49
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2734,13 +2752,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (Trim(line).empty()) continue;",
    "mutated": "    if (!(Trim(line).empty())) continue;",
-   "build_seconds": 6.8,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.12,
-   "seconds": 6.94
+   "test_seconds": 0.14,
+   "seconds": 3.45
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2750,13 +2768,13 @@
    "desc": "false -> true",
    "original": "    if (eq == std::string::npos) return false;",
    "mutated": "    if (eq == std::string::npos) return true;",
-   "build_seconds": 6.37,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a line without = is refused",
-   "test_seconds": 0.11,
-   "seconds": 6.5
+   "test_seconds": 0.08,
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2766,13 +2784,13 @@
    "desc": "0 -> 1",
    "original": "    const std::string k = Trim(line.substr(0, eq));",
    "mutated": "    const std::string k = Trim(line.substr(1, eq));",
-   "build_seconds": 6.62,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.1,
-   "seconds": 6.74
+   "test_seconds": 0.08,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2782,13 +2800,13 @@
    "desc": "false -> true",
    "original": "    if (kv.count(k) != 0) return false;",
    "mutated": "    if (kv.count(k) != 0) return true;",
-   "build_seconds": 6.42,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a repeated line is refused",
-   "test_seconds": 0.13,
-   "seconds": 6.6
+   "test_seconds": 0.12,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2798,13 +2816,13 @@
    "desc": "+ -> -",
    "original": "    kv[k] = Trim(line.substr(eq + 1));",
    "mutated": "    kv[k] = Trim(line.substr(eq - 1));",
-   "build_seconds": 5.96,
+   "build_seconds": 3.57,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.12,
-   "seconds": 6.13
+   "test_seconds": 0.16,
+   "seconds": 3.77
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2814,13 +2832,13 @@
    "desc": "false -> true",
    "original": "    if (it == kv.end()) return false;",
    "mutated": "    if (it == kv.end()) return true;",
-   "build_seconds": 6.69,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a missing background line is refused",
    "test_seconds": 0.09,
-   "seconds": 6.8
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2830,13 +2848,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it == kv.end()) return false;",
    "mutated": "    if (!(it == kv.end())) return false;",
-   "build_seconds": 5.64,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: it reads back",
-   "test_seconds": 0.08,
-   "seconds": 5.74
+   "test_seconds": 0.11,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2846,13 +2864,13 @@
    "desc": "delete statement",
    "original": "    kv.erase(it);",
    "mutated": "    ;",
-   "build_seconds": 5.98,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 6.12
+   "test_seconds": 0.1,
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2862,10 +2880,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    return ok;",
    "mutated": "    return {};",
-   "build_seconds": 1.78,
+   "build_seconds": 1.62,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:149:13: error: returning initializer list",
-   "seconds": 1.82
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2875,12 +2893,12 @@
    "desc": "9 -> 8",
    "original": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return false;",
    "mutated": "    if (it == kv.end() || it->second.empty() || it->second.size() > 8) return false;",
-   "build_seconds": 7.23,
+   "build_seconds": 2.97,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.17,
-   "seconds": 7.41
+   "test_seconds": 0.15,
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2890,12 +2908,12 @@
    "desc": "false -> true",
    "original": "    for (char c : it->second) if (!std::isdigit(static_cast<unsigned char>(c))) return false;",
    "mutated": "    for (char c : it->second) if (!std::isdigit(static_cast<unsigned char>(c))) return true;",
-   "build_seconds": 6.3,
+   "build_seconds": 2.73,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 6.47
+   "test_seconds": 0.15,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2905,13 +2923,13 @@
    "desc": "remove !",
    "original": "    for (char c : it->second) if (!std::isdigit(static_cast<unsigned char>(c))) return false;",
    "mutated": "    for (char c : it->second) if (std::isdigit(static_cast<unsigned char>(c))) return false;",
-   "build_seconds": 6.83,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 6.93
+   "test_seconds": 0.11,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2921,13 +2939,13 @@
    "desc": "delete statement",
    "original": "    v = std::stoi(it->second);",
    "mutated": "    ;",
-   "build_seconds": 6.89,
+   "build_seconds": 2.8,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.15,
-   "seconds": 7.08
+   "test_seconds": 0.11,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2937,13 +2955,13 @@
    "desc": "delete statement",
    "original": "    kv.erase(it);",
    "mutated": "    ;",
-   "build_seconds": 7.56,
+   "build_seconds": 3.17,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.15,
-   "seconds": 7.72
+   "test_seconds": 0.11,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2953,13 +2971,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 8.03,
+   "build_seconds": 2.56,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.16,
-   "seconds": 8.22
+   "test_seconds": 0.1,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2969,12 +2987,12 @@
    "desc": "0 -> 1",
    "original": "  int te = 0, tr = 0, op = 0;",
    "mutated": "  int te = 0, tr = 0, op = 1;",
-   "build_seconds": 7.49,
+   "build_seconds": 2.89,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.27,
-   "seconds": 7.78
+   "test_seconds": 0.15,
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2984,12 +3002,12 @@
    "desc": "0 -> 1",
    "original": "  int te = 0, tr = 0, op = 0;",
    "mutated": "  int te = 1, tr = 0, op = 0;",
-   "build_seconds": 7.66,
+   "build_seconds": 2.98,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.28,
-   "seconds": 7.97
+   "test_seconds": 0.17,
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -2999,13 +3017,13 @@
    "desc": "remove !",
    "original": "  if (!colour(\"colour.background\", d.background_) || !colour(\"colour.grid_thick\", d.thick_grid_) || !colour(\"colour.grid_thin\", d.thin_grid_) ||",
    "mutated": "  if (!colour(\"colour.background\", d.background_) || !colour(\"colour.grid_thick\", d.thick_grid_) || colour(\"colour.grid_thin\", d.thin_grid_) ||",
-   "build_seconds": 8.63,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.17,
-   "seconds": 8.82
+   "test_seconds": 0.1,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3015,13 +3033,13 @@
    "desc": "|| -> &&",
    "original": "      !colour(\"colour.locked\", d.locked_) || !colour(\"colour.selection\", d.selection_) || !colour(\"colour.grip_unselected\", d.grips_[0]) ||",
    "mutated": "      !colour(\"colour.locked\", d.locked_) && !colour(\"colour.selection\", d.selection_) || !colour(\"colour.grip_unselected\", d.grips_[0]) ||",
-   "build_seconds": 7.07,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 7.18
+   "test_seconds": 0.11,
+   "seconds": 3.51
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3031,13 +3049,13 @@
    "desc": "remove !",
    "original": "      !colour(\"colour.grip_hover\", d.grips_[1]) || !colour(\"colour.grip_selected\", d.grips_[2]) || !integer(\"grid.thick_every\", te) ||",
    "mutated": "      !colour(\"colour.grip_hover\", d.grips_[1]) || !colour(\"colour.grip_selected\", d.grips_[2]) || integer(\"grid.thick_every\", te) ||",
-   "build_seconds": 7.31,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.08,
-   "seconds": 7.41
+   "test_seconds": 0.15,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3047,13 +3065,13 @@
    "desc": "|| -> &&",
    "original": "      !integer(\"selection.translucent\", tr) || !integer(\"selection.opacity\", op)) return false;",
    "mutated": "      !integer(\"selection.translucent\", tr) && !integer(\"selection.opacity\", op)) return false;",
-   "build_seconds": 6.26,
+   "build_seconds": 3.49,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.12,
-   "seconds": 6.4
+   "test_seconds": 0.15,
+   "seconds": 3.67
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3063,13 +3081,13 @@
    "desc": "1 -> 0",
    "original": "  if (!kv.empty() || tr > 1 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
    "mutated": "  if (!kv.empty() || tr > 0 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
-   "build_seconds": 5.94,
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: they read back and give the same highlight",
-   "test_seconds": 0.13,
-   "seconds": 6.09
+   "test_seconds": 0.14,
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3079,13 +3097,13 @@
    "desc": "insert unary minus before 1",
    "original": "  d.translucent_ = tr == 1;",
    "mutated": "  d.translucent_ = tr == -1;",
-   "build_seconds": 5.15,
+   "build_seconds": 3.64,
    "killed_by": "extra::Sq12UxColourTranslucentSelection",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: they read back and give the same highlight",
-   "test_seconds": 0.14,
-   "seconds": 5.31
+   "test_seconds": 0.13,
+   "seconds": 3.78
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3095,13 +3113,13 @@
    "desc": "delete statement",
    "original": "  out = d;",
    "mutated": "  ;",
-   "build_seconds": 5.62,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 5.72
+   "test_seconds": 0.1,
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3111,13 +3129,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.75,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 5.86
+   "test_seconds": 0.1,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3127,13 +3145,13 @@
    "desc": "1 -> 0",
    "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
    "mutated": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 0]))) --e;",
-   "build_seconds": 6.23,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: blanks around are removed and every closing slash dropped",
-   "test_seconds": 0.02,
-   "seconds": 6.27
+   "test_seconds": 0.01,
+   "seconds": 3.29
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3143,13 +3161,13 @@
    "desc": "&& -> ||",
    "original": "  if (p.size() >= 3 && std::isalpha(static_cast<unsigned char>(p[0])) && p[1] == ':' && (p[2] == '\\\\' || p[2] == '/')) return true;",
    "mutated": "  if (p.size() >= 3 && std::isalpha(static_cast<unsigned char>(p[0])) && p[1] == ':' || (p[2] == '\\\\' || p[2] == '/')) return true;",
-   "build_seconds": 6.31,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a relative path, a bare drive, blanks only or an empty path is refused and the folder stays",
    "test_seconds": 0.02,
-   "seconds": 6.39
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3159,13 +3177,13 @@
    "desc": "remove !",
    "original": "  if (!IsAbsolute(p)) return false;",
    "mutated": "  if (IsAbsolute(p)) return false;",
-   "build_seconds": 6.38,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a folder set with a closing slash is kept without it",
    "test_seconds": 0.02,
-   "seconds": 6.44
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3175,13 +3193,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return root_ + \"/\" + kNames[static_cast<size_t>(k)];",
    "mutated": "  return {};",
-   "build_seconds": 6.6,
+   "build_seconds": 3.41,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: by default the folder is <data root>/Components",
    "test_seconds": 0.02,
-   "seconds": 6.64
+   "seconds": 3.45
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3191,10 +3209,10 @@
    "desc": "+ -> -",
    "original": "  if (f.back() == '/' || f.back() == '\\\\') return f + file_name;",
    "mutated": "  if (f.back() == '/' || f.back() == '\\\\') return f - file_name;",
-   "build_seconds": 1.34,
+   "build_seconds": 1.85,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:52:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.36
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3204,10 +3222,10 @@
    "desc": "+ -> -",
    "original": "    if (!custom_[static_cast<size_t>(i)].empty()) s += std::string(\"location.\") + kKeys[i] + \"=\" + custom_[static_cast<size_t>(i)] + \"\\n\";",
    "mutated": "    if (!custom_[static_cast<size_t>(i)].empty()) s += std::string(\"location.\") - kKeys[i] + \"=\" + custom_[static_cast<size_t>(i)] + \"\\n\";",
-   "build_seconds": 1.45,
+   "build_seconds": 1.64,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:60:81: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char* const\u2019)",
-   "seconds": 1.5
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3217,13 +3235,13 @@
    "desc": "remove unary minus",
    "original": "    int idx = -1;",
    "mutated": "    int idx = 1;",
-   "build_seconds": 6.45,
+   "build_seconds": 3.76,
    "killed_by": "extra::Sq12UxLocationTextAllKinds",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an unknown kind, a repeated kind, a relative path, a line without = or without the location. prefix is refused and the target stays",
-   "test_seconds": 0.11,
-   "seconds": 6.58
+   "test_seconds": 0.17,
+   "seconds": 3.98
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3233,12 +3251,13 @@
    "desc": "false -> true",
    "original": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return false;",
    "mutated": "    if (it == kv.end() || it->second.empty() || it->second.size() > 9) return true;",
-   "build_seconds": 7.25,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.13,
-   "seconds": 7.39
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq12UxColourBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: leaving out any one of the eleven saved lines refuses the text",
+   "test_seconds": 0.08,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3248,13 +3267,13 @@
    "desc": "|| -> &&",
    "original": "  if (!colour(\"colour.background\", d.background_) || !colour(\"colour.grid_thick\", d.thick_grid_) || !colour(\"colour.grid_thin\", d.thin_grid_) ||",
    "mutated": "  if (!colour(\"colour.background\", d.background_) && !colour(\"colour.grid_thick\", d.thick_grid_) || !colour(\"colour.grid_thin\", d.thin_grid_) ||",
-   "build_seconds": 6.49,
+   "build_seconds": 3.05,
    "killed_by": "extra::Sq12UxColourBackground",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it reads back",
-   "test_seconds": 0.09,
-   "seconds": 6.61
+   "test_seconds": 0.13,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3264,10 +3283,10 @@
    "desc": "+ -> -",
    "original": "  s += \"colour.grip_selected=\" + FormatHexColour(grips_[2]) + \"\\n\";",
    "mutated": "  s += \"colour.grip_selected=\" + FormatHexColour(grips_[2]) - \"\\n\";",
-   "build_seconds": 1.43,
+   "build_seconds": 1.66,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_prefs.cpp:124:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 1.46
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3277,12 +3296,13 @@
    "desc": "continue -> break",
    "original": "    if (Trim(line).empty()) continue;",
    "mutated": "    if (Trim(line).empty()) break;",
-   "build_seconds": 6.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.17,
-   "seconds": 6.96
+   "build_seconds": 3.11,
+   "killed_by": "extra::Sq12UxColourBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: blank lines between the saved lines are skipped and all eleven settings are read",
+   "test_seconds": 0.13,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/ux_prefs.cpp",
@@ -3292,13 +3312,13 @@
    "desc": "== -> !=",
    "original": "  if (p.size() >= 2 && p[0] == '\\\\' && p[1] == '\\\\') return true;",
    "mutated": "  if (p.size() >= 2 && p[0] == '\\\\' && p[1] != '\\\\') return true;",
-   "build_seconds": 7.12,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq12UxLocationComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: components: a network path is absolute",
    "test_seconds": 0.02,
-   "seconds": 7.17
+   "seconds": 3.1
   }
  ]
 }
