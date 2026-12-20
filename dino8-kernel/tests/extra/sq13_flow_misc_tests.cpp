@@ -135,7 +135,7 @@ D8_EXTRA_TEST(Sq13FlowAngleWithPlaneIsSigned) {
 // D8-GH-SPLIT-0006 Parameter modifiers combined: on one input the modifiers are applied in the order reverse, then flatten or graft, then simplify, and are saved in and restored from the .dflow file.
 // Clauses: (1) Reverse + Flatten gives the branch items reversed first, then joined into branch {0}; (2) Reverse + Graft reverses within each branch, then every item gets its own branch (path + item index); (3) Reverse + Simplify: the common leading path elements are dropped after the reverse;
 // (4) Graft + Simplify on a single branch: the graft happens first and simplify then drops the shared prefix (so {0;0}[a,b,c] becomes {0}[a], {1}[b], {2}[c]); (5) Reverse + Graft + Simplify on the same single branch gives {0}[c], {1}[b], {2}[a];
-// (6) turning Graft on turns Flatten off and the other way round (the letters of the modifiers show it); when a file holds both flags, Flatten wins; (7) the modifier flags of the input are written to the .dflow text and restored by a reload with the same output;
+// (6) a modifier is switched on, off or toggled by name in any case, an unknown name is refused, flags saved as false load as off, Simplify drops the shared leading path elements; turning Graft on turns Flatten off and the other way round (the letters of the modifiers show it); when a file holds both flags, Flatten wins; (7) the modifier flags of the input are written to the .dflow text and restored by a reload with the same output;
 // (8) a modifier acts on its own input only. Oracle (worked by hand on the tree {0;0} = [a,b,c], {0;1} = [d,e]): R: {0;0}[c,b,a] {0;1}[e,d]; R+F: {0}[c,b,a,e,d] (flatten before reverse would give e,d,c,b,a); R+G: {0;0;0}[c] {0;0;1}[b] {0;0;2}[a] {0;1;0}[e] {0;1;1}[d];
 // R+S: {0}[c,b,a] {1}[e,d]; F alone {0}[a,b,c,d,e]; G alone {0;0;0}[a] ...; S alone {0}[a,b,c] {1}[d,e]. A modifier-free input is unchanged (negative control).
 D8_EXTRA_TEST(Sq13FlowModifiersApplyInOrderAndAreSaved) {
@@ -174,6 +174,70 @@ D8_EXTRA_TEST(Sq13FlowModifiersApplyInOrderAndAreSaved) {
       Chk(Dump(x.Out(0)) == w.want, what + ": want " + w.want + " got " + Dump(x.Out(0)));
       Chk(PortModifierLetters(x.node->inputs[0]) == Letters(w.mods), what + ": the modifier letters are kept (" + PortModifierLetters(x.node->inputs[0]) + ")");
     });
+  }
+  // switching: on (1), off (0), toggle (2); names in any case; unknown names refused; the graph is marked modified and the node is re-solved without a full re-solve
+  {
+    Rig r("Text");
+    r.Feed(0, two);
+    std::string err;
+    r.Solve();
+    r.g.ClearModified();
+    Chk(r.g.SetPortModifier(r.node->id, 0, "Reverse", 1, err) && PortModifierLetters(r.node->inputs[0]) == "R", "the name Reverse (any case) switches the modifier on");
+    Chk(r.g.Modified(), "switching a modifier marks the graph as modified");
+    r.g.Solve(nullptr);   // no MarkAllDirty: the node itself must have been marked dirty
+    Chk(Dump(r.Out(0)) == "{0;0}[c,b,a];{0;1}[e,d]", "the node is solved again after the switch (got " + Dump(r.Out(0)) + ")");
+    Chk(r.g.SetPortModifier(r.node->id, 0, "REVERSE", 2, err) && PortModifierLetters(r.node->inputs[0]).empty(), "toggle switches an active modifier off");
+    Chk(r.g.SetPortModifier(r.node->id, 0, "reverse", 2, err) && PortModifierLetters(r.node->inputs[0]) == "R", "toggle switches an inactive modifier on");
+    Chk(r.g.SetPortModifier(r.node->id, 0, "reverse", 0, err) && PortModifierLetters(r.node->inputs[0]).empty(), "mode 0 switches it off");
+    Chk(r.g.SetPortModifier(r.node->id, 0, "reverse", 0, err) && PortModifierLetters(r.node->inputs[0]).empty(), "switching off an inactive modifier keeps it off");
+    Chk(r.g.SetPortModifier(r.node->id, 0, "Simplify", 1, err) && r.g.SetPortModifier(r.node->id, 0, "graft", 1, err) && PortModifierLetters(r.node->inputs[0]) == "GS", "several modifiers can be on together");
+    err.clear();
+    Chk(!r.g.SetPortModifier(r.node->id, 0, "rotate", 1, err) && err.find("unknown modifier") != std::string::npos, "an unknown modifier name is refused with a message");
+    err.clear();
+    Chk(!r.g.SetPortModifier(r.node->id, 5, "reverse", 1, err) && !err.empty(), "an input that does not exist is refused");
+    err.clear();
+    Chk(!r.g.SetPortModifier(r.node->id + 999, 0, "reverse", 1, err) && !err.empty(), "a node that does not exist is refused");
+    // a saved flag written as false stays off
+    Rig f("Text");
+    f.Feed(0, two);
+    std::string err2;
+    f.g.SetPortModifier(f.node->id, 0, "reverse", 1, err2);
+    std::string json = f.g.ToJson();
+    const size_t at = json.find("\"reverse\":true");
+    Chk(at != std::string::npos, "the saved text holds the reverse flag");
+    if (at != std::string::npos) {
+      json.replace(at, std::string("\"reverse\":true").size(), "\"reverse\":false,\"flatten\":false,\"graft\":false,\"simplify\":false");
+      Graph g2;
+      std::string ferr;
+      Chk(g2.FromJson(json, ferr, false), "the text with explicit false flags loads");
+      bool off = false;
+      for (auto& n : g2.Nodes()) if (n->type == "Text") off = PortModifierLetters(n->inputs[0]).empty();
+      Chk(off, "flags written as false load as off");
+    }
+  }
+  // Simplify drops the leading path elements shared by every branch and gives a single branch the path {0}
+  {
+    Tree t;
+    t.Add(T("a"), {1, 2, 3});
+    t.Add(T("b"), {1, 2, 4});
+    t.Add(T("c"), {1, 2, 4});
+    Tree u;
+    u.Add(T("a"), {0, 1});
+    u.Add(T("b"), {0, 2});
+    u.Add(T("c"), {3, 0});
+    Tree one1;
+    one1.Add(T("a"), {4, 5});
+    one1.Add(T("b"), {4, 5});
+    struct Sc { const Tree* t; const char* want; };
+    const Sc sc[] = {{&t, "{3}[a];{4}[b,c]"}, {&u, "{0;1}[a];{0;2}[b];{3;0}[c]"}, {&one1, "{0}[a,b]"}};
+    for (const Sc& x : sc) {
+      Rig r("Text");
+      r.Feed(0, *x.t);
+      std::string err;
+      r.g.SetPortModifier(r.node->id, 0, "simplify", 1, err);
+      r.Solve();
+      Chk(Dump(r.Out(0)) == x.want, std::string("Simplify gives ") + x.want + " (got " + Dump(r.Out(0)) + ")");
+    }
   }
   // flatten and graft exclude each other
   {
