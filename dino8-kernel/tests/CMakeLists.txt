@@ -110,3 +110,11 @@ if(EXISTS ${DINO8_APP_SRC}/flow/FlowGraph.cpp AND EXISTS ${DINO8_APP_BREP_MESHER
   target_sources(dino8_kernel_tests PRIVATE ${DINO8_FLOW_ENGINE_SOURCES})
   target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_FLOW_ENGINE=1)
 endif()
+
+# SQ8 outscape: the dependency-free image codecs of the app (render/ImageIO.cpp with util/Inflate.cpp) so that extra/sq8_outscape_image_tests.cpp can write real
+# .hdr and .exr files and check them with decoders written in the test. Skipped, with the tests compiled out, when the app sources are not checked out next to the kernel.
+if(EXISTS ${DINO8_APP_SRC}/render/ImageIO.cpp AND EXISTS ${DINO8_APP_SRC}/util/Inflate.cpp)
+  target_sources(dino8_kernel_tests PRIVATE ${DINO8_APP_SRC}/render/ImageIO.cpp ${DINO8_APP_SRC}/util/Inflate.cpp)
+  target_include_directories(dino8_kernel_tests PRIVATE ${DINO8_APP_SRC})
+  target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_IMAGEIO=1)
+endif()
