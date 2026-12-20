@@ -1,0 +1,370 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-0985",
+ "tests": [
+  "extra::Sq9DraftingSnapYBase"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
+ ],
+ "summary": {
+  "tried": 28,
+  "killed_first_pass": 27,
+  "fixed_by_new_assertions": 1,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 0.9642857142857143,
+  "final_rate": 1.0,
+  "official": [
+   8,
+   8
+  ],
+  "mini": [
+   20,
+   19
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_draft_extra.h",
+   187,
+   "+ -> -"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 185,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double dx = cx - bx, dy = cy - by;",
+   "mutated": "  const double dx = cx + bx, dy = cy - by;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  ox = bx + i * sx * ux + j * sy * vx;",
+   "mutated": "  ox = bx + i * sx * ux - j * sy * vx;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 182,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(sx > 0) || !(sy > 0)) return false;",
+   "mutated": "  if (!(sx >= 0) || !(sy > 0)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 184,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  const double ux = std::cos(a), uy = std::sin(a), vx = -std::sin(a), vy = std::cos(a);",
+   "mutated": "  const double ux = std::cos(a), uy = std::sin(a), vx = std::sin(a), vy = std::cos(a);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 188,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  oy = by + i * sx * uy + j * sy * vy;",
+   "mutated": "  oy = by + i * sx * uy + j / sy * vy;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 186,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double i = std::round((dx * ux + dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "mutated": "  const double i = std::round((dx * ux - dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 183,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double a = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = angle_deg * 3.14159265358979323846 * 180.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 185,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double dx = cx - bx, dy = cy - by;",
+   "mutated": "  const double dx = cx - bx, dy = cy + by;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  ox = bx + i * sx * ux + j * sy * vx;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 182,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(sx > 0) || !(sy > 0)) return false;",
+   "mutated": "  if (!(sx > 1) || !(sy > 0)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 188,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  oy = by + i * sx * uy + j * sy * vy;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 186,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double i = std::round((dx * ux + dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "mutated": "  const double i = std::round((dx * ux + dy / uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 183,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "original": "  const double a = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = angle_deg * 3.14159265358979323846 / -180.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  ox = bx + i * sx * ux + j * sy * vx;",
+   "mutated": "  ox = bx - i * sx * ux + j * sy * vx;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 182,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!(sx > 0) || !(sy > 0)) return false;",
+   "mutated": "  if (!(!(sx > 0) || !(sy > 0))) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 188,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  oy = by + i * sx * uy + j * sy * vy;",
+   "mutated": "  oy = by - i * sx * uy + j * sy * vy;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 186,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double i = std::round((dx * ux + dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "mutated": "  const double i = std::round((dx / ux + dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 183,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "literal-float",
+   "desc": "3.14159265358979323846 -> 6.283185307179586",
+   "original": "  const double a = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = angle_deg * 6.283185307179586 / 180.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::dx::SnapToRotatedGrid(double, double, double, double, double, double, double, double&, double&)",
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  ox = bx + i * sx * ux + j * sy * vx;",
+   "mutated": "  ox = bx + i * sx / ux + j * sy * vx;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "(dx * ux + dy * uy) / sx), j = std::round((dx * vx + dy * vy) / sy);",
+   "new": "(dx * ux + dy * uy) / sy), j = std::round((dx * vx + dy * vy) / sx);",
+   "desc": "spacings swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: base (0.5, 0.25), spacing 2 x 0.5: cursor (4.4,3.1) snaps to (4.5, 3.25)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "vx = -std::sin(a), vy = std::cos(a);",
+   "new": "vx = std::sin(a), vy = std::cos(a);",
+   "desc": "mirrored lattice",
+   "status": "KILLED",
+   "first": [
+    "FAILED: base y 0.25, angle 30: cursor (2.1,1.55) is 2.1,1.3 from the base and snaps to base + 2u = (sqrt3, 1.25)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "const double dx = cx - bx, dy = cy - by;\n  const double i",
+   "new": "const double dx = cx, dy = cy;\n  const double i",
+   "desc": "base ignored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: base y 0.25: cursor (3.4,2.7) snaps to (3, 2.25)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "ox = bx + i * sx * ux + j * sy * vx;",
+   "new": "ox = i * sx * ux + j * sy * vx;",
+   "desc": "base x dropped from the node",
+   "status": "KILLED",
+   "first": [
+    "FAILED: rotated 90 degrees about base (1,2): cursor (1.3,4.4) snaps to (1,4)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "oy = by + i * sx * uy + j * sy * vy;",
+   "new": "oy = i * sx * uy + j * sy * vy;",
+   "desc": "base y dropped from the node",
+   "status": "KILLED",
+   "first": [
+    "FAILED: base y 0.25: cursor (3.4,2.7) snaps to (3, 2.25)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (!(sx > 0) || !(sy > 0)) return false;",
+   "new": "if (!(sx > 0)) return false;",
+   "desc": "zero y spacing accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: no snap point for a zero or negative spacing, outputs untouched"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-CENSUS-0985",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingSnapYBase",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "const double a = angle_deg * 3.14159265358979323846 / 180.0;\n  const double ux",
+   "new": "const double a = angle_deg;\n  const double ux",
+   "desc": "angle taken as radians",
+   "status": "KILLED",
+   "first": [
+    "FAILED: rotated 90 degrees about base (1,2): cursor (1.3,4.4) snaps to (1,4)"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

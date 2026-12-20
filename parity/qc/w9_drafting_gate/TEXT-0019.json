@@ -1,0 +1,424 @@
+{
+ "row": "D8-AUTOCAD-TEXT-0019",
+ "tests": [
+  "extra::Sq9DraftingTextSymbolCodes"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
+ ],
+ "summary": {
+  "tried": 50,
+  "killed_first_pass": 45,
+  "fixed_by_new_assertions": 2,
+  "equivalent": 3,
+  "unresolved": 0,
+  "first_pass_rate": 0.9,
+  "final_rate": 1.0,
+  "official": [
+   31,
+   28
+  ],
+  "mini": [
+   19,
+   17
+  ],
+  "own": [
+   9,
+   9
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_draft_extra.h",
+   84,
+   "return <expr> -> return {}",
+   "returning {} for an unsigned result is 0, the same value as the original"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   84,
+   "return <expr> -> return {}",
+   "returning {} for an unsigned result is 0, the same value as the original"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   46,
+   "1 -> 2",
+   "the callers of HexDigit only test whether the result is negative"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_draft_extra.h",
+   36,
+   "18 -> 17"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   54,
+   "&& -> ||"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 83,
+   "function": "dino8::kernel::cad2d::dx::SymbolCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (l == s.n) return s.cp;",
+   "mutated": "    if (l != s.n) return s.cp;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  while (i < in.size()) {",
+   "mutated": "  while (i + 1 < in.size()) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out += static_cast<char>(0x80 | (cp & 0x3F));",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::dx::HexDigit(char)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (c >= '0' && c <= '9') return c - '0';",
+   "mutated": "  if (c >= '0' || c <= '9') return c - '0';",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 84,
+   "function": "dino8::kernel::cad2d::dx::SymbolCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return 0;",
+   "mutated": "  return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (int k = 0; k < 4; ++k) {",
+   "mutated": "      for (int k = 0; k + 1 < 4; ++k) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  } else if (cp < 0x10000) {",
+   "mutated": "  } else if (!(cp < 0x10000)) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::dx::HexDigit(char)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "  if (c >= 'a' && c <= 'f') return c - 'a' + 10;",
+   "mutated": "  if (c >= 'a' && c <= 'f') return c - 'a' + -10;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        cp = cp * 16 + static_cast<unsigned>(h);",
+   "mutated": "        cp = cp * 16 - static_cast<unsigned>(h);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 26,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (cp < 0x80) {",
+   "mutated": "  if (cp <= 0x80) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::dx::HexDigit(char)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return -1;",
+   "mutated": "  return -2;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    out += static_cast<char>(0xF0 | (cp >> 18));",
+   "mutated": "    out -= static_cast<char>(0xF0 | (cp >> 18));",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::dx::HexDigit(char)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "  if (c >= 'A' && c <= 'F') return c - 'A' + 10;",
+   "mutated": "  if (c >= 'A' && c <= 'F') return c - 'A' + -10;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    if (in[i] == '%' && i + 2 < in.size() && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && i + 2 < in.size() && in[i + -1] == '%') {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6",
+   "original": "    out += static_cast<char>(0xC0 | (cp >> 6));",
+   "mutated": "    out += static_cast<char>(0xC0 | (cp >> -6));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t i = 0;",
+   "mutated": "  size_t i = 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out += static_cast<char>(0x80 | (cp & 0x3F));",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 57,
+   "function": "dino8::kernel::cad2d::dx::ExpandTextCodes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c == 'p') { AppendUtf8(out, 0x00B1); i += 3; continue; }",
+   "mutated": "      if (!(c == 'p')) { AppendUtf8(out, 0x00B1); i += 3; continue; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::dx::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out += static_cast<char>(0xE0 | (cp >> 12));",
+   "mutated": "    ;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (c == 'p') { AppendUtf8(out, 0x00B1); i += 3; continue; }",
+   "new": "if (c == 'p') { AppendUtf8(out, 0x00B0); i += 3; continue; }",
+   "desc": "%%p gives the degree sign",
+   "status": "KILLED",
+   "first": [
+    "FAILED: %%p is the plus-minus sign"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (c == 'c') { AppendUtf8(out, 0x2300); i += 3; continue; }",
+   "new": "if (c == 'c') { AppendUtf8(out, 0x00D8); i += 3; continue; }",
+   "desc": "%%c gives O-stroke",
+   "status": "KILLED",
+   "first": [
+    "FAILED: %%c is the diameter sign"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "out += static_cast<char>(0xE0 | (cp >> 12));",
+   "new": "out += static_cast<char>(0xC0 | (cp >> 12));",
+   "desc": "3-byte lead byte wrong",
+   "status": "KILLED",
+   "first": [
+    "FAILED: UTF-8 encoding at the boundaries 7F, 80, 7FF, 800, FFFF, 10000 and U+1F600"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "{\"ohm\", 0x2126}",
+   "new": "{\"ohm\", 0x03A9}",
+   "desc": "ohm is omega",
+   "status": "KILLED",
+   "first": [
+    "FAILED: symbol 'Ohm' is U+8486"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "cp = cp * 16 + static_cast<unsigned>(h);",
+   "new": "cp = cp * 10 + static_cast<unsigned>(h);",
+   "desc": "decimal digits",
+   "status": "KILLED",
+   "first": [
+    "FAILED: \\U+ with four hex digits (either case) gives that code point"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (cp < 0x80) {",
+   "new": "if (cp < 0x7F) {",
+   "desc": "1-byte limit",
+   "status": "KILLED",
+   "first": [
+    "FAILED: UTF-8 encoding at the boundaries 7F, 80, 7FF, 800, FFFF, 10000 and U+1F600"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (c == 'd') { AppendUtf8(out, 0x00B0); i += 3; continue; }",
+   "new": "if (c == 'd') { AppendUtf8(out, 0x00B0); i += 2; continue; }",
+   "desc": "%%d consumed too little",
+   "status": "KILLED",
+   "first": [
+    "FAILED: %%d is the degree sign, in either case"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "{\"delta\", 0x0394}",
+   "new": "{\"delta\", 0x03B4}",
+   "desc": "delta is the small letter",
+   "status": "KILLED",
+   "first": [
+    "FAILED: symbol 'Delta' is U+916"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-TEXT-0019",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingTextSymbolCodes",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F));\n    out += static_cast<char>(0x80 | (cp & 0x3F));\n  } else {",
+   "new": "out += static_cast<char>(0x80 | ((cp >> 5) & 0x3F));\n    out += static_cast<char>(0x80 | (cp & 0x3F));\n  } else {",
+   "desc": "3-byte middle byte shift",
+   "status": "KILLED",
+   "first": [
+    "FAILED: UTF-8 encoding at the boundaries 7F, 80, 7FF, 800, FFFF, 10000 and U+1F600"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

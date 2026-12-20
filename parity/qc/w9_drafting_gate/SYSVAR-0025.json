@@ -1,0 +1,371 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0025",
+ "tests": [
+  "extra::Sq9DraftingPointDisplay"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 19,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 1,
+  "unresolved": 0,
+  "first_pass_rate": 0.95,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   19
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   142,
+   "insert unary minus before 32.0",
+   "fmod(v, -32) equals fmod(v, 32): the result takes its sign from v and its size from the magnitude of the divisor"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 576,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!ValidPointMode(mode)) return false;",
+   "mutated": "  if (!ValidPointMode(mode)) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 588,
+   "function": "dino8::kernel::cad2d::sv::PointSizeUnits(double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (pdsize > 0) return pdsize;",
+   "mutated": "  if (!(pdsize > 0)) return pdsize;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 597,
+   "function": "dino8::kernel::cad2d::sv::PointDisplay::Regenerate(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    size = s.Num(\"PDSIZE\");",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 142,
+   "function": "dino8::kernel::cad2d::sv::ValidPointMode(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 32.0",
+   "original": "inline bool ValidPointMode(double v) { return v >= 0 && v <= 100 && std::fmod(v, 32.0) <= 4; }",
+   "mutated": "inline bool ValidPointMode(double v) { return v >= 0 && v <= 100 && std::fmod(v, -32.0) <= 4; }",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 580,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "96 -> 95",
+   "original": "  out.circle = shape == 32 || shape == 96;",
+   "mutated": "  out.circle = shape == 32 || shape == 95;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 589,
+   "function": "dino8::kernel::cad2d::sv::PointSizeUnits(double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return -pdsize / 100.0 * viewport_size;",
+   "mutated": "  return -pdsize / 100.0 / viewport_size;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 596,
+   "function": "dino8::kernel::cad2d::sv::PointDisplay::Regenerate(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    mode = static_cast<int>(s.Num(\"PDMODE\"));",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 581,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "64 -> 63",
+   "original": "  out.square = shape == 64 || shape == 96;",
+   "mutated": "  out.square = shape == 63 || shape == 96;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 587,
+   "function": "dino8::kernel::cad2d::sv::PointSizeUnits(double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (pdsize == 0) return 0.05 * drawing_area_height;",
+   "mutated": "  if (pdsize == 0) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 582,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 577,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "32 -> 33",
+   "original": "  const int base = mode % 32, shape = mode - base;",
+   "mutated": "  const int base = mode % 33, shape = mode - base;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 579,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.form = forms[base];",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"PDSIZE\", 0).Saved(),",
+   "mutated": "      MkReal(\"PDSIZE\", 1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 186,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"PDMODE\", 0).Rule(ValidPointMode).Saved(),",
+   "mutated": "      MkInt(\"PDMODE\", 1).Rule(ValidPointMode).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 576,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!ValidPointMode(mode)) return false;",
+   "mutated": "  if (ValidPointMode(mode)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 588,
+   "function": "dino8::kernel::cad2d::sv::PointSizeUnits(double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (pdsize > 0) return pdsize;",
+   "mutated": "  if (pdsize > 0) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 142,
+   "function": "dino8::kernel::cad2d::sv::ValidPointMode(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool ValidPointMode(double v) { return v >= 0 && v <= 100 && std::fmod(v, 32.0) <= 4; }",
+   "mutated": "inline bool ValidPointMode(double v) { return v >= 1 && v <= 100 && std::fmod(v, 32.0) <= 4; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 580,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  out.circle = shape == 32 || shape == 96;",
+   "mutated": "  out.circle = shape != 32 || shape == 96;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 589,
+   "function": "dino8::kernel::cad2d::sv::PointSizeUnits(double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return -pdsize / 100.0 * viewport_size;",
+   "mutated": "  return pdsize / 100.0 * viewport_size;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 581,
+   "function": "dino8::kernel::cad2d::sv::DecodePointMode(int, dino8::kernel::cad2d::sv::PointSymbol&)",
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  out.square = shape == 64 || shape == 96;",
+   "mutated": "  out.square = shape == 64 || shape != 96;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "std::fmod(v, 32.0) <= 4",
+   "new": "std::fmod(v, 32.0) <= 5",
+   "desc": "mode 5 valid",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PDMODE 5 refused"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "out.circle = shape == 32 || shape == 96;",
+   "new": "out.circle = shape == 64 || shape == 96;",
+   "desc": "circle and square swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PDMODE 32 decodes to base 0, circle yes, square no"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return -pdsize / 100.0 * viewport_size;",
+   "new": "return -pdsize / 100.0 * drawing_area_height;",
+   "desc": "negative size uses the area height",
+   "status": "KILLED",
+   "first": [
+    "FAILED: point size: 0 is 5 percent of the 200 high area (10), 3 is 3, -10 is 10 percent of the 80 viewport (8), -100 is 80, -2.5 is 2"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (pdsize == 0) return 0.05 * drawing_area_height;",
+   "new": "if (pdsize == 0) return 0.05 * viewport_size;",
+   "desc": "zero size uses the viewport",
+   "status": "KILLED",
+   "first": [
+    "FAILED: point size: 0 is 5 percent of the 200 high area (10), 3 is 3, -10 is 10 percent of the 80 viewport (8), -100 is 80, -2.5 is 2"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "    size = s.Num(\"PDSIZE\");",
+   "new": "    size = s.Num(\"PDMODE\");",
+   "desc": "regeneration copies the wrong variable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: after the regeneration the points show PDMODE 35 and PDSIZE -5"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "{PointForm::Dot, PointForm::Invisible, PointForm::Plus, PointForm::Cross, PointForm::Tick}",
+   "new": "{PointForm::Dot, PointForm::Invisible, PointForm::Cross, PointForm::Plus, PointForm::Tick}",
+   "desc": "plus and cross swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PDMODE 2 decodes to base 2, circle no, square no"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0025",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingPointDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"PDMODE\", 0).Rule(ValidPointMode).Saved(),",
+   "new": "MkInt(\"PDMODE\", 0).Rule(ValidPointMode),",
+   "desc": "PDMODE not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PDMODE and PDSIZE are written into the drawing"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

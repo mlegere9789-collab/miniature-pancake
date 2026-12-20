@@ -1,0 +1,422 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0028",
+ "tests": [
+  "extra::Sq9DraftingSecureLoad"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 18,
+  "fixed_by_new_assertions": 1,
+  "equivalent": 1,
+  "unresolved": 0,
+  "first_pass_rate": 0.9,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   18
+  ],
+  "own": [
+   10,
+   10
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   752,
+   "return <expr> -> return {}",
+   "return {} on this enum class value-initialises to Allow, the value the original returns"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_sysvars.h",
+   738,
+   "continue -> break"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 724,
+   "function": "dino8::kernel::cad2d::sv::detail::NormFolder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (!p.empty() && p.back() == '/') p.pop_back();",
+   "mutated": "  while (!p.empty() || p.back() == '/') p.pop_back();",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 755,
+   "function": "dino8::kernel::cad2d::sv::DecideCodeLoad(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  return mode == 1 ? LoadDecision::Warn : LoadDecision::Deny;",
+   "mutated": "  return mode != 1 ? LoadDecision::Warn : LoadDecision::Deny;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 759,
+   "function": "dino8::kernel::cad2d::sv::MaySearchForCode(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SearchPlace)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool MaySearchForCode(const Store& s, SearchPlace p) { return p == SearchPlace::SupportPath || s.Num(\"LEGACYCODESEARCH\") != 0; }",
+   "mutated": "inline bool MaySearchForCode(const Store& s, SearchPlace p) { return p == SearchPlace::SupportPath || s.Num(\"LEGACYCODESEARCH\") == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 740,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "    if (entry.size() >= 3 && entry.compare(entry.size() - 3, 3, \"...\") == 0) {",
+   "mutated": "    if (entry.size() >= 3 && entry.compare(entry.size() - 4, 3, \"...\") == 0) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 754,
+   "function": "dino8::kernel::cad2d::sv::DecideCodeLoad(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (mode == 0 || InTrustedFolder(s, file_path)) return LoadDecision::Allow;",
+   "mutated": "  if (mode == 1 || InTrustedFolder(s, file_path)) return LoadDecision::Allow;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 725,
+   "function": "dino8::kernel::cad2d::sv::detail::NormFolder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return p;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 741,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      recursive = true;",
+   "mutated": "      recursive = false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 752,
+   "function": "dino8::kernel::cad2d::sv::DecideCodeLoad(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!IsLoadableCode(file_path)) return LoadDecision::Allow;",
+   "mutated": "  if (!IsLoadableCode(file_path)) return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 723,
+   "function": "dino8::kernel::cad2d::sv::detail::NormFolder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (char& c : p) c = c == '\\\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));",
+   "mutated": "  for (char& c : p) c = c != '\\\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 738,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (entry.empty()) continue;",
+   "mutated": "    if (entry.empty()) break;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 733,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const std::string folder = slash == std::string::npos ? \"\" : norm.substr(0, slash);",
+   "mutated": "  const std::string folder = slash == std::string::npos ? \"\" : norm.substr(1, slash);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 745,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (folder == entry) return true;",
+   "mutated": "    if (folder == entry) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 233,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"LEGACYCODESEARCH\", 0).Min(0).Max(1),",
+   "mutated": "      MkInt(\"LEGACYCODESEARCH\", 0).Min(1).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 746,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "    if (recursive && folder.size() > entry.size() && folder.compare(0, entry.size(), entry) == 0 && folder[entry.size()] == '/') return true;",
+   "mutated": "    if (recursive && folder.size() < entry.size() && folder.compare(0, entry.size(), entry) == 0 && folder[entry.size()] == '/') return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 739,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    bool recursive = false;",
+   "mutated": "    bool recursive = true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 748,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 744,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    entry = detail::NormFolder(entry);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 737,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    entry = Trim(entry);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 742,
+   "function": "dino8::kernel::cad2d::sv::InTrustedFolder(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      entry.resize(entry.size() - 3);",
+   "mutated": "      entry.resize(entry.size() - 4);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 232,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"SECURELOAD\", 1).Min(0).Max(2),",
+   "mutated": "      MkInt(\"SECURELOAD\", -1).Min(0).Max(2),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return mode == 1 ? LoadDecision::Warn : LoadDecision::Deny;",
+   "new": "return mode == 1 ? LoadDecision::Deny : LoadDecision::Warn;",
+   "desc": "warn and deny swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SECURELOAD 1, a.arx: warn outside the trusted folders, allow inside"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (!IsLoadableCode(file_path)) return LoadDecision::Allow;",
+   "new": "if (false) return LoadDecision::Allow;",
+   "desc": "every file checked",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a file that is not code (E:\\downloads\\drawing.dwg) loads at SECURELOAD 2"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": " && folder.compare(0, entry.size(), entry) == 0 && folder[entry.size()] == '/') return true;",
+   "new": " && folder.compare(0, entry.size(), entry) == 0) return true;",
+   "desc": "no folder boundary under \"...\"",
+   "status": "KILLED",
+   "first": [
+    "FAILED: an entry 'D:/shared/macros...' covers the folder and every folder below it, not a sibling with a longer name"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return p == SearchPlace::SupportPath || s.Num(\"LEGACYCODESEARCH\") != 0; }",
+   "new": "return p == SearchPlace::SupportPath || p == SearchPlace::ProgramStartFolder || s.Num(\"LEGACYCODESEARCH\") != 0; }",
+   "desc": "start folder always searched",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LEGACYCODESEARCH 0: only the support paths are searched"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "c = c == '\\\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));",
+   "new": "c = c == '\\\\' ? '/' : c;",
+   "desc": "folders compared case sensitively",
+   "status": "KILLED",
+   "first": [
+    "FAILED: trusted folder: case and slash style do not matter"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"SECURELOAD\", 1).Min(0).Max(2),",
+   "new": "MkInt(\"SECURELOAD\", 2).Min(0).Max(2),",
+   "desc": "SECURELOAD default 2",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SECURELOAD: imperial default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "    entry = Trim(entry);\n    if (entry.empty()) continue;",
+   "new": "    if (entry.empty()) continue;",
+   "desc": "entries not trimmed",
+   "status": "KILLED",
+   "first": [
+    "FAILED: an entry without '...' covers only that folder: not a subfolder, not a folder that merely starts with the same letters, not the parent"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (mode == 0 || InTrustedFolder(s, file_path)) return LoadDecision::Allow;",
+   "new": "if (mode == 0) return LoadDecision::Allow;",
+   "desc": "trusted folders ignored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SECURELOAD 1, a.arx: warn outside the trusted folders, allow inside"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "      recursive = true;\n",
+   "new": "      recursive = false;\n",
+   "desc": "\"...\" not recursive",
+   "status": "KILLED",
+   "first": [
+    "FAILED: an entry 'D:/shared/macros...' covers the folder and every folder below it, not a sibling with a longer name"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0028",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingSecureLoad",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"LEGACYCODESEARCH\", 0).Min(0).Max(1),",
+   "new": "MkInt(\"LEGACYCODESEARCH\", 1).Min(0).Max(1),",
+   "desc": "LEGACYCODESEARCH default 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LEGACYCODESEARCH: imperial default 0.000000"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

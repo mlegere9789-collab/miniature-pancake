@@ -76,8 +76,12 @@ D8_EXTRA_TEST(Sq9DraftingJulianDates) {
     d8test::Check(Near(dx::CalendarToJulian(1, 1, 1, 0, 0, 0), 1721425.5, 1e-9) && Near(dx::CalendarToJulian(0, 1, 1, 0, 0, 0), 1721059.5, 1e-9) && Near(dx::CalendarToJulian(-400, 1, 1, 0, 0, 0), 1574962.5, 1e-9) &&
                       Near(dx::CalendarToJulian(-800, 1, 1, 0, 0, 0), 1428865.5, 1e-9) && Near(dx::CalendarToJulian(401, 1, 1, 0, 0, 0), 1721425.5 + 146097, 1e-9),
                   "0001-01-01 is 1721425.5, 0000-01-01 is 1721059.5 and one 400-year cycle (146097 days) earlier or later gives -400, -800 and 401");
+    d8test::Check(Near(dx::CalendarToJulian(-400, 3, 1, 0, 0, 0), 1574962.5 + 60, 1e-9) && Near(dx::CalendarToJulian(-800, 3, 1, 0, 0, 0), 1428865.5 + 60, 1e-9) && Near(dx::CalendarToJulian(-401, 3, 1, 0, 0, 0), 1574962.5 - 365 + 59, 1e-9),
+                  "from March of year -400 (a leap year, 31 + 29 days after 1 January) and -800 the date is 60 days after its 1 January; -401 is not a leap year (365 days, March is 59 days in)");
     int y, mo, d, h, mi;
     double s;
+    dx::JulianToCalendar(1574962.5 + 60, y, mo, d, h, mi, s);
+    d8test::Check(y == -400 && mo == 3 && d == 1 && h == 0, "Julian day 1575022.5 is -400-03-01");
     dx::JulianToCalendar(1574962.5, y, mo, d, h, mi, s);
     d8test::Check(y == -400 && mo == 1 && d == 1 && h == 0 && mi == 0 && s == 0, "Julian day 1574962.5 is -400-01-01 00:00:00");
     dx::JulianToCalendar(1428865.5 + 59, y, mo, d, h, mi, s);

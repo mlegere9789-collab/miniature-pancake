@@ -1,0 +1,379 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0011",
+ "tests": [
+  "extra::Sq9DraftingFilletChamferDefaults"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   8,
+   8
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 545,
+   "function": "dino8::kernel::cad2d::sv::FilletCommandUsesRadius(dino8::kernel::cad2d::sv::Store&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "inline bool FilletCommandUsesRadius(Store& s, double radius) { return s.SetNumber(\"FILLETRAD\", radius) == Res::Ok; }",
+   "mutated": "inline bool FilletCommandUsesRadius(Store& s, double radius) { return s.SetNumber(\"FILLETRAD\", radius) != Res::Ok; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 565,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 554,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s.Num(\"CHAMMODE\") == 0) {",
+   "mutated": "  if (!(s.Num(\"CHAMMODE\") == 0)) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 558,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 179,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkReal(\"FILLETRAD3D\", 1).Min(0).Saved(),",
+   "mutated": "      MkReal(\"FILLETRAD3D\", 2).Min(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 555,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.ok = true;",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 557,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.second = s.Num(\"CHAMFERB\");",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 562,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 563,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.first = s.Num(\"CHAMFERC\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 556,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.first = s.Num(\"CHAMFERA\");",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 561,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "90 -> 91",
+   "original": "  if (a < 0 || a >= 90) return r;",
+   "mutated": "  if (a < 0 || a >= 91) return r;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 181,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"CHAMFERB\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"CHAMFERB\", 1).Min(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 564,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  r.second = r.first * std::tan(a * 3.14159265358979323846 / 180.0);",
+   "mutated": "  r.second = r.first * std::tan(a * 3.14159265358979323846 * 180.0);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 184,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"CHAMMODE\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"CHAMMODE\", 0).Min(0).Max(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 183,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"CHAMFERD\", 0).Saved(),",
+   "mutated": "      MkReal(\"CHAMFERD\", 1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 178,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"FILLETRAD\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"FILLETRAD\", 0).Min(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 180,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"CHAMFERA\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"CHAMFERA\", 0).Min(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 182,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"CHAMFERC\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"CHAMFERC\", 0).Min(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 554,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (s.Num(\"CHAMMODE\") == 0) {",
+   "mutated": "  if (s.Num(\"CHAMMODE\") != 0) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 555,
+   "function": "dino8::kernel::cad2d::sv::CurrentChamferLegs(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    r.ok = true;",
+   "mutated": "    r.ok = false;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (s.Num(\"CHAMMODE\") == 0) {",
+   "new": "if (s.Num(\"CHAMMODE\") != 0) {",
+   "desc": "chamfer modes swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CHAMMODE 0: the legs are the distances CHAMFERA 3 and CHAMFERB 4"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "r.second = r.first * std::tan(a * 3.14159265358979323846 / 180.0);",
+   "new": "r.second = r.first * std::tan(a);",
+   "desc": "angle taken as radians",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CHAMMODE 1: length 10 and angle 30 degrees give legs 10 and 10/sqrt(3)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.SetNumber(\"FILLETRAD\", radius) == Res::Ok; }",
+   "new": "s.SetNumber(\"FILLETRAD3D\", radius); return s.SetNumber(\"FILLETRAD\", radius) == Res::Ok; }",
+   "desc": "fillet also sets the 3D radius",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the fillet command stores its radius 2.5 in FILLETRAD and leaves FILLETRAD3D alone"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (a < 0 || a >= 90) return r;",
+   "new": "if (a < 0 || a > 90) return r;",
+   "desc": "90 degrees allowed",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CHAMMODE 1: an angle of 90 degrees has no chamfer"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"FILLETRAD3D\", 1).Min(0).Saved(),",
+   "new": "MkReal(\"FILLETRAD3D\", 0).Min(0).Saved(),",
+   "desc": "3D radius default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FILLETRAD3D: imperial default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "r.first = s.Num(\"CHAMFERC\");",
+   "new": "r.first = s.Num(\"CHAMFERA\");",
+   "desc": "length taken from CHAMFERA",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CHAMMODE 1: length 10 and angle 30 degrees give legs 10 and 10/sqrt(3)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"CHAMFERD\", 0).Saved(),",
+   "new": "MkReal(\"CHAMFERD\", 0),",
+   "desc": "CHAMFERD not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the fillet and chamfer defaults are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0011",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingFilletChamferDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"FILLETRAD\", 0).Min(0).Saved(),",
+   "new": "MkReal(\"FILLETRAD\", 0).Saved(),",
+   "desc": "negative fillet radius allowed",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FILLETRAD: -0.001000 below the range refused, value kept"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

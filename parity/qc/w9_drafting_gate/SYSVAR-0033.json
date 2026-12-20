@@ -1,0 +1,422 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0033",
+ "tests": [
+  "extra::Sq9DraftingLastResultVariables"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 18,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 2,
+  "unresolved": 0,
+  "first_pass_rate": 0.9,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   18
+  ],
+  "own": [
+   10,
+   10
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   767,
+   "0 -> 1",
+   "lx and ly are overwritten by GetPoint, which always finds LASTPOINT, before they are read"
+  ],
+  [
+   "cad2d_sysvars.h",
+   771,
+   "0 -> 1",
+   "dx and dy are only read after ParsePoint succeeded and overwrote them"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 781,
+   "function": "dino8::kernel::cad2d::sv::detail::SetReal(dino8::kernel::cad2d::sv::Store&, char const*, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(b, sizeof b, \"%.17g\", v);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 778,
+   "function": "dino8::kernel::cad2d::sv::detail::Deg360(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline double Deg360(double d) { d = std::fmod(d, 360.0); return d < 0 ? d + 360.0 : d; }",
+   "mutated": "inline double Deg360(double d) { d = std::fmod(d, 360.0); return d < 0 ? d - 360.0 : d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 774,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  y = ly + dy;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 793,
+   "function": "dino8::kernel::cad2d::sv::RecordArcEnd(dino8::kernel::cad2d::sv::Store&, double, bool)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "original": "  detail::SetReal(s, \"LASTANGLE\", detail::Deg360(end_deg + (counterclockwise ? 90.0 : -90.0)));",
+   "mutated": "  detail::SetReal(s, \"LASTANGLE\", detail::Deg360(end_deg + (counterclockwise ? 180.0 : -90.0)));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 799,
+   "function": "dino8::kernel::cad2d::sv::RecordMeasurement(dino8::kernel::cad2d::sv::Store&, dino8::kernel::cad2d::sv::MeasureCommand, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (c == MeasureCommand::Area || c == MeasureCommand::MeasureGeom) detail::SetReal(s, \"AREA\", area);",
+   "mutated": "  if (!(c == MeasureCommand::Area || c == MeasureCommand::MeasureGeom)) detail::SetReal(s, \"AREA\", area);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 787,
+   "function": "dino8::kernel::cad2d::sv::RecordLineEnd(dino8::kernel::cad2d::sv::Store&, double, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (x0 == x1 && y0 == y1) return false;",
+   "mutated": "  if (x0 != x1 && y0 == y1) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 782,
+   "function": "dino8::kernel::cad2d::sv::detail::SetReal(dino8::kernel::cad2d::sv::Store&, char const*, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(name, b);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 770,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (Trim(t.substr(1)).empty()) { x = lx; y = ly; return true; }",
+   "mutated": "  if (Trim(t.substr(0)).empty()) { x = lx; y = ly; return true; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 798,
+   "function": "dino8::kernel::cad2d::sv::RecordMeasurement(dino8::kernel::cad2d::sv::Store&, dino8::kernel::cad2d::sv::MeasureCommand, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (c == MeasureCommand::Dist) detail::SetReal(s, \"DISTANCE\", distance);",
+   "mutated": "  if (c != MeasureCommand::Dist) detail::SetReal(s, \"DISTANCE\", distance);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 789,
+   "function": "dino8::kernel::cad2d::sv::RecordLineEnd(dino8::kernel::cad2d::sv::Store&, double, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 768,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"LASTPOINT\", lx, ly);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 800,
+   "function": "dino8::kernel::cad2d::sv::RecordMeasurement(dino8::kernel::cad2d::sv::Store&, dino8::kernel::cad2d::sv::MeasureCommand, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (c != MeasureCommand::Dist) detail::SetReal(s, \"PERIMETER\", perimeter);",
+   "mutated": "  if (c == MeasureCommand::Dist) detail::SetReal(s, \"PERIMETER\", perimeter);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 788,
+   "function": "dino8::kernel::cad2d::sv::RecordLineEnd(dino8::kernel::cad2d::sv::Store&, double, double, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  detail::SetReal(s, \"LASTANGLE\", detail::Deg360(std::atan2(y1 - y0, x1 - x0) * 180.0 / 3.14159265358979323846));",
+   "mutated": "  detail::SetReal(s, \"LASTANGLE\", detail::Deg360(std::atan2(y1 + y0, x1 - x0) * 180.0 / 3.14159265358979323846));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 767,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double lx = 0, ly = 0;",
+   "mutated": "  double lx = 0, ly = 1;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 772,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!ParsePoint(t.substr(1), dx, dy)) return false;",
+   "mutated": "  if (ParsePoint(t.substr(1), dx, dy)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 769,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (t[0] != '@') return ParsePoint(t, x, y);",
+   "mutated": "  if (t[0] == '@') return ParsePoint(t, x, y);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 773,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  x = lx + dx;",
+   "mutated": "  x = lx - dx;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 771,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double dx = 0, dy = 0;",
+   "mutated": "  double dx = 0, dy = 1;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 775,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 766,
+   "function": "dino8::kernel::cad2d::sv::ResolveCoordinate(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (!(t.empty())) return false;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (Trim(t.substr(1)).empty()) { x = lx; y = ly; return true; }",
+   "new": "if (Trim(t.substr(1)).empty()) { x = 0; y = 0; return true; }",
+   "desc": "\"@\" alone gives the origin",
+   "status": "KILLED",
+   "first": [
+    "FAILED: '@' alone is the last point"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "  x = lx + dx;",
+   "new": "  x = dx;",
+   "desc": "relative x ignores the last point",
+   "status": "KILLED",
+   "first": [
+    "FAILED: '@3,-4' is (13,16)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "(counterclockwise ? 90.0 : -90.0)",
+   "new": "(counterclockwise ? -90.0 : 90.0)",
+   "desc": "arc tangent sense swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: arc ending at 90.000000 counterclockwise has end tangent 180.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c != MeasureCommand::Dist) detail::SetReal(s, \"PERIMETER\", perimeter);",
+   "new": "if (c == MeasureCommand::Area) detail::SetReal(s, \"PERIMETER\", perimeter);",
+   "desc": "perimeter only from AREA",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREGEOM sets AREA and PERIMETER"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c == MeasureCommand::Area || c == MeasureCommand::MeasureGeom) detail::SetReal(s, \"AREA\", area);",
+   "new": "if (c == MeasureCommand::Area || c == MeasureCommand::MeasureGeom || c == MeasureCommand::List) detail::SetReal(s, \"AREA\", area);",
+   "desc": "LIST sets AREA",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LIST sets PERIMETER only"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "  if (x0 == x1 && y0 == y1) return false;\n",
+   "new": "",
+   "desc": "zero-length line accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a zero-length line has no direction and leaves LASTANGLE at 45"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"LASTPOINT\", 0, 0),",
+   "new": "MkPt(\"LASTPOINT\", 0, 0).Saved(),",
+   "desc": "LASTPOINT saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LASTPOINT is not written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"DISTANCE\", 0).Ro(),",
+   "new": "MkReal(\"DISTANCE\", 0),",
+   "desc": "DISTANCE writable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: DISTANCE is read-only"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c == MeasureCommand::Dist) detail::SetReal(s, \"DISTANCE\", distance);",
+   "new": "if (c == MeasureCommand::Dist || c == MeasureCommand::MeasureGeom) detail::SetReal(s, \"DISTANCE\", distance);",
+   "desc": "MEASUREGEOM sets DISTANCE",
+   "status": "KILLED",
+   "first": [
+    "FAILED: MEASUREGEOM sets AREA and PERIMETER"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0033",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingLastResultVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"AREA\", 0).Ro(),",
+   "new": "MkReal(\"AREA\", 0).Ro().Saved(),",
+   "desc": "AREA saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: DISTANCE, AREA, PERIMETER and LASTANGLE are not written into the drawing"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}
