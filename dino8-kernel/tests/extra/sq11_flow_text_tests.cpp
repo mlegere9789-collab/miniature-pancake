@@ -247,7 +247,8 @@ D8_EXTRA_TEST(Sq11FlowFormatStringFillsTheFields) {
 // Oracle: the Levenshtein distance (unit cost insert, delete, substitute) worked out by hand with the classic dynamic-programming table for each pair:
 //   kitten/sitting 3 (k->s, e->i, insert g); flaw/lawn 2 (delete f, insert n); sunday/saturday 3 (insert a, insert t, n->r); intention/execution 5; ""/abc 3; abc/"" 3; ""/"" 0;
 //   same/same 0; a/b 1; ab/ba 2 (a swap is two edits); in code points: na-i-diaeresis-ve / naive 1 and three CJK characters / the first two 1 and / the first two plus a different third 1
-//   (a byte-wise count would give 2 and 3). Case Sensitive (the default) true: ABC/abc 3 and Hello/hELLO 5; false: both 0; the fold is for ASCII letters only: E-acute/e-acute stays 1 when false.
+//   (a byte-wise count would give 2 and 3); a lead byte shared by two different characters (U+65E5 / U+672C) and characters whose code points differ by exactly the bits a lead byte holds (U+00EF / U+10EF, U+65E5 / U+265E5) each 1;
+//   a cut-off sequence ("a" followed by E6 97) counts byte by byte: against "a" it is 2, E6 97 against the empty text 2, one stray continuation byte 1. Case Sensitive (the default) true: ABC/abc 3 and Hello/hELLO 5; false: both 0; the fold is for ASCII letters only: E-acute/e-acute stays 1 when false.
 //   Limit: 20000 characters against "" gives 20000, 20001 characters are refused with no output. Lists of texts match item by item: [kitten flaw] against [sitting lawn] -> [3 2].
 D8_EXTRA_TEST(Sq11FlowTextDistanceLevenshtein) {
   Chk(InPalette("Text Distance", "Sets", "Text"), "Text Distance is in the palette under Sets > Text");
@@ -256,9 +257,13 @@ D8_EXTRA_TEST(Sq11FlowTextDistanceLevenshtein) {
   const std::string nai = std::string("na") + "\xC3\xAF" + "ve";
   const std::string cjk3 = std::string("\xE6\x97\xA5") + "\xE6\x9C\xAC" + "\xE8\xAA\x9E", cjk2 = std::string("\xE6\x97\xA5") + "\xE6\x9C\xAC", cjk3b = std::string("\xE6\x97\xA5") + "\xE6\x9C\xAC" + "\xE4\xBA\xBA";
   const std::string eacute = "\xC3\x89", eacute_lower = "\xC3\xA9";
+  // different characters that start with the same lead byte, or whose code points would collide if a lead byte kept stray bits: U+65E5 / U+672C (E6 97 A5 / E6 9C AC);
+  // i-diaeresis U+00EF (C3 AF) / U+10EF (E1 83 AF, a Georgian letter); U+65E5 (E6 97 A5) / U+265E5 (F0 A6 97 A5, a CJK extension B ideograph): each pair is one substitution.
+  const std::string u8a = "\xE6\x97\xA5", u8b = "\xE6\x9C\xAC", iuml = "\xC3\xAF", georgian = "\xE1\x83\xAF", cjk_a = "\xE6\x97\xA5", cjk_ext_b = "\xF0\xA6\x97\xA5";
   const std::vector<Row> rows = {
       {"kitten", "sitting", true, 3}, {"flaw", "lawn", true, 2}, {"sunday", "saturday", true, 3}, {"intention", "execution", true, 5}, {"", "abc", true, 3}, {"abc", "", true, 3},
       {"", "", true, 0}, {"same", "same", true, 0}, {"a", "b", true, 1}, {"ab", "ba", true, 2}, {nai, "naive", true, 1}, {cjk3, cjk2, true, 1}, {cjk3, cjk3b, true, 1},
+      {u8a, u8b, true, 1}, {iuml + "a", "ia", true, 1}, {iuml, georgian, true, 1}, {cjk_a, cjk_ext_b, true, 1}, {"a\xE6\x97", "a", true, 2}, {"\xE6\x97", "", true, 2}, {"\x97", "", true, 1},
       {"ABC", "abc", true, 3}, {"Hello", "hELLO", true, 5}, {"ABC", "abc", false, 0}, {"Hello", "hELLO", false, 0}, {eacute, eacute_lower, false, 1},
   };
   for (const Row& w : rows) {
@@ -301,6 +306,10 @@ D8_EXTRA_TEST(Sq11FlowTextDistanceLevenshtein) {
     big2.Set(0, T("")); big2.Set(1, T(std::string(20001, 'b')));
     big2.Solve();
     Chk(!big2.node->error.empty() && big2.Out(0).ItemCount() == 0, "20001 characters in B are refused with no output");
+    Rig ok2("Text Distance");
+    ok2.Set(0, T("")); ok2.Set(1, T(std::string(20000, 'b')));
+    ok2.Solve();
+    Chk(ok2.node->error.empty() && ok2.Num(0) == 20000, "20000 characters in B against the empty text give 20000");
   }
 }
 
