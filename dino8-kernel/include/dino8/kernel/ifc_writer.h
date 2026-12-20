@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace dino8::kernel {
@@ -87,6 +88,8 @@ struct IfcElementSpec {
   bool has_colour = false;
   double colour_r = 0.8, colour_g = 0.8, colour_b = 0.8;
   double transparency = 0;
+  // Named parameters of the element (name, value text), the source a property mapping reads (see IfcApplyPropertyMapping).
+  std::vector<std::pair<std::string, std::string>> parameters;
 };
 
 struct IfcStoreySpec {
@@ -110,6 +113,10 @@ struct IfcModelSpec {
   bool visible_only = false;
   // true: a wall or column that crosses storey elevations is cut at each of them (see IfcSplitAtStoreys).
   bool split_multistorey = false;
+  // false: no IfcElementQuantity (and no relation to one) is written for any element.
+  bool write_quantities = true;
+  // false: the elements' property sets (IfcElementSpec::property_sets) are not written.
+  bool write_property_sets = true;
   std::vector<IfcClassificationSpec> classifications;
   std::string project_name = "Project";
   std::string site_name = "Site";
@@ -149,6 +156,45 @@ struct IfcExportPreset {
 const std::vector<IfcExportPreset>& IfcExportPresets();
 // Sets model.schema and model.view_definition from the preset with this key; false (model untouched) for an unknown key.
 bool IfcApplyExportPreset(IfcModelSpec& model, const std::string& key);
+
+// A saved set of export choices. Text form (UTF-8, one `key=value` per line, the first line `ifc-export-setup 1`, `#` lines are comments, keys
+// in any order, each at most once, missing keys keep the defaults below): name, schema (IFC4 | IFC2X3), view (a view definition, empty = the schema's
+// default), visible_only, split_multistorey, base_quantities, property_sets (true | false).
+struct IfcExportSetup {
+  std::string name = "Default";
+  IfcSchema schema = IfcSchema::Ifc4;
+  std::string view_definition;
+  bool visible_only = false;
+  bool split_multistorey = false;
+  bool base_quantities = true;
+  bool property_sets = true;
+};
+std::string IfcExportSetupToText(const IfcExportSetup& setup);
+// Parses the text form; false (setup untouched, `error` says why and on which line) for a wrong first line, an unknown key, a repeated key, a line
+// without `=`, a value that is not valid for its key (booleans are exactly true or false), or a name that is empty.
+bool IfcExportSetupFromText(const std::string& text, IfcExportSetup& setup, std::string* error = nullptr);
+// Copies the setup's choices into the model (schema, view definition, the four switches); nothing else of the model changes.
+void IfcApplyExportSetup(IfcModelSpec& model, const IfcExportSetup& setup);
+
+// Property mapping: which property sets an element gets from its parameters. Text form: `#` comments and blank lines are ignored; `set <Pset
+// name>: <kinds>` opens a set, <kinds> = `*` or a comma list of wall, slab, column, beam; the indented lines after it are `<Property name> = <type>
+// <parameter>` with type `label` (text) or `real` (a number written as the parameter's value text).
+struct IfcPropertyMappingEntry {
+  std::string name;
+  bool is_real = false;
+  std::string parameter;
+};
+struct IfcPropertyMappingSet {
+  std::string name;
+  std::vector<IfcElementKind> kinds;  // empty = every kind
+  std::vector<IfcPropertyMappingEntry> entries;
+};
+// false (`sets` untouched, `error` names the line) for a property line before any set, a set without a name or kinds, an unknown kind or type, an
+// empty property or parameter name, a set without any property, or a line that is neither a comment, a set nor a property.
+bool ParseIfcPropertyMapping(const std::string& text, std::vector<IfcPropertyMappingSet>& sets, std::string* error = nullptr);
+// Adds to every element of a mapped kind one IfcPropertySetSpec per set: the properties whose parameter the element has (a real whose value text is
+// not a number is left out and reported); a set with no property left is not added. Existing property sets of the element are kept in front.
+void IfcApplyPropertyMapping(IfcModelSpec& model, const std::vector<IfcPropertyMappingSet>& sets, std::vector<std::string>* report = nullptr);
 
 // Writes the IFC STEP text (IFC4 unless model.schema says otherwise). `report`, when given, receives one line for every
 // refused or notable choice (unsupported class override, hidden elements left out, elements cut at storeys). Entity ids are consecutive from #1 in a fixed order, GlobalIds are derived deterministically from the

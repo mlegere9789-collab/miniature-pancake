@@ -3,6 +3,7 @@
 #include <cctype>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstdio>
 #include <algorithm>
 #include <cstring>
@@ -273,6 +274,196 @@ bool IfcApplyExportPreset(IfcModelSpec& model, const std::string& key) {
   return false;
 }
 
+namespace {
+
+std::string TrimWs(const std::string& s) {
+  size_t a = 0, b = s.size();
+  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
+  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
+  return s.substr(a, b - a);
+}
+bool ParseBool(const std::string& v, bool& out) {
+  if (v == "true") out = true;
+  else if (v == "false") out = false;
+  else return false;
+  return true;
+}
+std::vector<std::string> SplitLinesLoose(const std::string& text) {
+  std::vector<std::string> lines;
+  std::string cur;
+  for (char c : text) {
+    if (c == '\n') {
+      lines.push_back(cur);
+      cur.clear();
+    } else if (c != '\r') {
+      cur.push_back(c);
+    }
+  }
+  if (!cur.empty()) lines.push_back(cur);
+  return lines;
+}
+
+}  // namespace
+
+std::string IfcExportSetupToText(const IfcExportSetup& s) {
+  std::string t = "ifc-export-setup 1\n";
+  t += "name=" + s.name + "\n";
+  t += std::string("schema=") + (s.schema == IfcSchema::Ifc2x3 ? "IFC2X3" : "IFC4") + "\n";
+  t += "view=" + s.view_definition + "\n";
+  t += std::string("visible_only=") + (s.visible_only ? "true" : "false") + "\n";
+  t += std::string("split_multistorey=") + (s.split_multistorey ? "true" : "false") + "\n";
+  t += std::string("base_quantities=") + (s.base_quantities ? "true" : "false") + "\n";
+  t += std::string("property_sets=") + (s.property_sets ? "true" : "false") + "\n";
+  return t;
+}
+
+bool IfcExportSetupFromText(const std::string& text, IfcExportSetup& setup, std::string* error) {
+  auto fail = [&](const std::string& why) {
+    if (error) *error = why;
+    return false;
+  };
+  const std::vector<std::string> lines = SplitLinesLoose(text);
+  if (lines.empty() || TrimWs(lines[0]) != "ifc-export-setup 1") return fail("line 1: expected 'ifc-export-setup 1'");
+  IfcExportSetup out;
+  std::vector<std::string> seen;
+  for (size_t i = 1; i < lines.size(); ++i) {
+    const std::string ln = "line " + std::to_string(i + 1) + ": ";
+    const std::string raw = lines[i];
+    if (TrimWs(raw).empty() || TrimWs(raw)[0] == '#') continue;
+    const size_t eq = raw.find('=');
+    if (eq == std::string::npos) return fail(ln + "no '='");
+    const std::string key = TrimWs(raw.substr(0, eq));
+    const std::string val = key == "name" || key == "view" ? raw.substr(eq + 1) : TrimWs(raw.substr(eq + 1));
+    if (std::find(seen.begin(), seen.end(), key) != seen.end()) return fail(ln + "'" + key + "' is given twice");
+    seen.push_back(key);
+    if (key == "name") {
+      if (TrimWs(val).empty()) return fail(ln + "the name is empty");
+      out.name = val;
+    } else if (key == "schema") {
+      if (val == "IFC4") out.schema = IfcSchema::Ifc4;
+      else if (val == "IFC2X3") out.schema = IfcSchema::Ifc2x3;
+      else return fail(ln + "schema must be IFC4 or IFC2X3");
+    } else if (key == "view") {
+      out.view_definition = val;
+    } else if (key == "visible_only" || key == "split_multistorey" || key == "base_quantities" || key == "property_sets") {
+      bool b = false;
+      if (!ParseBool(val, b)) return fail(ln + "'" + key + "' must be true or false");
+      if (key == "visible_only") out.visible_only = b;
+      else if (key == "split_multistorey") out.split_multistorey = b;
+      else if (key == "base_quantities") out.base_quantities = b;
+      else out.property_sets = b;
+    } else {
+      return fail(ln + "unknown key '" + key + "'");
+    }
+  }
+  setup = out;
+  return true;
+}
+
+void IfcApplyExportSetup(IfcModelSpec& m, const IfcExportSetup& s) {
+  m.schema = s.schema;
+  m.view_definition = s.view_definition;
+  m.visible_only = s.visible_only;
+  m.split_multistorey = s.split_multistorey;
+  m.write_quantities = s.base_quantities;
+  m.write_property_sets = s.property_sets;
+}
+
+bool ParseIfcPropertyMapping(const std::string& text, std::vector<IfcPropertyMappingSet>& sets, std::string* error) {
+  auto fail = [&](size_t line, const std::string& why) {
+    if (error) *error = "line " + std::to_string(line) + ": " + why;
+    return false;
+  };
+  std::vector<IfcPropertyMappingSet> out;
+  const std::vector<std::string> lines = SplitLinesLoose(text);
+  for (size_t i = 0; i < lines.size(); ++i) {
+    const std::string t = TrimWs(lines[i]);
+    if (t.empty() || t[0] == '#') continue;
+    if (t.compare(0, 4, "set ") == 0) {
+      if (!out.empty() && out.back().entries.empty()) return fail(i + 1, "the previous set has no property");
+      const size_t colon = t.find(':');
+      if (colon == std::string::npos) return fail(i + 1, "a set line is 'set <name>: <kinds>'");
+      IfcPropertyMappingSet s;
+      s.name = TrimWs(t.substr(4, colon - 4));
+      if (s.name.empty()) return fail(i + 1, "the set has no name");
+      std::string kinds = t.substr(colon + 1);
+      std::vector<std::string> parts;
+      std::string cur;
+      for (char c : kinds + ",") {
+        if (c == ',') {
+          parts.push_back(TrimWs(cur));
+          cur.clear();
+        } else {
+          cur.push_back(c);
+        }
+      }
+      if (parts.size() == 1 && parts[0] == "*") {
+        // every kind
+      } else {
+        for (const std::string& p : parts) {
+          if (p == "wall") s.kinds.push_back(IfcElementKind::Wall);
+          else if (p == "slab") s.kinds.push_back(IfcElementKind::Slab);
+          else if (p == "column") s.kinds.push_back(IfcElementKind::Column);
+          else if (p == "beam") s.kinds.push_back(IfcElementKind::Beam);
+          else return fail(i + 1, "unknown kind '" + p + "'");
+        }
+      }
+      out.push_back(s);
+      continue;
+    }
+    if (out.empty()) return fail(i + 1, "a property line before any set");
+    const size_t eq = t.find('=');
+    if (eq == std::string::npos) return fail(i + 1, "expected '<property> = <type> <parameter>'");
+    IfcPropertyMappingEntry e;
+    e.name = TrimWs(t.substr(0, eq));
+    const std::string rest = TrimWs(t.substr(eq + 1));
+    const size_t sp = rest.find_first_of(" \t");
+    const std::string type = sp == std::string::npos ? rest : rest.substr(0, sp);
+    e.parameter = sp == std::string::npos ? "" : TrimWs(rest.substr(sp + 1));
+    if (e.name.empty()) return fail(i + 1, "the property has no name");
+    if (type == "label") e.is_real = false;
+    else if (type == "real") e.is_real = true;
+    else return fail(i + 1, "unknown type '" + type + "' (label or real)");
+    if (e.parameter.empty()) return fail(i + 1, "the property names no parameter");
+    out.back().entries.push_back(e);
+  }
+  if (!out.empty() && out.back().entries.empty()) return fail(lines.size(), "the last set has no property");
+  sets = out;
+  return true;
+}
+
+void IfcApplyPropertyMapping(IfcModelSpec& m, const std::vector<IfcPropertyMappingSet>& sets, std::vector<std::string>* report) {
+  for (IfcStoreySpec& st : m.storeys) {
+    for (IfcElementSpec& e : st.elements) {
+      for (const IfcPropertyMappingSet& s : sets) {
+        if (!s.kinds.empty() && std::find(s.kinds.begin(), s.kinds.end(), e.kind) == s.kinds.end()) continue;
+        IfcPropertySetSpec ps;
+        ps.name = s.name;
+        for (const IfcPropertyMappingEntry& en : s.entries) {
+          const auto it = std::find_if(e.parameters.begin(), e.parameters.end(), [&](const std::pair<std::string, std::string>& p) { return p.first == en.parameter; });
+          if (it == e.parameters.end()) continue;
+          IfcProperty p;
+          p.name = en.name;
+          if (en.is_real) {
+            char* end = nullptr;
+            const double v = std::strtod(it->second.c_str(), &end);
+            if (it->second.empty() || end == it->second.c_str() || *end != '\0' || !std::isfinite(v)) {
+              if (report) report->push_back("element " + IfcString(e.name) + ": parameter " + IfcString(en.parameter) + " is not a number, property " + IfcString(en.name) + " left out");
+              continue;
+            }
+            p.is_real = true;
+            p.real = v;
+          } else {
+            p.text = it->second;
+          }
+          ps.properties.push_back(p);
+        }
+        if (!ps.properties.empty()) e.property_sets.push_back(ps);
+      }
+    }
+  }
+}
+
 std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
   Out o;
   const bool v23 = m.schema == IfcSchema::Ifc2x3;
@@ -425,18 +616,21 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
       }
 
       // Quantities: the derived base quantities, then the caller's extras, in one IfcElementQuantity.
-      std::vector<IfcQuantity> qs = IfcBaseQuantities(e);
-      qs.insert(qs.end(), e.extra_quantities.begin(), e.extra_quantities.end());
-      std::vector<int> qids;
-      for (const IfcQuantity& q : qs) {
-        const char* ent = q.kind == IfcQuantityKind::Length ? "IFCQUANTITYLENGTH" : q.kind == IfcQuantityKind::Area ? "IFCQUANTITYAREA" : "IFCQUANTITYVOLUME";
-        qids.push_back(o.Add(std::string(ent) + "(" + IfcString(q.name) + ",$,$," + IfcReal(q.value) + (v23 ? "" : ",$") + ")"));
+      if (m.write_quantities) {
+        std::vector<IfcQuantity> qs = IfcBaseQuantities(e);
+        qs.insert(qs.end(), e.extra_quantities.begin(), e.extra_quantities.end());
+        std::vector<int> qids;
+        for (const IfcQuantity& q : qs) {
+          const char* ent = q.kind == IfcQuantityKind::Length ? "IFCQUANTITYLENGTH" : q.kind == IfcQuantityKind::Area ? "IFCQUANTITYAREA" : "IFCQUANTITYVOLUME";
+          qids.push_back(o.Add(std::string(ent) + "(" + IfcString(q.name) + ",$,$," + IfcReal(q.value) + (v23 ? "" : ",$") + ")"));
+        }
+        const int qset = o.Add("IFCELEMENTQUANTITY('" + IfcGuid(eseed + "|qto") + "'," + oh + "," + IfcString(ov ? "BaseQuantities" : QtoName(e.kind)) + ",$,$," + RefList(qids) + ")");
+        o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|qto-rel") + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(qset) + ")");
       }
-      const int qset = o.Add("IFCELEMENTQUANTITY('" + IfcGuid(eseed + "|qto") + "'," + oh + "," + IfcString(ov ? "BaseQuantities" : QtoName(e.kind)) + ",$,$," + RefList(qids) + ")");
-      o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|qto-rel") + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(qset) + ")");
 
       int pi = 0;
       for (const IfcPropertySetSpec& ps : e.property_sets) {
+        if (!m.write_property_sets) break;
         std::vector<int> props;
         for (const IfcProperty& p : ps.properties) {
           const std::string val = p.is_real ? "IFCREAL(" + IfcReal(p.real) + ")" : "IFCLABEL(" + IfcString(p.text) + ")";
