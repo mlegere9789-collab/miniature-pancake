@@ -23,8 +23,8 @@
 //  u7 stability: after IfcStoreGuids, writing the elements in reverse order, renamed and moved gives each element its stored id; without stored ids the
 //     same reordering changes the ids of the elements (negative control);
 //  u8 all GlobalIds of the file (project, site, storeys, elements, relations) are valid and unique when ids are stored;
-//  u9 IfcStoreGuids also stores ids for elements that a visible-only export hides and for elements of every storey, and with the model's other switches
-//     (split at storeys) untouched afterwards.
+//  u9 IfcStoreGuids also stores ids for elements that a visible-only export hides and for elements of every storey, leaves the model's other switches (visible only,
+//     split at storeys) as they were, and with split at storeys on stores the ids of the uncut export (a wall that crosses a storey counts once).
 // ============================================================================================================================================
 #include <set>
 #include <string>
@@ -195,4 +195,21 @@ D8_EXTRA_TEST(Sq12InteropIfcStoredGuid) {
   d8test::Check(n == 5 && !Param(*Find(h, "W1")).empty() && h.visible_only && h.split_multistorey, "guid u9: a hidden element gets its id too, and the switches of the model stay as they were");
   const File fh = Parse(WriteIfc4(h));
   d8test::Check(ElementId(fh.ents, "W1") == -1 && IdOf(fh, "W2") == Param(*Find(h, "W2")), "guid u9: the visible-only export leaves the hidden element out and keeps the ids of the others");
+
+  // u9: a wall that crosses the storey at 3.0 (z 0 to 6) is cut in two by the export with split_multistorey; the ids are stored for the elements of the model (the
+  // uncut wall once), the ones a full export without cutting writes.
+  IfcModelSpec t2 = Model();
+  IfcElementSpec tall = Elem(IfcElementKind::Wall, "Tall", 4, 0.2, 6.0);
+  t2.storeys[0].elements.push_back(tall);
+  t2.split_multistorey = true;
+  IfcModelSpec unsplit = t2;
+  unsplit.split_multistorey = false;
+  const File before_split = Parse(WriteIfc4(unsplit));
+  const File cut = Parse(WriteIfc4(t2));
+  d8test::Check(ElementId(cut.ents, "Tall [1/2]") >= 0 && ElementId(cut.ents, "Tall [2/2]") >= 0, "guid u9: (setup) the tall wall is cut into two pieces when split_multistorey is on");
+  const int n2 = IfcStoreGuids(t2);
+  bool match = n2 == 6 && t2.split_multistorey;
+  for (const IfcStoreySpec& st : t2.storeys)
+    for (const IfcElementSpec& e : st.elements) match = match && Param(e) == IdOf(before_split, e.name);
+  d8test::Check(match, "guid u9: with split_multistorey on, IfcStoreGuids stores for the six elements of the model the ids of the uncut export (the cut pieces are not counted)");
 }

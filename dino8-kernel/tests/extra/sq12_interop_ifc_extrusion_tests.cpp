@@ -24,7 +24,8 @@
 //     direction defined) is still the 0.5 x 0.5 square body over z 0..3;
 //  e4 swapping x_dim and y_dim moves the corners (negative control: the oracle sees the difference), and the solid volume x_dim y_dim depth is the product
 //     (the volume of the box spanned by the decoded corners equals it within 1e-9);
-//  e5 the local frames in the file are orthonormal and right handed (x cross y = z) for every element, including one whose ref_x is parallel to its axis_z.
+//  e5 the local frames in the file are orthonormal and right handed (x cross y = z) for every element, including one whose ref_x is parallel to its axis_z, and the
+//     reference direction is written perpendicular to the axis (not left to the reader to orthogonalise).
 // ============================================================================================================================================
 #include <array>
 #include <cmath>
@@ -33,6 +34,7 @@
 #include <string>
 #include <vector>
 
+#include "sq12_interop_ifc_geom.h"
 #include "sq12_interop_ifc_support.h"
 #include "test_registry.h"
 
@@ -42,65 +44,7 @@ using namespace dino8::kernel;
 using namespace sq12i;
 using sq8i::SplitArgs;
 
-using V3 = std::array<double, 3>;
-
-V3 Sub(V3 a, V3 b) { return {a[0] - b[0], a[1] - b[1], a[2] - b[2]}; }
-V3 Add(V3 a, V3 b) { return {a[0] + b[0], a[1] + b[1], a[2] + b[2]}; }
-V3 Mul(V3 a, double s) { return {a[0] * s, a[1] * s, a[2] * s}; }
-double Dot(V3 a, V3 b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-V3 Cross(V3 a, V3 b) { return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
-double Len(V3 a) { return std::sqrt(Dot(a, a)); }
-V3 Unit(V3 a) { return Mul(a, 1.0 / Len(a)); }
-
-struct Frame {
-  V3 o{0, 0, 0}, x{1, 0, 0}, y{0, 1, 0}, z{0, 0, 1};
-  V3 Apply(V3 p) const { return Add(o, Add(Mul(x, p[0]), Add(Mul(y, p[1]), Mul(z, p[2])))); }
-};
-Frame Compose(const Frame& parent, const Frame& rel) {
-  Frame f;
-  f.o = parent.Apply(rel.o);
-  f.x = Sub(parent.Apply(rel.x), parent.o);
-  f.y = Sub(parent.Apply(rel.y), parent.o);
-  f.z = Sub(parent.Apply(rel.z), parent.o);
-  return f;
-}
-
-V3 Point(const Ents& e, int id) {
-  const std::string& a = e.at(id).args[0];
-  const std::vector<std::string> p = SplitArgs(a.substr(1, a.size() - 2));
-  return {Real(p[0]), Real(p[1]), p.size() > 2 ? Real(p[2]) : 0.0};
-}
-
-// An IfcAxis2Placement3D as a frame; "$" directions are the global axes.
-bool Axis3(const Ents& e, int id, Frame& f) {
-  const auto it = e.find(id);
-  if (it == e.end() || it->second.name != "IFCAXIS2PLACEMENT3D" || it->second.args.size() != 3) return false;
-  f.o = Point(e, RefId(it->second.args[0]));
-  V3 z{0, 0, 1}, x{1, 0, 0};
-  if (it->second.args[1] != "$") z = Point(e, RefId(it->second.args[1]));
-  if (it->second.args[2] != "$") x = Point(e, RefId(it->second.args[2]));
-  z = Unit(z);
-  x = Unit(Sub(x, Mul(z, Dot(x, z))));
-  f.z = z;
-  f.x = x;
-  f.y = Cross(z, x);
-  return true;
-}
-
-bool PlacementWorld(const Ents& e, int id, Frame& f, int depth = 0) {
-  const auto it = e.find(id);
-  if (depth > 10 || it == e.end() || it->second.name != "IFCLOCALPLACEMENT" || it->second.args.size() != 2) return false;
-  Frame rel;
-  if (!Axis3(e, RefId(it->second.args[1]), rel)) return false;
-  if (it->second.args[0] == "$") {
-    f = rel;
-    return true;
-  }
-  Frame parent;
-  if (!PlacementWorld(e, RefId(it->second.args[0]), parent, depth + 1)) return false;
-  f = Compose(parent, rel);
-  return true;
-}
+using namespace sq12g;
 
 struct Body {
   bool ok = false;
@@ -110,6 +54,7 @@ struct Body {
   std::string ptype;
   std::vector<V3> corners;  // world
   Frame world;
+  double raw_dot = 1;  // axis . reference direction as written
 };
 
 Body Decode(const File& f, int el) {
@@ -117,6 +62,11 @@ Body Decode(const File& f, int el) {
   const auto it = f.ents.find(el);
   if (it == f.ents.end() || it->second.args.size() < 7) return b;
   if (!PlacementWorld(f.ents, RefId(it->second.args[5]), b.world)) return b;
+  {
+    Frame own;
+    const auto lp = f.ents.find(RefId(it->second.args[5]));
+    if (lp == f.ents.end() || !Axis3(f.ents, RefId(lp->second.args[1]), own, &b.raw_dot)) return b;
+  }
   const auto shape = f.ents.find(RefId(it->second.args[6]));
   if (shape == f.ents.end() || shape->second.args.size() != 3) return b;
   const std::vector<int> reps = RefList(shape->second.args[2]);
@@ -231,7 +181,7 @@ D8_EXTRA_TEST(Sq12InteropIfcExtrudedGeometry) {
       const bool ortho = Near(Dot(b.world.x, b.world.y), 0, 1e-9) && Near(Dot(b.world.y, b.world.z), 0, 1e-9) && Near(Dot(b.world.x, b.world.z), 0, 1e-9) &&
                          Near(Len(b.world.x), 1, 1e-9) && Near(Len(b.world.y), 1, 1e-9) && Near(Len(b.world.z), 1, 1e-9) &&
                          Near(Len(Sub(Cross(b.world.x, b.world.y), b.world.z)), 0, 1e-9);
-      if (ortho) ++good_frames;
+      if (ortho && std::fabs(b.raw_dot) < 1e-9) ++good_frames;
       if (e.name == "Parallel") {
         // ref_x parallel to the axis has no defined x direction: the body must still be the 0.5 x 0.5 square (corners at distance 0.35355 from the axis)
         // over z in {0, 3}, whatever way the frame is turned about the axis.
