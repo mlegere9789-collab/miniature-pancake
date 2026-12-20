@@ -73,7 +73,7 @@ D8_EXTRA_TEST(Sq8ScriptLisp0376WriteChar) {
 // open file descriptor, and nil at end of file."
 // Oracle: split the bytes by hand. "one\ntwo\n" -> "one", "two", nil; "a\nb" (no final newline) -> "a", "b", nil; "a\n\nb\n" -> "a", "", "b", nil (an empty line is the empty string,
 // not nil); "x\r\ny\r\n" -> "x", "y", nil (a CR LF terminator is removed whole); "\n" -> "", nil; an empty file -> nil at once; 8000 characters on one line come back whole (the line is longer than
-// any 4096-byte buffer); UTF-8 text comes back unchanged; after (read-char) took the "a" of "abc\ndef" the rest of the line is "bc". A number, a closed descriptor, no argument and two arguments are errors.
+// any 4096-byte buffer); UTF-8 text comes back unchanged; after (read-char) took the "a" of "abc\ndef" the rest of the line is "bc"; a CR that is not part of a CR LF stays in the text ("p<CR>q\nr<CR>" gives "p<CR>q", "r<CR>", nil) and only one CR before the LF is part of the terminator ("x<CR><CR>\ny" gives "x<CR>", "y"). A number, a closed descriptor, no argument and two arguments are errors.
 D8_EXTRA_TEST(Sq8ScriptLisp0259ReadLine) {
   Dir d("rl");
   const char* row = "LISP-0259 read-line";
@@ -86,6 +86,8 @@ D8_EXTRA_TEST(Sq8ScriptLisp0259ReadLine) {
   d.Put("long.txt", std::string(8000, 'w') + "\nend\n");
   d.Put("uni.txt", "caf\xC3\xA9 \xE2\x82\xAC\n");
   d.Put("mix.txt", "abc\ndef\n");
+  d.Put("cr.txt", "p\rq\nr\r");
+  d.Put("crcr.txt", "x\r\r\ny");
   Run(d.in, "(setq f (open \"two.txt\" \"r\"))");
   ExpectPrinted(d.in, row, "(list (read-line f) (read-line f) (read-line f) (read-line f))", "(\"one\" \"two\" nil nil)");
   Run(d.in, "(close f) (setq f (open \"nonl.txt\" \"r\"))");
@@ -103,6 +105,14 @@ D8_EXTRA_TEST(Sq8ScriptLisp0259ReadLine) {
   ExpectStr(d.in, row, "(read-line f)", "end");
   Run(d.in, "(close f) (setq f (open \"uni.txt\" \"r\"))");
   ExpectStr(d.in, row, "(read-line f)", "caf\xC3\xA9 \xE2\x82\xAC");
+  Run(d.in, "(close f) (setq f (open \"cr.txt\" \"r\"))");
+  ExpectStr(d.in, row, "(read-line f)", "p\rq");
+  ExpectStr(d.in, row, "(read-line f)", "r\r");
+  ExpectNil(d.in, row, "(read-line f)");
+  Run(d.in, "(close f) (setq f (open \"crcr.txt\" \"r\"))");
+  ExpectStr(d.in, row, "(read-line f)", "x\r");
+  ExpectStr(d.in, row, "(read-line f)", "y");
+  ExpectNil(d.in, row, "(read-line f)");
   Run(d.in, "(close f) (setq f (open \"mix.txt\" \"r\"))");
   ExpectInt(d.in, row, "(read-char f)", 97);
   ExpectStr(d.in, row, "(read-line f)", "bc");

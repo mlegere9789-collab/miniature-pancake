@@ -2493,15 +2493,15 @@ struct Builtins {
       OpenFile& f = *in.files_[a[0].i];
       if (!f.readable) Fail("bad argument: the file is not open for reading in read-line");
       std::string line;
-      bool any = false;
+      bool any = false, ended = false;
       int c;
       while ((c = std::fgetc(f.fp)) != EOF) {
         any = true;
-        if (c == '\n') break;
+        if (c == '\n') { ended = true; break; }
         line += static_cast<char>(c);
       }
       if (!any) return Nil();
-      if (!line.empty() && line.back() == '\r') line.pop_back();
+      if (ended && !line.empty() && line.back() == '\r') line.pop_back();   // CR LF ends a line; a CR on its own is text
       return Str(line);
     };
     t["vl-file-size"] = [](Interp& in, List& a) {

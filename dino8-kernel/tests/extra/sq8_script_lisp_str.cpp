@@ -71,7 +71,7 @@ D8_EXTRA_TEST(Sq8ScriptLisp0335ListToString) {
 // searching backward from the end, returning nil if absent."
 // Oracle: positions counted by hand in "a/b/c" (a0 /1 b2 /3 c4; 47 is the code of the slash): forward from 0 gives 1, from 1 gives 1 (the start is inclusive), from 2 gives 3,
 // from 4 and from 5 (the length) nothing; searching from the end gives 3, and with a start of 3 still 3 (inclusive), with a start of 4 nothing (the last slash is before it).
-// In "a<euro>b<euro>" positions count characters: the euro (8364) is at 1 first and at 3 last, b (98) is at 2. A nil start means the start of the string, a nil from-end flag
+// In "a<euro>b<euro>" positions count characters: the euro (8364) is at 1 first and at 3 last, b (98) is at 2; c (99) is the last character at 4, found forward, from 4 and from the end. A nil start means the start of the string, a nil from-end flag
 // means forward. Negative controls: absent code, empty string, a string where a code is expected, a start that is not a number.
 D8_EXTRA_TEST(Sq8ScriptLisp0360StringPosition) {
   Interp in;
@@ -85,6 +85,9 @@ D8_EXTRA_TEST(Sq8ScriptLisp0360StringPosition) {
   ExpectNil(in, row, "(vl-string-position 47 \"a/b/c\" 4)");
   ExpectNil(in, row, "(vl-string-position 47 \"a/b/c\" 5)");
   ExpectNil(in, row, "(vl-string-position 47 \"a/b/c\" 99)");
+  ExpectInt(in, row, "(vl-string-position 99 \"a/b/c\")", 4);
+  ExpectInt(in, row, "(vl-string-position 99 \"a/b/c\" 4)", 4);
+  ExpectInt(in, row, "(vl-string-position 99 \"a/b/c\" 0 T)", 4);
   ExpectInt(in, row, "(vl-string-position 47 \"a/b/c\" 3 T)", 3);
   ExpectInt(in, row, "(vl-string-position 47 \"a/b/c\" 2 T)", 3);
   ExpectNil(in, row, "(vl-string-position 47 \"a/b/c\" 4 T)");

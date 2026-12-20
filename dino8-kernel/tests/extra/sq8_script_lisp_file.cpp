@@ -342,7 +342,7 @@ D8_EXTRA_TEST(Sq8ScriptLisp0377WriteLine) {
 // descriptor, yielding code 10 for an end of line."
 // Oracle: the test writes the bytes and the expected sequence follows from the text. "A\n" gives 65, 10 and then nil (and nil again); "A\r\nB" gives 65, 10 (CR LF is one end of
 // line), 66, nil; "ab\ncd" gives 97, 98, 10, 99, 100, nil; an empty file gives nil at once; "Z" without a newline gives 90 then nil. UTF-8 text gives the Unicode code: the euro sign
-// 8364, e-acute 233, and "a<euro>b" gives 97, 8364, 98. A number, a closed descriptor, no argument and two arguments are errors.
+// 8364, e-acute 233, and "a<euro>b" gives 97, 8364, 98; the four-byte U+10000 gives 65536; a CR that is not followed by LF is the character 13 ("A\rB" gives 65, 13, 66, nil). A number, a closed descriptor, no argument and two arguments are errors.
 D8_EXTRA_TEST(Sq8ScriptLisp0258ReadChar) {
   Fixture fx("rc");
   const char* row = "LISP-0258 read-char";
@@ -352,6 +352,8 @@ D8_EXTRA_TEST(Sq8ScriptLisp0258ReadChar) {
   Put(fx.D("empty.txt"), "");
   Put(fx.D("z.txt"), "Z");
   Put(fx.D("uni.txt"), "a\xE2\x82\xAC" "b\xC3\xA9");
+  Put(fx.D("cr.txt"), "A\rB");
+  Put(fx.D("astral.txt"), "\xF0\x90\x80\x80" "z");
   Run(fx.in, "(setq f (open \"a.txt\" \"r\"))");
   ExpectInt(fx.in, row, "(read-char f)", 65);
   ExpectInt(fx.in, row, "(read-char f)", 10);
@@ -367,6 +369,10 @@ D8_EXTRA_TEST(Sq8ScriptLisp0258ReadChar) {
   ExpectPrinted(fx.in, row, "(list (read-char f) (read-char f))", "(90 nil)");
   Run(fx.in, "(close f) (setq f (open \"uni.txt\" \"r\"))");
   ExpectPrinted(fx.in, row, "(list (read-char f) (read-char f) (read-char f) (read-char f) (read-char f))", "(97 8364 98 233 nil)");
+  Run(fx.in, "(close f) (setq f (open \"cr.txt\" \"r\"))");
+  ExpectPrinted(fx.in, row, "(list (read-char f) (read-char f) (read-char f) (read-char f))", "(65 13 66 nil)");
+  Run(fx.in, "(close f) (setq f (open \"astral.txt\" \"r\"))");
+  ExpectPrinted(fx.in, row, "(list (read-char f) (read-char f) (read-char f))", "(65536 122 nil)");
   Run(fx.in, "(close f)");
   ExpectError(fx.in, row, "(read-char f)");
   ExpectError(fx.in, row, "(read-char 5)");
