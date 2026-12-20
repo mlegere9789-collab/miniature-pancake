@@ -7,10 +7,10 @@
   "dino8-app/src/geom/Remesh.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 91,
- "killed": 75,
+ "mutants": 95,
+ "killed": 80,
  "equivalent": 14,
- "unjustified_survivors": 2,
+ "unjustified_survivors": 1,
  "mutants_list": [
   {
    "id": "0110_882_0",
@@ -337,8 +337,8 @@
   {
    "id": "c0110_865_1",
    "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: the two ends of the cheapest edge are replaced by the vertex at the reference optimum, the other ten vertices stay where they were",
    "equivalent": null
   },
   {
@@ -631,8 +631,8 @@
   {
    "id": "0110_865_9",
    "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: the two ends of the cheapest edge are replaced by the vertex at the reference optimum, the other ten vertices stay where they were",
    "equivalent": null
   },
   {
@@ -647,6 +647,34 @@
    "desc": "\\+\\+: ++edgeUse[{a, b}]; -> --edgeUse[{a, b}];",
    "killed": true,
    "first_failure": "FAILED: flat sheet to 100 triangles with the boundary kept: exactly the target, still flat, area 64",
+   "equivalent": null
+  },
+  {
+   "id": "d0110_906_0",
+   "desc": " != : if (c.va != version[static_cast<size_t>(c.a)] || c.vb != version[stati -> if (c.va == version[static_cast<size_t>(c.a)] || c.vb != version[stati",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "d0110_958_1",
+   "desc": "delete: m.ComputeVertexNormals(); -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "d0110_939_2",
+   "desc": "\\b2\\b(?![.e]): if (f[0] == f[1] || f[1] == f[2] || f[0] == f[2]) { alive_f[static_cas -> if (f[0] == f[1] || f[1] == f[3] || f[0] == f[2]) { alive_f[static_cas",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "d0110_815_6",
+   "desc": "\\+\\+: Quadric& operator+=(const Quadric& o) { for (int i = 0; i < 10; ++i) a -> Quadric& operator+=(const Quadric& o) { for (int i = 0; i < 10; --i) a",
+   "killed": true,
+   "first_failure": "exit -11",
    "equivalent": null
   }
  ]

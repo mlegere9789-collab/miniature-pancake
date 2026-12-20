@@ -8,9 +8,9 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 31,
- "killed": 25,
+ "killed": 26,
  "equivalent": 5,
- "unjustified_survivors": 1,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "h1",
@@ -162,8 +162,8 @@
   {
    "id": "b0276_2121_5",
    "desc": "\\bcontinue;: if (!fn.Unitize()) continue; -> if (!fn.Unitize()) break;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: a zero-area triangle in front of the faces changes nothing: every octahedron vertex still moves by d sqrt 3",
    "equivalent": null
   },
   {

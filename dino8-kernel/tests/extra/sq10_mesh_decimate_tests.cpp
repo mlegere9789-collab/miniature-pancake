@@ -30,6 +30,7 @@ D8_EXTRA_TEST(Sq10MeshDecimateToQuarterAndThreeQuartersKeepsTheSphere) {
     const Mesh out = dino8::app::remesh::Decimate(sphere, target, false);
     const int got = out.raw().m_F.Count();
     d8test::Check(got == target, W("ratio %.2f: %.0f faces, exactly the target (every collapse of a closed mesh removes two faces)", ratio, got));
+    d8test::Check(out.raw().HasFaceNormals() && out.raw().HasVertexNormals(), W("ratio %.2f: the result carries face and vertex normals for display", ratio));
     const Counts c = CountsOf(out);
     d8test::Check(ClosedAndConsistent(out), W("ratio %.2f: closed, every edge once forward once backward", ratio));
     d8test::Check(c.Euler() == 2, W("ratio %.2f: Euler characteristic 2 (V %.0f)", ratio, c.v));

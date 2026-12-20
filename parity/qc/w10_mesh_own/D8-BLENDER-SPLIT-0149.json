@@ -8,9 +8,9 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 35,
- "killed": 30,
+ "killed": 32,
  "equivalent": 3,
- "unjustified_survivors": 2,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "v1",
@@ -141,8 +141,8 @@
   {
    "id": "b0149_2067_0",
    "desc": "\\b0\\b(?!\\.): for (size_t i = 0; i < faces.size(); ++i) roots.insert(dsu.Find(static -> for (size_t i = 1; i < faces.size(); ++i) roots.insert(dsu.Find(static",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: a fin that is face 0: the two end vertices of the edge it is glued to",
    "equivalent": null
   },
   {
@@ -162,8 +162,8 @@
   {
    "id": "b0149_2053_5",
    "desc": "\\b2\\b(?![.e]): if (faces.size() < 2) continue; -> if (faces.size() < 3) continue;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: two triangles meeting only at vertex 0: a vertex with two faces and two fans is listed",
    "equivalent": null
   },
   {

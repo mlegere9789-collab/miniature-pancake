@@ -8,9 +8,9 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 40,
- "killed": 33,
- "equivalent": 5,
- "unjustified_survivors": 2,
+ "killed": 34,
+ "equivalent": 6,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "g1",
@@ -171,7 +171,7 @@
    "desc": "delete: raw.m_FN.Destroy(); -> ;",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "face normals are reported present only when their count equals the face count, which every split of a quad changes; the stale ones are invisible"
   },
   {
    "id": "b0141_1957_20",
@@ -183,8 +183,8 @@
   {
    "id": "b0141_1955_22",
    "desc": "\\b2\\b(?![.e]): const double m02 = std::min(min_angle(P(0), P(1), P(2)), min_angle(P(0 -> const double m02 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(0",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: beauty on quad (-1,3) ... : the diagonal with the larger smallest angle",
    "equivalent": null
   },
   {

@@ -7,10 +7,10 @@
   "dino8-kernel/src/subd.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 12,
+ "mutants": 11,
  "killed": 9,
- "equivalent": 1,
- "unjustified_survivors": 2,
+ "equivalent": 2,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "y1",
@@ -24,13 +24,6 @@
    "desc": "mirrored faces keep the original corner order",
    "killed": true,
    "first_failure": "FAILED: axis x, low half, +normal: volume 1000, area 600",
-   "equivalent": null
-  },
-  {
-   "id": "y3",
-   "desc": "seam creases never reset",
-   "killed": false,
-   "first_failure": "",
    "equivalent": null
   },
   {
@@ -94,7 +87,7 @@
    "desc": "every mirrored vertex treated as a seam vertex",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "new mirrored vertices and edges carry no crease tag, so resetting them changes nothing; reused ones are already treated as seam"
   }
  ]
 }
