@@ -108,6 +108,9 @@ D8_EXTRA_TEST(Sq12DraftingMacroDiesel) {
   s12::ExpandMacroDiesel(toggle, host);
   d8test::Check(vars == before, "evaluating changes nothing in the state");
   d8test::Check(s12::ExpandMacroDiesel("$M=", host).text.empty() && s12::ExpandMacroDiesel("$M=;X", host).text == ";X", "an empty expression gives nothing");
+  // the expression ends at the FIRST space, semicolon or backslash even when that is its first character: the call after it stays text
+  d8test::Check(s12::ExpandMacroDiesel("$M= $(+,1,2)", host).text == " $(+,1,2)" && s12::ExpandMacroDiesel("$M=;$(+,1,2)", host).text == ";$(+,1,2)" && s12::ExpandMacroDiesel("$M=\\$(+,1,2)", host).text == "\\$(+,1,2)",
+                "a separator right after $M= gives an empty expression and the rest stays text");
 }
 
 // D8-AUTOCAD-CMDLINE-0129: a menu item name is evaluated each time the menu is shown; after the DIESEL calls are replaced a leading "~"
