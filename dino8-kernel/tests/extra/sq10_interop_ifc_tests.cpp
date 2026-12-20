@@ -614,7 +614,8 @@ D8_EXTRA_TEST(Sq10InteropIfcVisibleOnly) {
 //  x6 the file description names the schema's default view definition: IFC4 CoordinationView, IFC2x3 CoordinationView_V2.0, or the model's own text;
 //  x7 every #ref resolves and the GlobalIds are valid and unique in both;
 //  x8 the entity ids of one schema's file are a permutation-free 1..N sequence (no gaps);
-//  x9 the same model gives the same bytes twice (determinism).
+//  x9 the same model gives the same bytes twice (determinism);
+//  x10 the spatial hierarchy: Project aggregates Site, Site aggregates Building, Building aggregates the storeys in order, each storey contains exactly its own elements.
 // ============================================================================================================================================
 D8_EXTRA_TEST(Sq10InteropIfcSchemaChoiceLayouts) {
   IfcModelSpec m;
@@ -696,6 +697,36 @@ D8_EXTRA_TEST(Sq10InteropIfcSchemaChoiceLayouts) {
   for (int id : IdsOf(f23.ents, "IFCSTYLEDITEM")) {
     const std::vector<int> sty = RefList(f23.ents.at(id).args[1]);
     d8test::Check(sty.size() == 1 && f23.ents.at(sty[0]).name == "IFCPRESENTATIONSTYLEASSIGNMENT", "schema: the styled item of 2x3 points at the assignment, not at the style (x3)");
+  }
+
+  // x10: the spatial hierarchy in both schemas: Project -> Site -> Building -> (L1, L2), each storey containing its own four elements.
+  for (const File* f : {&f4, &f23}) {
+    const std::vector<int> proj = IdsOf(f->ents, "IFCPROJECT"), site = IdsOf(f->ents, "IFCSITE"), bld = IdsOf(f->ents, "IFCBUILDING"), sto = IdsOf(f->ents, "IFCBUILDINGSTOREY");
+    bool chain = proj.size() == 1 && site.size() == 1 && bld.size() == 1 && sto.size() == 2;
+    int p2s = 0, s2b = 0, b2s = 0;
+    for (int id : IdsOf(f->ents, "IFCRELAGGREGATES")) {
+      const Entity& r = f->ents.at(id);
+      const int from = RefId(r.args[4]);
+      const std::vector<int> to = RefList(r.args[5]);
+      if (chain && from == proj[0] && to == std::vector<int>({site[0]})) ++p2s;
+      if (chain && from == site[0] && to == std::vector<int>({bld[0]})) ++s2b;
+      if (chain && from == bld[0] && to == std::vector<int>({sto[0], sto[1]})) ++b2s;
+    }
+    d8test::Check(chain && p2s == 1 && s2b == 1 && b2s == 1, "schema: project aggregates the site, the site the building, the building the storeys L1 and L2 in order (x10)");
+    bool contained = chain;
+    for (size_t k = 0; contained && k < 2; ++k) {
+      int found = 0;
+      for (int id : IdsOf(f->ents, "IFCRELCONTAINEDINSPATIALSTRUCTURE")) {
+        const Entity& r = f->ents.at(id);
+        if (RefId(r.args[5]) != sto[k]) continue;
+        ++found;
+        const std::vector<int> els = RefList(r.args[4]);
+        contained = contained && els.size() == 4 && f->ents.at(els[0]).name == "IFCWALL" && f->ents.at(els[1]).name == "IFCSLAB" && f->ents.at(els[2]).name == "IFCCOLUMN" && f->ents.at(els[3]).name == "IFCBEAM";
+      }
+      contained = contained && found == 1;
+    }
+    d8test::Check(contained && Unquote(f->ents.at(sto[0]).args[2]) == "L1" && Unquote(f->ents.at(sto[1]).args[2]) == "L2",
+                  "schema: each storey contains exactly its wall, slab, column and beam in order, in one containment relation (x10)");
   }
 
   // x4: same content counts.
