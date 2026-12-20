@@ -6,6 +6,7 @@
 // Oracle: folders and file paths are written out literally for each spelling of a path; colour lines are the hex text of the colours; the grid line
 // pattern is k mod n; the highlight is round((opacity x selection + (100 - opacity) x object) / 100) per channel, worked out by hand in the comments.
 #include <string>
+#include <vector>
 
 #include "dino8/kernel/ux_prefs.h"
 #include "test_registry.h"
@@ -135,6 +136,45 @@ D8_EXTRA_TEST(Sq12UxColourBackground) {
   bad.replace(bad.find("colour.background=#") + 19, 6, "12345G");
   d8test::Check(refuses(bad), "a colour that is not hex is refused");
   d8test::Check(refuses("colour.background\n" + good.substr(good.find('\n') + 1)), "a line without = is refused");
+  // Every one of the eleven lines is required: leaving out any single one refuses the whole text.
+  {
+    std::vector<std::string> lines;
+    size_t at = 0;
+    while (at < good.size()) {
+      const size_t nl = good.find('\n', at);
+      lines.push_back(good.substr(at, nl - at));
+      at = nl + 1;
+    }
+    bool each_required = lines.size() == 11;
+    for (size_t skip = 0; skip < lines.size(); ++skip) {
+      std::string t;
+      for (size_t i = 0; i < lines.size(); ++i) if (i != skip) t += lines[i] + "\n";
+      each_required = each_required && refuses(t);
+    }
+    d8test::Check(each_required, "leaving out any one of the eleven saved lines refuses the text");
+    // Numbers must be digits only: a trailing letter, a sign, a blank value or a ten digit number refuses it.
+    bool digits = true;
+    for (const char* key : {"grid.thick_every=", "selection.translucent=", "selection.opacity="}) {
+      for (const char* bad_value : {"5x", "-1", "", "+5", "1.5", "12345678901"}) {
+        std::string t;
+        for (const std::string& l : lines) t += (l.rfind(key, 0) == 0 ? std::string(key) + bad_value : l) + "\n";
+        digits = digits && refuses(t);
+      }
+    }
+    d8test::Check(digits, "a thick interval, flag or opacity that is not plain digits (5x, -1, empty, +5, 1.5, 12345678901) refuses the text");
+    // Blank lines anywhere are fine: every setting after one is still read.
+    std::string spaced;
+    for (const std::string& l : lines) spaced += l + "\n\n";
+    DisplayColours withblank;
+    d8test::Check(DisplayColours::FromText(spaced, withblank) && withblank.ToText() == good, "blank lines between the saved lines are skipped and all eleven settings are read");
+  }
+  // By default the drawing area is lighter than the thin grid lines, and the thin lines lighter than the thick ones (a light drawing area with heavier dark lines).
+  {
+    const DisplayColours dflt;
+    auto sum = [](Rgb c) { return static_cast<int>(c.r) + c.g + c.b; };
+    d8test::Check(sum(dflt.Background()) > sum(dflt.ThinGridLine()) && sum(dflt.ThinGridLine()) > sum(dflt.ThickGridLine()), "by default the background is lighter than the thin grid lines and the thin lines are lighter than the thick ones");
+    d8test::Check(dflt.LockedObject() != dflt.Background() && dflt.SelectionColour() != dflt.Background() && dflt.LockedObject() != dflt.SelectionColour(), "and the locked and selection colours differ from the background and from each other");
+  }
 }
 
 D8_EXTRA_TEST(Sq12UxColourThickGridLines) {
@@ -223,6 +263,13 @@ D8_EXTRA_TEST(Sq12UxColourTranslucentSelection) {
   // Per channel: selection (200, 100, 0) over object (0, 100, 255) at 50: (100, 100, 127.5 -> 128).
   d.SetSelectionColour(C(0xC86400));
   d8test::Check(d.Highlighted(C(0x0064FF)) == C(0x646480), "channels are mixed one by one: (200,100,0) over (0,100,255) gives (100,100,128)");
+  // Rounding at the other edge: 49 percent of 1 over 0 is 0.49 and rounds down to 0 (a constant of 51 instead of 50 would give 1).
+  d.SetSelectionColour(C(0x010101));
+  d.SetSelectionOpacity(49);
+  d8test::Check(d.Highlighted(C(0x000000)) == C(0x000000), "49 percent of 1 over 0 is 0.49: rounded down to 0");
+  d.SetSelectionColour(C(0xFFFFFF));
+  d.SetSelectionOpacity(50);
+  d.SetSelectionColour(C(0xC86400));
   // Opacity 0 shows the object, 100 the selection colour.
   d8test::Check(d.SetSelectionOpacity(0) && d.Highlighted(C(0x0064FF)) == C(0x0064FF), "opacity 0 percent leaves the object colour");
   d8test::Check(d.SetSelectionOpacity(100) && d.Highlighted(C(0x0064FF)) == C(0xC86400), "opacity 100 percent is the selection colour");

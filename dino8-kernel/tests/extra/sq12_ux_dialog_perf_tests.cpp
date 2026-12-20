@@ -357,6 +357,7 @@ D8_EXTRA_TEST(Sq12UxSnapIndexEdgesTiesAndMoves) {
   d8test::Check(idx.Query(Point3d(0, 0, 0), 5.0) && idx.Query(Point3d(0, 0, 0), 5.0)->id == 7 && idx.Query(Point3d(0, 0, 0), 5.0)->distance == 5.0, "a point at distance exactly 5 (3-4-5) is hit by radius 5");
   d8test::Check(!idx.Query(Point3d(0, 0, 0), 4.999), "but not by 4.999");
   d8test::Check(!idx.Query(Point3d(0, 0, 0), -1.0), "a negative radius hits nothing");
+  d8test::Check(!idx.Query(Point3d(3, 4, 0), -1.0) && idx.LastExamined() == 0, "and looks at no point at all, even with the cursor on a point");
   d8test::Check(idx.Query(Point3d(3, 4, 0), 0.0) && idx.Query(Point3d(3, 4, 0), 0.0)->distance == 0.0, "radius 0 on the point hits");
   d8test::Check(!idx.Query(Point3d(0, 0, 3), 5.0), "(3, 4, 0) from (0, 0, 3) is sqrt(34) = 5.83 away: out of radius 5");
   d8test::Check(idx.Query(Point3d(0, 0, 3), 5.84) && idx.Query(Point3d(0, 0, 3), 5.84)->id == 7, "and in radius 5.84");
