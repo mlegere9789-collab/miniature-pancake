@@ -238,6 +238,16 @@ inline const std::vector<Def>& Table() {
       MkReal("DISTANCE", 0).Ro(),
       MkReal("AREA", 0).Ro(),
       MkReal("PERIMETER", 0).Ro(),
+      // Associativity of new dimensions (D8-AUTOCAD-SYSVAR-0005), the text mirror switch (D8-AUTOCAD-SYSVAR-0008), the default offset
+      // (D8-AUTOCAD-SYSVAR-0012), the 3D object snap projection (D8-AUTOCAD-SNAP-0049) and the polygon side count (D8-AUTOCAD-CENSUS-0487).
+      MkInt("DIMASSOC", 2).Min(0).Max(2).Saved(),
+      MkInt("MIRRTEXT", 0).Min(0).Max(1).Saved(),
+      MkReal("OFFSETDIST", -1),
+      MkInt("OFFSETGAPTYPE", 0).Min(0).Max(2),
+      MkInt("OSNAPZ", 0).Min(0).Max(2),
+      MkReal("ELEV", 0),
+      MkInt("POLYSIDES", 4).Min(3).Max(1024),
+      MkReal("UCSAXISANG", 90),
   };
   return t;
 }
