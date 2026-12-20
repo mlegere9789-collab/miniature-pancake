@@ -517,12 +517,22 @@ D8_EXTRA_TEST(Sq10InteropIfcClassOverride) {
   IfcElementSpec f1 = Elem(IfcElementKind::Wall, "F1", 1, 1, 1), f2 = Elem(IfcElementKind::Wall, "F2", 1, 1, 1);
   f1.ifc_class = "IfcFooting";
   f2.ifc_class = "IfcProxy";
-  s23.elements = {f1, f2};
+  IfcElementSpec f3 = Elem(IfcElementKind::Slab, "F3", 1, 1, 1), f4 = Elem(IfcElementKind::Wall, "F4", 1, 1, 1), f5 = Elem(IfcElementKind::Column, "F5", 1, 1, 1), f6 = Elem(IfcElementKind::Beam, "F6", 1, 1, 1);
+  f3.ifc_class = "IfcPlate";                     // 8 attributes in IFC2x3 (no PredefinedType)
+  f4.ifc_class = "IfcCovering";                  // 9 attributes, PredefinedType unset
+  f5.ifc_class = "IfcBuildingElementProxy";      // 9 attributes, CompositionType unset
+  f6.ifc_class = "IfcMember";                    // 8 attributes
+  s23.elements = {f1, f2, f3, f4, f5, f6};
   m23.storeys.push_back(s23);
   std::vector<std::string> rep23;
   const File g = ParseText(WriteIfc4(m23, &rep23));
-  d8test::Check(g.ok && ElementCount(g.ents) == 2 && Count(g.ents, "IFCFOOTING") == 0 && Count(g.ents, "IFCWALL") == 2 && rep23.size() == 2,
+  d8test::Check(g.ok && LayoutConforms(g, IfcSchema::Ifc2x3) && ElementCount(g.ents) == 6 && Count(g.ents, "IFCFOOTING") == 0 && Count(g.ents, "IFCWALL") == 2 && rep23.size() == 2,
                 "override: in IFC2x3 IfcFooting is refused like an unknown class: both elements stay IfcWall and both are reported (o6)");
+  auto cls = [&](const char* n) { return g.ok ? g.ents.at(ElementId(g.ents, n)).name : std::string("?"); };
+  auto nargs = [&](const char* n) { return g.ok ? g.ents.at(ElementId(g.ents, n)).args.size() : size_t(0); };
+  d8test::Check(cls("F3") == "IFCPLATE" && nargs("F3") == 8 && cls("F4") == "IFCCOVERING" && nargs("F4") == 9 && g.ents.at(ElementId(g.ents, "F4")).args[8] == "$" && cls("F5") == "IFCBUILDINGELEMENTPROXY" &&
+                    nargs("F5") == 9 && g.ents.at(ElementId(g.ents, "F5")).args[8] == "$" && cls("F6") == "IFCMEMBER" && nargs("F6") == 8,
+                "override: in IFC2x3 IfcPlate and IfcMember have 8 attributes, IfcCovering and IfcBuildingElementProxy 9 with the last unset (o1, o4)");
 }
 
 // ============================================================================================================================================
@@ -941,6 +951,17 @@ D8_EXTRA_TEST(Sq10InteropIfcSplitAtStoreys) {
   d8test::Check(sh.size() == 3 && sh[0].name == "L3" && sh[0].elements.size() == 1 && Near(sh[0].elements[0].origin.z, 6.0) && sh[1].elements.size() == 1 && Near(sh[1].elements[0].origin.z, 0.0) &&
                     sh[2].elements.size() == 1 && Near(sh[2].elements[0].origin.z, 3.0),
                 "split: with storeys listed 6, 0, 3 the pieces land in the storeys of their elevations (k2, k5)");
+
+  // Two storeys at the same elevation 3: the column is cut once there, not twice.
+  IfcStoreySpec l2b = l2;
+  l2b.name = "L2b";
+  l2b.elements.clear();
+  IfcStoreySpec l1d = l1;
+  l1d.elements = {col};
+  const std::vector<IfcStoreySpec> dup = IfcSplitAtStoreys({l1d, l2, l2b, l3});
+  size_t dup_pieces = 0;
+  for (const IfcStoreySpec& st2 : dup) dup_pieces += st2.elements.size();
+  d8test::Check(dup_pieces == 3, "split: with two storeys at the same elevation 3 the column 0..9 is cut into three pieces, not four (k1)");
 
   // k6, k7, k8 through the file.
   IfcModelSpec m;

@@ -346,6 +346,7 @@ D8_EXTRA_TEST(Sq10InteropIfcPropertyMapping) {
       {"a set without a name", "set : wall\n  P = label X\n", "line 1"},
       {"an unknown kind", "set A: wall, door\n  P = label X\n", "line 1"},
       {"an empty kind", "set A: wall,\n  P = label X\n", "line 1"},
+      {"* together with another kind", "set A: *, wall\n  P = label X\n", "line 1"},
       {"an unknown type", "set A: *\n  P = int X\n", "line 2"},
       {"a property without a parameter", "set A: *\n  P = label\n", "line 2"},
       {"a property without a name", "set A: *\n  = label X\n", "line 2"},
