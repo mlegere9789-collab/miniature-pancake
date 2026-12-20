@@ -136,6 +136,36 @@ D8_EXTRA_TEST(Sq12UxDialogEnterEscapeTabRules) {
   o = e.Press(DialogKey::Tab);
   o = e.Press(DialogKey::Tab);
   d8test::Check(o.target == "files", "and wraps from the last control (close) to the first (files)");
+  // A dialog whose very first control takes the focus: button "first" (not the default), multi-line field "memo", default button "ok".
+  // The first control counts like any other: Enter on it presses it, Space presses it, Tab goes to "memo", Shift+Tab wraps to "ok", and Tab from nothing lands on it.
+  auto make3 = [] {
+    DialogKeys d3;
+    d3.Add(C("first", ControlKind::Button));
+    d3.Add(C("memo", ControlKind::TextMulti));
+    d3.Add(C("ok", ControlKind::Button, true, true, true));
+    return d3;
+  };
+  DialogKeys f3 = make3();
+  o = f3.Press(DialogKey::Tab);
+  d8test::Check(o.action == A::MoveFocus && o.target == "first" && f3.Focused() == "first", "Tab from nothing focuses the very first control when it can take the focus");
+  o = f3.Press(DialogKey::Enter);
+  d8test::Check(o.action == A::Press && o.target == "first", "Enter on the first control (a button that is not the default) presses it");
+  o = f3.Press(DialogKey::Space);
+  d8test::Check(o.action == A::Press && o.target == "first", "Space on the first control presses it");
+  o = f3.Press(DialogKey::ShiftTab);
+  d8test::Check(o.action == A::MoveFocus && o.target == "ok", "Shift+Tab from the first control wraps to the last (ok)");
+  o = f3.Press(DialogKey::Tab);
+  d8test::Check(o.target == "first", "and Tab from the last wraps back to the first");
+  o = f3.Press(DialogKey::Tab);
+  d8test::Check(o.target == "memo", "Tab from the first control goes to the second (memo)");
+  o = f3.Press(DialogKey::Enter);
+  d8test::Check(o.action == A::InsertLineBreak && o.target == "memo", "Enter in the multi-line field inserts a line break");
+  DialogKeys g3 = make3();
+  g3.SetFocus("first");
+  d8test::Check(g3.Press(DialogKey::Escape).action == A::Cancel && g3.Focused() == "first", "Escape on the first control cancels");
+  DialogKeys m3 = make3();
+  m3.SetFocus("memo");
+  d8test::Check(m3.Press(DialogKey::Enter).action == A::InsertLineBreak, "a multi-line field in the middle behaves the same");
   // A dialog whose only default is hidden, and one with none: Enter has nothing to accept.
   DialogKeys nod;
   nod.Add(C("a", ControlKind::TextLine));
@@ -168,7 +198,7 @@ D8_EXTRA_TEST(Sq12UxDialogEnterEscapeTabRules) {
 
 D8_EXTRA_TEST(Sq12UxPerfGateSlowdownLimit) {
   using B = BenchTiming;
-  d8test::Check(MedianSeconds({}) == 0.0 && MedianSeconds({3.0}) == 3.0 && MedianSeconds({5, 1, 3}) == 3.0 && MedianSeconds({4, 1, 3, 2}) == 2.5 && MedianSeconds({1, 1, 1, 1, 100}) == 1.0, "medians: empty 0, one value, odd count, even count (mean of the middle two), outlier ignored");
+  d8test::Check(MedianSeconds({}) == 0.0 && MedianSeconds({3.0}) == 3.0 && MedianSeconds({5, 1, 3}) == 3.0 && MedianSeconds({4, 1, 3, 2}) == 2.5 && MedianSeconds({1, 1, 1, 1, 100}) == 1.0 && MedianSeconds({5, 1, 4, 2, 3}) == 3.0 && MedianSeconds({9, 2, 7, 1, 8, 3, 6}) == 6.0, "medians: empty 0, one value, odd counts (3, 5, 7: the middle one after sorting), even count (mean of the middle two), outlier ignored");
   const std::vector<B> base = {{"mesh.boolean", {1.0, 1.0, 1.0}}, {"nurbs.eval", {2.0, 2.0, 2.0}}};
   // Exactly 5 percent slower passes; just over fails.
   auto run = [&](double a, double b) { return std::vector<B>{{"mesh.boolean", {a, a, a}}, {"nurbs.eval", {b, b, b}}}; };
@@ -197,6 +227,14 @@ D8_EXTRA_TEST(Sq12UxPerfGateSlowdownLimit) {
   d8test::Check(!r.pass && r.missing.size() == 1 && r.missing[0] == "nurbs.eval" && r.slower.empty(), "a run without nurbs.eval fails: a skipped benchmark cannot hide a slowdown");
   r = CheckRegression(base, {{"mesh.boolean", {1.0}}, {"nurbs.eval", {}}});
   d8test::Check(!r.pass && r.missing.size() == 1 && r.missing[0] == "nurbs.eval", "a benchmark with no timings counts as missing");
+  // Every baseline benchmark is judged, also those after a missing one; a repeated name in a run counts with its first entry.
+  r = CheckRegression({{"a", {1.0}}, {"b", {1.0}}, {"c", {1.0}}}, {{"b", {1.0}}, {"c", {2.0}}});
+  d8test::Check(!r.pass && r.missing == std::vector<std::string>({"a"}) && r.slower.size() == 1 && r.slower[0].name == "c", "a missing benchmark does not stop the check: c, after the missing a, is still found slower");
+  r = CheckRegression({{"a", {1.0}}}, {{"a", {1.0}}, {"a", {9.0}}});
+  d8test::Check(r.pass && r.slower.empty(), "a benchmark that appears twice in a run counts with its first entry");
+  // The limit is strict to within a rounding error only: 5.00000001 percent fails.
+  r = CheckRegression({{"a", {1.0}}}, {{"a", {1.0500000001}}});
+  d8test::Check(!r.pass && r.slower.size() == 1, "1.0500000001 against 1.0 (5.00000001 percent) fails");
   // A new benchmark is reported and does not fail.
   r = CheckRegression(base, {{"mesh.boolean", {1.0}}, {"nurbs.eval", {2.0}}, {"brep.fillet", {50.0}}});
   d8test::Check(r.pass && r.added.size() == 1 && r.added[0] == "brep.fillet", "a benchmark that is not in the baseline is listed as added and does not fail");
@@ -211,6 +249,7 @@ D8_EXTRA_TEST(Sq12UxPerfGateSlowdownLimit) {
   d8test::Check(BaselineFromText(text, out) && out.size() == 2 && out[0].name == "a.b" && out[0].seconds.size() == 2 && out[0].seconds[0] == 0.1 && out[0].seconds[1] == 0.25 && out[1].name == "c" && out[1].seconds == std::vector<double>{3.0}, "the text reads back exactly");
   const std::vector<B> keep = {{"keep", {1.0}}};
   auto refused = [&keep](const std::string& s) { std::vector<B> o = keep; return !BaselineFromText(s, o) && o.size() == 1 && o[0].name == "keep"; };
+  d8test::Check(BaselineFromText("a=1\n\nb=2\n", out) && out.size() == 2 && out[0].name == "a" && out[1].name == "b" && out[1].seconds == std::vector<double>({2.0}), "a blank line between benchmarks is skipped, the lines after it are read");
   d8test::Check(refused("noequals\n") && refused("=1.0\n") && refused("a=1\na=2\n") && refused("a=x\n") && refused("a=1 2z\n") && refused("a=nan\n") && refused("a=inf\n"), "a line without =, an empty name, a repeated name, a non-number, nan or inf is refused");
 }
 

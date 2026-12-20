@@ -139,6 +139,11 @@ D8_EXTRA_TEST(Sq12UxDeltaCostFollowsTheChange) {
     // A key set and put back inside one edit is not a change.
     const auto back = d.Apply("back", {{Key(11), std::string(2, 'x')}, {Key(11), std::string(40, 'a')}});
     d8test::Check(back.entries == 0 && back.bytes == 0 && d.UndoDepth() == 3, ("a key changed and restored within one edit records nothing" + tag).c_str());
+    // An edit that mixes entries that do not change with one that does records only that one: 8 + 40 + 10 = 58 bytes, and undo restores it.
+    const std::uint64_t held = d.HistoryBytes();
+    const auto mixed = d.Apply("mixed", {{Key(9), std::string(40, 'a')}, {Key(12), std::string(10, 'z')}, {Key(13), std::string(40, 'a')}});
+    d8test::Check(mixed.entries == 1 && mixed.bytes == 58 && d.HistoryBytes() == held + 58 && d.UndoDepth() == 4 && d.Contents().at(Key(12)) == std::string(10, 'z'), ("an edit mixing unchanged entries with one change records only that change" + tag).c_str());
+    d8test::Check(d.Undo() && d.Contents().at(Key(12)) == std::string(40, 'a') && d.Redo() && d.Contents().at(Key(12)) == std::string(10, 'z'), ("and undo and redo restore that entry" + tag).c_str());
   }
   // 1000 single-value edits in the large scene: the history is 1000 records of 8 + 40 + 40 = 88 bytes, not a multiple of the scene.
   DeltaDocument big;
