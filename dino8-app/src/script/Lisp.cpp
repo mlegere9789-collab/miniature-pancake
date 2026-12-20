@@ -2473,6 +2473,37 @@ struct Builtins {
       if (cps.size() != 1) { for (size_t k = seq.size(); k > 1; --k) std::ungetc(static_cast<unsigned char>(seq[k - 1]), f.fp); return Int(static_cast<unsigned char>(seq[0])); }
       return Int(cps[0]);
     };
+    // (write-char code [fd]): the character with this Unicode code (1 to 65536), as UTF-8, to the screen or to the file; returns the code.
+    t["write-char"] = [](Interp& in, List& a) {
+      NeedArgs("write-char", a, 1, 2);
+      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail("bad argument type: character code 1..65536 in write-char");
+      std::string text;
+      Utf8Append(text, static_cast<uint32_t>(a[0].i));
+      if (a.size() == 1) { in.Emit(text); return a[0]; }
+      if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[1], true) + " in write-char");
+      OpenFile& f = *in.files_[a[1].i];
+      if (!f.writable) Fail("bad argument: the file is not open for writing in write-char");
+      std::fputs(text.c_str(), f.fp);
+      return a[0];
+    };
+    // (read-line fd): the next line without its terminator (LF or CR LF); nil at the end of the file.
+    t["read-line"] = [](Interp& in, List& a) {
+      NeedArgs("read-line", a, 1, 1);
+      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[0], true) + " in read-line");
+      OpenFile& f = *in.files_[a[0].i];
+      if (!f.readable) Fail("bad argument: the file is not open for reading in read-line");
+      std::string line;
+      bool any = false;
+      int c;
+      while ((c = std::fgetc(f.fp)) != EOF) {
+        any = true;
+        if (c == '\n') break;
+        line += static_cast<char>(c);
+      }
+      if (!any) return Nil();
+      if (!line.empty() && line.back() == '\r') line.pop_back();
+      return Str(line);
+    };
     t["vl-file-size"] = [](Interp& in, List& a) {
       NeedArgs("vl-file-size", a, 1, 1);
       namespace fs = std::filesystem;
