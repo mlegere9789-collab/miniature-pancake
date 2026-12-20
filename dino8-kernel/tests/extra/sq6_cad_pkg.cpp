@@ -59,6 +59,27 @@ D8_EXTRA_TEST(Sq6CadSheetSetArchive) {
   const c2::ArchiveResult inside = c2::ArchiveSheetSet(base.string(), sheets, deps, (base / "out").string());
   const c2::ArchiveResult nobase = c2::ArchiveSheetSet((root / "nope").string(), sheets, deps, (root / "archive4").string());
   d8test::Check(!inside.ok && inside.copied.empty() && !fs::exists(base / "out") && !nobase.ok && !fs::exists(root / "archive4"), "archive: a destination inside the sheet set folder and a base folder that does not exist are refused");
+  // H7 hardening. Oracles by hand (clauses of the row, expectations written before the code runs).
+  // (1) A destination that exists but holds nothing is fine ("already holds files" is the refusal): with fonts/f.shx back, archiving all four files into the empty folder archive5 copies them.
+  // (2) A destination that only shares a name prefix with the sheet set folder is not inside it: set2 next to set is allowed.
+  // (3) The transmittal lists the sheets in the order given: with sub/B.dwg first, then A.dwg, where B needs refs/x.dwg and fonts/f.shx and A needs refs/x.dwg, the text is "Transmittal", "sub/B.dwg", "  needs fonts/f.shx",
+  //     "  needs refs/x.dwg", "A.dwg", "  needs refs/x.dwg", "Files in package: 4" (sub/B, A, fonts/f, refs/x: the shared need counts once).
+  // (4) Only the needs of the sheets being archived come along: an entry for another drawing, other.dwg, with needs refs/x.dwg adds nothing when only A.dwg is archived: copied is {A.dwg} alone and refs/x.dwg is absent.
+  Wr(base / "fonts" / "f.shx", "FF");
+  const fs::path empty_dest = root / "archive5";
+  fs::create_directories(empty_dest);
+  const c2::ArchiveResult into_empty = c2::ArchiveSheetSet(base.string(), sheets, deps, empty_dest.string());
+  d8test::Check(into_empty.ok && into_empty.copied.size() == 4 && Rd(empty_dest / "fonts" / "f.shx") == "FF" && Rd(empty_dest / "archive_manifest.txt") == "A.dwg 3\nfonts/f.shx 2\nrefs/x.dwg 5\nsub/B.dwg 4\n", "archive: a destination folder that exists but is empty is accepted");
+  const fs::path sibling = root / "set2";
+  const c2::ArchiveResult next_to = c2::ArchiveSheetSet(base.string(), sheets, deps, sibling.string());
+  d8test::Check(next_to.ok && next_to.copied.size() == 4 && fs::exists(sibling / "A.dwg"), "archive: a folder next to the sheet set folder whose name starts with the same letters is not inside it");
+  const std::map<std::string, std::vector<std::string>> two_needs = {{"sub/B.dwg", {"refs/x.dwg", "fonts/f.shx"}}, {"A.dwg", {"refs/x.dwg"}}};
+  d8test::Check(c2::TransmittalReport({"sub/B.dwg", "A.dwg"}, two_needs) == "Transmittal\nsub/B.dwg\n  needs fonts/f.shx\n  needs refs/x.dwg\nA.dwg\n  needs refs/x.dwg\nFiles in package: 4\n", "transmittal: the sheets stay in the order given and a shared need counts once");
+  const std::map<std::string, std::vector<std::string>> with_other = {{"other.dwg", {"refs/x.dwg"}}};
+  const fs::path dest6 = root / "archive6";
+  const c2::ArchiveResult only_a = c2::ArchiveSheetSet(base.string(), {"A.dwg"}, with_other, dest6.string());
+  d8test::Check(only_a.ok && only_a.copied.size() == 1 && only_a.copied[0] == "A.dwg" && !fs::exists(dest6 / "refs" / "x.dwg") && c2::TransmittalReport({"A.dwg"}, with_other) == "Transmittal\nA.dwg\nFiles in package: 1\n",
+                "archive: only the needs of the sheets being archived come along");
   fs::remove_all(root);
 }
 
