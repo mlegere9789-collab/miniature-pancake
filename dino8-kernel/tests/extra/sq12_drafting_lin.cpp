@@ -147,6 +147,12 @@ D8_EXTRA_TEST(Sq12DraftingLibrariesFromSupportPaths) {
   d8test::Check(s12::ParsePat("").empty() && s12::ParsePat("; nothing\n").empty() && s12::ParsePat("45,0,0,0,1\n").empty(), "no text, only a comment, a row without a name: nothing loads");
   d8test::Check(s12::ParsePat("*A\r\n0,0,0,0,1\r\n").size() == 1 && s12::ParsePat("*A\n0,0,0,0,1").size() == 1 && s12::ParsePat("*A\n 0 , 0 ,0, 0 ,1 \n").size() == 1, "line ends, a missing final line end and blanks are fine");
   {
+    const std::vector<s12::HatchPattern> ind = s12::ParsePat("   ; indented comment\n  *INDENT, x\n  0,0,0,0,1\n   \n\r\n");
+    d8test::Check(ind.size() == 1 && ind[0].name == "INDENT" && ind[0].description == "x" && ind[0].lines.size() == 1, "indented comment, indented header and row, blank lines: one pattern INDENT with one row");
+    const std::vector<s12::HatchPattern> mid = s12::ParsePat("*C1\n; inside\n0,0,0,0,1\n\n; again\n90,0,0,0,2\n");
+    d8test::Check(mid.size() == 1 && mid[0].lines.size() == 2 && Near(mid[0].lines[1].angle_deg, 90) && Near(mid[0].lines[1].dy, 2), "a comment line and a blank line between the rows of a pattern are skipped");
+  }
+  {
     const s12::PatLine& d = pats[0].lines[0];
     const c2::P2 st = s12::PatStep(d);
     d8test::Check(Near(st.x, -0.70710678118, 1e-9) && Near(st.y, 0.70710678118, 1e-9), "45 degrees, (0,1): the step is (-0.7071, 0.7071)");
