@@ -298,9 +298,9 @@ D8_EXTRA_TEST(Sq12ScriptLisp0354VlSort) {
   ExpectError(in, row, "(vl-sort 5 '<)");
   ExpectError(in, row, "(vl-sort '(2 1) 5)");
   ExpectError(in, row, "(vl-sort '(2 1) 'nosuchfunctionxyz)");
-  ExpectError(in, row, "(vl-sort '(1 2))");
+  ExpectErrorHas(in, row, "(vl-sort '(1 2))", "too few arguments");
   ExpectError(in, row, "(vl-sort)");
-  ExpectError(in, row, "(vl-sort '(1 2) '< '<)");
+  ExpectErrorHas(in, row, "(vl-sort '(1 2) '< '<)", "too many arguments");
   ExpectPrinted(in, row, "(vl-sort '(2 1) '<)", "(1 2)");
 }
 
@@ -396,12 +396,12 @@ D8_EXTRA_TEST(Sq12ScriptLisp0312VlCatchAllErrorMessage) {
   // two different failures give two different messages
   ExpectNil(in, row, "(equal (vl-catch-all-error-message catchit) (vl-catch-all-error-message (vl-catch-all-apply 'error '(\"other\"))))");
   // not an error object
-  ExpectError(in, row, "(vl-catch-all-error-message 5)");
+  ExpectErrorHas(in, row, "(vl-catch-all-error-message 5)", "5 in vl-catch-all-error-message");
   ExpectError(in, row, "(vl-catch-all-error-message \"divide by zero\")");
   ExpectError(in, row, "(vl-catch-all-error-message nil)");
   ExpectError(in, row, "(vl-catch-all-error-message '(1))");
-  ExpectError(in, row, "(vl-catch-all-error-message)");
-  ExpectError(in, row, "(vl-catch-all-error-message catchit catchit)");
+  ExpectErrorHas(in, row, "(vl-catch-all-error-message)", "too few arguments");
+  ExpectErrorHas(in, row, "(vl-catch-all-error-message catchit catchit)", "too many arguments");
   ExpectStr(in, row, "(vl-catch-all-error-message catchit)", "divide by zero");
 }
 

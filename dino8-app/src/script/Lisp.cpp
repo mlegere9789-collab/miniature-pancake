@@ -1626,12 +1626,10 @@ struct Builtins {
       if (a.size() == 1 && op == '-') return Int(-acc);
       for (size_t k = 1; k < a.size(); ++k) {
         const long long x = a[k].i;
-        switch (op) {
-          case '+': acc += x; break;
-          case '-': acc -= x; break;
-          case '*': acc *= x; break;
-          case '/': if (x == 0) Fail("divide by zero"); acc /= x; break;
-        }
+        if (op == '+') acc += x;
+        else if (op == '-') acc -= x;
+        else if (op == '*') acc *= x;
+        else if (op == '/') { if (x == 0) Fail("divide by zero"); acc /= x; }
       }
       return Int(acc);
     }
@@ -1639,12 +1637,10 @@ struct Builtins {
     if (a.size() == 1 && op == '-') return Real(-acc);
     for (size_t k = 1; k < a.size(); ++k) {
       const double x = D(a[k]);
-      switch (op) {
-        case '+': acc += x; break;
-        case '-': acc -= x; break;
-        case '*': acc *= x; break;
-        case '/': if (x == 0) Fail("divide by zero"); acc /= x; break;
-      }
+      if (op == '+') acc += x;
+      else if (op == '-') acc -= x;
+      else if (op == '*') acc *= x;
+      else if (op == '/') { if (x == 0) Fail("divide by zero"); acc /= x; }
     }
     return Real(acc);
   }
@@ -1658,10 +1654,10 @@ struct Builtins {
       bool ok;
       if (IsNum(x) && IsNum(y)) {
         const double p = D(x), q = D(y);
-        ok = kind == 0 ? p == q : kind == 1 ? p != q : kind == 2 ? p < q : kind == 3 ? p > q : kind == 4 ? p <= q : p >= q;
+        ok = kind == 0 ? p == q : kind == 1 ? p != q : kind == 2 ? p < q : kind == 3 ? p > q : kind == 4 ? p <= q : kind == 5 && p >= q;
       } else if (x.t == Value::T::Str && y.t == Value::T::Str) {
         const int c = x.s.compare(y.s);
-        ok = kind == 0 ? c == 0 : kind == 1 ? c != 0 : kind == 2 ? c < 0 : kind == 3 ? c > 0 : kind == 4 ? c <= 0 : c >= 0;
+        ok = kind == 0 ? c == 0 : kind == 1 ? c != 0 : kind == 2 ? c < 0 : kind == 3 ? c > 0 : kind == 4 ? c <= 0 : kind == 5 && c >= 0;
       } else if (kind == 0 || kind == 1) {
         const bool eq = Equal(x, y);
         ok = kind == 0 ? eq : !eq;
@@ -1955,7 +1951,7 @@ struct Builtins {
         return std::array<double, 3>{u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]};
       };
       auto dot = [](const std::array<double, 3>& u, const std::array<double, 3>& v) { return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; };
-      if (!all3d) { d1[2] = d2[2] = w[2] = 0; }   // projected on the XY plane
+      if (!all3d) { d1[2] = d2[2] = 0; }   // projected on the XY plane
       const std::array<double, 3> n = cross(d1, d2);
       const double nn = dot(n, n), l1 = std::sqrt(dot(d1, d1)), l2 = std::sqrt(dot(d2, d2));
       if (l1 == 0 || l2 == 0 || std::sqrt(nn) <= eps * l1 * l2) return Nil();   // a point, or parallel / collinear lines

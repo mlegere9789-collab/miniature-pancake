@@ -166,6 +166,11 @@ D8_EXTRA_TEST(Sq12ScriptLisp0204Inters) {
   ExpectPoint(in, row, "(inters '(0 0 0) '(2 2 2) '(3 0 3) '(3 6 3) nil)", {3, 3, 3}, h);
   ExpectNil(in, row, "(inters '(0 0 0) '(1 0 0) '(0 0 1) '(1 0 1) nil)");
   ExpectPoint(in, row, "(inters '(0 0 5) '(4 4 5) '(0 4 5) '(4 0 5))", {2, 2, 5}, h);
+  // scale: the X axis from 0 to 100 and the line x = 50 lifted by a gap g (long lines, so the coplanarity test must scale with the figure). With g = 1e-6 the lines are
+  // skew (their distance is g, far above rounding noise) and give nil; with g = 1e-11 the gap is rounding noise for a figure of this size and the lines meet at (50 0 0).
+  // (The size of the noise band is the runtime's choice; the row statement only requires that skew lines do not meet.)
+  ExpectNil(in, row, "(inters '(0 0 0) '(100 0 0) '(50 -100 0.000001) '(50 100 0.000001))");
+  ExpectPoint(in, row, "(inters '(0 0 0) '(100 0 0) '(50 -100 1e-11) '(50 100 1e-11))", {50, 0, 0}, h);
   // a 2D point among them: projected on the XY plane (the lines of the skew example meet in the projection at (1 0))
   ExpectPoint(in, row, "(inters '(0 0 0) '(2 0 0) '(1 -1) '(1 1))", {1, 0}, h);
   ExpectPoint(in, row, "(inters '(0 0 0) '(2 0 0) '(1 -1 1) '(1 1))", {1, 0}, h);
