@@ -231,6 +231,19 @@ D8_EXTRA_TEST(Sq10BimSunPathDiagramForDateAndPlace) {
   const double hs = std::acos(-std::tan(-33.87 * kPi / 180.0) * std::tan(sr.decl * kPi / 180.0)) * 180.0 / kPi / 15.0;
   const double ns = 12.0 - sr.eqtime / 60.0 - 151.21 / 15.0 + 11.0;
   d8test::Check(Near(sy.sunriseHour, ns - hs, 0.03) && Near(sy.sunsetHour, ns + hs, 0.03), "path: Sydney sunrise and sunset in local time follow the sunrise equation");
+  // Hours just over and just under the horizon (52 N, 21 June): 2.5 degrees west the sun is 0.43 degree up at 04:00, 5 degrees east it is 0.43 degree down at 20:00.
+  const bim10::SunPathDiagram w1 = bim10::BuildSunPath(52.0, -2.5, 0.0, 2026, 6, 21, 12.0), e1 = bim10::BuildSunPath(52.0, 5.0, 0.0, 2026, 6, 21, 12.0);
+  d8test::Check(w1.hourly[4].above && w1.hourly[4].elevationDeg > 0.1 && w1.hourly[4].elevationDeg < 1.0 && !w1.hourly[3].above, "path: 0.43 degree above the horizon is above (04:00 at 2.5 W), 6 degrees below is not");
+  d8test::Check(!e1.hourly[20].above && e1.hourly[20].elevationDeg < -0.1 && e1.hourly[20].elevationDeg > -1.0 && e1.hourly[19].above, "path: 0.43 degree below the horizon is not above (20:00 at 5 E), 7 degrees above is");
+  // The clock zone only moves the local times: shifted so that sunrise falls 14 seconds after midnight, and sunset 18 seconds before 24:00, both are still found.
+  const double tzRise = -(g.sunriseHour - 0.004), tzSet = 23.995 - g.sunsetHour;
+  const bim10::SunPathDiagram early = bim10::BuildSunPath(lat, lon, tzRise, 2026, 6, 21, 12.0), late = bim10::BuildSunPath(lat, lon, tzSet, 2026, 6, 21, 12.0);
+  d8test::Check(Near(early.sunriseHour, 0.004, 2e-3) && early.sunriseHour > 0.0 && Near(early.sunsetHour, g.sunsetHour + tzRise, 2e-3), "path: a sunrise in the first minute after midnight is found, the sunset moves with the zone");
+  d8test::Check(Near(late.sunsetHour, 23.995, 2e-3) && late.sunsetHour < 24.0 && Near(late.sunriseHour, g.sunriseHour + tzSet, 2e-3), "path: a sunset in the last minute before 24:00 is found, the sunrise moves with the zone");
+  // 67 N on 21 June: the sun never gets lower than 67 + 23.44 - 90 = 0.44 degree above the horizon: polar day although it is under 1 degree at midnight; 67 S is polar night.
+  const bim10::SunPathDiagram edgeDay = bim10::BuildSunPath(67.0, 0.0, 0.0, 2026, 6, 21, 12.0), edgeNight = bim10::BuildSunPath(-67.0, 0.0, 0.0, 2026, 6, 21, 12.0);
+  d8test::Check(edgeDay.polarDay && !edgeDay.polarNight && std::isnan(edgeDay.sunriseHour) && std::isnan(edgeDay.sunsetHour) && edgeDay.hourly[0].above && edgeDay.hourly[0].elevationDeg < 1.0, "path: 67 N on 21 June is polar day (0.44 degree at midnight), no sunrise or sunset");
+  d8test::Check(edgeNight.polarNight && !edgeNight.polarDay && std::isnan(edgeNight.sunriseHour) && std::isnan(edgeNight.sunsetHour) && !edgeNight.hourly[12].above && edgeNight.hourly[12].elevationDeg > -1.0, "path: 67 S on 21 June is polar night (sun 0.44 degree below the horizon at noon)");
   // Polar day, polar night, equator.
   const bim10::SunPathDiagram pd = bim10::BuildSunPath(80.0, 0.0, 0.0, 2026, 6, 21, 12.0), pn = bim10::BuildSunPath(80.0, 0.0, 0.0, 2026, 12, 21, 12.0);
   d8test::Check(pd.ok && pd.polarDay && !pd.polarNight && std::isnan(pd.sunriseHour) && std::isnan(pd.sunsetHour), "path: 80 N on 21 June is polar day, no sunrise or sunset");
@@ -265,6 +278,8 @@ D8_EXTRA_TEST(Sq10BimPoleShadowForSolarStudy) {
   const bim10::ShadowTip n = bim10::PoleShadow(1.0, sunAt(0.0, 10.0));
   d8test::Check(n.valid && Near(n.length, 1.0 / std::tan(10.0 * kPi / 180.0), 1e-12) && Near(n.y, -n.length, 1e-12) && Near(n.azimuthDeg, 180.0, 1e-9), "shadow: sun in the north at 10 degrees throws a long shadow to the south, azimuth 180");
   d8test::Check(Near(bim10::PoleShadow(3.0, sunAt(0.0, 90.0)).length, 0.0, 1e-12) && bim10::PoleShadow(3.0, sunAt(0.0, 90.0)).valid, "shadow: sun at the zenith gives a valid shadow of length 0");
+  const bim10::ShadowTip low = bim10::PoleShadow(2.0, sunAt(90.0, 0.5));
+  d8test::Check(low.valid && Near(low.length, 229.17730025861923, 1e-9) && Near(low.x, -229.17730025861923, 1e-9), "shadow: a sun half a degree above the horizon throws a shadow of 2 / tan(0.5 degree) = 229.18 m");
   d8test::Check(!bim10::PoleShadow(2.0, sunAt(90.0, 0.0)).valid && !bim10::PoleShadow(2.0, sunAt(90.0, -10.0)).valid, "shadow: none with the sun on or below the horizon");
   d8test::Check(!bim10::PoleShadow(0.0, sunAt(90.0, 45.0)).valid && !bim10::PoleShadow(-1.0, sunAt(90.0, 45.0)).valid, "shadow: none for a pole of no height");
   d8test::Check(Near(bim10::PoleShadow(4.0, sunAt(90.0, 45.0)).length, 2.0 * e.length, 1e-12), "shadow: length is proportional to the height");
