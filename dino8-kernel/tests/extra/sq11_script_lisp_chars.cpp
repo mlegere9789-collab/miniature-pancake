@@ -184,6 +184,12 @@ D8_EXTRA_TEST(Sq11ScriptLisp0185Getkword) {
   c = run("Line Arc Circle", {"q", ""});
   ExpectNil(in, row, c);
   d8test::Check(si.prompts.size() == 2, "LISP-0185: an invalid entry then Enter gives nil after two prompts");
+  // initget bit 1 refuses an empty Enter: the call prompts again and returns the next valid entry
+  si.queue.assign({"", "Yes"});
+  si.prompts.clear();
+  Run(in, "(initget 1 \"Yes No\")");
+  ExpectStr(in, row, "(getkword \"Pick: \")", "Yes");
+  d8test::Check(si.prompts.size() == 2, "LISP-0185: with initget bit 1 an empty Enter prompts again");
   // no keywords registered: nil
   c = run("", {"Yes"});
   ExpectNil(in, row, c);

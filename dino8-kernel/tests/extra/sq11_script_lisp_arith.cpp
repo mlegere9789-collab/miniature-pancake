@@ -229,6 +229,7 @@ D8_EXTRA_TEST(Sq11ScriptLisp0090Equal) {
   ExpectT(in, row, "(= \"a\" \"a\" \"a\")");
   ExpectNil(in, row, "(= \"a\" \"a\" \"b\")");
   ExpectNil(in, row, "(= \"b\" \"a\" \"a\")");
+  ExpectError(in, row, "(=)");
   ExpectT(in, row, "(= 5)");
   ExpectT(in, row, "(= 0)");
   ExpectT(in, row, "(= 2.5)");

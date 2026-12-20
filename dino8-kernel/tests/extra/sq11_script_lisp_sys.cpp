@@ -280,6 +280,9 @@ D8_EXTRA_TEST(Sq11ScriptLisp0521FileRemove) {
   ExpectInt(sc.in, row, "(acet-file-remove " + Lit(sc.root.string() + "/nofolder/*.txt") + ")", 0);
   ExpectInt(sc.in, row, "(acet-file-remove " + Lit(abs + "xx*") + ")", 1);
   d8test::Check(!sc.Has("xx1.log"), "LISP-0521: * can match a long tail");
+  sc.Put("tail", "t");
+  ExpectInt(sc.in, row, "(acet-file-remove " + Lit(abs + "tail*") + ")", 1);
+  d8test::Check(!sc.Has("tail"), "LISP-0521: a trailing * also matches nothing at all");
   // relative to the drawing directory
   sc.Put("rel1.tmp", "1");
   sc.Put("rel2.tmp", "2");
@@ -299,6 +302,14 @@ D8_EXTRA_TEST(Sq11ScriptLisp0521FileRemove) {
   d8test::Check(!sc.Has("r1.old") && sc.Has("r2.old"), "LISP-0521: force T removes the read-only file named");
   ExpectInt(sc.in, row, "(acet-file-remove " + Lit(abs + "*.old") + " 1)", 1);
   d8test::Check(!sc.Has("r2.old"), "LISP-0521: force 1 (non-nil) removes the other read-only file");
+  // several read-only files among many writable ones: every writable one goes whatever the order the folder lists them in
+  for (int k = 0; k < 4; ++k) { sc.Put("m" + std::to_string(k) + ".ro", "r"); sc.ReadOnly("m" + std::to_string(k) + ".ro"); }
+  for (int k = 0; k < 8; ++k) sc.Put("m" + std::to_string(k) + ".rw", "w");
+  ExpectInt(sc.in, row, "(acet-file-remove " + Lit(abs + "m*.r?") + ")", 8);
+  int left_ro = 0, left_rw = 0;
+  for (int k = 0; k < 8; ++k) { if (sc.Has("m" + std::to_string(k) + ".ro")) ++left_ro; if (sc.Has("m" + std::to_string(k) + ".rw")) ++left_rw; }
+  d8test::Check(left_ro == 4 && left_rw == 0, "LISP-0521: all eight writable files deleted, all four read-only files kept");
+  ExpectInt(sc.in, row, "(acet-file-remove " + Lit(abs + "m*.ro") + " T)", 4);
   ExpectError(sc.in, row, "(acet-file-remove)");
   ExpectError(sc.in, row, "(acet-file-remove 5)");
   ExpectError(sc.in, row, "(acet-file-remove nil)");
@@ -408,6 +419,11 @@ D8_EXTRA_TEST(Sq11ScriptLisp0316VlDirectoryFiles) {
   ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"sub?\")", {"sub1"});
   ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"*d\")", {"sub2.d"});
   ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"noext\")", {"noext"});
+  // a trailing * also matches nothing at all
+  ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"noext*\")", {"noext"});
+  ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"a.txt**\")", {"a.txt"});
+  ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"sub1*\" -1)", {"sub1"});
+  ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"noext?\")", {});
   ExpectNames(sc.in, row, "(vl-directory-files " + d + " \"*.zzz\")", {});
   ExpectNil(sc.in, row, "(vl-directory-files " + d + " \"*.zzz\")");
   ExpectNil(sc.in, row, "(vl-directory-files " + d + " \"sub*\" 1)");
@@ -471,6 +487,20 @@ D8_EXTRA_TEST(Sq11ScriptLisp0144DefunQ) {
   ExpectError(in, row, "(defun-q-list-set 'z '(5 6))");
   ExpectError(in, row, "(defun-q-list-ref 5)");
   ExpectError(in, row, "(defun-q-list-ref)");
+  ExpectError(in, row, "(defun-q-list-ref 'f 'g)");
+  ExpectError(in, row, "(defun-q-list-set 'z)");
+  ExpectError(in, row, "(defun-q-list-set 'z '((x) x) 1)");
+  // a name bound to something that is not a function has no definition list
+  Run(in, "(setq notfn 5)");
+  ExpectNil(in, row, "(defun-q-list-ref 'notfn)");
+  // the name must be a symbol, and the special-form names cannot be redefined either
+  ExpectError(in, row, "(defun-q 5 (x) x)");
+  ExpectError(in, row, "(defun-q \"f\" (x) x)");
+  ExpectError(in, row, "(defun-q function (x) x)");
+  ExpectError(in, row, "(defun-q quote (x) x)");
+  ExpectError(in, row, "(defun-q if (x) x)");
+  ExpectError(in, row, "(defun-q defun-q (x) x)");
+  ExpectInt(in, row, "(f 2)", 6);
   ExpectError(in, row, "(defun-q)");
   ExpectError(in, row, "(defun-q f)");
 }
