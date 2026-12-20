@@ -166,30 +166,28 @@ std::vector<size_t> Utf8Starts(const std::string& s) {
 // Simple (one code point to one code point) case mapping of Latin-1, Latin Extended-A, Greek and Cyrillic letters, UnicodeData.txt values.
 constexpr unsigned kRawByte = 0x200000;  // a byte that is not valid UTF-8 travels as kRawByte | byte
 
+// ASCII and two-byte sequences (U+0080 to U+07FF, which hold every supported letter; the overlong lead bytes C0 and C1 are not) are decoded; every other byte (three- and four-byte
+// characters, stray bytes) travels unchanged as kRawByte | byte and is written back as it was.
 std::vector<unsigned> DecodeUtf8(const std::string& s) {
   std::vector<unsigned> out;
   for (size_t i = 0; i < s.size();) {
     const unsigned char b = static_cast<unsigned char>(s[i]);
-    int n = b < 0x80 ? 1 : (b >> 5) == 6 ? 2 : (b >> 4) == 14 ? 3 : (b >> 3) == 30 ? 4 : 0;
-    unsigned cp = n == 1 ? b : n == 2 ? (b & 0x1Fu) : n == 3 ? (b & 0x0Fu) : (b & 0x07u);
-    bool ok = n > 0 && i + static_cast<size_t>(n) <= s.size();
-    for (int k = 1; ok && k < n; ++k) {
-      const unsigned char cb = static_cast<unsigned char>(s[i + static_cast<size_t>(k)]);
-      if ((cb & 0xC0) != 0x80) ok = false; else cp = (cp << 6) | (cb & 0x3Fu);
+    if (b < 0x80) { out.push_back(b); ++i; continue; }
+    if (b >= 0xC2 && (b >> 5) == 6 && i + 1 < s.size() && (static_cast<unsigned char>(s[i + 1]) & 0xC0) == 0x80) {
+      out.push_back(((b & 0x1Fu) << 6) | (static_cast<unsigned char>(s[i + 1]) & 0x3Fu));
+      i += 2;
+      continue;
     }
-    if (!ok) { out.push_back(kRawByte | b); ++i; continue; }
-    out.push_back(cp);
-    i += static_cast<size_t>(n);
+    out.push_back(kRawByte | b);
+    ++i;
   }
   return out;
 }
 
 void AppendUtf8(std::string& s, unsigned cp) {
-  if (cp >= kRawByte) { s += static_cast<char>(cp & 0xFF); return; }
-  if (cp < 0x80) s += static_cast<char>(cp);
-  else if (cp < 0x800) { s += static_cast<char>(0xC0 | (cp >> 6)); s += static_cast<char>(0x80 | (cp & 0x3F)); }
-  else if (cp < 0x10000) { s += static_cast<char>(0xE0 | (cp >> 12)); s += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); s += static_cast<char>(0x80 | (cp & 0x3F)); }
-  else { s += static_cast<char>(0xF0 | (cp >> 18)); s += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); s += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); s += static_cast<char>(0x80 | (cp & 0x3F)); }
+  if (cp >= kRawByte) s += static_cast<char>(cp & 0xFF);
+  else if (cp < 0x80) s += static_cast<char>(cp);
+  else { s += static_cast<char>(0xC0 | (cp >> 6)); s += static_cast<char>(0x80 | (cp & 0x3F)); }
 }
 
 // Latin Extended-A letters come in upper / lower pairs that alternate; in these blocks the lower letter is at an odd code point (even-first blocks) or an even one.

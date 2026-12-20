@@ -94,12 +94,16 @@ D8_EXTRA_TEST(Sq13FlowTextCaseUnicodeMapping) {
       // word starts: after an apostrophe and a digit a letter does not start a word; after a hyphen and a space it does
       {"o'" + U({0xE9}) + "x 1" + U({0xE9}) + "-" + U({0xE9}) + "a " + U({0x436}), "O'" + U({0xC9}) + "X 1" + U({0xC9}) + "-" + U({0xC9}) + "A " + U({0x416}), "o'" + U({0xE9}) + "x 1" + U({0xE9}) + "-" + U({0xE9}) + "a " + U({0x436}),
        "O'" + U({0xE9}) + "x 1" + U({0xE9}) + "-" + U({0xC9}) + "a " + U({0x416})},
+      // the second character starts a word after a non-letter first character
+      {"(" + U({0xE9}) + "x) -" + U({0xE9}), "(" + U({0xC9}) + "X) -" + U({0xC9}), "(" + U({0xE9}) + "x) -" + U({0xE9}), "(" + U({0xC9}) + "x) -" + U({0xC9})},
       // sharp s, a letter without a simple capital, counts as a letter: no word start after it
       {"a" + U({0xDF}) + "b", "A" + U({0xDF}) + "B", "a" + U({0xDF}) + "b", "A" + U({0xDF}) + "b"},
       // untouched: CJK, an emoji, ASCII punctuation
       {U({0x65E5, 0x672C}) + " \xF0\x9F\x98\x80 a!", U({0x65E5, 0x672C}) + " \xF0\x9F\x98\x80 A!", U({0x65E5, 0x672C}) + " \xF0\x9F\x98\x80 a!", U({0x65E5, 0x672C}) + " \xF0\x9F\x98\x80 A!"},
       // a byte that is not valid UTF-8 passes through
       {std::string("a\xFF") + "b", std::string("A\xFF") + "B", std::string("a\xFF") + "b", std::string("A\xFF") + "B"},  // title: a letter after the stray byte starts a word
+      // an overlong two-byte form of "a" (C0 A1) is not valid UTF-8 and passes through byte for byte
+      {std::string("\xC0\xA1 x"), std::string("\xC0\xA1 X"), std::string("\xC0\xA1 x"), std::string("\xC0\xA1 X")},
       {"", "", "", ""},
   };
   for (const W& w : words) {
