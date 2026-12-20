@@ -23,6 +23,8 @@ D8_EXTRA_TEST(Sq9DraftingTextSymbolCodes) {
   d8test::Check(u8(0x41) == "A" && u8(0x7F) == "\x7F" && u8(0x80) == "\xC2\x80" && u8(0x7FF) == "\xDF\xBF" && u8(0x800) == "\xE0\xA0\x80" && u8(0xFFFF) == "\xEF\xBF\xBF" &&
                     u8(0x10000) == "\xF0\x90\x80\x80" && u8(0x1F600) == "\xF0\x9F\x98\x80",
                 "UTF-8 encoding at the boundaries 7F, 80, 7FF, 800, FFFF, 10000 and U+1F600");
+  d8test::Check(u8(0x20000) == "\xF0\xA0\x80\x80" && u8(0x3FFFF) == "\xF0\xBF\xBF\xBF" && u8(0x40000) == "\xF1\x80\x80\x80" && u8(0x10FFFF) == "\xF4\x8F\xBF\xBF",
+                "UTF-8 four-byte lead bytes: U+20000 is F0 A0 80 80, U+3FFFF is F0 BF BF BF, U+40000 is F1 80 80 80, U+10FFFF is F4 8F BF BF");
   d8test::Check(u8(0xB0) == "\xC2\xB0" && u8(0x2300) == "\xE2\x8C\x80" && u8(0x2248) == "\xE2\x89\x88" && u8(0x2220) == "\xE2\x88\xA0" && u8(0x394) == "\xCE\x94" && u8(0x2126) == "\xE2\x84\xA6",
                 "UTF-8 bytes of degree, diameter, almost equal, angle, delta and ohm");
   d8test::Check(dx::ExpandTextCodes("%%d") == "\xC2\xB0" && dx::ExpandTextCodes("%%D") == "\xC2\xB0" && dx::ExpandTextCodes("45%%d") == "45\xC2\xB0", "%%d is the degree sign, in either case");
@@ -34,6 +36,8 @@ D8_EXTRA_TEST(Sq9DraftingTextSymbolCodes) {
   d8test::Check(dx::ExpandTextCodes("\\U+00B0A") == "\xC2\xB0" "A" && dx::ExpandTextCodes("a\\U+0394b") == "a\xCE\x94" "b", "only four hex digits are taken; text before and after stays");
   d8test::Check(dx::ExpandTextCodes("\\U+00B") == "\\U+00B" && dx::ExpandTextCodes("\\U+00G0") == "\\U+00G0" && dx::ExpandTextCodes("\\u+00B0") == "\\u+00B0" && dx::ExpandTextCodes("\\U-00B0") == "\\U-00B0",
                 "three hex digits, a non-hex digit, a lower-case u and a minus sign are not escapes: kept as written");
+  d8test::Check(dx::ExpandTextCodes("%xd") == "%xd" && dx::ExpandTextCodes("%pd") == "%pd" && dx::ExpandTextCodes("x%dp") == "x%dp" && dx::ExpandTextCodes("%c%%d") == "%c\xC2\xB0" && dx::ExpandTextCodes("%d%") == "%d%",
+                "one percent sign is not a control code, even when a code letter follows or comes two places later");
   d8test::Check(dx::ExpandTextCodes("%%") == "%%" && dx::ExpandTextCodes("%%x") == "%%x" && dx::ExpandTextCodes("100%") == "100%" && dx::ExpandTextCodes("%d") == "%d" && dx::ExpandTextCodes("") == "" &&
                     dx::ExpandTextCodes("plain text") == "plain text",
                 "other text, an unknown code letter, a single % and the empty string are kept");
@@ -236,6 +240,11 @@ D8_EXTRA_TEST(Sq9DraftingLinFileDefinitions) {
   d8test::Check(dx::FindLinetype(l, "border") == &l[0] && dx::FindLinetype(l, "DashDot") == &l[1] && dx::FindLinetype(l, "last") == &l[2], "names are found without regard to case");
   d8test::Check(dx::FindLinetype(l, "BAD") == nullptr && dx::FindLinetype(l, "WRONG") == nullptr && dx::FindLinetype(l, "NUM") == nullptr && dx::FindLinetype(l, "TRAILING") == nullptr && dx::FindLinetype(l, "") == nullptr,
                 "BAD (no pattern), WRONG (alignment B), NUM (a letter), TRAILING (an empty value) and the empty name are not loaded");
+  {
+    const std::vector<dx::Linetype> t = dx::ParseLin("  *  PADDED NAME , \t padded text  \t \n \t A,1 , -0.5 \t \n");
+    d8test::Check(t.size() == 1 && t[0].name == "PADDED NAME" && t[0].description == "padded text" && t[0].pattern == std::vector<double>({1, -0.5}),
+                  "blanks and tabs around the name, the description and the pattern values are removed (inner blanks of a name stay)");
+  }
   d8test::Check(dx::ParseLin("").empty() && dx::ParseLin("; only a comment\n").empty() && dx::ParseLin("*X,d\n").empty() && dx::ParseLin("A,1,-1\n").empty(), "empty text, a comment, a name without a pattern, a pattern without a name: nothing loads");
   const std::vector<dx::Linetype> one = dx::ParseLin("*one,d\r\na,3,-1.5\r\n");
   d8test::Check(one.size() == 1 && one[0].name == "one" && one[0].pattern == std::vector<double>({3, -1.5}), "Windows line ends and a lower-case 'a' alignment letter are read");
