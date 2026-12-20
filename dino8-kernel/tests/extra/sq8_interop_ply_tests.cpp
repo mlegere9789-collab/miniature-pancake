@@ -201,21 +201,21 @@ D8_EXTRA_TEST(Sq8InteropPlyExportOptionalPropertiesAndRefusals) {
 D8_EXTRA_TEST(Sq8InteropPlyImportAsciiAndBinaryForms) {
   // F1: ASCII; comment and obj_info lines; vertex properties in the order y, x, z (names, not positions, decide); an extra uchar
   // `flags` and float `nx ny nz` columns; colours with alpha; a triangle and a quad (kept as one 4-index face) and a per-face
-  // `quality` float after the list; an unknown `edge` element after the faces is skipped.
+  // `quality` float after the list; an unknown `edge` element between the vertices and the faces is skipped (the faces after it must still be found).
   {
     const std::string t =
         "ply\nformat ascii 1.0\ncomment made by the test\nobj_info anything\n"
         "element vertex 4\nproperty float y\nproperty float x\nproperty float z\nproperty uchar flags\nproperty float nx\nproperty float ny\nproperty float nz\n"
         "property uchar red\nproperty uchar green\nproperty uchar blue\nproperty uchar alpha\n"
-        "element face 2\nproperty list uchar int vertex_indices\nproperty float quality\n"
-        "element edge 1\nproperty int vertex1\nproperty int vertex2\nend_header\n"
+        "element edge 1\nproperty int vertex1\nproperty int vertex2\n"
+        "element face 2\nproperty list uchar int vertex_indices\nproperty float quality\nend_header\n"
         "2 1 0 7 0 0 1 255 0 0 255\n"
         "2 5 0 7 0 0 1 0 255 0 128\n"
         "7 5 1 7 0 0 1 0 0 255 64\n"
         "7 1 1 7 0 0 1 9 8 7 0\n"
+        "0 1\n"
         "3 0 1 2 0.5\n"
-        "4 0 1 2 3 0.25\n"
-        "0 1\n";
+        "4 0 1 2 3 0.25\n";
     const std::string path = TempPath("imp_ascii.ply");
     sq8i::WriteFileBytes(path, t);
     Mesh m;
@@ -233,6 +233,35 @@ D8_EXTRA_TEST(Sq8InteropPlyImportAsciiAndBinaryForms) {
       d8test::Check(m.HasVertexAlpha() && m.VertexAlphaAt(0) == 255 && m.VertexAlphaAt(1) == 128 && m.VertexAlphaAt(2) == 64 && m.VertexAlphaAt(3) == 0,
                     "alpha is the vertex alpha");
     }
+  }
+  // F1b: binary_little_endian with an unknown `edge` element (a short list and a float per row) between the vertices and the faces, an extra uchar
+  // `flags` vertex property and a float `quality` after the face list: the reader must skip the edge rows at their own widths to find the face.
+  {
+    std::string t =
+        "ply\nformat binary_little_endian 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nproperty uchar flags\n"
+        "element edge 2\nproperty list uchar short adj\nproperty float weight\n"
+        "element face 1\nproperty list uchar int vertex_indices\nproperty float quality\nend_header\n";
+    const float pts[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 10}};
+    for (const auto& p : pts) {
+      for (float c : p) sq8i::PutF32(t, c, false);
+      sq8i::PutUInt(t, 77, 1, false);
+    }
+    sq8i::PutUInt(t, 2, 1, false);   // edge row 1: two shorts 7, 8 and the weight 0.5
+    sq8i::PutUInt(t, 7, 2, false);
+    sq8i::PutUInt(t, 8, 2, false);
+    sq8i::PutF32(t, 0.5f, false);
+    sq8i::PutUInt(t, 1, 1, false);   // edge row 2: one short 9 and the weight 0.25
+    sq8i::PutUInt(t, 9, 2, false);
+    sq8i::PutF32(t, 0.25f, false);
+    sq8i::PutUInt(t, 3, 1, false);   // the face: 3 ints 0 1 2 and the quality 1.5
+    for (int i : {0, 1, 2}) sq8i::PutUInt(t, static_cast<uint64_t>(i), 4, false);
+    sq8i::PutF32(t, 1.5f, false);
+    const std::string path = TempPath("imp_bin_skip.ply");
+    sq8i::WriteFileBytes(path, t);
+    Mesh m;
+    d8test::Check(Mesh::LoadPly(path, m) == Result::Ok, "a binary PLY with an unknown edge element (short lists, floats) before the faces loads");
+    std::remove(path.c_str());
+    d8test::Check(m.VertexCount() == 3 && m.FaceCount() == 1 && Corners(m, 0) == std::vector<int>({0, 1, 2}) && VertexIs(m, 2, 7, 8, 10), "3 vertices, the face [0,1,2] found after skipping the edge rows at their declared widths");
   }
   // F2: a convex pentagon face (0,0) (4,0) (5,3) (2,5) (-1,3): shoelace = (0 + 12 + 19 + 11 + 0) / 2 = 21 -> three triangles covering area 21.
   {
