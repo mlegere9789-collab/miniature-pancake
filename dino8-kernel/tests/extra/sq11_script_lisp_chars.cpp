@@ -202,6 +202,8 @@ D8_EXTRA_TEST(Sq11ScriptLisp0185Getkword) {
   ExpectStr(in, row, c, "No");
   // refusals
   Run(in, "(initget \"Yes No\")");
+  ExpectError(in, row, "(initget 1 \"Yes No\" 5)");
+  Run(in, "(initget \"Yes No\")");
   ExpectError(in, row, "(getkword 5)");
   ExpectError(in, row, "(getkword \"a\" \"b\")");
   ExpectError(in, row, "(getkword nil)");

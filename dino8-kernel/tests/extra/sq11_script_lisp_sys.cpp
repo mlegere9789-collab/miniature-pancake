@@ -482,6 +482,7 @@ D8_EXTRA_TEST(Sq11ScriptLisp0144DefunQ) {
   ExpectInt(in, row, "(add 3 4)", 7);
   ExpectError(in, row, "(defun-q car (x) x)");
   ExpectError(in, row, "(defun-q-list-set 'car '((x) x))");
+  ExpectError(in, row, "(defun-q-list-set 'z nil)");
   ExpectError(in, row, "(defun-q-list-set 'z 5)");
   ExpectError(in, row, "(defun-q-list-set 'z \"abc\")");
   ExpectError(in, row, "(defun-q-list-set 'z '(5 6))");

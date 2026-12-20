@@ -12,7 +12,7 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "e0e827953d1333737077e4a75c871f6f4ccc66f0",
+ "commit": "388130b38c129d3a07357189093f8a39aba157f4",
  "seed": "1",
  "executed_line_count": 99,
  "candidate_mutants": 313,
@@ -36,8 +36,8 @@
    ]
   },
   "extra::Sq11ScriptLisp0185Getkword": {
-   "seconds": 0.01,
-   "checks_ok": 27,
+   "seconds": 0.0,
+   "checks_ok": 29,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -46,12 +46,12 @@
   }
  },
  "mutants_tried": 55,
- "killed": 42,
- "survived": 8,
+ "killed": 43,
+ "survived": 7,
  "compile_failed": 5,
  "timeout_killed": 1,
  "crash_killed": 2,
- "kill_rate": 0.84,
+ "kill_rate": 0.86,
  "survivors": [
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -112,15 +112,6 @@
    "line": 2178,
    "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#83}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
    "original": "      NeedArgs(\"initget\", a, 0, 2);",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 2186,
-   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#83}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
-   "original": "      in.init_bits_ = static_cast<int>(bits);",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement"
@@ -465,6 +456,18 @@
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2186,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#83}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      in.init_bits_ = static_cast<int>(bits);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
+   "killed_by": "extra::Sq11ScriptLisp0185Getkword"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
    "line": 2187,
    "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#83}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
    "original": "      in.init_kw_ = kw;",
@@ -701,8 +704,8 @@
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 5,
-   "survived": 2,
+   "killed": 6,
+   "survived": 1,
    "compile_failed": 0
   },
   "return-default": {
@@ -758,8 +761,8 @@
    "compile_failed": 1
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#83}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 1
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#90}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
@@ -774,11 +777,11 @@
   }
  },
  "seconds": {
-  "wall_total": 812.3,
-  "per_mutant_wall": 14.8,
-  "per_mutant_worker_mean": 14.8,
-  "build_mean": 14.0,
-  "test_mean": 0.8,
+  "wall_total": 87.0,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 0.9,
+  "test_mean": 0.7,
   "baseline_tests": 0.0,
   "jobs": 1
  },
@@ -794,13 +797,13 @@
    "desc": "14 -> 15",
    "original": "    const size_t n = c < 0x80 ? 1 : (c >> 5) == 6 ? 2 : (c >> 4) == 14 ? 3 : (c >> 3) == 30 ? 4 : 0;",
    "mutated": "    const size_t n = c < 0x80 ? 1 : (c >> 5) == 6 ? 2 : (c >> 4) == 15 ? 3 : (c >> 3) == 30 ? 4 : 0;",
-   "build_seconds": 17.19,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 8364)) -> integer 1   [got 3 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 17.22
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -810,13 +813,13 @@
    "desc": "<= -> <",
    "original": "    bool ok = n != 0 && i + n <= s.size();",
    "mutated": "    bool ok = n != 0 && i + n < s.size();",
-   "build_seconds": 16.76,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 8364)) -> integer 1   [got 3 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 16.78
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -826,13 +829,13 @@
    "desc": "insert unary minus before 1",
    "original": "    uint32_t cp = n == 1 ? c : (c & (0xFFu >> (n + 1)));",
    "mutated": "    uint32_t cp = n == -1 ? c : (c & (0xFFu >> (n + 1)));",
-   "build_seconds": 14.81,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"A\") -> integer 65   [got 1 (type 2)]",
-   "test_seconds": 0.01,
-   "seconds": 14.84
+   "test_seconds": 0.02,
+   "seconds": 0.88
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -842,13 +845,13 @@
    "desc": "1 -> 2",
    "original": "    for (size_t k = 1; ok && k < n; ++k) {",
    "mutated": "    for (size_t k = 2; ok && k < n; ++k) {",
-   "build_seconds": 15.34,
+   "build_seconds": 0.71,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"\u00e9\") -> integer 233   [got 3 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 15.37
+   "seconds": 0.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -858,13 +861,13 @@
    "desc": "+ -> -",
    "original": "      const unsigned char d = static_cast<unsigned char>(s[i + k]);",
    "mutated": "      const unsigned char d = static_cast<unsigned char>(s[i - k]);",
-   "build_seconds": 18.78,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 8364)) -> integer 1   [got 3 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 18.81
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -874,13 +877,13 @@
    "desc": "insert unary minus before 6",
    "original": "      if ((d & 0xC0) != 0x80) ok = false; else cp = (cp << 6) | (d & 0x3Fu);",
    "mutated": "      if ((d & 0xC0) != 0x80) ok = false; else cp = (cp << -6) | (d & 0x3Fu);",
-   "build_seconds": 15.68,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"\u00e9\") -> integer 233   [got 41 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 15.71
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -890,12 +893,12 @@
    "desc": "continue -> break",
    "original": "    if (!ok) { out.push_back(c); ++i; continue; }",
    "mutated": "    if (!ok) { out.push_back(c); ++i; break; }",
-   "build_seconds": 15.66,
+   "build_seconds": 0.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 15.7
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -905,13 +908,13 @@
    "desc": "delete statement",
    "original": "    out.push_back(cp);",
    "mutated": "    ;",
-   "build_seconds": 17.61,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 8364)) -> integer 1   [got 0 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 17.64
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -921,13 +924,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 15.81,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 8364)) -> integer 1   [got 0 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 15.84
+   "seconds": 0.73
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -937,13 +940,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (cp < 0x80) { out += static_cast<char>(cp); }",
    "mutated": "  if (!(cp < 0x80)) { out += static_cast<char>(cp); }",
-   "build_seconds": 16.33,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 65) -> string \"A\"   [got \"\ufffd\ufffd\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 16.36
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -953,13 +956,13 @@
    "desc": "< -> <=",
    "original": "  else if (cp < 0x800) { out += static_cast<char>(0xC0 | (cp >> 6)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
    "mutated": "  else if (cp <= 0x800) { out += static_cast<char>(0xC0 | (cp >> 6)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "build_seconds": 16.24,
+   "build_seconds": 0.71,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 2048) -> string \"\u0800\"   [got \"\ufffd\ufffd\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 16.26
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -969,13 +972,13 @@
    "desc": "< -> <=",
    "original": "  else if (cp < 0x10000) { out += static_cast<char>(0xE0 | (cp >> 12)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
    "mutated": "  else if (cp <= 0x10000) { out += static_cast<char>(0xE0 | (cp >> 12)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "build_seconds": 16.51,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 65536) -> string \"\ud800\udc00\"   [got \"\ufffd\ufffd\ufffd\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 16.54
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -985,12 +988,12 @@
    "desc": "18 -> 17",
    "original": "  else { out += static_cast<char>(0xF0 | (cp >> 18)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
    "mutated": "  else { out += static_cast<char>(0xF0 | (cp >> 17)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "build_seconds": 15.57,
+   "build_seconds": 0.74,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 15.62
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1000,13 +1003,13 @@
    "desc": "|| -> &&",
    "original": "  if (!in.host.getvar || !in.host.getvar(\"LISPSYS\", d)) return false;",
    "mutated": "  if (!in.host.getvar && !in.host.getvar(\"LISPSYS\", d)) return false;",
-   "build_seconds": 15.16,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 233) -> string \"\u00e9\"   [got \"\ufffd\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 15.18
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1016,13 +1019,13 @@
    "desc": "1 -> 2",
    "original": "  return d.k == DxfItem::K::Int ? (d.i == 1 || d.i == 2) : d.k == DxfItem::K::Real ? (d.x == 1 || d.x == 2) : false;",
    "mutated": "  return d.k == DxfItem::K::Int ? (d.i == 2 || d.i == 2) : d.k == DxfItem::K::Real ? (d.x == 1 || d.x == 2) : false;",
-   "build_seconds": 15.74,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 233) -> string \"\u00e9\"   [got \"\ufffd\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 15.78
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1032,13 +1035,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (input.empty()) return std::nullopt;",
    "mutated": "  if (!(input.empty())) return std::nullopt;",
-   "build_seconds": 17.11,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 17.16
+   "test_seconds": 0.02,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1048,13 +1051,13 @@
    "desc": "&& -> ||",
    "original": "    while (i < defs.size() && (std::isspace(static_cast<unsigned char>(defs[i])) || defs[i] == ',')) ++i;",
    "mutated": "    while (i < defs.size() || (std::isspace(static_cast<unsigned char>(defs[i])) || defs[i] == ',')) ++i;",
-   "build_seconds": 17.61,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.04,
-   "seconds": 17.66
+   "test_seconds": 0.02,
+   "seconds": 0.87
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1064,13 +1067,13 @@
    "desc": "!= -> ==",
    "original": "    while (j < defs.size() && !std::isspace(static_cast<unsigned char>(defs[j])) && defs[j] != ',') ++j;",
    "mutated": "    while (j < defs.size() && !std::isspace(static_cast<unsigned char>(defs[j])) && defs[j] == ',') ++j;",
-   "build_seconds": 18.65,
+   "build_seconds": 1.13,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.11,
-   "seconds": 38.8
+   "seconds": 21.25
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1080,13 +1083,13 @@
    "desc": "- -> +",
    "original": "    const std::string kw = defs.substr(i, j - i);",
    "mutated": "    const std::string kw = defs.substr(i, j + i);",
-   "build_seconds": 15.27,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Arc\"   [got \"Arc Circle\" (type 4)]",
-   "test_seconds": 0.03,
-   "seconds": 15.32
+   "test_seconds": 0.02,
+   "seconds": 0.73
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1096,12 +1099,12 @@
    "desc": "continue -> break",
    "original": "    if (kw.empty() || kw[0] == '_') continue;",
    "mutated": "    if (kw.empty() || kw[0] == '_') break;",
-   "build_seconds": 15.65,
+   "build_seconds": 0.88,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 15.7
+   "test_seconds": 0.02,
+   "seconds": 0.91
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1111,12 +1114,12 @@
    "desc": "0 -> 1",
    "original": "    size_t req = 0;",
    "mutated": "    size_t req = 1;",
-   "build_seconds": 17.46,
+   "build_seconds": 0.76,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 17.52
+   "test_seconds": 0.01,
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1126,13 +1129,13 @@
    "desc": "0 -> 1",
    "original": "    if (req == 0) req = kw.size();",
    "mutated": "    if (req == 1) req = kw.size();",
-   "build_seconds": 14.05,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 14.1
+   "test_seconds": 0.02,
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1142,13 +1145,13 @@
    "desc": "<= -> <",
    "original": "    if (input.size() >= req && input.size() <= kw.size() && Lower(kw).compare(0, input.size(), Lower(input)) == 0) return kw;",
    "mutated": "    if (input.size() >= req && input.size() < kw.size() && Lower(kw).compare(0, input.size(), Lower(input)) == 0) return kw;",
-   "build_seconds": 11.68,
+   "build_seconds": 0.87,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 11.73
+   "test_seconds": 0.02,
+   "seconds": 0.9
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1158,12 +1161,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::nullopt;",
    "mutated": "  return {};",
-   "build_seconds": 12.02,
+   "build_seconds": 0.86,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 12.04
+   "test_seconds": 0.02,
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1173,12 +1176,12 @@
    "desc": "false -> true",
    "original": "    bool cr = false;",
    "mutated": "    bool cr = true;",
-   "build_seconds": 11.69,
+   "build_seconds": 0.87,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 11.73
+   "test_seconds": 0.02,
+   "seconds": 0.9
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1188,13 +1191,13 @@
    "desc": "1 -> 2",
    "original": "    if (a.size() > at + 1) Fail(std::string(\"too many arguments to \") + name);",
    "mutated": "    if (a.size() > at + 2) Fail(std::string(\"too many arguments to \") + name);",
-   "build_seconds": 11.49,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"a\" \"b\") -> an error   [got nil (type 0)]",
-   "test_seconds": 0.04,
-   "seconds": 11.54
+   "test_seconds": 0.02,
+   "seconds": 0.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1204,13 +1207,13 @@
    "desc": "== -> !=",
    "original": "    if (a.size() == at + 1) msg = NeedStr(name, a[at]);",
    "mutated": "    if (a.size() != at + 1) msg = NeedStr(name, a[at]);",
-   "build_seconds": 11.53,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: LISP-0185: the prompt text and the keyword kind reach the host",
-   "test_seconds": 0.03,
-   "seconds": 11.57
+   "test_seconds": 0.02,
+   "seconds": 0.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1220,13 +1223,13 @@
    "desc": "remove !",
    "original": "      if (!tok) return Nil();",
    "mutated": "      if (tok) return Nil();",
-   "build_seconds": 11.35,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 11.41
+   "test_seconds": 0.02,
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1236,13 +1239,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (IsCancelTok(s)) Fail(\"Function cancelled\");",
    "mutated": "      if (!(IsCancelTok(s))) Fail(\"Function cancelled\");",
-   "build_seconds": 12.17,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got error: Function cancelled]",
    "test_seconds": 0.02,
-   "seconds": 12.2
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1252,13 +1255,13 @@
    "desc": "!= -> ==",
    "original": "      if (kind != 's') {",
    "mutated": "      if (kind == 's') {",
-   "build_seconds": 12.94,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 12.96
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1268,10 +1271,10 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (std::optional<std::string> kw = MatchKeyword(kws, s)) return Str(*kw);",
    "mutated": "        if (!(std::optional<std::string> kw = MatchKeyword(kws, s))) return Str(*kw);",
-   "build_seconds": 2.25,
+   "build_seconds": 2.23,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:1744:42: error: expected primary-expression before \u2018kw\u2019",
-   "seconds": 2.26
+   "seconds": 2.23
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1281,13 +1284,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (kind == 'k') { in.Emit(\"Invalid option keyword.\\n\"); continue; }",
    "mutated": "        if (!(kind == 'k')) { in.Emit(\"Invalid option keyword.\\n\"); continue; }",
-   "build_seconds": 13.84,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"No\"   [got nil (type 0)]",
-   "test_seconds": 0.04,
-   "seconds": 13.89
+   "test_seconds": 0.02,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1297,12 +1300,12 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"initget\", a, 0, 2);",
    "mutated": "      ;",
-   "build_seconds": 13.45,
+   "build_seconds": 1.09,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 13.5
+   "test_seconds": 0.02,
+   "seconds": 1.12
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1312,13 +1315,13 @@
    "desc": "0 -> 1",
    "original": "      long long bits = 0;",
    "mutated": "      long long bits = 1;",
-   "build_seconds": 11.87,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185: Enter ends the call after one prompt",
    "test_seconds": 0.02,
-   "seconds": 11.9
+   "seconds": 1.02
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1328,13 +1331,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (v.t == Value::T::Int) bits = v.i;",
    "mutated": "        if (!(v.t == Value::T::Int)) bits = v.i;",
-   "build_seconds": 12.78,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 12.82
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1344,13 +1347,13 @@
    "desc": "== -> !=",
    "original": "        else if (v.t == Value::T::Str) kw = v.s;",
    "mutated": "        else if (v.t != Value::T::Str) kw = v.s;",
-   "build_seconds": 12.7,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.04,
-   "seconds": 12.75
+   "test_seconds": 0.02,
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1360,12 +1363,13 @@
    "desc": "delete statement",
    "original": "      in.init_bits_ = static_cast<int>(bits);",
    "mutated": "      ;",
-   "build_seconds": 12.33,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.68,
+   "killed_by": "extra::Sq11ScriptLisp0185Getkword",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 12.36
+   "seconds": 0.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1375,13 +1379,13 @@
    "desc": "delete statement",
    "original": "      in.init_kw_ = kw;",
    "mutated": "      ;",
-   "build_seconds": 13.71,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 13.75
+   "seconds": 0.75
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1391,10 +1395,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return Nil();",
    "mutated": "      return {};",
-   "build_seconds": 3.39,
+   "build_seconds": 1.96,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2188:15: error: returning initializer list",
-   "seconds": 3.41
+   "seconds": 1.96
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1404,13 +1408,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"chr\", a, 1, 1);",
    "mutated": "      ;",
-   "build_seconds": 15.62,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 15.64
+   "test_seconds": 0.0,
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1420,13 +1424,13 @@
    "desc": "65536 -> 65535",
    "original": "      const long long hi = uni ? 65536 : 255;",
    "mutated": "      const long long hi = uni ? 65535 : 255;",
-   "build_seconds": 15.66,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 65536) -> string \"\ud800\udc00\"   [got error: bad argument type: character code 1..65536 in chr]",
    "test_seconds": 0.01,
-   "seconds": 15.68
+   "seconds": 0.64
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1436,13 +1440,13 @@
    "desc": "|| -> &&",
    "original": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > hi) Fail(std::string(\"bad argument type: character code 1..\") + (uni ? \"65536\" : \"255\") + \" in chr\");",
    "mutated": "      if (a[0].t != Value::T::Int || a[0].i < 1 && a[0].i > hi) Fail(std::string(\"bad argument type: character code 1..\") + (uni ? \"65536\" : \"255\") + \" in chr\");",
-   "build_seconds": 16.71,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 0) -> an error   [got \"",
    "test_seconds": 0.01,
-   "seconds": 16.74
+   "seconds": 0.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1452,13 +1456,13 @@
    "desc": "1 -> 0",
    "original": "      if (!uni) return Str(std::string(1, static_cast<char>(a[0].i)));",
    "mutated": "      if (!uni) return Str(std::string(0, static_cast<char>(a[0].i)));",
-   "build_seconds": 14.67,
+   "build_seconds": 0.87,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 65) -> string \"A\"   [got \"\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 14.7
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1468,13 +1472,13 @@
    "desc": "delete statement",
    "original": "      Utf8Append(s, static_cast<uint32_t>(a[0].i));",
    "mutated": "      ;",
-   "build_seconds": 17.91,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (chr 65) -> string \"A\"   [got \"\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 17.94
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1484,10 +1488,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return Str(s);",
    "mutated": "      return {};",
-   "build_seconds": 3.22,
+   "build_seconds": 2.2,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2206:15: error: returning initializer list",
-   "seconds": 3.24
+   "seconds": 2.21
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1497,13 +1501,13 @@
    "desc": "insert unary minus before 1",
    "original": "      NeedArgs(\"ascii\", a, 1, 1);",
    "mutated": "      NeedArgs(\"ascii\", a, 1, -1);",
-   "build_seconds": 16.69,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"A\" \"B\") -> an error   [got 65 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 16.72
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1513,13 +1517,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string& s = NeedStr(\"ascii\", a[0]);",
    "mutated": "      const std::string& s = NeedStr(\"ascii\", a[1]);",
-   "build_seconds": 14.87,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"A\") -> integer 65   [got error: bad argument type: stringp: nil in ascii]",
-   "test_seconds": 0.02,
-   "seconds": 14.9
+   "test_seconds": 0.01,
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1529,10 +1533,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (s.empty()) return Int(0);",
    "mutated": "      if (s.empty()) return {};",
-   "build_seconds": 3.17,
+   "build_seconds": 2.1,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2212:30: error: returning initializer list",
-   "seconds": 3.2
+   "seconds": 2.11
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1542,13 +1546,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (UnicodeMode(in)) return Int(Utf8Decode(s)[0]);",
    "mutated": "      if (!(UnicodeMode(in))) return Int(Utf8Decode(s)[0]);",
-   "build_seconds": 14.95,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq11ScriptLisp0119Ascii",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0119 ascii: (ascii \"\u00e9\") -> integer 233   [got 195 (type 2)]",
-   "test_seconds": 0.03,
-   "seconds": 15.0
+   "test_seconds": 0.01,
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1558,10 +1562,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return Int(static_cast<unsigned char>(s[0]));",
    "mutated": "      return {};",
-   "build_seconds": 2.76,
+   "build_seconds": 2.44,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2214:15: error: returning initializer list",
-   "seconds": 2.78
+   "seconds": 2.45
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1571,13 +1575,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < s.size();) {",
    "mutated": "  for (size_t i = 0; i + 1 < s.size();) {",
-   "build_seconds": 14.98,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0134 chr: (strlen (chr 65)) -> integer 1   [got 0 (type 2)]",
-   "test_seconds": 0.02,
-   "seconds": 15.02
+   "test_seconds": 0.01,
+   "seconds": 0.75
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1587,13 +1591,13 @@
    "desc": "delete statement",
    "original": "    i += n;",
    "mutated": "    ;",
-   "build_seconds": 15.11,
+   "build_seconds": 1.04,
    "killed_by": "extra::Sq11ScriptLisp0134Chr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq11ScriptLisp0134Chr threw an uncaught exception instead of completing (std::bad_alloc)",
-   "test_seconds": 17.91,
-   "seconds": 33.04
+   "test_seconds": 15.33,
+   "seconds": 16.38
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1603,13 +1607,13 @@
    "desc": "0 -> 1",
    "original": "  size_t i = 0;",
    "mutated": "  size_t i = 1;",
-   "build_seconds": 16.85,
+   "build_seconds": 0.95,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 16.9
+   "test_seconds": 0.02,
+   "seconds": 0.98
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1619,13 +1623,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (IsEnterTok(s)) {",
    "mutated": "      if (!(IsEnterTok(s))) {",
-   "build_seconds": 19.39,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185 getkword: (getkword \"Pick: \") -> string \"Yes\"   [got nil (type 0)]",
-   "test_seconds": 0.03,
-   "seconds": 19.43
+   "test_seconds": 0.02,
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1635,13 +1639,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (bits & 1) { in.Emit(\"Requires a value.\\n\"); continue; }",
    "mutated": "        if (!(bits & 1)) { in.Emit(\"Requires a value.\\n\"); continue; }",
-   "build_seconds": 19.61,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq11ScriptLisp0185Getkword",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0185: Enter ends the call after one prompt",
-   "test_seconds": 0.04,
-   "seconds": 19.67
+   "test_seconds": 0.02,
+   "seconds": 0.83
   }
  ]
 }

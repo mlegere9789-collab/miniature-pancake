@@ -230,6 +230,11 @@ D8_EXTRA_TEST(Sq11ScriptLisp0090Equal) {
   ExpectNil(in, row, "(= \"a\" \"a\" \"b\")");
   ExpectNil(in, row, "(= \"b\" \"a\" \"a\")");
   ExpectError(in, row, "(=)");
+  // a number never equals a string, whatever the text: the answer is never T (nil, or a type error)
+  for (const char* e : {"(= 0 \"\")", "(= \"\" 0)", "(= 1 \"1\")", "(= \"1\" 1)", "(= 0.0 \"0\")", "(= \"0\" 0.0)", "(= 5 \"five\" 5)"}) {
+    const Outcome o = Run(in, e);
+    Report(o.threw || o.v.t == Value::T::Nil, row, e, "nil or an error (a number is not equal to a string)", Show(o));
+  }
   ExpectT(in, row, "(= 5)");
   ExpectT(in, row, "(= 0)");
   ExpectT(in, row, "(= 2.5)");
