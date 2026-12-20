@@ -4259,14 +4259,14 @@ size_t FindX3dTag(const std::string& text, const std::string& tag_name, size_t f
 // or its opening quote is never closed.
 bool ExtractX3dAttribute(const std::string& tag_text, const std::string& attr_name,
                           std::string& out_value) {
-  const std::string needle = attr_name + "=\"";
-  size_t pos = tag_text.find(needle);
-  if (pos == std::string::npos) return false;
-  const size_t start = pos + needle.size();
-  const size_t end = tag_text.find('"', start);
-  if (end == std::string::npos) return false;
-  out_value = tag_text.substr(start, end - start);
-  return true;
+  // The attribute of an XML start tag: either quote style, blanks around the =, the name after a blank ("controlPoint" is not "point").
+  return XmlAttribute(tag_text, attr_name, out_value);
+}
+// X3D's XML encoding lets the values of a multiple-value field be separated by blanks and/or commas ("0 0 0, 1 0 0"): commas become blanks.
+std::string X3dCommasToBlanks(std::string t) {
+  for (char& c : t)
+    if (c == ',') c = ' ';
+  return t;
 }
 
 }  // namespace
@@ -4298,7 +4298,7 @@ Result Mesh::SaveX3d(const std::string& path) const {
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
     if (i > 0) out << ' ';
-    out << v.x << ' ' << v.y << ' ' << v.z;
+    out << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z);
   }
   out << "\"/>\n";
   if (HasVertexColors()) {
@@ -4340,6 +4340,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
   }
   std::string point_attr;
   if (!ExtractX3dAttribute(coordinate_tag, "point", point_attr)) return Result::Failed;
+  point_attr = X3dCommasToBlanks(point_attr);
 
   Mesh result;
   ON_Mesh& raw = result.mesh_;
@@ -4349,6 +4350,8 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
     if (!ParseColladaDoubles(point_attr, numbers)) return Result::Failed;
     if (numbers.size() % 3 != 0) return Result::Failed;
     for (size_t v = 0; v + 2 < numbers.size(); v += 3) {
+      for (size_t k = 0; k < 3; ++k)
+        if (!std::isfinite(numbers[v + k]) || std::fabs(numbers[v + k]) > 3.4028234663852886e38) return Result::Failed;
       raw.m_V.Append(ON_3fPoint(numbers[v], numbers[v + 1], numbers[v + 2]));
     }
   }
@@ -4364,7 +4367,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
 
   {
     std::vector<int> indices;
-    if (!ParseColladaInts(coord_index_attr, indices)) return Result::Failed;
+    if (!ParseColladaInts(X3dCommasToBlanks(coord_index_attr), indices)) return Result::Failed;
 
     std::vector<int> current_face;
     for (int value : indices) {
@@ -4392,7 +4395,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
     std::string color_attr;
     if (!ExtractX3dAttribute(color_tag, "color", color_attr)) return Result::Failed;
     std::vector<double> numbers;
-    if (!ParseColladaDoubles(color_attr, numbers)) return Result::Failed;
+    if (!ParseColladaDoubles(X3dCommasToBlanks(color_attr), numbers)) return Result::Failed;
     if (numbers.size() % 3 != 0) return Result::Failed;
     // Deliberately narrow, the same reasoning LoadVrml() already gives for
     // its own Color node: only one RGB triple per vertex is understood - a
