@@ -69,6 +69,7 @@ D8_EXTRA_TEST(Sq12DraftingFilletTwoLines) {
   d8test::Check(!s12::FilletLines(o, xe, o, ye, 10.0, {5, 0}, {0, 5}).ok && s12::FilletLines(o, xe, o, ye, 9.99, {5, 0}, {0, 5}).ok, "r 10 leaves no line (refused); r 9.99 is fine");
   d8test::Check(s12::FilletLines(o, xe, o, ye, 6.0, {5, 0}, {0, 5}).ok && !s12::FilletLines(o, {5, 0}, o, ye, 6.0, {2, 0}, {0, 5}).ok && !s12::FilletLines(o, {5, 0}, o, ye, 5.0, {2, 0}, {0, 5}).ok && s12::FilletLines(o, {5, 0}, o, ye, 4.99, {2, 0}, {0, 5}).ok,
                 "a radius that does not fit on the shorter line (5 long) is refused, 4.99 fits; the longer line alone does not matter");
+  d8test::Check(!s12::FilletLines(o, xe, o, {0, 5}, 6.0, {5, 0}, {0, 2}).ok && !s12::FilletLines(o, xe, o, {0, 5}, 5.0, {5, 0}, {0, 2}).ok && s12::FilletLines(o, xe, o, {0, 5}, 4.99, {5, 0}, {0, 2}).ok, "the same when the second line is the short one");
 }
 
 // D8-AUTOCAD-MODIFY-0083 (narrowed): chamfer of two lines by two distances or by a distance and an angle. Distances are measured from the
@@ -129,8 +130,8 @@ D8_EXTRA_TEST(Sq12DraftingChamferTwoLines) {
                 "a distance as long as the kept part is refused, a little shorter is fine");
   d8test::Check(!s12::ChamferLinesDistances(o, xe, {0, 1}, {10, 1}, 1, 1, {5, 0}, {5, 1}).ok, "parallel lines are refused");
   d8test::Check(!s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 0, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 180, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 90, {5, 0}, {0, 5}).ok &&
-                    !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 100, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 89, {5, 0}, {0, 5}).ok && s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 80, {5, 0}, {0, 5}).ok,
-                "angle 0, 180, 90 and 100 on a right angle are refused (the chamfer line does not meet the second line or is not a chamfer); 89 gives d2 = tan 89 = 57.3, longer than the 10 long line; 80 gives 5.67 and is fine");
+                    !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 100, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 300, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 360, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, -30, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 89, {5, 0}, {0, 5}).ok && s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 80, {5, 0}, {0, 5}).ok,
+                "angle 0, 180, 90, 100, 300, 360 and -30 on a right angle are refused (the chamfer line does not meet the second line or is not a chamfer); 89 gives d2 = tan 89 = 57.3, longer than the 10 long line; 80 gives 5.67 and is fine");
 }
 
 // D8-AUTOCAD-BLOCK-0117 (narrowed): the scale action of a dynamic block with a linear or polar parameter (the offset of every point from the

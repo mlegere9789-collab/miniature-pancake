@@ -95,6 +95,8 @@ D8_EXTRA_TEST(Sq12DraftingMacroDiesel) {
   d8test::Check(s12::ExpandMacroDiesel("CIRCLE;0,0;$M=$(*,$(getvar,userr1),2)", host).text == "CIRCLE;0,0;7", "a computed value: 3.5 x 2 = 7");
   d8test::Check(s12::ExpandMacroDiesel("$M=$(+,1,2) $M=$(+,3,4)", host).text == "3 7", "two expressions separated by a space");
   d8test::Check(s12::ExpandMacroDiesel("$M=$(+,1,2)\\", host).text == "3\\" && s12::ExpandMacroDiesel("A;$M=$(upper,$(getvar,name));B", host).text == "A;ABC;B", "a backslash also ends the expression; a nested call");
+  d8test::Check(s12::ExpandMacroDiesel("$M=$(+,1,2);$(+,3,4)", host).text == "3;$(+,3,4)" && s12::ExpandMacroDiesel("$M=$(+,1,2) $(+,3,4)", host).text == "3 $(+,3,4)" && s12::ExpandMacroDiesel("$M=$(+,1,2)\\$(+,3,4)", host).text == "3\\$(+,3,4)",
+                "the expression stops at the semicolon, the space and the backslash: a $() call after them is plain text");
   d8test::Check(s12::ExpandMacroDiesel("ABC$(+,1,2)", host).text == "ABC$(+,1,2)" && s12::ExpandMacroDiesel("$(+,1,2)", host).text == "$(+,1,2)", "a $() call outside $M= is plain text");
   d8test::Check(s12::ExpandMacroDiesel("", host).text.empty() && s12::ExpandMacroDiesel("LINE;1,1", host).text == "LINE;1,1" && s12::ExpandMacroDiesel("$M", host).text == "$M" && s12::ExpandMacroDiesel("$M:1", host).text == "$M:1", "text without $M= is unchanged");
   d8test::Check(s12::ExpandMacroDiesel("$M=$(eq,\");\",\");\")", host).text == "1" && s12::ExpandMacroDiesel("$M=$(eq,\");\",\"x\")", host).text == "0", "a quoted bracket and semicolon do not end the expression");
