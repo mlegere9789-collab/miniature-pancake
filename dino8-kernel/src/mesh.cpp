@@ -3979,23 +3979,58 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
 
 namespace {
 
-// Finds `key = [...]` (USD's own attribute-assignment syntax) and returns
-// the content strictly between the first `[` after `key`'s own `=` and its
-// matching `]` - USD arrays here never nest brackets (a `point3f[]`'s own
-// tuples use parens, not brackets), so a plain first-`[`-to-first-`]` scan
-// is sufficient, the same "no need to be more general than what SaveUsda()
-// itself writes" stance FindX3dTag()/FindAmfOpenTag() already take for
-// their own formats. Returns false if `key` isn't found or its `[...]`
-// is never closed.
+// Blanks everything in a .usda text that is not data: the `#` comments (to the end of their line) and the contents of "..." and '...'
+// string literals (the quotes stay, so offsets are unchanged). USD text has no other comment form. Attribute names are then looked up
+// in the blanked copy, so a name or a bracket that only appears in a comment or a string is never mistaken for an attribute.
+std::string BlankUsdaCommentsAndStrings(const std::string& text) {
+  std::string s = text;
+  char quote = 0;
+  for (size_t i = 0; i < s.size(); ++i) {
+    const char c = s[i];
+    if (quote) {
+      if (c == '\\' && i + 1 < s.size()) {
+        s[i] = ' ';
+        s[i + 1] = ' ';
+        ++i;
+      } else if (c == quote) {
+        quote = 0;
+      } else if (c != '\n') {
+        s[i] = ' ';
+      }
+    } else if (c == '"' || c == '\'') {
+      quote = c;
+    } else if (c == '#') {
+      while (i < s.size() && s[i] != '\n') s[i++] = ' ';
+      --i;
+    }
+  }
+  return s;
+}
+
+// Finds the attribute `key = [...]` (USD's attribute-assignment syntax) in comment-blanked text and returns the content strictly between
+// the `[` that follows its `=` and the first `]` after it - USD arrays here never nest brackets (a `point3f[]`'s own tuples use parens).
+// `key` must be a whole identifier (not part of a longer name such as `primvars:points`) directly followed by `=` and `[`. Returns false
+// if no such attribute exists or its `[...]` is never closed.
 bool FindUsdaArray(const std::string& text, const std::string& key, std::string& out_content) {
-  const size_t key_pos = text.find(key);
-  if (key_pos == std::string::npos) return false;
-  const size_t open = text.find('[', key_pos);
-  if (open == std::string::npos) return false;
-  const size_t close = text.find(']', open);
-  if (close == std::string::npos) return false;
-  out_content = text.substr(open + 1, close - open - 1);
-  return true;
+  auto is_ident = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == ':' || c == '.'; };
+  size_t pos = 0;
+  while (true) {
+    const size_t key_pos = text.find(key, pos);
+    if (key_pos == std::string::npos) return false;
+    pos = key_pos + 1;
+    if (key_pos > 0 && is_ident(text[key_pos - 1])) continue;
+    size_t i = key_pos + key.size();
+    if (i < text.size() && is_ident(text[i])) continue;
+    while (i < text.size() && std::isspace(static_cast<unsigned char>(text[i]))) ++i;
+    if (i >= text.size() || text[i] != '=') continue;
+    ++i;
+    while (i < text.size() && std::isspace(static_cast<unsigned char>(text[i]))) ++i;
+    if (i >= text.size() || text[i] != '[') continue;
+    const size_t close = text.find(']', i);
+    if (close == std::string::npos) return false;
+    out_content = text.substr(i + 1, close - i - 1);
+    return true;
+  }
 }
 
 // Parses a `point3f[]` array's own "(x, y, z), (x, y, z), ..." content into
@@ -4056,6 +4091,7 @@ Result Mesh::SaveUsda(const std::string& path) const {
     return Result::Failed;
   }
 
+  out.precision(9);  // enough significant digits for every float to read back as the same float
   out << "#usda 1.0\n";
   out << "\n";
   out << "def Mesh \"mesh\"\n";
@@ -4099,11 +4135,14 @@ Result Mesh::LoadUsda(const std::string& path, Mesh& out_mesh) {
   }
   std::ostringstream buffer;
   buffer << in.rdbuf();
-  const std::string text = buffer.str();
+  std::string raw_text = buffer.str();
 
-  if (text.find("#usda") == std::string::npos) {
+  // A USD text file begins with the `#usda <version>` line (an optional UTF-8 byte order mark may precede it).
+  size_t head = raw_text.compare(0, 3, "\xEF\xBB\xBF") == 0 ? 3 : 0;
+  if (raw_text.compare(head, 5, "#usda") != 0 || (head + 5 < raw_text.size() && !std::isspace(static_cast<unsigned char>(raw_text[head + 5])))) {
     return Result::Failed;  // not a USD ASCII file at all - never silently misread
   }
+  const std::string text = BlankUsdaCommentsAndStrings(raw_text);
 
   Mesh result;
   ON_Mesh& raw = result.mesh_;
