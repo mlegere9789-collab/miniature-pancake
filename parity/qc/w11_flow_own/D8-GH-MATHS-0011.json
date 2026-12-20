@@ -1,0 +1,44 @@
+[
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "target span forgotten",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "clamped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "zero-width source gives Target Max",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "reversed source domain treated as zero width",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "offset taken from Source Max",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-MATHS-0011",
+  "test": "extra::Sq11FlowRemapNumbersLinearMapping",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "wrong default Source Max",
+  "result": "killed"
+ }
+]
