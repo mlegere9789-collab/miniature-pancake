@@ -13845,14 +13845,14 @@ Result Brep::RemoveOuterTrim(int face_index) {
     for (int k = 0; k < n && natural; ++k) {
       const ON_BrepTrim& t = b.m_T[loop_trims[static_cast<size_t>(k)]];
       const ON_3dPoint a = t.PointAtStart(), z = t.PointAtEnd();
-      auto near = [](double x, double y, double tol) { return std::fabs(x - y) <= tol; };
-      const bool along_u = near(a.y, z.y, ev) && near(std::min(a.x, z.x), du.Min(), eu) && near(std::max(a.x, z.x), du.Max(), eu);
-      const bool along_v = near(a.x, z.x, eu) && near(std::min(a.y, z.y), dv.Min(), ev) && near(std::max(a.y, z.y), dv.Max(), ev);
+      auto close_to = [](double x, double y, double tol) { return std::fabs(x - y) <= tol; };
+      const bool along_u = close_to(a.y, z.y, ev) && close_to(std::min(a.x, z.x), du.Min(), eu) && close_to(std::max(a.x, z.x), du.Max(), eu);
+      const bool along_v = close_to(a.x, z.x, eu) && close_to(std::min(a.y, z.y), dv.Min(), ev) && close_to(std::max(a.y, z.y), dv.Max(), ev);
       int side = 0;
-      if (along_u && near(a.y, dv.Min(), ev)) side = 1;
-      else if (along_v && near(a.x, du.Max(), eu)) side = 2;
-      else if (along_u && near(a.y, dv.Max(), ev)) side = 4;
-      else if (along_v && near(a.x, du.Min(), eu)) side = 8;
+      if (along_u && close_to(a.y, dv.Min(), ev)) side = 1;
+      else if (along_v && close_to(a.x, du.Max(), eu)) side = 2;
+      else if (along_u && close_to(a.y, dv.Max(), ev)) side = 4;
+      else if (along_v && close_to(a.x, du.Min(), eu)) side = 8;
       if (side == 0 || (seen & side)) natural = false;
       seen |= side;
     }
