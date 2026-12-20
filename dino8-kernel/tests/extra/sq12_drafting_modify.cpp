@@ -135,6 +135,18 @@ D8_EXTRA_TEST(Sq12DraftingChamferTwoLines) {
     const double ang = std::atan2(b.y - a.y, b.x - a.x);  // direction a -> b; direction a -> corner is 180 degrees
     d8test::Check(Near(std::fabs(ang) * 180.0 / c2::kPi, 120.0, 1e-6), "the chamfer line leaves the first end at 60 degrees to the line back to the crossing point");
   }
+  // away from the origin: y = -3 and x = 7 cross at (7,-3); distances 2 and 3 with the picks to the right and above: ends (9,-3) and (7,0)
+  c = s12::ChamferLinesDistances({-10, -3}, {20, -3}, {7, -10}, {7, 20}, 2, 3, {15, -3}, {7, 5});
+  d8test::Check(c.ok && NearP(c.corner, 7, -3) && NearP(c.a_end, 9, -3) && NearP(c.b_end, 7, 0) && NearP(c.a_far, 20, -3) && NearP(c.b_far, 7, 20) && Near(c.chamfer_len, std::sqrt(13.0)), "lines crossing at (7,-3): corner and chamfer ends are shifted with it");
+  // oblique: y = x and y = 4 cross at (4,4), the parts point along (1,1)/sqrt2 and (1,0): distances 2 and 3 give (4 + 1.41421356, 4 + 1.41421356) and (7,4)
+  c = s12::ChamferLinesDistances(o, {10, 10}, {0, 4}, {10, 4}, 2, 3, {8, 8}, {8, 4});
+  d8test::Check(c.ok && NearP(c.corner, 4, 4) && NearP(c.a_end, 5.41421356237, 5.41421356237, 1e-8) && NearP(c.b_end, 7, 4) && Near(c.chamfer_len, std::hypot(5.41421356237 - 7, 5.41421356237 - 4), 1e-8) && NearP(c.a_far, 10, 10) && NearP(c.b_far, 10, 4),
+                "oblique lines crossing at (4,4): the chamfer ends lie 2 and 3 from the crossing along the parts");
+  d8test::Check(!s12::ChamferLinesDistances({1, 1}, {1, 1}, o, ye, 1, 1, {1, 1}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, {1, 1}, {1, 1}, 1, 1, {5, 0}, {1, 1}).ok, "a line of no length is refused");
+  d8test::Check(!s12::ChamferLinesDistances(o, xe, o, {10, 1e-9}, 1, 1, {5, 0}, {5, 5e-10}).ok && !s12::ChamferLinesDistances(o, xe, o, {10, 1e-9}, 1, 1, {5, 0}, {-5, -5e-10}).ok, "lines parallel within 1e-9 radian are refused");
+  d8test::Check(!s12::ChamferLinesDistances(o, xe, o, ye, 1, 1, {0, 0}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, o, ye, 1, 1, {5, 0}, {0, 0}).ok, "a pick on the crossing point is refused");
+  d8test::Check(!s12::ChamferLinesDistances(o, {5, 0}, o, ye, 6, 1, {2, 0}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, o, {0, 5}, 1, 6, {5, 0}, {0, 2}).ok && !s12::ChamferLinesDistances(o, {5, 0}, o, ye, 5, 1, {2, 0}, {0, 5}).ok && s12::ChamferLinesDistances(o, {5, 0}, o, ye, 4.99, 1, {2, 0}, {0, 5}).ok,
+                "a distance longer than the first or the second kept part is refused (also exactly as long)");
   // the Method setting: CHAMMODE 0 takes CHAMFERA and CHAMFERB, 1 takes CHAMFERC and the angle CHAMFERD
   {
     c2::sv::Store st(false);
