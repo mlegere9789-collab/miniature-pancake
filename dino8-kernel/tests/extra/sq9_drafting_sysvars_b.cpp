@@ -15,6 +15,7 @@ using namespace sq9;
 // the radii and distances are not negative and are saved in the drawing. Paper check of the length-and-angle form: C = 10, angle 30 degrees: first leg 10, second leg
 // 10 tan 30 = 10 / sqrt 3 = 5.7735026918962575; angle 45 gives 10; angle 0 gives a zero second leg; 90 degrees or more (and a negative angle) has no chamfer.
 D8_EXTRA_TEST(Sq9DraftingFilletChamferDefaults) {
+  ExpectRegistryBasics();
   ExpectDefault("FILLETRAD", 0, 0);
   ExpectDefault("FILLETRAD3D", 1, 1);
   ExpectDefault("CHAMFERA", 0, 0);

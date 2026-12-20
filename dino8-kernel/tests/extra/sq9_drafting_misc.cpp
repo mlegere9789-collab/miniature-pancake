@@ -165,6 +165,9 @@ D8_EXTRA_TEST(Sq9DraftingSnapRotationAngle) {
   d8test::Check(dx::SnapToRotatedGrid(1, 0, 0, 0, 1, 1, 0, ox, oy) && Near(ox, 1, 1e-12) && Near(oy, 0, 1e-12), "angle 0 and a point on a node: unchanged");
   d8test::Check(dx::SnapToRotatedGrid(-2.1, -1.3, 0, 0, 1, 1, 30, ox, oy) && Near(ox, -std::sqrt(3.0), 1e-12) && Near(oy, -1.0, 1e-12), "angle 30: the opposite quadrant gives the opposite node");
   d8test::Check(dx::SnapToRotatedGrid(0, 3.4, 0, 0, 1, 1, -90, ox, oy) && Near(ox, 0, 1e-12) && Near(oy, 3, 1e-12), "angle -90: u = (0,-1), v = (1,0): cursor (0,3.4) is -3.4 along u -> -3 and 0 along v: node -3u = (0,3)");
+  d8test::Check(dx::SnapToRotatedGrid(3.1, 3.3, 1, 2, 1, 1, 30, ox, oy) && Near(ox, 1 + std::sqrt(3.0), 1e-12) && Near(oy, 3.0, 1e-12), "angle 30 about base (1,2): cursor (3.1,3.3) is 2.1,1.3 from the base and snaps to base + 2u = (1 + sqrt3, 3)");
+  d8test::Check(dx::SnapToRotatedGrid(1.3, 1.1, 0, 0, 0.5, 2, 90, ox, oy) && Near(ox, 2, 1e-12) && Near(oy, 1, 1e-12),
+                "angle 90, spacing 0.5 along u and 2 along v: cursor (1.3,1.1) is 2.2 -> 2 steps of 0.5 along u = (0,1) and -0.65 -> -1 step of 2 along v = (-1,0): node (2,1)");
   ox = 7;
   oy = 8;
   d8test::Check(!dx::SnapToRotatedGrid(1, 1, 0, 0, 0, 1, 30, ox, oy) && !dx::SnapToRotatedGrid(1, 1, 0, 0, 1, -1, 30, ox, oy) && !dx::SnapToRotatedGrid(1, 1, 0, 0, 1, 0, 30, ox, oy) && ox == 7 && oy == 8,
@@ -182,6 +185,12 @@ D8_EXTRA_TEST(Sq9DraftingSnapYBase) {
   d8test::Check(dx::SnapToRotatedGrid(1.3, 4.4, 1, 2, 1, 1, 90, ox, oy) && Near(ox, 1, 1e-12) && Near(oy, 4, 1e-12), "rotated 90 degrees about base (1,2): cursor (1.3,4.4) snaps to (1,4)");
   d8test::Check(dx::SnapToRotatedGrid(4.4, 3.1, 0.5, 0.25, 2, 2, 0, ox, oy) && Near(ox, 4.5, 1e-12) && Near(oy, 2.25, 1e-12), "base (0.5, 0.25), spacing 2: cursor (4.4,3.1) snaps to (4.5, 2.25)");
   d8test::Check(dx::SnapToRotatedGrid(0.5, 0.25, 0.5, 0.25, 2, 3, 17, ox, oy) && Near(ox, 0.5, 1e-12) && Near(oy, 0.25, 1e-12), "the base point itself is a node whatever the spacing and angle");
+  d8test::Check(dx::SnapToRotatedGrid(4.4, 3.1, 0.5, 0.25, 2, 0.5, 0, ox, oy) && Near(ox, 4.5, 1e-12) && Near(oy, 3.25, 1e-12), "base (0.5, 0.25), spacing 2 x 0.5: cursor (4.4,3.1) snaps to (4.5, 3.25)");
+  d8test::Check(dx::SnapToRotatedGrid(2.1, 1.55, 0, 0.25, 1, 1, 30, ox, oy) && Near(ox, std::sqrt(3.0), 1e-12) && Near(oy, 1.25, 1e-12), "base y 0.25, angle 30: cursor (2.1,1.55) is 2.1,1.3 from the base and snaps to base + 2u = (sqrt3, 1.25)");
+  ox = 7;
+  oy = 8;
+  d8test::Check(!dx::SnapToRotatedGrid(1, 1, 0, 0.25, 1, 0, 0, ox, oy) && !dx::SnapToRotatedGrid(1, 1, 0, 0.25, 0, 1, 0, ox, oy) && !dx::SnapToRotatedGrid(1, 1, 0, 0.25, -1, 1, 0, ox, oy) && !dx::SnapToRotatedGrid(1, 1, 0, 0.25, 1, -1, 0, ox, oy) && ox == 7 && oy == 8,
+                "no snap point for a zero or negative spacing, outputs untouched");
   d8test::Check(dx::SnapToRotatedGrid(10, 10.2, 0, 0.25, 0.5, 0.5, 0, ox, oy) && Near(ox, 10, 1e-12) && Near(oy, 10.25, 1e-12), "spacing 0.5 with base y 0.25: nodes at 0.25, 0.75, ...: cursor y 10.2 snaps to 10.25");
 }
 
@@ -204,18 +213,23 @@ D8_EXTRA_TEST(Sq9DraftingLinFileDefinitions) {
       "A,1,x\n"
       "*LAST\n"
       "A,2,-1\n"
+      "*CMT,comment between name and pattern\n"
+      "; a note\n"
+      "A,4,-2\n"
       "*TRAILING,missing value\n"
       "A,1,\n"
       "A,3,-3\n";
   const std::vector<dx::Linetype> l = dx::ParseLin(text);
-  d8test::Check(l.size() == 3, "three of the eight definitions load");
-  if (l.size() != 3) return;
+  d8test::Check(l.size() == 4, "four of the nine definitions load");
+  if (l.size() != 4) return;
   const std::vector<double> border = {0.5, -0.25, 0.5, -0.25, 0, -0.25}, dashdot = {1.25, -0.25, 0, -0.25}, last = {2, -1};
   d8test::Check(l[0].name == "BORDER" && l[0].description == "Border __ __ . __ __ ." && l[0].pattern == border, "BORDER: name, description and the six pattern lengths");
   d8test::Check(l[1].name == "DASHDOT" && l[1].description == "Dash dot, with comma" && l[1].pattern == dashdot, "DASHDOT: the description is everything after the first comma; blanks around the pattern line are fine");
   d8test::Check(l[2].name == "LAST" && l[2].description.empty() && l[2].pattern == last, "LAST: no description");
+  d8test::Check(l[3].name == "CMT" && l[3].description == "comment between name and pattern" && l[3].pattern == std::vector<double>({4, -2}), "CMT: a comment line between the name line and the pattern line is skipped");
   d8test::Check(Near(dx::LinPatternLength(l[0].pattern), 1.75, 1e-12) && Near(dx::LinPatternLength(l[1].pattern), 1.75, 1e-12) && Near(dx::LinPatternLength(l[2].pattern), 3, 1e-12),
                 "one repeat is 1.75, 1.75 and 3 long");
+  d8test::Check(Near(dx::LinPatternLength(l[3].pattern), 6, 1e-12) && Near(dx::LinPatternLength({0, -0.5}), 0.5, 1e-12) && dx::LinPatternLength({}) == 0, "CMT repeats every 6; a dot and a space of 0.5 repeat every 0.5; no lengths give 0");
   int dashes = 0, spaces = 0, dots = 0;
   for (double e : l[0].pattern) { if (e > 0) ++dashes; else if (e < 0) ++spaces; else ++dots; }
   d8test::Check(dashes == 2 && spaces == 3 && dots == 1, "BORDER has 2 dashes, 3 spaces and 1 dot");
@@ -227,6 +241,7 @@ D8_EXTRA_TEST(Sq9DraftingLinFileDefinitions) {
   d8test::Check(one.size() == 1 && one[0].name == "one" && one[0].pattern == std::vector<double>({3, -1.5}), "Windows line ends and a lower-case 'a' alignment letter are read");
   const std::vector<dx::Linetype> dot = dx::ParseLin("*DOT,dots\nA,0,-0.5\n");
   d8test::Check(dot.size() == 1 && dot[0].pattern == std::vector<double>({0, -0.5}), "a pattern may start with a dot (0)");
+  d8test::Check(dx::ParseLin("*A,x\nA,1,-1\n; c\n*B,y\n; c2\nA,2,-2\n").size() == 2, "comments between definitions and inside one do not matter");
 }
 
 // D8-AUTOCAD-LAYER-0047 (narrowed): the linetype command lists the linetypes of a chosen LIN file (in file order), creates a new simple linetype in a LIN file: "*NAME,description" (description up to
@@ -277,7 +292,7 @@ D8_EXTRA_TEST(Sq9DraftingColorCommandLine) {
     d8test::Check(s.SetText("CECOLOR", c.in) == sv::Res::Ok && sv::NewObject(s).color == c.color, (std::string("-COLOR ") + c.in + ": new objects get '" + c.color + "'").c_str());
   }
   s.SetText("CECOLOR", "12,34,56");
-  for (const char* bad : {"0", "256", "300", "-3", "1.5", "red,green", "12,34", "12,34,56,78", "12,34,300", "12,-1,5", "purple", "", "by layer"}) {
+  for (const char* bad : {"0", "256", "300", "-3", "1.5", "red,green", "12,34", "12,34,56,78", "12,34,300", "12,34,256", "256,0,0", "12,-1,5", "purple", "", "by layer"}) {
     d8test::Check(s.SetText("CECOLOR", bad) != sv::Res::Ok && sv::NewObject(s).color == "12,34,56", (std::string("-COLOR '") + bad + "' is refused and the colour stays 12,34,56").c_str());
   }
 }

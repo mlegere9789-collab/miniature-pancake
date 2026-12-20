@@ -90,4 +90,80 @@ inline int InDrawing(const char* name, const char* value, const char* other) {
   return Show(b, name) == va ? 1 : 0;
 }
 
+
+// Behaviour of the registry that every variable shares: names, types, number syntax, and how the drawing text is read back.
+inline void ExpectRegistryBasics() {
+  {
+    sv::Store s(false);
+    d8test::Check(s.SetText("NOSUCHVAR", "1") == sv::Res::Unknown && s.SetNumber("NOSUCHVAR", 1) == sv::Res::Unknown && s.SetPoint("NOSUCHVAR", 1, 2) == sv::Res::Unknown &&
+                      s.SetInternal("NOSUCHVAR", "1") == sv::Res::Unknown && sv::Find("NOSUCHVAR") == nullptr,
+                  "an unknown variable name is refused by every setter");
+    double d = 5, x = 5, y = 5;
+    std::string t = "keep";
+    d8test::Check(!s.GetNumber("NOSUCHVAR", d) && !s.GetText("NOSUCHVAR", t) && !s.GetPoint("NOSUCHVAR", x, y) && d == 5 && t == "keep" && x == 5,
+                  "an unknown variable name cannot be read, outputs untouched");
+    d8test::Check(!s.GetNumber("HPNAME", d) && !s.GetNumber("HPORIGIN", d) && !s.GetText("HPSCALE", t) && !s.GetText("HPORIGIN", t) && !s.GetPoint("HPSCALE", x, y) && !s.GetPoint("HPNAME", x, y) &&
+                      d == 5 && t == "keep" && x == 5 && y == 5,
+                  "reading a variable as the wrong type fails and leaves the outputs alone");
+    d8test::Check(s.GetNumber("HPSCALE", d) && d == 1 && s.GetNumber("hpassoc", d) && d == 1 && s.GetText("HpName", t) && t == "ANSI31" && s.GetPoint("hporigin", x, y) && x == 0 && y == 0,
+                  "names are not case sensitive");
+    d8test::Check(s.SetPoint("HPSCALE", 1, 2) == sv::Res::BadType && s.Num("HPSCALE") == 1 && s.SetPoint("HPNAME", 1, 2) == sv::Res::BadType && s.Str("HPNAME") == "ANSI31",
+                  "a point cannot be stored in a number or a text variable");
+    d8test::Check(s.SetPoint("HPORIGIN", 3, 4) == sv::Res::Ok && s.GetPoint("HPORIGIN", x, y) && x == 3 && y == 4, "a point is stored in a point variable");
+    d8test::Check(s.SetText("HPANG", "  45  ") == sv::Res::Ok && s.Num("HPANG") == 45 && s.SetText("HPANG", "\t-1e1\n") == sv::Res::Ok && s.Num("HPANG") == -10 && s.SetText("HPASSOC", " 0 ") == sv::Res::Ok && s.Num("HPASSOC") == 0,
+                  "blanks around a number are ignored; 1e1 notation is a real");
+    d8test::Check(s.SetText("HPANG", "nan") == sv::Res::BadType && s.SetText("HPANG", "inf") == sv::Res::BadType && s.SetText("HPANG", "-inf") == sv::Res::BadType && s.SetText("HPANG", "1e999") == sv::Res::BadType &&
+                      s.Num("HPANG") == -10,
+                  "nan, inf and an overflowing number are refused as reals");
+    d8test::Check(s.SetText("HPASSOC", "1e0") == sv::Res::BadType && s.SetText("HPASSOC", "0x1") == sv::Res::BadType && s.SetText("HPASSOC", "1 2") == sv::Res::BadType && s.SetText("HPASSOC", "+1") == sv::Res::Ok && s.Num("HPASSOC") == 1,
+                  "an integer variable takes digits with an optional sign only");
+    d8test::Check(s.SetText("HPORIGIN", "nan,1") == sv::Res::BadType && s.SetText("HPORIGIN", "1,inf") == sv::Res::BadType && s.GetPoint("HPORIGIN", x, y) && x == 3 && y == 4, "a point with a nan or inf part is refused");
+  }
+  {  // what is written into the drawing comes back exactly
+    sv::Store a(false), b(false);
+    a.SetNumber("FILLETRAD", 1.0 / 3.0);
+    a.SetNumber("PDSIZE", -0.1);
+    a.SetPoint("HPORIGIN", 0.1, 1e-7);
+    a.SetText("CLAYER", "A layer, with = signs and 100%");
+    a.SetNumber("USERR1", 123456789.123456789);
+    b.LoadDrawing(a.SaveDrawing());
+    double x = 0, y = 0;
+    d8test::Check(b.Num("FILLETRAD") == 1.0 / 3.0 && b.Num("PDSIZE") == -0.1 && b.GetPoint("HPORIGIN", x, y) && x == 0.1 && y == 1e-7 && b.Str("CLAYER") == "A layer, with = signs and 100%" &&
+                      b.Num("USERR1") == 123456789.123456789,
+                  "reals, points and text come back from the drawing text exactly");
+  }
+  {  // how many lines of a drawing text are applied
+    sv::Store s(false);
+    s.SetText("HPSCALE", "5");
+    const std::string text =
+        "HPCOLOR=3\n"
+        "HPLAYER=WALLS\n"
+        "this line has no equals sign\n"
+        "PDMODE=5\n"
+        "HPSCALE=2\n"
+        "NOSUCHVAR=1\n"
+        "GRIDMODE@2=0\n"
+        "GRIDMODE#2=0\n"
+        "GRIDMODE=0\n"
+        "LIMMAX@1=1,1\n"
+        "LIMMAX#1=7,8\n"
+        "GRIDMODE@x=0\n"
+        "DWGNAME=x.dwg\n"
+        "USERI1=12\n";
+    d8test::Check(s.LoadDrawing(text) == 5, "of 14 lines exactly five apply: HPCOLOR, HPLAYER, GRIDMODE@2, LIMMAX#1 and USERI1");
+    double x = 0, y = 0;
+    d8test::Check(s.Str("HPCOLOR") == "3" && s.Str("HPLAYER") == "WALLS" && s.Num("PDMODE") == 0 && s.Num("HPSCALE") == 5 && s.Num("USERI1") == 12, "valid lines applied; PDMODE=5 refused; HPSCALE is not a drawing variable and is untouched");
+    s.SetCurrentViewport(2);
+    d8test::Check(s.Num("GRIDMODE") == 0, "GRIDMODE@2=0 applied to viewport 2");
+    s.SetCurrentViewport(1);
+    d8test::Check(s.Num("GRIDMODE") == 1, "a GRIDMODE line without a viewport is not accepted for a viewport variable");
+    s.SetCurrentSpace(1);
+    d8test::Check(s.GetPoint("LIMMAX", x, y) && x == 7 && y == 8, "LIMMAX#1 applied to space 1");
+    s.SetCurrentSpace(0);
+    d8test::Check(s.GetPoint("LIMMAX", x, y) && x == 12 && y == 9, "LIMMAX@1 (wrong scope) is not accepted for a space variable");
+    d8test::Check(s.CurrentViewport() == 1 && s.CurrentSpace() == 0, "loading does not change the current viewport or space");
+    d8test::Check(s.Str("DWGNAME") == "Drawing1.dwg", "a read-only variable line is not applied");
+  }
+}
+
 }  // namespace sq9

@@ -191,6 +191,7 @@ D8_EXTRA_TEST(Sq9DraftingLimitsAndExtents) {
 // D8-AUTOCAD-SYSVAR-0023 (narrowed): USERS1 to USERS5 are text variables (empty, not saved); USERI1 to USERI5 integers and USERR1 to USERR5 reals (all 0, saved in the drawing);
 // each of the fifteen holds its own value; other names (USERS6, USERI0) do not exist.
 D8_EXTRA_TEST(Sq9DraftingUserVariables) {
+  ExpectRegistryBasics();
   for (int k = 1; k <= 5; ++k) {
     const std::string us = "USERS" + std::to_string(k), ui = "USERI" + std::to_string(k), ur = "USERR" + std::to_string(k);
     sv::Store s(false);

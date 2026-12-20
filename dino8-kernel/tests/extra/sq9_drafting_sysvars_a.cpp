@@ -16,6 +16,7 @@ using namespace sq9;
 // Paper check of a new hatch: with current layer WALLS, colour 3 and transparency 20, a default "." takes the current value, an explicit value (layer
 // HATCH, colour 1, transparency 50) replaces it; scale, angle, origin, association and gap tolerance are copied as set.
 D8_EXTRA_TEST(Sq9DraftingHatchDefaults) {
+  ExpectRegistryBasics();
   ExpectTextDefault("HPNAME", "ANSI31", "ANGLE");
   ExpectDefault("HPSCALE", 1, 1);
   ExpectDefault("HPANG", 0, 0);

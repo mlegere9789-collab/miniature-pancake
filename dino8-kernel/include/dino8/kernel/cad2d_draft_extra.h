@@ -156,9 +156,8 @@ inline void CursorAxesDeg(bool isometric, IsoPlane p, double& a1, double& a2) {
 inline std::vector<double> PolarAnglesDeg(bool isometric, IsoPlane p) {
   double a1 = 0, a2 = 0;
   CursorAxesDeg(isometric, p, a1, a2);
-  std::vector<double> v = {a1, a2, a1 + 180.0, a2 + 180.0};
-  std::sort(v.begin(), v.end());
-  return v;
+  // a1 < a2 < a1 + 180 < a2 + 180 for every plane, so the list is already in increasing order
+  return {a1, a2, a1 + 180.0, a2 + 180.0};
 }
 // Direction (degrees, 0 up to but not including 180) of the major axis of an isocircle drawn in the plane.
 inline double IsocircleMajorAxisDeg(IsoPlane p) {
@@ -214,7 +213,6 @@ inline std::vector<Linetype> ParseLin(const std::string& text) {
     line = TrimLin(line);
     if (line.empty() || line[0] == ';') continue;
     if (line[0] == '*') {
-      open = false;
       const size_t comma = line.find(',');
       cur = Linetype();
       cur.name = TrimLin(line.substr(1, comma == std::string::npos ? std::string::npos : comma - 1));
