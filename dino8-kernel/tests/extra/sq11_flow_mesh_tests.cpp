@@ -119,6 +119,10 @@ std::vector<Solid> Fixtures() {
   for (double phi : {1e-7, 1e-3}) {  // 11, 12: a triangle with normal (cos phi, 0, sin phi), almost along X (near the gimbal case of the Euler angles)
     Solid s; s.name = "triangle tilted " + std::to_string(phi); s.v = {{0, 0, 0}, {0, 1, 0}, {-std::sin(phi), 0, std::cos(phi)}}; s.f = {{0, 1, 2}}; out.push_back(s);
   }
+  {  // the normal is almost along X with a sideways tilt of 4.9e-11 (a triangle (0,0,0) (4.9e-11,1,0) (-7e-6,0,1): the cross product is (1, -4.9e-11, 7e-6)): the tangent is
+     // (7e-6, 7e-6, -1) made unit, a quarter of a degree away from the gimbal axis and 45 degrees round it, which the Euler angles must still reproduce within 1e-6
+    Solid s; s.name = "near gimbal slanted"; s.v = {{0, 0, 0}, {4.9e-11, 1, 0}, {-7e-6, 0, 1}}; s.f = {{0, 1, 2}}; out.push_back(s);
+  }
   return out;
 }
 
@@ -166,6 +170,10 @@ D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
         n = ON_3dVector(theta / std::sqrt(2.0), 0, q + theta / std::sqrt(2.0)); n.Unitize();
         t = ON_3dVector(1, 0, 0) - n * n.x; t.Unitize();
       } else have = false;
+    }
+    else if (s.name == "near gimbal slanted") {  // the face normal (1, -4.9e-11, 7e-6) of the cross product (v1 - v0) x (v2 - v0), made unit; t = X - (X.n) n made unit
+      n = ON_3dVector(1.0, -4.9e-11, 7e-6); n.Unitize();
+      t = ON_3dVector(1, 0, 0) - n * n.x; t.Unitize();
     }
     else if (s.name == "loose vertex") { if (vi == 3) { n = ON_3dVector(0, 0, 1); t = ON_3dVector(1, 0, 0); } else have = false; }
     else if (s.name.rfind("triangle tilted", 0) == 0) {

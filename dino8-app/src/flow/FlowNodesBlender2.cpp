@@ -616,8 +616,8 @@ void AddMeshOps() {
       std::vector<Value> nv, tv, rv;
       for (Vector3d n : nrm) {
         if (!n.Unitize()) n = Vector3d(0, 0, 1);
-        Vector3d t(1, 0, 0);
-        t -= n * n.x;
+        // X - (X.n) n for a unit n, written without the cancellation of 1 - n.x^2 (which is n.y^2 + n.z^2): a normal within 1e-5 of the X axis keeps a tangent exact to full precision.
+        Vector3d t(n.y * n.y + n.z * n.z, -n.x * n.y, -n.x * n.z);
         if (!t.Unitize()) { t = Vector3d(0, 1, 0); t -= n * n.y; t.Unitize(); }
         const Vector3d b(n.y * t.z - n.z * t.y, n.z * t.x - n.x * t.z, n.x * t.y - n.y * t.x);
         // The matrix with columns t, b, n: R[row][col].

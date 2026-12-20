@@ -153,6 +153,12 @@ D8_EXTRA_TEST(Sq11FlowFloatToIntegerFourModes) {
     r.Solve();
     Chk(r.node->error.empty() && r.Items(0).size() == 1 && r.Num(0) == 0, "with nothing typed the result is the integer 0");
   }
+  {  // a Float that is not a number counts as 0
+    Rig r("Float to Integer");
+    r.Set(0, T("not a number"));
+    r.Solve();
+    Chk(r.node->error.empty() && r.Items(0).size() == 1 && r.Num(0) == 0, "a text as Float gives the integer 0");
+  }
   {  // default Mode is Round
     Rig r("Float to Integer");
     r.FeedNums(0, {2.5, -2.5, 0.4});
