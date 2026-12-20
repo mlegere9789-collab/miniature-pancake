@@ -105,6 +105,8 @@ D8_EXTRA_TEST(Sq9OutscapeChannelInterpolationClosedForms) {
   Chk(Near(os::EvaluateChannelSlope(nu, 1.0), want1, 1e-12) && Near(os::EvaluateChannelSlope(nu, 3.0), want2, 1e-12), "the analytic slope at the keys equals the finite-difference tangents");
   Chk(Near(os::EvaluateChannelSlope(nu, 2.0), (os::EvaluateChannel(nu, 2.0 + 1e-6) - os::EvaluateChannel(nu, 2.0 - 1e-6)) / 2e-6, 1e-6), "the analytic slope inside a segment matches a central difference");
   Chk(os::EvaluateChannelSlope(nu, -1.0) == 0.0 && os::EvaluateChannelSlope(nu, 5.0) == 0.0, "the slope outside the key range is 0");
+  // At the first key the slope is the one-sided end tangent (v1 - v0) / (t1 - t0) = 1.
+  Chk(Near(os::EvaluateChannelSlope(nu, 0.0), 1.0, 1e-12), "the slope at the first key is the one-sided end tangent 1");
   Chk(Near(os::EvaluateChannelSlope(nu, 4.0), (os::EvaluateChannel(nu, 4.0) - os::EvaluateChannel(nu, 4.0 - 1e-6)) / 1e-6, 1e-4), "the slope at the last key is the slope of the segment that ends there");
   // InsertKey keeps keys sorted and replaces a key at the same time.
   os::Channel c;
@@ -319,11 +321,14 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
         "dino8-timeline 2\nfps 24\nduration 10\n",
         "dino8-timeline 1\nfps 24\n",
         "dino8-timeline 1\nfps x\nduration 10\n",
+        "dino8-timeline 1\nrate 24\nduration 10\n",
+        "dino8-timeline 1\nfps 24\nlength 10\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera cam position.x 3\nkey 0 1 linear\nkey 5 2 smooth\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera cam position.x 2\nkey 5 1 linear\nkey 5 2 smooth\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera cam position.x 2\nkey 5 1 linear\nkey 4 2 smooth\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack light cam position.x 0\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera cam position.x 1\nkey 5 1 spline\n",
+        "dino8-timeline 1\nfps 24\nduration 10\nsegment camera cam position.x 0\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera c%ZZm position.x 0\n",
         "dino8-timeline 1\nfps 24\nduration 10\ntrack camera cam%4 position.x 0\n",
         "",
@@ -334,7 +339,7 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
       std::string e;
       if (!os::ParseTimeline(b, &s, &e) && s.fps == 12345.0 && !e.empty()) ++refused;
     }
-    Chk(refused == 11, "11 malformed files (header, missing lines, key count, equal or decreasing times, owner, mode, escapes, empty) are all refused with a message and leave the target untouched");
+    Chk(refused == 14, "14 malformed files (header, missing lines, bad number, wrong fps or duration tag, key count, equal or decreasing times, line tag, owner, mode, escapes, empty) are all refused with a message and leave the target untouched");
   }
 }
 
@@ -474,8 +479,8 @@ D8_EXTRA_TEST(Sq9OutscapeSnapKeysMovesOnlySelectedKeysToFramesOrSeconds) {
   using os::KeyInterp;
   using os::SnapMode;
   // fps 24: frame length 1/24 = 0.0416667 s. Keys: t = 0.30 (7.2 frames -> frame 7 = 0.291667), 1.49 (35.76 -> 36 = 1.5),
-  // 2.51 (60.24 -> 60 = 2.5), 3.9 (93.6 -> 94 = 3.916667); values 1,2,3,4 with modes lin, smooth, const, lin.
-  const os::Channel in = MakeChannel({{0.30, 1, KeyInterp::Linear}, {1.49, 2, KeyInterp::Smooth}, {2.51, 3, KeyInterp::Constant}, {3.9, 4, KeyInterp::Linear}});
+  // 2.51 (60.24 -> 60 = 2.5), 3.9 (93.6 -> 94 = 3.916667); values 1.5, 2.25, 3.75, 4.125 with modes lin, smooth, const, lin.
+  const os::Channel in = MakeChannel({{0.30, 1.5, KeyInterp::Linear}, {1.49, 2.25, KeyInterp::Smooth}, {2.51, 3.75, KeyInterp::Constant}, {3.9, 4.125, KeyInterp::Linear}});
   const os::Channel backup = in;
   {
     const os::Channel out = os::SnapKeys(in, {true, false, true, true}, SnapMode::NearestFrame, 24.0, 0.0);
@@ -484,7 +489,7 @@ D8_EXTRA_TEST(Sq9OutscapeSnapKeysMovesOnlySelectedKeysToFramesOrSeconds) {
     Chk(out.keys[1].time == 1.49, "nearest frame: the unselected key keeps 1.49");
     Chk(Near(out.keys[2].time, 2.5, 1e-15), "nearest frame: key 2.51 -> frame 60 = 2.5 s");
     Chk(Near(out.keys[3].time, 94.0 / 24.0, 1e-15), "nearest frame: key 3.9 -> frame 94 = 94/24 s");
-    Chk(out.keys[0].value == 1 && out.keys[1].value == 2 && out.keys[2].value == 3 && out.keys[3].value == 4, "snapping never changes a value");
+    Chk(out.keys[0].value == 1.5 && out.keys[1].value == 2.25 && out.keys[2].value == 3.75 && out.keys[3].value == 4.125, "snapping never changes a value");
     Chk(out.keys[0].interp == KeyInterp::Linear && out.keys[1].interp == KeyInterp::Smooth && out.keys[2].interp == KeyInterp::Constant && out.keys[3].interp == KeyInterp::Linear,
         "snapping never changes an interpolation mode");
   }
@@ -500,6 +505,15 @@ D8_EXTRA_TEST(Sq9OutscapeSnapKeysMovesOnlySelectedKeysToFramesOrSeconds) {
     Chk(h60.keys[2].time == 3.0 && h60.keys[0].time == 0.0, "nearest second does not depend on the frame rate");
   }
   {
+    // Negative times round the same way (halves up): -2.5 -> -2, -1.5 -> -1, 3.2 -> 3; at fps 4 -0.125 -> 0 (half up) and -0.375 -> -0.25.
+    const os::Channel neg = MakeChannel({{-2.5, 1}, {-1.5, 2}, {3.2, 3}});
+    const os::Channel out = os::SnapKeys(neg, {true, true, true}, SnapMode::NearestSecond, 24.0, 0.0);
+    Chk(out.keys.size() == 3 && out.keys[0].time == -2.0 && out.keys[1].time == -1.0 && out.keys[2].time == 3.0, "negative times snap to whole seconds with halves up: -2.5 -> -2, -1.5 -> -1");
+    const os::Channel negf = MakeChannel({{-0.375, 1}, {-0.125, 2}});
+    const os::Channel o2 = os::SnapKeys(negf, {true, true}, SnapMode::NearestFrame, 4.0, 0.0);
+    Chk(o2.keys.size() == 2 && o2.keys[0].time == -0.25 && o2.keys[1].time == 0.0, "negative times snap to frames with halves up: -0.375 -> -0.25, -0.125 -> 0");
+  }
+  {
     // Halves of a frame at fps 4 (frame length 0.25): 0.125 -> 0.25 (frame 0.5 rounds up to 1); 0.375 -> 0.5; 0.625 -> 0.75.
     const os::Channel half = MakeChannel({{0.125, 1}, {0.375, 2}, {0.625, 3}});
     const os::Channel out = os::SnapKeys(half, {true, true, true}, SnapMode::NearestFrame, 4.0, 0.0);
@@ -510,7 +524,7 @@ D8_EXTRA_TEST(Sq9OutscapeSnapKeysMovesOnlySelectedKeysToFramesOrSeconds) {
     const os::Channel out = os::SnapKeys(in, {false, true, true, false}, SnapMode::CurrentFrame, 24.0, 2.0);
     Chk(out.keys.size() == 3, "two selected keys moved to the current frame leave one key there (3 keys)");
     Chk(out.keys[0].time == 0.30 && out.keys[1].time == 2.0 && out.keys[2].time == 3.9, "current frame: keys at 0.30, 2.0 and 3.9");
-    Chk(out.keys[1].value == 3 && out.keys[1].interp == KeyInterp::Constant, "the later selected key (value 3, constant) wins at the current frame");
+    Chk(out.keys[1].value == 3.75 && out.keys[1].interp == KeyInterp::Constant, "the later selected key (value 3.75, constant) wins at the current frame");
   }
   {
     // A selected key landing on an unselected key replaces it, whether that key comes earlier or later in the channel.

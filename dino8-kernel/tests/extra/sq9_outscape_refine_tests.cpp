@@ -209,12 +209,42 @@ D8_EXTRA_TEST(Sq9OutscapeFlatMaterialColoursAreUniqueAndSelectOnlyTheirPixels) {
     for (int p = 0; ok && p < 12; ++p) ok = (mask[p] == (map[p] == m ? 255 : 0));
     Chk(ok, "the mask of material " + std::to_string(m) + " marks exactly its pixels");
   }
+  // Materials whose colours agree in two channels must still be told apart by the third (pairs found by a search over the first 300000 ids).
+  for (int skip = 0; skip < 3; ++skip) {  // the channel that differs: 0 red, 1 green, 2 blue
+    std::vector<int> firstOfKey(1u << 16, -1);
+    uint32_t ia = 0, ib = 0;
+    bool found = false;
+    for (uint32_t id2 = 0; id2 < 300000 && !found; ++id2) {
+      os::IdColour c2;
+      os::MaterialIdColour(id2, &c2);
+      const uint32_t key = skip == 0 ? ((c2.g << 8) | c2.b) : (skip == 1 ? ((c2.r << 8) | c2.b) : ((c2.r << 8) | c2.g));
+      if (firstOfKey[key] >= 0) {
+        os::IdColour c1;
+        os::MaterialIdColour(static_cast<uint32_t>(firstOfKey[key]), &c1);
+        if (skip == 0 ? c1.r != c2.r : (skip == 1 ? c1.g != c2.g : c1.b != c2.b)) {
+          ia = static_cast<uint32_t>(firstOfKey[key]);
+          ib = id2;
+          found = true;
+        }
+      } else {
+        firstOfKey[key] = static_cast<int>(id2);
+      }
+    }
+    os::IdColour ca, cb;
+    os::MaterialIdColour(ia, &ca);
+    os::MaterialIdColour(ib, &cb);
+    const std::vector<uint8_t> two = {ca.r, ca.g, ca.b, cb.r, cb.g, cb.b};
+    const std::vector<uint8_t> ma = os::MaterialIdMask(two, 2, 1, ia), mb = os::MaterialIdMask(two, 2, 1, ib);
+    Chk(found && ma.size() == 2 && mb.size() == 2 && ma[0] == 255 && ma[1] == 0 && mb[0] == 0 && mb[1] == 255,
+        std::string("two materials whose colours agree in two channels are told apart by the ") + (skip == 0 ? "red" : (skip == 1 ? "green" : "blue")) + " channel");
+  }
   const std::vector<uint8_t> absent = os::MaterialIdMask(img, 4, 3, 8);
   bool none = absent.size() == 12;
   for (uint8_t v : absent) none = none && v == 0;
   Chk(none, "the mask of a material that is not in the image is empty");
-  Chk(os::MaterialIdMask(img, 4, 4, 5).empty() && os::MaterialIdMask(img, 0, 3, 5).empty() && os::MaterialIdMask(img, 4, 3, 0xFFFFFFu).empty(),
-      "a wrong image size or an id without a colour gives no mask");
+  Chk(os::MaterialIdMask(img, 4, 4, 5).empty() && os::MaterialIdMask(img, 2, 2, 5).empty() && os::MaterialIdMask(img, 0, 3, 5).empty() && os::MaterialIdMask(img, 4, -3, 5).empty() &&
+          os::MaterialIdMask(img, 4, 3, 0xFFFFFFu).empty(),
+      "a buffer smaller or larger than the stated size, a non-positive size or an id without a colour gives no mask");
 }
 
 namespace {

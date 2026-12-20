@@ -268,29 +268,34 @@ D8_EXTRA_TEST(Sq9OutscapeAutoBankFollowsTheCoordinatedTurnLawOnTwentyCurves) {
 D8_EXTRA_TEST(Sq9OutscapeCameraRigKeepsTracksSeparateAndBanksOnAKeyedPath) {
   namespace o = dino8::kernel::outscape;
   o::CameraRig rig;
-  // Position keys: (0,0,2) at t=0 and (10,0,2) at t=10 (linear): at t=4 the position is (4,0,2). Target fixed at (4,20,2)... keyed twice.
+  // Position keys: (0,0,2) at t=0 and (10,0,2) at t=10 (linear): at t=4 the position is (4,0,2). The target (0,20,5) stays fixed, 3 higher than the camera.
   o::InsertKey(rig.position[0], 0, 0);  o::InsertKey(rig.position[0], 10, 10);
   o::InsertKey(rig.position[1], 0, 0);  o::InsertKey(rig.position[1], 10, 0);
   o::InsertKey(rig.position[2], 0, 2);  o::InsertKey(rig.position[2], 10, 2);
   o::InsertKey(rig.target[0], 0, 0);    o::InsertKey(rig.target[0], 10, 0);
   o::InsertKey(rig.target[1], 0, 20);   o::InsertKey(rig.target[1], 10, 20);
-  o::InsertKey(rig.target[2], 0, 2);    o::InsertKey(rig.target[2], 10, 2);
+  o::InsertKey(rig.target[2], 0, 5);    o::InsertKey(rig.target[2], 10, 5);
   o::InsertKey(rig.roll, 0, 0.0);       o::InsertKey(rig.roll, 10, 1.0);
-  // At t=4: position (4,0,2); target (0,20,2); roll 0.4. forward = (-4,20,0)/sqrt(416).
+  // At t=4: position (4,0,2); target (0,20,5); roll 0.4. forward = (-4,20,3)/sqrt(16+400+9) = (-4,20,3)/sqrt(425).
   const o::CameraPose a = o::RigPose(rig, 4.0);
-  const double n = std::sqrt(416.0);
+  const double n = std::sqrt(425.0), nh = std::sqrt(416.0);
   Chk(NearV(a.position, 4, 0, 2, 1e-12), "rig at t=4: position is the linear interpolation (4,0,2)");
-  Chk(NearV(a.forward, -4 / n, 20 / n, 0, 1e-12), "rig at t=4: looks at the interpolated target (forward (-4,20,0)/sqrt(416))");
+  Chk(NearV(a.forward, -4 / n, 20 / n, 3 / n, 1e-12), "rig at t=4: looks at the interpolated target (forward (-4,20,3)/sqrt(425))");
   Chk(Near(o::RigRoll(rig, 4.0), 0.4, 1e-12), "rig roll at t=4 is the roll track value 0.4");
-  // right = f x z = (fy, -fx, 0) normalised = (20, 4, 0)/sqrt(416); rolling by 0.4 gives right.z = -sin(0.4) * (up0.z=1) -> -sin(0.4).
-  Chk(NearV(a.right, 20 / n * std::cos(0.4), 4 / n * std::cos(0.4), -std::sin(0.4), 1e-12), "rig pose applies the roll to the right vector");
+  // Level frame: right r = (fy, -fx, 0)/|(fy, fx)| = (20, 4, 0)/sqrt(416) (the climb of the view does not tilt the horizon); up u0 = r x f has
+  // components (ry fz - rz fy, rz fx - rx fz, rx fy - ry fx) = (12, -60, 416)/(sqrt(416) sqrt(425)). A roll of 0.4 gives right' = r cos 0.4 - u0 sin 0.4.
+  {
+    const double c = std::cos(0.4), s = std::sin(0.4), d = nh * n;
+    Chk(NearV(a.right, 20 / nh * c - 12 / d * s, 4 / nh * c + 60 / d * s, -416 / d * s, 1e-12), "rig pose applies the roll to the right vector");
+    Chk(NearV(a.up, 12 / d * c + 20 / nh * s, -60 / d * c + 4 / nh * s, 416 / d * c, 1e-12), "rig pose applies the roll to the up vector");
+  }
   // Separate tracks: moving a target key changes the look direction but not the position or the roll.
   o::CameraRig edited = rig;
   o::InsertKey(edited.target[1], 10, 40);
   const o::CameraPose b = o::RigPose(edited, 4.0);
   Chk(NearV(b.position, 4, 0, 2, 0.0) && Near(o::RigRoll(edited, 4.0), 0.4, 0.0), "editing a target key leaves the position and roll tracks alone");
-  // target y at t=4: 20 + (40-20)*0.4 = 28 -> forward (-4,28,0)/sqrt(800)
-  Chk(NearV(b.forward, -4 / std::sqrt(800.0), 28 / std::sqrt(800.0), 0, 1e-12), "the edited target key changes the look direction (target y 28 at t=4)");
+  // target y at t=4: 20 + (40-20)*0.4 = 28 -> forward (-4,28,3)/sqrt(16+784+9)
+  Chk(NearV(b.forward, -4 / std::sqrt(809.0), 28 / std::sqrt(809.0), 3 / std::sqrt(809.0), 1e-12), "the edited target key changes the look direction (target y 28 at t=4)");
   // Editing the roll track changes only the roll.
   o::CameraRig rolled = rig;
   o::InsertKey(rolled.roll, 10, 3.0);
@@ -316,7 +321,7 @@ D8_EXTRA_TEST(Sq9OutscapeCameraRigKeepsTracksSeparateAndBanksOnAKeyedPath) {
     o::InsertKey(orbit.position[2], t, 2.0, o::KeyInterp::Smooth);
     o::InsertKey(orbit.target[0], t, 0.0);
     o::InsertKey(orbit.target[1], t, 0.0);
-    o::InsertKey(orbit.target[2], t, 2.0);
+    o::InsertKey(orbit.target[2], t, 4.0);
   }
   orbit.bankSpeed = 15.0;
   const double want = std::atan(225.0 / (R * kG));
@@ -329,6 +334,15 @@ D8_EXTRA_TEST(Sq9OutscapeCameraRigKeepsTracksSeparateAndBanksOnAKeyedPath) {
     orbit.autoBank = false;
   }
   Chk(worst <= 1.0, "keyed orbit: auto-bank within 1 degree of the closed form (worst " + std::to_string(worst) + " degrees)");
+  // Strength is passed through: 0.5 gives atan(0.5 * 225 / (50 g)) = 12.93 degrees (closed form).
+  orbit.autoBank = true;
+  orbit.bankStrength = 0.5;
+  Chk(Near(Deg(o::RigRoll(orbit, 12.1)), Deg(std::atan(0.5 * 225.0 / (R * kG))), 1.0), "rig auto-bank strength 0.5 gives 12.9 degrees");
+  orbit.bankStrength = 1.0;
+  // The limit is passed through: a 10 degree limit holds the bank at 10 degrees.
+  orbit.maxBankRad = 10.0 * kPi / 180.0;
+  Chk(Near(Deg(o::RigRoll(orbit, 12.1)), 10.0, 1e-9), "rig auto-bank limit 10 degrees holds the bank at 10 degrees");
+  orbit.maxBankRad = 1.0471975511965976;
   // The automatic bank is added to the manual roll.
   orbit.autoBank = true;
   o::InsertKey(orbit.roll, 0, 0.1);

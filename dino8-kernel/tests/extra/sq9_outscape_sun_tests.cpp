@@ -126,25 +126,29 @@ D8_EXTRA_TEST(Sq9OutscapeSunPathFollowsPlaceDateAndClock) {
     noon(2026, 9, 22, 0.0, 45.0, 15.0, &b);
     Chk(Near(a - b, 1.0, 2.0 / 60.0), "moving the site 15 degrees east brings the noon one hour earlier");
   }
-  // Sunrise and sunset: the clock times at which the elevation crosses 0, expected at noon -+ H0 / 15 with cos H0 = -tan(lat) tan(dec).
-  {
-    const double lat = 50.0, dec = RefSun(2026, 6, 21, 12, 0, lat, 0).decDeg;
+  // Sunrise and sunset: the clock times at which the elevation crosses 0, expected at noon -+ H0 / 15 with cos H0 = -tan(lat) tan(dec), and the sunrise azimuth
+  // cos A = sin(dec) / cos(lat) (from north, east of north): north-east in June (49 degrees), south-east in December (128 degrees).
+  for (int month : {6, 12}) {
+    const double lat = 50.0, dec = RefSun(2026, month, 21, 12, 0, lat, 0).decDeg;
     const double h0 = std::acos(-std::tan(lat * kDeg) * std::tan(dec * kDeg)) / kDeg;
-    const double eot = RefSun(2026, 6, 21, 12, 0, lat, 0).eotMin;
+    const double eot = RefSun(2026, month, 21, 12, 0, lat, 0).eotMin;
     const double rise = 12.0 - h0 / 15.0 - eot / 60.0, set = 12.0 + h0 / 15.0 - eot / 60.0;
     double gotRise = -1, gotSet = -1;
-    double prev = os::SunPositionOf(Setting(2026, 6, 21, 0.0, 0.0, false, lat, 0.0)).elevationDeg;
+    double prev = os::SunPositionOf(Setting(2026, month, 21, 0.0, 0.0, false, lat, 0.0)).elevationDeg;
     for (int minute = 1; minute < 1440; ++minute) {
-      const double el = os::SunPositionOf(Setting(2026, 6, 21, minute / 60.0, 0.0, false, lat, 0.0)).elevationDeg;
+      const double el = os::SunPositionOf(Setting(2026, month, 21, minute / 60.0, 0.0, false, lat, 0.0)).elevationDeg;
       if (prev <= 0.0 && el > 0.0) gotRise = minute / 60.0;
       if (prev > 0.0 && el <= 0.0) gotSet = minute / 60.0;
       prev = el;
     }
-    Chk(Near(gotRise, rise, 4.0 / 60.0) && Near(gotSet, set, 4.0 / 60.0), "sunrise and sunset at 50 N on the June solstice agree with the hour-angle formula within 4 minutes");
-    // Azimuth at sunrise: cos A = sin(dec) / cos(lat) (from north, east of north).
+    const std::string mname = month == 6 ? "June" : "December";
+    Chk(Near(gotRise, rise, 4.0 / 60.0) && Near(gotSet, set, 4.0 / 60.0), "sunrise and sunset at 50 N on the " + mname + " solstice agree with the hour-angle formula within 4 minutes");
     const double azRise = std::acos(std::sin(dec * kDeg) / std::cos(lat * kDeg)) / kDeg;
-    const double azGot = os::SunPositionOf(Setting(2026, 6, 21, gotRise, 0.0, false, lat, 0.0)).azimuthDeg;
-    Chk(Near(azGot, azRise, 1.5) && azGot < 90.0, "the June sun rises in the north-east: azimuth near 49 degrees");
+    const double azGot = os::SunPositionOf(Setting(2026, month, 21, gotRise, 0.0, false, lat, 0.0)).azimuthDeg;
+    Chk(Near(azGot, azRise, 1.5) && (month == 6 ? azGot < 60.0 : azGot > 120.0), "the " + mname + " sun rises at azimuth " + std::to_string(azRise) + " (north-east in June, south-east in December)");
+    // sunset mirrors it: azimuth 360 - A
+    const double azSet = os::SunPositionOf(Setting(2026, month, 21, gotSet - 1.0 / 60.0, 0.0, false, lat, 0.0)).azimuthDeg;
+    Chk(Near(azSet, 360.0 - azRise, 1.5), "the " + mname + " sun sets at azimuth " + std::to_string(360.0 - azRise));
   }
   // Time of day: the elevation is continuous across the day and the sun moves clockwise (azimuth increasing through the day) while above the horizon.
   {

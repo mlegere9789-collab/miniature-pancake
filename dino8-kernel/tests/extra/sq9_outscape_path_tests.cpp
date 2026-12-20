@@ -87,6 +87,18 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathConstantSpeedAdvancesEqualDistancePerSecond) {
     if (!Near(MeasuredLength(s, k, k + 1, 1e-3), total / 10.0, 5e-3 * total / 10.0)) smoothEqual = false;
   Chk(smoothEqual, "smooth curve at constant speed: all 10 seconds cover a tenth of the curve length");
   Chk(total > 10.0 + 2.0 + 8.0 + 5.0, "the smooth curve is longer than the straight-line distance between the keys' ends (sanity)");
+  // Length of the curve: the polyline is 3 + 4 + 12 = 19 exactly; a single key or no key has no length; the curve point at key index g = i is key i.
+  Chk(Near(os::FlyPathLength(Polyline(), 1), 19.0, 1e-12) && Near(os::FlyPathLength(Polyline()), 19.0, 1e-9), "the polyline is 19 long");
+  {
+    os::FlyPath single;
+    single.keys = {{2, 3, 4}};
+    single.times = {0.0};
+    Chk(os::FlyPathLength(single) == 0.0 && os::FlyPathLength(os::FlyPath{}) == 0.0, "a single key or no key has length 0");
+    Chk(NearP(os::FlyCurvePoint(single, 0.7), 2, 3, 4, 0.0) && NearP(os::FlyCurvePoint(os::FlyPath{}, 0.7), 0, 0, 0, 0.0), "the curve point of a single key is that key, of no key the origin");
+    const os::FlyPath poly = Polyline();
+    Chk(NearP(os::FlyCurvePoint(poly, 0.0), 0, 0, 0, 0.0) && NearP(os::FlyCurvePoint(poly, 1.0), 3, 0, 0, 1e-12) && NearP(os::FlyCurvePoint(poly, 2.5), 3, 4, 6, 1e-12),
+        "the curve point at key index 1 is key 1 and at 2.5 is halfway along the last segment (3,4,6)");
+  }
   // A single key and a path without matching times hold the first key.
   os::FlyPath one;
   one.keys = {{1, 2, 3}};
@@ -94,6 +106,17 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathConstantSpeedAdvancesEqualDistancePerSecond) {
   one.constantSpeed = true;
   Chk(NearP(os::FlyPathPoint(one, 5.0), 1, 2, 3, 0.0), "a single key holds still");
   Chk(NearP(os::FlyPathPoint(os::FlyPath{}, 1.0), 0, 0, 0, 0.0), "an empty path gives the origin");
+  // Keys and times of different counts, or all key times equal (no time span), cannot be followed: the first key is held.
+  os::FlyPath mismatch;
+  mismatch.keys = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+  mismatch.times = {0.0, 1.0};
+  Chk(NearP(os::FlyPathPoint(mismatch, 0.5), 1, 2, 3, 0.0), "three keys with two times hold the first key");
+  os::FlyPath flat;
+  flat.keys = {{1, 1, 1}, {9, 9, 9}};
+  flat.times = {5.0, 5.0};
+  Chk(NearP(os::FlyPathPoint(flat, 5.0), 1, 1, 1, 0.0) && NearP(os::FlyPathPoint(flat, 7.0), 1, 1, 1, 0.0) && NearP(os::FlyPathPoint(flat, 3.0), 1, 1, 1, 0.0), "equal key times (no span) hold the first key at any time");
+  flat.constantSpeed = true;
+  Chk(NearP(os::FlyPathPoint(flat, 7.0), 1, 1, 1, 0.0), "also at constant speed");
 }
 
 // Smooth interpolation. Clauses: the smoothed path passes through every key at its key time; between keys it follows the C1 curve
