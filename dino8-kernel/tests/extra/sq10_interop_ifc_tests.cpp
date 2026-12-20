@@ -5,7 +5,7 @@
 //       D8-ARCHICAD-CENSUS-0276 (surface colour styles)       -> Sq10InteropIfcSurfaceStyleColours
 //       D8-REVIT-CENSUS-2412    (IFC class override)          -> Sq10InteropIfcClassOverride
 //       D8-REVIT-CENSUS-2393    (only visible elements)       -> Sq10InteropIfcVisibleOnly
-//       D8-REVIT-IFC-0001       (schema choice 2x3 / 4)       -> Sq10InteropIfcSchemaChoiceLayouts
+//       D8-REVIT-IFC-0001       (schema choice 2x3 / 4)       -> Sq10InteropIfcSchemaChoiceLayouts, Sq10InteropIfcFileContentBothSchemas
 //       D8-REVIT-IFC-0029       (schema + view presets)       -> Sq10InteropIfcExportPresets
 //       D8-ARCHICAD-CENSUS-0271 (cut at storey boundaries)    -> Sq10InteropIfcSplitAtStoreys
 //
@@ -982,6 +982,338 @@ D8_EXTRA_TEST(Sq10InteropIfcSplitAtStoreys) {
     by_storey = by_storey && got == w && on.ents.at(RefId(rel.args[5])).name == "IFCBUILDINGSTOREY" && Unquote(on.ents.at(RefId(rel.args[5])).args[2]) == "L" + std::to_string(k + 1);
   }
   d8test::Check(by_storey, "split: each storey contains the piece of the column and of the wall that start in it (k2, k6)");
+}
+
+// ============================================================================================================================================
+// Row D8-REVIT-IFC-0001 (continued): the content of the file in both schemas.
+//
+// Clauses (f1..f9):
+//  f1 header: FILE_DESCRIPTION(('ViewDefinition [<view>]'),'2;1'), FILE_NAME(<name>,<time stamp>,(<author>),(''),'Dino 8','Dino 8',''), FILE_SCHEMA, in that order,
+//     with the model's file name, time stamp and author written as string literals;
+//  f2 STEP strings: an apostrophe is doubled, a backslash is doubled, a character above 127 in the basic plane is \X2\hhhh\X0\, anything else that cannot be
+//     written (a character outside the plane, a control character) becomes '?'; decoded by the rules of ISO 10303-21 the names read back as given;
+//  f3 STEP reals: every number in the file is an INTEGER or a REAL of the ISO 10303-21 grammar (a REAL has a point), also for 1e-7, 1.2e14 and for a
+//     non-finite input, which never appears as nan or inf;
+//  f4 units: length metre, area square metre, volume cubic metre, plane angle radian, in the project's unit assignment, and the model context of dimension 3;
+//  f5 placements: an element's location is its world origin minus the storey elevation, its axis the normalised axis_z, its reference direction the
+//     reference direction made perpendicular to the axis (unit length); an axis not given in unit length is normalised; the storey's own placement is at its
+//     elevation and the building and the site are placed at the world origin;
+//  f6 bodies: the profile is the rectangle x_dim by y_dim centred at (0,0) in the profile plane, the extrusion is `depth` along the local z of the placement;
+//  f7 base quantity values and names for each kind (the closed forms of the header comment of ifc_writer.h), in that order, followed by the extras;
+//  f8 storeys: name and elevation as given;
+//  f9 GlobalIds: 22 characters of the IFC alphabet, first character 0..3, distinct for 600 different seeds, every position using many different characters.
+// ============================================================================================================================================
+std::string DecodeStepString(const std::string& lit, bool& ok) {
+  // lit includes the surrounding quotes
+  std::string out;
+  ok = lit.size() >= 2 && lit.front() == '\'' && lit.back() == '\'';
+  if (!ok) return out;
+  auto utf8 = [&](unsigned cp) {
+    if (cp < 0x80) out.push_back(static_cast<char>(cp));
+    else if (cp < 0x800) { out.push_back(static_cast<char>(0xC0 | (cp >> 6))); out.push_back(static_cast<char>(0x80 | (cp & 0x3F))); }
+    else { out.push_back(static_cast<char>(0xE0 | (cp >> 12))); out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F))); out.push_back(static_cast<char>(0x80 | (cp & 0x3F))); }
+  };
+  for (size_t i = 1; i + 1 < lit.size();) {
+    if (lit[i] == '\'') {
+      if (i + 2 < lit.size() && lit[i + 1] == '\'') { out.push_back('\''); i += 2; continue; }
+      ok = false;  // a lone apostrophe inside a string
+      return out;
+    }
+    if (lit[i] == '\\') {
+      if (i + 1 < lit.size() && lit[i + 1] == '\\') { out.push_back('\\'); i += 2; continue; }
+      if (lit.compare(i, 4, "\\X2\\") == 0) {
+        const size_t end = lit.find("\\X0\\", i + 4);
+        if (end == std::string::npos || (end - (i + 4)) % 4 != 0) { ok = false; return out; }
+        for (size_t k = i + 4; k < end; k += 4) utf8(static_cast<unsigned>(std::strtoul(lit.substr(k, 4).c_str(), nullptr, 16)));
+        i = end + 4;
+        continue;
+      }
+      ok = false;  // another escape: not produced by the writer
+      return out;
+    }
+    out.push_back(lit[i]);
+    ++i;
+  }
+  return out;
+}
+
+bool IsStepNumber(const std::string& t) {
+  size_t i = 0;
+  if (i < t.size() && (t[i] == '+' || t[i] == '-')) ++i;
+  const size_t d0 = i;
+  while (i < t.size() && std::isdigit(static_cast<unsigned char>(t[i]))) ++i;
+  if (i == d0) return false;
+  if (i == t.size()) return true;  // INTEGER
+  if (t[i] != '.') return false;
+  ++i;
+  while (i < t.size() && std::isdigit(static_cast<unsigned char>(t[i]))) ++i;
+  if (i == t.size()) return true;
+  if (t[i] != 'E') return false;
+  ++i;
+  if (i < t.size() && (t[i] == '+' || t[i] == '-')) ++i;
+  const size_t e0 = i;
+  while (i < t.size() && std::isdigit(static_cast<unsigned char>(t[i]))) ++i;
+  return i == t.size() && i > e0;
+}
+
+// Every numeric token of the DATA section outside strings and outside #refs and .ENUMS.
+bool AllNumbersAreStep(const std::string& text, std::string& bad) {
+  const size_t data = text.find("\nDATA;\n");
+  if (data == std::string::npos) return false;
+  bool in_str = false;
+  std::string tok;
+  auto flush = [&]() {
+    if (tok.empty()) return true;
+    const bool numeric_start = std::isdigit(static_cast<unsigned char>(tok[0])) || tok[0] == '+' || tok[0] == '-' || (tok[0] == '.' && tok.size() > 1 && std::isdigit(static_cast<unsigned char>(tok[1])));
+    const bool ok = !numeric_start || IsStepNumber(tok);
+    if (!ok) bad = tok;
+    tok.clear();
+    return ok;
+  };
+  for (size_t i = data + 7; i < text.size(); ++i) {
+    const char c = text[i];
+    if (c == '\'') {
+      in_str = !in_str;
+      if (!flush()) return false;
+      continue;
+    }
+    if (in_str) continue;
+    if (c == ',' || c == '(' || c == ')' || c == ';' || c == '=' || c == '\n' || c == '*' || c == '$') {
+      if (!flush()) return false;
+    } else if (c == '#') {
+      tok = "#";  // a reference: skip its digits
+      while (i + 1 < text.size() && std::isdigit(static_cast<unsigned char>(text[i + 1]))) ++i;
+      tok.clear();
+    } else {
+      tok.push_back(c);
+    }
+  }
+  return flush();
+}
+
+std::vector<double> Tup(const std::string& s) {
+  std::vector<double> out;
+  if (s.size() < 2 || s.front() != '(' || s.back() != ')') return out;
+  for (const std::string& a : SplitArgs(s.substr(1, s.size() - 2))) out.push_back(std::strtod(a.c_str(), nullptr));
+  return out;
+}
+
+struct Placed {
+  bool ok = false;
+  std::vector<double> loc, z, x;
+  int rel_to = -1;
+};
+// An IfcLocalPlacement entity id -> its location and axes.
+Placed PlacementOf(const Ents& e, int pl) {
+  Placed r;
+  const auto it = e.find(pl);
+  if (it == e.end() || it->second.name != "IFCLOCALPLACEMENT" || it->second.args.size() != 2) return r;
+  r.rel_to = it->second.args[0] == "$" ? -1 : RefId(it->second.args[0]);
+  const auto ax = e.find(RefId(it->second.args[1]));
+  if (ax == e.end() || ax->second.name != "IFCAXIS2PLACEMENT3D") return r;
+  const auto loc = e.find(RefId(ax->second.args[0]));
+  const auto z = e.find(RefId(ax->second.args[1]));
+  const auto x = e.find(RefId(ax->second.args[2]));
+  if (loc == e.end() || z == e.end() || x == e.end()) return r;
+  r.loc = Tup(loc->second.args[0]);
+  r.z = Tup(z->second.args[0]);
+  r.x = Tup(x->second.args[0]);
+  r.ok = r.loc.size() == 3 && r.z.size() == 3 && r.x.size() == 3;
+  return r;
+}
+
+bool Vec3Near(const std::vector<double>& v, double a, double b, double c, double tol = 1e-9) {
+  return v.size() == 3 && std::fabs(v[0] - a) <= tol && std::fabs(v[1] - b) <= tol && std::fabs(v[2] - c) <= tol;
+}
+
+// The quantity set of an element as (set name, [(entity, name, value)]).
+struct QRow {
+  std::string kind, name;
+  double value;
+};
+std::pair<std::string, std::vector<QRow>> QuantitiesOf(const Ents& e, int el) {
+  std::pair<std::string, std::vector<QRow>> out;
+  for (const auto& kv : e) {
+    if (kv.second.name != "IFCRELDEFINESBYPROPERTIES" || kv.second.args.size() != 6) continue;
+    const std::vector<int> rel = RefList(kv.second.args[4]);
+    if (rel.size() != 1 || rel[0] != el) continue;
+    const auto def = e.find(RefId(kv.second.args[5]));
+    if (def == e.end() || def->second.name != "IFCELEMENTQUANTITY") continue;
+    out.first = Unquote(def->second.args[2]);
+    for (int q : RefList(def->second.args[5])) out.second.push_back({e.at(q).name, Unquote(e.at(q).args[0]), std::strtod(e.at(q).args[3].c_str(), nullptr)});
+  }
+  return out;
+}
+
+D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
+  IfcModelSpec m;
+  m.project_name = "P'1 \\ \xC3\xA9";                 // P'1 \ é
+  m.site_name = "Site \xE2\x82\xAC";                  // Site (euro sign)
+  m.building_name = "B\xF0\x9F\x98\x80\tX";           // B, an emoji outside the basic plane, a tab, X
+  m.file_name = "x'y.ifc";
+  m.timestamp = "2027-02-03T04:05:06";
+  m.author = "Zo\xC3\xAB";
+  IfcStoreySpec l1, l2;
+  l1.name = "L1";
+  l1.elevation = 0;
+  l2.name = "L2";
+  l2.elevation = 3.5;
+  // wall in L2: origin (10,20,5) -> relative z 1.5
+  IfcElementSpec w = Elem(IfcElementKind::Wall, "W", 5, 0.2, 3);
+  w.origin = {10, 20, 5};
+  // slab in L2: downward axis not of unit length, reference direction +y
+  IfcElementSpec sl = Elem(IfcElementKind::Slab, "S", 6, 4, 0.25);
+  sl.origin = {1, 2, 3.5};
+  sl.axis_z = {0, 0, -2};
+  sl.ref_x = {0, 1, 0};
+  // column in L1: axis +y, reference direction (1,1,0) made perpendicular -> +x
+  IfcElementSpec c = Elem(IfcElementKind::Column, "C", 0.4, 0.3, 3);
+  c.origin = {0.5, 0.5, 0};
+  c.axis_z = {0, 1, 0};
+  c.ref_x = {1, 1, 0};
+  // beam in L1: axis +x, reference direction parallel to it (any perpendicular unit vector is right)
+  IfcElementSpec b = Elem(IfcElementKind::Beam, "B", 0.2, 0.5, 6);
+  b.origin = {0, 0, 2.5};
+  b.axis_z = {1, 0, 0};
+  b.ref_x = {2, 0, 0};
+  b.extra_quantities = {{IfcQuantityKind::Area, "Extra", 7.5}};
+  // extreme numbers in L1
+  IfcElementSpec x = Elem(IfcElementKind::Column, "X", 1e-7, 123456789012345.0, 0.5);
+  x.origin = {std::nan(""), HUGE_VAL, 0};
+  l1.elements = {c, b, x};
+  l2.elements = {w, sl};
+  m.storeys = {l1, l2};
+
+  struct Case {
+    IfcSchema schema;
+    const char* tag;
+    const char* schema_text;
+    const char* view;
+  };
+  const Case cases[] = {{IfcSchema::Ifc4, "IFC4", "IFC4", "CoordinationView"}, {IfcSchema::Ifc2x3, "IFC2x3", "IFC2X3", "CoordinationView_V2.0"}};
+  for (const Case& cs : cases) {
+    m.schema = cs.schema;
+    const std::string tag = cs.tag;
+    const File f = ParseText(WriteIfc4(m));
+    d8test::Check(f.ok && LayoutConforms(f, cs.schema), (tag + ": the file is well-formed and has the schema's attribute lists").c_str());
+    // f1
+    const std::string want_head = std::string("FILE_DESCRIPTION(('ViewDefinition [") + cs.view + "]'),'2;1');\nFILE_NAME('x''y.ifc','2027-02-03T04:05:06',('Zo\\X2\\00EB\\X0\\'),(''),'Dino 8','Dino 8','');\nFILE_SCHEMA(('" + cs.schema_text + "'));\nENDSEC;\nDATA;\n";
+    d8test::Check(f.text.compare(0, 22, "ISO-10303-21;\nHEADER;\n") == 0 && f.text.compare(22, want_head.size(), want_head) == 0,
+                  (tag + ": the header has FILE_DESCRIPTION, FILE_NAME (name with a doubled apostrophe, author with \\X2\\ escape) and FILE_SCHEMA in order (f1)").c_str());
+    // f2: project / site / building names
+    bool ok1 = false, ok2 = false, ok3 = false;
+    const std::vector<int> pj = IdsOf(f.ents, "IFCPROJECT"), si = IdsOf(f.ents, "IFCSITE"), bl = IdsOf(f.ents, "IFCBUILDING");
+    if (pj.size() == 1 && si.size() == 1 && bl.size() == 1) {
+      const std::string pn = DecodeStepString(f.ents.at(pj[0]).args[2], ok1), sn = DecodeStepString(f.ents.at(si[0]).args[2], ok2), bn = DecodeStepString(f.ents.at(bl[0]).args[2], ok3);
+      d8test::Check(ok1 && pn == "P'1 \\ \xC3\xA9", (tag + ": the project name P'1 \\ e-acute decodes to what was given (f2)").c_str());
+      d8test::Check(ok2 && sn == "Site \xE2\x82\xAC", (tag + ": the site name with the euro sign decodes to what was given (f2)").c_str());
+      d8test::Check(ok3 && bn == "B??X", (tag + ": a character outside the basic plane and a tab become one '?' each (f2)").c_str());
+      d8test::Check(f.ents.at(pj[0]).args[2] == "'P''1 \\\\ \\X2\\00E9\\X0\\'", (tag + ": the project name literal is exactly 'P''1 \\\\ \\X2\\00E9\\X0\\' (f2)").c_str());
+    } else {
+      d8test::Check(false, (tag + ": project, site and building are written once (f2)").c_str());
+    }
+    // f3
+    std::string bad;
+    d8test::Check(AllNumbersAreStep(f.text, bad), (tag + ": every number in the DATA section is a STEP INTEGER or REAL (f3) " + bad).c_str());
+    d8test::Check(f.text.find("nan") == std::string::npos && f.text.find("inf") == std::string::npos,
+                  (tag + ": no nan or inf literal is written for the non-finite input (f3)").c_str());
+    d8test::Check(f.text.find("1.E-07") != std::string::npos || f.text.find("1.E-7") != std::string::npos || f.text.find("1.0E-07") != std::string::npos, (tag + ": 1e-7 is written in exponent form with a point (f3)").c_str());
+    // f4 units
+    const std::vector<int> si_units = IdsOf(f.ents, "IFCSIUNIT");
+    std::vector<std::string> unit_texts;
+    for (int id : si_units) unit_texts.push_back(f.ents.at(id).args[1] + "/" + f.ents.at(id).args[3]);
+    d8test::Check(unit_texts == std::vector<std::string>({".LENGTHUNIT./.METRE.", ".AREAUNIT./.SQUARE_METRE.", ".VOLUMEUNIT./.CUBIC_METRE.", ".PLANEANGLEUNIT./.RADIAN."}),
+                  (tag + ": the four units are metre, square metre, cubic metre, radian (f4)").c_str());
+    const std::vector<int> ua = IdsOf(f.ents, "IFCUNITASSIGNMENT");
+    d8test::Check(ua.size() == 1 && RefList(f.ents.at(ua[0]).args[0]) == si_units && !pj.empty() && RefId(f.ents.at(pj[0]).args[8]) == ua[0], (tag + ": the unit assignment lists the four units and is the project's (f4)").c_str());
+    const std::vector<int> ctx = IdsOf(f.ents, "IFCGEOMETRICREPRESENTATIONCONTEXT");
+    d8test::Check(ctx.size() == 1 && f.ents.at(ctx[0]).args[2] == "3" && !pj.empty() && RefList(f.ents.at(pj[0]).args[7]) == ctx, (tag + ": one model context of dimension 3 is the project's (f4)").c_str());
+    // f8 storeys
+    const std::vector<int> sto = IdsOf(f.ents, "IFCBUILDINGSTOREY");
+    if (sto.size() == 2) {
+      d8test::Check(Unquote(f.ents.at(sto[0]).args[2]) == "L1" && Unquote(f.ents.at(sto[1]).args[2]) == "L2" && Near(std::strtod(f.ents.at(sto[0]).args[9].c_str(), nullptr), 0.0) &&
+                        Near(std::strtod(f.ents.at(sto[1]).args[9].c_str(), nullptr), 3.5),
+                    (tag + ": storeys L1 at elevation 0 and L2 at 3.5 (f8)").c_str());
+      // f5: placements
+      const Placed p1 = PlacementOf(f.ents, RefId(f.ents.at(sto[0]).args[5])), p2 = PlacementOf(f.ents, RefId(f.ents.at(sto[1]).args[5]));
+      const Placed pb = PlacementOf(f.ents, RefId(f.ents.at(bl[0]).args[5])), ps = PlacementOf(f.ents, RefId(f.ents.at(si[0]).args[5]));
+      d8test::Check(p1.ok && p2.ok && Vec3Near(p1.loc, 0, 0, 0) && Vec3Near(p2.loc, 0, 0, 3.5) && Vec3Near(p2.z, 0, 0, 1) && Vec3Near(p2.x, 1, 0, 0), (tag + ": the storey placements are at their elevations, upright (f5)").c_str());
+      d8test::Check(pb.ok && ps.ok && Vec3Near(pb.loc, 0, 0, 0) && Vec3Near(ps.loc, 0, 0, 0) && p2.rel_to == RefId(f.ents.at(bl[0]).args[5]) && pb.rel_to == RefId(f.ents.at(si[0]).args[5]) && ps.rel_to == -1,
+                    (tag + ": the site is placed in the world, the building in the site, each storey in the building (f5)").c_str());
+      auto element_placement = [&](const char* name) { return PlacementOf(f.ents, RefId(f.ents.at(ElementId(f.ents, name)).args[5])); };
+      const Placed pw = element_placement("W"), pS = element_placement("S"), pc = element_placement("C"), pbm = element_placement("B");
+      d8test::Check(pw.ok && Vec3Near(pw.loc, 10, 20, 1.5) && Vec3Near(pw.z, 0, 0, 1) && Vec3Near(pw.x, 1, 0, 0) && pw.rel_to == RefId(f.ents.at(sto[1]).args[5]),
+                    (tag + ": wall W at (10,20,1.5) above its storey (5 - 3.5), axis +z, direction +x, placed in L2 (f5)").c_str());
+      d8test::Check(pS.ok && Vec3Near(pS.loc, 1, 2, 0) && Vec3Near(pS.z, 0, 0, -1) && Vec3Near(pS.x, 0, 1, 0), (tag + ": slab S at (1,2,0): axis (0,0,-2) written as (0,0,-1), direction +y (f5)").c_str());
+      d8test::Check(pc.ok && Vec3Near(pc.loc, 0.5, 0.5, 0) && Vec3Near(pc.z, 0, 1, 0) && Vec3Near(pc.x, 1, 0, 0) && pc.rel_to == RefId(f.ents.at(sto[0]).args[5]),
+                    (tag + ": column C: axis +y, direction (1,1,0) made perpendicular to it is +x, placed in L1 (f5)").c_str());
+      const double dotb = pbm.ok ? pbm.z[0] * pbm.x[0] + pbm.z[1] * pbm.x[1] + pbm.z[2] * pbm.x[2] : 1;
+      const double lenx = pbm.ok ? std::sqrt(pbm.x[0] * pbm.x[0] + pbm.x[1] * pbm.x[1] + pbm.x[2] * pbm.x[2]) : 0;
+      d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && std::fabs(dotb) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
+                    (tag + ": beam B: axis +x, a reference direction parallel to it is replaced by a unit vector perpendicular to the axis (f5)").c_str());
+      // f6 bodies
+      for (const char* nm : {"W", "S", "C", "B", "X"}) {
+        const int el = ElementId(f.ents, nm);
+        const int solid = SolidOf(f.ents, el);
+        const Entity& sol = f.ents.at(solid);
+        const Entity& prof = f.ents.at(RefId(sol.args[0]));
+        const IfcElementSpec* spec = nullptr;
+        for (const IfcStoreySpec& st : m.storeys)
+          for (const IfcElementSpec& es : st.elements)
+            if (es.name == nm) spec = &es;
+        const std::string who = std::string(nm);
+        d8test::Check(spec && prof.name == "IFCRECTANGLEPROFILEDEF" && prof.args[0] == ".AREA." && Near(std::strtod(prof.args[3].c_str(), nullptr), spec->x_dim, 1e-10) &&
+                          Near(std::strtod(prof.args[4].c_str(), nullptr), spec->y_dim, 1e-10) && Near(std::strtod(sol.args[3].c_str(), nullptr), spec->depth, 1e-10),
+                      (tag + ": " + who + ": rectangle profile x_dim by y_dim and extrusion depth as given (f6)").c_str());
+        const Entity& dir = f.ents.at(RefId(sol.args[2]));
+        const Entity& pax = f.ents.at(RefId(prof.args[2]));
+        d8test::Check(dir.name == "IFCDIRECTION" && Vec3Near(Tup(dir.args[0]), 0, 0, 1) && pax.name == "IFCAXIS2PLACEMENT2D" && f.ents.at(RefId(pax.args[0])).args[0] == "(0.,0.)",
+                      (tag + ": " + who + ": extruded along local +z, profile centred at (0,0) (f6)").c_str());
+      }
+      // f7 quantities
+      struct QWant {
+        const char* el;
+        const char* qto;
+        std::vector<QRow> rows;
+      };
+      const std::vector<QWant> qw = {
+          {"W", "Qto_WallBaseQuantities", {{"IFCQUANTITYLENGTH", "Length", 5}, {"IFCQUANTITYLENGTH", "Width", 0.2}, {"IFCQUANTITYLENGTH", "Height", 3}, {"IFCQUANTITYAREA", "GrossFootprintArea", 1.0}, {"IFCQUANTITYAREA", "GrossSideArea", 15}, {"IFCQUANTITYVOLUME", "GrossVolume", 3}}},
+          {"S", "Qto_SlabBaseQuantities", {{"IFCQUANTITYLENGTH", "Depth", 0.25}, {"IFCQUANTITYLENGTH", "Perimeter", 20}, {"IFCQUANTITYAREA", "GrossArea", 24}, {"IFCQUANTITYVOLUME", "GrossVolume", 6}}},
+          {"C", "Qto_ColumnBaseQuantities", {{"IFCQUANTITYLENGTH", "Length", 3}, {"IFCQUANTITYAREA", "CrossSectionArea", 0.12}, {"IFCQUANTITYVOLUME", "GrossVolume", 0.36}}},
+          {"B", "Qto_BeamBaseQuantities", {{"IFCQUANTITYLENGTH", "Length", 6}, {"IFCQUANTITYAREA", "CrossSectionArea", 0.1}, {"IFCQUANTITYVOLUME", "GrossVolume", 0.6}, {"IFCQUANTITYAREA", "Extra", 7.5}}},
+      };
+      for (const QWant& q : qw) {
+        const auto got = QuantitiesOf(f.ents, ElementId(f.ents, q.el));
+        bool same = got.first == q.qto && got.second.size() == q.rows.size();
+        for (size_t i = 0; same && i < q.rows.size(); ++i) same = got.second[i].kind == q.rows[i].kind && got.second[i].name == q.rows[i].name && Near(got.second[i].value, q.rows[i].value, 1e-10);
+        d8test::Check(same, (tag + ": " + q.el + ": quantity set " + q.qto + " with the closed-form values in order (f7)").c_str());
+      }
+    } else {
+      d8test::Check(false, (tag + ": two storeys are written (f8)").c_str());
+    }
+  }
+
+  // f9: GlobalIds from 600 seeds.
+  static const std::string alpha = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$";
+  std::set<std::string> distinct;
+  std::vector<std::set<char>> per_pos(22);
+  std::set<char> first;
+  bool shape = true;
+  for (int i = 0; i < 600; ++i) {
+    const std::string g = IfcGuid("seed|" + std::to_string(i));
+    shape = shape && g.size() == 22;
+    if (g.size() != 22) continue;
+    distinct.insert(g);
+    first.insert(g[0]);
+    for (size_t k = 0; k < 22; ++k) {
+      shape = shape && alpha.find(g[k]) != std::string::npos;
+      per_pos[k].insert(g[k]);
+    }
+  }
+  bool spread = true;
+  for (size_t k = 1; k < 22; ++k) spread = spread && per_pos[k].size() >= 50;
+  d8test::Check(shape && distinct.size() == 600, "guid: 600 seeds give 600 distinct 22-character GlobalIds of the IFC alphabet (f9)");
+  d8test::Check(spread && first == std::set<char>({'0', '1', '2', '3'}), "guid: the first character takes exactly the four values 0..3, every other position at least 50 of the 64 characters (f9)");
 }
 
 }  // namespace

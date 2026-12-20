@@ -23,7 +23,7 @@
 //  r3 an attribute name only counts as a whole identifier: `primvars:points` and the word `points` inside a comment or a string are not the points;
 //  r4 numbers may be written in exponent form;
 //  r5 refusals (each leaves nothing partially trusted): empty file, no `#usda` line first, `#usdx`, a comment before the header, a missing attribute
-//     (each of the three), points whose tuple has 2 or 4 numbers, a non-number, counts that add to more or less than the index list, a count below 3, a
+//     (each of the three), an attribute without `=`, points whose tuple has 2 or 4 numbers, a non-number, counts that add to more or less than the index list, a count below 3, a
 //     negative index, an index equal to the vertex count, an unterminated `[`, an attribute that exists only inside a comment, a missing file.
 // ============================================================================================================================================
 #include <algorithm>
@@ -343,6 +343,7 @@ D8_EXTRA_TEST(Sq10InteropUsdRefusals) {
       {"a count of 2", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [2]\n int[] faceVertexIndices = [0, 1]\n}\n"},
       {"a negative index", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, -1]\n}\n"},
       {"an index equal to the vertex count", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 3]\n}\n"},
+      {"points without an equals sign", hdr + "def Mesh \"m\" {\n point3f[] points [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"an unterminated array", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)\n int[] faceVertexCounts = [3\n}\n"},
       {"points only in a comment", hdr + "# point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\ndef Mesh \"m\" {\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"points only inside a string", hdr + "def Mesh \"m\" {\n string s = \"points = [(0,0,0),(1,0,0),(0,1,0)]\"\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
