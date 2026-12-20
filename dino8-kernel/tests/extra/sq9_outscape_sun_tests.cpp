@@ -321,6 +321,13 @@ D8_EXTRA_TEST(Sq9OutscapeGalleryCamerasKeepTheirOwnSunTimes) {
       if (!os::ParseGallery(b, &t, &e) && t.size() == 2 && !e.empty()) ++refused;
     }
     Chk(refused == 8, "8 damaged files (version, empty, short line, daylight flag 2, month 13, day 0, bad escape, wrong tag) are refused with a message and leave the target untouched");
+    // Blank lines between and after the cameras are skipped.
+    {
+      const std::string spaced = "dino8-gallery 1\n\ncamera a 1 2 3 4 5 6 2026 6 21 9 1 0 48 16 0\n\n\ncamera b 7 8 9 4 5 6 2026 6 21 15 1 1 48 16 0\n\n";
+      std::vector<os::GalleryCamera> two;
+      Chk(os::ParseGallery(spaced, &two, &err) && two.size() == 2 && two[0].name == "a" && two[1].name == "b" && two[1].position.x == 7 && two[1].sun.daylightSaving && !two[0].sun.daylightSaving,
+          "blank lines between and after the camera lines are skipped (2 cameras, the second with daylight saving)");
+    }
     std::vector<os::GalleryCamera> none;
     Chk(os::ParseGallery("dino8-gallery 1\n", &none, &err) && none.empty(), "a gallery with no cameras is valid and empty");
   }

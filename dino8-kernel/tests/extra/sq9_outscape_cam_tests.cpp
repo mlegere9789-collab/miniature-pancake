@@ -87,8 +87,9 @@ D8_EXTRA_TEST(Sq9OutscapeLookAtFrameHorizonAndRoll) {
   }
   // Coincident camera and target: no direction.
   {
-    const os::CameraPose p = os::LookAtFrame({2, 2, 2}, {2, 2, 2}, 0.0);
+    const os::CameraPose p = os::LookAtFrame({2, 2, 2}, {2, 2, 2}, 0.7);
     Chk(NearV(p.forward, 0, 0, 0, 0.0), "target at the camera: forward is the zero vector");
+    Chk(NearV(p.right, 1, 0, 0, 0.0) && NearV(p.up, 0, 0, 1, 0.0) && NearV(p.position, 2, 2, 2, 0.0), "target at the camera: the frame is the level frame of a camera looking along +y, right (1,0,0), up (0,0,1), and the position is kept (the roll is not applied)");
   }
   // Orthonormal frame for an arbitrary look direction with roll: unit lengths, mutually perpendicular, right-handed (r x f = u).
   {
@@ -146,7 +147,6 @@ D8_EXTRA_TEST(Sq9OutscapeAutoBankFollowsTheCoordinatedTurnLawOnTwentyCurves) {
   addCircle(120, false, 30);
   addCircle(10, true, 10);
   addCircle(40, true, 20);
-  addCircle(90, true, 30);
   auto addHelix = [&](double r, double c, bool ccw, double s) {
     RefCurve h;
     h.name = std::string(ccw ? "ccw" : "cw") + " helix r=" + std::to_string(static_cast<int>(r));
@@ -160,6 +160,7 @@ D8_EXTRA_TEST(Sq9OutscapeAutoBankFollowsTheCoordinatedTurnLawOnTwentyCurves) {
   addHelix(10, 2, true, 12);
   addHelix(30, 5, true, 20);
   addHelix(20, 1, false, 15);
+  addHelix(10, 10, true, 12);  // a 45 degree climb: the curvature vector stays horizontal, the unit tangent is not
   auto addEllipse = [&](double a, double b, double s) {
     RefCurve e;
     e.name = "ellipse " + std::to_string(static_cast<int>(a)) + "x" + std::to_string(static_cast<int>(b));
@@ -244,6 +245,9 @@ D8_EXTRA_TEST(Sq9OutscapeAutoBankFollowsTheCoordinatedTurnLawOnTwentyCurves) {
     const double b = Deg(os::AutoBankRoll(ccw, 1.0, 15.0));
     Chk(Near(a, 24.64, 0.05), "right turn R=50 at 15 m/s banks +24.64 degrees");
     Chk(Near(b, -24.64, 0.05), "left turn R=50 at 15 m/s banks -24.64 degrees");
+    // The result does not depend on how the path is parametrised: the same circle with a parameter speed of 0.5 instead of 50 gives the same bank.
+    auto slow = [](double u) { return os::Pt3{50.0 * std::cos(0.01 * u), -50.0 * std::sin(0.01 * u), 0.0}; };
+    Chk(Near(Deg(os::AutoBankRoll(slow, 100.0, 15.0)), 24.64, 0.05), "a slowly parametrised circle (parameter speed 0.5) banks the same 24.64 degrees");
     // Speed enters squared: at 7.5 m/s the ratio is 56.25 / 490.3325 = 0.114717 -> 6.544 degrees.
     Chk(Near(Deg(os::AutoBankRoll(cw, 1.0, 7.5)), 6.544, 0.02), "half the speed: tan(bank) is a quarter, 6.544 degrees");
     // Zero speed: no sideways acceleration at all.
