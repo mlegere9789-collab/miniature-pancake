@@ -297,6 +297,86 @@ D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
     run(Value::Curve(cc), 10, 0, 0, 0, &got, &count, &ok);
     Chk(ok && got.size() == 2 && count == 1, "negative control: a Tolerance of 10 leaves the single chord of the cubic");
   }
+  {  // a curve in space: P(t) = (t, t^2, t) is the Bezier with control points (0,0,0) (0.5,0,0.5) (1,1,1). Chord of [a,b]: direction (1, a+b, 1); the curve point at
+     // the middle m is below the chord midpoint by (0, (b-a)^2/4, 0), so the distance to the chord is (b-a)^2/4 x sin(angle to the y axis) = (b-a)^2/4 x sqrt(2 / (2 + (a+b)^2)).
+    ON_NurbsCurve nc(3, false, 3, 3);
+    nc.MakeClampedUniformKnotVector(1.0);
+    nc.SetCV(0, ON_3dPoint(0, 0, 0)); nc.SetCV(1, ON_3dPoint(0.5, 0, 0.5)); nc.SetCV(2, ON_3dPoint(1, 1, 1));
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    auto dev3 = [](double a, double b) { return (b - a) * (b - a) / 4.0 * std::sqrt(2.0 / (2.0 + (a + b) * (a + b))); };
+    for (double tol : {0.01, 0.001}) {
+      std::vector<double> xs = {0};
+      refine(0, 1, [&](double a, double b) { return dev3(a, b) > tol; }, xs);
+      std::vector<ON_3dPoint> got; double count = -1; bool ok = false;
+      run(Value::Curve(cc), tol, 0, 0, 0, &got, &count, &ok);
+      bool same = ok && got.size() == xs.size() && xs.size() > 3;
+      for (size_t i = 0; same && i < xs.size(); ++i) same = std::fabs(got[i].x - xs[i]) < 1e-12 && std::fabs(got[i].y - xs[i] * xs[i]) < 1e-12 && std::fabs(got[i].z - xs[i]) < 1e-12;
+      Chk(same && count == static_cast<double>(xs.size()) - 1, "space curve (t, t^2, t) Tolerance " + std::to_string(tol) + ": the vertices are the halving points of the 3-D chord distance, " + std::to_string(xs.size() - 1) + " segments (got " + std::to_string(got.size() - 1) + ")");
+    }
+  }
+  {  // the three-quarter sample: y = 16 u (u - 1/4) (u - 1/2) (u - 1) with x = u is a degree-4 Bezier that lies on the chord y = 0 at u = 0, 1/4, 1/2, 1 and is -0.375 at u = 3/4
+     // (16 x (3/4)(1/2)(1/4)(-1/4) = -3/8). Power coefficients a = 16 [0, -1/8, 7/8, -7/4, 1]; Bezier ordinates b_i = sum over k <= i of C(i,k) / C(4,k) a_k.
+    const double a[5] = {0, -2, 14, -28, 16};
+    auto binom = [](int n, int k) { double r = 1; for (int j = 1; j <= k; ++j) r = r * (n - k + j) / j; return r; };
+    ON_NurbsCurve nc(3, false, 5, 5);
+    nc.MakeClampedUniformKnotVector(1.0);
+    for (int i = 0; i < 5; ++i) {
+      double b = 0;
+      for (int k = 0; k <= i; ++k) b += binom(i, k) / binom(4, k) * a[k];
+      nc.SetCV(i, ON_3dPoint(i / 4.0, b, 0));
+    }
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(Value::Curve(cc), 0.3, 0, 0, 0, &got, &count, &ok);
+    bool on = ok && got.size() >= 3;
+    for (const ON_3dPoint& p : got) on = on && std::fabs(p.y - 16 * p.x * (p.x - 0.25) * (p.x - 0.5) * (p.x - 1)) < 1e-9;
+    Chk(on && count >= 2, "the quartic that is on its chord at 1/4 and 1/2 but 0.375 off it at 3/4 is split at Tolerance 0.3 (" + std::to_string(count) + " segments), every vertex satisfies the quartic");
+    run(Value::Curve(cc), 0.4, 0, 0, 0, &got, &count, &ok);
+    Chk(ok && got.size() == 2 && count == 1, "negative control: Tolerance 0.4 is above the 0.375 offset, so the single chord stays");
+  }
+  {  // a line traversed with zero speed at its start: P(t) = t^2 (1,1,0) (Bezier (0,0,0) (0,0,0) (1,1,0)); the tangent direction never turns, so Angle 1 splits nothing
+    ON_NurbsCurve nc(3, false, 3, 3);
+    nc.MakeClampedUniformKnotVector(1.0);
+    nc.SetCV(0, ON_3dPoint(0, 0, 0)); nc.SetCV(1, ON_3dPoint(0, 0, 0)); nc.SetCV(2, ON_3dPoint(1, 1, 0));
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(Value::Curve(cc), 1e6, 1.0, 0, 0, &got, &count, &ok);
+    Chk(ok && got.size() == 2 && count == 1 && got[1].x == 1 && got[1].y == 1, "a straight line with a standstill at the start: Angle 1 leaves one segment");
+  }
+  {  // a fold: x(t) = (t - 1/3)^2 along the x axis (Bezier abscissae 1/9, -2/9, 4/9) turns back at t = 1/3, which is never a halving point, so each level of halving leaves exactly
+     // one interval around the fold (tangent turn pi > 0.5): the 24 halvings allowed give 24 outer segments and the one innermost: 25 segments, from x = 1/9 to x = 4/9.
+    ON_NurbsCurve nc(3, false, 3, 3);
+    nc.MakeClampedUniformKnotVector(1.0);
+    nc.SetCV(0, ON_3dPoint(1.0 / 9.0, 0, 0)); nc.SetCV(1, ON_3dPoint(-2.0 / 9.0, 0, 0)); nc.SetCV(2, ON_3dPoint(4.0 / 9.0, 0, 0));
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(Value::Curve(cc), 1e6, 0.5, 0, 0, &got, &count, &ok);
+    Chk(ok && count == 25 && got.size() == 26 && std::fabs(got.front().x - 1.0 / 9.0) < 1e-12 && std::fabs(got.back().x - 4.0 / 9.0) < 1e-12, "the folded curve at Angle 0.5 gives exactly 25 segments (at most 24 halvings of a span), got " + std::to_string(count));
+    run(Value::Curve(cc), 1e6, 0, 0, 0, &got, &count, &ok);
+    Chk(ok && count == 1, "negative control: Angle 0 leaves the folded curve as one chord");
+  }
+  {  // the segment limit: 100001 collinear points are 100000 segments (allowed), one more point is 100001 segments (refused); a parabola needing 2^18 or so segments is refused
+    std::vector<ON_3dPoint> pl;
+    for (int i = 0; i <= 100000; ++i) pl.push_back(ON_3dPoint(i, 0, 0));
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(PolyCrv(pl), 0.5, 0, 0, 0, &got, &count, &ok);
+    Chk(ok && count == 100000 && got.size() == 100001, "a polyline of exactly 100000 segments is accepted");
+    pl.push_back(ON_3dPoint(100001, 0, 0));
+    run(PolyCrv(pl), 0.5, 0, 0, 0, &got, &count, &ok);
+    Chk(!ok, "a polyline of 100001 segments is flagged and gives no output");
+    std::vector<double> xs = {0};
+    refine(0, 1, [&](double a, double b) { return dev(a, b) > 1e-9; }, xs);
+    run(par, 1e-9, 0, 0, 0, &got, &count, &ok);
+    Chk(xs.size() > 10000 && xs.size() < 100000 && ok && count == static_cast<double>(xs.size()) - 1, "a Tolerance of 1e-9 on the parabola needs " + std::to_string(xs.size() - 1) + " segments (below the limit) and gives them");
+    xs = {0};
+    refine(0, 1, [&](double a, double b) { return dev(a, b) > 1e-11; }, xs);
+    run(par, 1e-11, 0, 0, 0, &got, &count, &ok);
+    Chk(xs.size() > 100001 && !ok, "a Tolerance of 1e-11 on the parabola needs " + std::to_string(xs.size() - 1) + " segments (above the limit): flagged, no output");
+  }
   {  // an open polyline of three segments (knots 0,1,2,3 are not all halving points of the domain) keeps exactly its four corners
     std::vector<ON_3dPoint> pl = {ON_3dPoint(0, 0, 0), ON_3dPoint(4, 0, 0), ON_3dPoint(4, 3, 0), ON_3dPoint(0, 3, 0)};
     for (double tol : {0.5, 0.0001}) {

@@ -110,7 +110,7 @@ struct Fit {
       Split(a, m, depth + 1);
       Split(m, b, depth + 1);
     } else {
-      if (static_cast<int>(ts.size()) >= count_limit) { overflow = true; return; }
+      if (static_cast<int>(ts.size()) > count_limit) { overflow = true; return; }
       ts.push_back(b);
     }
   }
@@ -255,7 +255,7 @@ void AddCurves() {
     d.description = "Approximates a curve by a polyline whose vertices lie on the curve. Every span of the curve (between knots) is split by halving its parameter interval until the segment passes every limit that is switched on: "
                     "the curve stays within Tolerance of the chord at the quarter, half and three-quarter points; the tangent directions at the two ends differ by at most Angle (radians, 0 = off); "
                     "the chord is at most Max Length (0 = off). A split is not made when it would give a segment shorter than Min Length (0 = none). Count is the number of segments. "
-                    "Tolerance must be above 0, the other limits may not be negative, and more than 100000 segments are refused.";
+                    "A span is halved at most 24 times. Tolerance must be above 0, the other limits may not be negative, and more than 100000 segments are refused.";
     d.inputs = {In("Curve", Kind::Curve), In("Tolerance", Kind::Number, Access::Item, Value::Number(0.01)), In("Angle", Kind::Number, Access::Item, Value::Number(0)),
                 In("Min Length", Kind::Number, Access::Item, Value::Number(0)), In("Max Length", Kind::Number, Access::Item, Value::Number(0))};
     d.outputs = {Out("Polyline", Kind::Curve), Out("Count", Kind::Integer)};
