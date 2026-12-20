@@ -6,6 +6,9 @@
 #include <cstdio>
 #include <cstdint>
 #include <cstdlib>
+#include <filesystem>
+#include <set>
+#include <system_error>
 
 namespace dino8::lisp {
 
@@ -69,6 +72,39 @@ std::string FormatReal(double r) {
 
 [[noreturn]] void Fail(const std::string& m) { throw LispError(m); }
 
+
+// ---- UTF-8 text -------------------------------------------------------------
+// Strings hold UTF-8. The string functions that count, find or cut by character work on code points. A byte that is not part
+// of a well-formed sequence counts as one character with the byte's own value (a string made with (chr 233) stays usable).
+std::vector<uint32_t> Utf8Decode(const std::string& s) {
+  std::vector<uint32_t> out;
+  for (size_t i = 0; i < s.size();) {
+    const unsigned char c = static_cast<unsigned char>(s[i]);
+    const size_t n = c < 0x80 ? 1 : (c >> 5) == 6 ? 2 : (c >> 4) == 14 ? 3 : (c >> 3) == 30 ? 4 : 0;
+    bool ok = n != 0 && i + n <= s.size();
+    uint32_t cp = n == 1 ? c : (c & (0xFFu >> (n + 1)));
+    for (size_t k = 1; ok && k < n; ++k) {
+      const unsigned char d = static_cast<unsigned char>(s[i + k]);
+      if ((d & 0xC0) != 0x80) ok = false; else cp = (cp << 6) | (d & 0x3Fu);
+    }
+    if (!ok) { out.push_back(c); ++i; continue; }
+    out.push_back(cp);
+    i += n;
+  }
+  return out;
+}
+void Utf8Append(std::string& out, uint32_t cp) {
+  if (cp < 0x80) { out += static_cast<char>(cp); }
+  else if (cp < 0x800) { out += static_cast<char>(0xC0 | (cp >> 6)); out += static_cast<char>(0x80 | (cp & 0x3F)); }
+  else if (cp < 0x10000) { out += static_cast<char>(0xE0 | (cp >> 12)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }
+  else { out += static_cast<char>(0xF0 | (cp >> 18)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }
+}
+std::string Utf8Encode(const std::vector<uint32_t>& cps, size_t b, size_t e) {
+  std::string s;
+  for (size_t k = b; k < e; ++k) Utf8Append(s, cps[k]);
+  return s;
+}
+
 void NeedArgs(const char* fn, const List& a, size_t lo, size_t hi) {
   if (a.size() < lo || a.size() > hi) Fail(std::string("too ") + (a.size() < lo ? "few" : "many") + " arguments to " + fn);
 }
@@ -102,6 +138,7 @@ bool Equal(const Value& a, const Value& b, double fuzz = 0) {
     }
     case Value::T::Lambda: return a.f == b.f;
     case Value::T::Vla: return a.s == b.s && a.i == b.i;
+    case Value::T::File: return a.i == b.i;
     default: return false;
   }
 }
@@ -1524,6 +1561,26 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
 }  // namespace
 
 // ---- builtins ---------------------------------------------------------------
+// One file opened with (open name mode [encoding]).
+struct OpenFile {
+  std::FILE* fp = nullptr;
+  bool readable = false, writable = false;
+  std::string path;
+  OpenFile() = default;
+  OpenFile(const OpenFile&) = delete;
+  OpenFile& operator=(const OpenFile&) = delete;
+  ~OpenFile() { if (fp) std::fclose(fp); }
+};
+
+// A relative file name is taken from the default drawing directory (host.drawing_dir), an absolute one is used as given.
+std::string Interp::ResolvePath(const std::string& name) const {
+  namespace fs = std::filesystem;
+  if (name.empty() || !host.drawing_dir || fs::path(name).is_absolute()) return name;
+  const std::string dir = host.drawing_dir();
+  if (dir.empty()) return name;
+  return (fs::path(dir) / name).string();
+}
+
 struct Builtins {
   static std::map<std::string, BuiltinFn>& Table() {
     static std::map<std::string, BuiltinFn> t = Make();
@@ -1600,12 +1657,13 @@ struct Builtins {
 
   static Value TrimBoth(const char* name, List& a, bool left, bool right) {
     NeedArgs(name, a, 2, 2);
-    const std::string& chars = NeedStr(name, a[0]);
-    const std::string& s = NeedStr(name, a[1]);
+    const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[0]));
+    const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[1]));
+    auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) != chars.end(); };
     size_t b = 0, e = s.size();
-    if (left) while (b < e && chars.find(s[b]) != std::string::npos) ++b;
-    if (right) while (e > b && chars.find(s[e - 1]) != std::string::npos) --e;
-    return Str(s.substr(b, e - b));
+    if (left) while (b < e && in_set(s[b])) ++b;
+    if (right) while (e > b && in_set(s[e - 1])) --e;
+    return Str(Utf8Encode(s, b, e));
   }
 
   static Value SomeEvery(Interp& in, const char* name, List& a, bool some) {
@@ -1712,7 +1770,13 @@ struct Builtins {
       }
       return Real(std::pow(D(a[0]), D(a[1])));
     };
-    t["fix"] = [](Interp&, List& a) { NeedArgs("fix", a, 1, 1); return Int(static_cast<long long>(NeedNum("fix", a[0]))); };
+    // (fix n): the integer part (the fraction dropped, toward zero); a value outside the 32-bit integer range stays a (truncated) real.
+    t["fix"] = [](Interp&, List& a) {
+      NeedArgs("fix", a, 1, 1);
+      const double x = std::trunc(NeedNum("fix", a[0]));
+      if (x > 2147483647.0 || x < -2147483648.0) return Real(x);
+      return Int(a[0].t == Value::T::Int ? a[0].i : static_cast<long long>(x));
+    };
     t["float"] = [](Interp&, List& a) { NeedArgs("float", a, 1, 1); return Real(NeedNum("float", a[0])); };
     t["min"] = [](Interp&, List& a) {
       if (a.empty()) Fail("too few arguments to min");
@@ -1726,11 +1790,27 @@ struct Builtins {
       for (const Value& v : a) { NeedNum("max", v); real |= v.t == Value::T::Real; if (D(v) > D(m)) m = v; }
       return real ? Real(D(m)) : m;
     };
+    // (rem n1 n2 ...): n1 divided by n2, that remainder by n3, and so on left to right; the sign follows the dividend; real when any
+    // argument is real; no arguments gives 0 and one argument gives itself.
     t["rem"] = [](Interp&, List& a) {
-      NeedArgs("rem", a, 2, 2); NeedNum("rem", a[0]); NeedNum("rem", a[1]);
-      if (D(a[1]) == 0) Fail("divide by zero");
-      if (a[0].t == Value::T::Int && a[1].t == Value::T::Int) return Int(a[0].i % a[1].i);
-      return Real(std::fmod(D(a[0]), D(a[1])));
+      if (a.empty()) return Int(0);
+      bool real = false;
+      for (const Value& v : a) { NeedNum("rem", v); real |= v.t == Value::T::Real; }
+      if (a.size() == 1) return a[0];
+      if (!real) {
+        long long acc = a[0].i;
+        for (size_t k = 1; k < a.size(); ++k) {
+          if (a[k].i == 0) Fail("divide by zero");
+          acc = a[k].i == -1 ? 0 : acc % a[k].i;
+        }
+        return Int(acc);
+      }
+      double acc = D(a[0]);
+      for (size_t k = 1; k < a.size(); ++k) {
+        if (D(a[k]) == 0) Fail("divide by zero");
+        acc = std::fmod(acc, D(a[k]));
+      }
+      return Real(acc);
     };
     t["zerop"] = [](Interp&, List& a) { NeedArgs("zerop", a, 1, 1); return Bool(NeedNum("zerop", a[0]) == 0); };
     t["minusp"] = [](Interp&, List& a) { NeedArgs("minusp", a, 1, 1); return Bool(NeedNum("minusp", a[0]) < 0); };
@@ -1756,6 +1836,7 @@ struct Builtins {
         case Value::T::List: return Sym(a[0].pickset ? "pickset" : "list");
         case Value::T::Error: return Sym("vl-catch-all-apply-error");
         case Value::T::Vla: return Sym("vla-object");
+        case Value::T::File: return Sym("file");
         default: return Sym("subr");
       }
     };
@@ -1828,7 +1909,7 @@ struct Builtins {
     };
     // strings
     t["strcat"] = [](Interp&, List& a) { std::string s; for (const Value& v : a) s += NeedStr("strcat", v); return Str(s); };
-    t["strlen"] = [](Interp&, List& a) { long long n = 0; for (const Value& v : a) n += static_cast<long long>(NeedStr("strlen", v).size()); return Int(n); };
+    t["strlen"] = [](Interp&, List& a) { long long n = 0; for (const Value& v : a) n += static_cast<long long>(Utf8Decode(NeedStr("strlen", v)).size()); return Int(n); };
     t["substr"] = [](Interp&, List& a) {
       NeedArgs("substr", a, 2, 3);
       const std::string& s = NeedStr("substr", a[0]);
@@ -2314,31 +2395,166 @@ struct Builtins {
     };
     t["vlax-curve-isclosed"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-isClosed", a, 1, 1); return Bool(CurveOp(in, "vlax-curve-isClosed", a[0], "isclosed", {})[0] != 0); };
     // the vl-* subset
+
+    // ---- files: open, close, write-line, read-char and the vl-file-* helpers ---------------------------------------------------
+    // Relative names are taken from the default drawing directory (host.drawing_dir). Text is UTF-8.
+    t["open"] = [](Interp& in, List& a) {
+      NeedArgs("open", a, 2, 3);
+      const std::string& name = NeedStr("open", a[0]);
+      const std::string mode = Lower(NeedStr("open", a[1]));
+      if (mode != "r" && mode != "w" && mode != "a") Fail("bad argument: the mode of open is \"r\", \"w\" or \"a\"");
+      bool bom = false;
+      if (a.size() == 3) {
+        const std::string enc = Lower(NeedStr("open", a[2]));
+        if (enc == "utf8-bom") bom = true;
+        else if (enc != "utf8") Fail("bad argument: the encoding of open is \"utf8\" or \"utf8-bom\"");
+      }
+      const std::string path = in.ResolvePath(name);
+      std::FILE* fp = std::fopen(path.c_str(), mode == "r" ? "rb" : mode == "w" ? "wb" : "ab");
+      if (!fp) return Nil();
+      if (mode == "r") {
+        unsigned char head[3] = {0, 0, 0};
+        const size_t got = std::fread(head, 1, 3, fp);
+        if (!(bom && got == 3 && head[0] == 0xEF && head[1] == 0xBB && head[2] == 0xBF)) std::fseek(fp, 0, SEEK_SET);   // utf8-bom: a leading byte order mark is skipped
+      } else if (bom) {
+        std::fseek(fp, 0, SEEK_END);
+        if (std::ftell(fp) == 0) std::fwrite("\xEF\xBB\xBF", 1, 3, fp);   // utf8-bom: the mark starts a new or emptied file
+      }
+      auto f = std::make_shared<OpenFile>();
+      f->fp = fp;
+      f->readable = mode == "r";
+      f->writable = mode != "r";
+      f->path = path;
+      Value v;
+      v.t = Value::T::File;
+      v.i = in.next_file_++;
+      v.s = path;
+      in.files_[v.i] = f;
+      return v;
+    };
+    t["close"] = [](Interp& in, List& a) {
+      NeedArgs("close", a, 1, 1);
+      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[0], true) + " in close");
+      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written
+      return Nil();
+    };
+    t["write-line"] = [](Interp& in, List& a) {
+      NeedArgs("write-line", a, 1, 2);
+      const std::string& text = NeedStr("write-line", a[0]);
+      if (a.size() == 2) {
+        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[1], true) + " in write-line");
+        OpenFile& f = *in.files_[a[1].i];
+        if (!f.writable) Fail("bad argument: the file is not open for writing in write-line");
+        std::fwrite(text.data(), 1, text.size(), f.fp);
+        std::fputc('\n', f.fp);
+      } else {
+        in.Emit(text + "\n");
+      }
+      return a[0];
+    };
+    // (read-char fd): the code of the next character; an end of line (LF, or CR LF) is 10; nil at the end of the file.
+    t["read-char"] = [](Interp& in, List& a) {
+      NeedArgs("read-char", a, 1, 1);
+      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[0], true) + " in read-char");
+      OpenFile& f = *in.files_[a[0].i];
+      if (!f.readable) Fail("bad argument: the file is not open for reading in read-char");
+      int c = std::fgetc(f.fp);
+      if (c == EOF) return Nil();
+      if (c == '\r') { const int d = std::fgetc(f.fp); if (d == '\n') return Int(10); if (d != EOF) std::ungetc(d, f.fp); return Int(13); }
+      if (c < 0x80) return Int(c);
+      const int n = (c >> 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : 0;   // continuation bytes of a UTF-8 sequence
+      std::string seq(1, static_cast<char>(c));
+      for (int k = 0; k < n; ++k) {
+        const int d = std::fgetc(f.fp);
+        if (d == EOF || (d & 0xC0) != 0x80) { if (d != EOF) std::ungetc(d, f.fp); break; }
+        seq += static_cast<char>(d);
+      }
+      const std::vector<uint32_t> cps = Utf8Decode(seq);
+      if (cps.size() != 1) { for (size_t k = seq.size(); k > 1; --k) std::ungetc(static_cast<unsigned char>(seq[k - 1]), f.fp); return Int(static_cast<unsigned char>(seq[0])); }
+      return Int(cps[0]);
+    };
+    t["vl-file-size"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-size", a, 1, 1);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path p = in.ResolvePath(NeedStr("vl-file-size", a[0]));
+      if (fs::is_directory(p, ec)) return Int(0);
+      if (!fs::is_regular_file(p, ec)) return Nil();
+      std::FILE* fp = std::fopen(p.string().c_str(), "rb");
+      if (!fp) return Nil();   // there but not readable
+      std::fclose(fp);
+      const auto n = fs::file_size(p, ec);
+      return ec ? Nil() : Int(static_cast<long long>(n));
+    };
+    t["vl-file-directory-p"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-directory-p", a, 1, 1);
+      std::error_code ec;
+      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr("vl-file-directory-p", a[0])), ec));
+    };
+    t["vl-file-delete"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-delete", a, 1, 1);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path p = in.ResolvePath(NeedStr("vl-file-delete", a[0]));
+      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted
+      return Bool(fs::remove(p, ec) && !ec);
+    };
+    t["vl-file-rename"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-rename", a, 2, 2);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path from = in.ResolvePath(NeedStr("vl-file-rename", a[0])), to = in.ResolvePath(NeedStr("vl-file-rename", a[1]));
+      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes
+      fs::rename(from, to, ec);
+      return Bool(!ec);
+    };
+    // (vl-file-copy source destination [append]): the number of bytes copied; nil when the source cannot be read (or is a directory),
+    // when the destination exists and append is nil, or when the destination cannot be opened.
+    t["vl-file-copy"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-copy", a, 2, 3);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path from = in.ResolvePath(NeedStr("vl-file-copy", a[0])), to = in.ResolvePath(NeedStr("vl-file-copy", a[1]));
+      const bool append = a.size() == 3 && Truthy(a[2]);
+      if (!fs::is_regular_file(from, ec)) return Nil();
+      if (!append && fs::exists(to, ec)) return Nil();
+      std::FILE* src = std::fopen(from.string().c_str(), "rb");
+      if (!src) return Nil();
+      std::FILE* dst = std::fopen(to.string().c_str(), append ? "ab" : "wb");
+      if (!dst) { std::fclose(src); return Nil(); }
+      long long n = 0;
+      char buf[4096];
+      size_t got;
+      while ((got = std::fread(buf, 1, sizeof buf, src)) > 0) { std::fwrite(buf, 1, got, dst); n += static_cast<long long>(got); }
+      std::fclose(src);
+      std::fclose(dst);
+      return Int(n);
+    };
     t["vl-load-com"] = [](Interp&, List&) { return True(); };
     t["vl-list->string"] = [](Interp&, List& a) {
       NeedArgs("vl-list->string", a, 1, 1);
       std::string s;
       for (const Value& v : NeedList("vl-list->string", a[0])) {
-        if (v.t != Value::T::Int || v.i < 1 || v.i > 255) Fail("bad argument type: character code 1..255 in vl-list->string");
-        s += static_cast<char>(v.i);
+        if (v.t != Value::T::Int || v.i < 1 || v.i > 65536) Fail("bad argument type: character code 1..65536 in vl-list->string");
+        Utf8Append(s, static_cast<uint32_t>(v.i));
       }
       return Str(s);
     };
     t["vl-string->list"] = [](Interp&, List& a) {
       NeedArgs("vl-string->list", a, 1, 1);
       List l;
-      for (unsigned char c : NeedStr("vl-string->list", a[0])) l.push_back(Int(c));
+      for (uint32_t c : Utf8Decode(NeedStr("vl-string->list", a[0]))) l.push_back(Int(c));
       return MakeList(l);
     };
     t["vl-string-search"] = [](Interp&, List& a) {
       NeedArgs("vl-string-search", a, 2, 3);
-      const std::string& pat = NeedStr("vl-string-search", a[0]);
-      const std::string& s = NeedStr("vl-string-search", a[1]);
+      const std::vector<uint32_t> pat = Utf8Decode(NeedStr("vl-string-search", a[0]));
+      const std::vector<uint32_t> s = Utf8Decode(NeedStr("vl-string-search", a[1]));
       long long from = 0;
       if (a.size() == 3) { if (a[2].t != Value::T::Int || a[2].i < 0) Fail("bad argument type: start in vl-string-search"); from = a[2].i; }
       if (static_cast<size_t>(from) > s.size()) return Nil();
-      const size_t at = s.find(pat, static_cast<size_t>(from));
-      return at == std::string::npos ? Nil() : Int(static_cast<long long>(at));
+      const auto it = std::search(s.begin() + from, s.end(), pat.begin(), pat.end());
+      return it == s.end() && !pat.empty() ? Nil() : Int(static_cast<long long>(it - s.begin()));
     };
     t["vl-string-subst"] = [](Interp&, List& a) {
       NeedArgs("vl-string-subst", a, 3, 4);
@@ -2354,18 +2570,18 @@ struct Builtins {
     };
     t["vl-string-position"] = [](Interp&, List& a) {
       NeedArgs("vl-string-position", a, 2, 4);
-      if (a[0].t != Value::T::Int || a[0].i < 0 || a[0].i > 255) Fail("bad argument type: character code in vl-string-position");
-      const std::string& s = NeedStr("vl-string-position", a[1]);
+      if (a[0].t != Value::T::Int || a[0].i < 0 || a[0].i > 0x10FFFF) Fail("bad argument type: character code in vl-string-position");
+      const std::vector<uint32_t> s = Utf8Decode(NeedStr("vl-string-position", a[1]));
       long long from = 0;
       if (a.size() >= 3 && !IsNil(a[2])) { if (a[2].t != Value::T::Int || a[2].i < 0) Fail("bad argument type: start in vl-string-position"); from = a[2].i; }
       const bool last = a.size() == 4 && Truthy(a[3]);
-      const char ch = static_cast<char>(a[0].i);
+      const uint32_t ch = static_cast<uint32_t>(a[0].i);
       if (last) {
         for (long long k = static_cast<long long>(s.size()) - 1; k >= from; --k) if (s[static_cast<size_t>(k)] == ch) return Int(k);
         return Nil();
       }
-      const size_t at = static_cast<size_t>(from) <= s.size() ? s.find(ch, static_cast<size_t>(from)) : std::string::npos;
-      return at == std::string::npos ? Nil() : Int(static_cast<long long>(at));
+      for (size_t k = static_cast<size_t>(from); k < s.size(); ++k) if (s[k] == ch) return Int(static_cast<long long>(k));
+      return Nil();
     };
     t["vl-string-trim"] = [](Interp&, List& a) { return TrimBoth("vl-string-trim", a, true, true); };
     t["vl-string-left-trim"] = [](Interp&, List& a) { return TrimBoth("vl-string-left-trim", a, true, false); };
@@ -2917,6 +3133,7 @@ std::string Interp::Format(const Value& v, bool quote_strings) {
     case Value::T::Subr: return "#<SUBR @" + v.s + ">";
     case Value::T::Lambda: return "#<USUBR>";
     case Value::T::Error: return "#<%catch-all-apply-error%>";
+    case Value::T::File: return "#<file \"" + v.s + "\">";
     case Value::T::Vla: {
       if (v.s == "app") return "#<VLA-OBJECT IAcadApplication 0000000000000001>";
       if (v.s == "doc") return "#<VLA-OBJECT IAcadDocument 0000000000000002>";

@@ -31,9 +31,9 @@ struct Func {
 };
 
 struct Value {
-  enum class T { Nil, True, Int, Real, Str, Sym, List, Subr, Lambda, Error, Vla };
+  enum class T { Nil, True, Int, Real, Str, Sym, List, Subr, Lambda, Error, Vla, File };
   T t = T::Nil;
-  long long i = 0;               // integer value, entity name (Vla ent)
+  long long i = 0;               // integer value, entity name (Vla ent), file descriptor number (File)
   double r = 0;
   std::string s;                 // string text, symbol name (lowercase), subr name, error message (Error), VLA object kind (Vla: ent app doc ms)
   std::shared_ptr<List> l;       // list elements
@@ -91,7 +91,12 @@ struct LispHost {
   // Curve queries for vlax-curve-*: op is startparam, endparam, pointat t, paramatpoint pt, distatparam t,
   // pointatdist d, paramatdist d, closestpoint pt, isclosed. "" when done, else why not (not a curve, out of range).
   std::function<std::string(long long id, const std::string& op, const std::vector<double>& in, std::vector<double>& out)> curve_op;
+  // The default drawing directory: the folder a relative file name of open, vl-file-* and the other file functions is taken from.
+  // Unset or "" means the process's current directory.
+  std::function<std::string()> drawing_dir;
 };
+
+struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp
 
 class Interp {
  public:
@@ -135,6 +140,9 @@ class Interp {
   std::map<std::string, Value> globals_;
   bool in_error_handler_ = false;
   std::map<std::string, int> tbl_next_;   // tblnext position per table
+  std::map<long long, std::shared_ptr<OpenFile>> files_;   // the open file descriptors (Value::T::File, i = the key)
+  long long next_file_ = 1;
+  std::string ResolvePath(const std::string& name) const;   // a relative name is taken from host.drawing_dir
   int init_bits_ = 0;             // (initget bits "Keyword ...") applies to the next get* call only
   std::string init_kw_;
   std::string out_buf_;
