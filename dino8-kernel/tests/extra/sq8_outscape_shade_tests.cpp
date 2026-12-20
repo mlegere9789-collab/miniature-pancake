@@ -37,6 +37,7 @@ D8_EXTRA_TEST(Sq8OutscapeDiscLightIlluminanceOnAxis) {
   }
   d8test::Check(quadrature, "disc light: matches the numeric integral of L cos cos / s^2 over the disc for four disc/distance pairs");
   d8test::Check(!Near(kPiS * 1000.0 * 0.25 / (1.5 * 1.5), DiscLightIlluminance(1000.0, 0.5, 1.5), 10.0), "disc light negative control: the point-source formula pi L r^2 / d^2 (349.07) is not the disc result");
+  d8test::Check(DiscLightIlluminance(0.0, 0.5, 1.5) == 0.0 && Near(DiscLightIlluminance(0.5, 0.5, 1.5), 0.15707963267948966, 1e-12), "disc light: a dark disc gives 0 lux and a dim disc (L 0.5) gives 0.15708 lux (small luminances are not refused)");
   d8test::Check(DiscLightIlluminance(-1.0, 0.5, 1.5) == -1.0 && DiscLightIlluminance(1000.0, 0.0, 1.5) == -1.0 && DiscLightIlluminance(1000.0, 0.5, -0.1) == -1.0, "disc light: negative luminance, zero radius and negative distance are refused");
 }
 
@@ -76,6 +77,7 @@ D8_EXTRA_TEST(Sq8OutscapeSphereLightActsAsPointOfSameFlux) {
     cap += 2000.0 * 2.0 * kPiS * std::cos(th) * std::sin(th) * (alpha / N);
   }
   d8test::Check(Near(cap, SphereLightIlluminance(2000.0, 0.2, 1.0), 1e-5), "sphere light: the integral over the subtended cap equals the formula");
+  d8test::Check(SphereLightIlluminance(0.0, 0.2, 1.0) == 0.0 && Near(SphereLightIlluminance(0.5, 0.2, 1.0), 0.06283185307179587, 1e-12), "sphere light: a dark sphere gives 0 lux and a dim one (L 0.5) 0.062832 lux (small luminances are not refused)");
   d8test::Check(SphereLightIlluminance(2000.0, 0.2, 0.2) == -1.0 && SphereLightIlluminance(2000.0, 0.2, 0.1) == -1.0 && SphereLightIlluminance(2000.0, 0.0, 1.0) == -1.0 && SphereLightIlluminance(-1.0, 0.2, 1.0) == -1.0,
                 "sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused");
   d8test::Check(!Near(4.0 * kPiS * 0.04 * 2000.0, SphereLightIntensity(2000.0, 0.2), 100.0), "sphere light negative control: the surface area 4 pi r^2 is not the projected area");
@@ -127,6 +129,10 @@ D8_EXTRA_TEST(Sq8OutscapeLightStrengthUnits) {
   d8test::Check(Near(IntensityCandela(StrengthUnit::Lumens, 800.0, 0.0, Rad(60.0)), 950.3589342314992, 1e-8) && Near(IntensityCandela(StrengthUnit::Lumens, 1000.0, 0.0, Rad(180.0)), 159.15494309189535, 1e-9), "units: 800 lm in a 60 degree cone is 950.359 cd, 1000 lm in a hemisphere 159.155 cd");
   d8test::Check(IntensityCandela(StrengthUnit::Lumens, -1.0) == -1.0 && IntensityCandela(StrengthUnit::Watts, 5.0, 0.0) == -1.0 && IntensityCandela(StrengthUnit::Watts, 5.0, -3.0) == -1.0 && IntensityCandela(StrengthUnit::Watts, -5.0, 15.0) == -1.0 &&
                     IntensityCandela(StrengthUnit::Lumens, 100.0, 0.0, Rad(400.0)) == -1.0 && IntensityCandela(StrengthUnit::Candela, -2.0) == -1.0, "units: negative values, a zero or negative efficacy and a cone wider than 360 degrees are refused");
+  d8test::Check(Near(LumensFromWatts(10.0, 0.5), 5.0, 1e-15) && Near(CandelaFromLumens(1500.0), 119.36620731892151, 1e-9) && CandelaFromLumens(0.0) == 0.0 && IntensityCandela(StrengthUnit::Lumens, 0.0) == 0.0 && IntensityCandela(StrengthUnit::Candela, 0.0) == 0.0 &&
+                    IntensityCandela(StrengthUnit::Watts, 0.0, 15.0) == 0.0 && Near(IntensityCandela(StrengthUnit::Watts, 0.5, 1.0), 0.039788735772973836, 1e-12), "units: zero strengths are valid (0 cd), small ones are not refused (0.5 W at 1 lm/W is 0.0398 cd), the sphere is the default spread");
+  d8test::Check(Near(CandelaFromLumens(100.0, 0.5), 511.95671020277496, 1e-9) && Near(CandelaFromLumens(100.0, 2.0 * kPiS), 100.0 / (4.0 * kPiS), 1e-12) && IntensityCandela(StrengthUnit::Watts, 5.0) == -1.0, "units: a 0.5 rad cone gives 511.957 cd per 100 lm, a 360 degree cone is the whole sphere, and watts without an efficacy are refused");
+  d8test::Check(LumensFromWatts(-5.0, 15.0) == -1.0 && LumensFromWatts(5.0, 0.0) == -1.0 && LumensFromWatts(5.0, -3.0) == -1.0 && CandelaFromLumens(-1.0) == -1.0 && CandelaFromLumens(100.0, Rad(400.0)) == -1.0, "units: the conversion functions themselves refuse negative watts, a zero or negative efficacy, negative lumens and an over-wide cone");
   d8test::Check(!Near(IntensityCandela(StrengthUnit::Lumens, 1500.0), 1500.0 / (2.0 * kPiS), 1.0), "units negative control: a sphere figure is not divided by 2 pi");
 }
 
@@ -194,6 +200,8 @@ D8_EXTRA_TEST(Sq8OutscapeGlassTintDeepensWithThickness) {
   d8test::Check(Near(a.r * b.r, t12.r, 1e-12) && Near(a.g * b.g, t12.g, 1e-12) && Near(a.b * b.b, t12.b, 1e-12), "glass tint: stacking 5 mm and 7 mm multiplies to the 12 mm colour");
   const Rgb3 black = GlassTintAtThickness({0.0, 0.5, 1.0}, 6.0, 3.0), blackZero = GlassTintAtThickness({0.0, 0.5, 1.0}, 6.0, 0.0);
   d8test::Check(black.r == 0.0 && black.b == 1.0 && blackZero.r == 1.0, "glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear");
+  const Rgb3 u1 = GlassTintAtThickness(tint, 1.0, 2.0), u2 = GlassTintAtThickness(tint, 0.5, 1.0);
+  d8test::Check(Near(u1.r, 0.64, 1e-12) && Near(u1.g, 0.25, 1e-12) && Near(u2.b, 0.81, 1e-12), "glass tint: reference thicknesses of 1 and 0.5 work like any other (ratio 2 squares the colour)");
   d8test::Check(GlassTintAtThickness(tint, 6.0, -1.0).r == -1.0 && GlassTintAtThickness(tint, 0.0, 1.0).g == -1.0 && GlassTintAtThickness(tint, -6.0, 1.0).b == -1.0, "glass tint: a negative thickness or a non-positive reference thickness is refused");
   d8test::Check(!Near(t3.r, 0.9, 0.001), "glass tint negative control: the 3 mm value is not the linear blend 0.9");
 }
@@ -220,6 +228,7 @@ D8_EXTRA_TEST(Sq8OutscapeGlassSlabLateralShift) {
   d8test::Check(Near(GlassLateralShift(10.0, Rad(45.0), 1.5, true), 3.291423081773203, 1e-9) && Near(GlassLateralShift(10.0, Rad(60.0), 1.5, true), 5.124720131911649, 1e-9) && Near(GlassLateralShift(10.0, Rad(30.0), 1.5, true), 1.9381378215210268, 1e-9) &&
                     Near(GlassLateralShift(10.0, Rad(45.0), 2.0, true), 4.398455392741232, 1e-9) && Near(GlassLateralShift(20.0, Rad(45.0), 1.5, true), 6.582846163546406, 1e-9), "glass shift: hand values 3.2914, 5.1247, 1.9381, 4.3985 and 6.5828");
   d8test::Check(GlassLateralShift(10.0, 0.0, 1.5, true) == 0.0 && Near(GlassLateralShift(10.0, Rad(45.0), 1.0, true), 0.0, 1e-12) && GlassLateralShift(10.0, Rad(45.0), 1.5, false) == 0.0, "glass shift: no shift at normal incidence, for n = 1 or for a thin sheet");
+  d8test::Check(GlassLateralShift(0.0, Rad(45.0), 1.5, true) == 0.0 && Near(GlassLateralShift(0.5, Rad(45.0), 1.5, true), 0.1645711540885, 1e-9), "glass shift: a slab of zero thickness shifts nothing and a 0.5 thick one by 0.16457 (thin slabs are valid)");
   d8test::Check(std::isnan(GlassLateralShift(10.0, Rad(60.0), 0.5, true)) && std::isnan(GlassLateralShift(-1.0, 0.3, 1.5, true)) && std::isnan(GlassLateralShift(1.0, 0.3, 0.0, true)), "glass shift: no refracted path past the critical angle, negative thickness or n <= 0 give NaN");
   d8test::Check(!Near(10.0 * std::tan(Rad(45.0) - std::asin(std::sin(Rad(45.0)) / 1.5)), GlassLateralShift(10.0, Rad(45.0), 1.5, true), 0.1), "glass shift negative control: thickness times tan(i - r) is not the displacement");
 }
@@ -232,6 +241,9 @@ D8_EXTRA_TEST(Sq8OutscapeGlassSlabLateralShift) {
 D8_EXTRA_TEST(Sq8OutscapeGlassSlabEnergyBalance) {
   d8test::Check(Near(FresnelUnpolarised(1.0, 1.5, 1.0), 0.04, 1e-12) && Near(FresnelUnpolarised(1.0, 1.5, std::cos(Rad(30.0))), 0.04152262597582152, 1e-12) && Near(FresnelUnpolarised(1.0, 1.5, std::cos(Rad(60.0))), 0.08918671280221274, 1e-12) &&
                     Near(FresnelUnpolarised(1.0, 1.5, std::cos(Rad(80.0))), 0.3877043546914726, 1e-12) && Near(FresnelUnpolarised(1.0, 1.5, std::cos(Rad(89.0))), 0.9041849497801886, 1e-12), "glass balance: Fresnel reflectance of n = 1.5 at 0, 30, 60, 80, 89 degrees");
+  // from glass into air (n 1.5 -> 1): total reflection beyond the critical angle asin(1/1.5) = 41.81 deg (R = 1 at 60 degrees); below it the reflectance obeys reciprocity: R(1.5 -> 1 at 30 deg) equals
+  // R(1 -> 1.5 at the refracted angle asin(1.5 sin 30 deg) = 48.5904 deg) = 0.0551902
+  d8test::Check(FresnelUnpolarised(1.5, 1.0, std::cos(Rad(60.0))) == 1.0 && FresnelUnpolarised(1.5, 1.0, std::cos(Rad(45.0))) == 1.0 && Near(FresnelUnpolarised(1.5, 1.0, std::cos(Rad(30.0))), 0.05519016729537589, 1e-12), "glass balance: glass to air reflects totally past the critical angle and obeys reciprocity below it");
   const double taus[] = {1.0, 0.8, 0.5, 0.0};
   const double Rs[] = {0.04, 0.0891867128, 0.3877043547, 0.9041849498, 0.0};
   bool simulation = true, sumsToOne = true;
@@ -278,7 +290,7 @@ D8_EXTRA_TEST(Sq8OutscapeGlassUnitInterReflection) {
   d8test::Check(closed, "glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy");
   const ReflectTransmit four = GlassStackReflectance(0.04, 4);
   d8test::Check(Near(four.reflected, 1.0 / 7.0, 1e-12) && Near(four.transmitted, 6.0 / 7.0, 1e-12), "glass unit: a double-glazed unit (four interfaces) reflects 1/7 and transmits 6/7");
-  d8test::Check(GlassStackReflectance(0.04, 0).reflected == 0.0 && GlassStackReflectance(0.04, 0).transmitted == 1.0 && GlassStackReflectance(0.04, -1).reflected == -1.0, "glass unit: no interface is transparent, a negative count is refused");
+  d8test::Check(GlassStackReflectance(0.04, 0).reflected == 0.0 && GlassStackReflectance(0.04, 0).transmitted == 1.0 && GlassStackReflectance(0.04, -1).reflected == -1.0 && GlassStackReflectance(0.04, -1).transmitted == -1.0, "glass unit: no interface is transparent, a negative count is refused");
   d8test::Check(Near(TwoInterfaceReflectance(0.04, 0.25), 3.0 / 11.0, 1e-12) && Near(TwoInterfaceReflectance(0.25, 0.04), 3.0 / 11.0, 1e-12) && Near(TwoInterfaceTransmittance(0.04, 0.25), 8.0 / 11.0, 1e-12), "glass unit: r 0.04 and 0.25 combine to 3/11 reflected, 8/11 transmitted, in either order");
   double refl = 0.04, trans = 0.0, down = 0.96;  // simulate the pair
   for (int i = 0; i < 400; ++i) {
@@ -355,6 +367,40 @@ D8_EXTRA_TEST(Sq8OutscapeTwoFogLayersCompositeInOrder) {
   const Rgb3 one = ApplyTwoFogLayers(surf, nearL, clearL), plain = ApplyFog(surf, nearL.colour, nearL.sigma, nearL.length);
   d8test::Check(Near(one.r, plain.r, 1e-15) && Near(one.g, plain.g, 1e-15) && Near(one.b, plain.b, 1e-15), "two fog layers: a layer with zero density changes nothing");
   d8test::Check(!Near(out.r, swapped.r, 0.1) && !Near(out.r, (surf.r * 0.125 + 0.8 * 0.5 + 0.2 * 0.75) , 0.01), "two fog layers negative control: a plain sum of fog contributions is not the ordered composite");
+}
+
+
+// D8-ENSCAPE-GLASS-0002. Statement: a glass material is clear with a settable tint, refractive index (1.5 by default) and roughness. Defaults: tint white (1, 1, 1), index 1.5, roughness 0 (smooth, alpha 0). Clear: a default pane
+// at normal incidence transmits (1 - R)/(1 + R) with R = ((1.5 - 1)/(1.5 + 1))^2 = 0.04, i.e. 0.9230769 in every channel (the 4 percent reflected at each surface is the only loss); index 2 gives R = 1/9 and T = 0.8; index 1 is
+// invisible (T = 1). The tint multiplies per channel through the closed form T = (1 - R)^2 tau / (1 - R^2 tau^2) of a slab whose single pass keeps tau: tint (0.5, 0.8, 0) gives (0.4609844, 0.7380357, 0). Roughness is settable: 0.5 gives
+// the microfacet width 0.25, 1 gives 1, 0 gives 0. Settings are limited to what the model can use: index 0.5 becomes 1, roughness 1.7 becomes 1 (and -1 becomes 0), a negative tint channel becomes 0, the defaults pass through unchanged.
+// Negative control: a pane that ignored its index would transmit 0.9231 at index 2 as well.
+D8_EXTRA_TEST(Sq8OutscapeGlassMaterialDefaultsAndSettings) {
+  const GlassMaterial def;
+  d8test::Check(def.ior == 1.5 && def.tint.r == 1.0 && def.tint.g == 1.0 && def.tint.b == 1.0 && def.roughness == 0.0 && GlassSurfaceAlpha(def) == 0.0, "glass material: the default is clear and smooth with index 1.5 and a white tint");
+  const Rgb3 t = GlassNormalTransmittance(def);
+  d8test::Check(Near(t.r, 0.9230769230769231, 1e-12) && Near(t.g, t.r, 1e-15) && Near(t.b, t.r, 1e-15), "glass material: a default pane transmits (1 - 0.04)/(1 + 0.04) = 0.923077 at normal incidence");
+  GlassMaterial hi = def;
+  hi.ior = 2.0;
+  GlassMaterial vac = def;
+  vac.ior = 1.0;
+  d8test::Check(Near(GlassNormalTransmittance(hi).r, 0.8, 1e-12) && Near(GlassNormalTransmittance(vac).g, 1.0, 1e-15), "glass material: index 2 transmits 0.8 (R = 1/9), index 1 is invisible");
+  GlassMaterial tinted = def;
+  tinted.tint = {0.5, 0.8, 0.0};
+  const Rgb3 tt = GlassNormalTransmittance(tinted);
+  d8test::Check(Near(tt.r, 0.46098439375750294, 1e-12) && Near(tt.g, 0.7380357486065732, 1e-12) && tt.b == 0.0, "glass material: the tint acts per channel through the slab formula (0.4610, 0.7380, 0)");
+  GlassMaterial rough = def;
+  rough.roughness = 0.5;
+  GlassMaterial full = def;
+  full.roughness = 1.0;
+  d8test::Check(Near(GlassSurfaceAlpha(rough), 0.25, 1e-15) && GlassSurfaceAlpha(full) == 1.0, "glass material: roughness 0.5 gives the microfacet width 0.25, roughness 1 gives 1");
+  GlassMaterial wild;
+  wild.ior = 0.5;
+  wild.roughness = 1.7;
+  wild.tint = {-0.2, 0.3, 1.2};
+  const GlassMaterial n = GlassNormalise(wild), nn = GlassNormalise(GlassMaterial{{1.0, 1.0, 1.0}, 1.5, -1.0});
+  d8test::Check(n.ior == 1.0 && n.roughness == 1.0 && n.tint.r == 0.0 && n.tint.g == 0.3 && n.tint.b == 1.2 && nn.roughness == 0.0 && GlassNormalise(def).ior == 1.5, "glass material: unusable settings are limited (index >= 1, roughness within 0..1, tint >= 0) and the defaults pass unchanged");
+  d8test::Check(!Near(GlassNormalTransmittance(hi).r, 0.9230769230769231, 0.05), "glass material negative control: the index matters (0.8 at index 2, not 0.923)");
 }
 
 }  // namespace

@@ -24,7 +24,7 @@ D8_EXTRA_TEST(Sq8OutscapeColourTexturesDecodedDataTexturesRaw) {
   d8test::Check(Near(d.r, 128.0 / 255.0, 1e-15) && Near(d.g, 10.0 / 255.0, 1e-15) && d.b == 1.0 && d.a == 0.0, "texture: data codes are read as code / 255");
   d8test::Check(TexelChannelToShading(255, TextureKind::Colour) == 1.0 && TexelChannelToShading(0, TextureKind::Colour) == 0.0 && Near(TexelChannelToShading(30, TextureKind::Colour), 0.012983032342173012, 1e-12), "texture: black, white and code 30 decode exactly");
   d8test::Check(Near(TexelChannelToShading(11, TextureKind::Colour), std::pow((11.0 / 255.0 + 0.055) / 1.055, 2.4), 1e-12) && Near(TexelChannelToShading(11, TextureKind::Colour), 0.0033465357638991, 1e-9), "texture: code 11 is just past the linear toe and uses the power branch");
-  d8test::Check(TexelChannelToShading(-5, TextureKind::Colour) == 0.0 && TexelChannelToShading(300, TextureKind::Data) == 1.0, "texture: out-of-range codes clamp to 0 and 255");
+  d8test::Check(TexelChannelToShading(-5, TextureKind::Colour) == 0.0 && TexelChannelToShading(300, TextureKind::Data) == 1.0 && DecodeTexel(0, 0, 0, 300, TextureKind::Colour).a == 1.0 && DecodeTexel(0, 0, 0, -9, TextureKind::Data).a == 0.0, "texture: out-of-range codes (alpha too) clamp to 0 and 255");
   d8test::Check(!Near(std::pow(128.0 / 255.0, 2.2), c.r, 0.002) && !Near(DecodeTexel(128, 0, 0, 255, TextureKind::Data).r, c.r, 0.1), "texture negative control: a plain 2.2 power is not the standard curve and a data texture is not decoded");
 }
 
@@ -94,6 +94,11 @@ D8_EXTRA_TEST(Sq8OutscapeTangentSpaceNormalMap) {
   d8test::Check(Near(a.x, 0.8, 1e-12) && Near(a.y, 0.6, 1e-12) && Near(a.z, 0.0, 1e-12), "normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent");
   const Vec3d b = TangentToWorld(T, B, N, TangentSpaceNormal({0.5, 0.85, 0.8}, 1.0));
   d8test::Check(Near(b.x, 0.6507913734559685, 1e-12) && Near(b.y, 0.0, 1e-12) && Near(b.z, 0.7592566023652966, 1e-12), "normal map: a green tilt moves the normal along the bitangent");
+  // a frame that is not axis-aligned (right-handed, orthonormal): T = (1/3, 2/3, 2/3), B = (2/3, 1/3, -2/3), N = T x B = (-2/3, 2/3, -1/3); n = (0.6, 0, 0.8) gives 0.6 T + 0.8 N =
+  // (0.2 - 0.533333, 0.4 + 0.533333, 0.4 - 0.266667) = (-1/3, 14/15, 2/15); n = (0, 0.6, 0.8) gives 0.6 B + 0.8 N = (0.4 - 0.533333, 0.2 + 0.533333, -0.4 - 0.266667) = (-2/15, 11/15, -2/3)
+  const Vec3d gT{1.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0}, gB{2.0 / 3.0, 1.0 / 3.0, -2.0 / 3.0}, gN{-2.0 / 3.0, 2.0 / 3.0, -1.0 / 3.0};
+  const Vec3d g1 = TangentToWorld(gT, gB, gN, TangentSpaceNormal({0.8, 0.5, 0.9}, 1.0)), g2 = TangentToWorld(gT, gB, gN, TangentSpaceNormal({0.5, 0.8, 0.9}, 1.0));
+  d8test::Check(Near(g1.x, -1.0 / 3.0, 1e-12) && Near(g1.y, 14.0 / 15.0, 1e-12) && Near(g1.z, 2.0 / 15.0, 1e-12) && Near(g2.x, -2.0 / 15.0, 1e-12) && Near(g2.y, 11.0 / 15.0, 1e-12) && Near(g2.z, -2.0 / 3.0, 1e-12), "normal map: in a general rotated frame every world component mixes T, B and N correctly");
   const Vec3d f8 = TangentToWorld(T, B, N, TangentSpaceNormal({128.0 / 255.0, 128.0 / 255.0, 1.0}, 1.0));
   d8test::Check(Near(f8.x, 1.0, 1e-4) && std::fabs(f8.y) < 0.004 && std::fabs(f8.z) < 0.004, "normal map: an 8-bit flat texel (128, 128, 255) is within 0.004 of flat");
   bool unit = true;

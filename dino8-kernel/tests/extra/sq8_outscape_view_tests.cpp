@@ -4,6 +4,7 @@
 // OpenGL cube-map face table, longitude/latitude spherical coordinates); no value is taken from the code under test, and each test has
 // at least one negative control (an input on which a plausible wrong rule gives a different answer).
 #include <cmath>
+#include <limits>
 #include <vector>
 
 #include "dino8/kernel/outscape_view.h"
@@ -39,6 +40,15 @@ D8_EXTRA_TEST(Sq8OutscapeVerticalFovFromAspect) {
   const Ndc right = ProjectPinhole(cam, th * 5.0, 0.0, 5.0), top = ProjectPinhole(cam, 0.0, tv * 5.0, 5.0);
   d8test::Check(Near(right.x, 1.0, 1e-12) && Near(right.y, 0.0, 1e-12) && Near(top.y, 1.0, 1e-12) && Near(top.x, 0.0, 1e-12),
                 "vertical FOV: points at h/2 right and v/2 above project onto the right and top frame edges");
+  // a lens that is not 18 mm: 50 mm on 36 mm, 3:2: tan(h/2) = 0.36, tan(v/2) = 0.36 / 1.5 = 0.24 (sensor height 24 mm: 12 / 50 = 0.24); the edge points land exactly on ndc 1
+  PinholeCamera tele;
+  tele.focalMm = 50.0;
+  tele.aspect = 1.5;
+  const Ndc tr = ProjectPinhole(tele, 0.36 * 5.0, 0.24 * 5.0, 5.0), tl = ProjectPinhole(tele, -0.36 * 8.0, -0.24 * 8.0, 8.0);
+  d8test::Check(Near(tr.x, 1.0, 1e-12) && Near(tr.y, 1.0, 1e-12) && Near(tl.x, -1.0, 1e-12) && Near(tl.y, -1.0, 1e-12) && Near(VerticalFov(tele), 2.0 * std::atan(0.24), 1e-12), "vertical FOV: on a 50 mm, 3:2 camera the frame corners are at tan(h/2) = 0.36 and tan(v/2) = 0.24");
+  // in front of the camera means z > 0: a point at 0.5 m is projected ((0.1 / 0.5) / 1 = 0.2 on the 18 mm lens), a point in the camera plane or behind it is not
+  const Ndc nearP = ProjectPinhole(cam, 0.1, 0.1, 0.5);
+  d8test::Check(nearP.inFront && Near(nearP.x, 0.2, 1e-12) && !ProjectPinhole(cam, 1.0, 1.0, 0.0).inFront && !ProjectPinhole(cam, 1.0, 1.0, -2.0).inFront, "vertical FOV: points with 0 < z < 1 are projected, points at z = 0 or behind the camera are flagged not in front");
   d8test::Check(std::fabs(Deg(VerticalFovFromHorizontal(Rad(90.0), 16.0 / 9.0)) - 90.0 / (16.0 / 9.0)) > 5.0, "vertical FOV: the linear rule v = h/aspect (50.6 deg) is not the tangent relation");
 }
 
@@ -169,6 +179,10 @@ D8_EXTRA_TEST(Sq8OutscapeRollRotatesImageAboutCentre) {
   r90.rollRad = Rad(90.0);
   const Ndc e = ProjectPinhole(r90, 1.0 * 5.0, 0.0, 5.0);  // the right frame edge before rolling
   d8test::Check(Near(e.x, 0.0, 1e-12) && Near(e.y, 16.0 / 9.0, 1e-12), "roll: 90 degrees turns the right edge point to the top (ndc y = 16/9 in half-height units)");
+  // a point off both axes: camera (0.6, 0.45, 2) is ndc (0.3, 0.4) (0.6/2 / 1 and 0.225/0.5625); in half-height units (0.3 x 16/9, 0.4) = (0.533333, 0.4); rotated 30 degrees counter-clockwise:
+  // (0.533333 cos 30 - 0.4 sin 30, 0.533333 sin 30 + 0.4 cos 30) = (0.261880, 0.613077) -> ndc (0.261880 / (16/9), 0.613077) = (0.147308, 0.613077); a point on the vertical axis (0, 0.5) rolled 90 degrees goes to (-0.5 / (16/9), 0)
+  const Ndc g = ProjectPinhole(r30, 0.6, 0.45, 2.0), v90 = ProjectPinhole(r90, 0.0, 0.5 * 0.5625 * 4.0, 4.0);
+  d8test::Check(Near(g.x, 0.1473076211353316, 1e-12) && Near(g.y, 0.6130768281804422, 1e-12) && Near(v90.x, -0.5 / (16.0 / 9.0), 1e-12) && Near(v90.y, 0.0, 1e-12), "roll: a point off both axes follows the rotation matrix (30 deg) and a point on the vertical axis moves to the left at 90 deg");
   PinholeCamera rm90 = cam;
   rm90.rollRad = Rad(-90.0);
   d8test::Check(Near(ProjectPinhole(rm90, 5.0, 0.0, 5.0).y, -16.0 / 9.0, 1e-12), "roll negative control: a negative angle turns it clockwise, to the bottom");
@@ -184,7 +198,7 @@ D8_EXTRA_TEST(Sq8OutscapeRollRotatesImageAboutCentre) {
 // width follows from the chosen pixel height (round half up, at least one pixel; a non-positive height or aspect is refused with 0).
 // Hand values: height 1080 -> 16:9 gives 1920; 3:2 at 1000 gives 1500; 4:3 at 1000 gives 1333.33 -> 1333; 4:3 at 1500 gives 2000; 5:4 at 800 gives 1000;
 // 1:1 at 777 gives 777; 21:9 at 1080 gives 2520; 21:9 at 1000 gives 2333.33 -> 2333; a free aspect 2.39 at 1000 gives 2390; 1.5 at 3 gives 4.5 -> 5 (half up);
-// 0.001 at 10 gives 0.01 -> at least 1. Refusals: height 0 or -5, aspect 0, -2, NaN -> 0. The aspect of a size is width/height (1920/1080 = 16/9).
+// 0.001 at 10 gives 0.01 -> at least 1. Refusals: height 0 or -5, aspect 0, -2, NaN, +infinity -> 0. The aspect of a size is width/height (1920/1080 = 16/9).
 // Negative control: truncation instead of rounding would give 1333 for 4:3 at 1000 but 4 (not 5) for 1.5 at 3.
 D8_EXTRA_TEST(Sq8OutscapeAspectPresetsAndPixelSize) {
   d8test::Check(PixelWidthForHeight(1080, AspectOfPreset(AspectPreset::k16x9)) == 1920 && PixelWidthForHeight(1000, AspectOfPreset(AspectPreset::k3x2)) == 1500 &&
@@ -195,8 +209,9 @@ D8_EXTRA_TEST(Sq8OutscapeAspectPresetsAndPixelSize) {
                 "aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333");
   d8test::Check(PixelWidthForHeight(1000, 2.39) == 2390 && PixelWidthForHeight(3, 1.5) == 5 && PixelWidthForHeight(10, 0.001) == 1, "aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel");
   d8test::Check(PixelWidthForHeight(0, 1.5) == 0 && PixelWidthForHeight(-5, 1.5) == 0 && PixelWidthForHeight(100, 0.0) == 0 && PixelWidthForHeight(100, -2.0) == 0 &&
-                    PixelWidthForHeight(100, std::nan("")) == 0,
+                    PixelWidthForHeight(100, std::nan("")) == 0 && PixelWidthForHeight(100, std::numeric_limits<double>::infinity()) == 0,
                 "aspect: a non-positive height or aspect (or NaN) is refused with 0");
+  d8test::Check(PixelWidthForHeight(1, 2.0) == 2 && PixelWidthForHeight(1, 0.4) == 1 && Near(AspectOfSize(100, 1), 100.0, 1e-15), "aspect: a height of one pixel is valid (width 2 for aspect 2, at least 1 for 0.4)");
   d8test::Check(Near(AspectOfSize(1920, 1080), 16.0 / 9.0, 1e-15) && AspectOfSize(100, 0) == 0.0, "aspect: the aspect of a size is width over height (and 0 for a zero height)");
   d8test::Check(Near(AspectOfPreset(AspectPreset::k21x9), 7.0 / 3.0, 1e-15) && Near(AspectOfPreset(AspectPreset::k5x4), 1.25, 1e-15) && Near(AspectOfPreset(AspectPreset::k3x2), 1.5, 1e-15), "aspect: preset ratios are exact (21/9 = 7/3, 5/4, 3/2)");
 }
@@ -302,7 +317,7 @@ D8_EXTRA_TEST(Sq8OutscapeOrthographicEqualLengthsAtAnyDistance) {
   }
   d8test::Check(parallel, "ortho: every pixel ray points along +z and points on a ray project back to their pixel at any distance");
   const Ray3 r1 = OrthoPixelRay(o, 250.0, 125.0, 1000, 500), r2 = OrthoPixelRay(o, 1000.0, 0.0, 1000, 500);
-  d8test::Check(Near(r1.origin.x, -2.5, 1e-12) && Near(r1.origin.y, 1.25, 1e-12) && Near(r2.origin.x, 5.0, 1e-12) && Near(r2.origin.y, 2.5, 1e-12), "ortho: ray origins sit at the model-unit position of the pixel ((-2.5, 1.25) and the corner (5, 2.5))");
+  d8test::Check(Near(r1.origin.x, -2.5, 1e-12) && Near(r1.origin.y, 1.25, 1e-12) && Near(r2.origin.x, 5.0, 1e-12) && Near(r2.origin.y, 2.5, 1e-12) && r1.origin.z == 0.0 && r2.origin.z == 0.0, "ortho: ray origins sit on the plane z = 0 at the model-unit position of the pixel ((-2.5, 1.25) and the corner (5, 2.5))");
   PinholeCamera p;
   p.focalMm = 18.0;
   p.aspect = 1.0;

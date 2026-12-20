@@ -82,8 +82,6 @@ inline double PenumbraWidth(double distanceBehindOccluder, double angularSize) {
   if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;
   return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);
 }
-// Angular diameter of a sphere light of radius R seen from distance S (centre to occluder edge): 2 asin(R / S) for S > R.
-inline double AngularDiameterOfSphere(double radius, double distance) { return 2.0 * std::asin(radius / distance); }
 // The sun: published mean angular diameter about 0.533 degrees (solar radius 6.957e8 m over the mean distance 1.496e11 m).
 constexpr double kSunAngularDiameterDeg = 0.533;
 
@@ -236,5 +234,29 @@ inline double GgxHighlightHalfWidth(double alpha) {
   }
   return 0.5 * (lo + hi);
 }
+
+// A glass material: clear by default (white tint, perfectly smooth surface) with a settable tint (the colour a single pass through the pane keeps), refractive index (1.5 by default)
+// and perceptual roughness (0 = smooth). GlassNormalise limits the settings to what the model can use (index at least 1, roughness within 0..1, tint not negative).
+struct GlassMaterial {
+  Rgb3 tint{1.0, 1.0, 1.0};
+  double ior = 1.5;
+  double roughness = 0.0;
+};
+inline GlassMaterial GlassNormalise(const GlassMaterial& g) {
+  GlassMaterial o = g;
+  o.ior = std::max(1.0, g.ior);
+  o.roughness = SafeClamp01(g.roughness);
+  o.tint = {std::max(0.0, g.tint.r), std::max(0.0, g.tint.g), std::max(0.0, g.tint.b)};
+  return o;
+}
+// Light transmitted through a pane at normal incidence, per channel: each of the two surfaces reflects ((n - 1)/(n + 1))^2 and a pass through the body keeps the tint, summed over every
+// inter-reflection (GlassSlabBalance).
+inline Rgb3 GlassNormalTransmittance(const GlassMaterial& material) {
+  const GlassMaterial g = GlassNormalise(material);
+  const double r = FresnelUnpolarised(1.0, g.ior, 1.0);
+  return {GlassSlabBalance(r, g.tint.r).transmitted, GlassSlabBalance(r, g.tint.g).transmitted, GlassSlabBalance(r, g.tint.b).transmitted};
+}
+// The microfacet width of the glass surface: the square of its perceptual roughness (0 for the smooth default).
+inline double GlassSurfaceAlpha(const GlassMaterial& material) { return MicrofacetAlpha(GlassNormalise(material).roughness, 1.0); }
 
 }  // namespace dino8::kernel::outscape

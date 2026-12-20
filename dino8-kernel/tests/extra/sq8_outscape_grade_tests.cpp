@@ -42,20 +42,24 @@ D8_EXTRA_TEST(Sq8OutscapeExposureAdaptsExponentially) {
 
 // D8-ENSCAPE-EXPOSURE-0011. Statement: automatic exposure can meter the whole frame, a centre-weighted region (the middle half of the frame in each direction, pixel centres with 0.25 <= x/w <= 0.75
 // and the same for y, boundaries included) or a small spot (pixel centres within 0.1 min(w,h) of the frame centre), and a bright window in the corner affects the result only in the whole-frame mode.
-// The meter is the log average exp(mean ln(delta + L)) (delta 0 here). Image A is 20 x 20: base 0.18, a 4 x 4 corner window of 100 at the top left, a 4 x 4 patch of 2.0 at x, y = 8 .. 11. Whole frame:
-// exp((16 ln 100 + 16 ln 2 + 368 ln 0.18)/400) = 0.2552066017; centre region (x, y = 5 .. 14: 100 pixels containing the whole patch and none of the window): exp((16 ln 2 + 84 ln 0.18)/100) = 0.2646023540;
-// spot (radius 2: the 12 pixels with offsets (+-0.5, +-0.5), (+-0.5, +-1.5), (+-1.5, +-0.5), all inside the patch): exactly 2.0. Image B is the same base with only the corner window: whole frame
+// The meter is the log average exp(mean ln(delta + L)) (delta 0 here). Image A is 20 x 20: base 0.18, a 4 x 4 corner window of 100 at the top left, and a 4 x 4 patch at x, y = 8 .. 11 whose 2 x 2 middle (offsets +-0.5 from the frame centre) is 2.0, whose ring of 8 pixels (offsets (+-0.5, +-1.5) and (+-1.5, +-0.5)) is 4.0 and whose 4 corner pixels (offsets (+-1.5, +-1.5)) are 8.0. Whole frame:
+// exp((16 ln 100 + 4 ln 2 + 8 ln 4 + 4 ln 8 + 368 ln 0.18)/400) = 0.2623814358; centre region (x, y = 5 .. 14: 100 pixels containing the whole patch and none of the window): exp((4 ln 2 + 8 ln 4 + 4 ln 8 + 84 ln 0.18)/100) = 0.2956368069;
+// spot (radius 2: the 12 pixels at squared distance 0.5 and 2.5, but not the corners at 4.5): exp((4 ln 2 + 8 ln 4)/12) = 2^(5/3) = 3.1748021039. Image B is the same base with only the corner window: whole frame
 // exp((16 ln 100 + 384 ln 0.18)/400) = 0.2317723397, centre region 0.18 and spot 0.18 (the window does not matter). Boundary image C, 18 x 18 (boundary pixel centres exact at 4.5/18 = 0.25 and 13.5/18 = 0.75):
 // base 1, pixel (4, 9) = 4 and (13, 9) = 9 inside the region, (3, 9) = 16 and (14, 9) = 81 just outside: centre region exp((ln 4 + ln 9)/100) = 36^0.01 = 1.0364850087. A 4 x 4 image has no pixel within the spot
-// radius 0.4: the pixel nearest the centre, (2, 2), is used. A 40 x 20 frame uses the radius 0.1 x 20 = 2 (the shorter side): the 12 pixels around its centre all lie in a 5.0 patch, so the spot reads exactly 5.0. A buffer that does not match the size is refused with -1.
+// radius 0.4: the pixel nearest the centre, (2, 2), is used. A 40 x 20 frame uses the radius 0.1 x 20 = 2 (the shorter side): its patch has a 5.0 middle, a 10.0 ring and 90.0 corners, so the spot (12 pixels) reads 5^(1/3) 10^(2/3) = 7.9370; a radius from the longer side would reach the corners. A buffer that does not match the size is refused with -1.
 D8_EXTRA_TEST(Sq8OutscapeMeteringModes) {
   auto fill = [](int w, int h, double v) { return std::vector<double>(static_cast<size_t>(w) * h, v); };
   std::vector<double> a = fill(20, 20, 0.18);
   for (int y = 0; y < 4; ++y) for (int x = 0; x < 4; ++x) a[y * 20 + x] = 100.0;
-  for (int y = 8; y < 12; ++y) for (int x = 8; x < 12; ++x) a[y * 20 + x] = 2.0;
-  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::WholeFrame, 0.0), 0.2552066016829097, 1e-12), "metering: whole frame sees the corner window and the patch (0.255207)");
-  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::CentreRegion, 0.0), 0.2646023540491525, 1e-12), "metering: the centre region sees the patch but not the corner window (0.264602)");
-  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::Spot, 0.0), 2.0, 1e-12), "metering: the spot sees only the patch (2.0)");
+  for (int y = 8; y < 12; ++y)
+    for (int x = 8; x < 12; ++x) {
+      const bool midX = (x == 9 || x == 10), midY = (y == 9 || y == 10), cornerX = (x == 8 || x == 11), cornerY = (y == 8 || y == 11);
+      a[y * 20 + x] = (midX && midY) ? 2.0 : ((cornerX && cornerY) ? 8.0 : 4.0);
+    }
+  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::WholeFrame, 0.0), 0.26238143584410684, 1e-12), "metering: whole frame sees the corner window and the patch (0.262381)");
+  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::CentreRegion, 0.0), 0.2956368068827499, 1e-12), "metering: the centre region sees the patch but not the corner window (0.295637)");
+  d8test::Check(Near(MeteredLogAverage(a, 20, 20, MeteringMode::Spot, 0.0), 3.1748021039363987, 1e-12), "metering: the spot sees the 12 pixels within the radius of the patch, not its corner pixels (2^(5/3) = 3.1748)");
   std::vector<double> b = fill(20, 20, 0.18);
   for (int y = 0; y < 4; ++y) for (int x = 0; x < 4; ++x) b[y * 20 + x] = 100.0;
   d8test::Check(Near(MeteredLogAverage(b, 20, 20, MeteringMode::WholeFrame, 0.0), 0.2317723396926312, 1e-12) && Near(MeteredLogAverage(b, 20, 20, MeteringMode::CentreRegion, 0.0), 0.18, 1e-12) && Near(MeteredLogAverage(b, 20, 20, MeteringMode::Spot, 0.0), 0.18, 1e-12),
@@ -68,8 +72,19 @@ D8_EXTRA_TEST(Sq8OutscapeMeteringModes) {
   d8test::Check(Near(MeteredLogAverage(t, 4, 4, MeteringMode::Spot, 0.0), 5.0, 1e-12), "metering: a frame too small for the spot uses the pixel nearest the centre");
   // a non-square 40 x 20 frame: the spot radius follows the SHORTER side (0.1 x 20 = 2), so only the 12 pixels around the centre (20, 10) count; they all lie in the 4 x 4 patch of 5.0 at x = 18 .. 21, y = 8 .. 11
   std::vector<double> wide = fill(40, 20, 1.0);
-  for (int y = 8; y < 12; ++y) for (int x = 18; x < 22; ++x) wide[y * 40 + x] = 5.0;
-  d8test::Check(Near(MeteredLogAverage(wide, 40, 20, MeteringMode::Spot, 0.0), 5.0, 1e-12), "metering: on a 40 x 20 frame the spot radius is 0.1 of the shorter side (2)");
+  for (int y = 8; y < 12; ++y)
+    for (int x = 18; x < 22; ++x) {
+      const bool midX = (x == 19 || x == 20), midY = (y == 9 || y == 10), cornerX = (x == 18 || x == 21), cornerY = (y == 8 || y == 11);
+      wide[y * 40 + x] = (midX && midY) ? 5.0 : ((cornerX && cornerY) ? 90.0 : 10.0);
+    }
+  d8test::Check(Near(MeteredLogAverage(wide, 40, 20, MeteringMode::Spot, 0.0), 7.937005259840998, 1e-12), "metering: on a 40 x 20 frame the spot radius is 0.1 of the shorter side (2): 12 pixels, 5^(1/3) 10^(2/3) = 7.9370");
+  // tiny frames: 2 x 2 has no pixel within the spot radius 0.2, so the pixel (1, 1) nearest the centre is used; 1 x 1 is the pixel itself; empty or non-positive sizes are refused
+  d8test::Check(Near(MeteredLogAverage({1.0, 2.0, 3.0, 4.0}, 2, 2, MeteringMode::Spot, 0.0), 4.0, 1e-12) && Near(MeteredLogAverage({7.0}, 1, 1, MeteringMode::Spot, 0.0), 7.0, 1e-12) && Near(MeteredLogAverage({2.0}, 1, 1, MeteringMode::WholeFrame, 0.0), 2.0, 1e-12) &&
+                    MeteredLogAverage({}, 0, 5, MeteringMode::WholeFrame) == -1.0 && MeteredLogAverage({}, 5, 0, MeteringMode::WholeFrame) == -1.0 && MeteredLogAverage({}, 0, 0, MeteringMode::Spot) == -1.0 && MeteredLogAverage({1.0, 2.0}, -1, -2, MeteringMode::WholeFrame) == -1.0,
+                "metering: 2 x 2 falls back to the pixel nearest the centre, 1 x 1 is itself, empty and negative sizes are refused");
+  // the offset delta enters as ln(delta + L): a uniform 0.5 image with delta 0.5 gives exp(ln 1) = 1.0, a black and a white pixel with delta 1 give sqrt(1 x 2) = 1.4142136; the one-pixel fallback of the 4 x 4 frame with delta 1 gives 5 + 1 = 6
+  d8test::Check(Near(MeteredLogAverage(fill(6, 6, 0.5), 6, 6, MeteringMode::WholeFrame, 0.5), 1.0, 1e-12) && Near(MeteredLogAverage({0.0, 1.0}, 2, 1, MeteringMode::WholeFrame, 1.0), 1.4142135623730951, 1e-12) && Near(MeteredLogAverage(t, 4, 4, MeteringMode::Spot, 1.0), 6.0, 1e-12),
+                "metering: the offset delta is added to every luminance before the logarithm (also for the one-pixel fallback)");
   d8test::Check(MeteredLogAverage(a, 21, 20, MeteringMode::WholeFrame) == -1.0 && MeteredLogAverage(a, 0, 20, MeteringMode::Spot) == -1.0, "metering: a buffer that does not match the size is refused");
   d8test::Check(!Near(MeteredLogAverage(b, 20, 20, MeteringMode::WholeFrame, 0.0), 0.18, 0.02), "metering negative control: the whole-frame meter does notice the corner window");
 }
@@ -193,6 +208,10 @@ D8_EXTRA_TEST(Sq8OutscapeCubeLutFormatAndTrilinear) {
   d8test::Check(ParseCubeLut(tableText(3, true, 0.0, 2.0, true), &dom, &err) && dom.domainMax.r == 2.0, "cube: DOMAIN_MAX is read");
   const Rgb3 d1 = ApplyLut3D(dom, {1.0, 0.5, 2.0}), d2 = ApplyLut3D(dom, {3.0, -1.0, 2.0});
   d8test::Check(Near(d1.r, 1.0, 1e-12) && Near(d1.g, 0.5, 1e-12) && Near(d1.b, 2.0, 1e-12) && Near(d2.r, 2.0, 1e-12) && Near(d2.g, 0.0, 1e-12) && Near(d2.b, 2.0, 1e-12), "cube: an identity table over the domain 0..2 returns inputs in range and clamps those outside");
+  Lut3D neg;
+  d8test::Check(ParseCubeLut(tableText(3, true, -1.0, 1.0, true), &neg, &err) && neg.domainMin.r == -1.0, "cube: a negative DOMAIN_MIN is read");
+  const Rgb3 n1 = ApplyLut3D(neg, {-1.0, 0.0, 1.0}), n2 = ApplyLut3D(neg, {0.5, -0.5, -0.9});
+  d8test::Check(Near(n1.r, -1.0, 1e-12) && Near(n1.g, 0.0, 1e-12) && Near(n1.b, 1.0, 1e-12) && Near(n2.r, 0.5, 1e-12) && Near(n2.g, -0.5, 1e-12) && Near(n2.b, -0.9, 1e-12), "cube: with the domain -1 .. 1 an identity table returns inputs inside it unchanged");
   Lut3D tab;
   const std::string crlf = "# c\r\n\r\nTITLE \"T\"\r\nLUT_3D_SIZE 2\r\n\t0 0 0\r\n1 0 0\r\n0 1 0\r\n1 1 0\r\n0 0 1\r\n1 0 1\r\n0 1 1\r\n1 1 1 \r\n";
   d8test::Check(ParseCubeLut(crlf, &tab, &err) && tab.table.size() == 8, "cube: CRLF line endings, tabs, blank lines and comments are accepted");
@@ -204,6 +223,9 @@ D8_EXTRA_TEST(Sq8OutscapeCubeLutFormatAndTrilinear) {
   // the reasons are pinned too: the size limits and the 1D refusal are reported as such, not as a side effect of the missing data
   d8test::Check(!ParseCubeLut("LUT_3D_SIZE 257\n", &x, &err) && err.find("LUT_3D_SIZE must") != std::string::npos && !ParseCubeLut("LUT_3D_SIZE 1\n", &x, &err) && err.find("LUT_3D_SIZE must") != std::string::npos &&
                     !ParseCubeLut("LUT_1D_SIZE 2\n0 0 0\n1 1 1\n", &x, &err) && err.find("one-dimensional") != std::string::npos && !ParseCubeLut("LUT_3D_SIZE 256\n", &x, &err) && err.find("16777216") != std::string::npos, "cube: size 1 and 257 are refused as sizes, a 1D table as such, and size 256 is a legal size (only its data is missing)");
+  d8test::Check(!ParseCubeLut(body8 + "LUT_3D_SIZE 2\n", &x, &err) && err.find("before LUT_3D_SIZE") != std::string::npos && !ParseCubeLut("# nothing but a comment\n", &x, &err) && err.find("is missing") != std::string::npos &&
+                    !ParseCubeLut("LUT_3D_SIZE 2 3\n" + body8, &x, &err) && !ParseCubeLut("TITLE Warm look\nLUT_3D_SIZE 2\n" + body8, &x, &err) && !ParseCubeLut("TITLE \"Warm\nLUT_3D_SIZE 2\n" + body8, &x, &err), "cube: data before the size, a file with only comments, extra tokens after the size and an unquoted or half-quoted title are rejected");
+  d8test::Check(ParseCubeLut("   # indented comment\n\t# tab comment\n  LUT_3D_SIZE 2\n" + body8, &x, &err) && x.size == 2 && !ParseCubeLut("LUT_3D_SIZE 2\nDOMAIN_MIN 1 0 0\nDOMAIN_MAX 1 2 2\n" + body8, &x, &err), "cube: indented comments and keywords are accepted; an empty red domain is rejected like the others");
   d8test::Check(!ParseCubeLut("LUT_3D_SIZE 2\nDOMAIN_MIN 0 1 0\nDOMAIN_MAX 2 1 2\n" + body8, &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\nDOMAIN_MIN 0 0 3\nDOMAIN_MAX 2 2 3\n" + body8, &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 0.5 -1\n" + body8, &x, &err), "cube: an empty or inverted domain on the green or blue axis is rejected too");
   d8test::Check(!ParseCubeLut("LUT_3D_SIZE 2\n0 0\n" + body8.substr(6), &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\n" + body8.substr(0, body8.size() - 6), &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\n" + body8 + "1 1 1\n", &x, &err), "cube: a two-number data line, too few and too many data lines are rejected");
   d8test::Check(!ParseCubeLut("LUT_3D_SIZE 2\n0 0 x\n" + body8.substr(6), &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\nDOMAIN_MIN 1 1 1\nDOMAIN_MAX 1 1 1\n" + body8, &x, &err) && !ParseCubeLut("LUT_3D_SIZE 2\nFROBNICATE 1\n" + body8, &x, &err) && ParseCubeLut("LUT_3D_SIZE 2\n" + body8, &x, &err), "cube: non-numeric data, an empty domain and an unknown keyword are rejected; the plain table is accepted");
