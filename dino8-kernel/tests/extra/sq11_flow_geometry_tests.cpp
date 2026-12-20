@@ -357,6 +357,20 @@ D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
     run(Value::Curve(cc), 1e6, 1.0, 0, 0, &got, &count, &ok);
     Chk(ok && got.size() == 2 && count == 1 && got[1].x == 1 && got[1].y == 1, "a straight line with a standstill at the start: Angle 1 leaves one segment");
   }
+  {  // a curve whose first span is a single point (four equal control points, then (1,0,0)) has no tangent there; the second span runs along +x. No tangent turns anywhere,
+     // so Angle 0.5 leaves exactly one segment per span: 3 vertices from (0,0,0) to (1,0,0), all on the x axis.
+    ON_NurbsCurve nc(3, false, 4, 5);
+    nc.MakeClampedUniformKnotVector(1.0);
+    for (int i = 0; i < 4; ++i) nc.SetCV(i, ON_3dPoint(0, 0, 0));
+    nc.SetCV(4, ON_3dPoint(1, 0, 0));
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(Value::Curve(cc), 1e6, 0.5, 0, 0, &got, &count, &ok);
+    bool on_axis = ok && got.size() == 3;
+    for (size_t i = 0; on_axis && i < got.size(); ++i) on_axis = got[i].y == 0 && got[i].z == 0 && got[i].x >= 0 && got[i].x <= 1;
+    Chk(on_axis && count == 2 && got.front().DistanceTo(ON_3dPoint(0, 0, 0)) < 1e-12 && got.back().DistanceTo(ON_3dPoint(1, 0, 0)) < 1e-12, "a curve with a point-like first span: one segment per span at Angle 0.5 (Count 2), got " + std::to_string(count));
+  }
   {  // a fold: x(t) = (t - 1/3)^2 along the x axis (Bezier abscissae 1/9, -2/9, 4/9) turns back at t = 1/3, which is never a halving point, so each level of halving leaves exactly
      // one interval around the fold (tangent turn pi > 0.5): the 24 halvings allowed give 24 outer segments and the one innermost: 25 segments, from x = 1/9 to x = 4/9.
     ON_NurbsCurve nc(3, false, 3, 3);
