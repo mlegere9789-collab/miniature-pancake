@@ -225,8 +225,9 @@ D8_EXTRA_TEST(Sq12DraftingBlockScaleAction) {
 // gives p_new - p_old in any direction (Z too); a linear or polar parameter changed from old to new gives (new - old) along its direction;
 // an XY parameter gives the X and Y change only. Every point of the selected objects inside the stretch frame (the frame edge included) moves
 // by it, so an object wholly inside moves and one crossing the frame stretches; objects not in the selection set stay.
-//  frame x 3..8, y -1..7. O1 (0,0)-(4,0): only (4,0) is inside; O2 (5,5)-(6,6) inside; O3 (5,5) not selected.
-//  point parameter (3,3,0) -> (4,5,1): d = (1,2,1): O1 = (0,0,0), (5,2,1); O2 = (6,7,1), (7,8,1).
+//  frame x 3..8, y -1..7. O1 (0,0)-(4,0): only (4,0) is inside; O2 (5,5) is inside but not selected (it sits between
+//  the selected ones); O3 (5,5)-(6,6) is inside.
+//  point parameter (3,3,0) -> (4,5,1): d = (1,2,1): O1 = (0,0,0), (5,2,1); O2 stays; O3 = (6,7,1), (7,8,1).
 //  linear 30 degrees 5 -> 7: d = 2 (cos30, sin30) = (1.7320508, 1, 0).  XY (1,1,9) -> (4,0,12): d = (3,-1,0).
 //  edges: (3,y) and (8,y) and (x,-1) and (x,7) move; (2.999,y) and (8.001,y) stay.
 D8_EXTRA_TEST(Sq12DraftingBlockStretchAction) {
@@ -234,16 +235,16 @@ D8_EXTRA_TEST(Sq12DraftingBlockStretchAction) {
   auto make = []() {
     std::vector<s12::StretchObject> v(3);
     v[0].pts = {{0, 0, 0}, {4, 0, 0}};
-    v[1].pts = {{5, 5, 0}, {6, 6, 0}};
-    v[2].pts = {{5, 5, 0}};
-    v[2].selected = false;
+    v[1].pts = {{5, 5, 0}};
+    v[1].selected = false;
+    v[2].pts = {{5, 5, 0}, {6, 6, 0}};
     return v;
   };
   std::vector<s12::StretchObject> o = make();
   const V3 dp = s12::StretchDisplacementPoint({3, 3, 0}, {4, 5, 1});
   d8test::Check(NearV(dp, 1, 2, 1), "a point parameter gives the vector between its positions, Z included");
   s12::StretchAction(o, fr, dp);
-  d8test::Check(NearV(o[0].pts[0], 0, 0, 0) && NearV(o[0].pts[1], 5, 2, 1) && NearV(o[1].pts[0], 6, 7, 1) && NearV(o[1].pts[1], 7, 8, 1) && NearV(o[2].pts[0], 5, 5, 0),
+  d8test::Check(NearV(o[0].pts[0], 0, 0, 0) && NearV(o[0].pts[1], 5, 2, 1) && NearV(o[2].pts[0], 6, 7, 1) && NearV(o[2].pts[1], 7, 8, 1) && NearV(o[1].pts[0], 5, 5, 0),
                 "the crossing object stretches (one end moves), the object inside moves, the unselected one stays");
   const V3 da = s12::StretchDisplacementAlong(30, 5, 7);
   d8test::Check(NearV(da, 1.73205080757, 1.0, 0, 1e-9) && NearV(s12::StretchDisplacementAlong(0, 5, 3), -2, 0, 0) && NearV(s12::StretchDisplacementAlong(90, 4, 4), 0, 0, 0), "linear or polar: (new - old) along the direction; shrinking goes backwards");
@@ -259,7 +260,7 @@ D8_EXTRA_TEST(Sq12DraftingBlockStretchAction) {
   // a frame given with its corners the other way round is the same frame
   o = make();
   s12::StretchAction(o, {8, 7, 3, -1}, {0, 1, 0});
-  d8test::Check(NearV(o[0].pts[1], 4, 1, 0) && NearV(o[1].pts[1], 6, 7, 0) && NearV(o[0].pts[0], 0, 0, 0), "the frame corners may be given in either order");
+  d8test::Check(NearV(o[0].pts[1], 4, 1, 0) && NearV(o[2].pts[1], 6, 7, 0) && NearV(o[0].pts[0], 0, 0, 0), "the frame corners may be given in either order");
 }
 
 // D8-AUTOCAD-BLOCK-0121 (narrowed): the flip action. The flip parameter has two states, 0 (as drawn) and 1 (mirrored). Changing the state
