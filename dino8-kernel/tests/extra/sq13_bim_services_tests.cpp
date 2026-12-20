@@ -132,16 +132,19 @@ D8_EXTRA_TEST(Sq13AccumulatedFlowsAndLoops) {
   d8test::Check(d.edgeFlow.size() == 3 && Near(d.edgeFlow[0], 0.0) && Near(d.edgeFlow[1], 0.0) && Near(d.edgeFlow[2], 0.0) && Near(d.total, 0.0) && d.error == "loop in the network", "accumulate: a refused system reports no flows");
   d8test::Check(d.edgeVelocity.size() == 3 && Near(d.edgeVelocity[0], 0.0) && Near(d.edgeVelocity[1], 0.0) && Near(d.edgeVelocity[2], 0.0), "accumulate: a refused system reports no velocities");
   d8test::Check(!d.ok && d.loopEdges.size() == 1 && d.loopEdges[0] >= 0 && d.loopEdges[0] < 3, "accumulate: a cycle of three edges is flagged with one closing edge");
+  std::vector<NetEdge> twoLoops = {{0, 1, {1, 0.05, 0, 0, 0}}, {0, 2, {1, 0.05, 0, 0, 0}}, {0, 4, {1, 0.05, 0, 0, 0}}, {1, 2, {1, 0.05, 0, 0, 0}}, {1, 4, {1, 0.05, 0, 0, 0}}};
+  AccumulatedFlows tl = AccumulateFlows(twoLoops, {0.0, 1 * L, 1 * L, 0.0, 1 * L}, 0);
+  d8test::Check(!tl.ok && tl.loopEdges.size() == 2 && tl.loopEdges[0] == 3 && tl.loopEdges[1] == 4, "accumulate: two closing links at the same element are both flagged (edges 3 and 4)");
   std::vector<NetEdge> dup = {{0, 1, {1, 0.05, 0, 0, 0}}, {1, 0, {1, 0.05, 0, 0, 0}}};
   d8test::Check(!AccumulateFlows(dup, {0.0, 1 * L}, 0).ok, "accumulate: two parallel edges between the same nodes are a loop");
   std::vector<NetEdge> iso = {{0, 1, {1, 0.05, 0, 0, 0}}, {2, 3, {1, 0.05, 0, 0, 0}}};
-  d8test::Check(!AccumulateFlows(iso, {0.0, 1 * L, 0.0, 1 * L}, 0).ok, "accumulate: an edge that cannot be reached from the start is refused");
-  d8test::Check(!AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, 3).ok && !AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, -1).ok, "accumulate: a start outside the system is refused");
+  d8test::Check(!AccumulateFlows(iso, {0.0, 1 * L, 0.0, 1 * L}, 0).ok && AccumulateFlows(iso, {0.0, 1 * L, 0.0, 1 * L}, 0).error == "an edge is not connected to the start", "accumulate: an edge that cannot be reached from the start is refused with its reason");
+  d8test::Check(!AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, 3).ok && !AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, -1).ok && AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, 3).error == "start node out of range" && AccumulateFlows(ch, {0.0, 1 * L, 1 * L}, -1).error == "start node out of range", "accumulate: a start outside the system is refused with its reason");
   std::vector<NetEdge> badIdx = {{0, 5, {1, 0.05, 0, 0, 0}}};
   std::vector<NetEdge> atN = {{2, 0, {1, 0.05, 0, 0, 0}}};
   d8test::Check(!AccumulateFlows(atN, {0.0, 1 * L}, 0).ok && !AccumulateFlows({{-1, 0, {1, 0.05, 0, 0, 0}}}, {0.0, 1 * L}, 0).ok && !AccumulateFlows({{0, -1, {1, 0.05, 0, 0, 0}}}, {0.0, 1 * L}, 0).ok,
                 "accumulate: node indexes equal to the node count or negative are refused");
-  d8test::Check(!AccumulateFlows(badIdx, {0.0, 1 * L}, 0).ok, "accumulate: an edge naming a missing node is refused");
+  d8test::Check(!AccumulateFlows(badIdx, {0.0, 1 * L}, 0).ok && AccumulateFlows(badIdx, {0.0, 1 * L}, 0).error == "edge node out of range" && AccumulateFlows(atN, {0.0, 1 * L}, 0).error == "edge node out of range", "accumulate: an edge naming a missing node is refused with its reason");
   std::vector<NetEdge> nod = {{0, 1, {1, 0.0, 0, 0, 0}}};
   AccumulatedFlows z = AccumulateFlows(nod, {0.0, 1 * L}, 0);
   d8test::Check(z.ok && Near(z.edgeFlow[0], 1 * L, 1e-15) && Near(z.edgeVelocity[0], 0.0), "accumulate: an edge without a diameter has flow but velocity 0");
@@ -200,6 +203,18 @@ D8_EXTRA_TEST(Sq13DuctResizeToLimits) {
     exactBoth = exactBoth && b.feasible && Near(b.diameter, d, 1e-12);
   }
   d8test::Check(exactMax && exactBoth, "resize duct: a velocity exactly on the limit passes for every series size (equality included, also at the minimum)");
+  // Rectangular: widths below the minimum are skipped (not the end of the search), a width equal to the minimum is allowed, a velocity exactly on both limits passes.
+  q = ResizeRect(0.6, 0.2, 0.3, w, 0.3, 0.6, 0.2, 0.4, 1.0, 8.0);
+  d8test::Check(q.feasible && Near(q.width, 0.3) && Near(q.velocity, 0.6 / (0.3 * 0.3), 1e-12), "resize rectangular duct: widths under the minimum 0.3 are skipped and 0.3 itself is taken (6.67 m/s)");
+  q = ResizeRect(0.6, 0.2, 0.3, w, 0.4, 0.6, 0.2, 0.4, 1.0, 5.0);
+  d8test::Check(q.feasible && Near(q.width, 0.4), "resize rectangular duct: a width equal to the minimum width is allowed");
+  bool rectExact = true;
+  for (double wd : w) {
+    const double qq = 5.0 * wd * 0.3;
+    const RectResized x = ResizeRect(qq, 0.2, 0.3, w, 0.2, 0.6, 0.2, 0.4, 5.0, 5.0);
+    rectExact = rectExact && x.feasible && Near(x.width, wd, 1e-12);
+  }
+  d8test::Check(rectExact, "resize rectangular duct: a velocity exactly on the limits (5 m/s) passes for every width of the series");
   const RouteResize rr = ResizeRoute({0.5, 0.5, 0.05, 0.5}, {0.25, 0.4, 0.125, 0.4}, en, SizeLimits{2.0, 6.0, 0.1, 0.8});
   d8test::Check(rr.elements.size() == 4 && rr.anyChanged && rr.infeasible == 0 && rr.elements[0].changed && !rr.elements[1].changed && !rr.elements[2].changed && Near(rr.elements[2].diameter, 0.125),
                 "resize route: one of four ducts changes, the report says so");
@@ -222,6 +237,17 @@ D8_EXTRA_TEST(Sq13PipeResizeToRanges) {
   r = ResizeRound(1e-5, 0.02, dn, lim);
   d8test::Check(!r.feasible && !r.changed && Near(r.diameter, 0.02), "resize pipe: 0.01 L/s is too slow even in 15 mm, the pipe is kept");
   const RouteResize rr = ResizeRoute({3e-3, 5e-4, 1e-5}, {0.065, 0.025, 0.02}, dn, lim);
+  // An unsorted series gives the same answer, a coarse series takes its 0.1 m size at 0.64 m/s, and a velocity exactly on the maximum or the minimum passes.
+  const std::vector<double> mixed = {0.1, 0.05, 0.065, 0.015, 0.08, 0.025, 0.032, 0.02, 0.04};
+  d8test::Check(ResizeRound(3e-3, 0.05, mixed, lim).feasible && Near(ResizeRound(3e-3, 0.05, mixed, lim).diameter, 0.065) && Near(ResizeRound(5e-4, 0.05, mixed, lim).diameter, 0.025), "resize pipe: the order of the series does not matter");
+  d8test::Check(Near(ResizeRound(5e-3, 0.3, {0.5, 0.1}, SizeLimits{0.5, 1.5, 0.0, 1.0}).diameter, 0.1) && ResizeRound(5e-3, 0.3, {0.5, 0.1}, SizeLimits{0.5, 1.5, 0.0, 1.0}).feasible && !ResizeRound(5e-3, 0.3, {0.5}, SizeLimits{0.5, 1.5, 0.0, 1.0}).feasible,
+                "resize pipe: 5 L/s in 0.1 m runs at 0.637 m/s, inside 0.5-1.5; the 0.5 m size alone is too slow");
+  bool pipeExact = true;
+  for (double d : dn) {
+    const double qq = 1.5 * kPi * d * d / 4.0;
+    pipeExact = pipeExact && Near(ResizeRound(qq, 0.3, dn, SizeLimits{0.0, 1.5, 0.0, 1.0}).diameter, d, 1e-12) && Near(ResizeRound(qq, 0.3, dn, SizeLimits{1.5, 1.5, 0.0, 1.0}).diameter, d, 1e-12);
+  }
+  d8test::Check(pipeExact, "resize pipe: a velocity exactly on the limit (1.5 m/s) passes for every nominal size");
   d8test::Check(!rr.anyChanged && rr.infeasible == 1 && rr.elements[0].feasible && rr.elements[1].feasible && !rr.elements[2].feasible, "resize pipe route: two pipes fit already, one finds no size, nothing changed");
   const RouteResize ch = ResizeRoute({3e-3, 5e-4}, {0.05, 0.025}, dn, lim);
   d8test::Check(ch.anyChanged && ch.elements[0].changed && !ch.elements[1].changed && ch.infeasible == 0, "resize pipe route: the first pipe changes, the second does not");
@@ -276,6 +302,13 @@ D8_EXTRA_TEST(Sq13ZoneVentilationCheck) {
   ZoneVentilation shortSupply = z;
   shortSupply.supply = {10};
   shortSupply.extract = {10, 10};
+  ZoneVentilation barelyShort = z;
+  barelyShort.extract = {10, 9.9999999};
+  ZoneVentilation barelyShortSupply = z;
+  barelyShortSupply.supply = {40, 28.7499999};
+  d8test::Check(!CheckZone(barelyShort).extractOk && !CheckZone(barelyShortSupply).supplyOk, "zone ventilation: a shortfall of 1e-7 L/s already fails");
+  ZoneVentilation zeroFails = shortSupply;
+  d8test::Check(FailingZones({zeroFails, okZone}) == std::vector<int>({0}), "zone ventilation: the first zone is listed when it fails");
   d8test::Check(FailingZones({okZone, shortSupply, z, empty}) == std::vector<int>({1, 2}), "zone ventilation: zones 1 (short supply) and 2 (short extract) are listed");
   d8test::Check(FailingZones({okZone, empty}).empty(), "zone ventilation: no failing zone gives an empty list");
 }
