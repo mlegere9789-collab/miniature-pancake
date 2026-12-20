@@ -56,6 +56,12 @@ D8_EXTRA_TEST(Sq11DraftingPgpAliases) {
   d8test::Check(t.Resolve("c") == "CIRCLE" && t.Resolve("a") == "ARC", "C and A");
   d8test::Check(t.Resolve("circle") == "CIRCLE" && t.Resolve("xyz") == "XYZ" && t.Resolve("LINE") == "LINE", "a word that is not an alias stays itself in upper case");
   d8test::Check(!t.Has("X") && !t.Has("Z") && !t.Has(""), "the refused lines define nothing");
+  d8test::Check(t.Has("C") && t.Has("c") && t.Has("L") && t.Has("a"), "the defined aliases are found, in any case");
+  // Lines of blanks and tabs are empty lines, not bad ones; an alias made of blanks is bad.
+  AliasTable w;
+  d8test::Check(w.Load("   \n\t \t\nL, *LINE\n \t \n") == 0 && w.Size() == 1, "blank lines with spaces and tabs are skipped");
+  AliasTable w2;
+  d8test::Check(w2.Load("  , *LINE\nL,  *  \n") == 2 && w2.Size() == 0, "an alias or a command made of blanks is bad");
   d8test::Check(t.Save() == "A, *ARC\nC, *CIRCLE\nL, *LINETYPE\n", "saved text, alphabetical");
   AliasTable u;
   d8test::Check(u.Load(t.Save()) == 0 && u.Save() == t.Save() && u.Size() == 3, "the saved text reads back to the same table");
@@ -93,7 +99,7 @@ D8_EXTRA_TEST(Sq11DraftingAliasUn) {
   AliasTable t;
   d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("UN") == "UNITS" && t.Resolve("un") == "UNITS" && t.Resolve("Un") == "UNITS", "UN is UNITS");
-  d8test::Check(t.Resolve("UNITS") == "UNITS", "UNITS stays UNITS");
+  d8test::Check(t.Resolve("UNITS") == "UNITS" && t.Resolve("units") == "UNITS" && t.Resolve("Units") == "UNITS", "UNITS stays UNITS in any case");
   d8test::Check(t.Resolve("U") == "U" && t.Resolve("UNI") == "UNI" && t.Resolve("UNS") == "UNS", "near misses are not aliases");
   d8test::Check(t.Resolve("AA") != "UNITS" && t.Resolve("IMP") != "UNITS", "other aliases do not give UNITS");
 }
@@ -103,7 +109,7 @@ D8_EXTRA_TEST(Sq11DraftingAliasImp) {
   AliasTable t;
   d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("IMP") == "IMPORT" && t.Resolve("imp") == "IMPORT", "IMP is IMPORT");
-  d8test::Check(t.Resolve("IMPORT") == "IMPORT" && t.Resolve("IM") == "IM" && t.Resolve("IMPO") == "IMPO", "IMPORT stays, near misses are not aliases");
+  d8test::Check(t.Resolve("IMPORT") == "IMPORT" && t.Resolve("import") == "IMPORT" && t.Resolve("IM") == "IM" && t.Resolve("IMPO") == "IMPO", "IMPORT stays, near misses are not aliases");
   d8test::Check(t.Resolve("UN") != "IMPORT" && t.Resolve("AA") != "IMPORT", "other aliases do not give IMPORT");
 }
 
@@ -113,7 +119,7 @@ D8_EXTRA_TEST(Sq11DraftingAliasAa) {
   AliasTable t;
   d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("AA") == "AREA" && t.Resolve("aa") == "AREA", "AA is AREA");
-  d8test::Check(t.Resolve("A") == "ARC" && t.Resolve("AREA") == "AREA" && t.Resolve("AAA") == "AAA", "A is ARC, AREA stays, AAA is no alias");
+  d8test::Check(t.Resolve("A") == "ARC" && t.Resolve("AREA") == "AREA" && t.Resolve("area") == "AREA" && t.Resolve("AAA") == "AAA", "A is ARC, AREA stays, AAA is no alias");
   d8test::Check(t.Resolve("IMP") != "AREA" && t.Resolve("UN") != "AREA", "other aliases do not give AREA");
 }
 
@@ -162,6 +168,22 @@ D8_EXTRA_TEST(Sq11DraftingMTextCodes) {
   shx.font.kind = 1;
   shx.font.name = "txt";
   d8test::Check(Is("\\Ftxt;abc", {T("abc", shx)}), "SHX font");
+  d8test::Check(Is("ab\\Ftxt;cd", {T("ab"), T("cd", shx)}), "text before an SHX font code keeps the old format");
+  {
+    MFormat tt;
+    tt.font.kind = 2;
+    tt.font.name = "Arial";
+    d8test::Check(Is("ab\\fArial;cd", {T("ab"), T("cd", tt)}), "text before a TrueType font code keeps the old format");
+  }
+  // The comparison of runs sees every difference (a run of the same text with another format, another stack or another kind is not equal), and a parse replaces what the vector held.
+  d8test::Check(!Is("\\Obar", {T("bar")}) && !Is("bar", {T("bar", ov)}) && !Is("\\Lbar", {T("bar", ov)}) && !Is("\\S1/2;", {Stack("1", '#', "2")}) && !Is("\\S1/2;", {Stack("1", '/', "3")}) && !Is("\\S1/2;", {Stack("2", '/', "2")}) &&
+                    !Is("\\S1/2;", {T("x")}) && !Is("a", {T("a"), T("b")}),
+                "runs that differ in format, stack kind, numerator, denominator or text are not equal");
+  {
+    std::vector<MRun> held{T("old"), T("older")};
+    d8test::Check(ParseMText("new", held) && held == std::vector<MRun>{T("new")}, "a parse replaces the old runs of the vector");
+    d8test::Check(!ParseMText("\\Z", held) && held.empty(), "a refused parse leaves no stale runs");
+  }
   MFormat ttf;
   ttf.font.kind = 2;
   ttf.font.name = "Arial";

@@ -177,7 +177,7 @@ D8_EXTRA_TEST(Sq11DraftingGridCommand) {
   unit(x, y);
   d8test::Check(Near(x, 3) && Near(y, 1.5), "the refused aspect changes nothing");
   d8test::Check(GridCommand(s, ex, "5", true) == GridRes::Ok, "a plain spacing is allowed with isometric snap");
-  const char* bad[] = {"0", "-2", "0x", "x", "O", "MAJOR 0", "MAJOR 2.5", "MAJOR", "ADAPTIVE MAYBE", "ASPECT 3", "ASPECT 0 2", "ASPECT 2 -1", "FOO", "", "ON OFF", "-1x"};
+  const char* bad[] = {"0", "-2", "0x", "x", "O", "MAJOR 0", "MAJOR 2.5", "MAJOR", "ADAPTIVE MAYBE", "SUBDIVISION MAYBE", "SU 1", "AD 2", "ASPECT 3", "ASPECT 0 2", "ASPECT 2 -1", "FOO", "", "ON OFF", "-1x"};
   const double mode_before = s.Num("GRIDMODE");
   unit(x, y);
   const int major_before = ex.major;
@@ -230,6 +230,7 @@ D8_EXTRA_TEST(Sq11DraftingGridLinesAndDensity) {
   d8test::Check(Near(DisplayedGridSpacing(1, 5, false, false, 1), 1.0), "zoomed out with adaptive off: 1");
   d8test::Check(Near(DisplayedGridSpacing(1, 5, true, true, 8), 1.0), "exactly 8 px stays");
   d8test::Check(Near(DisplayedGridSpacing(1, 5, true, true, 7.9), 5.0), "7.9 px goes to 5");
+  d8test::Check(Near(DisplayedGridSpacing(0.5, 5, true, true, 0), 0.5) && Near(DisplayedGridSpacing(0.5, 5, true, true, -3), 0.5), "no scale (0 or negative pixels per unit): the spacing is kept");
   d8test::Check(Near(DisplayedGridSpacing(1, 5, true, false, 8), 1.0) && Near(DisplayedGridSpacing(1, 5, true, false, 7.9), 5.0), "without subdivision exactly 8 px stays and 7.9 px goes to 5");
   d8test::Check(Near(DisplayedGridSpacing(1, 5, true, true, 40), 0.2), "a subdivision giving exactly 8 px is shown");
   d8test::Check(Near(DisplayedGridSpacing(1, 5, true, true, 39.9), 1.0), "a subdivision giving 7.98 px is not");

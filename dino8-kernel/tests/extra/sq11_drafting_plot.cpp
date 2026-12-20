@@ -128,6 +128,38 @@ D8_EXTRA_TEST(Sq11DraftingBmpout) {
       cut = cut && c.At(x, y) == want;
     }
   d8test::Check(cut, "a line leaving the window is cut at its edge and touches no other pixel");
+  // Slanted lines on an 8 x 3 window (1 pixel per unit): the pixels of the line from pixel (0,0) to (7,2) are, for each column x, the row nearest to 2x/7 (no column is a tie):
+  // x = 0..7 gives 0, 0.29, 0.57, 0.86, 1.14, 1.43, 1.71, 2 -> rows 0, 0, 1, 1, 1, 1, 2, 2. Drawn in either direction it is the same pixel set (row 0 is the top: world y = 2.5 down to 0.5);
+  // the line from the lower left to the upper right gives rows 2, 2, 1, 1, 1, 1, 0, 0. A steep line on a 3 x 8 window from pixel (0,0) to (2,7): for each row y the column nearest to 2y/7:
+  // 0, 0, 1, 1, 1, 1, 2, 2.
+  Display wide = d;
+  wide.w = 8;
+  for (int dir = 0; dir < 2; ++dir) {
+    const std::vector<Seg> down{dir == 0 ? Seg{{0.5, 2.5}, {7.5, 0.5}, red, true} : Seg{{7.5, 0.5}, {0.5, 2.5}, red, true}};
+    const Raster sl = RenderSelected(down, wide, white);
+    const int rows[8] = {0, 0, 1, 1, 1, 1, 2, 2};
+    bool same = true;
+    for (int y = 0; y < 3; ++y)
+      for (int x = 0; x < 8; ++x) same = same && (sl.At(x, y) == (rows[x] == y ? red : white));
+    d8test::Check(same, dir == 0 ? "a shallow line going down to the right is the nearest-pixel line" : "the same line drawn from its other end is the same pixel set");
+  }
+  const std::vector<Seg> up{{{0.5, 0.5}, {7.5, 2.5}, blue, true}};
+  const Raster su = RenderSelected(up, wide, white);
+  const int up_rows[8] = {2, 2, 1, 1, 1, 1, 0, 0};
+  bool up_same = true;
+  for (int y = 0; y < 3; ++y)
+    for (int x = 0; x < 8; ++x) up_same = up_same && (su.At(x, y) == (up_rows[x] == y ? blue : white));
+  d8test::Check(up_same, "a shallow line going up to the right is the nearest-pixel line");
+  Display tall = d;
+  tall.w = 3;
+  tall.h = 8;
+  const std::vector<Seg> steep{{{0.5, 7.5}, {2.5, 0.5}, yellow, true}};
+  const Raster st = RenderSelected(steep, tall, white);
+  const int cols[8] = {0, 0, 1, 1, 1, 1, 2, 2};
+  bool steep_same = true;
+  for (int y = 0; y < 8; ++y)
+    for (int x = 0; x < 3; ++x) steep_same = steep_same && (st.At(x, y) == (cols[y] == x ? yellow : white));
+  d8test::Check(steep_same, "a steep line is the nearest-pixel line");
   // the display zoom: 2 pixels per unit puts (1.25, 0.75) at column 2, row 3 - 1 - 1 = 1
   Display z = d;
   z.pixels_per_unit = 2;
@@ -293,7 +325,7 @@ D8_EXTRA_TEST(Sq11DraftingShadePlotNormal) {
   d8test::Check(ShadePlotPixels(25.4, 25.4, "Normal", w, h) && w == 300 && h == 300, "25.4 mm is 300 pixels");
   w = h = -1;
   d8test::Check(!ShadePlotPixels(210, 297, "Draft", w, h) && w == -1 && h == -1, "another quality is refused, outputs untouched");
-  d8test::Check(!ShadePlotPixels(0, 297, "Normal", w, h) && !ShadePlotPixels(210, -1, "Normal", w, h) && w == -1, "a non-positive side is refused");
+  d8test::Check(!ShadePlotPixels(0, 297, "Normal", w, h) && !ShadePlotPixels(210, 0, "Normal", w, h) && !ShadePlotPixels(-5, 297, "Normal", w, h) && !ShadePlotPixels(210, -1, "Normal", w, h) && w == -1 && h == -1, "a non-positive side is refused");
 }
 
 }  // namespace

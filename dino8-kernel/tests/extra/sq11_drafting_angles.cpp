@@ -2,6 +2,7 @@
 // line (include/dino8/kernel/cad2d_sq11_plot.h). Expected values come from unit conversions (360 degrees = 400 grads = 2 pi radians), compass geometry, the right-hand
 // rule and the published list of standard lineweights, worked out in the comment above each test.
 #include <cmath>
+#include <limits>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -150,6 +151,7 @@ D8_EXTRA_TEST(Sq11DraftingUcsAxisAngle) {
   d8test::Check(RotateUcs(s, u, 'X', -90) && NearV(u.y, {0, 0, -1}) && NearV(u.z, {0, 1, 0}), "an explicit -90 replaces the default");
   const Ucs keep = u;
   d8test::Check(!RotateUcs(s, u, 'W', 90) && NearV(u.x, keep.x) && NearV(u.y, keep.y) && NearV(u.z, keep.z), "axis W refused");
+  d8test::Check(!RotateUcs(s, u, 'X', std::numeric_limits<double>::infinity()) && NearV(u.x, keep.x) && NearV(u.y, keep.y) && NearV(u.z, keep.z), "an infinite angle is refused and the system stays");
   d8test::Check(s.SetNumber("UCSAXISANG", 720) == sv::Res::Ok && Near(s.Num("UCSAXISANG"), 720), "any real is accepted");
 }
 
@@ -204,6 +206,10 @@ D8_EXTRA_TEST(Sq11DraftingLweightCommand) {
   d8test::Check(Near(s.Num("CELWEIGHT"), 211), "listing does not change the current weight");
   d8test::Check(set("DISPLAY ON") && lw.lwdisplay && set("display off") && !lw.lwdisplay && !set("DISPLAY MAYBE") && !lw.lwdisplay && !set("DISPLAY") && !lw.lwdisplay, "display on, off, refused");
   d8test::Check(!LweightCommand(s, lw, "? ?").ok && LweightCommand(s, lw, "").list.empty(), "extra words and empty entry");
+  // Spaces before, between and after the words do not matter.
+  d8test::Check(set("  BYLAYER  ") && Near(s.Num("CELWEIGHT"), -1) && set(" 0.25 ") && Near(s.Num("CELWEIGHT"), 25) && set("UNITS    IN  ") && lw.lwunits == 0 && set("  display   on ") && lw.lwdisplay &&
+                    set("\tUNITS\tMM\t") && lw.lwunits == 1,
+                "blanks and tabs around and between the words");
 }
 
 }  // namespace

@@ -44,6 +44,7 @@ D8_EXTRA_TEST(Sq11DraftingDimZinFeetInches) {
       {0.5, "0 1/2\"", "0'-0 1/2\"", "0'-0 1/2\"", "0 1/2\""},
       {-6.5, "-6 1/2\"", "-0'-6 1/2\"", "-0'-6 1/2\"", "-6 1/2\""},
       {-12.0, "-1'", "-1'-0\"", "-1'", "-1'-0\""},
+      {9.0, "9\"", "0'-9\"", "0'-9\"", "9\""},
   };
   for (const Row& r : rows) {
     const std::string want[4] = {r.z0, r.z1, r.z2, r.z3};
@@ -97,7 +98,7 @@ D8_EXTRA_TEST(Sq11DraftingDimZinFeetInches) {
   DimTextStyle z12 = Arch(2, 12);
   d8test::Check(LinearText(z12, 6.5) == "6 1/2\"", "dimzin 12 acts as 0 on architectural text");
   // Text that is not in the feet-and-inches form is left exactly as it is, whatever DIMZIN says: no foot mark, no dash after it, no closing inch mark, empty text.
-  const char* odd[] = {"", "6.50", "-6.50\"", "5'", "5'6\"", "5'-6", "-6'"};
+  const char* odd[] = {"", "6.50", "-6.50\"", "-0.00\"", "5'", "5'6\"", "5'-6", "-6'"};
   for (const char* t : odd)
     for (int z = 0; z < 4; ++z) d8test::Check(dimdetail::SuppressFeetInchesZeros(t, z) == t, (std::string("text '") + t + "' is not feet-and-inches: unchanged for DIMZIN " + std::to_string(z)).c_str());
 }
@@ -126,6 +127,24 @@ D8_EXTRA_TEST(Sq11DraftingDimlunitFormats) {
   d8test::Check(LinearText(s, 5432.1) == "5432 1/8", "dimlunit 5 fractional 5432.1 with eighths");
   // each code gives a different text for the same value
   d8test::Check(LinearText(Arch(3, 0), 5432.1) != LinearText([] { DimTextStyle t; t.dimlunit = 5; t.dimdec = 3; return t; }(), 5432.1), "architectural and fractional differ");
+  // Engineering carry: 11.96 in with one decimal rounds to 12.0 in and is 1'-0.0" (23.96 in is 2'-0.0"). Architectural eighths: 98.2 in = 8 ft 2.2 in, the nearest eighth of 2.2 is 2.25 = 2 1/4
+  // (a sixteenth grid would give 2 3/16). Fractional units without a whole part or without a fraction: 0.25 = "1/4", 3 = "3". A negative value keeps its sign in every format; -0.001 and
+  // -0.004 with 2 decimals are "0.00" (no minus zero), -0.006 is "-0.01".
+  DimTextStyle e1;
+  e1.dimlunit = 3;
+  e1.dimdec = 1;
+  e1.dimzin = 1;  // keep the zero parts so that the carried text 1'-0.0" stays visible
+  d8test::Check(LinearText(e1, 11.96) == "1'-0.0\"" && LinearText(e1, 23.96) == "2'-0.0\"" && LinearText(e1, 11.94) == "0'-11.9\"", "engineering: 11.96 in carries to 1'-0.0\" (DIMZIN 1), 11.94 does not");
+  e1.dimzin = 0;
+  d8test::Check(LinearText(e1, 11.96) == "1'" && LinearText(Arch(3, 0), 98.2) == "8'-2 1/4\"" && LinearText(Arch(3, 0), -77.625) == "-6'-5 5/8\"" && LinearText(e1, -30.5) == "-2'-6.5\"", "architectural 98.2 in is 8'-2 1/4\"; negatives keep the sign");
+  DimTextStyle fr;
+  fr.dimlunit = 5;
+  fr.dimdec = 3;
+  d8test::Check(LinearText(fr, 0.25) == "1/4" && LinearText(fr, 3.0) == "3" && LinearText(fr, -0.25) == "-1/4" && LinearText(fr, -2.5) == "-2 1/2", "fractional: fraction only, whole only, negatives");
+  DimTextStyle dc;
+  dc.dimlunit = 2;
+  dc.dimdec = 2;
+  d8test::Check(LinearText(dc, -1.234) == "-1.23" && LinearText(dc, -0.001) == "0.00" && LinearText(dc, -0.004) == "0.00" && LinearText(dc, -0.006) == "-0.01", "decimal: negatives and no minus zero");
   DimTextStyle keep = s, bad = s;
   bad.dimlunit = 0;
   d8test::Check(!SetDimStyle(keep, bad) && keep.dimlunit == 5, "dimlunit 0 refused, style unchanged");
@@ -181,6 +200,28 @@ D8_EXTRA_TEST(Sq11DraftingDimaltuFormats) {
   s.dimalt = false;
   d8test::Check(AlternateText(s, 30.5).empty() && DimensionText(s, 30.5) == "30.50", "no alternate text with DIMALT off");
   s.dimalt = true;
+  // Alternate prefix and suffix are their own: P5432.10S primary text belongs to the primary; the alternate of 5432.1 in decimal with 2 decimals is "[5432.10]".
+  DimTextStyle ps;
+  ps.dimalt = true;
+  ps.dimaltu = 2;
+  ps.dimaltd = 2;
+  ps.dimaltf = 1.0;
+  ps.prefix = "P";
+  ps.suffix = "S";
+  ps.altprefix = "[";
+  ps.altsuffix = "]";
+  d8test::Check(AlternateText(ps, 5432.1) == "[5432.10]" && LinearText(ps, 5432.1) == "P5432.10S", "alternate prefix and suffix are separate from the primary ones");
+  // Alternate rounding is DIMALTRND, not DIMRND: 40 mm x (1/25.4) = 1.5748 in; DIMALTRND 0.25 gives 1.50 (DIMRND 0 does not round), DIMRND 1 with DIMALTRND 0 leaves 1.57.
+  DimTextStyle rn;
+  rn.dimalt = true;
+  rn.dimaltu = 2;
+  rn.dimaltd = 2;
+  rn.dimaltf = 1.0 / 25.4;
+  rn.dimaltrnd = 0.25;
+  d8test::Check(AlternateText(rn, 40.0) == "1.50", "alternate rounding to a quarter");
+  rn.dimaltrnd = 0.0;
+  rn.dimrnd = 1.0;
+  d8test::Check(AlternateText(rn, 40.0) == "1.57", "the primary rounding does not reach the alternate text");
   DimTextStyle keep = s, bad = s;
   bad.dimaltu = 0;
   d8test::Check(!SetDimStyle(keep, bad) && keep.dimaltu == 3, "dimaltu 0 refused");
@@ -219,6 +260,20 @@ D8_EXTRA_TEST(Sq11DraftingDimaunitFormats) {
   s.dimaunit = 0;
   s.dimadec = 1;
   d8test::Check(AngularText(s, -45.0) == "-45.0" + kDeg, "a negative angle keeps its sign");
+  // Precision 1 and 3 behave as the next finer one the doc names (1 or 2 minutes, 3 or 4 seconds); large angles carry the degrees through the 3600 s per degree: 100.5 = 100 d 30' 0",
+  // 270.25 = 270 d 15' 0"; a value under one degree and zero keep their sign rule: 0.5 -> "0.5", 0 -> "0.0" without a minus, -0.5 -> "-0.5" and in minutes and seconds "-0 d 30' 0"".
+  s.dimaunit = 1;
+  s.dimadec = 1;
+  d8test::Check(AngularText(s, 12.3456) == "12" + kDeg + "21'", "dimaunit 1 precision 1 is minutes too");
+  s.dimadec = 3;
+  d8test::Check(AngularText(s, 12.3456) == "12" + kDeg + "20'44\"", "dimaunit 1 precision 3 is whole seconds");
+  s.dimadec = 4;
+  d8test::Check(AngularText(s, 100.5) == "100" + kDeg + "30'0\"" && AngularText(s, 270.25) == "270" + kDeg + "15'0\"" && AngularText(s, 0.0) == "0" + kDeg + "0'0\"", "dimaunit 1 precision 4 for 100.5, 270.25 and 0");
+  s.dimadec = 2;
+  d8test::Check(AngularText(s, 270.25) == "270" + kDeg + "15'" && AngularText(s, -0.5) == "-0" + kDeg + "30'", "dimaunit 1 precision 2: 270 d 15' and -0 d 30'");
+  s.dimaunit = 0;
+  s.dimadec = 1;
+  d8test::Check(AngularText(s, 0.5) == "0.5" + kDeg && AngularText(s, 0.0) == "0.0" + kDeg && AngularText(s, -0.5) == "-0.5" + kDeg, "a small angle, zero and a small negative angle in decimal degrees");
   DimTextStyle keep = s, bad = s;
   bad.dimaunit = 4;
   d8test::Check(!SetDimStyle(keep, bad) && keep.dimaunit == 0, "dimaunit 4 refused, style unchanged");
@@ -268,6 +323,11 @@ D8_EXTRA_TEST(Sq11DraftingDimfracFormats) {
   d8test::Check(LinearText(f, 2.53125) == "2 \\S17/32;", "dimfrac 0 with a two-digit numerator and denominator");
   f.dimfrac = 1;
   d8test::Check(LinearText(f, 2.53125) == "2 \\S17#32;", "dimfrac 1 with a two-digit numerator and denominator");
+  f.dimdec = 7;  // 1/128 in: 2.8203125 = 2 + 105/128 (a zero inside the numerator), and 0.80078125 x 256 = 205/256 with dec 8 (a zero inside the numerator again, hundreds)
+  f.dimfrac = 0;
+  d8test::Check(LinearText(f, 2.8203125) == "2 \\S105/128;", "dimfrac 0 with a zero inside the numerator");
+  f.dimdec = 8;
+  d8test::Check(LinearText(f, 0.80078125) == "\\S205/256;", "dimfrac 0 with the numerator 205 over 256");
   f.dimdec = 3;
   f.dimfrac = 0;
   f.dimfrac = 2;
