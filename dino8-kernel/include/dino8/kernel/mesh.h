@@ -10,6 +10,7 @@
 
 #include "dino8/kernel/brep.h"
 #include "dino8/kernel/tolerance.h"
+#include "dino8/kernel/units.h"
 #include "dino8/kernel/types.h"
 
 namespace dino8::kernel {
@@ -1185,31 +1186,51 @@ class Mesh {
   Result SaveAmf(const std::string& path) const;
 
   // Reads a plain-XML `.amf` file written by SaveAmf() (or any other
-  // reasonably well-formed single-object, single-mesh, uncompressed AMF
-  // file) into `out_mesh`. This is a deliberately narrow, hand-rolled scan
-  // for exactly the structure SaveAmf() writes - not a general XML parser
-  // - so it tolerates attributes on any element (e.g. `unit` on
-  // `<amf unit="millimeter">`, `id` on `<object>`) and arbitrary
-  // whitespace/formatting between tags, but reads only the first
-  // `<vertices>` element and the first `<volume>` element found anywhere
-  // in the file (in a well-formed single-object AMF, these are the only
-  // ones) - a second `<object>` or a second `<volume>` (AMF's own
-  // multi-material convention: several `<volume>` elements sharing one
-  // `<mesh>`'s vertex list) is silently ignored, not merged in or
-  // rejected. `<metadata>`, `<material>`, `<color>`, `<texture>`, and the
-  // compressed zip packaging are not understood at all - a compressed
-  // `.amf` (a zip archive, not plain text) fails to parse and returns
-  // Result::Failed the same as any other malformed file. Every
-  // `<triangle>` becomes one `ON_MeshFace` triangle (AMF has no native
-  // quad/n-gon primitive to fan-triangulate here the way
-  // LoadObj()/LoadOff() do for their own formats). Returns Result::Failed
-  // if the file can't be opened, no `<vertices>` or `<volume>` element is
-  // found, a `<vertex>`'s `<coordinates>` is missing an `<x>`/`<y>`/`<z>`
-  // value or one fails to parse as a number, a `<triangle>` is missing a
-  // `<v1>`/`<v2>`/`<v3>` value or one fails to parse as an integer, or any
-  // triangle index falls outside `[0, vertex_count)` - `out_mesh` is left
-  // unspecified in that case, not partially filled and silently trusted.
+  // reasonably well-formed uncompressed AMF file) into `out_mesh`. This is a
+  // deliberately narrow, hand-rolled scan - not a general XML parser - so it
+  // tolerates attributes on any element (e.g. `unit` on `<amf>`, `id` on
+  // `<object>`) and arbitrary whitespace/formatting between tags. It reads
+  // the FIRST `<mesh>` of the file (a file without any `<mesh>` element is
+  // searched as a whole): that mesh's `<vertices>` list and EVERY `<volume>`
+  // inside it, in file order (AMF keeps one volume per material, all indexing
+  // the one vertex list); a second `<object>`, with a vertex list and a
+  // placement of its own, is ignored. `<metadata>`, `<material>`, `<color>`,
+  // `<texture>`, `<constellation>` and the compressed zip packaging are not
+  // understood - a compressed `.amf` (a zip archive, not plain text) fails to
+  // parse and returns Result::Failed the same as any other malformed file.
+  // Every `<triangle>` becomes one `ON_MeshFace` triangle (AMF has no native
+  // quad/n-gon primitive). The numbers are returned as written, in the
+  // file's own unit (see the unit-aware overload below). Returns
+  // Result::Failed if the file can't be opened, no `<vertices>` or no
+  // `<volume>` element is found, a `<vertex>`'s `<coordinates>` is missing an
+  // `<x>`/`<y>`/`<z>` value or one is not a finite number a single-precision
+  // vertex can hold, a `<triangle>` is missing a `<v1>`/`<v2>`/`<v3>` value
+  // or one fails to parse as an integer, or any triangle index falls outside
+  // `[0, vertex_count)` - `out_mesh` is left unspecified in that case.
   static Result LoadAmf(const std::string& path, Mesh& out_mesh);
+
+  // Unit-aware AMF read. The unit attribute of the `<amf>` root (millimeter, inch, feet, meter or micron, exactly these lower-case words of the AMF
+  // specification; no attribute = millimeter, the specification's default) names the unit of the file's numbers; every vertex is scaled by
+  // UnitScaleFactor(file unit, `target`) (inch to millimetre: 25.4) and `file_units`, when given, receives the file's unit. Every other rule is
+  // LoadAmf(path, mesh)'s. Failed (out_mesh untouched) for a `target` of UnitSystem::None, an unknown unit word, a root tag that is not `<amf>`, or a
+  // scaled coordinate beyond the single-precision range. Both loaders refuse a coordinate that is not a finite single-precision number.
+  static Result LoadAmf(const std::string& path, Mesh& out_mesh, UnitSystem target, UnitSystem* file_units = nullptr);
+
+  // Writes this mesh as a GNU Triangulated Surface (`.gts`, the ASCII format of the GTS library) file: a first line `nv ne nf` (vertex, edge and
+  // face counts), then nv lines `x y z`, ne lines `v1 v2` (1-based vertex numbers of an edge, every edge once, whatever the direction it is met in
+  // first) and nf lines `e1 e2 e3` (1-based edge numbers of a triangle: e1 = v1v2, e2 = v2v3, e3 = v3v1 for the triangle (v1, v2, v3), which keeps
+  // the winding). GTS has triangles only: a quad (a,b,c,d) is written as the triangles (a,b,c) and (a,c,d). Coordinates are written with the fewest
+  // digits that read back as the same single-precision value. Failed if the file cannot be written, a vertex is not finite, or a face repeats a
+  // vertex (a degenerate triangle has no edge).
+  Result SaveGts(const std::string& path) const;
+  // Reads such a file: blank lines and lines starting with `#` are skipped, the first line holds at least the three counts (further words, as the
+  // GTS library writes its class names there, are ignored), each following element is on a line of its own with at least its three or two numbers
+  // (anything after them on the line is ignored) and anything after the nf-th face line is ignored. A face is the triangle (v1, v2, v3) its first
+  // two edges and its third edge describe as above, whatever the direction the edges were written in. Failed when the file cannot be opened, a count
+  // is missing, negative or larger than the number of lines can hold, a vertex number is not a finite single-precision number, an edge has a vertex
+  // number outside 1..nv or the same vertex twice, a face names an edge outside 1..ne, or its three edges do not form a triangle (the first two do
+  // not share a vertex, the third does not close it).
+  static Result LoadGts(const std::string& path, Mesh& out_mesh);
 
   // Writes this mesh as a plain-text VRML97 (`.wrl`, ISO/IEC 14772) file -
   // the sixth "other file format" here, and a genuine gap this kernel had
@@ -1335,6 +1356,31 @@ class Mesh {
   // `[0, vertex_count)` - `out_mesh` is left unspecified in that case, not
   // partially filled and silently trusted.
   static Result LoadCollada(const std::string& path, Mesh& out_mesh);
+
+  // The unit and up axis a COLLADA file's `<asset>` declares (defaults of the COLLADA specification when absent: `<unit meter="1">` and `Y_UP`).
+  struct ColladaAssetInfo {
+    double meters_per_unit = 1.0;
+    char up_axis = 'Y';  // 'X', 'Y' or 'Z'
+  };
+  // Unit- and axis-aware COLLADA read. Every vertex is multiplied by (the file's meters per unit) / MetersPerUnit(`target`) and turned so that the
+  // file's up axis becomes +Z by a rotation that keeps handedness: Y up rotates 90 degrees about X, (x, y, z) -> (x, -z, y); X up rotates about Y,
+  // (x, y, z) -> (-z, y, x); Z up is left as it is. `info`, when given, receives what the file declared. Failed (out_mesh untouched) for a target of
+  // UnitSystem::None, a `meter` attribute that is not a positive finite number, an up axis word other than X_UP, Y_UP, Z_UP, a coordinate beyond the
+  // single-precision range after scaling, and every case LoadCollada(path, mesh) refuses (it also refuses a coordinate that is not finite).
+  static Result LoadCollada(const std::string& path, Mesh& out_mesh, UnitSystem target, ColladaAssetInfo* info = nullptr);
+
+  // Writes this mesh as a 3D Studio `.3ds` file: little-endian chunks (16-bit id, 32-bit length including the 6 header bytes): MAIN 0x4D4D holding
+  // VERSION 0x0002 (3) and EDITOR 0x3D3D, which holds MESH_VERSION 0x3D3E (3) and one OBJECT 0x4000 (the name "mesh0" and a TRI_OBJECT 0x4100 with
+  // VERTICES 0x4110: 16-bit count and 3 floats each, and FACES 0x4120: 16-bit count and four 16-bit values each, the three vertex numbers and the
+  // flags 0x0007). The format has 16-bit counts: a mesh with more than 65535 vertices or triangles is refused (Failed), as is a vertex that is not
+  // finite. A quad (a,b,c,d) is the triangles (a,b,c) and (a,c,d). No units are stored (the format has none).
+  Result Save3ds(const std::string& path) const;
+  // Reads the first object that has a TRI_OBJECT of such a file; chunks that are not on the path MAIN > EDITOR > OBJECT > TRI_OBJECT are skipped by
+  // length, vertices come back as the stored floats and each face record is one triangle (the flags are ignored). Failed when the file cannot be
+  // opened, the first chunk is not MAIN with a length within the file, any chunk on the path is shorter than its header or runs past its parent, an
+  // object name has no terminating NUL, the vertex chunk length does not fit its count or holds a value that is not finite, the face chunk is
+  // shorter than its count, a triangle names a vertex number beyond the vertex count, or no TRI_OBJECT with both vertices and faces is found.
+  static Result Load3ds(const std::string& path, Mesh& out_mesh);
 
   // Writes this mesh as a plain-XML X3D (`.x3d`, ISO/IEC 19775, VRML97's
   // XML-encoded successor) file - the eighth "other file format" here, and

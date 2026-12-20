@@ -1,5 +1,6 @@
 #include "dino8/kernel/ifc_writer.h"
 
+#include <array>
 #include <cctype>
 #include <cmath>
 #include <cstdint>
@@ -8,15 +9,25 @@
 #include <algorithm>
 #include <cstring>
 #include <map>
+#include <set>
 #include <sstream>
 
 namespace dino8::kernel {
 
-std::string IfcReal(double v) {
+namespace {
+// STEP real text of `v` with the given significant digits (0 = the fewest that read back as exactly the same double).
+std::string StepReal(double v, int digits) {
   if (!std::isfinite(v)) v = 0;
   if (v == 0) return "0.";  // also folds -0
   char b[64];
-  std::snprintf(b, sizeof b, "%.12g", v);
+  if (digits > 0) {
+    std::snprintf(b, sizeof b, "%.*g", digits, v);
+  } else {
+    for (int p = 1; p <= 17; ++p) {
+      std::snprintf(b, sizeof b, "%.*g", p, v);
+      if (std::strtod(b, nullptr) == v) break;
+    }
+  }
   std::string s = b;
   const size_t e = s.find('e');
   std::string mant = e == std::string::npos ? s : s.substr(0, e);
@@ -26,6 +37,9 @@ std::string IfcReal(double v) {
   // "1e-05" -> "1.E-05"; a leading '+' is dropped, as STEP exponents are "E+05" or "E-05" with an explicit sign allowed.
   return mant + "E" + exp;
 }
+}  // namespace
+
+std::string IfcReal(double v) { return StepReal(v, 12); }
 
 std::string IfcString(const std::string& s) {
   std::string out = "'";
@@ -89,6 +103,49 @@ std::string IfcGuid(const std::string& seed) {
     out[k] = kAlpha[v];
   }
   return out;
+}
+
+const char* IfcGuidParameterName() { return "IfcGUID"; }
+
+bool IfcGuidIsValid(const std::string& g) {
+  if (g.size() != 22) return false;
+  static const char* kAlpha = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$";
+  for (char c : g)
+    if (c == '\0' || std::strchr(kAlpha, c) == nullptr) return false;
+  return g[0] >= '0' && g[0] <= '3';
+}
+
+std::array<int, 4> IfcCompoundAngle(double degrees) {
+  std::array<int, 4> r = {0, 0, 0, 0};
+  if (!std::isfinite(degrees)) return r;
+  const bool neg = degrees < 0;
+  // Whole millionths of a second: 3600 s per degree, 1e6 millionths per second.
+  const long long total = std::llround(std::fabs(degrees) * 3.6e9);
+  long long rest = total;
+  const long long mu = rest % 1000000;
+  rest /= 1000000;
+  const long long sec = rest % 60;
+  rest /= 60;
+  const long long min = rest % 60;
+  const long long deg = rest / 60;
+  const long long sgn = neg ? -1 : 1;
+  r = {static_cast<int>(sgn * deg), static_cast<int>(sgn * min), static_cast<int>(sgn * sec), static_cast<int>(sgn * mu)};
+  return r;
+}
+
+IfcGeoreference IfcGeoreferenceFromSurveyPoint(double sx, double sy, double sz, double east, double north, double height, double rotation_deg,
+                                               double scale) {
+  constexpr double kPi = 3.14159265358979323846;
+  IfcGeoreference g;
+  g.enabled = true;
+  const double rad = rotation_deg * kPi / 180.0;
+  g.x_axis_abscissa = std::cos(rad);
+  g.x_axis_ordinate = std::sin(rad);
+  g.scale = scale;
+  g.eastings = east - scale * (g.x_axis_abscissa * sx - g.x_axis_ordinate * sy);
+  g.northings = north - scale * (g.x_axis_ordinate * sx + g.x_axis_abscissa * sy);
+  g.orthogonal_height = height - scale * sz;
+  return g;
 }
 
 std::vector<IfcQuantity> IfcBaseQuantities(const IfcElementSpec& e) {
@@ -205,6 +262,37 @@ std::string Clamp01Real(double v) {
 }  // namespace
 
 bool IfcClassOverrideSupported(const std::string& name, IfcSchema schema) { return FindOverride(name, schema) != nullptr; }
+
+namespace {
+struct PredefinedTypeTable {
+  const char* cls;
+  bool ifc4;
+  const char* items;  // space separated, upper case
+};
+const PredefinedTypeTable kPredefinedTypes[] = {
+    {"IFCWALL", true, "MOVABLE PARAPET PARTITIONING PLUMBINGWALL SHEAR SOLIDWALL STANDARD POLYGONAL ELEMENTEDWALL NOTDEFINED"},
+    {"IFCSLAB", true, "FLOOR ROOF LANDING BASESLAB NOTDEFINED"},
+    {"IFCCOLUMN", true, "COLUMN PILASTER NOTDEFINED"},
+    {"IFCBEAM", true, "BEAM JOIST HOLLOWCORE LINTEL SPANDREL T_BEAM NOTDEFINED"},
+    {"IFCCOVERING", true, "CEILING FLOORING CLADDING ROOFING MOLDING SKIRTINGBOARD INSULATION MEMBRANE SLEEVING WRAPPING NOTDEFINED"},
+    {"IFCMEMBER", true, "BRACE CHORD COLLAR MEMBER MULLION PLATE POST PURLIN RAFTER STRINGER STRUT STUD NOTDEFINED"},
+    {"IFCPLATE", true, "CURTAIN_PANEL SHEET NOTDEFINED"},
+    {"IFCSLAB", false, "FLOOR ROOF LANDING BASESLAB NOTDEFINED"},
+};
+}  // namespace
+
+bool IfcPredefinedTypeSupported(const std::string& ifc_class, const std::string& value, IfcSchema schema) {
+  const std::string c = UpperAscii(ifc_class), v = UpperAscii(value);
+  if (v.empty()) return false;
+  for (const PredefinedTypeTable& t : kPredefinedTypes) {
+    if (c != t.cls) continue;
+    if (schema == IfcSchema::Ifc4 && !t.ifc4) continue;
+    if (schema == IfcSchema::Ifc2x3 && t.ifc4) continue;
+    const std::string items = std::string(" ") + t.items + " ";
+    if (items.find(" " + v + " ") != std::string::npos) return true;
+  }
+  return false;
+}
 
 std::vector<IfcStoreySpec> IfcSplitAtStoreys(const std::vector<IfcStoreySpec>& in) {
   constexpr double kTol = 1e-6;
@@ -464,7 +552,39 @@ void IfcApplyPropertyMapping(IfcModelSpec& m, const std::vector<IfcPropertyMappi
   }
 }
 
-std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
+namespace {
+std::string WriteIfcImpl(const IfcModelSpec& m, std::vector<std::string>* report, std::vector<std::string>* generated_guids);
+}
+
+std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) { return WriteIfcImpl(m, report, nullptr); }
+
+int IfcStoreGuids(IfcModelSpec& model) {
+  IfcModelSpec full = model;
+  full.visible_only = false;
+  full.split_multistorey = false;
+  std::vector<std::string> generated;
+  WriteIfcImpl(full, nullptr, &generated);
+  std::vector<std::string> seen;
+  int changed = 0;
+  size_t k = 0;
+  for (IfcStoreySpec& st : model.storeys)
+    for (IfcElementSpec& e : st.elements) {
+      const std::string& gen = generated[k++];
+      auto it = std::find_if(e.parameters.begin(), e.parameters.end(), [](const std::pair<std::string, std::string>& p) { return p.first == IfcGuidParameterName(); });
+      if (it != e.parameters.end() && IfcGuidIsValid(it->second) && std::find(seen.begin(), seen.end(), it->second) == seen.end()) {
+        seen.push_back(it->second);
+        continue;
+      }
+      if (it == e.parameters.end()) e.parameters.emplace_back(IfcGuidParameterName(), gen);
+      else it->second = gen;
+      seen.push_back(gen);
+      ++changed;
+    }
+  return changed;
+}
+
+namespace {
+std::string WriteIfcImpl(const IfcModelSpec& m, std::vector<std::string>* report, std::vector<std::string>* generated_guids) {
   Out o;
   const bool v23 = m.schema == IfcSchema::Ifc2x3;
   const std::string seed = m.project_name + "|" + m.site_name + "|" + m.building_name;
@@ -497,7 +617,37 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
 
   // Spatial structure: site -> building -> storeys, each placed relative to its parent.
   const int site_pl = o.Add("IFCLOCALPLACEMENT($," + Ref(world) + ")");
-  const int site = o.Add("IFCSITE('" + IfcGuid(seed + "|site") + "'," + oh + "," + IfcString(m.site_name) + ",$,$," + Ref(site_pl) + ",$,$,.ELEMENT.,$,$,$,$,$)");
+  std::string site_pos = "$,$,$";  // RefLatitude, RefLongitude, RefElevation
+  const IfcGeoreference& geo = m.georeference;
+  if (geo.enabled && geo.has_site_position) {
+    if (std::isfinite(geo.latitude_deg) && std::isfinite(geo.longitude_deg) && std::isfinite(geo.elevation) && std::fabs(geo.latitude_deg) <= 90.0 &&
+        std::fabs(geo.longitude_deg) <= 180.0) {
+      auto angle = [](double deg) {
+        const std::array<int, 4> a = IfcCompoundAngle(deg);
+        return "(" + std::to_string(a[0]) + "," + std::to_string(a[1]) + "," + std::to_string(a[2]) + "," + std::to_string(a[3]) + ")";
+      };
+      site_pos = angle(geo.latitude_deg) + "," + angle(geo.longitude_deg) + "," + StepReal(geo.elevation, 0);
+    } else {
+      note("site position out of range or not finite (latitude within 90, longitude within 180 degrees), not written");
+    }
+  }
+  const int site = o.Add("IFCSITE('" + IfcGuid(seed + "|site") + "'," + oh + "," + IfcString(m.site_name) + ",$,$," + Ref(site_pl) + ",$,$,.ELEMENT.," + site_pos + ",$,$)");
+  if (geo.enabled) {
+    if (v23) {
+      note("IFC2X3 has no IfcMapConversion and IfcProjectedCRS: the map conversion is not written");
+    } else if (geo.crs_name.empty()) {
+      note("georeference has no coordinate reference system name: the map conversion is not written");
+    } else if (!std::isfinite(geo.eastings) || !std::isfinite(geo.northings) || !std::isfinite(geo.orthogonal_height) || !std::isfinite(geo.x_axis_abscissa) ||
+               !std::isfinite(geo.x_axis_ordinate) || !std::isfinite(geo.scale) || !(geo.scale > 0)) {
+      note("georeference has a value that is not finite or a scale that is not positive: the map conversion is not written");
+    } else {
+      auto opt = [](const std::string& t) { return t.empty() ? std::string("$") : IfcString(t); };
+      const int crs = o.Add("IFCPROJECTEDCRS(" + IfcString(geo.crs_name) + "," + opt(geo.crs_description) + "," + opt(geo.geodetic_datum) + "," + opt(geo.vertical_datum) + "," +
+                            opt(geo.map_projection) + "," + opt(geo.map_zone) + "," + Ref(u_len) + ")");
+      o.Add("IFCMAPCONVERSION(" + Ref(ctx) + "," + Ref(crs) + "," + StepReal(geo.eastings, 0) + "," + StepReal(geo.northings, 0) + "," + StepReal(geo.orthogonal_height, 0) + "," +
+            StepReal(geo.x_axis_abscissa, 0) + "," + StepReal(geo.x_axis_ordinate, 0) + "," + StepReal(geo.scale, 0) + ")");
+    }
+  }
   const int bld_pl = o.Add("IFCLOCALPLACEMENT(" + Ref(site_pl) + "," + Ref(world) + ")");
   const int building = o.Add("IFCBUILDING('" + IfcGuid(seed + "|building") + "'," + oh + "," + IfcString(m.building_name) + ",$,$," + Ref(bld_pl) + ",$,$,.ELEMENT.,$,$,$)");
   o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-site") + "'," + oh + ",$,$," + Ref(project) + "," + RefList({site}) + ")");
@@ -543,12 +693,15 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
   std::map<std::string, int> style_cache;  // colour key -> IfcSurfaceStyle id (shared by elements with the same colour)
 
   // Elements.
+  std::set<std::string> used_guids;
+  std::map<std::string, int> material_ids;  // material name -> IfcMaterial id (one per distinct name)
   size_t hidden = 0;
   for (const StoreyInfo& si : infos) {
     std::vector<int> contained;
     int ei = 0;
     for (const IfcElementSpec& e : si.spec->elements) {
       const std::string eseed = seed + "|el|" + std::to_string(si.id) + "|" + std::to_string(ei++);
+      if (generated_guids) generated_guids->push_back(IfcGuid(eseed));
       if (m.visible_only && !e.visible) {
         ++hidden;
         continue;
@@ -587,7 +740,29 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
       else if (v23) tail = e.kind == IfcElementKind::Slab ? ",.FLOOR." : "";
       else tail = std::string(",") + PredefinedType(e.kind);
       const std::string cls = ov ? ov->upper : EntityName(e.kind);
-      const int el = o.Add(cls + "('" + IfcGuid(eseed) + "'," + oh + "," + IfcString(e.name) + ",$,$," + Ref(pl) + "," + Ref(shape) + ",$" + tail + ")");
+      if (!e.predefined_type.empty()) {
+        if (IfcPredefinedTypeSupported(cls, e.predefined_type, m.schema)) {
+          tail = ",." + UpperAscii(e.predefined_type) + ".";
+        } else {
+          note("element " + IfcString(e.name) + ": predefined type " + IfcString(e.predefined_type) + " is not defined for " + cls + " in " + (v23 ? "IFC2X3" : "IFC4") +
+               ", the default is written");
+        }
+      }
+      // GlobalId: the stored IfcGUID parameter when it is valid and not yet used by an earlier element, else the generated one.
+      std::string guid = IfcGuid(eseed);
+      for (const auto& prm : e.parameters) {
+        if (prm.first != IfcGuidParameterName()) continue;
+        if (!IfcGuidIsValid(prm.second)) {
+          note("element " + IfcString(e.name) + ": stored IfcGUID " + IfcString(prm.second) + " is not a valid IFC GlobalId, a generated one is written");
+        } else if (used_guids.count(prm.second)) {
+          note("element " + IfcString(e.name) + ": stored IfcGUID " + IfcString(prm.second) + " is already used by another element, a generated one is written");
+        } else {
+          guid = prm.second;
+        }
+        break;
+      }
+      used_guids.insert(guid);
+      const int el = o.Add(cls + "('" + guid + "'," + oh + "," + IfcString(e.name) + ",$,$," + Ref(pl) + "," + Ref(shape) + ",$" + tail + ")");
       contained.push_back(el);
 
       // Surface colour.
@@ -640,6 +815,47 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
         o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|pset-rel|" + std::to_string(pi)) + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(pset) + ")");
         ++pi;
       }
+
+      // Composite structure: material layer set (wall, slab) or material list.
+      auto material = [&](const std::string& name) {
+        auto it = material_ids.find(name);
+        if (it == material_ids.end()) it = material_ids.emplace(name, o.Add(std::string("IFCMATERIAL(") + IfcString(name) + (v23 ? "" : ",$,$") + ")")).first;
+        return it->second;
+      };
+      if (!e.layers.empty() && !e.material_list) {
+        const bool layered_kind = e.kind == IfcElementKind::Wall || e.kind == IfcElementKind::Slab;
+        const double thickness = e.kind == IfcElementKind::Wall ? e.y_dim : e.depth;
+        double sum = 0;
+        bool good = layered_kind;
+        for (const auto& l : e.layers) {
+          if (!std::isfinite(l.second) || !(l.second > 0) || l.first.empty()) good = false;
+          sum += l.second;
+        }
+        if (!layered_kind) note("element " + IfcString(e.name) + ": layers are written for walls and slabs only, no material is written");
+        else if (!good) note("element " + IfcString(e.name) + ": a layer has no name or no positive thickness, no layer is written");
+        else if (std::fabs(sum - thickness) > 1e-6) note("element " + IfcString(e.name) + ": layer thicknesses add up to " + IfcReal(sum) + " but the element is " + IfcReal(thickness) + " thick, no layer is written");
+        else {
+          std::vector<int> lids;
+          for (const auto& l : e.layers) lids.push_back(o.Add("IFCMATERIALLAYER(" + Ref(material(l.first)) + "," + IfcReal(l.second) + ",$" + (v23 ? "" : ",$,$,$,$") + ")"));
+          const int lset = o.Add("IFCMATERIALLAYERSET(" + RefList(lids) + "," + IfcString(e.name) + (v23 ? "" : ",$") + ")");
+          // The wall profile is centred on the reference line (offset minus half the thickness along local y); a slab is stacked down from its top face.
+          const bool wall = e.kind == IfcElementKind::Wall;
+          const int usage = o.Add(std::string("IFCMATERIALLAYERSETUSAGE(") + Ref(lset) + (wall ? ",.AXIS2." : ",.AXIS3.") + ",.POSITIVE.," + IfcReal(wall ? -0.5 * thickness : 0.0) + (v23 ? "" : ",$") + ")");
+          o.Add("IFCRELASSOCIATESMATERIAL('" + IfcGuid(eseed + "|material") + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(usage) + ")");
+        }
+      } else if (e.material_list) {
+        std::vector<std::string> names;
+        for (const auto& l : e.layers)
+          if (!l.first.empty() && std::find(names.begin(), names.end(), l.first) == names.end()) names.push_back(l.first);
+        if (names.empty()) {
+          note("element " + IfcString(e.name) + ": material list without a named material, no material is written");
+        } else {
+          std::vector<int> mids;
+          for (const std::string& nm : names) mids.push_back(material(nm));
+          const int list = o.Add("IFCMATERIALLIST(" + RefList(mids) + ")");
+          o.Add("IFCRELASSOCIATESMATERIAL('" + IfcGuid(eseed + "|material") + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(list) + ")");
+        }
+      }
     }
     if (!contained.empty()) o.Add("IFCRELCONTAINEDINSPATIALSTRUCTURE('" + IfcGuid(seed + "|contained|" + std::to_string(si.id)) + "'," + oh + ",$,$," + RefList(contained) + "," + Ref(si.id) + ")");
   }
@@ -674,5 +890,6 @@ std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
   head += std::string("FILE_SCHEMA(('") + (v23 ? "IFC2X3" : "IFC4") + "'));\nENDSEC;\nDATA;\n";
   return head + o.Text() + "ENDSEC;\nEND-ISO-10303-21;\n";
 }
+}  // namespace
 
 }  // namespace dino8::kernel
