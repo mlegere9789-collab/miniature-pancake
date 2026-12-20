@@ -54,7 +54,7 @@ D8_EXTRA_TEST(Sq12DraftingMacroInterpreter) {
   }
   {
     s12::MacroRun m("ZOOM;\\");
-    d8test::Check(m.Waiting() && !m.WaitingForSelection() && m.Provide("W") && m.Finished() && m.Events() == std::vector<E>({T("ZOOM"), En(), In("W")}), "ZOOM;\\ takes one input and finishes");
+    d8test::Check(m.Waiting() && !m.Finished() && !m.WaitingForSelection() && m.Provide("W") && m.Finished() && m.Events() == std::vector<E>({T("ZOOM"), En(), In("W")}), "ZOOM;\\ takes one input and finishes");
   }
   {
     s12::MacroRun m("select;\\");
