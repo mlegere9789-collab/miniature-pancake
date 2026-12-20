@@ -536,8 +536,9 @@ D8_EXTRA_TEST(Sq8InteropGltfImportAccessorsPrimitivesAndNodes) {
   for (int scene = 0; scene < 2; ++scene) {
     const std::string body = std::string(kTriBody) +
         ",\"nodes\":[{\"translation\":[10,0,0],\"rotation\":[0,0,0.70710678,0.70710678],\"scale\":[2,2,2],\"children\":[1]},{\"translation\":[1,0,0],\"mesh\":0},"
-        "{\"scale\":[-1,1,1],\"mesh\":0},{\"matrix\":[1,0,0,0,0,1,0,0,0,0,1,0,5,6,7,1],\"mesh\":0}],"
-        "\"scenes\":[{\"nodes\":[0]},{\"nodes\":[2,3]}],\"scene\":" + std::to_string(scene);
+        "{\"scale\":[-1,1,1],\"mesh\":0},{\"matrix\":[1,0,0,0,0,1,0,0,0,0,1,0,5,6,7,1],\"mesh\":0},"
+        "{\"rotation\":[0,0,0.70710678,0.70710678],\"scale\":[2,1,1],\"mesh\":0}],"
+        "\"scenes\":[{\"nodes\":[0]},{\"nodes\":[2,3,4]}],\"scene\":" + std::to_string(scene);
     const std::string path = WriteGltf("imp_nodes.gltf", body, TriBin());
     GltfModel m;
     const std::string tag = scene == 0 ? "scene 0" : "scene 1";
@@ -552,9 +553,13 @@ D8_EXTRA_TEST(Sq8InteropGltfImportAccessorsPrimitivesAndNodes) {
         d8test::Check(mesh.FaceCount() == 1 && Corners(mesh, 0) == std::vector<int>({0, 1, 2}), "a rotation + uniform scale keeps the winding [0,1,2]");
       }
     } else {
-      d8test::Check(m.parts.size() == 2, "scene 1 holds two mesh nodes: two parts (and nothing of scene 0)");
-      if (m.parts.size() == 2) {
-        const Mesh &mir = m.parts[0].mesh, &mat = m.parts[1].mesh;
+      d8test::Check(m.parts.size() == 3, "scene 1 holds three mesh nodes: three parts (and nothing of scene 0)");
+      if (m.parts.size() == 3) {
+        const Mesh &mir = m.parts[0].mesh, &mat = m.parts[1].mesh, &nus = m.parts[2].mesh;
+        // node 4: rotation 90 deg about z, scale (2,1,1): world = R * S * v, scale first. v0 (1,0,0) -> (2,0,0) -> (0,2,0); v1 (0,1,0) -> (0,1,0) -> (-1,0,0);
+        // v2 (0,0,0) stays. (Rotating first and scaling x afterwards would give (0,1,0) for v0.) Determinant +2: winding kept.
+        d8test::Check(VertexNear(nus, 0, 0, 2, 0) && VertexNear(nus, 1, -1, 0, 0) && VertexNear(nus, 2, 0, 0, 0) && nus.FaceCount() == 1 && Corners(nus, 0) == std::vector<int>({0, 1, 2}),
+                      "non-uniform scale (2,1,1) with a 90 degree rotation: scale applies before the rotation, (0,2,0) (-1,0,0) (0,0,0)");
         d8test::Check(VertexNear(mir, 0, -1, 0, 0) && VertexNear(mir, 1, 0, 1, 0) && VertexNear(mir, 2, 0, 0, 0), "mirror node: world (-1,0,0) (0,1,0) (0,0,0)");
         d8test::Check(mir.FaceCount() == 1 && Corners(mir, 0) == std::vector<int>({0, 2, 1}), "a negative determinant reverses the winding: [0,2,1]");
         d8test::Check(VertexNear(mat, 0, 6, 6, 7) && VertexNear(mat, 1, 5, 7, 7) && VertexNear(mat, 2, 5, 6, 7), "matrix node (column-major translation 5,6,7): (6,6,7) (5,7,7) (5,6,7)");

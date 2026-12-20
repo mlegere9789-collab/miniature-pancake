@@ -254,6 +254,25 @@ D8_EXTRA_TEST(Sq8InteropPlyImportAsciiAndBinaryForms) {
     }
     d8test::Check(ccw, "every triangle keeps the polygon's counter-clockwise orientation");
   }
+  // F2b: the concave pentagon (0,0) (4,0) (4,4) (2,1) (0,4) (area 10 by the shoelace sum 0 + 16 - 4 + 8 + 0 = 20, halved): three counter-clockwise
+  // triangles; a fan from corner 0 would contain a clockwise one (cross (4,4)x(2,1) = -4) and absolute areas 8 + 2 + 4 = 14.
+  {
+    const std::string t =
+        "ply\nformat ascii 1.0\nelement vertex 5\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n"
+        "0 0 0\n4 0 0\n4 4 0\n2 1 0\n0 4 0\n5 0 1 2 3 4\n";
+    const std::string path = TempPath("imp_concave.ply");
+    sq8i::WriteFileBytes(path, t);
+    Mesh m;
+    d8test::Check(Mesh::LoadPly(path, m) == Result::Ok, "a concave pentagon face loads");
+    std::remove(path.c_str());
+    bool ccw = m.FaceCount() == 3;
+    for (int f = 0; f < m.FaceCount() && ccw; ++f) {
+      const std::vector<int> c = Corners(m, f);
+      const ON_3fPoint &a = m.raw().m_V[c[0]], &b = m.raw().m_V[c[1]], &d = m.raw().m_V[c[2]];
+      ccw = c.size() == 3 && (static_cast<double>(b.x) - a.x) * (static_cast<double>(d.y) - a.y) - (static_cast<double>(b.y) - a.y) * (static_cast<double>(d.x) - a.x) > 0;
+    }
+    d8test::Check(ccw && NearF(m.Area(), 10.0, 1e-5), "the concave pentagon becomes 3 counter-clockwise triangles of total area 10 (not the fan's 14)");
+  }
   // F3 / F4: binary, both byte orders, other scalar widths: double x y z, float u v, uchar-count / ushort-index list
   for (int big = 0; big < 2; ++big) {
     const bool b = big == 1;
