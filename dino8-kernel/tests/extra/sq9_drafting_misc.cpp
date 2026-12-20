@@ -72,6 +72,17 @@ D8_EXTRA_TEST(Sq9DraftingJulianDates) {
   d8test::Check(Near(dx::CalendarToJulian(2000, 1, 1, 12, 0, 30.5) - dx::CalendarToJulian(2000, 1, 1, 12, 0, 0), 30.5 / 86400.0, 1e-9) &&
                     Near(dx::CalendarToJulian(2000, 1, 1, 13, 30, 0) - dx::CalendarToJulian(2000, 1, 1, 12, 0, 0), 1.5 / 24.0, 1e-9),
                 "30.5 seconds and 1 h 30 min are 30.5/86400 and 1.5/24 of a day");
+  {  // years before 1: the 400-year Gregorian cycle is 146097 days and 0001-01-01 is 1721425.5 (the proleptic calendar; the year before 1 is 0, a leap year)
+    d8test::Check(Near(dx::CalendarToJulian(1, 1, 1, 0, 0, 0), 1721425.5, 1e-9) && Near(dx::CalendarToJulian(0, 1, 1, 0, 0, 0), 1721059.5, 1e-9) && Near(dx::CalendarToJulian(-400, 1, 1, 0, 0, 0), 1574962.5, 1e-9) &&
+                      Near(dx::CalendarToJulian(-800, 1, 1, 0, 0, 0), 1428865.5, 1e-9) && Near(dx::CalendarToJulian(401, 1, 1, 0, 0, 0), 1721425.5 + 146097, 1e-9),
+                  "0001-01-01 is 1721425.5, 0000-01-01 is 1721059.5 and one 400-year cycle (146097 days) earlier or later gives -400, -800 and 401");
+    int y, mo, d, h, mi;
+    double s;
+    dx::JulianToCalendar(1574962.5, y, mo, d, h, mi, s);
+    d8test::Check(y == -400 && mo == 1 && d == 1 && h == 0 && mi == 0 && s == 0, "Julian day 1574962.5 is -400-01-01 00:00:00");
+    dx::JulianToCalendar(1428865.5 + 59, y, mo, d, h, mi, s);
+    d8test::Check(y == -800 && mo == 2 && d == 29 && h == 0, "-800 is a leap year: 59 days after its 1 January is 29 February");
+  }
   d8test::Check(Near(dx::CalendarToJulian(2000, 3, 1, 0, 0, 0) - dx::CalendarToJulian(2000, 2, 28, 0, 0, 0), 2, 1e-9) && Near(dx::CalendarToJulian(1900, 3, 1, 0, 0, 0) - dx::CalendarToJulian(1900, 2, 28, 0, 0, 0), 1, 1e-9) &&
                     Near(dx::CalendarToJulian(2100, 3, 1, 0, 0, 0) - dx::CalendarToJulian(2100, 2, 28, 0, 0, 0), 1, 1e-9) && Near(dx::CalendarToJulian(2024, 3, 1, 0, 0, 0) - dx::CalendarToJulian(2024, 2, 28, 0, 0, 0), 2, 1e-9),
                 "28 February to 1 March: 2 days in 2000 and 2024, 1 day in 1900 and 2100");

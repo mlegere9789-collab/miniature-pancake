@@ -275,6 +275,9 @@ D8_EXTRA_TEST(Sq9DraftingDrawingNameVariables) {
   d8test::Check(s.Str("DWGNAME") == "c.dwg" && s.Str("DWGPREFIX").empty() && s.Num("DWGTITLED") == 1, "a name without a folder: c.dwg, empty prefix, titled");
   sv::RecordNewDrawing(s, 3);
   d8test::Check(s.Str("DWGNAME") == "Drawing3.dwg" && s.Str("DWGPREFIX").empty() && s.Num("DWGTITLED") == 0, "a new drawing number 3: Drawing3.dwg, no folder, untitled again");
+  sv::RecordDrawingPath(s, "C:\\x\\y.dwg");
+  sv::RecordNewDrawing(s, 4);
+  d8test::Check(s.Str("DWGNAME") == "Drawing4.dwg" && s.Str("DWGPREFIX").empty() && s.Num("DWGTITLED") == 0, "a new drawing after a named one has no folder again: Drawing4.dwg, empty prefix, untitled");
   d8test::Check(!s.Str("SYSCODEPAGE").empty() && s.Str("DWGCODEPAGE") == s.Str("SYSCODEPAGE"), "DWGCODEPAGE equals SYSCODEPAGE");
   s.SetInternal("SYSCODEPAGE", "ansi_932");
   d8test::Check(s.Str("SYSCODEPAGE") == "ansi_932" && s.Str("DWGCODEPAGE") == "ansi_932", "after the system code page changes, DWGCODEPAGE shows the same value");
@@ -321,6 +324,9 @@ D8_EXTRA_TEST(Sq9DraftingSecureLoad) {
                 "an entry 'D:/shared/macros...' covers the folder and every folder below it, not a sibling with a longer name");
   d8test::Check(sv::DecideCodeLoad(s, "C:\\Tools\\Lisp\\deep\\x.lsp") == D::Deny, "C:\\Tools\\Lisp (no '...') does not cover C:\\Tools\\Lisp\\deep");
   d8test::Check(sv::DecideCodeLoad(s, "x.lsp") == D::Deny, "a bare file name has no trusted folder");
+  s.SetText("TRUSTEDPATHS", ";  ;/opt/first;;  ; /opt/second ;");
+  d8test::Check(sv::DecideCodeLoad(s, "/opt/first/a.lsp") == D::Allow && sv::DecideCodeLoad(s, "/opt/second/a.lsp") == D::Allow && sv::DecideCodeLoad(s, "/opt/third/a.lsp") == D::Deny && sv::DecideCodeLoad(s, "a.lsp") == D::Deny,
+                "empty entries between the semicolons are skipped and do not hide the entries after them");
   s.SetText("TRUSTEDPATHS", "");
   d8test::Check(sv::DecideCodeLoad(s, "C:\\Tools\\Lisp\\x.lsp") == D::Deny && sv::DecideCodeLoad(s, "x.lsp") == D::Deny, "no trusted folders: every code file is refused at SECURELOAD 2");
   s.SetText("TRUSTEDPATHS", "C:\\Tools\\Lisp\\");
