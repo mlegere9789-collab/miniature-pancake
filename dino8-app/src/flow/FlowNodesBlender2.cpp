@@ -595,7 +595,7 @@ void AddMeshOps() {
       if (!m) { c.Fail("Mesh to Points needs a mesh"); return; }
       const MD d0 = ReadMesh(m->raw());
       std::vector<Vector3d> nrm(d0.v.size(), Vector3d(0, 0, 0));
-      std::vector<std::vector<int>> rings; bool wire = false;
+      std::vector<std::vector<int>> rings; bool wire{};
       if (!PolygonRings(d0, rings, wire)) c.Warn("The faces of the mesh could not be read: every Normal is +Z");
       else for (const auto& ring : rings) {
         Vector3d fn(0, 0, 0);
@@ -619,9 +619,9 @@ void AddMeshOps() {
         // X - (X.n) n for a unit n, written without the cancellation of 1 - n.x^2 (which is n.y^2 + n.z^2): a normal within 1e-5 of the X axis keeps a tangent exact to full precision.
         Vector3d t(n.y * n.y + n.z * n.z, -n.x * n.y, -n.x * n.z);
         if (!t.Unitize()) { t = Vector3d(0, 1, 0); t -= n * n.y; t.Unitize(); }
-        const Vector3d b(n.y * t.z - n.z * t.y, n.z * t.x - n.x * t.z, n.x * t.y - n.y * t.x);
-        // The matrix with columns t, b, n: R[row][col].
-        const double r00 = t.x, r10 = t.y, r20 = t.z, r21 = b.z, r22 = n.z, r11 = b.y, r12 = n.y;
+        // The matrix with columns t, b = n x t, n: R[row][col]; only the y and z components of b enter the angles.
+        const double b_y = n.z * t.x - n.x * t.z, b_z = n.x * t.y - n.y * t.x;
+        const double r00 = t.x, r10 = t.y, r20 = t.z, r21 = b_z, r22 = n.z, r11 = b_y, r12 = n.y;
         double ax, by, cz;
         by = std::atan2(-r20, std::hypot(r21, r22));
         if (std::fabs(r20) < 1.0 - 1e-12) { ax = std::atan2(r21, r22); cz = std::atan2(r10, r00); }
