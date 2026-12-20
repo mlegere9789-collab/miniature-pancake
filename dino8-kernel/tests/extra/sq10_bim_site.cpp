@@ -30,6 +30,7 @@ D8_EXTRA_TEST(Sq10BimNoiseAgainstDayAndNightLimits) {
   const std::vector<FacadeNoise> fx = {{"F1", 10, 55, 45}, {"F2", 20, 58.5, 40}, {"F3", 30, 50, 52}, {"F4", 40, 71, 66}, {"F5", 100, 54.5, 44.5}, {"A9", 0, 55, 52}};
   const NoiseReport r = CheckNoise(fx, NoiseLimit{55.0, 45.0});
   d8test::Check(r.facades.size() == 6 && r.invalid.empty(), "noise: six valid facades in input order");
+  d8test::Check(r.facades[0].id == "F1" && r.facades[1].id == "F2" && r.facades[2].id == "F3" && r.facades[3].id == "F4" && r.facades[4].id == "F5" && r.facades[5].id == "A9", "noise: every result carries the id of its facade");
   d8test::Check(r.facades[0].status == NoiseStatus::Within && r.facades[0].excessDay == 0.0 && r.facades[0].excessNight == 0.0 && r.facades[0].colourClass == 0, "noise: a level equal to the limit is within");
   d8test::Check(r.facades[1].status == NoiseStatus::OverDay && Near(r.facades[1].excessDay, 3.5, 1e-12) && r.facades[1].excessNight == 0.0 && r.facades[1].colourClass == 1, "noise: F2 is over by day, 3.5 dB, class 1");
   d8test::Check(r.facades[2].status == NoiseStatus::OverNight && r.facades[2].excessDay == 0.0 && Near(r.facades[2].excessNight, 7.0, 1e-12) && r.facades[2].colourClass == 2, "noise: F3 is over by night, 7 dB, class 2");
@@ -51,6 +52,8 @@ D8_EXTRA_TEST(Sq10BimNoiseAgainstDayAndNightLimits) {
   // Invalid input is set aside and does not count.
   const NoiseReport bad = CheckNoise({{"N", 10, std::nan(""), 40}, {"M", -1, 50, 40}, {"G", 10, 60, 40}}, NoiseLimit{55.0, 45.0});
   d8test::Check(bad.invalid.size() == 2 && bad.invalid[0] == "N" && bad.invalid[1] == "M" && bad.facades.size() == 1 && bad.above.size() == 1 && Near(bad.areaShareAbove, 1.0, 1e-12), "noise: a level that is not a number or a negative area is listed as invalid and left out of the share");
+  const NoiseReport tiny = CheckNoise({{"T1", 0.25, 60, 40}, {"T2", 0.25, 50, 40}}, NoiseLimit{55.0, 45.0});
+  d8test::Check(Near(tiny.areaShareAbove, 0.5, 1e-12), "noise: the share is area over area also for facades of a quarter square metre (0.25 of 0.5)");
   const NoiseReport none = CheckNoise({}, NoiseLimit{55.0, 45.0});
   d8test::Check(none.facades.empty() && none.above.empty() && none.areaShareAbove == 0.0, "noise: no facades, no share");
 }

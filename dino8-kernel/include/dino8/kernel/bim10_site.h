@@ -102,9 +102,9 @@ inline std::vector<DaylightClassRow> DaylightClassShares(const std::vector<Dayli
   double total = 0;
   for (const DaylightCell& c : cells) {
     if (std::isnan(c.value) || std::isnan(c.area) || c.area < 0) continue;
-    size_t k = 0;
-    for (size_t i = 1; i < defs.size(); ++i)
-      if (c.value >= defs[i].lower) k = i;
+    // the number of classes whose lower bound is <= the value, minus one, but at least the first class
+    const size_t above = static_cast<size_t>(std::upper_bound(defs.begin(), defs.end(), c.value, [](double v, const DaylightClassDef& d) { return v < d.lower; }) - defs.begin());
+    const size_t k = above > 0 ? above - 1 : 0;
     rows[k].count += 1;
     rows[k].area += c.area;
     total += c.area;
@@ -154,8 +154,9 @@ inline CutFill CutAndFill(const GroundGrid& existing, const GroundGrid& proposed
   const size_t n = static_cast<size_t>(existing.nx) * static_cast<size_t>(existing.ny);
   if (existing.z.size() != n || proposed.z.size() != n) return r;
   const double a = existing.cell * existing.cell;
-  for (size_t i = 0; i < n; ++i) {
-    const double d = proposed.z[i] - existing.z[i];
+  auto pz = proposed.z.begin();
+  for (auto ez = existing.z.begin(); ez != existing.z.end(); ++ez, ++pz) {
+    const double d = *pz - *ez;
     if (d < 0) r.cut += -d * a;
     else r.fill += d * a;
   }
