@@ -61,10 +61,10 @@ void AddVectors3() {
   }
   {
     NodeDef d; d.name = "Angle"; d.nick = "Angle"; d.category = "Vector"; d.subcategory = "Vector";
-    d.description = "The angle between two vectors in radians, in [0, pi] (0 when parallel, pi when opposite), and the reflex angle 2 pi minus it. A zero-length vector has no direction and is flagged. "
+    d.description = "The angle between two vectors in radians, in [0, pi] (0 when parallel, pi when opposite), and the reflex angle 2 pi minus it. A vector no longer than 1e-12 has no direction and is flagged. "
                     "With the optional Plane input both vectors are first projected onto the plane (their component along the plane normal, the cross product of its axes, is dropped) and the angle is signed: "
                     "it runs from A to B counter-clockwise seen from the tip of the normal, in [0, 2 pi] (X to Y of the world XY plane is pi / 2, Y to X is 3 pi / 2), and Reflex is 2 pi minus it. "
-                    "A vector along the normal has no projection and is flagged, as is a plane whose axes are parallel.";
+                    "A vector whose projection is no longer than 1e-12 (one along the normal) has no direction in the plane and is flagged, as is a plane whose axes have a cross product no longer than 1e-12 (parallel axes).";
     d.inputs = {In("A", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))), In("B", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0))),
                 In("Plane", Kind::Plane, Access::Item, Value::Null(), true)};
     d.outputs = {Out("Angle", Kind::Number), Out("Reflex", Kind::Number)};
@@ -79,7 +79,7 @@ void AddVectors3() {
         n.Unitize();
         a = a - n * ON_DotProduct(a, n);
         b = b - n * ON_DotProduct(b, n);
-        if (!(a.Length() > kTiny * la) || !(b.Length() > kTiny * lb)) { c.Fail("A vector along the plane normal has no projection onto the plane"); return; }
+        if (!(a.Length() > kTiny) || !(b.Length() > kTiny)) { c.Fail("A vector along the plane normal has no projection onto the plane"); return; }
         double signed_angle = std::atan2(ON_DotProduct(n, ON_CrossProduct(a, b)), ON_DotProduct(a, b));
         if (signed_angle < 0) signed_angle += 2.0 * kPi;
         c.Out(0, Value::Number(signed_angle));

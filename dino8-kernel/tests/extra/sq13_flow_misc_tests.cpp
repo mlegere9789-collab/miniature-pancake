@@ -69,6 +69,12 @@ D8_EXTRA_TEST(Sq13FlowAngleWithPlaneIsSigned) {
       {"flipped normal X to -Y", flipped, V(1, 0, 0), V(0, -1, 0), kPiV / 2},
       {"long axes", big, V(1, 0, 0), V(0, 1, 0), kPiV / 2},
       {"long axes Y to X", big, V(0, 1, 0), V(1, 0, 0), 3 * kPiV / 2},
+      {"long axes X to (1,1,0)", big, V(1, 0, 0), V(1, 1, 0), kPiV / 4},
+      {"long axes X to (-1,1,0)", big, V(1, 0, 0), V(-1, 1, 0), 3 * kPiV / 4},
+      {"long axes (1,1,0) to X", big, V(1, 1, 0), V(1, 0, 0), 7 * kPiV / 4},
+      {"almost along the normal", xy, V(2e-12, 0, 5), V(1, 0, 0), 0},
+      {"tiny axis", PlaneOf(0, 0, 0, Vector3d(2e-12, 0, 0), Vector3d(0, 1, 0)), V(1, 0, 0), V(0, 1, 0), kPiV / 2},
+      {"tiny vectors", xy, V(2e-12, 0, 0), V(0, 3e-12, 0), kPiV / 2},
       {"tilted X to world Y", tilted, V(1, 0, 0), V(0, 1, 0), kPiV / 2},
       {"tilted world Z to X", tilted, V(0, 0, 1), V(1, 0, 0), 3 * kPiV / 2},
   };
@@ -106,6 +112,18 @@ D8_EXTRA_TEST(Sq13FlowAngleWithPlaneIsSigned) {
     z.Set(0, V(0, 0, 0)); z.Set(1, V(1, 0, 0)); z.Set(2, xy);
     z.Solve();
     Chk(!z.node->error.empty() && z.Out(0).ItemCount() == 0, "a zero vector is flagged");
+    // the thresholds are exact: a vector (or a projection, or a cross product of the axes) of exactly 1e-12 is too short, 2e-12 is not
+    Rig e1("Angle"), e2("Angle"), e3("Angle"), e4("Angle"), e5("Angle");
+    e1.Set(0, V(1e-12, 0, 0)); e1.Set(1, V(0, 1, 0)); e1.Set(2, xy);
+    e2.Set(0, V(1, 0, 0)); e2.Set(1, V(0, 1e-12, 0)); e2.Set(2, xy);
+    e3.Set(0, V(1e-12, 0, 5)); e3.Set(1, V(1, 0, 0)); e3.Set(2, xy);
+    e4.Set(0, V(1, 0, 0)); e4.Set(1, V(0, 1, 0)); e4.Set(2, PlaneOf(0, 0, 0, Vector3d(1e-12, 0, 0), Vector3d(0, 1, 0)));
+    e5.Set(0, V(1e-12, 0, 0)); e5.Set(1, V(0, 1, 0));
+    for (Rig* x : {&e1, &e2, &e3, &e4, &e5}) x->Solve();
+    Chk(!e1.node->error.empty() && !e2.node->error.empty(), "a vector of length exactly 1e-12 has no direction: flagged (A and B)");
+    Chk(!e3.node->error.empty() && e3.Out(0).ItemCount() == 0, "a projection of exactly 1e-12 is too short: flagged");
+    Chk(!e4.node->error.empty() && e4.Out(0).ItemCount() == 0, "axes with a cross product of exactly 1e-12 are parallel: flagged");
+    Chk(!e5.node->error.empty() && e5.Out(0).ItemCount() == 0, "without a plane a vector of exactly 1e-12 is flagged too");
     Rig p("Angle");
     p.Set(0, V(1, 0, 0)); p.Set(1, V(0, 1, 0)); p.Set(2, PlaneOf(0, 0, 0, Vector3d(1, 0, 0), Vector3d(2, 0, 0)));
     p.Solve();
