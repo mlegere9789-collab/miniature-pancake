@@ -962,6 +962,7 @@ void MarshalHost(lisp::LispHost& h, LispJob& job) {
   h.all_entities = OnMain(job, h.all_entities);
   h.on_define_command = OnMain(job, h.on_define_command);
   h.read_file = OnMain(job, h.read_file);
+  h.drawing_dir = OnMain(job, h.drawing_dir);
   h.ent_get = OnMain(job, h.ent_get);
   h.ent_mod = OnMain(job, h.ent_mod);
   h.ent_del = OnMain(job, h.ent_del);
@@ -1039,6 +1040,11 @@ void BindHost(CommandContext& ctx) {
     }
     if (TlInputJob()) return TlInputJob()->RequestInput(prompt, kind);
     return std::nullopt;
+  };
+  // The default drawing directory (the folder of the saved drawing) is where relative file names of open, vl-file-* and the like are taken from.
+  h.drawing_dir = [doc]() -> std::string {
+    const std::string& p = doc->Path();
+    return p.empty() ? std::string() : std::filesystem::path(p).parent_path().string();
   };
   h.read_file = [](const std::string& path, std::string& text) {
     std::ifstream in(path, std::ios::binary);
