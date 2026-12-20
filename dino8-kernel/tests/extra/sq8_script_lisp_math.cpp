@@ -37,6 +37,7 @@ D8_EXTRA_TEST(Sq8ScriptLisp0263Rem) {
   ExpectInt(in, row, "(rem 0 5)", 0);
   ExpectReal(in, row, "(rem 20 7 2.0)", 0.0, 1e-12);       // a real in the last place makes the result real
   ExpectReal(in, row, "(rem 23 7 3.5)", 2.0, 1e-12);       // 23 rem 7 = 2; 2 rem 3.5 = 2
+  ExpectReal(in, row, "(rem 23 7.0 3)", 2.0, 1e-12);       // a real in the middle place: 23 rem 7.0 = 2.0; 2.0 rem 3 = 2.0
   ExpectError(in, row, "(rem 5 0)");
   ExpectError(in, row, "(rem 5.0 0.0)");
   ExpectError(in, row, "(rem 20 7 0)");
