@@ -310,8 +310,8 @@ D8_EXTRA_TEST(Sq9DraftingColorCommandLine) {
   sv::Store s(false);
   d8test::Check(sv::NewObject(s).color == "BYLAYER", "the colour of a new object is BYLAYER at first");
   struct C { const char* in; const char* color; };
-  const C ok[] = {{"1", "1"}, {"red", "1"}, {"3", "3"}, {"Green", "3"}, {"7", "7"}, {"white", "7"}, {"255", "255"}, {"12,34,56", "12,34,56"}, {"0,0,0", "0,0,0"}, {"255,255,255", "255,255,255"},
-                  {"BYBLOCK", "BYBLOCK"}, {"bylayer", "BYLAYER"}, {"yellow", "2"}, {"cyan", "4"}, {"BLUE", "5"}, {"magenta", "6"}};
+  const C ok[] = {{"1", "1"}, {"red", "1"}, {"3", "3"}, {"Green", "3"}, {"7", "7"}, {"white", "7"}, {"255", "255"}, {"12,34,56", "12,34,56"}, {" 10, 200 ,30 ", "10,200,30"}, {"010,5,00", "10,5,0"}, {"0,0,0", "0,0,0"}, {"255,255,255", "255,255,255"},
+                  {" 7 ", "7"}, {"007", "7"}, {"0255", "255"}, {"BYBLOCK", "BYBLOCK"}, {"bylayer", "BYLAYER"}, {"yellow", "2"}, {"cyan", "4"}, {"BLUE", "5"}, {"magenta", "6"}};
   for (const C& c : ok) {
     d8test::Check(s.SetText("CECOLOR", c.in) == sv::Res::Ok && sv::NewObject(s).color == c.color, (std::string("-COLOR ") + c.in + ": new objects get '" + c.color + "'").c_str());
   }
