@@ -62,10 +62,8 @@ D8_EXTRA_TEST(Sq9DraftingFilletChamferDefaults) {
     d8test::Check(l.ok && Near(l.second, 10.0 / std::tan(0.1 * std::acos(-1.0) / 180.0), 1e-6), "CHAMMODE 1: angle 89.9 degrees gives 10 / tan(0.1 degrees)");
     s.SetNumber("CHAMFERD", 90);
     d8test::Check(!sv::CurrentChamferLegs(s).ok, "CHAMMODE 1: an angle of 90 degrees has no chamfer");
-    s.SetNumber("CHAMFERD", 120);
-    d8test::Check(!sv::CurrentChamferLegs(s).ok, "CHAMMODE 1: an angle of 120 degrees has no chamfer");
-    s.SetNumber("CHAMFERD", -5);
-    d8test::Check(!sv::CurrentChamferLegs(s).ok, "CHAMMODE 1: a negative angle has no chamfer");
+    d8test::Check(s.SetNumber("CHAMFERD", 120) == sv::Res::Ok && s.Num("CHAMFERD") == 120 && !sv::CurrentChamferLegs(s).ok, "CHAMMODE 1: an angle of 120 degrees is stored and has no chamfer");
+    d8test::Check(s.SetNumber("CHAMFERD", -5) == sv::Res::Ok && s.Num("CHAMFERD") == -5 && !sv::CurrentChamferLegs(s).ok, "CHAMFERD takes any number (-5 is stored) but a negative angle has no chamfer");
     s.SetNumber("CHAMFERD", 30);
     s.SetNumber("CHAMFERC", 20);
     l = sv::CurrentChamferLegs(s);
