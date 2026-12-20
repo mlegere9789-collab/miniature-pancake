@@ -69,6 +69,10 @@ D8_EXTRA_TEST(Sq13ProjectLocationStoreAndSun) {
   d8test::Check(ValidLocation(e), "location: latitude 90, longitude -180 and time zone +14 are valid");
   e.tzHours = -12.0;
   d8test::Check(ValidLocation(e), "location: time zone -12 is valid");
+  ProjectLocation lo = z;
+  lo.latDeg = -90.0;
+  lo.lonDeg = 180.0;
+  d8test::Check(ValidLocation(lo), "location: latitude -90 and longitude 180 are valid");
   e = z; e.latDeg = 90.01;
   ProjectLocation e2 = z; e2.latDeg = -90.01;
   ProjectLocation e3 = z; e3.lonDeg = 180.01;
@@ -356,6 +360,10 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(shortTouch, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(shortTouch, 0.01, 0.05).closeNodes.empty(), "analytical model: members joined at the far end of a short member are connected");
   const std::vector<Member> cross = {{{0, 0}, {4, 0}}, {{1, 0}, {3, 2}}};
   d8test::Check(CheckAnalyticalModel(cross, 0.01, 0.05).overlaps.empty(), "analytical model: a member that starts on another but leaves its line by 2 m is no overlap");
+  const std::vector<Member> onTol = {{{0, 0}, {4, 0}}, {{4, 0.01}, {4, 5}}};
+  d8test::Check(CheckAnalyticalModel(onTol, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(onTol, 0.0099, 0.05).unconnected == std::vector<int>({0, 1}), "analytical model: an end exactly one tolerance from another member touches it, a hair beyond it does not");
+  const std::vector<Member> shifted = {{{10, 5}, {14, 5}}, {{12, 5}, {16, 5}}, {{30, 2}, {30, 8}}, {{30, 6}, {30, 12}}, {{-5, -5}, {-1, -2}}, {{-3, -3.4}, {1, 0.6}}};
+  d8test::Check(CheckAnalyticalModel(shifted, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}, {2, 3}}), "analytical model: overlaps of 2 m and 2 m away from the origin, a 3-4-5 member offset from another is none");
   const std::vector<Member> unit = {{{0, 0}, {1, 0}}, {{0.5, 0}, {1.5, 0}}};
   d8test::Check(CheckAnalyticalModel(unit, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: two unit-length members overlapping by 0.5 are found");
   const std::vector<Member> zeroLen = {{{0, 0}, {0, 0}}, {{0, 0}, {4, 0}}};

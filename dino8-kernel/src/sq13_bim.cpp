@@ -543,10 +543,6 @@ std::vector<std::string> SplitCsv(const std::string& line) {
   return f;
 }
 bool ToNumber(const std::string& s, double& out) { return ParseNumberToken(s, out); }
-std::string TrimCr(std::string s) {
-  while (!s.empty() && (s.back() == '\r' || s.back() == ' ')) s.pop_back();
-  return s;
-}
 bool DayInMonth(int y, int m, int d) {
   static const int dim[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
   if (m < 1 || m > 12 || d < 1) return false;
@@ -561,7 +557,7 @@ WeatherFile ParseEpw(const std::string& text) {
   size_t pos = 0;
   while (pos <= text.size()) {
     const size_t nl = text.find('\n', pos);
-    const std::string l = TrimCr(text.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos));
+    const std::string l = text.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos);
     if (!(nl == std::string::npos && l.empty())) lines.push_back(l);
     if (nl == std::string::npos) break;
     pos = nl + 1;

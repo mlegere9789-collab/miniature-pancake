@@ -130,6 +130,7 @@ D8_EXTRA_TEST(Sq13AccumulatedFlowsAndLoops) {
   std::vector<NetEdge> cyc = {{0, 1, {1, 0.05, 0, 0, 0}}, {1, 2, {1, 0.05, 0, 0, 0}}, {2, 0, {1, 0.05, 0, 0, 0}}};
   AccumulatedFlows d = AccumulateFlows(cyc, {0.0, 1 * L, 1 * L}, 0);
   d8test::Check(d.edgeFlow.size() == 3 && Near(d.edgeFlow[0], 0.0) && Near(d.edgeFlow[1], 0.0) && Near(d.edgeFlow[2], 0.0) && Near(d.total, 0.0) && d.error == "loop in the network", "accumulate: a refused system reports no flows");
+  d8test::Check(d.edgeVelocity.size() == 3 && Near(d.edgeVelocity[0], 0.0) && Near(d.edgeVelocity[1], 0.0) && Near(d.edgeVelocity[2], 0.0), "accumulate: a refused system reports no velocities");
   d8test::Check(!d.ok && d.loopEdges.size() == 1 && d.loopEdges[0] >= 0 && d.loopEdges[0] < 3, "accumulate: a cycle of three edges is flagged with one closing edge");
   std::vector<NetEdge> dup = {{0, 1, {1, 0.05, 0, 0, 0}}, {1, 0, {1, 0.05, 0, 0, 0}}};
   d8test::Check(!AccumulateFlows(dup, {0.0, 1 * L}, 0).ok, "accumulate: two parallel edges between the same nodes are a loop");
@@ -189,6 +190,16 @@ D8_EXTRA_TEST(Sq13DuctResizeToLimits) {
   d8test::Check(!q.feasible && !q.changed && Near(q.width, 0.2), "resize rectangular duct: a width limit that no size can meet leaves the duct");
   q = ResizeRect(0.6, 0.2, 0.3, w, 0.2, 0.6, 0.2, 0.4, 11.0, 20.0);
   d8test::Check(!q.feasible, "resize rectangular duct: a velocity range above what the narrowest width gives (10 m/s) is infeasible");
+  // A flow that gives exactly the limit velocity in a series size keeps that size: Q = v pi D^2/4 with vMax = 5 chooses D itself, and with vMin = vMax = 5 too, whatever the rounding of Q.
+  bool exactMax = true, exactBoth = true;
+  for (double d : en) {
+    const double q = 5.0 * kPi * d * d / 4.0;
+    const Resized a = ResizeRound(q, 0.3, en, SizeLimits{0.0, 5.0, 0.0, 1.0});
+    const Resized b = ResizeRound(q, 0.3, en, SizeLimits{5.0, 5.0, 0.0, 1.0});
+    exactMax = exactMax && a.feasible && Near(a.diameter, d, 1e-12);
+    exactBoth = exactBoth && b.feasible && Near(b.diameter, d, 1e-12);
+  }
+  d8test::Check(exactMax && exactBoth, "resize duct: a velocity exactly on the limit passes for every series size (equality included, also at the minimum)");
   const RouteResize rr = ResizeRoute({0.5, 0.5, 0.05, 0.5}, {0.25, 0.4, 0.125, 0.4}, en, SizeLimits{2.0, 6.0, 0.1, 0.8});
   d8test::Check(rr.elements.size() == 4 && rr.anyChanged && rr.infeasible == 0 && rr.elements[0].changed && !rr.elements[1].changed && !rr.elements[2].changed && Near(rr.elements[2].diameter, 0.125),
                 "resize route: one of four ducts changes, the report says so");
