@@ -97,6 +97,9 @@ D8_EXTRA_TEST(Sq9ScriptLisp0251Prin1) {
       {"(prin1 nil)", "nil"},
       {"(prin1 T)", "T"},
       {"(prin1 \"\")", "\"\""},
+      {"(prin1 '(1 . 2))", "(1 . 2)"},
+      {"(prin1 (ssadd))", "<Selection set: 0>"},
+      {"(prin1 '(\"a\" . \"b\"))", "(\"a\" . \"b\")"},
   };
   for (const auto& c : kScreen) {
     Run(d.in, c.expr);
@@ -148,6 +151,7 @@ D8_EXTRA_TEST(Sq9ScriptLisp0251Prin1) {
 // Oracle (character codes, ASCII chart: 0-9 are 48-57, A-Z 65-90, a-z 97-122): ("a","B") ignoring case compares a(97->a) with b -> a < b -> -1; ("B","a") -> 1; ("a","A") -> 0;
 // ("abc","ABD") -> c < d -> -1; ("abc","ABC") -> 0; ("ab","abc") -> -1; ("abc","ab") -> 1; ("","") -> 0; ("","a") -> -1; ("a","") -> 1; ("10","9") -> '1' < '9' -> -1; ("a1","a2") -> -1;
 // with matchCase the codes are compared as they are: ("a","A") 97 > 65 -> 1; ("A","a") -> -1; ("a","a") -> 0; ("a","B") 97 > 66 -> 1 (it is -1 ignoring case); ("B","a") -> -1;
+// the letters fold to lower case, so the characters between Z and a rank below the letters: ("_","a") -> '_' is 95 and a is 97 -> -1, ("[","a") -> -1, ("Z","_") -> z is 122 above 95 -> 1, ("a","_") -> 1;
 // U+00E9 (C3 A9 in UTF-8) is above "z" (7A): ("é","z") -> 1 whatever the case rule.
 D8_EXTRA_TEST(Sq9ScriptLisp0537StrCollate) {
   Interp in;
@@ -158,6 +162,7 @@ D8_EXTRA_TEST(Sq9ScriptLisp0537StrCollate) {
       {"a", "A", "nil", 0}, {"a", "B", "nil", -1},
       {"a", "A", "T", 1}, {"A", "a", "T", -1}, {"a", "a", "T", 0}, {"a", "B", "T", 1}, {"B", "a", "T", -1}, {"a", "A", "0", 1}, {"a", "A", "\"x\"", 1}, {"a", "A", "1", 1},
       {"ab", "AB", "T", 1}, {"AB", "ab", "T", -1}, {"Ab", "AB", "T", 1},
+      {"_", "a", nullptr, -1}, {"[", "a", nullptr, -1}, {"Z", "_", nullptr, 1}, {"a", "_", nullptr, 1}, {"_", "A", nullptr, -1}, {"_", "A", "T", 1}, {"A", "_", "T", -1},
       {"\xC3\xA9", "z", nullptr, 1}, {"\xC3\xA9", "z", "T", 1}, {"z", "\xC3\xA9", nullptr, -1},
   };
   for (const auto& c : kCases) {
@@ -333,6 +338,13 @@ D8_EXTRA_TEST(Sq9ScriptLisp0170Findfile) {
   d.in.host.support_dirs = [l1, l2]() { return std::vector<std::string>{l1, l2}; };
   auto full = [](const fs::path& p) { return p.lexically_normal().string(); };
   ExpectStr(d.in, row, "(findfile \"only1.lsp\")", full(lib1 / "only1.lsp"));
+  {  // a listed directory written with a dot-dot comes back as a clean full name
+    const std::string odd = (lib1 / ".." / "lib1").string();
+    d.in.host.support_dirs = [odd, l2x = lib2.string()]() { return std::vector<std::string>{odd, l2x}; };
+    ExpectStr(d.in, row, "(findfile \"only1.lsp\")", full(lib1 / "only1.lsp"));
+    const std::string a1 = lib1.string(), a2 = lib2.string();
+    d.in.host.support_dirs = [a1, a2]() { return std::vector<std::string>{a1, a2}; };
+  }
   ExpectStr(d.in, row, "(findfile \"only2.lsp\")", full(lib2 / "only2.lsp"));
   ExpectStr(d.in, row, "(findfile \"both.lsp\")", full(lib1 / "both.lsp"));
   ExpectStr(d.in, row, "(findfile \"subdir\")", full(lib2 / "subdir"));
@@ -366,7 +378,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0170Findfile) {
 // a file without an extension is found as .lsp; a good file returns the value of its last form; the next load after a failure works.
 // Oracle (the files are strings given by hand): startup = "(setq a 1) (error \"boom\") (setq b 2)" -> a is 1, b stays unbound (nil), the load raises "boom"; load of a missing name raises;
 // (load "missing" "MSG") -> "MSG"; the caller "(setq r (load \"missing\" \"MSG\")) (setq after 1)" -> r = "MSG", after = 1; "(load \"half\" \"FAILED\")" -> "FAILED" with c = 1 and d unbound;
-// "good" = "(setq g 5) 42" -> 42 with g = 5; "(load \"good\")" (no extension asked for "good.lsp") finds "good.lsp".
+// "good" = "(setq g 5) 42" -> 42 with g = 5; "(load \"good\")" (no extension asked for "good.lsp") finds "good.lsp"; "dir.d/tool" finds "dir.d/tool.lsp" (the period is in the directory),
+// "other.txt" does not find "other.txt.lsp" (the name has an extension).
 D8_EXTRA_TEST(Sq9ScriptLisp0040LoadFailure) {
   Interp in;
   const char* row = "LISP-0040 load";
@@ -376,6 +389,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0040LoadFailure) {
       {"good.lsp", "(setq g 5) 42"},
       {"caller.lsp", "(setq r (load \"missing\" \"MSG\")) (setq after 1)"},
       {"caller2.lsp", "(setq r2 (load \"missing2\")) (setq after2 1)"},
+      {"dir.d/tool.lsp", "(setq tl 7) 8"},
+      {"other.txt.lsp", "(setq ot 1) 9"},
   };
   in.host.read_file = [&files](const std::string& path, std::string& text) {
     auto it = files.find(path);
@@ -401,6 +416,11 @@ D8_EXTRA_TEST(Sq9ScriptLisp0040LoadFailure) {
   ExpectInt(in, row, "g", 5);
   ExpectInt(in, row, "(load \"good\")", 42);
   ExpectInt(in, row, "(load \"good.lsp\" \"unused\")", 42);
+  ExpectInt(in, row, "(load \"dir.d/tool\")", 8);   // a period in the directory part is not an extension: .lsp is still tried
+  ExpectInt(in, row, "tl", 7);
+  o = Run(in, "(load \"other.txt\")");   // a name with an extension of its own gets no .lsp added
+  Report(o.threw, row, "(load \"other.txt\")", "an error: only other.txt.lsp exists", Show(o));
+  ExpectNil(in, row, "ot");
   // a failed load does not stop the next one, and a load that returned its onfailure value lets the caller go on
   ExpectInt(in, row, "(load \"caller.lsp\")", 1);
   ExpectStr(in, row, "r", "MSG");

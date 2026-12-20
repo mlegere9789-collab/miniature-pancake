@@ -30,6 +30,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0114Append) {
   ExpectNil(in, row, "(append '())");
   ExpectPrinted(in, row, "(append '(1) nil '(2))", "(1 2)");
   ExpectPrinted(in, row, "(append '((1 2)) '(3))", "((1 2) 3)");
+  ExpectPrinted(in, row, "(append '((a)) '(b))", "((A) B)");
+  ExpectPrinted(in, row, "(append '(a) '((b)) '((c)))", "(A (B) (C))");
   ExpectPrinted(in, row, "(append '(1 2.0 \"s\") '(x))", "(1 2.0 \"s\" X)");
   ExpectPrinted(in, row, "(append '(a) '((b c)))", "(A (B C))");
   Run(in, "(setq l1 '(a b) l2 '(c))");
@@ -69,6 +71,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0120Assoc) {
   ExpectNil(in, row, "(assoc 3.5 '((1.5 x) (2.5 y)))");
   ExpectPrinted(in, row, "(assoc '(3 4) '(((1 2) p) ((3 4) q)))", "((3 4) Q)");
   ExpectNil(in, row, "(assoc '(5 6) '(((1 2) p) ((3 4) q)))");
+  ExpectNil(in, row, "(assoc '(3 5) '(((1 2) p) ((3 4) q)))");   // differs in the last element only
+  ExpectNil(in, row, "(assoc '(3) '(((1 2) p) ((3 4) q)))");     // a shorter list is not the key
   ExpectPrinted(in, row, "(assoc 'a '(a (a 1)))", "(A 1)");
   ExpectPrinted(in, row, "(assoc 'b '((a 1) (b 2) (c 3)))", "(B 2)");
   ExpectPrinted(in, row, "(assoc 'c '((a 1) (b 2) (c 3)))", "(C 3)");

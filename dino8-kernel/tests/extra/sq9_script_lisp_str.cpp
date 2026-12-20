@@ -46,7 +46,7 @@ D8_EXTRA_TEST(Sq9ScriptLisp0374Wcmatch) {
       {"", "*", true}, {"", "?", false}, {"abc", "*c", true}, {"abc", "*d", false}, {"abc", "a*", true}, {"abc", "a*c", true}, {"ac", "a*c", true},
       {"abc", "*b*", true}, {"abc", "*d*", false}, {"abc", "a**c", true}, {"abc", "*a*b*c*", true}, {"abc", "*c*a*", false},
       {"abc", "ab", false}, {"abc", "bc", false}, {"abc", "abc", true}, {"abc", "abd", false},
-      {"b", "[abc]", true}, {"d", "[abc]", false}, {"d", "[~abc]", true}, {"a", "[~abc]", false}, {"m", "[a-z]", true}, {"M", "[a-z]", false},
+      {"a", "[abc]", true}, {"c", "[abc]", true}, {"z", "[xyz]", true}, {"y", "[xyz]", true}, {"c", "[~abc]", false}, {"z", "[~xyz]", false}, {"w", "[~xyz]", true}, {"b", "[abc]", true}, {"d", "[abc]", false}, {"d", "[~abc]", true}, {"a", "[~abc]", false}, {"m", "[a-z]", true}, {"M", "[a-z]", false},
       {"5", "[0-9]", true}, {"a", "[0-9]", false}, {"x", "[~a-c]", true}, {"b", "[~a-c]", false}, {"a", "[a-c]", true}, {"c", "[a-c]", true}, {"d", "[a-c]", false},
       {"ab5", "[a-c]*[0-9]", true}, {"ab", "[a-c]*[0-9]", false},
       {"a*c", "a`*c", true}, {"abc", "a`*c", false}, {"a?c", "a`?c", true}, {"abc", "a`?c", false}, {"a#c", "a`#c", true}, {"a1c", "a`#c", false}, {"a`c", "a``c", true},

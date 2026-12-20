@@ -471,6 +471,9 @@ D8_EXTRA_TEST(Sq9ScriptLisp0291Subst) {
   ExpectPrinted(in, row, "(subst \"new\" \"old\" '(\"old\" \"keep\" \"old\"))", "(\"new\" \"keep\" \"new\")");
   ExpectPrinted(in, row, "(subst 'x 'a '(a))", "(X)");
   ExpectPrinted(in, row, "(subst 'x 'a '(b a))", "(B X)");
+  ExpectPrinted(in, row, "(subst 'x 2 '(1 2 3))", "(1 X 3)");
+  ExpectPrinted(in, row, "(subst 'x 2.5 '(2.0 2.5 3.0))", "(2.0 X 3.0)");
+  ExpectPrinted(in, row, "(subst 0 'a '(a 1 a 2 a))", "(0 1 0 2 0)");
   Run(in, "(setq l '(a b c))");
   ExpectPrinted(in, row, "(subst 'q 'b l)", "(A Q C)");
   ExpectPrinted(in, row, "l", "(A B C)");
