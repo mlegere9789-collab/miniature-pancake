@@ -3868,7 +3868,8 @@ Result NurbsCurve::OffsetInPlane(double distance, NurbsCurve& out, double tolera
       if (!offset_dir.Unitize() || !radial.Unitize()) return refuse("degenerate arc: offset direction undefined");
       const double sign = OffsetSignAlong(offset_dir, radial);
       const double new_radius = arc.radius + sign * distance;
-      if (!(new_radius > 0.0)) return refuse("arc offset radius would reach zero or below (curvature fold)");
+      // The fitted radius carries rounding (5.000000000000001 for a radius-5 circle), so an offset by the whole radius leaves a radius of about 1e-15: refuse that too, not only a radius <= 0.
+      if (!(new_radius > tol)) return refuse("arc offset radius would reach zero or below (curvature fold)");
       const ON_Circle new_circle(arc.plane, new_radius);
       const ON_Arc new_arc(new_circle, arc.DomainRadians());
       ON_NurbsCurve nc;
@@ -3953,7 +3954,7 @@ Result NurbsCurve::OffsetInPlane(const ON_Plane& plane, double distance, NurbsCu
         if (!offset_dir.Unitize() || !radial.Unitize()) return refuse("degenerate arc: offset direction undefined");
         const double sign = OffsetSignAlong(offset_dir, radial);
         const double new_radius = arc.radius + sign * distance;
-        if (!(new_radius > 0.0)) return refuse("arc offset radius would reach zero or below (curvature fold)");
+        if (!(new_radius > tol)) return refuse("arc offset radius would reach zero or below (curvature fold)");
         const ON_Circle new_circle(arc.plane, new_radius);
         const ON_Arc new_arc(new_circle, arc.DomainRadians());
         ON_NurbsCurve nc;
