@@ -248,6 +248,8 @@ inline const std::vector<Def>& Table() {
       MkReal("ELEV", 0),
       MkInt("POLYSIDES", 4).Min(3).Max(1024),
       MkReal("UCSAXISANG", 90),
+      // Layer overrides of reference drawings (D8-AUTOCAD-LAYER-0025).
+      MkInt("VISRETAIN", 1).Min(0).Max(1).Saved(),
   };
   return t;
 }
