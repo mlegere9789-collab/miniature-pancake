@@ -17,6 +17,7 @@
 // Clauses:
 //  g1 a mesh with texture coordinates gets TEXCOORD_0: VEC2, FLOAT, one per vertex, v written as 1 - v (u as is); a mesh with vertex colours gets COLOR_0:
 //     VEC3, FLOAT, linear values from the sRGB bytes; a mesh with neither writes neither (attributes are exactly POSITION and NORMAL); only the ones it has;
+//     (a non-finite texture coordinate refuses the write);
 //  g2 the same in `.gltf` with embedded buffer, `.gltf` with external .bin and `.glb`; the buffer views tile the buffer without gap or overlap;
 //  g3 the attribute accessors are listed in the primitive's attributes after POSITION and NORMAL, the triangle indices are unaffected (quad = two triangles);
 //  g4 reading TEXCOORD_0 as FLOAT, UNSIGNED_BYTE normalized, UNSIGNED_SHORT normalized (also strided and interleaved with POSITION and COLOR_0), v read back
@@ -234,6 +235,25 @@ D8_EXTRA_TEST(Sq10InteropGltfWriteTexcoordAndColours) {
     d8test::Check(prim && ReadAccessor(d, static_cast<int>(prim->Num("indices")), idx, nc, ct) && idx == std::vector<double>({0, 1, 2, 0, 2, 3, 0, 3, 4}),
                   (tag + ": the triangle indices are (0,1,2) (0,2,3) (0,3,4) (g3)").c_str());
     d8test::Check(ViewsTile(d), (tag + ": the buffer views tile the buffer without a gap or an overlap (g2)").c_str());
+  }
+
+  // A non-finite texture coordinate is refused, whichever of u and v it is (a glTF accessor cannot hold it); the same mesh with finite ones is written.
+  for (int variant = 0; variant < 3; ++variant) {
+    std::vector<dino8::kernel::Point2d> bad = uvs;
+    if (variant == 0) bad[2] = dino8::kernel::Point2d(std::nan(""), 0.5);
+    if (variant == 1) bad[2] = dino8::kernel::Point2d(0.5, HUGE_VAL);
+    Mesh mm = MeshQ();
+    mm.SetTextureCoordinates(bad);
+    GltfModel model;
+    GltfPart part;
+    part.mesh = mm;
+    model.parts.push_back(part);
+    const std::string path = TempPath("uvcol_nan.glb");
+    GltfWriteOptions opt;
+    opt.binary = true;
+    const bool ok = SaveGltfModel(path, model, opt) == Result::Ok;
+    std::remove(path.c_str());
+    d8test::Check(ok == (variant == 2), variant == 0 ? "a NaN u is refused (g1)" : variant == 1 ? "an infinite v is refused (g1)" : "the control with finite texture coordinates is written (g1)");
   }
 
   // g1: only the data the mesh has.
