@@ -415,6 +415,7 @@ D8_EXTRA_TEST(Sq12DraftingViewportScaleText) {
   d8test::Check(r.ok && r.ratio == "1:24", "in paper space the chosen viewport (index 2) is reported");
   r = s12::ReportViewportScale(vps, true, 0, 0, SU::Architectural);
   d8test::Check(r.ok && r.text == "1/4\" = 1'-0\"" && r.ratio == "1:48", "viewport 0 in architectural units");
+  d8test::Check(!s12::ReportViewportScale(vps, true, 0, 3, SU::Plain).error.empty() && !s12::ViewportScaleText(0, SU::Plain).error.empty() && s12::ViewportScaleText(0.5, SU::Plain).error.empty(), "a refusal says why; a report has no error text");
   d8test::Check(!s12::ReportViewportScale(vps, true, 0, 3, SU::Plain).ok && !s12::ReportViewportScale(vps, true, 0, -1, SU::Plain).ok && !s12::ReportViewportScale(vps, false, 3, 0, SU::Plain).ok && !s12::ReportViewportScale(vps, false, -1, 0, SU::Plain).ok && !s12::ReportViewportScale({}, false, 0, 0, SU::Plain).ok,
                 "a viewport index outside the list gives no report (also when the other index is valid)");
 }
