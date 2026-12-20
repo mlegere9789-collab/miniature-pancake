@@ -885,12 +885,14 @@ kernel::Mesh Decimate(const kernel::Mesh& src, int target_faces, bool preserve_b
   struct Cand { double cost; int a, b; Point3d pos; int va, vb; };
   struct Cmp { bool operator()(const Cand& x, const Cand& y) const { return x.cost > y.cost; } };
   std::priority_queue<Cand, std::vector<Cand>, Cmp> pq;
-  auto isBoundaryEdge = [&](int a, int b) { int x = a, y = b; if (x > y) std::swap(x, y); auto it = edgeUse.find({x, y}); return it != edgeUse.end() && it->second == 1; };
   auto pushEdge = [&](int a, int b) {
-    if (preserve_boundary && (boundary[static_cast<size_t>(a)] || boundary[static_cast<size_t>(b)]) && isBoundaryEdge(a, b)) return;
+    // Preserve boundary: an edge or chord between two boundary vertices is never collapsed, and an edge from a boundary vertex to an interior vertex
+    // collapses onto the boundary vertex (which stays exactly where it is), so the outline of an open mesh keeps every one of its vertices.
+    if (preserve_boundary && boundary[static_cast<size_t>(a)] && boundary[static_cast<size_t>(b)]) return;
     Quadric q = Q[static_cast<size_t>(a)]; q += Q[static_cast<size_t>(b)];
     Point3d opt;
-    if (!q.Optimum(opt)) opt = Point3d::Origin + ((V[static_cast<size_t>(a)] - Point3d::Origin) + (V[static_cast<size_t>(b)] - Point3d::Origin)) * 0.5;
+    if (preserve_boundary && (boundary[static_cast<size_t>(a)] || boundary[static_cast<size_t>(b)])) opt = boundary[static_cast<size_t>(a)] ? V[static_cast<size_t>(a)] : V[static_cast<size_t>(b)];
+    else if (!q.Optimum(opt)) opt = Point3d::Origin + ((V[static_cast<size_t>(a)] - Point3d::Origin) + (V[static_cast<size_t>(b)] - Point3d::Origin)) * 0.5;
     pq.push(Cand{q.Cost(opt), a, b, opt, version[static_cast<size_t>(a)], version[static_cast<size_t>(b)]});
   };
   std::set<std::pair<int, int>> seen;
@@ -902,8 +904,30 @@ kernel::Mesh Decimate(const kernel::Mesh& src, int target_faces, bool preserve_b
     pq.pop();
     if (!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_t>(c.b)] || c.a == c.b) continue;
     if (c.va != version[static_cast<size_t>(c.a)] || c.vb != version[static_cast<size_t>(c.b)]) continue;
+    // A collapse that would flip or crush a triangle that survives it (its normal turning against the old one) folds the surface over: refuse it.
+    {
+      bool folds = false;
+      for (int end : {c.a, c.b}) {
+        for (int fi : vTris[static_cast<size_t>(end)]) {
+          if (folds || !alive_f[static_cast<size_t>(fi)]) continue;
+          const auto& f = F[static_cast<size_t>(fi)];
+          const bool has_a = f[0] == c.a || f[1] == c.a || f[2] == c.a, has_b = f[0] == c.b || f[1] == c.b || f[2] == c.b;
+          if (has_a && has_b) continue;  // this triangle disappears with the edge
+          Point3d p[3], q[3];
+          for (int k = 0; k < 3; ++k) {
+            const int v = f[static_cast<size_t>(k)];
+            p[k] = V[static_cast<size_t>(v)];
+            q[k] = (v == c.a || v == c.b) ? c.pos : p[k];
+          }
+          const Vector3d n0 = Cross(Sub(p[1], p[0]), Sub(p[2], p[0])), n1 = Cross(Sub(q[1], q[0]), Sub(q[2], q[0]));
+          if (n0.Length() > 1e-12 && Dot(n0, n1) <= 0.0) folds = true;
+        }
+      }
+      if (folds) continue;
+    }
     const int a = c.a, b = c.b;
     V[static_cast<size_t>(a)] = c.pos;
+    if (preserve_boundary && boundary[static_cast<size_t>(b)]) boundary[static_cast<size_t>(a)] = 1;  // the survivor now sits on the outline
     Q[static_cast<size_t>(a)] += Q[static_cast<size_t>(b)];
     alive_v[static_cast<size_t>(b)] = 0;
     ++version[static_cast<size_t>(a)];
