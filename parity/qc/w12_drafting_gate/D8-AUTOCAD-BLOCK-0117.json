@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"
  ],
- "commit": "12fdd1a79a92c41362ef43cda4aaff02485ce243",
+ "commit": "edb99fbfb540ac418e71c6bdfb8fa350504fb64d",
  "seed": "1",
  "executed_line_count": 16,
  "candidate_mutants": 68,
  "baseline": {
   "extra::Sq12DraftingBlockScaleAction": {
-   "seconds": 0.01,
-   "checks_ok": 10,
+   "seconds": 0.02,
+   "checks_ok": 13,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -23,14 +23,15 @@
    ]
   }
  },
- "mutants_tried": 22,
- "killed": 20,
- "survived": 2,
+ "mutants_tried": 44,
+ "killed": 44,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9091,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 160,
@@ -38,25 +39,65 @@
    "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
    "mutated": "  if (!(old_value > 0) || !(new_value > 1)) return false;",
    "operator": "literal-int",
-   "desc": "0 -> 1"
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: values below 1 are valid: 2 -> 0.5 (factor 0.25) and 0.5 -> 2 (factor 4)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 163,
-   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
-   "original": "    const double ox = p.x - base.x, oy = p.y - base.y;",
-   "mutated": "    const double ox = p.x - base.x, oy = p.y + base.y;",
-   "operator": "arith",
-   "desc": "- -> +"
-  }
- ],
- "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 160,
    "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
    "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
    "mutated": "  if (!(old_value >= 0) || !(new_value > 0)) return false;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(!(old_value > 0) || !(new_value > 0))) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) && !(new_value > 0)) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) || !(new_value > 0)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) || !(new_value >= 0)) return false;",
    "operator": "relational",
    "desc": "> -> >=",
    "tag": "check",
@@ -85,6 +126,54 @@
    "desc": "insert unary minus before 180.0",
    "tag": "check",
    "first_failing_check": "FAILED: polar 45 degrees, factor 2: (1,0) becomes (1.5,0.5)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi / 360.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value * old_value;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi * 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 163,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double ox = p.x - base.x, oy = p.y - base.y;",
+   "mutated": "    const double ox = p.x - base.x, oy = p.y + base.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: base (1,2,9), direction 90 degrees, factor 2: the y offset 3 becomes 6, (3,8,2), z unchanged",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -125,6 +214,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double along = ox * ux + oy * uy;",
+   "mutated": "    const double along = ox * ux + oy / uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 165,
    "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
    "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
@@ -145,6 +246,54 @@
    "desc": "1.0 -> 2.0",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along / uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) / along * ux, dy = (f - 1.0) * along * uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: polar 45 degrees, factor 2: (1,0) becomes (1.5,0.5)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 0.0) * along * uy;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 2.0) * along * uy;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -216,7 +365,7 @@
    "operator": "relational",
    "desc": "> -> <",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -228,7 +377,55 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) && !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: any value of 0 or below is refused",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 1)) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: any value of 0 or below is refused",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || (new_x > 0) || !(new_y > 0)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -252,7 +449,43 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x - (p.x - base.x) * new_x / old_x;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x + (p.x + base.x) * new_x / old_x;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x + (p.x - base.x) * new_x * old_x;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -264,7 +497,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -276,7 +509,43 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y - base.y) / new_y / old_y;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y + base.y) * new_y / old_y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "killed_by": "extra::Sq12DraftingBlockScaleAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y - base.y) * new_y * old_y;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   },
   {
@@ -288,25 +557,40 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "killed_by": "extra::Sq12DraftingBlockScaleAction"
   }
  ],
  "compile_failures": [],
  "by_operator": {
-  "relational": {
+  "literal-int": {
    "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-int": {
-   "killed": 0,
-   "survived": 1,
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 9,
-   "survived": 1,
+   "killed": 21,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -315,7 +599,7 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 1,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -323,35 +607,25 @@
    "killed": 4,
    "survived": 0,
    "compile_failed": 0
-  },
-  "bool-literal": {
-   "killed": 2,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "negation": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
   }
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)": {
-   "killed": 13,
-   "survived": 2,
+   "killed": 27,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)": {
-   "killed": 7,
+   "killed": 17,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 92.8,
-  "per_mutant_wall": 4.2,
-  "per_mutant_worker_mean": 8.2,
-  "build_mean": 8.2,
+  "wall_total": 286.1,
+  "per_mutant_wall": 6.5,
+  "per_mutant_worker_mean": 12.9,
+  "build_mean": 12.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -364,32 +638,97 @@
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 160,
    "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
-   "operator": "relational",
-   "desc": "> -> >=",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
-   "mutated": "  if (!(old_value >= 0) || !(new_value > 0)) return false;",
-   "build_seconds": 8.61,
+   "mutated": "  if (!(old_value > 0) || !(new_value > 1)) return false;",
+   "build_seconds": 14.19,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
-   "test_seconds": 0.01,
-   "seconds": 8.64
+   "first_failing_check": "FAILED: values below 1 are valid: 2 -> 0.5 (factor 0.25) and 0.5 -> 2 (factor 4)",
+   "test_seconds": 0.02,
+   "seconds": 14.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 160,
    "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "operator": "relational",
+   "desc": "> -> >=",
    "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
-   "mutated": "  if (!(old_value > 0) || !(new_value > 1)) return false;",
-   "build_seconds": 8.94,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "mutated": "  if (!(old_value >= 0) || !(new_value > 0)) return false;",
+   "build_seconds": 14.93,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
    "test_seconds": 0.01,
-   "seconds": 8.97
+   "seconds": 14.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(!(old_value > 0) || !(new_value > 0))) return false;",
+   "build_seconds": 12.93,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "test_seconds": 0.01,
+   "seconds": 12.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) && !(new_value > 0)) return false;",
+   "build_seconds": 14.17,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "test_seconds": 0.02,
+   "seconds": 14.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) || !(new_value > 0)) return true;",
+   "build_seconds": 12.82,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "test_seconds": 0.02,
+   "seconds": 12.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(old_value > 0) || !(new_value > 0)) return false;",
+   "mutated": "  if (!(old_value > 0) || !(new_value >= 0)) return false;",
+   "build_seconds": 12.43,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new value of 0 or below is refused and the point stays",
+   "test_seconds": 0.02,
+   "seconds": 12.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -399,13 +738,13 @@
    "desc": "* -> /",
    "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
    "mutated": "  const double a = dir_deg / kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
-   "build_seconds": 6.54,
+   "build_seconds": 13.14,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 6.57
+   "test_seconds": 0.02,
+   "seconds": 13.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -415,13 +754,61 @@
    "desc": "insert unary minus before 180.0",
    "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
    "mutated": "  const double a = dir_deg * kPi / -180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
-   "build_seconds": 7.03,
+   "build_seconds": 12.74,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polar 45 degrees, factor 2: (1,0) becomes (1.5,0.5)",
+   "test_seconds": 0.02,
+   "seconds": 12.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi / 360.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "build_seconds": 12.49,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
    "test_seconds": 0.01,
-   "seconds": 7.07
+   "seconds": 12.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value * old_value;",
+   "build_seconds": 13.59,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "test_seconds": 0.01,
+   "seconds": 13.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 161,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double a = dir_deg * kPi / 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "mutated": "  const double a = dir_deg * kPi * 180.0, ux = std::cos(a), uy = std::sin(a), f = new_value / old_value;",
+   "build_seconds": 13.22,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "test_seconds": 0.02,
+   "seconds": 13.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -431,12 +818,13 @@
    "desc": "- -> +",
    "original": "    const double ox = p.x - base.x, oy = p.y - base.y;",
    "mutated": "    const double ox = p.x - base.x, oy = p.y + base.y;",
-   "build_seconds": 7.84,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 7.88
+   "build_seconds": 13.92,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: base (1,2,9), direction 90 degrees, factor 2: the y offset 3 becomes 6, (3,8,2), z unchanged",
+   "test_seconds": 0.02,
+   "seconds": 13.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -446,13 +834,13 @@
    "desc": "- -> +",
    "original": "    const double ox = p.x - base.x, oy = p.y - base.y;",
    "mutated": "    const double ox = p.x + base.x, oy = p.y - base.y;",
-   "build_seconds": 7.13,
+   "build_seconds": 13.22,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
    "test_seconds": 0.01,
-   "seconds": 7.18
+   "seconds": 13.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -462,13 +850,13 @@
    "desc": "+ -> -",
    "original": "    const double along = ox * ux + oy * uy;",
    "mutated": "    const double along = ox * ux - oy * uy;",
-   "build_seconds": 6.36,
+   "build_seconds": 13.03,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
    "test_seconds": 0.01,
-   "seconds": 6.38
+   "seconds": 13.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -478,13 +866,29 @@
    "desc": "* -> /",
    "original": "    const double along = ox * ux + oy * uy;",
    "mutated": "    const double along = ox / ux + oy * uy;",
-   "build_seconds": 8.39,
+   "build_seconds": 12.58,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
    "test_seconds": 0.02,
-   "seconds": 8.42
+   "seconds": 12.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const double along = ox * ux + oy * uy;",
+   "mutated": "    const double along = ox * ux + oy / uy;",
+   "build_seconds": 14.62,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "test_seconds": 0.02,
+   "seconds": 14.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -494,13 +898,13 @@
    "desc": "* -> /",
    "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
    "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) / along * uy;",
-   "build_seconds": 8.32,
+   "build_seconds": 13.52,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polar 45 degrees, factor 2: (1,0) becomes (1.5,0.5)",
    "test_seconds": 0.01,
-   "seconds": 8.35
+   "seconds": 13.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -510,13 +914,77 @@
    "desc": "1.0 -> 2.0",
    "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
    "mutated": "    const double dx = (f - 2.0) * along * ux, dy = (f - 1.0) * along * uy;",
-   "build_seconds": 8.89,
+   "build_seconds": 13.37,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "test_seconds": 0.02,
+   "seconds": 13.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along / uy;",
+   "build_seconds": 13.38,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
+   "test_seconds": 0.02,
+   "seconds": 13.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) / along * ux, dy = (f - 1.0) * along * uy;",
+   "build_seconds": 13.55,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: polar 45 degrees, factor 2: (1,0) becomes (1.5,0.5)",
    "test_seconds": 0.01,
-   "seconds": 8.92
+   "seconds": 13.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 0.0) * along * uy;",
+   "build_seconds": 12.69,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "test_seconds": 0.01,
+   "seconds": 12.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionAlong(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "    const double dx = (f - 1.0) * along * ux, dy = (f - 1.0) * along * uy;",
+   "mutated": "    const double dx = (f - 1.0) * along * ux, dy = (f - 2.0) * along * uy;",
+   "build_seconds": 12.69,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
+   "test_seconds": 0.01,
+   "seconds": 12.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -526,13 +994,13 @@
    "desc": "delete statement",
    "original": "    p.x += dx;",
    "mutated": "    ;",
-   "build_seconds": 8.99,
+   "build_seconds": 13.01,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
    "test_seconds": 0.01,
-   "seconds": 9.03
+   "seconds": 13.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -542,13 +1010,13 @@
    "desc": "+= -> -=",
    "original": "    p.x += dx;",
    "mutated": "    p.x -= dx;",
-   "build_seconds": 9.22,
+   "build_seconds": 13.36,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
-   "test_seconds": 0.01,
-   "seconds": 9.26
+   "test_seconds": 0.02,
+   "seconds": 13.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -558,13 +1026,13 @@
    "desc": "+= -> -=",
    "original": "    p.y += dy;",
    "mutated": "    p.y -= dy;",
-   "build_seconds": 8.42,
+   "build_seconds": 12.65,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 8.45
+   "test_seconds": 0.02,
+   "seconds": 12.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -574,13 +1042,13 @@
    "desc": "delete statement",
    "original": "    p.y += dy;",
    "mutated": "    ;",
-   "build_seconds": 8.05,
+   "build_seconds": 12.66,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 90 degrees, factor 3: (2,1) becomes (2,3)",
    "test_seconds": 0.01,
-   "seconds": 8.08
+   "seconds": 12.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -590,13 +1058,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 8.25,
+   "build_seconds": 11.42,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0 degrees, 1 to 3 about (1,0): x offsets tripled, y and z kept",
-   "test_seconds": 0.01,
-   "seconds": 8.3
+   "test_seconds": 0.02,
+   "seconds": 11.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -606,13 +1074,13 @@
    "desc": "> -> <",
    "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
    "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x < 0) || !(new_y > 0)) return false;",
-   "build_seconds": 8.72,
+   "build_seconds": 11.52,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "test_seconds": 0.01,
-   "seconds": 8.75
+   "seconds": 11.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -622,13 +1090,77 @@
    "desc": "remove !",
    "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
    "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || (new_y > 0)) return false;",
-   "build_seconds": 8.11,
+   "build_seconds": 11.51,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 11.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) && !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "build_seconds": 11.79,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: any value of 0 or below is refused",
+   "test_seconds": 0.02,
+   "seconds": 11.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 1)) return false;",
+   "build_seconds": 12.31,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "test_seconds": 0.01,
-   "seconds": 8.15
+   "seconds": 12.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return true;",
+   "build_seconds": 12.58,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: any value of 0 or below is refused",
+   "test_seconds": 0.01,
+   "seconds": 12.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(old_x > 0) || !(old_y > 0) || !(new_x > 0) || !(new_y > 0)) return false;",
+   "mutated": "  if (!(old_x > 0) || !(old_y > 0) || (new_x > 0) || !(new_y > 0)) return false;",
+   "build_seconds": 11.18,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.01,
+   "seconds": 11.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -638,13 +1170,13 @@
    "desc": "* -> /",
    "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
    "mutated": "    p.x = base.x + (p.x - base.x) / new_x / old_x;",
-   "build_seconds": 8.81,
+   "build_seconds": 11.49,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
-   "test_seconds": 0.01,
-   "seconds": 8.84
+   "test_seconds": 0.0,
+   "seconds": 11.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -654,13 +1186,61 @@
    "desc": "delete statement",
    "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
    "mutated": "    ;",
-   "build_seconds": 7.99,
+   "build_seconds": 11.54,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "test_seconds": 0.01,
-   "seconds": 8.04
+   "seconds": 11.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x - (p.x - base.x) * new_x / old_x;",
+   "build_seconds": 11.02,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 11.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x + (p.x + base.x) * new_x / old_x;",
+   "build_seconds": 12.15,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.01,
+   "seconds": 12.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    p.x = base.x + (p.x - base.x) * new_x / old_x;",
+   "mutated": "    p.x = base.x + (p.x - base.x) * new_x * old_x;",
+   "build_seconds": 12.73,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 12.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -670,13 +1250,13 @@
    "desc": "+ -> -",
    "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
    "mutated": "    p.y = base.y - (p.y - base.y) * new_y / old_y;",
-   "build_seconds": 9.66,
+   "build_seconds": 14.5,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
-   "test_seconds": 0.01,
-   "seconds": 9.7
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 14.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -686,13 +1266,61 @@
    "desc": "delete statement",
    "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
    "mutated": "    ;",
-   "build_seconds": 8.39,
+   "build_seconds": 13.81,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
-   "test_seconds": 0.0,
-   "seconds": 8.41
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.01,
+   "seconds": 13.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y - base.y) / new_y / old_y;",
+   "build_seconds": 12.52,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 12.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y + base.y) * new_y / old_y;",
+   "build_seconds": 13.22,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.02,
+   "seconds": 13.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq12::ScaleActionXY(std::vector<dino8::kernel::cad2d::V3, std::allocator<dino8::kernel::cad2d::V3> >&, dino8::kernel::cad2d::V3, double, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    p.y = base.y + (p.y - base.y) * new_y / old_y;",
+   "mutated": "    p.y = base.y + (p.y - base.y) * new_y * old_y;",
+   "build_seconds": 12.85,
+   "killed_by": "extra::Sq12DraftingBlockScaleAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
+   "test_seconds": 0.01,
+   "seconds": 12.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -702,13 +1330,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.58,
+   "build_seconds": 11.89,
    "killed_by": "extra::Sq12DraftingBlockScaleAction",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)",
+   "first_failing_check": "FAILED: XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7",
    "test_seconds": 0.01,
-   "seconds": 7.62
+   "seconds": 11.91
   }
  ]
 }

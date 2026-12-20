@@ -8,13 +8,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h"
  ],
- "commit": "978b131ffae7c0acb6ea51b30df73ded7373e1c9",
+ "commit": "1dc94cf4c013ccea461e0e7b2dcf0c50f8a4bda1",
  "seed": "1",
  "executed_line_count": 42,
  "candidate_mutants": 67,
  "baseline": {
   "extra::Sq12DraftingMacroInterpreter": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
@@ -23,22 +23,31 @@
    ]
   }
  },
- "mutants_tried": 44,
- "killed": 41,
- "survived": 1,
+ "mutants_tried": 62,
+ "killed": 58,
+ "survived": 2,
  "compile_failed": 2,
  "timeout_killed": 0,
- "crash_killed": 0,
- "kill_rate": 0.9762,
+ "crash_killed": 2,
+ "kill_rate": 0.9667,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 36,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
    "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
-   "mutated": "  bool Finished() const { return waiting_ == 0 || pos_ >= macro_.size(); }",
-   "operator": "logical",
-   "desc": "&& -> ||"
+   "mutated": "  bool Finished() const { return waiting_ == 0 && pos_ <= macro_.size(); }",
+   "operator": "relational",
+   "desc": ">= -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        waiting_ = select ? 2 : 1;",
+   "mutated": "        waiting_ = select ? 2 : -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
   }
  ],
  "kills": [
@@ -47,9 +56,9 @@
    "line": 34,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Waiting() const",
    "original": "  bool Waiting() const { return waiting_ != 0; }",
-   "mutated": "  bool Waiting() const { return waiting_ == 0; }",
-   "operator": "relational",
-   "desc": "!= -> ==",
+   "mutated": "  bool Waiting() const { return waiting_ != 1; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -59,9 +68,9 @@
    "line": 34,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Waiting() const",
    "original": "  bool Waiting() const { return waiting_ != 0; }",
-   "mutated": "  bool Waiting() const { return waiting_ != 1; }",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "mutated": "  bool Waiting() const { return waiting_ == 0; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -92,12 +101,60 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::WaitingForSelection() const",
+   "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
+   "mutated": "  bool WaitingForSelection() const { return waiting_ == -2; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::WaitingForSelection() const",
+   "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
+   "mutated": "  bool WaitingForSelection() const { return waiting_ == 1; }",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 36,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
    "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
    "mutated": "  bool Finished() const { return waiting_ != 0 && pos_ >= macro_.size(); }",
    "operator": "relational",
    "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 0 || pos_ >= macro_.size(); }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: ZOOM;\\ takes one input and finishes",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 1 && pos_ >= macro_.size(); }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
    "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -128,6 +185,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (waiting_ == 0) return false;",
+   "mutated": "    if (waiting_ != 0) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (waiting_ == 0) return false;",
+   "mutated": "    if (waiting_ == 1) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 41,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "    if (waiting_ == 2) {",
@@ -148,6 +229,30 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == -2) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == 3) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
   },
   {
@@ -356,12 +461,48 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
+   "mutated": "    while (pos_ < macro_.size() && waiting_ == 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 70,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
    "original": "      if (c == ';') {",
    "mutated": "      if (c != ';') {",
    "operator": "relational",
    "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
+   "mutated": "    while (pos_ < macro_.size() || waiting_ == 0) {",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 71,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        Flush();",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -380,12 +521,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 71,
+   "line": 73,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "original": "        Flush();",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
+   "original": "      } else if (c == '\\\\') {",
+   "mutated": "      } else if (c != '\\\\') {",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -398,18 +539,6 @@
    "mutated": "        ;",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "killed_by": "extra::Sq12DraftingMacroInterpreter"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 73,
-   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "original": "      } else if (c == '\\\\') {",
-   "mutated": "      } else if (c != '\\\\') {",
-   "operator": "relational",
-   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
@@ -443,6 +572,18 @@
    "line": 75,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
    "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ != \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
    "mutated": "        const bool select = last_text_ == \"SELECT\" || !events_.empty() && events_.back().kind == MacroEvent::Enter;",
    "operator": "logical",
    "desc": "&& -> ||",
@@ -455,11 +596,35 @@
    "line": 75,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
    "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
-   "mutated": "        const bool select = last_text_ != \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() || events_.back().kind == MacroEvent::Enter;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind != MacroEvent::Enter;",
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
   },
   {
@@ -484,6 +649,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "        waiting_ = select ? 2 : 1;",
+   "mutated": "        waiting_ = select ? 3 : 1;",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
   },
   {
@@ -527,11 +704,47 @@
    "line": 82,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
    "original": "    if (waiting_ == 0) Flush();",
+   "mutated": "    if (waiting_ != 0) Flush();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a macro without semicolon or backslash is one piece of text",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "original": "    if (waiting_ == 0) Flush();",
    "mutated": "    if (waiting_ == 1) Flush();",
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
    "first_failing_check": "FAILED: a macro without semicolon or backslash is one piece of text",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == 1) {",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "killed_by": "extra::Sq12DraftingMacroInterpreter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 0 && pos_ > macro_.size(); }",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
    "killed_by": "extra::Sq12DraftingMacroInterpreter"
   }
  ],
@@ -554,23 +767,28 @@
   }
  ],
  "by_operator": {
-  "relational": {
-   "killed": 8,
-   "survived": 0,
-   "compile_failed": 0
-  },
   "literal-int": {
-   "killed": 6,
+   "killed": 13,
    "survived": 0,
    "compile_failed": 0
   },
-  "logical": {
-   "killed": 1,
+  "relational": {
+   "killed": 12,
    "survived": 1,
    "compile_failed": 0
   },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "negation": {
-   "killed": 7,
+   "killed": 8,
    "survived": 0,
    "compile_failed": 0
   },
@@ -607,17 +825,17 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h :: dino8::kernel::cad2d::sq12::MacroRun::WaitingForSelection() const": {
-   "killed": 2,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h :: dino8::kernel::cad2d::sq12::MacroRun::Finished() const": {
-   "killed": 1,
+   "killed": 4,
    "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h :: dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
-   "killed": 16,
+   "killed": 21,
    "survived": 0,
    "compile_failed": 0
   },
@@ -632,16 +850,16 @@
    "compile_failed": 1
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h :: dino8::kernel::cad2d::sq12::MacroRun::Advance()": {
-   "killed": 17,
-   "survived": 0,
+   "killed": 24,
+   "survived": 1,
    "compile_failed": 1
   }
  },
  "seconds": {
-  "wall_total": 185.7,
-  "per_mutant_wall": 4.2,
-  "per_mutant_worker_mean": 8.2,
-  "build_mean": 8.2,
+  "wall_total": 394.8,
+  "per_mutant_wall": 6.4,
+  "per_mutant_worker_mean": 12.7,
+  "build_mean": 12.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -654,33 +872,33 @@
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 34,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Waiting() const",
-   "operator": "relational",
-   "desc": "!= -> ==",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "original": "  bool Waiting() const { return waiting_ != 0; }",
-   "mutated": "  bool Waiting() const { return waiting_ == 0; }",
-   "build_seconds": 9.56,
+   "mutated": "  bool Waiting() const { return waiting_ != 1; }",
+   "build_seconds": 11.73,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 9.6
+   "seconds": 11.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 34,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Waiting() const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "operator": "relational",
+   "desc": "!= -> ==",
    "original": "  bool Waiting() const { return waiting_ != 0; }",
-   "mutated": "  bool Waiting() const { return waiting_ != 1; }",
-   "build_seconds": 9.8,
+   "mutated": "  bool Waiting() const { return waiting_ == 0; }",
+   "build_seconds": 11.78,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 9.83
+   "test_seconds": 0.02,
+   "seconds": 11.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -690,13 +908,13 @@
    "desc": "== -> !=",
    "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
    "mutated": "  bool WaitingForSelection() const { return waiting_ != 2; }",
-   "build_seconds": 9.03,
+   "build_seconds": 12.38,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 9.05
+   "test_seconds": 0.02,
+   "seconds": 12.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -706,13 +924,45 @@
    "desc": "2 -> 3",
    "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
    "mutated": "  bool WaitingForSelection() const { return waiting_ == 3; }",
-   "build_seconds": 9.13,
+   "build_seconds": 12.56,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "test_seconds": 0.02,
+   "seconds": 12.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::WaitingForSelection() const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
+   "mutated": "  bool WaitingForSelection() const { return waiting_ == -2; }",
+   "build_seconds": 11.68,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
    "test_seconds": 0.01,
-   "seconds": 9.17
+   "seconds": 11.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::WaitingForSelection() const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  bool WaitingForSelection() const { return waiting_ == 2; }",
+   "mutated": "  bool WaitingForSelection() const { return waiting_ == 1; }",
+   "build_seconds": 12.46,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.02,
+   "seconds": 12.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -722,13 +972,13 @@
    "desc": "== -> !=",
    "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
    "mutated": "  bool Finished() const { return waiting_ != 0 && pos_ >= macro_.size(); }",
-   "build_seconds": 8.6,
+   "build_seconds": 12.29,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
    "test_seconds": 0.01,
-   "seconds": 8.64
+   "seconds": 12.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -738,12 +988,44 @@
    "desc": "&& -> ||",
    "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
    "mutated": "  bool Finished() const { return waiting_ == 0 || pos_ >= macro_.size(); }",
-   "build_seconds": 10.18,
+   "build_seconds": 14.14,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ZOOM;\\ takes one input and finishes",
+   "test_seconds": 0.02,
+   "seconds": 14.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 1 && pos_ >= macro_.size(); }",
+   "build_seconds": 14.56,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
+   "test_seconds": 0.01,
+   "seconds": 14.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 0 && pos_ <= macro_.size(); }",
+   "build_seconds": 13.64,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 10.24
+   "test_seconds": 0.02,
+   "seconds": 13.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -753,13 +1035,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (waiting_ == 0) return false;",
    "mutated": "    if (!(waiting_ == 0)) return false;",
-   "build_seconds": 9.64,
+   "build_seconds": 12.54,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
    "test_seconds": 0.01,
-   "seconds": 9.68
+   "seconds": 12.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -769,13 +1051,45 @@
    "desc": "false -> true",
    "original": "    if (waiting_ == 0) return false;",
    "mutated": "    if (waiting_ == 0) return true;",
-   "build_seconds": 10.37,
+   "build_seconds": 12.69,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an input given to a finished macro is not taken",
-   "test_seconds": 0.01,
-   "seconds": 10.4
+   "test_seconds": 0.02,
+   "seconds": 12.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (waiting_ == 0) return false;",
+   "mutated": "    if (waiting_ != 0) return false;",
+   "build_seconds": 12.56,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "test_seconds": 0.02,
+   "seconds": 12.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (waiting_ == 0) return false;",
+   "mutated": "    if (waiting_ == 1) return false;",
+   "build_seconds": 14.77,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "test_seconds": 0.02,
+   "seconds": 14.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -785,13 +1099,13 @@
    "desc": "== -> !=",
    "original": "    if (waiting_ == 2) {",
    "mutated": "    if (waiting_ != 2) {",
-   "build_seconds": 5.89,
+   "build_seconds": 12.25,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
    "test_seconds": 0.01,
-   "seconds": 5.91
+   "seconds": 12.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -801,13 +1115,45 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (waiting_ == 2) {",
    "mutated": "    if (!(waiting_ == 2)) {",
-   "build_seconds": 7.16,
+   "build_seconds": 12.4,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
    "test_seconds": 0.01,
-   "seconds": 7.17
+   "seconds": 12.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == -2) {",
+   "build_seconds": 11.77,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
+   "test_seconds": 0.01,
+   "seconds": 11.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == 3) {",
+   "build_seconds": 13.88,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
+   "test_seconds": 0.01,
+   "seconds": 13.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -817,13 +1163,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (input.empty()) {",
    "mutated": "      if (!(input.empty())) {",
-   "build_seconds": 7.38,
+   "build_seconds": 12.43,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
-   "test_seconds": 0.02,
-   "seconds": 7.42
+   "test_seconds": 0.01,
+   "seconds": 12.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -833,13 +1179,13 @@
    "desc": "delete statement",
    "original": "        events_.push_back({MacroEvent::SelectionEnd, \"\"});",
    "mutated": "        ;",
-   "build_seconds": 9.59,
+   "build_seconds": 11.74,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty input ends the selection and the macro goes on to the last backslash, which takes one input",
-   "test_seconds": 0.01,
-   "seconds": 9.63
+   "test_seconds": 0.02,
+   "seconds": 11.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -849,13 +1195,13 @@
    "desc": "delete statement",
    "original": "        waiting_ = 0;",
    "mutated": "        ;",
-   "build_seconds": 9.29,
+   "build_seconds": 9.16,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty input ends the selection and the macro goes on to the last backslash, which takes one input",
-   "test_seconds": 0.01,
-   "seconds": 9.35
+   "test_seconds": 0.02,
+   "seconds": 9.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -865,13 +1211,13 @@
    "desc": "0 -> 1",
    "original": "        waiting_ = 0;",
    "mutated": "        waiting_ = 1;",
-   "build_seconds": 8.57,
+   "build_seconds": 11.69,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty input ends the selection and the macro goes on to the last backslash, which takes one input",
    "test_seconds": 0.01,
-   "seconds": 8.59
+   "seconds": 11.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -881,13 +1227,13 @@
    "desc": "delete statement",
    "original": "        Advance();",
    "mutated": "        ;",
-   "build_seconds": 7.31,
+   "build_seconds": 11.67,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty input ends the selection and the macro goes on to the last backslash, which takes one input",
    "test_seconds": 0.01,
-   "seconds": 7.35
+   "seconds": 11.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -897,13 +1243,13 @@
    "desc": "delete statement",
    "original": "        events_.push_back({MacroEvent::Input, input});",
    "mutated": "        ;",
-   "build_seconds": 6.86,
+   "build_seconds": 12.55,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
    "test_seconds": 0.01,
-   "seconds": 6.89
+   "seconds": 12.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -913,13 +1259,13 @@
    "desc": "true -> false",
    "original": "      return true;",
    "mutated": "      return false;",
-   "build_seconds": 7.43,
+   "build_seconds": 12.0,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: each pick is taken and the macro keeps waiting",
    "test_seconds": 0.01,
-   "seconds": 7.46
+   "seconds": 12.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -929,13 +1275,13 @@
    "desc": "delete statement",
    "original": "    events_.push_back({MacroEvent::Input, input});",
    "mutated": "    ;",
-   "build_seconds": 7.64,
+   "build_seconds": 11.9,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
    "test_seconds": 0.01,
-   "seconds": 7.67
+   "seconds": 11.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -945,13 +1291,13 @@
    "desc": "delete statement",
    "original": "    waiting_ = 0;",
    "mutated": "    ;",
-   "build_seconds": 8.4,
+   "build_seconds": 14.6,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
-   "test_seconds": 0.01,
-   "seconds": 8.44
+   "test_seconds": 0.02,
+   "seconds": 14.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -961,13 +1307,13 @@
    "desc": "0 -> 1",
    "original": "    waiting_ = 0;",
    "mutated": "    waiting_ = 1;",
-   "build_seconds": 8.79,
+   "build_seconds": 13.68,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
-   "test_seconds": 0.01,
-   "seconds": 8.84
+   "test_seconds": 0.02,
+   "seconds": 13.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -977,13 +1323,13 @@
    "desc": "delete statement",
    "original": "    Advance();",
    "mutated": "    ;",
-   "build_seconds": 7.68,
+   "build_seconds": 13.56,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
    "test_seconds": 0.01,
-   "seconds": 7.72
+   "seconds": 13.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -993,13 +1339,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 8.84,
+   "build_seconds": 15.52,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
-   "test_seconds": 0.01,
-   "seconds": 8.88
+   "test_seconds": 0.02,
+   "seconds": 15.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1009,13 +1355,13 @@
    "desc": "remove !",
    "original": "    if (!pending_.empty()) events_.push_back({MacroEvent::Text, pending_});",
    "mutated": "    if (pending_.empty()) events_.push_back({MacroEvent::Text, pending_});",
-   "build_seconds": 7.95,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 7.99
+   "test_seconds": 0.02,
+   "seconds": 14.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1025,10 +1371,10 @@
    "desc": "+= -> -=",
    "original": "    for (char c : s) w += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));",
    "mutated": "    for (char c : s) w -= static_cast<char>(std::toupper(static_cast<unsigned char>(c)));",
-   "build_seconds": 2.17,
+   "build_seconds": 3.47,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h:64:24: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
-   "seconds": 2.21
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1038,13 +1384,13 @@
    "desc": "delete statement",
    "original": "    pending_.clear();",
    "mutated": "    ;",
-   "build_seconds": 7.7,
+   "build_seconds": 13.77,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 7.73
+   "test_seconds": 0.02,
+   "seconds": 13.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1054,13 +1400,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return w;",
    "mutated": "    return {};",
-   "build_seconds": 9.18,
+   "build_seconds": 14.95,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
-   "test_seconds": 0.01,
-   "seconds": 9.21
+   "test_seconds": 0.02,
+   "seconds": 15.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1070,13 +1416,13 @@
    "desc": "< -> <=",
    "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
    "mutated": "    while (pos_ <= macro_.size() && waiting_ == 0) {",
-   "build_seconds": 7.98,
+   "build_seconds": 13.95,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
    "test_seconds": 0.01,
-   "seconds": 8.02
+   "seconds": 13.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1086,13 +1432,29 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
    "mutated": "    while (pos_ + 1 < macro_.size() && waiting_ == 0) {",
-   "build_seconds": 7.62,
+   "build_seconds": 13.93,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
+   "test_seconds": 0.02,
+   "seconds": 13.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
+   "mutated": "    while (pos_ < macro_.size() && waiting_ == 1) {",
+   "build_seconds": 15.11,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 7.67
+   "seconds": 15.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1102,29 +1464,29 @@
    "desc": "== -> !=",
    "original": "      if (c == ';') {",
    "mutated": "      if (c != ';') {",
-   "build_seconds": 7.87,
+   "build_seconds": 11.67,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 7.91
+   "seconds": 11.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 70,
+   "line": 68,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (c == ';') {",
-   "mutated": "      if (!(c == ';')) {",
-   "build_seconds": 7.41,
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    while (pos_ < macro_.size() && waiting_ == 0) {",
+   "mutated": "    while (pos_ < macro_.size() || waiting_ == 0) {",
+   "build_seconds": 13.71,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 7.42
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.8,
+   "seconds": 14.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1134,29 +1496,29 @@
    "desc": "delete statement",
    "original": "        Flush();",
    "mutated": "        ;",
-   "build_seconds": 8.47,
+   "build_seconds": 11.68,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 8.52
+   "test_seconds": 0.02,
+   "seconds": 11.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 72,
+   "line": 70,
    "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        events_.push_back({MacroEvent::Enter, \"\"});",
-   "mutated": "        ;",
-   "build_seconds": 5.28,
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c == ';') {",
+   "mutated": "      if (!(c == ';')) {",
+   "build_seconds": 12.09,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 5.32
+   "test_seconds": 0.02,
+   "seconds": 12.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1166,13 +1528,29 @@
    "desc": "== -> !=",
    "original": "      } else if (c == '\\\\') {",
    "mutated": "      } else if (c != '\\\\') {",
-   "build_seconds": 6.41,
+   "build_seconds": 12.65,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 6.42
+   "seconds": 12.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        events_.push_back({MacroEvent::Enter, \"\"});",
+   "mutated": "        ;",
+   "build_seconds": 13.01,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.01,
+   "seconds": 13.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1182,13 +1560,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      } else if (c == '\\\\') {",
    "mutated": "      } else if (!(c == '\\\\')) {",
-   "build_seconds": 9.64,
+   "build_seconds": 13.21,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 9.68
+   "seconds": 13.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1198,29 +1576,13 @@
    "desc": "delete statement",
    "original": "        Flush();",
    "mutated": "        ;",
-   "build_seconds": 8.43,
+   "build_seconds": 13.31,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: without Enter between the word and the backslash this is a single input",
    "test_seconds": 0.01,
-   "seconds": 8.47
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 75,
-   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
-   "mutated": "        const bool select = last_text_ == \"SELECT\" || !events_.empty() && events_.back().kind == MacroEvent::Enter;",
-   "build_seconds": 7.69,
-   "killed_by": "extra::Sq12DraftingMacroInterpreter",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 7.72
+   "seconds": 13.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1230,13 +1592,77 @@
    "desc": "== -> !=",
    "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
    "mutated": "        const bool select = last_text_ != \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
-   "build_seconds": 9.06,
+   "build_seconds": 12.26,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 9.1
+   "seconds": 12.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" || !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "build_seconds": 12.85,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.02,
+   "seconds": 12.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() || events_.back().kind == MacroEvent::Enter;",
+   "build_seconds": 11.93,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.02,
+   "seconds": 11.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "build_seconds": 13.48,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "test_seconds": 0.02,
+   "seconds": 13.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind == MacroEvent::Enter;",
+   "mutated": "        const bool select = last_text_ == \"SELECT\" && !events_.empty() && events_.back().kind != MacroEvent::Enter;",
+   "build_seconds": 11.21,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "test_seconds": 0.01,
+   "seconds": 11.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1246,13 +1672,13 @@
    "desc": "2 -> 1",
    "original": "        waiting_ = select ? 2 : 1;",
    "mutated": "        waiting_ = select ? 1 : 1;",
-   "build_seconds": 9.13,
+   "build_seconds": 13.83,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
-   "test_seconds": 0.01,
-   "seconds": 9.18
+   "test_seconds": 0.02,
+   "seconds": 13.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1262,13 +1688,60 @@
    "desc": "delete statement",
    "original": "        waiting_ = select ? 2 : 1;",
    "mutated": "        ;",
-   "build_seconds": 11.09,
+   "build_seconds": 12.39,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
    "test_seconds": 0.01,
-   "seconds": 11.15
+   "seconds": 12.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        waiting_ = select ? 2 : 1;",
+   "mutated": "        waiting_ = select ? 2 : -1;",
+   "build_seconds": 13.26,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 13.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "        waiting_ = select ? 2 : 1;",
+   "mutated": "        waiting_ = select ? 3 : 1;",
+   "build_seconds": 12.74,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
+   "test_seconds": 0.02,
+   "seconds": 12.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 78,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        pending_ += c;",
+   "mutated": "        ;",
+   "build_seconds": 11.31,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
+   "test_seconds": 0.01,
+   "seconds": 11.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1278,26 +1751,10 @@
    "desc": "+= -> -=",
    "original": "        pending_ += c;",
    "mutated": "        pending_ -= c;",
-   "build_seconds": 2.22,
+   "build_seconds": 3.43,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h:78:18: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char\u2019)",
-   "seconds": 2.25
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 78,
-   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        pending_ += c;",
-   "mutated": "        ;",
-   "build_seconds": 10.62,
-   "killed_by": "extra::Sq12DraftingMacroInterpreter",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: LINE;\\ : LINE and Enter are sent, then the macro waits for one input",
-   "test_seconds": 0.01,
-   "seconds": 10.66
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1307,13 +1764,13 @@
    "desc": "delete statement",
    "original": "        last_text_ = Word(pending_);",
    "mutated": "        ;",
-   "build_seconds": 9.14,
+   "build_seconds": 14.74,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after SELECT; the backslash waits for a selection",
-   "test_seconds": 0.01,
-   "seconds": 9.18
+   "test_seconds": 0.02,
+   "seconds": 14.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1323,13 +1780,29 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (waiting_ == 0) Flush();",
    "mutated": "    if (!(waiting_ == 0)) Flush();",
-   "build_seconds": 9.49,
+   "build_seconds": 14.63,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a macro without semicolon or backslash is one piece of text",
-   "test_seconds": 0.02,
-   "seconds": 9.53
+   "test_seconds": 0.01,
+   "seconds": 14.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Advance()",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (waiting_ == 0) Flush();",
+   "mutated": "    if (waiting_ != 0) Flush();",
+   "build_seconds": 12.43,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a macro without semicolon or backslash is one piece of text",
+   "test_seconds": 0.01,
+   "seconds": 12.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -1339,13 +1812,45 @@
    "desc": "0 -> 1",
    "original": "    if (waiting_ == 0) Flush();",
    "mutated": "    if (waiting_ == 1) Flush();",
-   "build_seconds": 9.55,
+   "build_seconds": 14.26,
    "killed_by": "extra::Sq12DraftingMacroInterpreter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a macro without semicolon or backslash is one piece of text",
    "test_seconds": 0.01,
-   "seconds": 9.6
+   "seconds": 14.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Provide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "    if (waiting_ == 2) {",
+   "mutated": "    if (waiting_ == 1) {",
+   "build_seconds": 13.14,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the input is taken, Enter follows, the second backslash waits",
+   "test_seconds": 0.03,
+   "seconds": 13.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::MacroRun::Finished() const",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  bool Finished() const { return waiting_ == 0 && pos_ >= macro_.size(); }",
+   "mutated": "  bool Finished() const { return waiting_ == 0 && pos_ > macro_.size(); }",
+   "build_seconds": 14.23,
+   "killed_by": "extra::Sq12DraftingMacroInterpreter",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the second input is taken, the final Enter is sent and the macro is finished",
+   "test_seconds": 0.02,
+   "seconds": 14.28
   }
  ]
 }

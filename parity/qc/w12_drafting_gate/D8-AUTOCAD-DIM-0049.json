@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"
  ],
- "commit": "a00a9d12cd50b33d2d283e3d69f5c8dde7152c60",
+ "commit": "7631863fa2e60efbfab13baa7ae8962f0f885c4a",
  "seed": "1",
  "executed_line_count": 46,
  "candidate_mutants": 61,
  "baseline": {
   "extra::Sq12DraftingRotatedLinearDimension": {
-   "seconds": 0.01,
-   "checks_ok": 19,
+   "seconds": 0.0,
+   "checks_ok": 20,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -23,37 +23,15 @@
    ]
   }
  },
- "mutants_tried": 44,
- "killed": 42,
- "survived": 1,
- "compile_failed": 1,
- "timeout_killed": 0,
+ "mutants_tried": 56,
+ "killed": 54,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 1,
  "crash_killed": 1,
- "kill_rate": 0.9767,
- "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 338,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
-   "original": "    text_ = undo_.back().text;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 24,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "operator": "arith",
-   "desc": "- -> +",
-   "tag": "check",
-   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 24,
@@ -64,6 +42,18 @@
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -140,6 +130,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 27,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
+   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x / b.x + a.y * b.y; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 327,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetAngle(double)",
    "original": "    undo_.push_back({angle_, text_, has_text_});",
@@ -164,18 +166,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 332,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    text_ = t;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
-   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 331,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "    undo_.push_back({angle_, text_, has_text_});",
@@ -184,6 +174,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the text only",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 332,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    text_ = t;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -248,14 +250,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 340,
+   "line": 338,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
-   "original": "    undo_.pop_back();",
+   "original": "    text_ = undo_.back().text;",
    "mutated": "    ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
+   "first_failing_check": "FAILED: undo of a second text brings back the first text, then the measurement",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -268,6 +270,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the text only",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 340,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
+   "original": "    undo_.pop_back();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -308,6 +322,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 343,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "  RotatedDimResult Place(P2 at, int decimals = 4) const {",
+   "mutated": "  RotatedDimResult Place(P2 at, int decimals = 5) const {",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 345,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
    "original": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0) { r.error = \"the extension line origins coincide\"; return r; }",
@@ -332,6 +358,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 345,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0) { r.error = \"the extension line origins coincide\"; return r; }",
+   "mutated": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 1) { r.error = \"the extension line origins coincide\"; return r; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: two origins at the same point are refused",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 346,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
    "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
@@ -352,6 +390,42 @@
    "desc": "insert unary minus before 180.0",
    "tag": "check",
    "first_failing_check": "FAILED: angle 30: measures 4.9641",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg - angle_, a = dir * kPi / 180.0;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi * 180.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -428,24 +502,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 357,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
-   "original": "      r.text = m;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 356,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
    "original": "    if (!has_text_) {",
    "mutated": "    if (has_text_) {",
    "operator": "negation",
    "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 357,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "      r.text = m;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
@@ -476,6 +550,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 360,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "      for (size_t i = 0; i < text_.size();) {",
+   "mutated": "      for (size_t i = 0; i + 1 < text_.size();) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override without <> replaces the text",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 360,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "      for (size_t i = 0; i < text_.size();) {",
+   "mutated": "      for (size_t i = 0; i > text_.size();) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 361,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
    "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
@@ -496,6 +594,42 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") != 0) { t += m; i += 2; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += -2; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 3; }",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: every <> is replaced",
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension"
   },
   {
@@ -550,6 +684,14 @@
  "compile_failures": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t -= m; i += 2; }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h:361:49: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 362,
    "operator": "arith",
    "desc": "+= -> -=",
@@ -559,13 +701,13 @@
  ],
  "by_operator": {
   "arith": {
-   "killed": 9,
+   "killed": 12,
    "survived": 0,
-   "compile_failed": 1
+   "compile_failed": 2
   },
   "delete-statement": {
-   "killed": 16,
-   "survived": 1,
+   "killed": 17,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -579,17 +721,27 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 3,
+   "killed": 6,
    "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 3,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "relational": {
-   "killed": 2,
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
@@ -616,7 +768,7 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 2,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
@@ -631,22 +783,22 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::RotatedDimension::Undo()": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const": {
-   "killed": 22,
+   "killed": 32,
    "survived": 0,
-   "compile_failed": 1
+   "compile_failed": 2
   }
  },
  "seconds": {
-  "wall_total": 244.2,
-  "per_mutant_wall": 5.5,
-  "per_mutant_worker_mean": 11.0,
-  "build_mean": 11.0,
-  "test_mean": 0.0,
+  "wall_total": 335.5,
+  "per_mutant_wall": 6.0,
+  "per_mutant_worker_mean": 11.9,
+  "build_mean": 11.5,
+  "test_mean": 0.4,
   "baseline_tests": 0.0,
   "jobs": 2
  },
@@ -661,14 +813,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 9.75,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "build_seconds": 2.71,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 9.79
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "test_seconds": 0.02,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -677,14 +829,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 11.41,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.01,
-   "seconds": 11.45
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
+   "test_seconds": 0.02,
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -694,13 +846,13 @@
    "desc": "+ -> -",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
    "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 10.73,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 10.76
+   "test_seconds": 0.02,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -710,13 +862,13 @@
    "desc": "+ -> -",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
    "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 10.95,
+   "build_seconds": 2.62,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.03,
-   "seconds": 11.0
+   "test_seconds": 0.02,
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -726,13 +878,13 @@
    "desc": "* -> /",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
    "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
-   "build_seconds": 9.64,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.01,
-   "seconds": 9.68
+   "seconds": 2.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -742,13 +894,13 @@
    "desc": "* -> /",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
    "mutated": "inline P2 Mul(double k, P2 a) { return {k * a.x, k / a.y}; }",
-   "build_seconds": 10.43,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 10.46
+   "test_seconds": 0.02,
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -758,13 +910,13 @@
    "desc": "* -> /",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
    "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
-   "build_seconds": 11.43,
+   "build_seconds": 2.29,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.01,
-   "seconds": 11.48
+   "seconds": 2.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -774,13 +926,29 @@
    "desc": "+ -> -",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
    "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x - a.y * b.y; }",
-   "build_seconds": 10.32,
+   "build_seconds": 2.15,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.02,
-   "seconds": 10.37
+   "test_seconds": 0.01,
+   "seconds": 2.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 27,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
+   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x / b.x + a.y * b.y; }",
+   "build_seconds": 12.25,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "test_seconds": 0.01,
+   "seconds": 12.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -790,13 +958,13 @@
    "desc": "delete statement",
    "original": "    undo_.push_back({angle_, text_, has_text_});",
    "mutated": "    ;",
-   "build_seconds": 11.0,
+   "build_seconds": 12.67,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
    "test_seconds": 0.01,
-   "seconds": 11.03
+   "seconds": 12.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -806,29 +974,13 @@
    "desc": "delete statement",
    "original": "    angle_ = deg;",
    "mutated": "    ;",
-   "build_seconds": 10.3,
+   "build_seconds": 12.93,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "test_seconds": 0.02,
-   "seconds": 10.34
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 332,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    text_ = t;",
-   "mutated": "    ;",
-   "build_seconds": 9.63,
-   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.01,
-   "seconds": 9.65
+   "seconds": 12.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -838,13 +990,29 @@
    "desc": "delete statement",
    "original": "    undo_.push_back({angle_, text_, has_text_});",
    "mutated": "    ;",
-   "build_seconds": 11.02,
+   "build_seconds": 14.49,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the text only",
-   "test_seconds": 0.01,
-   "seconds": 11.06
+   "test_seconds": 0.02,
+   "seconds": 14.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 332,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    text_ = t;",
+   "mutated": "    ;",
+   "build_seconds": 12.53,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "test_seconds": 0.02,
+   "seconds": 12.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -854,13 +1022,13 @@
    "desc": "delete statement",
    "original": "    has_text_ = true;",
    "mutated": "    ;",
-   "build_seconds": 7.85,
+   "build_seconds": 13.41,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
-   "test_seconds": 0.01,
-   "seconds": 7.9
+   "test_seconds": 0.02,
+   "seconds": 13.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -870,13 +1038,13 @@
    "desc": "true -> false",
    "original": "    has_text_ = true;",
    "mutated": "    has_text_ = false;",
-   "build_seconds": 7.98,
+   "build_seconds": 11.97,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.01,
-   "seconds": 8.01
+   "seconds": 12.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -886,13 +1054,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (undo_.empty()) return false;",
    "mutated": "    if (!(undo_.empty())) return false;",
-   "build_seconds": 10.05,
+   "build_seconds": 12.77,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.0,
-   "seconds": 10.07
+   "test_seconds": 0.01,
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -902,28 +1070,13 @@
    "desc": "false -> true",
    "original": "    if (undo_.empty()) return false;",
    "mutated": "    if (undo_.empty()) return true;",
-   "build_seconds": 9.97,
+   "build_seconds": 12.81,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: nothing to undo at first",
    "test_seconds": 0.01,
-   "seconds": 9.99
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 338,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    text_ = undo_.back().text;",
-   "mutated": "    ;",
-   "build_seconds": 11.25,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 11.32
+   "seconds": 12.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -933,29 +1086,29 @@
    "desc": "delete statement",
    "original": "    angle_ = undo_.back().angle;",
    "mutated": "    ;",
-   "build_seconds": 11.93,
+   "build_seconds": 13.82,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
    "test_seconds": 0.02,
-   "seconds": 11.96
+   "seconds": 13.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 340,
+   "line": 338,
    "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "    undo_.pop_back();",
+   "original": "    text_ = undo_.back().text;",
    "mutated": "    ;",
-   "build_seconds": 10.51,
+   "build_seconds": 13.3,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
-   "test_seconds": 0.01,
-   "seconds": 10.54
+   "first_failing_check": "FAILED: undo of a second text brings back the first text, then the measurement",
+   "test_seconds": 0.02,
+   "seconds": 13.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -965,13 +1118,29 @@
    "desc": "delete statement",
    "original": "    has_text_ = undo_.back().has_text;",
    "mutated": "    ;",
-   "build_seconds": 11.56,
+   "build_seconds": 15.03,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the text only",
+   "test_seconds": 0.02,
+   "seconds": 15.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 340,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Undo()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    undo_.pop_back();",
+   "mutated": "    ;",
+   "build_seconds": 14.4,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: undo takes back the angle; then nothing is left",
    "test_seconds": 0.01,
-   "seconds": 11.62
+   "seconds": 14.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -981,13 +1150,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 9.3,
+   "build_seconds": 13.34,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: undo takes back the text only",
    "test_seconds": 0.01,
-   "seconds": 9.41
+   "seconds": 13.37
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -997,13 +1166,13 @@
    "desc": "4 -> 3",
    "original": "  RotatedDimResult Place(P2 at, int decimals = 4) const {",
    "mutated": "  RotatedDimResult Place(P2 at, int decimals = 3) const {",
-   "build_seconds": 10.89,
+   "build_seconds": 13.27,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.01,
-   "seconds": 10.99
+   "test_seconds": 0.02,
+   "seconds": 13.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1013,13 +1182,29 @@
    "desc": "insert unary minus before 4",
    "original": "  RotatedDimResult Place(P2 at, int decimals = 4) const {",
    "mutated": "  RotatedDimResult Place(P2 at, int decimals = -4) const {",
-   "build_seconds": 9.04,
+   "build_seconds": 13.65,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "test_seconds": 0.02,
+   "seconds": 13.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 343,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "original": "  RotatedDimResult Place(P2 at, int decimals = 4) const {",
+   "mutated": "  RotatedDimResult Place(P2 at, int decimals = 5) const {",
+   "build_seconds": 13.87,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.01,
-   "seconds": 9.7
+   "seconds": 13.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1029,13 +1214,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0) { r.error = \"the extension line origins coincide\"; return r; }",
    "mutated": "    if (!(mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0)) { r.error = \"the extension line origins coincide\"; return r; }",
-   "build_seconds": 10.11,
+   "build_seconds": 13.08,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.01,
-   "seconds": 10.21
+   "seconds": 13.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1045,13 +1230,29 @@
    "desc": "== -> !=",
    "original": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0) { r.error = \"the extension line origins coincide\"; return r; }",
    "mutated": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) != 0) { r.error = \"the extension line origins coincide\"; return r; }",
-   "build_seconds": 8.43,
+   "build_seconds": 11.99,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "test_seconds": 0.02,
+   "seconds": 12.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 345,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 0) { r.error = \"the extension line origins coincide\"; return r; }",
+   "mutated": "    if (mdetail::Norm(mdetail::Sub(o0_, o1_)) == 1) { r.error = \"the extension line origins coincide\"; return r; }",
+   "build_seconds": 13.35,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two origins at the same point are refused",
    "test_seconds": 0.01,
-   "seconds": 8.46
+   "seconds": 13.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1061,13 +1262,13 @@
    "desc": "* -> /",
    "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
    "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir / kPi / 180.0;",
-   "build_seconds": 9.17,
+   "build_seconds": 15.2,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
    "test_seconds": 0.02,
-   "seconds": 9.21
+   "seconds": 15.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1077,13 +1278,61 @@
    "desc": "insert unary minus before 180.0",
    "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
    "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / -180.0;",
-   "build_seconds": 12.48,
+   "build_seconds": 15.24,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 30: measures 4.9641",
+   "test_seconds": 0.02,
+   "seconds": 15.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 360.0;",
+   "build_seconds": 13.89,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
    "test_seconds": 0.01,
-   "seconds": 12.53
+   "seconds": 13.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg - angle_, a = dir * kPi / 180.0;",
+   "build_seconds": 15.78,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
+   "test_seconds": 0.02,
+   "seconds": 15.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 346,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi / 180.0;",
+   "mutated": "    const double dir = ucs_.angle_deg + angle_, a = dir * kPi * 180.0;",
+   "build_seconds": 12.63,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
+   "test_seconds": 0.01,
+   "seconds": 12.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1093,13 +1342,13 @@
    "desc": "remove unary minus",
    "original": "    const P2 u{std::cos(a), std::sin(a)}, n{-std::sin(a), std::cos(a)};",
    "mutated": "    const P2 u{std::cos(a), std::sin(a)}, n{std::sin(a), std::cos(a)};",
-   "build_seconds": 12.82,
+   "build_seconds": 14.74,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: each extension line is at a right angle to the dimension line",
    "test_seconds": 0.02,
-   "seconds": 12.88
+   "seconds": 14.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1109,13 +1358,13 @@
    "desc": "delete statement",
    "original": "    r.direction_deg = dir;",
    "mutated": "    ;",
-   "build_seconds": 12.52,
+   "build_seconds": 15.72,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 90: measures 3, feet (2,0) and (2,3)",
-   "test_seconds": 0.01,
-   "seconds": 12.55
+   "test_seconds": 0.02,
+   "seconds": 15.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1125,13 +1374,13 @@
    "desc": "delete statement",
    "original": "    r.measured = std::fabs(mdetail::Dot2(mdetail::Sub(o1_, o0_), u));",
    "mutated": "    ;",
-   "build_seconds": 12.89,
+   "build_seconds": 14.45,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.02,
-   "seconds": 12.94
+   "test_seconds": 0.01,
+   "seconds": 14.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1141,13 +1390,13 @@
    "desc": "delete statement",
    "original": "    r.foot0 = foot(o0_);",
    "mutated": "    ;",
-   "build_seconds": 12.36,
+   "build_seconds": 13.51,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.01,
-   "seconds": 12.38
+   "test_seconds": 0.02,
+   "seconds": 13.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1157,13 +1406,13 @@
    "desc": "delete statement",
    "original": "    r.foot1 = foot(o1_);",
    "mutated": "    ;",
-   "build_seconds": 13.69,
+   "build_seconds": 14.14,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.02,
-   "seconds": 13.74
+   "test_seconds": 0.01,
+   "seconds": 14.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1173,29 +1422,13 @@
    "desc": "delete statement",
    "original": "    std::snprintf(b, sizeof b, \"%.*f\", decimals, r.measured);",
    "mutated": "    ;",
-   "build_seconds": 7.08,
+   "build_seconds": 14.17,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.02,
-   "seconds": 7.12
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 357,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      r.text = m;",
-   "mutated": "      ;",
-   "build_seconds": 10.67,
-   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.0,
-   "seconds": 10.69
+   "seconds": 14.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1205,13 +1438,29 @@
    "desc": "remove !",
    "original": "    if (!has_text_) {",
    "mutated": "    if (has_text_) {",
-   "build_seconds": 13.35,
+   "build_seconds": 13.61,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
+   "test_seconds": 0.01,
+   "seconds": 13.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 357,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      r.text = m;",
+   "mutated": "      ;",
+   "build_seconds": 12.85,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.02,
-   "seconds": 13.4
+   "seconds": 12.87
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1221,13 +1470,13 @@
    "desc": "< -> <=",
    "original": "      for (size_t i = 0; i < text_.size();) {",
    "mutated": "      for (size_t i = 0; i <= text_.size();) {",
-   "build_seconds": 9.5,
+   "build_seconds": 12.02,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
-   "test_seconds": 0.02,
-   "seconds": 9.54
+   "test_seconds": 0.01,
+   "seconds": 12.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1237,13 +1486,45 @@
    "desc": "0 -> 1",
    "original": "      for (size_t i = 0; i < text_.size();) {",
    "mutated": "      for (size_t i = 1; i < text_.size();) {",
-   "build_seconds": 13.17,
+   "build_seconds": 12.37,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "test_seconds": 0.01,
+   "seconds": 12.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 360,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (size_t i = 0; i < text_.size();) {",
+   "mutated": "      for (size_t i = 0; i + 1 < text_.size();) {",
+   "build_seconds": 11.88,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override without <> replaces the text",
+   "test_seconds": 0.01,
+   "seconds": 11.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 360,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (size_t i = 0; i < text_.size();) {",
+   "mutated": "      for (size_t i = 0; i > text_.size();) {",
+   "build_seconds": 13.85,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.02,
-   "seconds": 13.23
+   "seconds": 13.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1253,26 +1534,13 @@
    "desc": "2 -> 1",
    "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
    "mutated": "        if (text_.compare(i, 1, \"<>\") == 0) { t += m; i += 2; }",
-   "build_seconds": 14.84,
+   "build_seconds": 11.96,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.01,
-   "seconds": 14.88
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 362,
-   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "        else t += text_[i++];",
-   "mutated": "        else t -= text_[i++];",
-   "build_seconds": 3.55,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h:362:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const __gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type\u2019 {aka \u2018const char\u2019})",
-   "seconds": 3.59
+   "seconds": 12.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1282,13 +1550,87 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
    "mutated": "        if (!(text_.compare(i, 2, \"<>\") == 0)) { t += m; i += 2; }",
-   "build_seconds": 13.55,
+   "build_seconds": 12.81,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.02,
-   "seconds": 13.61
+   "seconds": 12.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t -= m; i += 2; }",
+   "build_seconds": 3.68,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h:361:49: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") != 0) { t += m; i += 2; }",
+   "build_seconds": 13.81,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an override with <> shows the measurement in place",
+   "test_seconds": 0.01,
+   "seconds": 13.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += -2; }",
+   "build_seconds": 12.59,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.43,
+   "seconds": 33.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 362,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        else t += text_[i++];",
+   "mutated": "        else t -= text_[i++];",
+   "build_seconds": 3.31,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h:362:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const __gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type\u2019 {aka \u2018const char\u2019})",
+   "seconds": 3.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 361,
+   "function": "dino8::kernel::cad2d::sq12::RotatedDimension::Place(dino8::kernel::cad2d::P2, int) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 2; }",
+   "mutated": "        if (text_.compare(i, 2, \"<>\") == 0) { t += m; i += 3; }",
+   "build_seconds": 13.84,
+   "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: every <> is replaced",
+   "test_seconds": 0.02,
+   "seconds": 13.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1298,13 +1640,13 @@
    "desc": "delete statement",
    "original": "      r.text = t;",
    "mutated": "      ;",
-   "build_seconds": 13.23,
+   "build_seconds": 13.85,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an override with <> shows the measurement in place",
    "test_seconds": 0.01,
-   "seconds": 13.27
+   "seconds": 13.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1314,13 +1656,13 @@
    "desc": "delete statement",
    "original": "    r.ok = true;",
    "mutated": "    ;",
-   "build_seconds": 16.13,
+   "build_seconds": 14.37,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
-   "test_seconds": 0.01,
-   "seconds": 16.17
+   "test_seconds": 0.02,
+   "seconds": 14.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1330,13 +1672,13 @@
    "desc": "true -> false",
    "original": "    r.ok = true;",
    "mutated": "    r.ok = false;",
-   "build_seconds": 13.35,
+   "build_seconds": 12.16,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.02,
-   "seconds": 13.4
+   "seconds": 12.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1346,13 +1688,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 12.98,
+   "build_seconds": 12.1,
    "killed_by": "extra::Sq12DraftingRotatedLinearDimension",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0: measures 4, feet (0,5) and (4,5), text 4.0000",
    "test_seconds": 0.01,
-   "seconds": 13.04
+   "seconds": 12.14
   }
  ]
 }

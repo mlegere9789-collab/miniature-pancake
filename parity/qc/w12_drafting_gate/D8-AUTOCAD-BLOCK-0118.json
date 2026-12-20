@@ -8,13 +8,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"
  ],
- "commit": "39b442bde8210b9e9259202bb0c2f7e4da86675b",
+ "commit": "40ffaf54f8d9ec79c9a8c36bfdefa2b855132c30",
  "seed": "1",
  "executed_line_count": 12,
  "candidate_mutants": 29,
  "baseline": {
   "extra::Sq12DraftingBlockStretchAction": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -23,25 +23,27 @@
    ]
   }
  },
- "mutants_tried": 11,
- "killed": 10,
- "survived": 1,
+ "mutants_tried": 22,
+ "killed": 22,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9091,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 200,
-   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
-   "original": "    if (!o.selected) continue;",
-   "mutated": "    if (!o.selected) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  }
- ],
- "kills": [
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  const double a = dir_deg * kPi / 180.0;",
+   "mutated": "  const double a = dir_deg * kPi / -180.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 187,
@@ -59,9 +61,9 @@
    "line": 189,
    "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
    "original": "  const double a = dir_deg * kPi / 180.0;",
-   "mutated": "  const double a = dir_deg * kPi / -180.0;",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 180.0",
+   "mutated": "  const double a = dir_deg * kPi * 180.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "killed_by": "extra::Sq12DraftingBlockStretchAction"
@@ -74,6 +76,18 @@
    "mutated": "  const double a = dir_deg * kPi / 360.0;",
    "operator": "literal-float",
    "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  const double a = dir_deg * kPi / 180.0;",
+   "mutated": "  const double a = dir_deg / kPi / 180.0;",
+   "operator": "arith",
+   "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "killed_by": "extra::Sq12DraftingBlockStretchAction"
@@ -104,6 +118,54 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 1};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value + old_value) * std::sin(a), 0};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value + old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) / std::sin(a), 0};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 192,
    "function": "dino8::kernel::cad2d::sq12::StretchDisplacementXY(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
    "original": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 0}; }",
@@ -124,6 +186,30 @@
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: XY: X and Y change only",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementXY(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 0}; }",
+   "mutated": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x + p_old.x, p_new.y - p_old.y, 0}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: X and Y change only",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "original": "    if (!o.selected) continue;",
+   "mutated": "    if (!o.selected) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
    "killed_by": "extra::Sq12DraftingBlockStretchAction"
   },
   {
@@ -161,17 +247,65 @@
    "tag": "check",
    "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
    "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (!(p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy)) p = p + d;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p - d;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y >= hy) p = p + d;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x < hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: points on the four frame edges move",
+   "killed_by": "extra::Sq12DraftingBlockStretchAction"
   }
  ],
  "compile_failures": [],
  "by_operator": {
-  "arith": {
-   "killed": 3,
+  "unary-minus": {
+   "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
-  "unary-minus": {
-   "killed": 1,
+  "arith": {
+   "killed": 10,
    "survived": 0,
    "compile_failed": 0
   },
@@ -186,22 +320,22 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 1,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 1,
-   "compile_failed": 0
-  },
-  "negation": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "relational": {
-   "killed": 1,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
@@ -212,32 +346,32 @@
   }
  },
  "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::StretchDisplacementPoint(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
-  "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)": {
-   "killed": 4,
-   "survived": 0,
-   "compile_failed": 0
-  },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::StretchDisplacementXY(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
-   "killed": 2,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 48.1,
-  "per_mutant_wall": 4.4,
-  "per_mutant_worker_mean": 8.4,
-  "build_mean": 8.3,
+  "wall_total": 145.6,
+  "per_mutant_wall": 6.6,
+  "per_mutant_worker_mean": 13.2,
+  "build_mean": 13.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -248,35 +382,51 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 187,
-   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementPoint(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "inline V3 StretchDisplacementPoint(V3 p_old, V3 p_new) { return p_new - p_old; }",
-   "mutated": "inline V3 StretchDisplacementPoint(V3 p_old, V3 p_new) { return p_new + p_old; }",
-   "build_seconds": 8.94,
-   "killed_by": "extra::Sq12DraftingBlockStretchAction",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a point parameter gives the vector between its positions, Z included",
-   "test_seconds": 0.01,
-   "seconds": 9.0
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 189,
    "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
    "operator": "unary-minus",
    "desc": "insert unary minus before 180.0",
    "original": "  const double a = dir_deg * kPi / 180.0;",
    "mutated": "  const double a = dir_deg * kPi / -180.0;",
-   "build_seconds": 9.98,
+   "build_seconds": 14.76,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "test_seconds": 0.01,
-   "seconds": 10.0
+   "seconds": 14.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 187,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementPoint(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline V3 StretchDisplacementPoint(V3 p_old, V3 p_new) { return p_new - p_old; }",
+   "mutated": "inline V3 StretchDisplacementPoint(V3 p_old, V3 p_new) { return p_new + p_old; }",
+   "build_seconds": 14.98,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point parameter gives the vector between its positions, Z included",
+   "test_seconds": 0.01,
+   "seconds": 15.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double a = dir_deg * kPi / 180.0;",
+   "mutated": "  const double a = dir_deg * kPi * 180.0;",
+   "build_seconds": 13.64,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.01,
+   "seconds": 13.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -286,13 +436,29 @@
    "desc": "180.0 -> 360.0",
    "original": "  const double a = dir_deg * kPi / 180.0;",
    "mutated": "  const double a = dir_deg * kPi / 360.0;",
-   "build_seconds": 8.02,
+   "build_seconds": 14.34,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.02,
+   "seconds": 14.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double a = dir_deg * kPi / 180.0;",
+   "mutated": "  const double a = dir_deg / kPi / 180.0;",
+   "build_seconds": 12.15,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "test_seconds": 0.01,
-   "seconds": 8.05
+   "seconds": 12.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -302,13 +468,13 @@
    "desc": "* -> /",
    "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
    "mutated": "  return {(new_value - old_value) / std::cos(a), (new_value - old_value) * std::sin(a), 0};",
-   "build_seconds": 8.23,
+   "build_seconds": 12.79,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "test_seconds": 0.01,
-   "seconds": 8.26
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -318,13 +484,77 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
    "mutated": "  return {};",
-   "build_seconds": 7.12,
+   "build_seconds": 13.07,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
    "test_seconds": 0.01,
-   "seconds": 7.14
+   "seconds": 13.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 1};",
+   "build_seconds": 12.91,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.01,
+   "seconds": 12.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value + old_value) * std::sin(a), 0};",
+   "build_seconds": 12.57,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.02,
+   "seconds": 12.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value + old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "build_seconds": 12.86,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.01,
+   "seconds": 12.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementAlong(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) * std::sin(a), 0};",
+   "mutated": "  return {(new_value - old_value) * std::cos(a), (new_value - old_value) / std::sin(a), 0};",
+   "build_seconds": 12.82,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: linear or polar: (new - old) along the direction; shrinking goes backwards",
+   "test_seconds": 0.03,
+   "seconds": 12.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -334,13 +564,13 @@
    "desc": "0 -> 1",
    "original": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 0}; }",
    "mutated": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 1}; }",
-   "build_seconds": 8.05,
+   "build_seconds": 13.41,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: XY: X and Y change only",
    "test_seconds": 0.01,
-   "seconds": 8.07
+   "seconds": 13.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -350,13 +580,29 @@
    "desc": "- -> +",
    "original": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 0}; }",
    "mutated": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y + p_old.y, 0}; }",
-   "build_seconds": 9.03,
+   "build_seconds": 12.45,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: XY: X and Y change only",
    "test_seconds": 0.01,
-   "seconds": 9.06
+   "seconds": 12.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq12::StretchDisplacementXY(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x - p_old.x, p_new.y - p_old.y, 0}; }",
+   "mutated": "inline V3 StretchDisplacementXY(V3 p_old, V3 p_new) { return {p_new.x + p_old.x, p_new.y - p_old.y, 0}; }",
+   "build_seconds": 12.03,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: XY: X and Y change only",
+   "test_seconds": 0.02,
+   "seconds": 12.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -366,12 +612,13 @@
    "desc": "continue -> break",
    "original": "    if (!o.selected) continue;",
    "mutated": "    if (!o.selected) break;",
-   "build_seconds": 9.05,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 9.09
+   "build_seconds": 12.01,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "test_seconds": 0.02,
+   "seconds": 12.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -381,13 +628,13 @@
    "desc": "remove !",
    "original": "    if (!o.selected) continue;",
    "mutated": "    if (o.selected) continue;",
-   "build_seconds": 8.11,
+   "build_seconds": 11.83,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
    "test_seconds": 0.01,
-   "seconds": 8.13
+   "seconds": 11.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -397,13 +644,13 @@
    "desc": "<= -> <",
    "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
    "mutated": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y < hy) p = p + d;",
-   "build_seconds": 8.48,
+   "build_seconds": 12.49,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: points on the four frame edges move",
-   "test_seconds": 0.01,
-   "seconds": 8.51
+   "test_seconds": 0.02,
+   "seconds": 12.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -413,13 +660,77 @@
    "desc": "&& -> ||",
    "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
    "mutated": "      if (p.x >= lx || p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
-   "build_seconds": 6.69,
+   "build_seconds": 12.33,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "test_seconds": 0.02,
+   "seconds": 12.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (!(p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy)) p = p + d;",
+   "build_seconds": 14.08,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "test_seconds": 0.02,
+   "seconds": 14.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p - d;",
+   "build_seconds": 13.6,
    "killed_by": "extra::Sq12DraftingBlockStretchAction",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
    "test_seconds": 0.01,
-   "seconds": 6.73
+   "seconds": 13.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y >= hy) p = p + d;",
+   "build_seconds": 14.48,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossing object stretches (one end moves), the object inside moves, the unselected one stays",
+   "test_seconds": 0.01,
+   "seconds": 14.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq12::StretchAction(std::vector<dino8::kernel::cad2d::sq12::StretchObject, std::allocator<dino8::kernel::cad2d::sq12::StretchObject> >&, dino8::kernel::cad2d::sq12::StretchFrame const&, dino8::kernel::cad2d::V3)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "      if (p.x >= lx && p.x <= hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "mutated": "      if (p.x >= lx && p.x < hx && p.y >= ly && p.y <= hy) p = p + d;",
+   "build_seconds": 14.1,
+   "killed_by": "extra::Sq12DraftingBlockStretchAction",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: points on the four frame edges move",
+   "test_seconds": 0.02,
+   "seconds": 14.14
   }
  ]
 }

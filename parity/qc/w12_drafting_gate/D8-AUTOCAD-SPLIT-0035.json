@@ -10,7 +10,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h"
  ],
- "commit": "4d1ee54b8789daad39c884fc4f08198ebe3c8dd7",
+ "commit": "0919f7b0dad46ee5d79efa140d2473c7711cce6b",
  "seed": "1",
  "executed_line_count": 131,
  "candidate_mutants": 379,
@@ -26,7 +26,7 @@
   },
   "extra::Sq12DraftingSelectFenceAndPolygons": {
    "seconds": 0.01,
-   "checks_ok": 9,
+   "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -35,7 +35,7 @@
   },
   "extra::Sq12DraftingSelectModes": {
    "seconds": 0.01,
-   "checks_ok": 30,
+   "checks_ok": 31,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -44,12 +44,12 @@
   }
  },
  "mutants_tried": 60,
- "killed": 53,
- "survived": 7,
+ "killed": 58,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8833,
+ "kill_rate": 0.9667,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -59,51 +59,6 @@
    "mutated": "  if (std::fabs(Cr(a, b, p)) > 1e-12 * (1 + std::hypot(b.x + a.x, b.y - a.y))) return false;",
    "operator": "arith",
    "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 34,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::SegsMeet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
-   "mutated": "  if (((d1 > 0 && d2 > 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
-   "operator": "relational",
-   "desc": "< -> >"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 40,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::SegsCross(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));",
-   "mutated": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 <= 0 && d4 > 0));",
-   "operator": "relational",
-   "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 92,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Touches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "original": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, true); }",
-   "mutated": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, false); }",
-   "operator": "bool-literal",
-   "desc": "true -> false"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 109,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Add(dino8::kernel::cad2d::sq12::SelObject const&)",
-   "original": "    return static_cast<int>(objs_.size());",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 148,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Pick(dino8::kernel::cad2d::P2, double, bool)",
-   "original": "  bool Pick(P2 p, double aperture, bool shift = false) {",
-   "mutated": "  bool Pick(P2 p, double aperture, bool shift = true) {",
-   "operator": "bool-literal",
-   "desc": "false -> true"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -142,6 +97,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::SegsMeet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
+   "mutated": "  if (((d1 > 0 && d2 > 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing: the line that touches only the left edge is taken (and the line inside)",
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 35,
    "function": "dino8::kernel::cad2d::sq12::sdetail::SegsMeet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  return OnSeg(c, a, b) || OnSeg(d, a, b) || OnSeg(a, c, d) || OnSeg(b, c, d);",
@@ -150,6 +117,18 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::SegsCross(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));",
+   "mutated": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 <= 0 && d4 > 0));",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window: lines that end exactly on the window edge from inside are taken, the line that goes through the edge is not",
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
   },
   {
@@ -221,7 +200,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
+   "first_failing_check": "FAILED: WPolygon, outline written clockwise: the same line is taken, the one through the edge is not",
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
   },
   {
@@ -286,24 +265,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 85,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "original": "    return true;",
-   "mutated": "    return false;",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 81,
    "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
    "original": "  if (o.kind == SelObject::Line) {",
    "mutated": "  if (!(o.kind == SelObject::Line)) {",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 85,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "killed_by": "extra::Sq12DraftingSelectBoxAuto"
@@ -322,6 +301,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Touches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, true); }",
+   "mutated": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, false); }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing: the line that touches only the left edge is taken (and the line inside)",
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 95,
    "function": "dino8::kernel::cad2d::sq12::sdetail::Rect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  return {{lx, ly}, {hx, ly}, {hx, hy}, {lx, hy}};",
@@ -330,6 +321,18 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
+   "original": "  if (o.kind == SelObject::Line) return DistSeg(p, o.a, o.b);",
+   "mutated": "  if (!(o.kind == SelObject::Line)) return DistSeg(p, o.a, o.b);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
    "killed_by": "extra::Sq12DraftingSelectBoxAuto"
   },
   {
@@ -343,18 +346,6 @@
    "tag": "check",
    "first_failing_check": "FAILED: of two objects at the same distance the newer one is picked",
    "killed_by": "extra::Sq12DraftingSelectModes"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 99,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
-   "original": "  if (o.kind == SelObject::Line) return DistSeg(p, o.a, o.b);",
-   "mutated": "  if (!(o.kind == SelObject::Line)) return DistSeg(p, o.a, o.b);",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -379,6 +370,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "killed_by": "extra::Sq12DraftingSelectBoxAuto"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 109,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Add(dino8::kernel::cad2d::sq12::SelObject const&)",
+   "original": "    return static_cast<int>(objs_.size());",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: objects are numbered 1, 2, 3 in the order they are added",
+   "killed_by": "extra::Sq12DraftingSelectModes"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -454,18 +457,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 134,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::WPolygon(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "original": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(true, poly)); }",
-   "mutated": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 132,
    "function": "dino8::kernel::cad2d::sq12::SelectionSession::Fence(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
    "original": "    return Apply(hit);",
@@ -478,6 +469,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::WPolygon(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(true, poly)); }",
+   "mutated": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: WPolygon: a line with an end on the edge of the triangle from inside is taken, the line that goes through it is not",
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 135,
    "function": "dino8::kernel::cad2d::sq12::SelectionSession::CPolygon(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
    "original": "  bool CPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
@@ -485,7 +488,7 @@
    "operator": "literal-int",
    "desc": "3 -> 4",
    "tag": "check",
-   "first_failing_check": "FAILED: CPolygon triangle: also circle 4, still not circle 8",
+   "first_failing_check": "FAILED: CPolygon: the line that crosses only the closing edge of the triangle is taken",
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons"
   },
   {
@@ -514,6 +517,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 145,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Last()",
+   "original": "  bool Last() { return objs_.empty() ? false : Apply({static_cast<int>(objs_.size())}); }",
+   "mutated": "  bool Last() { return objs_.empty() ? true : Apply({static_cast<int>(objs_.size())}); }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty drawing has nothing to select",
+   "killed_by": "extra::Sq12DraftingSelectModes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 142,
    "function": "dino8::kernel::cad2d::sq12::SelectionSession::Group(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "    return Apply(hit);",
@@ -526,14 +541,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 145,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Last()",
-   "original": "  bool Last() { return objs_.empty() ? false : Apply({static_cast<int>(objs_.size())}); }",
-   "mutated": "  bool Last() { return objs_.empty() ? true : Apply({static_cast<int>(objs_.size())}); }",
+   "line": 148,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Pick(dino8::kernel::cad2d::P2, double, bool)",
+   "original": "  bool Pick(P2 p, double aperture, bool shift = false) {",
+   "mutated": "  bool Pick(P2 p, double aperture, bool shift = true) {",
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: an empty drawing has nothing to select",
+   "first_failing_check": "FAILED: Pick near line 1; picking it again without Shift changes nothing",
    "killed_by": "extra::Sq12DraftingSelectModes"
   },
   {
@@ -569,19 +584,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: Pick near line 1",
-   "killed_by": "extra::Sq12DraftingSelectModes"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 159,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::PickMultiple(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double)",
-   "original": "      if (id > 0 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
-   "mutated": "      if (id > 1 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: Multiple: two objects in one operation, a repeated one once",
+   "first_failing_check": "FAILED: Pick near line 1; picking it again without Shift changes nothing",
    "killed_by": "extra::Sq12DraftingSelectModes"
   },
   {
@@ -598,14 +601,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 165,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Undo()",
-   "original": "    if (history_.empty()) return false;",
-   "mutated": "    if (history_.empty()) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
+   "line": 159,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::PickMultiple(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double)",
+   "original": "      if (id > 0 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
+   "mutated": "      if (id > 1 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: nothing more to undo",
+   "first_failing_check": "FAILED: Multiple: two objects in one operation, a repeated one once",
    "killed_by": "extra::Sq12DraftingSelectModes"
   },
   {
@@ -618,6 +621,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: Multiple is one operation for Undo",
+   "killed_by": "extra::Sq12DraftingSelectModes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Undo()",
+   "original": "    if (history_.empty()) return false;",
+   "mutated": "    if (history_.empty()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: nothing more to undo",
    "killed_by": "extra::Sq12DraftingSelectModes"
   },
   {
@@ -761,13 +776,13 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 8,
-   "survived": 1,
+   "killed": 9,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
@@ -776,8 +791,8 @@
    "compile_failed": 0
   },
   "bool-literal": {
-   "killed": 11,
-   "survived": 2,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
@@ -813,13 +828,13 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::sdetail::SegsMeet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::sdetail::SegsCross(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::sdetail::DistSeg(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
@@ -848,8 +863,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::sdetail::Touches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::sdetail::Rect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
@@ -863,8 +878,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::SelectionSession::Add(dino8::kernel::cad2d::sq12::SelObject const&)": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::SelectionSession::Window(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
@@ -913,8 +928,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::SelectionSession::Pick(dino8::kernel::cad2d::P2, double, bool)": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h :: dino8::kernel::cad2d::sq12::SelectionSession::PickMultiple(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double)": {
@@ -949,10 +964,10 @@
   }
  },
  "seconds": {
-  "wall_total": 265.8,
-  "per_mutant_wall": 4.4,
-  "per_mutant_worker_mean": 8.8,
-  "build_mean": 8.7,
+  "wall_total": 253.6,
+  "per_mutant_wall": 4.2,
+  "per_mutant_worker_mean": 8.4,
+  "build_mean": 8.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -969,13 +984,13 @@
    "desc": "* -> /",
    "original": "inline double Cr(P2 o, P2 a, P2 b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }",
    "mutated": "inline double Cr(P2 o, P2 a, P2 b) { return (a.x - o.x) / (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }",
-   "build_seconds": 8.24,
+   "build_seconds": 8.61,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
    "test_seconds": 0.02,
-   "seconds": 8.29
+   "seconds": 8.69
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -985,12 +1000,12 @@
    "desc": "- -> +",
    "original": "  if (std::fabs(Cr(a, b, p)) > 1e-12 * (1 + std::hypot(b.x - a.x, b.y - a.y))) return false;",
    "mutated": "  if (std::fabs(Cr(a, b, p)) > 1e-12 * (1 + std::hypot(b.x + a.x, b.y - a.y))) return false;",
-   "build_seconds": 9.21,
+   "build_seconds": 8.82,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.28
+   "test_seconds": 0.04,
+   "seconds": 8.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1000,13 +1015,13 @@
    "desc": "- -> +",
    "original": "  return p.x >= std::min(a.x, b.x) - 1e-12 && p.x <= std::max(a.x, b.x) + 1e-12 && p.y >= std::min(a.y, b.y) - 1e-12 && p.y <= std::max(a.y, b.y) + 1e-12;",
    "mutated": "  return p.x >= std::min(a.x, b.x) + 1e-12 && p.x <= std::max(a.x, b.x) + 1e-12 && p.y >= std::min(a.y, b.y) - 1e-12 && p.y <= std::max(a.y, b.y) + 1e-12;",
-   "build_seconds": 6.1,
+   "build_seconds": 9.29,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
    "test_seconds": 0.03,
-   "seconds": 6.15
+   "seconds": 9.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1016,12 +1031,13 @@
    "desc": "< -> >",
    "original": "  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
    "mutated": "  if (((d1 > 0 && d2 > 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;",
-   "build_seconds": 9.49,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 9.55
+   "build_seconds": 9.1,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing: the line that touches only the left edge is taken (and the line inside)",
+   "test_seconds": 0.02,
+   "seconds": 9.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1031,13 +1047,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return OnSeg(c, a, b) || OnSeg(d, a, b) || OnSeg(a, c, d) || OnSeg(b, c, d);",
    "mutated": "  return {};",
-   "build_seconds": 10.74,
+   "build_seconds": 7.6,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
-   "test_seconds": 0.03,
-   "seconds": 10.8
+   "test_seconds": 0.02,
+   "seconds": 7.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1047,12 +1063,13 @@
    "desc": "< -> <=",
    "original": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));",
    "mutated": "  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 <= 0 && d4 > 0));",
-   "build_seconds": 9.28,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 9.34
+   "build_seconds": 9.57,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window: lines that end exactly on the window edge from inside are taken, the line that goes through the edge is not",
+   "test_seconds": 0.03,
+   "seconds": 9.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1062,13 +1079,13 @@
    "desc": "* -> /",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;",
    "mutated": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy / dy;",
-   "build_seconds": 9.13,
+   "build_seconds": 10.07,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
-   "test_seconds": 0.01,
-   "seconds": 9.16
+   "test_seconds": 0.02,
+   "seconds": 10.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1078,262 +1095,7 @@
    "desc": "1.0 -> 0.0",
    "original": "  t = std::max(0.0, std::min(1.0, t));",
    "mutated": "  t = std::max(0.0, std::min(0.0, t));",
-   "build_seconds": 8.07,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
-   "test_seconds": 0.01,
-   "seconds": 8.12
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 46,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::DistSeg(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
-   "mutated": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y - t * dy));",
-   "build_seconds": 10.06,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
-   "test_seconds": 0.01,
-   "seconds": 10.1
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 48,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::MaxDistSeg(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "inline double MaxDistSeg(P2 p, P2 a, P2 b) { return std::max(std::hypot(p.x - a.x, p.y - a.y), std::hypot(p.x - b.x, p.y - b.y)); }",
-   "mutated": "inline double MaxDistSeg(P2 p, P2 a, P2 b) { return std::max(std::hypot(p.x - a.x, p.y - a.y), std::hypot(p.x + b.x, p.y - b.y)); }",
-   "build_seconds": 9.18,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Crossing 0..4 adds the touching line 2 and circle 5, but not circle 8 that encloses the square",
-   "test_seconds": 0.02,
-   "seconds": 9.22
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 52,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "  bool in = false;",
-   "mutated": "  bool in = true;",
-   "build_seconds": 7.36,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 7.39
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 56,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "      const double x = poly[j].x + (p.y - poly[j].y) * (poly[i].x - poly[j].x) / (poly[i].y - poly[j].y);",
-   "mutated": "      const double x = poly[j].x - (p.y - poly[j].y) * (poly[i].x - poly[j].x) / (poly[i].y - poly[j].y);",
-   "build_seconds": 9.71,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
-   "test_seconds": 0.03,
-   "seconds": 9.75
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 60,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return in;",
-   "mutated": "  return {};",
-   "build_seconds": 5.38,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 5.41
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 65,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  const size_t segs = closed ? n : (n > 0 ? n - 1 : 0);",
-   "mutated": "  const size_t segs = closed ? n : (n > 0 ? n + 1 : 0);",
-   "build_seconds": 8.23,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
-   "test_seconds": 0.03,
-   "seconds": 8.28
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 68,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    return false;",
-   "mutated": "    return true;",
-   "build_seconds": 8.61,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a fence that touches nothing, one with a single point and an empty one select nothing",
-   "test_seconds": 0.03,
-   "seconds": 8.66
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 71,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "    const P2 p = pts[i], q = pts[(i + 1) % n];",
-   "mutated": "    const P2 p = pts[i], q = pts[(i + 2) % n];",
-   "build_seconds": 8.81,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
-   "test_seconds": 0.01,
-   "seconds": 8.85
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 76,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "  return false;",
-   "mutated": "  return true;",
-   "build_seconds": 8.86,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Crossing 0..4 adds the touching line 2 and circle 5, but not circle 8 that encloses the square",
-   "test_seconds": 0.01,
-   "seconds": 8.9
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 85,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "    return true;",
-   "mutated": "    return false;",
-   "build_seconds": 4.67,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 4.7
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 81,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "  if (o.kind == SelObject::Line) {",
-   "mutated": "  if (!(o.kind == SelObject::Line)) {",
-   "build_seconds": 8.8,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 8.83
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 90,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  return true;",
-   "mutated": "  return false;",
-   "build_seconds": 6.33,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.02,
-   "seconds": 6.37
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 92,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Touches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, true); }",
-   "mutated": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, false); }",
-   "build_seconds": 8.5,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 8.57
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 95,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::Rect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return {{lx, ly}, {hx, ly}, {hx, hy}, {lx, hy}};",
-   "mutated": "  return {};",
-   "build_seconds": 8.94,
-   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.02,
-   "seconds": 8.98
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 98,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  if (o.kind == SelObject::Point) return std::hypot(p.x - o.a.x, p.y - o.a.y);",
-   "mutated": "  if (o.kind == SelObject::Point) return std::hypot(p.x - o.a.x, p.y + o.a.y);",
-   "build_seconds": 8.28,
-   "killed_by": "extra::Sq12DraftingSelectModes",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: of two objects at the same distance the newer one is picked",
-   "test_seconds": 0.03,
-   "seconds": 8.36
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 99,
-   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "  if (o.kind == SelObject::Line) return DistSeg(p, o.a, o.b);",
-   "mutated": "  if (!(o.kind == SelObject::Line)) return DistSeg(p, o.a, o.b);",
-   "build_seconds": 8.4,
+   "build_seconds": 8.39,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
@@ -1343,19 +1105,275 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::DistSeg(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
+   "mutated": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y - t * dy));",
+   "build_seconds": 9.0,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
+   "test_seconds": 0.03,
+   "seconds": 9.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::MaxDistSeg(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline double MaxDistSeg(P2 p, P2 a, P2 b) { return std::max(std::hypot(p.x - a.x, p.y - a.y), std::hypot(p.x - b.x, p.y - b.y)); }",
+   "mutated": "inline double MaxDistSeg(P2 p, P2 a, P2 b) { return std::max(std::hypot(p.x - a.x, p.y - a.y), std::hypot(p.x + b.x, p.y - b.y)); }",
+   "build_seconds": 9.9,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing 0..4 adds the touching line 2 and circle 5, but not circle 8 that encloses the square",
+   "test_seconds": 0.01,
+   "seconds": 9.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool in = false;",
+   "mutated": "  bool in = true;",
+   "build_seconds": 8.18,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.01,
+   "seconds": 8.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const double x = poly[j].x + (p.y - poly[j].y) * (poly[i].x - poly[j].x) / (poly[i].y - poly[j].y);",
+   "mutated": "      const double x = poly[j].x - (p.y - poly[j].y) * (poly[i].x - poly[j].x) / (poly[i].y - poly[j].y);",
+   "build_seconds": 9.54,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: WPolygon, outline written clockwise: the same line is taken, the one through the edge is not",
+   "test_seconds": 0.02,
+   "seconds": 9.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 60,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::InPoly(dino8::kernel::cad2d::P2, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return in;",
+   "mutated": "  return {};",
+   "build_seconds": 9.52,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.01,
+   "seconds": 9.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 65,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const size_t segs = closed ? n : (n > 0 ? n - 1 : 0);",
+   "mutated": "  const size_t segs = closed ? n : (n > 0 ? n + 1 : 0);",
+   "build_seconds": 7.78,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
+   "test_seconds": 0.02,
+   "seconds": 7.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 8.4,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a fence that touches nothing, one with a single point and an empty one select nothing",
+   "test_seconds": 0.02,
+   "seconds": 8.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 71,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const P2 p = pts[i], q = pts[(i + 1) % n];",
+   "mutated": "    const P2 p = pts[i], q = pts[(i + 2) % n];",
+   "build_seconds": 8.59,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
+   "test_seconds": 0.02,
+   "seconds": 8.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::ChainTouches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 8.66,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing 0..4 adds the touching line 2 and circle 5, but not circle 8 that encloses the square",
+   "test_seconds": 0.01,
+   "seconds": 8.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (o.kind == SelObject::Line) {",
+   "mutated": "  if (!(o.kind == SelObject::Line)) {",
+   "build_seconds": 9.32,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.02,
+   "seconds": 9.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 85,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 9.76,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.02,
+   "seconds": 9.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 90,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Inside(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 9.85,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.02,
+   "seconds": 9.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Touches(dino8::kernel::cad2d::sq12::SelObject const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, true); }",
+   "mutated": "inline bool Touches(const SelObject& o, const std::vector<P2>& poly) { return Inside(o, poly) || ChainTouches(o, poly, false); }",
+   "build_seconds": 9.75,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Crossing: the line that touches only the left edge is taken (and the line inside)",
+   "test_seconds": 0.02,
+   "seconds": 9.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 95,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::Rect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {{lx, ly}, {hx, ly}, {hx, hy}, {lx, hy}};",
+   "mutated": "  return {};",
+   "build_seconds": 8.41,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
+   "test_seconds": 0.01,
+   "seconds": 8.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (o.kind == SelObject::Line) return DistSeg(p, o.a, o.b);",
+   "mutated": "  if (!(o.kind == SelObject::Line)) return DistSeg(p, o.a, o.b);",
+   "build_seconds": 8.37,
+   "killed_by": "extra::Sq12DraftingSelectBoxAuto",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
+   "test_seconds": 0.02,
+   "seconds": 8.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  if (o.kind == SelObject::Point) return std::hypot(p.x - o.a.x, p.y - o.a.y);",
+   "mutated": "  if (o.kind == SelObject::Point) return std::hypot(p.x - o.a.x, p.y + o.a.y);",
+   "build_seconds": 9.24,
+   "killed_by": "extra::Sq12DraftingSelectModes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: of two objects at the same distance the newer one is picked",
+   "test_seconds": 0.04,
+   "seconds": 9.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
    "line": 100,
    "function": "dino8::kernel::cad2d::sq12::sdetail::PickDistance(dino8::kernel::cad2d::sq12::SelObject const&, dino8::kernel::cad2d::P2)",
    "operator": "arith",
    "desc": "- -> +",
    "original": "  return std::fabs(std::hypot(p.x - o.a.x, p.y - o.a.y) - o.r);",
    "mutated": "  return std::fabs(std::hypot(p.x + o.a.x, p.y - o.a.y) - o.r);",
-   "build_seconds": 8.88,
+   "build_seconds": 8.32,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Pick near the curve of circle 4",
    "test_seconds": 0.03,
-   "seconds": 8.92
+   "seconds": 8.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1365,13 +1383,13 @@
    "desc": "delete statement",
    "original": "    objs_.push_back(o);",
    "mutated": "    ;",
-   "build_seconds": 9.02,
+   "build_seconds": 9.77,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 9.07
+   "test_seconds": 0.02,
+   "seconds": 9.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1381,12 +1399,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return static_cast<int>(objs_.size());",
    "mutated": "    return {};",
-   "build_seconds": 9.37,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 9.46
+   "build_seconds": 8.35,
+   "killed_by": "extra::Sq12DraftingSelectModes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: objects are numbered 1, 2, 3 in the order they are added",
+   "test_seconds": 0.03,
+   "seconds": 8.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1396,13 +1415,13 @@
    "desc": "true -> false",
    "original": "  bool Window(P2 p, P2 q) { return Apply(Where(true, sdetail::Rect(p, q))); }",
    "mutated": "  bool Window(P2 p, P2 q) { return Apply(Where(false, sdetail::Rect(p, q))); }",
-   "build_seconds": 9.41,
+   "build_seconds": 9.88,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "test_seconds": 0.02,
-   "seconds": 9.46
+   "seconds": 9.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1412,13 +1431,13 @@
    "desc": "false -> true",
    "original": "  bool Crossing(P2 p, P2 q) { return Apply(Where(false, sdetail::Rect(p, q))); }",
    "mutated": "  bool Crossing(P2 p, P2 q) { return Apply(Where(true, sdetail::Rect(p, q))); }",
-   "build_seconds": 8.1,
+   "build_seconds": 9.09,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Crossing 0..4 adds the touching line 2 and circle 5, but not circle 8 that encloses the square",
    "test_seconds": 0.02,
-   "seconds": 8.16
+   "seconds": 9.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1428,13 +1447,13 @@
    "desc": "> -> >=",
    "original": "  bool Box(P2 p, P2 q) { return q.x > p.x ? Window(p, q) : Crossing(p, q); }",
    "mutated": "  bool Box(P2 p, P2 q) { return q.x >= p.x ? Window(p, q) : Crossing(p, q); }",
-   "build_seconds": 8.58,
+   "build_seconds": 8.19,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Box with the same x is a Crossing: line 1 and circle 4",
-   "test_seconds": 0.02,
-   "seconds": 8.64
+   "test_seconds": 0.01,
+   "seconds": 8.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1444,13 +1463,13 @@
    "desc": "> -> >=",
    "original": "    return id > 0 ? Apply({id}) : Box(p, q);",
    "mutated": "    return id >= 0 ? Apply({id}) : Box(p, q);",
-   "build_seconds": 8.03,
+   "build_seconds": 7.99,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Auto on empty space to the left: a Crossing of 3..8",
-   "test_seconds": 0.01,
-   "seconds": 8.08
+   "test_seconds": 0.0,
+   "seconds": 8.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1460,13 +1479,13 @@
    "desc": "0 -> 1",
    "original": "    for (size_t i = 0; i < objs_.size(); ++i)",
    "mutated": "    for (size_t i = 1; i < objs_.size(); ++i)",
-   "build_seconds": 7.85,
+   "build_seconds": 8.99,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
-   "test_seconds": 0.02,
-   "seconds": 7.9
+   "test_seconds": 0.03,
+   "seconds": 9.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1476,29 +1495,13 @@
    "desc": "+ -> -",
    "original": "      if (sdetail::ChainTouches(objs_[i], pts, false)) hit.push_back(static_cast<int>(i) + 1);",
    "mutated": "      if (sdetail::ChainTouches(objs_[i], pts, false)) hit.push_back(static_cast<int>(i) - 1);",
-   "build_seconds": 6.74,
+   "build_seconds": 9.1,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
    "test_seconds": 0.02,
-   "seconds": 6.79
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 134,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::WPolygon(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(true, poly)); }",
-   "mutated": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
-   "build_seconds": 6.84,
-   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: WPolygon triangle: line 1 and point 6",
-   "test_seconds": 0.02,
-   "seconds": 6.9
+   "seconds": 9.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1508,13 +1511,29 @@
    "desc": "return <expr> -> return {}",
    "original": "    return Apply(hit);",
    "mutated": "    return {};",
-   "build_seconds": 8.53,
+   "build_seconds": 8.35,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9",
+   "test_seconds": 0.02,
+   "seconds": 8.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::WPolygon(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(true, poly)); }",
+   "mutated": "  bool WPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
+   "build_seconds": 9.25,
+   "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: WPolygon: a line with an end on the edge of the triangle from inside is taken, the line that goes through it is not",
    "test_seconds": 0.03,
-   "seconds": 8.59
+   "seconds": 9.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1524,13 +1543,13 @@
    "desc": "3 -> 4",
    "original": "  bool CPolygon(const std::vector<P2>& poly) { return poly.size() < 3 ? false : Apply(Where(false, poly)); }",
    "mutated": "  bool CPolygon(const std::vector<P2>& poly) { return poly.size() < 4 ? false : Apply(Where(false, poly)); }",
-   "build_seconds": 9.03,
+   "build_seconds": 7.04,
    "killed_by": "extra::Sq12DraftingSelectFenceAndPolygons",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: CPolygon triangle: also circle 4, still not circle 8",
-   "test_seconds": 0.03,
-   "seconds": 9.07
+   "first_failing_check": "FAILED: CPolygon: the line that crosses only the closing edge of the triangle is taken",
+   "test_seconds": 0.02,
+   "seconds": 7.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1540,13 +1559,13 @@
    "desc": "false -> true",
    "original": "    if (it == groups_.end()) return false;",
    "mutated": "    if (it == groups_.end()) return true;",
-   "build_seconds": 9.17,
+   "build_seconds": 9.52,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an unknown group and a group without valid objects change nothing",
-   "test_seconds": 0.04,
-   "seconds": 9.25
+   "test_seconds": 0.03,
+   "seconds": 9.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1556,29 +1575,13 @@
    "desc": "<= -> >=",
    "original": "      if (id >= 1 && id <= static_cast<int>(objs_.size())) hit.push_back(id);",
    "mutated": "      if (id >= 1 && id >= static_cast<int>(objs_.size())) hit.push_back(id);",
-   "build_seconds": 8.73,
-   "killed_by": "extra::Sq12DraftingSelectModes",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Group WALLS: 1, 2, 3",
-   "test_seconds": 0.02,
-   "seconds": 8.76
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 142,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Group(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return Apply(hit);",
-   "mutated": "    return {};",
-   "build_seconds": 9.98,
+   "build_seconds": 9.66,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Group WALLS: 1, 2, 3",
    "test_seconds": 0.04,
-   "seconds": 10.06
+   "seconds": 9.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1588,13 +1591,29 @@
    "desc": "false -> true",
    "original": "  bool Last() { return objs_.empty() ? false : Apply({static_cast<int>(objs_.size())}); }",
    "mutated": "  bool Last() { return objs_.empty() ? true : Apply({static_cast<int>(objs_.size())}); }",
-   "build_seconds": 8.38,
+   "build_seconds": 7.97,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty drawing has nothing to select",
    "test_seconds": 0.04,
-   "seconds": 8.44
+   "seconds": 8.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 142,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Group(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Apply(hit);",
+   "mutated": "    return {};",
+   "build_seconds": 8.9,
+   "killed_by": "extra::Sq12DraftingSelectModes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Group WALLS: 1, 2, 3",
+   "test_seconds": 0.04,
+   "seconds": 8.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1604,12 +1623,13 @@
    "desc": "false -> true",
    "original": "  bool Pick(P2 p, double aperture, bool shift = false) {",
    "mutated": "  bool Pick(P2 p, double aperture, bool shift = true) {",
-   "build_seconds": 8.43,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 8.05,
+   "killed_by": "extra::Sq12DraftingSelectModes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Pick near line 1; picking it again without Shift changes nothing",
    "test_seconds": 0.04,
-   "seconds": 8.51
+   "seconds": 8.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1619,13 +1639,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (id == 0) return false;",
    "mutated": "    if (!(id == 0)) return false;",
-   "build_seconds": 8.37,
+   "build_seconds": 7.96,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty drawing has nothing to select",
-   "test_seconds": 0.03,
-   "seconds": 8.42
+   "test_seconds": 0.02,
+   "seconds": 8.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1635,13 +1655,13 @@
    "desc": "remove !",
    "original": "    if (shift) return ApplyChange({id}, !sel_.count(id));",
    "mutated": "    if (shift) return ApplyChange({id}, sel_.count(id));",
-   "build_seconds": 8.89,
+   "build_seconds": 8.22,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Shift on a selected object takes it out",
-   "test_seconds": 0.05,
-   "seconds": 8.97
+   "test_seconds": 0.04,
+   "seconds": 8.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1651,29 +1671,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return Apply({id});",
    "mutated": "    return {};",
-   "build_seconds": 8.11,
+   "build_seconds": 8.48,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Pick near line 1",
+   "first_failing_check": "FAILED: Pick near line 1; picking it again without Shift changes nothing",
    "test_seconds": 0.04,
-   "seconds": 8.19
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 159,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::PickMultiple(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "      if (id > 0 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
-   "mutated": "      if (id > 1 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
-   "build_seconds": 7.83,
-   "killed_by": "extra::Sq12DraftingSelectModes",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Multiple: two objects in one operation, a repeated one once",
-   "test_seconds": 0.04,
-   "seconds": 7.89
+   "seconds": 8.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1683,29 +1687,29 @@
    "desc": "return <expr> -> return {}",
    "original": "    return Apply(hit);",
    "mutated": "    return {};",
-   "build_seconds": 7.53,
+   "build_seconds": 7.91,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Multiple: two objects in one operation, a repeated one once",
-   "test_seconds": 0.02,
-   "seconds": 7.57
+   "test_seconds": 0.05,
+   "seconds": 7.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
-   "line": 165,
-   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Undo()",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    if (history_.empty()) return false;",
-   "mutated": "    if (history_.empty()) return true;",
-   "build_seconds": 8.57,
+   "line": 159,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::PickMultiple(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (id > 0 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
+   "mutated": "      if (id > 1 && std::find(hit.begin(), hit.end(), id) == hit.end()) hit.push_back(id);",
+   "build_seconds": 8.72,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: nothing more to undo",
-   "test_seconds": 0.02,
-   "seconds": 8.62
+   "first_failing_check": "FAILED: Multiple: two objects in one operation, a repeated one once",
+   "test_seconds": 0.04,
+   "seconds": 8.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1715,13 +1719,29 @@
    "desc": "delete statement",
    "original": "    sel_ = history_.back();",
    "mutated": "    ;",
-   "build_seconds": 7.67,
+   "build_seconds": 8.22,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Multiple is one operation for Undo",
    "test_seconds": 0.03,
-   "seconds": 7.73
+   "seconds": 8.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sq12::SelectionSession::Undo()",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (history_.empty()) return false;",
+   "mutated": "    if (history_.empty()) return true;",
+   "build_seconds": 8.89,
+   "killed_by": "extra::Sq12DraftingSelectModes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: nothing more to undo",
+   "test_seconds": 0.03,
+   "seconds": 8.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1731,13 +1751,13 @@
    "desc": "delete statement",
    "original": "    history_.pop_back();",
    "mutated": "    ;",
-   "build_seconds": 9.04,
+   "build_seconds": 7.15,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Undo takes the Window back (the repeated Window was not recorded)",
    "test_seconds": 0.04,
-   "seconds": 9.11
+   "seconds": 7.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1747,13 +1767,13 @@
    "desc": "0 -> 1",
    "original": "    for (size_t i = 0; i < objs_.size(); ++i)",
    "mutated": "    for (size_t i = 1; i < objs_.size(); ++i)",
-   "build_seconds": 8.7,
+   "build_seconds": 7.52,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "test_seconds": 0.02,
-   "seconds": 8.75
+   "seconds": 7.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1763,13 +1783,13 @@
    "desc": "1 -> 2",
    "original": "      if (wholly ? sdetail::Inside(objs_[i], poly) : sdetail::Touches(objs_[i], poly)) hit.push_back(static_cast<int>(i) + 1);",
    "mutated": "      if (wholly ? sdetail::Inside(objs_[i], poly) : sdetail::Touches(objs_[i], poly)) hit.push_back(static_cast<int>(i) + 2);",
-   "build_seconds": 8.94,
+   "build_seconds": 7.0,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.01,
-   "seconds": 8.98
+   "test_seconds": 0.02,
+   "seconds": 7.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1779,13 +1799,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return hit;",
    "mutated": "    return {};",
-   "build_seconds": 10.46,
+   "build_seconds": 7.51,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.02,
-   "seconds": 10.49
+   "test_seconds": 0.01,
+   "seconds": 7.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1795,12 +1815,12 @@
    "desc": "0 -> 1",
    "original": "    double bd = 0;",
    "mutated": "    double bd = 1;",
-   "build_seconds": 9.85,
+   "build_seconds": 6.66,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.9
+   "test_seconds": 0.02,
+   "seconds": 6.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1810,13 +1830,13 @@
    "desc": "0 -> 1",
    "original": "    for (size_t i = 0; i < objs_.size(); ++i) {",
    "mutated": "    for (size_t i = 1; i < objs_.size(); ++i) {",
-   "build_seconds": 10.24,
+   "build_seconds": 7.18,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
    "test_seconds": 0.02,
-   "seconds": 10.29
+   "seconds": 7.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1826,13 +1846,13 @@
    "desc": "&& -> ||",
    "original": "      if (d <= aperture && (best == 0 || d <= bd)) { best = static_cast<int>(i) + 1; bd = d; }",
    "mutated": "      if (d <= aperture || (best == 0 || d <= bd)) { best = static_cast<int>(i) + 1; bd = d; }",
-   "build_seconds": 10.29,
+   "build_seconds": 6.07,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Auto on an object picks it and ignores the second corner",
-   "test_seconds": 0.02,
-   "seconds": 10.34
+   "test_seconds": 0.01,
+   "seconds": 6.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1842,13 +1862,13 @@
    "desc": "remove !",
    "original": "  bool Apply(const std::vector<int>& hit) { return ApplyChange(hit, !remove_); }",
    "mutated": "  bool Apply(const std::vector<int>& hit) { return ApplyChange(hit, remove_); }",
-   "build_seconds": 10.47,
+   "build_seconds": 5.42,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "test_seconds": 0.01,
-   "seconds": 10.5
+   "seconds": 5.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1858,13 +1878,13 @@
    "desc": "|| -> &&",
    "original": "    if (done_ || hit.empty()) return false;",
    "mutated": "    if (done_ && hit.empty()) return false;",
-   "build_seconds": 10.75,
+   "build_seconds": 4.91,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: later operations are ignored",
    "test_seconds": 0.05,
-   "seconds": 10.83
+   "seconds": 4.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1874,13 +1894,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (add) sel_.insert(id);",
    "mutated": "      if (!(add)) sel_.insert(id);",
-   "build_seconds": 11.36,
+   "build_seconds": 5.85,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
-   "test_seconds": 0.02,
-   "seconds": 11.42
+   "test_seconds": 0.01,
+   "seconds": 5.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1890,13 +1910,13 @@
    "desc": "== -> !=",
    "original": "    if (sel_ == before) return false;",
    "mutated": "    if (sel_ != before) return false;",
-   "build_seconds": 10.0,
+   "build_seconds": 6.66,
    "killed_by": "extra::Sq12DraftingSelectBoxAuto",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Window 0..4: lines 1, circle 4, point 6",
    "test_seconds": 0.02,
-   "seconds": 10.04
+   "seconds": 6.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_select.h",
@@ -1906,13 +1926,13 @@
    "desc": "delete statement",
    "original": "    history_.push_back(before);",
    "mutated": "    ;",
-   "build_seconds": 9.68,
+   "build_seconds": 7.18,
    "killed_by": "extra::Sq12DraftingSelectModes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Multiple is one operation for Undo",
-   "test_seconds": 0.05,
-   "seconds": 9.75
+   "test_seconds": 0.03,
+   "seconds": 7.22
   }
  ]
 }

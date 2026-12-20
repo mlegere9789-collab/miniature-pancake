@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"
  ],
- "commit": "ed8f2ee17182f18c9373b0f9cc399581fb4d9a8e",
+ "commit": "7631863fa2e60efbfab13baa7ae8962f0f885c4a",
  "seed": "1",
  "executed_line_count": 62,
  "candidate_mutants": 133,
  "baseline": {
   "extra::Sq12DraftingChamferTwoLines": {
-   "seconds": 0.01,
-   "checks_ok": 17,
+   "seconds": 0.02,
+   "checks_ok": 30,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,58 +24,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 47,
- "survived": 13,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.7833,
+ "kill_rate": 0.9333,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 28,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Cross2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
-   "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y + a.y * b.x; }",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 34,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
-   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 34,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
-   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  out = Add(a0, Mul(t, da));",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 73,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
-   "original": "    if (std::fabs(s) < 1e-12) return false;",
-   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 71,
@@ -96,24 +51,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 82,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 82,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 122,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 < 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
@@ -123,45 +60,15 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 123,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  r.corner = c.x;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 144,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  if (sn < 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
    "mutated": "  if (sn <= 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 144,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (sn < 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
-   "mutated": "  if (sn < 1e-6) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
-   "operator": "literal-tolerance",
-   "desc": "1e-9 -> 1e-6"
   }
  ],
  "kills": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 24,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "operator": "arith",
-   "desc": "- -> +",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "killed_by": "extra::Sq12DraftingChamferTwoLines"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 24,
@@ -176,12 +83,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 25,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
-   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
    "operator": "arith",
-   "desc": "+ -> -",
+   "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -200,10 +107,22 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
+   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 26,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Mul(double, dino8::kernel::cad2d::P2)",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
-   "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
+   "mutated": "inline P2 Mul(double k, P2 a) { return {k * a.x, k / a.y}; }",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
@@ -215,7 +134,7 @@
    "line": 26,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Mul(double, dino8::kernel::cad2d::P2)",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
-   "mutated": "inline P2 Mul(double k, P2 a) { return {k * a.x, k / a.y}; }",
+   "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
@@ -260,6 +179,42 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Cross2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
+   "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y + a.y * b.x; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: two slanted lines crossing at (3,3)",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
+   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: unit-length lines, distances 0.5",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
+   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length is refused",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 35,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
    "original": "  const double t = Cross2(Sub(b0, a0), db) / den;",
@@ -272,12 +227,36 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  out = Add(a0, Mul(t, da));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner and chamfer ends are shifted with it",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 37,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
    "original": "  return true;",
    "mutated": "  return false;",
    "operator": "bool-literal",
    "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (!Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
+   "mutated": "  if (Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -296,14 +275,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 68,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (!Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
-   "mutated": "  if (Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
-   "operator": "negation",
-   "desc": "remove !",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
+   "original": "    if (std::fabs(s) < 1e-12) return false;",
+   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
    "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "first_failing_check": "FAILED: a pick 5e-10 on the positive side keeps the positive part",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
@@ -344,18 +323,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 80,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "mutated": "  if (side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "killed_by": "extra::Sq12DraftingChamferTwoLines"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 78,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
    "original": "    return true;",
@@ -368,12 +335,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 81,
+   "line": 80,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  c.theta = std::atan2(std::fabs(Cross2(c.ua, c.ub)), Dot2(c.ua, c.ub));",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
+   "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
+   "mutated": "  if (side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -392,14 +359,38 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 83,
+   "line": 81,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  c.ok = true;",
-   "mutated": "  c.ok = false;",
-   "operator": "bool-literal",
-   "desc": "true -> false",
+   "original": "  c.theta = std::atan2(std::fabs(Cross2(c.ua, c.ub)), Dot2(c.ua, c.ub));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines parallel within 1e-9 radian are refused",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
@@ -410,6 +401,18 @@
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 83,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  c.ok = true;",
+   "mutated": "  c.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -431,11 +434,11 @@
    "line": 119,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  if (!(d1 >= 0) || !(d2 >= 0) || !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) && !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "operator": "logical",
-   "desc": "|| -> &&",
+   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) || std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: a negative distance is refused",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
@@ -443,11 +446,11 @@
    "line": 119,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  if (!(d1 >= 0) || !(d2 >= 0) || !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) || std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "operator": "negation",
-   "desc": "remove !",
+   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) && !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "first_failing_check": "FAILED: a negative distance is refused",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
@@ -471,14 +474,26 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: a distance as long as the kept part is refused, a little shorter is fine",
+   "first_failing_check": "FAILED: a distance longer than the first or the second kept part is refused (also exactly as long)",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 124,
+   "line": 123,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  r.a_far = c.far_a;",
+   "original": "  r.corner = c.x;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner and chamfer ends are shifted with it",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  r.b_far = c.far_b;",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -488,9 +503,9 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 125,
+   "line": 124,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  r.b_far = c.far_b;",
+   "original": "  r.a_far = c.far_a;",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -548,24 +563,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 131,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  r.ok = true;",
-   "mutated": "  r.ok = false;",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "killed_by": "extra::Sq12DraftingChamferTwoLines"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 130,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  r.chamfer_len = mdetail::Norm(mdetail::Sub(r.a_end, r.b_end));",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -599,18 +614,6 @@
    "line": 139,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
-   "mutated": "  if (!(angle_deg > 0) || !(angle_deg > 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
-   "operator": "relational",
-   "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
-   "killed_by": "extra::Sq12DraftingChamferTwoLines"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 139,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
    "mutated": "  if (!(angle_deg > 0) && !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
    "operator": "logical",
    "desc": "|| -> &&",
@@ -620,12 +623,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 141,
+   "line": 139,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (!c.ok) { r.error = c.error; return r; }",
-   "mutated": "  if (c.ok) { r.error = c.error; return r; }",
-   "operator": "negation",
-   "desc": "remove !",
+   "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
+   "mutated": "  if (!(angle_deg > 0) || !(angle_deg > 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "check",
    "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
@@ -644,6 +647,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (!c.ok) { r.error = c.error; return r; }",
+   "mutated": "  if (c.ok) { r.error = c.error; return r; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 143,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  const double sn = std::sin(c.theta + al);",
@@ -652,6 +667,18 @@
    "desc": "+ -> -",
    "tag": "check",
    "first_failing_check": "FAILED: theta 45, distance 2, angle 60: second end (1.2679,1.2679), 1.7932 from the crossing point",
+   "killed_by": "extra::Sq12DraftingChamferTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 144,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (sn < 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
+   "mutated": "  if (sn < 1e-6) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: a nearly parallel chamfer line (angle 5e-7 radian short of the second line) is accepted: second distance 1 / tan(5e-7) = 2e6",
    "killed_by": "extra::Sq12DraftingChamferTwoLines"
   },
   {
@@ -718,23 +745,23 @@
  "compile_failures": [],
  "by_operator": {
   "arith": {
-   "killed": 13,
-   "survived": 2,
+   "killed": 15,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 11,
-   "survived": 2,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -747,14 +774,14 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-tolerance": {
-   "killed": 0,
-   "survived": 2,
-   "compile_failed": 0
-  },
   "unary-minus": {
    "killed": 0,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -795,33 +822,33 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::Cross2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)": {
-   "killed": 2,
-   "survived": 3,
-   "compile_failed": 0
-  },
-  "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const": {
    "killed": 5,
-   "survived": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 7,
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const": {
+   "killed": 6,
    "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 14,
-   "survived": 2,
+   "killed": 15,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 7,
-   "survived": 2,
+   "killed": 8,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::ChamferLinesWithSettings(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
@@ -831,10 +858,10 @@
   }
  },
  "seconds": {
-  "wall_total": 113.4,
-  "per_mutant_wall": 1.9,
-  "per_mutant_worker_mean": 3.8,
-  "build_mean": 3.7,
+  "wall_total": 262.6,
+  "per_mutant_wall": 4.4,
+  "per_mutant_worker_mean": 8.7,
+  "build_mean": 8.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -850,14 +877,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 1.1,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.13
+   "test_seconds": 0.02,
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -866,30 +893,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 1.45,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "build_seconds": 3.34,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.48
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 25,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
-   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 1.46,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.48
+   "test_seconds": 0.02,
+   "seconds": 3.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -899,29 +910,29 @@
    "desc": "+ -> -",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
    "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 1.35,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 1.37
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 26,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Mul(double, dino8::kernel::cad2d::P2)",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "operator": "arith",
-   "desc": "* -> /",
-   "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
-   "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
-   "build_seconds": 1.15,
+   "desc": "+ -> -",
+   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
+   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "build_seconds": 3.35,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.17
+   "test_seconds": 0.02,
+   "seconds": 3.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -931,13 +942,29 @@
    "desc": "* -> /",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
    "mutated": "inline P2 Mul(double k, P2 a) { return {k * a.x, k / a.y}; }",
-   "build_seconds": 1.39,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.0,
-   "seconds": 1.41
+   "test_seconds": 0.02,
+   "seconds": 2.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 26,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Mul(double, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
+   "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
+   "build_seconds": 2.97,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.01,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -947,13 +974,13 @@
    "desc": "* -> /",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
    "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
-   "build_seconds": 1.39,
+   "build_seconds": 2.26,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.43
+   "test_seconds": 0.02,
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -963,13 +990,13 @@
    "desc": "+ -> -",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
    "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x - a.y * b.y; }",
-   "build_seconds": 1.51,
+   "build_seconds": 3.4,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.02,
-   "seconds": 1.55
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -979,13 +1006,13 @@
    "desc": "* -> /",
    "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
    "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y / b.x; }",
-   "build_seconds": 1.25,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.27
+   "test_seconds": 0.02,
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -995,12 +1022,13 @@
    "desc": "- -> +",
    "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
    "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y + a.y * b.x; }",
-   "build_seconds": 1.56,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.6,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two slanted lines crossing at (3,3)",
    "test_seconds": 0.01,
-   "seconds": 1.59
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1010,28 +1038,13 @@
    "desc": "0 -> 1",
    "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
    "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
-   "build_seconds": 1.13,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.15
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 35,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  const double t = Cross2(Sub(b0, a0), db) / den;",
-   "mutated": "  const double t = Cross2(Sub(b0, a0), db) * den;",
-   "build_seconds": 0.9,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "first_failing_check": "FAILED: unit-length lines, distances 0.5",
    "test_seconds": 0.01,
-   "seconds": 0.92
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1041,12 +1054,29 @@
    "desc": "|| -> &&",
    "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
    "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
-   "build_seconds": 1.49,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.52
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length is refused",
+   "test_seconds": 0.02,
+   "seconds": 3.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double t = Cross2(Sub(b0, a0), db) / den;",
+   "mutated": "  const double t = Cross2(Sub(b0, a0), db) * den;",
+   "build_seconds": 3.07,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.02,
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1056,12 +1086,13 @@
    "desc": "delete statement",
    "original": "  out = Add(a0, Mul(t, da));",
    "mutated": "  ;",
-   "build_seconds": 1.3,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.33
+   "build_seconds": 3.11,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner and chamfer ends are shifted with it",
+   "test_seconds": 0.02,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1071,29 +1102,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.06,
+   "build_seconds": 2.56,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.08
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 71,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "    d = Mul(1.0 / Norm(d), d);",
-   "mutated": "    d = Mul(1.0 * Norm(d), d);",
-   "build_seconds": 1.08,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.1
+   "test_seconds": 0.02,
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1103,28 +1118,29 @@
    "desc": "remove !",
    "original": "  if (!Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
    "mutated": "  if (Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
-   "build_seconds": 1.28,
+   "build_seconds": 3.25,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.32
+   "test_seconds": 0.02,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 73,
+   "line": 71,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9",
-   "original": "    if (std::fabs(s) < 1e-12) return false;",
-   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
-   "build_seconds": 1.07,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 1.09
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    d = Mul(1.0 / Norm(d), d);",
+   "mutated": "    d = Mul(1.0 * Norm(d), d);",
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.02,
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1134,12 +1150,28 @@
    "desc": "insert unary minus before 1.0",
    "original": "    d = Mul(1.0 / Norm(d), d);",
    "mutated": "    d = Mul(-1.0 / Norm(d), d);",
-   "build_seconds": 1.44,
+   "build_seconds": 2.51,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.46
+   "test_seconds": 0.02,
+   "seconds": 2.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "    if (std::fabs(s) < 1e-12) return false;",
+   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
+   "build_seconds": 2.31,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a pick 5e-10 on the positive side keeps the positive part",
+   "test_seconds": 0.02,
+   "seconds": 2.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1149,12 +1181,12 @@
    "desc": "< -> <=",
    "original": "    if (std::fabs(s) < 1e-12) return false;",
    "mutated": "    if (std::fabs(s) <= 1e-12) return false;",
-   "build_seconds": 1.25,
+   "build_seconds": 2.62,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.27
+   "test_seconds": 0.02,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1164,13 +1196,13 @@
    "desc": "1.0 -> 0.0",
    "original": "    u = s > 0 ? d : Mul(-1.0, d);",
    "mutated": "    u = s > 0 ? d : Mul(-0.0, d);",
-   "build_seconds": 1.13,
+   "build_seconds": 3.69,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: picks on the negative sides: ends (-2,0) and (0,-3)",
-   "test_seconds": 0.01,
-   "seconds": 1.16
+   "test_seconds": 0.02,
+   "seconds": 3.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1180,13 +1212,13 @@
    "desc": "> -> <",
    "original": "    far_end = r0 > r1 ? e0 : e1;",
    "mutated": "    far_end = r0 < r1 ? e0 : e1;",
-   "build_seconds": 1.16,
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.18
+   "test_seconds": 0.02,
+   "seconds": 3.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1196,29 +1228,13 @@
    "desc": "delete statement",
    "original": "    rem = std::max(r0, r1);",
    "mutated": "    ;",
-   "build_seconds": 1.38,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.4
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 80,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "mutated": "  if (side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "build_seconds": 1.12,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.15
+   "test_seconds": 0.02,
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1228,29 +1244,29 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 1.55,
+   "build_seconds": 2.92,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.03,
+   "seconds": 2.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
+   "mutated": "  if (side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 1.6
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 81,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  c.theta = std::atan2(std::fabs(Cross2(c.ua, c.ub)), Dot2(c.ua, c.ub));",
-   "mutated": "  ;",
-   "build_seconds": 0.87,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.0,
-   "seconds": 0.89
+   "seconds": 3.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1260,13 +1276,29 @@
    "desc": "|| -> &&",
    "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
    "mutated": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) && !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "build_seconds": 1.21,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.24
+   "test_seconds": 0.02,
+   "seconds": 3.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  c.theta = std::atan2(std::fabs(Cross2(c.ua, c.ub)), Dot2(c.ua, c.ub));",
+   "mutated": "  ;",
+   "build_seconds": 2.97,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.02,
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1276,12 +1308,13 @@
    "desc": "- -> +",
    "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
    "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "build_seconds": 1.12,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.15
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
+   "test_seconds": 0.02,
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1291,12 +1324,29 @@
    "desc": "|| -> &&",
    "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
    "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "build_seconds": 0.97,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 1.0
+   "build_seconds": 3.57,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines parallel within 1e-9 radian are refused",
+   "test_seconds": 0.02,
+   "seconds": 3.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 83,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  c.ok = true;",
+   "mutated": "  ;",
+   "build_seconds": 3.25,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.03,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1306,29 +1356,13 @@
    "desc": "true -> false",
    "original": "  c.ok = true;",
    "mutated": "  c.ok = false;",
-   "build_seconds": 0.95,
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.0,
-   "seconds": 0.96
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 83,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  c.ok = true;",
-   "mutated": "  ;",
-   "build_seconds": 1.44,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 1.46
+   "test_seconds": 0.02,
+   "seconds": 3.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1338,29 +1372,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c;",
    "mutated": "  return {};",
-   "build_seconds": 1.38,
+   "build_seconds": 3.33,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.02,
-   "seconds": 1.42
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 119,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "  if (!(d1 >= 0) || !(d2 >= 0) || !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) && !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "build_seconds": 4.76,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a negative distance is refused",
-   "test_seconds": 0.01,
-   "seconds": 4.78
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1370,28 +1388,29 @@
    "desc": "remove !",
    "original": "  if (!(d1 >= 0) || !(d2 >= 0) || !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
    "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) || std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
-   "build_seconds": 5.89,
+   "build_seconds": 16.74,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 5.91
+   "test_seconds": 0.02,
+   "seconds": 16.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 122,
+   "line": 119,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "relational",
-   "desc": "< -> <=",
-   "original": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 < 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
-   "mutated": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 <= 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
-   "build_seconds": 4.93,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 4.96
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(d1 >= 0) || !(d2 >= 0) || !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
+   "mutated": "  if (!(d1 >= 0) || !(d2 >= 0) && !std::isfinite(d1) || !std::isfinite(d2)) { r.error = \"a distance must not be negative\"; return r; }",
+   "build_seconds": 16.77,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a negative distance is refused",
+   "test_seconds": 0.02,
+   "seconds": 16.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1401,28 +1420,28 @@
    "desc": "remove !",
    "original": "  if (!c.ok) { r.error = c.error; return r; }",
    "mutated": "  if (c.ok) { r.error = c.error; return r; }",
-   "build_seconds": 5.01,
+   "build_seconds": 14.61,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 5.04
+   "seconds": 14.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 123,
+   "line": 122,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.corner = c.x;",
-   "mutated": "  ;",
-   "build_seconds": 4.81,
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 < 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
+   "mutated": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 <= 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
+   "build_seconds": 14.91,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.84
+   "seconds": 14.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1432,29 +1451,29 @@
    "desc": "|| -> &&",
    "original": "  if (c.rem_a - d1 < 1e-9 || c.rem_b - d2 < 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
    "mutated": "  if (c.rem_a - d1 < 1e-9 && c.rem_b - d2 < 1e-9) { r.error = \"a distance is too large for the lines\"; return r; }",
-   "build_seconds": 4.99,
+   "build_seconds": 16.02,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a distance as long as the kept part is refused, a little shorter is fine",
+   "first_failing_check": "FAILED: a distance longer than the first or the second kept part is refused (also exactly as long)",
    "test_seconds": 0.02,
-   "seconds": 5.04
+   "seconds": 16.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 124,
+   "line": 123,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "  r.a_far = c.far_a;",
+   "original": "  r.corner = c.x;",
    "mutated": "  ;",
-   "build_seconds": 6.07,
+   "build_seconds": 15.54,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 6.1
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner and chamfer ends are shifted with it",
+   "test_seconds": 0.02,
+   "seconds": 15.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1464,13 +1483,29 @@
    "desc": "delete statement",
    "original": "  r.b_far = c.far_b;",
    "mutated": "  ;",
-   "build_seconds": 7.2,
+   "build_seconds": 13.73,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 7.23
+   "seconds": 13.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 124,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.a_far = c.far_a;",
+   "mutated": "  ;",
+   "build_seconds": 15.12,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.02,
+   "seconds": 15.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1480,13 +1515,13 @@
    "desc": "delete statement",
    "original": "  r.a_end = mdetail::Add(c.x, mdetail::Mul(d1, c.ua));",
    "mutated": "  ;",
-   "build_seconds": 7.37,
+   "build_seconds": 14.07,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 7.39
+   "seconds": 14.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1496,13 +1531,13 @@
    "desc": "delete statement",
    "original": "  r.b_end = mdetail::Add(c.x, mdetail::Mul(d2, c.ub));",
    "mutated": "  ;",
-   "build_seconds": 7.24,
+   "build_seconds": 13.83,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 7.27
+   "test_seconds": 0.02,
+   "seconds": 13.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1512,13 +1547,13 @@
    "desc": "delete statement",
    "original": "  r.chamfer_a = d1;",
    "mutated": "  ;",
-   "build_seconds": 6.59,
+   "build_seconds": 13.77,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 6.62
+   "test_seconds": 0.02,
+   "seconds": 13.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1528,29 +1563,13 @@
    "desc": "delete statement",
    "original": "  r.chamfer_b = d2;",
    "mutated": "  ;",
-   "build_seconds": 6.11,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.0,
-   "seconds": 6.12
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 131,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  r.ok = true;",
-   "mutated": "  r.ok = false;",
-   "build_seconds": 5.34,
+   "build_seconds": 14.08,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 5.37
+   "seconds": 14.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1560,13 +1579,29 @@
    "desc": "delete statement",
    "original": "  r.chamfer_len = mdetail::Norm(mdetail::Sub(r.a_end, r.b_end));",
    "mutated": "  ;",
-   "build_seconds": 6.37,
+   "build_seconds": 13.83,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 6.4
+   "test_seconds": 0.02,
+   "seconds": 13.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistances(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "build_seconds": 14.71,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
+   "test_seconds": 0.02,
+   "seconds": 14.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1576,13 +1611,13 @@
    "desc": "delete statement",
    "original": "  r.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 7.5,
+   "build_seconds": 14.84,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
    "test_seconds": 0.01,
-   "seconds": 7.52
+   "seconds": 14.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1592,29 +1627,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 7.56,
+   "build_seconds": 14.18,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two distances 2 and 3: ends (2,0) and (0,3), chamfer line sqrt 13",
-   "test_seconds": 0.01,
-   "seconds": 7.59
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 139,
-   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
-   "mutated": "  if (!(angle_deg > 0) || !(angle_deg > 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
-   "build_seconds": 7.25,
-   "killed_by": "extra::Sq12DraftingChamferTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
-   "test_seconds": 0.01,
-   "seconds": 7.28
+   "test_seconds": 0.02,
+   "seconds": 14.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1624,29 +1643,29 @@
    "desc": "|| -> &&",
    "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
    "mutated": "  if (!(angle_deg > 0) && !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
-   "build_seconds": 6.86,
+   "build_seconds": 13.37,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: angle 0, 180, 90, 100, 300, 360 and -30 on a right angle are refused (the chamfer line does not meet the second line or is not a chamfer); 89 gives d2 = tan 89 = 57.3, longer than the 10 long line; 80 gives 5.67 and is fine",
    "test_seconds": 0.02,
-   "seconds": 6.9
+   "seconds": 13.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 141,
+   "line": 139,
    "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!c.ok) { r.error = c.error; return r; }",
-   "mutated": "  if (c.ok) { r.error = c.error; return r; }",
-   "build_seconds": 6.8,
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (!(angle_deg > 0) || !(angle_deg < 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
+   "mutated": "  if (!(angle_deg > 0) || !(angle_deg > 180)) { r.error = \"the angle must be between 0 and 180 degrees\"; return r; }",
+   "build_seconds": 15.99,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
    "test_seconds": 0.01,
-   "seconds": 6.84
+   "seconds": 16.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1656,13 +1675,29 @@
    "desc": "180.0 -> 360.0",
    "original": "  const double al = angle_deg * kPi / 180.0;",
    "mutated": "  const double al = angle_deg * kPi / 360.0;",
-   "build_seconds": 7.73,
+   "build_seconds": 14.03,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
    "test_seconds": 0.01,
-   "seconds": 7.76
+   "seconds": 14.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::ChamferLinesDistanceAngle(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!c.ok) { r.error = c.error; return r; }",
+   "mutated": "  if (c.ok) { r.error = c.error; return r; }",
+   "build_seconds": 15.4,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
+   "test_seconds": 0.01,
+   "seconds": 15.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1672,13 +1707,13 @@
    "desc": "+ -> -",
    "original": "  const double sn = std::sin(c.theta + al);",
    "mutated": "  const double sn = std::sin(c.theta - al);",
-   "build_seconds": 6.68,
+   "build_seconds": 14.31,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: theta 45, distance 2, angle 60: second end (1.2679,1.2679), 1.7932 from the crossing point",
-   "test_seconds": 0.01,
-   "seconds": 6.72
+   "test_seconds": 0.02,
+   "seconds": 14.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1688,12 +1723,12 @@
    "desc": "< -> <=",
    "original": "  if (sn < 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
    "mutated": "  if (sn <= 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
-   "build_seconds": 6.75,
+   "build_seconds": 15.32,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 6.78
+   "test_seconds": 0.02,
+   "seconds": 15.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1703,12 +1738,13 @@
    "desc": "1e-9 -> 1e-6",
    "original": "  if (sn < 1e-9) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
    "mutated": "  if (sn < 1e-6) { r.error = \"the chamfer line does not meet the second line\"; return r; }",
-   "build_seconds": 7.05,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 15.29,
+   "killed_by": "extra::Sq12DraftingChamferTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a nearly parallel chamfer line (angle 5e-7 radian short of the second line) is accepted: second distance 1 / tan(5e-7) = 2e6",
    "test_seconds": 0.01,
-   "seconds": 7.09
+   "seconds": 15.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1718,13 +1754,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return ChamferLinesDistances(a0, a1, b0, b1, d1, d1 * std::sin(al) / sn, pick_a, pick_b);",
    "mutated": "  return {};",
-   "build_seconds": 7.2,
+   "build_seconds": 15.63,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
    "test_seconds": 0.02,
-   "seconds": 7.23
+   "seconds": 15.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1734,13 +1770,13 @@
    "desc": "* -> /",
    "original": "  return ChamferLinesDistances(a0, a1, b0, b1, d1, d1 * std::sin(al) / sn, pick_a, pick_b);",
    "mutated": "  return ChamferLinesDistances(a0, a1, b0, b1, d1, d1 / std::sin(al) / sn, pick_a, pick_b);",
-   "build_seconds": 8.19,
+   "build_seconds": 14.82,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance 1 and angle 45 on a right angle: second distance 1",
-   "test_seconds": 0.01,
-   "seconds": 8.23
+   "test_seconds": 0.02,
+   "seconds": 14.87
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1750,13 +1786,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (s.Num(\"CHAMMODE\") == 0) return ChamferLinesDistances(a0, a1, b0, b1, s.Num(\"CHAMFERA\"), s.Num(\"CHAMFERB\"), pick_a, pick_b);",
    "mutated": "  if (!(s.Num(\"CHAMMODE\") == 0)) return ChamferLinesDistances(a0, a1, b0, b1, s.Num(\"CHAMFERA\"), s.Num(\"CHAMFERB\"), pick_a, pick_b);",
-   "build_seconds": 7.76,
+   "build_seconds": 15.58,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Method distance (CHAMMODE 0): CHAMFERA 2 and CHAMFERB 3",
-   "test_seconds": 0.01,
-   "seconds": 7.79
+   "test_seconds": 0.03,
+   "seconds": 15.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1766,13 +1802,13 @@
    "desc": "0 -> 1",
    "original": "  if (s.Num(\"CHAMMODE\") == 0) return ChamferLinesDistances(a0, a1, b0, b1, s.Num(\"CHAMFERA\"), s.Num(\"CHAMFERB\"), pick_a, pick_b);",
    "mutated": "  if (s.Num(\"CHAMMODE\") == 1) return ChamferLinesDistances(a0, a1, b0, b1, s.Num(\"CHAMFERA\"), s.Num(\"CHAMFERB\"), pick_a, pick_b);",
-   "build_seconds": 7.7,
+   "build_seconds": 15.82,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Method distance (CHAMMODE 0): CHAMFERA 2 and CHAMFERB 3",
-   "test_seconds": 0.01,
-   "seconds": 7.73
+   "test_seconds": 0.02,
+   "seconds": 15.87
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1782,13 +1818,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return ChamferLinesDistanceAngle(a0, a1, b0, b1, s.Num(\"CHAMFERC\"), s.Num(\"CHAMFERD\"), pick_a, pick_b);",
    "mutated": "  return {};",
-   "build_seconds": 7.21,
+   "build_seconds": 17.13,
    "killed_by": "extra::Sq12DraftingChamferTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Method angle (CHAMMODE 1): CHAMFERC 1 and CHAMFERD 30 give the second end (0, 0.57735)",
    "test_seconds": 0.01,
-   "seconds": 7.24
+   "seconds": 17.19
   }
  ]
 }

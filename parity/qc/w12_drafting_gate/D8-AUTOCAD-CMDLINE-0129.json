@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h"
  ],
- "commit": "51a07749e90130ac0361689459062230b6edc596",
+ "commit": "7631863fa2e60efbfab13baa7ae8962f0f885c4a",
  "seed": "1",
  "executed_line_count": 14,
  "candidate_mutants": 37,
@@ -23,8 +23,8 @@
    ]
   }
  },
- "mutants_tried": 13,
- "killed": 13,
+ "mutants_tried": 21,
+ "killed": 21,
  "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 1,
@@ -32,18 +32,6 @@
  "kill_rate": 1.0,
  "survivors": [],
  "kills": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 138,
-   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
-   "original": "  bool tilde = false, check = false;",
-   "mutated": "  bool tilde = false, check = true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: no command active: Move is enabled",
-   "killed_by": "extra::Sq12DraftingMenuItemStates"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 136,
@@ -61,7 +49,7 @@
    "line": 138,
    "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
    "original": "  bool tilde = false, check = false;",
-   "mutated": "  bool tilde = true, check = false;",
+   "mutated": "  bool tilde = false, check = true;",
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
@@ -82,6 +70,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "  bool tilde = false, check = false;",
+   "mutated": "  bool tilde = true, check = false;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 140,
    "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
    "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
@@ -90,6 +90,54 @@
    "desc": "&& -> ||",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = false; t.erase(0, 1); continue; }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] != '~') { tilde = true; t.erase(0, 1); continue; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: ~!. : disabled and checked",
    "killed_by": "extra::Sq12DraftingMenuItemStates"
   },
   {
@@ -114,6 +162,54 @@
    "desc": "&& -> ||",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") != 0) { check = true; t.erase(0, 2); continue; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: !.~ : disabled and checked, the other order",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, -2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: orthomode 1: the item is checked",
+   "killed_by": "extra::Sq12DraftingMenuItemStates"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = false; t.erase(0, 2); continue; }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: orthomode 1: the item is checked",
    "killed_by": "extra::Sq12DraftingMenuItemStates"
   },
   {
@@ -191,12 +287,12 @@
  ],
  "compile_failures": [],
  "by_operator": {
-  "bool-literal": {
-   "killed": 2,
+  "delete-statement": {
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
-  "delete-statement": {
+  "bool-literal": {
    "killed": 4,
    "survived": 0,
    "compile_failed": 0
@@ -212,11 +308,21 @@
    "compile_failed": 0
   },
   "negation": {
-   "killed": 1,
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
   "break-continue": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
@@ -229,17 +335,17 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h :: dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)": {
-   "killed": 13,
+   "killed": 21,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 65.1,
-  "per_mutant_wall": 5.0,
-  "per_mutant_worker_mean": 9.9,
-  "build_mean": 8.3,
-  "test_mean": 1.6,
+  "wall_total": 149.1,
+  "per_mutant_wall": 7.1,
+  "per_mutant_worker_mean": 13.7,
+  "build_mean": 12.7,
+  "test_mean": 1.0,
   "baseline_tests": 0.0,
   "jobs": 2
  },
@@ -249,35 +355,19 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
-   "line": 138,
-   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "  bool tilde = false, check = false;",
-   "mutated": "  bool tilde = false, check = true;",
-   "build_seconds": 8.22,
-   "killed_by": "extra::Sq12DraftingMenuItemStates",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: no command active: Move is enabled",
-   "test_seconds": 0.01,
-   "seconds": 8.26
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
    "line": 136,
    "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
    "operator": "delete-statement",
    "desc": "delete statement",
    "original": "  m.ok = d.ok;",
    "mutated": "  ;",
-   "build_seconds": 8.33,
+   "build_seconds": 12.04,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a failing call gives $? in the name and is reported",
-   "test_seconds": 0.01,
-   "seconds": 8.37
+   "test_seconds": 0.02,
+   "seconds": 12.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -286,14 +376,14 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "original": "  bool tilde = false, check = false;",
-   "mutated": "  bool tilde = true, check = false;",
-   "build_seconds": 7.87,
+   "mutated": "  bool tilde = false, check = true;",
+   "build_seconds": 12.45,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
    "test_seconds": 0.01,
-   "seconds": 7.9
+   "seconds": 12.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -303,13 +393,29 @@
    "desc": "1 -> 0",
    "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
    "mutated": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 0); continue; }",
-   "build_seconds": 7.85,
+   "build_seconds": 11.83,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
-   "test_seconds": 0.01,
-   "seconds": 7.88
+   "test_seconds": 0.02,
+   "seconds": 11.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool tilde = false, check = false;",
+   "mutated": "  bool tilde = true, check = false;",
+   "build_seconds": 12.78,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "test_seconds": 0.02,
+   "seconds": 12.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -319,13 +425,77 @@
    "desc": "&& -> ||",
    "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
    "mutated": "    if (!tilde || !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
-   "build_seconds": 8.56,
+   "build_seconds": 12.85,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
    "test_seconds": 0.01,
-   "seconds": 8.58
+   "seconds": 12.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "build_seconds": 12.55,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
+   "test_seconds": 0.02,
+   "seconds": 12.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = false; t.erase(0, 1); continue; }",
+   "build_seconds": 13.3,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
+   "test_seconds": 0.01,
+   "seconds": 13.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] != '~') { tilde = true; t.erase(0, 1); continue; }",
+   "build_seconds": 13.59,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "test_seconds": 0.02,
+   "seconds": 13.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); continue; }",
+   "mutated": "    if (!tilde && !t.empty() && t[0] == '~') { tilde = true; t.erase(0, 1); break; }",
+   "build_seconds": 11.65,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ~!. : disabled and checked",
+   "test_seconds": 0.02,
+   "seconds": 11.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -335,13 +505,13 @@
    "desc": "0 -> 1",
    "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
    "mutated": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(1, 2); continue; }",
-   "build_seconds": 8.76,
+   "build_seconds": 14.15,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthomode 1: the item is checked",
-   "test_seconds": 0.01,
-   "seconds": 8.79
+   "test_seconds": 0.02,
+   "seconds": 14.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -351,13 +521,77 @@
    "desc": "&& -> ||",
    "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
    "mutated": "    if (!check || t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
-   "build_seconds": 8.58,
+   "build_seconds": 11.5,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
+   "test_seconds": 0.02,
+   "seconds": 11.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") != 0) { check = true; t.erase(0, 2); continue; }",
+   "build_seconds": 14.36,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no command active: Move is enabled",
+   "test_seconds": 0.02,
+   "seconds": 14.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); break; }",
+   "build_seconds": 12.27,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: !.~ : disabled and checked, the other order",
    "test_seconds": 0.01,
-   "seconds": 8.62
+   "seconds": 12.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, -2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "build_seconds": 13.53,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: orthomode 1: the item is checked",
+   "test_seconds": 0.02,
+   "seconds": 13.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::EvalMenuItem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = true; t.erase(0, 2); continue; }",
+   "mutated": "    if (!check && t.compare(0, 2, \"!.\") == 0) { check = false; t.erase(0, 2); continue; }",
+   "build_seconds": 12.98,
+   "killed_by": "extra::Sq12DraftingMenuItemStates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: orthomode 1: the item is checked",
+   "test_seconds": 0.02,
+   "seconds": 13.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -367,13 +601,13 @@
    "desc": "delete statement",
    "original": "  m.enabled = !tilde;",
    "mutated": "  ;",
-   "build_seconds": 8.15,
+   "build_seconds": 13.32,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a command is active: the same name is disabled, evaluated again from the new state",
-   "test_seconds": 0.01,
-   "seconds": 8.18
+   "test_seconds": 0.02,
+   "seconds": 13.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -383,13 +617,13 @@
    "desc": "remove !",
    "original": "  m.enabled = !tilde;",
    "mutated": "  m.enabled = tilde;",
-   "build_seconds": 7.97,
+   "build_seconds": 11.17,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
    "test_seconds": 0.01,
-   "seconds": 8.0
+   "seconds": 11.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -399,13 +633,13 @@
    "desc": "break -> continue",
    "original": "    break;",
    "mutated": "    continue;",
-   "build_seconds": 9.29,
+   "build_seconds": 12.99,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.1,
-   "seconds": 29.42
+   "test_seconds": 20.11,
+   "seconds": 33.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -415,13 +649,13 @@
    "desc": "delete statement",
    "original": "  m.checked = check;",
    "mutated": "  ;",
-   "build_seconds": 7.77,
+   "build_seconds": 12.22,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthomode 1: the item is checked",
    "test_seconds": 0.01,
-   "seconds": 7.8
+   "seconds": 12.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -431,13 +665,13 @@
    "desc": "delete statement",
    "original": "  m.text = t;",
    "mutated": "  ;",
-   "build_seconds": 8.48,
+   "build_seconds": 12.4,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
    "test_seconds": 0.01,
-   "seconds": 8.53
+   "seconds": 12.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_macro.h",
@@ -447,13 +681,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m;",
    "mutated": "  return {};",
-   "build_seconds": 7.69,
+   "build_seconds": 12.96,
    "killed_by": "extra::Sq12DraftingMenuItemStates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no command active: Move is enabled",
    "test_seconds": 0.01,
-   "seconds": 7.72
+   "seconds": 13.0
   }
  ]
 }

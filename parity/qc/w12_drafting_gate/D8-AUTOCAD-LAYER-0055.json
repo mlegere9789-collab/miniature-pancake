@@ -10,14 +10,14 @@
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
   "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
  ],
- "commit": "60d2527a1a8e349de4c055d018583e719b205e64",
+ "commit": "7631863fa2e60efbfab13baa7ae8962f0f885c4a",
  "seed": "1",
  "executed_line_count": 114,
  "candidate_mutants": 282,
  "baseline": {
   "extra::Sq12DraftingLinetypeLayout": {
-   "seconds": 0.01,
-   "checks_ok": 28,
+   "seconds": 0.02,
+   "checks_ok": 33,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,7 +25,7 @@
    ]
   },
   "extra::Sq9DraftingLinFileDefinitions": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 15,
    "status": "survived",
    "first_fail": null,
@@ -35,12 +35,12 @@
   }
  },
  "mutants_tried": 60,
- "killed": 52,
- "survived": 8,
+ "killed": 55,
+ "survived": 5,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.8667,
+ "kill_rate": 0.9167,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -80,39 +80,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 93,
-   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)::{lambda(double)#1}::operator()(double) const",
-   "original": "    size_t i = 1;",
-   "mutated": "    size_t i = 0;",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 97,
-   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)::{lambda(double)#1}::operator()(double) const",
-   "original": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i - 1].y)};",
-   "mutated": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i + 1].y)};",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
    "line": 104,
    "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)",
    "original": "      for (size_t i = 1; i + 1 < poly.size(); ++i)",
    "mutated": "      for (size_t i = -1; i + 1 < poly.size(); ++i)",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 105,
-   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)",
-   "original": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to - 1e-12) dp.pts.push_back(poly[i]);",
-   "mutated": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to + 1e-12) dp.pts.push_back(poly[i]);",
-   "operator": "arith",
-   "desc": "- -> +"
   }
  ],
  "kills": [
@@ -346,18 +319,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
-   "line": 254,
-   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (up(l.name) == up(name)) return &l;",
-   "mutated": "    if (up(l.name) != up(name)) return &l;",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: names are found without regard to case",
-   "killed_by": "extra::Sq9DraftingLinFileDefinitions"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
    "line": 249,
    "function": "dino8::kernel::cad2d::dx::LinPatternLength(std::vector<double, std::allocator<double> > const&)",
    "original": "  return s;",
@@ -366,6 +327,18 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: one repeat is 1.75, 1.75 and 3 long",
+   "killed_by": "extra::Sq9DraftingLinFileDefinitions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 254,
+   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (up(l.name) == up(name)) return &l;",
+   "mutated": "    if (up(l.name) != up(name)) return &l;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: names are found without regard to case",
    "killed_by": "extra::Sq9DraftingLinFileDefinitions"
   },
   {
@@ -550,18 +523,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 76,
-   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
-   "original": "  return r;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "killed_by": "extra::Sq12DraftingLinetypeLayout"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
    "line": 86,
    "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)",
    "original": "  if (ok) *ok = false;",
@@ -570,6 +531,18 @@
    "desc": "false -> true",
    "tag": "check",
    "first_failing_check": "FAILED: one point is not a line",
+   "killed_by": "extra::Sq12DraftingLinetypeLayout"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "killed_by": "extra::Sq12DraftingLinetypeLayout"
   },
   {
@@ -605,7 +578,7 @@
    "operator": "literal-int",
    "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: a line of no length is refused",
+   "first_failing_check": "FAILED: a polyline starting at (5,3): the first dash starts there, the closing dash ends at (5,9)",
    "killed_by": "extra::Sq12DraftingLinetypeLayout"
   },
   {
@@ -618,6 +591,18 @@
    "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
+   "killed_by": "extra::Sq12DraftingLinetypeLayout"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 93,
+   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)::{lambda(double)#1}::operator()(double) const",
+   "original": "    size_t i = 1;",
+   "mutated": "    size_t i = 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a polyline starting at (5,3): the first dash starts there, the closing dash ends at (5,9)",
    "killed_by": "extra::Sq12DraftingLinetypeLayout"
   },
   {
@@ -658,6 +643,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)::{lambda(double)#1}::operator()(double) const",
+   "original": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i - 1].y)};",
+   "mutated": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i + 1].y)};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: oblique polyline: the first dash runs 3 along the slanted part to (1.8,2.4)",
+   "killed_by": "extra::Sq12DraftingLinetypeLayout"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
    "line": 101,
    "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)",
    "original": "    dp.dot = p.dot;",
@@ -690,6 +687,18 @@
    "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
+   "killed_by": "extra::Sq12DraftingLinetypeLayout"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 105,
+   "function": "dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)",
+   "original": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to - 1e-12) dp.pts.push_back(poly[i]);",
+   "mutated": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to + 1e-12) dp.pts.push_back(poly[i]);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a dash that ends exactly at a corner has no repeated corner point",
    "killed_by": "extra::Sq12DraftingLinetypeLayout"
   },
   {
@@ -744,8 +753,8 @@
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 11,
-   "survived": 1,
+   "killed": 12,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -754,8 +763,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -836,21 +845,21 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)": {
-   "killed": 12,
-   "survived": 2,
+   "killed": 13,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::LinetypeAlongPolyline(std::vector<double, std::allocator<double> > const&, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, double, bool*)::{lambda(double)#1}::operator()(double) const": {
-   "killed": 3,
-   "survived": 2,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 241.1,
-  "per_mutant_wall": 4.0,
-  "per_mutant_worker_mean": 8.0,
-  "build_mean": 8.0,
+  "wall_total": 407.7,
+  "per_mutant_wall": 6.8,
+  "per_mutant_worker_mean": 13.5,
+  "build_mean": 13.5,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -867,13 +876,13 @@
    "desc": "0 -> 1",
    "original": "  size_t a = 0, b = s.size();",
    "mutated": "  size_t a = 1, b = s.size();",
-   "build_seconds": 1.73,
+   "build_seconds": 15.34,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.76
+   "test_seconds": 0.02,
+   "seconds": 15.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -883,12 +892,12 @@
    "desc": "< -> <=",
    "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
    "mutated": "  while (a <= b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
-   "build_seconds": 1.85,
+   "build_seconds": 15.64,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 1.91
+   "seconds": 15.69
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -898,12 +907,12 @@
    "desc": "> -> >=",
    "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
    "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-   "build_seconds": 1.57,
+   "build_seconds": 14.58,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 1.6
+   "test_seconds": 0.04,
+   "seconds": 14.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -913,13 +922,13 @@
    "desc": "- -> +",
    "original": "  return s.substr(a, b - a);",
    "mutated": "  return s.substr(a, b + a);",
-   "build_seconds": 1.57,
+   "build_seconds": 14.35,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blanks and tabs around the name, the description and the pattern values are removed (inner blanks of a name stay)",
    "test_seconds": 0.02,
-   "seconds": 1.61
+   "seconds": 14.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -929,13 +938,13 @@
    "desc": "false -> true",
    "original": "  bool open = false;",
    "mutated": "  bool open = true;",
-   "build_seconds": 1.47,
+   "build_seconds": 15.35,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: empty text, a comment, a name without a pattern, a pattern without a name: nothing loads",
-   "test_seconds": 0.02,
-   "seconds": 1.5
+   "test_seconds": 0.04,
+   "seconds": 15.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -945,13 +954,13 @@
    "desc": "|| -> &&",
    "original": "    if (line.empty() || line[0] == ';') continue;",
    "mutated": "    if (line.empty() && line[0] == ';') continue;",
-   "build_seconds": 1.5,
+   "build_seconds": 15.85,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.53
+   "test_seconds": 0.02,
+   "seconds": 15.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -961,13 +970,13 @@
    "desc": "1 -> 2",
    "original": "      cur.name = TrimLin(line.substr(1, comma == std::string::npos ? std::string::npos : comma - 1));",
    "mutated": "      cur.name = TrimLin(line.substr(2, comma == std::string::npos ? std::string::npos : comma - 1));",
-   "build_seconds": 1.56,
+   "build_seconds": 12.98,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.6
+   "test_seconds": 0.02,
+   "seconds": 13.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -977,13 +986,13 @@
    "desc": "1 -> 2",
    "original": "      cur.description = comma == std::string::npos ? \"\" : TrimLin(line.substr(comma + 1));",
    "mutated": "      cur.description = comma == std::string::npos ? \"\" : TrimLin(line.substr(comma + 2));",
-   "build_seconds": 1.64,
+   "build_seconds": 13.75,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: BORDER: name, description and the six pattern lengths",
-   "test_seconds": 0.02,
-   "seconds": 1.69
+   "test_seconds": 0.04,
+   "seconds": 13.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -993,13 +1002,13 @@
    "desc": "delete statement",
    "original": "      open = !cur.name.empty();",
    "mutated": "      ;",
-   "build_seconds": 1.9,
+   "build_seconds": 13.68,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.94
+   "test_seconds": 0.02,
+   "seconds": 13.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1009,13 +1018,13 @@
    "desc": "continue -> break",
    "original": "      continue;",
    "mutated": "      break;",
-   "build_seconds": 1.85,
+   "build_seconds": 14.57,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.89
+   "test_seconds": 0.02,
+   "seconds": 14.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1025,13 +1034,13 @@
    "desc": "remove !",
    "original": "    if (!open) continue;",
    "mutated": "    if (open) continue;",
-   "build_seconds": 1.76,
+   "build_seconds": 15.68,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.79
+   "test_seconds": 0.02,
+   "seconds": 15.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1041,13 +1050,13 @@
    "desc": "false -> true",
    "original": "    open = false;",
    "mutated": "    open = true;",
-   "build_seconds": 1.68,
+   "build_seconds": 15.42,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the nine definitions load, stray lines between definitions are ignored",
-   "test_seconds": 0.02,
-   "seconds": 1.7
+   "test_seconds": 0.03,
+   "seconds": 15.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1057,13 +1066,13 @@
    "desc": "continue -> break",
    "original": "    if (line.size() < 2 || (line[0] != 'A' && line[0] != 'a') || line[1] != ',') continue;",
    "mutated": "    if (line.size() < 2 || (line[0] != 'A' && line[0] != 'a') || line[1] != ',') break;",
-   "build_seconds": 1.24,
+   "build_seconds": 16.03,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the nine definitions load, stray lines between definitions are ignored",
-   "test_seconds": 0.02,
-   "seconds": 1.27
+   "test_seconds": 0.05,
+   "seconds": 16.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1073,13 +1082,13 @@
    "desc": "true -> false",
    "original": "    bool ok = true;",
    "mutated": "    bool ok = false;",
-   "build_seconds": 1.63,
+   "build_seconds": 15.66,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.67
+   "test_seconds": 0.02,
+   "seconds": 15.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1089,13 +1098,13 @@
    "desc": "- -> +",
    "original": "      const std::string part = TrimLin(line.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos));",
    "mutated": "      const std::string part = TrimLin(line.substr(pos, comma == std::string::npos ? std::string::npos : comma + pos));",
-   "build_seconds": 1.38,
+   "build_seconds": 15.42,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.4
+   "test_seconds": 0.02,
+   "seconds": 15.49
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1105,13 +1114,13 @@
    "desc": "delete statement",
    "original": "      pat.push_back(v);",
    "mutated": "      ;",
-   "build_seconds": 1.77,
+   "build_seconds": 16.36,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 1.79
+   "test_seconds": 0.02,
+   "seconds": 16.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1121,13 +1130,13 @@
    "desc": "remove !",
    "original": "    if (!ok || pat.empty()) continue;",
    "mutated": "    if (ok || pat.empty()) continue;",
-   "build_seconds": 1.98,
+   "build_seconds": 13.72,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 2.0
+   "test_seconds": 0.02,
+   "seconds": 13.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1137,13 +1146,13 @@
    "desc": "delete statement",
    "original": "    out.push_back(cur);",
    "mutated": "    ;",
-   "build_seconds": 17.33,
+   "build_seconds": 13.77,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
    "test_seconds": 0.01,
-   "seconds": 17.37
+   "seconds": 13.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1153,13 +1162,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 17.45,
+   "build_seconds": 15.2,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the definition DASHDOT with its description and the numbers .5,-.25,0,-.25 loads (comment lines skipped)",
-   "test_seconds": 0.01,
-   "seconds": 17.47
+   "test_seconds": 0.02,
+   "seconds": 15.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1169,13 +1178,13 @@
    "desc": "0 -> 1",
    "original": "  double s = 0;",
    "mutated": "  double s = 1;",
-   "build_seconds": 21.32,
+   "build_seconds": 14.6,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one repeat is 1.75, 1.75 and 3 long",
-   "test_seconds": 0.02,
-   "seconds": 21.35
+   "test_seconds": 0.01,
+   "seconds": 14.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1185,29 +1194,13 @@
    "desc": "+= -> -=",
    "original": "  for (double e : pattern) s += std::fabs(e);",
    "mutated": "  for (double e : pattern) s -= std::fabs(e);",
-   "build_seconds": 20.48,
+   "build_seconds": 13.5,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one repeat is 1.75, 1.75 and 3 long",
-   "test_seconds": 0.02,
-   "seconds": 20.53
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
-   "line": 254,
-   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    if (up(l.name) == up(name)) return &l;",
-   "mutated": "    if (up(l.name) != up(name)) return &l;",
-   "build_seconds": 17.21,
-   "killed_by": "extra::Sq9DraftingLinFileDefinitions",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: names are found without regard to case",
-   "test_seconds": 0.03,
-   "seconds": 17.26
+   "test_seconds": 0.04,
+   "seconds": 13.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1217,29 +1210,29 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 17.75,
+   "build_seconds": 13.8,
    "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one repeat is 1.75, 1.75 and 3 long",
-   "test_seconds": 0.02,
-   "seconds": 17.81
+   "test_seconds": 0.04,
+   "seconds": 13.91
   },
   {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 42,
-   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "  if (pattern.empty()) { r.error = \"empty pattern\"; return r; }",
-   "mutated": "  if (!(pattern.empty())) { r.error = \"empty pattern\"; return r; }",
-   "build_seconds": 9.86,
-   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 254,
+   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (up(l.name) == up(name)) return &l;",
+   "mutated": "    if (up(l.name) != up(name)) return &l;",
+   "build_seconds": 15.07,
+   "killed_by": "extra::Sq9DraftingLinFileDefinitions",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 9.91
+   "tag": "check",
+   "first_failing_check": "FAILED: names are found without regard to case",
+   "test_seconds": 0.03,
+   "seconds": 15.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
@@ -1249,12 +1242,28 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "build_seconds": 16.89,
+   "build_seconds": 14.05,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 14.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (pattern.empty()) { r.error = \"empty pattern\"; return r; }",
+   "mutated": "  if (!(pattern.empty())) { r.error = \"empty pattern\"; return r; }",
+   "build_seconds": 14.23,
+   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.02,
-   "seconds": 16.94
+   "seconds": 14.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1264,13 +1273,13 @@
    "desc": "0 -> 1",
    "original": "  double period = 0;",
    "mutated": "  double period = 1;",
-   "build_seconds": 9.66,
+   "build_seconds": 13.93,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 9.7
+   "test_seconds": 0.02,
+   "seconds": 13.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1280,13 +1289,13 @@
    "desc": "remove !",
    "original": "    if (!std::isfinite(e)) { r.error = \"pattern has a value that is not a number\"; return r; }",
    "mutated": "    if (std::isfinite(e)) { r.error = \"pattern has a value that is not a number\"; return r; }",
-   "build_seconds": 7.68,
+   "build_seconds": 13.58,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.01,
-   "seconds": 7.72
+   "seconds": 13.61
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1296,13 +1305,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (e < 0) has_space = true;",
    "mutated": "    if (!(e < 0)) has_space = true;",
-   "build_seconds": 9.07,
+   "build_seconds": 12.73,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a pattern without a space is refused",
-   "test_seconds": 0.01,
-   "seconds": 9.1
+   "test_seconds": 0.02,
+   "seconds": 12.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1312,13 +1321,13 @@
    "desc": "delete statement",
    "original": "    period += std::fabs(e) * scale;",
    "mutated": "    ;",
-   "build_seconds": 8.75,
+   "build_seconds": 13.59,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.01,
-   "seconds": 8.8
+   "seconds": 13.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1328,13 +1337,13 @@
    "desc": "0 -> 1",
    "original": "  if (!(pattern[0] > 0)) { r.error = \"the first element must be a dash\"; return r; }",
    "mutated": "  if (!(pattern[0] > 1)) { r.error = \"the first element must be a dash\"; return r; }",
-   "build_seconds": 9.44,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 9.49
+   "test_seconds": 0.02,
+   "seconds": 14.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1344,13 +1353,13 @@
    "desc": "remove !",
    "original": "  if (!has_space) { r.error = \"the pattern has no space\"; return r; }",
    "mutated": "  if (has_space) { r.error = \"the pattern has no space\"; return r; }",
-   "build_seconds": 9.55,
+   "build_seconds": 12.88,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.01,
-   "seconds": 9.58
+   "seconds": 12.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1360,13 +1369,13 @@
    "desc": "0 -> 1",
    "original": "  const double d0 = pattern[0] * scale;",
    "mutated": "  const double d0 = pattern[1] * scale;",
-   "build_seconds": 8.45,
+   "build_seconds": 12.74,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.01,
-   "seconds": 8.48
+   "seconds": 12.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1376,13 +1385,13 @@
    "desc": "delete statement",
    "original": "    r.pieces.push_back({0, length, false});",
    "mutated": "    ;",
-   "build_seconds": 9.28,
+   "build_seconds": 12.5,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a line shorter than dash + repeat is one continuous dash",
-   "test_seconds": 0.02,
-   "seconds": 9.31
+   "test_seconds": 0.01,
+   "seconds": 12.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1392,13 +1401,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 7.83,
+   "build_seconds": 13.13,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a line shorter than dash + repeat is one continuous dash",
-   "test_seconds": 0.01,
-   "seconds": 7.85
+   "test_seconds": 0.02,
+   "seconds": 13.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1408,12 +1417,12 @@
    "desc": "1e-12 -> 1e-9",
    "original": "    if (!r.pieces.empty() && !r.pieces.back().dot && std::fabs(r.pieces.back().to - a) < 1e-12) r.pieces.back().to = b;",
    "mutated": "    if (!r.pieces.empty() && !r.pieces.back().dot && std::fabs(r.pieces.back().to - a) < 1e-9) r.pieces.back().to = b;",
-   "build_seconds": 7.79,
+   "build_seconds": 11.81,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 7.84
+   "test_seconds": 0.03,
+   "seconds": 11.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1423,13 +1432,13 @@
    "desc": "false -> true",
    "original": "    else r.pieces.push_back({a, b, false});",
    "mutated": "    else r.pieces.push_back({a, b, true});",
-   "build_seconds": 8.98,
+   "build_seconds": 11.57,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
    "test_seconds": 0.01,
-   "seconds": 9.02
+   "seconds": 11.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1439,13 +1448,13 @@
    "desc": "0 -> 1",
    "original": "  double pos = 0;",
    "mutated": "  double pos = 1;",
-   "build_seconds": 10.1,
+   "build_seconds": 11.94,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 10.15
+   "test_seconds": 0.02,
+   "seconds": 12.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1455,13 +1464,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (e > 0) add_dash(pos, pos + len);",
    "mutated": "      if (!(e > 0)) add_dash(pos, pos + len);",
-   "build_seconds": 8.1,
+   "build_seconds": 13.49,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.02,
-   "seconds": 8.15
+   "test_seconds": 0.01,
+   "seconds": 13.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1471,13 +1480,13 @@
    "desc": "0 -> 1",
    "original": "      else if (e == 0) r.pieces.push_back({pos, pos, true});",
    "mutated": "      else if (e == 1) r.pieces.push_back({pos, pos, true});",
-   "build_seconds": 8.99,
+   "build_seconds": 11.99,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 9.02
+   "test_seconds": 0.02,
+   "seconds": 12.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1487,29 +1496,13 @@
    "desc": "delete statement",
    "original": "  add_dash(length - d0, length);",
    "mutated": "  ;",
-   "build_seconds": 9.46,
+   "build_seconds": 11.36,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 9.51
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 76,
-   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return r;",
-   "mutated": "  return {};",
-   "build_seconds": 7.89,
-   "killed_by": "extra::Sq12DraftingLinetypeLayout",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
-   "test_seconds": 0.01,
-   "seconds": 7.94
+   "test_seconds": 0.02,
+   "seconds": 11.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1519,13 +1512,29 @@
    "desc": "false -> true",
    "original": "  if (ok) *ok = false;",
    "mutated": "  if (ok) *ok = true;",
-   "build_seconds": 8.96,
+   "build_seconds": 11.9,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one point is not a line",
    "test_seconds": 0.01,
-   "seconds": 8.99
+   "seconds": 11.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 76,
+   "function": "dino8::kernel::cad2d::sq12::LayoutLinetype(std::vector<double, std::allocator<double> > const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 14.23,
+   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DASHDOT on 2.0: dash, dot at 0.75, closing dash [1.5,2.0]",
+   "test_seconds": 0.02,
+   "seconds": 14.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1535,13 +1544,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (poly.size() < 2) return out;",
    "mutated": "  if (!(poly.size() < 2)) return out;",
-   "build_seconds": 10.37,
+   "build_seconds": 12.25,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.02,
-   "seconds": 10.41
+   "test_seconds": 0.01,
+   "seconds": 12.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1551,13 +1560,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  std::vector<double> cum(poly.size(), 0.0);",
    "mutated": "  std::vector<double> cum(poly.size(), 1.0);",
-   "build_seconds": 9.88,
+   "build_seconds": 12.36,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
    "test_seconds": 0.02,
-   "seconds": 9.92
+   "seconds": 12.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1567,13 +1576,13 @@
    "desc": "1 -> 0",
    "original": "  for (size_t i = 1; i < poly.size(); ++i) cum[i] = cum[i - 1] + Dist(poly[i - 1], poly[i]);",
    "mutated": "  for (size_t i = 0; i < poly.size(); ++i) cum[i] = cum[i - 1] + Dist(poly[i - 1], poly[i]);",
-   "build_seconds": 11.3,
+   "build_seconds": 12.77,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a line of no length is refused",
-   "test_seconds": 0.01,
-   "seconds": 11.33
+   "first_failing_check": "FAILED: a polyline starting at (5,3): the first dash starts there, the closing dash ends at (5,9)",
+   "test_seconds": 0.02,
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1583,13 +1592,13 @@
    "desc": "remove !",
    "original": "  if (!lay.ok) return out;",
    "mutated": "  if (lay.ok) return out;",
-   "build_seconds": 9.73,
+   "build_seconds": 13.13,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.0,
-   "seconds": 9.77
+   "test_seconds": 0.02,
+   "seconds": 13.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1599,12 +1608,13 @@
    "desc": "1 -> 0",
    "original": "    size_t i = 1;",
    "mutated": "    size_t i = 0;",
-   "build_seconds": 8.17,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 11.63,
+   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a polyline starting at (5,3): the first dash starts there, the closing dash ends at (5,9)",
    "test_seconds": 0.02,
-   "seconds": 8.22
+   "seconds": 11.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1614,13 +1624,13 @@
    "desc": "1 -> 2",
    "original": "    while (i + 1 < poly.size() && cum[i] < d) ++i;",
    "mutated": "    while (i + 2 < poly.size() && cum[i] < d) ++i;",
-   "build_seconds": 9.36,
+   "build_seconds": 11.4,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 9.55
+   "test_seconds": 0.02,
+   "seconds": 11.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1630,13 +1640,13 @@
    "desc": "- -> +",
    "original": "    const double seg = cum[i] - cum[i - 1];",
    "mutated": "    const double seg = cum[i] - cum[i + 1];",
-   "build_seconds": 8.48,
+   "build_seconds": 11.79,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 8.51
+   "test_seconds": 0.02,
+   "seconds": 11.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1646,13 +1656,13 @@
    "desc": "> -> <",
    "original": "    const double t = seg > 0 ? (d - cum[i - 1]) / seg : 0.0;",
    "mutated": "    const double t = seg < 0 ? (d - cum[i - 1]) / seg : 0.0;",
-   "build_seconds": 9.23,
+   "build_seconds": 12.0,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 9.27
+   "test_seconds": 0.02,
+   "seconds": 12.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1662,12 +1672,13 @@
    "desc": "- -> +",
    "original": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i - 1].y)};",
    "mutated": "    return P2{poly[i - 1].x + t * (poly[i].x - poly[i - 1].x), poly[i - 1].y + t * (poly[i].y - poly[i + 1].y)};",
-   "build_seconds": 8.66,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 12.6,
+   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: oblique polyline: the first dash runs 3 along the slanted part to (1.8,2.4)",
    "test_seconds": 0.02,
-   "seconds": 8.73
+   "seconds": 12.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1677,13 +1688,13 @@
    "desc": "delete statement",
    "original": "    dp.dot = p.dot;",
    "mutated": "    ;",
-   "build_seconds": 8.41,
+   "build_seconds": 12.06,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dot is a single point at 1.5, the closing dash is [3,4]",
    "test_seconds": 0.01,
-   "seconds": 8.47
+   "seconds": 12.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1693,13 +1704,13 @@
    "desc": "delete statement",
    "original": "    dp.pts.push_back(at(p.from));",
    "mutated": "    ;",
-   "build_seconds": 8.71,
+   "build_seconds": 11.51,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
    "test_seconds": 0.01,
-   "seconds": 8.75
+   "seconds": 11.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1709,13 +1720,13 @@
    "desc": "remove !",
    "original": "    if (!p.dot) {",
    "mutated": "    if (p.dot) {",
-   "build_seconds": 8.28,
+   "build_seconds": 12.25,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
    "test_seconds": 0.01,
-   "seconds": 8.32
+   "seconds": 12.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1725,12 +1736,12 @@
    "desc": "insert unary minus before 1",
    "original": "      for (size_t i = 1; i + 1 < poly.size(); ++i)",
    "mutated": "      for (size_t i = -1; i + 1 < poly.size(); ++i)",
-   "build_seconds": 9.7,
+   "build_seconds": 11.63,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.77
+   "test_seconds": 0.01,
+   "seconds": 11.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1740,12 +1751,13 @@
    "desc": "- -> +",
    "original": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to - 1e-12) dp.pts.push_back(poly[i]);",
    "mutated": "        if (cum[i] > p.from + 1e-12 && cum[i] < p.to + 1e-12) dp.pts.push_back(poly[i]);",
-   "build_seconds": 8.85,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 8.88
+   "build_seconds": 12.41,
+   "killed_by": "extra::Sq12DraftingLinetypeLayout",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a dash that ends exactly at a corner has no repeated corner point",
+   "test_seconds": 0.01,
+   "seconds": 12.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1755,13 +1767,13 @@
    "desc": "delete statement",
    "original": "      dp.pts.push_back(at(p.to));",
    "mutated": "      ;",
-   "build_seconds": 8.74,
+   "build_seconds": 12.57,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 8.78
+   "test_seconds": 0.02,
+   "seconds": 12.61
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1771,13 +1783,13 @@
    "desc": "delete statement",
    "original": "    out.push_back(dp);",
    "mutated": "    ;",
-   "build_seconds": 7.37,
+   "build_seconds": 12.75,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 7.4
+   "test_seconds": 0.02,
+   "seconds": 12.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1787,13 +1799,13 @@
    "desc": "true -> false",
    "original": "  if (ok) *ok = true;",
    "mutated": "  if (ok) *ok = false;",
-   "build_seconds": 7.9,
+   "build_seconds": 13.65,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 7.94
+   "test_seconds": 0.02,
+   "seconds": 13.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1803,13 +1815,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 8.93,
+   "build_seconds": 14.33,
    "killed_by": "extra::Sq12DraftingLinetypeLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a dash that crosses a corner passes through the corner vertex",
-   "test_seconds": 0.01,
-   "seconds": 8.97
+   "test_seconds": 0.02,
+   "seconds": 14.37
   }
  ]
 }

@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"
  ],
- "commit": "9fe5c52172b398d87c42f0f89dc1f4fcc30c122b",
+ "commit": "7631863fa2e60efbfab13baa7ae8962f0f885c4a",
  "seed": "1",
  "executed_line_count": 59,
  "candidate_mutants": 146,
  "baseline": {
   "extra::Sq12DraftingFilletTwoLines": {
-   "seconds": 0.01,
-   "checks_ok": 16,
+   "seconds": 0.02,
+   "checks_ok": 30,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,40 +24,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 46,
- "survived": 14,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.7667,
+ "kill_rate": 0.9333,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 34,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
-   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 34,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
-   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
-   "original": "  out = Add(a0, Mul(t, da));",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 71,
@@ -72,45 +45,9 @@
    "line": 73,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
    "original": "    if (std::fabs(s) < 1e-12) return false;",
-   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 73,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
-   "original": "    if (std::fabs(s) < 1e-12) return false;",
    "mutated": "    if (std::fabs(s) <= 1e-12) return false;",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 82,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 82,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 92,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  r.corner = c.x;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -129,48 +66,9 @@
    "mutated": "    const bool ccw = mdetail::Cross2(ra, rb) >= 0;",
    "operator": "relational",
    "desc": "> -> >="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 107,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "    if (r.arc_start_deg < 0) r.arc_start_deg += 360.0;",
-   "mutated": "    if (r.arc_start_deg < 1) r.arc_start_deg += 360.0;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 108,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "    if (r.arc_start_deg >= 360.0 - 1e-9) r.arc_start_deg = 0;",
-   "mutated": "    if (r.arc_start_deg >= 360.0 - 1e-6) r.arc_start_deg = 0;",
-   "operator": "literal-tolerance",
-   "desc": "1e-9 -> 1e-6"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 111,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "    r.centre = c.x;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
   }
  ],
  "kills": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 24,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "operator": "arith",
-   "desc": "- -> +",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "killed_by": "extra::Sq12DraftingFilletTwoLines"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 24,
@@ -185,10 +83,22 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Sub(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 25,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
-   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
@@ -200,7 +110,7 @@
    "line": 25,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
-   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
@@ -236,9 +146,9 @@
    "line": 27,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
-   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
+   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x - a.y * b.y; }",
    "operator": "arith",
-   "desc": "* -> /",
+   "desc": "+ -> -",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
@@ -248,9 +158,9 @@
    "line": 27,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
-   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x - a.y * b.y; }",
+   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
    "operator": "arith",
-   "desc": "+ -> -",
+   "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
@@ -281,6 +191,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
+   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: unit-length lines, r 0.5: tangent points (0.5,0) and (0,0.5), centre (0.5,0.5)",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
+   "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length is refused",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 35,
    "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
    "original": "  const double t = Cross2(Sub(b0, a0), db) / den;",
@@ -289,6 +223,18 @@
    "desc": "/ -> *",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)",
+   "original": "  out = Add(a0, Mul(t, da));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner, tangent points and centre are shifted with it",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
   },
   {
@@ -325,6 +271,18 @@
    "desc": "/ -> *",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
+   "original": "    if (std::fabs(s) < 1e-12) return false;",
+   "mutated": "    if (std::fabs(s) < 1e-9) return false;",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: a pick 5e-10 on the positive side of the crossing keeps the positive part",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
   },
   {
@@ -437,6 +395,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 82,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 83,
    "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  c.ok = true;",
@@ -497,6 +479,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  r.corner = c.x;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner, tangent points and centre are shifted with it",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 93,
    "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  r.a_far = c.far_a;",
@@ -521,24 +515,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 96,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "original": "  const double t = radius == 0 ? 0.0 : radius / std::tan(c.theta / 2);",
-   "mutated": "  const double t = radius != 0 ? 0.0 : radius / std::tan(c.theta / 2);",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "killed_by": "extra::Sq12DraftingFilletTwoLines"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 95,
    "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "  r.radius = radius;",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double t = radius == 0 ? 0.0 : radius / std::tan(c.theta / 2);",
+   "mutated": "  const double t = radius != 0 ? 0.0 : radius / std::tan(c.theta / 2);",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
@@ -632,9 +626,9 @@
    "line": 106,
    "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "    r.arc_start_deg = std::atan2(s.y, s.x) * 180.0 / kPi;",
-   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) * 360.0 / kPi;",
-   "operator": "literal-float",
-   "desc": "180.0 -> 360.0",
+   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) / 180.0 / kPi;",
+   "operator": "arith",
+   "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
@@ -644,11 +638,23 @@
    "line": 106,
    "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "    r.arc_start_deg = std::atan2(s.y, s.x) * 180.0 / kPi;",
-   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) / 180.0 / kPi;",
-   "operator": "arith",
-   "desc": "* -> /",
+   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) * 360.0 / kPi;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "    if (r.arc_start_deg < 0) r.arc_start_deg += 360.0;",
+   "mutated": "    if (r.arc_start_deg < 1) r.arc_start_deg += 360.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corner turned by 0.5 degrees: the arc starts at 0.5 degrees",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
   },
   {
@@ -677,6 +683,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 108,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "    if (r.arc_start_deg >= 360.0 - 1e-9) r.arc_start_deg = 0;",
+   "mutated": "    if (r.arc_start_deg >= 360.0 - 1e-6) r.arc_start_deg = 0;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: the arc start 5e-7 degrees below 360 is kept, not wrapped to 0",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
    "line": 109,
    "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "    r.arc_sweep_deg = 180.0 - c.theta * 180.0 / kPi;",
@@ -685,6 +703,18 @@
    "desc": "180.0 -> 360.0",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "killed_by": "extra::Sq12DraftingFilletTwoLines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 111,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "    r.centre = c.x;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: radius 0 at (7,-3): both ends and the centre are at the crossing point",
    "killed_by": "extra::Sq12DraftingFilletTwoLines"
   },
   {
@@ -715,23 +745,23 @@
  "compile_failures": [],
  "by_operator": {
   "arith": {
-   "killed": 13,
-   "survived": 1,
+   "killed": 14,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 3,
-   "survived": 2,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
-   "killed": 2,
-   "survived": 2,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 10,
-   "survived": 3,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -750,18 +780,18 @@
    "compile_failed": 0
   },
   "literal-tolerance": {
-   "killed": 0,
-   "survived": 2,
-   "compile_failed": 0
-  },
-  "literal-float": {
-   "killed": 3,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
   "relational": {
    "killed": 4,
    "survived": 3,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -797,31 +827,31 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::Meet(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&)": {
-   "killed": 2,
-   "survived": 3,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 7,
-   "survived": 2,
+   "killed": 9,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const": {
-   "killed": 7,
-   "survived": 3,
+   "killed": 8,
+   "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h :: dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
-   "killed": 20,
-   "survived": 6,
+   "killed": 24,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 253.9,
-  "per_mutant_wall": 4.2,
-  "per_mutant_worker_mean": 8.4,
-  "build_mean": 8.4,
+  "wall_total": 453.5,
+  "per_mutant_wall": 7.6,
+  "per_mutant_worker_mean": 15.1,
+  "build_mean": 15.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -837,14 +867,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 11.0,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "build_seconds": 14.07,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 11.03
+   "test_seconds": 0.02,
+   "seconds": 14.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -853,30 +883,14 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y - b.y}; }",
-   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 11.01,
+   "mutated": "inline P2 Sub(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
+   "build_seconds": 14.35,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 11.05
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 25,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
-   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
-   "build_seconds": 9.07,
-   "killed_by": "extra::Sq12DraftingFilletTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.1
+   "test_seconds": 0.02,
+   "seconds": 14.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -886,13 +900,29 @@
    "desc": "+ -> -",
    "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
    "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y - b.y}; }",
-   "build_seconds": 10.69,
+   "build_seconds": 13.76,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 10.76
+   "seconds": 13.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Add(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline P2 Add(P2 a, P2 b) { return {a.x + b.x, a.y + b.y}; }",
+   "mutated": "inline P2 Add(P2 a, P2 b) { return {a.x - b.x, a.y + b.y}; }",
+   "build_seconds": 14.62,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "test_seconds": 0.01,
+   "seconds": 14.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -902,13 +932,13 @@
    "desc": "* -> /",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
    "mutated": "inline P2 Mul(double k, P2 a) { return {k / a.x, k * a.y}; }",
-   "build_seconds": 9.36,
+   "build_seconds": 14.76,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.02,
-   "seconds": 9.42
+   "test_seconds": 0.01,
+   "seconds": 14.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -918,29 +948,13 @@
    "desc": "* -> /",
    "original": "inline P2 Mul(double k, P2 a) { return {k * a.x, k * a.y}; }",
    "mutated": "inline P2 Mul(double k, P2 a) { return {k * a.x, k / a.y}; }",
-   "build_seconds": 10.23,
+   "build_seconds": 14.84,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 10.26
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 27,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
-   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
-   "build_seconds": 7.56,
-   "killed_by": "extra::Sq12DraftingFilletTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.57
+   "test_seconds": 0.02,
+   "seconds": 14.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -950,13 +964,29 @@
    "desc": "+ -> -",
    "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
    "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x - a.y * b.y; }",
-   "build_seconds": 10.27,
+   "build_seconds": 14.09,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 10.31
+   "test_seconds": 0.02,
+   "seconds": 14.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 27,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::Dot2(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y * b.y; }",
+   "mutated": "inline double Dot2(P2 a, P2 b) { return a.x * b.x + a.y / b.y; }",
+   "build_seconds": 15.03,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "test_seconds": 0.02,
+   "seconds": 15.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -966,13 +996,13 @@
    "desc": "* -> /",
    "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
    "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y / b.x; }",
-   "build_seconds": 8.52,
+   "build_seconds": 13.95,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 8.55
+   "seconds": 13.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -982,13 +1012,13 @@
    "desc": "- -> +",
    "original": "inline double Cross2(P2 a, P2 b) { return a.x * b.y - a.y * b.x; }",
    "mutated": "inline double Cross2(P2 a, P2 b) { return a.x * b.y + a.y * b.x; }",
-   "build_seconds": 10.84,
+   "build_seconds": 16.0,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 10.9
+   "test_seconds": 0.02,
+   "seconds": 16.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -998,12 +1028,13 @@
    "desc": "0 -> 1",
    "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
    "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 1) return false;",
-   "build_seconds": 9.61,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 16.15,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: unit-length lines, r 0.5: tangent points (0.5,0) and (0,0.5), centre (0.5,0.5)",
    "test_seconds": 0.02,
-   "seconds": 9.66
+   "seconds": 16.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1013,12 +1044,13 @@
    "desc": "|| -> &&",
    "original": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 || Norm(db) == 0) return false;",
    "mutated": "  if (std::fabs(den) < 1e-12 * Norm(da) * Norm(db) || Norm(da) == 0 && Norm(db) == 0) return false;",
-   "build_seconds": 8.78,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 8.8
+   "build_seconds": 14.87,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length is refused",
+   "test_seconds": 0.02,
+   "seconds": 14.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1028,13 +1060,13 @@
    "desc": "/ -> *",
    "original": "  const double t = Cross2(Sub(b0, a0), db) / den;",
    "mutated": "  const double t = Cross2(Sub(b0, a0), db) * den;",
-   "build_seconds": 10.89,
+   "build_seconds": 13.7,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.02,
-   "seconds": 10.92
+   "test_seconds": 0.01,
+   "seconds": 13.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1044,12 +1076,13 @@
    "desc": "delete statement",
    "original": "  out = Add(a0, Mul(t, da));",
    "mutated": "  ;",
-   "build_seconds": 10.73,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 13.23,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner, tangent points and centre are shifted with it",
    "test_seconds": 0.01,
-   "seconds": 10.77
+   "seconds": 13.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1059,13 +1092,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 9.51,
+   "build_seconds": 15.13,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.55
+   "test_seconds": 0.02,
+   "seconds": 15.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1075,13 +1108,13 @@
    "desc": "remove !",
    "original": "  if (!Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
    "mutated": "  if (Meet(a0, a1, b0, b1, c.x)) { c.error = \"the lines are parallel\"; return c; }",
-   "build_seconds": 9.35,
+   "build_seconds": 14.65,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.39
+   "test_seconds": 0.02,
+   "seconds": 14.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1091,13 +1124,13 @@
    "desc": "/ -> *",
    "original": "    d = Mul(1.0 / Norm(d), d);",
    "mutated": "    d = Mul(1.0 * Norm(d), d);",
-   "build_seconds": 8.91,
+   "build_seconds": 12.12,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 8.94
+   "seconds": 12.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1107,12 +1140,12 @@
    "desc": "insert unary minus before 1.0",
    "original": "    d = Mul(1.0 / Norm(d), d);",
    "mutated": "    d = Mul(-1.0 / Norm(d), d);",
-   "build_seconds": 9.67,
+   "build_seconds": 12.52,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 9.72
+   "seconds": 12.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1122,28 +1155,13 @@
    "desc": "1e-12 -> 1e-9",
    "original": "    if (std::fabs(s) < 1e-12) return false;",
    "mutated": "    if (std::fabs(s) < 1e-9) return false;",
-   "build_seconds": 9.37,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 9.41
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 74,
-   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
-   "operator": "literal-float",
-   "desc": "1.0 -> 0.0",
-   "original": "    u = s > 0 ? d : Mul(-1.0, d);",
-   "mutated": "    u = s > 0 ? d : Mul(-0.0, d);",
-   "build_seconds": 7.3,
+   "build_seconds": 12.6,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: picks (-5,0), (0,5): centre (-1,1), arc from 270 degrees",
+   "first_failing_check": "FAILED: a pick 5e-10 on the positive side of the crossing keeps the positive part",
    "test_seconds": 0.01,
-   "seconds": 7.32
+   "seconds": 12.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1153,12 +1171,28 @@
    "desc": "< -> <=",
    "original": "    if (std::fabs(s) < 1e-12) return false;",
    "mutated": "    if (std::fabs(s) <= 1e-12) return false;",
-   "build_seconds": 10.18,
+   "build_seconds": 12.48,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 10.25
+   "seconds": 12.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq12::mdetail::FindCorner(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2&, dino8::kernel::cad2d::P2&, double&) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "    u = s > 0 ? d : Mul(-1.0, d);",
+   "mutated": "    u = s > 0 ? d : Mul(-0.0, d);",
+   "build_seconds": 12.49,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: picks (-5,0), (0,5): centre (-1,1), arc from 270 degrees",
+   "test_seconds": 0.02,
+   "seconds": 12.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1168,13 +1202,13 @@
    "desc": "> -> <",
    "original": "    u = s > 0 ? d : Mul(-1.0, d);",
    "mutated": "    u = s < 0 ? d : Mul(-1.0, d);",
-   "build_seconds": 10.17,
+   "build_seconds": 15.04,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 10.22
+   "test_seconds": 0.02,
+   "seconds": 15.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1184,13 +1218,13 @@
    "desc": "> -> <",
    "original": "    far_end = r0 > r1 ? e0 : e1;",
    "mutated": "    far_end = r0 < r1 ? e0 : e1;",
-   "build_seconds": 9.72,
+   "build_seconds": 14.11,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.78
+   "test_seconds": 0.02,
+   "seconds": 14.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1200,13 +1234,13 @@
    "desc": "delete statement",
    "original": "    far_end = r0 > r1 ? e0 : e1;",
    "mutated": "    ;",
-   "build_seconds": 9.82,
+   "build_seconds": 16.25,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.02,
-   "seconds": 9.88
+   "seconds": 16.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1216,13 +1250,13 @@
    "desc": "delete statement",
    "original": "    rem = std::max(r0, r1);",
    "mutated": "    ;",
-   "build_seconds": 10.26,
+   "build_seconds": 14.88,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 10.29
+   "test_seconds": 0.02,
+   "seconds": 14.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1232,13 +1266,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 5.96,
+   "build_seconds": 15.26,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 5.99
+   "test_seconds": 0.02,
+   "seconds": 15.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1248,13 +1282,13 @@
    "desc": "remove !",
    "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
    "mutated": "  if (side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "build_seconds": 8.43,
+   "build_seconds": 14.55,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 8.47
+   "test_seconds": 0.03,
+   "seconds": 14.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1264,13 +1298,13 @@
    "desc": "|| -> &&",
    "original": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) || !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
    "mutated": "  if (!side(a0, a1, pick_a, c.ua, c.far_a, c.rem_a) && !side(b0, b1, pick_b, c.ub, c.far_b, c.rem_b)) { c.error = \"a pick is on the crossing point\"; return c; }",
-   "build_seconds": 5.02,
+   "build_seconds": 15.91,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 5.04
+   "test_seconds": 0.02,
+   "seconds": 15.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1280,13 +1314,13 @@
    "desc": "delete statement",
    "original": "  c.theta = std::atan2(std::fabs(Cross2(c.ua, c.ub)), Dot2(c.ua, c.ub));",
    "mutated": "  ;",
-   "build_seconds": 7.67,
+   "build_seconds": 16.41,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.69
+   "test_seconds": 0.02,
+   "seconds": 16.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1296,12 +1330,13 @@
    "desc": "- -> +",
    "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
    "mutated": "  if (c.theta < 1e-9 || c.theta > kPi + 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "build_seconds": 8.84,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 14.85,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
    "test_seconds": 0.01,
-   "seconds": 8.87
+   "seconds": 14.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1311,12 +1346,13 @@
    "desc": "|| -> &&",
    "original": "  if (c.theta < 1e-9 || c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
    "mutated": "  if (c.theta < 1e-9 && c.theta > kPi - 1e-9) { c.error = \"the picked parts point the same way or the opposite way\"; return c; }",
-   "build_seconds": 5.65,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 5.67
+   "build_seconds": 15.38,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused",
+   "test_seconds": 0.02,
+   "seconds": 15.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1326,13 +1362,13 @@
    "desc": "delete statement",
    "original": "  c.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 7.67,
+   "build_seconds": 14.61,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.7
+   "test_seconds": 0.02,
+   "seconds": 14.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1342,13 +1378,13 @@
    "desc": "true -> false",
    "original": "  c.ok = true;",
    "mutated": "  c.ok = false;",
-   "build_seconds": 6.33,
+   "build_seconds": 15.43,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 6.35
+   "test_seconds": 0.02,
+   "seconds": 15.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1358,13 +1394,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c;",
    "mutated": "  return {};",
-   "build_seconds": 7.21,
+   "build_seconds": 15.04,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.25
+   "test_seconds": 0.02,
+   "seconds": 15.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1374,13 +1410,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(radius >= 0) || !std::isfinite(radius)) { r.error = \"the radius must not be negative\"; return r; }",
    "mutated": "  if (!(radius >= 0) && !std::isfinite(radius)) { r.error = \"the radius must not be negative\"; return r; }",
-   "build_seconds": 7.52,
+   "build_seconds": 16.14,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative or invalid radius is refused",
-   "test_seconds": 0.01,
-   "seconds": 7.56
+   "test_seconds": 0.02,
+   "seconds": 16.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1390,13 +1426,13 @@
    "desc": "remove !",
    "original": "  if (!c.ok) { r.error = c.error; return r; }",
    "mutated": "  if (c.ok) { r.error = c.error; return r; }",
-   "build_seconds": 7.64,
+   "build_seconds": 15.62,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.02,
-   "seconds": 7.71
+   "seconds": 15.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1406,12 +1442,13 @@
    "desc": "delete statement",
    "original": "  r.corner = c.x;",
    "mutated": "  ;",
-   "build_seconds": 7.3,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 7.32
+   "build_seconds": 17.25,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines crossing at (7,-3): corner, tangent points and centre are shifted with it",
+   "test_seconds": 0.02,
+   "seconds": 17.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1421,13 +1458,13 @@
    "desc": "delete statement",
    "original": "  r.a_far = c.far_a;",
    "mutated": "  ;",
-   "build_seconds": 7.75,
+   "build_seconds": 16.71,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 7.78
+   "seconds": 16.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1437,29 +1474,13 @@
    "desc": "delete statement",
    "original": "  r.b_far = c.far_b;",
    "mutated": "  ;",
-   "build_seconds": 8.28,
+   "build_seconds": 13.59,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 8.3
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 96,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  const double t = radius == 0 ? 0.0 : radius / std::tan(c.theta / 2);",
-   "mutated": "  const double t = radius != 0 ? 0.0 : radius / std::tan(c.theta / 2);",
-   "build_seconds": 5.43,
-   "killed_by": "extra::Sq12DraftingFilletTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 5.46
+   "test_seconds": 0.02,
+   "seconds": 13.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1469,13 +1490,29 @@
    "desc": "delete statement",
    "original": "  r.radius = radius;",
    "mutated": "  ;",
-   "build_seconds": 9.2,
+   "build_seconds": 17.58,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "test_seconds": 0.02,
+   "seconds": 17.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const double t = radius == 0 ? 0.0 : radius / std::tan(c.theta / 2);",
+   "mutated": "  const double t = radius != 0 ? 0.0 : radius / std::tan(c.theta / 2);",
+   "build_seconds": 14.39,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 9.24
+   "seconds": 14.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1485,12 +1522,12 @@
    "desc": "< -> <=",
    "original": "  if (c.rem_a - t < 1e-9 || c.rem_b - t < 1e-9) { r.error = \"the radius is too large for the lines\"; return r; }",
    "mutated": "  if (c.rem_a - t <= 1e-9 || c.rem_b - t < 1e-9) { r.error = \"the radius is too large for the lines\"; return r; }",
-   "build_seconds": 9.01,
+   "build_seconds": 14.22,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 9.06
+   "seconds": 14.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1500,13 +1537,13 @@
    "desc": "delete statement",
    "original": "  r.a_end = mdetail::Add(c.x, mdetail::Mul(t, c.ua));",
    "mutated": "  ;",
-   "build_seconds": 9.02,
+   "build_seconds": 14.0,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.06
+   "test_seconds": 0.02,
+   "seconds": 14.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1516,13 +1553,13 @@
    "desc": "delete statement",
    "original": "  r.b_end = mdetail::Add(c.x, mdetail::Mul(t, c.ub));",
    "mutated": "  ;",
-   "build_seconds": 9.61,
+   "build_seconds": 12.51,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.02,
-   "seconds": 9.65
+   "seconds": 12.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1532,13 +1569,13 @@
    "desc": "> -> <",
    "original": "  if (radius > 0) {",
    "mutated": "  if (radius < 0) {",
-   "build_seconds": 9.88,
+   "build_seconds": 16.19,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 9.92
+   "test_seconds": 0.02,
+   "seconds": 16.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1548,13 +1585,13 @@
    "desc": "0 -> 1",
    "original": "  if (radius > 0) {",
    "mutated": "  if (radius > 1) {",
-   "build_seconds": 4.92,
+   "build_seconds": 14.93,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 4.94
+   "test_seconds": 0.02,
+   "seconds": 14.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1564,13 +1601,13 @@
    "desc": "2 -> 3",
    "original": "    r.centre = mdetail::Add(c.x, mdetail::Mul(radius / std::sin(c.theta / 2) / mdetail::Norm(bis), bis));",
    "mutated": "    r.centre = mdetail::Add(c.x, mdetail::Mul(radius / std::sin(c.theta / 3) / mdetail::Norm(bis), bis));",
-   "build_seconds": 7.75,
+   "build_seconds": 17.07,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.78
+   "test_seconds": 0.02,
+   "seconds": 17.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1580,13 +1617,13 @@
    "desc": "delete statement",
    "original": "    r.centre = mdetail::Add(c.x, mdetail::Mul(radius / std::sin(c.theta / 2) / mdetail::Norm(bis), bis));",
    "mutated": "    ;",
-   "build_seconds": 7.14,
+   "build_seconds": 16.18,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.17
+   "test_seconds": 0.02,
+   "seconds": 16.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1596,12 +1633,12 @@
    "desc": "> -> >=",
    "original": "    const bool ccw = mdetail::Cross2(ra, rb) > 0;",
    "mutated": "    const bool ccw = mdetail::Cross2(ra, rb) >= 0;",
-   "build_seconds": 7.56,
+   "build_seconds": 15.26,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 7.59
+   "test_seconds": 0.02,
+   "seconds": 15.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1611,29 +1648,13 @@
    "desc": "0 -> 1",
    "original": "    const bool ccw = mdetail::Cross2(ra, rb) > 0;",
    "mutated": "    const bool ccw = mdetail::Cross2(ra, rb) > 1;",
-   "build_seconds": 7.66,
+   "build_seconds": 12.99,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: picks (-5,0), (0,5): centre (-1,1), arc from 270 degrees",
    "test_seconds": 0.01,
-   "seconds": 7.7
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 106,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "literal-float",
-   "desc": "180.0 -> 360.0",
-   "original": "    r.arc_start_deg = std::atan2(s.y, s.x) * 180.0 / kPi;",
-   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) * 360.0 / kPi;",
-   "build_seconds": 7.09,
-   "killed_by": "extra::Sq12DraftingFilletTwoLines",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 7.12
+   "seconds": 13.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1643,13 +1664,29 @@
    "desc": "* -> /",
    "original": "    r.arc_start_deg = std::atan2(s.y, s.x) * 180.0 / kPi;",
    "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) / 180.0 / kPi;",
-   "build_seconds": 7.58,
+   "build_seconds": 14.86,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 7.6
+   "seconds": 14.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "    r.arc_start_deg = std::atan2(s.y, s.x) * 180.0 / kPi;",
+   "mutated": "    r.arc_start_deg = std::atan2(s.y, s.x) * 360.0 / kPi;",
+   "build_seconds": 17.24,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
+   "test_seconds": 0.02,
+   "seconds": 17.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1659,12 +1696,13 @@
    "desc": "0 -> 1",
    "original": "    if (r.arc_start_deg < 0) r.arc_start_deg += 360.0;",
    "mutated": "    if (r.arc_start_deg < 1) r.arc_start_deg += 360.0;",
-   "build_seconds": 7.64,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 7.68
+   "build_seconds": 16.38,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corner turned by 0.5 degrees: the arc starts at 0.5 degrees",
+   "test_seconds": 0.02,
+   "seconds": 16.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1674,28 +1712,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (r.arc_start_deg < 0) r.arc_start_deg += 360.0;",
    "mutated": "    if (!(r.arc_start_deg < 0)) r.arc_start_deg += 360.0;",
-   "build_seconds": 8.45,
+   "build_seconds": 16.74,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 8.48
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
-   "line": 108,
-   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
-   "operator": "literal-tolerance",
-   "desc": "1e-9 -> 1e-6",
-   "original": "    if (r.arc_start_deg >= 360.0 - 1e-9) r.arc_start_deg = 0;",
-   "mutated": "    if (r.arc_start_deg >= 360.0 - 1e-6) r.arc_start_deg = 0;",
-   "build_seconds": 7.98,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 8.01
+   "test_seconds": 0.02,
+   "seconds": 16.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1705,13 +1728,29 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (r.arc_start_deg >= 360.0 - 1e-9) r.arc_start_deg = 0;",
    "mutated": "    if (!(r.arc_start_deg >= 360.0 - 1e-9)) r.arc_start_deg = 0;",
-   "build_seconds": 7.65,
+   "build_seconds": 15.01,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 7.68
+   "seconds": 15.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
+   "line": 108,
+   "function": "dino8::kernel::cad2d::sq12::FilletLines(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "    if (r.arc_start_deg >= 360.0 - 1e-9) r.arc_start_deg = 0;",
+   "mutated": "    if (r.arc_start_deg >= 360.0 - 1e-6) r.arc_start_deg = 0;",
+   "build_seconds": 16.89,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the arc start 5e-7 degrees below 360 is kept, not wrapped to 0",
+   "test_seconds": 0.02,
+   "seconds": 16.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1721,13 +1760,13 @@
    "desc": "180.0 -> 360.0",
    "original": "    r.arc_sweep_deg = 180.0 - c.theta * 180.0 / kPi;",
    "mutated": "    r.arc_sweep_deg = 360.0 - c.theta * 180.0 / kPi;",
-   "build_seconds": 5.58,
+   "build_seconds": 16.37,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 5.62
+   "test_seconds": 0.02,
+   "seconds": 16.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1737,12 +1776,13 @@
    "desc": "delete statement",
    "original": "    r.centre = c.x;",
    "mutated": "    ;",
-   "build_seconds": 6.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 6.79
+   "build_seconds": 16.58,
+   "killed_by": "extra::Sq12DraftingFilletTwoLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: radius 0 at (7,-3): both ends and the centre are at the crossing point",
+   "test_seconds": 0.02,
+   "seconds": 16.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1752,13 +1792,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 5.44,
+   "build_seconds": 16.63,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
-   "test_seconds": 0.01,
-   "seconds": 5.47
+   "test_seconds": 0.02,
+   "seconds": 16.69
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h",
@@ -1768,13 +1808,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 5.71,
+   "build_seconds": 17.88,
    "killed_by": "extra::Sq12DraftingFilletTwoLines",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: r 1 at the corner of the axes with the picks on the positive sides: tangent points (1,0), (0,1), centre (1,1), arc 180 + 90 degrees",
    "test_seconds": 0.01,
-   "seconds": 5.74
+   "seconds": 17.93
   }
  ]
 }

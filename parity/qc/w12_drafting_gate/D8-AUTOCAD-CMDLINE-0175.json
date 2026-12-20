@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h"
  ],
- "commit": "0b513e6fb33dbc2014ad4befc0495e520ad3f557",
+ "commit": "1dc94cf4c013ccea461e0e7b2dcf0c50f8a4bda1",
  "seed": "1",
  "executed_line_count": 80,
  "candidate_mutants": 144,
  "baseline": {
   "extra::Sq12DraftingLibrariesFromSupportPaths": {
    "seconds": 0.01,
-   "checks_ok": 22,
+   "checks_ok": 24,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,12 +24,12 @@
   }
  },
  "mutants_tried": 62,
- "killed": 53,
- "survived": 7,
+ "killed": 55,
+ "survived": 5,
  "compile_failed": 2,
  "timeout_killed": 3,
  "crash_killed": 0,
- "kill_rate": 0.8833,
+ "kill_rate": 0.9167,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -48,24 +48,6 @@
    "mutated": "    open = true;",
    "operator": "bool-literal",
    "desc": "false -> true"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 140,
-   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    line = dx::TrimLin(line);",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 141,
-   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (line.empty() || line[0] == ';') continue;",
-   "mutated": "    if (line.empty() && line[0] == ';') continue;",
-   "operator": "logical",
-   "desc": "|| -> &&"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -142,6 +124,30 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
+   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    line = dx::TrimLin(line);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: indented comment, indented header and row, blank lines: one pattern INDENT with one row",
+   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (line.empty() || line[0] == ';') continue;",
+   "mutated": "    if (line.empty() && line[0] == ';') continue;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: indented comment, indented header and row, blank lines: one pattern INDENT with one row",
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths"
   },
   {
@@ -590,9 +596,9 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 211,
+   "line": 210,
    "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
-   "original": "      r.text = t;",
+   "original": "      r.path = path;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -602,9 +608,9 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 210,
+   "line": 211,
    "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
-   "original": "      r.path = path;",
+   "original": "      r.text = t;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -752,24 +758,24 @@
   }
  ],
  "by_operator": {
-  "bool-literal": {
-   "killed": 2,
-   "survived": 2,
-   "compile_failed": 0
-  },
   "negation": {
    "killed": 6,
    "survived": 0,
    "compile_failed": 0
   },
-  "logical": {
+  "bool-literal": {
    "killed": 2,
    "survived": 2,
    "compile_failed": 0
   },
-  "delete-statement": {
-   "killed": 17,
+  "logical": {
+   "killed": 3,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 18,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
@@ -809,14 +815,14 @@
   }
  },
  "by_function": {
-  "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
-   "killed": 27,
-   "survived": 4,
-   "compile_failed": 0
-  },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const": {
    "killed": 4,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 29,
+   "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h :: dino8::kernel::cad2d::sq12::PatStep(dino8::kernel::cad2d::sq12::PatLine const&)": {
@@ -851,10 +857,10 @@
   }
  },
  "seconds": {
-  "wall_total": 335.6,
-  "per_mutant_wall": 5.4,
-  "per_mutant_worker_mean": 10.7,
-  "build_mean": 9.7,
+  "wall_total": 457.7,
+  "per_mutant_wall": 7.4,
+  "per_mutant_worker_mean": 14.6,
+  "build_mean": 13.6,
   "test_mean": 1.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -865,34 +871,34 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 133,
-   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "  bool open = false, bad = false;",
-   "mutated": "  bool open = false, bad = true;",
-   "build_seconds": 8.62,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 8.64
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
    "line": 135,
    "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (open && !bad && !cur.lines.empty()) out.push_back(cur);",
    "mutated": "    if (!(open && !bad && !cur.lines.empty())) out.push_back(cur);",
-   "build_seconds": 10.03,
+   "build_seconds": 16.24,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.01,
-   "seconds": 10.08
+   "seconds": 16.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::sq12::ParsePat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool open = false, bad = false;",
+   "mutated": "  bool open = false, bad = true;",
+   "build_seconds": 17.59,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 17.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -902,13 +908,13 @@
    "desc": "&& -> ||",
    "original": "    if (open && !bad && !cur.lines.empty()) out.push_back(cur);",
    "mutated": "    if (open && !bad || !cur.lines.empty()) out.push_back(cur);",
-   "build_seconds": 8.8,
+   "build_seconds": 14.47,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 8.84
+   "test_seconds": 0.02,
+   "seconds": 14.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -918,12 +924,12 @@
    "desc": "false -> true",
    "original": "    open = false;",
    "mutated": "    open = true;",
-   "build_seconds": 9.87,
+   "build_seconds": 15.1,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 9.92
+   "seconds": 15.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -933,13 +939,13 @@
    "desc": "false -> true",
    "original": "    bad = false;",
    "mutated": "    bad = true;",
-   "build_seconds": 8.94,
+   "build_seconds": 12.97,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.01,
-   "seconds": 8.97
+   "seconds": 13.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -949,13 +955,13 @@
    "desc": "delete statement",
    "original": "    bad = false;",
    "mutated": "    ;",
-   "build_seconds": 8.52,
+   "build_seconds": 12.32,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.01,
-   "seconds": 8.56
+   "seconds": 12.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -965,12 +971,13 @@
    "desc": "delete statement",
    "original": "    line = dx::TrimLin(line);",
    "mutated": "    ;",
-   "build_seconds": 9.59,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 9.61
+   "build_seconds": 14.35,
+   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: indented comment, indented header and row, blank lines: one pattern INDENT with one row",
+   "test_seconds": 0.02,
+   "seconds": 14.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -980,12 +987,13 @@
    "desc": "|| -> &&",
    "original": "    if (line.empty() || line[0] == ';') continue;",
    "mutated": "    if (line.empty() && line[0] == ';') continue;",
-   "build_seconds": 9.75,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 9.8
+   "build_seconds": 14.04,
+   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: indented comment, indented header and row, blank lines: one pattern INDENT with one row",
+   "test_seconds": 0.02,
+   "seconds": 14.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -995,13 +1003,13 @@
    "desc": "0 -> 1",
    "original": "    if (line[0] == '*') {",
    "mutated": "    if (line[1] == '*') {",
-   "build_seconds": 10.07,
+   "build_seconds": 14.11,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.11
+   "test_seconds": 0.02,
+   "seconds": 14.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1011,13 +1019,13 @@
    "desc": "delete statement",
    "original": "      close();",
    "mutated": "      ;",
-   "build_seconds": 10.33,
+   "build_seconds": 14.2,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.37
+   "test_seconds": 0.02,
+   "seconds": 14.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1027,13 +1035,13 @@
    "desc": "delete statement",
    "original": "      cur = HatchPattern();",
    "mutated": "      ;",
-   "build_seconds": 10.71,
+   "build_seconds": 11.89,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.77
+   "test_seconds": 0.02,
+   "seconds": 11.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1043,13 +1051,13 @@
    "desc": "delete statement",
    "original": "      cur.name = dx::TrimLin(line.substr(1, comma == std::string::npos ? std::string::npos : comma - 1));",
    "mutated": "      ;",
-   "build_seconds": 11.53,
+   "build_seconds": 13.83,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.01,
-   "seconds": 11.58
+   "seconds": 13.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1059,13 +1067,13 @@
    "desc": "+ -> -",
    "original": "      cur.description = comma == std::string::npos ? \"\" : dx::TrimLin(line.substr(comma + 1));",
    "mutated": "      cur.description = comma == std::string::npos ? \"\" : dx::TrimLin(line.substr(comma - 1));",
-   "build_seconds": 12.33,
+   "build_seconds": 13.47,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
-   "test_seconds": 0.01,
-   "seconds": 12.36
+   "test_seconds": 0.02,
+   "seconds": 13.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1075,13 +1083,13 @@
    "desc": "delete statement",
    "original": "      open = !cur.name.empty();",
    "mutated": "      ;",
-   "build_seconds": 10.28,
+   "build_seconds": 12.18,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.02,
-   "seconds": 10.32
+   "seconds": 12.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1091,13 +1099,13 @@
    "desc": "continue -> break",
    "original": "      continue;",
    "mutated": "      break;",
-   "build_seconds": 10.21,
+   "build_seconds": 13.07,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.25
+   "test_seconds": 0.02,
+   "seconds": 13.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1107,12 +1115,12 @@
    "desc": "|| -> &&",
    "original": "    if (!open || bad) continue;",
    "mutated": "    if (!open && bad) continue;",
-   "build_seconds": 9.25,
+   "build_seconds": 13.35,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 9.31
+   "seconds": 13.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1122,13 +1130,13 @@
    "desc": "remove !",
    "original": "    if (!open || bad) continue;",
    "mutated": "    if (open || bad) continue;",
-   "build_seconds": 10.58,
+   "build_seconds": 13.54,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.63
+   "test_seconds": 0.02,
+   "seconds": 13.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1138,13 +1146,13 @@
    "desc": "0 -> 1",
    "original": "    size_t pos = 0;",
    "mutated": "    size_t pos = 1;",
-   "build_seconds": 10.36,
+   "build_seconds": 13.88,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.01,
-   "seconds": 10.42
+   "seconds": 13.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1154,13 +1162,13 @@
    "desc": "<= -> >=",
    "original": "    while (pos <= line.size()) {",
    "mutated": "    while (pos >= line.size()) {",
-   "build_seconds": 10.18,
+   "build_seconds": 15.86,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
    "test_seconds": 0.02,
-   "seconds": 10.23
+   "seconds": 15.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1170,13 +1178,13 @@
    "desc": "== -> !=",
    "original": "      const std::string part = dx::TrimLin(line.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos));",
    "mutated": "      const std::string part = dx::TrimLin(line.substr(pos, comma != std::string::npos ? std::string::npos : comma - pos));",
-   "build_seconds": 10.57,
+   "build_seconds": 15.09,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.62
+   "test_seconds": 0.02,
+   "seconds": 15.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1186,13 +1194,13 @@
    "desc": "!= -> ==",
    "original": "      if (part.empty() || end == part.c_str() || *end != '\\0' || !std::isfinite(x)) { bad = true; break; }",
    "mutated": "      if (part.empty() || end == part.c_str() || *end == '\\0' || !std::isfinite(x)) { bad = true; break; }",
-   "build_seconds": 11.44,
+   "build_seconds": 13.79,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.02,
-   "seconds": 11.48
+   "test_seconds": 0.01,
+   "seconds": 13.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1202,13 +1210,13 @@
    "desc": "delete statement",
    "original": "      v.push_back(x);",
    "mutated": "      ;",
-   "build_seconds": 11.49,
+   "build_seconds": 15.43,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.02,
-   "seconds": 11.54
+   "test_seconds": 0.01,
+   "seconds": 15.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1218,13 +1226,13 @@
    "desc": "break -> continue",
    "original": "      if (comma == std::string::npos) break;",
    "mutated": "      if (comma == std::string::npos) continue;",
-   "build_seconds": 10.38,
+   "build_seconds": 14.76,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.3,
-   "seconds": 30.7
+   "test_seconds": 20.5,
+   "seconds": 35.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1234,13 +1242,13 @@
    "desc": "insert unary minus before 1",
    "original": "      pos = comma + 1;",
    "mutated": "      pos = comma + -1;",
-   "build_seconds": 11.17,
+   "build_seconds": 14.59,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.3,
-   "seconds": 31.48
+   "test_seconds": 20.35,
+   "seconds": 34.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1250,13 +1258,13 @@
    "desc": "5 -> 4",
    "original": "    if (bad || v.size() < 5 || v[4] == 0) { bad = true; continue; }",
    "mutated": "    if (bad || v.size() < 4 || v[4] == 0) { bad = true; continue; }",
-   "build_seconds": 11.53,
+   "build_seconds": 14.08,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq12DraftingLibrariesFromSupportPaths threw an uncaught exception instead of completing (cannot create std::vector larger than max_size())",
-   "test_seconds": 0.01,
-   "seconds": 11.56
+   "test_seconds": 0.02,
+   "seconds": 14.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1266,13 +1274,13 @@
    "desc": "delete statement",
    "original": "    pl.angle_deg = v[0];",
    "mutated": "    ;",
-   "build_seconds": 11.8,
+   "build_seconds": 12.74,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
    "test_seconds": 0.02,
-   "seconds": 11.84
+   "seconds": 12.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1282,13 +1290,13 @@
    "desc": "delete statement",
    "original": "      pos = comma + 1;",
    "mutated": "      ;",
-   "build_seconds": 9.95,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.3,
-   "seconds": 30.28
+   "test_seconds": 20.43,
+   "seconds": 34.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1298,13 +1306,13 @@
    "desc": "1 -> 0",
    "original": "    pl.x0 = v[1];",
    "mutated": "    pl.x0 = v[0];",
-   "build_seconds": 10.12,
+   "build_seconds": 12.87,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
    "test_seconds": 0.02,
-   "seconds": 10.28
+   "seconds": 12.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1314,13 +1322,13 @@
    "desc": "delete statement",
    "original": "    pl.y0 = v[2];",
    "mutated": "    ;",
-   "build_seconds": 8.96,
+   "build_seconds": 11.47,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
-   "test_seconds": 0.01,
-   "seconds": 9.01
+   "test_seconds": 0.02,
+   "seconds": 11.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1330,13 +1338,13 @@
    "desc": "3 -> 2",
    "original": "    pl.dx = v[3];",
    "mutated": "    pl.dx = v[2];",
-   "build_seconds": 9.12,
+   "build_seconds": 14.23,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
    "test_seconds": 0.02,
-   "seconds": 9.16
+   "seconds": 14.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1346,13 +1354,13 @@
    "desc": "4 -> 5",
    "original": "    pl.dy = v[4];",
    "mutated": "    pl.dy = v[5];",
-   "build_seconds": 12.54,
+   "build_seconds": 16.65,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DIAG: name, description and the five numbers of its row, no dashes",
-   "test_seconds": 0.01,
-   "seconds": 12.59
+   "test_seconds": 0.02,
+   "seconds": 16.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1362,13 +1370,13 @@
    "desc": "delete statement",
    "original": "    pl.dashes.assign(v.begin() + 5, v.end());",
    "mutated": "    ;",
-   "build_seconds": 10.92,
+   "build_seconds": 13.48,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: DASHED: the dashes after the five numbers are kept; a semicolon inside a header line stays in the description",
-   "test_seconds": 0.01,
-   "seconds": 10.97
+   "test_seconds": 0.02,
+   "seconds": 13.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1378,13 +1386,13 @@
    "desc": "delete statement",
    "original": "    cur.lines.push_back(pl);",
    "mutated": "    ;",
-   "build_seconds": 10.95,
+   "build_seconds": 13.52,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 11.0
+   "test_seconds": 0.02,
+   "seconds": 13.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1394,13 +1402,13 @@
    "desc": "delete statement",
    "original": "  close();",
    "mutated": "  ;",
-   "build_seconds": 10.06,
+   "build_seconds": 13.67,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 10.11
+   "test_seconds": 0.02,
+   "seconds": 13.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1410,13 +1418,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 11.23,
+   "build_seconds": 11.41,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: four of the eight patterns load (DIAG, CROSS, DASHED, LAST)",
-   "test_seconds": 0.01,
-   "seconds": 11.27
+   "test_seconds": 0.02,
+   "seconds": 11.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1426,13 +1434,13 @@
    "desc": "/ -> *",
    "original": "  const double a = l.angle_deg * kPi / 180.0, c = std::cos(a), s = std::sin(a);",
    "mutated": "  const double a = l.angle_deg * kPi * 180.0, c = std::cos(a), s = std::sin(a);",
-   "build_seconds": 10.44,
+   "build_seconds": 15.31,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 45 degrees, (0,1): the step is (-0.7071, 0.7071)",
-   "test_seconds": 0.01,
-   "seconds": 10.47
+   "test_seconds": 0.02,
+   "seconds": 15.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1442,13 +1450,13 @@
    "desc": "180.0 -> 360.0",
    "original": "  const double a = l.angle_deg * kPi / 180.0, c = std::cos(a), s = std::sin(a);",
    "mutated": "  const double a = l.angle_deg * kPi / 360.0, c = std::cos(a), s = std::sin(a);",
-   "build_seconds": 9.69,
+   "build_seconds": 16.22,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 45 degrees, (0,1): the step is (-0.7071, 0.7071)",
-   "test_seconds": 0.01,
-   "seconds": 9.7
+   "test_seconds": 0.02,
+   "seconds": 16.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1458,13 +1466,13 @@
    "desc": "* -> /",
    "original": "  return {c * l.dx - s * l.dy, s * l.dx + c * l.dy};",
    "mutated": "  return {c * l.dx - s * l.dy, s * l.dx + c / l.dy};",
-   "build_seconds": 10.19,
+   "build_seconds": 13.95,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 90 degrees, (1,1): (-1,1); 0 degrees, (0.5,0.25): (0.5,0.25)",
    "test_seconds": 0.01,
-   "seconds": 10.22
+   "seconds": 13.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1474,13 +1482,13 @@
    "desc": "* -> /",
    "original": "  return {l.x0 + n * st.x, l.y0 + n * st.y};",
    "mutated": "  return {l.x0 + n * st.x, l.y0 + n / st.y};",
-   "build_seconds": 9.66,
+   "build_seconds": 15.54,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: line 3, line -1 and line 0 of DIAG",
-   "test_seconds": 0.01,
-   "seconds": 9.69
+   "test_seconds": 0.02,
+   "seconds": 15.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1490,13 +1498,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {l.x0 + n * st.x, l.y0 + n * st.y};",
    "mutated": "  return {};",
-   "build_seconds": 11.18,
+   "build_seconds": 12.66,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: line 3, line -1 and line 0 of DIAG",
    "test_seconds": 0.01,
-   "seconds": 11.23
+   "seconds": 12.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1506,13 +1514,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (sv::Up(p.name) == sv::Up(name)) return &p;",
    "mutated": "    if (!(sv::Up(p.name) == sv::Up(name))) return &p;",
-   "build_seconds": 9.35,
+   "build_seconds": 13.09,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: names are found in any case; a row with four numbers, a zero delta-y, a letter, or no row at all leaves its pattern out",
    "test_seconds": 0.02,
-   "seconds": 9.39
+   "seconds": 13.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1522,13 +1530,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (sv::Up(p.name) == sv::Up(name)) return &p;",
    "mutated": "    if (sv::Up(p.name) == sv::Up(name)) return {};",
-   "build_seconds": 9.34,
+   "build_seconds": 13.42,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: names are found in any case; a row with four numbers, a zero delta-y, a letter, or no row at all leaves its pattern out",
    "test_seconds": 0.02,
-   "seconds": 9.38
+   "seconds": 13.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1538,23 +1546,10 @@
    "desc": "+ -> -",
    "original": "inline std::string LibraryFileName(const std::string& ext, bool metric) { return std::string(metric ? \"dino8iso.\" : \"dino8.\") + ext; }",
    "mutated": "inline std::string LibraryFileName(const std::string& ext, bool metric) { return std::string(metric ? \"dino8iso.\" : \"dino8.\") - ext; }",
-   "build_seconds": 2.14,
+   "build_seconds": 3.76,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h:201:127: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.17
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 206,
-   "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    const std::string path = dir.empty() || dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir + \"/\" + LibraryFileName(ext, metric);",
-   "mutated": "    const std::string path = dir.empty() || dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir - \"/\" + LibraryFileName(ext, metric);",
-   "build_seconds": 2.71,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h:206:106: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
-   "seconds": 2.74
+   "seconds": 3.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1564,12 +1559,25 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "build_seconds": 10.13,
+   "build_seconds": 11.52,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 10.18
+   "seconds": 11.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 206,
+   "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const std::string path = dir.empty() || dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir + \"/\" + LibraryFileName(ext, metric);",
+   "mutated": "    const std::string path = dir.empty() || dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir - \"/\" + LibraryFileName(ext, metric);",
+   "build_seconds": 3.84,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h:206:106: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 3.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1579,13 +1587,13 @@
    "desc": "|| -> &&",
    "original": "    const std::string path = dir.empty() || dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir + \"/\" + LibraryFileName(ext, metric);",
    "mutated": "    const std::string path = dir.empty() && dir.back() == '/' ? dir + LibraryFileName(ext, metric) : dir + \"/\" + LibraryFileName(ext, metric);",
-   "build_seconds": 10.63,
+   "build_seconds": 12.42,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
-   "test_seconds": 0.01,
-   "seconds": 10.67
+   "test_seconds": 0.02,
+   "seconds": 12.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1595,13 +1603,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (read(path, t)) {",
    "mutated": "    if (!(read(path, t))) {",
-   "build_seconds": 10.48,
+   "build_seconds": 13.71,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
    "test_seconds": 0.01,
-   "seconds": 10.51
+   "seconds": 13.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1611,13 +1619,13 @@
    "desc": "true -> false",
    "original": "      r.found = true;",
    "mutated": "      r.found = false;",
-   "build_seconds": 9.69,
+   "build_seconds": 12.41,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
    "test_seconds": 0.01,
-   "seconds": 9.73
+   "seconds": 12.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1627,29 +1635,13 @@
    "desc": "delete statement",
    "original": "      r.found = true;",
    "mutated": "      ;",
-   "build_seconds": 8.68,
+   "build_seconds": 12.35,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
-   "test_seconds": 0.01,
-   "seconds": 8.72
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 211,
-   "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      r.text = t;",
-   "mutated": "      ;",
-   "build_seconds": 8.69,
-   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
-   "test_seconds": 0.01,
-   "seconds": 8.74
+   "test_seconds": 0.02,
+   "seconds": 12.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1659,28 +1651,29 @@
    "desc": "delete statement",
    "original": "      r.path = path;",
    "mutated": "      ;",
-   "build_seconds": 9.51,
+   "build_seconds": 14.36,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
-   "test_seconds": 0.01,
-   "seconds": 9.53
+   "test_seconds": 0.02,
+   "seconds": 14.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
-   "line": 215,
+   "line": 211,
    "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return r;",
-   "mutated": "  return {};",
-   "build_seconds": 8.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 8.29
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      r.text = t;",
+   "mutated": "      ;",
+   "build_seconds": 14.09,
+   "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
+   "test_seconds": 0.02,
+   "seconds": 14.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1690,13 +1683,28 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 9.29,
+   "build_seconds": 14.39,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inch drawing: the first directory with dino8.lin is /site/lib (the metric file in the first directory is not used); a trailing slash is fine",
    "test_seconds": 0.02,
-   "seconds": 9.33
+   "seconds": 14.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+   "line": 215,
+   "function": "dino8::kernel::cad2d::sq12::FindLibrary(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 14.39,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 14.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1706,13 +1714,13 @@
    "desc": "== -> !=",
    "original": "  const bool metric = s.Num(\"MEASUREMENT\") == 1;",
    "mutated": "  const bool metric = s.Num(\"MEASUREMENT\") != 1;",
-   "build_seconds": 8.77,
+   "build_seconds": 13.42,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MEASUREMENT 0 loads the inch files",
-   "test_seconds": 0.01,
-   "seconds": 8.8
+   "test_seconds": 0.02,
+   "seconds": 13.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1722,13 +1730,13 @@
    "desc": "insert unary minus before 1",
    "original": "  const bool metric = s.Num(\"MEASUREMENT\") == 1;",
    "mutated": "  const bool metric = s.Num(\"MEASUREMENT\") == -1;",
-   "build_seconds": 9.57,
+   "build_seconds": 13.3,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MEASUREMENT 1 loads the metric files from their own directories",
-   "test_seconds": 0.01,
-   "seconds": 9.61
+   "test_seconds": 0.02,
+   "seconds": 13.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1738,13 +1746,13 @@
    "desc": "delete statement",
    "original": "  l.lin_file = FindLibrary(support_paths, \"lin\", metric, read);",
    "mutated": "  ;",
-   "build_seconds": 8.28,
+   "build_seconds": 13.18,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MEASUREMENT 0 loads the inch files",
    "test_seconds": 0.01,
-   "seconds": 8.31
+   "seconds": 13.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1754,13 +1762,13 @@
    "desc": "delete statement",
    "original": "  l.pat_file = FindLibrary(support_paths, \"pat\", metric, read);",
    "mutated": "  ;",
-   "build_seconds": 9.04,
+   "build_seconds": 13.13,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MEASUREMENT 0 loads the inch files",
    "test_seconds": 0.01,
-   "seconds": 9.08
+   "seconds": 13.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1770,13 +1778,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (l.lin_file.found) l.linetypes = dx::ParseLin(l.lin_file.text);",
    "mutated": "  if (!(l.lin_file.found)) l.linetypes = dx::ParseLin(l.lin_file.text);",
-   "build_seconds": 8.36,
+   "build_seconds": 13.61,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the linetype ONE and four patterns are offered; the linetype TWO of a later file is not added",
    "test_seconds": 0.01,
-   "seconds": 8.4
+   "seconds": 13.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1786,13 +1794,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (l.pat_file.found) l.patterns = ParsePat(l.pat_file.text);",
    "mutated": "  if (!(l.pat_file.found)) l.patterns = ParsePat(l.pat_file.text);",
-   "build_seconds": 9.52,
+   "build_seconds": 14.48,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the linetype ONE and four patterns are offered; the linetype TWO of a later file is not added",
-   "test_seconds": 0.01,
-   "seconds": 9.56
+   "test_seconds": 0.02,
+   "seconds": 14.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1802,13 +1810,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return l;",
    "mutated": "  return {};",
-   "build_seconds": 8.53,
+   "build_seconds": 12.72,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MEASUREMENT 0 loads the inch files",
-   "test_seconds": 0.01,
-   "seconds": 8.56
+   "test_seconds": 0.02,
+   "seconds": 12.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1818,13 +1826,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {c * l.dx - s * l.dy, s * l.dx + c * l.dy};",
    "mutated": "  return {};",
-   "build_seconds": 8.4,
+   "build_seconds": 15.97,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 45 degrees, (0,1): the step is (-0.7071, 0.7071)",
-   "test_seconds": 0.02,
-   "seconds": 8.45
+   "test_seconds": 0.01,
+   "seconds": 16.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
@@ -1834,13 +1842,13 @@
    "desc": "5 -> 6",
    "original": "    pl.dashes.assign(v.begin() + 5, v.end());",
    "mutated": "    pl.dashes.assign(v.begin() + 6, v.end());",
-   "build_seconds": 9.1,
+   "build_seconds": 16.88,
    "killed_by": "extra::Sq12DraftingLibrariesFromSupportPaths",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq12DraftingLibrariesFromSupportPaths threw an uncaught exception instead of completing (cannot create std::vector larger than max_size())",
-   "test_seconds": 0.01,
-   "seconds": 9.14
+   "test_seconds": 0.02,
+   "seconds": 16.94
   }
  ]
 }
