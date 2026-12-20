@@ -397,7 +397,7 @@ D8_EXTRA_TEST(Sq12ScriptLisp0312VlCatchAllErrorMessage) {
   ExpectNil(in, row, "(equal (vl-catch-all-error-message catchit) (vl-catch-all-error-message (vl-catch-all-apply 'error '(\"other\"))))");
   // not an error object
   ExpectErrorHas(in, row, "(vl-catch-all-error-message 5)", "5 in vl-catch-all-error-message");
-  ExpectError(in, row, "(vl-catch-all-error-message \"divide by zero\")");
+  ExpectErrorHas(in, row, "(vl-catch-all-error-message \"abc\")", "\"abc\" in vl-catch-all-error-message");   // the offending value is shown as written (a string with its quotes)
   ExpectError(in, row, "(vl-catch-all-error-message nil)");
   ExpectError(in, row, "(vl-catch-all-error-message '(1))");
   ExpectErrorHas(in, row, "(vl-catch-all-error-message)", "too few arguments");

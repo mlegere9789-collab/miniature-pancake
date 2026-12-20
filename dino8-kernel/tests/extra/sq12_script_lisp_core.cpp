@@ -530,6 +530,11 @@ D8_EXTRA_TEST(Sq12ScriptLisp0139Cons) {
   Run(in, "(setq l '(b c))");
   ExpectPrinted(in, row, "(cons 'a l)", "(A B C)");
   ExpectPrinted(in, row, "l", "(B C)");
+  // a dotted pair as the new first element is an ordinary head; a dotted pair as the tail cannot be represented and is refused (a deliberate limit, not a clause)
+  ExpectPrinted(in, row, "(cons '(1 . 2) '(3))", "((1 . 2) 3)");
+  ExpectPrinted(in, row, "(cons '(1 . 2) nil)", "((1 . 2))");
+  ExpectPrinted(in, row, "(cons '(1 . 2) 5)", "((1 . 2) . 5)");
+  ExpectErrorHas(in, row, "(cons 1 '(2 . 3))", "dotted pair");
   ExpectError(in, row, "(cons 1)");
   ExpectError(in, row, "(cons)");
   ExpectError(in, row, "(cons 1 2 3)");
@@ -707,6 +712,16 @@ D8_EXTRA_TEST(Sq12ScriptLisp0207Lambda) {
   ExpectErrorHas(in, row, "(lambda \"x\" 1)", "parameter list");
   ExpectErrorHas(in, row, "(lambda)", "parameter list");
   ExpectInt(in, row, "(apply '(lambda (q) q) '(9))", 9);
+  // arity: fewer arguments than parameters leave the missing ones nil, more arguments than parameters are refused
+  ExpectPrinted(in, row, "((lambda (a b) (list a b)) 1)", "(1 nil)");
+  ExpectPrinted(in, row, "((lambda (a b) (list a b)))", "(nil nil)");
+  ExpectPrinted(in, row, "((lambda (a b) (list a b)) 1 2)", "(1 2)");
+  ExpectErrorHas(in, row, "((lambda (a) a) 1 2)", "too many arguments");
+  ExpectErrorHas(in, row, "((lambda () 1) 5)", "too many arguments");
+  ExpectErrorHas(in, row, "(apply '(lambda (a) a) '(1 2))", "too many arguments");
+  // names after the slash are locals, not parameters: they take no argument
+  ExpectErrorHas(in, row, "((lambda (a / tmp) a) 1 2)", "too many arguments");
+  ExpectInt(in, row, "((lambda (a / tmp) (setq tmp 3) (+ a tmp)) 1)", 4);
 }
 
 // D8-AUTOCAD-LISP-0115: "apply, calling a function given as a quoted symbol or lambda expression with the elements of a list as its arguments and
