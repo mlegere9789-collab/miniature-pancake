@@ -62,8 +62,34 @@ D8_EXTRA_TEST(Sq12DraftingFilletTwoLines) {
   const P2 d45{10, 10};
   f = s12::FilletLines(o, xe, o, d45, 1.0, {5, 0}, {5, 5});
   d8test::Check(f.ok && NearP(f.a_end, 2.41421356237, 0, 1e-8) && NearP(f.centre, 2.41421356237, 1.0, 1e-8) && Near(f.arc_sweep_deg, 135, 1e-9), "45 degrees between the parts, r 1: centre (2.4142,1), the arc turns 135 degrees");
+  // away from the origin: the horizontal line y = -3 and the vertical line x = 7 cross at (7,-3); r 1 with the picks to the right and above: tangent
+  // points (8,-3) and (7,-2), centre (8,-2); r 0 puts both ends at (7,-3).
+  f = s12::FilletLines({-10, -3}, {20, -3}, {7, -10}, {7, 20}, 1.0, {15, -3}, {7, 5});
+  d8test::Check(f.ok && NearP(f.corner, 7, -3) && NearP(f.a_end, 8, -3) && NearP(f.b_end, 7, -2) && NearP(f.centre, 8, -2) && NearP(f.a_far, 20, -3) && NearP(f.b_far, 7, 20) && Near(f.arc_start_deg, 180) && Near(f.arc_sweep_deg, 90), "lines crossing at (7,-3): corner, tangent points and centre are shifted with it");
+  f = s12::FilletLines({-10, -3}, {20, -3}, {7, -10}, {7, 20}, 0.0, {15, -3}, {7, 5});
+  d8test::Check(f.ok && NearP(f.corner, 7, -3) && NearP(f.a_end, 7, -3) && NearP(f.b_end, 7, -3) && NearP(f.centre, 7, -3), "radius 0 at (7,-3): both ends and the centre are at the crossing point");
+  // oblique: y = x and y = 4 cross at (4,4); the picked parts point along (1,1)/sqrt2 and (1,0): 45 degrees; r 1: t = 2.41421356; the first tangent point is
+  // (4,4) + t (0.70710678, 0.70710678) = (5.70710678, 5.70710678), the second (6.41421356, 4); the centre is 1 above the line y = 4 over the second tangent point.
+  f = s12::FilletLines(o, {10, 10}, {0, 4}, {10, 4}, 1.0, {8, 8}, {8, 4});
+  d8test::Check(f.ok && NearP(f.corner, 4, 4) && NearP(f.a_end, 5.70710678119, 5.70710678119, 1e-8) && NearP(f.b_end, 6.41421356237, 4, 1e-8) && NearP(f.centre, 6.41421356237, 5, 1e-8) && Near(DistToLine(f.centre, o, {10, 10}), 1.0, 1e-9) && Near(f.arc_sweep_deg, 135, 1e-9),
+                "oblique lines crossing at (4,4): tangent points and centre; the centre is 1 from both lines");
+  // the arc start angle of an exactly turned scene: the picks (-5,0), (0,-5) of the axes (arc from 0 degrees, centre (-1,-1)) turned by 0.5 degrees about the origin:
+  // the lines run along 0.5 and 90.5 degrees, the arc starts at 0.5 degrees and the centre is R(0.5 deg) (-1,-1) = (-0.99999..., ...)
+  {
+    const double ph = 0.5 * c2::kPi / 180.0, cs = std::cos(ph), sn = std::sin(ph);
+    auto rot = [&](double x, double y) { return P2{cs * x - sn * y, sn * x + cs * y}; };
+    f = s12::FilletLines(rot(-10, 0), rot(10, 0), rot(0, -10), rot(0, 10), 1.0, rot(-5, 0), rot(0, -5));
+    const P2 ec = rot(-1, -1), ea = rot(-1, 0), eb = rot(0, -1);
+    d8test::Check(f.ok && NearP(f.centre, ec.x, ec.y) && NearP(f.a_end, ea.x, ea.y) && NearP(f.b_end, eb.x, eb.y) && Near(f.arc_start_deg, 0.5, 1e-9) && Near(f.arc_sweep_deg, 90, 1e-9), "the same corner turned by 0.5 degrees: the arc starts at 0.5 degrees");
+  }
+  // unit-length lines: the corner (0,0), r 0.5 on (0,0)-(1,0) and (0,0)-(0,1): tangent points (0.5,0), (0,0.5), centre (0.5,0.5)
+  f = s12::FilletLines(o, {1, 0}, o, {0, 1}, 0.5, {0.5, 0}, {0, 0.5});
+  d8test::Check(f.ok && NearP(f.a_end, 0.5, 0) && NearP(f.b_end, 0, 0.5) && NearP(f.centre, 0.5, 0.5) && NearP(f.a_far, 1, 0), "unit-length lines, r 0.5: tangent points (0.5,0) and (0,0.5), centre (0.5,0.5)");
+  d8test::Check(!s12::FilletLines(o, {1, 0}, o, {0, 1}, 1.0, {0.5, 0}, {0, 0.5}).ok && s12::FilletLines(o, {1, 0}, o, {0, 1}, 0.999, {0.5, 0}, {0, 0.5}).ok, "on unit lines r 1 leaves nothing, 0.999 fits");
   // refusals
   d8test::Check(!s12::FilletLines(o, xe, {0, 1}, {10, 1}, 1.0, {5, 0}, {5, 1}).ok, "parallel lines are refused");
+  d8test::Check(!s12::FilletLines({1, 1}, {1, 1}, o, ye, 1.0, {1, 1}, {0, 5}).ok && !s12::FilletLines(o, xe, {1, 1}, {1, 1}, 1.0, {5, 0}, {1, 1}).ok, "a line of no length is refused");
+  d8test::Check(!s12::FilletLines(o, xe, o, {10, 1e-9}, 1.0, {5, 0}, {5, 5e-10}).ok && !s12::FilletLines(o, xe, o, {10, 1e-9}, 1.0, {5, 0}, {-5, -5e-10}).ok, "lines that are parallel within 1e-9 radian are refused, with the picks on the same or on opposite sides");
   d8test::Check(!s12::FilletLines({-10, 0}, xe, {0, -10}, ye, -1.0, {5, 0}, {0, 5}).ok && !s12::FilletLines({-10, 0}, xe, {0, -10}, ye, std::nan(""), {5, 0}, {0, 5}).ok, "a negative or invalid radius is refused");
   d8test::Check(!s12::FilletLines({-10, 0}, xe, {0, -10}, ye, 1.0, {0, 0}, {0, 5}).ok && !s12::FilletLines({-10, 0}, xe, {0, -10}, ye, 1.0, {5, 0}, {0, 0}).ok, "a pick on the crossing point does not say which part to keep");
   d8test::Check(!s12::FilletLines(o, xe, o, ye, 10.0, {5, 0}, {0, 5}).ok && s12::FilletLines(o, xe, o, ye, 9.99, {5, 0}, {0, 5}).ok, "r 10 leaves no line (refused); r 9.99 is fine");
