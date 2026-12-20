@@ -73,12 +73,19 @@ bool ThemeFromText(const std::string& text, ThemeChoice& out);     // the `theme
 // ---------------------------------------------------------------------------------------------------------------------------------
 class UndoHistory {
  public:
-  enum class PushResult { Stored, TooLarge };
+  enum class PushResult { Stored, TooLarge, Disabled };
+  static constexpr int kUnlimitedSteps = -1;
+  static constexpr int kMaxStepsSetting = 256;
 
   explicit UndoHistory(std::uint64_t budget_bytes) : budget_(budget_bytes) {}
   // Records an edit that took `bytes` of memory. A new edit ends the redo chain. The oldest undo entries are dropped until usage fits the budget.
   // An edit bigger than the whole budget cannot be kept: the history is cleared (an undo chain with a gap would be wrong) and TooLarge is returned.
+  // With a step limit of 0 no edit is kept (Disabled; the redo chain still ends, the undo entries are cleared).
   PushResult Push(const std::string& label, std::uint64_t bytes);
+  // The number of undo steps kept: kUnlimitedSteps (the default: only the byte budget limits the history) or 0..256. Anything else is refused (false,
+  // nothing changes). The limit applies at once: the oldest undo entries go first. Redo entries are not counted against it, but a redo never lifts the undo list above the limit (the oldest undo entry goes).
+  bool SetMaxSteps(int steps);
+  int MaxSteps() const { return max_steps_; }
   bool Undo(std::string* label = nullptr);   // moves the newest undo entry to redo; false if there is none
   bool Redo(std::string* label = nullptr);
   // Changing the budget applies at once: oldest undo entries go first, then (if undo is empty) the farthest redo entries.
@@ -94,6 +101,7 @@ class UndoHistory {
   void Trim();
   std::vector<Entry> undo_, redo_;   // undo_: oldest first; redo_: the next redo is the back
   std::uint64_t budget_;
+  int max_steps_ = kUnlimitedSteps;
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -139,6 +147,10 @@ class ShortcutMap {
   size_t Size() const { return bindings_.size(); }
 
   std::string ToText() const;     // one "chord=command" per line, sorted by chord, ends with a newline
+  // Writes ToText() to the file at `path`, replacing whatever was there (nothing of the old content is left). False if the file cannot be written.
+  // The text goes to the temporary file <path>.tmp first and replaces the file only when it was written completely, so a failed save leaves the old
+  // file as it was and no temporary file behind.
+  bool SaveFile(const std::string& path) const;
   struct ImportReport {
     int bound = 0;                // lines that added a binding
     int replaced = 0;             // lines that replaced another command's binding
@@ -148,9 +160,29 @@ class ShortcutMap {
   };
   // Loads lines `chord = command` (blanks around both ignored; blank lines and lines starting with '#' skipped). Good lines load even if others are bad.
   ImportReport Import(const std::string& text, bool replace_existing);
+  // Reads the file at `path` and imports its text; false (nothing changes, `report` untouched) if the file cannot be read.
+  bool ImportFile(const std::string& path, bool replace_existing, ImportReport& report);
 
  private:
   std::vector<std::pair<std::string, std::string>> bindings_;   // canonical chord, command; kept sorted by chord
+};
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// The angle snap increment of a model: one of the presets 90, 45, 30, 15, 10, 5, 1 degrees (default 15), or 0 for no angle snapping.
+class AngleSnap {
+ public:
+  static constexpr double kDefaultDegrees = 15.0;
+  static const std::vector<double>& Presets();   // 90, 45, 30, 15, 10, 5, 1 (largest first)
+  bool SetIncrement(double degrees);             // a preset or 0; anything else refused (false, unchanged)
+  double Increment() const { return increment_; }
+  // The angle (degrees) rounded to the nearest multiple of the increment, halves away from zero: 22.5 -> 30 and -22.5 -> -30 at 15 degrees.
+  // With no snapping (0) the angle is returned as it is.
+  double Snap(double degrees) const;
+  std::string ToText() const;                    // "angle_snap_degrees=15"
+  static bool FromText(const std::string& text, AngleSnap& out);   // false (out unchanged) if missing or not a preset or 0
+
+ private:
+  double increment_ = kDefaultDegrees;
 };
 
 }  // namespace dino8::kernel::ux

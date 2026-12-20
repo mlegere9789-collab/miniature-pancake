@@ -1,0 +1,149 @@
+{
+ "tests": [
+  "extra::Sq10UxSnapQuadrant"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "commit": "df779673a8cda72e790adcbbb1c36ea78ff57afe",
+ "seed": "1",
+ "executed_line_count": 48,
+ "mutants_tried": 55,
+ "killed": 46,
+ "survived": 5,
+ "compile_failed": 4,
+ "kill_rate": 0.902,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)",
+   "original": "  if (best == nullptr) return std::nullopt;",
+   "mutated": "  if (best == nullptr) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 130,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ToArc(dino8::kernel::CurveClassification const&, dino8::kernel::ux::(anonymous namespace)::ArcShape&)",
+   "original": "  a.a0 = k.arc.Domain()[0];",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)",
+   "original": "  double d = theta - a.a0;",
+   "mutated": "  double d = theta + a.a0;",
+   "operator": "arith",
+   "desc": "- -> +"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 139,
+   "function": "dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)",
+   "original": "  if (d > kTwoPi - kEps) d = 0.0;          // an angle a rounding error short of the start is the start",
+   "mutated": "  if (d >= kTwoPi - kEps) d = 0.0;          // an angle a rounding error short of the start is the start",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 159,
+   "function": "dino8::kernel::ux::SnapToQuadrants(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double, ON_3dVector)",
+   "original": "      if (u.Length() < kEps) u = a.x;",
+   "mutated": "      if (u.Length() <= kEps) u = a.x;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 4
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 14,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Dist(ON_3dPoint, ON_3dPoint)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::ToArc(dino8::kernel::CurveClassification const&, dino8::kernel::ux::(anonymous namespace)::ArcShape&)": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::AngleOf(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, ON_3dVector)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::SnapToQuadrants(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double, ON_3dVector)": {
+   "killed": 16,
+   "survived": 1,
+   "compile_failed": 2
+  }
+ },
+ "group": "quad",
+ "survivors_note": "equivalent: return {} equals std::nullopt; OpenNURBS classification starts every arc at angle 0 so the start angle never changes a result; the comparisons at exactly 2 pi - 1e-9 or 1e-9 never occur"
+}

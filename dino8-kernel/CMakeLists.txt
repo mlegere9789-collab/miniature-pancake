@@ -132,6 +132,9 @@ add_library(dino8_kernel STATIC
   src/ux_select.cpp
   src/ux_settings.cpp
   src/ux_snap.cpp
+  src/ux_limits.cpp
+  src/ux_text.cpp
+  src/ux_camera.cpp
 )
 
 # windows.h (pulled in by opennurbs.h) defines min/max macros that break

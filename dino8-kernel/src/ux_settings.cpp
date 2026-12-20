@@ -2,7 +2,11 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <cstdio>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <sstream>
 
 namespace dino8::kernel::ux {
@@ -162,6 +166,9 @@ std::uint64_t UndoHistory::Usage() const {
 }
 
 void UndoHistory::Trim() {
+  if (max_steps_ != kUnlimitedSteps) {
+    while (static_cast<int>(undo_.size()) > max_steps_) undo_.erase(undo_.begin());
+  }
   std::uint64_t u = Usage();
   while (u > budget_ && !undo_.empty()) {
     u -= undo_.front().bytes;
@@ -175,6 +182,7 @@ void UndoHistory::Trim() {
 
 UndoHistory::PushResult UndoHistory::Push(const std::string& label, std::uint64_t bytes) {
   redo_.clear();
+  if (max_steps_ == 0) return PushResult::Disabled;
   if (bytes > budget_) {
     undo_.clear();
     return PushResult::TooLarge;
@@ -182,6 +190,13 @@ UndoHistory::PushResult UndoHistory::Push(const std::string& label, std::uint64_
   undo_.push_back({label, bytes});
   Trim();
   return PushResult::Stored;
+}
+
+bool UndoHistory::SetMaxSteps(int steps) {
+  if (steps != kUnlimitedSteps && (steps < 0 || steps > kMaxStepsSetting)) return false;
+  max_steps_ = steps;
+  Trim();
+  return true;
 }
 
 bool UndoHistory::Undo(std::string* label) {
@@ -197,6 +212,7 @@ bool UndoHistory::Redo(std::string* label) {
   if (label) *label = redo_.back().label;
   undo_.push_back(redo_.back());
   redo_.pop_back();
+  Trim();
   return true;
 }
 
@@ -385,6 +401,38 @@ std::string ShortcutMap::ToText() const {
   return s;
 }
 
+bool ShortcutMap::SaveFile(const std::string& path) const {
+  const std::string tmp = path + ".tmp";
+  {
+    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    if (!out) return false;
+    const std::string text = ToText();
+    out.write(text.data(), static_cast<std::streamsize>(text.size()));
+    out.flush();
+    if (!out) {
+      out.close();
+      std::remove(tmp.c_str());
+      return false;
+    }
+  }
+  std::error_code ec;
+  std::filesystem::rename(tmp, path, ec);
+  if (ec) {
+    std::remove(tmp.c_str());
+    return false;
+  }
+  return true;
+}
+
+bool ShortcutMap::ImportFile(const std::string& path, bool replace_existing, ImportReport& report) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return false;
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  report = Import(ss.str(), replace_existing);
+  return true;
+}
+
 ShortcutMap::ImportReport ShortcutMap::Import(const std::string& text, bool replace_existing) {
   ImportReport r;
   std::istringstream in(text);
@@ -396,15 +444,51 @@ ShortcutMap::ImportReport ShortcutMap::Import(const std::string& text, bool repl
     if (t.empty() || t[0] == '#') continue;
     const size_t eq = t.find('=');
     if (eq == std::string::npos) { r.bad_lines.push_back(n); continue; }
-    switch (Bind(Trim(t.substr(0, eq)), Trim(t.substr(eq + 1)), replace_existing)) {
-      case BindResult::Bound: ++r.bound; break;
-      case BindResult::Replaced: ++r.replaced; break;
-      case BindResult::Unchanged: ++r.unchanged; break;
-      case BindResult::Conflict: r.conflict_lines.push_back(n); break;
-      case BindResult::Invalid: r.bad_lines.push_back(n); break;
-    }
+    const BindResult b = Bind(Trim(t.substr(0, eq)), Trim(t.substr(eq + 1)), replace_existing);
+    if (b == BindResult::Bound) ++r.bound;
+    else if (b == BindResult::Replaced) ++r.replaced;
+    else if (b == BindResult::Unchanged) ++r.unchanged;
+    else if (b == BindResult::Conflict) r.conflict_lines.push_back(n);
+    else r.bad_lines.push_back(n);
   }
   return r;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+const std::vector<double>& AngleSnap::Presets() {
+  static const std::vector<double> p = {90.0, 45.0, 30.0, 15.0, 10.0, 5.0, 1.0};
+  return p;
+}
+
+bool AngleSnap::SetIncrement(double degrees) {
+  if (degrees == 0.0) { increment_ = 0.0; return true; }
+  for (double p : Presets()) {
+    if (degrees == p) { increment_ = degrees; return true; }
+  }
+  return false;
+}
+
+double AngleSnap::Snap(double degrees) const {
+  if (increment_ == 0.0) return degrees;
+  return std::round(degrees / increment_) * increment_;
+}
+
+std::string AngleSnap::ToText() const {
+  std::ostringstream os;
+  os << "angle_snap_degrees=" << increment_ << "\n";
+  return os.str();
+}
+
+bool AngleSnap::FromText(const std::string& text, AngleSnap& out) {
+  std::string v;
+  if (!LineValue(text, "angle_snap_degrees", v)) return false;
+  char* end = nullptr;
+  const double d = std::strtod(v.c_str(), &end);
+  if (end == v.c_str() || *end != '\0') return false;
+  AngleSnap a;
+  if (!a.SetIncrement(d)) return false;
+  out = a;
+  return true;
 }
 
 }  // namespace dino8::kernel::ux
