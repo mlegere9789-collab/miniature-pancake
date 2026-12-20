@@ -184,26 +184,45 @@ D8_EXTRA_TEST(Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount) {
     Chk(dRot < 1e-12, "aperture: the " + std::to_string(n) + "-blade kernel repeats under the n-fold rotation");
     if (n % 2 == 1 || n >= 3) Chk(dHalf > 1e-4 || n % 2 == 0, "aperture: an odd polygon turned by half a step is a different kernel");
   }
-  // a point of light out of focus with six blades has a hexagon outline: the lit pixels follow the cross-product test of the hexagon, away from its edge
+  // a point of light out of focus has the outline of the aperture itself (corner toward +x at rotation 0): lit exactly inside the polygon, dark outside, for 6, 5 and 3 blades
   {
-    const int Wd = 81, Hd = 81;
+    const int Wd = 121, Hd = 121;
     std::vector<double> pt(static_cast<size_t>(Wd) * Hd, 0.0);
-    pt[40 * Wd + 40] = 1000.0;
-    const std::vector<double> hex = os::BokehBlur(pt, Wd, Hd, 25.0, 6, 0.0);
-    bool outline = true;
-    int litInside = 0;
-    for (int y = 0; y < Hd; ++y)
-      for (int x = 0; x < Wd; ++x) {
-        const double px = x - 40.0, py = y - 40.0;
-        const bool inCore = RefInsidePolygon(px * 1.045, py * 1.045, 25.0, 6, 0.0), outFar = !RefInsidePolygon(px * 0.955, py * 0.955, 25.0, 6, 0.0);
-        const double v = hex[static_cast<size_t>(y) * Wd + x];
-        if (inCore) { ++litInside; if (!(v > 0.0)) outline = false; }
-        if (outFar && v != 0.0) outline = false;
-      }
-    Chk(outline && litInside > 1000, "aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it");
-    const std::vector<double> disc = os::BokehBlur(pt, Wd, Hd, 25.0, 0, 0.0);
+    pt[60 * Wd + 60] = 1000.0;
+    for (int blades : {6, 5, 3}) {
+      const std::vector<double> poly = os::BokehBlur(pt, Wd, Hd, 40.0, blades, 0.0);
+      bool outline = true;
+      int litInside = 0;
+      for (int y = 0; y < Hd; ++y)
+        for (int x = 0; x < Wd; ++x) {
+          const double px = x - 60.0, py = y - 60.0;
+          const bool inCore = RefInsidePolygon(px * 1.045, py * 1.045, 40.0, blades, 0.0), outFar = !RefInsidePolygon(px * 0.955, py * 0.955, 40.0, blades, 0.0);
+          const double v = poly[static_cast<size_t>(y) * Wd + x];
+          if (inCore) { ++litInside; if (!(v > 0.0)) outline = false; }
+          if (outFar && v != 0.0) outline = false;
+        }
+      Chk(outline && litInside > 1000, "aperture: a point out of focus with " + std::to_string(blades) + " blades is lit exactly inside the polygon with its corner toward +x and dark outside it");
+    }
+    const std::vector<double> hex = os::BokehBlur(pt, Wd, Hd, 40.0, 6, 0.0);
+    const std::vector<double> disc = os::BokehBlur(pt, Wd, Hd, 40.0, 0, 0.0);
+    {
+      // the disc blur keeps the light and is as tall above as below, to the last row of its kernel; a radius that is not positive leaves the plane as it is
+      double above = 0.0, below = 0.0, left = 0.0, right = 0.0, total = 0.0;
+      for (int y = 0; y < Hd; ++y)
+        for (int x = 0; x < Wd; ++x) {
+          const double v = disc[static_cast<size_t>(y) * Wd + x];
+          total += v;
+          if (y < 60) above += v;
+          if (y > 60) below += v;
+          if (x < 60) left += v;
+          if (x > 60) right += v;
+        }
+      Chk(Near(total, 1000.0, 1e-6) && Near(above, below, 1e-9) && Near(left, right, 1e-9) && disc[100 * Wd + 60] > 0.0 && disc[20 * Wd + 60] > 0.0 && disc[60 * Wd + 100] > 0.0 && disc[60 * Wd + 20] > 0.0,
+          "aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel");
+      Chk(os::BokehBlur(pt, Wd, Hd, 0.0, 6, 0.0) == pt, "aperture: no blur for a radius that is not positive");
+    }
     // the hexagon has corners where the disc does not reach: along the corner direction (x axis) the hexagon is lit out to R, the disc too, but at 30 degrees the hexagon ends at R cos(30 degrees)
-    const double ax = 40.0 + 24.0 * std::cos(kPi / 6.0), ay = 40.0 + 24.0 * std::sin(kPi / 6.0);
+    const double ax = 60.0 + 39.0 * std::cos(kPi / 6.0), ay = 60.0 + 39.0 * std::sin(kPi / 6.0);
     Chk(disc[static_cast<size_t>(ay) * Wd + static_cast<size_t>(ax)] > 0.0 && hex[static_cast<size_t>(ay) * Wd + static_cast<size_t>(ax)] == 0.0, "aperture: where the hexagon is flat (30 degrees off a corner) it stops short of the disc");
   }
   Chk(std::fabs(0.5 * 3 * std::sin(2.0 * kPi / 3) - 1.299038) < 1e-5 && std::fabs(0.5 * 4 * std::sin(2.0 * kPi / 4) - 2.0) < 1e-12 && std::fabs(0.5 * 6 * std::sin(2.0 * kPi / 6) - 2.598076) < 1e-5,
@@ -407,6 +426,34 @@ D8_EXTRA_TEST(Sq11OutscapeUnsharpMaskSteepensEdgesAndLeavesFlatRegionsAlone) {
   const std::vector<double> half = os::UnsharpMask(step, W, H, amount / 2.0, sigma, 12);
   Chk(Near(out[4 * W + 33] - 1.0, 2.0 * (half[4 * W + 33] - 1.0), 1e-9), "unsharp: twice the amount gives twice the change");
   Chk(!Near(out[4 * W + 32], 1.0, 0.05), "unsharp: negative control, the edge pixel is changed");
+  {
+    // a short kernel (radius 4, sigma 2) whose last tap still carries 2.7 percent: the blur of a step is the running sum of the normalised taps, written out here
+    const double sg = 2.0;
+    double wt[9], S = 0.0;
+    for (int t = -4; t <= 4; ++t) { wt[t + 4] = std::exp(-0.5 * t * t / (sg * sg)); S += wt[t + 4]; }
+    const std::vector<double> o4 = os::UnsharpMask(step, W, H, 1.5, sg, 4);
+    bool ok = true;
+    for (int x = 26; x <= 37; ++x) {
+      double blurV = 0.0;
+      for (int t = -4; t <= 4; ++t) blurV += wt[t + 4] / S * (x + t >= 32 ? 1.0 : 0.0);
+      const double inV = x >= 32 ? 1.0 : 0.0;
+      if (!Near(o4[4 * W + x], inV + 1.5 * (inV - blurV), 1e-12)) ok = false;
+    }
+    Chk(ok, "unsharp: a radius-4 kernel gives in + amount (in - blur) with the exact truncated taps at every pixel from 26 to 37");
+    const int H2 = 64, W2 = 9;
+    std::vector<double> stepV(static_cast<size_t>(W2) * H2, 0.0);
+    for (int y = 32; y < H2; ++y)
+      for (int x = 0; x < W2; ++x) stepV[static_cast<size_t>(y) * W2 + x] = 1.0;
+    const std::vector<double> ov = os::UnsharpMask(stepV, W2, H2, 1.5, sg, 4);
+    bool okV = true;
+    for (int y = 26; y <= 37; ++y) {
+      double blurV = 0.0;
+      for (int t = -4; t <= 4; ++t) blurV += wt[t + 4] / S * (y + t >= 32 ? 1.0 : 0.0);
+      const double inV = y >= 32 ? 1.0 : 0.0;
+      if (!Near(ov[static_cast<size_t>(y) * W2 + 4], inV + 1.5 * (inV - blurV), 1e-12)) okV = false;
+    }
+    Chk(okV, "unsharp: the same exact taps down the columns of a plane that changes with y only");
+  }
   // the smallest kernel (radius 1, sigma 1): taps e^-0.5, 1, e^-0.5 over their sum, so the pixel just inside the bright side blurs to centre + one side tap
   {
     const double e = std::exp(-0.5), S = 1.0 + 2.0 * e;

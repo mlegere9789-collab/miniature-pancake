@@ -1,14 +1,15 @@
 {
  "tool": "mutgate 1.1",
  "tests": [
-  "extra::Sq11OutscapeScatterCountIsDensityTimesArea"
+  "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
+  "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
  ],
  "control": null,
  "lines": [],
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_scatter.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 24,
  "candidate_mutants": 82,
@@ -21,97 +22,25 @@
    "matched_tests": [
     "extra::Sq11OutscapeScatterCountIsDensityTimesArea"
    ]
+  },
+  "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform": {
+   "seconds": 0.0,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+   ]
   }
  },
  "mutants_tried": 27,
- "killed": 13,
- "survived": 14,
+ "killed": 25,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.4815,
+ "kill_rate": 0.9259,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 18,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  *state += 0x9E3779B97F4A7C15ull;",
-   "mutated": "  *state -= 0x9E3779B97F4A7C15ull;",
-   "operator": "arith",
-   "desc": "+= -> -="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 20,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 20,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
-   "mutated": "  z = (z ^ (z >> 29)) * 0xBF58476D1CE4E5B9ull;",
-   "operator": "literal-int",
-   "desc": "30 -> 29"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 21,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
-   "mutated": "  z = (z ^ (z >> 26)) * 0x94D049BB133111EBull;",
-   "operator": "literal-int",
-   "desc": "27 -> 26"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 21,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
-   "mutated": "  z = (z ^ (z >> 27)) / 0x94D049BB133111EBull;",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 22,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  return z ^ (z >> 31);",
-   "mutated": "  return z ^ (z >> 30);",
-   "operator": "literal-int",
-   "desc": "31 -> 30"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 22,
-   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
-   "original": "  return z ^ (z >> 31);",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 25,
-   "function": "dino8::kernel::outscape::UnitFromBits(unsigned long)",
-   "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
-   "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / -9007199254740992.0); }",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 9007199254740992.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 25,
-   "function": "dino8::kernel::outscape::UnitFromBits(unsigned long)",
-   "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
-   "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) / (1.0 / 9007199254740992.0); }",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
    "line": 30,
@@ -129,36 +58,117 @@
    "mutated": "  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0, ly = y0 <= y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 42,
-   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
-   "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
-   "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy + ly));",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 42,
-   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
-   "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
-   "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx + lx) * (hy - ly));",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
-   "line": 50,
-   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
-   "original": "    out.push_back({lx + u * (hx - lx), ly + v * (hy - ly)});",
-   "mutated": "    out.push_back({lx + u / (hx - lx), ly + v * (hy - ly)});",
-   "operator": "arith",
-   "desc": "* -> /"
   }
  ],
  "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 18,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  *state += 0x9E3779B97F4A7C15ull;",
+   "mutated": "  *state -= 0x9E3779B97F4A7C15ull;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
+   "mutated": "  z = (z ^ (z >> 29)) * 0xBF58476D1CE4E5B9ull;",
+   "operator": "literal-int",
+   "desc": "30 -> 29",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
+   "mutated": "  z = (z ^ (z >> 26)) * 0x94D049BB133111EBull;",
+   "operator": "literal-int",
+   "desc": "27 -> 26",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
+   "mutated": "  z = (z ^ (z >> 27)) / 0x94D049BB133111EBull;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  return z ^ (z >> 31);",
+   "mutated": "  return z ^ (z >> 30);",
+   "operator": "literal-int",
+   "desc": "31 -> 30",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::SplitMix64Next(unsigned long*)",
+   "original": "  return z ^ (z >> 31);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::UnitFromBits(unsigned long)",
+   "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
+   "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / -9007199254740992.0); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 9007199254740992.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: the unit number is in [0, 1)",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::UnitFromBits(unsigned long)",
+   "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
+   "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) / (1.0 / 9007199254740992.0); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: the unit number is in [0, 1)",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
    "line": 30,
@@ -245,6 +255,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
+   "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
+   "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy + ly));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: 1 per m2 over 16 m2 is 16 points",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
+   "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
+   "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx + lx) * (hy - ly));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: 1 per m2 over 16 m2 is 16 points",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
    "line": 44,
    "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
    "original": "  if (n <= 0) return out;",
@@ -296,6 +330,18 @@
    "line": 50,
    "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
    "original": "    out.push_back({lx + u * (hx - lx), ly + v * (hy - ly)});",
+   "mutated": "    out.push_back({lx + u / (hx - lx), ly + v * (hy - ly)});",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: point i is built from reference outputs 2i and 2i+1",
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
+   "line": 50,
+   "function": "dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)",
+   "original": "    out.push_back({lx + u * (hx - lx), ly + v * (hy - ly)});",
    "mutated": "    ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -319,28 +365,28 @@
  "compile_failures": [],
  "by_operator": {
   "arith": {
-   "killed": 2,
-   "survived": 6,
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 0,
-   "survived": 3,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
@@ -371,13 +417,13 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_scatter.h :: dino8::kernel::outscape::SplitMix64Next(unsigned long*)": {
-   "killed": 0,
-   "survived": 7,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_scatter.h :: dino8::kernel::outscape::UnitFromBits(unsigned long)": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_scatter.h :: dino8::kernel::outscape::ScatterCount(double, double)": {
@@ -386,16 +432,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_scatter.h :: dino8::kernel::outscape::ScatterInRect(double, double, double, double, double, unsigned long)": {
-   "killed": 7,
-   "survived": 4,
+   "killed": 10,
+   "survived": 1,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 46.0,
-  "per_mutant_wall": 1.7,
-  "per_mutant_worker_mean": 1.7,
-  "build_mean": 1.7,
+  "wall_total": 29.3,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 1.1,
+  "build_mean": 1.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -412,12 +458,13 @@
    "desc": "+= -> -=",
    "original": "  *state += 0x9E3779B97F4A7C15ull;",
    "mutated": "  *state -= 0x9E3779B97F4A7C15ull;",
-   "build_seconds": 1.88,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.9
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.02,
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -428,11 +475,12 @@
    "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
    "mutated": "  ;",
    "build_seconds": 1.52,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.54
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.02,
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -442,12 +490,13 @@
    "desc": "30 -> 29",
    "original": "  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;",
    "mutated": "  z = (z ^ (z >> 29)) * 0xBF58476D1CE4E5B9ull;",
-   "build_seconds": 1.5,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.16,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
    "test_seconds": 0.01,
-   "seconds": 1.52
+   "seconds": 1.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -457,12 +506,13 @@
    "desc": "27 -> 26",
    "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
    "mutated": "  z = (z ^ (z >> 26)) * 0x94D049BB133111EBull;",
-   "build_seconds": 1.9,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.93
+   "build_seconds": 1.1,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.02,
+   "seconds": 1.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -472,12 +522,13 @@
    "desc": "* -> /",
    "original": "  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;",
    "mutated": "  z = (z ^ (z >> 27)) / 0x94D049BB133111EBull;",
-   "build_seconds": 1.84,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.86
+   "build_seconds": 1.27,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.02,
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -487,12 +538,13 @@
    "desc": "31 -> 30",
    "original": "  return z ^ (z >> 31);",
    "mutated": "  return z ^ (z >> 30);",
-   "build_seconds": 2.04,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.07
+   "build_seconds": 1.28,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.03,
+   "seconds": 1.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -502,12 +554,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return z ^ (z >> 31);",
    "mutated": "  return {};",
-   "build_seconds": 1.92,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.94
+   "build_seconds": 1.3,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: SplitMix64 from seed 0 gives the published 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4, 0x06C45D188009454F",
+   "test_seconds": 0.03,
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -517,12 +570,13 @@
    "desc": "insert unary minus before 9007199254740992.0",
    "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
    "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / -9007199254740992.0); }",
-   "build_seconds": 2.08,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.1
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: the unit number is in [0, 1)",
+   "test_seconds": 0.03,
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -532,12 +586,13 @@
    "desc": "* -> /",
    "original": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) * (1.0 / 9007199254740992.0); }",
    "mutated": "inline double UnitFromBits(uint64_t bits) { return static_cast<double>(bits >> 11) / (1.0 / 9007199254740992.0); }",
-   "build_seconds": 1.51,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.55
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: the unit number is in [0, 1)",
+   "test_seconds": 0.03,
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -547,13 +602,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!std::isfinite(densityPerSquareMetre) || !std::isfinite(areaSquareMetres) || densityPerSquareMetre < 0.0 || areaSquareMetres < 0.0) return -1;",
    "mutated": "  if (!std::isfinite(densityPerSquareMetre) || !std::isfinite(areaSquareMetres) || densityPerSquareMetre < 1.0 || areaSquareMetres < 0.0) return -1;",
-   "build_seconds": 1.71,
+   "build_seconds": 1.28,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: no density or no area gives no items",
    "test_seconds": 0.01,
-   "seconds": 1.73
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -563,12 +618,12 @@
    "desc": "|| -> &&",
    "original": "  if (!std::isfinite(densityPerSquareMetre) || !std::isfinite(areaSquareMetres) || densityPerSquareMetre < 0.0 || areaSquareMetres < 0.0) return -1;",
    "mutated": "  if (!std::isfinite(densityPerSquareMetre) && !std::isfinite(areaSquareMetres) || densityPerSquareMetre < 0.0 || areaSquareMetres < 0.0) return -1;",
-   "build_seconds": 1.74,
+   "build_seconds": 0.99,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.76
+   "seconds": 1.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -578,13 +633,13 @@
    "desc": "* -> /",
    "original": "  const double n = densityPerSquareMetre * areaSquareMetres;",
    "mutated": "  const double n = densityPerSquareMetre / areaSquareMetres;",
-   "build_seconds": 1.36,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.39
+   "seconds": 0.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -594,13 +649,13 @@
    "desc": "remove !",
    "original": "  if (!(n < 1.0e9)) return -1;",
    "mutated": "  if ((n < 1.0e9)) return -1;",
-   "build_seconds": 1.58,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.6
+   "seconds": 0.87
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -610,13 +665,13 @@
    "desc": "< -> >",
    "original": "  if (!(n < 1.0e9)) return -1;",
    "mutated": "  if (!(n > 1.0e9)) return -1;",
-   "build_seconds": 1.47,
+   "build_seconds": 0.93,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.49
+   "seconds": 0.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -626,13 +681,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return static_cast<long>(std::floor(n + 0.5));",
    "mutated": "  return {};",
-   "build_seconds": 1.56,
+   "build_seconds": 0.97,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.6
+   "seconds": 0.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -642,13 +697,13 @@
    "desc": "+ -> -",
    "original": "  return static_cast<long>(std::floor(n + 0.5));",
    "mutated": "  return static_cast<long>(std::floor(n - 0.5));",
-   "build_seconds": 1.67,
+   "build_seconds": 1.31,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.7
+   "seconds": 1.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -658,12 +713,12 @@
    "desc": "< -> <=",
    "original": "  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0, ly = y0 < y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;",
    "mutated": "  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0, ly = y0 <= y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;",
-   "build_seconds": 2.14,
+   "build_seconds": 0.86,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.18
+   "seconds": 0.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -673,13 +728,13 @@
    "desc": "< -> >",
    "original": "  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0, ly = y0 < y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;",
    "mutated": "  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0, ly = y0 > y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;",
-   "build_seconds": 1.44,
+   "build_seconds": 0.87,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.46
+   "seconds": 0.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -689,12 +744,13 @@
    "desc": "- -> +",
    "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
    "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy + ly));",
-   "build_seconds": 1.65,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 1.67
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: 1 per m2 over 16 m2 is 16 points",
+   "test_seconds": 0.01,
+   "seconds": 0.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -704,12 +760,13 @@
    "desc": "- -> +",
    "original": "  const long n = ScatterCount(densityPerSquareMetre, (hx - lx) * (hy - ly));",
    "mutated": "  const long n = ScatterCount(densityPerSquareMetre, (hx + lx) * (hy - ly));",
-   "build_seconds": 1.88,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.93,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: 1 per m2 over 16 m2 is 16 points",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 0.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -719,13 +776,13 @@
    "desc": "<= -> >=",
    "original": "  if (n <= 0) return out;",
    "mutated": "  if (n >= 0) return out;",
-   "build_seconds": 1.49,
+   "build_seconds": 0.88,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.51
+   "seconds": 0.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -735,13 +792,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n <= 0) return out;",
    "mutated": "  if (!(n <= 0)) return out;",
-   "build_seconds": 1.37,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.39
+   "seconds": 0.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -751,13 +808,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (long i = 0; i < n; ++i) {",
    "mutated": "  for (long i = 0; i + 1 < n; ++i) {",
-   "build_seconds": 1.76,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.79
+   "seconds": 0.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -767,13 +824,13 @@
    "desc": "< -> >",
    "original": "  for (long i = 0; i < n; ++i) {",
    "mutated": "  for (long i = 0; i > n; ++i) {",
-   "build_seconds": 1.55,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
-   "test_seconds": 0.0,
-   "seconds": 1.57
+   "test_seconds": 0.01,
+   "seconds": 0.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -783,12 +840,13 @@
    "desc": "* -> /",
    "original": "    out.push_back({lx + u * (hx - lx), ly + v * (hy - ly)});",
    "mutated": "    out.push_back({lx + u / (hx - lx), ly + v * (hy - ly)});",
-   "build_seconds": 1.46,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.92,
+   "killed_by": "extra::Sq11OutscapeScatterWithASeedIsRepeatableAndUniform",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scatter: point i is built from reference outputs 2i and 2i+1",
    "test_seconds": 0.01,
-   "seconds": 1.48
+   "seconds": 0.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -798,13 +856,13 @@
    "desc": "delete statement",
    "original": "    out.push_back({lx + u * (hx - lx), ly + v * (hy - ly)});",
    "mutated": "    ;",
-   "build_seconds": 1.59,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
-   "test_seconds": 0.0,
-   "seconds": 1.61
+   "test_seconds": 0.01,
+   "seconds": 0.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_scatter.h",
@@ -814,13 +872,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 1.79,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11OutscapeScatterCountIsDensityTimesArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scatter: a 10 m2 patch at 50 per m2 holds 500 blades",
    "test_seconds": 0.01,
-   "seconds": 1.81
+   "seconds": 0.86
   }
  ]
 }

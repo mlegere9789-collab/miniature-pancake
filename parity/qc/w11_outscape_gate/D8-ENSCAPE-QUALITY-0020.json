@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_world.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 14,
  "candidate_mutants": 43,
@@ -300,10 +300,10 @@
   }
  },
  "seconds": {
-  "wall_total": 58.8,
-  "per_mutant_wall": 3.3,
-  "per_mutant_worker_mean": 3.3,
-  "build_mean": 2.1,
+  "wall_total": 39.2,
+  "per_mutant_wall": 2.2,
+  "per_mutant_worker_mean": 2.2,
+  "build_mean": 1.0,
   "test_mean": 1.1,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -320,13 +320,13 @@
    "desc": "1 -> 2",
    "original": "  int n = std::max(std::max(width, height), 1);",
    "mutated": "  int n = std::max(std::max(width, height), 2);",
-   "build_seconds": 1.64,
+   "build_seconds": 1.24,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 1.66
+   "seconds": 1.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -336,12 +336,12 @@
    "desc": "insert unary minus before 1",
    "original": "  int n = std::max(std::max(width, height), 1);",
    "mutated": "  int n = std::max(std::max(width, height), -1);",
-   "build_seconds": 2.32,
+   "build_seconds": 1.27,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.36
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -351,13 +351,13 @@
    "desc": "1 -> 2",
    "original": "  int levels = 1;",
    "mutated": "  int levels = 2;",
-   "build_seconds": 2.64,
+   "build_seconds": 1.13,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 2.67
+   "seconds": 1.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -367,13 +367,13 @@
    "desc": "insert unary minus before 1",
    "original": "  int levels = 1;",
    "mutated": "  int levels = -1;",
-   "build_seconds": 2.56,
+   "build_seconds": 0.97,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 2.6
+   "seconds": 0.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -383,13 +383,13 @@
    "desc": "1 -> 0",
    "original": "  while (n > 1) {",
    "mutated": "  while (n > 0) {",
-   "build_seconds": 2.47,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 2.5
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -399,13 +399,13 @@
    "desc": "> -> >=",
    "original": "  while (n > 1) {",
    "mutated": "  while (n >= 1) {",
-   "build_seconds": 1.88,
+   "build_seconds": 0.93,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
-   "test_seconds": 0.0,
-   "seconds": 1.9
+   "test_seconds": 0.01,
+   "seconds": 0.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -415,13 +415,13 @@
    "desc": "delete statement",
    "original": "    n /= 2;",
    "mutated": "    ;",
-   "build_seconds": 1.93,
+   "build_seconds": 1.11,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.1,
-   "seconds": 22.04
+   "seconds": 21.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -431,13 +431,13 @@
    "desc": "insert unary minus before 2",
    "original": "    n /= 2;",
    "mutated": "    n /= -2;",
-   "build_seconds": 1.86,
+   "build_seconds": 1.04,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
-   "test_seconds": 0.0,
-   "seconds": 1.87
+   "test_seconds": 0.01,
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -447,13 +447,13 @@
    "desc": "delete statement",
    "original": "    ++levels;",
    "mutated": "    ;",
-   "build_seconds": 2.32,
+   "build_seconds": 1.01,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 2.34
+   "seconds": 1.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -463,13 +463,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return levels;",
    "mutated": "  return {};",
-   "build_seconds": 2.56,
+   "build_seconds": 0.96,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: the chain length is floor(log2(longest side)) + 1",
    "test_seconds": 0.01,
-   "seconds": 2.84
+   "seconds": 0.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -479,13 +479,13 @@
    "desc": "* -> /",
    "original": "  const double rx = std::sqrt(dudx * w * dudx * w + dvdx * h * dvdx * h);",
    "mutated": "  const double rx = std::sqrt(dudx * w * dudx * w + dvdx / h * dvdx * h);",
-   "build_seconds": 1.81,
+   "build_seconds": 0.89,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: a diagonal footprint of 3 and 4 texels is log2(5)",
    "test_seconds": 0.01,
-   "seconds": 1.83
+   "seconds": 0.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -495,13 +495,13 @@
    "desc": "* -> /",
    "original": "  const double rx = std::sqrt(dudx * w * dudx * w + dvdx * h * dvdx * h);",
    "mutated": "  const double rx = std::sqrt(dudx / w * dudx * w + dvdx * h * dvdx * h);",
-   "build_seconds": 2.21,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: an anisotropic footprint uses its longer edge (x longer)",
-   "test_seconds": 0.01,
-   "seconds": 2.23
+   "test_seconds": 0.02,
+   "seconds": 1.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -511,13 +511,13 @@
    "desc": "* -> /",
    "original": "  const double ry = std::sqrt(dudy * w * dudy * w + dvdy * h * dvdy * h);",
    "mutated": "  const double ry = std::sqrt(dudy * w / dudy * w + dvdy * h * dvdy * h);",
-   "build_seconds": 1.96,
+   "build_seconds": 1.1,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: an anisotropic footprint uses its longer edge (y longer)",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -527,13 +527,13 @@
    "desc": "* -> /",
    "original": "  const double ry = std::sqrt(dudy * w * dudy * w + dvdy * h * dvdy * h);",
    "mutated": "  const double ry = std::sqrt(dudy * w * dudy * w + dvdy * h / dvdy * h);",
-   "build_seconds": 1.58,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: 4 texels per pixel selects level 2",
    "test_seconds": 0.01,
-   "seconds": 1.61
+   "seconds": 0.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -543,13 +543,13 @@
    "desc": "remove !",
    "original": "  if (!(rho > 0.0)) return 0.0;",
    "mutated": "  if ((rho > 0.0)) return 0.0;",
-   "build_seconds": 1.86,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: 4 texels per pixel selects level 2",
    "test_seconds": 0.01,
-   "seconds": 1.89
+   "seconds": 1.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -559,12 +559,12 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(rho > 0.0)) return 0.0;",
    "mutated": "  if (!(rho > 1.0)) return 0.0;",
-   "build_seconds": 2.04,
+   "build_seconds": 0.93,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.07
+   "seconds": 0.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -574,13 +574,13 @@
    "desc": "1 -> 0",
    "original": "  return std::min(std::max(std::log2(rho), 0.0), static_cast<double>(MipLevelCount(width, height) - 1));",
    "mutated": "  return std::min(std::max(std::log2(rho), 0.0), static_cast<double>(MipLevelCount(width, height) - 0));",
-   "build_seconds": 2.28,
+   "build_seconds": 0.97,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: limited to the last level of a 256 x 256 chain",
    "test_seconds": 0.01,
-   "seconds": 2.29
+   "seconds": 0.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -590,13 +590,13 @@
    "desc": "- -> +",
    "original": "  return std::min(std::max(std::log2(rho), 0.0), static_cast<double>(MipLevelCount(width, height) - 1));",
    "mutated": "  return std::min(std::max(std::log2(rho), 0.0), static_cast<double>(MipLevelCount(width, height) + 1));",
-   "build_seconds": 2.14,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: mip: limited to the last level of a 256 x 256 chain",
    "test_seconds": 0.01,
-   "seconds": 2.16
+   "seconds": 1.11
   }
  ]
 }

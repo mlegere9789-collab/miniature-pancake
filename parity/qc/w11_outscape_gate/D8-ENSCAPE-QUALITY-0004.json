@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_output.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 44,
  "candidate_mutants": 212,
@@ -802,17 +802,17 @@
   }
  },
  "seconds": {
-  "wall_total": 135.8,
-  "per_mutant_wall": 2.3,
-  "per_mutant_worker_mean": 2.3,
-  "build_mean": 2.2,
+  "wall_total": 188.8,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 3.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": true,
+ "worktrees_clean": false,
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -822,13 +822,13 @@
    "desc": "< -> <=",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW <= 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "build_seconds": 3.47,
+   "build_seconds": 3.42,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: an output of 1 x 1 pixel is valid and renders 2 x 2 at scale 2",
    "test_seconds": 0.01,
-   "seconds": 3.52
+   "seconds": 3.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -838,13 +838,13 @@
    "desc": "1 -> 0",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW < 1 || outH < 0 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "build_seconds": 2.59,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a bad scale or output size is refused",
    "test_seconds": 0.01,
-   "seconds": 2.73
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -854,86 +854,6 @@
    "desc": "* -> /",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW / scale + 0.5)));",
-   "build_seconds": 2.59,
-   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
-   "test_seconds": 0.01,
-   "seconds": 2.61
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 29,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
-   "mutated": "  p.renderWidth = std::max(0, static_cast<int>(std::floor(outW * scale + 0.5)));",
-   "build_seconds": 3.09,
-   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: scale: never below 1 x 1",
-   "test_seconds": 0.01,
-   "seconds": 3.12
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 30,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "mutated": "  p.renderHeight = std::max(0, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "build_seconds": 2.8,
-   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: scale: never below 1 x 1",
-   "test_seconds": 0.01,
-   "seconds": 2.83
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 30,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "mutated": "  p.renderHeight = std::max(-1, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "build_seconds": 2.37,
-   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: scale: never below 1 x 1",
-   "test_seconds": 0.01,
-   "seconds": 2.39
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 31,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
-   "mutated": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight * (static_cast<double>(outW) * outH);",
-   "build_seconds": 2.52,
-   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
-   "test_seconds": 0.01,
-   "seconds": 2.54
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 31,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
-   "mutated": "  ;",
    "build_seconds": 2.66,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
@@ -944,19 +864,99 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
+   "mutated": "  p.renderWidth = std::max(0, static_cast<int>(std::floor(outW * scale + 0.5)));",
+   "build_seconds": 2.64,
+   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scale: never below 1 x 1",
+   "test_seconds": 0.01,
+   "seconds": 2.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
+   "mutated": "  p.renderHeight = std::max(0, static_cast<int>(std::floor(outH * scale + 0.5)));",
+   "build_seconds": 3.43,
+   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scale: never below 1 x 1",
+   "test_seconds": 0.01,
+   "seconds": 3.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
+   "mutated": "  p.renderHeight = std::max(-1, static_cast<int>(std::floor(outH * scale + 0.5)));",
+   "build_seconds": 3.04,
+   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scale: never below 1 x 1",
+   "test_seconds": 0.01,
+   "seconds": 3.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
+   "mutated": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight * (static_cast<double>(outW) * outH);",
+   "build_seconds": 4.56,
+   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
+   "test_seconds": 0.01,
+   "seconds": 4.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
+   "mutated": "  ;",
+   "build_seconds": 4.23,
+   "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
+   "test_seconds": 0.01,
+   "seconds": 4.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
    "line": 32,
    "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
    "operator": "literal-float",
    "desc": "1.0 -> 2.0",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale > 2.0;",
-   "build_seconds": 2.25,
+   "build_seconds": 3.35,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.26
+   "test_seconds": 0.01,
+   "seconds": 3.37
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -966,13 +966,13 @@
    "desc": "> -> <",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale < 1.0;",
-   "build_seconds": 2.13,
+   "build_seconds": 3.43,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.14
+   "test_seconds": 0.01,
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -982,13 +982,13 @@
    "desc": "delete statement",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  ;",
-   "build_seconds": 2.14,
+   "build_seconds": 3.56,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 0.5 renders 960 x 540, a quarter pixel per output pixel, resampled up",
-   "test_seconds": 0.0,
-   "seconds": 2.16
+   "test_seconds": 0.01,
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -998,13 +998,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  p.upsample = scale < 2.0;",
-   "build_seconds": 1.96,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 1 renders at the output size",
-   "test_seconds": 0.0,
-   "seconds": 1.97
+   "test_seconds": 0.02,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1014,13 +1014,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return p;",
    "mutated": "  return {};",
-   "build_seconds": 2.0,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 renders 3840 x 2160, 4 samples per output pixel, averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.01
+   "test_seconds": 0.01,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1030,12 +1030,12 @@
    "desc": "0.0 -> 1.0",
    "original": "  std::vector<double> tmp(static_cast<size_t>(dw) * sh, 0.0), out(static_cast<size_t>(dw) * dh, 0.0);",
    "mutated": "  std::vector<double> tmp(static_cast<size_t>(dw) * sh, 0.0), out(static_cast<size_t>(dw) * dh, 1.0);",
-   "build_seconds": 2.16,
+   "build_seconds": 2.76,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 2.17
+   "test_seconds": 0.01,
+   "seconds": 2.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1045,13 +1045,13 @@
    "desc": "* -> /",
    "original": "  std::vector<double> tmp(static_cast<size_t>(dw) * sh, 0.0), out(static_cast<size_t>(dw) * dh, 0.0);",
    "mutated": "  std::vector<double> tmp(static_cast<size_t>(dw) * sh, 0.0), out(static_cast<size_t>(dw) / dh, 0.0);",
-   "build_seconds": 2.34,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6: FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1061,13 +1061,13 @@
    "desc": "/ -> *",
    "original": "  const double rx = static_cast<double>(sw) / dw, ry = static_cast<double>(sh) / dh;",
    "mutated": "  const double rx = static_cast<double>(sw) * dw, ry = static_cast<double>(sh) / dh;",
-   "build_seconds": 2.17,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.19
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1077,13 +1077,13 @@
    "desc": "< -> <=",
    "original": "  for (int y = 0; y < sh; ++y)",
    "mutated": "  for (int y = 0; y <= sh; ++y)",
-   "build_seconds": 2.02,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.0,
-   "seconds": 2.03
+   "test_seconds": 0.01,
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1093,13 +1093,13 @@
    "desc": "< -> >",
    "original": "    for (int i = 0; i < dw; ++i) {",
    "mutated": "    for (int i = 0; i > dw; ++i) {",
-   "build_seconds": 1.98,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.0,
-   "seconds": 1.99
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1109,13 +1109,13 @@
    "desc": "* -> /",
    "original": "      const double lo = i * rx, hi = (i + 1) * rx;",
    "mutated": "      const double lo = i * rx, hi = (i + 1) / rx;",
-   "build_seconds": 1.99,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.0
+   "test_seconds": 0.01,
+   "seconds": 3.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1125,13 +1125,13 @@
    "desc": "1 -> 2",
    "original": "      const double lo = i * rx, hi = (i + 1) * rx;",
    "mutated": "      const double lo = i * rx, hi = (i + 2) * rx;",
-   "build_seconds": 1.96,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.97
+   "test_seconds": 0.01,
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1141,13 +1141,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      double s = 0.0;",
    "mutated": "      double s = 1.0;",
-   "build_seconds": 1.97,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.98
+   "test_seconds": 0.01,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1157,13 +1157,13 @@
    "desc": "< -> >",
    "original": "      for (int x = static_cast<int>(std::floor(lo)); x < sw && x < hi; ++x) {",
    "mutated": "      for (int x = static_cast<int>(std::floor(lo)); x > sw && x < hi; ++x) {",
-   "build_seconds": 1.96,
+   "build_seconds": 3.49,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 3.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1173,13 +1173,13 @@
    "desc": "1 -> 0",
    "original": "        const double w = std::min<double>(x + 1, hi) - std::max<double>(x, lo);",
    "mutated": "        const double w = std::min<double>(x + 0, hi) - std::max<double>(x, lo);",
-   "build_seconds": 2.29,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.01,
-   "seconds": 2.3
+   "test_seconds": 0.02,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1189,13 +1189,13 @@
    "desc": "insert unary minus before 1",
    "original": "        const double w = std::min<double>(x + 1, hi) - std::max<double>(x, lo);",
    "mutated": "        const double w = std::min<double>(x + -1, hi) - std::max<double>(x, lo);",
-   "build_seconds": 2.13,
+   "build_seconds": 3.44,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.01,
-   "seconds": 2.14
+   "test_seconds": 0.0,
+   "seconds": 3.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1205,13 +1205,13 @@
    "desc": "* -> /",
    "original": "        if (w > 0.0) s += w * src[static_cast<size_t>(y) * sw + x];",
    "mutated": "        if (w > 0.0) s += w / src[static_cast<size_t>(y) * sw + x];",
-   "build_seconds": 2.26,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.27
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1221,13 +1221,13 @@
    "desc": "/ -> *",
    "original": "      tmp[static_cast<size_t>(y) * dw + i] = s / rx;",
    "mutated": "      tmp[static_cast<size_t>(y) * dw + i] = s * rx;",
-   "build_seconds": 2.33,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.34
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1237,13 +1237,13 @@
    "desc": "delete statement",
    "original": "      tmp[static_cast<size_t>(y) * dw + i] = s / rx;",
    "mutated": "      ;",
-   "build_seconds": 2.06,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.07
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1253,13 +1253,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int j = 0; j < dh; ++j)",
    "mutated": "  for (int j = 0; j + 1 < dh; ++j)",
-   "build_seconds": 2.27,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.28
+   "test_seconds": 0.01,
+   "seconds": 3.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1269,13 +1269,13 @@
    "desc": "< -> <=",
    "original": "  for (int j = 0; j < dh; ++j)",
    "mutated": "  for (int j = 0; j <= dh; ++j)",
-   "build_seconds": 1.97,
+   "build_seconds": 3.25,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.0,
-   "seconds": 1.98
+   "test_seconds": 0.01,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1285,13 +1285,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (int i = 0; i < dw; ++i) {",
    "mutated": "    for (int i = 0; i + 1 < dw; ++i) {",
-   "build_seconds": 2.34,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1301,13 +1301,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const double lo = j * ry, hi = (j + 1) * ry;",
    "mutated": "      const double lo = j * ry, hi = (j + -1) * ry;",
-   "build_seconds": 2.28,
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.29
+   "test_seconds": 0.01,
+   "seconds": 3.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1317,13 +1317,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      double s = 0.0;",
    "mutated": "      double s = 1.0;",
-   "build_seconds": 2.33,
+   "build_seconds": 4.19,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.34
+   "test_seconds": 0.01,
+   "seconds": 4.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1333,13 +1333,13 @@
    "desc": "< -> >",
    "original": "      for (int y = static_cast<int>(std::floor(lo)); y < sh && y < hi; ++y) {",
    "mutated": "      for (int y = static_cast<int>(std::floor(lo)); y < sh && y > hi; ++y) {",
-   "build_seconds": 2.12,
+   "build_seconds": 2.65,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.13
+   "test_seconds": 0.01,
+   "seconds": 2.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1349,12 +1349,12 @@
    "desc": "&& -> ||",
    "original": "      for (int y = static_cast<int>(std::floor(lo)); y < sh && y < hi; ++y) {",
    "mutated": "      for (int y = static_cast<int>(std::floor(lo)); y < sh || y < hi; ++y) {",
-   "build_seconds": 2.03,
+   "build_seconds": 3.06,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 2.04
+   "test_seconds": 0.01,
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1364,13 +1364,13 @@
    "desc": "1 -> 2",
    "original": "        const double w = std::min<double>(y + 1, hi) - std::max<double>(y, lo);",
    "mutated": "        const double w = std::min<double>(y + 2, hi) - std::max<double>(y, lo);",
-   "build_seconds": 2.21,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.22
+   "test_seconds": 0.01,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1380,13 +1380,13 @@
    "desc": "+= -> -=",
    "original": "        if (w > 0.0) s += w * tmp[static_cast<size_t>(y) * dw + i];",
    "mutated": "        if (w > 0.0) s -= w * tmp[static_cast<size_t>(y) * dw + i];",
-   "build_seconds": 1.97,
+   "build_seconds": 3.5,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.98
+   "test_seconds": 0.01,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1396,13 +1396,13 @@
    "desc": "> -> <",
    "original": "        if (w > 0.0) s += w * tmp[static_cast<size_t>(y) * dw + i];",
    "mutated": "        if (w < 0.0) s += w * tmp[static_cast<size_t>(y) * dw + i];",
-   "build_seconds": 1.92,
+   "build_seconds": 3.4,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.93
+   "test_seconds": 0.01,
+   "seconds": 3.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1412,13 +1412,13 @@
    "desc": "delete statement",
    "original": "      out[static_cast<size_t>(j) * dw + i] = s / ry;",
    "mutated": "      ;",
-   "build_seconds": 1.85,
+   "build_seconds": 3.23,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.86
+   "test_seconds": 0.01,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1428,13 +1428,13 @@
    "desc": "/ -> *",
    "original": "      out[static_cast<size_t>(j) * dw + i] = s / ry;",
    "mutated": "      out[static_cast<size_t>(j) * dw + i] = s * ry;",
-   "build_seconds": 1.9,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 1.9
+   "test_seconds": 0.01,
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1444,13 +1444,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 2.11,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: scale: a constant plane stays constant when averaged down",
-   "test_seconds": 0.0,
-   "seconds": 2.12
+   "test_seconds": 0.01,
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1460,12 +1460,12 @@
    "desc": "0.0 -> 1.0",
    "original": "  std::vector<double> out(static_cast<size_t>(dw) * dh, 0.0);",
    "mutated": "  std::vector<double> out(static_cast<size_t>(dw) * dh, 1.0);",
-   "build_seconds": 2.05,
+   "build_seconds": 3.44,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.06
+   "test_seconds": 0.02,
+   "seconds": 3.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1475,13 +1475,13 @@
    "desc": "* -> /",
    "original": "  std::vector<double> out(static_cast<size_t>(dw) * dh, 0.0);",
    "mutated": "  std::vector<double> out(static_cast<size_t>(dw) / dh, 0.0);",
-   "build_seconds": 2.3,
+   "build_seconds": 3.25,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: scale: a linear ramp is reproduced exactly with different factors across and down",
-   "test_seconds": 0.0,
-   "seconds": 2.32
+   "test_seconds": 0.01,
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1491,13 +1491,13 @@
    "desc": "< -> >",
    "original": "  for (int j = 0; j < dh; ++j) {",
    "mutated": "  for (int j = 0; j > dh; ++j) {",
-   "build_seconds": 1.91,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 1.92
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1507,13 +1507,13 @@
    "desc": "+ -> -",
    "original": "    const double v = std::min(std::max((j + 0.5) * sh / dh - 0.5, 0.0), static_cast<double>(sh - 1));",
    "mutated": "    const double v = std::min(std::max((j - 0.5) * sh / dh - 0.5, 0.0), static_cast<double>(sh - 1));",
-   "build_seconds": 1.99,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
-   "test_seconds": 0.0,
-   "seconds": 2.0
+   "test_seconds": 0.01,
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1523,13 +1523,13 @@
    "desc": "insert unary minus before 1",
    "original": "    const int y0 = static_cast<int>(std::floor(v)), y1 = std::min(y0 + 1, sh - 1);",
    "mutated": "    const int y0 = static_cast<int>(std::floor(v)), y1 = std::min(y0 + -1, sh - 1);",
-   "build_seconds": 2.01,
+   "build_seconds": 2.65,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
-   "test_seconds": 0.0,
-   "seconds": 2.04
+   "test_seconds": 0.01,
+   "seconds": 2.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1539,13 +1539,13 @@
    "desc": "1 -> 2",
    "original": "    const int y0 = static_cast<int>(std::floor(v)), y1 = std::min(y0 + 1, sh - 1);",
    "mutated": "    const int y0 = static_cast<int>(std::floor(v)), y1 = std::min(y0 + 1, sh - 2);",
-   "build_seconds": 2.02,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
-   "test_seconds": 0.0,
-   "seconds": 2.03
+   "test_seconds": 0.01,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1555,13 +1555,13 @@
    "desc": "- -> +",
    "original": "    const double fy = v - y0;",
    "mutated": "    const double fy = v + y0;",
-   "build_seconds": 2.22,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
-   "test_seconds": 0.0,
-   "seconds": 2.23
+   "test_seconds": 0.01,
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1571,13 +1571,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (int i = 0; i < dw; ++i) {",
    "mutated": "    for (int i = 0; i + 1 < dw; ++i) {",
-   "build_seconds": 2.68,
+   "build_seconds": 3.2,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 2.71
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1587,12 +1587,12 @@
    "desc": "< -> <=",
    "original": "    for (int i = 0; i < dw; ++i) {",
    "mutated": "    for (int i = 0; i <= dw; ++i) {",
-   "build_seconds": 2.38,
+   "build_seconds": 2.72,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.4
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1602,12 +1602,12 @@
    "desc": "- -> +",
    "original": "      const double u = std::min(std::max((i + 0.5) * sw / dw - 0.5, 0.0), static_cast<double>(sw - 1));",
    "mutated": "      const double u = std::min(std::max((i + 0.5) * sw / dw - 0.5, 0.0), static_cast<double>(sw + 1));",
-   "build_seconds": 2.33,
+   "build_seconds": 2.65,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 2.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1617,13 +1617,13 @@
    "desc": "1 -> 2",
    "original": "      const double u = std::min(std::max((i + 0.5) * sw / dw - 0.5, 0.0), static_cast<double>(sw - 1));",
    "mutated": "      const double u = std::min(std::max((i + 0.5) * sw / dw - 0.5, 0.0), static_cast<double>(sw - 2));",
-   "build_seconds": 2.22,
+   "build_seconds": 2.62,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
-   "test_seconds": 0.0,
-   "seconds": 2.24
+   "test_seconds": 0.01,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1633,12 +1633,12 @@
    "desc": "- -> +",
    "original": "      const int x0 = static_cast<int>(std::floor(u)), x1 = std::min(x0 + 1, sw - 1);",
    "mutated": "      const int x0 = static_cast<int>(std::floor(u)), x1 = std::min(x0 + 1, sw + 1);",
-   "build_seconds": 2.51,
+   "build_seconds": 2.75,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.52
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1648,13 +1648,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const int x0 = static_cast<int>(std::floor(u)), x1 = std::min(x0 + 1, sw - 1);",
    "mutated": "      const int x0 = static_cast<int>(std::floor(u)), x1 = std::min(x0 + -1, sw - 1);",
-   "build_seconds": 2.21,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 2.23
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1664,13 +1664,13 @@
    "desc": "- -> +",
    "original": "      const double fx = u - x0;",
    "mutated": "      const double fx = u + x0;",
-   "build_seconds": 2.31,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
    "test_seconds": 0.01,
-   "seconds": 2.33
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1680,13 +1680,13 @@
    "desc": "+ -> -",
    "original": "      const double a = src[static_cast<size_t>(y0) * sw + x0] * (1.0 - fx) + src[static_cast<size_t>(y0) * sw + x1] * fx;",
    "mutated": "      const double a = src[static_cast<size_t>(y0) * sw + x0] * (1.0 - fx) - src[static_cast<size_t>(y0) * sw + x1] * fx;",
-   "build_seconds": 2.39,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 2.41
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1696,13 +1696,13 @@
    "desc": "1.0 -> 0.0",
    "original": "      const double a = src[static_cast<size_t>(y0) * sw + x0] * (1.0 - fx) + src[static_cast<size_t>(y0) * sw + x1] * fx;",
    "mutated": "      const double a = src[static_cast<size_t>(y0) * sw + x0] * (0.0 - fx) + src[static_cast<size_t>(y0) * sw + x1] * fx;",
-   "build_seconds": 2.41,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
-   "test_seconds": 0.02,
-   "seconds": 2.45
+   "test_seconds": 0.01,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1712,13 +1712,13 @@
    "desc": "1.0 -> 0.0",
    "original": "      const double b = src[static_cast<size_t>(y1) * sw + x0] * (1.0 - fx) + src[static_cast<size_t>(y1) * sw + x1] * fx;",
    "mutated": "      const double b = src[static_cast<size_t>(y1) * sw + x0] * (0.0 - fx) + src[static_cast<size_t>(y1) * sw + x1] * fx;",
-   "build_seconds": 2.51,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: a linear ramp is reproduced exactly by the resampling up",
    "test_seconds": 0.01,
-   "seconds": 2.52
+   "seconds": 2.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1728,13 +1728,13 @@
    "desc": "* -> /",
    "original": "      const double b = src[static_cast<size_t>(y1) * sw + x0] * (1.0 - fx) + src[static_cast<size_t>(y1) * sw + x1] * fx;",
    "mutated": "      const double b = src[static_cast<size_t>(y1) * sw + x0] * (1.0 - fx) + src[static_cast<size_t>(y1) * sw + x1] / fx;",
-   "build_seconds": 2.17,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
-   "test_seconds": 0.0,
-   "seconds": 2.19
+   "test_seconds": 0.01,
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1744,13 +1744,13 @@
    "desc": "+ -> -",
    "original": "      out[static_cast<size_t>(j) * dw + i] = a * (1.0 - fy) + b * fy;",
    "mutated": "      out[static_cast<size_t>(j) * dw - i] = a * (1.0 - fy) + b * fy;",
-   "build_seconds": 2.38,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6: FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 2.4
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1760,13 +1760,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 2.28,
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: scale: 2 to 4 gives 0, 0.25, 0.75, 1",
    "test_seconds": 0.01,
-   "seconds": 2.31
+   "seconds": 3.13
   }
  ]
 }

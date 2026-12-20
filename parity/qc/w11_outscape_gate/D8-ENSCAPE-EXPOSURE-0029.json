@@ -8,13 +8,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_tone.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 17,
  "candidate_mutants": 90,
  "baseline": {
   "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 82,
    "status": "survived",
    "first_fail": null,
@@ -408,10 +408,10 @@
   }
  },
  "seconds": {
-  "wall_total": 80.0,
-  "per_mutant_wall": 2.9,
-  "per_mutant_worker_mean": 2.9,
-  "build_mean": 2.8,
+  "wall_total": 28.0,
+  "per_mutant_wall": 1.0,
+  "per_mutant_worker_mean": 1.0,
+  "build_mean": 1.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -428,12 +428,12 @@
    "desc": "|| -> &&",
    "original": "  if (!(p.white > 0.0) || !(p.contrast > 0.0) || !(p.linearStart > 0.0) || !(p.linearStart < p.white) || !(p.linearLength >= 0.0) ||",
    "mutated": "  if (!(p.white > 0.0) && !(p.contrast > 0.0) || !(p.linearStart > 0.0) || !(p.linearStart < p.white) || !(p.linearLength >= 0.0) ||",
-   "build_seconds": 3.03,
+   "build_seconds": 1.08,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.05
+   "seconds": 1.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -443,13 +443,13 @@
    "desc": "< -> >",
    "original": "  if (!(p.white > 0.0) || !(p.contrast > 0.0) || !(p.linearStart > 0.0) || !(p.linearStart < p.white) || !(p.linearLength >= 0.0) ||",
    "mutated": "  if (!(p.white > 0.0) || !(p.contrast > 0.0) || !(p.linearStart > 0.0) || !(p.linearStart > p.white) || !(p.linearLength >= 0.0) ||",
-   "build_seconds": 2.4,
+   "build_seconds": 1.01,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: zero in, zero out",
-   "test_seconds": 0.0,
-   "seconds": 2.42
+   "test_seconds": 0.01,
+   "seconds": 1.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -459,13 +459,13 @@
    "desc": "1.0 -> 0.0",
    "original": "      !(p.linearLength < 1.0) || !(p.toe > 0.0))",
    "mutated": "      !(p.linearLength < 0.0) || !(p.toe > 0.0))",
-   "build_seconds": 2.62,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: zero in, zero out",
    "test_seconds": 0.01,
-   "seconds": 2.64
+   "seconds": 0.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -475,13 +475,13 @@
    "desc": "|| -> &&",
    "original": "      !(p.linearLength < 1.0) || !(p.toe > 0.0))",
    "mutated": "      !(p.linearLength < 1.0) && !(p.toe > 0.0))",
-   "build_seconds": 2.49,
+   "build_seconds": 0.96,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: a zero toe gives NaN",
    "test_seconds": 0.01,
-   "seconds": 2.51
+   "seconds": 0.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -491,13 +491,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return std::numeric_limits<double>::quiet_NaN();",
    "mutated": "    return {};",
-   "build_seconds": 2.64,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: a linear start at the white point gives NaN",
    "test_seconds": 0.01,
-   "seconds": 2.67
+   "seconds": 1.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -507,13 +507,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  const double v = std::max(x, 0.0);",
    "mutated": "  const double v = std::max(x, 1.0);",
-   "build_seconds": 3.04,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: zero in, zero out",
    "test_seconds": 0.01,
-   "seconds": 3.06
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -523,13 +523,13 @@
    "desc": "* -> /",
    "original": "  const double l0 = (P - m) * p.linearLength / a;",
    "mutated": "  const double l0 = (P - m) / p.linearLength / a;",
-   "build_seconds": 2.95,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.96
+   "seconds": 0.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -539,13 +539,13 @@
    "desc": "/ -> *",
    "original": "  const double l0 = (P - m) * p.linearLength / a;",
    "mutated": "  const double l0 = (P - m) * p.linearLength * a;",
-   "build_seconds": 2.61,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.62
+   "seconds": 0.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -555,13 +555,13 @@
    "desc": "* -> /",
    "original": "  const double s0 = m + l0, s1 = m + a * l0;",
    "mutated": "  const double s0 = m + l0, s1 = m + a / l0;",
-   "build_seconds": 3.43,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: the middle is exactly the line y = x at 0.532000",
-   "test_seconds": 0.0,
-   "seconds": 3.44
+   "test_seconds": 0.01,
+   "seconds": 0.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -571,13 +571,13 @@
    "desc": "+ -> -",
    "original": "  const double s0 = m + l0, s1 = m + a * l0;",
    "mutated": "  const double s0 = m - l0, s1 = m + a * l0;",
-   "build_seconds": 2.53,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: zero in, zero out",
    "test_seconds": 0.01,
-   "seconds": 2.55
+   "seconds": 0.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -587,13 +587,13 @@
    "desc": "/ -> *",
    "original": "  const double c2 = a * P / (P - s1);",
    "mutated": "  const double c2 = a * P * (P - s1);",
-   "build_seconds": 3.63,
+   "build_seconds": 0.88,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 3.65
+   "seconds": 0.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -603,13 +603,13 @@
    "desc": "- -> +",
    "original": "  const double c2 = a * P / (P - s1);",
    "mutated": "  const double c2 = a * P / (P + s1);",
-   "build_seconds": 2.87,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.89
+   "seconds": 0.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -619,13 +619,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double u = std::min(v / m, 1.0);",
    "mutated": "  const double u = std::min(v / m, 2.0);",
-   "build_seconds": 2.77,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: slope within 0.9 to 1.15 at middle grey and 1 across the middle",
    "test_seconds": 0.01,
-   "seconds": 2.79
+   "seconds": 0.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -635,13 +635,13 @@
    "desc": "/ -> *",
    "original": "  const double u = std::min(v / m, 1.0);",
    "mutated": "  const double u = std::min(v * m, 1.0);",
-   "build_seconds": 3.02,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
    "test_seconds": 0.01,
-   "seconds": 3.04
+   "seconds": 0.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -651,13 +651,13 @@
    "desc": "* -> /",
    "original": "  const double w0 = 1.0 - u * u * (3.0 - 2.0 * u);",
    "mutated": "  const double w0 = 1.0 - u * u / (3.0 - 2.0 * u);",
-   "build_seconds": 2.66,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
    "test_seconds": 0.01,
-   "seconds": 2.69
+   "seconds": 0.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -667,13 +667,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double w0 = 1.0 - u * u * (3.0 - 2.0 * u);",
    "mutated": "  const double w0 = -1.0 - u * u * (3.0 - 2.0 * u);",
-   "build_seconds": 2.81,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: the pedestal lifts black to 0.05",
    "test_seconds": 0.01,
-   "seconds": 2.84
+   "seconds": 0.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -683,13 +683,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double w2 = v >= s0 ? 1.0 : 0.0;",
    "mutated": "  const double w2 = v >= s0 ? 2.0 : 0.0;",
-   "build_seconds": 2.57,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.59
+   "seconds": 0.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -699,13 +699,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double w2 = v >= s0 ? 1.0 : 0.0;",
    "mutated": "  const double w2 = v >= s0 ? -1.0 : 0.0;",
-   "build_seconds": 2.57,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.59
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -715,13 +715,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double w1 = 1.0 - w0 - w2;",
    "mutated": "  const double w1 = 0.0 - w0 - w2;",
-   "build_seconds": 2.49,
+   "build_seconds": 1.13,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
    "test_seconds": 0.01,
-   "seconds": 2.51
+   "seconds": 1.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -731,13 +731,13 @@
    "desc": "- -> +",
    "original": "  const double w1 = 1.0 - w0 - w2;",
    "mutated": "  const double w1 = 1.0 - w0 + w2;",
-   "build_seconds": 2.57,
+   "build_seconds": 1.02,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: the middle is exactly the line y = x at 0.532000",
    "test_seconds": 0.01,
-   "seconds": 2.58
+   "seconds": 1.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -747,13 +747,13 @@
    "desc": "/ -> *",
    "original": "  const double toeV = m * std::pow(v / m, p.toe) + p.pedestal;",
    "mutated": "  const double toeV = m * std::pow(v * m, p.toe) + p.pedestal;",
-   "build_seconds": 2.57,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
-   "test_seconds": 0.02,
-   "seconds": 2.6
+   "test_seconds": 0.01,
+   "seconds": 1.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -763,13 +763,13 @@
    "desc": "* -> /",
    "original": "  const double toeV = m * std::pow(v / m, p.toe) + p.pedestal;",
    "mutated": "  const double toeV = m / std::pow(v / m, p.toe) + p.pedestal;",
-   "build_seconds": 2.95,
+   "build_seconds": 0.98,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: zero in, zero out",
    "test_seconds": 0.01,
-   "seconds": 2.97
+   "seconds": 1.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -779,13 +779,13 @@
    "desc": "+ -> -",
    "original": "  const double midV = m + a * (v - m);",
    "mutated": "  const double midV = m - a * (v - m);",
-   "build_seconds": 5.41,
+   "build_seconds": 0.97,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
-   "test_seconds": 0.01,
-   "seconds": 5.45
+   "test_seconds": 0.02,
+   "seconds": 1.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -795,13 +795,13 @@
    "desc": "* -> /",
    "original": "  const double midV = m + a * (v - m);",
    "mutated": "  const double midV = m + a / (v - m);",
-   "build_seconds": 3.01,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
    "test_seconds": 0.01,
-   "seconds": 3.03
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -811,13 +811,13 @@
    "desc": "remove unary minus",
    "original": "  const double shoulderV = P - (P - s1) * std::exp(-c2 * (v - s0) / P);",
    "mutated": "  const double shoulderV = P - (P - s1) * std::exp(c2 * (v - s0) / P);",
-   "build_seconds": 2.38,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.39
+   "seconds": 1.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -827,13 +827,13 @@
    "desc": "* -> /",
    "original": "  const double shoulderV = P - (P - s1) * std::exp(-c2 * (v - s0) / P);",
    "mutated": "  const double shoulderV = P - (P - s1) / std::exp(-c2 * (v - s0) / P);",
-   "build_seconds": 2.57,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0",
    "test_seconds": 0.01,
-   "seconds": 2.59
+   "seconds": 0.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -843,13 +843,13 @@
    "desc": "* -> /",
    "original": "  return toeV * w0 + midV * w1 + shoulderV * w2;",
    "mutated": "  return toeV / w0 + midV * w1 + shoulderV * w2;",
-   "build_seconds": 2.47,
+   "build_seconds": 1.3,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: toe 1.33 crushes 0.05 to 0.033206, below the straight line",
    "test_seconds": 0.01,
-   "seconds": 2.52
+   "seconds": 1.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -859,13 +859,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return toeV * w0 + midV * w1 + shoulderV * w2;",
    "mutated": "  return {};",
-   "build_seconds": 2.33,
+   "build_seconds": 1.33,
    "killed_by": "extra::Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: filmic: the pedestal lifts black to 0.05",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 1.36
   }
  ]
 }

@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_world.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 3,
  "candidate_mutants": 25,
@@ -107,10 +107,10 @@
   }
  },
  "seconds": {
-  "wall_total": 8.1,
-  "per_mutant_wall": 2.0,
-  "per_mutant_worker_mean": 2.0,
-  "build_mean": 2.0,
+  "wall_total": 4.3,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 1.1,
+  "build_mean": 1.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -127,13 +127,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double f = FresnelUnpolarised(1.0, waterIndex, SafeClamp01(cosView));",
    "mutated": "  const double f = FresnelUnpolarised(-1.0, waterIndex, SafeClamp01(cosView));",
-   "build_seconds": 1.92,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq11OutscapeWaterSurfaceReflectsWithFresnelWeight",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: water: the sky weight at 0.000000 degrees is the Fresnel reflectance",
    "test_seconds": 0.01,
-   "seconds": 1.95
+   "seconds": 1.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -143,13 +143,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double f = FresnelUnpolarised(1.0, waterIndex, SafeClamp01(cosView));",
    "mutated": "  const double f = FresnelUnpolarised(0.0, waterIndex, SafeClamp01(cosView));",
-   "build_seconds": 1.79,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq11OutscapeWaterSurfaceReflectsWithFresnelWeight",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: water: the sky weight at 0.000000 degrees is the Fresnel reflectance",
    "test_seconds": 0.01,
-   "seconds": 1.81
+   "seconds": 0.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -159,13 +159,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  return {f * reflected.r + (1.0 - f) * below.r, f * reflected.g + (1.0 - f) * below.g, f * reflected.b + (1.0 - f) * below.b};",
    "mutated": "  return {f * reflected.r + (1.0 - f) * below.r, f * reflected.g + (2.0 - f) * below.g, f * reflected.b + (1.0 - f) * below.b};",
-   "build_seconds": 1.85,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq11OutscapeWaterSurfaceReflectsWithFresnelWeight",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: water: the sky weight at 0.000000 degrees is the Fresnel reflectance",
    "test_seconds": 0.01,
-   "seconds": 1.88
+   "seconds": 1.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -175,13 +175,13 @@
    "desc": "* -> /",
    "original": "  return {f * reflected.r + (1.0 - f) * below.r, f * reflected.g + (1.0 - f) * below.g, f * reflected.b + (1.0 - f) * below.b};",
    "mutated": "  return {f * reflected.r + (1.0 - f) * below.r, f / reflected.g + (1.0 - f) * below.g, f * reflected.b + (1.0 - f) * below.b};",
-   "build_seconds": 2.42,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq11OutscapeWaterSurfaceReflectsWithFresnelWeight",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: water: the sky weight at 0.000000 degrees is the Fresnel reflectance",
    "test_seconds": 0.01,
-   "seconds": 2.44
+   "seconds": 1.17
   }
  ]
 }

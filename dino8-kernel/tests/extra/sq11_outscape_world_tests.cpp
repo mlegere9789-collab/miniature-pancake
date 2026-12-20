@@ -100,6 +100,8 @@ D8_EXTRA_TEST(Sq11OutscapeSoundPansLeftAndRightWithEqualPower) {
     const os::StereoGain s = os::SourceStereoGains(0, 0, 0, f.fx, f.fy, f.sx, f.sy, 0, 1.0);
     Chk(f.leftExpected ? s.left > s.right + 0.1 : s.right > s.left + 0.1, "sound: left/right follows the facing direction, case " + std::to_string(idx++));
   }
+  g = os::SourceStereoGains(0, 0, 0, 0, 1, -5, 0, 0, 0.0);
+  Chk(Near(g.left, -1.0, 1e-12) && Near(g.right, 0.0, 1e-12), "sound: a reference distance that is not positive passes the refusal gain -1 through, left source in the left channel");
   g = os::SourceStereoGains(0, 0, 0, 0, 0, -5, 0, 0, 1.0);
   Chk(Near(g.left, g.right, 1e-12), "sound: a zero forward direction pans to the centre");
   // sum of squares = squared distance gain; 45 degrees to the left at 4 m: pan -sin(45)

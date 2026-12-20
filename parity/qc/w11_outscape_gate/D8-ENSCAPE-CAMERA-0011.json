@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_lens.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
- "executed_line_count": 44,
- "candidate_mutants": 153,
+ "executed_line_count": 43,
+ "candidate_mutants": 144,
  "baseline": {
   "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount": {
-   "seconds": 0.24,
-   "checks_ok": 71,
+   "seconds": 1.42,
+   "checks_ok": 76,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -23,13 +23,13 @@
    ]
   }
  },
- "mutants_tried": 60,
- "killed": 43,
- "survived": 17,
+ "mutants_tried": 59,
+ "killed": 54,
+ "survived": 5,
  "compile_failed": 0,
  "timeout_killed": 0,
- "crash_killed": 7,
- "kill_rate": 0.7167,
+ "crash_killed": 10,
+ "kill_rate": 0.9153,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -69,120 +69,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 37,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  if (!(radius > 0.0)) {",
-   "mutated": "  if (!(radius > 1.0)) {",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 39,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
    "original": "    return k;",
    "mutated": "    return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 43,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  k.assign(static_cast<size_t>(side) * side, 0.0);",
-   "mutated": "  k.assign(static_cast<size_t>(side) * side, 1.0);",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 45,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  for (int j = -n; j <= n; ++j)",
-   "mutated": "  for (int j = -n; j + 1 <= n; ++j)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "      const double w = static_cast<double>(hit) / (sub * sub);",
-   "mutated": "      const double w = static_cast<double>(hit) * (sub * sub);",
-   "operator": "arith",
-   "desc": "/ -> *"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "      const double w = static_cast<double>(hit) / (sub * sub);",
-   "mutated": "      const double w = static_cast<double>(hit) / (sub / sub);",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 63,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "  int n = 0;",
-   "mutated": "  int n = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 65,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "  if (k.empty()) return plane;",
-   "mutated": "  if (k.empty()) return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 67,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "  std::vector<double> out(plane.size(), 0.0);",
-   "mutated": "  std::vector<double> out(plane.size(), 1.0);",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 71,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "      for (int j = -n; j <= n; ++j)",
-   "mutated": "      for (int j = -n; j + 1 <= n; ++j)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 72,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "        for (int i = -n; i <= n; ++i)",
-   "mutated": "        for (int i = -n; i < n; ++i)",
-   "operator": "relational",
-   "desc": "<= -> <"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 72,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "        for (int i = -n; i <= n; ++i)",
-   "mutated": "        for (int i = -n; i + 1 <= n; ++i)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 73,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x - i, w)];",
-   "operator": "arith",
-   "desc": "+ -> -"
   }
  ],
  "kills": [
@@ -303,7 +195,19 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "  if (!(radius > 0.0)) {",
+   "mutated": "  if (!(radius > 1.0)) {",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc of radius 1 has a 3 x 3 kernel, heaviest in the centre, equal on the four sides and on the four corners",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -320,24 +224,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 41,
+   "line": 38,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  const int n = static_cast<int>(std::ceil(radius)) + 1;",
-   "mutated": "  const int n = static_cast<int>(std::ceil(radius)) + 0;",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
+   "original": "    if (halfWidth) *halfWidth = 0;",
+   "mutated": "    if (!(halfWidth)) *halfWidth = 0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: no kernel for a radius of 0",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 42,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  const int side = 2 * n + 1, sub = 8;",
-   "mutated": "  const int side = 2 * n + 1, sub = 7;",
+   "original": "  const int side = 2 * n + 1, sub = 16;",
+   "mutated": "  const int side = 2 * n + 1, sub = 15;",
    "operator": "literal-int",
-   "desc": "8 -> 7",
+   "desc": "16 -> 15",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
@@ -346,10 +250,34 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 42,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "original": "  const int side = 2 * n + 1, sub = 8;",
-   "mutated": "  const int side = 2 * n + -1, sub = 8;",
+   "original": "  const int side = 2 * n + 1, sub = 16;",
+   "mutated": "  const int side = 2 * n + -1, sub = 16;",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "  k.resize(static_cast<size_t>(side) * side);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "  k.resize(static_cast<size_t>(side) * side);",
+   "mutated": "  k.resize(static_cast<size_t>(side) / side);",
+   "operator": "arith",
+   "desc": "* -> /",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
@@ -363,7 +291,19 @@
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "  for (int j = -n; j <= n; ++j)",
+   "mutated": "  for (int j = -n; j + 1 <= n; ++j)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -375,7 +315,7 @@
    "operator": "unary-minus",
    "desc": "remove unary minus",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel's weight times pi R^2 is 1 (area pi R^2)",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -387,7 +327,19 @@
    "operator": "unary-minus",
    "desc": "remove unary minus",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel's weight times pi R^2 is 1 (area pi R^2)",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "    for (int i = -n; i <= n; ++i) {",
+   "mutated": "    for (int i = -n; i >= n; ++i) {",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -399,7 +351,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: 3 blades cover (n / 2) R^2 sin(2 pi / n)",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -411,7 +363,7 @@
    "operator": "relational",
    "desc": "< -> <=",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -423,7 +375,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -435,7 +387,7 @@
    "operator": "relational",
    "desc": "< -> <=",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -447,7 +399,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -471,7 +423,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 0.5",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -483,7 +435,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -495,7 +447,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 6",
+   "first_failing_check": "terminated by signal 6: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -507,7 +459,19 @@
    "operator": "arith",
    "desc": "+= -> -=",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "original": "      sum += w;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -519,7 +483,7 @@
    "operator": "arith",
    "desc": "/= -> *=",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -531,7 +495,7 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
@@ -543,48 +507,60 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 65,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "  if (k.empty()) return plane;",
-   "mutated": "  if (!(k.empty())) return plane;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 66,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "  if (k.empty()) return plane;",
+   "mutated": "  if (!(k.empty())) return plane;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "  if (k.empty()) return plane;",
+   "mutated": "  if (k.empty()) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: no blur for a radius that is not positive",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 67,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "  const int side = 2 * n + 1;",
    "mutated": "  const int side = 2 * n + 0;",
    "operator": "literal-int",
    "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 66,
+   "line": 67,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "  const int side = 2 * n + 1;",
-   "mutated": "  const int side = 2 * n + -1;",
+   "mutated": "  const int side = -2 * n + 1;",
    "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
+   "desc": "insert unary minus before 2",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 68,
+   "line": 69,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "  for (int y = 0; y < h; ++y)",
    "mutated": "  for (int y = 0; y + 1 < h; ++y)",
@@ -596,34 +572,10 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 68,
+   "line": 69,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "  for (int y = 0; y < h; ++y)",
-   "mutated": "  for (int y = 0; y > h; ++y)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 69,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "    for (int x = 0; x < w; ++x) {",
-   "mutated": "    for (int x = 0; x + 1 < w; ++x) {",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 69,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "    for (int x = 0; x < w; ++x) {",
-   "mutated": "    for (int x = 0; x <= w; ++x) {",
+   "mutated": "  for (int y = 0; y <= h; ++y)",
    "operator": "relational",
    "desc": "< -> <=",
    "tag": "crash",
@@ -634,41 +586,113 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 70,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "      double s = 0.0;",
-   "mutated": "      double s = 1.0;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
+   "original": "    for (int x = 0; x < w; ++x) {",
+   "mutated": "    for (int x = 1; x < w; ++x) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "    for (int x = 0; x < w; ++x) {",
+   "mutated": "    for (int x = 0; x > w; ++x) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 71,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "      for (int j = -n; j <= n; ++j)",
-   "mutated": "      for (int j = n; j <= n; ++j)",
-   "operator": "unary-minus",
-   "desc": "remove unary minus",
+   "original": "      double s = 0.0;",
+   "mutated": "      double s = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "      for (int j = -n; j <= n; ++j)",
+   "mutated": "      for (int j = -n; j < n; ++j)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "      for (int j = -n; j <= n; ++j)",
+   "mutated": "      for (int j = -n; j + 1 <= n; ++j)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 73,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] / plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "operator": "arith",
-   "desc": "* -> /",
+   "original": "        for (int i = -n; i <= n; ++i)",
+   "mutated": "        for (int i = -n; i >= n; ++i)",
+   "operator": "relational",
+   "desc": "<= -> >=",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 73,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "        for (int i = -n; i <= n; ++i)",
+   "mutated": "        for (int i = n; i <= n; ++i)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 74,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i - n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 74,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "mutated": "          s -= k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 75,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "      out[static_cast<size_t>(y) * w + x] = s;",
    "mutated": "      out[static_cast<size_t>(y) * w - x] = s;",
@@ -680,19 +704,19 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 74,
+   "line": 75,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "      out[static_cast<size_t>(y) * w + x] = s;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 76,
+   "line": 77,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "original": "  return out;",
    "mutated": "  return {};",
@@ -706,8 +730,8 @@
  "compile_failures": [],
  "by_operator": {
   "relational": {
-   "killed": 6,
-   "survived": 3,
+   "killed": 9,
+   "survived": 2,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -716,13 +740,13 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 10,
-   "survived": 4,
+   "killed": 12,
+   "survived": 1,
    "compile_failed": 0
   },
   "loop-bound": {
-   "killed": 3,
-   "survived": 3,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -731,27 +755,27 @@
    "compile_failed": 0
   },
   "negation": {
-   "killed": 3,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 2,
-   "survived": 3,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
    "killed": 7,
-   "survived": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 2,
-   "survived": 2,
+   "killed": 3,
+   "survived": 1,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 2,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   }
@@ -763,28 +787,28 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_lens.h :: dino8::kernel::outscape::BokehKernel(double, int, double, int*)": {
-   "killed": 21,
-   "survived": 6,
+   "killed": 27,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_lens.h :: dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)": {
-   "killed": 13,
-   "survived": 7,
+   "killed": 18,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 235.2,
-  "per_mutant_wall": 3.9,
-  "per_mutant_worker_mean": 3.9,
-  "build_mean": 3.7,
-  "test_mean": 0.2,
-  "baseline_tests": 0.2,
+  "wall_total": 376.3,
+  "per_mutant_wall": 6.4,
+  "per_mutant_worker_mean": 6.4,
+  "build_mean": 4.8,
+  "test_mean": 1.5,
+  "baseline_tests": 1.4,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -794,13 +818,13 @@
    "desc": "> -> <",
    "original": "  if (!(radius > 0.0)) return false;",
    "mutated": "  if (!(radius < 0.0)) return false;",
-   "build_seconds": 3.81,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 0 blades is a disc, edge on the axis",
-   "test_seconds": 0.04,
-   "seconds": 3.87
+   "test_seconds": 0.38,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -810,13 +834,13 @@
    "desc": "false -> true",
    "original": "  if (!(radius > 0.0)) return false;",
    "mutated": "  if (!(radius > 0.0)) return true;",
-   "build_seconds": 3.42,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: a radius of 0 has no aperture, not even at its centre",
-   "test_seconds": 0.27,
-   "seconds": 3.7
+   "test_seconds": 2.02,
+   "seconds": 5.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -826,13 +850,13 @@
    "desc": "* -> /",
    "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
    "mutated": "  if (blades < 3) return x / x + y * y <= radius * radius;",
-   "build_seconds": 3.98,
+   "build_seconds": 4.71,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 0 blades is a disc, edge on the axis",
-   "test_seconds": 0.21,
-   "seconds": 4.21
+   "test_seconds": 1.8,
+   "seconds": 6.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -842,13 +866,13 @@
    "desc": "< -> >",
    "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
    "mutated": "  if (blades > 3) return x * x + y * y <= radius * radius;",
-   "build_seconds": 5.72,
+   "build_seconds": 5.06,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 0 blades is a disc, edge on the axis",
-   "test_seconds": 0.08,
-   "seconds": 5.82
+   "test_seconds": 0.9,
+   "seconds": 5.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -858,13 +882,13 @@
    "desc": "* -> /",
    "original": "  const double apothem = radius * std::cos(kPi / blades);",
    "mutated": "  const double apothem = radius / std::cos(kPi / blades);",
-   "build_seconds": 4.65,
+   "build_seconds": 4.67,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 3 blades agree with the point-in-polygon test on the grid",
-   "test_seconds": 0.25,
-   "seconds": 4.92
+   "test_seconds": 2.04,
+   "seconds": 6.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -874,13 +898,13 @@
    "desc": "/ -> *",
    "original": "  const double apothem = radius * std::cos(kPi / blades);",
    "mutated": "  const double apothem = radius * std::cos(kPi * blades);",
-   "build_seconds": 3.63,
+   "build_seconds": 5.05,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 3 blades agree with the point-in-polygon test on the grid",
-   "test_seconds": 0.18,
-   "seconds": 3.82
+   "test_seconds": 1.42,
+   "seconds": 6.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -890,13 +914,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int k = 0; k < blades; ++k) {",
    "mutated": "  for (int k = 0; k + 1 < blades; ++k) {",
-   "build_seconds": 3.54,
+   "build_seconds": 4.39,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 3 blades agree with the point-in-polygon test on the grid",
-   "test_seconds": 0.2,
-   "seconds": 3.76
+   "test_seconds": 1.95,
+   "seconds": 6.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -906,12 +930,12 @@
    "desc": "< -> <=",
    "original": "  for (int k = 0; k < blades; ++k) {",
    "mutated": "  for (int k = 0; k <= blades; ++k) {",
-   "build_seconds": 4.44,
+   "build_seconds": 6.24,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.39,
-   "seconds": 4.85
+   "test_seconds": 2.11,
+   "seconds": 8.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -921,12 +945,12 @@
    "desc": "insert unary minus before 2.0",
    "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
    "mutated": "    const double a = rotationRad + (k + 0.5) * -2.0 * kPi / blades;",
-   "build_seconds": 4.96,
+   "build_seconds": 5.41,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 5.2
+   "test_seconds": 1.78,
+   "seconds": 7.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -936,12 +960,12 @@
    "desc": "+ -> -",
    "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
    "mutated": "    const double a = rotationRad - (k + 0.5) * 2.0 * kPi / blades;",
-   "build_seconds": 3.68,
+   "build_seconds": 4.86,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 3.91
+   "test_seconds": 1.63,
+   "seconds": 6.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -951,12 +975,12 @@
    "desc": "> -> >=",
    "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
    "mutated": "    if (x * std::cos(a) + y * std::sin(a) >= apothem) return false;",
-   "build_seconds": 4.2,
+   "build_seconds": 4.65,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.27,
-   "seconds": 4.48
+   "test_seconds": 1.6,
+   "seconds": 6.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -966,13 +990,13 @@
    "desc": "* -> /",
    "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
    "mutated": "    if (x * std::cos(a) + y / std::sin(a) > apothem) return false;",
-   "build_seconds": 4.1,
+   "build_seconds": 4.21,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 3 blades agree with the point-in-polygon test on the grid",
-   "test_seconds": 0.2,
-   "seconds": 4.31
+   "test_seconds": 1.5,
+   "seconds": 5.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -982,13 +1006,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 4.06,
+   "build_seconds": 4.49,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: 3 blades agree with the point-in-polygon test on the grid",
-   "test_seconds": 0.05,
-   "seconds": 4.12
+   "test_seconds": 0.57,
+   "seconds": 5.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -998,13 +1022,13 @@
    "desc": "remove !",
    "original": "  if (!(radius > 0.0)) {",
    "mutated": "  if ((radius > 0.0)) {",
-   "build_seconds": 3.81,
+   "build_seconds": 3.69,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "test_seconds": 0.01,
-   "seconds": 3.83
+   "seconds": 3.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1014,12 +1038,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(radius > 0.0)) {",
    "mutated": "  if (!(radius > 1.0)) {",
-   "build_seconds": 3.81,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.24,
-   "seconds": 4.07
+   "build_seconds": 4.97,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc of radius 1 has a 3 x 3 kernel, heaviest in the centre, equal on the four sides and on the four corners",
+   "test_seconds": 2.31,
+   "seconds": 7.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1029,13 +1054,29 @@
    "desc": "0 -> 1",
    "original": "    if (halfWidth) *halfWidth = 0;",
    "mutated": "    if (halfWidth) *halfWidth = 1;",
-   "build_seconds": 3.45,
+   "build_seconds": 5.45,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: no kernel for a radius of 0",
-   "test_seconds": 0.24,
-   "seconds": 3.7
+   "test_seconds": 2.37,
+   "seconds": 7.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (halfWidth) *halfWidth = 0;",
+   "mutated": "    if (!(halfWidth)) *halfWidth = 0;",
+   "build_seconds": 4.49,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: no kernel for a radius of 0",
+   "test_seconds": 1.69,
+   "seconds": 6.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1045,44 +1086,28 @@
    "desc": "return <expr> -> return {}",
    "original": "    return k;",
    "mutated": "    return {};",
-   "build_seconds": 3.73,
+   "build_seconds": 3.75,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.28,
-   "seconds": 4.02
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 41,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "  const int n = static_cast<int>(std::ceil(radius)) + 1;",
-   "mutated": "  const int n = static_cast<int>(std::ceil(radius)) + 0;",
-   "build_seconds": 4.14,
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.2,
-   "seconds": 4.35
+   "test_seconds": 2.11,
+   "seconds": 5.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 42,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
    "operator": "literal-int",
-   "desc": "8 -> 7",
-   "original": "  const int side = 2 * n + 1, sub = 8;",
-   "mutated": "  const int side = 2 * n + 1, sub = 7;",
-   "build_seconds": 3.78,
+   "desc": "16 -> 15",
+   "original": "  const int side = 2 * n + 1, sub = 16;",
+   "mutated": "  const int side = 2 * n + 1, sub = 15;",
+   "build_seconds": 4.47,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.22,
-   "seconds": 4.02
+   "test_seconds": 1.57,
+   "seconds": 6.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1090,30 +1115,47 @@
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1",
-   "original": "  const int side = 2 * n + 1, sub = 8;",
-   "mutated": "  const int side = 2 * n + -1, sub = 8;",
-   "build_seconds": 3.71,
+   "original": "  const int side = 2 * n + 1, sub = 16;",
+   "mutated": "  const int side = 2 * n + -1, sub = 16;",
+   "build_seconds": 4.35,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
    "test_seconds": 0.01,
-   "seconds": 3.72
+   "seconds": 4.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 43,
    "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  k.assign(static_cast<size_t>(side) * side, 0.0);",
-   "mutated": "  k.assign(static_cast<size_t>(side) * side, 1.0);",
-   "build_seconds": 4.54,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.25,
-   "seconds": 4.8
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  k.resize(static_cast<size_t>(side) * side);",
+   "mutated": "  ;",
+   "build_seconds": 3.54,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 3.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  k.resize(static_cast<size_t>(side) * side);",
+   "mutated": "  k.resize(static_cast<size_t>(side) / side);",
+   "build_seconds": 4.68,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "test_seconds": 0.01,
+   "seconds": 4.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1123,13 +1165,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double sum = 0.0;",
    "mutated": "  double sum = 1.0;",
-   "build_seconds": 3.86,
+   "build_seconds": 4.44,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.24,
-   "seconds": 4.11
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 1.9,
+   "seconds": 6.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1139,12 +1181,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 <= n)",
    "original": "  for (int j = -n; j <= n; ++j)",
    "mutated": "  for (int j = -n; j + 1 <= n; ++j)",
-   "build_seconds": 3.82,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.25,
-   "seconds": 4.1
+   "build_seconds": 4.22,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.78,
+   "seconds": 6.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1154,13 +1197,13 @@
    "desc": "remove unary minus",
    "original": "  for (int j = -n; j <= n; ++j)",
    "mutated": "  for (int j = n; j <= n; ++j)",
-   "build_seconds": 4.04,
+   "build_seconds": 4.48,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.06,
-   "seconds": 4.11
+   "first_failing_check": "FAILED: aperture: the disc kernel's weight times pi R^2 is 1 (area pi R^2)",
+   "test_seconds": 0.46,
+   "seconds": 4.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1170,13 +1213,29 @@
    "desc": "remove unary minus",
    "original": "    for (int i = -n; i <= n; ++i) {",
    "mutated": "    for (int i = n; i <= n; ++i) {",
-   "build_seconds": 4.09,
+   "build_seconds": 4.31,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.09,
-   "seconds": 4.19
+   "first_failing_check": "FAILED: aperture: the disc kernel's weight times pi R^2 is 1 (area pi R^2)",
+   "test_seconds": 0.59,
+   "seconds": 4.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "    for (int i = -n; i <= n; ++i) {",
+   "mutated": "    for (int i = -n; i >= n; ++i) {",
+   "build_seconds": 5.29,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 0.52,
+   "seconds": 5.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1186,13 +1245,13 @@
    "desc": "0 -> 1",
    "original": "      int hit = 0;",
    "mutated": "      int hit = 1;",
-   "build_seconds": 3.44,
+   "build_seconds": 4.69,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: 3 blades cover (n / 2) R^2 sin(2 pi / n)",
-   "test_seconds": 0.19,
-   "seconds": 3.65
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.88,
+   "seconds": 6.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1202,13 +1261,13 @@
    "desc": "< -> <=",
    "original": "      for (int b = 0; b < sub; ++b)",
    "mutated": "      for (int b = 0; b <= sub; ++b)",
-   "build_seconds": 3.47,
+   "build_seconds": 4.4,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.22,
-   "seconds": 3.72
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.83,
+   "seconds": 6.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1218,13 +1277,13 @@
    "desc": "0 -> 1",
    "original": "      for (int b = 0; b < sub; ++b)",
    "mutated": "      for (int b = 1; b < sub; ++b)",
-   "build_seconds": 4.0,
+   "build_seconds": 4.62,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.18,
-   "seconds": 4.23
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.64,
+   "seconds": 6.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1234,13 +1293,13 @@
    "desc": "< -> <=",
    "original": "        for (int a = 0; a < sub; ++a)",
    "mutated": "        for (int a = 0; a <= sub; ++a)",
-   "build_seconds": 3.84,
+   "build_seconds": 4.15,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.23,
-   "seconds": 4.1
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.88,
+   "seconds": 6.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1250,13 +1309,13 @@
    "desc": "0 -> 1",
    "original": "        for (int a = 0; a < sub; ++a)",
    "mutated": "        for (int a = 1; a < sub; ++a)",
-   "build_seconds": 3.66,
+   "build_seconds": 4.55,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.18,
-   "seconds": 3.85
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.94,
+   "seconds": 6.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1266,13 +1325,13 @@
    "desc": "/ -> *",
    "original": "          if (InsideAperture(i - 0.5 + (a + 0.5) / sub, j - 0.5 + (b + 0.5) / sub, radius, blades, rotationRad)) ++hit;",
    "mutated": "          if (InsideAperture(i - 0.5 + (a + 0.5) * sub, j - 0.5 + (b + 0.5) / sub, radius, blades, rotationRad)) ++hit;",
-   "build_seconds": 3.63,
+   "build_seconds": 5.24,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: the disc kernel's weight times pi R^2 is 1 (area pi R^2)",
-   "test_seconds": 0.16,
-   "seconds": 3.81
+   "test_seconds": 1.48,
+   "seconds": 6.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1282,43 +1341,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "          if (InsideAperture(i - 0.5 + (a + 0.5) / sub, j - 0.5 + (b + 0.5) / sub, radius, blades, rotationRad)) ++hit;",
    "mutated": "          if (InsideAperture(i - 0.5 + (a + -0.5) / sub, j - 0.5 + (b + 0.5) / sub, radius, blades, rotationRad)) ++hit;",
-   "build_seconds": 3.64,
+   "build_seconds": 6.33,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.19,
-   "seconds": 3.85
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "      const double w = static_cast<double>(hit) / (sub * sub);",
-   "mutated": "      const double w = static_cast<double>(hit) * (sub * sub);",
-   "build_seconds": 3.55,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.22,
-   "seconds": 3.78
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "      const double w = static_cast<double>(hit) / (sub * sub);",
-   "mutated": "      const double w = static_cast<double>(hit) / (sub / sub);",
-   "build_seconds": 3.39,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.19,
-   "seconds": 3.59
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 2.21,
+   "seconds": 8.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1328,13 +1357,13 @@
    "desc": "delete statement",
    "original": "      k[static_cast<size_t>(j + n) * side + (i + n)] = w;",
    "mutated": "      ;",
-   "build_seconds": 3.75,
+   "build_seconds": 4.53,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.27,
-   "seconds": 4.04
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 1.7,
+   "seconds": 6.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1344,13 +1373,13 @@
    "desc": "+ -> -",
    "original": "      k[static_cast<size_t>(j + n) * side + (i + n)] = w;",
    "mutated": "      k[static_cast<size_t>(j + n) * side + (i - n)] = w;",
-   "build_seconds": 3.52,
+   "build_seconds": 4.17,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.01,
-   "seconds": 3.54
+   "first_failing_check": "terminated by signal 6: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 0.0,
+   "seconds": 4.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1360,13 +1389,29 @@
    "desc": "+= -> -=",
    "original": "      sum += w;",
    "mutated": "      sum -= w;",
-   "build_seconds": 3.33,
+   "build_seconds": 5.08,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.28,
-   "seconds": 3.63
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 2.43,
+   "seconds": 7.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::BokehKernel(double, int, double, int*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      sum += w;",
+   "mutated": "      ;",
+   "build_seconds": 5.2,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 2.47,
+   "seconds": 7.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1376,13 +1421,13 @@
    "desc": "/= -> *=",
    "original": "  for (double& w : k) w /= sum;",
    "mutated": "  for (double& w : k) w *= sum;",
-   "build_seconds": 3.21,
+   "build_seconds": 5.55,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.21,
-   "seconds": 3.44
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 2.17,
+   "seconds": 7.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1392,13 +1437,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (halfWidth) *halfWidth = n;",
    "mutated": "  if (!(halfWidth)) *halfWidth = n;",
-   "build_seconds": 3.57,
+   "build_seconds": 5.98,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
-   "test_seconds": 0.16,
-   "seconds": 3.75
+   "first_failing_check": "FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
+   "test_seconds": 2.19,
+   "seconds": 8.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1408,138 +1453,77 @@
    "desc": "return <expr> -> return {}",
    "original": "  return k;",
    "mutated": "  return {};",
-   "build_seconds": 3.32,
+   "build_seconds": 5.03,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel has 43 x 43 weights summing to 1",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1",
    "test_seconds": 0.01,
-   "seconds": 3.34
+   "seconds": 5.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 63,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  int n = 0;",
-   "mutated": "  int n = 1;",
-   "build_seconds": 3.2,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.21,
-   "seconds": 3.42
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 65,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (k.empty()) return plane;",
-   "mutated": "  if (k.empty()) return {};",
-   "build_seconds": 4.03,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.36,
-   "seconds": 4.4
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 65,
+   "line": 66,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (k.empty()) return plane;",
    "mutated": "  if (!(k.empty())) return plane;",
-   "build_seconds": 3.92,
+   "build_seconds": 4.81,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.18,
-   "seconds": 4.12
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.12,
+   "seconds": 5.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 66,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "  const int side = 2 * n + 1;",
-   "mutated": "  const int side = 2 * n + 0;",
-   "build_seconds": 3.45,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (k.empty()) return plane;",
+   "mutated": "  if (k.empty()) return {};",
+   "build_seconds": 4.95,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.2,
-   "seconds": 3.67
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 66,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "  const int side = 2 * n + 1;",
-   "mutated": "  const int side = 2 * n + -1;",
-   "build_seconds": 3.16,
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.26,
-   "seconds": 3.44
+   "first_failing_check": "FAILED: aperture: no blur for a radius that is not positive",
+   "test_seconds": 2.23,
+   "seconds": 7.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 67,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  std::vector<double> out(plane.size(), 0.0);",
-   "mutated": "  std::vector<double> out(plane.size(), 1.0);",
-   "build_seconds": 3.38,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.26,
-   "seconds": 3.67
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 68,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "original": "  for (int y = 0; y < h; ++y)",
-   "mutated": "  for (int y = 0; y + 1 < h; ++y)",
-   "build_seconds": 3.64,
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  const int side = 2 * n + 1;",
+   "mutated": "  const int side = 2 * n + 0;",
+   "build_seconds": 6.1,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.21,
-   "seconds": 3.87
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 2.07,
+   "seconds": 8.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 68,
+   "line": 67,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  for (int y = 0; y < h; ++y)",
-   "mutated": "  for (int y = 0; y > h; ++y)",
-   "build_seconds": 3.31,
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  const int side = 2 * n + 1;",
+   "mutated": "  const int side = -2 * n + 1;",
+   "build_seconds": 5.1,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.2,
-   "seconds": 3.52
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 2.7,
+   "seconds": 7.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1547,15 +1531,15 @@
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "loop-bound",
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "original": "    for (int x = 0; x < w; ++x) {",
-   "mutated": "    for (int x = 0; x + 1 < w; ++x) {",
-   "build_seconds": 3.64,
+   "original": "  for (int y = 0; y < h; ++y)",
+   "mutated": "  for (int y = 0; y + 1 < h; ++y)",
+   "build_seconds": 4.95,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
-   "test_seconds": 0.19,
-   "seconds": 3.85
+   "test_seconds": 2.35,
+   "seconds": 7.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1563,62 +1547,63 @@
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "relational",
    "desc": "< -> <=",
-   "original": "    for (int x = 0; x < w; ++x) {",
-   "mutated": "    for (int x = 0; x <= w; ++x) {",
-   "build_seconds": 3.65,
+   "original": "  for (int y = 0; y < h; ++y)",
+   "mutated": "  for (int y = 0; y <= h; ++y)",
+   "build_seconds": 5.77,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.35,
-   "seconds": 4.01
+   "test_seconds": 1.41,
+   "seconds": 7.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 70,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (int x = 0; x < w; ++x) {",
+   "mutated": "    for (int x = 1; x < w; ++x) {",
+   "build_seconds": 5.47,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a hexagon blur keeps the total of light near the border and reaches the corners",
+   "test_seconds": 2.14,
+   "seconds": 7.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (int x = 0; x < w; ++x) {",
+   "mutated": "    for (int x = 0; x > w; ++x) {",
+   "build_seconds": 5.34,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.29,
+   "seconds": 6.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "original": "      double s = 0.0;",
    "mutated": "      double s = 1.0;",
-   "build_seconds": 3.5,
+   "build_seconds": 6.01,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.27,
-   "seconds": 3.79
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 71,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
-   "original": "      for (int j = -n; j <= n; ++j)",
-   "mutated": "      for (int j = -n; j + 1 <= n; ++j)",
-   "build_seconds": 3.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 3.5
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 71,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "unary-minus",
-   "desc": "remove unary minus",
-   "original": "      for (int j = -n; j <= n; ++j)",
-   "mutated": "      for (int j = n; j <= n; ++j)",
-   "build_seconds": 3.08,
-   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.14,
-   "seconds": 3.24
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 2.08,
+   "seconds": 8.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1626,14 +1611,15 @@
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "relational",
    "desc": "<= -> <",
-   "original": "        for (int i = -n; i <= n; ++i)",
-   "mutated": "        for (int i = -n; i < n; ++i)",
-   "build_seconds": 3.59,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.19,
-   "seconds": 3.81
+   "original": "      for (int j = -n; j <= n; ++j)",
+   "mutated": "      for (int j = -n; j < n; ++j)",
+   "build_seconds": 5.37,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 2.24,
+   "seconds": 7.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -1641,93 +1627,127 @@
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "loop-bound",
    "desc": "loop bound: last iteration dropped (i + 1 <= n)",
-   "original": "        for (int i = -n; i <= n; ++i)",
-   "mutated": "        for (int i = -n; i + 1 <= n; ++i)",
-   "build_seconds": 3.5,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.2,
-   "seconds": 3.72
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 73,
-   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] / plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "build_seconds": 3.4,
+   "original": "      for (int j = -n; j <= n; ++j)",
+   "mutated": "      for (int j = -n; j + 1 <= n; ++j)",
+   "build_seconds": 4.98,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.21,
-   "seconds": 3.63
+   "first_failing_check": "FAILED: aperture: a disc blur of radius 40 keeps the light, is symmetric and reaches the last row and column of its kernel",
+   "test_seconds": 1.93,
+   "seconds": 6.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 73,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];",
-   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x - i, w)];",
-   "build_seconds": 3.05,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.19,
-   "seconds": 3.26
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "        for (int i = -n; i <= n; ++i)",
+   "mutated": "        for (int i = -n; i >= n; ++i)",
+   "build_seconds": 4.59,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.38,
+   "seconds": 5.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 73,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "        for (int i = -n; i <= n; ++i)",
+   "mutated": "        for (int i = n; i <= n; ++i)",
+   "build_seconds": 4.96,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.26,
+   "seconds": 6.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 74,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "mutated": "          s += k[static_cast<size_t>(j + n) * side + (i - n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "build_seconds": 5.03,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.78,
+   "seconds": 6.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 74,
+   "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "mutated": "          s -= k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];",
+   "build_seconds": 5.78,
+   "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.98,
+   "seconds": 7.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 75,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "arith",
    "desc": "+ -> -",
    "original": "      out[static_cast<size_t>(y) * w + x] = s;",
    "mutated": "      out[static_cast<size_t>(y) * w - x] = s;",
-   "build_seconds": 3.13,
+   "build_seconds": 5.52,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.24,
-   "seconds": 3.39
+   "test_seconds": 0.98,
+   "seconds": 6.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 74,
+   "line": 75,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "delete-statement",
    "desc": "delete statement",
    "original": "      out[static_cast<size_t>(y) * w + x] = s;",
    "mutated": "      ;",
-   "build_seconds": 3.0,
+   "build_seconds": 4.34,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: aperture: a point out of focus with six blades is lit exactly inside a hexagon and dark outside it",
-   "test_seconds": 0.13,
-   "seconds": 3.15
+   "first_failing_check": "FAILED: aperture: a point out of focus with 6 blades is lit exactly inside the polygon with its corner toward +x and dark outside it",
+   "test_seconds": 1.34,
+   "seconds": 5.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 76,
+   "line": 77,
    "function": "dino8::kernel::outscape::BokehBlur(std::vector<double, std::allocator<double> > const&, int, int, double, int, double)",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 3.21,
+   "build_seconds": 5.33,
    "killed_by": "extra::Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.18,
-   "seconds": 3.42
+   "test_seconds": 1.05,
+   "seconds": 6.39
   }
  ]
 }

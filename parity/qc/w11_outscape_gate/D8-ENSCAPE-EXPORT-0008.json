@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_tone.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 11,
  "candidate_mutants": 46,
@@ -228,10 +228,10 @@
   }
  },
  "seconds": {
-  "wall_total": 34.4,
-  "per_mutant_wall": 2.9,
-  "per_mutant_worker_mean": 2.9,
-  "build_mean": 2.8,
+  "wall_total": 11.8,
+  "per_mutant_wall": 1.0,
+  "per_mutant_worker_mean": 1.0,
+  "build_mean": 1.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -248,13 +248,13 @@
    "desc": "remove unary minus",
    "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
    "mutated": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), Dot(worldNormal, cam.forward)};",
-   "build_seconds": 2.73,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
    "test_seconds": 0.01,
-   "seconds": 2.75
+   "seconds": 1.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -264,13 +264,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
    "mutated": "  return {};",
-   "build_seconds": 4.2,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
-   "test_seconds": 0.0,
-   "seconds": 4.21
+   "test_seconds": 0.01,
+   "seconds": 0.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -280,13 +280,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
    "mutated": "  const double c = std::min(std::max(n, -1.0), 0.0);",
-   "build_seconds": 3.03,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
    "test_seconds": 0.01,
-   "seconds": 3.06
+   "seconds": 1.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -296,13 +296,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
    "mutated": "  const double c = std::min(std::max(n, -1.0), -1.0);",
-   "build_seconds": 2.8,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
    "test_seconds": 0.01,
-   "seconds": 2.83
+   "seconds": 1.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -312,13 +312,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
    "mutated": "  return static_cast<int>(std::floor((c + 0.0) * 0.5 * 255.0 + 0.5));",
-   "build_seconds": 2.84,
+   "build_seconds": 0.89,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
-   "test_seconds": 0.0,
-   "seconds": 2.86
+   "test_seconds": 0.01,
+   "seconds": 0.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -328,13 +328,13 @@
    "desc": "insert unary minus before 255.0",
    "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
    "mutated": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * -255.0 + 0.5));",
-   "build_seconds": 2.57,
+   "build_seconds": 0.96,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
    "test_seconds": 0.01,
-   "seconds": 2.59
+   "seconds": 0.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -344,13 +344,13 @@
    "desc": "255 -> 254",
    "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
    "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 254};",
-   "build_seconds": 2.74,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
    "test_seconds": 0.01,
-   "seconds": 2.76
+   "seconds": 0.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -360,13 +360,13 @@
    "desc": "insert unary minus before 128",
    "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
    "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, -128, 255};",
-   "build_seconds": 2.6,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
    "test_seconds": 0.01,
-   "seconds": 2.62
+   "seconds": 1.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -376,13 +376,13 @@
    "desc": "/ -> *",
    "original": "  const Pt3 n = worldNormal * (1.0 / len);",
    "mutated": "  const Pt3 n = worldNormal * (1.0 * len);",
-   "build_seconds": 2.59,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: world-space code of (-0.200000,0.000000,0.000000)",
-   "test_seconds": 0.01,
-   "seconds": 2.61
+   "test_seconds": 0.02,
+   "seconds": 0.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -392,13 +392,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const Pt3 n = worldNormal * (1.0 / len);",
    "mutated": "  const Pt3 n = worldNormal * (0.0 / len);",
-   "build_seconds": 2.52,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
    "test_seconds": 0.01,
-   "seconds": 2.54
+   "seconds": 1.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -408,13 +408,13 @@
    "desc": "== -> !=",
    "original": "  const Pt3 q = space == NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
    "mutated": "  const Pt3 q = space != NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
-   "build_seconds": 2.97,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: the world-space code does not depend on the camera",
    "test_seconds": 0.01,
-   "seconds": 3.0
+   "seconds": 0.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
@@ -424,13 +424,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {NormalComponentCode(q.x), NormalComponentCode(q.y), NormalComponentCode(q.z)};",
    "mutated": "  return {};",
-   "build_seconds": 2.57,
+   "build_seconds": 0.87,
    "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
    "test_seconds": 0.01,
-   "seconds": 2.6
+   "seconds": 0.89
   }
  ]
 }

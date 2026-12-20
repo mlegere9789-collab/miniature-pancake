@@ -8,13 +8,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_lens.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 6,
  "candidate_mutants": 16,
  "baseline": {
   "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 23,
    "status": "survived",
    "first_fail": null,
@@ -24,27 +24,36 @@
   }
  },
  "mutants_tried": 8,
- "killed": 7,
- "survived": 1,
+ "killed": 6,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.875,
+ "kill_rate": 0.75,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 84,
+   "line": 85,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "  if (!(intensity > 0.0)) return;",
    "mutated": "  if (!(intensity >= 0.0)) return;",
    "operator": "relational",
    "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 90,
+   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
+   "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
+   "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels / -3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3.0"
   }
  ],
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 84,
+   "line": 85,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "  if (!(intensity > 0.0)) return;",
    "mutated": "  if ((intensity > 0.0)) return;",
@@ -56,19 +65,7 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 85,
-   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "original": "  if (!(radiusPixels > 0.0)) {",
-   "mutated": "  if ((radiusPixels > 0.0)) {",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
-   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 85,
+   "line": 86,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "  if (!(radiusPixels > 0.0)) {",
    "mutated": "  if (!(radiusPixels >= 0.0)) {",
@@ -82,17 +79,29 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 86,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
+   "original": "  if (!(radiusPixels > 0.0)) {",
+   "mutated": "  if ((radiusPixels > 0.0)) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
+   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "    for (double& v : plane) v += intensity * std::max(v - threshold, 0.0);",
-   "mutated": "    for (double& v : plane) v += intensity / std::max(v - threshold, 0.0);",
+   "mutated": "    for (double& v : plane) v += intensity * std::max(v + threshold, 0.0);",
    "operator": "arith",
-   "desc": "* -> /",
+   "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a radius of 0 adds intensity 2 times (5 - 1) in place",
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 86,
+   "line": 87,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "    for (double& v : plane) v += intensity * std::max(v - threshold, 0.0);",
    "mutated": "    for (double& v : plane) v += intensity * std::max(v - threshold, 1.0);",
@@ -104,7 +113,7 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 89,
+   "line": 90,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
    "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels * 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
@@ -113,30 +122,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 89,
-   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
-   "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels / 6.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
-   "operator": "literal-float",
-   "desc": "3.0 -> 6.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
-   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius"
   }
  ],
  "compile_failures": [],
  "by_operator": {
-  "relational": {
-   "killed": 1,
-   "survived": 1,
-   "compile_failed": 0
-  },
   "negation": {
    "killed": 2,
    "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
    "compile_failed": 0
   },
   "arith": {
@@ -145,77 +142,51 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 2,
+   "killed": 1,
    "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 0,
+   "survived": 1,
    "compile_failed": 0
   }
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_lens.h :: dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)": {
-   "killed": 7,
-   "survived": 1,
+   "killed": 6,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 31.1,
-  "per_mutant_wall": 3.9,
-  "per_mutant_worker_mean": 3.9,
-  "build_mean": 3.9,
+  "wall_total": 27.4,
+  "per_mutant_wall": 3.4,
+  "per_mutant_worker_mean": 3.4,
+  "build_mean": 3.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 84,
-   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "original": "  if (!(intensity > 0.0)) return;",
-   "mutated": "  if (!(intensity >= 0.0)) return;",
-   "build_seconds": 3.91,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.93
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 84,
+   "line": 85,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "operator": "negation",
    "desc": "remove !",
    "original": "  if (!(intensity > 0.0)) return;",
    "mutated": "  if ((intensity > 0.0)) return;",
-   "build_seconds": 3.67,
+   "build_seconds": 3.91,
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a negative intensity leaves the plane unchanged",
    "test_seconds": 0.01,
-   "seconds": 3.71
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 85,
-   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!(radiusPixels > 0.0)) {",
-   "mutated": "  if ((radiusPixels > 0.0)) {",
-   "build_seconds": 3.87,
-   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
-   "test_seconds": 0.01,
-   "seconds": 3.9
+   "seconds": 3.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -223,79 +194,109 @@
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "operator": "relational",
    "desc": "> -> >=",
-   "original": "  if (!(radiusPixels > 0.0)) {",
-   "mutated": "  if (!(radiusPixels >= 0.0)) {",
-   "build_seconds": 3.79,
-   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: bloom: a radius of 0 adds intensity 2 times (5 - 1) in place",
-   "test_seconds": 0.01,
-   "seconds": 3.82
+   "original": "  if (!(intensity > 0.0)) return;",
+   "mutated": "  if (!(intensity >= 0.0)) return;",
+   "build_seconds": 3.19,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 86,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "    for (double& v : plane) v += intensity * std::max(v - threshold, 0.0);",
-   "mutated": "    for (double& v : plane) v += intensity / std::max(v - threshold, 0.0);",
-   "build_seconds": 4.22,
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(radiusPixels > 0.0)) {",
+   "mutated": "  if (!(radiusPixels >= 0.0)) {",
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a radius of 0 adds intensity 2 times (5 - 1) in place",
-   "test_seconds": 0.02,
-   "seconds": 4.26
+   "test_seconds": 0.01,
+   "seconds": 3.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
    "line": 86,
+   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(radiusPixels > 0.0)) {",
+   "mutated": "  if ((radiusPixels > 0.0)) {",
+   "build_seconds": 3.11,
+   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
+   "test_seconds": 0.01,
+   "seconds": 3.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    for (double& v : plane) v += intensity * std::max(v - threshold, 0.0);",
+   "mutated": "    for (double& v : plane) v += intensity * std::max(v + threshold, 0.0);",
+   "build_seconds": 3.24,
+   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bloom: a radius of 0 adds intensity 2 times (5 - 1) in place",
+   "test_seconds": 0.01,
+   "seconds": 3.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 87,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "original": "    for (double& v : plane) v += intensity * std::max(v - threshold, 0.0);",
    "mutated": "    for (double& v : plane) v += intensity * std::max(v - threshold, 1.0);",
-   "build_seconds": 3.71,
+   "build_seconds": 3.34,
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a radius of 0 adds intensity 2 times (5 - 1) in place",
-   "test_seconds": 0.01,
-   "seconds": 3.73
+   "test_seconds": 0.02,
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 89,
+   "line": 90,
+   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3.0",
+   "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
+   "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels / -3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
+   "build_seconds": 3.56,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 90,
    "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
    "operator": "arith",
    "desc": "/ -> *",
    "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
    "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels * 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
-   "build_seconds": 3.74,
-   "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
-   "test_seconds": 0.01,
-   "seconds": 3.78
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
-   "line": 89,
-   "function": "dino8::kernel::outscape::BloomWithControls(std::vector<double, std::allocator<double> >&, int, int, double, double, double)",
-   "operator": "literal-float",
-   "desc": "3.0 -> 6.0",
-   "original": "  BloomAdd(plane, w, h, threshold, radiusPixels / 3.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
-   "mutated": "  BloomAdd(plane, w, h, threshold, radiusPixels / 6.0, static_cast<int>(std::ceil(radiusPixels)), intensity);",
-   "build_seconds": 3.91,
+   "build_seconds": 3.53,
    "killed_by": "extra::Sq11OutscapeBloomHasThresholdIntensityAndRadius",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bloom: a radius of 9 pixels spreads the light with a standard deviation of about 3 pixels",
    "test_seconds": 0.02,
-   "seconds": 3.95
+   "seconds": 3.55
   }
  ]
 }

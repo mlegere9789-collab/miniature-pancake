@@ -4,14 +4,16 @@
   "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
  ],
  "control": null,
- "lines": [],
- "files": [
-  "dino8-kernel/include/dino8/kernel/outscape_light.h"
+ "lines": [
+  "outscape_calc.h:292-292"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+ ],
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
- "executed_line_count": 4,
- "candidate_mutants": 18,
+ "executed_line_count": 1,
+ "candidate_mutants": 2,
  "baseline": {
   "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens": {
    "seconds": 0.01,
@@ -23,8 +25,8 @@
    ]
   }
  },
- "mutants_tried": 4,
- "killed": 4,
+ "mutants_tried": 2,
+ "killed": 2,
  "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
@@ -33,165 +35,89 @@
  "survivors": [],
  "kills": [
   {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 19,
-   "function": "dino8::kernel::outscape::LambertianLuminanceFromLumens(double, double)",
-   "original": "  return (lumens < 0.0 || !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "mutated": "  return (lumens < 0.0 || !(areaSquareMetres < 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "operator": "relational",
-   "desc": "> -> <",
-   "tag": "check",
-   "first_failing_check": "FAILED: emitter: 628.3185 lm over 2 m2 is 100 cd/m2",
-   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 19,
-   "function": "dino8::kernel::outscape::LambertianLuminanceFromLumens(double, double)",
-   "original": "  return (lumens < 0.0 || !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "mutated": "  return (lumens < 0.0 && !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "tag": "check",
-   "first_failing_check": "FAILED: emitter: negative lumens refused with -1",
-   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 24,
-   "function": "dino8::kernel::outscape::LambertianEmitterIntensity(double, double, double)",
-   "original": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 0.0);",
-   "mutated": "  return luminance * areaSquareMetres / std::max(cosAngleToNormal, 0.0);",
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi / luminance * areaSquareMetres; }",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: emitter: intensity at 60 degrees is half of it",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
    "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
   },
   {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 24,
-   "function": "dino8::kernel::outscape::LambertianEmitterIntensity(double, double, double)",
-   "original": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 0.0);",
-   "mutated": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 1.0);",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance / areaSquareMetres; }",
+   "operator": "arith",
+   "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: emitter: intensity at 60 degrees is half of it",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
    "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
   }
  ],
  "compile_failures": [],
  "by_operator": {
-  "relational": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "logical": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
   "arith": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "literal-float": {
-   "killed": 1,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "by_function": {
-  "dino8-kernel/include/dino8/kernel/outscape_light.h :: dino8::kernel::outscape::LambertianLuminanceFromLumens(double, double)": {
-   "killed": 2,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "dino8-kernel/include/dino8/kernel/outscape_light.h :: dino8::kernel::outscape::LambertianEmitterIntensity(double, double, double)": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::LambertianEmitterLumens(double, double)": {
    "killed": 2,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 11.1,
-  "per_mutant_wall": 2.8,
-  "per_mutant_worker_mean": 2.8,
-  "build_mean": 2.8,
+  "wall_total": 9.2,
+  "per_mutant_wall": 4.6,
+  "per_mutant_worker_mean": 4.6,
+  "build_mean": 4.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 19,
-   "function": "dino8::kernel::outscape::LambertianLuminanceFromLumens(double, double)",
-   "operator": "relational",
-   "desc": "> -> <",
-   "original": "  return (lumens < 0.0 || !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "mutated": "  return (lumens < 0.0 || !(areaSquareMetres < 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "build_seconds": 2.71,
-   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: emitter: 628.3185 lm over 2 m2 is 100 cd/m2",
-   "test_seconds": 0.01,
-   "seconds": 2.73
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 19,
-   "function": "dino8::kernel::outscape::LambertianLuminanceFromLumens(double, double)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "  return (lumens < 0.0 || !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "mutated": "  return (lumens < 0.0 && !(areaSquareMetres > 0.0)) ? -1.0 : lumens / (kPi * areaSquareMetres);",
-   "build_seconds": 3.02,
-   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: emitter: negative lumens refused with -1",
-   "test_seconds": 0.01,
-   "seconds": 3.04
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 24,
-   "function": "dino8::kernel::outscape::LambertianEmitterIntensity(double, double, double)",
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
    "operator": "arith",
    "desc": "* -> /",
-   "original": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 0.0);",
-   "mutated": "  return luminance * areaSquareMetres / std::max(cosAngleToNormal, 0.0);",
-   "build_seconds": 2.95,
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi / luminance * areaSquareMetres; }",
+   "build_seconds": 4.94,
    "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: emitter: intensity at 60 degrees is half of it",
-   "test_seconds": 0.01,
-   "seconds": 2.98
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
+   "test_seconds": 0.0,
+   "seconds": 4.96
   },
   {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
-   "line": 24,
-   "function": "dino8::kernel::outscape::LambertianEmitterIntensity(double, double, double)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 0.0);",
-   "mutated": "  return luminance * areaSquareMetres * std::max(cosAngleToNormal, 1.0);",
-   "build_seconds": 2.33,
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance / areaSquareMetres; }",
+   "build_seconds": 4.25,
    "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: emitter: intensity at 60 degrees is half of it",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 4.28
   }
  ]
 }

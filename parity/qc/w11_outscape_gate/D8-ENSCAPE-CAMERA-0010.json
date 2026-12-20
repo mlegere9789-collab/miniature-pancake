@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_lens.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 3,
  "candidate_mutants": 8,
@@ -95,10 +95,10 @@
   }
  },
  "seconds": {
-  "wall_total": 11.1,
-  "per_mutant_wall": 3.7,
-  "per_mutant_worker_mean": 3.7,
-  "build_mean": 3.7,
+  "wall_total": 15.5,
+  "per_mutant_wall": 5.2,
+  "per_mutant_worker_mean": 5.2,
+  "build_mean": 5.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -115,13 +115,13 @@
    "desc": "- -> +",
    "original": "  const double depth = Dot(point - cam.position, cam.forward);",
    "mutated": "  const double depth = Dot(point + cam.position, cam.forward);",
-   "build_seconds": 3.19,
+   "build_seconds": 5.2,
    "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus: depth 0.300000 of a point built in the frame of camera 0",
-   "test_seconds": 0.01,
-   "seconds": 3.2
+   "test_seconds": 0.02,
+   "seconds": 5.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -131,13 +131,13 @@
    "desc": "> -> >=",
    "original": "  return depth > 0.0 ? depth : -1.0;",
    "mutated": "  return depth >= 0.0 ? depth : -1.0;",
-   "build_seconds": 4.19,
+   "build_seconds": 4.95,
    "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus: a point in the plane of the camera gives -1",
    "test_seconds": 0.01,
-   "seconds": 4.2
+   "seconds": 4.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
@@ -147,13 +147,13 @@
    "desc": "remove unary minus",
    "original": "  return depth > 0.0 ? depth : -1.0;",
    "mutated": "  return depth > 0.0 ? depth : 1.0;",
-   "build_seconds": 3.65,
+   "build_seconds": 5.24,
    "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus: a point behind the camera gives -1",
-   "test_seconds": 0.02,
-   "seconds": 3.67
+   "test_seconds": 0.01,
+   "seconds": 5.26
   }
  ]
 }

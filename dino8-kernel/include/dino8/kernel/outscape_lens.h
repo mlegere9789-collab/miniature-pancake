@@ -57,7 +57,8 @@ inline std::vector<double> BokehKernel(double radius, int blades, double rotatio
   return k;
 }
 
-// Blur of a plane by the aperture kernel with mirrored edges (every pixel's light spreads over the aperture). For an aperture that looks the same mirrored in x and in y (the
+// Blur of a plane by the aperture kernel with mirrored edges (every pixel's light spreads over the aperture: a point of light becomes the
+// aperture shape itself, not its mirror image). For an aperture that looks the same mirrored in x and in y (the
 // disc, or a polygon such as a hexagon or square with a corner on the x axis) the total light is kept exactly, also for light near the border.
 inline std::vector<double> BokehBlur(const std::vector<double>& plane, int w, int h, double radius, int blades, double rotationRad) {
   int n;
@@ -70,7 +71,7 @@ inline std::vector<double> BokehBlur(const std::vector<double>& plane, int w, in
       double s = 0.0;
       for (int j = -n; j <= n; ++j)
         for (int i = -n; i <= n; ++i)
-          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y + j, h)) * w + ReflectIndex(x + i, w)];
+          s += k[static_cast<size_t>(j + n) * side + (i + n)] * plane[static_cast<size_t>(ReflectIndex(y - j, h)) * w + ReflectIndex(x - i, w)];
       out[static_cast<size_t>(y) * w + x] = s;
     }
   return out;
@@ -96,7 +97,7 @@ inline void BloomWithControls(std::vector<double>& plane, int w, int h, double t
 inline std::vector<double> UnsharpMask(const std::vector<double>& plane, int w, int h, double amount, double sigma, int radius) {
   if (!(amount > 0.0) || !(sigma > 0.0) || radius < 1) return plane;
   const std::vector<double> k = GaussianKernel1D(sigma, radius);
-  std::vector<double> tmp(plane.size(), 0.0), blur(plane.size(), 0.0), out(plane.size(), 0.0);
+  std::vector<double> tmp(plane.size()), blur(plane.size()), out(plane.size());
   for (int y = 0; y < h; ++y)
     for (int x = 0; x < w; ++x) {
       double s = 0.0;

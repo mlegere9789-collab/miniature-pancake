@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_output.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 19,
  "candidate_mutants": 67,
  "baseline": {
   "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed": {
    "seconds": 0.01,
-   "checks_ok": 26,
+   "checks_ok": 28,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -361,17 +361,17 @@
   }
  },
  "seconds": {
-  "wall_total": 55.6,
-  "per_mutant_wall": 2.5,
-  "per_mutant_worker_mean": 2.5,
-  "build_mean": 2.5,
+  "wall_total": 67.3,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 3.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": true,
+ "worktrees_clean": false,
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -381,13 +381,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double s = 0.0;",
    "mutated": "  double s = 1.0;",
-   "build_seconds": 2.88,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: the L path is 15 m long",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -397,13 +397,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 1; i < path.size(); ++i) s += Norm(path[i] - path[i - 1]);",
    "mutated": "  for (size_t i = 1; i > path.size(); ++i) s += Norm(path[i] - path[i - 1]);",
-   "build_seconds": 2.63,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: path: the L path is 15 m long",
    "test_seconds": 0.01,
-   "seconds": 2.65
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -413,13 +413,13 @@
    "desc": "+= -> -=",
    "original": "  for (size_t i = 1; i < path.size(); ++i) s += Norm(path[i] - path[i - 1]);",
    "mutated": "  for (size_t i = 1; i < path.size(); ++i) s -= Norm(path[i] - path[i - 1]);",
-   "build_seconds": 2.36,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: the L path is 15 m long",
    "test_seconds": 0.01,
-   "seconds": 2.37
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -429,13 +429,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 2.62,
+   "build_seconds": 3.25,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: the L path is 15 m long",
    "test_seconds": 0.01,
-   "seconds": 2.64
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -445,13 +445,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (path.empty()) return {};",
    "mutated": "  if (!(path.empty())) return {};",
-   "build_seconds": 2.32,
+   "build_seconds": 2.79,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: path: 1.4 m/s on a 14 m path reaches the end after 10 s",
-   "test_seconds": 0.0,
-   "seconds": 2.33
+   "test_seconds": 0.01,
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -461,13 +461,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(distance > 0.0)) return path.front();",
    "mutated": "  if (!(distance > 1.0)) return path.front();",
-   "build_seconds": 2.17,
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: looping, 8 s at 2 m/s is 1 m past the start",
    "test_seconds": 0.01,
-   "seconds": 2.19
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -477,13 +477,13 @@
    "desc": "> -> <",
    "original": "  if (!(distance > 0.0)) return path.front();",
    "mutated": "  if (!(distance < 0.0)) return path.front();",
-   "build_seconds": 2.33,
+   "build_seconds": 3.5,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 1.4 m/s on a 14 m path reaches the end after 10 s",
    "test_seconds": 0.01,
-   "seconds": 2.35
+   "seconds": 3.53
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -493,13 +493,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 1; i < path.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i + 1 < path.size(); ++i) {",
-   "build_seconds": 2.38,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: after 5 s it is at the midpoint",
-   "test_seconds": 0.02,
-   "seconds": 2.41
+   "test_seconds": 0.01,
+   "seconds": 3.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -509,13 +509,13 @@
    "desc": "1 -> 2",
    "original": "  for (size_t i = 1; i < path.size(); ++i) {",
    "mutated": "  for (size_t i = 2; i < path.size(); ++i) {",
-   "build_seconds": 2.53,
+   "build_seconds": 3.58,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: after 5 s it is at the midpoint",
-   "test_seconds": 0.0,
-   "seconds": 2.54
+   "test_seconds": 0.01,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -525,13 +525,13 @@
    "desc": "- -> +",
    "original": "    const double len = Norm(path[i] - path[i - 1]);",
    "mutated": "    const double len = Norm(path[i] + path[i - 1]);",
-   "build_seconds": 2.07,
+   "build_seconds": 3.31,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 6.5 s is (10, 3)",
    "test_seconds": 0.01,
-   "seconds": 2.11
+   "seconds": 3.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -541,13 +541,13 @@
    "desc": "1 -> 0",
    "original": "    const double len = Norm(path[i] - path[i - 1]);",
    "mutated": "    const double len = Norm(path[i] - path[i - 0]);",
-   "build_seconds": 2.67,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: after 5 s it is at the midpoint",
    "test_seconds": 0.01,
-   "seconds": 2.7
+   "seconds": 2.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -557,13 +557,13 @@
    "desc": "&& -> ||",
    "original": "    if (len > 0.0 && left <= len) return path[i - 1] + (path[i] - path[i - 1]) * (left / len);",
    "mutated": "    if (len > 0.0 || left <= len) return path[i - 1] + (path[i] - path[i - 1]) * (left / len);",
-   "build_seconds": 2.5,
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 6.5 s is (10, 3)",
    "test_seconds": 0.01,
-   "seconds": 2.52
+   "seconds": 3.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -573,13 +573,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (len > 0.0 && left <= len) return path[i - 1] + (path[i] - path[i - 1]) * (left / len);",
    "mutated": "    if (!(len > 0.0 && left <= len)) return path[i - 1] + (path[i] - path[i - 1]) * (left / len);",
-   "build_seconds": 3.26,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: after 5 s it is at the midpoint",
    "test_seconds": 0.01,
-   "seconds": 3.29
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -589,13 +589,13 @@
    "desc": "delete statement",
    "original": "    left -= len;",
    "mutated": "    ;",
-   "build_seconds": 2.62,
+   "build_seconds": 3.31,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 6.5 s is (10, 3)",
    "test_seconds": 0.01,
-   "seconds": 2.63
+   "seconds": 3.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -605,13 +605,13 @@
    "desc": "-= -> +=",
    "original": "    left -= len;",
    "mutated": "    left += len;",
-   "build_seconds": 2.93,
+   "build_seconds": 3.56,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 6.5 s is (10, 3)",
    "test_seconds": 0.01,
-   "seconds": 2.96
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -621,13 +621,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return path.back();",
    "mutated": "  return {};",
-   "build_seconds": 2.41,
+   "build_seconds": 3.34,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: after the end the asset stays at the end",
    "test_seconds": 0.01,
-   "seconds": 2.42
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -637,13 +637,13 @@
    "desc": "* -> /",
    "original": "  const double s = speed * timeSeconds;",
    "mutated": "  const double s = speed / timeSeconds;",
-   "build_seconds": 2.69,
+   "build_seconds": 2.71,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 1.4 m/s on a 14 m path reaches the end after 10 s",
    "test_seconds": 0.01,
-   "seconds": 2.71
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -653,13 +653,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!(s > 0.0) || !std::isfinite(s)) return PointAlongPath(path, 0.0);",
    "mutated": "  if (!(!(s > 0.0) || !std::isfinite(s))) return PointAlongPath(path, 0.0);",
-   "build_seconds": 2.28,
+   "build_seconds": 2.71,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 1.4 m/s on a 14 m path reaches the end after 10 s",
    "test_seconds": 0.01,
-   "seconds": 2.3
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -669,13 +669,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(s > 0.0) || !std::isfinite(s)) return PointAlongPath(path, 0.0);",
    "mutated": "  if (!(s > 1.0) || !std::isfinite(s)) return PointAlongPath(path, 0.0);",
-   "build_seconds": 2.29,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: looping on a path shorter than 1 m, 0.75 m of travel on 0.5 m is 0.25 m past the start",
    "test_seconds": 0.01,
-   "seconds": 2.31
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -685,12 +685,12 @@
    "desc": "> -> >=",
    "original": "  if (loop && total > 0.0) return PointAlongPath(path, std::fmod(s, total));",
    "mutated": "  if (loop && total >= 0.0) return PointAlongPath(path, std::fmod(s, total));",
-   "build_seconds": 2.3,
+   "build_seconds": 2.64,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.33
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -700,13 +700,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (loop && total > 0.0) return PointAlongPath(path, std::fmod(s, total));",
    "mutated": "  if (loop && total > 1.0) return PointAlongPath(path, std::fmod(s, total));",
-   "build_seconds": 2.63,
+   "build_seconds": 2.32,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: looping on a path shorter than 1 m, 0.75 m of travel on 0.5 m is 0.25 m past the start",
    "test_seconds": 0.01,
-   "seconds": 2.65
+   "seconds": 2.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -716,13 +716,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return PointAlongPath(path, s);",
    "mutated": "  return {};",
-   "build_seconds": 2.27,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: path: 1.4 m/s on a 14 m path reaches the end after 10 s",
-   "test_seconds": 0.01,
-   "seconds": 2.29
+   "test_seconds": 0.0,
+   "seconds": 2.4
   }
  ]
 }

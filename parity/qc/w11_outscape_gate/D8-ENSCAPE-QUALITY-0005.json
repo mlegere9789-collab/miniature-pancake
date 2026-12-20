@@ -9,14 +9,14 @@
   "dino8-kernel/include/dino8/kernel/outscape_output.h",
   "dino8-kernel/include/dino8/kernel/outscape_refine.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
  "seed": "1",
  "executed_line_count": 11,
  "candidate_mutants": 29,
  "baseline": {
   "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount": {
    "seconds": 0.01,
-   "checks_ok": 79,
+   "checks_ok": 83,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,12 +25,12 @@
   }
  },
  "mutants_tried": 16,
- "killed": 13,
- "survived": 3,
+ "killed": 14,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8125,
+ "kill_rate": 0.875,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -49,15 +49,6 @@
    "mutated": "  const int limit = std::max(0, img->limit);",
    "operator": "literal-int",
    "desc": "1 -> 0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
-   "line": 43,
-   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
-   "original": "  for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
-   "mutated": "  for (size_t i = 0; i + 1 < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)"
   }
  ],
  "kills": [
@@ -198,6 +189,18 @@
    "line": 43,
    "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
    "original": "  for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "mutated": "  for (size_t i = 0; i + 1 < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: noise: two frames average to the exact mean in every pixel",
+   "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
    "mutated": "  for (size_t i = 0; i > frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
    "operator": "relational",
    "desc": "< -> >",
@@ -266,23 +269,23 @@
    "compile_failed": 0
   },
   "loop-bound": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_refine.h :: dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)": {
-   "killed": 13,
-   "survived": 3,
+   "killed": 14,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 87.5,
-  "per_mutant_wall": 5.5,
-  "per_mutant_worker_mean": 5.5,
-  "build_mean": 5.4,
+  "wall_total": 47.6,
+  "per_mutant_wall": 3.0,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 3.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -299,12 +302,12 @@
    "desc": "insert unary minus before 1",
    "original": "  const int limit = std::max(1, img->limit);",
    "mutated": "  const int limit = std::max(-1, img->limit);",
-   "build_seconds": 5.72,
+   "build_seconds": 2.73,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.73
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -314,12 +317,12 @@
    "desc": "1 -> 0",
    "original": "  const int limit = std::max(1, img->limit);",
    "mutated": "  const int limit = std::max(0, img->limit);",
-   "build_seconds": 5.09,
+   "build_seconds": 2.64,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 5.12
+   "test_seconds": 0.01,
+   "seconds": 2.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -329,13 +332,13 @@
    "desc": "!= -> ==",
    "original": "  if (cameraMoved || img->mean.size() != frame.size()) {",
    "mutated": "  if (cameraMoved || img->mean.size() == frame.size()) {",
-   "build_seconds": 5.72,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.73
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -345,13 +348,13 @@
    "desc": "|| -> &&",
    "original": "  if (cameraMoved || img->mean.size() != frame.size()) {",
    "mutated": "  if (cameraMoved && img->mean.size() != frame.size()) {",
-   "build_seconds": 4.87,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: a camera move restarts from the new frame alone",
    "test_seconds": 0.01,
-   "seconds": 4.89
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -361,13 +364,13 @@
    "desc": "delete statement",
    "original": "    img->mean = frame;",
    "mutated": "    ;",
-   "build_seconds": 5.02,
+   "build_seconds": 2.49,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 1 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.04
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -377,13 +380,13 @@
    "desc": "insert unary minus before 1",
    "original": "    img->samples = 1;",
    "mutated": "    img->samples = -1;",
-   "build_seconds": 5.63,
+   "build_seconds": 2.67,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.66
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -393,13 +396,13 @@
    "desc": "1 -> 2",
    "original": "    img->samples = 1;",
    "mutated": "    img->samples = 2;",
-   "build_seconds": 5.32,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: frame 64 is accepted",
-   "test_seconds": 0.02,
-   "seconds": 5.35
+   "test_seconds": 0.01,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -409,13 +412,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 5.75,
+   "build_seconds": 2.73,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: frame 1 is accepted",
-   "test_seconds": 0.02,
-   "seconds": 5.78
+   "test_seconds": 0.01,
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -425,13 +428,13 @@
    "desc": ">= -> >",
    "original": "  if (img->samples >= limit) return false;",
    "mutated": "  if (img->samples > limit) return false;",
-   "build_seconds": 5.77,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: a frame past the limit is ignored and the image does not change",
    "test_seconds": 0.01,
-   "seconds": 5.8
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -441,13 +444,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (img->samples >= limit) return false;",
    "mutated": "  if (!(img->samples >= limit)) return false;",
-   "build_seconds": 5.25,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: frame 2 is accepted",
    "test_seconds": 0.01,
-   "seconds": 5.27
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -457,13 +460,13 @@
    "desc": "delete statement",
    "original": "  ++img->samples;",
    "mutated": "  ;",
-   "build_seconds": 5.62,
+   "build_seconds": 3.14,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.64
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -473,13 +476,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double inv = 1.0 / img->samples;",
    "mutated": "  const double inv = 0.0 / img->samples;",
-   "build_seconds": 5.43,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.45
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -489,13 +492,13 @@
    "desc": "/ -> *",
    "original": "  const double inv = 1.0 / img->samples;",
    "mutated": "  const double inv = 1.0 * img->samples;",
-   "build_seconds": 5.73,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.76
+   "seconds": 3.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -505,12 +508,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
    "mutated": "  for (size_t i = 0; i + 1 < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
-   "build_seconds": 5.59,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.39,
+   "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: noise: two frames average to the exact mean in every pixel",
    "test_seconds": 0.01,
-   "seconds": 5.61
+   "seconds": 3.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -520,13 +524,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
    "mutated": "  for (size_t i = 0; i > frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
-   "build_seconds": 5.35,
+   "build_seconds": 3.57,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: the standard deviation after 4 samples is 0.2887 / sqrt(N)",
    "test_seconds": 0.01,
-   "seconds": 5.37
+   "seconds": 3.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
@@ -536,13 +540,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.23,
+   "build_seconds": 3.53,
    "killed_by": "extra::Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: noise: frame 2 is accepted",
    "test_seconds": 0.01,
-   "seconds": 5.26
+   "seconds": 3.56
   }
  ]
 }
