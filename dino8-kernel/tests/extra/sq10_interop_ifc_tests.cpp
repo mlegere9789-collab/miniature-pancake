@@ -1187,11 +1187,11 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
   sl.origin = {1, 2, 3.5};
   sl.axis_z = {0, 0, -2};
   sl.ref_x = {0, 1, 0};
-  // column in L1: axis +y, reference direction (1,1,0) made perpendicular -> +x
+  // column in L1: axis +y, reference direction (1,1,1) made perpendicular -> (1,0,1)/sqrt(2)
   IfcElementSpec c = Elem(IfcElementKind::Column, "C", 0.4, 0.3, 3);
   c.origin = {0.5, 0.5, 0};
   c.axis_z = {0, 1, 0};
-  c.ref_x = {1, 1, 0};
+  c.ref_x = {1, 1, 1};
   // beam in L1: axis +x, reference direction parallel to it (any perpendicular unit vector is right)
   IfcElementSpec b = Elem(IfcElementKind::Beam, "B", 0.2, 0.5, 6);
   b.origin = {0, 0, 2.5};
@@ -1201,9 +1201,9 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
   // extreme numbers in L1
   IfcElementSpec x = Elem(IfcElementKind::Column, "X", 1e-7, 123456789012345.0, 0.5);
   x.origin = {std::nan(""), HUGE_VAL, 0};
-  // tilted reference direction: (1,0,1) made perpendicular to the axis +z is +x
+  // tilted reference direction: (1,1,1) made perpendicular to the axis +z is (1,1,0)/sqrt(2)
   IfcElementSpec tl = Elem(IfcElementKind::Wall, "T", 1, 1, 1);
-  tl.ref_x = {1, 0, 1};
+  tl.ref_x = {1, 1, 1};
   l1.elements = {c, b, x, tl};
   l2.elements = {w, sl};
   m.storeys = {l1, l2};
@@ -1282,8 +1282,8 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
       d8test::Check(pw.ok && Vec3Near(pw.loc, 10, 20, 1.5) && Vec3Near(pw.z, 0, 0, 1) && Vec3Near(pw.x, 1, 0, 0) && pw.rel_to == RefId(f.ents.at(sto[1]).args[5]),
                     (tag + ": wall W at (10,20,1.5) above its storey (5 - 3.5), axis +z, direction +x, placed in L2 (f5)").c_str());
       d8test::Check(pS.ok && Vec3Near(pS.loc, 1, 2, 0) && Vec3Near(pS.z, 0, 0, -1) && Vec3Near(pS.x, 0, 1, 0), (tag + ": slab S at (1,2,0): axis (0,0,-2) written as (0,0,-1), direction +y (f5)").c_str());
-      d8test::Check(pc.ok && Vec3Near(pc.loc, 0.5, 0.5, 0) && Vec3Near(pc.z, 0, 1, 0) && Vec3Near(pc.x, 1, 0, 0) && pc.rel_to == RefId(f.ents.at(sto[0]).args[5]),
-                    (tag + ": column C: axis +y, direction (1,1,0) made perpendicular to it is +x, placed in L1 (f5)").c_str());
+      d8test::Check(pc.ok && Vec3Near(pc.loc, 0.5, 0.5, 0) && Vec3Near(pc.z, 0, 1, 0) && Vec3Near(pc.x, 0.7071067811865476, 0, 0.7071067811865476) && pc.rel_to == RefId(f.ents.at(sto[0]).args[5]),
+                    (tag + ": column C: axis +y, direction (1,1,1) made perpendicular to it is (1,0,1)/sqrt(2), placed in L1 (f5)").c_str());
       const double dotb = pbm.ok ? pbm.z[0] * pbm.x[0] + pbm.z[1] * pbm.x[1] + pbm.z[2] * pbm.x[2] : 1;
       const double lenx = pbm.ok ? std::sqrt(pbm.x[0] * pbm.x[0] + pbm.x[1] * pbm.x[1] + pbm.x[2] * pbm.x[2]) : 0;
       d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && std::fabs(dotb) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
@@ -1291,7 +1291,7 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
       const Placed px = element_placement("X");
       d8test::Check(px.ok && Vec3Near(px.loc, 0, 0, 0), (tag + ": element X with a NaN and an infinite coordinate of its origin is placed at (0,0,0): a non-finite number is written as 0. (f3)").c_str());
       const Placed pt = element_placement("T");
-      d8test::Check(pt.ok && Vec3Near(pt.z, 0, 0, 1) && Vec3Near(pt.x, 1, 0, 0), (tag + ": element T: the direction (1,0,1) made perpendicular to the axis +z is +x (f5)").c_str());
+      d8test::Check(pt.ok && Vec3Near(pt.z, 0, 0, 1) && Vec3Near(pt.x, 0.7071067811865476, 0.7071067811865476, 0), (tag + ": element T: the direction (1,1,1) made perpendicular to the axis +z is (1,1,0)/sqrt(2) (f5)").c_str());
       // f6 bodies
       for (const char* nm : {"W", "S", "C", "B", "X"}) {
         const int el = ElementId(f.ents, nm);
