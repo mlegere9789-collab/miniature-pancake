@@ -84,6 +84,9 @@ D8_EXTRA_TEST(Sq10BimRoomLimitOffsets) {
   b3::RoomLimits l;
   l.base_level = 0.0; l.base_offset = 0.1; l.limit_level = 3.0; l.limit_offset = -0.2;
   d8test::Check(Near(l.Height(), 2.7, 1e-12) && Near(b3::RoomVolume(20.0, l), 54.0, 1e-12), "room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3");
+  b3::RoomLimits lowRoom;
+  lowRoom.limit_level = 0.5;
+  d8test::Check(Near(lowRoom.Height(), 0.5, 1e-15) && Near(b3::RoomVolume(10.0, lowRoom), 5.0, 1e-12), "room: a room half a metre high of 10 m2 has 5 m3");
   b3::RoomLimits u;
   u.base_level = 3.0; u.base_offset = 0.0; u.limit_level = 6.0; u.limit_offset = 0.5;
   d8test::Check(Near(u.Height(), 3.5, 1e-12) && Near(b3::RoomVolume(10.0, u), 35.0, 1e-12), "room: a room from level 3.0 to 6.0 with +0.5 limit offset is 3.5 m high");
