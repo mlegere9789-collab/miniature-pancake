@@ -339,6 +339,24 @@ D8_EXTRA_TEST(Sq6CadSessionVariables) {
   d8test::Check(saved.find("FILEDIA=0") != std::string::npos && saved.find("CMDDIA=0") != std::string::npos && saved.find("CMDECHO") == std::string::npos && fresh.filedia == 0 &&
                     fresh.cmddia == 0 && fresh.cmdecho == 1 && c2::IsSavedSessionVar("FILEDIA") && c2::IsSavedSessionVar("CMDDIA") && !c2::IsSavedSessionVar("CMDECHO"),
                 "FILEDIA, CMDDIA, CMDECHO: FILEDIA and CMDDIA are saved, CMDECHO is not and starts at 1 in the next session");
+  // H7 hardening. Oracles by hand: every combination of the two saved variables comes back as it was saved (FILEDIA 1 and CMDDIA 0 gives "FILEDIA=1" and "CMDDIA=0" and loads as 1 and 0, and so on for 0/0, 0/1, 1/1);
+  // CMDECHO is never restored, even from a text that names it: "FILEDIA=0, CMDECHO=0, CMDDIA=0" loads as FILEDIA 0, CMDDIA 0 and CMDECHO 1; a value that is not 0 or 1 or a line that is not a setting leaves the default:
+  // "FILEDIA=5, junk, CMDDIA=0" loads as FILEDIA 1 (default) and CMDDIA 0.
+  bool round_trips = true;
+  for (int f = 0; f <= 1; ++f)
+    for (int d = 0; d <= 1; ++d) {
+      c2::SessionVars a;
+      a.filedia = f;
+      a.cmddia = d;
+      a.cmdecho = 0;
+      const std::string text = c2::SaveSessionVars(a);
+      const c2::SessionVars b = c2::LoadSessionVars(text);
+      round_trips = round_trips && text == "FILEDIA=" + std::to_string(f) + "\nCMDDIA=" + std::to_string(d) + "\n" && b.filedia == f && b.cmddia == d && b.cmdecho == 1;
+    }
+  const c2::SessionVars from_echo = c2::LoadSessionVars("FILEDIA=0\nCMDECHO=0\nCMDDIA=0\n");
+  const c2::SessionVars from_junk = c2::LoadSessionVars("FILEDIA=5\njunk\nCMDDIA=0\n");
+  d8test::Check(round_trips && from_echo.filedia == 0 && from_echo.cmddia == 0 && from_echo.cmdecho == 1 && from_junk.filedia == 1 && from_junk.cmddia == 0 && from_junk.cmdecho == 1,
+                "FILEDIA, CMDDIA, CMDECHO: all four saved combinations round trip, a saved CMDECHO is ignored, an invalid value or a stray line leaves the default");
 }
 
 }  // namespace
