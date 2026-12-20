@@ -102,6 +102,16 @@ D8_EXTRA_TEST(Sq6CadFindReplaceWildcards) {
   t = make();
   n = c2::ReplaceAll(t, "P*m", "Q");
   d8test::Check(n == 1 && t.Plain() == "Q" && t.runs.size() == 1 && t.runs[0].fmt == bold, "replace: P*m takes the whole text; the replacement keeps the first character's bold");
+  // H7 hardening. Oracle by hand: replacing each of the two digits of "Pt 12mm" by the three characters XYZ gives "Pt XYZXYZmm" ("Pt " + "XYZ" + "XYZ" + "mm");
+  // both replacements take the italic format of the digit they replace, so the runs are "Pt " bold, "XYZXYZ" italic, "mm" plain. A replacement longer than the match must not shift the later matches.
+  t = make();
+  n = c2::ReplaceAll(t, "#", "XYZ");
+  d8test::Check(n == 2 && t.Plain() == "Pt XYZXYZmm" && t.runs.size() == 3 && t.runs[0].text == "Pt " && t.runs[1].text == "XYZXYZ" && t.runs[1].fmt == ital && t.runs[2].text == "mm" && t.runs[2].fmt == plain,
+                "replace: a replacement longer than the match, applied to two matches, keeps both in place and in the italic run");
+  // A set may hold the escaped closing bracket: "[`]a]" is one of "]" or "a".
+  // A reversed range makes the whole pattern broken, so even a negated set or a set with another member around it matches nothing: "[~b-a]" does not take "x" and "[b-aq]" does not take "q".
+  d8test::Check(!WildMatch("x", "[~b-a]") && !WildMatch("q", "[b-aq]") && WildMatch("q", "[a-bq]") && WildMatch("x", "[~a-b]"), "wildcards: a reversed range breaks the pattern");
+  d8test::Check(WildMatch("]", "[`]a]") && WildMatch("a", "[`]a]") && !WildMatch("b", "[`]a]") && !WildMatch("]a", "[`]a]"), "wildcards: a set holds an escaped closing bracket");
   t = make();
   n = c2::ReplaceAll(t, "zz", "Q");
   d8test::Check(n == 0 && t.Plain() == "Pt 12mm" && t.runs.size() == 3 && t.runs[1].fmt == ital && c2::ReplaceAll(t, "", "Q") == 0 && c2::ReplaceAll(t, "~a", "Q") == 0 && t.Plain() == "Pt 12mm",
@@ -135,6 +145,23 @@ D8_EXTRA_TEST(Sq6CadLinkedTableCsv) {
   d8test::Check(!lt.UpdateFromSource("a,\"b\n") && lt.cells() == before.cells(), "link: a broken source is refused and the table keeps its cells");
   c2::LinkedTable beyond;
   d8test::Check(c2::LinkedTable::Link("a\r\n", "B2:C3", beyond) && beyond.Rows() == 2 && beyond.cells()[0][0].empty() && beyond.SetCell(0, 0, "x") && beyond.UpdateSource() == "a\r\n,x,\r\n,,\r\n", "link: a range beyond the data grows the source when it is written");
+  // H7 hardening. Oracle by hand (RFC 4180 and the cell rules above): "a," ends in an empty second field, so it is one row {"a",""}; a quoted empty field "" at the end gives the same row; a field with a line
+  // break is quoted when written ("a\nb" -> "\"a\nb\"" then CRLF). A range whose rows are reversed (A3:C1) or whose columns are reversed (C1:A3) is upside down. Unlocking a cell lets edits through again.
+  // A source that shrinks leaves the cells beyond it empty, never the old text. Negative cell positions are outside the table. Editing the middle column B2:B3 of a 3 column source and writing back changes only
+  // column B: "p,q,r / s,t,u / v,w,x" with B2:B3 = {t,w} edited to {T,W} gives "p,q,r / s,T,u / v,W,x".
+  c2::Grid tail;
+  d8test::Check(c2::ParseCsv("a,", tail) && tail == c2::Grid({{"a", ""}}) && c2::ParseCsv("x,\"\"", tail) && tail == c2::Grid({{"x", ""}}) && c2::WriteCsv({{"a\nb"}}) == "\"a\nb\"\r\n",
+                "CSV: a trailing comma ends in an empty field, an empty quoted field, and a line break in a field is quoted when written");
+  c2::CellRange rr;
+  d8test::Check(!c2::ParseRange("A3:C1", rr) && !c2::ParseRange("C1:A3", rr) && c2::ParseRange("A1:C3", rr) && c2::ParseRange("B2:B2", rr) && rr.r0 == 1 && rr.r1 == 1 && rr.c0 == 1 && rr.c1 == 1, "range: reversed rows or reversed columns are upside down");
+  lt.Unlock(1, 0);
+  d8test::Check(!lt.IsLocked(1, 0) && lt.SetCell(1, 0, "Spike") && lt.cells()[1][0] == "Spike" && !lt.IsLinked(-1, 0) && !lt.IsLinked(0, -1) && !lt.SetCell(-1, 0, "x") && !lt.SetCell(0, -1, "x") && !lt.SetCell(2, 0, "x") && !lt.SetCell(0, 3, "x"),
+                "link: after unlocking the edit goes through; positions outside the table, negative or past the end, are refused");
+  d8test::Check(lt.UpdateFromSource("h\r\n") && lt.cells()[0][0].empty() && lt.cells()[1][2].empty() && lt.cells()[0][1].empty() && lt.cells()[1][0].empty(), "link: a source that shrank leaves the cells beyond it empty, not the old text");
+  c2::LinkedTable mid;
+  d8test::Check(c2::LinkedTable::Link("p,q,r\ns,t,u\nv,w,x\n", "B2:B3", mid) && mid.Rows() == 2 && mid.Cols() == 1 && mid.cells()[0][0] == "t" && mid.cells()[1][0] == "w" && mid.SetCell(0, 0, "T") && mid.SetCell(1, 0, "W") &&
+                    mid.UpdateSource() == "p,q,r\r\ns,T,u\r\nv,W,x\r\n",
+                "link: a one column range inside a wider source reads and writes only that column");
   c2::LinkedTable none;
   d8test::Check(!c2::LinkedTable::Link(src, "A0", none) && !c2::LinkedTable::Link("a,\"b", "A1", none), "link: a bad range or broken source gives no table");
 }
@@ -177,6 +204,28 @@ D8_EXTRA_TEST(Sq6CadExtractionOutput) {
   d8test::Check(c2::OutputExtraction(wide, false, true, "xlsx").error == "too many columns for this format" && c2::OutputExtraction(wide, false, true, "mdb").error == "too many columns for this format" && c2::OutputExtraction(wide, false, true, "csv").ok &&
                     c2::OutputExtraction(narrow, false, true, "xlsx").error != "too many columns for this format",
                 "extraction: a 300 column table goes to CSV, is refused for a spreadsheet or database file for its column count, while 200 columns are not refused for that reason");
+  // H7 hardening. Oracle by hand: 255 columns are allowed for a spreadsheet file and 256 are not (the row's limit), and the limit and the format only matter when a file is written, so a table-only output of
+  // the 300 column data with a made-up format name is fine. The join key may sit at a different position in each source: data Room,Block / 101,Door / 102,Nope (key in column 1) and sheet Block,Cost,Supplier / Door,5,Acme (key in column 0)
+  // give Room,Block,Supplier / 101,Door,Acme / 102,Nope,"" (the Door row gets Acme, the unknown block an empty cell).
+  c2::ExtractedData w255, w256;
+  for (int i = 0; i < 255; ++i) w255.headers.push_back("c" + std::to_string(i));
+  w256 = w255;
+  w256.headers.push_back("c255");
+  d8test::Check(c2::OutputExtraction(w256, false, true, "xlsx").error == "too many columns for this format" && c2::OutputExtraction(w255, false, true, "xlsx").error != "too many columns for this format" &&
+                    c2::OutputExtraction(w256, false, true, "mdb").error == "too many columns for this format" && c2::OutputExtraction(w255, false, true, "mdb").error != "too many columns for this format",
+                "extraction: 255 columns pass the spreadsheet and database limit, 256 do not");
+  d8test::Check(c2::OutputExtraction(wide, true, false, "pdf").ok && c2::OutputExtraction(wide, true, false, "xlsx").ok && c2::OutputExtraction(wide, true, false, "xlsx").table.size() == 1 &&
+                    c2::OutputExtraction(wide, true, false, "xlsx").file_text.empty(),
+                "extraction: without a file output the format and the column limit do not matter");
+  c2::ExtractedData shifted;
+  shifted.headers = {"Room", "Block"};
+  shifted.rows = {{"101", "Door"}, {"102", "Nope"}};
+  c2::ExtractedData sheet2;
+  sheet2.headers = {"Block", "Cost", "Supplier"};
+  sheet2.rows = {{"Door", "5", "Acme"}};
+  d8test::Check(c2::AddLinkedColumns(shifted, "Block", sheet2, {"Supplier"}) && shifted.headers == std::vector<std::string>({"Room", "Block", "Supplier"}) &&
+                    shifted.rows[0] == std::vector<std::string>({"101", "Door", "Acme"}) && shifted.rows[1] == std::vector<std::string>({"102", "Nope", ""}),
+                "extraction: the key column may sit at a different position in the data and in the spreadsheet");
 }
 
 // D8-AUTOCAD-BLOCK-0094 (named and unnamed groups, selection) and D8-AUTOCAD-BLOCK-0078 (-GROUP options).
@@ -264,6 +313,17 @@ D8_EXTRA_TEST(Sq6CadSheetSetLock) {
     d8test::Check(!c2::IsLocked(dst) && b.TryLock() && c2::IsLocked(dst), "sheet set lock: after the first lock is released the second succeeds");
   }
   d8test::Check(!c2::IsLocked(dst), "sheet set lock: a lock that goes out of scope is released");
+  // H7 hardening. Oracle by hand: a user who holds no lock cannot release somebody else's: with a.lock held by a, b's failed TryLock and b.Unlock() leave set.dst.lock in place and b.held() false. A change
+  // handed to a refused WithLock never runs (ran stays false) and the other user's lock file survives the refusal.
+  {
+    c2::FileLock a(dst), b(dst);
+    d8test::Check(a.TryLock() && !a.TryLock() && !b.TryLock(), "sheet set lock: a lock already held cannot be taken again, nor by another user");
+    b.Unlock();
+    d8test::Check(c2::IsLocked(dst) && a.held() && !b.held(), "sheet set lock: a user who does not hold the lock cannot release it");
+    bool refused_ran = false;
+    d8test::Check(!c2::WithLock(dst, [&]() { refused_ran = true; }) && !refused_ran && c2::IsLocked(dst), "sheet set lock: a refused change does not run and does not release the other user's lock");
+  }
+  d8test::Check(!c2::IsLocked(dst), "sheet set lock: the lock is gone when its holder ends");
   Wr(dir + "a.dwg", "x");
   Wr(dir + "b.dwg", "x");
   Wr(dir + "b.dwg.lock", "locked");
