@@ -121,6 +121,11 @@ D8_EXTRA_TEST(Sq13FlowColourRgbChannelsOver255) {
   Rig d("Colour RGB");
   d.Solve();
   Chk(ColIs(Col(d), 0, 0, 0, 1, 1e-6), "with nothing typed the colour is opaque black (got " + ColText(Col(d)) + ")");
+  // a channel that is not a number counts as its default: 0, and 255 for alpha
+  Rig t("Colour RGB");
+  t.Set(0, T("abc")); t.Set(1, T("")); t.Set(2, N(51)); t.Set(3, T("x"));
+  t.Solve();
+  Chk(ColIs(Col(t), 0, 0, 0.2, 1, 1e-6), "channels that are not numbers count as 0 and alpha as 255: (0,0,0.2,1) (got " + ColText(Col(t)) + ")");
   // only alpha typed: the colour channels stay 0
   Rig a("Colour RGB");
   a.Set(3, N(51));
@@ -213,6 +218,22 @@ D8_EXTRA_TEST(Sq13FlowColourXyzMatchesSrgb) {
     t.Set(0, N(2 * wx)); t.Set(1, N(2)); t.Set(2, N(2 * wz));
     t.Solve();
     Chk(ColIs(Col(t), 1, 1, 1, 1, 1e-6) && !t.node->warning.empty(), "twice white clamps to white with a warning (got " + ColText(Col(t)) + ")");
+  }
+  // values that are not numbers count as 0 (alpha: 1)
+  {
+    Rig t("Colour XYZ");
+    t.Set(0, T("abc")); t.Set(1, T("")); t.Set(2, T("z")); t.Set(3, T("q"));
+    t.Solve();
+    Chk(ColIs(Col(t), 0, 0, 0, 1, 1e-6), "XYZ that are not numbers count as 0 and alpha as 1: opaque black (got " + ColText(Col(t)) + ")");
+  }
+  // the gamut edge: a linear channel within 1e-9 of 0 or 1 is inside (rounding), 2e-9 beyond is outside and warned
+  for (double d : {5e-10, -5e-10, 2e-9, -2e-9}) {
+    const double lin = d > 0 ? 1.0 + d : d;           // red channel just above 1, or just below 0
+    Rig e("Colour XYZ");
+    e.Set(0, N(Ref().M[0][0] * lin)); e.Set(1, N(Ref().M[1][0] * lin)); e.Set(2, N(Ref().M[2][0] * lin));
+    e.Solve();
+    const bool outside = std::fabs(d) > 1e-9;
+    Chk(e.node->warning.empty() == !outside, "linear red " + std::to_string(lin) + (outside ? " is outside the gamut: warning" : " is inside (rounding): no warning"));
   }
   // alpha: clamped 0..1
   {
@@ -317,6 +338,13 @@ D8_EXTRA_TEST(Sq13FlowColourLabMatchesCie) {
     Chk(!r.node->warning.empty(), "Lab 50, 100, 100 is outside the sRGB gamut: warning");
     Chk(c.r >= 0 && c.r <= 1 && c.g >= 0 && c.g <= 1 && c.b >= 0 && c.b <= 1 && c.r == 1.f, "the channels are clamped to 0..1, the red to 1 (got " + ColText(c) + ")");
   }
+  // values that are not numbers count as 0 (alpha: 1)
+  {
+    Rig t("Colour LAB");
+    t.Set(0, T("abc")); t.Set(1, T("")); t.Set(2, T("z")); t.Set(3, T("q"));
+    t.Solve();
+    Chk(ColIs(Col(t), 0, 0, 0, 1, 1e-6), "Lab values that are not numbers count as 0 and alpha as 1: opaque black (got " + ColText(Col(t)) + ")");
+  }
   // alpha
   {
     Rig lo("Colour LAB"), hi("Colour LAB");
@@ -376,7 +404,7 @@ const HsRow kHsl[] = {  // h, s, l -> r, g, b
 // Clauses: (1) mode 0 (the default) takes red, green, blue as they are, no clamping (1.5 stays 1.5, -0.25 stays -0.25), alpha passes on (default 1);
 // (2) mode 1 is HSV: Python colorsys.hsv_to_rgb on a 13-row table (primaries, a mid blend, grey for s = 0, black for v = 0) within 1e-6, hue wraps (1.25 = 0.25, -0.25 = 0.75, 2 = 0), saturation clamps to 0..1 (2 gives the same as 1,
 // -1 as 0), the value is not clamped (v 2 at s 1, h 0 gives (2,0,0)); (3) mode 2 is HSL: colorsys.hls_to_rgb on a 13-row table, hue wraps the same way, lightness 1 gives white and 0 black for any hue, lightness above 1 is white and below 0 black (clamp),
-// saturation clamps; (4) a mode other than 0, 1, 2 is flagged and gives no colour; (5) every mode survives the .dflow save. Negative controls: HSV and HSL tables differ for the same triple (0.8, 0.6, 0.7), the mode is not ignored.
+// saturation clamps; (4) a mode other than 0, 1, 2 is flagged and gives no colour, a mode or alpha that is not a number counts as 0 / 1 and an infinite hue as 0; (5) every mode survives the .dflow save. Negative controls: HSV and HSL tables differ for the same triple (0.8, 0.6, 0.7), the mode is not ignored.
 D8_EXTRA_TEST(Sq13FlowCombineColorModes) {
   Chk(InPalette("Combine Color", "Blender Geometry", "Utilities"), "Combine Color is in the palette under Blender Geometry > Utilities");
   // RGB
@@ -446,6 +474,17 @@ D8_EXTRA_TEST(Sq13FlowCombineColorModes) {
     w.Solve(); k.Solve(); w2.Solve(); k2.Solve();
     Chk(ColIs(Col(w), 1, 1, 1, 1, 1e-6) && ColIs(Col(k), 0, 0, 0, 1, 1e-6), "HSL lightness 1 is white and 0 is black for any hue");
     Chk(ColIs(Col(w2), 1, 1, 1, 1, 1e-6) && ColIs(Col(k2), 0, 0, 0, 1, 1e-6), "HSL lightness above 1 is white and below 0 is black (clamped)");
+  }
+  // values that are not numbers: the mode counts as 0 (RGB), the alpha as 1, an infinite hue as 0 (red)
+  {
+    Rig n("Combine Color");
+    n.Set(0, T("x")); n.Set(1, N(0.25)); n.Set(2, N(0.5)); n.Set(3, N(0.75)); n.Set(4, T("q"));
+    n.Solve();
+    Chk(ColIs(Col(n), 0.25, 0.5, 0.75, 1, 1e-6), "a mode and an alpha that are not numbers count as RGB and 1 (got " + ColText(Col(n)) + ")");
+    Rig inf("Combine Color");
+    inf.Set(0, I(1)); inf.Set(1, N(HUGE_VAL)); inf.Set(2, N(1)); inf.Set(3, N(1));
+    inf.Solve();
+    Chk(ColIs(Col(inf), 1, 0, 0, 1, 1e-6), "an infinite hue counts as 0: red (got " + ColText(Col(inf)) + ")");
   }
   // bad mode
   for (int bad : {3, -1, 7}) {

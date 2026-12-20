@@ -68,11 +68,10 @@ const SrgbSpace& Srgb() { static const SrgbSpace s; return s; }
 
 double SrgbEncode(double lin) { return lin <= 0.0031308 ? 12.92 * lin : 1.055 * std::pow(lin, 1.0 / 2.4) - 0.055; }
 
-// Linear RGB (any real values) to a display colour: each channel is clamped to [0,1] and encoded; `clipped` tells whether a clamp was needed.
-Colour LinearToColour(const double lin[3], double alpha, bool& clipped) {
+// Linear RGB (any real values) to a display colour: each channel is clamped to [0,1] and encoded; `clipped` (false on entry) is set when a clamp was needed.
+Colour LinearToColour(const double* lin, double alpha, bool& clipped) {
   const double eps = 1e-9;
   double e[3];
-  clipped = false;
   for (int i = 0; i < 3; ++i) {
     double v = lin[i];
     if (v < -eps || v > 1.0 + eps) clipped = true;

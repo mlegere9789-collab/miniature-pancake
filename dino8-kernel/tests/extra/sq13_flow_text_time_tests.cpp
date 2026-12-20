@@ -316,6 +316,20 @@ D8_EXTRA_TEST(Sq13FlowInterpolateDateBetweenTwoDates) {
   BothWays(one, "Interpolate Date typed", [&](Rig& x, const std::string& w) {
     Chk(x.Texts(0) == std::vector<std::string>{"2024-01-02T00:00:00"}, w + ": the midpoint of two days");
   });
+  // defaults: A 1970-01-01, B 1970-01-02, t 0.5 (the midpoint, noon of the first day); one default at a time
+  {
+    Rig d("Interpolate Date");
+    d.Solve();
+    Chk(d.Texts(0) == std::vector<std::string>{"1970-01-01T12:00:00"}, "nothing typed: the midpoint of 1970-01-01 and 1970-01-02 (got " + Show(d.Texts(0)) + ")");
+    Rig a("Interpolate Date");
+    a.Set(0, T("1970-01-03"));
+    a.Solve();
+    Chk(a.Texts(0) == std::vector<std::string>{"1970-01-02T12:00:00"}, "only A typed (1970-01-03): halfway to the default B 1970-01-02 is 1970-01-02T12:00:00 (got " + Show(a.Texts(0)) + ")");
+    Rig b("Interpolate Date");
+    b.Set(1, T("1970-01-03"));
+    b.Solve();
+    Chk(b.Texts(0) == std::vector<std::string>{"1970-01-02T00:00:00"}, "only B typed (1970-01-03): halfway from the default A 1970-01-01 is 1970-01-02T00:00:00 (got " + Show(b.Texts(0)) + ")");
+  }
   // invalid inputs
   const char* bad[] = {"2024-13-01", "garbage", "", "2023-02-29", "2024-01-01T24:00:00", "2024-01-01 12:00:00", "20240101", "2024-1-1"};
   for (const char* b : bad) {
