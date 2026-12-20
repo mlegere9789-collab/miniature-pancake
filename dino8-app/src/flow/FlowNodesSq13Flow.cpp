@@ -248,8 +248,8 @@ bool IsCasedLetter(unsigned c) {
 // ------------------------------------------------------------------------------------------------------------ date helpers
 // Days since 1970-01-01 of a proleptic Gregorian civil date, and the inverse (the algorithms of H. Hinnant, public domain).
 long long DaysFromCivil(long long y, int m, int d) {
-  y -= m <= 2;
-  const long long era = (y >= 0 ? y : y - 399) / 400;
+  y -= m <= 2;  // year 1 is the smallest valid year, so y stays at 0 or above and the era is plain division
+  const long long era = y / 400;
   const long long yoe = y - era * 400;
   const long long doy = (153LL * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
   const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
@@ -294,14 +294,15 @@ std::string DateText(long long seconds) {
   return b;
 }
 
-bool Digits(const std::string& s, size_t pos, size_t n, int& v) {
+bool Digits(const std::string& s, size_t pos, size_t n, int& out) {
   if (pos + n > s.size()) return false;
-  v = 0;
+  int v = 0;
   for (size_t i = 0; i < n; ++i) {
     const char ch = s[pos + i];
     if (ch < '0' || ch > '9') return false;
     v = v * 10 + (ch - '0');
   }
+  out = v;
   return true;
 }
 

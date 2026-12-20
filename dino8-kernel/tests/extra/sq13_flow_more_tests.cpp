@@ -11,6 +11,12 @@
 
 namespace {
 using namespace sq6n;
+
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -19,6 +25,7 @@ using namespace sq6n;
 // (3) the output has colour kind; (4) a wired colour (from Colour RGB) is passed on; (5) a change of the typed value changes the output (negative control: two different colours give different outputs).
 D8_EXTRA_TEST(Sq13FlowColorNodeIsAConstantColour) {
   Chk(InPalette("Color", "Blender Geometry", "Input"), "Color is in the palette under Blender Geometry > Input");
+  Chk(Documented("Color"), "Color carries a description in the palette");
   const Colour cols[] = {{0.25f, 0.5f, 0.75f, 0.125f}, {1.5f, 0.f, 0.f, 1.f}, {0.f, 0.f, 0.f, 0.f}, {0.2f, 0.4f, 0.6f, 0.8f}};
   for (const Colour& c : cols) {
     Rig r("Color");
@@ -55,6 +62,7 @@ D8_EXTRA_TEST(Sq13FlowColorNodeIsAConstantColour) {
 // (12345 gives the hash of "12345" = 0x43C2C0D8; 0 gives 0x350CA8AF); (4) equal values give equal hashes and different values (hello / Hello) different ones; (5) a list of values gives a list of hashes; (6) .dflow save.
 D8_EXTRA_TEST(Sq13FlowHashValueIsFnv1a32) {
   Chk(InPalette("Hash Value", "Blender Geometry", "Utilities"), "Hash Value is in the palette under Blender Geometry > Utilities");
+  Chk(Documented("Hash Value"), "Hash Value carries a description in the palette");
   struct Row { std::string s; long long h; };
   const std::vector<Row> rows = {{"", 2166136261LL}, {"a", 3826002220LL}, {"b", 3876335077LL}, {"foobar", 3214735720LL}, {"hello", 1335831723LL}, {"Hello", 4116459851LL}, {"a b", 279181810LL},
                                  {"The quick brown fox jumps over the lazy dog", 76545936LL}, {"\xC3\xA9", 513665217LL}, {"\xE6\x97\xA5\xE6\x9C\xAC", 2670128721LL}, {"\xF0\x9F\x98\x80", 866293256LL}, {"0", 890022063LL}, {"1", 873244444LL}};

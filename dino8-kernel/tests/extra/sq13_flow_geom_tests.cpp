@@ -10,6 +10,12 @@
 
 namespace {
 using namespace sq6n;
+
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
 const double kPi13 = 3.14159265358979323846;
 
 // Adds a generator node in front of input 0 of the node under test: its typed inputs are `vals` (port order), its output 0 is wired in.
@@ -44,6 +50,7 @@ Value Pl(double ox, double oy, double oz, Vector3d x, Vector3d y) {
 // (5) parallel axes (or a zero axis) have no normal: flagged, no output; (6) the node inverts the "Plane Normal" component (origin + normal -> plane): normals (1,2,2) -> (1/3,2/3,2/3), (0,0,-5) -> (0,0,-1), (-3,4,0) -> (-0.6,0.8,0) (hand: lengths 3 and 5); (7) a list of planes gives a list of normals in order; (8) .dflow save.
 D8_EXTRA_TEST(Sq13FlowPlaneNormalIsTheUnitCrossProduct) {
   Chk(InPalette("Plane.Normal", "Vector", "Plane"), "Plane.Normal is in the palette under Vector > Plane");
+  Chk(Documented("Plane.Normal"), "Plane.Normal carries a description in the palette");
   const double s = 1.0 / std::sqrt(2.0);
   struct Row { const char* name; Value plane; double nx, ny, nz; };
   const Row rows[] = {
@@ -120,6 +127,7 @@ D8_EXTRA_TEST(Sq13FlowPlaneNormalIsTheUnitCrossProduct) {
 // Tolerance 1e-12 relative (absolute 1e-12 x max(1, length)).
 D8_EXTRA_TEST(Sq13FlowVectorLengthIsEuclidean) {
   Chk(InPalette("Vector Length", "Vector", "Vector"), "Vector Length is in the palette under Vector > Vector");
+  Chk(Documented("Vector Length"), "Vector Length carries a description in the palette");
   struct Row { double x, y, z, len; };
   const Row rows[] = {{3, 4, 12, 13}, {1, 2, 2, 3}, {-3, -4, 0, 5}, {0, 0, 0, 0}, {0, 0, -7, 7}, {1, 1, 1, std::sqrt(3.0)}, {1e-9, 0, 0, 1e-9}, {1e6, 2e6, 2e6, 3e6},
                       {-7.5, 10, 0, 12.5}, {0, 6, 8, 10}, {2, 3, 6, 7}, {0.5, 0, 0, 0.5}, {-9, -12, 20, 25}, {5, -12, 0, 13}};
@@ -154,6 +162,7 @@ D8_EXTRA_TEST(Sq13FlowVectorLengthIsEuclidean) {
 // and through (1,0,0), (0,1,0), (-1,0,0): half circle pi; (6) a quadratic Bezier with controls (0,0,0), (1/2,0,0), (1,1,0) is the parabola y = x^2 on [0,1]: arc length sqrt(5)/2 + asinh(2)/4 (the antiderivative of sqrt(1 + 4x^2)); (7) a list of curves gives a list of lengths; (8) .dflow save.
 D8_EXTRA_TEST(Sq13FlowCurveLengthClosedForms) {
   Chk(InPalette("Curve Length", "Curve", "Analysis"), "Curve Length is in the palette under Curve > Analysis");
+  Chk(Documented("Curve Length"), "Curve Length carries a description in the palette");
   auto near_rel = [](double a, double b) { return std::fabs(a - b) <= 1e-9 * std::max(1.0, std::fabs(b)); };
   const double s = 1.0 / std::sqrt(2.0);
   const Value xy = Pl(0, 0, 0, Vector3d(1, 0, 0), Vector3d(0, 1, 0));
@@ -228,6 +237,7 @@ D8_EXTRA_TEST(Sq13FlowCurveLengthClosedForms) {
 // (3) a unit-square plane surface scaled 0.1 by 0.1: 0.01; (4) Plane Surface sizes of 0 give 0; (5) nothing connected: 0; (6) a list of surfaces gives a list of areas; (7) .dflow save.
 D8_EXTRA_TEST(Sq13FlowAreaOfSurfacesAndBoxes) {
   Chk(InPalette("Area", "Surface", "Analysis"), "Area is in the palette under Surface > Analysis");
+  Chk(Documented("Area"), "Area carries a description in the palette");
   const double s = 1.0 / std::sqrt(2.0);
   const Value xy = Pl(0, 0, 0, Vector3d(1, 0, 0), Vector3d(0, 1, 0));
   const Value tilted = Pl(1, 2, 3, Vector3d(1, 0, 0), Vector3d(0, s, s));

@@ -14,6 +14,21 @@
 namespace {
 using namespace sq6n;
 
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
+
+// Days since 1970-01-01 of a Gregorian date by the integer formula of Fliegel and Van Flandern (1968) for the Julian day number, JDN(1970-01-01) = 2440588.
+long long RefDays(long long Y, long long M, long long D) {
+  const long long t = (M - 14) / 12;
+  const long long jdn = (1461 * (Y + 4800 + t)) / 4 + (367 * (M - 2 - 12 * t)) / 12 - (3 * ((Y + 4900 + t) / 100)) / 4 + D - 32075;
+  return jdn - 2440588;
+}
+bool RefLeap(long long y) { return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0; }
+int RefMonthLength(long long y, int m) { static const int dm[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; return m == 2 && RefLeap(y) ? 29 : dm[m - 1]; }
+
 std::string Show(const std::vector<std::string>& v) {
   std::string s = "[";
   for (size_t i = 0; i < v.size(); ++i) s += (i ? "|" : "") + v[i];
@@ -32,6 +47,7 @@ std::string Show(const std::vector<std::string>& v) {
 // "a" e-acute euro "b" (1+2+3+1 bytes) searching "b": first 3 (byte offset 6); e-acute e-acute searching e-acute: 0 and 2; "abab" / "aba": 0 and 1 (the second a is already used).
 D8_EXTRA_TEST(Sq13FlowFindInStringLocatesAndCounts) {
   Chk(InPalette("Find in String", "Blender Geometry", "Text"), "Find in String is in the palette under Blender Geometry > Text");
+  Chk(Documented("Find in String"), "Find in String carries a description in the palette");
   const std::string kEacute = "\xC3\xA9", kEuro = "\xE2\x82\xAC", kNi = "\xE6\x97\xA5", kHon = "\xE6\x9C\xAC", kGo = "\xE8\xAA\x9E";
   struct Row { std::string s, q; long long first, count; };
   const std::vector<Row> rows = {
@@ -90,12 +106,13 @@ D8_EXTRA_TEST(Sq13FlowFindInStringLocatesAndCounts) {
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-BLENDER-CENSUS-0431 Slice String: take part of a string.
 // Clauses: (1) Length characters from character Position (Unicode code points, from 0); (2) a Position below 0 counts as 0 and one at or past the end gives ""; (3) a Length of 0 or less gives "", and a Length past the end stops at the end;
-// (4) defaults Position 0, Length 10; (5) multi-byte characters are never cut in the middle; (6) .dflow save.
+// (4) defaults Position 0, Length 10, also for a position or length that is not a number; (5) multi-byte characters are never cut in the middle; (6) .dflow save.
 // Oracle (counted by hand): "hello world" (11 chars): (0,5) "hello", (6,5) "world", (6,100) "world", (11,3) "", (20,3) "", (-3,2) "he", (4,3) "o w", (10,5) "d", (10,1) "d", (3,0) "", (3,-4) "";
 // "hello": (1,3) "ell", (4,1) "o", (5,1) "", (0,5) "hello", (0,6) "hello"; "" (0,5) ""; CJK 7 characters U+65E5 U+672C U+8A9E U+30C6 U+30AD U+30B9 U+30C8, (1,3) = characters 1..3; "a" e-acute euro "b": (1,2) e-acute euro, (2,5) euro "b", (3,1) "b", (0,1) "a";
 // emoji (4 bytes) between x and y: (1,1) the emoji; the 16-letter "abcdefghijklmnop" with only the string typed gives its first 10 letters "abcdefghij".
 D8_EXTRA_TEST(Sq13FlowSliceStringTakesCharacters) {
   Chk(InPalette("Slice String", "Blender Geometry", "Text"), "Slice String is in the palette under Blender Geometry > Text");
+  Chk(Documented("Slice String"), "Slice String carries a description in the palette");
   const std::string eac = "\xC3\xA9", eur = "\xE2\x82\xAC", emo = "\xF0\x9F\x98\x80";
   const std::string cjk = std::string("\xE6\x97\xA5") + "\xE6\x9C\xAC" + "\xE8\xAA\x9E" + "\xE3\x83\x86" + "\xE3\x82\xAD" + "\xE3\x82\xB9" + "\xE3\x83\x88";
   const std::string cjk13 = std::string("\xE6\x9C\xAC") + "\xE8\xAA\x9E" + "\xE3\x83\x86";
@@ -146,6 +163,11 @@ D8_EXTRA_TEST(Sq13FlowSliceStringTakesCharacters) {
   BothWays(d, "Slice String defaults", [&](Rig& x, const std::string& w) {
     Chk(x.Texts(0) == std::vector<std::string>{"abcdefghij"}, w + ": the first ten letters (got " + Show(x.Texts(0)) + ")");
   });
+  // a Position or Length that is not a number counts as its default (0 and 10)
+  Rig bad("Slice String");
+  bad.Set(0, T("abcdefghijklmnop")); bad.Set(1, T("z")); bad.Set(2, T("z"));
+  bad.Solve();
+  Chk(bad.Texts(0) == std::vector<std::string>{"abcdefghij"}, "a position and a length that are not numbers count as 0 and 10 (got " + Show(bad.Texts(0)) + ")");
   Rig e("Slice String");
   e.Set(0, T("abc"));
   e.Solve();
@@ -160,6 +182,7 @@ D8_EXTRA_TEST(Sq13FlowSliceStringTakesCharacters) {
 // a fractional year, month or day; (5) the day before 2000-03-01 is 2000-02-29 and before 1900-03-01 is 1900-02-28 (consecutive days differ by 1); (6) .dflow save.
 D8_EXTRA_TEST(Sq13FlowConstructDateIsCalendarCorrect) {
   Chk(InPalette("Construct Date", "Maths", "Time"), "Construct Date is in the palette under Maths > Time");
+  Chk(Documented("Construct Date"), "Construct Date carries a description in the palette");
   struct Row { long long y; int m, d; long long days; };
   const Row rows[] = {
       {1970,1,1,0LL}, {1969,12,31,-1LL}, {2000,1,1,10957LL}, {2000,2,28,11015LL}, {2000,2,29,11016LL}, {2000,3,1,11017LL}, {1900,2,28,-25509LL}, {1900,3,1,-25508LL},
@@ -218,6 +241,57 @@ D8_EXTRA_TEST(Sq13FlowConstructDateIsCalendarCorrect) {
     Chk(q.node->error.empty() && q.Items(0).size() == 1, "the last day of month " + std::to_string(m) + " of 2024 exists");
     Chk(!p.node->error.empty() && p.Items(0).empty(), "the day after the last of month " + std::to_string(m) + " of 2024 does not exist");
   }
+  // a year, month or day that is not a number counts as its default (1970, 1, 1)
+  {
+    Rig a("Construct Date"), b("Construct Date"), c("Construct Date");
+    a.Set(0, N(2024)); a.Set(1, T("x")); a.Set(2, N(15));
+    b.Set(0, T("y")); b.Set(1, N(3)); b.Set(2, N(4));
+    c.Set(0, N(2024)); c.Set(1, N(5)); c.Set(2, T("z"));
+    a.Solve(); b.Solve(); c.Solve();
+    Chk(a.Texts(0) == std::vector<std::string>{"2024-01-15T00:00:00"}, "a month that is not a number counts as 1 (got " + Show(a.Texts(0)) + ")");
+    Chk(b.Texts(0) == std::vector<std::string>{"1970-03-04T00:00:00"}, "a year that is not a number counts as 1970 (got " + Show(b.Texts(0)) + ")");
+    Chk(c.Texts(0) == std::vector<std::string>{"2024-05-01T00:00:00"}, "a day that is not a number counts as 1 (got " + Show(c.Texts(0)) + ")");
+  }
+  // the calendar over the whole range: the first and last day of every month of 120 years spread from 1 to 9999 (2880 dates), days from the JDN formula of Fliegel and Van Flandern
+  {
+    std::vector<Value> ys, ms, ds;
+    std::vector<long long> days;
+    std::vector<std::string> texts;
+    for (long long y = 1; y <= 9999; y += 83) {
+      for (int m = 1; m <= 12; ++m)
+        for (int which = 0; which < 2; ++which) {
+          const int d = which == 0 ? 1 : RefMonthLength(y, m);
+          ys.push_back(I(y)); ms.push_back(I(m)); ds.push_back(I(d));
+          days.push_back(RefDays(y, m, d));
+          char b[48];
+          std::snprintf(b, sizeof b, "%04lld-%02d-%02dT00:00:00", y, m, d);
+          texts.push_back(b);
+        }
+    }
+    Rig big("Construct Date");
+    big.FeedList(0, ys); big.FeedList(1, ms); big.FeedList(2, ds);
+    big.Solve();
+    const std::vector<std::string> t = big.Texts(0);
+    const std::vector<Value> dd = big.Items(1);
+    bool all_text = t.size() == texts.size(), all_days = dd.size() == days.size();
+    for (size_t i = 0; all_text && i < t.size(); ++i) all_text = t[i] == texts[i];
+    for (size_t i = 0; all_days && i < dd.size(); ++i) all_days = static_cast<long long>(dd[i].num) == days[i];
+    Chk(all_text, "all " + std::to_string(texts.size()) + " dates are written back with their own year, month and day");
+    Chk(all_days, "all " + std::to_string(days.size()) + " day counts equal the JDN formula");
+    // and the Date parameter reads those texts and writes the same texts (seconds = days x 86400)
+    Rig back("Date");
+    std::vector<Value> tv;
+    for (const std::string& x : texts) tv.push_back(T(x));
+    back.FeedList(0, tv);
+    back.Solve();
+    const std::vector<std::string> bt = back.Texts(0);
+    const std::vector<Value> bs = back.Items(1);
+    bool ok_t = bt.size() == texts.size(), ok_s = bs.size() == days.size();
+    for (size_t i = 0; ok_t && i < bt.size(); ++i) ok_t = bt[i] == texts[i];
+    for (size_t i = 0; ok_s && i < bs.size(); ++i) ok_s = static_cast<long long>(bs[i].num) == days[i] * 86400;
+    Chk(ok_t, "the Date parameter writes back the same 2880 texts");
+    Chk(ok_s, "the Date parameter's seconds are the JDN days x 86400 for all 2880 dates");
+  }
   // defaults: 1970-01-01
   Rig d("Construct Date");
   d.Solve();
@@ -231,6 +305,7 @@ D8_EXTRA_TEST(Sq13FlowConstructDateIsCalendarCorrect) {
 // (5) .dflow save; (6) defaults 00:00:00.
 D8_EXTRA_TEST(Sq13FlowConstructTimeComponents) {
   Chk(InPalette("Construct Time", "Maths", "Time"), "Construct Time is in the palette under Maths > Time");
+  Chk(Documented("Construct Time"), "Construct Time carries a description in the palette");
   struct Row { int h, m, s; const char* text; long long secs; };
   const Row rows[] = {{0, 0, 0, "00:00:00", 0}, {23, 59, 59, "23:59:59", 86399}, {12, 34, 56, "12:34:56", 45296}, {1, 2, 3, "01:02:03", 3723}, {9, 5, 7, "09:05:07", 32707},
                       {12, 0, 0, "12:00:00", 43200}, {0, 59, 0, "00:59:00", 3540}, {0, 0, 59, "00:00:59", 59}, {23, 0, 0, "23:00:00", 82800}, {10, 10, 10, "10:10:10", 36610}};
@@ -272,6 +347,7 @@ D8_EXTRA_TEST(Sq13FlowConstructTimeComponents) {
 // 0001-01-01 .. 9999-12-31T23:59:59 at 0.5 = 5000-07-02T12:00:00 (sum of the two second counts / 2 = 95633351999.5, rounded up).
 D8_EXTRA_TEST(Sq13FlowInterpolateDateBetweenTwoDates) {
   Chk(InPalette("Interpolate Date", "Maths", "Time"), "Interpolate Date is in the palette under Maths > Time");
+  Chk(Documented("Interpolate Date"), "Interpolate Date carries a description in the palette");
   struct Row { const char* a; const char* b; double t; const char* want; };
   const Row rows[] = {
       {"2024-01-01", "2024-01-03", 0.5, "2024-01-02T00:00:00"},
@@ -325,6 +401,10 @@ D8_EXTRA_TEST(Sq13FlowInterpolateDateBetweenTwoDates) {
     a.Set(0, T("1970-01-03"));
     a.Solve();
     Chk(a.Texts(0) == std::vector<std::string>{"1970-01-02T12:00:00"}, "only A typed (1970-01-03): halfway to the default B 1970-01-02 is 1970-01-02T12:00:00 (got " + Show(a.Texts(0)) + ")");
+    Rig tt("Interpolate Date");
+    tt.Set(0, T("2024-01-01")); tt.Set(1, T("2024-01-03")); tt.Set(2, T("x"));
+    tt.Solve();
+    Chk(tt.Texts(0) == std::vector<std::string>{"2024-01-02T00:00:00"}, "a t that is not a number counts as 0.5 (got " + Show(tt.Texts(0)) + ")");
     Rig b("Interpolate Date");
     b.Set(1, T("1970-01-03"));
     b.Solve();
@@ -356,6 +436,7 @@ D8_EXTRA_TEST(Sq13FlowInterpolateDateBetweenTwoDates) {
 // missing zero padding, a space instead of T, no seconds, a trailing Z, year 0000, empty text, digits only, letters; (5) .dflow save; (6) default 1970-01-01T00:00:00 with 0 seconds.
 D8_EXTRA_TEST(Sq13FlowDateParameterRoundTripsIso8601) {
   Chk(InPalette("Date", "Params", "Primitive"), "Date is in the palette under Params > Primitive");
+  Chk(Documented("Date"), "Date carries a description in the palette");
   struct Row { const char* iso; long long secs; };
   const Row rows[] = {{"2028-02-29T00:00:00", 1835395200LL}, {"2028-02-29T23:59:59", 1835481599LL}, {"1970-01-01T00:00:00", 0LL}, {"1969-12-31T23:59:59", -1LL}, {"2001-09-09T01:46:40", 1000000000LL},
                       {"2038-01-19T03:14:08", 2147483648LL}, {"0001-01-01T00:00:00", -62135596800LL}, {"9999-12-31T23:59:59", 253402300799LL}, {"1999-12-31T12:30:45", 946643445LL},

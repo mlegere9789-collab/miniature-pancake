@@ -17,6 +17,12 @@
 namespace {
 using namespace sq6n;
 
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
+
 // ------------------------------------------------------------------------------------------------ reference colour chain
 // The matrix from linear sRGB to XYZ, solved from the chromaticities with Cramer's rule: find S with  [xr/yr xg/yg xb/yb; 1 1 1; zr/yr zg/yg zb/yb] * S = white (X,Y,Z),
 // then the columns are scaled by S. The inverse is the adjugate over the determinant. White xy = (0.3127, 0.3290).
@@ -95,6 +101,7 @@ std::string ColText(const Colour& c) {
 // alpha 0 -> 0, alpha 191 -> 0.7490196. Negative controls: red and blue are not swapped (R=255 only gives (1,0,0)); a fractional channel 127.5 is half.
 D8_EXTRA_TEST(Sq13FlowColourRgbChannelsOver255) {
   Chk(InPalette("Colour RGB", "Display", "Colour"), "Colour RGB is in the palette under Display > Colour");
+  Chk(Documented("Colour RGB"), "Colour RGB carries a description in the palette");
   struct Row { double r, g, b, a; double er, eg, eb, ea; };
   const Row rows[] = {
       {255, 0, 0, 255, 1, 0, 0, 1},
@@ -149,6 +156,7 @@ D8_EXTRA_TEST(Sq13FlowColourRgbChannelsOver255) {
 // (7) the values survive the .dflow save. Negative controls: the XYZ of display (255,0,0) does not give (0,0,255) (channel order) and XYZ of mid grey is not the grey of the same number.
 D8_EXTRA_TEST(Sq13FlowColourXyzMatchesSrgb) {
   Chk(InPalette("Colour XYZ", "Display", "Colour"), "Colour XYZ is in the palette under Display > Colour");
+  Chk(Documented("Colour XYZ"), "Colour XYZ carries a description in the palette");
   const double lv[] = {0, 3, 8, 10, 11, 40, 128, 200, 255};
   int count = 0;
   for (int i = 0; i < 9; ++i) {
@@ -270,6 +278,7 @@ D8_EXTRA_TEST(Sq13FlowColourXyzMatchesSrgb) {
 // mid grey is not returned as 0.5 lightness.
 D8_EXTRA_TEST(Sq13FlowColourLabMatchesCie) {
   Chk(InPalette("Colour LAB", "Display", "Colour"), "Colour LAB is in the palette under Display > Colour");
+  Chk(Documented("Colour LAB"), "Colour LAB carries a description in the palette");
   const double lv[] = {0, 2, 5, 8, 15, 40, 90, 128, 200, 255};
   int count = 0;
   for (int i = 0; i < 10; ++i)
@@ -407,6 +416,7 @@ const HsRow kHsl[] = {  // h, s, l -> r, g, b
 // saturation clamps; (4) a mode other than 0, 1, 2 is flagged and gives no colour, a mode or alpha that is not a number counts as 0 / 1 and an infinite hue as 0; (5) every mode survives the .dflow save. Negative controls: HSV and HSL tables differ for the same triple (0.8, 0.6, 0.7), the mode is not ignored.
 D8_EXTRA_TEST(Sq13FlowCombineColorModes) {
   Chk(InPalette("Combine Color", "Blender Geometry", "Utilities"), "Combine Color is in the palette under Blender Geometry > Utilities");
+  Chk(Documented("Combine Color"), "Combine Color carries a description in the palette");
   // RGB
   {
     Rig r("Combine Color");
@@ -522,6 +532,7 @@ const SepRow kSep[] = {
 
 D8_EXTRA_TEST(Sq13FlowSeparateColorModes) {
   Chk(InPalette("Separate Color", "Blender Geometry", "Utilities"), "Separate Color is in the palette under Blender Geometry > Utilities");
+  Chk(Documented("Separate Color"), "Separate Color carries a description in the palette");
   Colour hdr; hdr.r = 2.f; hdr.g = 1.f; hdr.b = 0.f; hdr.a = 0.25f;
   {
     Rig r("Separate Color");

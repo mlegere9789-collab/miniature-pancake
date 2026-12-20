@@ -11,6 +11,12 @@
 namespace {
 using namespace sq6n;
 
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
+
 const double kTwoPi = 6.283185307179586476925286766559;
 const double kPiV = 3.14159265358979323846;
 
@@ -41,6 +47,7 @@ Value PlaneOf(double ox, double oy, double oz, Vector3d x, Vector3d y) {
 // An origin offset does not change vectors. Negative control: the unsigned angle of Y to X in the plane would be pi/2, the signed one is 3 pi/2.
 D8_EXTRA_TEST(Sq13FlowAngleWithPlaneIsSigned) {
   Chk(InPalette("Angle", "Vector", "Vector"), "Angle is in the palette under Vector > Vector");
+  Chk(Documented("Angle"), "Angle carries a description in the palette");
   const Value xy = PlaneOf(0, 0, 0, Vector3d(1, 0, 0), Vector3d(0, 1, 0));
   const Value flipped = PlaneOf(0, 0, 0, Vector3d(1, 0, 0), Vector3d(0, -1, 0));
   const Value big = PlaneOf(7, -3, 2, Vector3d(2, 0, 0), Vector3d(0, 3, 0));
@@ -186,6 +193,7 @@ D8_EXTRA_TEST(Sq13FlowModifiersApplyInOrderAndAreSaved) {
 // puts its items into the branch of the path text given ({3;1;4} -> branch 3;1;4), flags a bad path and keeps {0} without one; (6) .dflow save. Negative controls: comma is not a separator; {1;2} and {2;1} are different paths.
 D8_EXTRA_TEST(Sq13FlowPathTextFormatAndParser) {
   Chk(InPalette("Construct Path", "Sets", "Tree") && InPalette("Deconstruct Path", "Sets", "Tree"), "Construct Path and Deconstruct Path are in the palette under Sets > Tree");
+  Chk(Documented("Construct Path"), "Construct Path carries a description in the palette");
   const std::vector<std::vector<long long>> paths = {{0}, {5}, {0, 1, 3}, {2, 0, 7}, {10, 20}, {1000000}, {1000000000}, {0, 0, 0, 0}, {9, 8, 7, 6, 5, 4, 3, 2, 1, 0}, {123456789, 1}, {1, 2}, {2, 1}, {12, 3}, {1, 23}, {100, 0}, {0, 100},
                                                      {3, 1, 4, 1, 5, 9, 2, 6}, {7, 7}, {42}, {99, 100, 101}};
   auto want_text = [](const std::vector<long long>& p) {
