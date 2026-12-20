@@ -1000,7 +1000,7 @@ D8_EXTRA_TEST(Sq6GeoUntrimBorderRemovesTheExteriorTrimAndKeepsEveryHole) {
   d8test::Check(bare.RemoveOuterTrim(0) == Result::Ok && bare.raw().IsValid() && std::fabs(bare.Area() - whole0) < 1e-6, "H7: a face without a hole becomes the whole rectangle");
   const LiveCounts after0 = CountLive(bare);
   d8test::Check(after0.outer == 1 && after0.inner == 0 && after0.trims == 4 && after0.edges == 4 && after0.vertices == 4, "H7: and has 4 trims, 4 edges and 4 vertices");
-  d8test::Check(one.RemoveOuterTrim(0) == Result::Ok && std::fabs(one.Area() - (whole - 1.0)) < 1e-6 && CountLive(one).edges == 8, "H7: a second call changes nothing");
+  d8test::Check(one.RemoveOuterTrim(0) == Result::NoOpAlreadySatisfied && std::fabs(one.Area() - (whole - 1.0)) < 1e-6 && CountLive(one).edges == 8 && one.raw().IsValid(), "H7: a second call changes nothing and reports NoOpAlreadySatisfied (the outer loop already is the natural boundary)");
   Brep box = Brep::BoxWelded(0, 0, 0, 4, 2, 2);
   d8test::Check(box.RemoveOuterTrim(0) == Result::Failed && box.raw().IsValid() && box.raw().IsSolid() && std::fabs(box.Volume() - 16.0) < 1e-9, "H7: an outer loop shared with a neighbouring face is refused and the box is untouched");
   bool threw = false;
