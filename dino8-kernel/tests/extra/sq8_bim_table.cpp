@@ -95,6 +95,11 @@ D8_EXTRA_TEST(Sq8BimTableCellFormulas) {
   const bool first = Num(c, "C1", 3.0) && Num(c, "D1", 5.0);
   c.Set("A1", "10");
   d8test::Check(first && Num(c, "C1", 12.0) && Num(c, "D1", 23.0), "table: a chain of formulas follows the edited cell: 3, then 12; a cell reached twice (B1 and through C1) is not a cycle: 5, then 23");
+  // typed content
+  Table ty(20, 6);
+  ty.Set("A1", "1e3"); ty.Set("A2", "12abc"); ty.Set("A3", "-5"); ty.Set("A4", "0.25"); ty.Set("A5", "x"); ty.Set("A6", "0x10");
+  ty.Set("B1", "7"); ty.Set("B1", "");
+  d8test::Check(Num(ty, "A1", 1000.0) && ty.Value("A2").kind == CellValue::Text && ty.Value("A2").text == "12abc" && Num(ty, "A3", -5.0) && Num(ty, "A4", 0.25) && ty.Value("A5").kind == CellValue::Text && ty.Value("A6").kind == CellValue::Text && ty.Value("B1").kind == CellValue::Empty, "table: typed content: 1e3, -5 and 0.25 are numbers; 12abc, x and 0x10 are text; an emptied cell is empty");
   // formats
   Table f(20, 6);
   f.Set("A1", "=2/3");

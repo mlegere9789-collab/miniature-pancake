@@ -71,6 +71,7 @@ D8_EXTRA_TEST(Sq8BimProjectUnitsRoundingSymbols) {
   r.Set(Q::Length, F("ft", 3));
   d8test::Check(!r.Set(Q::Length, F("m2", 2)) && !r.Set(Q::Length, F("ft", 9)) && !r.Set(Q::Length, F("ft", -1)) && !r.Set(Q::Length, F("ft", 2, -1.0)) && !r.Set(Q::Slope, F("m", 2)) && !r.Set(Q::Angle, F("percent", 2)) && !r.Set(Q::Currency, F("nosuch", 2)),
                 "project units: a wrong unit, 9 or -1 decimals, a negative rounding or an unknown unit is refused");
+  d8test::Check(!r.Set(Q::Length, F("ft", 2, std::nan(""))) && !r.Set(Q::Length, F("ft", 2, INFINITY)) && r.Get(Q::Length).decimals == 3, "project units: a rounding that is not a finite number is refused");
   d8test::Check(r.Get(Q::Length).unit == "ft" && r.Get(Q::Length).decimals == 3 && r.Show(Q::Length, 1.0) == "3.281 ft", "project units: a refused format leaves the previous one");
   d8test::Check(r.Set(Q::Length, F("m", 0)) && r.Set(Q::Length, F("m", 8)) && r.Show(Q::Length, 1.0) == "1.00000000 m", "project units: 0 and 8 decimals are accepted");
 }
@@ -97,6 +98,7 @@ D8_EXTRA_TEST(Sq8BimDisciplineUnits) {
   d8test::Check(d.Show("HVAC", Q::Length, 2.5) == "250.0 cm" && d.Show("Structural", Q::Length, 2.5) == "2500 mm" && d.Show("Architecture", Q::Length, 2.5) == "8.20 ft", "discipline units: changing HVAC to cm changes only HVAC");
   // defaults and refusals
   d8test::Check(d.Show("Lighting", Q::Length, 2.5) == "2.50 m" && d.Show("Piping", Q::Length, 2.5) == "2.50 m", "discipline units: an unset discipline or quantity shows the default metres");
+  d8test::Check(d.Show("Lighting", Q::Area, 3.0) == "3.00 m2" && d.Show("Lighting", Q::Volume, 0.5) == "0.50 m3" && d.Show("Lighting", Q::Angle, kPi / 2.0) == "90.00" + deg && d.Show("Lighting", Q::Slope, 0.02) == "2.00%" && d.Show("Lighting", Q::Currency, 5.0) == "$5.00" && d.Show("Lighting", Q::Number, 2.0) == "2.00" && d.Show("Lighting", Q::Layout, 0.0254) == "25 mm", "discipline units: the defaults of an unset discipline are metres, m2, m3, degrees, percent, dollars, 2 decimals and millimetres on sheets");
   d8test::Check(!d.Set("Structural", Q::Length, F("m2", 2)) && !d.Set("", Q::Length, F("m", 2)) && !d.Set("Structural", Q::Length, F("m", 12)) && d.Show("Structural", Q::Length, 2.5) == "2500 mm", "discipline units: refused formats and an empty discipline change nothing");
 }
 
@@ -135,6 +137,7 @@ D8_EXTRA_TEST(Sq8BimWorkingUnitsSeparate) {
   d8test::Check(p.working.Parse(Q::Length, "120cm", v) && Near(v, 1.2, 1e-12) && p.working.Parse(Q::Length, " 5 in ", v) && Near(v, 0.127, 1e-12), "working units: input with its own unit: 120cm = 1.2 m, 5 in = 0.127 m");
   d8test::Check(!p.working.Parse(Q::Length, "3 m2", v) && !p.working.Parse(Q::Length, "abc", v) && !p.working.Parse(Q::Length, "", v) && !p.working.Parse(Q::Length, "3 parsecs", v) && !p.working.Parse(Q::Length, "0x10", v), "working units: an area unit, text, nothing, an unknown unit or hex is not a length");
   d8test::Check(p.working.Parse(Q::Layout, "3 ft", v) && Near(v, 0.9144, 1e-12) && p.working.Parse(Q::Layout, "2", v) && Near(v, 0.0508, 1e-12), "working units: a sheet length takes model units, a bare number its layout unit (inches): 2 -> 0.0508 m");
+  d8test::Check(!p.working.Parse(Q::Slope, "2", v) && !p.working.Parse(Q::Currency, "5", v), "working units: slope and currency are not typed in working units");
   d8test::Check(p.working.Parse(Q::Angle, "100", v) && Near(v, kPi / 2.0, 1e-12) && p.working.Parse(Q::Angle, "90 deg", v) && Near(v, kPi / 2.0, 1e-12) && !p.working.Parse(Q::Angle, "90 m", v), "working units: angle input 100 gon = pi/2, 90 deg = pi/2");
   d8test::Check(p.working.Parse(Q::Area, "10.7639", v) && Near(v, 10.7639 * 0.09290304, 1e-12) && p.working.Parse(Q::Number, "3.5", v) && Near(v, 3.5, 1e-15), "working units: area input in ft2 and unitless input");
   // metres to feet: the model does not move

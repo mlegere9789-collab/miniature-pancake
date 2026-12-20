@@ -2,6 +2,7 @@
 // include/dino8/kernel/bim8_misc.h. Expected values are closed forms, a separate calendar computation written in this file (the public
 // days-from-civil algorithm), or numbers worked out by hand in the comment above each test.
 #include <cmath>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -98,6 +99,20 @@ D8_EXTRA_TEST(Sq8BimPlotScale) {
   d8test::Check(!s50 || !Near(PaperLengthStandard(10.0, "mm", *s50), PaperLengthStandard(10.0, "m", *s50), 1.0), "plot scale: ten units are 0.2 mm in a millimetre drawing and 200 mm in a metre drawing");
   const auto s11 = StandardScale("1:1"), s21 = StandardScale("2:1"), s100 = StandardScale("1:100");
   d8test::Check(s11 && s21 && s100 && Near(PaperLengthStandard(1.0, "in", *s11), 25.4, 1e-12) && Near(PaperLengthStandard(10.0, "mm", *s21), 20.0, 1e-12) && Near(PaperLengthStandard(10.0, "m", *s100), 100.0, 1e-9), "plot scale: 1:1 in inches is 25.4 mm per unit, 2:1 doubles, 1:100 halves 1:50");
+  {
+    // every metric scale name "a:b" has paper a and real b; the inch scales 1", 1/2", 1/4", 1/8" = 1'-0" are 1/12, 1/24, 1/48, 1/96
+    const char* names[] = {"1:1", "1:2", "1:5", "1:10", "1:20", "1:50", "1:100", "1:200", "1:500", "2:1", "10:1"};
+    bool all = true;
+    for (const char* nm : names) {
+      const auto sc = StandardScale(nm);
+      const std::string t = nm;
+      const double a = std::atof(t.substr(0, t.find(':')).c_str()), b = std::atof(t.substr(t.find(':') + 1).c_str());
+      all = all && sc && Near(sc->paper_mm / sc->real_mm, a / b, 1e-12);
+    }
+    d8test::Check(all, "plot scale: every metric scale name a:b has the ratio a / b");
+    const auto i1 = StandardScale("1\" = 1'-0\""), i2 = StandardScale("1/2\" = 1'-0\""), i4 = StandardScale("1/4\" = 1'-0\""), i8 = StandardScale("1/8\" = 1'-0\"");
+    d8test::Check(i1 && i2 && i4 && i8 && Near(i1->paper_mm / i1->real_mm, 1.0 / 12.0, 1e-12) && Near(i2->paper_mm / i2->real_mm, 1.0 / 24.0, 1e-12) && Near(i4->paper_mm / i4->real_mm, 1.0 / 48.0, 1e-12) && Near(i8->paper_mm / i8->real_mm, 1.0 / 96.0, 1e-12), "plot scale: the inch-per-foot scales are 1/12, 1/24, 1/48 and 1/96");
+  }
   const auto q4 = StandardScale("1/4\" = 1'-0\""), q8 = StandardScale("1/8\" = 1'-0\""), q1 = StandardScale("1\" = 1'-0\"");
   d8test::Check(q4 && Near(PaperLengthStandard(12.0, "ft", *q4), 76.2, 1e-9) && Near(PaperLengthStandard(144.0, "in", *q4), 76.2, 1e-9), "plot scale: 1/4 in = 1 ft plots 12 ft at 76.2 mm in feet and in inches");
   d8test::Check(q8 && q1 && Near(PaperLengthStandard(12.0, "ft", *q8), 38.1, 1e-9) && Near(PaperLengthStandard(12.0, "ft", *q1), 304.8, 1e-9), "plot scale: 1/8 in = 1 ft gives 38.1 mm, 1 in = 1 ft gives 304.8 mm for 12 ft");

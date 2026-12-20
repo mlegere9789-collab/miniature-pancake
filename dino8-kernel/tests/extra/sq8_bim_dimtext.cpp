@@ -44,6 +44,10 @@ D8_EXTRA_TEST(Sq8BimDimStylePrimaryUnits) {
   s.dimlunit = 4;
   s.dimdec = 2;
   d8test::Check(LinearText(s, 30.5) == "2'-6 1/2\"", "dim primary: architectural 30.5 in with quarter-inch precision is 2'-6 1/2\"");
+  s.dimdec = 4;
+  d8test::Check(LinearText(s, 30.3125) == "2'-6 5/16\"", "dim primary: architectural 30.3125 in with 1/16 in precision is 2'-6 5/16\"");
+  s.dimdec = 2;
+  d8test::Check(LinearText(s, 30.3125) == "2'-6 1/4\"", "dim primary: architectural 30.3125 in with 1/4 in precision is 2'-6 1/4\" (121.25 quarters round to 121)");
   s.dimlunit = 3;
   s.dimdec = 1;
   d8test::Check(LinearText(s, 30.5) == "2'-6.5\"", "dim primary: engineering 30.5 in with 1 decimal is 2'-6.5\"");
@@ -92,6 +96,7 @@ D8_EXTRA_TEST(Sq8BimDimStylePrimaryUnits) {
   a.dimadec = 2;
   d8test::Check(AngularText(a, 45.5) == "45.50" + kDeg, "dim angular: decimal degrees 45.5 with 2 decimals");
   const double dms = 45.0 + 30.0 / 60.0 + 15.0 / 3600.0;
+  d8test::Check(AngularText(a, -45.5) == "-45.50" + kDeg, "dim angular: a negative angle keeps its sign");
   a.dimaunit = 1;
   a.dimadec = 0;
   d8test::Check(AngularText(a, dms) == "46" + kDeg && AngularText(a, 30.5) == "31" + kDeg, "dim angular: DMS with precision 0 is whole degrees (45.504 -> 46, 30.5 -> 31)");
