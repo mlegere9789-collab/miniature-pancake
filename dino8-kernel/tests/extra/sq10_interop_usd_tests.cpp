@@ -339,6 +339,8 @@ D8_EXTRA_TEST(Sq10InteropUsdRefusals) {
       {"tuples of 2 and 4 numbers that add up to whole points", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0),(0,1,0,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"a non-number coordinate", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,zero,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"a non-number index", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, x]\n}\n"},
+      {"a non-number after valid indices", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2, x]\n}\n"},
+      {"a non-number after valid counts", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3, y]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"counts claim more indices", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3, 3]\n int[] faceVertexIndices = [0, 1, 2]\n}\n"},
       {"counts claim fewer indices", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [3]\n int[] faceVertexIndices = [0, 1, 2, 0, 1, 2]\n}\n"},
       {"a count of 2", hdr + "def Mesh \"m\" {\n point3f[] points = [(0,0,0),(1,0,0),(0,1,0)]\n int[] faceVertexCounts = [2]\n int[] faceVertexIndices = [0, 1]\n}\n"},
