@@ -224,6 +224,29 @@ D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
     const auto R = EulerXYZ(e.point.x, e.point.y, e.point.z);
     Chk(std::fabs(R[0][0] - 1) < 1e-6 && std::fabs(R[1][1] + 1) < 1e-6 && std::fabs(R[2][2] + 1) < 1e-6, "the -Z square's Rotation is the half turn about X (matrix diag(1,-1,-1))");
   }
+  // degenerate input: a zero-area face and a zero-length edge contribute nothing and do not stop the faces and corners after them.
+  //  (a) vertices (0,0,0) (1,0,0) (2,0,0) (0,1,0), faces [0 1 2] (collinear, zero area) and [0 3 1] ((0,1,0) x (1,0,0) = (0,0,-1)): vertices 0, 1 and 3 have Normal -Z, vertex 2 only
+  //      belongs to the zero-area face and gets +Z; Tangent (1,0,0) everywhere (X is already perpendicular to a Z normal).
+  //  (b) quad [0 1 2 3] with vertices (0,0,0) (0,1,0) (0,1,0) (1,0,0): the Newell z sum is (0-1)(1+0) = -1 so the face normal is -Z; the corners at vertices 0 and 3 have angles 90 and 45
+  //      degrees, the two coincident vertices have a zero-length edge and no corner angle: vertices 0 and 3 get Normal -Z.
+  {
+    Solid a; a.name = "zero-area face first"; a.v = {{0, 0, 0}, {1, 0, 0}, {2, 0, 0}, {0, 1, 0}}; a.f = {{0, 1, 2}, {0, 3, 1}};
+    Rig r("Mesh to Points");
+    r.Feed(0, L({MeshValue(a)}));
+    r.Solve();
+    const std::vector<Value> nrm = r.Items(1), tan = r.Items(2);
+    bool ok = nrm.size() == 4 && tan.size() == 4;
+    const double want_z[4] = {-1, -1, 1, -1};
+    for (size_t i = 0; ok && i < 4; ++i) ok = std::fabs(nrm[i].point.x) < 1e-6 && std::fabs(nrm[i].point.y) < 1e-6 && std::fabs(nrm[i].point.z - want_z[i]) < 1e-6 && std::fabs(tan[i].point.x - 1) < 1e-6;
+    Chk(ok, "a zero-area face first: Normals -Z, -Z, +Z (only the zero-area face), -Z and Tangent (1,0,0) at all four vertices");
+    Solid b; b.name = "zero-length edge"; b.v = {{0, 0, 0}, {0, 1, 0}, {0, 1, 0}, {1, 0, 0}}; b.f = {{0, 1, 2, 3}};
+    Rig q("Mesh to Points");
+    q.Feed(0, L({MeshValue(b)}));
+    q.Solve();
+    const std::vector<Value> nq = q.Items(1);
+    Chk(nq.size() == 4 && std::fabs(nq[0].point.z + 1) < 1e-6 && std::fabs(nq[3].point.z + 1) < 1e-6 && std::fabs(nq[0].point.x) < 1e-6 && std::fabs(nq[3].point.y) < 1e-6,
+        "a quad with a zero-length edge: the corners at vertices 0 and 3 still give Normal -Z (a degenerate corner does not stop the later corners)");
+  }
   // negative controls: the cube's corner normals are not along an axis, and the +Z and -Z squares have opposite normals
   {
     Rig a("Mesh to Points"), b("Mesh to Points");
