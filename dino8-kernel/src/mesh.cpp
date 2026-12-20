@@ -1831,6 +1831,24 @@ bool AllMeshVerticesFinite(const ON_Mesh& m) {
   }
   return true;
 }
+
+// SQ8 interop: the shortest decimal text that reads back as exactly the single-precision value `v` (at most 9 significant digits). The
+// ASCII exporters used to stream floats with the C++ default of 6 significant digits, which moved a vertex at 12345.678 to 12345.7 (a
+// 0.02-unit error, 0.2 mm on a millimetre model). Written the way gltf.cpp's AppendFloat is (std::to_chars for float is missing from
+// older standard libraries): the precision is searched with snprintf / strtof; a ',' decimal separator from a changed C locale is repaired.
+std::string FloatText(double value) {
+  const float v = static_cast<float>(value);
+  if (v == 0.0f) return "0";  // also -0
+  char buf[64];
+  for (int prec = 1; prec <= 9; ++prec) {
+    std::snprintf(buf, sizeof(buf), "%.*g", prec, static_cast<double>(v));
+    if (std::strtof(buf, nullptr) == v) break;
+  }
+  for (char* p = buf; *p; ++p) {
+    if (*p == ',') *p = '.';
+  }
+  return buf;
+}
 }  // namespace
 
 Result Mesh::SaveObj(const std::string& path) const {
@@ -1842,17 +1860,17 @@ Result Mesh::SaveObj(const std::string& path) const {
 
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
-    out << "v " << v.x << ' ' << v.y << ' ' << v.z << '\n';
+    out << "v " << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z) << '\n';
   }
   const std::vector<Vector3d> normals = ComputeVertexNormals();
   for (const Vector3d& n : normals) {
-    out << "vn " << n.x << ' ' << n.y << ' ' << n.z << '\n';
+    out << "vn " << FloatText(n.x) << ' ' << FloatText(n.y) << ' ' << FloatText(n.z) << '\n';
   }
   const bool has_uvs = HasTextureCoordinates();
   if (has_uvs) {
     for (int i = 0; i < mesh_.m_V.Count(); ++i) {
       const Point2d uv = TextureCoordinateAt(i);
-      out << "vt " << uv.x << ' ' << uv.y << '\n';
+      out << "vt " << FloatText(uv.x) << ' ' << FloatText(uv.y) << '\n';
     }
   }
   // Per-face group / material names (set by LoadObj() from `g` / `o` / `usemtl`, or by SetFaceGroupNames() /
@@ -2230,11 +2248,11 @@ Result Mesh::SaveStl(const std::string& path) const {
   auto write_facet = [&out](const ON_3fPoint& a, const ON_3fPoint& b, const ON_3fPoint& c) {
     ON_3dVector normal = ON_3dVector::CrossProduct(ON_3dVector(b - a), ON_3dVector(c - a));
     normal.Unitize();
-    out << "facet normal " << normal.x << ' ' << normal.y << ' ' << normal.z << '\n';
+    out << "facet normal " << FloatText(normal.x) << ' ' << FloatText(normal.y) << ' ' << FloatText(normal.z) << '\n';
     out << "outer loop\n";
-    out << "vertex " << a.x << ' ' << a.y << ' ' << a.z << '\n';
-    out << "vertex " << b.x << ' ' << b.y << ' ' << b.z << '\n';
-    out << "vertex " << c.x << ' ' << c.y << ' ' << c.z << '\n';
+    out << "vertex " << FloatText(a.x) << ' ' << FloatText(a.y) << ' ' << FloatText(a.z) << '\n';
+    out << "vertex " << FloatText(b.x) << ' ' << FloatText(b.y) << ' ' << FloatText(b.z) << '\n';
+    out << "vertex " << FloatText(c.x) << ' ' << FloatText(c.y) << ' ' << FloatText(c.z) << '\n';
     out << "endloop\n";
     out << "endfacet\n";
   };
@@ -2624,6 +2642,9 @@ void WriteBinaryScalar(std::ostream& out, T value, bool big_endian) {
 }  // namespace
 
 Result Mesh::SavePly(const std::string& path, bool binary, bool big_endian) const {
+  // SQ8 interop: like SaveObj / SaveStl / SaveStlBinary, a non-finite coordinate is refused before anything is written (the NaN used
+  // to reach the file as the text "nan" or as NaN bytes, which LoadPly and other readers then reject).
+  if (!AllMeshVerticesFinite(mesh_)) return Result::Failed;
   // Binary mode throughout: a no-op difference for the ASCII payload (the
   // '\n' bytes written below are already exactly what text mode would
   // translate to on any platform this kernel builds for), but required
@@ -2696,10 +2717,10 @@ Result Mesh::SavePly(const std::string& path, bool binary, bool big_endian) cons
         }
       }
     } else {
-      out << p.x << ' ' << p.y << ' ' << p.z << ' ' << n.x << ' ' << n.y << ' ' << n.z;
+      out << FloatText(p.x) << ' ' << FloatText(p.y) << ' ' << FloatText(p.z) << ' ' << FloatText(n.x) << ' ' << FloatText(n.y) << ' ' << FloatText(n.z);
       if (has_uvs) {
         const Point2d uv = TextureCoordinateAt(i);
-        out << ' ' << uv.x << ' ' << uv.y;
+        out << ' ' << FloatText(uv.x) << ' ' << FloatText(uv.y);
       }
       if (has_colors) {
         const Color c = VertexColorAt(i);
