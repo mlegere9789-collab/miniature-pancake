@@ -317,6 +317,17 @@ bool IntOf(const Json* j, int64_t& out) {
 
 float Clamp01(double v) { return static_cast<float>(std::min(1.0, std::max(0.0, v))); }
 
+// sRGB transfer function (IEC 61966-2-1): the 8-bit vertex colours of a Mesh are display (sRGB) values, glTF COLOR_0 is linear.
+double Srgb8ToLinear(unsigned char c) {
+  const double v = c / 255.0;
+  return v <= 0.04045 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4);
+}
+unsigned char LinearToSrgb8(double l) {
+  l = std::min(1.0, std::max(0.0, std::isfinite(l) ? l : 0.0));
+  const double v = l <= 0.0031308 ? l * 12.92 : 1.055 * std::pow(l, 1.0 / 2.4) - 0.055;
+  return static_cast<unsigned char>(std::lround(std::min(1.0, std::max(0.0, v)) * 255.0));
+}
+
 // One material object of the file. A term of the wrong type or length keeps the specification's default.
 GltfMaterial ParseMaterial(const Json& m) {
   GltfMaterial out;
@@ -341,6 +352,8 @@ GltfMaterial ParseMaterial(const Json& m) {
 struct Primitive {  // one triangle primitive, in its mesh's own space
   std::vector<float> verts;    // x y z ...
   std::vector<float> normals;  // x y z ..., empty or one per vertex
+  std::vector<float> uvs;      // u v ... as the file has them (glTF's origin is the top left), empty or one per vertex
+  std::vector<float> colors;   // r g b ... linear, empty or one per vertex
   std::vector<int32_t> tris;   // a b c ...
   int64_t material = -1;
 };
@@ -427,6 +440,14 @@ struct Reader {
     return &(buffers[index] = std::move(data));
   }
 
+  // The `type` string of accessor `index` ("" when there is no such accessor).
+  std::string AccessorType(int64_t index) {
+    const Json* as = Arr("accessors");
+    if (!as || index < 0 || static_cast<size_t>(index) >= as->a.size() || !as->a[static_cast<size_t>(index)].IsObj()) return "";
+    const Json* type = as->a[static_cast<size_t>(index)].Get("type");
+    return type && type->IsStr() ? type->s : "";
+  }
+
   // Reads accessor `index` into `out` as doubles, `components` per element (1 for SCALAR, 3 for VEC3); the accessor's type must match.
   // `float_or_normalized`: the values must be real numbers (float, or integers marked `normalized`), as a unit normal has to be.
   bool Accessor(int64_t index, int components, std::vector<double>& out, bool float_or_normalized = false) {
@@ -435,7 +456,7 @@ struct Reader {
     const Json& a = as->a[static_cast<size_t>(index)];
     if (a.Get("sparse")) return false;
     const Json* type = a.Get("type");
-    const char* want = components == 1 ? "SCALAR" : "VEC3";
+    const char* want = components == 1 ? "SCALAR" : components == 2 ? "VEC2" : components == 3 ? "VEC3" : "VEC4";
     if (!type || !type->IsStr() || type->s != want) return false;
     int64_t comp_type = 0, count = 0, view_index = -1, acc_off = 0;
     if (!IntOf(a.Get("componentType"), comp_type) || !IntOf(a.Get("count"), count) || count < 0) return false;
@@ -514,6 +535,18 @@ struct Reader {
           int64_t na = 0;
           if (!IntOf(nj, na) || !Accessor(na, 3, nrm, /*float_or_normalized=*/true) || nrm.size() != pos.size()) return false;
         }
+        std::vector<double> uv, col;
+        int col_components = 3;
+        if (const Json* tj = attrs->Get("TEXCOORD_0")) {
+          int64_t ta = 0;
+          if (!IntOf(tj, ta) || !Accessor(ta, 2, uv, /*float_or_normalized=*/true) || uv.size() / 2 != nv) return false;
+        }
+        if (const Json* cj = attrs->Get("COLOR_0")) {
+          int64_t ca = 0;
+          if (!IntOf(cj, ca)) return false;
+          col_components = AccessorType(ca) == "VEC4" ? 4 : 3;
+          if (!Accessor(ca, col_components, col, /*float_or_normalized=*/true) || col.size() / static_cast<size_t>(col_components) != nv) return false;
+        }
         std::vector<int64_t> idx;
         if (const Json* ij = p.Get("indices")) {
           int64_t ia = 0;
@@ -548,6 +581,10 @@ struct Reader {
         for (double d : pos) prim.verts.push_back(static_cast<float>(d));
         prim.normals.reserve(nrm.size());
         for (double d : nrm) prim.normals.push_back(static_cast<float>(d));
+        for (double d : uv) prim.uvs.push_back(static_cast<float>(d));
+        for (size_t c = 0; c < col.size(); c += static_cast<size_t>(col_components)) {  // the alpha of a VEC4 is not kept
+          for (int k = 0; k < 3; ++k) prim.colors.push_back(static_cast<float>(col[c + static_cast<size_t>(k)]));
+        }
         if (const Json* mj = p.Get("material")) {
           int64_t mi = -1;
           if (!IntOf(mj, mi) || !mats || mi < 0 || static_cast<size_t>(mi) >= mats->a.size() || !mats->a[static_cast<size_t>(mi)].IsObj()) return false;
@@ -757,6 +794,26 @@ Result SaveGltfModel(const std::string& path, const GltfModel& model, const Gltf
       }
     }
     const bool has_normals = bin.size() > nrm_offset;
+    const size_t uv_offset = bin.size();
+    const bool has_uvs = part.mesh.HasTextureCoordinates();
+    if (has_uvs) {
+      for (int i = 0; i < nv; ++i) {
+        const Point2d t = part.mesh.TextureCoordinateAt(i);
+        if (!std::isfinite(t.x) || !std::isfinite(t.y)) return Result::Failed;
+        PutF32(bin, static_cast<float>(t.x));
+        PutF32(bin, static_cast<float>(1.0 - t.y));  // glTF's v runs down from the top of the image
+      }
+    }
+    const size_t col_offset = bin.size();
+    const bool has_colors = part.mesh.HasVertexColors();
+    if (has_colors) {
+      for (int i = 0; i < nv; ++i) {
+        const Color c = part.mesh.VertexColorAt(i);
+        PutF32(bin, static_cast<float>(Srgb8ToLinear(c.r)));
+        PutF32(bin, static_cast<float>(Srgb8ToLinear(c.g)));
+        PutF32(bin, static_cast<float>(Srgb8ToLinear(c.b)));
+      }
+    }
     const size_t idx_offset = bin.size();
     int tri_count = 0;
     const auto tri = [&](int a, int b, int c) {
@@ -783,9 +840,21 @@ Result SaveGltfModel(const std::string& path, const GltfModel& model, const Gltf
     std::string attributes = "\"POSITION\": " + std::to_string(pos_acc);
     if (has_normals) {
       const int nrm_acc = accessor_count++;
-      views += ", { \"buffer\": 0, \"byteOffset\": " + std::to_string(nrm_offset) + ", \"byteLength\": " + std::to_string(idx_offset - nrm_offset) + ", \"target\": 34962 }";
+      views += ", { \"buffer\": 0, \"byteOffset\": " + std::to_string(nrm_offset) + ", \"byteLength\": " + std::to_string(uv_offset - nrm_offset) + ", \"target\": 34962 }";
       accessors += ", { \"bufferView\": " + std::to_string(view_count++) + ", \"componentType\": 5126, \"count\": " + std::to_string(nv) + ", \"type\": \"VEC3\" }";
       attributes += ", \"NORMAL\": " + std::to_string(nrm_acc);
+    }
+    if (has_uvs) {
+      const int uv_acc = accessor_count++;
+      views += ", { \"buffer\": 0, \"byteOffset\": " + std::to_string(uv_offset) + ", \"byteLength\": " + std::to_string(col_offset - uv_offset) + ", \"target\": 34962 }";
+      accessors += ", { \"bufferView\": " + std::to_string(view_count++) + ", \"componentType\": 5126, \"count\": " + std::to_string(nv) + ", \"type\": \"VEC2\" }";
+      attributes += ", \"TEXCOORD_0\": " + std::to_string(uv_acc);
+    }
+    if (has_colors) {
+      const int col_acc = accessor_count++;
+      views += ", { \"buffer\": 0, \"byteOffset\": " + std::to_string(col_offset) + ", \"byteLength\": " + std::to_string(idx_offset - col_offset) + ", \"target\": 34962 }";
+      accessors += ", { \"bufferView\": " + std::to_string(view_count++) + ", \"componentType\": 5126, \"count\": " + std::to_string(nv) + ", \"type\": \"VEC3\" }";
+      attributes += ", \"COLOR_0\": " + std::to_string(col_acc);
     }
     const int idx_acc = accessor_count++;
     views += ", { \"buffer\": 0, \"byteOffset\": " + std::to_string(idx_offset) + ", \"byteLength\": " + std::to_string(bin.size() - idx_offset) + ", \"target\": 34963 }";
@@ -999,6 +1068,22 @@ Result LoadGltfModel(const std::string& path, GltfModel& model, const GltfReadOp
           if (options.y_up_to_z_up) { const double ty = n[1]; n[1] = -n[2]; n[2] = ty; }
           raw.m_N.Append(ON_3fVector(static_cast<float>(n[0]), static_cast<float>(n[1]), static_cast<float>(n[2])));
         }
+      }
+      if (!prim.uvs.empty()) {
+        std::vector<Point2d> uvs;
+        for (size_t v = 0; v + 1 < prim.uvs.size(); v += 2) uvs.push_back(Point2d(static_cast<double>(prim.uvs[v]), 1.0 - static_cast<double>(prim.uvs[v + 1])));
+        part.mesh.SetTextureCoordinates(uvs);
+      }
+      if (!prim.colors.empty()) {
+        std::vector<Color> colors;
+        for (size_t v = 0; v + 2 < prim.colors.size(); v += 3) {
+          Color c;
+          c.r = LinearToSrgb8(prim.colors[v]);
+          c.g = LinearToSrgb8(prim.colors[v + 1]);
+          c.b = LinearToSrgb8(prim.colors[v + 2]);
+          colors.push_back(c);
+        }
+        part.mesh.SetVertexColors(colors);
       }
       raw.m_F.Reserve(prim.tris.size() / 3);
       for (size_t t = 0; t + 2 < prim.tris.size(); t += 3) {
