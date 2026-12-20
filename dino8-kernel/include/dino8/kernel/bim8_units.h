@@ -83,6 +83,8 @@ struct Format {
   int decimals = 2;          // 0 to 8
   double rounding = 0.0;     // increment in the display unit; 0 = none
   bool symbol = true;        // show the unit symbol
+  bool suppress_zeros = false;  // drop trailing zeros of the decimals and a bare decimal point: 12.50 -> 12.5, 12.00 -> 12
+  bool show_plus = false;       // write a + before a positive value (a value that shows as zero has no sign)
 };
 
 // A Format is acceptable for a quantity when its unit belongs to that quantity, the decimals are 0 to 8 and the rounding is not negative.
@@ -127,11 +129,17 @@ inline std::string FormatValue(Quantity q, double si, const Format& f) {
   if (q == Quantity::Slope && f.unit == "ratio" && si == 0.0) return "level";
   const double v = DisplayValue(q, si, f);
   std::string n = detail::Fixed(v, f.decimals);
-  if (q == Quantity::Slope && f.unit == "ratio") return "1:" + n;
-  if (q == Quantity::Slope && f.unit == "rise12") return n + ":12";
-  if (!f.symbol || std::string(u->symbol).empty()) return n;
-  if (u->prefix) return std::string(u->symbol) + n;
-  return n + (u->spaced ? " " : "") + u->symbol;
+  const bool plus = f.show_plus && v > 0.0 && n.find_first_not_of("0.") != std::string::npos;
+  if (f.suppress_zeros && n.find('.') != std::string::npos) {
+    while (n.back() == '0') n.pop_back();
+    if (n.back() == '.') n.pop_back();
+  }
+  const std::string sign = plus ? "+" : "";
+  if (q == Quantity::Slope && f.unit == "ratio") return sign + "1:" + n;
+  if (q == Quantity::Slope && f.unit == "rise12") return sign + n + ":12";
+  if (!f.symbol || std::string(u->symbol).empty()) return sign + n;
+  if (u->prefix) return sign + std::string(u->symbol) + n;
+  return sign + n + (u->spaced ? " " : "") + u->symbol;
 }
 
 inline Format DefaultFormat(Quantity q) {

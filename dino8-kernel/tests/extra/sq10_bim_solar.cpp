@@ -112,6 +112,16 @@ D8_EXTRA_TEST(Sq10BimSunStudySeriesOverDatesAndTimes) {
     for (const bim10::SunFrame& f : sr.frames) all = all && SameSun(f.sun, Spencer(p.lat, p.lon, p.tz, p.y, p.m, p.d, f.minute / 60.0), 0.3);
     d8test::Check(all, "series: 24 hourly frames follow the independent sun position within 0.3 degree of arc (Munich June, Sydney December, New York July)");
   }
+  // Minutes that are not whole hours: from 07:35 every 37 minutes up to 17:00 (07:35, 08:12, ..., 16:38), Munich on 21 June, 14 frames.
+  SunSeriesSpec odd;
+  odd.latDeg = 48.14; odd.lonDeg = 11.58; odd.tzHours = 2.0;
+  odd.year0 = odd.year1 = 2026; odd.month0 = odd.month1 = 6; odd.day0 = odd.day1 = 21;
+  odd.startMinute = 455; odd.endMinute = 1020; odd.intervalMinutes = 37;
+  const bim10::SunSeries so = BuildSunSeries(odd);
+  bool oddOk = so.ok && so.frames.size() == 16;
+  for (size_t i = 0; oddOk && i < so.frames.size(); ++i)
+    oddOk = so.frames[i].minute == 455 + 37 * static_cast<int>(i) && SameSun(so.frames[i].sun, Spencer(48.14, 11.58, 2.0, 2026, 6, 21, so.frames[i].minute / 60.0), 0.3);
+  d8test::Check(oddOk, "series: 16 frames from 07:35 every 37 minutes (minutes 455 + 37 i, the last 1010) follow the independent sun position, so minutes are not rounded to hours");
   // The clock matters: 12:00 at +1 h from UTC is the same instant as 11:00 at UTC.
   SunSeriesSpec t1, t0;
   t1.latDeg = t0.latDeg = 10.0; t1.lonDeg = t0.lonDeg = 20.0;
@@ -192,6 +202,9 @@ D8_EXTRA_TEST(Sq10BimSunPathDiagramForDateAndPlace) {
   const double h0 = std::acos(-std::tan(lat * kPi / 180.0) * std::tan(noonRef.decl * kPi / 180.0)) * 180.0 / kPi / 15.0;
   const double noon = 12.0 - noonRef.eqtime / 60.0 - lon / 15.0 + tz;
   d8test::Check(Near(g.sunriseHour, noon - h0, 0.03) && Near(g.sunsetHour, noon + h0, 0.03), "path: sunrise 03:46 and sunset 20:17 follow the sunrise equation within 0.03 hour");
+  // The reported times are crossings of elevation 0: the elevation there is 0 to within 0.001 degree, and a minute before sunrise (after sunset) it is below the horizon, a minute after (before) above.
+  auto elAt = [&](double h) { return forma::SunPositionLocal(lat, lon, tz, 2026, 6, 21, h).elevationDeg; };
+  d8test::Check(Near(elAt(g.sunriseHour), 0.0, 1e-3) && Near(elAt(g.sunsetHour), 0.0, 1e-3) && elAt(g.sunriseHour - 1.0 / 60.0) < 0 && elAt(g.sunriseHour + 1.0 / 60.0) > 0 && elAt(g.sunsetHour - 1.0 / 60.0) > 0 && elAt(g.sunsetHour + 1.0 / 60.0) < 0, "path: sunrise and sunset are exact crossings of elevation 0, not a minute off");
   d8test::Check(above == 17 && !g.hourly[3].above && g.hourly[4].above && g.hourly[20].above && !g.hourly[21].above, "path: the sun is above the horizon at the hours 04 .. 20 only, 17 points, 52 N on 21 June");
   const Ref mr = Spencer(lat, lon, tz, 2026, 6, 21, 15.5);
   d8test::Check(g.marker.hour == 15.5 && SameSun(forma::SunPos{g.marker.azimuthDeg, g.marker.elevationDeg, 0, 0, {}}, mr, 0.3) && g.marker.above, "path: the marker is the sun at the chosen time 15:30");
