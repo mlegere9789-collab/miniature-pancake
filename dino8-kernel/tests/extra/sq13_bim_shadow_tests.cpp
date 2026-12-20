@@ -66,6 +66,11 @@ D8_EXTRA_TEST(Sq13ShadowSeriesForSunPositions) {
   const std::vector<Pt> tri = {{0, 0}, {8, 0}, {0, 6}};
   s = PrismShadow(tri, 5.0, 180.0, 45.0);
   d8test::Check(s.size() == 4 && Near(PolygonAreaAbs(s), 64.0, 1e-9) && Near(Bounds(s).y1, 11.0, 1e-9), "shadow: a triangular footprint swept 5 m north has 4 corners and 64 m2");
+  const std::vector<Pt> small = {{0, 0}, {0.5, 0}, {0.5, 0.2}, {0, 0.2}};
+  d8test::Check(Near(PolygonAreaAbs(PrismShadow(small, 0.1, 180.0, 45.0)), 0.1 + 0.1 * 0.5, 1e-12) && PrismShadow(small, 0.1, 180.0, 45.0).size() == 4, "shadow: a 0.5 x 0.2 m block of 0.1 m height keeps its exact hull (0.15 m2)");
+  const std::vector<ShadowFrame> grazing = ShadowSeries(fp, 12.0, {{180.0, 0.5}, {180.0, 1.0}});
+  d8test::Check(grazing[0].sunUp && grazing[1].sunUp && Near(grazing[0].length, 12.0 / std::tan(0.5 * kPi / 180.0), 1e-6) && Near(grazing[0].length, 1375.0, 1.0) && Near(grazing[1].length, 687.5, 0.5) && Near(Bounds(grazing[0].outline).y1, 1381.0, 1.0),
+                "shadow series: a sun 0.5 or 1 degree above the horizon is up and throws about 1375 or 687.5 m");
   const std::vector<Pt> cw = {{0, 6}, {10, 6}, {10, 0}, {0, 0}};
   d8test::Check(Near(PolygonAreaAbs(PrismShadow(cw, 12.0, 180.0, 45.0)), 180.0, 1e-9), "shadow: the winding of the footprint does not matter");
   const std::vector<ShadowFrame> sf = ShadowSeries(fp, 12.0, {{180.0, 45.0}, {180.0, -3.0}, {90.0, 30.0}});

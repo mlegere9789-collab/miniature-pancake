@@ -243,6 +243,22 @@ D8_EXTRA_TEST(Sq13SiteEnvelopeAndRules) {
   Proposal sunk = p;
   sunk.baseElevation = 34.0;
   d8test::Check(!CheckProposal(rect, r, sunk).height && Near(CheckProposal(rect, r, sunk).topElevation, 52.0, 1e-12), "rules: a building sunk 1 m below the ground at 35 tops out at 52 and passes");
+  // Triangular parcel (0,0),(40,0),(0,30) with setback 4: the line 3x + 4y = 120 is the third edge, the distance of (x,y) from it (120 - 3x - 4y)/5.
+  const std::vector<Pt> triPar = {{0, 0}, {40, 0}, {0, 30}};
+  SiteRules tsr = r;
+  tsr.setback = 4.0;
+  tsr.maxCoverage = 1.0;
+  tsr.maxFloorAreaRatio = 100.0;
+  Proposal tin;
+  tin.footprint = {{6, 6}, {14, 6}, {6, 12}};  // distances 15.6, 10.8, 10.8 from the slanted edge, at least 6 from the legs
+  tin.floors = 1;
+  tin.baseElevation = 35.0;
+  Proposal tout = tin;
+  tout.footprint = {{3, 6}, {14, 6}, {6, 12}};  // 3 m from the leg x = 0
+  Proposal tfar = tin;
+  tfar.footprint = {{6, 6}, {30, 6}, {6, 12}};  // (30,6): 120 - 90 - 24 = 6 -> 1.2 m from the slanted edge
+  d8test::Check(!CheckProposal(triPar, tsr, tin).setback && CheckProposal(triPar, tsr, tout).setback && CheckProposal(triPar, tsr, tfar).setback, "rules: the setback is checked on every edge of a triangular parcel, including the slanted one");
+  d8test::Check(Near(CheckProposal({{0, 0}, {1, 0}, {2, 0}}, sr, tp).farValue, 0.0), "rules: a parcel without area gives a floor-area ratio of 0");
   Proposal tall = p;
   tall.floorHeight = 3.01;
   v = CheckProposal(rect, r, tall);
@@ -334,6 +350,10 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(par, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 2}}), "analytical model: a parallel member 0.5 away does not overlap, a partly shared stretch does");
   const std::vector<Member> diag = {{{0, 0}, {6, 8}}, {{3, 4}, {9, 12}}, {{1, 0}, {7, 8}}, {{20, 0}, {20, 10}}, {{20, 20}, {20, 4}}};
   d8test::Check(CheckAnalyticalModel(diag, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}, {3, 4}}), "analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one");
+  const std::vector<Member> edgeTol = {{{0, 0}, {4, 0}}, {{1, 0.01}, {3, 0.01}}};
+  d8test::Check(CheckAnalyticalModel(edgeTol, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}) && CheckAnalyticalModel(edgeTol, 0.009, 0.05).overlaps.empty(), "analytical model: a member exactly one tolerance away from the line still overlaps, one beyond it does not");
+  const std::vector<Member> shortTouch = {{{0, 0}, {0, 0.5}}, {{0, 0.5}, {5, 0.5}}};
+  d8test::Check(CheckAnalyticalModel(shortTouch, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(shortTouch, 0.01, 0.05).closeNodes.empty(), "analytical model: members joined at the far end of a short member are connected");
   const std::vector<Member> cross = {{{0, 0}, {4, 0}}, {{1, 0}, {3, 2}}};
   d8test::Check(CheckAnalyticalModel(cross, 0.01, 0.05).overlaps.empty(), "analytical model: a member that starts on another but leaves its line by 2 m is no overlap");
   const std::vector<Member> unit = {{{0, 0}, {1, 0}}, {{0.5, 0}, {1.5, 0}}};

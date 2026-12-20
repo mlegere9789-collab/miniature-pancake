@@ -132,6 +132,12 @@ D8_EXTRA_TEST(Sq13WeatherFileUploadValidation) {
                     ParseEpw(head + "2001,1,1,25,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "2001,1,1,0,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" &&
                     ParseEpw(head + "2001,0,1,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "2001,1,0,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour",
                 "weather upload: month 13 or 0, 30 February, day 0, hour 25 and hour 0 are refused");
+  d8test::Check(ParseEpw(head).error == "expected 8760 hourly records, found 0" && ParseEpw(head.substr(0, head.find("DATA PERIODS"))).error == "the header does not end with DATA PERIODS on line 8", "weather upload: a header without records is refused for the missing records, a header cut short for the missing line 8");
+  const std::string feb29 = "2004,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n";
+  d8test::Check(ParseEpw(head + feb29 + recs).error != "record 1 has an invalid date or hour" && ParseEpw(head + "2000,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error != "record 1 has an invalid date or hour" &&
+                    ParseEpw(head + "2001,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "1900,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" &&
+                    ParseEpw(head + "2100,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour",
+                "weather upload: 29 February needs a leap year (2004 and 2000 pass, 2001, 1900 and 2100 do not)");
   d8test::Check(ParseEpw(head + recs.substr(recs.find('\n') + 1)).error == "expected 8760 hourly records, found 8759", "weather upload: 8759 records are refused with the count");
   d8test::Check(ParseEpw(good + "2001,12,31,24,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n").error == "expected 8760 hourly records, found 8761", "weather upload: 8761 records are refused with the count");
   std::string withFeb29 = head;

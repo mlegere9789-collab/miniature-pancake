@@ -103,6 +103,7 @@ D8_EXTRA_TEST(Sq13PressureDropAndCriticalPath) {
   std::vector<NetEdge> idle = {{0, 1, {10.0, 0.02, 0.0, 0.0, 0.0}}, {0, 2, {5.0, 0.02, 0.0, 0.0, 0.0}}};
   CriticalPathResult z = CriticalPath(water, idle, 3, 0);
   d8test::Check(z.ok && z.leaf == 1 && z.edges == std::vector<int>({0}) && Near(z.totalDrop, 0.0), "critical path: with no flow every drop is 0 and the first leaf is still reported");
+  d8test::Check(CriticalPath(water, {}, 0, 0).nodePressureDrop.empty() && CriticalPath(water, {}, -3, 0).nodePressureDrop.empty(), "critical path: no nodes gives no node table");
   CriticalPathResult single = CriticalPath(water, {}, 1, 0);
   d8test::Check(single.ok && single.leaf == -1 && Near(single.totalDrop, 0.0), "critical path: no edges gives no leaf and no drop");
 }
@@ -246,6 +247,12 @@ D8_EXTRA_TEST(Sq13ZoneVentilationCheck) {
   ZoneVentilation empty;
   empty.ratePerPerson = 2.5;
   empty.ratePerArea = 0.3;
+  ZoneVentilation light;
+  light.area = 10;
+  light.people = 2;
+  light.ratePerPerson = 0.5;
+  light.ratePerArea = 0.25;
+  d8test::Check(Near(RequiredOutdoorAir(light), 3.5, 1e-12), "zone ventilation: rates under 1 L/s are valid (0.5 x 2 + 0.25 x 10 = 3.5 L/s)");
   d8test::Check(Near(RequiredOutdoorAir(empty), 0.0) && CheckZone(empty).supplyOk && CheckZone(empty).extractOk, "zone ventilation: an empty zone needs nothing");
   ZoneVentilation bad = z;
   bad.effectiveness = 0.0;
@@ -298,10 +305,10 @@ D8_EXTRA_TEST(Sq13ElbowAndTransitionGeometry) {
   d8test::Check(Near(ElbowCentreRadius(0.2, 1.5), 0.3, 1e-15) && Near(ElbowCentreRadius(0.2, 1.0), 0.2, 1e-15), "elbow: radius = bend factor x diameter");
   d8test::Check(Near(ElbowArcLength(0.2, 1.5, 90.0), 0.47123889803846897, 1e-12) && Near(ElbowArcLength(0.2, 1.5, 45.0), 0.23561944901923448, 1e-12), "elbow: arc length R x turn angle");
   d8test::Check(Near(ElbowTangentLength(0.2, 1.5, 90.0), 0.3, 1e-12) && Near(ElbowTangentLength(0.2, 1.5, 60.0), 0.17320508075688773, 1e-12), "elbow: tangent length R tan(turn/2)");
-  d8test::Check(ElbowTangentLength(0.2, 1.5, 0.0) < 0 && ElbowTangentLength(0.2, 1.5, 180.0) < 0 && ElbowTangentLength(0.2, 1.5, -10.0) < 0, "elbow: a turn of 0, 180 or less than 0 degrees has no tangent");
+  d8test::Check(ElbowTangentLength(0.2, 1.5, 0.0) == -1.0 && ElbowTangentLength(0.2, 1.5, 180.0) == -1.0 && ElbowTangentLength(0.2, 1.5, -10.0) == -1.0 && ElbowTangentLength(0.2, 1.5, 179.0) > 30.0, "elbow: a turn of 0, 180 or less than 0 degrees has no tangent");
   d8test::Check(Near(TransitionLength(0.2, 0.3, 30.0), 0.18660254037844388, 1e-12) && Near(TransitionLength(0.2, 0.3, 60.0), 0.08660254037844387, 1e-12), "transition: 0.2 -> 0.3 is 0.18660 m at 30 degrees, 0.08660 m at 60");
   d8test::Check(Near(TransitionLength(0.3, 0.2, 30.0), TransitionLength(0.2, 0.3, 30.0), 1e-15) && Near(TransitionLength(0.25, 0.25, 30.0), 0.0, 1e-15), "transition: symmetric in the diameters, none for equal ones");
-  d8test::Check(TransitionLength(0.2, 0.3, 0.0) < 0 && TransitionLength(0.2, 0.3, 180.0) < 0 && TransitionLength(0.2, 0.3, -5.0) < 0, "transition: an included angle outside (0, 180) is refused");
+  d8test::Check(TransitionLength(0.2, 0.3, 0.0) == -1.0 && TransitionLength(0.2, 0.3, 180.0) == -1.0 && TransitionLength(0.2, 0.3, -5.0) == -1.0 && TransitionLength(0.2, 0.3, 179.0) > 0.0 && TransitionLength(0.2, 0.3, 179.0) < 0.01, "transition: an included angle outside (0, 180) is refused");
   d8test::Check(Near(TransitionLength(0.2, 0.3, 0.5), 11.459083180471996, 1e-9), "transition: a gentle 0.5 degree transition is 11.4591 m long");
   d8test::Check(Near(TransitionLength(0.1, 0.5, 90.0), 0.2, 1e-12), "transition: at a 90 degree included angle the length is half the diameter difference");
 }
@@ -321,7 +328,7 @@ D8_EXTRA_TEST(Sq13SizeMismatchRepair) {
   const std::vector<Mismatch> tight = FindMismatches(cs, 0.0, 40.0);
   d8test::Check(tight.size() == 4 && tight[0].conn == 1 && tight[1].conn == 2 && tight[2].conn == 3 && tight[3].conn == 4, "size mismatch: with tolerance 0 the 0.5 mm difference also counts");
   d8test::Check(FindMismatches(cs, 0.1, 40.0).empty() && FindMismatches({}, 0.001, 40.0).empty(), "size mismatch: a wide tolerance and an empty list find nothing");
-  d8test::Check(FindMismatches(cs, 0.001, 0.0)[0].length < 0, "size mismatch: an unusable transition angle marks the repair length invalid");
+  d8test::Check(FindMismatches(cs, 0.001, 0.0)[0].length == -1.0, "size mismatch: an unusable transition angle marks the repair length invalid");
 }
 
 }  // namespace

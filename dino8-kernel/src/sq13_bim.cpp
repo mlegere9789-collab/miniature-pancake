@@ -375,7 +375,7 @@ double PolygonAreaAbs(const std::vector<Pt>& p) {
 }
 
 namespace {
-double SignedArea(const std::vector<Pt>& p) {
+double TwiceSignedArea(const std::vector<Pt>& p) {  // only the sign is used
   double a = 0;
   const size_t n = p.size();
   for (size_t i = 0; i < n; ++i) {
@@ -383,10 +383,10 @@ double SignedArea(const std::vector<Pt>& p) {
     const Pt& v = p[(i + 1) % n];
     a += u.x * v.y - v.x * u.y;
   }
-  return a / 2.0;
+  return a;
 }
 std::vector<Pt> Ccw(std::vector<Pt> p) {
-  if (SignedArea(p) < 0) std::reverse(p.begin(), p.end());
+  if (TwiceSignedArea(p) < 0) std::reverse(p.begin(), p.end());
   return p;
 }
 }  // namespace
@@ -723,7 +723,7 @@ CostEstimate EstimateCost(const std::vector<CostLine>& lines, double budget) {
   }
   e.remaining = budget - e.total;
   e.utilisationPercent = 100.0 * e.total / budget;
-  e.withinBudget = e.total <= budget * (1.0 + 1e-12);
+  e.withinBudget = e.total <= budget;
   e.ok = true;
   return e;
 }
