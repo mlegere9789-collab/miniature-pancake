@@ -97,6 +97,30 @@ D8_EXTRA_TEST(Sq6NodesOffsetCurveLooseMovesControlPoints) {
     offset(line, 1, {{0, -1, 0}, {4, -1, 0}}, "Offset Curve Loose turned-over plane", &flipped);
   }
   offset(Polyline({{0, 0, 0}, {4, 0, 0}, {4, 3, 0}}), 1, {{0, 1, 0}, {3, 1, 0}, {3, 3, 0}}, "Offset Curve Loose L polyline");
+  {
+    // H7 hardening. A plane whose normal is NOT along the world Z: the XZ plane with X (1,0,0), Y (0,0,1) has the normal X x Y = (0,-1,0); seen from the tip of
+    // that normal, the left of the direction +X is n x e = (0,-1,0) x (1,0,0) = (0,0,1): the line (0,0,0)-(4,0,0) with Distance 1 goes to z = 1, with -1 to z = -1.
+    // The YZ plane X (0,1,0), Y (0,0,1) has the normal (1,0,0); a line (0,0,0)-(0,4,0) heads +Y, its left is n x e = (1,0,0) x (0,1,0) = (0,0,1): Distance 2 -> z = 2.
+    Plane xz;
+    xz.x = Vector3d(1, 0, 0);
+    xz.y = Vector3d(0, 0, 1);
+    offset(line, 1, {{0, 0, 1}, {4, 0, 1}}, "Offset Curve Loose line in the XZ plane, +1", &xz);
+    offset(line, -1, {{0, 0, -1}, {4, 0, -1}}, "Offset Curve Loose line in the XZ plane, -1", &xz);
+    Plane yz;
+    yz.x = Vector3d(0, 1, 0);
+    yz.y = Vector3d(0, 0, 1);
+    offset(Polyline({{0, 0, 0}, {0, 4, 0}}), 2, {{0, 0, 2}, {0, 4, 2}}, "Offset Curve Loose line in the YZ plane", &yz);
+    // A repeated control point: (0,0,0) (2,0,0) (2,0,0) (4,0,0) is a line with a doubled middle point; every point moves by (0,1,0) (the doubled point takes the
+    // nearest edge on each side).
+    offset(Polyline({{0, 0, 0}, {2, 0, 0}, {2, 0, 0}, {4, 0, 0}}), 1, {{0, 1, 0}, {2, 1, 0}, {2, 1, 0}, {4, 1, 0}}, "Offset Curve Loose with a repeated control point");
+    // A repeated control point at a corner: (0,0,0) (4,0,0) (4,0,0) (4,3,0), distance 1: both copies of the corner point take the mitre of the two real edges: (3,1,0).
+    offset(Polyline({{0, 0, 0}, {4, 0, 0}, {4, 0, 0}, {4, 3, 0}}), 1, {{0, 1, 0}, {3, 1, 0}, {3, 1, 0}, {3, 3, 0}}, "Offset Curve Loose with a repeated corner point");
+    // A clockwise closed polygon (0,0) (0,3) (4,3) (4,0) (0,0): its left is OUTSIDE, so Distance 1 gives the larger rectangle (-1,-1) (-1,4) (5,4) (5,-1) (-1,-1).
+    offset(Polyline({{0, 0, 0}, {0, 3, 0}, {4, 3, 0}, {4, 0, 0}, {0, 0, 0}}), 1, {{-1, -1, 0}, {-1, 4, 0}, {5, 4, 0}, {5, -1, 0}, {-1, -1, 0}}, "Offset Curve Loose clockwise rectangle");
+    // An edge that is not in the plane: the edge (0,0,0)-(3,0,4) with the YZ plane (normal (1,0,0)): n x e = (1,0,0) x (3,0,4)/5 = (0,-4/5,0), whose unit
+    // vector is (0,-1,0): Distance 5 moves both points by (0,-5,0).
+    offset(Polyline({{0, 0, 0}, {3, 0, 4}}), 5, {{0, -5, 0}, {3, -5, 4}}, "Offset Curve Loose skew edge", &yz);
+  }
   const ON_NurbsCurve rect = Polyline({{0, 0, 0}, {4, 0, 0}, {4, 3, 0}, {0, 3, 0}, {0, 0, 0}});
   offset(rect, 1, {{1, 1, 0}, {3, 1, 0}, {3, 2, 0}, {1, 2, 0}, {1, 1, 0}}, "Offset Curve Loose closed rectangle inward");
   offset(rect, -1, {{-1, -1, 0}, {5, -1, 0}, {5, 4, 0}, {-1, 4, 0}, {-1, -1, 0}}, "Offset Curve Loose closed rectangle outward");
@@ -246,10 +270,12 @@ D8_EXTRA_TEST(Sq6NodesMeshCurvatureAngleDefect) {
     run(MeshOfRings({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, -1}}, {{0, 1, 2}, {0, 1, 3}, {0, 1, 4}}), r);
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "three faces on one edge are flagged and give no output");
+    Chk(r.node->error.find("shared by 3 faces") != std::string::npos, "the message says the edge is shared by 3 faces: " + r.node->error);
     Rig w("Mesh Curvature");
     run(MeshOfRings({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}}, {{0, 1, 2}, {0, 1, 3}}), w);
     w.Solve();
     Chk(!w.node->error.empty() && w.Out(0).ItemCount() == 0, "two faces wound against each other are flagged and give no output");
+    Chk(w.node->error.find("wound against each other") != std::string::npos, "the message says the faces are wound against each other: " + w.node->error);
     Rig bad("Mesh Curvature");
     bad.Set(0, N(1));
     bad.Solve();

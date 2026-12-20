@@ -77,6 +77,19 @@ D8_EXTRA_TEST(Sq6NodesBarycentricPoint) {
   s.Set(3, N(0.2)); s.Set(4, N(0.3)); s.Set(5, N(0.5));
   s.Solve();
   Chk(s.Items(0).size() == 1 && PointIs(s.Items(0)[0], 2.2, 4, 5), "a skew triangle in 3D: (2.2, 4, 5)");
+  {
+    // H7 hardening. A NEGATIVE weight sum is as good as a positive one: weights (-1,-1,-2) have the sum -4 and give (A + B + 2C)/4 =
+    // ((0,0,0) + (4,0,0) + (0,8,0))/4 = (1,2,0) on the triangle A (0,0,0), B (4,0,0), C (0,4,0). With no input typed the defaults apply:
+    // A (0,0,0), B (1,0,0), C (0,1,0) and the weights 1/3 each give the centroid (1/3, 1/3, 0).
+    Rig n("Barycentric");
+    n.Set(0, P(0, 0, 0)); n.Set(1, P(4, 0, 0)); n.Set(2, P(0, 4, 0));
+    n.Set(3, N(-1)); n.Set(4, N(-1)); n.Set(5, N(-2));
+    n.Solve();
+    Chk(n.Items(0).size() == 1 && PointIs(n.Items(0)[0], 1, 2, 0), "weights (-1,-1,-2) with the sum -4 give (1,2,0)");
+    Rig d("Barycentric");
+    d.Solve();
+    Chk(d.Items(0).size() == 1 && PointIs(d.Items(0)[0], 1.0 / 3, 1.0 / 3, 0), "defaults: the centroid (1/3,1/3,0) of the default triangle (0,0,0) (1,0,0) (0,1,0)");
+  }
   Rig z("Barycentric");
   z.Set(3, N(1)); z.Set(4, N(-1)); z.Set(5, N(0));
   z.Solve();
@@ -140,6 +153,38 @@ D8_EXTRA_TEST(Sq6NodesAlignPlaneToDirection) {
     Chk(Near(n0.x, n1.x, 1e-12) && Near(n0.y, n1.y, 1e-12) && Near(n0.z, n1.z, 1e-12), "the normal of the plane is unchanged");
   }
   {
+    // H7 hardening. (a) A plane whose normal points DOWN (X (1,0,0), Y (0,-1,0): normal (0,0,-1)) with direction (0,1,0): the new X is (0,1,0),
+    //  the new Y is normal x X = (0,0,-1) x (0,1,0) = (1,0,0), the normal stays (0,0,-1), and the signed angle about the normal from (1,0,0) to
+    //  (0,1,0) is -pi/2 (a counter-clockwise turn seen from +z is clockwise seen from the normal tip at -z).
+    // (b) A direction one millionth off the normal still has a projection: XY plane, direction (1e-6,0,1) -> X (1,0,0), Y (0,1,0), angle 0.
+    // (c) Defaults: the world XY plane and direction (1,0,0) leave the plane as it is, angle 0.
+    Plane down;
+    down.x = Vector3d(1, 0, 0);
+    down.y = Vector3d(0, -1, 0);
+    Rig a("Align Plane");
+    a.Set(0, Value::PlaneV(down));
+    a.Set(1, V(0, 1, 0));
+    a.Solve();
+    const Value aitem = a.Item(0);
+    Chk(aitem.kind == Kind::Plane && PtNear(aitem.plane.x, 0, 1, 0, 1e-12) && PtNear(aitem.plane.y, 1, 0, 0, 1e-12) && Near(a.Num(1), -kPiDigits / 2, 1e-12),
+        "plane with normal (0,0,-1): X (0,1,0), Y (1,0,0), angle -pi/2");
+    if (aitem.kind == Kind::Plane) {
+      const Vector3d n = Cross3(aitem.plane.x, aitem.plane.y);
+      Chk(Near(n.x, 0, 1e-12) && Near(n.y, 0, 1e-12) && Near(n.z, -1, 1e-12), "the downward normal (0,0,-1) is unchanged");
+    }
+    Rig nearn("Align Plane");
+    nearn.Set(1, V(1e-6, 0, 1));
+    nearn.Solve();
+    const Value nitem = nearn.Item(0);
+    Chk(nearn.node->error.empty() && nitem.kind == Kind::Plane && PtNear(nitem.plane.x, 1, 0, 0, 1e-9) && PtNear(nitem.plane.y, 0, 1, 0, 1e-9) && Near(nearn.Num(1), 0, 1e-9),
+        "a direction 1e-6 off the normal still projects: X (1,0,0), angle 0");
+    Rig dflt("Align Plane");
+    dflt.Solve();
+    const Value ditem = dflt.Item(0);
+    Chk(ditem.kind == Kind::Plane && PtNear(ditem.plane.x, 1, 0, 0, 1e-12) && PtNear(ditem.plane.y, 0, 1, 0, 1e-12) && Near(dflt.Num(1), 0, 1e-12),
+        "default plane and direction (1,0,0): the plane is unchanged, angle 0");
+  }
+  {
     Plane tilt;
     tilt.x = Vector3d(1, 0, 0);
     tilt.y = Vector3d(0, 1, 0);
@@ -190,6 +235,68 @@ D8_EXTRA_TEST(Sq6NodesPlaneFitLeastSquares) {
     Chk(PtNear(pl[0].plane.origin, 0, 0, 0, 1e-12) && Near(n.x, 0, 1e-12) && Near(n.y, 0, 1e-12) && Near(n.z, 1, 1e-12),
         "saddle h = " + std::to_string(h) + ": plane z = 0 with normal +z through the origin");
     Chk(Near(q.Num(1), h, 1e-12), "saddle h = " + std::to_string(h) + ": deviation is h");
+  }
+  {
+    // H7 hardening. Deviation is the LARGEST distance of any point from the plane (not the mean, the RMS, the first or the last point, and
+    // not a signed value). Points (1,1,0) (-1,-1,0) (0,0,h) (1,-1,0) (-1,1,0), h = +-0.5: the coordinates have mean (0,0,h/5), the covariance
+    // is diag(4, 4, 0.8 h^2) (the mixed sums cancel by symmetry), so the plane is z = h/5 with normal +z through (0,0,h/5).
+    // Distances: the four corner points |0 - h/5| = 0.1, the centre point |h - h/5| = 0.4 -> maximum 0.4, mean (4*0.1 + 0.4)/5 = 0.16,
+    // RMS sqrt((4*0.01 + 0.16)/5) = 0.2. For h = -0.5 the signed distances are +0.1 (corners) and -0.4 (centre). The odd point is put first,
+    // in the middle and last in turn.
+    for (double h : {0.5, -0.5})
+      for (int at = 0; at < 3; ++at) {
+        std::vector<Value> pts = {P(1, 1, 0), P(-1, -1, 0), P(1, -1, 0), P(-1, 1, 0)};
+        pts.insert(pts.begin() + (at == 0 ? 0 : at == 1 ? 2 : 4), P(0, 0, h));
+        Rig q("Plane Fit");
+        q.FeedList(0, pts);
+        q.Solve();
+        const std::vector<Value> pl = q.Items(0);
+        const std::string what = "odd point (0,0," + std::to_string(h) + ") at position " + std::to_string(at == 0 ? 0 : at == 1 ? 2 : 4);
+        Chk(pl.size() == 1, what + ": a plane comes out");
+        if (pl.size() != 1) continue;
+        const Vector3d n = Cross3(pl[0].plane.x, pl[0].plane.y);
+        Chk(PtNear(pl[0].plane.origin, 0, 0, h / 5, 1e-12) && Near(n.x, 0, 1e-12) && Near(n.y, 0, 1e-12) && Near(n.z, 1, 1e-12), what + ": plane z = h/5 with normal +z");
+        Chk(Near(q.Num(1), 0.4, 1e-12), what + ": deviation is the largest distance 0.4 (mean 0.16, RMS 0.2): got " + std::to_string(q.Num(1)));
+      }
+    // H7 hardening. The normal is turned so that its first non-zero component among Z, Y, X is positive.
+    //  Plane x = 2 (normal +-(1,0,0)): points (2,0,0) (2,1,0) (2,0,1) (2,1,1) (2,3,5) (2,-1,2) -> normal (1,0,0), origin (2, 1, 3/2)... the average of y is
+    //   (0+1+0+1+3-1)/6 = 4/6 = 2/3 and of z (0+0+1+1+5+2)/6 = 9/6 = 3/2: origin (2, 2/3, 3/2).
+    //  Plane x = y with z free (normal +-(1,-1,0)/sqrt 2, z component 0, y component decides): points (0,0,0) (1,1,0) (2,2,5) (3,3,1) (1,1,-7) (4,4,2)
+    //   -> normal (-1,1,0)/sqrt 2 (the y component is positive).
+    //  Plane z = y (normal +-(0,-1,1)/sqrt 2: the z component decides, it is positive): points (0,0,0) (1,0,0) (0,1,1) (3,2,2) (-2,5,5) (1,-3,-3)
+    //   -> normal (0,-1,1)/sqrt 2.   Plane y = 3: points (0,3,0) (1,3,0) (0,3,1) (2,3,2) (5,3,-1) (1,3,4) -> normal (0,1,0).
+    const double s2 = std::sqrt(0.5);
+    const struct { std::vector<Value> pts; double nx, ny, nz; const char* what; } planes[] = {
+        {{P(2, 0, 0), P(2, 1, 0), P(2, 0, 1), P(2, 1, 1), P(2, 3, 5), P(2, -1, 2)}, 1, 0, 0, "plane x = 2"},
+        {{P(0, 0, 0), P(1, 1, 0), P(2, 2, 5), P(3, 3, 1), P(1, 1, -7), P(4, 4, 2)}, -s2, s2, 0, "plane x = y"},
+        {{P(0, 0, 0), P(1, 0, 0), P(0, 1, 1), P(3, 2, 2), P(-2, 5, 5), P(1, -3, -3)}, 0, -s2, s2, "plane z = y"},
+        {{P(0, 3, 0), P(1, 3, 0), P(0, 3, 1), P(2, 3, 2), P(5, 3, -1), P(1, 3, 4)}, 0, 1, 0, "plane y = 3"}};
+    for (const auto& pc : planes) {
+      Rig q("Plane Fit");
+      q.FeedList(0, pc.pts);
+      q.Solve();
+      const std::vector<Value> pl = q.Items(0);
+      Chk(pl.size() == 1, std::string(pc.what) + ": a plane comes out");
+      if (pl.size() != 1) continue;
+      const Vector3d n = Cross3(pl[0].plane.x, pl[0].plane.y);
+      Chk(Near(n.x, pc.nx, 1e-9) && Near(n.y, pc.ny, 1e-9) && Near(n.z, pc.nz, 1e-9) && Near(q.Num(1), 0.0, 1e-9),
+          std::string(pc.what) + ": normal (" + std::to_string(pc.nx) + "," + std::to_string(pc.ny) + "," + std::to_string(pc.nz) + "), first non-zero component positive, deviation 0; got (" +
+              std::to_string(n.x) + "," + std::to_string(n.y) + "," + std::to_string(n.z) + ")");
+    }
+    Rig ox("Plane Fit");
+    ox.FeedList(0, planes[0].pts);
+    ox.Solve();
+    Chk(ox.Items(0).size() == 1 && PtNear(ox.Items(0)[0].plane.origin, 2, 2.0 / 3, 1.5, 1e-12), "plane x = 2: origin is the average (2, 2/3, 3/2)");
+  }
+  {
+    // H7 hardening. Points that are only NEARLY on a line still fix a plane when they spread sideways at all: (0,0,0) (4,0,0) (8,0,0) (2,0.01,0) (6,-0.01,0)
+    // all lie in z = 0 (spread along y only 0.01 against 8 along x), so the plane is z = 0 with normal +z, origin the average (4, 0, 0) and deviation 0.
+    Rig nl("Plane Fit");
+    nl.FeedList(0, {P(0, 0, 0), P(4, 0, 0), P(8, 0, 0), P(2, 0.01, 0), P(6, -0.01, 0)});
+    nl.Solve();
+    const std::vector<Value> pl = nl.Items(0);
+    Chk(pl.size() == 1 && Near(Cross3(pl[0].plane.x, pl[0].plane.y).z, 1, 1e-9) && PtNear(pl[0].plane.origin, 4, 0, 0, 1e-12) && Near(nl.Num(1), 0, 1e-9),
+        "nearly collinear points that all lie in z = 0 still give the plane z = 0, deviation 0");
   }
   Rig two("Plane Fit");
   two.FeedList(0, {P(0, 0, 0), P(1, 0, 0)});
@@ -249,7 +356,9 @@ D8_EXTRA_TEST(Sq6NodesRectangularGridCellsAndPoints) {
           area2 += a.x * bq.y - bq.x * a.y;
         }
         const double i = static_cast<int>(col) - 2, j = static_cast<int>(row) - 1;
-        cells_ok = Near(cx, 10 + 2 * (i + 0.5), 1e-12) && Near(cy, 20 + 3 * (j + 0.5), 1e-12) && Near(std::fabs(area2) / 2, 6.0, 1e-12);
+        // H7: the signed area is +6 (counter-clockwise seen from the plane normal +z) and the first corner is the lower-left one (i, j)
+        cells_ok = Near(cx, 10 + 2 * (i + 0.5), 1e-12) && Near(cy, 20 + 3 * (j + 0.5), 1e-12) && Near(area2 / 2, 6.0, 1e-12) &&
+                   PtNear(poly.pts[0], 10 + 2 * i, 20 + 3 * j, 30, 1e-12);
       }
     }
     Chk(cells_ok, w + ": every cell is a closed 4-corner rectangle of perimeter 10 and area 6 at the expected centre");
@@ -265,6 +374,53 @@ D8_EXTRA_TEST(Sq6NodesRectangularGridCellsAndPoints) {
     const std::vector<Value> pts = q.Items(1);
     Chk(pts.size() == 3 && PointIs(pts[0], 0, -2, 0) && PointIs(pts[1], 0, 0, 0) && PointIs(pts[2], 0, 2, 0), "a quarter-turned plane: points run along the plane's X axis (0,1,0)");
     Chk(q.Out(0).ItemCount() == 0 && q.node->error.empty(), "Extent Y 0: one row of points (3 here) and no cells");
+    // H7 hardening. The cells of the turned plane (X (0,1,0), Y (-1,0,0), normal +z), extents 1 and 1: 4 cells; cell (i,j) starts at the plane point (i,j):
+    //  origin + 2i*(0,1,0) + 3j*(-1,0,0) = (-3j, 2i, 0); the corners run (i,j) (i+1,j) (i+1,j+1) (i,j+1), counter-clockwise about +z (signed area +6).
+    Rig t("Rectangular");
+    t.Set(0, Value::PlaneV(turned));
+    t.Set(1, N(2)); t.Set(2, N(3)); t.Set(3, I(1)); t.Set(4, I(1));
+    t.Solve();
+    const Tree& tc = t.Out(0);
+    bool tok = tc.ItemCount() == 4 && tc.branches.size() == 2;
+    for (size_t row = 0; tok && row < 2; ++row)
+      for (size_t col = 0; tok && col < 2; ++col) {
+        bl::Poly poly;
+        tok = bl::CurvePoly(tc.branches[row].items[col], poly) && poly.pts.size() == 4;
+        if (!tok) break;
+        const double i = static_cast<int>(col) - 1, j = static_cast<int>(row) - 1;
+        double area2 = 0;
+        for (size_t k = 0; k < 4; ++k) area2 += poly.pts[k].x * poly.pts[(k + 1) % 4].y - poly.pts[(k + 1) % 4].x * poly.pts[k].y;
+        tok = PtNear(poly.pts[0], -3 * j, 2 * i, 0, 1e-12) && PtNear(poly.pts[1], -3 * j, 2 * (i + 1), 0, 1e-12) && Near(area2 / 2, 6.0, 1e-12);
+      }
+    Chk(tok, "turned plane: 4 cells, each starting at the plane point (i,j) and wound counter-clockwise about the normal");
+  }
+  {
+    // H7 hardening. Limits and defaults. Extent X 100 (Extent Y 0) gives 201 points in one row and no cells; Extent X or Y of 101 or -1 is flagged;
+    // a cell size of 0 or below in X or in Y is flagged. With no input typed: Extent 2 x 2 cells of size 1 on the world XY plane, 25 points and
+    // 16 cells, point (i,j) = (i,j,0) for i, j = -2..2 (rows run along X, the first row is j = -2).
+    Rig big("Rectangular");
+    big.Set(3, I(100)); big.Set(4, I(0));
+    big.Solve();
+    Chk(big.node->error.empty() && big.Out(1).ItemCount() == 201 && big.Out(0).ItemCount() == 0, "Extent X 100: 201 points and no cells, no error");
+    const struct { int ex, ey; double sx, sy; const char* why; } bad[] = {
+        {101, 0, 1, 1, "Extent X 101"}, {0, 101, 1, 1, "Extent Y 101"}, {-1, 0, 1, 1, "Extent X -1"}, {0, -1, 1, 1, "Extent Y -1"},
+        {1, 1, -1, 1, "Size X -1"}, {1, 1, 1, 0, "Size Y 0"}, {1, 1, 1, -2, "Size Y -2"}};
+    for (const auto& b : bad) {
+      Rig z("Rectangular");
+      z.Set(1, N(b.sx)); z.Set(2, N(b.sy)); z.Set(3, I(b.ex)); z.Set(4, I(b.ey));
+      z.Solve();
+      Chk(!z.node->error.empty() && z.Out(0).ItemCount() == 0 && z.Out(1).ItemCount() == 0, std::string(b.why) + " is flagged and gives no output");
+    }
+    Rig d("Rectangular");
+    d.Solve();
+    const Tree& dp = d.Out(1);
+    Chk(dp.ItemCount() == 25 && dp.branches.size() == 5 && d.Out(0).ItemCount() == 16 && d.Out(0).branches.size() == 4, "defaults: 25 points in 5 rows and 16 cells in 4 rows");
+    bool pok = dp.branches.size() == 5;
+    for (size_t row = 0; pok && row < 5; ++row) {
+      pok = dp.branches[row].items.size() == 5;
+      for (size_t col = 0; pok && col < 5; ++col) pok = PointIs(dp.branches[row].items[col], static_cast<double>(col) - 2, static_cast<double>(row) - 2, 0);
+    }
+    Chk(pok, "defaults: point (i,j) = (i, j, 0), rows along X starting with j = -2");
   }
   {
     Rig z("Rectangular");
@@ -326,6 +482,33 @@ D8_EXTRA_TEST(Sq6NodesColourHslToRgb) {
   a.Set(3, N(0.5));
   a.Solve();
   Chk(a.Items(0).size() == 1 && Near(a.Items(0)[0].colour.a, 0.5, 1e-6), "Alpha 0.5 gives opacity 0.5");
+  {
+    // H7 hardening. Saturation, lightness and alpha are clamped to 0..1: (0, 2, 0.5) = (0, 1, 0.5) red (1,0,0); (0, -1, 0.5) = (0, 0, 0.5) grey 0.5;
+    // (0, 1, 1.5) = (0, 1, 1) white; (0, 1, -0.5) = (0, 1, 0) black; alpha 2 gives opacity 1 and alpha -1 gives 0. With nothing typed the
+    // defaults are hue 0, saturation 1, lightness 0.5, alpha 1: opaque red (1,0,0,1).
+    const struct { double h, s, l, r, g, b; const char* why; } cl[] = {
+        {0, 2, 0.5, 1, 0, 0, "saturation 2 is read as 1"}, {0, -1, 0.5, 0.5, 0.5, 0.5, "saturation -1 is read as 0"},
+        {0, 1, 1.5, 1, 1, 1, "lightness 1.5 is read as 1"}, {0, 1, -0.5, 0, 0, 0, "lightness -0.5 is read as 0"}};
+    for (const auto& c : cl) {
+      Rig q("Colour HSL");
+      q.Set(0, N(c.h)); q.Set(1, N(c.s)); q.Set(2, N(c.l));
+      q.Solve();
+      const std::vector<Value> v = q.Items(0);
+      Chk(v.size() == 1 && Near(v[0].colour.r, c.r, 1e-6) && Near(v[0].colour.g, c.g, 1e-6) && Near(v[0].colour.b, c.b, 1e-6), std::string("Colour HSL: ") + c.why);
+    }
+    const struct { double in, out; } al[] = {{2, 1}, {-1, 0}, {0.25, 0.25}, {0, 0}, {1, 1}};
+    for (const auto& c : al) {
+      Rig q("Colour HSL");
+      q.Set(3, N(c.in));
+      q.Solve();
+      Chk(q.Items(0).size() == 1 && Near(q.Items(0)[0].colour.a, c.out, 1e-6), "Colour HSL: alpha " + std::to_string(c.in) + " gives opacity " + std::to_string(c.out));
+    }
+    Rig d("Colour HSL");
+    d.Solve();
+    const std::vector<Value> dv = d.Items(0);
+    Chk(dv.size() == 1 && dv[0].kind == Kind::Colour && Near(dv[0].colour.r, 1, 1e-6) && Near(dv[0].colour.g, 0, 1e-6) && Near(dv[0].colour.b, 0, 1e-6) && Near(dv[0].colour.a, 1, 1e-6),
+        "Colour HSL defaults: opaque red (1,0,0,1)");
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -356,6 +539,114 @@ D8_EXTRA_TEST(Sq6NodesRectangularArrayLattice) {
     q.Solve();
     const std::vector<Value> g = q.Items(0);
     Chk(g.size() == 6 && PointIs(g[1 + 2 * 2], 1, 3, 2), "slanted units: copy (1,2,0) of the origin is (1,3,2)");
+    // H7 hardening. All six copies: copy (i,j) = i*(1,1,0) + j*(0,1,1) = (i, i + j, j), index i + 2j.
+    bool all6 = g.size() == 6;
+    for (int j = 0; all6 && j < 3; ++j)
+      for (int i = 0; all6 && i < 2; ++i) all6 = PointIs(g[static_cast<size_t>(i + 2 * j)], i, i + j, j);
+    Chk(all6, "slanted lattice: the six copies are (i, i+j, j), i fastest");
+  }
+  {
+    // H7 hardening. Defaults: counts 3 x 3 x 1 and unit vectors (1,0,0) (0,1,0) (0,0,1): the origin point gives 9 copies (i, j, 0), i fastest.
+    Rig q("Rectangular Array");
+    q.Set(0, P(0, 0, 0));
+    q.Solve();
+    const std::vector<Value> g = q.Items(0);
+    bool ok = g.size() == 9;
+    for (int j = 0; ok && j < 3; ++j)
+      for (int i = 0; ok && i < 3; ++i) ok = PointIs(g[static_cast<size_t>(i + 3 * j)], i, j, 0);
+    Chk(ok, "defaults: 3 x 3 x 1 copies at (i, j, 0), i fastest");
+    // Limits: exactly 10000 copies (100 x 100 x 1) are made; 100 along one direction is allowed, 101 along any one direction is flagged.
+    Rig big("Rectangular Array");
+    big.Set(0, P(0, 0, 0));
+    big.Set(4, I(100)); big.Set(5, I(100)); big.Set(6, I(1));
+    big.Solve();
+    const std::vector<Value> bg = big.Items(0);
+    Chk(big.node->error.empty() && bg.size() == 10000 && PointIs(bg[99], 99, 0, 0) && PointIs(bg[100], 0, 1, 0) && PointIs(bg[9999], 99, 99, 0),
+        "100 x 100 x 1 = 10000 copies are made: copy 99 at (99,0,0), copy 100 at (0,1,0), the last at (99,99,0)");
+    const int axes[3][3] = {{100, 1, 1}, {1, 100, 1}, {1, 1, 100}};
+    for (int a = 0; a < 3; ++a) {
+      Rig o("Rectangular Array");
+      o.Set(0, P(0, 0, 0));
+      o.Set(4, I(axes[a][0])); o.Set(5, I(axes[a][1])); o.Set(6, I(axes[a][2]));
+      o.Solve();
+      Chk(o.node->error.empty() && o.Items(0).size() == 100 && PointIs(o.Items(0)[99], a == 0 ? 99 : 0, a == 1 ? 99 : 0, a == 2 ? 99 : 0),
+          "a count of 100 along axis " + std::to_string(a) + " is allowed: 100 copies, the last one 99 units along it");
+      Rig f("Rectangular Array");
+      f.Set(0, P(0, 0, 0));
+      f.Set(4, I(a == 0 ? 101 : 1)); f.Set(5, I(a == 1 ? 101 : 1)); f.Set(6, I(a == 2 ? 101 : 1));
+      f.Solve();
+      Chk(!f.node->error.empty() && f.Items(0).empty(), "a count of 101 along axis " + std::to_string(a) + " is over the limit: flagged, no output");
+    }
+    // a negative count in any direction gives an empty list
+    for (int a = 0; a < 3; ++a) {
+      Rig n("Rectangular Array");
+      n.Set(0, P(0, 0, 0));
+      n.Set(4, I(a == 0 ? -1 : 2)); n.Set(5, I(a == 1 ? -1 : 2)); n.Set(6, I(a == 2 ? -1 : 2));
+      n.Solve();
+      Chk(n.Items(0).empty() && n.node->error.empty(), "a negative count along axis " + std::to_string(a) + " gives an empty list");
+    }
+  }
+  {
+    // H7 hardening. Other geometry moves rigidly too. A plane at (1,2,3) with 2 copies shifted by (5,0,0): the second plane is at (6,2,3), same axes.
+    // A triangle mesh (0,0,0) (1,0,0) (0,1,0) with 2 copies shifted by (10,0,0): the second mesh has its vertices at x + 10.
+    // A box [0,1]^3 with 3 copies shifted by (0,0,5): copy k spans z in [5k, 5k+1] and keeps volume 1.
+    Plane pl;
+    pl.origin = Point3d(1, 2, 3);
+    Rig a("Rectangular Array");
+    a.Set(0, Value::PlaneV(pl));
+    a.Set(1, V(5, 0, 0)); a.Set(4, I(2)); a.Set(5, I(1)); a.Set(6, I(1));
+    a.Solve();
+    const std::vector<Value> pv = a.Items(0);
+    Chk(pv.size() == 2 && pv[0].kind == Kind::Plane && pv[1].kind == Kind::Plane && PtNear(pv[0].plane.origin, 1, 2, 3, 1e-12) && PtNear(pv[1].plane.origin, 6, 2, 3, 1e-12) &&
+            PtNear(pv[1].plane.x, 1, 0, 0, 1e-12) && PtNear(pv[1].plane.y, 0, 1, 0, 1e-12),
+        "a plane is copied: origins (1,2,3) and (6,2,3), axes unchanged");
+    bl::MB mb;
+    mb.V(0, 0, 0); mb.V(1, 0, 0); mb.V(0, 1, 0);
+    mb.Tri(0, 1, 2);
+    Rig m("Rectangular Array");
+    m.Feed(0, L({Value::MeshV(mb.Build())}));
+    m.Set(1, V(10, 0, 0)); m.Set(4, I(2)); m.Set(5, I(1)); m.Set(6, I(1));
+    m.Solve();
+    const std::vector<Value> mv = m.Items(0);
+    bool mok = mv.size() == 2 && mv[0].mesh && mv[1].mesh && mv[1].mesh->raw().VertexCount() == 3;
+    for (int k = 0; mok && k < 2; ++k) {
+      const ON_Mesh& r = mv[static_cast<size_t>(k)].mesh->raw();
+      mok = Near(r.m_V[0].x, 10.0 * k, 1e-6) && Near(r.m_V[1].x, 1 + 10.0 * k, 1e-6) && Near(r.m_V[2].y, 1, 1e-6) && Near(r.m_V[2].x, 10.0 * k, 1e-6);
+    }
+    Chk(mok, "a mesh is copied: the second copy's vertices are shifted by 10 along X");
+    Rig b("Rectangular Array");
+    b.Feed(0, L({Value::BrepV(dino8::kernel::Brep::Box(0, 0, 0, 1, 1, 1))}));
+    b.Set(3, V(0, 0, 5)); b.Set(4, I(1)); b.Set(5, I(1)); b.Set(6, I(3));
+    b.Solve();
+    const std::vector<Value> bv = b.Items(0);
+    bool bok = bv.size() == 3;
+    for (int k = 0; bok && k < 3; ++k) {
+      bok = bv[static_cast<size_t>(k)].brep != nullptr;
+      if (!bok) break;
+      const dino8::kernel::BoundingBox bb = bv[static_cast<size_t>(k)].brep->GetTightBoundingBox();
+      bok = Near(bb.min.z, 5.0 * k, 1e-9) && Near(bb.max.z, 5.0 * k + 1, 1e-9) && Near(bb.min.x, 0, 1e-9) && Near(bb.max.x, 1, 1e-9) && Near(bv[static_cast<size_t>(k)].brep->Volume(), 1.0, 1e-9);
+    }
+    Chk(bok, "a box is copied three times: copy k spans z in [5k, 5k+1], volume 1");
+    // A bilinear surface with corners (0,0,0) (1,0,0) (0,1,0) (1,1,1), 2 copies shifted by (0,0,7): the second has every control point 7 higher, same x and y.
+    ON_NurbsSurface ns(3, false, 2, 2, 2, 2);
+    ns.MakeClampedUniformKnotVector(0, 1.0); ns.MakeClampedUniformKnotVector(1, 1.0);
+    ns.SetCV(0, 0, ON_3dPoint(0, 0, 0)); ns.SetCV(1, 0, ON_3dPoint(1, 0, 0)); ns.SetCV(0, 1, ON_3dPoint(0, 1, 0)); ns.SetCV(1, 1, ON_3dPoint(1, 1, 1));
+    dino8::kernel::NurbsSurface srf;
+    srf.raw() = ns;
+    Rig sr("Rectangular Array");
+    sr.Feed(0, L({Value::Surface(srf)}));
+    sr.Set(3, V(0, 0, 7)); sr.Set(4, I(1)); sr.Set(5, I(1)); sr.Set(6, I(2));
+    sr.Solve();
+    const std::vector<Value> sv = sr.Items(0);
+    bool sok = sv.size() == 2 && sv[0].surface && sv[1].surface;
+    for (int k = 0; sok && k < 2; ++k)
+      for (int i = 0; sok && i < 2; ++i)
+        for (int j = 0; sok && j < 2; ++j) {
+          ON_3dPoint cv;
+          sv[static_cast<size_t>(k)].surface->raw().GetCV(i, j, cv);
+          sok = Near(cv.x, i, 1e-12) && Near(cv.y, j, 1e-12) && Near(cv.z, (i == 1 && j == 1 ? 1.0 : 0.0) + 7.0 * k, 1e-12);
+        }
+    Chk(sok, "a surface is copied: the second copy's control points are 7 higher");
   }
   {
     Rig q("Rectangular Array");
@@ -430,6 +721,31 @@ D8_EXTRA_TEST(Sq6NodesRectangle3PtFromThreePoints) {
         "skew rectangle in 3D: corners (3,0,5) (3,0,1), perimeter 2*(4 + sqrt 5)");
   }
   {
+    // H7 hardening. (a) The projection of C may lie outside the segment AB: A (0,0,0) B (4,0,0) C (7,2,0) gives h = (0,2,0), corners (4,2,0) (0,2,0);
+    //  C (-3,-2,0) gives h = (0,-2,0). (b) C only 1e-7 off the line still makes a (very flat) rectangle: C (2,1e-7,0): corners (4,1e-7,0) (0,1e-7,0),
+    //  perimeter 2*(4 + 1e-7). (c) Defaults A (0,0,0), B (10,0,0), C (0,5,0): corners (0,0,0) (10,0,0) (10,5,0) (0,5,0), perimeter 30.
+    const struct { double cx, cy, hy; } out[] = {{7, 2, 2}, {-3, -2, -2}};
+    for (const auto& o : out) {
+      Rig q("Rectangle 3Pt");
+      q.Set(0, P(0, 0, 0)); q.Set(1, P(4, 0, 0)); q.Set(2, P(o.cx, o.cy, 0));
+      q.Solve();
+      bl::Poly poly;
+      Chk(corners(q.Item(0), poly) && PtNear(poly.pts[2], 4, o.hy, 0) && PtNear(poly.pts[3], 0, o.hy, 0) && Near(q.Num(1), 2 * (4 + std::fabs(o.hy)), 1e-9),
+          "C projecting outside the segment AB: the rectangle still has the height of C above the line");
+    }
+    Rig flat("Rectangle 3Pt");
+    flat.Set(0, P(0, 0, 0)); flat.Set(1, P(4, 0, 0)); flat.Set(2, P(2, 1e-7, 0));
+    flat.Solve();
+    bl::Poly fp;
+    Chk(flat.node->error.empty() && corners(flat.Item(0), fp) && PtNear(fp.pts[2], 4, 1e-7, 0, 1e-12) && PtNear(fp.pts[3], 0, 1e-7, 0, 1e-12) && Near(flat.Num(1), 2 * (4 + 1e-7), 1e-9),
+        "C 1e-7 off the line gives a very flat rectangle");
+    Rig d("Rectangle 3Pt");
+    d.Solve();
+    bl::Poly dp;
+    Chk(corners(d.Item(0), dp) && PtNear(dp.pts[0], 0, 0, 0) && PtNear(dp.pts[1], 10, 0, 0) && PtNear(dp.pts[2], 10, 5, 0) && PtNear(dp.pts[3], 0, 5, 0) && Near(d.Num(1), 30.0, 1e-9),
+        "defaults: the 10 by 5 rectangle, perimeter 30");
+  }
+  {
     Rig q("Rectangle 3Pt");
     q.Set(0, P(0, 0, 0)); q.Set(1, P(4, 0, 0)); q.Set(2, P(2, 0, 0));
     q.Solve();
@@ -453,12 +769,20 @@ D8_EXTRA_TEST(Sq6NodesRectangle3PtFromThreePoints) {
 // S equal to E have no arc: flagged, no output.
 D8_EXTRA_TEST(Sq6NodesArcSedTangentCircle) {
   Chk(InPalette("Arc SED", "Curve", "Primitive"), "Arc SED is in the palette under Curve > Primitive");
-  struct Case { Point3d s, e; Vector3d d; double r, ang, cx, cy; };
+  struct Case { Point3d s, e; Vector3d d; double r, ang, cx, cy, cz; };
   const Case cases[] = {
       {Point3d(0, 0, 0), Point3d(1, 1, 0), Vector3d(1, 0, 0), 1.0, kPiDigits / 2, 0, 1},
       {Point3d(0, 0, 0), Point3d(2, 0, 0), Vector3d(0, 1, 0), 1.0, kPiDigits, 1, 0},
       {Point3d(0, 0, 0), Point3d(3, 1, 0), Vector3d(1, 0, 0), 5.0, 0.6435011087932844, 0, 5},
       {Point3d(0, 0, 0), Point3d(1, -1, 0), Vector3d(1, 0, 0), 1.0, kPiDigits / 2, 0, -1},
+      // H7 hardening. A MAJOR arc: S (0,0,0), d (1,0,0), E (-1,1,0): n (0,1,0), r = |E-S|^2/(2 (E-S).n) = 2/2 = 1, centre (0,1,0); S is at angle -pi/2 on the
+      // circle and E at angle pi, the counter-clockwise turn between them is 3pi/2 (the arc is longer than a half circle).
+      {Point3d(0, 0, 0), Point3d(-1, 1, 0), Vector3d(1, 0, 0), 1.0, 1.5 * kPiDigits, 0, 1},
+      // H7 hardening. An arc in 3D, in the XZ plane: S (0,0,0), E (1,0,1), d (1,0,0): the part of E-S perpendicular to d is (0,0,1), r = 2/(2*1) = 1,
+      // centre (0,0,1), quarter turn.
+      {Point3d(0, 0, 0), Point3d(1, 0, 1), Vector3d(1, 0, 0), 1.0, kPiDigits / 2, 0, 0, 1},
+      // H7 hardening. A direction that is not a unit vector: d = (3,0,0) is the same direction as (1,0,0) (E (1,1,0): r = 1, quarter turn).
+      {Point3d(0, 0, 0), Point3d(1, 1, 0), Vector3d(3, 0, 0), 1.0, kPiDigits / 2, 0, 1},
   };
   for (const Case& cs : cases) {
     Rig r("Arc SED");
@@ -476,12 +800,20 @@ D8_EXTRA_TEST(Sq6NodesArcSedTangentCircle) {
       Chk(Near(t0.x, cs.d.x / dl, 1e-9) && Near(t0.y, cs.d.y / dl, 1e-9) && Near(t0.z, cs.d.z / dl, 1e-9), w + ": leaves S along the direction");
       Chk(x.Numbers(2).size() == 1 && Near(x.Numbers(2)[0], cs.r, 1e-9) && Near(x.Numbers(3)[0], cs.ang, 1e-9), w + ": radius and angle as worked by hand");
       const std::vector<Value> pl = x.Items(1);
-      Chk(pl.size() == 1 && PtNear(pl[0].plane.origin, cs.cx, cs.cy, 0, 1e-9), w + ": the plane's origin is the centre of the circle");
+      Chk(pl.size() == 1 && PtNear(pl[0].plane.origin, cs.cx, cs.cy, cs.cz, 1e-9), w + ": the plane's origin is the centre of the circle");
+      // H7: the arc runs counter-clockwise in its plane, so the plane's normal is unit((S - centre) x d) (the radius vector turns towards the direction)
+      const Vector3d rv(cs.s.x - cs.cx, cs.s.y - cs.cy, cs.s.z - cs.cz);
+      const Vector3d nw = Cross3(rv, cs.d);
+      const double nl = Len3(nw);
+      if (pl.size() == 1 && nl > 0) {
+        const Vector3d pn = Cross3(pl[0].plane.x, pl[0].plane.y);
+        Chk(Near(pn.x, nw.x / nl, 1e-9) && Near(pn.y, nw.y / nl, 1e-9) && Near(pn.z, nw.z / nl, 1e-9), w + ": the plane's normal is unit((S - centre) x d), the arc runs counter-clockwise about it");
+      }
       // every point of the arc is one radius from the centre
       double worst = 0;
       for (int k = 0; k <= 16; ++k) {
         const ON_3dPoint p = nc.PointAt(dm.ParameterAt(k / 16.0));
-        worst = std::max(worst, std::fabs(std::sqrt((p.x - cs.cx) * (p.x - cs.cx) + (p.y - cs.cy) * (p.y - cs.cy) + p.z * p.z) - cs.r));
+        worst = std::max(worst, std::fabs(std::sqrt((p.x - cs.cx) * (p.x - cs.cx) + (p.y - cs.cy) * (p.y - cs.cy) + (p.z - cs.cz) * (p.z - cs.cz)) - cs.r));
       }
       Chk(worst < 1e-9, w + ": 17 sample points are all one radius from the centre");
     });
@@ -493,6 +825,24 @@ D8_EXTRA_TEST(Sq6NodesArcSedTangentCircle) {
     const Value item = r.Item(0);
     const ON_NurbsCurve* nc = RawCurve(item);
     Chk(nc != nullptr, "the quarter arc comes out as a curve");
+    // H7: the major arc's middle: the angle runs -pi/2 -> pi, its middle is pi/4: centre (0,1,0) + (cos pi/4, sin pi/4, 0) = (sqrt(1/2), 1 + sqrt(1/2), 0)
+    Rig mj("Arc SED");
+    mj.Set(0, P(0, 0, 0)); mj.Set(1, P(-1, 1, 0)); mj.Set(2, V(1, 0, 0));
+    mj.Solve();
+    const Value mjitem = mj.Item(0);
+    const ON_NurbsCurve* mjc = RawCurve(mjitem);
+    Chk(mjc != nullptr && PtNear(mjc->PointAt(mjc->Domain().ParameterAt(0.5)), std::sqrt(0.5), 1 + std::sqrt(0.5), 0, 1e-9), "the middle of the 3pi/2 arc is (sqrt(1/2), 1 + sqrt(1/2), 0)");
+    // defaults: Start (0,0,0), End (10,10,0), Direction (1,0,0): n (0,1,0), r = 200/(2*10) = 10, centre (0,10,0), a quarter turn
+    Rig df("Arc SED");
+    df.Solve();
+    Chk(df.Numbers(2).size() == 1 && Near(df.Num(2), 10.0, 1e-9) && Near(df.Num(3), kPiDigits / 2, 1e-9), "defaults: radius 10 and angle pi/2 for the default points and direction");
+    // the default direction is (1,0,0): the arc leaves (0,0,0) heading +x and its centre is (0,10,0) (a direction (0,1,0) would give the centre (10,0,0))
+    const Value dfa = df.Item(0);
+    const ON_NurbsCurve* dfc = RawCurve(dfa);
+    const Value dfp = df.Item(1);
+    Chk(dfc != nullptr && dfp.kind == Kind::Plane && PtNear(dfp.plane.origin, 0, 10, 0, 1e-9) && Near(dfc->TangentAt(dfc->Domain().Min()).x, 1.0, 1e-9) &&
+            PtNear(dfc->PointAt(dfc->Domain().Max()), 10, 10, 0, 1e-9),
+        "defaults: the arc starts heading +x with its centre at (0,10,0) and ends at (10,10,0)");
     if (nc) {
       const ON_3dPoint mid = nc->PointAt(nc->Domain().ParameterAt(0.5));
       Chk(PtNear(mid, std::sqrt(0.5), 1 - std::sqrt(0.5), 0, 1e-9), "the middle of the quarter arc is (sqrt(1/2), 1 - sqrt(1/2), 0)");
@@ -550,6 +900,32 @@ D8_EXTRA_TEST(Sq6NodesBezierSpanHermite) {
       Chk(e0 && Near(span, 1.0, 1e-12) && Near(d0.x, cs.t0.x, 1e-9) && Near(d0.y, cs.t0.y, 1e-9) && Near(d0.z, cs.t0.z, 1e-9), w + ": the velocity at the start is the start tangent");
       Chk(e1 && Near(d1.x, cs.t1.x, 1e-9) && Near(d1.y, cs.t1.y, 1e-9) && Near(d1.z, cs.t1.z, 1e-9), w + ": the velocity at the end is the end tangent");
     });
+  }
+  {
+    // H7 hardening. The span is one cubic Bezier piece: degree 3, 4 control points, not rational, domain [0,1] (control points P0, P0 + T0/3, P1 - T1/3, P1:
+    // for the first worked span (0,0,0) (0,2,0) (4,2,0) (4,0,0)). With nothing typed the defaults are Start (0,0,0), tangents (3,0,0) and (3,0,0),
+    // End (10,0,0): B(0.25) = (h10*3 + h01*10 + h11*3, 0, 0) with h10 = 0.140625, h01 = 0.15625, h11 = -0.046875 = (1.84375, 0, 0).
+    Rig r("Bezier Span");
+    r.Set(0, P(0, 0, 0)); r.Set(1, V(0, 6, 0)); r.Set(2, V(0, -6, 0)); r.Set(3, P(4, 0, 0));
+    r.Solve();
+    const Value it = r.Item(0);
+    const ON_NurbsCurve* c3 = RawCurve(it);
+    Chk(c3 != nullptr && c3->Degree() == 3 && c3->CVCount() == 4 && !c3->IsRational() && Near(c3->Domain().Min(), 0, 1e-12) && Near(c3->Domain().Max(), 1, 1e-12),
+        "one cubic span: degree 3, 4 control points, not rational, domain [0,1]");
+    if (c3) {
+      ON_3dPoint cv;
+      const double want[4][3] = {{0, 0, 0}, {0, 2, 0}, {4, 2, 0}, {4, 0, 0}};
+      bool cvok = true;
+      for (int k = 0; k < 4; ++k) { c3->GetCV(k, cv); if (!(Near(cv.x, want[k][0], 1e-12) && Near(cv.y, want[k][1], 1e-12) && Near(cv.z, want[k][2], 1e-12))) cvok = false; }
+      Chk(cvok, "the control points are P0, P0 + T0/3, P1 - T1/3, P1 = (0,0,0) (0,2,0) (4,2,0) (4,0,0)");
+    }
+    Rig dfl("Bezier Span");
+    dfl.Solve();
+    const Value ditem = dfl.Item(0);
+    const ON_NurbsCurve* dc = RawCurve(ditem);
+    Chk(dc != nullptr && PtNear(dc->PointAt(dc->Domain().ParameterAt(0.25)), 1.84375, 0, 0, 1e-9) && PtNear(dc->PointAt(dc->Domain().Max()), 10, 0, 0, 1e-9) &&
+            PtNear(dc->PointAt(dc->Domain().Min()), 0, 0, 0, 1e-9),
+        "defaults: the span from (0,0,0) to (10,0,0) with tangents (3,0,0): B(0.25) = (1.84375,0,0)");
   }
   {
     Rig r("Bezier Span");
@@ -611,6 +987,31 @@ D8_EXTRA_TEST(Sq6NodesMeshAreaSumsFaces) {
     mb.V(0, 0, 0); mb.V(1, 0, 0);
     area_of(mb.Build(), 0.0, "Mesh Area of vertices only");
   }
+  {
+    // H7 hardening. Faces in skew positions (all three components of the face normal non-zero), area = half the length of the cross product:
+    //  triangle (1,1,1) (2,3,1) (1,2,3): (1,2,0) x (0,1,2) = (4,-2,1), length sqrt 21, area sqrt(21)/2.
+    //  skew quad (0,0,0) (1,0,0) (1,1,1) (0,1,0): half the cross product of its diagonals (1,1,1) x (-1,1,0) = (-1,-1,2): sqrt(6)/2.
+    //  convex pentagon (0,0) (4,0) (5,3) (2,5) (-1,3) in the plane z = 0: shoelace sum 0 + 12 + 19 + 11 + 0 = 42, area 21, as ONE n-gon.
+    //  triangle and quad together: the areas add.
+    bl::MB t;
+    t.V(1, 1, 1); t.V(2, 3, 1); t.V(1, 2, 3);
+    t.Tri(0, 1, 2);
+    area_of(t.Build(), std::sqrt(21.0) / 2, "Mesh Area skew triangle");
+    bl::MB q;
+    q.V(0, 0, 0); q.V(1, 0, 0); q.V(1, 1, 1); q.V(0, 1, 0);
+    q.Quad(0, 1, 2, 3);
+    area_of(q.Build(), std::sqrt(6.0) / 2, "Mesh Area skew quad");
+    bl::MB pg;
+    std::vector<int> ring = {pg.V(0, 0, 0), pg.V(4, 0, 0), pg.V(5, 3, 0), pg.V(2, 5, 0), pg.V(-1, 3, 0)};
+    pg.Ngon(ring);
+    area_of(pg.Build(), 21.0, "Mesh Area convex pentagon (one n-gon)");
+    bl::MB both;
+    both.V(1, 1, 1); both.V(2, 3, 1); both.V(1, 2, 3);
+    both.V(0, 0, 0); both.V(1, 0, 0); both.V(1, 1, 1); both.V(0, 1, 0);
+    both.Tri(0, 1, 2);
+    both.Quad(3, 4, 5, 6);
+    area_of(both.Build(), std::sqrt(21.0) / 2 + std::sqrt(6.0) / 2, "Mesh Area two faces");
+  }
   Rig bad("Mesh Area");
   bad.Set(0, N(5));
   bad.Solve();
@@ -646,6 +1047,31 @@ D8_EXTRA_TEST(Sq6NodesFaceNormalsAndCentres) {
     Chk(VecIs(n[3], 0, -s, s, 1e-12), w + ": tilted triangle normal (0,-s,s)");
     Chk(PointIs(c[0], 1.0 / 3, 1.0 / 3, 0) && PointIs(c[1], 1.0 / 3, 1.0 / 3, 0) && PointIs(c[3], 1.0 / 3, 1.0 / 3, 1.0 / 3), w + ": triangle centres are the average of the corners");
   });
+  {
+    // H7 hardening. A skew triangle (1,1,1) (2,3,1) (1,2,3): (1,2,0) x (0,1,2) = (4,-2,1), unit normal (4,-2,1)/sqrt 21, centre (4/3, 2, 5/3).
+    // A face of zero area (three points on a line (0,0,0) (1,0,0) (2,0,0)) has the zero normal and the centre (1,0,0). A convex pentagon (0,0,0) (4,0,0) (5,3,0)
+    // (2,5,0) (-1,3,0) is ONE face: normal (0,0,1), centre = the average of its five corners (10/5, 11/5, 0) = (2, 2.2, 0).
+    bl::MB k;
+    k.V(1, 1, 1); k.V(2, 3, 1); k.V(1, 2, 3);
+    k.V(0, 0, 0); k.V(1, 0, 0); k.V(2, 0, 0);
+    k.Tri(0, 1, 2);
+    k.Tri(3, 4, 5);
+    Rig kr("Face Normals");
+    kr.Feed(0, L({Value::MeshV(k.Build())}));
+    kr.Solve();
+    const std::vector<Value> kn = kr.Items(0), kc = kr.Items(1);
+    const double l21 = std::sqrt(21.0);
+    Chk(kn.size() == 2 && kc.size() == 2 && VecIs(kn[0], 4 / l21, -2 / l21, 1 / l21) && PointIs(kc[0], 4.0 / 3, 2, 5.0 / 3), "skew triangle: normal (4,-2,1)/sqrt 21, centre (4/3, 2, 5/3)");
+    Chk(kn.size() == 2 && kc.size() == 2 && VecIs(kn[1], 0, 0, 0) && PointIs(kc[1], 1, 0, 0), "a face of zero area: zero normal, centre (1,0,0)");
+    bl::MB pg;
+    std::vector<int> ring = {pg.V(0, 0, 0), pg.V(4, 0, 0), pg.V(5, 3, 0), pg.V(2, 5, 0), pg.V(-1, 3, 0)};
+    pg.Ngon(ring);
+    Rig pr("Face Normals");
+    pr.Feed(0, L({Value::MeshV(pg.Build())}));
+    pr.Solve();
+    const std::vector<Value> pn = pr.Items(0), pc = pr.Items(1);
+    Chk(pn.size() == 1 && pc.size() == 1 && VecIs(pn[0], 0, 0, 1) && PointIs(pc[0], 2, 2.2, 0), "a pentagon n-gon is one face: normal (0,0,1), centre (2, 2.2, 0)");
+  }
   Rig bad("Face Normals");
   bad.Set(0, T("not a mesh"));
   bad.Solve();

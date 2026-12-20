@@ -32,11 +32,32 @@ bool SamePointSet(const dino8::kernel::Mesh& m, std::vector<Pt3> want, double to
   return want.empty();
 }
 
+const ON_NurbsCurve* RawCurve(const Value& v) { return v.kind == Kind::Curve && v.curve ? &v.curve->raw() : nullptr; }
+
 dino8::kernel::Mesh UnitCube() {
   bl::MB mb;
   for (int k = 0; k < 8; ++k) mb.V((k & 1) ? 1 : 0, (k & 2) ? 1 : 0, (k & 4) ? 1 : 0);
   mb.Quad(0, 2, 3, 1); mb.Quad(4, 5, 7, 6); mb.Quad(0, 1, 5, 4); mb.Quad(2, 6, 7, 3); mb.Quad(0, 4, 6, 2); mb.Quad(1, 3, 7, 5);
   return mb.Build();
+}
+
+// H7: every face of `m` has its normal (cross product of the diagonals of a quad, or of two edges of a triangle) pointing the way `out` says
+// relative to the point (cx,cy,cz): outward is a positive dot product of the normal with (face centre - that point).
+bool FacesAwayFrom(const dino8::kernel::Mesh& m, double cx, double cy, double cz, bool away) {
+  const ON_Mesh& r = m.raw();
+  if (r.FaceCount() == 0) return false;
+  for (int f = 0; f < r.FaceCount(); ++f) {
+    const ON_MeshFace& q = r.m_F[f];
+    const ON_3dPoint a(r.m_V[q.vi[0]]), b(r.m_V[q.vi[1]]), c(r.m_V[q.vi[2]]), d(r.m_V[q.vi[3]]);
+    const bool tri = q.vi[2] == q.vi[3];
+    const ON_3dVector u = tri ? b - a : c - a, v = tri ? c - a : d - b;
+    const ON_3dVector n = ON_CrossProduct(u, v);
+    const ON_3dPoint ctr = tri ? ON_3dPoint((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3, (a.z + b.z + c.z) / 3)
+                               : ON_3dPoint((a.x + b.x + c.x + d.x) / 4, (a.y + b.y + c.y + d.y) / 4, (a.z + b.z + c.z + d.z) / 4);
+    const double dot = n.x * (ctr.x - cx) + n.y * (ctr.y - cy) + n.z * (ctr.z - cz);
+    if (away ? !(dot > 0) : !(dot < 0)) return false;
+  }
+  return true;
 }
 
 std::string CountsText(const bl::MeshCounts& c) {
@@ -87,17 +108,231 @@ D8_EXTRA_TEST(Sq6NodesMeshSubdivideCatmullClark) {
     Chk(SamePointSet(*m[0].mesh, want, 1e-6), w + ": the 26 points are the hand-worked corner, edge and face points");
   });
   {
+    // H7 hardening. Level 2 of the unit cube: all 98 points against the Catmull-Clark rules applied twice, worked in exact rational arithmetic by an
+    // independent reference implementation of the 1978 rules (written outside the code under test); the valence-4 face point of the level-1 mesh moves
+    // to (Q + 2R + P)/4 with P = (1/2,1/2,1), R = (1/2,1/2,15/16) (mean of the midpoints of its four edges), Q = (1/2,1/2,127/144) (mean of its four face
+    // points) and so to (1/2, 1/2, 541/576), worked by hand below. The counts are V+E+F: 98 points, 2*48+96 = 192 edges, 96 quads.
+    const std::vector<Pt3> cube2 = {
+          {53.0/216, 53.0/216, 53.0/216},
+          {163.0/216, 53.0/216, 53.0/216},
+          {53.0/216, 163.0/216, 53.0/216},
+          {163.0/216, 163.0/216, 53.0/216},
+          {53.0/216, 53.0/216, 163.0/216},
+          {163.0/216, 53.0/216, 163.0/216},
+          {53.0/216, 163.0/216, 163.0/216},
+          {163.0/216, 163.0/216, 163.0/216},
+          {1.0/2, 137.0/768, 137.0/768},
+          {137.0/768, 1.0/2, 137.0/768},
+          {137.0/768, 137.0/768, 1.0/2},
+          {631.0/768, 1.0/2, 137.0/768},
+          {631.0/768, 137.0/768, 1.0/2},
+          {1.0/2, 631.0/768, 137.0/768},
+          {137.0/768, 631.0/768, 1.0/2},
+          {631.0/768, 631.0/768, 1.0/2},
+          {1.0/2, 137.0/768, 631.0/768},
+          {137.0/768, 1.0/2, 631.0/768},
+          {631.0/768, 1.0/2, 631.0/768},
+          {1.0/2, 631.0/768, 631.0/768},
+          {1.0/2, 1.0/2, 35.0/576},
+          {1.0/2, 1.0/2, 541.0/576},
+          {1.0/2, 35.0/576, 1.0/2},
+          {1.0/2, 541.0/576, 1.0/2},
+          {35.0/576, 1.0/2, 1.0/2},
+          {541.0/576, 1.0/2, 1.0/2},
+          {67.0/192, 77.0/384, 77.0/384},
+          {77.0/384, 67.0/192, 77.0/384},
+          {77.0/384, 77.0/384, 67.0/192},
+          {125.0/192, 77.0/384, 77.0/384},
+          {307.0/384, 67.0/192, 77.0/384},
+          {307.0/384, 77.0/384, 67.0/192},
+          {77.0/384, 125.0/192, 77.0/384},
+          {67.0/192, 307.0/384, 77.0/384},
+          {77.0/384, 307.0/384, 67.0/192},
+          {307.0/384, 125.0/192, 77.0/384},
+          {125.0/192, 307.0/384, 77.0/384},
+          {307.0/384, 307.0/384, 67.0/192},
+          {77.0/384, 77.0/384, 125.0/192},
+          {67.0/192, 77.0/384, 307.0/384},
+          {77.0/384, 67.0/192, 307.0/384},
+          {307.0/384, 77.0/384, 125.0/192},
+          {125.0/192, 77.0/384, 307.0/384},
+          {307.0/384, 67.0/192, 307.0/384},
+          {77.0/384, 307.0/384, 125.0/192},
+          {77.0/384, 125.0/192, 307.0/384},
+          {67.0/192, 307.0/384, 307.0/384},
+          {307.0/384, 307.0/384, 125.0/192},
+          {307.0/384, 125.0/192, 307.0/384},
+          {125.0/192, 307.0/384, 307.0/384},
+          {1.0/2, 187.0/576, 13.0/144},
+          {1.0/2, 13.0/144, 187.0/576},
+          {187.0/576, 1.0/2, 13.0/144},
+          {13.0/144, 1.0/2, 187.0/576},
+          {187.0/576, 13.0/144, 1.0/2},
+          {13.0/144, 187.0/576, 1.0/2},
+          {389.0/576, 1.0/2, 13.0/144},
+          {131.0/144, 1.0/2, 187.0/576},
+          {389.0/576, 13.0/144, 1.0/2},
+          {131.0/144, 187.0/576, 1.0/2},
+          {1.0/2, 389.0/576, 13.0/144},
+          {1.0/2, 131.0/144, 187.0/576},
+          {187.0/576, 131.0/144, 1.0/2},
+          {13.0/144, 389.0/576, 1.0/2},
+          {389.0/576, 131.0/144, 1.0/2},
+          {131.0/144, 389.0/576, 1.0/2},
+          {1.0/2, 187.0/576, 131.0/144},
+          {1.0/2, 13.0/144, 389.0/576},
+          {187.0/576, 1.0/2, 131.0/144},
+          {13.0/144, 1.0/2, 389.0/576},
+          {389.0/576, 1.0/2, 131.0/144},
+          {131.0/144, 1.0/2, 389.0/576},
+          {1.0/2, 389.0/576, 131.0/144},
+          {1.0/2, 131.0/144, 389.0/576},
+          {97.0/288, 97.0/288, 17.0/144},
+          {97.0/288, 191.0/288, 17.0/144},
+          {191.0/288, 191.0/288, 17.0/144},
+          {191.0/288, 97.0/288, 17.0/144},
+          {97.0/288, 97.0/288, 127.0/144},
+          {191.0/288, 97.0/288, 127.0/144},
+          {191.0/288, 191.0/288, 127.0/144},
+          {97.0/288, 191.0/288, 127.0/144},
+          {97.0/288, 17.0/144, 97.0/288},
+          {191.0/288, 17.0/144, 97.0/288},
+          {191.0/288, 17.0/144, 191.0/288},
+          {97.0/288, 17.0/144, 191.0/288},
+          {97.0/288, 127.0/144, 97.0/288},
+          {97.0/288, 127.0/144, 191.0/288},
+          {191.0/288, 127.0/144, 191.0/288},
+          {191.0/288, 127.0/144, 97.0/288},
+          {17.0/144, 97.0/288, 97.0/288},
+          {17.0/144, 97.0/288, 191.0/288},
+          {17.0/144, 191.0/288, 191.0/288},
+          {17.0/144, 191.0/288, 97.0/288},
+          {127.0/144, 97.0/288, 97.0/288},
+          {127.0/144, 191.0/288, 97.0/288},
+          {127.0/144, 191.0/288, 191.0/288},
+          {127.0/144, 97.0/288, 191.0/288},
+      };  // 98 points, 96 faces
+      const std::vector<Pt3> quad2 = {
+          {5.0/32, 5.0/32, 0},
+          {27.0/32, 5.0/32, 0},
+          {27.0/32, 27.0/32, 0},
+          {5.0/32, 27.0/32, 0},
+          {1.0/2, 1.0/32, 0},
+          {1.0/32, 1.0/2, 0},
+          {31.0/32, 1.0/2, 0},
+          {1.0/2, 31.0/32, 0},
+          {1.0/2, 1.0/2, 0},
+          {5.0/16, 1.0/16, 0},
+          {1.0/16, 5.0/16, 0},
+          {11.0/16, 1.0/16, 0},
+          {15.0/16, 5.0/16, 0},
+          {15.0/16, 11.0/16, 0},
+          {11.0/16, 15.0/16, 0},
+          {1.0/16, 11.0/16, 0},
+          {5.0/16, 15.0/16, 0},
+          {1.0/2, 17.0/64, 0},
+          {17.0/64, 1.0/2, 0},
+          {47.0/64, 1.0/2, 0},
+          {1.0/2, 47.0/64, 0},
+          {9.0/32, 9.0/32, 0},
+          {23.0/32, 9.0/32, 0},
+          {23.0/32, 23.0/32, 0},
+          {9.0/32, 23.0/32, 0},
+      };  // 25 points, 16 faces
+      const std::vector<Pt3> tri2 = {
+          {5.0/32, 5.0/32, 0},
+          {11.0/16, 5.0/32, 0},
+          {5.0/32, 11.0/16, 0},
+          {31.0/64, 1.0/32, 0},
+          {1.0/32, 31.0/64, 0},
+          {31.0/64, 31.0/64, 0},
+          {1.0/3, 1.0/3, 0},
+          {5.0/16, 1.0/16, 0},
+          {1.0/16, 5.0/16, 0},
+          {5.0/8, 1.0/16, 0},
+          {5.0/8, 5.0/16, 0},
+          {1.0/16, 5.0/8, 0},
+          {5.0/16, 5.0/8, 0},
+          {51.0/128, 13.0/64, 0},
+          {13.0/64, 51.0/128, 0},
+          {51.0/128, 51.0/128, 0},
+          {23.0/96, 23.0/96, 0},
+          {25.0/48, 23.0/96, 0},
+          {23.0/96, 25.0/48, 0},
+      };  // 19 points, 12 faces
+      const std::vector<Pt3> pent2 = {
+          {0.784067810742, -0.0, 0.0},
+          {0.242290278262, 0.745692800624, 0.0},
+          {-0.634324183633, 0.460863495951, 0.0},
+          {-0.634324183633, -0.460863495951, 0.0},
+          {0.242290278262, -0.745692800624, 0.0},
+          {0.62624260665, 0.45499188658, 0.0},
+          {0.62624260665, -0.45499188658, 0.0},
+          {-0.239203390537, 0.736192337093, 0.0},
+          {-0.774078432227, 0.0, 0.0},
+          {-0.239203390537, -0.736192337093, 0.0},
+          {-0.0, 0.0, 0.0},
+          {0.740881372891, 0.237764129074, 0.0},
+          {0.740881372891, -0.237764129074, 0.0},
+          {0.455072059336, 0.631146900953, 0.0},
+          {0.002817810742, 0.778093214026, 0.0},
+          {-0.459631372891, 0.627834365757, 0.0},
+          {-0.739139870078, 0.24312392361, 0.0},
+          {-0.739139870078, -0.24312392361, 0.0},
+          {-0.459631372891, -0.627834365757, 0.0},
+          {0.455072059336, -0.631146900953, 0.0},
+          {0.002817810742, -0.778093214026, 0.0},
+          {0.338403084399, 0.245864232424, 0.0},
+          {0.338403084399, -0.245864232424, 0.0},
+          {-0.129258476343, 0.397816684681, 0.0},
+          {-0.418289216113, 0.0, 0.0},
+          {-0.129258476343, -0.397816684681, 0.0},
+          {0.534067810742, -0.0, 0.0},
+          {0.165036029668, 0.50792867155, 0.0},
+          {-0.432069935039, 0.313917182878, 0.0},
+          {-0.432069935039, -0.313917182878, 0.0},
+          {0.165036029668, -0.50792867155, 0.0},
+    };
     r.Set(1, I(2));
     r.Solve();
     const std::vector<Value> m = r.Items(0);
     const bl::MeshCounts c = m.size() == 1 && m[0].mesh ? bl::CountMesh(m[0].mesh->raw()) : bl::MeshCounts();
     Chk(c.points == 98 && c.edges == 192 && c.faces == 96, "level 2: 98 points, 192 edges, 96 quads (got " + CountsText(c) + ")");
+    Chk(m.size() == 1 && m[0].mesh && SamePointSet(*m[0].mesh, cube2, 1e-6), "level 2: all 98 points match the doubly subdivided cube (valence-3 corners, valence-4 edge and face points)");
+    {
+      std::vector<Pt3> one = {{0.5, 0.5, 541.0 / 576}};
+      bool found = false;
+      if (m.size() == 1 && m[0].mesh)
+        for (int i = 0; i < m[0].mesh->raw().VertexCount(); ++i) {
+          const ON_3fPoint pt = m[0].mesh->raw().m_V[i];
+          if (Near(pt.x, 0.5, 1e-6) && Near(pt.y, 0.5, 1e-6) && Near(pt.z, 541.0 / 576, 1e-6)) found = true;
+        }
+      Chk(found, "level 2 holds the hand-worked point (1/2, 1/2, 541/576): the rule (Q + 2R + (n-3)P)/n for a vertex of valence n = 4");
+    }
+    Chk(m.size() == 1 && m[0].mesh && FacesAwayFrom(*m[0].mesh, 0.5, 0.5, 0.5, true), "level 2: every quad is wound like the input cube (normals point out of the solid)");
     r.Set(1, I(0));
     r.Solve();
     const std::vector<Value> m0 = r.Items(0);
     const bl::MeshCounts c0 = m0.size() == 1 && m0[0].mesh ? bl::CountMesh(m0[0].mesh->raw()) : bl::MeshCounts();
     Chk(c0.points == 8 && c0.faces == 6 && m0.size() == 1 && SamePointSet(*m0[0].mesh, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}, {0, 0, 1}, {1, 0, 1}, {0, 1, 1}, {1, 1, 1}}, 1e-12),
         "level 0 leaves the cube as it was");
+    // H7 hardening. The level is limited to 0..4: level 4 gives F = 6*4^4 = 1536 quads and V = F + 2 = 1538 points (Euler, a closed sphere-like quad mesh);
+    // level 7 is read as 4 (the same counts) and level -3 as 0 (the cube).
+    for (int lv : {4, 7}) {
+      r.Set(1, I(lv));
+      r.Solve();
+      const std::vector<Value> m4 = r.Items(0);
+      const bl::MeshCounts c4 = m4.size() == 1 && m4[0].mesh ? bl::CountMesh(m4[0].mesh->raw()) : bl::MeshCounts();
+      Chk(c4.points == 1538 && c4.faces == 1536, "level " + std::to_string(lv) + " gives 1538 points and 1536 quads (got " + CountsText(c4) + ")");
+    }
+    r.Set(1, I(-3));
+    r.Solve();
+    const std::vector<Value> mneg = r.Items(0);
+    Chk(mneg.size() == 1 && mneg[0].mesh && bl::CountMesh(mneg[0].mesh->raw()).points == 8, "level -3 is read as 0: the cube's 8 points");
+    r.Set(1, I(1));
+    r.Solve();
+    const std::vector<Value> m1 = r.Items(0);
+    Chk(m1.size() == 1 && m1[0].mesh && FacesAwayFrom(*m1[0].mesh, 0.5, 0.5, 0.5, true), "level 1: every quad is wound like the input cube (normals point out of the solid)");
   }
   {
     bl::MB mb;
@@ -145,6 +380,135 @@ D8_EXTRA_TEST(Sq6NodesMeshSubdivideCatmullClark) {
     Chk(m.size() == 1 && m[0].mesh && SamePointSet(*m[0].mesh, w5, 1e-6) && bl::CountMesh(m[0].mesh->raw()).faces == 5,
         "a regular pentagon (one n-gon): 5 corners at 0.82725425 of the radius, 5 edge midpoints at cos 36 degrees, the centre, 5 quads");
   }
+  {
+    // H7 hardening. The quad, the triangle and the regular pentagon at levels 0, 1 and 2 (level 1 also after save and reload). Level 0 leaves them as they were.
+    // The level-2 points (25 for the quad, 19 for the triangle, 31 for the pentagon) are the Catmull-Clark rules applied twice, from the same independent
+    // reference implementation as the cube; at level 2 the centre of the pentagon has valence 5 and moves by (Q + 2R + 2P)/5. All faces keep their
+    // counter-clockwise winding seen from +z (normals +z).
+    const std::vector<Pt3> quad2 = {
+          {5.0/32, 5.0/32, 0},
+          {27.0/32, 5.0/32, 0},
+          {27.0/32, 27.0/32, 0},
+          {5.0/32, 27.0/32, 0},
+          {1.0/2, 1.0/32, 0},
+          {1.0/32, 1.0/2, 0},
+          {31.0/32, 1.0/2, 0},
+          {1.0/2, 31.0/32, 0},
+          {1.0/2, 1.0/2, 0},
+          {5.0/16, 1.0/16, 0},
+          {1.0/16, 5.0/16, 0},
+          {11.0/16, 1.0/16, 0},
+          {15.0/16, 5.0/16, 0},
+          {15.0/16, 11.0/16, 0},
+          {11.0/16, 15.0/16, 0},
+          {1.0/16, 11.0/16, 0},
+          {5.0/16, 15.0/16, 0},
+          {1.0/2, 17.0/64, 0},
+          {17.0/64, 1.0/2, 0},
+          {47.0/64, 1.0/2, 0},
+          {1.0/2, 47.0/64, 0},
+          {9.0/32, 9.0/32, 0},
+          {23.0/32, 9.0/32, 0},
+          {23.0/32, 23.0/32, 0},
+          {9.0/32, 23.0/32, 0},
+    };
+    const std::vector<Pt3> tri2 = {
+          {5.0/32, 5.0/32, 0},
+          {11.0/16, 5.0/32, 0},
+          {5.0/32, 11.0/16, 0},
+          {31.0/64, 1.0/32, 0},
+          {1.0/32, 31.0/64, 0},
+          {31.0/64, 31.0/64, 0},
+          {1.0/3, 1.0/3, 0},
+          {5.0/16, 1.0/16, 0},
+          {1.0/16, 5.0/16, 0},
+          {5.0/8, 1.0/16, 0},
+          {5.0/8, 5.0/16, 0},
+          {1.0/16, 5.0/8, 0},
+          {5.0/16, 5.0/8, 0},
+          {51.0/128, 13.0/64, 0},
+          {13.0/64, 51.0/128, 0},
+          {51.0/128, 51.0/128, 0},
+          {23.0/96, 23.0/96, 0},
+          {25.0/48, 23.0/96, 0},
+          {23.0/96, 25.0/48, 0},
+    };
+    const std::vector<Pt3> pent2 = {
+          {0.784067810742, -0.0, 0.0},
+          {0.242290278262, 0.745692800624, 0.0},
+          {-0.634324183633, 0.460863495951, 0.0},
+          {-0.634324183633, -0.460863495951, 0.0},
+          {0.242290278262, -0.745692800624, 0.0},
+          {0.62624260665, 0.45499188658, 0.0},
+          {0.62624260665, -0.45499188658, 0.0},
+          {-0.239203390537, 0.736192337093, 0.0},
+          {-0.774078432227, 0.0, 0.0},
+          {-0.239203390537, -0.736192337093, 0.0},
+          {-0.0, 0.0, 0.0},
+          {0.740881372891, 0.237764129074, 0.0},
+          {0.740881372891, -0.237764129074, 0.0},
+          {0.455072059336, 0.631146900953, 0.0},
+          {0.002817810742, 0.778093214026, 0.0},
+          {-0.459631372891, 0.627834365757, 0.0},
+          {-0.739139870078, 0.24312392361, 0.0},
+          {-0.739139870078, -0.24312392361, 0.0},
+          {-0.459631372891, -0.627834365757, 0.0},
+          {0.455072059336, -0.631146900953, 0.0},
+          {0.002817810742, -0.778093214026, 0.0},
+          {0.338403084399, 0.245864232424, 0.0},
+          {0.338403084399, -0.245864232424, 0.0},
+          {-0.129258476343, 0.397816684681, 0.0},
+          {-0.418289216113, 0.0, 0.0},
+          {-0.129258476343, -0.397816684681, 0.0},
+          {0.534067810742, -0.0, 0.0},
+          {0.165036029668, 0.50792867155, 0.0},
+          {-0.432069935039, 0.313917182878, 0.0},
+          {-0.432069935039, -0.313917182878, 0.0},
+          {0.165036029668, -0.50792867155, 0.0},
+    };
+    const double a72 = 2 * 3.14159265358979323846 / 5;
+    std::vector<Pt3> pent0;
+    for (int k = 0; k < 5; ++k) pent0.push_back({std::cos(a72 * k), std::sin(a72 * k), 0});
+    auto make = [](const std::vector<Pt3>& pts, bool ngon) {
+      bl::MB mb;
+      std::vector<int> ring;
+      for (const Pt3& p : pts) ring.push_back(mb.V(p.x, p.y, p.z));
+      if (ngon) mb.Ngon(ring);
+      else if (ring.size() == 3) mb.Tri(ring[0], ring[1], ring[2]);
+      else mb.Quad(ring[0], ring[1], ring[2], ring[3]);
+      return mb.Build();
+    };
+    const std::vector<Pt3> quad0 = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}, tri0 = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}};
+    struct Case { const char* name; const std::vector<Pt3>* l0; const std::vector<Pt3>* l2; bool ngon; int faces2; };
+    const Case cases[] = {{"quad", &quad0, &quad2, false, 16}, {"triangle", &tri0, &tri2, false, 12}, {"pentagon", &pent0, &pent2, true, 20}};
+    for (const Case& cs : cases) {
+      Rig q("Mesh Subdivide");
+      q.Feed(0, L({Value::MeshV(make(*cs.l0, cs.ngon))}));
+      q.Set(1, I(0));
+      q.Solve();
+      const std::vector<Value> m0 = q.Items(0);
+      Chk(m0.size() == 1 && m0[0].mesh && SamePointSet(*m0[0].mesh, *cs.l0, 1e-6), std::string("level 0 leaves the ") + cs.name + " as it was");
+      q.Set(1, I(2));
+      q.Solve();
+      const std::vector<Value> m2 = q.Items(0);
+      Chk(m2.size() == 1 && m2[0].mesh && SamePointSet(*m2[0].mesh, *cs.l2, 1e-6) && bl::CountMesh(m2[0].mesh->raw()).faces == cs.faces2,
+          std::string("level 2 of the ") + cs.name + ": the Catmull-Clark points applied twice and " + std::to_string(cs.faces2) + " quads");
+      Chk(m2.size() == 1 && m2[0].mesh && [&] {
+        const ON_Mesh& rm = m2[0].mesh->raw();
+        for (int f = 0; f < rm.FaceCount(); ++f) {
+          const ON_MeshFace& fc = rm.m_F[f];
+          const ON_3dVector n = ON_CrossProduct(ON_3dPoint(rm.m_V[fc.vi[2]]) - ON_3dPoint(rm.m_V[fc.vi[0]]), ON_3dPoint(rm.m_V[fc.vi[3]]) - ON_3dPoint(rm.m_V[fc.vi[1]]));
+          if (!(n.z > 0)) return false;
+        }
+        return rm.FaceCount() > 0;
+      }(), std::string("level 2 of the ") + cs.name + ": every quad is counter-clockwise seen from +z like the input");
+      q.Set(1, I(1));
+      BothWays(q, std::string("Mesh Subdivide ") + cs.name + " level 1", [&](Rig& x, const std::string& w) {
+        const std::vector<Value> m1 = x.Items(0);
+        Chk(m1.size() == 1 && m1[0].mesh && bl::CountMesh(m1[0].mesh->raw()).points == (cs.ngon ? 11 : cs.l0->size() == 4 ? 9 : 7), w + ": the level-1 point count");
+      });
+    }
+  }
   Rig bad("Mesh Subdivide");
   bad.Set(0, N(1));
   bad.Solve();
@@ -172,6 +536,20 @@ D8_EXTRA_TEST(Sq6NodesConstructPointFromXyz) {
     const std::vector<Value> p = x.Items(0);
     Chk(p.size() == 1 && PointIs(p[0], 0.1234567890123, -2.5e-7, 12345.678901234, 1e-12), w + ": all digits of the three typed numbers survive");
   });
+  {
+    // H7 hardening. With nothing typed the point is (0,0,0); with only Z typed it is (0,0,Z); X, Y and Z are three different inputs: (7,8,9) is not (8,7,9).
+    Rig z("Construct Point");
+    z.Solve();
+    Chk(z.Items(0).size() == 1 && PointIs(z.Items(0)[0], 0, 0, 0), "Construct Point defaults to (0,0,0)");
+    Rig oz("Construct Point");
+    oz.Set(2, N(4.5));
+    oz.Solve();
+    Chk(oz.Items(0).size() == 1 && PointIs(oz.Items(0)[0], 0, 0, 4.5), "only Z typed: (0,0,4.5)");
+    Rig ord("Construct Point");
+    ord.Set(0, N(7)); ord.Set(1, N(8)); ord.Set(2, N(9));
+    ord.Solve();
+    Chk(ord.Items(0).size() == 1 && ord.Items(0)[0].kind == Kind::Point && PointIs(ord.Items(0)[0], 7, 8, 9), "(7,8,9): X first, then Y, then Z");
+  }
   Rig d("Construct Point");
   d.Set(0, N(1)); d.Set(1, N(2)); d.Set(2, N(3));
   Node* dec = d.g.Add("Deconstruct Point", 220, 0);
@@ -236,6 +614,21 @@ D8_EXTRA_TEST(Sq6NodesBrepWireframeEdges) {
     });
   }
   {
+    // H7 hardening. Faces whose surface parameters run the other way still share their edges with the neighbouring face: the six surfaces of the Box component's
+    // Brep are reversed in the u direction (faces 0, 2, 4) or the v direction (faces 1, 3, 5), so the shared edges are drawn in opposite directions by the two
+    // faces; each of the 12 edges is still listed once.
+    Brep rev = Brep::Box(0, 0, 0, 1, 2, 3);
+    for (int f = 0; f < rev.raw().m_F.Count(); ++f) {
+      ON_Surface* sf = const_cast<ON_Surface*>(rev.raw().m_F[f].SurfaceOf());
+      if (sf) sf->Reverse(f % 2);
+    }
+    Rig rr("Brep Wireframe");
+    rr.Feed(0, L({Value::BrepV(rev)}));
+    rr.Solve();
+    std::string why;
+    Chk(edges_ok(rr.Items(0), why), "Brep Wireframe of a Box with reversed surface directions: the 12 distinct box edges, total length 24 (" + why + ")");
+  }
+  {
     Rig r("Brep Wireframe");
     r.Feed(0, L({Value::BrepV(Brep::BoxWelded(0, 0, 0, 1, 2, 3))}));
     r.Solve();
@@ -256,6 +649,25 @@ D8_EXTRA_TEST(Sq6NodesBrepWireframeEdges) {
     double total = 0;
     for (const Value& v : e) { bl::Poly poly; if (bl::CurvePoly(v, poly)) total += bl::PolyLength(poly); }
     Chk(e.size() == 4 && Near(total, 4.0, 1e-9), "a unit patch gives its 4 boundary edges, total length 4");
+  }
+  {
+    // H7 hardening. A sphere of radius 5 about the origin has ONE real edge, the seam: a half circle from pole to pole of length 5*pi = 15.707963267948966
+    // (the poles themselves are collapsed edges of length 0 and are left out). Every curve listed has a positive length.
+    Rig r("Brep Wireframe");
+    r.Feed(0, L({Value::BrepV(Brep::Sphere(Point3d(0, 0, 0), 5.0))}));
+    r.Solve();
+    const std::vector<Value> e = r.Items(0);
+    bool positive = true;
+    double total = 0;
+    for (const Value& v : e) {
+      bl::Poly poly;
+      const ON_NurbsCurve* nc = RawCurve(v);
+      const double len = nc ? v.curve->LengthToTolerance(1e-12) : 0.0;
+      if (!(len > 1e-9)) positive = false;
+      total += len;
+      (void)poly;
+    }
+    Chk(r.node->error.empty() && e.size() == 1 && positive && Near(total, 5 * 3.14159265358979323846, 1e-6), "a sphere gives its one seam edge, a half circle of length 5 pi, and no collapsed pole edge (got " + std::to_string(e.size()) + " curves)");
   }
   Rig bad("Brep Wireframe");
   bad.Set(0, N(3));
@@ -285,6 +697,29 @@ D8_EXTRA_TEST(Sq6NodesSolidUnionVolume) {
   union_volume({a, box(10, 10, 10, 12, 12, 12)}, 16.0, "Solid Union disjoint boxes");
   union_volume({a, box(0.5, 0.5, 0.5, 1.5, 1.5, 1.5)}, 8.0, "Solid Union box inside a box");
   union_volume({a}, 8.0, "Solid Union of one solid");
+  {
+    // H7 hardening. The united solid's shape, not only its volume. A = [0,2]^3 and B = [1,3] x [0.5,2.5] x [0.5,2.5]: the union is one closed solid with the
+    // bounding box [0,3] x [0,2.5] x [0,2.5] and the surface area 24 + 24 - 5.25 - 5.25 = 37.5 (each box loses the part of its boundary that lies inside the
+    // other: for A the faces x = 2, y = 2, z = 2 inside B, 2.25 + 1.5 + 1.5; for B the faces x = 1, y = 0.5, z = 0.5 inside A, 2.25 + 1.5 + 1.5).
+    // A, B and a distant C = [10,11]^3 have the bounding box [0,11]^3 and the area 37.5 + 6 = 43.5; a box inside a box is just the outer box: [0,2]^3, area 24.
+    const struct { std::vector<Value> solids; double lo[3], hi[3]; double area; const char* what; } shape[] = {
+        {{a, box(1, 0.5, 0.5, 3, 2.5, 2.5)}, {0, 0, 0}, {3, 2.5, 2.5}, 37.5, "overlapping boxes"},
+        {{a, box(1, 0.5, 0.5, 3, 2.5, 2.5), box(10, 10, 10, 11, 11, 11)}, {0, 0, 0}, {11, 11, 11}, 43.5, "three boxes"},
+        {{a, box(0.5, 0.5, 0.5, 1.5, 1.5, 1.5)}, {0, 0, 0}, {2, 2, 2}, 24.0, "a box inside a box"}};
+    for (const auto& sh : shape) {
+      Rig r("Solid Union");
+      r.Feed(0, L(sh.solids));
+      r.Solve();
+      const std::vector<Value> m = r.Items(0);
+      bool ok = m.size() == 1 && m[0].mesh;
+      if (ok) {
+        const ON_BoundingBox bb = m[0].mesh->raw().BoundingBox();
+        ok = Near(bb.m_min.x, sh.lo[0], 1e-6) && Near(bb.m_min.y, sh.lo[1], 1e-6) && Near(bb.m_min.z, sh.lo[2], 1e-6) && Near(bb.m_max.x, sh.hi[0], 1e-6) &&
+             Near(bb.m_max.y, sh.hi[1], 1e-6) && Near(bb.m_max.z, sh.hi[2], 1e-6) && Near(m[0].mesh->Area(), sh.area, 1e-9);
+      }
+      Chk(ok, std::string("Solid Union of ") + sh.what + ": bounding box and surface area as worked by hand");
+    }
+  }
   Rig none("Solid Union");
   none.Solve();
   Chk(none.Out(0).ItemCount() == 0, "no solids give no output");
@@ -330,6 +765,18 @@ D8_EXTRA_TEST(Sq6NodesBrepXCurveIntersectionPoints) {
     r.Solve();
     const std::vector<Value> p = r.Items(0);
     Chk(p.size() == 2 && PointIs(p[0], 0, 0, 1, 1e-9) && PointIs(p[1], 2, 2, 1, 1e-9), "a line through two vertical edges: each point is listed once, (0,0,1) and (2,2,1)");
+    // H7 hardening. Lines through the box's corners and edges obliquely: (-1,-1,-1) -> (3,3,3) passes through the corners (0,0,0) and (2,2,2) (each met by three
+    // faces) and gives those two points; (-1,-1,0.3) -> (3,3,2.3) passes through the edges x = y = 0 at z = 0.3 + 0.5 = 0.8 and x = y = 2 at z = 0.3 + 1.5 = 1.8.
+    Rig oc("Brep x Curve");
+    oc.Feed(0, L({boxv}));
+    oc.Feed(1, L({line(Point3d(-1, -1, -1), Point3d(3, 3, 3))}));
+    oc.Solve();
+    Chk(oc.Items(0).size() == 2 && PointIs(oc.Items(0)[0], 0, 0, 0, 1e-9) && PointIs(oc.Items(0)[1], 2, 2, 2, 1e-9), "a line through two corners: each corner is listed once");
+    Rig oe("Brep x Curve");
+    oe.Feed(0, L({boxv}));
+    oe.Feed(1, L({line(Point3d(-1, -1, 0.3), Point3d(3, 3, 2.3))}));
+    oe.Solve();
+    Chk(oe.Items(0).size() == 2 && PointIs(oe.Items(0)[0], 0, 0, 0.8, 1e-9) && PointIs(oe.Items(0)[1], 2, 2, 1.8, 1e-9), "an oblique line through two edges: (0,0,0.8) and (2,2,1.8), each listed once");
     Rig miss("Brep x Curve");
     miss.Feed(0, L({boxv}));
     miss.Feed(1, L({line(Point3d(-1, 5, 1), Point3d(3, 5, 1))}));
@@ -348,6 +795,15 @@ D8_EXTRA_TEST(Sq6NodesBrepXCurveIntersectionPoints) {
     Chk(p.size() == 2 && PointIs(p[0], -rx, 1, 2, 1e-9) && PointIs(p[1], rx, 1, 2, 1e-9), "a line through a sphere: (-sqrt 20, 1, 2) and (sqrt 20, 1, 2)");
     const std::vector<double> t = r.Numbers(1);
     Chk(t.size() == 2 && Near((t[0] - dm.Min()) / dm.Length(), (10 - rx) / 20, 1e-9) && Near((t[1] - dm.Min()) / dm.Length(), (10 + rx) / 20, 1e-9), "at the fractions (10 -+ sqrt 20)/20 of the line: " + Join(t));
+    // H7 hardening. Saved to .dflow text, reloaded and solved again, the sphere case gives the same two points and parameters.
+    std::unique_ptr<Rig> again = r.Reload();
+    Chk(again->node != nullptr, "the sphere graph reloads");
+    if (again->node) {
+      again->Solve();
+      const std::vector<Value> p2 = again->Items(0);
+      const std::vector<double> t2 = again->Numbers(1);
+      Chk(p2.size() == 2 && PointIs(p2[0], -rx, 1, 2, 1e-9) && PointIs(p2[1], rx, 1, 2, 1e-9) && t2.size() == 2 && Near(t2[0], t[0], 1e-9) && Near(t2[1], t[1], 1e-9), "after save and reload the sphere case gives the same points and parameters");
+    }
   }
   {
     auto circle = [](double radius) {
@@ -360,7 +816,8 @@ D8_EXTRA_TEST(Sq6NodesBrepXCurveIntersectionPoints) {
     };
     Rig r("Brep x Curve");
     r.Feed(0, L({boxv}));
-    r.Feed(1, L({circle(1.2)}));
+    const Value circ = circle(1.2);
+    r.Feed(1, L({circ}));
     r.Solve();
     const double s = std::sqrt(0.44);
     std::vector<Pt3> want = {{0, 1 + s, 1}, {0, 1 - s, 1}, {2, 1 + s, 1}, {2, 1 - s, 1}, {1 + s, 0, 1}, {1 - s, 0, 1}, {1 + s, 2, 1}, {1 - s, 2, 1}};
@@ -372,6 +829,21 @@ D8_EXTRA_TEST(Sq6NodesBrepXCurveIntersectionPoints) {
       ok = hit;
     }
     Chk(ok && want.empty(), "a circle across the four side faces: the 8 hand-worked points (got " + std::to_string(p.size()) + ")");
+    // H7 hardening. The parameter of every hit, taken to the circle itself (OpenNURBS evaluation, not the component), gives that hit's point, and the
+    // parameters come in increasing order along the curve (the points are listed in order along the curve).
+    const std::vector<double> tp = r.Numbers(1);
+    bool param_ok = tp.size() == 8 && p.size() == 8 && circ.curve;
+    for (size_t i = 0; param_ok && i < 8; ++i) {
+      const ON_3dPoint at = circ.curve->raw().PointAt(tp[i]);
+      param_ok = Near(at.x, p[i].point.x, 1e-9) && Near(at.y, p[i].point.y, 1e-9) && Near(at.z, p[i].point.z, 1e-9) && (i == 0 || tp[i] > tp[i - 1]);
+    }
+    Chk(param_ok, "the 8 curve parameters evaluate to the 8 points and increase along the circle");
+    std::unique_ptr<Rig> again = r.Reload();
+    Chk(again->node != nullptr, "the circle graph reloads");
+    if (again->node) {
+      again->Solve();
+      Chk(again->Items(0).size() == 8 && SameNums(again->Numbers(1), tp, 1e-9), "after save and reload the circle case gives the same 8 parameters");
+    }
     Rig out("Brep x Curve");
     out.Feed(0, L({boxv}));
     out.Feed(1, L({circle(2.0)}));
@@ -420,6 +892,52 @@ D8_EXTRA_TEST(Sq6NodesSplitBrepWithCutters) {
       Chk(Near(total, 16.0, 1e-9), w + ": the pieces fill the solid, total volume 16");
     });
   };
+  // H7 hardening. The ORDER of the pieces: for a plane the part on the opposite side of its normal comes first and the part the normal points to comes second.
+  auto ordered = [&](const std::vector<Value>& cutters, const std::vector<double>& want, const std::string& what) {
+    Rig r("Split Brep");
+    r.Feed(0, L({target}));
+    r.Feed(1, L(cutters));
+    r.Solve();
+    std::vector<double> got;
+    for (const Value& p : r.Items(0)) {
+      try { got.push_back(p.brep ? p.brep->VolumeOfSealedSolid() : -1.0); } catch (const std::exception&) { got.push_back(-2.0); }
+    }
+    Chk(SameNums(got, want, 1e-9), what + ": pieces in order " + Join(want) + " (got " + Join(got) + ")");
+  };
+  ordered({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0))}, {12, 4}, "plane x = 1, normal +x (x above 1: 3*2*2 = 12)");
+  ordered({plane_at(Vector3d(-1, 0, 0), Point3d(1, 0, 0))}, {4, 12}, "plane x = 1, normal -x (the side the normal points to is x below 1: 4)");
+  ordered({plane_at(Vector3d(0, 1, 0), Point3d(2, 0.5, 1.5))}, {12, 4}, "plane y = 0.5, normal +y (y above 0.5: 4*1.5*2 = 12)");
+  ordered({plane_at(Vector3d(0, 0, 1), Point3d(2, 1, 1.5))}, {4, 12}, "plane z = 1.5, normal +z (z above 1.5: 4*2*0.5 = 4)");
+  ordered({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0)), plane_at(Vector3d(1, 0, 0), Point3d(3, 0, 0))}, {4, 8, 4}, "planes x = 1 then x = 3 (above 1: 12 -> above 3: 4, below 3: 8; then below 1: 4)");
+  ordered({plane_at(Vector3d(1, 0, 0), Point3d(3, 0, 0)), plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0))}, {4, 8, 4}, "planes x = 3 then x = 1 (each cutter splits every piece)");
+  {
+    // the oblique plane x + y = 2.5 (normal (1,1,0), through (2.5,0,0)): the part x + y < 2.5 has the cross-section area integral of (2.5 - y) dy for y in
+    // [0,2] = 5 - 2 = 3, times the depth 2 = 6; the part x + y > 2.5 has 16 - 6 = 10; the normal points to the larger-x side, which comes first.
+    ordered({plane_at(Vector3d(1, 1, 0), Point3d(2.5, 0, 0))}, {10, 6}, "oblique plane x + y = 2.5");
+    // a plane given with long axes: X (0,2,0), Y (0,0,2) have the normal (4,0,0) (not a unit vector), through (1,0,0): it still cuts at x = 1
+    Plane big;
+    big.origin = Point3d(1, 0, 0);
+    big.x = Vector3d(0, 2, 0);
+    big.y = Vector3d(0, 0, 2);
+    ordered({Value::PlaneV(big)}, {12, 4}, "plane with non-unit axes, cutting at x = 1");
+    // a solid slab [1,3.5] x [-1,3] x [-1,3]: inside it 2.5*2*2 = 10; outside, two blocks [0,1] (4) and [3.5,4] (2): the pieces outside come first, the inside last
+    Rig r("Split Brep");
+    r.Feed(0, L({target}));
+    r.Feed(1, L({Value::BrepV(Brep::Box(1, -1, -1, 3.5, 3, 3))}));
+    r.Solve();
+    std::vector<double> got;
+    for (const Value& p : r.Items(0)) { try { got.push_back(p.brep ? p.brep->VolumeOfSealedSolid() : -1.0); } catch (const std::exception&) { got.push_back(-2.0); } }
+    std::vector<double> head(got.begin(), got.size() >= 1 ? got.end() - 1 : got.end());
+    std::sort(head.begin(), head.end());
+    Chk(got.size() == 3 && SameNums(head, {2, 4}, 1e-9) && Near(got.back(), 10.0, 1e-9), "solid cutter: the two outside pieces (2 and 4) first, the inside piece (10) last: " + Join(got));
+    // H7: surface areas worked by hand: the inside piece is the box [1,3.5] x [0,2] x [0,2], area 2*(2.5*2 + 2.5*2 + 2*2) = 28; the outside blocks [0,1] x [0,2]^2
+    // and [3.5,4] x [0,2]^2 have the areas 2*(2 + 2 + 4) = 16 and 2*(1 + 1 + 4) = 12.
+    std::vector<double> areas;
+    for (const Value& pc : r.Items(0)) areas.push_back(pc.brep ? pc.brep->Area() : -1.0);
+    std::vector<double> ahead(areas.begin(), areas.size() >= 1 ? areas.end() - 1 : areas.end());
+    std::sort(ahead.begin(), ahead.end());
+    Chk(areas.size() == 3 && SameNums(ahead, {12, 16}, 1e-9) && Near(areas.back(), 28.0, 1e-9), "the pieces' surface areas: outside 12 and 16, inside 28 (the box [1,3.5] x [0,2] x [0,2]): " + Join(areas));
+  }
   volumes({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0))}, {4, 12}, "Split Brep one plane");
   volumes({plane_at(Vector3d(1, 0, 0), Point3d(1, 0, 0)), plane_at(Vector3d(1, 0, 0), Point3d(3, 0, 0))}, {4, 8, 4}, "Split Brep two parallel planes");
   volumes({plane_at(Vector3d(1, 0, 0), Point3d(10, 0, 0))}, {16}, "Split Brep plane that misses");
@@ -449,7 +967,8 @@ D8_EXTRA_TEST(Sq6NodesMergeFacesJoinsCoplanarFaces) {
   const int before = two.LiveFaceCount();
   Chk(before > 6, "the raw union of the two boxes keeps more than 6 faces (" + std::to_string(before) + ")");
   Rig r("Merge Faces");
-  r.Feed(0, L({Value::BrepV(two)}));
+  const Value two_value = Value::BrepV(two);
+  r.Feed(0, L({two_value}));
   BothWays(r, "Merge Faces two boxes", [&](Rig& x, const std::string& w) {
     const std::vector<Value> b = x.Items(0);
     Chk(b.size() == 1 && b[0].brep, w + ": a Brep comes out");
@@ -458,7 +977,7 @@ D8_EXTRA_TEST(Sq6NodesMergeFacesJoinsCoplanarFaces) {
     Chk(x.Numbers(1).size() == 1 && x.Num(1) == before - 6, w + ": the number of joins is faces before - 6 = " + std::to_string(before - 6));
     Chk(Near(b[0].brep->Area(), 40.0, 1e-9) && Near(b[0].brep->Volume(), 16.0, 1e-9), w + ": area 40 and volume 16");
   });
-  Chk(two.LiveFaceCount() == before, "the input Brep still has its original faces");
+  Chk(two.LiveFaceCount() == before && two_value.brep && two_value.brep->LiveFaceCount() == before, "the input Brep (the object the component was given) still has its original faces");
   {
     Brep l_shape = dino8::kernel::BooleanCombineGeneral(Brep::Box(0, 0, 0, 2, 2, 2), Brep::Box(2, 0, 0, 4, 2, 1), BooleanOp::Union);
     Rig q("Merge Faces");
@@ -561,9 +1080,42 @@ D8_EXTRA_TEST(Sq6NodesRebuildSurfaceNet) {
     r.Set(1, I(3));
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "3 control points for degree 3 are flagged and give no surface");
+    Chk(r.node->error.find("more control points than the degree") != std::string::npos, "the refusal says that more control points than the degree are needed: " + r.node->error);
     r.Set(1, I(4)); r.Set(3, I(0));
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "degree 0 is flagged and gives no surface");
+    Chk(r.node->error.find("degrees of 1 or more") != std::string::npos, "the refusal of degree 0 says degrees of 1 or more: " + r.node->error);
+    // H7 hardening. The same limits in V: V Count equal to V Degree (3 and 3) and V Degree 0 are flagged, and a V Degree 0 is flagged on its own.
+    r.Set(3, I(3));
+    r.Set(2, I(3));
+    r.Solve();
+    Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.node->error.find("more control points than the degree") != std::string::npos, "3 control points in V for degree 3 are flagged (more control points than the degree are needed) and give no surface");
+    r.Set(2, I(4)); r.Set(4, I(0));
+    r.Solve();
+    Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.node->error.find("degrees of 1 or more") != std::string::npos, "V degree 0 is flagged (degrees of 1 or more) and gives no surface");
+    r.Set(4, I(3));
+    r.Solve();
+    Chk(r.node->error.empty() && r.Out(0).ItemCount() == 1, "with every count above its degree the bicubic patch is rebuilt without an error");
+  }
+  {
+    // H7 hardening. The parameter domain is kept: the bilinear patch z = x + y over the domain [2,5] x [-1,1] rebuilt to 4 x 3 points of degree 3 x 2 keeps
+    // the domain [2,5] x [-1,1], and the same point at every (u,v) of the grid (the patch is representable, deviation about 0).
+    ON_NurbsSurface ns(3, false, 2, 2, 2, 2);
+    ns.MakeClampedUniformKnotVector(0, 1.0); ns.MakeClampedUniformKnotVector(1, 1.0);
+    ns.SetCV(0, 0, ON_3dPoint(0, 0, 0)); ns.SetCV(1, 0, ON_3dPoint(1, 0, 1)); ns.SetCV(0, 1, ON_3dPoint(0, 1, 1)); ns.SetCV(1, 1, ON_3dPoint(1, 1, 2));
+    ns.SetDomain(0, 2.0, 5.0);
+    ns.SetDomain(1, -1.0, 1.0);
+    NurbsSurface src;
+    src.raw() = ns;
+    Rig r("Rebuild Surface");
+    r.Feed(0, L({Value::Surface(src)}));
+    r.Set(1, I(4)); r.Set(2, I(3)); r.Set(3, I(3)); r.Set(4, I(2));
+    r.Solve();
+    const std::vector<Value> out = r.Items(0);
+    Chk(out.size() == 1 && out[0].surface && Near(out[0].surface->raw().Domain(0).Min(), 2.0, 1e-12) && Near(out[0].surface->raw().Domain(0).Max(), 5.0, 1e-12) &&
+            Near(out[0].surface->raw().Domain(1).Min(), -1.0, 1e-12) && Near(out[0].surface->raw().Domain(1).Max(), 1.0, 1e-12),
+        "the rebuilt surface keeps the parameter domain [2,5] x [-1,1]");
+    Chk(out.size() == 1 && out[0].surface && grid_dev(src, *out[0].surface, 8) < 1e-9 && r.Num(1) < 1e-9, "and passes through the same points at every (u,v) of the grid");
   }
 }
 

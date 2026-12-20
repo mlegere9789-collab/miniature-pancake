@@ -116,6 +116,8 @@ D8_EXTRA_TEST(Sq6NodesIsPlanarSurfaceTest) {
       const double nl = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);
       const double dot = (-n.x - n.y + n.z) / (nl * s3);
       Chk(Near(std::fabs(dot), 1.0, 1e-9), w + ": the plane's normal is parallel to (-1,-1,1)/sqrt 3");
+      // H7: and it points along the surface normal Su x Sv = (1,0,1) x (0,1,1) = (-1,-1,1), not against it
+      Chk(Near(dot, 1.0, 1e-9), w + ": the plane's normal points along the surface normal (-1,-1,1)/sqrt 3");
       const double off = (p.origin.x + p.origin.y - p.origin.z) / s3;  // distance of the plane's origin from x + y - z = 0
       Chk(Near(off, 0, 1e-9), w + ": the plane lies in x + y - z = 0");
     });
@@ -137,6 +139,15 @@ D8_EXTRA_TEST(Sq6NodesIsPlanarSurfaceTest) {
     r.Set(1, N(1e-9));
     r.Solve();
     Chk(r.Items(0).size() == 1 && r.Items(0)[0].num == 0, "the same patch is not planar at tolerance 1e-9");
+    // H7 hardening. The default tolerance is 1e-6: the patch 1e-4 off flat is NOT planar with no tolerance typed, while a patch 1e-8 off flat is.
+    Rig d("Is Planar");
+    d.Feed(0, L({Value::Surface(Patch(0, 0, 0, 1e-4))}));
+    d.Solve();
+    Chk(d.Items(0).size() == 1 && d.Items(0)[0].num == 0, "with the default tolerance (1e-6) a patch 1e-4 off flat is not planar");
+    Rig d2("Is Planar");
+    d2.Feed(0, L({Value::Surface(Patch(0, 0, 0, 1e-8))}));
+    d2.Solve();
+    Chk(d2.Items(0).size() == 1 && d2.Items(0)[0].num == 1, "with the default tolerance (1e-6) a patch 1e-8 off flat is planar");
   }
   {
     ON_Cylinder cyl(ON_Circle(ON_Plane::World_xy, 1.0), 2.0);
@@ -163,7 +174,19 @@ D8_EXTRA_TEST(Sq6NodesIsPlanarSurfaceTest) {
     BothWays(r, "Is Planar of a Plane Surface component", [&](Rig& x, const std::string& w) {
       Chk(x.Items(0).size() == 1 && x.Items(0)[0].num == 1, w + ": a plane surface is planar");
       const std::vector<Value> pv = x.Items(1);
-      Chk(pv.size() == 1 && Near(std::fabs(pv[0].plane.Normal().z), 1.0, 1e-9) && Near(pv[0].plane.origin.z, 3.0, 1e-9), w + ": the plane has normal +z and passes through z = 3");
+      Chk(pv.size() == 1 && Near(std::fabs(pv[0].plane.Normal().z), 1.0, 1e-9) && Near(pv[0].plane.origin.z, 3.0, 1e-9), w + ": the plane has a vertical normal and passes through z = 3");
+      // H7: the plane's normal is the surface's own normal (OpenNURBS NormalAt on the Plane Surface component's surface), not its opposite
+      const Node* psn = nullptr;
+      for (auto& nd : x.g.Nodes()) if (nd->type == "Plane Surface") psn = nd.get();
+      const Value* sv = psn ? psn->outputs[0].data.First() : nullptr;
+      if (pv.size() == 1 && sv && sv->surface) {
+        const ON_3dVector sn = sv->surface->raw().NormalAt(0.5, 0.5);
+        const Vector3d pn = pv[0].plane.Normal();
+        const double pl_len = std::sqrt(pn.x * pn.x + pn.y * pn.y + pn.z * pn.z);
+        Chk(Near((pn.x * sn.x + pn.y * sn.y + pn.z * sn.z) / pl_len, 1.0, 1e-9), w + ": the plane's normal equals the surface normal");
+      } else {
+        Chk(false, w + ": the Plane Surface component's surface is available for the comparison");
+      }
     });
   }
   Rig bad("Is Planar");
@@ -204,6 +227,13 @@ D8_EXTRA_TEST(Sq6NodesDashPatternAlongLength) {
   check_line({2, 1}, {{0, 2}, {3, 5}, {6, 8}, {9, 10}}, "Dash Pattern [2,1]");
   check_line({2}, {{0, 2}, {4, 6}, {8, 10}}, "Dash Pattern [2]");
   check_line({1, 1, 3, 0.5}, {{0, 1}, {2, 5}, {5.5, 6.5}, {7.5, 10}}, "Dash Pattern [1,1,3,0.5]");
+  // H7 hardening. Zero lengths are allowed in a pattern as long as some dash is longer than 0:
+  //  [2,0]: dash 2, gap 0, dash 2, ... gives five touching dashes [0,2] [2,4] [4,6] [6,8] [8,10];
+  //  [0,3,2,1]: the first dash has length 0 (no dash), gap 3, dash 2 at [3,5], gap 1, a zero dash, gap 3 (to 9), dash 2 cut at the end: [3,5] [9,10];
+  //  a three-element odd pattern [1,2,3] repeats twice over (dash 1, gap 2, dash 3, gap 1, dash 2, gap 3): [0,1] [3,6] [7,9].
+  check_line({2, 0}, {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}}, "Dash Pattern [2,0] (a zero gap)");
+  check_line({0, 3, 2, 1}, {{3, 5}, {9, 10}}, "Dash Pattern [0,3,2,1] (zero dashes are skipped)");
+  check_line({1, 2, 3}, {{0, 1}, {3, 6}, {7, 9}}, "Dash Pattern [1,2,3] (odd pattern of three)");
   {
     ON_NurbsCurve arc;
     ON_Arc(ON_Circle(ON_Plane::World_xy, 5.0), ON_Interval(0, kPiDigits / 2)).GetNurbForm(arc);
@@ -223,10 +253,21 @@ D8_EXTRA_TEST(Sq6NodesDashPatternAlongLength) {
         Chk(Near(a.x, 5 * std::cos(s0[i] / 5), 1e-9) && Near(a.y, 5 * std::sin(s0[i] / 5), 1e-9) && Near(b.x, 5 * std::cos(s1[i] / 5), 1e-9) && Near(b.y, 5 * std::sin(s1[i] / 5), 1e-9),
             w + ": dash " + std::to_string(i) + " runs from arc length " + std::to_string(s0[i]) + " to " + std::to_string(s1[i]));
         Chk(Near(d[static_cast<size_t>(i)].curve ? d[static_cast<size_t>(i)].curve->LengthToTolerance(1e-12) : -1.0, 3.0, 1e-9), w + ": dash " + std::to_string(i) + " is 3 long");
+        // H7 hardening. Inside the dash: 9 points along the dash all lie on the circle of radius 5 (a straight chord would not) with an angle between the
+        // dash's end angles s0/5 and s1/5, increasing along the dash.
+        double last_ang = s0[i] / 5 - 1e-9;
+        bool on_circle = true;
+        for (int k = 0; k <= 8; ++k) {
+          const ON_3dPoint q = nc.PointAt(nc.Domain().ParameterAt(k / 8.0));
+          const double ang = std::atan2(q.y, q.x);
+          on_circle = on_circle && Near(std::sqrt(q.x * q.x + q.y * q.y), 5.0, 1e-9) && Near(q.z, 0, 1e-9) && ang >= last_ang - 1e-12 && ang >= s0[i] / 5 - 1e-9 && ang <= s1[i] / 5 + 1e-9;
+          last_ang = ang;
+        }
+        Chk(on_circle, w + ": dash " + std::to_string(i) + " follows the circle of radius 5 between its end angles");
       }
     });
   }
-  const std::vector<std::vector<double>> bad = {{2, -1}, {}, {0, 3}, {0}};
+  const std::vector<std::vector<double>> bad = {{2, -1}, {}, {0, 3}, {0}, {0, 0, 0}, {-1}, {1, 1, -0.5}};
   for (const auto& pat : bad) {
     Rig r("Dash Pattern");
     r.Feed(0, L({Value::Curve(CurveOf(line))}));
@@ -264,6 +305,12 @@ D8_EXTRA_TEST(Sq6NodesBoxRectangleExtrudesRectangle) {
     });
   };
   const std::vector<Point3d> flat = {Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 3, 0), Point3d(0, 3, 0)};
+  // H7 hardening. The prism goes along the RIGHT-HAND normal of the corner order: the same rectangle with its corners clockwise seen from +z (normal -z) and
+  // height 2 goes down: bounding box z in [-2, 0], same volume 24 and area 52. Any closed planar curve gives the prism over it: the triangle (0,0,0) (4,0,0)
+  // (0,3,0) (area 6, perimeter 4 + 3 + 5 = 12) with height 2 has volume 12 and surface area 2*6 + 12*2 = 36. A height of 0.001 gives the volume 12 * 0.001.
+  box({Point3d(0, 0, 0), Point3d(0, 3, 0), Point3d(4, 3, 0), Point3d(4, 0, 0)}, 2, 24, 52, Point3d(0, 0, -2), Point3d(4, 3, 0), "Box Rectangle clockwise corners");
+  box({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(0, 3, 0)}, 2, 12, 36, Point3d(0, 0, 0), Point3d(4, 3, 2), "Box Rectangle triangle");
+  box(flat, 0.001, 0.012, 0, Point3d(0, 0, 0), Point3d(4, 3, 0.001), "Box Rectangle height 0.001");
   box(flat, 2, 24, 52, Point3d(0, 0, 0), Point3d(4, 3, 2), "Box Rectangle flat");
   box(flat, -2, 24, 52, Point3d(0, 0, -2), Point3d(4, 3, 0), "Box Rectangle negative height");
   box({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 3, 4), Point3d(0, 3, 4)}, 2, 40, 0, Point3d(0, -1.6, 0), Point3d(4, 3, 5.2), "Box Rectangle tilted");
@@ -272,15 +319,18 @@ D8_EXTRA_TEST(Sq6NodesBoxRectangleExtrudesRectangle) {
     r.Feed(0, L({Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 3, 0)}, false))}));
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "an open polyline is flagged");
+    Chk(r.node->error.find("closed planar") != std::string::npos, "the open polyline's message says the curve must be closed and planar: " + r.node->error);
     Rig z("Box Rectangle");
     z.Feed(0, L({Value::Curve(bl::PolyCurve(flat, true))}));
     z.Set(1, N(0));
     z.Solve();
     Chk(!z.node->error.empty() && z.Out(0).ItemCount() == 0, "a height of 0 is flagged");
+    Chk(z.node->error.find("height") != std::string::npos, "the height-0 message names the height: " + z.node->error);
     Rig np("Box Rectangle");
     np.Feed(0, L({Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 3, 1), Point3d(0, 3, 0)}, true))}));
     np.Solve();
     Chk(!np.node->error.empty() && np.Out(0).ItemCount() == 0, "a loop that is not flat is flagged");
+    Chk(np.node->error.find("closed planar") != std::string::npos, "the non-flat loop's message says the curve must be closed and planar: " + np.node->error);
   }
 }
 
@@ -296,6 +346,7 @@ D8_EXTRA_TEST(Sq6NodesCenterBoxAboutPlaneOrigin) {
   Chk(InPalette("Center Box", "Surface", "Primitive"), "Center Box is in the palette under Surface > Primitive");
   const double s = std::sqrt(0.5);
   auto run = [&](const Plane& pl, double sx, double sy, double sz, double vol, double area, const Point3d& lo, const Point3d& hi, const std::string& what) {
+    const Point3d origin = pl.origin;
     Rig r("Center Box");
     r.Set(0, Value::PlaneV(pl));
     r.Set(1, N(sx)); r.Set(2, N(sy)); r.Set(3, N(sz));
@@ -304,6 +355,19 @@ D8_EXTRA_TEST(Sq6NodesCenterBoxAboutPlaneOrigin) {
       Chk(b.size() == 1 && b[0].kind == Kind::Brep && b[0].brep, w + ": a Brep comes out");
       if (b.size() != 1 || !b[0].brep) return;
       Chk(b[0].brep->raw().IsSolid(), w + ": it is a closed solid");
+      // H7: every face's own normal (OpenNURBS, face orientation included) points away from the box centre (the plane's origin)
+      {
+        bool outward = b[0].brep->raw().m_F.Count() >= 1;
+        for (int f = 0; outward && f < b[0].brep->raw().m_F.Count(); ++f) {
+          const ON_BrepFace& face = b[0].brep->raw().m_F[f];
+          const ON_Interval du = face.Domain(0), dv = face.Domain(1);
+          ON_3dPoint pt;
+          ON_3dVector nrm;
+          if (!face.EvNormal(du.ParameterAt(0.5), dv.ParameterAt(0.5), pt, nrm)) { outward = false; break; }
+          outward = nrm.x * (pt.x - origin.x) + nrm.y * (pt.y - origin.y) + nrm.z * (pt.z - origin.z) > 0;
+        }
+        Chk(outward, w + ": every face of the Brep has its normal pointing away from the box centre");
+      }
       Chk(Near(b[0].brep->Volume(), vol, 1e-9) && Near(b[0].brep->Area(), area, 1e-9), w + ": volume " + std::to_string(vol) + " and surface area " + std::to_string(area));
       const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
       Chk(Near(bb.min.x, lo.x, 1e-9) && Near(bb.min.y, lo.y, 1e-9) && Near(bb.min.z, lo.z, 1e-9) && Near(bb.max.x, hi.x, 1e-9) &&
@@ -314,6 +378,29 @@ D8_EXTRA_TEST(Sq6NodesCenterBoxAboutPlaneOrigin) {
   Plane at;
   at.origin = Point3d(1, 2, 3);
   run(at, 4, 6, 8, 192, 208, Point3d(-1, -1, -1), Point3d(3, 5, 7), "Center Box axis-aligned");
+  {
+    // H7 hardening. A plane TILTED about X by 30 degrees and away from the world origin: X (1,0,0), Y (0, cos 30, sin 30), normal X x Y = (0, -sin 30, cos 30)
+    // = (0,-1/2, sqrt3/2), origin (1,2,3), sizes 4, 6, 8 (half sizes 2, 3, 4): volume 192, area 208. A box's bounding box half extent along a world axis is
+    // |hx X_a| + |hy Y_a| + |hz N_a|: x: 2 -> [-1, 3]; y: 3 cos 30 + 4 * 1/2 = 3 sqrt3/2 + 2 = 4.598076211353316 -> [2 - that, 2 + that];
+    // z: 3 sin 30 + 4 cos 30 = 3/2 + 2 sqrt 3 = 4.964101615137754 -> [3 - that, 3 + that].
+    const double c30 = std::sqrt(3.0) / 2, s30 = 0.5;
+    Plane tilt;
+    tilt.origin = Point3d(1, 2, 3);
+    tilt.x = Vector3d(1, 0, 0);
+    tilt.y = Vector3d(0, c30, s30);
+    const double hy = 3 * c30 + 4 * s30, hz = 3 * s30 + 4 * c30;
+    run(tilt, 4, 6, 8, 192, 208, Point3d(-1, 2 - hy, 3 - hz), Point3d(3, 2 + hy, 3 + hz), "Center Box tilted about X by 30 degrees");
+    // the same plane with axes of other lengths (X of length 3, Y of length 0.5): the axes are taken as directions, the sizes are real lengths
+    Plane longer = tilt;
+    longer.x = Vector3d(3, 0, 0);
+    longer.y = Vector3d(0, c30 * 0.5, s30 * 0.5);
+    run(longer, 4, 6, 8, 192, 208, Point3d(-1, 2 - hy, 3 - hz), Point3d(3, 2 + hy, 3 + hz), "Center Box with long and short plane axes");
+    // sizes 1, 2, 3 tell the three axes apart in a plane turned the other way (Y down): X (1,0,0), Y (0,-1,0), normal (0,0,-1): the box is the same box.
+    Plane down;
+    down.origin = Point3d(0, 0, 0);
+    down.y = Vector3d(0, -1, 0);
+    run(down, 1, 2, 3, 6, 22, Point3d(-0.5, -1, -1.5), Point3d(0.5, 1, 1.5), "Center Box with a downward normal");
+  }
   Plane turned;
   turned.x = Vector3d(s, s, 0);
   turned.y = Vector3d(-s, s, 0);
@@ -323,6 +410,7 @@ D8_EXTRA_TEST(Sq6NodesCenterBoxAboutPlaneOrigin) {
     Rig r("Center Box");
     r.Set(1, N(b[0])); r.Set(2, N(b[1])); r.Set(3, N(b[2]));
     r.Solve();
+    Chk(r.node->error.find("sizes above 0") != std::string::npos, "the refusal of a size of 0 or less says \"sizes above 0\": " + r.node->error);
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "sizes (" + std::to_string(b[0]) + "," + std::to_string(b[1]) + "," + std::to_string(b[2]) + ") are flagged and give no box");
   }
 }

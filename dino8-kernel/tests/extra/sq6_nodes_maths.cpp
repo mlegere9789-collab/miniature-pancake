@@ -112,6 +112,14 @@ D8_EXTRA_TEST(Sq6NodesLogNArbitraryBase) {
     q.Solve();
     Chk(!q.node->error.empty() && q.Out(0).ItemCount() == 0, std::string("Log N flags an error and emits nothing for ") + bad.why);
   }
+  {
+    // H7 hardening. Default Base: the component's Base input defaults to 10, so log(1000) with no base typed is 3 (10^3 = 1000)
+    // and log(0.01) is -2 (10^-2 = 0.01). A default of 2 would give 9.96578... and -6.64385...
+    Rig d("Log N");
+    d.FeedNums(0, {1000, 0.01});
+    d.Solve();
+    Chk(SameNums(d.Numbers(0), {3, -2}, 1e-12), "Log N default base is 10: log(1000) = 3, log(0.01) = -2 got " + Join(d.Numbers(0)));
+  }
   Rig typed("Log N");
   typed.Set(0, N(12345.6789012));
   typed.Set(1, N(7.00000123));
@@ -145,12 +153,36 @@ D8_EXTRA_TEST(Sq6NodesItemIndexFindsFirst) {
     });
   }
   {
+    // H7 hardening. Texts of equal length and shared prefix differ: ["ab","ac","abc","b"]: "ac" -> 1, "abc" -> 2, "b" -> 3, "ad" -> -1.
+    const struct { const char* s; double idx; } q[] = {{"ac", 1}, {"abc", 2}, {"b", 3}, {"ad", -1}};
+    for (const auto& e : q) {
+      Rig z("Item Index");
+      z.FeedList(0, {T("ab"), T("ac"), T("abc"), T("b")});
+      z.Set(1, T(e.s));
+      z.Solve();
+      Chk(SameNums(z.Numbers(0), {e.idx}, 0.0), std::string("text \"") + e.s + "\": index " + Join({e.idx}) + " got " + Join(z.Numbers(0)));
+    }
+  }
+  {
     Rig r("Item Index");
     r.FeedList(0, {P(0, 0, 0), P(1, 2, 3)});
     r.Set(1, P(1, 2, 3));
     BothWays(r, "Item Index points", [&](Rig& x, const std::string& w) {
       Chk(SameNums(x.Numbers(0), {1}, 0.0), w + ": the point (1,2,3) is at index 1");
     });
+    {
+      // H7 hardening. Points that differ from the searched point in ONE coordinate only are different points:
+      // list [(1,2,3), (0,2,3), (1,0,3), (1,2,0)]: (0,2,3) is at 1, (1,0,3) at 2, (1,2,0) at 3 and (1,2,3) at 0; (2,2,3) is absent.
+      const std::vector<Value> pts = {P(1, 2, 3), P(0, 2, 3), P(1, 0, 3), P(1, 2, 0)};
+      const struct { Value v; double idx; } q[] = {{P(0, 2, 3), 1}, {P(1, 0, 3), 2}, {P(1, 2, 0), 3}, {P(1, 2, 3), 0}, {P(2, 2, 3), -1}};
+      for (const auto& e : q) {
+        Rig z("Item Index");
+        z.FeedList(0, pts);
+        z.Set(1, e.v);
+        z.Solve();
+        Chk(SameNums(z.Numbers(0), {e.idx}, 0.0), "points differing in one coordinate: index " + Join({e.idx}) + " got " + Join(z.Numbers(0)));
+      }
+    }
     Rig miss("Item Index");
     miss.FeedList(0, {P(0, 0, 0), P(1, 2, 3)});
     miss.Set(1, P(1, 2, 4));
@@ -201,6 +233,13 @@ D8_EXTRA_TEST(Sq6NodesNumberClampInclusive) {
     Chk(SameNums(r.Numbers(0), {4, 4, 4}, 0.0), "a one-point domain [4, 4] gives 4 for every number");
   }
   {
+    // H7 hardening. Default domain [0, 1] (the registered defaults of Domain Start and Domain End): 5 -> 1, -3 -> 0, 0.25 -> 0.25.
+    Rig r("Number Clamp");
+    r.FeedNums(0, {5, -3, 0.25});
+    r.Solve();
+    Chk(SameNums(r.Numbers(0), {1, 0, 0.25}, 0.0), "with no domain typed the default domain is [0, 1]: got " + Join(r.Numbers(0)));
+  }
+  {
     Rig r("Number Clamp");
     r.Set(0, N(0.1));
     r.Set(1, N(0.1234567890123));  // typed bound with 13 significant digits
@@ -231,6 +270,26 @@ D8_EXTRA_TEST(Sq6NodesClosestNumberNearestFirstTie) {
   e.Set(0, N(1));
   e.Solve();
   Chk(!e.node->error.empty() && e.Out(0).ItemCount() == 0 && e.Out(1).ItemCount() == 0, "an empty set is flagged and gives no output");
+  {
+    // H7 hardening. The unique closest number can sit at the END or the START of the set (distances worked by hand):
+    // [1,2,3] target 3.2: 2.2, 1.2, 0.2 -> 3 at index 2;  [9,1,5] target 5.4: 3.6, 4.4, 0.4 -> 5 at index 2;
+    // [3,8,9] target 2.5: 0.5, 5.5, 6.5 -> 3 at index 0.
+    Rig a("Closest Number");
+    a.Set(0, N(3.2));
+    a.FeedNums(1, {1, 2, 3});
+    a.Solve();
+    Chk(SameNums(a.Numbers(0), {3}, 0.0) && SameNums(a.Numbers(1), {2}, 0.0), "the closest number can be the last one of the set: [1,2,3], target 3.2 -> 3 at index 2");
+    Rig b("Closest Number");
+    b.Set(0, N(5.4));
+    b.FeedNums(1, {9, 1, 5});
+    b.Solve();
+    Chk(SameNums(b.Numbers(0), {5}, 0.0) && SameNums(b.Numbers(1), {2}, 0.0), "the closest number can be the last one of the set: [9,1,5], target 5.4 -> 5 at index 2");
+    Rig f("Closest Number");
+    f.Set(0, N(2.5));
+    f.FeedNums(1, {3, 8, 9});
+    f.Solve();
+    Chk(SameNums(f.Numbers(0), {3}, 0.0) && SameNums(f.Numbers(1), {0}, 0.0), "the closest number can be the first one of the set: [3,8,9], target 2.5 -> 3 at index 0");
+  }
   Rig one("Closest Number");
   one.Set(0, N(-1e9));
   one.FeedNums(1, {42});
@@ -266,6 +325,23 @@ D8_EXTRA_TEST(Sq6NodesPrimeTestAgainstSieve) {
       {2147483647.0, true, "2^31 - 1 (Mersenne prime)"}, {2147483646.0, false, "2^31 - 2 (even)"},
       {4294967297.0, false, "2^32 + 1 = 641 * 6700417"}, {4294967311.0, true, "2^32 + 15 (prime)"},
       {1000000007.0, true, "10^9 + 7 (prime)"}, {-7, false, "-7 (negative)"}, {1, false, "1"}, {0, false, "0"}, {2, true, "2"}};
+  {
+    // H7 hardening. The node description rounds a fractional input to the nearest whole number first (6.6 -> 7 prime, 7.4 -> 7 prime,
+    // 8.6 -> 9 = 3*3 not prime, 4.4 -> 4 not prime) and refuses anything above 9e15 (10^16 and 1e300 are flagged with no output).
+    const struct { double n; bool prime; } frac[] = {{6.6, true}, {7.4, true}, {8.6, false}, {4.4, false}};
+    for (const auto& f : frac) {
+      Rig q("Prime Test");
+      q.Set(0, N(f.n));
+      q.Solve();
+      Chk(q.Out(0).ItemCount() == 1 && (q.Num(0) != 0) == f.prime, "Prime Test rounds " + std::to_string(f.n) + " to the nearest whole number first");
+    }
+    for (double big : {1e16, 1e300, -1e16}) {
+      Rig q("Prime Test");
+      q.Set(0, N(big));
+      q.Solve();
+      Chk(!q.node->error.empty() && q.Out(0).ItemCount() == 0, "Prime Test flags a number beyond 9e15 and gives no output: " + std::to_string(big));
+    }
+  }
   for (const auto& k : known) {
     Rig q("Prime Test");
     q.Set(0, N(k.n));
@@ -286,6 +362,26 @@ D8_EXTRA_TEST(Sq6NodesBounds2DEnclosesPoints) {
     Chk(SameNums(x.Numbers(0), {-2}, 0.0) && SameNums(x.Numbers(1), {4}, 0.0), w + ": U domain is [-2, 4]");
     Chk(SameNums(x.Numbers(2), {-1}, 0.0) && SameNums(x.Numbers(3), {5}, 0.0), w + ": V domain is [-1, 5]");
   });
+  {
+    // H7 hardening. The extreme points sit in different places of the list: (0,0,0) (2,3,0) (-1,-4,0) (7,9,0) gives U [-1, 7], V [-4, 9]
+    // (min x at index 2, max x and max y at the LAST index 3, min y at index 2); the reversed list gives the same domain.
+    const std::vector<Value> pts = {P(0, 0, 0), P(2, 3, 0), P(-1, -4, 0), P(7, 9, 0)};
+    std::vector<Value> rev(pts.rbegin(), pts.rend());
+    const std::vector<Value>* both[] = {&pts, &rev};
+    for (const std::vector<Value>* v : both) {
+      Rig q("Bounds 2D");
+      q.FeedList(0, *v);
+      q.Solve();
+      Chk(SameNums(q.Numbers(0), {-1}, 0.0) && SameNums(q.Numbers(1), {7}, 0.0) && SameNums(q.Numbers(2), {-4}, 0.0) && SameNums(q.Numbers(3), {9}, 0.0),
+          "Bounds 2D with extreme points anywhere in the list: U [-1, 7], V [-4, 9]");
+    }
+    // All points far from the origin: (5,6,0) (8,10,0) gives U [5, 8], V [6, 10] (a range that does not start at 0).
+    Rig far("Bounds 2D");
+    far.FeedList(0, {P(5, 6, 0), P(8, 10, 0)});
+    far.Solve();
+    Chk(SameNums(far.Numbers(0), {5}, 0.0) && SameNums(far.Numbers(1), {8}, 0.0) && SameNums(far.Numbers(2), {6}, 0.0) && SameNums(far.Numbers(3), {10}, 0.0),
+        "Bounds 2D of points that all lie in the positive quadrant: U [5, 8], V [6, 10]");
+  }
   Rig one("Bounds 2D");
   one.FeedList(0, {P(3, 7, 2)});
   one.Solve();
