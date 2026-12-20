@@ -275,8 +275,7 @@ D8_EXTRA_TEST(Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes) {
     box.raw().ComputeVertexNormals();
     const Mesh r = RecalculateNormals(box, false);
     d8test::Check(box.raw().HasFaceNormals() && box.raw().HasVertexNormals() && !r.raw().HasFaceNormals() && !r.raw().HasVertexNormals(), "the result carries no stale face or vertex normals");
-    const Mesh t = TriangulateFaces(box, QuadTriangulation::Fixed, 4);
-    d8test::Check(!t.raw().HasFaceNormals(), "Triangulate drops the face normals (their count changed)");
+
   }
   {
     // a closed triangle mesh (icosahedron, 20 faces) with four faces reversed
@@ -478,6 +477,11 @@ D8_EXTRA_TEST(Sq10MeshTriangulateQuadMethodsAndMinimumVertices) {
     d8test::Check(t3.raw().m_F.Count() == 3, "min vertices 3: the same (a triangle cannot be split)");
     const Mesh t5 = TriangulateFaces(mixed, QuadTriangulation::Fixed, 5);
     d8test::Check(SameFaces(t5, mixed), "min vertices 5: no quad has that many corners, nothing changes");
+  }
+  {
+    Mesh cached = QuadBox(0, 0, 0, 10, 10, 10);
+    cached.raw().ComputeFaceNormals();
+    d8test::Check(cached.raw().HasFaceNormals() && !TriangulateFaces(cached, QuadTriangulation::Fixed, 4).raw().HasFaceNormals(), "the result carries no stale face normals (their count changed)");
   }
   d8test::Check(Throws([&] { (void)TriangulateFaces(qa, QuadTriangulation::Fixed, 2); }) && Throws([&] { (void)TriangulateFaces(qa, QuadTriangulation::Fixed, -1); }), "min vertices below 3 is refused");
 }
