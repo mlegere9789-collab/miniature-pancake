@@ -82,6 +82,11 @@ D8_EXTRA_TEST(Sq12DraftingFilletTwoLines) {
     const P2 ec = rot(-1, -1), ea = rot(-1, 0), eb = rot(0, -1);
     d8test::Check(f.ok && NearP(f.centre, ec.x, ec.y) && NearP(f.a_end, ea.x, ea.y) && NearP(f.b_end, eb.x, eb.y) && Near(f.arc_start_deg, 0.5, 1e-9) && Near(f.arc_sweep_deg, 90, 1e-9), "the same corner turned by 0.5 degrees: the arc starts at 0.5 degrees");
   }
+  // two slanted lines crossing at a right angle at (3,3): y = x and x + y = 6; the parts point along (1,1)/sqrt2 and (1,-1)/sqrt2; r 1: the tangent points are
+  // 1 from the crossing, (3.70710678, 3.70710678) and (3.70710678, 2.29289322), the centre (4.41421356, 3) is 1 from both lines
+  f = s12::FilletLines(o, {10, 10}, {0, 6}, {6, 0}, 1.0, {8, 8}, {4, 2});
+  d8test::Check(f.ok && NearP(f.corner, 3, 3) && NearP(f.a_end, 3.70710678119, 3.70710678119, 1e-8) && NearP(f.b_end, 3.70710678119 + 0.0, 2.29289321881, 1e-8) && NearP(f.centre, 4.41421356237, 3, 1e-8) && Near(DistToLine(f.centre, o, {10, 10}), 1.0, 1e-9) && Near(DistToLine(f.centre, {0, 6}, {6, 0}), 1.0, 1e-9) && Near(f.arc_sweep_deg, 90, 1e-9),
+                "two slanted lines crossing at (3,3): tangent points and centre");
   // unit-length lines: the corner (0,0), r 0.5 on (0,0)-(1,0) and (0,0)-(0,1): tangent points (0.5,0), (0,0.5), centre (0.5,0.5)
   f = s12::FilletLines(o, {1, 0}, o, {0, 1}, 0.5, {0.5, 0}, {0, 0.5});
   d8test::Check(f.ok && NearP(f.a_end, 0.5, 0) && NearP(f.b_end, 0, 0.5) && NearP(f.centre, 0.5, 0.5) && NearP(f.a_far, 1, 0), "unit-length lines, r 0.5: tangent points (0.5,0) and (0,0.5), centre (0.5,0.5)");
@@ -142,6 +147,14 @@ D8_EXTRA_TEST(Sq12DraftingChamferTwoLines) {
   c = s12::ChamferLinesDistances(o, {10, 10}, {0, 4}, {10, 4}, 2, 3, {8, 8}, {8, 4});
   d8test::Check(c.ok && NearP(c.corner, 4, 4) && NearP(c.a_end, 5.41421356237, 5.41421356237, 1e-8) && NearP(c.b_end, 7, 4) && Near(c.chamfer_len, std::hypot(5.41421356237 - 7, 5.41421356237 - 4), 1e-8) && NearP(c.a_far, 10, 10) && NearP(c.b_far, 10, 4),
                 "oblique lines crossing at (4,4): the chamfer ends lie 2 and 3 from the crossing along the parts");
+  // two slanted lines: y = x and x + y = 6 cross at (3,3) at a right angle; the parts point along (1,1)/sqrt2 and (1,-1)/sqrt2 (the pick (4,2) is on the second);
+  // distances 1 and 2 give (3 + 0.70710678, 3 + 0.70710678) and (3 + 1.41421356, 3 - 1.41421356)
+  c = s12::ChamferLinesDistances(o, {10, 10}, {0, 6}, {6, 0}, 1, 2, {8, 8}, {4, 2});
+  d8test::Check(c.ok && NearP(c.corner, 3, 3) && NearP(c.a_end, 3.70710678119, 3.70710678119, 1e-8) && NearP(c.b_end, 4.41421356237, 1.58578643763, 1e-8) && NearP(c.b_far, 6, 0), "two slanted lines crossing at (3,3)");
+  c = s12::ChamferLinesDistanceAngle(o, {10, 10}, {0, 6}, {6, 0}, 1, 45, {8, 8}, {4, 2});
+  d8test::Check(c.ok && NearP(c.b_end, 3.70710678119 + 0.0, 3 - 0.70710678119, 1e-8) && Near(c.chamfer_b, 1.0, 1e-9), "slanted right angle, distance 1 and angle 45: second distance 1, second end (3.7071,2.2929)");
+  c = s12::ChamferLinesDistances(o, {1, 0}, o, {0, 1}, 0.5, 0.5, {0.5, 0}, {0, 0.5});
+  d8test::Check(c.ok && NearP(c.a_end, 0.5, 0) && NearP(c.b_end, 0, 0.5) && NearP(c.a_far, 1, 0) && Near(c.chamfer_len, std::sqrt(0.5), 1e-12), "unit-length lines, distances 0.5");
   d8test::Check(!s12::ChamferLinesDistances({1, 1}, {1, 1}, o, ye, 1, 1, {1, 1}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, {1, 1}, {1, 1}, 1, 1, {5, 0}, {1, 1}).ok, "a line of no length is refused");
   d8test::Check(!s12::ChamferLinesDistances(o, xe, o, {10, 1e-9}, 1, 1, {5, 0}, {5, 5e-10}).ok && !s12::ChamferLinesDistances(o, xe, o, {10, 1e-9}, 1, 1, {5, 0}, {-5, -5e-10}).ok, "lines parallel within 1e-9 radian are refused");
   d8test::Check(!s12::ChamferLinesDistances(o, xe, o, ye, 1, 1, {0, 0}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, o, ye, 1, 1, {5, 0}, {0, 0}).ok, "a pick on the crossing point is refused");
