@@ -202,6 +202,13 @@ D8_EXTRA_TEST(Sq10InteropDxfReadForeignFiles) {
   Mesh o;
   d8test::Check(LoadText(h, o) && o.FaceCount() == 0, "dxf: a 3DFACE outside every section is not read (r2)");
 
+  // A 3DFACE between two sections (after the ENDSEC of ENTITIES) is not geometry either.
+  const std::string stray_face = P("0", "3DFACE") + P("10", "1") + P("20", "1") + P("30", "1") + P("11", "2") + P("21", "1") + P("31", "1") + P("12", "2") + P("22", "2") + P("32", "1") + P("13", "2") +
+                                 P("23", "2") + P("33", "1");
+  std::string after = P("0", "SECTION") + P("2", "ENTITIES") + stray_face + P("0", "ENDSEC") + stray_face + P("0", "EOF");
+  Mesh am;
+  d8test::Check(LoadText(after, am) && am.FaceCount() == 1 && am.VertexCount() == 3, "dxf: a 3DFACE after the ENDSEC of ENTITIES is not read, the one inside is (r2)");
+
   // The end-of-file marker ends the reading: a second SECTION after EOF would add a face if it were read.
   std::string z = P("0", "SECTION") + P("2", "ENTITIES") + P("0", "ENDSEC") + P("0", "EOF");
   z += P("0", "SECTION") + P("2", "ENTITIES") + P("0", "3DFACE") + P("10", "1") + P("20", "1") + P("30", "1") + P("11", "2") + P("21", "1") + P("31", "1") + P("12", "2") + P("22", "2") + P("32", "1") + P("13", "2") +
@@ -243,6 +250,7 @@ D8_EXTRA_TEST(Sq10InteropDxfRefusals) {
       {"ENTITIES only as a layer name in TABLES", P("0", "SECTION") + P("2", "TABLES") + P("0", "TABLE") + P("2", "LAYER") + P("0", "LAYER") + P("2", "ENTITIES") + P("0", "ENDTAB") + P("0", "ENDSEC") + P("0", "EOF")},
       {"a 3DFACE with a non-numeric x", open + face("", "10", "abc") + close},
       {"a 3DFACE with an empty z", open + face("", "30", "") + close},
+      {"a coordinate given twice, the second not a number", open + face("") + P("10", "abc") + close},
       {"a group code that is not an integer", open + P("0", "3DFACE") + P("1x", "4") + close},
       {"a group code line left without a value", open + P("0", "3DFACE") + "8\n"},
       {"a garbage group code line inside ENTITIES", open + face("") + "not a code\nvalue\n" + close},
