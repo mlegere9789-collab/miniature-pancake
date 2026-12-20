@@ -1,0 +1,247 @@
+{
+ "row": "D8-BLENDER-SPLIT-0126",
+ "tests": [
+  "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 33,
+ "killed": 28,
+ "equivalent": 5,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "f1",
+   "desc": "limit exclusive",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "f2",
+   "desc": "limit 0 fills nothing",
+   "killed": true,
+   "first_failure": "FAILED: limit 0: the face count is 42",
+   "equivalent": null
+  },
+  {
+   "id": "f3",
+   "desc": "hole polygon walked the same way as its neighbours",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: windings stay consistent (the caps wind against their neighbours)",
+   "equivalent": null
+  },
+  {
+   "id": "f4",
+   "desc": "ambiguous boundary vertex accepted",
+   "killed": true,
+   "first_failure": "FAILED: a boundary that touches itself at a vertex is left open",
+   "equivalent": null
+  },
+  {
+   "id": "f5",
+   "desc": "triangular holes not filled",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "f6",
+   "desc": "quad holes not filled",
+   "killed": true,
+   "first_failure": "FAILED: limit 4: the face count is 24",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1913_11",
+   "desc": "delete: break; -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "defensive revisit guard unreachable for a boundary whose heads each have one tail (the walk is a permutation)"
+  },
+  {
+   "id": "0126_1918_0",
+   "desc": "\\b3\\b(?![.e]): if (ok && loop.size() >= 3 && (max_sides == 0 || static_cast<int>(loop -> if (ok && loop.size() >= 4 && (max_sides == 0 || static_cast<int>(loop",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1901_1",
+   "desc": "\\btrue\\b: bool ok = true; -> bool ok = false;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1918_2",
+   "desc": "negate: if (ok && loop.size() >= 3 && (max_sides == 0 || static_cast<int>(loop -> if (!(ok && loop.size() >= 3 && (max_sides == 0 || static_cast<int>(lo",
+   "killed": true,
+   "first_failure": "FAILED: limit 2: the face count is 21",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1899_3",
+   "desc": "\\bcontinue;: if (done.count(start) != 0) continue; -> if (done.count(start) != 0) break;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1895_4",
+   "desc": "negate: if (n == 1 && uses.find({e.second, e.first}) == uses.end()) tail_of[e. -> if (!(n == 1 && uses.find({e.second, e.first}) == uses.end())) tail_of",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1899_5",
+   "desc": " != : if (done.count(start) != 0) continue; -> if (done.count(start) == 0) continue;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1891_6",
+   "desc": " \\+ : for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k + 1) -> for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k - 1)",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: windings stay consistent (the caps wind against their neighbours)",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1910_7",
+   "desc": "negate: if (v == start) break; -> if (!(v == start)) break;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1895_8",
+   "desc": " && : if (n == 1 && uses.find({e.second, e.first}) == uses.end()) tail_of[e. -> if (n == 1 || uses.find({e.second, e.first}) == uses.end()) tail_of[e.",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1891_9",
+   "desc": "\\b1\\b(?![.e]): for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k + 1) -> for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k + 0)",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1911_10",
+   "desc": "negate: if (std::find(loop.begin(), loop.end(), v) != loop.end()) { -> if (!(std::find(loop.begin(), loop.end(), v) != loop.end())) {",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1915_12",
+   "desc": "delete: loop.push_back(v); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "0126_1906_13",
+   "desc": "delete: ok = false; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: a boundary that touches itself at a vertex is left open",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1913_1",
+   "desc": "\\bbreak;: break; -> continue;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "defensive revisit guard, unreachable for a boundary whose heads each have one tail"
+  },
+  {
+   "id": "b0126_1907_3",
+   "desc": "delete: break; -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the loop leaves through the later revisit guard with ok false: same result"
+  },
+  {
+   "id": "b0126_1891_4",
+   "desc": " < : for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k + 1) -> for (size_t k = 0; k <= poly.size(); ++k) ++uses[{poly[k], poly[(k + 1",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1905_6",
+   "desc": "negate: if (it == tail_of.end() || it->second.size() != 1) { -> if (!(it == tail_of.end() || it->second.size() != 1)) {",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1905_9",
+   "desc": " == : if (it == tail_of.end() || it->second.size() != 1) { -> if (it != tail_of.end() || it->second.size() != 1) {",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1899_10",
+   "desc": "negate: if (done.count(start) != 0) continue; -> if (!(done.count(start) != 0)) continue;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1912_11",
+   "desc": "\\bfalse\\b: ok = false; -> ok = true;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "unreachable revisit guard (the walk over single tails always returns to its start)"
+  },
+  {
+   "id": "b0126_1909_12",
+   "desc": "delete: v = it->second[0]; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1918_13",
+   "desc": " \\|\\| : if (ok && loop.size() >= 3 && (max_sides == 0 || static_cast<int>(loop -> if (ok && loop.size() >= 3 && (max_sides == 0 && static_cast<int>(loop",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1910_14",
+   "desc": "\\bbreak;: if (v == start) break; -> if (v == start) continue;",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1911_20",
+   "desc": " != : if (std::find(loop.begin(), loop.end(), v) != loop.end()) { -> if (std::find(loop.begin(), loop.end(), v) == loop.end()) {",
+   "killed": true,
+   "first_failure": "FAILED: limit 3: the face count is 23",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1907_21",
+   "desc": "\\bbreak;: break; -> continue;",
+   "killed": true,
+   "first_failure": "timeout",
+   "equivalent": null
+  },
+  {
+   "id": "b0126_1912_22",
+   "desc": "delete: ok = false; -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "unreachable revisit guard (the walk over single tails always returns to its start)"
+  }
+ ]
+}

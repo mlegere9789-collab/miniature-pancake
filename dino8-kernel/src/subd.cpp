@@ -860,13 +860,16 @@ SubD SubD::Symmetrize(Vector3d plane_normal, double plane_offset, double point_t
       // which already holds it from the initial copy) instead of adding
       // a duplicate at its own unchanged position - this is the "weld".
       const Point3d target = std::abs(s) <= point_tolerance ? original_point : reflect(original_point, s);
+      const unsigned int vertex_count_before = result.subd_.VertexCount();
       const ON_SubDVertex* v = result.subd_.FindOrAddVertex(&target.x, effective_weld_tolerance);
       if (v == nullptr) {
         throw std::runtime_error(
             "dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddVertex failed");
       }
       mirrored_vertices[i] = v;
-      mirrored_on_plane[i] = face.on_plane[src];
+      // A vertex that already existed was welded to: a seam vertex on the plane, or (weld_tolerance) one of the original half's off-plane vertices that
+      // the mirrored copy landed within the weld tolerance of. Either way its stale boundary Crease tag has to be reset below, like an on-plane one.
+      mirrored_on_plane[i] = face.on_plane[src] || result.subd_.VertexCount() == vertex_count_before;
     }
 
     // An edge whose BOTH endpoints are on-plane already existed before

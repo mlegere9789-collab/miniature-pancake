@@ -63,6 +63,13 @@ void SortGroupsByName(VertexGroupSet& set);
 // Select Ungrouped: the vertices that are in no group, sorted.
 std::vector<int> UngroupedVertices(const VertexGroupSet& set);
 
+// Normalize All: for every vertex the weights over all its groups are scaled so that they add up to 1. The groups listed in `locked` keep their weights; the other
+// weights of the vertex are scaled so that locked and unlocked weights together add up to 1 (a vertex whose locked weights already add up to 1 or more gets 0 for
+// its unlocked ones, and one whose unlocked weights are all 0 while the locked ones add up to less than 1 is left as it is). A vertex in no group, or whose
+// weights are all 0, is unchanged; membership never changes. With nothing locked a vertex in one group ends with weight 1. Throws std::invalid_argument for a
+// locked group index out of range.
+void NormalizeAllGroups(VertexGroupSet& set, const std::vector<int>& locked = {});
+
 // ---- operator options -------------------------------------------------------------------------------------------------------------
 
 // Remove from Vertex Group with the operator's two options. The listed vertices leave the ACTIVE group; `all_groups` makes them leave every group

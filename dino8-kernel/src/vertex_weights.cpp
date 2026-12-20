@@ -111,6 +111,19 @@ void NormalizeGroup(VertexGroupSet& set, int group) {
   }
 }
 
+void NormalizeAllGroups(VertexGroupSet& set, const std::vector<int>& locked) {
+  for (int g : locked) CheckGroup(set, g, "NormalizeAllGroups");
+  const std::set<int> lock(locked.begin(), locked.end());
+  for (auto& m : set.weights) {
+    double locked_sum = 0.0, free_sum = 0.0;
+    for (const auto& [group, w] : m) (lock.count(group) != 0 ? locked_sum : free_sum) += w;
+    if (!(free_sum > 0.0)) continue;  // nothing to scale: an empty or all-zero vertex, or one with only locked weights
+    const double scale = std::max(0.0, 1.0 - locked_sum) / free_sum;
+    for (auto& [group, w] : m)
+      if (lock.count(group) == 0) w = static_cast<float>(std::min(1.0, w * scale));
+  }
+}
+
 void QuantizeGroup(VertexGroupSet& set, int group, int steps) {
   CheckGroup(set, group, "QuantizeGroup");
   if (steps < 1) throw std::invalid_argument("dino8::kernel::QuantizeGroup: steps must be >= 1");

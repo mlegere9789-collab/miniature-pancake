@@ -1,0 +1,30 @@
+{
+ "row": "D8-BLENDER-SPLIT-0126",
+ "gate_json": "parity/qc/w10_mesh_gate/D8-BLENDER-SPLIT-0126.json",
+ "survivors": [
+  {
+   "survivor": "mesh_edit.cpp:1808:- -> +",
+   "original": "const Vector3d a = s.p[static_cast<size_t>(poly[0])] - Point3d::Origin;",
+   "mutated": "const Vector3d a = s.p[static_cast<size_t>(poly[0])] + Point3d::Origin;",
+   "justification": "Point3d::Origin is the zero point, so p + Origin and p - Origin give the same vector"
+  },
+  {
+   "survivor": "mesh_edit.cpp:1809:insert unary minus before 1",
+   "original": "for (size_t k = 1; k + 1 < poly.size(); ++k) {",
+   "mutated": "for (size_t k = -1; k + 1 < poly.size(); ++k) {",
+   "justification": "wrapped size_t start index reads poly[SIZE_MAX]; undefined behaviour that the optimised build resolves like the original loop, no assertion can observe it"
+  },
+  {
+   "survivor": "mesh_edit.cpp:1820:< -> <=",
+   "original": "for (size_t k = 0; k < poly.size(); ++k) {",
+   "mutated": "for (size_t k = 0; k <= poly.size(); ++k) {",
+   "justification": "the extra iteration reads one element past the end after the wrap-around edge (k = size-1) has already been tested, so the returned direction is unchanged unless stale memory equals both endpoints"
+  },
+  {
+   "survivor": "mesh_edit.cpp:1876:1 -> 2",
+   "original": "for (size_t f : group) flip[f] = flip[f] ? 0 : 1;",
+   "mutated": "for (size_t f : group) flip[f] = flip[f] ? 0 : 2;",
+   "justification": "flip is a vector of char used only as a truth value (if (flip[f]), flip[fi] ? ...), so 2 behaves as 1"
+  }
+ ]
+}

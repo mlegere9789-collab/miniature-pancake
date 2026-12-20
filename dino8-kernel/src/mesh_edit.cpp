@@ -1175,7 +1175,7 @@ std::vector<int> FacesBySides(const Mesh& mesh, int sides, SidesCompare compare)
   return out;
 }
 
-std::vector<int> MirroredVertices(const Mesh& mesh, const std::vector<int>& selected, int axis, double threshold) {
+std::vector<int> MirroredVertices(const Mesh& mesh, const std::vector<int>& selected, int axis, double threshold, bool extend) {
   if (axis < 0 || axis > 2) throw std::invalid_argument("dino8::kernel::MirroredVertices: axis must be 0, 1 or 2");
   const Soup s = ToSoup(mesh);
   std::set<int> out;
@@ -1194,6 +1194,7 @@ std::vector<int> MirroredVertices(const Mesh& mesh, const std::vector<int>& sele
     }
     if (best >= 0) out.insert(best);
   }
+  if (extend) out.insert(selected.begin(), selected.end());
   return std::vector<int>(out.begin(), out.end());
 }
 
@@ -1785,6 +1786,357 @@ std::vector<Point2d> AverageUvIslandScales(const Mesh& mesh, const std::vector<P
     const double cx = is.cx / is.n, cy = is.cy / is.n;
     out[v] = Point2d(cx + (uvs[v].x - cx) * f, cy + (uvs[v].y - cy) * f);
   }
+  return out;
+}
+
+// ---- SQ10 mesh squad additions ----
+
+Mesh MakeTorusMeshFromExteriorInterior(int major_segments, int minor_segments, double exterior_radius, double interior_radius) {
+  if (!std::isfinite(exterior_radius) || !std::isfinite(interior_radius) || !(interior_radius > 0.0) || !(interior_radius < exterior_radius))
+    throw std::invalid_argument("dino8::kernel::MakeTorusMeshFromExteriorInterior: radii must be finite with 0 < interior < exterior");
+  return MakeTorusMesh(major_segments, minor_segments, 0.5 * (exterior_radius + interior_radius), 0.5 * (exterior_radius - interior_radius));
+}
+
+namespace {
+
+// Signed volume of a polygon list with the given per-face reversal (triangles fanned from corner 0).
+double SignedFanVolume(const Soup& s, const std::vector<size_t>& faces, const std::vector<char>& reversed) {
+  double vol = 0.0;
+  for (size_t fi : faces) {
+    std::vector<int> poly = s.f[fi];
+    if (reversed[fi]) std::reverse(poly.begin(), poly.end());
+    const Vector3d a = s.p[static_cast<size_t>(poly[0])] - Point3d::Origin;
+    for (size_t k = 1; k + 1 < poly.size(); ++k) {
+      const Vector3d b = s.p[static_cast<size_t>(poly[k])] - Point3d::Origin;
+      const Vector3d c = s.p[static_cast<size_t>(poly[k + 1])] - Point3d::Origin;
+      vol += (a * ON_CrossProduct(b, c)) / 6.0;
+    }
+  }
+  return vol;
+}
+
+// +1 when `poly` walks a -> b, -1 when it walks b -> a, 0 when it does not use the edge.
+int WalkDirection(const std::vector<int>& poly, int a, int b) {
+  for (size_t k = 0; k < poly.size(); ++k) {
+    const int x = poly[k], y = poly[(k + 1) % poly.size()];
+    if (x == a && y == b) return 1;
+    if (x == b && y == a) return -1;
+  }
+  return 0;
+}
+
+void FlipFaceInPlace(ON_MeshFace& f) {
+  if (f.IsQuad()) {
+    std::swap(f.vi[0], f.vi[3]);
+    std::swap(f.vi[1], f.vi[2]);
+  } else {
+    std::swap(f.vi[0], f.vi[2]);
+    f.vi[3] = f.vi[2];
+  }
+}
+
+}  // namespace
+
+Mesh RecalculateNormals(const Mesh& mesh, bool inside) {
+  const Soup s = ToSoup(mesh);
+  const auto ef = EdgeFaces(s);
+  const size_t nf = s.f.size();
+  std::vector<char> flip(nf, 0), seen(nf, 0);
+  for (size_t seed = 0; seed < nf; ++seed) {
+    if (seen[seed]) continue;
+    std::vector<size_t> group{seed};
+    seen[seed] = 1;
+    for (size_t head = 0; head < group.size(); ++head) {
+      const size_t f = group[head];
+      const auto& poly = s.f[f];
+      for (size_t k = 0; k < poly.size(); ++k) {
+        const int a = poly[k], b = poly[(k + 1) % poly.size()];
+        const auto& users = ef.at(Key(a, b));
+        if (users.size() != 2) continue;
+        const size_t g = static_cast<size_t>(users[0]) == f ? static_cast<size_t>(users[1]) : static_cast<size_t>(users[0]);
+        if (seen[g]) continue;
+        seen[g] = 1;
+        const int effective_f = WalkDirection(poly, a, b) * (flip[f] ? -1 : 1);
+        flip[g] = WalkDirection(s.f[g], a, b) == effective_f ? 1 : 0;  // the two faces must walk the shared edge in opposite directions
+        group.push_back(g);
+      }
+    }
+    bool closed = true;
+    for (size_t f : group)
+      for (size_t k = 0; k < s.f[f].size(); ++k)
+        if (ef.at(Key(s.f[f][k], s.f[f][(k + 1) % s.f[f].size()])).size() != 2) closed = false;
+    bool flip_group = false;
+    if (closed) {
+      const double vol = SignedFanVolume(s, group, flip);
+      flip_group = inside ? vol > 0.0 : vol < 0.0;
+    } else {
+      flip_group = inside;
+    }
+    if (flip_group)
+      for (size_t f : group) flip[f] = flip[f] ? 0 : 1;
+  }
+  Mesh out = mesh;
+  for (size_t f = 0; f < nf; ++f)
+    if (flip[f]) FlipFaceInPlace(out.raw().m_F[static_cast<int>(f)]);
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
+  return out;
+}
+
+Mesh FillHolesBySides(const Mesh& mesh, int max_sides) {
+  if (max_sides < 0) throw std::invalid_argument("dino8::kernel::FillHolesBySides: max_sides must be >= 0");
+  Soup s = ToSoup(mesh);
+  std::map<std::pair<int, int>, int> uses;  // directed uses of an edge
+  for (const auto& poly : s.f)
+    for (size_t k = 0; k < poly.size(); ++k) ++uses[{poly[k], poly[(k + 1) % poly.size()]}];
+  // A boundary face edge x -> y has no face on y -> x; the hole polygon walks y -> x, so its next vertex after v is the tail of the boundary edge that ends at v.
+  std::map<int, std::vector<int>> tail_of;
+  for (const auto& [e, n] : uses)
+    if (n == 1 && uses.find({e.second, e.first}) == uses.end()) tail_of[e.second].push_back(e.first);
+  std::set<int> done;
+  std::vector<std::vector<int>> holes;
+  for (const auto& [start, tails] : tail_of) {
+    if (done.count(start) != 0) continue;
+    std::vector<int> loop{start};
+    bool ok = true;
+    int v = start;
+    for (;;) {
+      const auto it = tail_of.find(v);
+      if (it == tail_of.end() || it->second.size() != 1) {
+        ok = false;
+        break;
+      }
+      v = it->second[0];
+      if (v == start) break;
+      if (std::find(loop.begin(), loop.end(), v) != loop.end()) {
+        ok = false;
+        break;
+      }
+      loop.push_back(v);
+    }
+    for (int x : loop) done.insert(x);
+    if (ok && loop.size() >= 3 && (max_sides == 0 || static_cast<int>(loop.size()) <= max_sides)) holes.push_back(loop);
+  }
+  for (auto& h : holes) s.f.push_back(h);
+  return FromSoup(s);
+}
+
+Mesh TriangulateFaces(const Mesh& mesh, QuadTriangulation method, int min_vertices) {
+  if (min_vertices < 3) throw std::invalid_argument("dino8::kernel::TriangulateFaces: min_vertices must be >= 3");
+  auto min_angle = [](const Point3d& a, const Point3d& b, const Point3d& c) {
+    auto angle_at = [](const Point3d& p, const Point3d& q, const Point3d& r) {
+      const Vector3d u = q - p, w = r - p;
+      return std::atan2(ON_CrossProduct(u, w).Length(), u * w);
+    };
+    return std::min({angle_at(a, b, c), angle_at(b, c, a), angle_at(c, a, b)});
+  };
+  Mesh out = mesh;
+  ON_Mesh& raw = out.raw();
+  const ON_Mesh& in = mesh.raw();
+  raw.m_F.Empty();
+  for (int i = 0; i < in.m_F.Count(); ++i) {
+    const ON_MeshFace& f = in.m_F[i];
+    if (!f.IsQuad() || min_vertices > 4) {
+      raw.m_F.Append(f);
+      continue;
+    }
+    auto P = [&](int k) {
+      const ON_3fPoint& q = in.m_V[f.vi[k]];
+      return Point3d(q.x, q.y, q.z);
+    };
+    const double d02 = P(0).DistanceTo(P(2)), d13 = P(1).DistanceTo(P(3));
+    bool use02 = true;
+    switch (method) {
+      case QuadTriangulation::Fixed: use02 = true; break;
+      case QuadTriangulation::FixedAlternate: use02 = false; break;
+      case QuadTriangulation::ShortestDiagonal: use02 = !(d13 < d02 - 1e-12 * d02); break;
+      case QuadTriangulation::LongestDiagonal: use02 = !(d13 > d02 + 1e-12 * d02); break;
+      case QuadTriangulation::Beauty: {
+        const double m02 = std::min(min_angle(P(0), P(1), P(2)), min_angle(P(0), P(2), P(3)));
+        const double m13 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(1), P(2), P(3)));
+        use02 = !(m13 > m02 + 1e-12);
+        break;
+      }
+    }
+    ON_MeshFace t0, t1;
+    if (use02) {
+      t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[2]; t0.vi[3] = f.vi[2];
+      t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = f.vi[3];
+    } else {
+      t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] = f.vi[3];
+      t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = f.vi[3];
+    }
+    raw.m_F.Append(t0);
+    raw.m_F.Append(t1);
+  }
+  raw.m_N.Destroy();
+  raw.m_FN.Destroy();
+  return out;
+}
+
+Mesh SolidifyMesh(const Mesh& mesh, double thickness, double offset) {
+  if (!std::isfinite(thickness) || !(thickness > 0.0)) throw std::invalid_argument("dino8::kernel::SolidifyMesh: thickness must be finite and > 0");
+  if (!std::isfinite(offset) || offset < -1.0 || offset > 1.0) throw std::invalid_argument("dino8::kernel::SolidifyMesh: offset must be in [-1, 1]");
+  const double d_out = thickness * (1.0 + offset) / 2.0;
+  const double d_in = thickness * (offset - 1.0) / 2.0;
+  if (!mesh.IsClosedManifold()) return mesh.Offset(d_in).Thicken(thickness);
+  const Mesh outer = mesh.Offset(d_out);
+  const Mesh inner = mesh.Offset(d_in);
+  const double v_out = outer.Volume(), v_in = inner.Volume();
+  if (!(v_in > 0.0) || !(v_in < v_out) || !outer.FindSelfIntersections().empty() || !inner.FindSelfIntersections().empty())
+    throw std::invalid_argument("dino8::kernel::SolidifyMesh: the thickness turns the inner layer inside out or folds a layer through itself");
+  Mesh result;
+  ON_Mesh& raw = result.raw();
+  const int n = mesh.raw().m_V.Count();
+  for (int i = 0; i < n; ++i) raw.m_V.Append(outer.raw().m_V[i]);
+  for (int i = 0; i < n; ++i) raw.m_V.Append(inner.raw().m_V[i]);
+  for (int i = 0; i < mesh.raw().m_F.Count(); ++i) raw.m_F.Append(mesh.raw().m_F[i]);
+  for (int i = 0; i < mesh.raw().m_F.Count(); ++i) {
+    ON_MeshFace f = mesh.raw().m_F[i];
+    FlipFaceInPlace(f);
+    for (int k = 0; k < 4; ++k) f.vi[k] += n;
+    raw.m_F.Append(f);
+  }
+  return result;
+}
+
+Mesh MergeVerticesCollapse(const Mesh& mesh, const std::vector<int>& vertices) {
+  Soup s = ToSoup(mesh);
+  if (vertices.empty()) throw std::invalid_argument("dino8::kernel::MergeVerticesCollapse: no vertices");
+  const int n = static_cast<int>(s.p.size());
+  std::set<int> listed;
+  for (int v : vertices) {
+    if (v < 0 || v >= n) throw std::invalid_argument("dino8::kernel::MergeVerticesCollapse: vertex index out of range");
+    listed.insert(v);
+  }
+  Dsu dsu(static_cast<size_t>(n));
+  for (const auto& poly : s.f)
+    for (size_t k = 0; k < poly.size(); ++k) {
+      const int a = poly[k], b = poly[(k + 1) % poly.size()];
+      if (listed.count(a) != 0 && listed.count(b) != 0) dsu.Union(a, b);
+    }
+  std::map<int, std::vector<int>> groups;
+  for (int v : listed) groups[dsu.Find(v)].push_back(v);
+  std::vector<int> target(static_cast<size_t>(n));
+  std::iota(target.begin(), target.end(), 0);
+  for (const auto& [root, members] : groups) {
+    (void)root;
+    Vector3d sum(0, 0, 0);
+    for (int v : members) sum += s.p[static_cast<size_t>(v)] - Point3d::Origin;
+    sum /= static_cast<double>(members.size());
+    const int keep = members.front();  // the lowest id: `listed` is ordered
+    s.p[static_cast<size_t>(keep)] = Point3d::Origin + sum;
+    for (int v : members) target[static_cast<size_t>(v)] = keep;
+  }
+  std::vector<std::vector<int>> faces;
+  for (auto poly : s.f) {
+    for (int& v : poly) v = target[static_cast<size_t>(v)];
+    std::vector<int> cleaned;
+    for (int v : poly)
+      if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v);
+    while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleaned.pop_back();
+    if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end()).size() == cleaned.size()) faces.push_back(cleaned);
+  }
+  s.f = faces;
+  return FromSoup(s);
+}
+
+std::vector<int> NonManifoldMeshVertices(const Mesh& mesh) {
+  const Soup s = ToSoup(mesh);
+  const auto ef = EdgeFaces(s);
+  std::vector<std::vector<int>> at(s.p.size());
+  for (size_t fi = 0; fi < s.f.size(); ++fi)
+    for (int v : s.f[fi]) at[static_cast<size_t>(v)].push_back(static_cast<int>(fi));
+  std::vector<int> out;
+  for (size_t v = 0; v < s.p.size(); ++v) {
+    const auto& faces = at[v];
+    if (faces.size() < 2) continue;
+    Dsu dsu(faces.size());
+    const auto local = [&faces](int face_id) { return static_cast<int>(std::find(faces.begin(), faces.end(), face_id) - faces.begin()); };
+    for (size_t i = 0; i < faces.size(); ++i) {
+      const auto& poly = s.f[static_cast<size_t>(faces[i])];
+      for (size_t k = 0; k < poly.size(); ++k) {
+        const int a = poly[k], b = poly[(k + 1) % poly.size()];
+        if (a != static_cast<int>(v) && b != static_cast<int>(v)) continue;
+        const auto& users = ef.at(Key(a, b));
+        if (users.size() != 2) continue;  // a fan continues only across an edge of exactly two faces
+        dsu.Union(static_cast<int>(i), local(users[0] == faces[i] ? users[1] : users[0]));
+      }
+    }
+    std::set<int> roots;
+    for (size_t i = 0; i < faces.size(); ++i) roots.insert(dsu.Find(static_cast<int>(i)));
+    if (roots.size() > 1) out.push_back(static_cast<int>(v));
+  }
+  return out;
+}
+
+std::vector<int> InteriorMeshFaces(const Mesh& mesh) {
+  const Soup s = ToSoup(mesh);
+  const auto ef = EdgeFaces(s);
+  std::vector<int> out;
+  for (size_t fi = 0; fi < s.f.size(); ++fi) {
+    const auto& poly = s.f[fi];
+    bool all = true;
+    for (size_t k = 0; k < poly.size(); ++k)
+      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = false;
+    if (all) out.push_back(static_cast<int>(fi));
+  }
+  return out;
+}
+
+Mesh FlipFaces(const Mesh& mesh, const std::vector<int>& faces) {
+  Mesh out = mesh;
+  const int n = out.raw().m_F.Count();
+  std::set<int> unique;
+  for (int fi : faces) {
+    if (fi < 0 || fi >= n) throw std::invalid_argument("dino8::kernel::FlipFaces: face index out of range");
+    unique.insert(fi);
+  }
+  for (int fi : unique) FlipFaceInPlace(out.raw().m_F[fi]);
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
+  return out;
+}
+
+Mesh ShrinkFattenMesh(const Mesh& mesh, double distance, const std::vector<double>& weights, bool even) {
+  if (!std::isfinite(distance)) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: distance must be finite");
+  const int nv = mesh.raw().m_V.Count();
+  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: one weight per vertex or none");
+  for (double w : weights)
+    if (!std::isfinite(w)) throw std::invalid_argument("dino8::kernel::ShrinkFattenMesh: weights must be finite");
+  const Soup s = ToSoup(mesh);
+  // Vertex normal: the unit sum of the area-weighted normals (Newell vectors) of the faces around the vertex, a quad counting as one face.
+  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));
+  for (const auto& poly : s.f) {
+    const Vector3d fn = Newell(s, poly);
+    for (int v : poly) normals[static_cast<size_t>(v)] += fn;
+  }
+  for (auto& n : normals) n.Unitize();
+  std::vector<double> factor(static_cast<size_t>(nv), 1.0);
+  if (even) {
+    std::vector<double> sum(static_cast<size_t>(nv), 0.0);
+    std::vector<int> count(static_cast<size_t>(nv), 0);
+    for (const auto& poly : s.f) {
+      Vector3d fn = Newell(s, poly);
+      if (!fn.Unitize()) continue;
+      for (int v : poly) {
+        sum[static_cast<size_t>(v)] += fn * normals[static_cast<size_t>(v)];
+        ++count[static_cast<size_t>(v)];
+      }
+    }
+    for (int v = 0; v < nv; ++v) {
+      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;
+      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;
+    }
+  }
+  Mesh out = mesh;
+  for (int v = 0; v < nv; ++v) {
+    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];
+    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];
+    out.raw().m_V[v] = ON_3fPoint(moved);
+  }
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
   return out;
 }
 

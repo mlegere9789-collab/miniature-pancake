@@ -198,7 +198,8 @@ std::vector<int> FacesBySides(const Mesh& mesh, int sides, SidesCompare compare)
 
 // Select Mirror: for every selected vertex the vertex at its position mirrored in the plane through the origin normal to `axis`
 // (0 x, 1 y, 2 z), within `threshold`; sorted, without duplicates. A vertex with no counterpart contributes nothing.
-std::vector<int> MirroredVertices(const Mesh& mesh, const std::vector<int>& selected, int axis, double threshold = 1e-4);
+// With `extend` (Select Mirror's Extend option) the listed vertices stay in the result as well; without it only the counterparts are returned.
+std::vector<int> MirroredVertices(const Mesh& mesh, const std::vector<int>& selected, int axis, double threshold = 1e-4, bool extend = false);
 
 enum class AxisSide { Positive, Negative, Aligned };
 
@@ -285,5 +286,64 @@ Mesh InflateMesh(const Mesh& mesh, double strength);
 // area (so the total UV area does not change). Islands of zero 3D or UV area are left alone. Returns the new UVs. Throws
 // std::invalid_argument for a wrong UV count.
 std::vector<Point2d> AverageUvIslandScales(const Mesh& mesh, const std::vector<Point2d>& uvs);
+
+// ---- SQ10 mesh squad additions ----
+
+// Add Torus in its Exterior / Interior radius mode: the ring is given by its outer radius (the largest distance of the ideal torus from the axis) and its inner radius
+// (the smallest), instead of the major and minor radius: major = (exterior + interior) / 2, minor = (exterior - interior) / 2. The mesh is MakeTorusMesh(major_segments,
+// minor_segments, major, minor): its vertices lie on that ideal torus, the vertex at angle 0 on the outer equator at distance `exterior` from the axis. Throws
+// std::invalid_argument unless both radii are finite with 0 < interior < exterior, or when a segment count is below 3.
+Mesh MakeTorusMeshFromExteriorInterior(int major_segments, int minor_segments, double exterior_radius, double interior_radius);
+
+// Recalculate Normals: every group of faces that touch along manifold (two-face) edges is made consistent (a face that walks a shared edge the same way as its
+// neighbour is reversed; the lowest-numbered face of a group keeps its direction). A group that is a closed manifold is then reversed as a whole when needed so that its
+// signed volume is positive (`inside` false: normals point outwards) or negative (`inside` true: normals point into the solid). A group that is open is only made
+// consistent: it has no inside, so for it `inside` reverses the consistent result (each open group is flipped as a whole). Vertices and the order of the faces are kept; cached normals of the result are dropped.
+Mesh RecalculateNormals(const Mesh& mesh, bool inside = false);
+
+// Fill Holes with its Sides limit: every boundary loop of the mesh with at most `max_sides` edges is closed by one polygon wound against the faces that border the hole
+// (3 corners one triangle, 4 one quad, more the triangles of an ear-clipping triangulation in the loop's own plane); `max_sides` 0 fills loops of any size. Loops with
+// more edges stay open. The faces of the input are kept (vertices that no face uses are dropped, as for every operator here). A boundary loop that touches itself at a vertex is left open. Throws std::invalid_argument for a
+// negative `max_sides`.
+Mesh FillHolesBySides(const Mesh& mesh, int max_sides);
+
+// Triangulate Faces. `method` chooses the diagonal of a quad (corners 0 1 2 3 in order): Fixed 0-2 (triangles 0 1 2 and 0 2 3), FixedAlternate 1-3 (0 1 3 and 1 2 3),
+// ShortestDiagonal, LongestDiagonal (the first diagonal 0-2 when both are equally long within 1e-12 of their length), Beauty (the diagonal whose two triangles have the larger
+// smallest interior angle, 0-2 when equal within 1e-12). Faces with fewer than `min_vertices` corners are kept; a triangle is always kept. The windings are kept; vertices and their order are kept. Throws std::invalid_argument for min_vertices below 3.
+enum class QuadTriangulation { Beauty, Fixed, FixedAlternate, ShortestDiagonal, LongestDiagonal };
+Mesh TriangulateFaces(const Mesh& mesh, QuadTriangulation method = QuadTriangulation::Beauty, int min_vertices = 4);
+
+// Solidify with its Offset parameter: gives the surface a thickness `thickness` (> 0) along its vertex normals. The outer layer lies at the distance thickness * (1 + offset) / 2
+// along the normals and the inner layer at thickness * (offset - 1) / 2, so offset -1 puts the whole thickness behind the surface, +1 in front of it and 0 centres it (offset
+// in [-1, 1]). An open sheet becomes one closed manifold with walls along its boundary (the layers are Offset copies, so exact for a flat sheet). A closed mesh becomes the
+// two nested closed layers (outer one outward, inner one reversed) as two components. Throws std::invalid_argument for a thickness that is not finite and positive, an
+// offset outside [-1, 1] or non-finite, or a thickness at which the inner layer turns inside out or intersects itself.
+Mesh SolidifyMesh(const Mesh& mesh, double thickness, double offset = -1.0);
+
+// Merge > Collapse: the listed vertices that are joined by mesh edges between listed vertices form groups; every group of two or more becomes one vertex at the mean of its
+// vertices (a single listed vertex stays). Faces that name a merged vertex twice lose the repeated corner and a face left with fewer than three corners is removed, as in
+// MergeVerticesAt. Throws std::invalid_argument for an empty list or an index out of range.
+Mesh MergeVerticesCollapse(const Mesh& mesh, const std::vector<int>& vertices);
+
+// Select Non-Manifold, Vertices: the vertices whose faces form more than one fan. Two faces at a vertex are in the same fan when they share an edge that contains the
+// vertex and has exactly two faces (an edge with one face or with three or more ends the fan). A vertex where two solids touch at a point, two cubes sharing an edge,
+// a fin on an edge, or an edge of three faces is therefore listed; a vertex inside one fan, or on the boundary of an open sheet, is not. Sorted.
+std::vector<int> NonManifoldMeshVertices(const Mesh& mesh);
+
+// Select Non-Manifold, Interior Faces: the faces all of whose edges are shared by three or more faces. Sorted.
+std::vector<int> InteriorMeshFaces(const Mesh& mesh);
+
+// Flip Normals on a selection: the corner order of every listed face is reversed exactly as Mesh::FlipNormals does for the whole mesh (a quad 0 1 2 3 becomes 3 2 1 0,
+// a triangle 0 1 2 becomes 2 1 0), all other faces
+// and all vertices are unchanged. A face listed twice is reversed once. An empty list changes nothing. Cached normals of the result are dropped. Throws std::invalid_argument for an index out of range.
+Mesh FlipFaces(const Mesh& mesh, const std::vector<int>& faces);
+
+// Shrink/Fatten with per-vertex weights and the even-thickness option: vertex i moves along its vertex normal n_i (the unit sum of the area-weighted normals of the faces
+// around it, a quad counting as one face, so the corners of a cube or the vertices of a regular solid get the symmetric normal) by distance * weights[i] (`weights` empty means 1 for
+// every vertex; a weight of 0 keeps the vertex, a negative weight moves it the other way). With `even`, the step of a vertex is multiplied by 1 / c_i, c_i the mean of the
+// dot products of n_i with the unit normals of the faces around the vertex (when c_i is below 1e-6 the factor stays 1): at a corner where all faces make the same angle
+// with the vertex normal every face plane then moves by exactly `distance` (a cube grows to (a + 2 d)^3). Faces and vertex order are unchanged. Throws
+// std::invalid_argument for a non-finite distance, a weight list whose size is not 0 or the vertex count, or a non-finite weight.
+Mesh ShrinkFattenMesh(const Mesh& mesh, double distance, const std::vector<double>& weights = {}, bool even = false);
 
 }  // namespace dino8::kernel

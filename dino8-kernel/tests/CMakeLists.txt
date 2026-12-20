@@ -25,6 +25,15 @@ if(EXISTS ${DINO8_APP_BREP_MESHER})
   target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_APP_MESHER=1)
 endif()
 
+# SQ10 mesh squad: the app's quadric-error decimator (geom/Remesh.cpp: opennurbs and the kernel's public headers only) so that
+# extra/sq10_mesh_decimate_tests.cpp can check ReduceMesh's collapse against closed forms. Compiled out when the app sources are absent.
+set(DINO8_APP_REMESH ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src/geom/Remesh.cpp)
+if(EXISTS ${DINO8_APP_REMESH})
+  target_sources(dino8_kernel_tests PRIVATE ${DINO8_APP_REMESH})
+  target_include_directories(dino8_kernel_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../dino8-app/src)
+  target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_APP_REMESH=1)
+endif()
+
 # The Dino Flow graph engine (dino8-app/src/flow: data model, solver, .dflow persistence, graph undo and the component palette)
 # has no GUI dependency apart from FlowEditor/FlowPreview, which are not listed. Compiling it into this test binary lets the
 # extra/sq6_splits_*.cpp tests build real graphs, solve them headlessly, save them to .dflow text, reload and undo. A standalone
