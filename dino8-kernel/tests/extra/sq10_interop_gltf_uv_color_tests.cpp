@@ -27,7 +27,7 @@
 //  g7 a primitive without those attributes gives a mesh without texture coordinates and without vertex colours;
 //  g8 round trip: every byte value 0..255 of every channel comes back, texture coordinates within 1e-6;
 //  g9 refusals: TEXCOORD_0 or COLOR_0 with a count different from POSITION's, with a wrong accessor type (TEXCOORD_0 VEC3 or SCALAR, COLOR_0 VEC2 or SCALAR),
-//     with an integer component type that is not normalized, or reaching outside its buffer.
+//     with an integer component type that is not normalized, with no type at all, or reaching outside its buffer.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -519,6 +519,8 @@ D8_EXTRA_TEST(Sq10InteropGltfTexcoordColourRoundTripAndRefusals) {
       {"COLOR_0 as SCALAR", ",{\"bufferView\":1,\"componentType\":5126,\"count\":3,\"type\":\"SCALAR\"}", "\"POSITION\":0,\"COLOR_0\":1", uv_ok, view_uv},
       {"COLOR_0 of shorts that are not normalized", ",{\"bufferView\":1,\"componentType\":5123,\"count\":3,\"type\":\"VEC3\"}", "\"POSITION\":0,\"COLOR_0\":1", std::string(18, '\x01'), ",{\"buffer\":0,\"byteOffset\":36,\"byteLength\":18}"},
       {"COLOR_0 reaching past its buffer view", ",{\"bufferView\":1,\"componentType\":5126,\"count\":3,\"type\":\"VEC3\"}", "\"POSITION\":0,\"COLOR_0\":1", col_ok, ",{\"buffer\":0,\"byteOffset\":36,\"byteLength\":24}"},
+      {"COLOR_0 accessor without a type", ",{\"bufferView\":1,\"componentType\":5126,\"count\":3}", "\"POSITION\":0,\"COLOR_0\":1", col_ok, view_col},
+      {"TEXCOORD_0 accessor without a type", ",{\"bufferView\":1,\"componentType\":5126,\"count\":3}", "\"POSITION\":0,\"TEXCOORD_0\":1", uv_ok, view_uv},
       {"TEXCOORD_0 naming a missing accessor", ",{\"bufferView\":1,\"componentType\":5126,\"count\":3,\"type\":\"VEC2\"}", "\"POSITION\":0,\"TEXCOORD_0\":5", uv_ok, view_uv},
   };
   int refused = 0;
