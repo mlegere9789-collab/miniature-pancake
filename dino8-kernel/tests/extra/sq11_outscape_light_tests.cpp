@@ -216,14 +216,14 @@ D8_EXTRA_TEST(Sq11OutscapeDoublingLumensDoublesThePixelAtFixedExposure) {
 }
 
 // LIGHT-0012. Clauses: the chromaticity at 1667 K ... 25000 K follows the Planckian locus computed from Planck's law and the CIE observer fit,
-// within 0.0035 up to 2500 K (the fit of the observer used by this reference is itself 0.0034 off at 1667 K) and within 0.002 above, and the published locus table
+// within 0.003 from 2000 K to 2500 K (the observer fit used by this reference is itself 0.0034 off at 1667 K, so the comparison starts at 2000 K) and within 0.002 above, and the published locus table
 // (2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 10000 K) is met within 0.001; the published chromaticity of
 // illuminant A (2856 K: 0.44757, 0.40745) is met within 0.0015; 6500 K is (0.3135, 0.3237) within 5e-4 and near the white of daylight D65
 // (0.3127, 0.3290), within 0.006 and as an RGB colour with every channel at least 0.93; the returned RGB colour has the chromaticity of the
 // locus point (converted back with a matrix derived from the Rec.709 primaries) wherever no channel clips; the colour is a hue, largest channel 1,
 // all channels in 0..1; warm below, blue above; temperatures outside 1667..25000 K use the nearest end; the two spline pieces of x meet at 4000 K.
 D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
-  const double temps[] = {1667, 1800, 2000, 2200, 2500, 2856, 3000, 3500, 4000, 4500, 5000, 5500, 6500, 8000, 10000, 15000, 20000, 25000};
+  const double temps[] = {2000, 2200, 2500, 2856, 3000, 3500, 4000, 4500, 5000, 5500, 6500, 8000, 10000, 15000, 20000, 25000};
   double worst = 0.0;
   for (double T : temps) {
     double rx, ry;
@@ -231,7 +231,7 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
     const os::Chromaticity c = os::PlanckianLocusXy(T);
     const double err = std::max(std::fabs(c.x - rx), std::fabs(c.y - ry));
     worst = std::max(worst, err);
-    Chk(err <= (T < 2500.0 ? 0.0035 : 0.002), "blackbody: chromaticity at " + std::to_string(T) + " K is on the Planckian locus");
+    Chk(err <= (T < 2500.0 ? 0.003 : 0.002), "blackbody: chromaticity at " + std::to_string(T) + " K is on the Planckian locus");
   }
   std::printf("blackbody: worst chromaticity distance to the Planck integral %.5f\n", worst);
   // the published Planckian locus table (CIE 1931 chromaticity, c2 = 1.4388e-2 m K) within 0.001 from 2000 K to 10000 K
@@ -285,6 +285,7 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
     Chk(c.r / c.b < prevRatio, "blackbody: red to blue ratio falls as the temperature rises, at " + std::to_string(T) + " K");
     prevRatio = c.r / c.b;
   }
+  Chk(os::kBlackbodyMinKelvin == 1667.0 && os::kBlackbodyMaxKelvin == 25000.0, "blackbody: the fit covers the published range 1667 K to 25000 K");
   Chk(os::PlanckianLocusXy(500.0).x == os::PlanckianLocusXy(1667.0).x && os::PlanckianLocusXy(0.0).y == os::PlanckianLocusXy(1667.0).y,
       "blackbody: below 1667 K the lowest fitted temperature is used");
   Chk(os::PlanckianLocusXy(90000.0).x == os::PlanckianLocusXy(25000.0).x && os::PlanckianLocusXy(90000.0).y == os::PlanckianLocusXy(25000.0).y,

@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_world.h"
  ],
- "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "commit": "ddceb7d082230a3d3dbdac26b4a796fd4f6c7f61",
  "seed": "1",
  "executed_line_count": 16,
  "candidate_mutants": 64,
  "baseline": {
   "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower": {
-   "seconds": 0.01,
-   "checks_ok": 83,
+   "seconds": 0.02,
+   "checks_ok": 84,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,13 +24,14 @@
   }
  },
  "mutants_tried": 20,
- "killed": 19,
- "survived": 1,
+ "killed": 20,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.95,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
    "line": 20,
@@ -38,10 +39,11 @@
    "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
    "mutated": "  if (!(referenceDistance > 0.0) && !(distance >= 0.0)) return -1.0;",
    "operator": "logical",
-   "desc": "|| -> &&"
-  }
- ],
- "kills": [
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: a reference distance that is not positive passes the refusal gain -1 through, left source in the left channel",
+   "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower"
+  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
    "line": 20,
@@ -274,8 +276,8 @@
  "compile_failures": [],
  "by_operator": {
   "logical": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -311,8 +313,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_world.h :: dino8::kernel::outscape::DistanceGain(double, double)": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_world.h :: dino8::kernel::outscape::EqualPowerPan(double)": {
@@ -327,10 +329,10 @@
   }
  },
  "seconds": {
-  "wall_total": 41.8,
-  "per_mutant_wall": 2.1,
-  "per_mutant_worker_mean": 2.1,
-  "build_mean": 2.1,
+  "wall_total": 55.7,
+  "per_mutant_wall": 2.8,
+  "per_mutant_worker_mean": 2.8,
+  "build_mean": 2.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -347,12 +349,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
    "mutated": "  if (!(referenceDistance > 0.0) && !(distance >= 0.0)) return -1.0;",
-   "build_seconds": 1.03,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.05
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: a reference distance that is not positive passes the refusal gain -1 through, left source in the left channel",
+   "test_seconds": 0.02,
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -362,13 +365,13 @@
    "desc": "remove !",
    "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
    "mutated": "  if (!(referenceDistance > 0.0) || (distance >= 0.0)) return -1.0;",
-   "build_seconds": 0.96,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
-   "test_seconds": 0.02,
-   "seconds": 0.99
+   "test_seconds": 0.01,
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -378,13 +381,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
    "mutated": "  return distance <= referenceDistance ? 0.0 : referenceDistance / distance;",
-   "build_seconds": 0.88,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 1 m to the left (at the reference distance) has left gain 1 and right gain 0",
    "test_seconds": 0.01,
-   "seconds": 0.91
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -394,13 +397,13 @@
    "desc": "/ -> *",
    "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
    "mutated": "  return distance <= referenceDistance ? 1.0 : referenceDistance * distance;",
-   "build_seconds": 0.85,
+   "build_seconds": 2.34,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
-   "test_seconds": 0.01,
-   "seconds": 0.87
+   "test_seconds": 0.02,
+   "seconds": 2.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -410,13 +413,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double p = std::min(std::max(pan, -1.0), 1.0);",
    "mutated": "  const double p = std::min(std::max(pan, -1.0), -1.0);",
-   "build_seconds": 3.11,
+   "build_seconds": 2.51,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: pan: hard right has left 0 and right 1",
    "test_seconds": 0.01,
-   "seconds": 3.14
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -426,13 +429,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double p = std::min(std::max(pan, -1.0), 1.0);",
    "mutated": "  const double p = std::min(std::max(pan, -2.0), 1.0);",
-   "build_seconds": 2.16,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: pan: values beyond +-1 are limited",
    "test_seconds": 0.01,
-   "seconds": 2.19
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -442,13 +445,13 @@
    "desc": "/ -> *",
    "original": "  const double theta = (p + 1.0) * kPi / 4.0;",
    "mutated": "  const double theta = (p + 1.0) * kPi * 4.0;",
-   "build_seconds": 2.19,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: pan: hard right has left 0 and right 1",
    "test_seconds": 0.01,
-   "seconds": 2.22
+   "seconds": 2.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -458,13 +461,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double theta = (p + 1.0) * kPi / 4.0;",
    "mutated": "  const double theta = (p + 2.0) * kPi / 4.0;",
-   "build_seconds": 2.27,
+   "build_seconds": 2.45,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: pan: hard left has left 1 and right 0",
    "test_seconds": 0.01,
-   "seconds": 2.31
+   "seconds": 2.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -474,13 +477,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {std::cos(theta), std::sin(theta)};",
    "mutated": "  return {};",
-   "build_seconds": 2.06,
+   "build_seconds": 2.55,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: pan: hard left has left 1 and right 0",
    "test_seconds": 0.01,
-   "seconds": 2.09
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -490,13 +493,13 @@
    "desc": "- -> +",
    "original": "  const double dx = sx - lx, dy = sy - ly, dz = sz - lz;",
    "mutated": "  const double dx = sx + lx, dy = sy - ly, dz = sz - lz;",
-   "build_seconds": 3.15,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source at the listener is centred at full loudness",
    "test_seconds": 0.01,
-   "seconds": 3.18
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -506,13 +509,13 @@
    "desc": "- -> +",
    "original": "  const double dx = sx - lx, dy = sy - ly, dz = sz - lz;",
    "mutated": "  const double dx = sx - lx, dy = sy - ly, dz = sz + lz;",
-   "build_seconds": 3.17,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source at the listener is centred at full loudness",
-   "test_seconds": 0.01,
-   "seconds": 3.19
+   "test_seconds": 0.02,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -522,13 +525,13 @@
    "desc": "+ -> -",
    "original": "  const double dist = std::sqrt(dx * dx + dy * dy + dz * dz);",
    "mutated": "  const double dist = std::sqrt(dx * dx - dy * dy + dz * dz);",
-   "build_seconds": 1.9,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source straight ahead is centred",
-   "test_seconds": 0.02,
-   "seconds": 1.94
+   "test_seconds": 0.01,
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -538,13 +541,13 @@
    "desc": "* -> /",
    "original": "  const double dist = std::sqrt(dx * dx + dy * dy + dz * dz);",
    "mutated": "  const double dist = std::sqrt(dx / dx + dy * dy + dz * dz);",
-   "build_seconds": 2.33,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
    "test_seconds": 0.01,
-   "seconds": 2.36
+   "seconds": 2.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -554,13 +557,13 @@
    "desc": "* -> /",
    "original": "  const double fl = std::sqrt(fx * fx + fy * fy);",
    "mutated": "  const double fl = std::sqrt(fx / fx + fy * fy);",
-   "build_seconds": 1.95,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -570,13 +573,13 @@
    "desc": "+ -> -",
    "original": "  const double fl = std::sqrt(fx * fx + fy * fy);",
    "mutated": "  const double fl = std::sqrt(fx * fx - fy * fy);",
-   "build_seconds": 2.34,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
    "test_seconds": 0.01,
-   "seconds": 2.37
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -586,13 +589,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double pan = 0.0;",
    "mutated": "  double pan = 1.0;",
-   "build_seconds": 2.09,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source at the listener is centred at full loudness",
    "test_seconds": 0.01,
-   "seconds": 2.11
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -602,13 +605,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (dist > 0.0 && fl > 0.0) pan = (dx * fy - dy * fx) / (dist * fl);",
    "mutated": "  if (!(dist > 0.0 && fl > 0.0)) pan = (dx * fy - dy * fx) / (dist * fl);",
-   "build_seconds": 2.0,
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
    "test_seconds": 0.01,
-   "seconds": 2.03
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -618,13 +621,13 @@
    "desc": "> -> >=",
    "original": "  if (dist > 0.0 && fl > 0.0) pan = (dx * fy - dy * fx) / (dist * fl);",
    "mutated": "  if (dist >= 0.0 && fl > 0.0) pan = (dx * fy - dy * fx) / (dist * fl);",
-   "build_seconds": 2.09,
+   "build_seconds": 3.31,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source at the listener is centred at full loudness",
    "test_seconds": 0.01,
-   "seconds": 2.11
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -634,13 +637,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {g * p.left, g * p.right};",
    "mutated": "  return {};",
-   "build_seconds": 2.3,
+   "build_seconds": 3.18,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the left of a north-facing listener is all left at 0.2",
    "test_seconds": 0.01,
-   "seconds": 2.33
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
@@ -650,13 +653,13 @@
    "desc": "* -> /",
    "original": "  return {g * p.left, g * p.right};",
    "mutated": "  return {g / p.left, g * p.right};",
-   "build_seconds": 2.4,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq11OutscapeSoundPansLeftAndRightWithEqualPower",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sound: a source 5 m to the right is all right at 0.2",
    "test_seconds": 0.01,
-   "seconds": 2.44
+   "seconds": 3.22
   }
  ]
 }

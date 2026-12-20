@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_light.h"
  ],
- "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
+ "commit": "ddceb7d082230a3d3dbdac26b4a796fd4f6c7f61",
  "seed": "1",
  "executed_line_count": 21,
  "candidate_mutants": 150,
  "baseline": {
   "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus": {
    "seconds": 0.01,
-   "checks_ok": 104,
+   "checks_ok": 103,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -60,7 +60,7 @@
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -72,7 +72,7 @@
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -84,7 +84,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 4000.0",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -96,7 +96,7 @@
    "operator": "literal-float",
    "desc": "0.2343589e6 -> 468717.8",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -132,7 +132,7 @@
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -144,7 +144,7 @@
    "operator": "literal-float",
    "desc": "0.20219683 -> 0.40439366",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -204,7 +204,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus"
   },
   {
@@ -441,10 +441,10 @@
   }
  },
  "seconds": {
-  "wall_total": 34.8,
-  "per_mutant_wall": 1.1,
-  "per_mutant_worker_mean": 1.1,
-  "build_mean": 1.1,
+  "wall_total": 87.0,
+  "per_mutant_wall": 2.8,
+  "per_mutant_worker_mean": 2.8,
+  "build_mean": 2.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -461,13 +461,13 @@
    "desc": "* -> /",
    "original": "  const double t2 = t * t, t3 = t2 * t;",
    "mutated": "  const double t2 = t * t, t3 = t2 / t;",
-   "build_seconds": 1.27,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
-   "test_seconds": 0.01,
-   "seconds": 1.3
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
+   "test_seconds": 0.02,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -477,13 +477,13 @@
    "desc": "* -> /",
    "original": "  const double t2 = t * t, t3 = t2 * t;",
    "mutated": "  const double t2 = t / t, t3 = t2 * t;",
-   "build_seconds": 1.02,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 1.04
+   "seconds": 2.61
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -493,13 +493,13 @@
    "desc": "insert unary minus before 4000.0",
    "original": "  if (t <= 4000.0) x = -0.2661239e9 / t3 - 0.2343589e6 / t2 + 0.8776956e3 / t + 0.179910;",
    "mutated": "  if (t <= -4000.0) x = -0.2661239e9 / t3 - 0.2343589e6 / t2 + 0.8776956e3 / t + 0.179910;",
-   "build_seconds": 1.1,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 1.13
+   "seconds": 3.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -509,13 +509,13 @@
    "desc": "0.2343589e6 -> 468717.8",
    "original": "  if (t <= 4000.0) x = -0.2661239e9 / t3 - 0.2343589e6 / t2 + 0.8776956e3 / t + 0.179910;",
    "mutated": "  if (t <= 4000.0) x = -0.2661239e9 / t3 - 468717.8 / t2 + 0.8776956e3 / t + 0.179910;",
-   "build_seconds": 1.02,
+   "build_seconds": 3.14,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 1.04
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -525,13 +525,13 @@
    "desc": "/ -> *",
    "original": "  else x = -3.0258469e9 / t3 + 2.1070379e6 / t2 + 0.2226347e3 / t + 0.240390;",
    "mutated": "  else x = -3.0258469e9 * t3 + 2.1070379e6 / t2 + 0.2226347e3 / t + 0.240390;",
-   "build_seconds": 0.96,
+   "build_seconds": 3.09,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: chromaticity at 4500.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 1.0
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -541,13 +541,13 @@
    "desc": "0.2226347e3 -> 445.2694",
    "original": "  else x = -3.0258469e9 / t3 + 2.1070379e6 / t2 + 0.2226347e3 / t + 0.240390;",
    "mutated": "  else x = -3.0258469e9 / t3 + 2.1070379e6 / t2 + 445.2694 / t + 0.240390;",
-   "build_seconds": 1.35,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: chromaticity at 4500.000000 K is on the Planckian locus",
-   "test_seconds": 0.02,
-   "seconds": 1.38
+   "test_seconds": 0.01,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -557,13 +557,13 @@
    "desc": "- -> +",
    "original": "  if (t <= 2222.0) y = -1.1063814 * x * x * x - 1.34811020 * x * x + 2.18555832 * x - 0.20219683;",
    "mutated": "  if (t <= 2222.0) y = -1.1063814 * x * x * x - 1.34811020 * x * x + 2.18555832 * x + 0.20219683;",
-   "build_seconds": 1.08,
+   "build_seconds": 2.73,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 1.1
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -573,13 +573,13 @@
    "desc": "0.20219683 -> 0.40439366",
    "original": "  if (t <= 2222.0) y = -1.1063814 * x * x * x - 1.34811020 * x * x + 2.18555832 * x - 0.20219683;",
    "mutated": "  if (t <= 2222.0) y = -1.1063814 * x * x * x - 1.34811020 * x * x + 2.18555832 * x - 0.40439366;",
-   "build_seconds": 0.96,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
-   "test_seconds": 0.01,
-   "seconds": 0.98
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
+   "test_seconds": 0.0,
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -589,13 +589,13 @@
    "desc": "- -> +",
    "original": "  else if (t <= 4000.0) y = -0.9549476 * x * x * x - 1.37418593 * x * x + 2.09137015 * x - 0.16748867;",
    "mutated": "  else if (t <= 4000.0) y = -0.9549476 * x * x * x + 1.37418593 * x * x + 2.09137015 * x - 0.16748867;",
-   "build_seconds": 0.96,
+   "build_seconds": 3.11,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: chromaticity at 2500.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 0.97
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -605,13 +605,13 @@
    "desc": "4000.0 -> 8000.0",
    "original": "  else if (t <= 4000.0) y = -0.9549476 * x * x * x - 1.37418593 * x * x + 2.09137015 * x - 0.16748867;",
    "mutated": "  else if (t <= 8000.0) y = -0.9549476 * x * x * x - 1.37418593 * x * x + 2.09137015 * x - 0.16748867;",
-   "build_seconds": 0.98,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 5000.000000 K meets the published locus table",
    "test_seconds": 0.01,
-   "seconds": 1.0
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -621,13 +621,13 @@
    "desc": "- -> +",
    "original": "  else y = 3.0817580 * x * x * x - 5.87338670 * x * x + 3.75112997 * x - 0.37001483;",
    "mutated": "  else y = 3.0817580 * x * x * x + 5.87338670 * x * x + 3.75112997 * x - 0.37001483;",
-   "build_seconds": 0.96,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: chromaticity at 4500.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 0.98
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -637,13 +637,13 @@
    "desc": "0.37001483 -> 0.74002966",
    "original": "  else y = 3.0817580 * x * x * x - 5.87338670 * x * x + 3.75112997 * x - 0.37001483;",
    "mutated": "  else y = 3.0817580 * x * x * x - 5.87338670 * x * x + 3.75112997 * x - 0.74002966;",
-   "build_seconds": 0.97,
+   "build_seconds": 2.57,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: chromaticity at 4500.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 0.99
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -653,13 +653,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {x, y};",
    "mutated": "  return {};",
-   "build_seconds": 0.97,
+   "build_seconds": 2.51,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: blackbody: chromaticity at 1667.000000 K is on the Planckian locus",
+   "first_failing_check": "FAILED: blackbody: chromaticity at 2000.000000 K is on the Planckian locus",
    "test_seconds": 0.01,
-   "seconds": 0.99
+   "seconds": 2.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -669,13 +669,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  if (!std::isfinite(kelvin) || kelvin <= 0.0) return {1.0, 1.0, 1.0};",
    "mutated": "  if (!std::isfinite(kelvin) || kelvin <= 0.0) return {1.0, 2.0, 1.0};",
-   "build_seconds": 0.97,
+   "build_seconds": 2.4,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: a temperature that is not a positive finite number gives white",
    "test_seconds": 0.01,
-   "seconds": 0.99
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -685,13 +685,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  if (!std::isfinite(kelvin) || kelvin <= 0.0) return {1.0, 1.0, 1.0};",
    "mutated": "  if (!std::isfinite(kelvin) || kelvin <= 0.0) return {-1.0, 1.0, 1.0};",
-   "build_seconds": 0.78,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: a temperature that is not a positive finite number gives white",
    "test_seconds": 0.01,
-   "seconds": 0.81
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -701,13 +701,13 @@
    "desc": "/ -> *",
    "original": "  const double X = c.x / c.y, Z = (1.0 - c.x - c.y) / c.y;  // Y = 1",
    "mutated": "  const double X = c.x / c.y, Z = (1.0 - c.x - c.y) * c.y;  // Y = 1",
-   "build_seconds": 1.06,
+   "build_seconds": 2.49,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
    "test_seconds": 0.01,
-   "seconds": 1.09
+   "seconds": 2.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -717,13 +717,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double X = c.x / c.y, Z = (1.0 - c.x - c.y) / c.y;  // Y = 1",
    "mutated": "  const double X = c.x / c.y, Z = (-1.0 - c.x - c.y) / c.y;  // Y = 1",
-   "build_seconds": 1.43,
+   "build_seconds": 2.8,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
-   "test_seconds": 0.02,
-   "seconds": 1.46
+   "test_seconds": 0.01,
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -733,13 +733,13 @@
    "desc": "1.5371385 -> 3.074277",
    "original": "  double r = 3.2404542 * X - 1.5371385 - 0.4985314 * Z;",
    "mutated": "  double r = 3.2404542 * X - 3.074277 - 0.4985314 * Z;",
-   "build_seconds": 1.14,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
    "test_seconds": 0.01,
-   "seconds": 1.15
+   "seconds": 2.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -749,13 +749,13 @@
    "desc": "- -> +",
    "original": "  double r = 3.2404542 * X - 1.5371385 - 0.4985314 * Z;",
    "mutated": "  double r = 3.2404542 * X + 1.5371385 - 0.4985314 * Z;",
-   "build_seconds": 1.0,
+   "build_seconds": 2.32,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
    "test_seconds": 0.01,
-   "seconds": 1.02
+   "seconds": 2.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -765,13 +765,13 @@
    "desc": "+ -> -",
    "original": "  double g = -0.9692660 * X + 1.8760108 + 0.0415560 * Z;",
    "mutated": "  double g = -0.9692660 * X - 1.8760108 + 0.0415560 * Z;",
-   "build_seconds": 1.04,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
-   "test_seconds": 0.01,
-   "seconds": 1.07
+   "test_seconds": 0.02,
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -781,13 +781,13 @@
    "desc": "1.8760108 -> 3.7520216",
    "original": "  double g = -0.9692660 * X + 1.8760108 + 0.0415560 * Z;",
    "mutated": "  double g = -0.9692660 * X + 3.7520216 + 0.0415560 * Z;",
-   "build_seconds": 1.2,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
    "test_seconds": 0.01,
-   "seconds": 1.22
+   "seconds": 2.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -797,13 +797,13 @@
    "desc": "- -> +",
    "original": "  double b = 0.0556434 * X - 0.2040259 + 1.0572252 * Z;",
    "mutated": "  double b = 0.0556434 * X + 0.2040259 + 1.0572252 * Z;",
-   "build_seconds": 1.18,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
    "test_seconds": 0.01,
-   "seconds": 1.2
+   "seconds": 2.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -813,13 +813,13 @@
    "desc": "0.2040259 -> 0.4080518",
    "original": "  double b = 0.0556434 * X - 0.2040259 + 1.0572252 * Z;",
    "mutated": "  double b = 0.0556434 * X - 0.4080518 + 1.0572252 * Z;",
-   "build_seconds": 1.08,
+   "build_seconds": 2.73,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
-   "test_seconds": 0.01,
-   "seconds": 1.1
+   "test_seconds": 0.02,
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -829,13 +829,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  r = std::max(r, 0.0);",
    "mutated": "  r = std::max(r, 1.0);",
-   "build_seconds": 1.22,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: the RGB colour at 9000.000000 K has the chromaticity of the locus point",
    "test_seconds": 0.01,
-   "seconds": 1.23
+   "seconds": 2.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -845,12 +845,12 @@
    "desc": "delete statement",
    "original": "  r = std::max(r, 0.0);",
    "mutated": "  ;",
-   "build_seconds": 1.09,
+   "build_seconds": 3.56,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.12
+   "test_seconds": 0.02,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -860,13 +860,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  g = std::max(g, 0.0);",
    "mutated": "  g = std::max(g, 1.0);",
-   "build_seconds": 1.76,
+   "build_seconds": 3.56,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: the RGB colour at 2500.000000 K has the chromaticity of the locus point",
    "test_seconds": 0.01,
-   "seconds": 1.79
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -876,12 +876,12 @@
    "desc": "delete statement",
    "original": "  g = std::max(g, 0.0);",
    "mutated": "  ;",
-   "build_seconds": 1.27,
+   "build_seconds": 3.25,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.31
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -891,13 +891,13 @@
    "desc": "delete statement",
    "original": "  b = std::max(b, 0.0);",
    "mutated": "  ;",
-   "build_seconds": 1.04,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 1667 K is red 1, a little green and no blue (blue cut at 0)",
-   "test_seconds": 0.01,
-   "seconds": 1.08
+   "test_seconds": 0.0,
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -907,13 +907,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  b = std::max(b, 0.0);",
    "mutated": "  b = std::max(b, 1.0);",
-   "build_seconds": 0.87,
+   "build_seconds": 4.38,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: the RGB colour at 2500.000000 K has the chromaticity of the locus point",
    "test_seconds": 0.01,
-   "seconds": 0.91
+   "seconds": 4.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -923,13 +923,13 @@
    "desc": "/ -> *",
    "original": "  return {r / m, g / m, b / m};",
    "mutated": "  return {r / m, g / m, b * m};",
-   "build_seconds": 1.03,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: the RGB colour at 2500.000000 K has the chromaticity of the locus point",
    "test_seconds": 0.01,
-   "seconds": 1.06
+   "seconds": 2.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_light.h",
@@ -939,13 +939,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {r / m, g / m, b / m};",
    "mutated": "  return {};",
-   "build_seconds": 1.21,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blackbody: 6500 K renders as a near white",
-   "test_seconds": 0.02,
-   "seconds": 1.25
+   "test_seconds": 0.01,
+   "seconds": 1.9
   }
  ]
 }
