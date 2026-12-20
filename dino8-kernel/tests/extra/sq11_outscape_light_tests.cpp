@@ -240,7 +240,8 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
                        {6000, 0.3221, 0.3318}, {7000, 0.3064, 0.3166}, {8000, 0.2952, 0.3048}, {10000, 0.2807, 0.2884}};
   for (const Pub& p : table) {
     const os::Chromaticity c = os::PlanckianLocusXy(p.k);
-    Chk(Near(c.x, p.x, 1e-3) && Near(c.y, p.y, 1e-3), "blackbody: " + std::to_string(p.k) + " K meets the published locus table");
+    const double tol = p.k >= 4000.0 ? 2.5e-4 : 1e-3;  // the fit follows the table within 1.2e-4 from 4000 K up
+    Chk(Near(c.x, p.x, tol) && Near(c.y, p.y, tol), "blackbody: " + std::to_string(p.k) + " K meets the published locus table");
   }
   const os::Chromaticity a = os::PlanckianLocusXy(2856.0);
   Chk(Near(a.x, 0.44757, 0.0015) && Near(a.y, 0.40745, 0.0015), "blackbody: 2856 K meets the published chromaticity of illuminant A");
