@@ -13,6 +13,11 @@
 
 namespace {
 using namespace sq6n;
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
 
 struct V3 { double x, y, z; };
 double Dist3(const V3& a, const V3& b) { return std::sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z)); }
@@ -108,6 +113,9 @@ std::vector<Solid> Fixtures() {
   {  // 10: a mesh with a loose vertex (no face): vertex 3
     Solid s; s.name = "loose vertex"; s.v = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {5, 5, 5}}; s.f = {{0, 1, 2}}; out.push_back(s);
   }
+  {  // two faces of different corner angles at vertex 0: A = (0,0,0)(1,0,0)(0,1,0) normal +Z with angle 90 degrees, B = (0,0,0)(0,1,0)(-1,1,1) normal (1,0,1)/sqrt2 with angle acos(1/sqrt3)
+    Solid s; s.name = "weighted corner"; s.v = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {-1, 1, 1}}; s.f = {{0, 1, 2}, {0, 2, 3}}; out.push_back(s);
+  }
   for (double phi : {1e-7, 1e-3}) {  // 11, 12: a triangle with normal (cos phi, 0, sin phi), almost along X (near the gimbal case of the Euler angles)
     Solid s; s.name = "triangle tilted " + std::to_string(phi); s.v = {{0, 0, 0}, {0, 1, 0}, {-std::sin(phi), 0, std::cos(phi)}}; s.f = {{0, 1, 2}}; out.push_back(s);
   }
@@ -129,11 +137,13 @@ std::vector<Solid> Fixtures() {
 //         (X - (X.n) n = (1,0,0) - (sx/3)(sx,sy,sz) = (2/3, -sx sy/3, -sx sz/3), whose length is sqrt(6)/3);
 //   octahedron, tetrahedron, icosahedron (vertex-transitive solids centred on the origin): the vertex normal is the radial direction p/|p| by symmetry (a rotation about the
 //         radial axis maps the vertex neighbourhood to itself, so the weighted sum has no tangential part);
+//   weighted corner: vertex 0 of two triangles with corner angles pi/2 (normal +Z) and acos(1/sqrt3) (normal (1,0,1)/sqrt2): n = (theta/sqrt2, 0, pi/2 + theta/sqrt2) made unit, so a plain sum of face normals is told apart from the angle-weighted one;
 //   pyramid apex: n = (0,0,1) (the four side faces are symmetric about the Z axis), t = (1,0,0);
 //   loose vertex: n = (0,0,1), t = (1,0,0), rotation (0,0,0);
 //   tilted triangles: n = (cos phi, 0, sin phi) with phi = 1e-7 and 1e-3, t = X - cos(phi) n = sin(phi) (sin(phi), 0, -cos(phi)) made unit = (sin phi, 0, -cos phi).
 D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
   Chk(InPalette("Mesh to Points", "Blender Geometry", "Mesh"), "Mesh to Points is in the palette under Blender Geometry > Mesh");
+  Chk(Documented("Mesh to Points"), "Mesh to Points carries a description in the palette");
   const std::vector<Solid> solids = Fixtures();
   Chk(solids.size() >= 10, "at least 10 meshes are checked (" + std::to_string(solids.size()) + ")");
   auto expect_for = [&](const Solid& s, size_t vi, ON_3dVector& n, ON_3dVector& t, bool& have) {
@@ -150,6 +160,13 @@ D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
       if (!t.Unitize()) t = ON_3dVector(0, 1, 0);
     }
     else if (s.name == "pyramid") { if (vi == 4) { n = ON_3dVector(0, 0, 1); t = ON_3dVector(1, 0, 0); } else have = false; }
+    else if (s.name == "weighted corner") {
+      if (vi == 0) {
+        const double theta = std::acos(1.0 / std::sqrt(3.0)), q = 1.5707963267948966;  // corner angles at vertex 0: theta in face B, pi/2 in face A
+        n = ON_3dVector(theta / std::sqrt(2.0), 0, q + theta / std::sqrt(2.0)); n.Unitize();
+        t = ON_3dVector(1, 0, 0) - n * n.x; t.Unitize();
+      } else have = false;
+    }
     else if (s.name == "loose vertex") { if (vi == 3) { n = ON_3dVector(0, 0, 1); t = ON_3dVector(1, 0, 0); } else have = false; }
     else if (s.name.rfind("triangle tilted", 0) == 0) {
       const double phi = s.v[2].x != 0 ? std::asin(-s.v[2].x) : 0;

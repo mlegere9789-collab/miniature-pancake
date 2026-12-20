@@ -14,6 +14,11 @@
 
 namespace {
 using namespace sq6n;
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
 
 Value Col(float r, float g, float b) { Colour c; c.r = r; c.g = g; c.b = b; return Value::ColourV(c); }
 
@@ -59,9 +64,10 @@ std::vector<ON_3dPoint> CurvePoints(const Value& v) {
 //  Scale 2: (0.25,0.25,0) cell (0,0,0) even 1; (0.5,0,0) cell (1,0,0) odd 0.   Scale 0.5: (1.9,0,0) cell 0 even 1; (2,0,0) cell 1 odd 0.
 //  Scale -1: (0.5,0.5,0.5) cell (-1,-1,-1) odd 0.   Scale 0: every point is in cell (0,0,0): Factor 1.
 //  Default Scale 5: (0.1,0,0) cell 0 even 1; (0.2,0,0) cell 1 (0.2 * 5 = 1) odd 0; (0.19,0,0) cell 0 even 1.
-// The Color output is Color1 for factor 1 and Color2 for factor 0 (red and blue typed here).
+// The Color output is Color1 for factor 1 and Color2 for factor 0 (red and blue typed here); the default colours are 0.8 grey (Color1) and 0.2 grey (Color2).
 D8_EXTRA_TEST(Sq11FlowCheckerTextureCellParity) {
   Chk(InPalette("Checker Texture", "Blender Geometry", "Texture"), "Checker Texture is in the palette under Blender Geometry > Texture");
+  Chk(Documented("Checker Texture"), "Checker Texture carries a description in the palette");
   struct Row { double x, y, z, scale; double fac; };
   const std::vector<Row> rows = {
       {0.5, 0.5, 0.5, 1, 1}, {1.5, 0.5, 0.5, 1, 0}, {1.5, 1.5, 0.5, 1, 1}, {-0.5, 0.5, 0.5, 1, 0}, {-0.5, -0.5, 0.5, 1, 1}, {-0.5, -0.5, -0.5, 1, 0},
@@ -99,15 +105,26 @@ D8_EXTRA_TEST(Sq11FlowCheckerTextureCellParity) {
     r.Solve();
     Chk(SameNums(r.Numbers(1), {1, 0, 1, 0, 0}, 0.0), "positions 0.5, 1.5, 2.5, 3.5, -0.5 on the X axis alternate 1 0 1 0 0, got " + Join(r.Numbers(1)));
   }
+  {  // default colours: Color1 light grey 0.8 and Color2 dark grey 0.2 when nothing is typed
+    Rig a("Checker Texture"), b("Checker Texture");
+    a.Set(0, P(0.1, 0, 0));
+    b.Set(0, P(0.2, 0, 0));
+    a.Solve(); b.Solve();
+    const Value ca = a.Item(0), cb = b.Item(0);
+    Chk(ca.kind == Kind::Colour && ca.colour.r == 0.8f && ca.colour.g == 0.8f && ca.colour.b == 0.8f && cb.kind == Kind::Colour && cb.colour.r == 0.2f && cb.colour.g == 0.2f && cb.colour.b == 0.2f,
+        "the default Color1 is 0.8 grey (cell 0) and the default Color2 is 0.2 grey (cell 1)");
+  }
   {  // non-finite scale or position is refused
     Rig r("Checker Texture");
     r.Set(1, N(std::nan("")));
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(1).ItemCount() == 0, "a NaN Scale is flagged and gives no output");
-    Rig q("Checker Texture");
-    q.Set(0, P(INFINITY, 0, 0));
-    q.Solve();
-    Chk(!q.node->error.empty() && q.Out(1).ItemCount() == 0, "an infinite position is flagged and gives no output");
+    for (int axis = 0; axis < 3; ++axis) {
+      Rig q("Checker Texture");
+      q.Set(0, P(axis == 0 ? INFINITY : 0, axis == 1 ? -INFINITY : 0, axis == 2 ? std::nan("") : 0));
+      q.Solve();
+      Chk(!q.node->error.empty() && q.Out(1).ItemCount() == 0, "a non-finite position coordinate (axis " + std::to_string(axis) + ") is flagged and gives no output");
+    }
   }
 }
 
@@ -123,6 +140,7 @@ D8_EXTRA_TEST(Sq11FlowCheckerTextureCellParity) {
 //  Radial atan2(y,x)/(2 pi) + 0.5: (1,0,0) -> 0.5, (0,1,0) -> 0.75, (-1,0,0) -> 1, (0,-1,0) -> 0.25, (1,1,0) -> 0.625, (-1,-1,0) -> 0.125, (0,0,5) -> 0.5, (2,0,0) -> 0.5.
 D8_EXTRA_TEST(Sq11FlowGradientTextureSevenTypes) {
   Chk(InPalette("Gradient Texture", "Blender Geometry", "Texture"), "Gradient Texture is in the palette under Blender Geometry > Texture");
+  Chk(Documented("Gradient Texture"), "Gradient Texture carries a description in the palette");
   struct Row { int type; double x, y, z, fac; };
   const std::vector<Row> rows = {
       {0, -0.5, 0, 0, 0}, {0, 0, 0, 0, 0}, {0, 0.25, 0, 0, 0.25}, {0, 1, 0, 0, 1}, {0, 1.5, 0, 0, 1},
@@ -142,6 +160,15 @@ D8_EXTRA_TEST(Sq11FlowGradientTextureSevenTypes) {
     BothWays(r, "Gradient type " + std::to_string(w.type) + " at (" + std::to_string(w.x) + "," + std::to_string(w.y) + "," + std::to_string(w.z) + ")", [&](Rig& x, const std::string& ww) {
       Chk(x.node->error.empty() && x.Items(0).size() == 1 && Near(x.Num(0), w.fac, 1e-12), ww + ": Factor " + std::to_string(w.fac) + " (got " + std::to_string(x.Num(0)) + ")");
     });
+  }
+  {  // nothing typed: the default position is the origin, the default type Linear
+    Rig r("Gradient Texture");
+    r.Solve();
+    Chk(r.node->error.empty() && r.Items(0).size() == 1 && r.Num(0) == 0, "with nothing typed the Linear gradient at the origin is 0");
+    Rig q("Gradient Texture");
+    q.Set(1, I(4));
+    q.Solve();
+    Chk(q.Items(0).size() == 1 && q.Num(0) == 1, "with the default position the Spherical gradient is 1 (the origin)");
   }
   {  // the default Type is Linear
     Rig r("Gradient Texture");
@@ -177,6 +204,7 @@ D8_EXTRA_TEST(Sq11FlowGradientTextureSevenTypes) {
 //  Square polyline with corners at the knots: exactly its 5 points (4 segments) whatever the Tolerance. A straight line: 2 points.
 D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
   Chk(InPalette("Curve to Polyline", "Curve", "Util"), "Curve to Polyline is in the palette under Curve > Util");
+  Chk(Documented("Curve to Polyline"), "Curve to Polyline carries a description in the palette");
   auto run = [&](const Value& crv, double tol, double ang, double minl, double maxl, std::vector<ON_3dPoint>* pts, double* count, bool* ok) {
     Rig r("Curve to Polyline");
     r.Feed(0, L({crv}));
@@ -253,6 +281,31 @@ D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
     Chk(same, "Min Length 0.3 with a tiny Tolerance: vertices x = 0, 0.5, 0.75, 1 (a split is made only when both halves are at least 0.3 long), got " + std::to_string(got.size()) + " points");
     run(par, 1e-5, 0, 0, 0, &got, &count, &ok);
     Chk(ok && count > 30, "negative control: without Min Length the same tiny Tolerance gives many segments (" + std::to_string(count) + ")");
+  }
+  {  // quarter points matter: the cubic y = x^3 - x on x in [-1,1] has the chord y = 0 and passes through (0,0) at the middle, but is 0.375 off it at x = -0.5 and 0.5
+     // (Bezier control points (-1,0) (-1/3,4/3) (1/3,-4/3) (1,0): y = 8u^3 - 12u^2 + 4u with x = 2u - 1).
+    ON_NurbsCurve nc(3, false, 4, 4);
+    nc.MakeClampedUniformKnotVector(1.0);
+    nc.SetCV(0, ON_3dPoint(-1, 0, 0)); nc.SetCV(1, ON_3dPoint(-1.0 / 3.0, 4.0 / 3.0, 0)); nc.SetCV(2, ON_3dPoint(1.0 / 3.0, -4.0 / 3.0, 0)); nc.SetCV(3, ON_3dPoint(1, 0, 0));
+    dino8::kernel::NurbsCurve cc;
+    cc.raw() = nc;
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(Value::Curve(cc), 0.1, 0, 0, 0, &got, &count, &ok);
+    bool on = ok && got.size() >= 3;
+    for (const ON_3dPoint& p : got) on = on && std::fabs(p.y - (p.x * p.x * p.x - p.x)) < 1e-12;
+    Chk(on && count >= 2 && count == static_cast<double>(got.size()) - 1, "the S-shaped cubic at Tolerance 0.1 is split although its middle lies on the chord (" + std::to_string(count) + " segments), every vertex satisfies y = x^3 - x");
+    run(Value::Curve(cc), 10, 0, 0, 0, &got, &count, &ok);
+    Chk(ok && got.size() == 2 && count == 1, "negative control: a Tolerance of 10 leaves the single chord of the cubic");
+  }
+  {  // an open polyline of three segments (knots 0,1,2,3 are not all halving points of the domain) keeps exactly its four corners
+    std::vector<ON_3dPoint> pl = {ON_3dPoint(0, 0, 0), ON_3dPoint(4, 0, 0), ON_3dPoint(4, 3, 0), ON_3dPoint(0, 3, 0)};
+    for (double tol : {0.5, 0.0001}) {
+      std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+      run(PolyCrv(pl), tol, 0, 0, 0, &got, &count, &ok);
+      bool same = ok && got.size() == 4 && count == 3;
+      for (size_t i = 0; same && i < 4; ++i) same = got[i].DistanceTo(pl[i]) < 1e-12;
+      Chk(same, "the open 4-point polyline keeps exactly its 4 corners (3 segments) at Tolerance " + std::to_string(tol) + " (got " + std::to_string(got.size()) + " points)");
+    }
   }
   {  // polyline curves are split at their vertices only
     std::vector<ON_3dPoint> sq = {ON_3dPoint(0, 0, 0), ON_3dPoint(4, 0, 0), ON_3dPoint(4, 3, 0), ON_3dPoint(0, 3, 0), ON_3dPoint(0, 0, 0)};

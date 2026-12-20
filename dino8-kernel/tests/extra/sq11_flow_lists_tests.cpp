@@ -11,6 +11,11 @@
 
 namespace {
 using namespace sq6n;
+// Each component documents itself: the palette entry carries a description of what it does and which corners it settles.
+bool Documented(const std::string& type) {
+  const NodeDef* d = Palette(type);
+  return d && d->description.size() > 60;
+}
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -22,6 +27,7 @@ using namespace sq6n;
 //   zero-width source (5; 3..3 -> 10..20) gives Target Min 10; zero-width target (4; 0..8 -> 7..7) gives 7.
 D8_EXTRA_TEST(Sq11FlowRemapNumbersLinearMapping) {
   Chk(InPalette("Remap Numbers", "Maths", "Domain"), "Remap Numbers is in the palette under Maths > Domain");
+  Chk(Documented("Remap Numbers"), "Remap Numbers carries a description in the palette");
   struct Row { double v, s0, s1, t0, t1, want; };
   const std::vector<Row> rows = {
       {5, 0, 10, 0, 100, 50}, {0, 0, 10, 0, 100, 0}, {10, 0, 10, 0, 100, 100}, {15, 0, 10, 0, 100, 150}, {-5, 0, 10, 0, 100, -50},
@@ -55,10 +61,11 @@ D8_EXTRA_TEST(Sq11FlowRemapNumbersLinearMapping) {
 // D8-GH-SETS-0030 Series: series with start, step and count.
 // Oracle: item i of the series is Start + Step x i (hand-worked):
 //   (0, 1, 5) 0 1 2 3 4;  (10, -2.5, 4) 10 7.5 5 2.5;  (3, 0, 3) 3 3 3;  (2, 4, 1) 2;  Count 0 and Count -3 give nothing;
-//   (0, 0.1, 10): item i is i / 10 within 1e-15 (the last is 0.9: no error accumulates);  (1e6, 0.001, 5): 1000000, 1000000.001, ... (item i = 1e6 + i / 1000, within 1e-9);
+//   (0, 0.1, 10): item i is i / 10 within 1e-15 (the last is 0.9) and (0, 0.1, 1000): item i within 1e-13 of i / 10 (adding 0.1 a thousand times would be 1.4e-12 off);  (1e6, 0.001, 5): 1000000, 1000000.001, ... (item i = 1e6 + i / 1000, within 1e-9);
 //   defaults Start 0, Step 1, Count 10: 0 .. 9;  Count 100001 is limited to 100000 items (the last is 99999).
 D8_EXTRA_TEST(Sq11FlowSeriesStartStepCount) {
   Chk(InPalette("Series", "Maths", "Sequence"), "Series is in the palette under Maths > Sequence");
+  Chk(Documented("Series"), "Series carries a description in the palette");
   struct Row { double a, s; int n; std::vector<double> want; };
   const std::vector<Row> rows = {
       {0, 1, 5, {0, 1, 2, 3, 4}}, {10, -2.5, 4, {10, 7.5, 5, 2.5}}, {3, 0, 3, {3, 3, 3}}, {2, 4, 1, {2}}, {5, 1, 0, {}}, {5, 1, -3, {}},
@@ -80,6 +87,15 @@ D8_EXTRA_TEST(Sq11FlowSeriesStartStepCount) {
     bool ok = got.size() == 10;
     for (size_t i = 0; ok && i < got.size(); ++i) ok = std::fabs(got[i] - static_cast<double>(i) / 10.0) <= 1e-15;
     Chk(ok && got.size() == 10 && std::fabs(got[9] - 0.9) <= 1e-15, "Series (0, 0.1, 10): item i is i / 10 within 1e-15, the last is 0.9");
+  }
+  {  // no accumulation: item i of 1000 is 0.1 i, within 1e-13 of i / 10 (adding 0.1 a thousand times is 1.4e-12 off)
+    Rig r("Series");
+    r.Set(0, N(0)); r.Set(1, N(0.1)); r.Set(2, I(1000));
+    r.Solve();
+    const std::vector<double> got = r.Numbers(0);
+    bool ok = got.size() == 1000;
+    for (size_t i = 0; ok && i < got.size(); ++i) ok = std::fabs(got[i] - static_cast<double>(i) / 10.0) <= 1e-13;
+    Chk(ok, "Series (0, 0.1, 1000): every item i is within 1e-13 of i / 10 (no error builds up)");
   }
   {
     Rig r("Series");
@@ -110,6 +126,7 @@ D8_EXTRA_TEST(Sq11FlowSeriesStartStepCount) {
 // and move together; reversing twice gives the original; a list on branch {0} of a tree is reversed in place: {0}[1 2 3] -> {0}[3 2 1].
 D8_EXTRA_TEST(Sq11FlowReverseListOrder) {
   Chk(InPalette("Reverse List", "Sets", "List"), "Reverse List is in the palette under Sets > List");
+  Chk(Documented("Reverse List"), "Reverse List carries a description in the palette");
   {
     Rig r("Reverse List");
     Chk(r.node != nullptr, "Reverse List can be added to a graph");
@@ -163,6 +180,7 @@ D8_EXTRA_TEST(Sq11FlowReverseListOrder) {
 //   an empty list gives no branches; the default Size is 3.
 D8_EXTRA_TEST(Sq11FlowPartitionListChunks) {
   Chk(InPalette("Partition List", "Sets", "List"), "Partition List is in the palette under Sets > List");
+  Chk(Documented("Partition List"), "Partition List carries a description in the palette");
   std::vector<double> ten;
   for (int i = 0; i < 10; ++i) ten.push_back(i);
   struct Row { int size; std::string want; };
@@ -206,6 +224,7 @@ D8_EXTRA_TEST(Sq11FlowPartitionListChunks) {
 //   the items and their order never change.
 D8_EXTRA_TEST(Sq11FlowSimplifyTreeCommonPrefix) {
   Chk(InPalette("Simplify Tree", "Sets", "Tree"), "Simplify Tree is in the palette under Sets > Tree");
+  Chk(Documented("Simplify Tree"), "Simplify Tree carries a description in the palette");
   struct Br { std::vector<int> path; std::vector<std::string> items; };
   struct Case { std::vector<Br> in; std::string want; std::string what; };
   const std::vector<Case> cases = {
