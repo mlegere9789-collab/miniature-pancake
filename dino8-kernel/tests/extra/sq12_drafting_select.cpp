@@ -112,6 +112,24 @@ D8_EXTRA_TEST(Sq12DraftingSelectFenceAndPolygons) {
   s = Scene();
   d8test::Check(s.Fence({{0, 0}}) && s.Selected() == IDs({6}), "a fence of one point selects the point object at that place");
   s = Scene();
+  {  // the region edges all count, the one that closes the outline too: the line (-1,2)-(1,2) touches only the left edge of the square and the closing edge of the triangle
+    s12::SelectionSession e;
+    e.Add(Ln(-1, 2, 1, 2));
+    e.Add(Ln(2, 1, 2, 3));
+    d8test::Check(e.Crossing({0, 0}, {4, 4}) && e.Selected() == IDs({1, 2}), "Crossing: the line that touches only the left edge is taken (and the line inside)");
+    s12::SelectionSession e2;
+    e2.Add(Ln(-1, 2, 1, 2));
+    e2.Add(Ln(2, 1, 2, 3));
+    d8test::Check(e2.CPolygon({{0, 0}, {5, 0}, {0, 5}}) && e2.Selected() == IDs({1, 2}), "CPolygon: the line that crosses only the closing edge of the triangle is taken");
+    s12::SelectionSession e3;
+    e3.Add(Ln(2, 1, 2, 3));
+    d8test::Check(!e3.Fence({{0, 0}, {4, 0}}) && e3.Selected().empty(), "a fence along y = 0 does not take the line (2,1)-(2,3) that only points at it");
+    d8test::Check(e3.Fence({{0, 2}, {4, 2}}) && e3.Selected() == IDs({1}), "a fence along y = 2 crosses it");
+    s12::SelectionSession e4;
+    e4.Add(Ln(2, 1, 2, 3));
+    d8test::Check(!e4.Crossing({0, 4}, {4, 5}) && e4.Selected().empty(), "a square above the line that its sides point at does not touch it");
+  }
+  s = Scene();
   d8test::Check(s.WPolygon({{0, 0}, {5, 0}, {0, 5}}) && s.Selected() == IDs({1, 6}), "WPolygon triangle: line 1 and point 6");
   s = Scene();
   d8test::Check(s.CPolygon({{0, 0}, {5, 0}, {0, 5}}) && s.Selected() == IDs({1, 4, 6}), "CPolygon triangle: also circle 4, still not circle 8");
@@ -143,6 +161,10 @@ D8_EXTRA_TEST(Sq12DraftingSelectFenceAndPolygons) {
 // Single: the first operation that selects something ends the selection; later ones are ignored.
 D8_EXTRA_TEST(Sq12DraftingSelectModes) {
   s12::SelectionSession s = Scene();
+  {
+    s12::SelectionSession n;
+    d8test::Check(n.Add(Pt(0, 0)) == 1 && n.Add(Pt(1, 1)) == 2 && n.Add(Ln(0, 0, 1, 0)) == 3, "objects are numbered 1, 2, 3 in the order they are added");
+  }
   d8test::Check(s.Group("WALLS") && s.Selected() == IDs({1, 2, 3}), "Group WALLS: 1, 2, 3");
   d8test::Check(!s.Group("NOPE") && !s.Group("BAD") && s.Selected() == IDs({1, 2, 3}), "an unknown group and a group without valid objects change nothing");
   d8test::Check(s.Group("ROUND") && s.Selected() == IDs({1, 2, 3, 4, 5}), "Group ROUND adds 4 and 5 (the number 99 is ignored)");
@@ -151,7 +173,7 @@ D8_EXTRA_TEST(Sq12DraftingSelectModes) {
   s12::SelectionSession empty;
   d8test::Check(!empty.Last() && empty.Selected().empty() && !empty.Pick({0, 0}, 1) && !empty.Window({0, 0}, {1, 1}), "an empty drawing has nothing to select");
   s = Scene();
-  d8test::Check(s.Pick({1.5, 1.03}, 0.1) && s.Selected() == IDs({1}), "Pick near line 1");
+  d8test::Check(s.Pick({1.5, 1.03}, 0.1) && s.Selected() == IDs({1}) && !s.Pick({1.5, 1.03}, 0.1) && s.Selected() == IDs({1}), "Pick near line 1; picking it again without Shift changes nothing");
   s = Scene();
   d8test::Check(s.Pick({2, 3.05}, 0.1) && s.Selected() == IDs({4}), "Pick near the curve of circle 4");
   s = Scene();
