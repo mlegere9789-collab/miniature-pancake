@@ -352,6 +352,7 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
         "the hand-written file's second key is (5, 2, smooth)");
     const char* bad[] = {
         "dino8-timeline 2\nfps 24\nduration 10\n",
+        "dino8-timeline 1\n",
         "dino8-timeline 1\nfps 24\n",
         "dino8-timeline 1\nfps x\nduration 10\n",
         "dino8-timeline 1\nrate 24\nduration 10\n",
@@ -372,7 +373,7 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
       std::string e;
       if (!os::ParseTimeline(b, &s, &e) && s.fps == 12345.0 && !e.empty()) ++refused;
     }
-    Chk(refused == 14, "14 malformed files (header, missing lines, bad number, wrong fps or duration tag, key count, equal or decreasing times, line tag, owner, mode, escapes, empty) are all refused with a message and leave the target untouched");
+    Chk(refused == 15, "15 malformed files (header, missing lines, bad number, wrong fps or duration tag, key count, equal or decreasing times, line tag, owner, mode, escapes, empty) are all refused with a message and leave the target untouched");
   }
 }
 
