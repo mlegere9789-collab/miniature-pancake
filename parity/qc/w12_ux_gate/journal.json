@@ -15,13 +15,13 @@
  "files": [
   "dino8-kernel/src/ux_journal.cpp"
  ],
- "commit": "422f2ba404480c5724c7d52074be67fbb313397a",
+ "commit": "a80271d10a7315357ace8a5527f1e61147a3d87e",
  "seed": "1",
  "executed_line_count": 152,
  "candidate_mutants": 330,
  "baseline": {
   "extra::Sq12UxJournalCrcAndFooter": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 9,
    "status": "survived",
    "first_fail": null,
@@ -30,7 +30,7 @@
    ]
   },
   "extra::Sq12UxJournalAtomicSaveAndSnapshots": {
-   "seconds": 0.26,
+   "seconds": 0.2,
    "checks_ok": 18,
    "status": "survived",
    "first_fail": null,
@@ -39,7 +39,7 @@
    ]
   },
   "extra::Sq12UxJournalCrashLeavesOldOrNew": {
-   "seconds": 0.08,
+   "seconds": 0.05,
    "checks_ok": 20,
    "status": "survived",
    "first_fail": null,
@@ -48,7 +48,7 @@
    ]
   },
   "extra::Sq12UxJournalRecoverFromRollingVersions": {
-   "seconds": 0.07,
+   "seconds": 0.04,
    "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
@@ -57,7 +57,7 @@
    ]
   },
   "extra::Sq12UxJournalEditsRecordedAsTheyHappen": {
-   "seconds": 0.17,
+   "seconds": 0.07,
    "checks_ok": 34,
    "status": "survived",
    "first_fail": null,
@@ -66,7 +66,7 @@
    ]
   },
   "extra::Sq12UxJournalRecoveryOfferedAtNextStart": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 13,
    "status": "survived",
    "first_fail": null,
@@ -75,7 +75,7 @@
    ]
   },
   "extra::Sq12UxJournalThousandRandomKillsDuringSave": {
-   "seconds": 6.52,
+   "seconds": 4.36,
    "checks_ok": 3,
    "status": "survived",
    "first_fail": null,
@@ -84,7 +84,7 @@
    ]
   },
   "extra::Sq12UxJournalHundredRandomKillsRecoverAllWholeEdits": {
-   "seconds": 0.74,
+   "seconds": 0.31,
    "checks_ok": 4,
    "status": "survived",
    "first_fail": null,
@@ -1345,17 +1345,17 @@
   }
  },
  "seconds": {
-  "wall_total": 391.9,
-  "per_mutant_wall": 4.1,
-  "per_mutant_worker_mean": 4.1,
-  "build_mean": 3.0,
-  "test_mean": 1.1,
-  "baseline_tests": 7.9,
+  "wall_total": 247.3,
+  "per_mutant_wall": 2.6,
+  "per_mutant_worker_mean": 2.6,
+  "build_mean": 1.7,
+  "test_mean": 0.9,
+  "baseline_tests": 5.1,
   "jobs": 1
  },
  "jobs": 1,
  "max": 90,
- "worktrees_clean": true,
+ "worktrees_clean": false,
  "all_mutants": [
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1365,13 +1365,13 @@
    "desc": "delete statement",
    "original": "  std::snprintf(buf, sizeof buf, \"%08x\", static_cast<unsigned>(v));",
    "mutated": "  ;",
-   "build_seconds": 2.81,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the footer is the line #dino8-save length=11 crc32=<8 hex digits> after the 11 bytes",
-   "test_seconds": 0.02,
-   "seconds": 2.86
+   "test_seconds": 0.01,
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1381,13 +1381,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return buf;",
    "mutated": "  return {};",
-   "build_seconds": 2.85,
+   "build_seconds": 2.07,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the footer is the line #dino8-save length=11 crc32=<8 hex digits> after the 11 bytes",
-   "test_seconds": 0.02,
-   "seconds": 2.9
+   "test_seconds": 0.01,
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1397,13 +1397,13 @@
    "desc": "false -> true",
    "original": "  if (!in) return false;",
    "mutated": "  if (!in) return true;",
-   "build_seconds": 3.49,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal that cannot be written reports failure from Begin and from Append",
-   "test_seconds": 0.31,
-   "seconds": 3.83
+   "test_seconds": 0.2,
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1413,13 +1413,13 @@
    "desc": "delete statement",
    "original": "  out = ss.str();",
    "mutated": "  ;",
-   "build_seconds": 2.98,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.29,
-   "seconds": 3.3
+   "test_seconds": 0.06,
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1429,13 +1429,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.87,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.14,
-   "seconds": 3.03
+   "test_seconds": 0.17,
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1445,13 +1445,13 @@
    "desc": "false -> true",
    "original": "  if (!out) return false;",
    "mutated": "  if (!out) return true;",
-   "build_seconds": 2.92,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal that cannot be written reports failure from Begin and from Append",
-   "test_seconds": 0.12,
-   "seconds": 3.06
+   "test_seconds": 0.07,
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1461,13 +1461,13 @@
    "desc": "delete statement",
    "original": "  out.write(text.data(), static_cast<std::streamsize>(text.size()));",
    "mutated": "  ;",
-   "build_seconds": 2.84,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the file holds the content with a valid footer",
-   "test_seconds": 0.09,
-   "seconds": 2.98
+   "test_seconds": 0.05,
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1477,12 +1477,12 @@
    "desc": "delete statement",
    "original": "  out.flush();",
    "mutated": "  ;",
-   "build_seconds": 3.23,
+   "build_seconds": 1.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 6.79,
-   "seconds": 10.03
+   "test_seconds": 5.12,
+   "seconds": 6.92
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1492,13 +1492,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return static_cast<bool>(out);",
    "mutated": "  return {};",
-   "build_seconds": 2.78,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.35,
-   "seconds": 3.15
+   "test_seconds": 0.18,
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1508,10 +1508,10 @@
    "desc": "+ -> -",
    "original": "std::string Version(const std::string& path, int k) { return path + \".v\" + std::to_string(k); }",
    "mutated": "std::string Version(const std::string& path, int k) { return path + \".v\" - std::to_string(k); }",
-   "build_seconds": 2.1,
+   "build_seconds": 1.07,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_journal.cpp:39:74: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.14
+   "seconds": 1.11
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1521,13 +1521,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return ReadAll(path, text) && CheckFooter(text, content);",
    "mutated": "  return {};",
-   "build_seconds": 2.68,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.3,
-   "seconds": 3.01
+   "test_seconds": 0.2,
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1537,12 +1537,12 @@
    "desc": "256 -> 257",
    "original": "    std::vector<std::uint32_t> t(256);",
    "mutated": "    std::vector<std::uint32_t> t(257);",
-   "build_seconds": 2.73,
+   "build_seconds": 1.68,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 6.7,
-   "seconds": 9.46
+   "test_seconds": 5.11,
+   "seconds": 6.81
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1552,12 +1552,12 @@
    "desc": "0 -> 1",
    "original": "    for (std::uint32_t i = 0; i < 256; ++i) {",
    "mutated": "    for (std::uint32_t i = 1; i < 256; ++i) {",
-   "build_seconds": 2.9,
+   "build_seconds": 1.87,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 8.57,
-   "seconds": 11.49
+   "test_seconds": 6.47,
+   "seconds": 8.35
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1567,13 +1567,13 @@
    "desc": "insert unary minus before 1u",
    "original": "      for (int k = 0; k < 8; ++k) c = (c & 1u) ? 0xEDB88320u ^ (c >> 1) : c >> 1;",
    "mutated": "      for (int k = 0; k < 8; ++k) c = (c & -1u) ? 0xEDB88320u ^ (c >> 1) : c >> 1;",
-   "build_seconds": 2.62,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the CRC-32 check value of 123456789 is CBF43926",
-   "test_seconds": 0.02,
-   "seconds": 2.66
+   "test_seconds": 0.01,
+   "seconds": 1.78
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1583,13 +1583,13 @@
    "desc": "delete statement",
    "original": "      t[i] = c;",
    "mutated": "      ;",
-   "build_seconds": 2.72,
+   "build_seconds": 2.15,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the CRC-32 check value of 123456789 is CBF43926",
    "test_seconds": 0.01,
-   "seconds": 2.75
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1599,10 +1599,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    return t;",
    "mutated": "    return {};",
-   "build_seconds": 1.54,
+   "build_seconds": 1.3,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_journal.cpp:56:13: error: returning initializer list",
-   "seconds": 1.6
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1612,13 +1612,13 @@
    "desc": "8 -> 9",
    "original": "  for (unsigned char b : data) c = table[(c ^ b) & 0xFFu] ^ (c >> 8);",
    "mutated": "  for (unsigned char b : data) c = table[(c ^ b) & 0xFFu] ^ (c >> 9);",
-   "build_seconds": 3.05,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the CRC-32 check value of 123456789 is CBF43926",
-   "test_seconds": 0.02,
-   "seconds": 3.1
+   "test_seconds": 0.01,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1628,13 +1628,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c ^ 0xFFFFFFFFu;",
    "mutated": "  return {};",
-   "build_seconds": 3.2,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the CRC-32 check value of 123456789 is CBF43926",
-   "test_seconds": 0.02,
-   "seconds": 3.24
+   "test_seconds": 0.03,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1644,10 +1644,10 @@
    "desc": "+ -> -",
    "original": "  return content + \"#dino8-save length=\" + std::to_string(content.size()) + \" crc32=\" + Hex8(Crc32(content)) + \"\\n\";",
    "mutated": "  return content + \"#dino8-save length=\" + std::to_string(content.size()) + \" crc32=\" - Hex8(Crc32(content)) + \"\\n\";",
-   "build_seconds": 1.96,
+   "build_seconds": 1.47,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_journal.cpp:64:87: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.98
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1657,13 +1657,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (start == std::string::npos || text.back() != '\\n') return false;",
    "mutated": "  if (!(start == std::string::npos || text.back() != '\\n')) return false;",
-   "build_seconds": 2.89,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 2.94
+   "test_seconds": 0.01,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1673,13 +1673,13 @@
    "desc": "- -> +",
    "original": "  const std::string footer = text.substr(start, text.size() - 1 - start);",
    "mutated": "  const std::string footer = text.substr(start, text.size() + 1 - start);",
-   "build_seconds": 2.92,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 2.97
+   "test_seconds": 0.01,
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1689,13 +1689,13 @@
    "desc": "!= -> ==",
    "original": "  if (footer.find('\\n') != std::string::npos) return false;",
    "mutated": "  if (footer.find('\\n') == std::string::npos) return false;",
-   "build_seconds": 3.06,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
    "test_seconds": 0.02,
-   "seconds": 3.1
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1705,13 +1705,13 @@
    "desc": "== -> !=",
    "original": "  if (sp == std::string::npos) return false;",
    "mutated": "  if (sp != std::string::npos) return false;",
-   "build_seconds": 3.33,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 3.37
+   "test_seconds": 0.01,
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1721,13 +1721,13 @@
    "desc": "- -> +",
    "original": "  const std::string len_text = footer.substr(head.size(), sp - head.size());",
    "mutated": "  const std::string len_text = footer.substr(head.size(), sp + head.size());",
-   "build_seconds": 3.32,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.03,
-   "seconds": 3.38
+   "test_seconds": 0.01,
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1737,13 +1737,13 @@
    "desc": "+ -> -",
    "original": "  const std::string crc_text = footer.substr(sp + 7);",
    "mutated": "  const std::string crc_text = footer.substr(sp - 7);",
-   "build_seconds": 2.77,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
    "test_seconds": 0.01,
-   "seconds": 2.81
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1753,13 +1753,13 @@
    "desc": "8 -> 9",
    "original": "  if (len_text.empty() || len_text.size() > 15 || crc_text.size() != 8) return false;",
    "mutated": "  if (len_text.empty() || len_text.size() > 15 || crc_text.size() != 9) return false;",
-   "build_seconds": 3.31,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 3.4
+   "test_seconds": 0.01,
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1769,13 +1769,13 @@
    "desc": "> -> <",
    "original": "  for (char c : len_text) if (c < '0' || c > '9') return false;",
    "mutated": "  for (char c : len_text) if (c < '0' || c < '9') return false;",
-   "build_seconds": 3.32,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 3.38
+   "test_seconds": 0.01,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1785,13 +1785,13 @@
    "desc": "0 -> 1",
    "original": "  const std::string body = text.substr(0, start);",
    "mutated": "  const std::string body = text.substr(1, start);",
-   "build_seconds": 3.06,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 3.12
+   "test_seconds": 0.01,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1801,13 +1801,13 @@
    "desc": "false -> true",
    "original": "  if (std::stoull(len_text) != body.size()) return false;",
    "mutated": "  if (std::stoull(len_text) != body.size()) return true;",
-   "build_seconds": 2.62,
+   "build_seconds": 2.07,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a changed byte, a cut, a missing footer, a wrong length or crc, or a malformed footer is refused and the content is left alone",
    "test_seconds": 0.01,
-   "seconds": 2.66
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1817,13 +1817,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (crc_text != Hex8(Crc32(body))) return false;",
    "mutated": "  if (!(crc_text != Hex8(Crc32(body)))) return false;",
-   "build_seconds": 3.25,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
    "test_seconds": 0.02,
-   "seconds": 3.31
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1833,13 +1833,13 @@
    "desc": "delete statement",
    "original": "  content = body;",
    "mutated": "  ;",
-   "build_seconds": 2.93,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.02,
-   "seconds": 3.0
+   "test_seconds": 0.01,
+   "seconds": 1.61
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1849,13 +1849,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.95,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq12UxJournalCrcAndFooter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a footer that matches gives the content back",
-   "test_seconds": 0.01,
-   "seconds": 3.0
+   "test_seconds": 0.02,
+   "seconds": 2.28
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1865,13 +1865,13 @@
    "desc": "false -> true",
    "original": "  if (keep < 0 || keep > kMaxKeep) return false;",
    "mutated": "  if (keep < 0 || keep > kMaxKeep) return true;",
-   "build_seconds": 3.16,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a keep count outside 0..20 is refused and writes nothing",
-   "test_seconds": 0.26,
-   "seconds": 3.45
+   "test_seconds": 0.22,
+   "seconds": 2.27
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1881,10 +1881,10 @@
    "desc": "+ -> -",
    "original": "  const std::string tmp = path + \".tmp\";",
    "mutated": "  const std::string tmp = path - \".tmp\";",
-   "build_seconds": 1.53,
+   "build_seconds": 1.21,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_journal.cpp:88:32: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [5]\u2019)",
-   "seconds": 1.56
+   "seconds": 1.26
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1894,13 +1894,13 @@
    "desc": "== -> !=",
    "original": "  if (crash == SaveCrash::MidTempWrite) {",
    "mutated": "  if (crash != SaveCrash::MidTempWrite) {",
-   "build_seconds": 3.19,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.33,
-   "seconds": 3.56
+   "test_seconds": 0.2,
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1910,13 +1910,13 @@
    "desc": "/ -> *",
    "original": "    WriteAll(tmp, full.substr(0, crash_bytes == static_cast<std::size_t>(-1) ? full.size() / 2 : std::min(crash_bytes, full.size())));",
    "mutated": "    WriteAll(tmp, full.substr(0, crash_bytes == static_cast<std::size_t>(-1) ? full.size() * 2 : std::min(crash_bytes, full.size())));",
-   "build_seconds": 3.36,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a crash in the middle leaves half of the new file as the temporary file",
-   "test_seconds": 0.26,
-   "seconds": 3.67
+   "test_seconds": 0.19,
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1926,13 +1926,13 @@
    "desc": "false -> true",
    "original": "    return false;",
    "mutated": "    return true;",
-   "build_seconds": 3.42,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a simulated crash reports failure",
-   "test_seconds": 0.33,
-   "seconds": 3.78
+   "test_seconds": 0.19,
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1942,13 +1942,13 @@
    "desc": "false -> true",
    "original": "  if (!WriteAll(tmp, full)) return false;",
    "mutated": "  if (!WriteAll(tmp, full)) return true;",
-   "build_seconds": 3.36,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a save into a folder that does not exist fails and creates nothing",
-   "test_seconds": 0.25,
-   "seconds": 3.65
+   "test_seconds": 0.14,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1958,13 +1958,13 @@
    "desc": "== -> !=",
    "original": "  if (crash == SaveCrash::AfterTempWrite) return false;",
    "mutated": "  if (crash != SaveCrash::AfterTempWrite) return false;",
-   "build_seconds": 3.33,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.3,
-   "seconds": 3.65
+   "test_seconds": 0.29,
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1974,13 +1974,13 @@
    "desc": "> -> <",
    "original": "  if (keep > 0 && fs::exists(path, ec) && ReadChecked(path, current)) {",
    "mutated": "  if (keep < 0 && fs::exists(path, ec) && ReadChecked(path, current)) {",
-   "build_seconds": 3.15,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.28,
-   "seconds": 3.46
+   "test_seconds": 0.19,
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -1990,13 +1990,13 @@
    "desc": ">= -> >",
    "original": "    for (int k = keep; k >= 2; --k) {",
    "mutated": "    for (int k = keep; k > 2; --k) {",
-   "build_seconds": 3.38,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.36,
-   "seconds": 3.77
+   "test_seconds": 0.22,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2006,13 +2006,13 @@
    "desc": "false -> true",
    "original": "      if (ec) return false;",
    "mutated": "      if (ec) return true;",
-   "build_seconds": 3.05,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: when an older version cannot be moved the save fails and the file is still the old version",
-   "test_seconds": 0.33,
-   "seconds": 3.39
+   "test_seconds": 0.14,
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2022,13 +2022,13 @@
    "desc": "1 -> 0",
    "original": "    if (!WriteAll(Version(path, 1), WithFooter(current))) return false;",
    "mutated": "    if (!WriteAll(Version(path, 0), WithFooter(current))) return false;",
-   "build_seconds": 3.22,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and the three versions are the fourth, third and second (newest first)",
-   "test_seconds": 0.27,
-   "seconds": 3.51
+   "test_seconds": 0.23,
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2038,13 +2038,13 @@
    "desc": "== -> !=",
    "original": "  if (crash == SaveCrash::AfterRotate) return false;",
    "mutated": "  if (crash != SaveCrash::AfterRotate) return false;",
-   "build_seconds": 3.25,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.23,
-   "seconds": 3.51
+   "test_seconds": 0.18,
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2054,13 +2054,13 @@
    "desc": "delete statement",
    "original": "  fs::rename(tmp, path, ec);",
    "mutated": "  ;",
-   "build_seconds": 2.96,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.35,
-   "seconds": 3.33
+   "test_seconds": 0.17,
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2070,13 +2070,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (ec) {",
    "mutated": "  if (!(ec)) {",
-   "build_seconds": 2.99,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.14,
-   "seconds": 3.16
+   "test_seconds": 0.15,
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2086,13 +2086,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 3.08,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the first save writes the file, leaves no temporary file and has no earlier version to keep",
-   "test_seconds": 0.31,
-   "seconds": 3.42
+   "test_seconds": 0.19,
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2102,13 +2102,13 @@
    "desc": "delete statement",
    "original": "  fs::remove(path + \".tmp\", ec);",
    "mutated": "  ;",
-   "build_seconds": 3.51,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and removes the temporary file that was never committed",
    "test_seconds": 0.22,
-   "seconds": 3.75
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2118,13 +2118,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (ReadChecked(path, r.content)) {",
    "mutated": "  if (!(ReadChecked(path, r.content))) {",
-   "build_seconds": 2.98,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: recovery returns the old version from the file",
-   "test_seconds": 0.2,
-   "seconds": 3.2
+   "test_seconds": 0.18,
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2134,13 +2134,13 @@
    "desc": "delete statement",
    "original": "    r.found = true;",
    "mutated": "    ;",
-   "build_seconds": 3.47,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: recovery returns the old version from the file",
-   "test_seconds": 0.3,
-   "seconds": 3.8
+   "test_seconds": 0.12,
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2150,13 +2150,13 @@
    "desc": "delete statement",
    "original": "    r.source = \"file\";",
    "mutated": "    ;",
-   "build_seconds": 3.04,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: recovery returns the old version from the file",
-   "test_seconds": 0.36,
-   "seconds": 3.41
+   "test_seconds": 0.13,
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2166,13 +2166,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 2.97,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: recovery returns the old version from the file",
-   "test_seconds": 0.35,
-   "seconds": 3.34
+   "test_seconds": 0.24,
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2182,13 +2182,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 <= n)",
    "original": "  for (int k = 1; k <= kMaxKeep; ++k) {",
    "mutated": "  for (int k = 1; k + 1 <= kMaxKeep; ++k) {",
-   "build_seconds": 2.77,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq12UxJournalRecoverFromRollingVersions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: versions are searched up to v20",
-   "test_seconds": 0.26,
-   "seconds": 3.05
+   "test_seconds": 0.31,
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2198,13 +2198,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (ReadChecked(Version(path, k), r.content)) {",
    "mutated": "    if (!(ReadChecked(Version(path, k), r.content))) {",
-   "build_seconds": 2.99,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq12UxJournalCrashLeavesOldOrNew",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a crash during the first save leaves no document; recovery finds nothing and cleans up",
-   "test_seconds": 0.35,
-   "seconds": 3.37
+   "test_seconds": 0.19,
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2214,13 +2214,13 @@
    "desc": "delete statement",
    "original": "      r.found = true;",
    "mutated": "      ;",
-   "build_seconds": 3.35,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalRecoverFromRollingVersions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a half-written file falls back to the newest version (v1, rev3)",
-   "test_seconds": 0.48,
-   "seconds": 3.85
+   "test_seconds": 0.18,
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2230,13 +2230,13 @@
    "desc": "delete statement",
    "original": "      r.source = \"v\" + std::to_string(k);",
    "mutated": "      ;",
-   "build_seconds": 3.0,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq12UxJournalRecoverFromRollingVersions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a half-written file falls back to the newest version (v1, rev3)",
-   "test_seconds": 0.37,
-   "seconds": 3.39
+   "test_seconds": 0.31,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2246,13 +2246,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 3.24,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq12UxJournalRecoverFromRollingVersions",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a half-written file falls back to the newest version (v1, rev3)",
-   "test_seconds": 0.45,
-   "seconds": 3.72
+   "test_seconds": 0.3,
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2262,12 +2262,12 @@
    "desc": "delete statement",
    "original": "  r.content.clear();",
    "mutated": "  ;",
-   "build_seconds": 3.4,
+   "build_seconds": 1.9,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 7.42,
-   "seconds": 10.84
+   "test_seconds": 6.37,
+   "seconds": 8.31
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2277,12 +2277,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 3.64,
+   "build_seconds": 1.85,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 7.22,
-   "seconds": 10.88
+   "test_seconds": 6.69,
+   "seconds": 8.56
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2292,10 +2292,10 @@
    "desc": "+ -> -",
    "original": "bool EditJournal::Begin(const std::string& saved_content) { return WriteAll(path_, \"H \" + Hex8(Crc32(saved_content)) + \"\\n\"); }",
    "mutated": "bool EditJournal::Begin(const std::string& saved_content) { return WriteAll(path_, \"H \" - Hex8(Crc32(saved_content)) + \"\\n\"); }",
-   "build_seconds": 1.67,
+   "build_seconds": 1.04,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_journal.cpp:135:89: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [3]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.7
+   "seconds": 1.06
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2305,13 +2305,13 @@
    "desc": "remove !",
    "original": "  if (!out) return false;",
    "mutated": "  if (out) return false;",
-   "build_seconds": 2.7,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: append an edit",
-   "test_seconds": 0.57,
-   "seconds": 3.29
+   "test_seconds": 0.4,
+   "seconds": 2.22
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2321,13 +2321,13 @@
    "desc": "delete statement",
    "original": "  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));",
    "mutated": "  ;",
-   "build_seconds": 2.76,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6: FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.28,
-   "seconds": 3.05
+   "test_seconds": 0.35,
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2337,12 +2337,12 @@
    "desc": "delete statement",
    "original": "  out.flush();",
    "mutated": "  ;",
-   "build_seconds": 3.06,
+   "build_seconds": 1.71,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 6.47,
-   "seconds": 9.55
+   "test_seconds": 7.26,
+   "seconds": 8.98
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2352,13 +2352,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return static_cast<bool>(out);",
    "mutated": "  return {};",
-   "build_seconds": 3.55,
+   "build_seconds": 1.67,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: append an edit",
-   "test_seconds": 0.61,
-   "seconds": 4.19
+   "test_seconds": 0.27,
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2368,13 +2368,13 @@
    "desc": "delete statement",
    "original": "  fs::remove(path_, ec);",
    "mutated": "  ;",
-   "build_seconds": 2.95,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a clean close deletes the journal",
-   "test_seconds": 0.6,
-   "seconds": 3.59
+   "test_seconds": 0.36,
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2384,13 +2384,13 @@
    "desc": "remove !",
    "original": "  if (!ReadAll(path_, text)) return c;",
    "mutated": "  if (ReadAll(path_, text)) return c;",
-   "build_seconds": 3.18,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal that cannot be written reports failure from Begin and from Append",
-   "test_seconds": 0.14,
-   "seconds": 3.34
+   "test_seconds": 0.2,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2400,13 +2400,13 @@
    "desc": "true -> false",
    "original": "  c.exists = true;",
    "mutated": "  c.exists = false;",
-   "build_seconds": 2.72,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it holds the header with the document's CRC and no edits",
-   "test_seconds": 0.53,
-   "seconds": 3.3
+   "test_seconds": 0.24,
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2416,13 +2416,13 @@
    "desc": "|| -> &&",
    "original": "  if (text.size() < 11 || text.compare(0, 2, \"H \") != 0 || text[10] != '\\n') return c;",
    "mutated": "  if (text.size() < 11 || text.compare(0, 2, \"H \") != 0 && text[10] != '\\n') return c;",
-   "build_seconds": 2.73,
+   "build_seconds": 1.58,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a header without its line break is no header",
-   "test_seconds": 0.58,
-   "seconds": 3.34
+   "test_seconds": 0.36,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2432,13 +2432,13 @@
    "desc": "delete statement",
    "original": "  c.header_ok = true;",
    "mutated": "  ;",
-   "build_seconds": 2.99,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it holds the header with the document's CRC and no edits",
-   "test_seconds": 0.58,
-   "seconds": 3.6
+   "test_seconds": 0.4,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2448,13 +2448,13 @@
    "desc": "insert unary minus before 11",
    "original": "  size_t pos = 11;",
    "mutated": "  size_t pos = -11;",
-   "build_seconds": 3.25,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.57,
-   "seconds": 3.83
+   "test_seconds": 0.39,
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2464,13 +2464,13 @@
    "desc": "< -> <=",
    "original": "  while (pos < text.size()) {",
    "mutated": "  while (pos <= text.size()) {",
-   "build_seconds": 3.35,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it holds the header with the document's CRC and no edits",
-   "test_seconds": 0.53,
-   "seconds": 3.92
+   "test_seconds": 0.38,
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2480,13 +2480,13 @@
    "desc": "|| -> &&",
    "original": "    if (nl == std::string::npos || text.compare(pos, 2, \"E \") != 0) { c.damaged_tail = true; break; }",
    "mutated": "    if (nl == std::string::npos && text.compare(pos, 2, \"E \") != 0) { c.damaged_tail = true; break; }",
-   "build_seconds": 3.26,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a record with a good length and checksum but not starting with E is a damaged tail",
-   "test_seconds": 0.42,
-   "seconds": 3.72
+   "test_seconds": 0.38,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2496,12 +2496,12 @@
    "desc": "- -> +",
    "original": "    std::istringstream head(text.substr(pos + 2, nl - pos - 2));",
    "mutated": "    std::istringstream head(text.substr(pos + 2, nl - pos + 2));",
-   "build_seconds": 3.06,
+   "build_seconds": 1.35,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 8.84,
-   "seconds": 11.92
+   "test_seconds": 7.16,
+   "seconds": 8.53
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2511,13 +2511,13 @@
    "desc": "> -> <",
    "original": "    if (len_text.empty() || len_text.size() > 12 || crc_text.size() != 8) { c.damaged_tail = true; break; }",
    "mutated": "    if (len_text.empty() || len_text.size() < 12 || crc_text.size() != 8) { c.damaged_tail = true; break; }",
-   "build_seconds": 2.75,
+   "build_seconds": 1.41,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.33,
-   "seconds": 3.1
+   "test_seconds": 0.37,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2527,13 +2527,13 @@
    "desc": ">= -> <=",
    "original": "    for (char ch : len_text) digits = digits && ch >= '0' && ch <= '9';",
    "mutated": "    for (char ch : len_text) digits = digits && ch <= '0' && ch <= '9';",
-   "build_seconds": 2.91,
+   "build_seconds": 1.36,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.33,
-   "seconds": 3.27
+   "test_seconds": 0.39,
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2543,13 +2543,13 @@
    "desc": "break -> continue",
    "original": "    if (!digits) { c.damaged_tail = true; break; }",
    "mutated": "    if (!digits) { c.damaged_tail = true; continue; }",
-   "build_seconds": 3.01,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.6,
-   "seconds": 23.64
+   "test_seconds": 20.41,
+   "seconds": 21.83
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2559,13 +2559,13 @@
    "desc": "1 -> 2",
    "original": "    if (nl + 1 + len + 1 > text.size() || text[nl + 1 + len] != '\\n') { c.damaged_tail = true; break; }",
    "mutated": "    if (nl + 1 + len + 1 > text.size() || text[nl + 2 + len] != '\\n') { c.damaged_tail = true; break; }",
-   "build_seconds": 3.56,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.6,
-   "seconds": 4.18
+   "test_seconds": 0.23,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2575,13 +2575,13 @@
    "desc": "1 -> 0",
    "original": "    const std::string payload = text.substr(nl + 1, len);",
    "mutated": "    const std::string payload = text.substr(nl + 0, len);",
-   "build_seconds": 3.35,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.66,
-   "seconds": 4.05
+   "test_seconds": 0.39,
+   "seconds": 2.07
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2591,13 +2591,13 @@
    "desc": "insert unary minus before 1",
    "original": "    pos = nl + 1 + len + 1;",
    "mutated": "    pos = nl + -1 + len + 1;",
-   "build_seconds": 2.98,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.65,
-   "seconds": 3.65
+   "test_seconds": 0.35,
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2607,13 +2607,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c;",
    "mutated": "  return {};",
-   "build_seconds": 3.25,
+   "build_seconds": 1.7,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: it holds the header with the document's CRC and no edits",
-   "test_seconds": 0.56,
-   "seconds": 3.83
+   "test_seconds": 0.42,
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2623,13 +2623,13 @@
    "desc": "delete statement",
    "original": "  s.found = r.found;",
    "mutated": "  ;",
-   "build_seconds": 3.29,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal with no edits: the document is found and there is nothing to offer",
-   "test_seconds": 0.67,
-   "seconds": 3.98
+   "test_seconds": 0.36,
+   "seconds": 2.27
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2639,13 +2639,13 @@
    "desc": "delete statement",
    "original": "  s.base = r.content;",
    "mutated": "  ;",
-   "build_seconds": 3.25,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal with no edits: the document is found and there is nothing to offer",
-   "test_seconds": 0.6,
-   "seconds": 3.9
+   "test_seconds": 0.39,
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2655,13 +2655,13 @@
    "desc": "delete statement",
    "original": "  s.source = r.source;",
    "mutated": "  ;",
-   "build_seconds": 2.97,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal with no edits: the document is found and there is nothing to offer",
-   "test_seconds": 0.73,
-   "seconds": 3.73
+   "test_seconds": 0.34,
+   "seconds": 2.12
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2671,13 +2671,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!j.exists || !j.header_ok) return s;",
    "mutated": "  if (!j.exists || !j.header_ok) return {};",
-   "build_seconds": 3.14,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal without a valid header offers nothing",
-   "test_seconds": 0.59,
-   "seconds": 3.77
+   "test_seconds": 0.38,
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2687,13 +2687,13 @@
    "desc": "|| -> &&",
    "original": "  if (!r.found || j.base_crc != Crc32(r.content)) {",
    "mutated": "  if (!r.found && j.base_crc != Crc32(r.content)) {",
-   "build_seconds": 3.8,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: if the document file is destroyed the previous version is recovered, and the journal made for the destroyed one is reported stale, not applied",
-   "test_seconds": 0.69,
-   "seconds": 4.53
+   "test_seconds": 0.3,
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2703,13 +2703,13 @@
    "desc": "delete statement",
    "original": "    s.journal_stale = true;",
    "mutated": "    ;",
-   "build_seconds": 3.4,
+   "build_seconds": 1.37,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: if the document file is destroyed the previous version is recovered, and the journal made for the destroyed one is reported stale, not applied",
-   "test_seconds": 0.77,
-   "seconds": 4.2
+   "test_seconds": 0.26,
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2719,13 +2719,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return s;",
    "mutated": "    return {};",
-   "build_seconds": 3.71,
+   "build_seconds": 1.4,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: if the document file is destroyed the previous version is recovered, and the journal made for the destroyed one is reported stale, not applied",
-   "test_seconds": 0.73,
-   "seconds": 4.46
+   "test_seconds": 0.32,
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2735,13 +2735,13 @@
    "desc": "delete statement",
    "original": "  s.edits = j.entries;",
    "mutated": "  ;",
-   "build_seconds": 3.71,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after a crash the three journalled edits are offered on top of the saved document, oldest first",
-   "test_seconds": 0.71,
-   "seconds": 4.44
+   "test_seconds": 0.43,
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2751,13 +2751,13 @@
    "desc": "remove !",
    "original": "  s.offer = !s.edits.empty();",
    "mutated": "  s.offer = s.edits.empty();",
-   "build_seconds": 3.26,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal with no edits: the document is found and there is nothing to offer",
-   "test_seconds": 0.68,
-   "seconds": 3.97
+   "test_seconds": 0.35,
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2767,13 +2767,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 3.6,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq12UxJournalRecoveryOfferedAtNextStart",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a journal with no edits: the document is found and there is nothing to offer",
-   "test_seconds": 0.7,
-   "seconds": 4.32
+   "test_seconds": 0.27,
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2783,13 +2783,13 @@
    "desc": "1 -> 2",
    "original": "      if (fs::exists(Version(path, k - 1), ec)) fs::rename(Version(path, k - 1), Version(path, k), ec);",
    "mutated": "      if (fs::exists(Version(path, k - 2), ec)) fs::rename(Version(path, k - 1), Version(path, k), ec);",
-   "build_seconds": 3.44,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq12UxJournalAtomicSaveAndSnapshots",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: save",
-   "test_seconds": 0.24,
-   "seconds": 3.69
+   "test_seconds": 0.18,
+   "seconds": 1.76
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2799,13 +2799,13 @@
    "desc": "insert unary minus before 16",
    "original": "  const unsigned long v = std::strtoul(hx.c_str(), &end, 16);",
    "mutated": "  const unsigned long v = std::strtoul(hx.c_str(), &end, -16);",
-   "build_seconds": 3.19,
+   "build_seconds": 1.67,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.3,
-   "seconds": 3.51
+   "test_seconds": 0.32,
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2815,13 +2815,13 @@
    "desc": "true -> false",
    "original": "    bool digits = true;",
    "mutated": "    bool digits = false;",
-   "build_seconds": 2.96,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.56,
-   "seconds": 3.56
+   "test_seconds": 0.28,
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2831,13 +2831,13 @@
    "desc": "true -> false",
    "original": "    if (Hex8(Crc32(payload)) != crc_text) { c.damaged_tail = true; break; }",
    "mutated": "    if (Hex8(Crc32(payload)) != crc_text) { c.damaged_tail = false; break; }",
-   "build_seconds": 2.79,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a changed byte in the second edit drops it and every later edit; the first stays",
-   "test_seconds": 0.61,
-   "seconds": 3.43
+   "test_seconds": 0.36,
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/src/ux_journal.cpp",
@@ -2847,13 +2847,13 @@
    "desc": "delete statement",
    "original": "    c.entries.push_back(payload);",
    "mutated": "    ;",
-   "build_seconds": 3.25,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq12UxJournalEditsRecordedAsTheyHappen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: all five edits read back exactly, including newlines, a zero byte and an empty edit",
-   "test_seconds": 0.52,
-   "seconds": 3.8
+   "test_seconds": 0.4,
+   "seconds": 2.21
   }
  ]
 }
