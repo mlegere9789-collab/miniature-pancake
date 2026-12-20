@@ -19,7 +19,7 @@
 //  w5 an empty mesh is `point [ ]` and `coordIndex [ ]` and loads back empty; an unwritable path fails; the file loads back with the same vertex floats, faces and colour bytes;
 //  r1 a foreign file with CRLF, comments (also after values and inside lists), no commas or commas without blanks, `point[` without a blank, exponent numbers, DEF and Transform nodes
 //     around the shape and a Material that are not read, loads the vertices and faces it says;
-//  r2 a pentagon is cut into three counter-clockwise triangles of the same area, a quad stays a quad;
+//  r2 (in a file whose second line is a comment ended by a bare line feed) a pentagon is cut into three counter-clockwise triangles of the same area, a quad stays a quad;
 //  r3 colours 1 0 0, 0 1 0, 0 0 1, 0.5 0.5 0.5, 2 (255) and -1 (0) give the bytes (255,0,0) (0,255,0) (0,0,255) (128,128,128) (255, 64, 255) and (0, 0, 255) by round(255 x) with clamping;
 //  f1 refusals (each with the accepted file as negative control): a first line that does not start with #VRML, no point, `point` without [, an unterminated point list, a point
 //     count not divisible by 3, a coordinate that is nan, inf, not a number or beyond float, no coordIndex, an unterminated coordIndex, a polygon of two corners, an index equal to the
@@ -195,7 +195,7 @@ D8_EXTRA_TEST(Sq12InteropVrmlReadForms) {
   }
   // r2
   Mesh p;
-  d8test::Check(Load(Vrml("0 0 0, 1 0 0, 1 1 0, 0.5 1.5 0, 0 1 0", "0 1 2 -1, 0 1 2 3 -1, 0 1 2 3 4 -1"), p) == Result::Ok && p.raw().m_F.Count() == 5, "vrml r2: a triangle, a quad and a pentagon give 1 + 1 + 3 faces");
+  d8test::Check(Load(Vrml("0 0 0, 1 0 0, 1 1 0, 0.5 1.5 0, 0 1 0", "0 1 2 -1, 0 1 2 3 -1, 0 1 2 3 4 -1", "", "#VRML V2.0 utf8\n# made by the test\n"), p) == Result::Ok && p.raw().m_F.Count() == 5, "vrml r2: a triangle, a quad and a pentagon give 1 + 1 + 3 faces");
   if (p.raw().m_F.Count() == 5) {
     d8test::Check(!p.raw().m_F[0].IsQuad() && p.raw().m_F[1].IsQuad() && !p.raw().m_F[2].IsQuad() && !p.raw().m_F[3].IsQuad() && !p.raw().m_F[4].IsQuad(), "vrml r2: the quad stays a quad, the others are triangles");
     double area = 0;
@@ -235,7 +235,9 @@ D8_EXTRA_TEST(Sq12InteropVrmlRefusals) {
   bad("#VRML V2.0 utf8\nShape { geometry IndexedFaceSet { coordIndex [ 0 1 2 -1 ] } }\n", "vrml f1: a file without point is refused");
   bad("#VRML V2.0 utf8\nShape { geometry IndexedFaceSet { coord Coordinate { point 0 0 0 } coordIndex [ 0 1 2 -1 ] } }\n", "vrml f1: point without [ is refused");
   bad("#VRML V2.0 utf8\nShape { geometry IndexedFaceSet { coord Coordinate { point [ 0 0 0 1 0 0 0 1 0 } coordIndex [ 0 1 2 -1 ] } }\n", "vrml f1: an unterminated point list is refused");
-  bad(Vrml("0 0 0, 1 0 0, 0 1", "0 1 2 -1"), "vrml f1: 8 numbers in point are refused");
+  bad(Vrml("0 0 0, 1 0 0, 0 1", "0 1 0 -1"), "vrml f1: 8 numbers in point are refused");
+  bad(Vrml("0 0 0, 1 0 0, 0 1 0, 5", "0 1 2 -1"), "vrml f1: 10 numbers in point (one too many) are refused");
+  bad(Vrml("0 0 0, 1 0 0, 0 1 0, 5 5", "0 1 2 -1"), "vrml f1: 11 numbers in point (two too many) are refused");
   bad(Vrml("0 0 0, nan 0 0, 0 1 0", "0 1 2 -1"), "vrml f1: a nan coordinate is refused");
   bad(Vrml("0 0 0, inf 0 0, 0 1 0", "0 1 2 -1"), "vrml f1: an inf coordinate is refused");
   bad(Vrml("0 0 0, 1e39 0 0, 0 1 0", "0 1 2 -1"), "vrml f1: a coordinate beyond the float range is refused");
@@ -249,6 +251,7 @@ D8_EXTRA_TEST(Sq12InteropVrmlRefusals) {
   bad(Vrml(kPts3, "0 1 2"), "vrml f1: a run that is not closed by -1 is refused");
   bad(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0 0 1 0 ] }"), "vrml f1: a Color list with fewer entries than vertices (a per-face list) is refused");
   bad(Vrml(kPts3, "0 1 2 -1", "color Color { }"), "vrml f1: a Color node without color [ is refused");
+  bad(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0, 0 1 0, 0 0 1, 5 ] }"), "vrml f1: a Color list with 10 numbers for 3 vertices is refused");
   { Mesh m; d8test::Check(Load(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0, 0 1 0, 0 0 1 ] }"), m) == Result::Ok && m.HasVertexColors(), "vrml f1: a Color list with one entry per vertex is accepted (negative control)"); }
   bad("", "vrml f1: an empty file is refused");
   { Mesh m; d8test::Check(Mesh::LoadVrml((std::filesystem::temp_directory_path() / "d8_missing_sq12.wrl").string(), m) == Result::Failed, "vrml f1: a missing file fails"); }
