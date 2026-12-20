@@ -55,6 +55,27 @@ inline void InsertKey(Channel& ch, double time, double value, KeyInterp interp =
   ch.keys.insert(it, k);
 }
 
+// Editing keys. RemoveKey deletes key `index` (false when there is no such key). SetKeyValue changes the value of key `index` (the "move" of a key up or down).
+// MoveKeyTime changes the time of key `index`: the key keeps its value and mode, the channel stays sorted, and a key already at the new time is replaced by it.
+// Each returns false and changes nothing for an index past the end; the input of MoveKeyTime must be finite.
+inline bool RemoveKey(Channel& ch, size_t index) {
+  if (index >= ch.keys.size()) return false;
+  ch.keys.erase(ch.keys.begin() + static_cast<std::ptrdiff_t>(index));
+  return true;
+}
+inline bool SetKeyValue(Channel& ch, size_t index, double value) {
+  if (index >= ch.keys.size()) return false;
+  ch.keys[index].value = value;
+  return true;
+}
+inline bool MoveKeyTime(Channel& ch, size_t index, double newTime) {
+  if (index >= ch.keys.size() || !std::isfinite(newTime)) return false;
+  const Keyframe k = ch.keys[index];
+  ch.keys.erase(ch.keys.begin() + static_cast<std::ptrdiff_t>(index));
+  InsertKey(ch, newTime, k.value, k.interp);
+  return true;
+}
+
 inline double KeyTangent(const Channel& ch, size_t i) {
   const size_t n = ch.keys.size();
   const size_t a = i == 0 ? 0 : i - 1;

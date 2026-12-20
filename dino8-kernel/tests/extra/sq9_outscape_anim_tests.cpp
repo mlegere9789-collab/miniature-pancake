@@ -108,6 +108,11 @@ D8_EXTRA_TEST(Sq9OutscapeChannelInterpolationClosedForms) {
   // At the first key the slope is the one-sided end tangent (v1 - v0) / (t1 - t0) = 1.
   Chk(Near(os::EvaluateChannelSlope(nu, 0.0), 1.0, 1e-12), "the slope at the first key is the one-sided end tangent 1");
   Chk(Near(os::EvaluateChannelSlope(nu, 4.0), (os::EvaluateChannel(nu, 4.0) - os::EvaluateChannel(nu, 4.0 - 1e-6)) / 1e-6, 1e-4), "the slope at the last key is the slope of the segment that ends there");
+  // A channel with one key or none has no slope anywhere.
+  {
+    const os::Channel one = MakeChannel({{2.0, 7.5, KeyInterp::Smooth}});
+    Chk(os::EvaluateChannelSlope(one, 2.0) == 0.0 && os::EvaluateChannelSlope(one, 3.0) == 0.0 && os::EvaluateChannelSlope(os::Channel{}, 1.0) == 0.0, "the slope of a one-key or empty channel is 0");
+  }
   // InsertKey keeps keys sorted and replaces a key at the same time.
   os::Channel c;
   os::InsertKey(c, 5.0, 1.0);
@@ -306,6 +311,16 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
   }
   Chk(exportOk, "the export has one row per frame, one column per track, and the expected hand-computed values");
 
+  // Name escaping: every byte except letters, digits and ". _ -" becomes %XX (upper-case hex); an empty name is "%"; the reverse accepts both hex cases and refuses a
+  // truncated or non-hex escape.
+  {
+    Chk(os::EscapeToken("a_b-c.d e%") == "a_b-c.d%20e%25" && os::EscapeToken("") == "%" && os::EscapeToken("caf\xC3\xA9") == "caf%C3%A9" && os::EscapeToken("x/y,z") == "x%2Fy%2Cz",
+        "escaping keeps letters, digits and . _ - and writes every other byte as %XX: a_b-c.d%20e%25, caf%C3%A9, x%2Fy%2Cz, empty -> %");
+    std::string back;
+    Chk(os::UnescapeToken("a_b-c.d%20e%25", &back) && back == "a_b-c.d e%" && os::UnescapeToken("%", &back) && back.empty() && os::UnescapeToken("x%2fy%2Cz", &back) && back == "x/y,z",
+        "unescaping reverses it, accepts lower-case hex and reads a lone % as the empty name");
+    Chk(!os::UnescapeToken("ab%2", &back) && !os::UnescapeToken("ab%", &back + 0) && !os::UnescapeToken("a%G1b", &back) && !os::UnescapeToken("a%1Gb", &back), "a truncated or non-hex escape is refused");
+  }
   // Refusals leave the target untouched.
   {
     os::Timeline sentinel;
@@ -404,6 +419,9 @@ D8_EXTRA_TEST(Sq9OutscapeFlyThroughFramesPassThroughKeyCamerasAndWriteTheSequenc
     if (!Near((c0.y - lm.y) / e, wantY, 1e-3) || !Near((rp.y - c0.y) / e, wantY, 1e-3)) c1 = false;
   }
   Chk(c1, "the camera path is C1 at the three interior key cameras (slopes match the neighbour finite differences)");
+  // Hand-worked in-between value of the first segment: x keys 0 (t=0) and 8 (t=15/24); end tangent (8 - 0)/(15/24) = 12.8 (one-sided), tangent at key 1 (20 - 0)/(30/24) = 16.
+  // Hermite at u = 0.5 over dt = 0.625: 0.5 * 0 + 0.125 * dt * 12.8 + 0.5 * 8 - 0.125 * dt * 16 = 1 + 4 - 1.25 = 3.75.
+  Chk(Near(os::RigPosition(rig, 7.5 / 24.0).x, 3.75, 1e-12), "the in-between frame halfway through the first segment has x = 3.75 (Hermite with the one-sided start tangent)");
   // Contrast: the Linear mode has a corner at the same keys, so the C1 check above is meaningful.
   {
     os::Channel lx;
@@ -411,7 +429,8 @@ D8_EXTRA_TEST(Sq9OutscapeFlyThroughFramesPassThroughKeyCamerasAndWriteTheSequenc
     const double t = keyFrames[1] / 24.0, e = 1e-6;
     const double left = (os::EvaluateChannel(lx, t) - os::EvaluateChannel(lx, t - e)) / e;
     const double right = (os::EvaluateChannel(lx, t + e) - os::EvaluateChannel(lx, t)) / e;
-    Chk(std::fabs(left - right) > 1.0, "negative control: linear interpolation has a corner at a key (slopes 8/(15/24) vs 12/(15/24) differ)");
+    Chk(Near(left, 12.8, 1e-3) && Near(right, 19.2, 1e-3), "negative control: linear interpolation has a corner at key 1, slopes 8/(15/24) = 12.8 and 12/(15/24) = 19.2");
+    Chk(Near(os::EvaluateChannel(lx, 7.5 / 24.0), 4.0, 1e-12), "and goes straight through the middle of the first segment (x = 4)");
   }
 
 #ifdef DINO8_TEST_HAS_IMAGEIO

@@ -119,6 +119,16 @@ D8_EXTRA_TEST(Sq9OutscapeSaveAsImageReadsBackAndFailureKeepsThePreviousFile) {
     int w = 0, h = 0;
     std::vector<unsigned char> back;
     Chk(DecodeBmp(raw, &w, &h, &back) && w == 3 && h == 2 && back == hand, "the BMP decodes to exactly the pixels that were saved");
+    // EncodeBmp (the clipboard encoder) produces the same bytes as the file and refuses invalid input.
+    {
+      std::vector<unsigned char> enc;
+      std::string e2;
+      Chk(app::EncodeBmp(3, 2, hand, enc, e2) && enc == raw, "EncodeBmp gives exactly the bytes of the saved BMP file");
+      std::vector<unsigned char> none;
+      Chk(!app::EncodeBmp(0, 2, hand, none, e2) && !app::EncodeBmp(3, 0, hand, none, e2) && !app::EncodeBmp(3, 2, std::vector<unsigned char>(5, 0), none, e2) && !app::EncodeBmp(-3, 2, hand, none, e2),
+          "EncodeBmp refuses a zero or negative size and a short buffer");
+      Chk(!app::EncodeBmp(0, 2, std::vector<unsigned char>(100, 0), none, e2) && !app::EncodeBmp(3, 0, std::vector<unsigned char>(100, 0), none, e2), "each of width 0 and height 0 is refused on its own, whatever the buffer size");
+    }
     Chk(app::SaveImageRGB((dir / "hand.ppm").string(), 3, 2, hand, err), "the same image as PPM");
     ReadAll(dir / "hand.ppm", &raw);
     const std::string head(raw.begin(), raw.begin() + 11);
@@ -154,18 +164,31 @@ D8_EXTRA_TEST(Sq9OutscapeSaveAsImageReadsBackAndFailureKeepsThePreviousFile) {
   }
 
   // ---- Radiance HDR: header text and the hand-derived RGBE bytes. (1,1,1): frexp(1) = 0.5 * 2^1 -> 128,128,128 and exponent 129. (0.5,0.25,0.125):
-  // frexp(0.5) = 0.5 * 2^0 -> 128, 64, 32 and exponent 128. Black is four zero bytes.
+  // frexp(0.5) = 0.5 * 2^0 -> 128, 64, 32 and exponent 128. Black is four zero bytes. (1,0,0.5): frexp(1) = 0.5 * 2^1 -> 128, 0, 64 and exponent 129.
   {
-    const std::vector<float> px = {1.0f, 1.0f, 1.0f, 0.5f, 0.25f, 0.125f, 0.0f, 0.0f, 0.0f};
-    Chk(app::SaveImageHdr((dir / "a.hdr").string(), 3, 1, px, err), "an HDR is written");
+    const std::vector<float> px = {1.0f, 1.0f, 1.0f, 0.5f, 0.25f, 0.125f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.5f};
+    Chk(app::SaveImageHdr((dir / "a.hdr").string(), 4, 1, px, err), "an HDR is written");
     std::vector<unsigned char> raw;
     ReadAll(dir / "a.hdr", &raw);
-    const std::string head = "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 1 +X 3\n";
-    bool okHead = raw.size() == head.size() + 12 && std::string(raw.begin(), raw.begin() + static_cast<std::ptrdiff_t>(head.size())) == head;
+    const std::string head = "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 1 +X 4\n";
+    bool okHead = raw.size() == head.size() + 16 && std::string(raw.begin(), raw.begin() + static_cast<std::ptrdiff_t>(head.size())) == head;
     const size_t o = head.size();
     Chk(okHead && raw[o] == 128 && raw[o + 1] == 128 && raw[o + 2] == 128 && raw[o + 3] == 129 && raw[o + 4] == 128 && raw[o + 5] == 64 && raw[o + 6] == 32 && raw[o + 7] == 128 &&
-            raw[o + 8] == 0 && raw[o + 9] == 0 && raw[o + 10] == 0 && raw[o + 11] == 0,
-        "HDR: the header lines and the RGBE bytes (128,128,128,129) (128,64,32,128) (0,0,0,0)");
+            raw[o + 8] == 0 && raw[o + 9] == 0 && raw[o + 10] == 0 && raw[o + 11] == 0 && raw[o + 12] == 128 && raw[o + 13] == 0 && raw[o + 14] == 64 && raw[o + 15] == 129,
+        "HDR: the header lines and the RGBE bytes (128,128,128,129) (128,64,32,128) (0,0,0,0) (128,0,64,129)");
+    // Two rows: the second row starts after the first (4 x 2 image, rows of 16 bytes).
+    app::SaveImageHdr((dir / "b.hdr").string(), 2, 2, {1, 1, 1, 1, 1, 1, 0.5f, 0.25f, 0.125f, 0.5f, 0.25f, 0.125f}, err);
+    ReadAll(dir / "b.hdr", &raw);
+    const std::string head2 = "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 2 +X 2\n";
+    Chk(raw.size() == head2.size() + 16 && std::string(raw.begin(), raw.begin() + static_cast<std::ptrdiff_t>(head2.size())) == head2 && raw[head2.size() + 3] == 129 && raw[head2.size() + 7] == 129 &&
+            raw[head2.size() + 8] == 128 && raw[head2.size() + 9] == 64 && raw[head2.size() + 11] == 128 && raw[head2.size() + 15] == 128,
+        "HDR 2 x 2: '-Y 2 +X 2' names the height first, the first row holds the first two pixels");
+    // Very small radiance keeps its exponent: 1e-30 = 0.6338 * 2^-99 -> mantissa floor(0.6338 * 256) = 162 in each channel and exponent -99 + 128 = 29; 1e-33 is below the 1e-32 cut-off and is black.
+    app::SaveImageHdr((dir / "tiny.hdr").string(), 2, 1, {1e-30f, 1e-30f, 1e-30f, 1e-33f, 1e-33f, 1e-33f}, err);
+    ReadAll(dir / "tiny.hdr", &raw);
+    const size_t ot = head.size();  // '-Y 1 +X 2' has the same length as '-Y 1 +X 4'
+    Chk(raw.size() == ot + 8 && raw[ot] == 162 && raw[ot + 1] == 162 && raw[ot + 2] == 162 && raw[ot + 3] == 29 && raw[ot + 4] == 0 && raw[ot + 5] == 0 && raw[ot + 6] == 0 && raw[ot + 7] == 0,
+        "HDR: a radiance of 1e-30 is stored as (162,162,162,29) and 1e-33 as black");
     // Negative values are written as zero (radiance is not negative).
     app::SaveImageHdr((dir / "n.hdr").string(), 1, 1, {-1.0f, -2.0f, 0.0f}, err);
     ReadAll(dir / "n.hdr", &raw);

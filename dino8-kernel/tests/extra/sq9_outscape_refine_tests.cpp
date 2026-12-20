@@ -376,6 +376,14 @@ D8_EXTRA_TEST(Sq9OutscapeAbsorbingTwoPaneUnitConservesEnergyAtOblique) {
     const os::GlassUnitBalance nrm = os::GlassUnitAtIncidence(1.5, 1.0, 1.0, 1.0);
     Chk(g.reflected > 0.7 && g.reflected > nrm.reflected, "88 degrees: the unit reflects more than 70 %");
   }
+  // An index of exactly 1 is no glass at all: nothing reflects, the light only meets the two bodies along the incidence path (cos theta_t = cos theta_i = 0.6):
+  // path factors 0.8^(1/0.6) and 0.5^(1/0.6) by Beer-Lambert.
+  {
+    const double t1 = std::pow(0.8, 1.0 / 0.6), t2 = std::pow(0.5, 1.0 / 0.6);
+    const os::GlassUnitBalance v = os::GlassUnitAtIncidence(1.0, 0.8, 0.5, 0.6);
+    Chk(Near(v.reflected, 0.0, 1e-15) && Near(v.transmitted, t1 * t2, 1e-12) && Near(v.absorbed1, 1.0 - t1, 1e-12) && Near(v.absorbed2, t1 * (1.0 - t2), 1e-12),
+        "index 1: no reflection, transmitted 0.8^(1/0.6) 0.5^(1/0.6), the first body absorbs 1 - 0.8^(1/0.6) and the second absorbs the rest of what reaches it");
+  }
   // Refusals.
   {
     const os::GlassUnitBalance bad[] = {os::GlassUnitAtIncidence(0.9, 1, 1, 0.5), os::GlassUnitAtIncidence(1.5, 1.1, 1, 0.5), os::GlassUnitAtIncidence(1.5, 1, -0.1, 0.5),

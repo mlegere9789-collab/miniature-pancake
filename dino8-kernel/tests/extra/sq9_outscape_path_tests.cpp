@@ -82,9 +82,11 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathConstantSpeedAdvancesEqualDistancePerSecond) {
   s.smooth = true;
   s.constantSpeed = true;
   const double total = os::FlyPathLength(s, 512);
+  const double measuredTotal = MeasuredLength(s, 0.0, 10.0, 1e-3);  // an independent measurement: the chords of the positions actually produced
+  Chk(Near(total, measuredTotal, 5e-3 * measuredTotal), "the curve length agrees with the chords of the positions the camera takes (within 0.5 percent)");
   bool smoothEqual = true;
   for (int k = 0; k < 10; ++k)
-    if (!Near(MeasuredLength(s, k, k + 1, 1e-3), total / 10.0, 5e-3 * total / 10.0)) smoothEqual = false;
+    if (!Near(MeasuredLength(s, k, k + 1, 1e-3), measuredTotal / 10.0, 5e-3 * measuredTotal / 10.0)) smoothEqual = false;
   Chk(smoothEqual, "smooth curve at constant speed: all 10 seconds cover a tenth of the curve length");
   Chk(total > 10.0 + 2.0 + 8.0 + 5.0, "the smooth curve is longer than the straight-line distance between the keys' ends (sanity)");
   // Length of the curve: the polyline is 3 + 4 + 12 = 19 exactly; a single key or no key has no length; the curve point at key index g = i is key i.
@@ -98,6 +100,30 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathConstantSpeedAdvancesEqualDistancePerSecond) {
     const os::FlyPath poly = Polyline();
     Chk(NearP(os::FlyCurvePoint(poly, 0.0), 0, 0, 0, 0.0) && NearP(os::FlyCurvePoint(poly, 1.0), 3, 0, 0, 1e-12) && NearP(os::FlyCurvePoint(poly, 2.5), 3, 4, 6, 1e-12),
         "the curve point at key index 1 is key 1 and at 2.5 is halfway along the last segment (3,4,6)");
+  }
+  // The number of chords per segment is at least 1 whatever is asked, the default (256) is what is used when nothing is asked, and a path of exactly two keys has the
+  // length of its one segment (3-4-5: 5).
+  {
+    Chk(Near(os::FlyPathLength(Polyline(), 0), 19.0, 1e-12) && Near(os::FlyPathLength(Polyline(), -5), 19.0, 1e-12), "zero or negative chord counts still measure the polyline (19)");
+    os::FlyPath two;
+    two.keys = {{0, 0, 0}, {3, 4, 0}};
+    two.times = {0.0, 2.0};
+    Chk(Near(os::FlyPathLength(two, 1), 5.0, 1e-12) && Near(os::FlyPathLength(two), 5.0, 1e-12), "a two-key path has the length of its segment (5)");
+    two.smooth = true;
+    two.constantSpeed = true;
+    Chk(NearP(os::FlyPathPoint(two, 1.0), 1.5, 2.0, 0, 1e-9), "a two-key constant-speed path is at the middle of its segment halfway through");
+    os::FlyPath smoothPath;
+    smoothPath.keys = {{0, 0, 0}, {10, 0, 0}, {10, 5, 0}, {0, 9, 2}};
+    smoothPath.times = {0, 1, 2, 3};
+    smoothPath.smooth = true;
+    Chk(os::FlyPathLength(smoothPath) == os::FlyPathLength(smoothPath, 256) && os::FlyPathLength(smoothPath) != os::FlyPathLength(smoothPath, 1), "the default chord count is 256 per segment");
+    // A very short path (0.5 s) is followed too.
+    os::FlyPath brief;
+    brief.keys = {{0, 0, 0}, {1, 0, 0}};
+    brief.times = {0.0, 0.5};
+    Chk(NearP(os::FlyPathPoint(brief, 0.25), 0.5, 0, 0, 1e-12), "a path that lasts half a second is followed (halfway at 0.25 s)");
+    brief.constantSpeed = true;
+    Chk(NearP(os::FlyPathPoint(brief, 0.25), 0.5, 0, 0, 1e-12), "also at constant speed");
   }
   // A single key and a path without matching times hold the first key.
   os::FlyPath one;
@@ -206,6 +232,7 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep) {
   // Smoothstep itself: 0, 1, 0.5 at the middle, clamped outside.
   Chk(os::Smoothstep01(0.0) == 0.0 && os::Smoothstep01(1.0) == 1.0 && Near(os::Smoothstep01(0.5), 0.5, 1e-15) && os::Smoothstep01(-2.0) == 0.0 && os::Smoothstep01(7.0) == 1.0,
       "smoothstep: 0 at 0, 1 at 1, 0.5 at the middle, clamped outside");
+  Chk(os::Smoothstep01(1.5) == 1.0 && os::Smoothstep01(-0.5) == 0.0 && os::Smoothstep01(1.0000001) == 1.0 && os::Smoothstep01(-1e-9) == 0.0, "smoothstep is clamped just outside the interval too: 1.5 -> 1, -0.5 -> 0");
   Chk(Near(os::Smoothstep01(0.1), 0.028, 1e-15) && Near(os::Smoothstep01(0.9), 0.972, 1e-15), "smoothstep: 3(0.01) - 2(0.001) = 0.028 and the mirror value 0.972");
 }
 
@@ -223,6 +250,10 @@ D8_EXTRA_TEST(Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath) {
   Chk(os::ClipFrameTimes(0, 20, 18.0, 30.0, 24.0).size() == 48 && os::ClipFrameTimes(0, 20, 18.0, 30.0, 24.0).front() == 18.0, "a clip ending after the path ends at the path end: 48 frames");
   Chk(os::ClipFrameTimes(0, 20, 9.0, 4.0, 24.0).empty() && os::ClipFrameTimes(0, 20, 5.0, 5.0, 24.0).empty() && os::ClipFrameTimes(0, 20, 25.0, 30.0, 24.0).empty() && os::ClipFrameTimes(0, 20, 4.0, 9.0, 0.0).empty(),
       "reversed, empty, outside or zero-rate clips have no frames");
+  {
+    const std::vector<double> slow = os::ClipFrameTimes(0, 20, 2.0, 8.0, 0.5);  // 6 s at half a frame per second: frames at 2, 4, 6
+    Chk(slow.size() == 3 && slow[0] == 2.0 && slow[1] == 4.0 && slow[2] == 6.0, "a clip at 0.5 fps has its frames 2 s apart: 2, 4, 6");
+  }
   // Whole path: 20 s at 25 fps = 500 frames; a path starting at 10 s works from its own start.
   Chk(os::ClipFrameTimes(0, 20, -1e9, 1e9, 25.0).size() == 500 && os::ClipFrameTimes(10, 12, 0, 100, 30.0).size() == 60 && Near(os::ClipFrameTimes(10, 12, 0, 100, 30.0).front(), 10.0, 0.0),
       "an unlimited clip covers the whole path: 500 frames, and a path that starts at 10 s starts there");
@@ -271,6 +302,8 @@ D8_EXTRA_TEST(Sq9OutscapeClipHasDurationTimesRateFrames) {
   Chk(cases == 480 && bad == 0, "for whole seconds at 24, 25, 30 and 60 fps the frame count is exactly duration x rate (480 combinations)");
   Chk(os::FrameCount(2.5, 24.0) == 60 && os::FrameCount(0.25, 24.0) == 6 && os::FrameCount(1.0 / 3.0, 24.0) == 8, "fractional durations: 2.5 s x 24 = 60, 0.25 x 24 = 6, 1/3 x 24 = 8");
   Chk(os::FrameCount(10.0, 29.97) == 300 && os::FrameCount(0.5, 25.0) == 13 && os::FrameCount(0.4, 25.0) == 10 && os::FrameCount(0.01, 24.0) == 0, "rounding: 299.7 -> 300, 12.5 -> 13 (halves up), 10, 0.24 -> 0");
+  Chk(os::FrameCount(4.0, 0.5) == 2 && os::FrameCount(1.0, 1.0) == 1 && os::FrameCount(3.0, 0.5) == 2 && os::FrameCount(1.0, 0.5) == 1 && os::FrameCount(0.5, 0.5) == 0,
+      "slow rates: 4 s at 0.5 fps is 2 frames, 1 s at 1 fps is 1, 3 s at 0.5 fps is 1.5 -> 2, 1 s at 0.5 fps is 0.5 -> 1 (halves up), 0.5 s at 0.5 fps is 0.25 -> 0");
   Chk(os::FrameCount(0.0, 24.0) == 0 && os::FrameCount(-2.0, 24.0) == 0 && os::FrameCount(2.0, 0.0) == 0 && os::FrameCount(2.0, -30.0) == 0 &&
           os::FrameCount(std::nan(""), 24.0) == 0 && os::FrameCount(2.0, std::nan("")) == 0 && os::FrameCount(INFINITY, 24.0) == 0 && os::FrameCount(2.0, INFINITY) == 0,
       "no frames for a zero, negative or non-finite duration or rate");
