@@ -321,6 +321,24 @@ D8_EXTRA_TEST(Sq9OutscapeTimelineSavesReloadsAndExportsHundredKeysInHundredTrial
         "unescaping reverses it, accepts lower-case hex and reads a lone % as the empty name");
     Chk(!os::UnescapeToken("ab%2", &back) && !os::UnescapeToken("ab%", &back + 0) && !os::UnescapeToken("a%G1b", &back) && !os::UnescapeToken("a%1Gb", &back), "a truncated or non-hex escape is refused");
   }
+  // Slow clips export one row per frame too: 10 s at 0.5 fps is 5 rows (frames at 0, 2, 4, 6, 8 s); 3 s at 1 fps is 3 rows.
+  {
+    os::Timeline slow;
+    slow.fps = 0.5;
+    slow.durationSeconds = 10.0;
+    os::Track t;
+    t.owner = os::TrackOwner::Material;
+    t.target = "m";
+    t.property = "p";
+    os::InsertKey(t.channel, 0.0, 0.0);
+    os::InsertKey(t.channel, 10.0, 10.0);
+    slow.tracks.push_back(t);
+    const std::vector<std::string> ln = Lines(os::ExportTimelineCsv(slow));
+    Chk(ln.size() == 6 && ln[0] == "frame,time,material/m/p" && ln[1].rfind("0,0,0", 0) == 0 && ln[3].rfind("2,4,4", 0) == 0 && ln[5].rfind("4,8,8", 0) == 0, "10 s at 0.5 fps exports 5 rows: frame 2 at 4 s has the value 4, frame 4 at 8 s the value 8");
+    slow.fps = 1.0;
+    slow.durationSeconds = 3.0;
+    Chk(Lines(os::ExportTimelineCsv(slow)).size() == 4, "3 s at 1 fps exports 3 rows");
+  }
   // Refusals leave the target untouched.
   {
     os::Timeline sentinel;
