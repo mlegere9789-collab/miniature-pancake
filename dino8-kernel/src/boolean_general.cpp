@@ -674,6 +674,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "dino8/kernel/boolean.h"
 #include "dino8/kernel/curve.h"
 #include "dino8/kernel/detail/polygon2d.h"
 #include "dino8/kernel/surface_intersect.h"
@@ -6965,6 +6966,33 @@ std::pair<Brep, Brep> SplitBrepByPlane(const Brep& target, Vector3d plane_normal
   if (!(tolerance > 0.0)) {
     throw BooleanOperationError(BooleanFailureReason::InvalidTolerance, "SplitBrepByPlane",
                                  "dino8::kernel::SplitBrepByPlane: tolerance must be positive");
+  }
+
+  // KD1 (Register D8-GH-SPLIT-2003): a target whose every face is planar is split by the exact planar route (SplitByPlane(), boolean.cpp: a
+  // plane-aligned half-space box run through BooleanCombineMixed()), not by this general boundary-evaluation engine. The general engine meets two
+  // planes through a chord-mesh seed whose crossing points are snapped by eps = 1e-9 of the pair's bounding diagonal (5.7e-8 for a box face against a
+  // 40-wide cutter plane), so the cut of a box by y = 1 lands on y = 1.00000006 and the chained cuts of the same box lost 2e-6 of volume (measured:
+  // 3.9999979, 3.9999988, 4.0000009, 4.0000023 for the four quarters of [0,4] x [0,2] x [0,2]). The planar route places the cut exactly (the same four
+  // pieces: 4 to 4e-13). Making the general engine's plane-plane crossing exact was tried and is NOT done here: it exposes a latent weakness of the face
+  // tessellator (a concave trimmed face whose edge runs along a tessellation lattice line, e.g. the L-faces of box minus box at an offset of 0.5 or 1 of
+  // the 8 x 8 lattice, gives a mesh that is not closed), recorded as its own Register row. A curved target, or any refusal of the planar route, still
+  // takes the general path below, unchanged.
+  {
+    bool all_planar = target.raw().m_F.Count() > 0;
+    for (int fi = 0; fi < target.raw().m_F.Count() && all_planar; ++fi) {
+      const ON_Surface* sf = target.raw().m_F[fi].SurfaceOf();
+      ON_Plane pl;
+      if (!sf || !sf->IsPlanar(&pl, 1e-9)) all_planar = false;
+    }
+    if (all_planar) {
+      try {
+        auto exact = SplitByPlane(target, Vector3d(n.x, n.y, n.z), plane_offset);
+        // the planar route hands back an empty brep for a side the plane does not reach, the same convention as the general route
+        return {std::move(exact.first), std::move(exact.second)};
+      } catch (const std::exception&) {
+        // fall through to the general engine
+      }
+    }
   }
 
   // An orthonormal (u, v, n) frame for the plane - same "pick whichever

@@ -1242,42 +1242,8 @@ std::vector<double> MassPropsSpanBreakpoints(const ON_NurbsSurface& s, int dir) 
   return breaks;
 }
 
-// Sums `integrand(u, v)` over `s`'s own full parameter domain via 5x5
-// product Gauss-Legendre quadrature per (u-span, v-span) pair -
-// `integrand` returns the pointwise value only; the quadrature weight
-// and the span's own Jacobian (half-width in each direction) are applied
-// here.
-template <typename Integrand>
-double IntegrateOverNurbsSurface(const ON_NurbsSurface& s, Integrand&& integrand) {
-  const std::vector<double> u_breaks = MassPropsSpanBreakpoints(s, 0);
-  const std::vector<double> v_breaks = MassPropsSpanBreakpoints(s, 1);
-  double total = 0.0;
-  for (size_t su = 0; su + 1 < u_breaks.size(); ++su) {
-    const double ua = u_breaks[su], ub = u_breaks[su + 1];
-    if (!(ub > ua)) continue;  // a zero-length span from a repeated knot
-    const double u_mid = 0.5 * (ua + ub), u_half = 0.5 * (ub - ua);
-    for (size_t sv = 0; sv + 1 < v_breaks.size(); ++sv) {
-      const double va = v_breaks[sv], vb = v_breaks[sv + 1];
-      if (!(vb > va)) continue;
-      const double v_mid = 0.5 * (va + vb), v_half = 0.5 * (vb - va);
-      for (int i = 0; i < kMassPropsGaussPoints; ++i) {
-        const double u = u_mid + u_half * kMassPropsGaussNodes[i];
-        for (int j = 0; j < kMassPropsGaussPoints; ++j) {
-          const double v = v_mid + v_half * kMassPropsGaussNodes[j];
-          total += kMassPropsGaussWeights[i] * kMassPropsGaussWeights[j] * u_half * v_half * integrand(u, v);
-        }
-      }
-    }
-  }
-  return total;
-}
-
-// Same 5x5 Gauss-Legendre rule as IntegrateOverNurbsSurface()'s own
-// per-span inner loop, factored out so it can be applied to an
-// arbitrary (ua, ub) x (va, vb) sub-rectangle of a span instead of only
-// the whole span - the building block IntegrateOverNurbsSurfaceAtResolution()
-// below needs to refine resolution without re-deriving the quadrature
-// itself.
+// Same 5x5 Gauss-Legendre rule over an arbitrary (ua, ub) x (va, vb) sub-rectangle of a span: the building block of IntegrateOverNurbsSurface()
+// and of IntegrateOverNurbsSurfaceAtResolution() below.
 template <typename Integrand>
 double GaussQuadRect(double ua, double ub, double va, double vb, Integrand&& integrand) {
   const double u_mid = 0.5 * (ua + ub), u_half = 0.5 * (ub - ua);
@@ -1290,6 +1256,68 @@ double GaussQuadRect(double ua, double ub, double va, double vb, Integrand&& int
       total += kMassPropsGaussWeights[i] * kMassPropsGaussWeights[j] * u_half * v_half * integrand(u, v);
     }
   }
+  return total;
+}
+
+// One span rectangle of IntegrateOverNurbsSurface(): the 5 x 5 Gauss-Legendre value `coarse` over (ua, ub) x (va, vb) against the sum of the same rule
+// over its four quadrants; where the two agree to `rel_tol` of the finer value (or to `abs_tol`) the finer value is taken, else each quadrant is
+// refined the same way (to `depth` more halvings). `budget` counts the rectangles still allowed to be refined across the whole surface.
+template <typename Integrand>
+double GaussQuadRectAdaptive(double ua, double ub, double va, double vb, Integrand&& integrand, double coarse, double rel_tol, double abs_tol, int depth,
+                             int& budget) {
+  const double um = 0.5 * (ua + ub), vm = 0.5 * (va + vb);
+  const double q00 = GaussQuadRect(ua, um, va, vm, integrand), q10 = GaussQuadRect(um, ub, va, vm, integrand);
+  const double q01 = GaussQuadRect(ua, um, vm, vb, integrand), q11 = GaussQuadRect(um, ub, vm, vb, integrand);
+  const double fine = q00 + q10 + q01 + q11;
+  if (depth <= 0 || budget <= 0 || std::fabs(fine - coarse) <= rel_tol * std::fabs(fine) + abs_tol) return fine;
+  budget -= 4;
+  const double child_abs = 0.25 * abs_tol;
+  return GaussQuadRectAdaptive(ua, um, va, vm, integrand, q00, rel_tol, child_abs, depth - 1, budget) +
+         GaussQuadRectAdaptive(um, ub, va, vm, integrand, q10, rel_tol, child_abs, depth - 1, budget) +
+         GaussQuadRectAdaptive(ua, um, vm, vb, integrand, q01, rel_tol, child_abs, depth - 1, budget) +
+         GaussQuadRectAdaptive(um, ub, vm, vb, integrand, q11, rel_tol, child_abs, depth - 1, budget);
+}
+
+// Sums `integrand(u, v)` over `s`'s own full parameter domain: 5 x 5 product Gauss-Legendre quadrature per (u-span, v-span) pair - `integrand` returns
+// the pointwise value only; the quadrature weight and the span's own Jacobian (half-width in each direction) are applied here.
+//
+// KD1: a span of a surface that is not a plain bilinear patch is refined until the 5 x 5 rule agrees with its own four-quadrant split (see
+// GaussQuadRectAdaptive()). One fixed pass over each span, as this used to do, is exact only for a polynomial integrand of degree <= 9, and the
+// integrand of a RATIONAL face (every circle, sphere, cylinder, cone and torus the kernel builds) is not one: measured relative errors of Volume() were
+// 1.8e-6 for a sphere, 3.0e-7 for a torus, 4.9e-8 for a cylinder and 7.0e-9 for a cone frustum. A bilinear non-rational span (order 2 x 2: a flat or
+// ruled face) has an integrand of degree <= 2 in each variable, which the one pass integrates exactly, so those keep their single pass.
+template <typename Integrand>
+double IntegrateOverNurbsSurface(const ON_NurbsSurface& s, Integrand&& integrand) {
+  const std::vector<double> u_breaks = MassPropsSpanBreakpoints(s, 0);
+  const std::vector<double> v_breaks = MassPropsSpanBreakpoints(s, 1);
+  const bool single_pass = s.Order(0) == 2 && s.Order(1) == 2 && !s.IsRational();
+  struct Rect {
+    double ua, ub, va, vb, coarse;
+  };
+  std::vector<Rect> rects;
+  double total = 0.0, magnitude = 0.0;
+  for (size_t su = 0; su + 1 < u_breaks.size(); ++su) {
+    const double ua = u_breaks[su], ub = u_breaks[su + 1];
+    if (!(ub > ua)) continue;  // a zero-length span from a repeated knot
+    for (size_t sv = 0; sv + 1 < v_breaks.size(); ++sv) {
+      const double va = v_breaks[sv], vb = v_breaks[sv + 1];
+      if (!(vb > va)) continue;
+      const double coarse = GaussQuadRect(ua, ub, va, vb, integrand);
+      if (single_pass) {
+        total += coarse;
+      } else {
+        rects.push_back({ua, ub, va, vb, coarse});
+        magnitude += std::fabs(coarse);
+      }
+    }
+  }
+  if (single_pass) return total;
+  // Relative 1e-10 of each refined span, and an absolute floor of 1e-13 of the surface's total magnitude shared among the spans (a span whose own integral
+  // is about zero must not be refined to the bottom on round-off). The agreement of two quadrature levels overstates the error of the finer one by orders
+  // of magnitude, so these bounds leave the integral good to about 1e-13 relative.
+  int budget = 200000;
+  const double abs_tol = 1e-13 * magnitude / static_cast<double>(std::max<size_t>(rects.size(), 1));
+  for (const Rect& r : rects) total += GaussQuadRectAdaptive(r.ua, r.ub, r.va, r.vb, integrand, r.coarse, 1e-10, abs_tol, 6, budget);
   return total;
 }
 
@@ -5982,7 +6010,17 @@ BoundingBox Brep::GetTightBoundingBox() const {
   return BoundingBox{box.Min(), box.Max()};
 }
 
+// KD1: NurbsSurface::SuggestedDivisions() bounds the sagitta of the isocurve chords in EACH parametric direction by the tolerance it is given. A flat
+// triangle of a cell of a doubly curved face deviates from the surface by the sagitta of BOTH directions at once: for a quadratic patch
+// z = (k1 x^2 + k2 y^2) / 2 and the right triangle with legs a, b through (0,0), (a,0), (0,b), the deviation is largest at the middle of the hypotenuse
+// and equals (k1 a^2 + k2 b^2) / 8 = s_u + s_v, the sum of the two chord sagittas (a sphere: (a^2 + b^2) / (8 r)). Given the whole tolerance per direction
+// the facets were therefore up to twice the tolerance away (measured: a sphere of radius 2 at 0.01 had triangles 0.0199 from it, a torus 0.0193), and given
+// exactly half per direction they still overshoot by the higher-order terms (0.6 % measured at 0.003). Each direction gets this share of the tolerance:
+// half, less 10 % for those terms.
+constexpr double kFacetShareOfChordTolerance = 0.45;
+
 std::vector<Mesh> Brep::TessellateAdaptive(double chord_tolerance) const {
+  const double facet_tolerance = kFacetShareOfChordTolerance * chord_tolerance;
   std::vector<Mesh> result;
   result.reserve(static_cast<size_t>(brep_.m_F.Count()));
   for (int i = 0; i < brep_.m_F.Count(); ++i) {
@@ -5992,12 +6030,12 @@ std::vector<Mesh> Brep::TessellateAdaptive(double chord_tolerance) const {
     NurbsSurface wrapper;
     wrapper.raw() = fg.surface;
     if (fg.outer.empty()) {
-      result.push_back(wrapper.TessellateGridAdaptive(chord_tolerance));
+      result.push_back(wrapper.TessellateGridAdaptive(facet_tolerance));
     } else if (fg.exact_clip) {
-      result.push_back(wrapper.TessellateGridClippedExactAdaptive(chord_tolerance, fg.outer, fg.pinch_tolerance));
+      result.push_back(wrapper.TessellateGridClippedExactAdaptive(facet_tolerance, fg.outer, fg.pinch_tolerance));
     } else {
       const std::vector<std::vector<Point2d>>* holes = fg.holes.empty() ? nullptr : &fg.holes;
-      result.push_back(wrapper.TessellateGridAdaptive(chord_tolerance, &fg.outer, holes));
+      result.push_back(wrapper.TessellateGridAdaptive(facet_tolerance, &fg.outer, holes));
     }
     if (brep_.m_F[i].m_bRev) result.back() = result.back().FlipNormals();
   }
@@ -8930,7 +8968,7 @@ Mesh Brep::ConformingClosedMeshAtAdaptiveDivisions(Mesh welded,
 Mesh Brep::TessellateToClosedMeshAdaptive(double chord_tolerance) const {
   return ConformingClosedMeshAtAdaptiveDivisions(
       StitchedIfThatClosesIt(brep_, Mesh::MergeAndWeld(TessellateAdaptive(chord_tolerance))),
-      [chord_tolerance](const NurbsSurface& s) { return s.SuggestedDivisions(chord_tolerance); }, 0.0, 0,
+      [chord_tolerance](const NurbsSurface& s) { return s.SuggestedDivisions(kFacetShareOfChordTolerance * chord_tolerance); }, 0.0, 0,
       chord_tolerance);
 }
 
@@ -13792,6 +13830,33 @@ Result Brep::RemoveOuterTrim(int face_index) {
     for (int k = 0; k < e.m_ti.Count(); ++k) {
       if (!trim_in_loop(e.m_ti[k])) return Result::Failed;  // shared with a neighbouring face
     }
+  }
+
+  // KD1: an outer loop that already IS the surface's natural boundary (one trim along each of the four sides of the domain, each running the whole side)
+  // has nothing to remove: the rebuild below would replace it by an identical one, and returning Result::Ok said a change had been made when none had.
+  // The convention of every sibling in this family (NurbsCurve::Extend(), NurbsSurface::Extend(), ExtendFaceInPlace(): "already satisfied, nothing done")
+  // is Result::NoOpAlreadySatisfied. Checked only after the refusals above so that a refusal still reports as one.
+  {
+    const ON_Surface* surf = b.m_S[face0.m_si];
+    const ON_Interval du = surf->Domain(0), dv = surf->Domain(1);
+    const double eu = 1e-9 * std::max(du.Length(), 1e-300), ev = 1e-9 * std::max(dv.Length(), 1e-300);
+    int seen = 0;  // bit per side: 1 south (v min), 2 east (u max), 4 north (v max), 8 west (u min)
+    bool natural = n == 4;
+    for (int k = 0; k < n && natural; ++k) {
+      const ON_BrepTrim& t = b.m_T[loop_trims[static_cast<size_t>(k)]];
+      const ON_3dPoint a = t.PointAtStart(), z = t.PointAtEnd();
+      auto near = [](double x, double y, double tol) { return std::fabs(x - y) <= tol; };
+      const bool along_u = near(a.y, z.y, ev) && near(std::min(a.x, z.x), du.Min(), eu) && near(std::max(a.x, z.x), du.Max(), eu);
+      const bool along_v = near(a.x, z.x, eu) && near(std::min(a.y, z.y), dv.Min(), ev) && near(std::max(a.y, z.y), dv.Max(), ev);
+      int side = 0;
+      if (along_u && near(a.y, dv.Min(), ev)) side = 1;
+      else if (along_v && near(a.x, du.Max(), eu)) side = 2;
+      else if (along_u && near(a.y, dv.Max(), ev)) side = 4;
+      else if (along_v && near(a.x, du.Min(), eu)) side = 8;
+      if (side == 0 || (seen & side)) natural = false;
+      seen |= side;
+    }
+    if (natural && seen == 15) return Result::NoOpAlreadySatisfied;
   }
 
   // Vertices this loop's own trims touch - captured before anything is

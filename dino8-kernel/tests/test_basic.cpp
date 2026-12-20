@@ -18285,10 +18285,13 @@ void TestBrepVolumeCertifiedAdaptive() {
     const double r = 2.5;
     const Brep sphere = Brep::Sphere(Point3d(0, 0, 0), r);
     const double exact_v = (4.0 / 3.0) * ON_PI * r * r * r;
+    // KD1 2026-12-05: Volume() now refines every rational span itself (IntegrateOverNurbsSurface), so the premise this block used to pin - that
+    // Volume()'s own error on a sphere is over 1e-6 - was the defect itself (1.8e-6 relative) and no longer holds; the oracle for what replaces it is
+    // the closed form 4/3 pi r^3 (Volume() is now exact to 1e-12 relative). The refinement of VolumeCertifiedAdaptive() is still tested against the
+    // SAME independent baseline as before: the single 5 x 5 pass per span it starts from, whose measured error on this sphere is 1.2e-4 (see above).
     const double v_fixed = sphere.Volume();
     const double fixed_err = std::abs(v_fixed - exact_v);
-    Check(fixed_err > 1e-6, "sanity: Volume()'s own fixed-quadrature error on a sphere is NOT already "
-                            "negligible - otherwise the refinement below would be untested");
+    Check(fixed_err < 1e-12 * exact_v, "Volume() of the sphere is exact to 1e-12 relative (it was 1.8e-6 relative off: one fixed 5x5 pass per span)");
 
     double achieved = -1.0;
     const double tight_tolerance = 1e-8;
@@ -18298,10 +18301,10 @@ void TestBrepVolumeCertifiedAdaptive() {
           "tolerance - a MEASURED guarantee (two successive estimates' own real difference), not an "
           "unverified heuristic claim");
     const double adaptive_err = std::abs(v_adaptive - exact_v);
-    Check(adaptive_err < fixed_err / 100.0,
-          "VolumeCertifiedAdaptive() at a tight tolerance genuinely refines past Volume()'s own fixed "
-          "resolution - its real error against the exact closed-form sphere volume is over 100x smaller, "
-          "not merely reported as converged without actually improving");
+    Check(adaptive_err < 1.2e-6,
+          "VolumeCertifiedAdaptive() at a tight tolerance genuinely refines past the single 5x5 pass per span "
+          "(error 1.2e-4 on this sphere) - its real error against the exact closed-form sphere volume is over 100x "
+          "smaller, not merely reported as converged without actually improving");
   }
 
   // max_refinements exhaustion: an unreasonably tight tolerance with a

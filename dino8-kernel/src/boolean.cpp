@@ -3748,8 +3748,9 @@ Brep ShellRevolvedEngine(std::vector<RvP2> v, std::vector<RvEdge> ed, std::vecto
   }
   Brep body = Brep::Revolve(section, Point3d(axis_point.x, axis_point.y, axis_point.z), Vector3d(axis.x, axis.y, axis.z));
   if (!body.raw().IsValid() || !body.raw().IsSolid()) throw std::runtime_error(fn + "the revolved shell is not a valid closed solid");
-  // Brep::Volume() integrates the NURBS faces numerically (measured 1.8e-6 relative off the exact value on a hemisphere
-  // bowl whose Green integral equals (2/3) pi (R^3 - (R-t)^3) to the last digit), so the gate is 1e-5, not 1e-6.
+  // Brep::Volume() integrated the NURBS faces numerically with one fixed pass per span (1.8e-6 relative off the exact value on a
+  // hemisphere bowl whose Green integral equals (2/3) pi (R^3 - (R-t)^3) to the last digit) and now refines each span (KD1); the
+  // gate stays 1e-5 so that this guard does not depend on the integrator's tolerance.
   const double volume = body.Volume();
   if (!(std::fabs(volume - expected) <= 1e-5 * expected)) {
     throw std::runtime_error(fn + "the revolved shell's exact volume " + std::to_string(volume) + " differs from Green's integral " +
