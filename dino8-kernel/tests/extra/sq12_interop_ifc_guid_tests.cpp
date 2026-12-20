@@ -12,7 +12,8 @@
 // (0123456789ABCDEFGHIJKL, 3zzzzzzzzzzzzzzzzzzzzz, ...), not read from the writer.
 //
 // Clauses:
-//  u1 an element whose IfcGUID parameter holds a valid id gets exactly that id as GlobalId (attribute 0 of the element entity), whatever its position;
+//  u1 an element whose IfcGUID parameter holds a valid id gets exactly that id as GlobalId (attribute 0 of the element entity), whatever its position (the first
+//     IfcGUID parameter counts when there are several, and a later one never stands in for an invalid first);
 //  u2 IfcGuidIsValid accepts 22 characters of the alphabet with first character 0..3 (the limits 0000... and 3zzz... included) and rejects: 21 and 23
 //     characters, the empty text, a first character 4 or A, each character outside the alphabet (-, space, +, /, a non-ASCII byte), a trailing newline;
 //  u3 an invalid stored value is not written: the element gets a generated valid id that differs from the stored text, and the report names the element;
@@ -22,7 +23,8 @@
 //  u6 after IfcStoreGuids the file written with the parameters has the same GlobalIds as the file written before (element by element);
 //  u7 stability: after IfcStoreGuids, writing the elements in reverse order, renamed and moved gives each element its stored id; without stored ids the
 //     same reordering changes the ids of the elements (negative control);
-//  u8 all GlobalIds of the file (project, site, storeys, elements, relations) are valid and unique when ids are stored;
+//  u8 all GlobalIds of the file (project, site, storeys, elements, relations) are valid and unique when ids are stored, and the three aggregation relations
+//     (project to site, site to building, building to its storeys) are there;
 //  u9 IfcStoreGuids also stores ids for elements that a visible-only export hides and for elements of every storey, leaves the model's other switches (visible only,
 //     split at storeys) as they were, and with split at storeys on stores the ids of the uncut export (a wall that crosses a storey counts once).
 // ============================================================================================================================================
@@ -186,6 +188,50 @@ D8_EXTRA_TEST(Sq12InteropIfcStoredGuid) {
   }
   d8test::Check(rooted2 > 10 && valid2 && rooted2 == uniq2.size(), "guid u8: all GlobalIds of the file decode as 128-bit ids and are unique");
 
+  // u8: the spatial aggregation relations are present and each carries a valid id (project > site > building > storeys).
+  {
+    const File fa = Parse(WriteIfc4(Model()));
+    const std::vector<int> proj = IdsOf(fa.ents, "IFCPROJECT"), site = IdsOf(fa.ents, "IFCSITE"), bld = IdsOf(fa.ents, "IFCBUILDING"), sts = IdsOf(fa.ents, "IFCBUILDINGSTOREY");
+    const std::vector<int> rels = IdsOf(fa.ents, "IFCRELAGGREGATES");
+    bool ps = false, sb = false, bs = false;
+    bool ids_ok = rels.size() == 3;
+    for (int r : rels) {
+      const auto& a = fa.ents.at(r).args;
+      ids_ok = ids_ok && a.size() == 6 && IfcGuidIsValid(Unquote(a[0]));
+      const int whole = RefId(a[4]);
+      const std::vector<int> parts = RefList(a[5]);
+      if (proj.size() == 1 && site.size() == 1 && whole == proj[0] && parts == std::vector<int>{site[0]}) ps = true;
+      if (site.size() == 1 && bld.size() == 1 && whole == site[0] && parts == std::vector<int>{bld[0]}) sb = true;
+      if (bld.size() == 1 && sts.size() == 2 && whole == bld[0] && parts == sts) bs = true;
+    }
+    d8test::Check(ids_ok && ps && sb && bs, "guid u8: three aggregation relations (project to site, site to building, building to its two storeys) each with a valid GlobalId");
+  }
+
+  // u5: the id generated for an element is also taken (a later element that stores exactly that text is a duplicate and gets its own generated id);
+  // and where an element has two IfcGUID parameters the first one counts.
+  {
+    const File ref = Parse(WriteIfc4(Model()));
+    IfcModelSpec c = Model();
+    Find(c, "W2")->parameters.push_back({"IfcGUID", IdOf(ref, "W1")});  // W1 has no parameter: it is given IdOf(ref, "W1"); W2 stores the same text
+    const int k = IfcStoreGuids(c);
+    std::set<std::string> distinct;
+    for (const IfcStoreySpec& st : c.storeys)
+      for (const IfcElementSpec& e : st.elements) distinct.insert(Param(e));
+    d8test::Check(k == 5 && Param(*Find(c, "W1")) == IdOf(ref, "W1") && Param(*Find(c, "W2")) == IdOf(ref, "W2") && distinct.size() == 5,
+                  "guid u5: an id stored by hand that equals the id just generated for an earlier element is replaced (all five ids end up different)");
+    IfcModelSpec two = Model();
+    Find(two, "C1")->parameters.push_back({"IfcGUID", kA});
+    Find(two, "C1")->parameters.push_back({"IfcGUID", kB});
+    std::vector<std::string> rt;
+    const File ft = Parse(WriteIfc4(two, &rt));
+    d8test::Check(IdOf(ft, "C1") == kA && rt.empty(), "guid u1: with two IfcGUID parameters on one element the first one is the GlobalId");
+    IfcModelSpec twobad = Model();
+    Find(twobad, "C1")->parameters.push_back({"IfcGUID", "bad"});
+    Find(twobad, "C1")->parameters.push_back({"IfcGUID", kB});
+    const File ftb = Parse(WriteIfc4(twobad));
+    d8test::Check(IdOf(ftb, "C1") != kB && IfcGuidIsValid(IdOf(ftb, "C1")), "guid u3: when the first of two IfcGUID parameters is invalid the second does not stand in for it");
+  }
+
   // u9: hidden elements and the model's switches.
   IfcModelSpec h = Model();
   Find(h, "W1")->visible = false;
@@ -195,6 +241,13 @@ D8_EXTRA_TEST(Sq12InteropIfcStoredGuid) {
   d8test::Check(n == 5 && !Param(*Find(h, "W1")).empty() && h.visible_only && h.split_multistorey, "guid u9: a hidden element gets its id too, and the switches of the model stay as they were");
   const File fh = Parse(WriteIfc4(h));
   d8test::Check(ElementId(fh.ents, "W1") == -1 && IdOf(fh, "W2") == Param(*Find(h, "W2")), "guid u9: the visible-only export leaves the hidden element out and keeps the ids of the others");
+  {
+    const File all = Parse(WriteIfc4(Model()));  // the uncut export with every element shown: the ids that must have been stored
+    bool same = true;
+    for (const IfcStoreySpec& st : h.storeys)
+      for (const IfcElementSpec& e : st.elements) same = same && Param(e) == IdOf(all, e.name);
+    d8test::Check(same, "guid u9: the stored ids of the five elements, the hidden one included, are the ids of the export with everything shown");
+  }
 
   // u9: a wall that crosses the storey at 3.0 (z 0 to 6, listed in the storey at 3.0) is cut in two by the export with split_multistorey and its lower piece moves to
   // the storey at 0, which shifts the positions (and so the generated ids) of the elements after it; the ids are stored for the elements of the model, the ones a full

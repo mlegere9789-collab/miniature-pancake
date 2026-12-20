@@ -27,7 +27,7 @@
 //  m4 the conversion from a survey point with a scale (millimetre model, metre map, scale 0.001) and rotation 90 degrees has the closed-form values
 //     Eastings = 99, Northings = 198, OrthogonalHeight = 49.5 and abscissa 0, ordinate 1;
 //  m5 the file without a georeference (default) and with enabled = false has no IfcProjectedCRS and no IfcMapConversion (negative control);
-//  m6 refusals, each reported and writing neither entity: no CRS name, scale 0, scale negative, a non-finite easting;
+//  m6 refusals, each reported and writing neither entity: no CRS name, scale 0, scale negative, and each of the six numbers (easting, northing, height, axis abscissa, axis ordinate, scale) non-finite on its own;
 //  m7 IFC2x3 writes neither entity and says so in the report;
 //  m9 the six numbers of the conversion read back as exactly the doubles that were set (not rounded to 12 digits: 5.4e6 m needs more);
 //  m8 the output keeps the entity count of the writer elsewhere: with the georeference the file has exactly two more entities than without.
@@ -232,6 +232,26 @@ D8_EXTRA_TEST(Sq12InteropIfcGeorefMapConversion) {
   g = good;
   g.eastings = std::numeric_limits<double>::quiet_NaN();
   refused(g, "georef m6: a non-finite easting is refused");
+  // Every one of the six numbers of the conversion must be finite (each refused alone, the other five finite).
+  const double kNaN = std::numeric_limits<double>::quiet_NaN(), kInf = std::numeric_limits<double>::infinity();
+  g = good;
+  g.northings = kNaN;
+  refused(g, "georef m6: a non-finite northing is refused");
+  g = good;
+  g.orthogonal_height = kInf;
+  refused(g, "georef m6: a non-finite height is refused");
+  g = good;
+  g.x_axis_abscissa = kNaN;
+  refused(g, "georef m6: a non-finite axis abscissa is refused");
+  g = good;
+  g.x_axis_ordinate = -kInf;
+  refused(g, "georef m6: a non-finite axis ordinate is refused");
+  g = good;
+  g.scale = kInf;
+  refused(g, "georef m6: an infinite scale is refused");
+  g = good;
+  g.eastings = kInf;
+  refused(g, "georef m6: an infinite easting is refused");
   // The accepted neighbour of the refusals (negative control): scale 1e-9 is positive and written.
   g = good;
   g.scale = 1e-9;
