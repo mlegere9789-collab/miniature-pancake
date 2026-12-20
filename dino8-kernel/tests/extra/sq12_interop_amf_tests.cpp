@@ -268,6 +268,8 @@ D8_EXTRA_TEST(Sq12InteropAmfUnitsAndRefusals) {
       {"", 1.0, UnitSystem::Millimeters, "no attribute"},
       {" version=\"1.1\" unit = 'inch' ", 25.4, UnitSystem::Inches, "single quotes, spaces, other attribute first"},
       {" xunit=\"inch\"", 1.0, UnitSystem::Millimeters, "xunit is not the unit attribute"},
+      {" unit \"inch\"", 1.0, UnitSystem::Millimeters, "a unit word without the = is no unit attribute"},
+      {" unit inch", 1.0, UnitSystem::Millimeters, "an unquoted unit word is no unit attribute"},
   };
   for (const U& u : us) {
     Mesh m;

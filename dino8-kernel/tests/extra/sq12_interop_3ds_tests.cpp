@@ -248,6 +248,10 @@ D8_EXTRA_TEST(Sq12Interop3dsReadForms) {
   // r2: the last vertex.
   Mesh last;
   d8test::Check(Load(File(Object("a", Verts(v) + Faces({{3, 3, 3}, {0, 1, 3}}))), last) == Result::Ok && last.raw().m_F.Count() == 2 && last.raw().m_F[0].vi[0] == 3, "3ds r2: a face that names the last vertex (n - 1) is accepted");
+  // r2b: the VERTICES chunk is the very last thing in the file (FACES first): its last float ends at the end of the file and is still read.
+  Mesh tail;
+  d8test::Check(Load(File(Object("a", Faces(f) + Verts(v))), tail) == Result::Ok && tail.raw().m_V.Count() == 4 && tail.raw().m_V[3].z == 1.0f && tail.raw().m_V[3].x == 0.0f && tail.raw().m_V[1].x == 1.0f && tail.raw().m_F.Count() == 4,
+                "3ds r2: a file that ends with the last float of the VERTICES chunk loads with all its numbers");
 }
 
 D8_EXTRA_TEST(Sq12Interop3dsRefusals) {

@@ -37,7 +37,7 @@
 //  a5 refusals of the unit-aware loader: meter "abc", "0", "-1", "inf", up_axis W_UP, target UnitSystem::None, a scaled coordinate beyond float (3e38
 //     with meter 1000 read in meters).
 // Clauses of Sq12InteropColladaRefusals (the plain loader fails; each with an accepted neighbour as negative control): no float_array, a count of numbers
-// not divisible by 3, a nan or inf or 1e39 coordinate, a non-numeric coordinate, a polylist index -1 or equal to the vertex count, a vcount below 3, a vcount
+// not divisible by 3, a nan or inf or 1e39 coordinate, a non-numeric coordinate, a polylist index -1, equal to the vertex count or not a number, a vcount below 3, a vcount
 // list longer than p, p longer than the vcounts, no polylist or triangles, a triangles element whose p is not divisible by 3, empty and missing files;
 // and the accepted forms: a `triangles` element, a polylist with a pentagon (fan of three triangles).
 // ============================================================================================================================================
@@ -376,6 +376,7 @@ D8_EXTRA_TEST(Sq12InteropColladaRefusals) {
   bad(Dae(asset, "0 0 0  x 0 0  0 1 0", kTri), "collada f1: a coordinate that is not a number is refused");
   bad(Dae(asset, pos, poly("3", "0 1 -1")), "collada f1: a polylist index -1 is refused");
   bad(Dae(asset, pos, poly("3", "0 1 3")), "collada f1: a polylist index equal to the vertex count is refused");
+  bad(Dae(asset, pos, poly("3", "0 one 2")), "collada f1: a polylist index that is not a number is refused");
   bad(Dae(asset, pos, poly("2", "0 1")), "collada f1: a vcount of 2 is refused");
   bad(Dae(asset, pos, poly("3 3", "0 1 2")), "collada f1: vcounts that need more indices than p holds are refused");
   bad(Dae(asset, pos, poly("3", "0 1 2 0")), "collada f1: indices left over after the last vcount are refused");

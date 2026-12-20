@@ -251,6 +251,7 @@ D8_EXTRA_TEST(Sq12InteropVrmlRefusals) {
   bad(Vrml(kPts3, "0 1 2"), "vrml f1: a run that is not closed by -1 is refused");
   bad(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0 0 1 0 ] }"), "vrml f1: a Color list with fewer entries than vertices (a per-face list) is refused");
   bad(Vrml(kPts3, "0 1 2 -1", "color Color { }"), "vrml f1: a Color node without color [ is refused");
+  bad(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0, 0 1 0, 0 0 1"), "vrml f1: a color list that is never closed by ] is refused");
   bad(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0, 0 1 0, 0 0 1, 5 ] }"), "vrml f1: a Color list with 10 numbers for 3 vertices is refused");
   { Mesh m; d8test::Check(Load(Vrml(kPts3, "0 1 2 -1", "color Color { color [ 1 0 0, 0 1 0, 0 0 1 ] }"), m) == Result::Ok && m.HasVertexColors(), "vrml f1: a Color list with one entry per vertex is accepted (negative control)"); }
   bad("", "vrml f1: an empty file is refused");
