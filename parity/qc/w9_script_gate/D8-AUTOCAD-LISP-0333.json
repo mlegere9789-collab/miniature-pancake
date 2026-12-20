@@ -1,0 +1,144 @@
+{
+ "label": "r0333",
+ "tests": [
+  "Sq9ScriptLisp0333FilenameMktemp"
+ ],
+ "ranges": "cov:108-126,2863-2891,2932-2934",
+ "seed": 1,
+ "killed": 23,
+ "survived": 2,
+ "compile_failed": 7,
+ "survivors": [
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  },
+  {
+   "line": 2879,
+   "new_line": "      if (dot != std::string::npos && dot > 1) { pat_ext = stem.substr(dot); stem.erase(dot); }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "if (dot != std::string::npos && dot > 0) { pat_ext = stem.substr(dot); stem.erase(dot); }"
+  }
+ ],
+ "kills": [
+  {
+   "line": 2867,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2873,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2866,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2872,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2880,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2864,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2876,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2887,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp (timeout)"
+  },
+  {
+   "line": 2871,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2869,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2888,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2874,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2884,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp (timeout)"
+  },
+  {
+   "line": 2879,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2866,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 109,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2872,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2880,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2864,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2876,
+   "operator": "arith",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2887,
+   "operator": "break-continue",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  },
+  {
+   "line": 2881,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0333FilenameMktemp"
+  }
+ ]
+}

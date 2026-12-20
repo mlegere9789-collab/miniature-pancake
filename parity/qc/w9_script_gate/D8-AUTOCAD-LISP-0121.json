@@ -1,0 +1,47 @@
+{
+ "label": "r0121",
+ "tests": [
+  "Sq9ScriptLisp0121Atan"
+ ],
+ "ranges": "cov:108-126,1760-1763",
+ "seed": 1,
+ "killed": 5,
+ "survived": 1,
+ "compile_failed": 3,
+ "survivors": [
+  {
+   "line": 112,
+   "new_line": "  if (!IsNum(v)) Fail(std::string(\"bad argument type: numberp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (!IsNum(v)) Fail(std::string(\"bad argument type: numberp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1761,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0121Atan"
+  },
+  {
+   "line": 1762,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0121Atan"
+  },
+  {
+   "line": 113,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0121Atan"
+  },
+  {
+   "line": 1761,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0121Atan"
+  },
+  {
+   "line": 109,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0121Atan"
+  }
+ ]
+}

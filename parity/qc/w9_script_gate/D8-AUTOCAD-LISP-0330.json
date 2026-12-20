@@ -1,0 +1,67 @@
+{
+ "label": "r0330",
+ "tests": [
+  "Sq9ScriptLisp0330FilenameBase"
+ ],
+ "ranges": "cov:108-126,1372-1380,1520-1528",
+ "seed": 1,
+ "killed": 9,
+ "survived": 1,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1522,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1377,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1526,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1521,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1524,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1521,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1526,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  },
+  {
+   "line": 1524,
+   "operator": "arith",
+   "killed_by": "Sq9ScriptLisp0330FilenameBase"
+  }
+ ]
+}

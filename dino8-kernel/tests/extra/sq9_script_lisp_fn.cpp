@@ -472,6 +472,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0291Subst) {
   ExpectPrinted(in, row, "(subst 9 '(1 2) '((1 2) 3 (1 3)))", "(9 3 (1 3))");   // a list that differs in its last element only is not the old item
   ExpectPrinted(in, row, "(subst 9 '(1 2) '((1 2 0) 3))", "((1 2 0) 3)");     // nor is a longer list
   ExpectNil(in, row, "(subst 'x 'a nil)");
+  ExpectPrinted(in, row, "(subst 'x nil '(a b))", "(A B)");   // no element is nil, so none is replaced
+  ExpectPrinted(in, row, "(subst 'x nil '(a nil b))", "(A X B)");
   ExpectPrinted(in, row, "(subst \"new\" \"old\" '(\"old\" \"keep\" \"old\"))", "(\"new\" \"keep\" \"new\")");
   ExpectPrinted(in, row, "(subst 'x 'a '(a))", "(X)");
   ExpectPrinted(in, row, "(subst 'x 'a '(b a))", "(B X)");

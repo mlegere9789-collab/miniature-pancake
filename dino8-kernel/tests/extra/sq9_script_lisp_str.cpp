@@ -34,7 +34,7 @@ std::string FileCaseOf(const std::string& s) {
 //   ""/"*" T, ""/"?" nil, "abc"/"*c" T, "*d" nil, "a*" T, "a*c" T, "ac"/"a*c" T, "*b*" T, "*d*" nil, "a**c" T, "*a*b*c*" T, "*c*a*" nil (order);  "abc"/"ab" nil, "bc" nil (the whole string);
 //   sets: "b"/"[abc]" T, "d" nil, "d"/"[~abc]" T, "a"/"[~abc]" nil, "m"/"[a-z]" T, "M"/"[a-z]" nil, "5"/"[0-9]" T, "a"/"[0-9]" nil, "x"/"[~a-c]" T, "b"/"[~a-c]" nil, "a"/"[a-]" is not asserted;
 //   "ab5"/"[a-c]*[0-9]" T, "ab"/"[a-c]*[0-9]" nil;  escape: "a*c"/"a`*c" T, "abc"/"a`*c" nil, "a?c"/"a`?c" T, "abc"/"a`?c" nil, "a#c"/"a`#c" T, "a1c"/"a`#c" nil, "a`c"/"a``c" T;
-//   lists: "abc"/"xyz,abc" T, "xyz,ab" nil, "xyz,a*" T, "a*,xyz" T, "x,y,abc" T, "x,y,z" nil, "b"/"x,b,y" T (the middle alternative), "abc"/"x,abc,y" T, "abc"/"x,ab,y" nil;  a negated alternative: "abc"/"~x*" T, "~a*" nil;  "a~b"/"a~b" T (the tilde is only special first), "a~b"/"a~c" nil.
+//   lists: "abc"/"xyz,abc" T, "xyz,ab" nil, "xyz,a*" T, "a*,xyz" T, "x,y,abc" T, "x,y,z" nil, "b"/"x,b,y" T (the middle alternative), "abc"/"x,abc,y" T, "abc"/"x,ab,y" nil, "c"/"[ab],c" T (a comma after a closed set splits), "d"/"[ab],c" nil, "]"/"[abc]" nil, "]"/"[~abc]" T;  a negated alternative: "abc"/"~x*" T, "~a*" nil;  "a~b"/"a~b" T (the tilde is only special first), "a~b"/"a~c" nil.
 D8_EXTRA_TEST(Sq9ScriptLisp0374Wcmatch) {
   Interp in;
   const char* row = "LISP-0374 wcmatch";
@@ -50,7 +50,7 @@ D8_EXTRA_TEST(Sq9ScriptLisp0374Wcmatch) {
       {"5", "[0-9]", true}, {"a", "[0-9]", false}, {"x", "[~a-c]", true}, {"b", "[~a-c]", false}, {"a", "[a-c]", true}, {"c", "[a-c]", true}, {"d", "[a-c]", false},
       {"ab5", "[a-c]*[0-9]", true}, {"ab", "[a-c]*[0-9]", false},
       {"a*c", "a`*c", true}, {"abc", "a`*c", false}, {"a?c", "a`?c", true}, {"abc", "a`?c", false}, {"a#c", "a`#c", true}, {"a1c", "a`#c", false}, {"a`c", "a``c", true},
-      {"abc", "xyz,abc", true}, {"abc", "xyz,ab", false}, {"abc", "xyz,a*", true}, {"abc", "a*,xyz", true}, {"abc", "x,y,abc", true}, {"b", "x,b,y", true}, {"abc", "x,abc,y", true}, {"abc", "x,ab,y", false}, {"abc", "x,y,z", false},
+      {"abc", "xyz,abc", true}, {"abc", "xyz,ab", false}, {"abc", "xyz,a*", true}, {"abc", "a*,xyz", true}, {"abc", "x,y,abc", true}, {"b", "x,b,y", true}, {"c", "[ab],c", true}, {"b", "[ab],c", true}, {"d", "[ab],c", false}, {"]", "[abc]", false}, {"]", "[~abc]", true}, {"abc", "x,abc,y", true}, {"abc", "x,ab,y", false}, {"abc", "x,y,z", false},
       {"abc", "~x*", true}, {"abc", "~a*", false}, {"a~b", "a~b", true}, {"a~b", "a~c", false},
       {"7", "#", true}, {"x", "#", false}, {"x", "@", true}, {"7", "@", false}, {"7", ".", false}, {"-", ".", true}, {"x", "?", true},
   };
