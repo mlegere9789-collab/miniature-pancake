@@ -25,7 +25,7 @@
 //  m1 `set <name>: <kinds>` with kinds `*` or a comma list of wall slab column beam, followed by `<property> = <label|real> <parameter>` lines;
 //  m2 an element of a mapped kind gets one property set per set holding the properties whose parameter it has, in the mapping's order;
 //  m3 a label becomes IfcLabel with the parameter's text, a real becomes IfcReal with the parameter read as a number;
-//  m4 a real whose text is not a number is left out and reported by element and parameter;
+//  m4 a real whose text is not a number (also "12.5kN", a number followed by text) is left out and reported by element and parameter;
 //  m5 a set that ends up with no property is not added; an element of another kind gets nothing from the set;
 //  m6 property sets the element already has stay in front;
 //  m7 `*` maps every kind;
@@ -270,12 +270,14 @@ D8_EXTRA_TEST(Sq10InteropIfcPropertyMapping) {
   w1.parameters = {{"FireRating", "EI60"}, {"LoadKN", "12.5"}, {"Mark", "W-01"}, {"Unmapped", "zzz"}};
   s1.parameters = {{"FireRating", "REI90"}, {"LoadKN", "abc"}, {"Mark", "S-1"}};
   c1.parameters = {{"FireRating", "X"}, {"LoadKN", "7"}, {"Mark", "C-1"}};  // column: the first set does not apply
+  IfcElementSpec s2 = Elem(IfcElementKind::Slab, "S2", 6, 4, 0.25);
+  s2.parameters = {{"FireRating", "REI60"}, {"LoadKN", "12.5kN"}, {"Mark", "S-2"}};  // a number followed by text is not a number
   w2.parameters = {{"LoadKN", "3"}};                                       // no Mark: Pset_All gets no property
   IfcPropertySetSpec own;
   own.name = "Own";
   own.properties = {{"K", "v", false, 0}};
   w2.property_sets = {own};
-  st.elements = {w1, s1, c1, b1, w2};
+  st.elements = {w1, s1, c1, b1, w2, s2};
   m.storeys = {st};
   std::vector<std::string> report;
   IfcApplyPropertyMapping(m, sets, &report);
@@ -290,8 +292,12 @@ D8_EXTRA_TEST(Sq10InteropIfcPropertyMapping) {
   const IfcElementSpec& rs1 = m.storeys[0].elements[1];
   d8test::Check(rs1.property_sets.size() == 2 && rs1.property_sets[0].properties.size() == 1 && rs1.property_sets[0].properties[0].name == "Fire rating" && rs1.property_sets[0].properties[0].text == "REI90",
                 "mapping: S1's Load (text 'abc') is left out, its Fire rating stays (m4)");
-  d8test::Check(report.size() == 1 && report[0].find("'S1'") != std::string::npos && report[0].find("'LoadKN'") != std::string::npos && report[0].find("'Load'") != std::string::npos,
-                "mapping: exactly one report line, naming S1, the parameter LoadKN and the property Load (m4)");
+  d8test::Check(report.size() == 2 && report[0].find("'S1'") != std::string::npos && report[0].find("'LoadKN'") != std::string::npos && report[0].find("'Load'") != std::string::npos &&
+                    report[1].find("'S2'") != std::string::npos && report[1].find("'LoadKN'") != std::string::npos,
+                "mapping: exactly two report lines: S1 (text 'abc') and S2 (text '12.5kN'), each naming the parameter LoadKN and the property Load (m4)");
+  const IfcElementSpec& rs2 = m.storeys[0].elements[5];
+  d8test::Check(rs2.property_sets.size() == 2 && rs2.property_sets[0].properties.size() == 1 && rs2.property_sets[0].properties[0].name == "Fire rating" && rs2.property_sets[0].properties[0].text == "REI60",
+                "mapping: S2's Load ('12.5kN' is not a number) is left out, its Fire rating stays (m4)");
   const IfcElementSpec& rc1 = m.storeys[0].elements[2];
   d8test::Check(rc1.property_sets.size() == 1 && rc1.property_sets[0].name == "Pset_All" && rc1.property_sets[0].properties[0].text == "C-1", "mapping: the column gets only Pset_All (m5, m7)");
   d8test::Check(m.storeys[0].elements[3].property_sets.empty(), "mapping: the beam without parameters gets no property set (m5)");
@@ -309,7 +315,7 @@ D8_EXTRA_TEST(Sq10InteropIfcPropertyMapping) {
                 "mapping: W1 in the file: Pset_FireData {Fire rating IfcLabel('EI60'), Load IfcReal(12.5)} and Pset_All {Mark IfcLabel('W-01')} (m8)");
   const PsetList p2 = PsetsOf(fe, ElementId(fe, "W2"));
   d8test::Check(p2.size() == 2 && p2[0].first == "Own" && p2[1].first == "Pset_FireData" && p2[1].second.size() == 1 && p2[1].second[0].second == "IFCREAL(3.)", "mapping: W2 in the file: Own, then Pset_FireData {Load IfcReal(3.)} (m6, m8)");
-  d8test::Check(Count(fe, "IFCPROPERTYSET") == 2 + 2 + 1 + 0 + 2, "mapping: the file has 7 property sets in all: W1 2, S1 2, C1 1, B1 0, W2 2 (m5, m8)");
+  d8test::Check(Count(fe, "IFCPROPERTYSET") == 2 + 2 + 1 + 0 + 2 + 2, "mapping: the file has 9 property sets in all: W1 2, S1 2, C1 1, B1 0, W2 2, S2 2 (m5, m8)");
 
   // Negative control: the same elements without a mapping have no sets from it.
   IfcModelSpec plain;
