@@ -274,7 +274,6 @@ void AddSets() {
       const std::vector<Value>& l = c.List(0);
       const int size = std::max(1, c.Int(1));
       int branch = 0;
-      c.outputs.resize(1);
       for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {
         for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {
           std::vector<int> p = c.path; p.push_back(branch);

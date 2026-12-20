@@ -114,6 +114,15 @@ D8_EXTRA_TEST(Sq11FlowCheckerTextureCellParity) {
     Chk(ca.kind == Kind::Colour && ca.colour.r == 0.8f && ca.colour.g == 0.8f && ca.colour.b == 0.8f && cb.kind == Kind::Colour && cb.colour.r == 0.2f && cb.colour.g == 0.2f && cb.colour.b == 0.2f,
         "the default Color1 is 0.8 grey (cell 0) and the default Color2 is 0.2 grey (cell 1)");
   }
+  {  // a Scale that is not a number counts as the default 5: x = 0.19 is cell floor(0.95) = 0 (even, Factor 1; a Scale of 6 would give cell 1), x = 0.2 is cell 1 (odd, Factor 0)
+    for (double x : {0.19, 0.2}) {
+      Rig r("Checker Texture");
+      r.Set(0, P(x, 0, 0));
+      r.Set(1, T("not a number"));
+      r.Solve();
+      Chk(r.node->error.empty() && r.Items(1).size() == 1 && r.Num(1) == (x < 0.195 ? 1.0 : 0.0), "a text as Scale acts as Scale 5: x = " + std::to_string(x) + " gives Factor " + std::to_string(x < 0.195 ? 1 : 0));
+    }
+  }
   {  // non-finite scale or position is refused
     Rig r("Checker Texture");
     r.Set(1, N(std::nan("")));

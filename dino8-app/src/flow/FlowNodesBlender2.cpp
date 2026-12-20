@@ -12,6 +12,7 @@
 #include <cmath>
 #include <functional>
 #include <map>
+#include <numeric>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -532,7 +533,7 @@ void AddMeshOps() {
       const double dist = std::max(1e-12, c.Num(1, 0.001));
       const int n = static_cast<int>(d0.v.size());
       std::vector<int> par(static_cast<size_t>(n));
-      for (int i = 0; i < n; ++i) par[static_cast<size_t>(i)] = i;
+      std::iota(par.begin(), par.end(), 0);
       std::function<int(int)> find = [&](int x) { while (par[static_cast<size_t>(x)] != x) { par[static_cast<size_t>(x)] = par[static_cast<size_t>(par[static_cast<size_t>(x)])]; x = par[static_cast<size_t>(x)]; } return x; };
       std::map<std::array<long long, 3>, std::vector<int>> cells;
       auto cell = [&](const Point3d& p) { return std::array<long long, 3>{static_cast<long long>(std::floor(p.x / dist)), static_cast<long long>(std::floor(p.y / dist)), static_cast<long long>(std::floor(p.z / dist))}; };

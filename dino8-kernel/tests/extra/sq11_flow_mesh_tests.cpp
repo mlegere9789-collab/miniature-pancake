@@ -396,6 +396,18 @@ D8_EXTRA_TEST(Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean) {
     Chk(mq.mesh && mq.mesh->raw().FaceCount() == 1 && mq.mesh->raw().VertexCount() == 4 && mq.mesh->raw().m_F[0].vi[0] != mq.mesh->raw().m_F[0].vi[3] && mq.mesh->raw().m_F[0].vi[2] != mq.mesh->raw().m_F[0].vi[3],
         "a quad none of whose corners weld stays a quad with four distinct corners (the loose fifth point welds into the first corner: 4 vertices)");
   }
+  {  // the default Distance is 0.001, and so is the Distance of an input that is not a number: (0,0,0) and (0.0005,0,0) weld at their mean 0.00025; (1,0,0) and (1.0015,0,0) are 0.0015 apart and stay
+    Solid s; s.name = "default distance"; s.v = {{0, 0, 0}, {0.0005, 0, 0}, {1, 0, 0}, {1.0015, 0, 0}}; s.f = {};
+    for (int variant = 0; variant < 2; ++variant) {
+      Rig r("Merge by Distance");
+      r.Feed(0, L({MeshValue(s)}));
+      if (variant == 1) r.Set(1, T("not a number"));
+      r.Solve();
+      std::vector<ON_3dPoint> v;
+      if (r.Item(0).mesh) for (int i = 0; i < r.Item(0).mesh->raw().VertexCount(); ++i) { const ON_3fPoint q = r.Item(0).mesh->raw().m_V[i]; v.push_back(ON_3dPoint(q.x, q.y, q.z)); }
+      Chk(v.size() == 3 && has(v, 0.00025, 0, 0) == 1 && has(v, 1, 0, 0) == 1 && has(v, 1.0015, 0, 0) == 1, std::string(variant == 0 ? "nothing typed" : "a text as Distance") + ": Distance 0.001 welds the 0.0005 pair at 0.00025 and leaves the 0.0015 pair (3 vertices, got " + std::to_string(v.size()) + ")");
+    }
+  }
   {  // Distance typed in the graph survives save and reload
     Solid s; s.name = "pair"; s.v = {{0, 0, 0}, {0.5, 0, 0}, {5, 0, 0}}; s.f = {};
     Rig r("Merge by Distance");
