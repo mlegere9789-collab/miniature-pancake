@@ -40,6 +40,7 @@ D8_EXTRA_TEST(Sq12DraftingCurrentTextStyle) {
   c2::StyledText t0 = s12::NewText(s, lib, c2::TextUse::Note);
   d8test::Check(Eff(lib, t0, "font") == "Arial" && Eff(lib, t0, "line_spacing") == "1" && Eff(lib, t0, "justification") == "left" && Eff(lib, t0, "color") == "7" && t0.overrides.empty() && t0.use == c2::TextUse::Note,
                 "new text before any choice: Standard (Arial, 1, left, 7)");
+  d8test::Check(Eff(lib, t0, "weight") == "!" && Eff(lib, t0, "") == "!", "a property that styles do not have has no value");
   d8test::Check(lib.Create("NOTES", Def("Courier", 1.5, "center", 3)) && lib.Create("TITLE", Def("Times", 2, "right", 1)), "two styles are created");
   d8test::Check(!lib.Create("notes", Def("Mono", 1, "left", 2)) && !lib.Create("BAD1", Def("", 1, "left", 2)) && !lib.Create("BAD2", Def("A", 0, "left", 2)) && !lib.Create("BAD3", Def("A", -1, "left", 2)) &&
                     !lib.Create("BAD4", Def("A", 1, "top", 2)) && !lib.Create("BAD5", Def("A", 1, "left", 0)) && !lib.Create("BAD6", Def("A", 1, "left", 256)) && !lib.Create("", Def("A", 1, "left", 2)) && !lib.Has("BAD1") && !lib.Has("notes2"),
