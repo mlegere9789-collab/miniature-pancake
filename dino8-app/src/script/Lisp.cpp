@@ -9,6 +9,9 @@
 #include <filesystem>
 #include <set>
 #include <system_error>
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 
 namespace dino8::lisp {
 
@@ -489,6 +492,12 @@ P2 NeedPt2(const char* fn, const Value& v) {
 
 // ---- typed input (getint, getreal, ...) -------------------------------------
 bool IsEnterTok(const std::string& s) { return s.empty() || Lower(s) == "enter" || s == "_Enter"; }
+// The LISPSYS mode: 1 and 2 are the Unicode modes (character codes are code points), anything else, or a host without the variable, is 0 (legacy: one byte per character).
+bool UnicodeMode(Interp& in) {
+  DxfItem d;
+  if (!in.host.getvar || !in.host.getvar("LISPSYS", d)) return false;
+  return d.k == DxfItem::K::Int ? (d.i == 1 || d.i == 2) : d.k == DxfItem::K::Real ? (d.x == 1 || d.x == 2) : false;
+}
 bool IsCancelTok(const std::string& s) { const std::string l = Lower(s); return l == "cancel" || l == "_cancel" || l == "!cancel"; }
 
 // initget keyword definitions: "Yes No"; the leading capitals of a keyword are its shortest abbreviation.
@@ -1377,6 +1386,27 @@ std::string FileCase(std::string s) {
   return s;
 #endif
 }
+
+// A file-name pattern: * stands for any run of characters (also none), ? for exactly one character (a code point, not a byte), every other
+// character for itself. The whole name has to match.
+bool GlobMatch(const std::string& pattern, const std::string& name) {
+  const std::vector<uint32_t> p = Utf8Decode(pattern), n = Utf8Decode(name);
+  size_t pi = 0, ni = 0, star = SIZE_MAX, mark = 0;
+  while (ni < n.size()) {
+    if (pi < p.size() && p[pi] == '*') { star = pi++; mark = ni; }
+    else if (pi < p.size() && (p[pi] == '?' || p[pi] == n[ni])) { ++pi; ++ni; }
+    else if (star != SIZE_MAX) { pi = star + 1; ni = ++mark; }
+    else return false;
+  }
+  while (pi < p.size() && p[pi] == '*') ++pi;
+  return pi == p.size();
+}
+// True when the owner may not write the file (a read-only file).
+bool IsReadOnlyFile(const std::filesystem::path& p) {
+  std::error_code ec;
+  const auto perms = std::filesystem::status(p, ec).permissions();
+  return !ec && (perms & std::filesystem::perms::owner_write) == std::filesystem::perms::none;
+}
 std::map<std::string, Value>& Blackboard() { static std::map<std::string, Value> bb; return bb; }
 
 const std::string& NeedSymName(const char* fn, const Value& v) {
@@ -1588,7 +1618,7 @@ struct Builtins {
   }
 
   static Value Arith(const char* name, char op, List& a) {
-    if (a.empty()) { if (op == '+') return Int(0); if (op == '*') return Int(1); Fail(std::string("too few arguments to ") + name); }
+    if (a.empty()) { if (op == '+' || op == '/') return Int(0); if (op == '*') return Int(1); Fail(std::string("too few arguments to ") + name); }
     for (const Value& v : a) NeedNum(name, v);
     bool all_int = std::all_of(a.begin(), a.end(), [](const Value& v) { return v.t == Value::T::Int; });
     if (all_int) {
@@ -1620,6 +1650,7 @@ struct Builtins {
   }
 
   static Value Cmp(const char* name, List& a, int kind) {
+    if (a.size() == 1 && kind == 0) return True();   // (= x) is T: nothing to differ from
     if (a.size() < 2) Fail(std::string("too few arguments to ") + name);
     for (size_t k = 0; k + 1 < a.size(); ++k) {
       const Value& x = a[k];
@@ -1905,7 +1936,10 @@ struct Builtins {
       const List& p = NeedList("polar", a[0]);
       if (p.size() < 2) Fail("bad point argument");
       const double ang = NeedNum("polar", a[1]), d = NeedNum("polar", a[2]);
-      return MakeList({Real(NeedNum("polar", p[0]) + d * std::cos(ang)), Real(NeedNum("polar", p[1]) + d * std::sin(ang)), p.size() > 2 ? p[2] : Real(0)});
+      // The result has the dimension of the point given: (x y) gives (x' y'); (x y z) keeps z.
+      List out{Real(NeedNum("polar", p[0]) + d * std::cos(ang)), Real(NeedNum("polar", p[1]) + d * std::sin(ang))};
+      if (p.size() > 2) out.push_back(p[2]);
+      return MakeList(out);
     };
     // strings
     t["strcat"] = [](Interp&, List& a) { std::string s; for (const Value& v : a) s += NeedStr("strcat", v); return Str(s); };
@@ -2069,8 +2103,11 @@ struct Builtins {
     t["ssname"] = [](Interp&, List& a) {
       NeedArgs("ssname", a, 2, 2);
       const List& l = NeedList("ssname", a[0]);
-      if (a[1].t != Value::T::Int || a[1].i < 0) Fail("bad argument type: index in ssname");
-      return static_cast<size_t>(a[1].i) < l.size() ? l[static_cast<size_t>(a[1].i)] : Nil();
+      // The index is an integer or a real (a real reaches the positions past 32,767); a negative index or one past the end gives nil.
+      if (!IsNum(a[1])) Fail("bad argument type: index in ssname");
+      const double ix = D(a[1]);
+      if (ix < 0 || ix >= static_cast<double>(l.size())) return Nil();
+      return l[static_cast<size_t>(ix)];
     };
     // (ssadd) a new empty set; (ssadd e) a set holding e; (ssadd e ss) adds e to ss IN PLACE and returns ss.
     t["ssadd"] = [](Interp& in, List& a) {
@@ -2157,15 +2194,24 @@ struct Builtins {
     t["getkword"] = [](Interp& in, List& a) { return GetTyped(in, "getkword", a, 'k'); };
     t["getstring"] = [](Interp& in, List& a) { return GetTyped(in, "getstring", a, 's'); };
     // strings and characters
-    t["chr"] = [](Interp&, List& a) {
+    // (chr code): LISPSYS 1 and 2 take a Unicode code point 1..65536 and give its character (UTF-8); LISPSYS 0 (legacy) takes 1..255 and gives that one byte.
+    t["chr"] = [](Interp& in, List& a) {
       NeedArgs("chr", a, 1, 1);
-      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 255) Fail("bad argument type: character code 1..255 in chr");
-      return Str(std::string(1, static_cast<char>(a[0].i)));
+      const bool uni = UnicodeMode(in);
+      const long long hi = uni ? 65536 : 255;
+      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > hi) Fail(std::string("bad argument type: character code 1..") + (uni ? "65536" : "255") + " in chr");
+      if (!uni) return Str(std::string(1, static_cast<char>(a[0].i)));
+      std::string s;
+      Utf8Append(s, static_cast<uint32_t>(a[0].i));
+      return Str(s);
     };
-    t["ascii"] = [](Interp&, List& a) {
+    // (ascii string): the code of the first character, 0 for the empty string; a code point under LISPSYS 1 and 2, the first byte under LISPSYS 0.
+    t["ascii"] = [](Interp& in, List& a) {
       NeedArgs("ascii", a, 1, 1);
       const std::string& s = NeedStr("ascii", a[0]);
-      return Int(s.empty() ? 0 : static_cast<unsigned char>(s[0]));
+      if (s.empty()) return Int(0);
+      if (UnicodeMode(in)) return Int(Utf8Decode(s)[0]);
+      return Int(static_cast<unsigned char>(s[0]));
     };
     t["subst"] = [](Interp&, List& a) {
       NeedArgs("subst", a, 3, 3);
@@ -2574,6 +2620,155 @@ struct Builtins {
       std::fclose(src);
       std::fclose(dst);
       return Int(n);
+    };
+    // (acet-file-cwd): the process's current working directory.
+    t["acet-file-cwd"] = [](Interp&, List& a) {
+      NeedArgs("acet-file-cwd", a, 0, 0);
+      std::error_code ec;
+      const std::filesystem::path p = std::filesystem::current_path(ec);
+      return ec ? Nil() : Str(p.string());
+    };
+    // (acet-file-chdir dir): makes dir the working directory and returns its expanded full path; nil (the directory is not changed) when there is no such directory.
+    t["acet-file-chdir"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-chdir", a, 1, 1);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path dir = in.ResolvePath(NeedStr("acet-file-chdir", a[0]));
+      if (!fs::is_directory(dir, ec)) return Nil();
+      fs::current_path(dir, ec);
+      if (ec) return Nil();
+      return Str(fs::current_path(ec).string());
+    };
+    // (acet-file-copy source destination [force]): T when the copy was made. An existing destination is replaced only when force is not nil, and a
+    // read-only destination never; nil when nothing was copied (no such source, a directory as source, a destination that cannot be written).
+    t["acet-file-copy"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-copy", a, 2, 3);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path from = in.ResolvePath(NeedStr("acet-file-copy", a[0])), to = in.ResolvePath(NeedStr("acet-file-copy", a[1]));
+      const bool force = a.size() == 3 && Truthy(a[2]);
+      if (!fs::is_regular_file(from, ec)) return Nil();
+      if (fs::exists(to, ec)) {
+        if (!force || fs::is_directory(to, ec) || IsReadOnlyFile(to)) return Nil();
+      }
+      std::FILE* src = std::fopen(from.string().c_str(), "rb");
+      if (!src) return Nil();
+      std::FILE* dst = std::fopen(to.string().c_str(), "wb");
+      if (!dst) { std::fclose(src); return Nil(); }
+      bool ok = true;
+      char buf[4096];
+      size_t got;
+      while ((got = std::fread(buf, 1, sizeof buf, src)) > 0) if (std::fwrite(buf, 1, got, dst) != got) ok = false;
+      std::fclose(src);
+      if (std::fclose(dst) != 0) ok = false;
+      return Bool(ok);
+    };
+    // (acet-file-remove spec [force]): deletes every file whose name matches the wildcard spec (a directory part is allowed; * and ? in the file name) and
+    // returns how many it deleted. Read-only files are deleted only when force is not nil; directories are never deleted.
+    t["acet-file-remove"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-remove", a, 1, 2);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const std::string spec = NeedStr("acet-file-remove", a[0]);
+      const bool force = a.size() == 2 && Truthy(a[1]);
+      const size_t sep = LastSep(spec);
+      const std::string pattern = sep == std::string::npos ? spec : spec.substr(sep + 1);
+      const std::string dirpart = sep == std::string::npos ? std::string() : spec.substr(0, sep == 0 ? 1 : sep);
+      const fs::path dir = dirpart.empty() ? fs::path(in.ResolvePath(".")) : fs::path(in.ResolvePath(dirpart));
+      long long n = 0;
+      std::vector<fs::path> hits;
+      for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
+        std::error_code e2;
+        if (!it->is_regular_file(e2)) continue;
+        if (GlobMatch(pattern, it->path().filename().string())) hits.push_back(it->path());
+      }
+      for (const fs::path& f : hits) {
+        if (!force && IsReadOnlyFile(f)) continue;
+        if (force && IsReadOnlyFile(f)) fs::permissions(f, fs::perms::owner_write, fs::perm_options::add, ec);
+        if (fs::remove(f, ec) && !ec) ++n;
+      }
+      return Int(n);
+    };
+    // (acet-sys-command cmd): runs the command line in the system shell, waits for it and returns its exit code; -1 when the shell cannot be started or
+    // the command is cut short by a signal.
+    t["acet-sys-command"] = [](Interp& in, List& a) {
+      NeedArgs("acet-sys-command", a, 1, 1);
+      const std::string& cmd = NeedStr("acet-sys-command", a[0]);
+      in.FlushOutput();
+      const int rc = std::system(cmd.c_str());
+      if (rc == -1) return Int(-1);
+#ifdef _WIN32
+      return Int(rc);
+#else
+      return WIFEXITED(rc) ? Int(WEXITSTATUS(rc)) : Int(-1);
+#endif
+    };
+    // (vl-directory-files [directory [pattern [mode]]]): the names (no path) of the entries of the directory (the working directory when omitted or nil) that match the
+    // file-name pattern (* and ?; default every name), sorted; mode -1 lists only directories, 1 only files, 0 or nil both. nil when nothing matches or there is no such directory.
+    t["vl-directory-files"] = [](Interp& in, List& a) {
+      NeedArgs("vl-directory-files", a, 0, 3);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const std::string dirname = a.size() > 0 && !IsNil(a[0]) ? NeedStr("vl-directory-files", a[0]) : std::string();
+      const std::string pattern = a.size() > 1 && !IsNil(a[1]) ? NeedStr("vl-directory-files", a[1]) : std::string("*");
+      long long mode = 0;
+      if (a.size() > 2 && !IsNil(a[2])) mode = NeedWhole("vl-directory-files", a[2]);
+      if (mode != -1 && mode != 0 && mode != 1) Fail("bad argument value: vl-directory-files mode must be -1, 0 or 1");
+      const fs::path dir = dirname.empty() ? fs::current_path(ec) : fs::path(in.ResolvePath(dirname));
+      std::vector<std::string> names;
+      for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
+        std::error_code e2;
+        const bool isdir = it->is_directory(e2);
+        if (mode == -1 && !isdir) continue;
+        if (mode == 1 && isdir) continue;
+        const std::string name = it->path().filename().string();
+        if (GlobMatch(pattern, name)) names.push_back(name);
+      }
+      std::sort(names.begin(), names.end());
+      List out;
+      for (const std::string& n : names) out.push_back(Str(n));
+      return MakeList(out);
+    };
+    // (setenv name value): sets the environment variable of this process and returns value.
+    t["setenv"] = [](Interp&, List& a) {
+      NeedArgs("setenv", a, 2, 2);
+      const std::string& name = NeedStr("setenv", a[0]);
+      const std::string& value = NeedStr("setenv", a[1]);
+      if (name.empty() || name.find('=') != std::string::npos) Fail("bad argument value: setenv needs a variable name without '='");
+#ifdef _WIN32
+      if (_putenv_s(name.c_str(), value.c_str()) != 0) Fail("setenv: the variable could not be set");
+#else
+      if (::setenv(name.c_str(), value.c_str(), 1) != 0) Fail("setenv: the variable could not be set");
+#endif
+      return a[1];
+    };
+    // (gc): collects unused memory. Values are reference counted here, so nothing is left to collect; always returns nil.
+    t["gc"] = [](Interp&, List& a) { NeedArgs("gc", a, 0, 0); return Nil(); };
+    // (defun-q-list-ref 'name): the definition of a function made with defun-q (or defun) as the list (parameters [/ locals] body...); nil when there is none.
+    t["defun-q-list-ref"] = [](Interp& in, List& a) {
+      NeedArgs("defun-q-list-ref", a, 1, 1);
+      const std::string& n = NeedSymName("defun-q-list-ref", a[0]);
+      auto it = in.Globals().find(n);
+      if (it == in.Globals().end() || it->second.t != Value::T::Lambda) return Nil();
+      const Func& f = *it->second.f;
+      List head;
+      for (const std::string& p : f.params) head.push_back(Sym(p));
+      if (!f.locals.empty()) { head.push_back(Sym("/")); for (const std::string& l : f.locals) head.push_back(Sym(l)); }
+      List out{MakeList(head)};
+      for (const Value& b : f.body) out.push_back(b);
+      return MakeList(out);
+    };
+    // (defun-q-list-set 'name definition): defines (or redefines) the function from a list as defun-q-list-ref gives it; returns the name.
+    t["defun-q-list-set"] = [](Interp& in, List& a) {
+      NeedArgs("defun-q-list-set", a, 2, 2);
+      const std::string n = NeedSymName("defun-q-list-set", a[0]);
+      if (IsBuiltinName(n)) Fail("cannot redefine the built-in function " + Upper(n));
+      const List& def = NeedList("defun-q-list-set", a[1]);
+      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail("bad argument type: defun-q-list-set needs a list that starts with the parameter list");
+      List form{Sym("lambda")};
+      for (const Value& v : def) form.push_back(v);
+      in.Globals()[n] = in.Eval(MakeList(form));
+      return Sym(n);
     };
     t["vl-load-com"] = [](Interp&, List&) { return True(); };
     t["vl-list->string"] = [](Interp&, List& a) {
@@ -3134,7 +3329,7 @@ Value Interp::EvalList(const Value& form) {
     return items.size() == 4 ? Eval(items[3]) : Nil();
   }
   if (n == "progn") { Value r = Nil(); for (size_t k = 1; k < items.size(); ++k) r = Eval(items[k]); return r; }
-  if (n == "and") { Value r = True(); for (size_t k = 1; k < items.size(); ++k) { r = Eval(items[k]); if (!Truthy(r)) return Nil(); } return r; }
+  if (n == "and") { for (size_t k = 1; k < items.size(); ++k) if (!Truthy(Eval(items[k]))) return Nil(); return True(); }
   if (n == "or") { for (size_t k = 1; k < items.size(); ++k) { Value r = Eval(items[k]); if (Truthy(r)) return r; } return Nil(); }
   if (n == "cond") {
     for (size_t k = 1; k < items.size(); ++k) {
@@ -3199,11 +3394,11 @@ Value Interp::EvalList(const Value& form) {
     for (size_t k = 2; k < items.size(); ++k) f->body.push_back(items[k]);
     Value v; v.t = Value::T::Lambda; v.f = f; return v;
   }
-  if (n == "defun") {
+  if (n == "defun" || n == "defun-q") {
     if (items.size() < 3 || items[1].t != Value::T::Sym) Fail("defun needs a name and a parameter list");
     const std::string name = items[1].s;
     if (Builtins::Table().count(name) || name == "quote" || name == "setq" || name == "if" || name == "progn" || name == "and" || name == "or" ||
-        name == "cond" || name == "while" || name == "repeat" || name == "foreach" || name == "vlax-for" || name == "lambda" || name == "defun" || name == "function")
+        name == "cond" || name == "while" || name == "repeat" || name == "foreach" || name == "vlax-for" || name == "lambda" || name == "defun" || name == "defun-q" || name == "function")
       Fail("cannot redefine the built-in function " + Upper(name));
     Value lam = EvalList(MakeList([&] { List l{Sym("lambda")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));
     // The host may refuse a c: name (it would replace a built-in command): then nothing is defined.
