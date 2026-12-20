@@ -54,7 +54,7 @@ D8_EXTRA_TEST(Sq6CadWorkspaceCommand) {
   d8test::Check(m.Rename("Test", "Review") && m.current() == "Review" && !m.Has("Test") && m.Has("review") && !m.Rename("Review", "drafting") && m.Rename("Review", "REVIEW") && m.current() == "REVIEW" && !m.Rename("Nope", "X") && !m.Rename("REVIEW", "a|b"), "WORKSPACE rename: the current workspace keeps being current under its new name; a taken name, a missing workspace and a bad name are refused");
   d8test::Check(!m.Delete("REVIEW") && m.SetCurrent("Drafting") && m.Delete("review") && !m.Has("REVIEW") && m.List().size() == 1 && !m.SetCurrent("REVIEW") && !m.Delete("Drafting") && !m.Delete("Nope"), "WORKSPACE delete: the current workspace cannot be deleted; after going back to Drafting, Review is deleted and cannot be set current");
   std::string v;
-  d8test::Check(m.SetSetting("Drafting", "units", "mm") && m.GetSetting("drafting", "units", v) && v == "mm" && !m.GetSetting("Drafting", "grid", v) && !m.SetSetting("Nope", "units", "mm") && !m.SetSetting("Drafting", "", "x") && m.Save("Copy") && !m.GetSetting("Copy", "units", v),
+  d8test::Check(m.SetSetting("Drafting", "units", "mm") && m.GetSetting("drafting", "units", v) && v == "mm" && !m.GetSetting("Drafting", "grid", v) && !m.GetSetting("Nope", "units", v) && !m.SetSetting("Nope", "units", "mm") && !m.SetSetting("Drafting", "", "x") && m.Save("Copy") && !m.GetSetting("Copy", "units", v),
                 "WORKSPACE settings: kept per workspace; unknown workspaces and empty keys refused; a new workspace starts without them");
 }
 
@@ -99,6 +99,37 @@ D8_EXTRA_TEST(Sq6CadWorkspacePaletteStates) {
   PaletteState edge0 = good;
   edge0.transparency = 0;
   d8test::Check(refused && c2::PaletteStateValid(edge) && c2::PaletteStateValid(edge0) && m.Edit("Review", "Layers", edge) && (*m.Layout("Review")).at("Layers").transparency == 90, "palettes: widths or heights under 50, transparency under 0 or over 90 and a location that is not a number are refused; the limits are accepted");
+  // H7 hardening. Oracles by hand from the row: a height of 49 is under 50 and refused (the width of 49 is tested above), transparency 90 is accepted and 91 refused, a location whose y is not a number or whose x is infinite
+  // is not a number in the row's sense and refused, a size that is infinite is refused; two palette states are equal exactly when all six fields (width, height, x, y, dock, transparency) are equal.
+  PaletteState h49 = good, ynan = good, xinf = good, winf = good;
+  h49.height = 49;
+  ynan.y = std::nan("");
+  xinf.x = INFINITY;
+  winf.width = INFINITY;
+  d8test::Check(!c2::PaletteStateValid(h49) && !c2::PaletteStateValid(ynan) && !c2::PaletteStateValid(xinf) && !c2::PaletteStateValid(winf) && !m.Edit("Review", "Layers", h49) && !m.Edit("Review", "Layers", ynan) && c2::PaletteStateValid(good),
+                "palettes: a height of 49, a location with y not a number or x infinite, and an infinite width are refused");
+  PaletteState a = good, b = good;
+  bool equal_when_same = a == b;
+  bool differs = true;
+  for (int i = 0; i < 6; ++i) {
+    b = good;
+    if (i == 0) b.width += 1;
+    if (i == 1) b.height += 1;
+    if (i == 2) b.x += 1;
+    if (i == 3) b.y += 1;
+    if (i == 4) b.dock = good.dock == DockState::Floating ? DockState::DockLeft : DockState::Floating;
+    if (i == 5) b.transparency += 1;
+    differs = differs && !(good == b);
+  }
+  // Setting a workspace that does not exist current is refused and leaves the current one and the screen as they were; an edit of the workspace that is current also reaches the screen: with Review current,
+  // editing its Layers palette to transparency 55 gives transparency 55 on the screen at once, while an edit of another workspace (Drafting) leaves the screen alone.
+  m.SetCurrent("Review");
+  PaletteState t55 = good;
+  t55.transparency = 55;
+  const std::string before_current = m.current();
+  d8test::Check(!m.SetCurrent("NoSuchWorkspace") && m.current() == before_current && m.Edit("Review", "Layers", t55) && m.ui().at("Layers").transparency == 55 && m.Edit("Drafting", "Layers", good) && m.ui().at("Layers").transparency == 55,
+                "palettes: an unknown workspace cannot be set current; an edit of the current workspace shows on the screen, an edit of another one does not");
+  d8test::Check(equal_when_same && differs, "palettes: two states are equal exactly when width, height, location, dock and transparency all agree");
 }
 
 // D8-AUTOCAD-BLOCK-0009: "Edit attribute values on a block reference, one at a time or globally with filters, and edit values, text options and properties through the Enhanced Attribute Editor." (Narrowed to the edits; the editor dialog is a
@@ -152,6 +183,21 @@ D8_EXTRA_TEST(Sq6CadAttributeEditing) {
   rooms.block = "ROOM";
   d8test::Check(c2::EditProperties(blocks, rooms, "ANNO", 3, "DASHED") == 6 && blocks[0].attrs[0].layer == "ANNO" && blocks[2].attrs[1].color == 3 && blocks[1].attrs[0].linetype == "DASHED" && blocks[3].attrs[0].layer == "0" && c2::EditProperties(blocks, rooms, "X", 300, "DASHED") == -1 && c2::EditProperties(blocks, rooms, "", 3, "DASHED") == -1 && blocks[0].attrs[0].layer == "ANNO",
                 "ATTEDIT properties: layer ANNO, colour 3 and DASHED on the six room attributes, not the door; colour 300 and an empty layer are refused");
+  // H7 hardening. Oracles by hand from the comment on the options: a width factor of 0.01 and of 100 are in the range 0.01 to 100 and accepted, 0.009 and 100.5 are outside and refused; a tiny positive height is a height;
+  // colour 0 (by block) and 256 (by layer) are accepted, 257 and -1 refused, and an empty linetype is refused; a default set of text options is height 0.2, rotation 0, width factor 1, justification left.
+  c2::TextOptions lo = t, hi = t, under = t, over = t, tiny = t;
+  lo.width_factor = 0.01;
+  hi.width_factor = 100;
+  under.width_factor = 0.009;
+  over.width_factor = 100.5;
+  tiny.height = 0.0001;
+  const c2::TextOptions defaults;
+  d8test::Check(c2::EditTextOptions(blocks, areas, lo) == 3 && c2::EditTextOptions(blocks, areas, hi) == 3 && c2::EditTextOptions(blocks, areas, tiny) == 3 && c2::EditTextOptions(blocks, areas, under) == -1 && c2::EditTextOptions(blocks, areas, over) == -1 &&
+                    blocks[0].attrs[1].width_factor == 0.8 && defaults.height == 0.2 && defaults.rotation == 0 && defaults.width_factor == 1 && defaults.justification == "left",
+                "ATTEDIT text options: width factors 0.01 and 100 are accepted, 0.009 and 100.5 refused; a tiny positive height is accepted; the default options are 0.2, 0, 1 and left");
+  d8test::Check(c2::EditProperties(blocks, rooms, "L", 0, "K") == 6 && blocks[0].attrs[0].color == 0 && c2::EditProperties(blocks, rooms, "L", 256, "K") == 6 && blocks[0].attrs[0].color == 256 && c2::EditProperties(blocks, rooms, "L", 257, "K") == -1 && c2::EditProperties(blocks, rooms, "L", -1, "K") == -1 &&
+                    c2::EditProperties(blocks, rooms, "L", 3, "") == -1 && blocks[0].attrs[0].color == 256 && blocks[0].attrs[0].linetype == "K",
+                "ATTEDIT properties: colours 0 and 256 are accepted, 257 and -1 and an empty linetype are refused and change nothing");
 }
 
 }  // namespace

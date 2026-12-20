@@ -256,6 +256,18 @@ D8_EXTRA_TEST(Sq6CadGroupsSelection) {
                 "-GROUP add and remove: {1,3,2,7} then {3,2,7}; removing every member is refused");
   d8test::Check(t.Rename("DOORS", "PORTALS") && !t.Find("DOORS") && t.Find("PORTALS") && t.Create("OTHER", {8}) == "OTHER" && !t.Rename("PORTALS", "other") && !t.Rename("NOPE", "X") && t.Create("", {9}) == "*A3" && !t.Rename("*A3", "NAMED"),
                 "-GROUP rename: to a new name works, to an existing name, of a missing group or of an unnamed group does not");
+  // H7 hardening. Oracles by hand. A fresh table with DOORS {1,2,3}: positions count from 0, so there is no position 3 (from or to) in a group of three and both are refused with the group unchanged; moving position 2 to 0
+  // gives {3,1,2}; then position 1 to 2 gives {3,2,1}; reversing gives {1,2,3}. A missing group is refused by add, remove, reverse and reorder, and nothing is added for an empty list. A name has 1 to 255 characters:
+  // 255 'a' is a valid name (create and rename), 256 are not, and the empty name is not a valid new name. The first group in the table can be ungrouped.
+  c2::GroupTable u;
+  const std::string n255(255, 'a'), n256(256, 'a');
+  d8test::Check(u.Create("DOORS", {1, 2, 3}) == "DOORS" && !u.Reorder("DOORS", 3, 0) && !u.Reorder("DOORS", 0, 3) && u.Find("DOORS")->members == std::vector<int>({1, 2, 3}) && u.Reorder("DOORS", 2, 0) && u.Find("DOORS")->members == std::vector<int>({3, 1, 2}) &&
+                    u.Reorder("DOORS", 1, 2) && u.Find("DOORS")->members == std::vector<int>({3, 2, 1}) && u.Reverse("DOORS") && u.Find("DOORS")->members == std::vector<int>({1, 2, 3}),
+                "-GROUP reorder: positions 3 are outside a group of three; position 2 to 0 gives {3,1,2}, then 1 to 2 gives {3,2,1}; reverse gives {1,2,3}");
+  d8test::Check(!u.Add("NOPE", {1}) && !u.Add("DOORS", {}) && !u.Remove("NOPE", {1}) && !u.Reverse("NOPE") && !u.Reorder("NOPE", 0, 1) && u.Find("DOORS")->members == std::vector<int>({1, 2, 3}), "-GROUP: a missing group or an empty list is refused by add, remove, reverse and reorder");
+  d8test::Check(!u.Rename("DOORS", "") && u.Rename("DOORS", n255) && u.Find(n255) && !u.Rename(n255, n256) && u.Find(n255) && u.Create(std::string(255, 'b'), {5}) == std::string(255, 'b') && u.Create(n256, {6}).empty() && c2::GroupTable::ValidName(n255) && !c2::GroupTable::ValidName(n256) && !c2::GroupTable::ValidName(""),
+                "groups: a name of 255 characters is valid, 256 characters or none is not (create and rename)");
+  d8test::Check(u.Ungroup(n255) && !u.Find(n255) && u.groups().size() == 1, "groups: the first group in the table can be ungrouped");
 }
 
 // D8-AUTOCAD-CMDLINE-0119: "automatically load AutoLISP when a customization file loads, either through a same-named MNL file beside it or through LSP files listed under the customization file's
@@ -279,6 +291,14 @@ D8_EXTRA_TEST(Sq6CadCuixLispAutoload) {
   const c2::LispLoadPlan other = c2::PlanCustomizationLisp(dir + "other.cuix", {dir + "lisp/b.lsp"}, false, exists);
   d8test::Check(other.files.size() == 1 && other.files[0] == dir + "lisp/b.lsp" && other.missing.empty() && c2::PlanCustomizationLisp(dir + "menu.cuix", {}, false, exists).files.size() == 1,
                 "CUIx loading: no MNL beside the file means no MNL entry; an absolute path is kept; an empty node gives only the MNL file");
+  // H7 hardening. Oracles by hand from the rules above (every file exists for these checks). The LISP Files node of "dir/m.cuix" (LT, so no MNL) lists "/abs/a.lsp", "\\abs\\b.lsp" and "C:/c.lsp" (absolute: kept as they are),
+  // "rel/d.lsp" and "e" (relative: taken from the folder of the customization file, "dir/rel/d.lsp" and "dir/e"). The MNL file of "m.cuix" with no folder is "m.mnl"; of "v1.d/menu" (a dot in the folder name, no extension)
+  // it is "v1.d/menu.mnl"; of "dir/m.v2.cuix" it is "dir/m.v2.mnl" (only the last extension goes).
+  const auto any_file = [](const std::string&) { return true; };
+  const c2::LispLoadPlan abs_plan = c2::PlanCustomizationLisp("dir/m.cuix", {"/abs/a.lsp", "\\abs\\b.lsp", "C:/c.lsp", "rel/d.lsp", "e"}, true, any_file);
+  d8test::Check(abs_plan.files == std::vector<std::string>({"/abs/a.lsp", "\\abs\\b.lsp", "C:/c.lsp", "dir/rel/d.lsp", "dir/e"}), "CUIx loading: absolute names (a leading slash, backslash or drive letter) are kept, relative names come from the customization file's folder");
+  const c2::LispLoadPlan mnl_a = c2::PlanCustomizationLisp("m.cuix", {}, false, any_file), mnl_b = c2::PlanCustomizationLisp("v1.d/menu", {}, false, any_file), mnl_c = c2::PlanCustomizationLisp("dir/m.v2.cuix", {}, false, any_file);
+  d8test::Check(mnl_a.files == std::vector<std::string>({"m.mnl"}) && mnl_b.files == std::vector<std::string>({"v1.d/menu.mnl"}) && mnl_c.files == std::vector<std::string>({"dir/m.v2.mnl"}), "CUIx loading: the MNL file takes the name of the customization file without its last extension");
 #ifdef DINO8_TEST_HAS_APP_DRAFTING
   dino8::lisp::Interp in;
   for (const std::string& f : full.files) in.EvalText(Rd(f));

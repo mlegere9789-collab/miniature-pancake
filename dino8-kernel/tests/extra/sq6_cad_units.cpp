@@ -180,6 +180,14 @@ D8_EXTRA_TEST(Sq6CadLineweights) {
                 "lineweight: with LWDISPLAY on 0.50, 2.11 and 1.00 mm show 2, 8 and 4 pixels at 96 dpi, thin weights at least 1");
   d8test::Check(Near(c2::PlottedLineweightMm(50), 0.5) && Near(c2::PlottedLineweightMm(211), 2.11) && Near(c2::PlottedLineweightMm(0), 0.0) && c2::ScreenLineweightPixels(50, true, 192) == 4,
                 "lineweight: the plot uses the assigned width exactly while the screen follows the resolution (192 dpi doubles 0.50 mm to 4 pixels)");
+  // H7 hardening. Oracles by hand. The DXF codes are -1 for BYLAYER, -2 for BYBLOCK and -3 for DEFAULT. A request exactly between two standard weights takes the lower one (the comment on the function): 16.5 lies
+  // between 15 and 18 -> 15, 7 between 5 and 9 -> 5, 45 between 40 and 50 -> 40, 205 between 200 and 211 is nearer 200 (5 against 6) -> 200. Switching LWUNITS to 1 is accepted. A layer or insert
+  // weight of 0 (the thinnest line) is a real weight, not "none": BYLAYER with a layer weight of 0 resolves to 0 and BYBLOCK with an insert weight of 0 to 0.
+  d8test::Check(c2::kLwByLayer == -1 && c2::kLwByBlock == -2 && c2::kLwDefault == -3 && c2::NearestStandardLineweight(16.5) == 15 && c2::NearestStandardLineweight(7) == 5 && c2::NearestStandardLineweight(45) == 40 && c2::NearestStandardLineweight(205) == 200,
+                "lineweight: the codes are -1, -2 and -3; a request exactly between two standard weights takes the lower one");
+  c2::LineweightSettings s2;
+  d8test::Check(c2::SetLwunits(s2, 1) && s2.lwunits == 1 && c2::SetLwunits(s2, 0) && s2.lwunits == 0 && c2::ResolveLineweight(c2::kLwByLayer, 0, 70, s2) == 0 && c2::ResolveLineweight(c2::kLwByBlock, 35, 0, s2) == 0,
+                "lineweight: LWUNITS 1 and 0 are accepted; a layer or insert weight of 0 is a real weight");
 }
 
 // D8-AUTOCAD-SYSVAR-0006: "the dimension system variables stored in the drawing and in dimension styles, including DIMSCALE (overall scale, default 1), DIMTXT,
@@ -203,6 +211,19 @@ D8_EXTRA_TEST(Sq6CadDimensionVariables) {
                     !c2::SetDimVar(v, "DIMTIH", 2) && !c2::SetDimVar(v, "DIMSCALE", -1) && !c2::SetDimVar(v, "DIMTXT", 0) && !c2::SetDimVar(v, "DIMLFAC", 0) &&
                     !c2::SetDimVar(v, "DIMFOO", 1) && Near(v["DIMDEC"], before),
                 "dimension variables: out-of-range, fractional integer, zero text height, zero DIMLFAC and unknown names are refused");
+  // H7 hardening. Oracles by hand from the row's table: every size variable takes a fraction (0.5) and the sizes DIMASZ, DIMEXO, DIMEXE, DIMDLI and DIMSCALE also take 0 (their range starts at 0, inclusive); the limit of 1e9 is
+  // inclusive and 2e9 is over it; DIMDEC takes 0 to 8, DIMTAD 0 to 4 and the switches DIMTIH, DIMTOH and DIMTOFL 0 or 1, all inclusive, and take whole numbers only (0.5 is refused for each of them); DIMGAP and DIMLFAC also take
+  // negative values (-0.5), DIMLFAC not zero.
+  c2::DimVars w = imp;
+  bool fractions = true, zeros = true, whole_only = true;
+  for (const char* n : {"DIMSCALE", "DIMTXT", "DIMASZ", "DIMEXO", "DIMEXE", "DIMGAP", "DIMDLI", "DIMLFAC"}) fractions = fractions && c2::SetDimVar(w, n, 0.5) && Near(w[n], 0.5);
+  for (const char* n : {"DIMSCALE", "DIMASZ", "DIMEXO", "DIMEXE", "DIMDLI", "DIMDEC", "DIMTAD", "DIMTIH", "DIMTOH", "DIMTOFL"}) zeros = zeros && c2::SetDimVar(w, n, 0) && Near(w[n], 0);
+  for (const char* n : {"DIMDEC", "DIMTAD", "DIMTIH", "DIMTOH", "DIMTOFL"}) whole_only = whole_only && !c2::SetDimVar(w, n, 0.5);
+  bool uppers = true;  // the limit of 1e9 is inclusive and 2e9 is over it for every size variable
+  for (const char* n : {"DIMSCALE", "DIMTXT", "DIMASZ", "DIMEXO", "DIMEXE", "DIMGAP", "DIMDLI", "DIMLFAC"}) uppers = uppers && c2::SetDimVar(w, n, 1e9) && !c2::SetDimVar(w, n, 2e9);
+  d8test::Check(fractions && zeros && whole_only && c2::SetDimVar(w, "DIMSCALE", 1e9) && !c2::SetDimVar(w, "DIMSCALE", 2e9) && c2::SetDimVar(w, "DIMDEC", 8) && c2::SetDimVar(w, "DIMTAD", 4) && c2::SetDimVar(w, "DIMTIH", 1) && c2::SetDimVar(w, "DIMTOH", 1) && c2::SetDimVar(w, "DIMTOFL", 1) &&
+                    c2::SetDimVar(w, "DIMGAP", -0.5) && c2::SetDimVar(w, "DIMLFAC", -0.5) && !c2::SetDimVar(w, "DIMTAD", -1) && !c2::SetDimVar(w, "DIMTOFL", 2) && !c2::SetDimVar(w, "DIMTOH", -1) && !c2::SetDimVar(w, "DIMTOH", 2) && !c2::SetDimVar(w, "DIMTAD", 5) && Near(w["DIMTOFL"], 1) && uppers,
+                "dimension variables: fractions, the inclusive ends of every range, whole numbers only for the integer variables, negative DIMGAP and DIMLFAC");
 
   // Stored in dimension styles: two styles, two dimensions, different effective values.
   std::map<std::string, c2::DimStyle> styles;
@@ -253,6 +274,14 @@ D8_EXTRA_TEST(Sq6CadDimOverride) {
                 "DIMOVERRIDE: a cleared dimension follows later style changes (0.25)");
   c2::DimOverrideClear(both);
   d8test::Check(d2.overrides.empty() && c2::EffectiveDimVar(styles, d2, "DIMSCALE", v) && Near(v, 1), "DIMOVERRIDE: Clear on both leaves no override");
+  // H7 hardening. Oracles by hand: a dimension on a style that does not exist, or on a style that does not hold the variable, reads no value unless it carries its own override (the override is read first, so 0.7 comes back
+  // for the dimension that has one); a name outside the table reads nothing, with or without an override.
+  styles["Bare"] = c2::DimStyle{"Bare", {}};
+  c2::Dimension orphan{"Missing", {}}, bare{"Bare", {}};
+  std::vector<c2::Dimension*> only_bare{&bare}, only_orphan{&orphan};
+  d8test::Check(!c2::EffectiveDimVar(styles, orphan, "DIMTXT", v) && !c2::EffectiveDimVar(styles, bare, "DIMTXT", v) && !c2::EffectiveDimVar(styles, d1, "DIMFOO", v) && c2::DimOverrideSet(only_bare, "DIMTXT", 0.7) && c2::DimOverrideSet(only_orphan, "DIMTXT", 0.7) &&
+                    c2::EffectiveDimVar(styles, bare, "DIMTXT", v) && Near(v, 0.7) && c2::EffectiveDimVar(styles, orphan, "DIMTXT", v) && Near(v, 0.7) && !c2::EffectiveDimVar(styles, bare, "DIMFOO", v),
+                "DIMOVERRIDE: a dimension of a missing style or of a style without the variable has no value until it is overridden; unknown names never have one");
 }
 
 // D8-AUTOCAD-DIM-0066: "DIMSPACE must evenly space or align (spacing 0) selected parallel linear or concentric angular dimensions of the same type that lie on

@@ -86,6 +86,26 @@ D8_EXTRA_TEST(Sq6CadTextStyleLibrary) {
   lib.Modify("Notes", courier);
   d8test::Check(lib.Effective(note, "color", v) && v == "6" && lib.Effective(note, "font", v) && v == "Times", "text styles: a later style change still reaches the overridden text for the properties it did not override");
   d8test::Check(lib.Delete("notes") && !lib.Has("Notes") && lib.Effective(table, "font", v) && v == "Arial" && lib.Effective(note, "font", v) && v == "Times" && lib.Effective(table, "color", v) && v == "7", "text styles: deleting Notes sends its texts back to STANDARD; an override stays");
+  // H7 hardening. Oracles by hand from the comment above (colours 1 to 255 are the valid ones, so 1 and 255 are accepted and 0 and 256 refused; a positive spacing is valid whatever its size, so 0.25 and 1 are accepted and
+  // -1 refused; the justifications left, center and right are the valid ones). A style created with colour 1, spacing 1 and justification left reads back "1", "1" and "left"; with colour 255, spacing 0.25 and right
+  // it reads back "255", "0.25" and "right".
+  c2::TextStyleLibrary edge;
+  c2::StyleDef low, high, neg;
+  low.font = "F1";
+  low.color = 1;
+  low.line_spacing = 1;
+  low.justification = "left";
+  high.font = "F2";
+  high.color = 255;
+  high.line_spacing = 0.25;
+  high.justification = "right";
+  neg = low;
+  neg.line_spacing = -1;
+  c2::StyledText on_low{c2::TextUse::Note, "Low", {}}, on_high{c2::TextUse::Note, "High", {}};
+  std::string w;
+  d8test::Check(edge.Create("Low", low) && edge.Create("High", high) && !edge.Create("Neg", neg) && edge.Effective(on_low, "color", w) && w == "1" && edge.Effective(on_low, "line_spacing", w) && w == "1" && edge.Effective(on_low, "justification", w) && w == "left" &&
+                    edge.Effective(on_high, "color", w) && w == "255" && edge.Effective(on_high, "line_spacing", w) && w == "0.25" && edge.Effective(on_high, "justification", w) && w == "right",
+                "text styles: colours 1 and 255, spacings 1 and 0.25 and the justifications left and right are accepted and read back; a negative spacing is refused");
 }
 
 // D8-AUTOCAD-CMDLINE-0006: "Repeat a typed command until Esc with MULTIPLE (parameters are re-prompted each time and dialog commands are not repeated), and re-run recent commands from the Recent Input list or with the Up arrow."
@@ -117,6 +137,10 @@ D8_EXTRA_TEST(Sq6CadMultipleAndHistory) {
   d8test::Check(recent == std::vector<std::string>({"ERASE", "LINE", "CIRCLE"}) && h.Recent(1) == std::vector<std::string>({"ERASE"}) && h.Recent(10).size() == 3, "history: the recent input list holds the last distinct commands, most recent first");
   h.Add("ZOOM");
   d8test::Check(h.Up() == "ZOOM" && h.Up() == "ERASE", "history: a new command puts the browsing position back at the end");
+  // H7 hardening. Oracle by hand: a history A, B, C of three different commands gives the recent list C, B, A (the oldest included) and its last two entries C, B for a limit of 2.
+  c2::CommandHistory abc;
+  for (const char* c : {"A", "B", "C"}) abc.Add(c);
+  d8test::Check(abc.Recent(10) == std::vector<std::string>({"C", "B", "A"}) && abc.Recent(2) == std::vector<std::string>({"C", "B"}) && abc.Recent(0).empty(), "history: the recent input list reaches back to the oldest command, and a limit cuts it");
 }
 
 // D8-REVIT-VCTRL-0003: "Assign a template to a view so settings follow the template and cannot drift."
