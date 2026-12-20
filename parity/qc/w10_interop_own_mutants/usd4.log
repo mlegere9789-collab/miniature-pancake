@@ -1,0 +1,3 @@
+SKIP usd-ints-parse-failure-accepted old text occurs 2 times
+KILLED usd-counts-parse-failure-ok |  | FAILED: refusals: a non-number after valid counts is refused (r5)
+summary 1 killed of 2

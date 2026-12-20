@@ -1,0 +1,7 @@
+KILLED usd-quad-as-3 |  | FAILED: usda: faceVertexCounts is 4, 3, 3 - the quad stays a quad (w3)
+KILLED usd-allow-index-eq-count |  | FAILED: refusals: an index equal to the vertex count is refused (r5)
+KILLED usd-allow-negative-index |  | FAILED: refusals: a negative index is refused (r5)
+SURVIVED usd-require-equals |  | 
+KILLED usd-counts-sum-unchecked |  | FAILED: refusals: counts claim fewer indices is refused (r5)
+SURVIVED usd-points-not-multiple-of-3 |  | 
+summary 4 killed of 6
