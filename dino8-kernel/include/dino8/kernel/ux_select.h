@@ -12,10 +12,11 @@
 
 namespace dino8::kernel::ux {
 
-enum class ObjectKind { Point, Curve, Surface, Solid, Mesh, Annotation, Block, Light };
+// The first eight kinds keep their bit positions; PointCloud, SubD, ControlPoint and Polysurface were added after them.
+enum class ObjectKind { Point, Curve, Surface, Solid, Mesh, Annotation, Block, Light, PointCloud, SubD, ControlPoint, Polysurface };
 
 constexpr unsigned KindBit(ObjectKind k) { return 1u << static_cast<unsigned>(k); }
-constexpr unsigned kAllKinds = (1u << 8) - 1u;
+constexpr unsigned kAllKinds = (1u << 12) - 1u;
 
 struct SceneObject {
   int id = 0;                          // assigned by SelectionModel::Add
