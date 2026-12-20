@@ -55,6 +55,13 @@ std::string WriteText(const std::string& leaf, const std::string& text) {
   return path;
 }
 
+// z component of (p1-p0) x (p2-p0) of triangle face `fi` (a face lying in a z = const plane): > 0 means counter-clockwise seen from +z.
+double ZCross(const Mesh& m, int fi) {
+  const std::vector<int> c = Corners(m, fi);
+  const ON_3fPoint &p = m.raw().m_V[c[0]], &q = m.raw().m_V[c[1]], &r = m.raw().m_V[c[2]];
+  return (static_cast<double>(q.x) - p.x) * (static_cast<double>(r.y) - p.y) - (static_cast<double>(q.y) - p.y) * (static_cast<double>(r.x) - p.x);
+}
+
 // Area of a triangle list by the cross-product formula, written here (not Mesh::Area).
 double TriangleSoupArea(const Mesh& m) {
   double a = 0;
@@ -250,20 +257,39 @@ D8_EXTRA_TEST(Sq8InteropObjImportIndicesPolygonsAndSyntax) {
   }
   // Fixture 3: a convex pentagon (0,0) (4,0) (5,3) (2,5) (-1,3) in the z=0 plane as ONE f line. Shoelace (written here):
   //   sum x_i*y_{i+1} - x_{i+1}*y_i = (0*0-4*0) + (4*3-5*0) + (5*5-2*3) + (2*3-(-1)*5) + (-1*0-0*3) = 0 + 12 + 19 + 11 + 0 = 42 -> area 21.
-  // A fan from the first corner gives n-2 = 3 triangles [0,1,2] [0,2,3] [0,3,4].
+  // Any triangulation of a convex pentagon has n-2 = 3 triangles, uses only its 5 corners, keeps the pentagon's counter-clockwise
+  // orientation (every triangle's z cross product > 0) and covers area 21 exactly once.
   {
     const std::string t = "v 0 0 0\nv 4 0 0\nv 5 3 0\nv 2 5 0\nv -1 3 0\nf 1 2 3 4 5\n";
     const std::string path = WriteText("imp_ngon.obj", t);
     Mesh m;
     d8test::Check(Mesh::LoadObj(path, m) == Result::Ok, "a pentagon face loads");
     std::remove(path.c_str());
-    d8test::Check(m.FaceCount() == 3, "the pentagon becomes n-2 = 3 triangles");
-    if (m.FaceCount() == 3) {
-      d8test::Check(Corners(m, 0) == std::vector<int>({0, 1, 2}) && Corners(m, 1) == std::vector<int>({0, 2, 3}) &&
-                        Corners(m, 2) == std::vector<int>({0, 3, 4}),
-                    "the fan runs from the first corner: [0,1,2] [0,2,3] [0,3,4]");
+    d8test::Check(m.FaceCount() == 3 && m.VertexCount() == 5, "the pentagon becomes n-2 = 3 triangles on its 5 vertices");
+    bool tri_ok = m.FaceCount() == 3, ccw = m.FaceCount() == 3;
+    for (int f = 0; f < m.FaceCount() && tri_ok; ++f) {
+      const std::vector<int> c = Corners(m, f);
+      tri_ok = c.size() == 3 && *std::min_element(c.begin(), c.end()) >= 0 && *std::max_element(c.begin(), c.end()) <= 4;
+      ccw = ccw && ZCross(m, f) > 0;
     }
+    d8test::Check(tri_ok, "every face is a triangle of the pentagon's own corners");
+    d8test::Check(ccw, "every triangle is counter-clockwise like the polygon");
     d8test::Check(NearF(TriangleSoupArea(m), 21.0, 1e-5), "the triangles cover exactly the pentagon's shoelace area 21");
+  }
+  // Fixture 3b: a CONCAVE pentagon (0,0) (4,0) (4,4) (2,1) (0,4), the notch at (2,1). Shoelace:
+  //   (0*0-4*0) + (4*4-4*0) + (4*1-2*4) + (2*4-0*1) + (0*0-0*4) = 0 + 16 - 4 + 8 + 0 = 20 -> area 10.
+  // A fan from the first corner would give triangle (0,0) (4,4) (2,1) with NEGATIVE orientation (cross (4,4)x(2,1) = 4-8 = -4) and the
+  // absolute areas 8 + 2 + 4 = 14 != 10; a correct triangulation has 3 counter-clockwise triangles whose areas add to 10.
+  {
+    const std::string t = "v 0 0 0\nv 4 0 0\nv 4 4 0\nv 2 1 0\nv 0 4 0\nf 1 2 3 4 5\n";
+    const std::string path = WriteText("imp_concave.obj", t);
+    Mesh m;
+    d8test::Check(Mesh::LoadObj(path, m) == Result::Ok, "a concave pentagon face loads");
+    std::remove(path.c_str());
+    bool ccw = m.FaceCount() == 3;
+    for (int f = 0; f < m.FaceCount(); ++f) ccw = ccw && ZCross(m, f) > 0;
+    d8test::Check(m.FaceCount() == 3 && ccw, "the concave pentagon becomes 3 counter-clockwise triangles (a fan from corner 0 would flip one)");
+    d8test::Check(NearF(TriangleSoupArea(m), 10.0, 1e-5), "their areas add to the concave polygon's area 10, not the fan's 14");
   }
   // Fixture 4: corners in every legal form: v, v/vt, v//vn, v/vt/vn read the same vertex; vt with one component defaults v to 0.
   {

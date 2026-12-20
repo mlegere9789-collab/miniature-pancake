@@ -399,7 +399,12 @@ inline PlyScan ScanPly(const std::string& bytes) {
   size_t pos = body;
   std::vector<std::string> body_tokens;
   size_t tok = 0;
-  if (ascii) body_tokens = Tokens(std::string(bytes, body));  // whitespace-separated numbers
+  if (ascii) {
+    std::string flat(bytes, body);  // the rows are whitespace separated, line breaks included
+    for (char& c : flat)
+      if (c == '\n') c = ' ';
+    body_tokens = Tokens(flat);
+  }
   auto take = [&](const std::string& t, double& out) -> bool {
     if (ascii) {
       if (tok >= body_tokens.size()) return false;

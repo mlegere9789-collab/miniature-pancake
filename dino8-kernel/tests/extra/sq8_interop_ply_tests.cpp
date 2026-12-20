@@ -157,7 +157,7 @@ D8_EXTRA_TEST(Sq8InteropPlyExportOptionalPropertiesAndRefusals) {
       bool exact = s.ok && s.vertex.size() == 3;
       const char* ax[3] = {"x", "y", "z"};
       for (size_t i = 0; exact && i < 3; ++i)
-        for (size_t c = 0; c < 3; ++c) exact = exact && s.vertex[i].at(ax[c]) == static_cast<float>(lit[i][c]);
+        for (size_t c = 0; c < 3; ++c) exact = exact && static_cast<float>(s.vertex[i].at(ax[c])) == static_cast<float>(lit[i][c]);  // the text, read as a float, is the stored float
       d8test::Check(exact, enc == 0 ? "ASCII PLY: every coordinate reads back as exactly the stored float" : "binary PLY: every coordinate is the stored float");
     }
   }
@@ -246,6 +246,13 @@ D8_EXTRA_TEST(Sq8InteropPlyImportAsciiAndBinaryForms) {
     std::remove(path.c_str());
     d8test::Check(m.FaceCount() == 3, "the pentagon becomes n-2 = 3 triangles");
     d8test::Check(NearF(m.Area(), 21.0, 1e-5), "the triangles cover the pentagon's shoelace area 21 exactly once");
+    bool ccw = m.FaceCount() == 3;
+    for (int f = 0; f < m.FaceCount() && ccw; ++f) {
+      const std::vector<int> c = Corners(m, f);
+      const ON_3fPoint &a = m.raw().m_V[c[0]], &b = m.raw().m_V[c[1]], &d = m.raw().m_V[c[2]];
+      ccw = c.size() == 3 && (static_cast<double>(b.x) - a.x) * (static_cast<double>(d.y) - a.y) - (static_cast<double>(b.y) - a.y) * (static_cast<double>(d.x) - a.x) > 0;
+    }
+    d8test::Check(ccw, "every triangle keeps the polygon's counter-clockwise orientation");
   }
   // F3 / F4: binary, both byte orders, other scalar widths: double x y z, float u v, uchar-count / ushort-index list
   for (int big = 0; big < 2; ++big) {
@@ -288,7 +295,6 @@ D8_EXTRA_TEST(Sq8InteropPlyImportRefusals) {
       {"no_z", "ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0\n1 0\n0 1\n3 0 1 2\n"},
       {"index_high", "ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0\n1 0 0\n0 1 0\n3 0 1 3\n"},
       {"two_indices", "ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0\n1 0 0\n0 1 0\n2 0 1\n"},
-      {"int64_type", "ply\nformat ascii 1.0\nelement vertex 3\nproperty int64 x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0\n1 0 0\n0 1 0\n3 0 1 2\n"},
       {"short_row", "ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0\n1 0\n0 1 0\n3 0 1 2\n"},
       {"no_face_list", "ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty int a\nend_header\n0 0 0\n1 0 0\n0 1 0\n7\n"},
   };
@@ -307,6 +313,18 @@ D8_EXTRA_TEST(Sq8InteropPlyImportRefusals) {
     sq8i::WriteFileBytes(p, t);
     Mesh x;
     d8test::Check(Mesh::LoadPly(p, x) == Result::Failed, "refused: a binary file that ends inside the vertex block");
+    std::remove(p.c_str());
+  }
+  // a binary property of a type whose width this reader does not know (int64) cannot be skipped or read: refused
+  {
+    std::string t = "ply\nformat binary_little_endian 1.0\nelement vertex 1\nproperty int64 x\nproperty float y\nproperty float z\nelement face 0\nproperty list uchar int vertex_indices\nend_header\n";
+    sq8i::PutUInt(t, 0, 8, false);
+    sq8i::PutF32(t, 1, false);
+    sq8i::PutF32(t, 2, false);
+    const std::string p = TempPath("int64.ply");
+    sq8i::WriteFileBytes(p, t);
+    Mesh x;
+    d8test::Check(Mesh::LoadPly(p, x) == Result::Failed, "refused: a binary property of the unsupported type int64");
     std::remove(p.c_str());
   }
   // negative control: the undamaged twin loads, and a missing file fails

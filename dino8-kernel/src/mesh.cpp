@@ -2335,11 +2335,29 @@ Result LoadAsciiStl(const std::string& path, Mesh& out_mesh) {
   // "endfacet" rather than trusting the file's own structure.
   std::vector<double> pending_vertices;
 
+  // SQ8 interop: the ASCII format is `solid <name>` ... `endsolid <name>`. A file that does not start with `solid`, or that never reaches
+  // `endsolid`, is not an STL (or is a truncated one): it used to load as a successful EMPTY mesh, so a binary STL cut short whose 80-byte
+  // header happens to begin with the word `solid`, or any other text file, was reported as an import that worked.
+  const auto lower = [](std::string t) {
+    for (char& c : t) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return t;
+  };
+  bool saw_solid = false;
+  bool saw_endsolid = false;
+
   std::string line;
   while (std::getline(in, line)) {
     std::istringstream stream(line);
     std::string tag;
     stream >> tag;
+
+    if (!saw_solid) {
+      if (tag.empty()) continue;
+      if (lower(tag) != "solid") return Result::Failed;
+      saw_solid = true;
+      continue;
+    }
+    if (lower(tag) == "endsolid") saw_endsolid = true;
 
     if (tag == "vertex") {
       double x, y, z;
@@ -2369,6 +2387,7 @@ Result LoadAsciiStl(const std::string& path, Mesh& out_mesh) {
     // "endloop" are all silently skipped.
   }
 
+  if (!saw_solid || !saw_endsolid) return Result::Failed;
   out_mesh = std::move(result);
   return Result::Ok;
 }
