@@ -1,0 +1,11 @@
+[
+ {
+  "id": "png-paeth-tie",
+  "result": "killed",
+  "by": "Sq12InteropPngReadVariants",
+  "desc": "paeth tie b vs c",
+  "tests": [
+   "Sq12InteropPngReadVariants"
+  ]
+ }
+]

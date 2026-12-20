@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <string>
 #include <utility>
 #include <vector>
@@ -88,9 +89,46 @@ struct IfcElementSpec {
   bool has_colour = false;
   double colour_r = 0.8, colour_g = 0.8, colour_b = 0.8;
   double transparency = 0;
-  // Named parameters of the element (name, value text), the source a property mapping reads (see IfcApplyPropertyMapping).
+  // Named parameters of the element (name, value text), the source a property mapping reads (see IfcApplyPropertyMapping). The parameter
+  // named IfcGuidParameterName() holds the element's stored GlobalId (see there).
   std::vector<std::pair<std::string, std::string>> parameters;
+  // The IFC predefined type (the PredefinedType attribute) as the IFC4 enumeration item name, case-insensitive ("SOLIDWALL", "ceiling"); ""
+  // keeps the default of the class. See IfcPredefinedTypeSupported.
+  std::string predefined_type;
+  // Composite structure. `layers` (outermost first, thicknesses in metres) is written as one IfcMaterialLayerSet with its
+  // IfcMaterialLayerSetUsage for a wall (stacked across the wall thickness, y_dim) or a slab (stacked down from the top face, depth); the
+  // thicknesses must be positive and add up to that thickness within 1e-6 or no layer is written. `material_list` writes the distinct
+  // materials of the layers as one IfcMaterialList instead (what a composite without a layer structure gets), also for a column or beam.
+  std::vector<std::pair<std::string, double>> layers;
+  bool material_list = false;
 };
+
+// Georeference of the file. `enabled` false writes nothing of it. IFC4 writes one IfcProjectedCRS and one IfcMapConversion (source = the model context,
+// target = that CRS) and the IfcSite position; IFC2x3 has no map conversion, so only the IfcSite position is written (and the report says so).
+// The map conversion numbers and the site elevation are written with the fewest digits that read back as exactly the same double (the other reals of the
+// file have 12 significant digits, which is 1e-5 m for a northing of 5e6).
+// A map point is  (E, N, H) = (eastings, northings, orthogonal_height) + scale * (a x - b y, b x + a y, z)  for a model point (x, y, z), with
+// (a, b) = (x_axis_abscissa, x_axis_ordinate) the direction of the model x axis in the map. The CRS needs a name (else nothing but the site position is
+// written); the optional texts are written as $ when empty.
+struct IfcGeoreference {
+  bool enabled = false;
+  std::string crs_name;  // e.g. "EPSG:25832"
+  std::string crs_description, geodetic_datum, vertical_datum, map_projection, map_zone;
+  double eastings = 0, northings = 0, orthogonal_height = 0;
+  double x_axis_abscissa = 1, x_axis_ordinate = 0;
+  double scale = 1;
+  // Site position, written in both schemas when has_site_position: latitude -90..90 and longitude -180..180 in degrees, elevation in metres.
+  bool has_site_position = false;
+  double latitude_deg = 0, longitude_deg = 0, elevation = 0;
+};
+// The map conversion that puts the model point (sx, sy, sz) (the survey point) at the map point (east, north, height) when the model x axis points
+// `rotation_deg` counter-clockwise from the map east axis and the model units are `scale` map units: a = cos, b = sin of the rotation, and the origin
+// offset is the map point minus scale * (a sx - b sy, b sx + a sy, sz). Returns enabled = true with the CRS fields left empty.
+IfcGeoreference IfcGeoreferenceFromSurveyPoint(double sx, double sy, double sz, double east, double north, double height, double rotation_deg,
+                                               double scale = 1.0);
+// An angle in degrees as the four integers of IfcCompoundPlaneAngleMeasure: degrees, minutes, seconds, millionth seconds, the angle rounded to the
+// nearest millionth of a second; a negative angle gives every component the negative sign (-0 is 0).
+std::array<int, 4> IfcCompoundAngle(double degrees);
 
 struct IfcStoreySpec {
   std::string name;
@@ -118,6 +156,7 @@ struct IfcModelSpec {
   // false: the elements' property sets (IfcElementSpec::property_sets) are not written.
   bool write_property_sets = true;
   std::vector<IfcClassificationSpec> classifications;
+  IfcGeoreference georeference;
   std::string project_name = "Project";
   std::string site_name = "Site";
   std::string building_name = "Building";
@@ -195,6 +234,20 @@ bool ParseIfcPropertyMapping(const std::string& text, std::vector<IfcPropertyMap
 // Adds to every element of a mapped kind one IfcPropertySetSpec per set: the properties whose parameter the element has (a real whose value text is
 // not a number is left out and reported); a set with no property left is not added. Existing property sets of the element are kept in front.
 void IfcApplyPropertyMapping(IfcModelSpec& model, const std::vector<IfcPropertyMappingSet>& sets, std::vector<std::string>* report = nullptr);
+
+// The name of the element parameter that stores the element's IFC GlobalId. When the parameter holds a valid IfcGloballyUniqueId (exactly 22
+// characters of 0-9 A-Z a-z _ $, the first one 0-3 as the value has 128 bits) WriteIfc4 writes it as the GlobalId of the element, so the id survives
+// reordering, renaming and moving of the element; a value that is not valid, or that an earlier element already uses, is reported and replaced by the
+// generated id.
+const char* IfcGuidParameterName();
+bool IfcGuidIsValid(const std::string& guid);
+// Stores in every element that has no valid, unused IfcGUID parameter the GlobalId a full export (visible_only and split_multistorey off) writes for it
+// now, adding or replacing the parameter; elements that already hold a valid one keep it. Returns the number of elements changed.
+int IfcStoreGuids(IfcModelSpec& model);
+// True when `value` (case-insensitive) is a PredefinedType enumeration item the IFC `schema` defines for the entity `ifc_class` ("IfcWall"..., case-
+// insensitive): IFC4 for IfcWall, IfcSlab, IfcColumn, IfcBeam, IfcCovering, IfcMember and IfcPlate, IFC2x3 for IfcSlab only (the other classes have
+// no such attribute there). USERDEFINED is not offered; NOTDEFINED is.
+bool IfcPredefinedTypeSupported(const std::string& ifc_class, const std::string& value, IfcSchema schema);
 
 // Writes the IFC STEP text (IFC4 unless model.schema says otherwise). `report`, when given, receives one line for every
 // refused or notable choice (unsupported class override, hidden elements left out, elements cut at storeys). Entity ids are consecutive from #1 in a fixed order, GlobalIds are derived deterministically from the

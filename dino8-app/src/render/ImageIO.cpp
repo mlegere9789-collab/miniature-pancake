@@ -224,15 +224,25 @@ bool LoadPng(const std::vector<unsigned char>& d, Image& img, std::string& error
     for (int x = 0; x < w; ++x) {
       unsigned char* px = &img.rgba[(static_cast<size_t>(y) * w + x) * 4];
       int s[4] = {0, 0, 0, 255};
-      if (depth == 8) for (int k = 0; k < channels; ++k) s[k] = cur[static_cast<size_t>(x) * channels + k];
-      else if (depth == 16) for (int k = 0; k < channels; ++k) s[k] = cur[(static_cast<size_t>(x) * channels + k) * 2];
+      int sv[4] = {0, 0, 0, 0};  // the samples as stored (16 bits for depth 16), what a tRNS colour key is compared with
+      if (depth == 8) for (int k = 0; k < channels; ++k) sv[k] = s[k] = cur[static_cast<size_t>(x) * channels + k];
+      else if (depth == 16) for (int k = 0; k < channels; ++k) {
+        s[k] = cur[(static_cast<size_t>(x) * channels + k) * 2];
+        sv[k] = (s[k] << 8) | cur[(static_cast<size_t>(x) * channels + k) * 2 + 1];
+      }
       else {
         const size_t bit = static_cast<size_t>(x) * depth;
         const int v = (cur[bit / 8] >> (8 - depth - bit % 8)) & ((1 << depth) - 1);
+        sv[0] = v;
         s[0] = ctype == 3 ? v : v * 255 / ((1 << depth) - 1);
       }
-      if (ctype == 0) { px[0] = px[1] = px[2] = static_cast<unsigned char>(s[0]); if (trns.size() >= 2 && s[0] == ((trns[0] << 8) | trns[1]) && depth == 8) px[3] = 0; }
-      else if (ctype == 2) { px[0] = static_cast<unsigned char>(s[0]); px[1] = static_cast<unsigned char>(s[1]); px[2] = static_cast<unsigned char>(s[2]); }
+      // PNG tRNS of a gray or RGB image is a colour key (16-bit values, the low `depth` bits used): a pixel with exactly these samples is transparent.
+      const int key_mask = (1 << depth) - 1;
+      if (ctype == 0) { px[0] = px[1] = px[2] = static_cast<unsigned char>(s[0]); if (trns.size() >= 2 && sv[0] == (((trns[0] << 8) | trns[1]) & key_mask)) px[3] = 0; }
+      else if (ctype == 2) {
+        px[0] = static_cast<unsigned char>(s[0]); px[1] = static_cast<unsigned char>(s[1]); px[2] = static_cast<unsigned char>(s[2]);
+        if (trns.size() >= 6 && sv[0] == (((trns[0] << 8) | trns[1]) & key_mask) && sv[1] == (((trns[2] << 8) | trns[3]) & key_mask) && sv[2] == (((trns[4] << 8) | trns[5]) & key_mask)) px[3] = 0;
+      }
       else if (ctype == 3) {
         const size_t pi = static_cast<size_t>(s[0]) * 3;
         if (pi + 2 < palette.size()) { px[0] = palette[pi]; px[1] = palette[pi + 1]; px[2] = palette[pi + 2]; }
@@ -837,6 +847,260 @@ bool EncodeBmp(int w, int h, const std::vector<unsigned char>& rgb, std::vector<
     }
   }
   return true;
+}
+
+// ---------------------------------------------------------------------------
+// Truevision TGA
+// ---------------------------------------------------------------------------
+
+bool EncodeTga(int w, int h, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out, std::string& error) {
+  if (w <= 0 || h <= 0 || rgb.size() < static_cast<size_t>(w) * h * 3) { error = "Nothing to encode"; return false; }
+  if (w > 65535 || h > 65535) { error = "TGA images are at most 65535 pixels wide and high"; return false; }
+  out.assign(18, 0);
+  out[2] = 2;  // uncompressed true colour
+  out[12] = static_cast<unsigned char>(w & 0xff); out[13] = static_cast<unsigned char>((w >> 8) & 0xff);
+  out[14] = static_cast<unsigned char>(h & 0xff); out[15] = static_cast<unsigned char>((h >> 8) & 0xff);
+  out[16] = 24;
+  out[17] = 0x20;  // top-left origin, no alpha bits
+  out.reserve(18 + static_cast<size_t>(w) * h * 3 + 26);
+  for (size_t i = 0; i < static_cast<size_t>(w) * h; ++i) {
+    out.push_back(rgb[i * 3 + 2]); out.push_back(rgb[i * 3 + 1]); out.push_back(rgb[i * 3]);
+  }
+  out.insert(out.end(), 8, 0);  // extension area offset, developer directory offset
+  static const char kSig[] = "TRUEVISION-XFILE.";
+  out.insert(out.end(), kSig, kSig + 17);
+  out.push_back(0);
+  return true;
+}
+
+bool DecodeTga(const std::vector<unsigned char>& d, Image& img, std::string& error) {
+  if (d.size() < 18) { error = "TGA header too short"; return false; }
+  const unsigned id_len = d[0], cmap_type = d[1], type = d[2];
+  const unsigned cmap_len = d[5] | (static_cast<unsigned>(d[6]) << 8), cmap_bits = d[7];
+  const int w = d[12] | (d[13] << 8), h = d[14] | (d[15] << 8);
+  const unsigned depth = d[16], desc = d[17];
+  if (type != 2 && type != 3 && type != 10 && type != 11) { error = (type == 1 || type == 9) ? "colour-mapped TGA files are not supported" : "unsupported TGA image type"; return false; }
+  if (cmap_type > 1) { error = "bad TGA colour map type"; return false; }
+  const bool gray = type == 3 || type == 11, rle = type >= 9;
+  if (gray ? depth != 8 : (depth != 16 && depth != 24 && depth != 32)) { error = "unsupported TGA pixel depth"; return false; }
+  if (w <= 0 || h <= 0) { error = "bad TGA size"; return false; }
+  size_t pos = 18 + id_len;
+  if (cmap_type == 1) pos += static_cast<size_t>(cmap_len) * ((cmap_bits + 7) / 8);
+  if (pos > d.size()) { error = "truncated TGA"; return false; }
+  const size_t bytespp = depth / 8, count = static_cast<size_t>(w) * h;
+  std::vector<unsigned char> pix(count * bytespp);
+  if (!rle) {
+    if (d.size() - pos < pix.size()) { error = "truncated TGA pixel data"; return false; }
+    std::copy(d.begin() + static_cast<long>(pos), d.begin() + static_cast<long>(pos + pix.size()), pix.begin());
+  } else {
+    size_t at = 0;
+    while (at < count) {
+      if (pos >= d.size()) { error = "truncated TGA pixel data"; return false; }
+      const unsigned head = d[pos++];
+      const size_t n = (head & 0x7f) + 1;
+      if (at + n > count) { error = "TGA run-length packet runs past the last pixel"; return false; }
+      if (head & 0x80) {
+        if (d.size() - pos < bytespp) { error = "truncated TGA pixel data"; return false; }
+        for (size_t k = 0; k < n; ++k) std::copy(d.begin() + static_cast<long>(pos), d.begin() + static_cast<long>(pos + bytespp), pix.begin() + static_cast<long>((at + k) * bytespp));
+        pos += bytespp;
+      } else {
+        if (d.size() - pos < n * bytespp) { error = "truncated TGA pixel data"; return false; }
+        std::copy(d.begin() + static_cast<long>(pos), d.begin() + static_cast<long>(pos + n * bytespp), pix.begin() + static_cast<long>(at * bytespp));
+        pos += n * bytespp;
+      }
+      at += n;
+    }
+  }
+  const bool top_first = (desc & 0x20) != 0, right_to_left = (desc & 0x10) != 0;
+  const unsigned alpha_bits = desc & 0x0f;
+  img.width = w; img.height = h;
+  img.rgba.assign(count * 4, 255);
+  for (int y = 0; y < h; ++y) {
+    const int dy = top_first ? y : h - 1 - y;
+    for (int x = 0; x < w; ++x) {
+      const int dx = right_to_left ? w - 1 - x : x;
+      const unsigned char* s = &pix[(static_cast<size_t>(y) * w + x) * bytespp];
+      unsigned char* p = &img.rgba[(static_cast<size_t>(dy) * w + dx) * 4];
+      if (gray) { p[0] = p[1] = p[2] = s[0]; }
+      else if (depth == 16) {
+        const unsigned v = s[0] | (static_cast<unsigned>(s[1]) << 8);
+        p[0] = static_cast<unsigned char>((((v >> 10) & 31) * 255 + 15) / 31);
+        p[1] = static_cast<unsigned char>((((v >> 5) & 31) * 255 + 15) / 31);
+        p[2] = static_cast<unsigned char>(((v & 31) * 255 + 15) / 31);
+        if (alpha_bits == 1) p[3] = (v & 0x8000) ? 255 : 0;
+      } else {
+        p[0] = s[2]; p[1] = s[1]; p[2] = s[0];
+        if (depth == 32 && alpha_bits == 8) p[3] = s[3];
+      }
+    }
+  }
+  return true;
+}
+
+bool LoadImageTga(const std::string& path, Image& out, std::string& error) {
+  std::vector<unsigned char> data;
+  if (!ReadFile(path, data)) { error = "Cannot read " + path; return false; }
+  return DecodeTga(data, out, error);
+}
+
+// ---------------------------------------------------------------------------
+// TIFF 6.0 baseline
+// ---------------------------------------------------------------------------
+
+bool EncodeTiff(int w, int h, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out, std::string& error) {
+  if (w <= 0 || h <= 0 || rgb.size() < static_cast<size_t>(w) * h * 3) { error = "Nothing to encode"; return false; }
+  const uint64_t data_size = static_cast<uint64_t>(w) * static_cast<uint64_t>(h) * 3;
+  if (data_size > 0xFFFFFFFFull - 180) { error = "TIFF image too large for a 32-bit file"; return false; }
+  out.clear();
+  auto put16 = [&](unsigned v) { out.push_back(static_cast<unsigned char>(v & 0xff)); out.push_back(static_cast<unsigned char>((v >> 8) & 0xff)); };
+  auto put32 = [&](uint32_t v) { for (int i = 0; i < 4; ++i) out.push_back(static_cast<unsigned char>((v >> (8 * i)) & 0xff)); };
+  out.push_back('I'); out.push_back('I'); put16(42); put32(8);
+  put16(12);  // number of directory entries
+  auto entry = [&](unsigned tag, unsigned type, uint32_t count, uint32_t value) {
+    put16(tag); put16(type); put32(count);
+    if (type == 3 && count == 1) { put16(value); put16(0); } else put32(value);  // a SHORT value sits in the first two bytes of the field
+  };
+  entry(256, 4, 1, static_cast<uint32_t>(w));
+  entry(257, 4, 1, static_cast<uint32_t>(h));
+  entry(258, 3, 3, 158);   // BitsPerSample: 3 SHORTs, stored after the directory
+  entry(259, 3, 1, 1);     // Compression: none
+  entry(262, 3, 1, 2);     // PhotometricInterpretation: RGB
+  entry(273, 4, 1, 180);   // StripOffsets: one strip
+  entry(277, 3, 1, 3);     // SamplesPerPixel
+  entry(278, 4, 1, static_cast<uint32_t>(h));  // RowsPerStrip
+  entry(279, 4, 1, static_cast<uint32_t>(data_size));  // StripByteCounts
+  entry(282, 5, 1, 164);   // XResolution
+  entry(283, 5, 1, 172);   // YResolution
+  entry(296, 3, 1, 2);     // ResolutionUnit: inch
+  put32(0);                // no next directory
+  put16(8); put16(8); put16(8);  // BitsPerSample values (offset 158)
+  put32(72); put32(1);           // XResolution 72/1 (offset 164)
+  put32(72); put32(1);           // YResolution 72/1 (offset 172)
+  out.insert(out.end(), rgb.begin(), rgb.begin() + static_cast<std::ptrdiff_t>(data_size));
+  return true;
+}
+
+bool DecodeTiff(const std::vector<unsigned char>& d, Image& img, std::string& error) {
+  if (d.size() < 8) { error = "TIFF header too short"; return false; }
+  bool le;
+  if (d[0] == 'I' && d[1] == 'I') le = true;
+  else if (d[0] == 'M' && d[1] == 'M') le = false;
+  else { error = "not a TIFF"; return false; }
+  auto u16 = [&](size_t at) -> unsigned { return le ? (d[at] | (static_cast<unsigned>(d[at + 1]) << 8)) : ((static_cast<unsigned>(d[at]) << 8) | d[at + 1]); };
+  auto u32 = [&](size_t at) -> uint32_t { return le ? (u16(at) | (static_cast<uint32_t>(u16(at + 2)) << 16)) : ((static_cast<uint32_t>(u16(at)) << 16) | u16(at + 2)); };
+  if (u16(2) != 42) { error = "unsupported TIFF version (BigTIFF?)"; return false; }
+  const size_t ifd = u32(4);
+  if (ifd + 2 > d.size()) { error = "TIFF directory outside the file"; return false; }
+  const unsigned n = u16(ifd);
+  if (ifd + 2 + static_cast<size_t>(n) * 12 > d.size()) { error = "TIFF directory outside the file"; return false; }
+  uint32_t width = 0, height = 0, compression = 1, photometric = 2, spp = 1, rows_per_strip = 0xFFFFFFFFu, planar = 1, predictor = 1, orientation = 1;
+  std::vector<uint32_t> bits, strip_offsets, strip_counts;
+  bool have_w = false, have_h = false, have_photo = false, tiled = false;
+  // The values of a field: inline in the 4-byte value field when they fit, else at the offset it holds.
+  auto values = [&](size_t e, std::vector<uint32_t>& out) -> bool {
+    const unsigned type = u16(e + 2);
+    const size_t count = u32(e + 4);
+    size_t unit = type == 3 ? 2 : type == 4 ? 4 : type == 1 ? 1 : 0;
+    if (unit == 0) return false;
+    size_t at = e + 8;
+    if (count * unit > 4) {
+      at = u32(e + 8);
+      if (at > d.size() || count * unit > d.size() - at) return false;
+    }
+    out.clear();
+    for (size_t i = 0; i < count; ++i) out.push_back(unit == 1 ? d[at + i] : unit == 2 ? u16(at + i * 2) : u32(at + i * 4));
+    return true;
+  };
+  for (unsigned i = 0; i < n; ++i) {
+    const size_t e = ifd + 2 + static_cast<size_t>(i) * 12;
+    const unsigned tag = u16(e);
+    std::vector<uint32_t> v;
+    switch (tag) {
+      case 256: case 257: case 258: case 259: case 262: case 273: case 277: case 278: case 279: case 284: case 274: case 317:
+        if (!values(e, v) || v.empty()) { error = "bad TIFF field " + std::to_string(tag); return false; }
+        break;
+      case 322: case 323: case 324: case 325: tiled = true; break;
+      default: break;
+    }
+    switch (tag) {
+      case 256: width = v[0]; have_w = true; break;
+      case 257: height = v[0]; have_h = true; break;
+      case 258: bits = v; break;
+      case 259: compression = v[0]; break;
+      case 262: photometric = v[0]; have_photo = true; break;
+      case 273: strip_offsets = v; break;
+      case 277: spp = v[0]; break;
+      case 278: rows_per_strip = v[0]; break;
+      case 279: strip_counts = v; break;
+      case 284: planar = v[0]; break;
+      case 274: orientation = v[0]; break;
+      case 317: predictor = v[0]; break;
+      default: break;
+    }
+  }
+  if (!have_w || !have_h || width == 0 || height == 0) { error = "bad TIFF size"; return false; }
+  if (static_cast<uint64_t>(width) * height > (1u << 28)) { error = "TIFF image too large"; return false; }
+  if (tiled) { error = "tiled TIFF files are not supported"; return false; }
+  if (compression != 1 && compression != 32773) { error = "unsupported TIFF compression"; return false; }
+  if (!have_photo || (photometric != 0 && photometric != 1 && photometric != 2)) { error = "unsupported TIFF photometric interpretation"; return false; }
+  const bool gray = photometric != 2;
+  if (gray ? spp != 1 : (spp != 3 && spp != 4)) { error = "unsupported TIFF samples per pixel"; return false; }
+  if (bits.size() != spp && !(bits.size() == 1)) { error = "unsupported TIFF bits per sample"; return false; }
+  for (uint32_t b : bits) if (b != 8) { error = "only 8 bits per sample are supported"; return false; }
+  if (bits.empty()) { error = "unsupported TIFF bits per sample"; return false; }
+  if (planar != 1) { error = "planar TIFF files are not supported"; return false; }
+  if (predictor != 1) { error = "TIFF predictors are not supported"; return false; }
+  if (orientation != 1) { error = "only the top-left TIFF orientation is supported"; return false; }
+  if (strip_offsets.empty() || strip_offsets.size() != strip_counts.size()) { error = "bad TIFF strips"; return false; }
+  if (rows_per_strip == 0) { error = "bad TIFF rows per strip"; return false; }
+  const uint64_t strips_needed = (static_cast<uint64_t>(height) + rows_per_strip - 1) / rows_per_strip;
+  if (strip_offsets.size() != strips_needed) { error = "TIFF strip count does not match the image height"; return false; }
+  const size_t row_bytes = static_cast<size_t>(width) * spp;
+  std::vector<unsigned char> pix(row_bytes * height);
+  size_t filled = 0;
+  for (size_t s = 0; s < strip_offsets.size(); ++s) {
+    const size_t off = strip_offsets[s], cnt = strip_counts[s];
+    if (off > d.size() || cnt > d.size() - off) { error = "TIFF strip outside the file"; return false; }
+    const uint64_t rows = std::min<uint64_t>(rows_per_strip, height - static_cast<uint64_t>(s) * rows_per_strip);
+    const size_t want = static_cast<size_t>(rows) * row_bytes;
+    if (compression == 1) {
+      if (cnt < want) { error = "TIFF strip data too short"; return false; }
+      std::copy(d.begin() + static_cast<long>(off), d.begin() + static_cast<long>(off + want), pix.begin() + static_cast<long>(filled));
+    } else {
+      size_t at = 0, p = off;
+      while (at < want) {
+        if (p >= off + cnt) { error = "TIFF PackBits data too short"; return false; }
+        const int c = static_cast<signed char>(d[p++]);
+        if (c >= 0) {
+          const size_t len = static_cast<size_t>(c) + 1;
+          if (p + len > off + cnt || at + len > want) { error = "bad TIFF PackBits run"; return false; }
+          std::copy(d.begin() + static_cast<long>(p), d.begin() + static_cast<long>(p + len), pix.begin() + static_cast<long>(filled + at));
+          p += len; at += len;
+        } else if (c != -128) {
+          const size_t len = static_cast<size_t>(1 - c);
+          if (p >= off + cnt || at + len > want) { error = "bad TIFF PackBits run"; return false; }
+          std::fill(pix.begin() + static_cast<long>(filled + at), pix.begin() + static_cast<long>(filled + at + len), d[p++]);
+          at += len;
+        }
+      }
+    }
+    filled += want;
+  }
+  img.width = static_cast<int>(width); img.height = static_cast<int>(height);
+  img.rgba.assign(static_cast<size_t>(width) * height * 4, 255);
+  for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i) {
+    const unsigned char* s = &pix[i * spp];
+    unsigned char* p = &img.rgba[i * 4];
+    if (gray) { const unsigned char v = photometric == 0 ? static_cast<unsigned char>(255 - s[0]) : s[0]; p[0] = p[1] = p[2] = v; }
+    else { p[0] = s[0]; p[1] = s[1]; p[2] = s[2]; if (spp == 4) p[3] = s[3]; }
+  }
+  return true;
+}
+
+bool LoadImageTiff(const std::string& path, Image& out, std::string& error) {
+  std::vector<unsigned char> data;
+  if (!ReadFile(path, data)) { error = "Cannot read " + path; return false; }
+  return DecodeTiff(data, out, error);
 }
 
 }  // namespace dino8::app

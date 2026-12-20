@@ -3304,9 +3304,9 @@ Result Mesh::SaveAmf(const std::string& path) const {
     const ON_3fPoint& v = mesh_.m_V[i];
     out << "    <vertex>\n";
     out << "     <coordinates>\n";
-    out << "      <x>" << v.x << "</x>\n";
-    out << "      <y>" << v.y << "</y>\n";
-    out << "      <z>" << v.z << "</z>\n";
+    out << "      <x>" << FloatText(v.x) << "</x>\n";
+    out << "      <y>" << FloatText(v.y) << "</y>\n";
+    out << "      <z>" << FloatText(v.z) << "</z>\n";
     out << "     </coordinates>\n";
     out << "    </vertex>\n";
   }
@@ -3338,7 +3338,15 @@ Result Mesh::LoadAmf(const std::string& path, Mesh& out_mesh) {
   }
   std::ostringstream buffer;
   buffer << in.rdbuf();
-  const std::string text = buffer.str();
+  const std::string file_text = buffer.str();
+  // Only the first object's mesh is read (a second object has its own vertex list and placement, which are not understood); a file without a
+  // <mesh> element is searched as a whole.
+  std::string text = file_text;
+  {
+    std::string mesh_content;
+    size_t mesh_next = 0;
+    if (ExtractAmfElement(file_text, "mesh", 0, mesh_content, mesh_next)) text = mesh_content;
+  }
 
   std::string vertices_content;
   size_t after_vertices = 0;
@@ -3364,18 +3372,23 @@ Result Mesh::LoadAmf(const std::string& path, Mesh& out_mesh) {
       if (!ExtractAmfLeafText(coords_content, "x", x_text) || !ParseOffDouble(x_text, x)) return Result::Failed;
       if (!ExtractAmfLeafText(coords_content, "y", y_text) || !ParseOffDouble(y_text, y)) return Result::Failed;
       if (!ExtractAmfLeafText(coords_content, "z", z_text) || !ParseOffDouble(z_text, z)) return Result::Failed;
+      // A coordinate must be a finite number that a single-precision vertex can hold (nan, inf and 1e39 are not).
+      if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || std::fabs(x) > 3.4028234663852886e38 || std::fabs(y) > 3.4028234663852886e38 ||
+          std::fabs(z) > 3.4028234663852886e38)
+        return Result::Failed;
       raw.m_V.Append(ON_3fPoint(x, y, z));
       pos = next;
     }
   }
 
+  // Every <volume> of the mesh (AMF keeps one volume per material, all indexing the one vertex list) adds its triangles in file order.
   std::string volume_content;
   size_t after_volume = 0;
-  if (!ExtractAmfElement(text, "volume", 0, volume_content, after_volume)) {
-    return Result::Failed;
-  }
-
-  {
+  size_t volume_pos = 0;
+  bool any_volume = false;
+  while (ExtractAmfElement(text, "volume", volume_pos, volume_content, after_volume)) {
+    any_volume = true;
+    volume_pos = after_volume;
     size_t pos = 0;
     std::string triangle_content;
     size_t next = 0;
@@ -3397,7 +3410,358 @@ Result Mesh::LoadAmf(const std::string& path, Mesh& out_mesh) {
       pos = next;
     }
   }
+  if (!any_volume) return Result::Failed;
 
+  out_mesh = std::move(result);
+  return Result::Ok;
+}
+
+namespace {
+// The value of attribute `name` inside the text of one XML start tag (name="v" or name='v', blanks around the = allowed); the attribute name must
+// stand after a blank so that "xunit" is not "unit". False when absent or not quoted.
+bool XmlAttribute(const std::string& tag, const std::string& name, std::string& value) {
+  size_t pos = 0;
+  while ((pos = tag.find(name, pos)) != std::string::npos) {
+    const bool start_ok = pos > 0 && std::isspace(static_cast<unsigned char>(tag[pos - 1]));
+    size_t k = pos + name.size();
+    pos = k;
+    if (!start_ok) continue;
+    while (k < tag.size() && std::isspace(static_cast<unsigned char>(tag[k]))) ++k;
+    if (k >= tag.size() || tag[k] != '=') continue;
+    ++k;
+    while (k < tag.size() && std::isspace(static_cast<unsigned char>(tag[k]))) ++k;
+    if (k >= tag.size() || (tag[k] != '"' && tag[k] != '\'')) continue;
+    const char q = tag[k];
+    const size_t e = tag.find(q, k + 1);
+    if (e == std::string::npos) return false;
+    value = tag.substr(k + 1, e - k - 1);
+    return true;
+  }
+  return false;
+}
+}  // namespace
+
+Result Mesh::LoadAmf(const std::string& path, Mesh& out_mesh, UnitSystem target, UnitSystem* file_units) {
+  if (target == UnitSystem::None) return Result::Failed;
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return Result::Failed;
+  std::ostringstream buffer;
+  buffer << in.rdbuf();
+  const std::string text = buffer.str();
+  const size_t root = FindAmfOpenTag(text, "amf", 0);
+  if (root == std::string::npos) return Result::Failed;
+  const size_t gt = text.find('>', root);
+  if (gt == std::string::npos) return Result::Failed;
+  UnitSystem unit = UnitSystem::Millimeters;  // the AMF default when the attribute is missing
+  std::string value;
+  if (XmlAttribute(text.substr(root, gt - root), "unit", value)) {
+    if (value == "millimeter") unit = UnitSystem::Millimeters;
+    else if (value == "inch") unit = UnitSystem::Inches;
+    else if (value == "feet") unit = UnitSystem::Feet;
+    else if (value == "meter") unit = UnitSystem::Meters;
+    else if (value == "micron") unit = UnitSystem::Microns;
+    else return Result::Failed;
+  }
+  Mesh loaded;
+  if (LoadAmf(path, loaded) != Result::Ok) return Result::Failed;
+  const double scale = UnitScaleFactor(unit, target);
+  if (!(scale > 0.0)) return Result::Failed;
+  if (scale != 1.0) {
+    for (int i = 0; i < loaded.mesh_.m_V.Count(); ++i) {
+      ON_3fPoint& p = loaded.mesh_.m_V[i];
+      const double x = static_cast<double>(p.x) * scale, y = static_cast<double>(p.y) * scale, z = static_cast<double>(p.z) * scale;
+      if (std::fabs(x) > 3.4028234663852886e38 || std::fabs(y) > 3.4028234663852886e38 || std::fabs(z) > 3.4028234663852886e38) return Result::Failed;
+      p = ON_3fPoint(x, y, z);
+    }
+  }
+  if (file_units) *file_units = unit;
+  out_mesh = std::move(loaded);
+  return Result::Ok;
+}
+
+Result Mesh::SaveGts(const std::string& path) const {
+  if (!AllMeshVerticesFinite(mesh_)) return Result::Failed;
+  // Triangles in face order (a quad is the two triangles (a,b,c) and (a,c,d)); an edge is stored once, as the unordered vertex pair, in the orientation
+  // in which it is met first. A triangle that repeats a vertex has no GTS form.
+  struct Tri {
+    int a, b, c;
+  };
+  std::vector<Tri> tris;
+  for (int i = 0; i < mesh_.m_F.Count(); ++i) {
+    const ON_MeshFace& f = mesh_.m_F[i];
+    tris.push_back({f.vi[0], f.vi[1], f.vi[2]});
+    if (f.IsQuad()) tris.push_back({f.vi[0], f.vi[2], f.vi[3]});
+  }
+  std::map<std::pair<int, int>, int> edge_index;
+  std::vector<std::pair<int, int>> edges;
+  std::vector<std::array<int, 3>> face_edges;
+  auto edge_of = [&](int u, int v) {
+    const std::pair<int, int> key(std::min(u, v), std::max(u, v));
+    auto it = edge_index.find(key);
+    if (it == edge_index.end()) {
+      it = edge_index.emplace(key, static_cast<int>(edges.size()) + 1).first;
+      edges.emplace_back(u, v);
+    }
+    return it->second;
+  };
+  for (const Tri& t : tris) {
+    if (t.a == t.b || t.b == t.c || t.c == t.a) return Result::Failed;
+    face_edges.push_back({edge_of(t.a, t.b), edge_of(t.b, t.c), edge_of(t.c, t.a)});
+  }
+  std::ofstream out(path);
+  if (!out) return Result::Failed;
+  out << mesh_.m_V.Count() << ' ' << edges.size() << ' ' << face_edges.size() << '\n';
+  for (int i = 0; i < mesh_.m_V.Count(); ++i) {
+    const ON_3fPoint& v = mesh_.m_V[i];
+    out << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z) << '\n';
+  }
+  for (const auto& e : edges) out << (e.first + 1) << ' ' << (e.second + 1) << '\n';
+  for (const auto& f : face_edges) out << f[0] << ' ' << f[1] << ' ' << f[2] << '\n';
+  return out.good() ? Result::Ok : Result::Failed;
+}
+
+Result Mesh::LoadGts(const std::string& path, Mesh& out_mesh) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return Result::Failed;
+  // The meaningful lines: not blank, not a comment (first non-blank character '#'), carriage returns dropped.
+  std::vector<std::vector<std::string>> lines;
+  std::string line;
+  while (std::getline(in, line)) {
+    std::vector<std::string> tok;
+    std::string cur;
+    for (char c : line) {
+      if (std::isspace(static_cast<unsigned char>(c))) {
+        if (!cur.empty()) tok.push_back(cur);
+        cur.clear();
+      } else {
+        cur.push_back(c);
+      }
+    }
+    if (!cur.empty()) tok.push_back(cur);
+    if (tok.empty() || tok[0][0] == '#') continue;
+    lines.push_back(std::move(tok));
+  }
+  if (lines.empty() || lines[0].size() < 3) return Result::Failed;
+  int nv = 0, ne = 0, nf = 0;
+  if (!ParseOffInt(lines[0][0], nv) || !ParseOffInt(lines[0][1], ne) || !ParseOffInt(lines[0][2], nf)) return Result::Failed;
+  if (nv < 0 || ne < 0 || nf < 0) return Result::Failed;
+  // The declared counts must be covered by the lines of the file (this also stops a huge count from allocating).
+  if (static_cast<size_t>(nv) + static_cast<size_t>(ne) + static_cast<size_t>(nf) + 1 > lines.size()) return Result::Failed;
+
+  Mesh result;
+  ON_Mesh& raw = result.mesh_;
+  size_t at = 1;
+  for (int i = 0; i < nv; ++i, ++at) {
+    const std::vector<std::string>& t = lines[at];
+    double x = 0, y = 0, z = 0;
+    if (t.size() < 3 || !ParseOffDouble(t[0], x) || !ParseOffDouble(t[1], y) || !ParseOffDouble(t[2], z)) return Result::Failed;
+    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || std::fabs(x) > 3.4028234663852886e38 || std::fabs(y) > 3.4028234663852886e38 ||
+        std::fabs(z) > 3.4028234663852886e38)
+      return Result::Failed;
+    raw.m_V.Append(ON_3fPoint(x, y, z));
+  }
+  std::vector<std::pair<int, int>> edges;
+  for (int i = 0; i < ne; ++i, ++at) {
+    const std::vector<std::string>& t = lines[at];
+    int a = 0, b = 0;
+    if (t.size() < 2 || !ParseOffInt(t[0], a) || !ParseOffInt(t[1], b)) return Result::Failed;
+    if (a < 1 || a > nv || b < 1 || b > nv || a == b) return Result::Failed;
+    edges.emplace_back(a - 1, b - 1);
+  }
+  for (int i = 0; i < nf; ++i, ++at) {
+    const std::vector<std::string>& t = lines[at];
+    int k[3] = {0, 0, 0};
+    if (t.size() < 3 || !ParseOffInt(t[0], k[0]) || !ParseOffInt(t[1], k[1]) || !ParseOffInt(t[2], k[2])) return Result::Failed;
+    for (int j = 0; j < 3; ++j)
+      if (k[j] < 1 || k[j] > ne) return Result::Failed;
+    const std::pair<int, int>& e1 = edges[k[0] - 1];
+    const std::pair<int, int>& e2 = edges[k[1] - 1];
+    const std::pair<int, int>& e3 = edges[k[2] - 1];
+    // GTS: the first two edges share the second vertex; the triangle is (v1, v2, v3) with e1 = v1v2, e2 = v2v3 and e3 = v3v1.
+    int v1, v2;
+    if (e1.first == e2.first || e1.first == e2.second) {
+      v1 = e1.second;
+      v2 = e1.first;
+    } else if (e1.second == e2.first || e1.second == e2.second) {
+      v1 = e1.first;
+      v2 = e1.second;
+    } else {
+      return Result::Failed;
+    }
+    const int v3 = e2.first == v2 ? e2.second : e2.first;
+    if (v1 == v3) return Result::Failed;  // e2 is the same edge as e1
+    const bool closes = (e3.first == v3 && e3.second == v1) || (e3.first == v1 && e3.second == v3);
+    if (!closes) return Result::Failed;
+    ON_MeshFace face;
+    face.vi[0] = v1;
+    face.vi[1] = v2;
+    face.vi[2] = v3;
+    face.vi[3] = v3;
+    raw.m_F.Append(face);
+  }
+  out_mesh = std::move(result);
+  return Result::Ok;
+}
+
+namespace {
+void Put16(std::string& s, unsigned v) {
+  s.push_back(static_cast<char>(v & 0xFF));
+  s.push_back(static_cast<char>((v >> 8) & 0xFF));
+}
+void Put32(std::string& s, uint32_t v) {
+  for (int k = 0; k < 4; ++k) s.push_back(static_cast<char>((v >> (8 * k)) & 0xFF));
+}
+void PutF32(std::string& s, float f) {
+  uint32_t u;
+  std::memcpy(&u, &f, 4);
+  Put32(s, u);
+}
+// A chunk: 16-bit id, 32-bit length of header + payload, payload (all little endian).
+std::string Chunk(unsigned id, const std::string& payload) {
+  std::string c;
+  Put16(c, id);
+  Put32(c, static_cast<uint32_t>(6 + payload.size()));
+  return c + payload;
+}
+bool Get16(const std::string& s, size_t at, unsigned& v) {
+  if (at + 2 > s.size()) return false;
+  v = static_cast<unsigned char>(s[at]) | (static_cast<unsigned>(static_cast<unsigned char>(s[at + 1])) << 8);
+  return true;
+}
+bool Get32(const std::string& s, size_t at, uint32_t& v) {
+  if (at + 4 > s.size()) return false;
+  v = 0;
+  for (int k = 0; k < 4; ++k) v |= static_cast<uint32_t>(static_cast<unsigned char>(s[at + k])) << (8 * k);
+  return true;
+}
+}  // namespace
+
+Result Mesh::Save3ds(const std::string& path) const {
+  if (!AllMeshVerticesFinite(mesh_)) return Result::Failed;
+  int tris = 0;
+  for (int i = 0; i < mesh_.m_F.Count(); ++i) tris += mesh_.m_F[i].IsQuad() ? 2 : 1;
+  if (mesh_.m_V.Count() > 65535 || tris > 65535) return Result::Failed;  // the counts are 16 bit
+  std::string verts;
+  Put16(verts, static_cast<unsigned>(mesh_.m_V.Count()));
+  for (int i = 0; i < mesh_.m_V.Count(); ++i) {
+    const ON_3fPoint& v = mesh_.m_V[i];
+    PutF32(verts, v.x);
+    PutF32(verts, v.y);
+    PutF32(verts, v.z);
+  }
+  std::string faces;
+  Put16(faces, static_cast<unsigned>(tris));
+  auto face = [&](int a, int b, int c) {
+    Put16(faces, static_cast<unsigned>(a));
+    Put16(faces, static_cast<unsigned>(b));
+    Put16(faces, static_cast<unsigned>(c));
+    Put16(faces, 0x0007);  // all three edges visible
+  };
+  for (int i = 0; i < mesh_.m_F.Count(); ++i) {
+    const ON_MeshFace& f = mesh_.m_F[i];
+    face(f.vi[0], f.vi[1], f.vi[2]);
+    if (f.IsQuad()) face(f.vi[0], f.vi[2], f.vi[3]);
+  }
+  const std::string tri_object = Chunk(0x4100, Chunk(0x4110, verts) + Chunk(0x4120, faces));
+  const std::string named = Chunk(0x4000, std::string("mesh0\0", 6) + tri_object);
+  std::string mesh_version;
+  Put32(mesh_version, 3);
+  const std::string editor = Chunk(0x3D3D, Chunk(0x3D3E, mesh_version) + named);
+  std::string version;
+  Put32(version, 3);
+  const std::string file = Chunk(0x4D4D, Chunk(0x0002, version) + editor);
+  std::ofstream out(path, std::ios::binary);
+  if (!out) return Result::Failed;
+  out.write(file.data(), static_cast<std::streamsize>(file.size()));
+  return out.good() ? Result::Ok : Result::Failed;
+}
+
+Result Mesh::Load3ds(const std::string& path, Mesh& out_mesh) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return Result::Failed;
+  std::ostringstream buffer;
+  buffer << in.rdbuf();
+  const std::string s = buffer.str();
+  unsigned id = 0;
+  uint32_t len = 0;
+  if (!Get16(s, 0, id) || id != 0x4D4D || !Get32(s, 2, len) || len < 6 || len > s.size()) return Result::Failed;
+  // Walk the chunk tree: MAIN (0x4D4D) > EDITOR (0x3D3D) > OBJECT (0x4000: a NUL terminated name, then chunks) > TRI_OBJECT (0x4100) > VERTICES (0x4110)
+  // and FACES (0x4120). Every other chunk is skipped by its length. Only the first object that has a TRI_OBJECT is read.
+  bool failed = false, found = false, have_vertices = false, have_faces = false;
+  std::vector<ON_3fPoint> verts;
+  std::vector<std::array<unsigned, 3>> faces;
+  std::function<void(size_t, size_t, unsigned)> walk = [&](size_t at, size_t end, unsigned parent) {
+    while (!failed && at < end) {
+      unsigned cid = 0;
+      uint32_t clen = 0;
+      if (at + 6 > end || !Get16(s, at, cid) || !Get32(s, at + 2, clen) || clen < 6 || at + clen > end) {
+        failed = true;
+        return;
+      }
+      const size_t payload = at + 6, cend = at + clen;
+      at = cend;
+      if (parent == 0x4D4D && cid == 0x3D3D) {
+        walk(payload, cend, cid);
+      } else if (parent == 0x3D3D && cid == 0x4000 && !found) {
+        size_t z = payload;
+        while (z < cend && s[z] != '\0') ++z;
+        if (z >= cend) {
+          failed = true;
+          return;
+        }
+        walk(z + 1, cend, cid);
+      } else if (parent == 0x4000 && cid == 0x4100 && !found) {
+        found = true;
+        walk(payload, cend, cid);
+      } else if (parent == 0x4100 && cid == 0x4110 && !have_vertices) {
+        unsigned n = 0;
+        if (!Get16(s, payload, n) || payload + 2 + static_cast<size_t>(n) * 12 != cend) {
+          failed = true;
+          return;
+        }
+        for (unsigned i = 0; i < n; ++i) {
+          float c[3];
+          for (int k = 0; k < 3; ++k) {
+            uint32_t u = 0;
+            Get32(s, payload + 2 + static_cast<size_t>(i) * 12 + static_cast<size_t>(k) * 4, u);
+            std::memcpy(&c[k], &u, 4);
+            if (!std::isfinite(c[k])) {
+              failed = true;
+              return;
+            }
+          }
+          verts.push_back(ON_3fPoint(c[0], c[1], c[2]));
+        }
+        have_vertices = true;
+      } else if (parent == 0x4100 && cid == 0x4120 && !have_faces) {
+        unsigned n = 0;
+        if (!Get16(s, payload, n) || payload + 2 + static_cast<size_t>(n) * 8 > cend) {
+          failed = true;
+          return;
+        }
+        for (unsigned i = 0; i < n; ++i) {
+          std::array<unsigned, 3> f{};
+          for (int k = 0; k < 3; ++k) Get16(s, payload + 2 + static_cast<size_t>(i) * 8 + static_cast<size_t>(k) * 2, f[static_cast<size_t>(k)]);
+          faces.push_back(f);
+        }
+        have_faces = true;
+      }
+    }
+  };
+  walk(6, len, 0x4D4D);
+  if (failed || !found || !have_vertices || !have_faces) return Result::Failed;
+  Mesh result;
+  ON_Mesh& raw = result.mesh_;
+  for (const ON_3fPoint& p : verts) raw.m_V.Append(p);
+  for (const auto& f : faces) {
+    if (f[0] >= verts.size() || f[1] >= verts.size() || f[2] >= verts.size()) return Result::Failed;
+    ON_MeshFace face;
+    face.vi[0] = static_cast<int>(f[0]);
+    face.vi[1] = static_cast<int>(f[1]);
+    face.vi[2] = static_cast<int>(f[2]);
+    face.vi[3] = static_cast<int>(f[2]);
+    raw.m_F.Append(face);
+  }
   out_mesh = std::move(result);
   return Result::Ok;
 }
@@ -3472,7 +3836,7 @@ Result Mesh::SaveVrml(const std::string& path) const {
   out << "   point [\n";
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
-    out << "    " << v.x << ' ' << v.y << ' ' << v.z << ",\n";
+    out << "    " << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z) << ",\n";
   }
   out << "   ]\n";
   out << "  }\n";
@@ -3543,6 +3907,7 @@ Result Mesh::LoadVrml(const std::string& path, Mesh& out_mesh) {
     if (i >= tokens.size()) return Result::Failed;  // unterminated point [ ... ]
     if (numbers.size() % 3 != 0) return Result::Failed;
     for (size_t v = 0; v + 2 < numbers.size(); v += 3) {
+      if (!std::isfinite(numbers[v]) || !std::isfinite(numbers[v + 1]) || !std::isfinite(numbers[v + 2]) || std::fabs(numbers[v]) > 3.4028234663852886e38 || std::fabs(numbers[v + 1]) > 3.4028234663852886e38 || std::fabs(numbers[v + 2]) > 3.4028234663852886e38) return Result::Failed;  // a coordinate a float can hold
       raw.m_V.Append(ON_3fPoint(numbers[v], numbers[v + 1], numbers[v + 2]));
     }
   }
@@ -3656,6 +4021,14 @@ Result Mesh::SaveCollada(const std::string& path) const {
 
   out << "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
   out << "<COLLADA xmlns=\"http://www.collada.org/2005/11/COLLADASchema\" version=\"1.4.1\">\n";
+  // The asset names the unit (this kernel's meshes are in millimetres, as the AMF writer says too) and the up axis (Z, as in the kernel); without
+  // them a reader takes meters and Y up, the COLLADA defaults. The timestamps are fixed so that the same mesh always gives the same bytes.
+  out << " <asset>\n";
+  out << "  <created>2026-01-01T00:00:00Z</created>\n";
+  out << "  <modified>2026-01-01T00:00:00Z</modified>\n";
+  out << "  <unit name=\"millimeter\" meter=\"0.001\"/>\n";
+  out << "  <up_axis>Z_UP</up_axis>\n";
+  out << " </asset>\n";
   out << " <library_geometries>\n";
   out << "  <geometry id=\"mesh0\">\n";
   out << "   <mesh>\n";
@@ -3665,7 +4038,7 @@ Result Mesh::SaveCollada(const std::string& path) const {
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
     if (i > 0) out << ' ';
-    out << v.x << ' ' << v.y << ' ' << v.z;
+    out << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z);
   }
   out << "</float_array>\n";
   out << "     <technique_common>\n";
@@ -3704,6 +4077,17 @@ Result Mesh::SaveCollada(const std::string& path) const {
   out << "   </mesh>\n";
   out << "  </geometry>\n";
   out << " </library_geometries>\n";
+  // One node that instantiates the geometry, and the scene that uses it: without them the geometry is in the file but not in the scene.
+  out << " <library_visual_scenes>\n";
+  out << "  <visual_scene id=\"scene0\" name=\"scene0\">\n";
+  out << "   <node id=\"node0\" name=\"mesh0\" type=\"NODE\">\n";
+  out << "    <instance_geometry url=\"#mesh0\"/>\n";
+  out << "   </node>\n";
+  out << "  </visual_scene>\n";
+  out << " </library_visual_scenes>\n";
+  out << " <scene>\n";
+  out << "  <instance_visual_scene url=\"#scene0\"/>\n";
+  out << " </scene>\n";
   out << "</COLLADA>\n";
 
   return out.good() ? Result::Ok : Result::Failed;
@@ -3730,6 +4114,8 @@ Result Mesh::LoadCollada(const std::string& path, Mesh& out_mesh) {
   Mesh result;
   ON_Mesh& raw = result.mesh_;
   for (size_t v = 0; v + 2 < numbers.size(); v += 3) {
+    for (int k = 0; k < 3; ++k)
+      if (!std::isfinite(numbers[v + k]) || std::fabs(numbers[v + k]) > 3.4028234663852886e38) return Result::Failed;
     raw.m_V.Append(ON_3fPoint(numbers[v], numbers[v + 1], numbers[v + 2]));
   }
 
@@ -3782,6 +4168,61 @@ Result Mesh::LoadCollada(const std::string& path, Mesh& out_mesh) {
   return Result::Ok;
 }
 
+Result Mesh::LoadCollada(const std::string& path, Mesh& out_mesh, UnitSystem target, ColladaAssetInfo* info) {
+  if (target == UnitSystem::None || !(MetersPerUnit(target) > 0.0)) return Result::Failed;
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return Result::Failed;
+  std::ostringstream buffer;
+  buffer << in.rdbuf();
+  const std::string text = buffer.str();
+  ColladaAssetInfo asset;  // the COLLADA defaults: a meter, Y up
+  std::string asset_content;
+  size_t asset_next = 0;
+  if (ExtractAmfElement(text, "asset", 0, asset_content, asset_next)) {
+    const size_t u = FindAmfOpenTag(asset_content, "unit", 0);
+    if (u != std::string::npos) {
+      const size_t gt = asset_content.find('>', u);
+      std::string meter;
+      if (gt != std::string::npos && XmlAttribute(asset_content.substr(u, gt - u), "meter", meter)) {
+        double m = 0;
+        if (!ParseOffDouble(meter, m) || !std::isfinite(m) || !(m > 0.0)) return Result::Failed;
+        asset.meters_per_unit = m;
+      }
+    }
+    std::string up;
+    size_t up_next = 0;
+    if (ExtractAmfElement(asset_content, "up_axis", 0, up, up_next)) {
+      const std::string w = TrimAmfWhitespace(up);
+      if (w == "X_UP") asset.up_axis = 'X';
+      else if (w == "Y_UP") asset.up_axis = 'Y';
+      else if (w == "Z_UP") asset.up_axis = 'Z';
+      else return Result::Failed;
+    }
+  }
+  Mesh loaded;
+  if (LoadCollada(path, loaded) != Result::Ok) return Result::Failed;
+  const double scale = asset.meters_per_unit / MetersPerUnit(target);
+  for (int i = 0; i < loaded.mesh_.m_V.Count(); ++i) {
+    ON_3fPoint& p = loaded.mesh_.m_V[i];
+    double x = static_cast<double>(p.x) * scale, y = static_cast<double>(p.y) * scale, z = static_cast<double>(p.z) * scale;
+    // Up axis to Z by a rotation (no mirror): Y up turns 90 degrees about X (x, y, z) -> (x, -z, y); X up turns about Y (x, y, z) -> (-z, y, x).
+    if (asset.up_axis == 'Y') {
+      const double ny = -z, nz = y;
+      y = ny;
+      z = nz;
+    } else if (asset.up_axis == 'X') {
+      const double nx = -z, nz = x;
+      x = nx;
+      z = nz;
+    }
+    if (std::fabs(x) > 3.4028234663852886e38 || std::fabs(y) > 3.4028234663852886e38 || std::fabs(z) > 3.4028234663852886e38) return Result::Failed;
+    p = ON_3fPoint(x, y, z);
+  }
+  if (info) *info = asset;
+  out_mesh = std::move(loaded);
+  return Result::Ok;
+}
+
 namespace {
 
 // Finds the next opening tag named exactly `tag_name` at or after `from`
@@ -3819,14 +4260,14 @@ size_t FindX3dTag(const std::string& text, const std::string& tag_name, size_t f
 // or its opening quote is never closed.
 bool ExtractX3dAttribute(const std::string& tag_text, const std::string& attr_name,
                           std::string& out_value) {
-  const std::string needle = attr_name + "=\"";
-  size_t pos = tag_text.find(needle);
-  if (pos == std::string::npos) return false;
-  const size_t start = pos + needle.size();
-  const size_t end = tag_text.find('"', start);
-  if (end == std::string::npos) return false;
-  out_value = tag_text.substr(start, end - start);
-  return true;
+  // The attribute of an XML start tag: either quote style, blanks around the =, the name after a blank ("controlPoint" is not "point").
+  return XmlAttribute(tag_text, attr_name, out_value);
+}
+// X3D's XML encoding lets the values of a multiple-value field be separated by blanks and/or commas ("0 0 0, 1 0 0"): commas become blanks.
+std::string X3dCommasToBlanks(std::string t) {
+  for (char& c : t)
+    if (c == ',') c = ' ';
+  return t;
 }
 
 }  // namespace
@@ -3858,7 +4299,7 @@ Result Mesh::SaveX3d(const std::string& path) const {
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
     if (i > 0) out << ' ';
-    out << v.x << ' ' << v.y << ' ' << v.z;
+    out << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z);
   }
   out << "\"/>\n";
   if (HasVertexColors()) {
@@ -3900,6 +4341,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
   }
   std::string point_attr;
   if (!ExtractX3dAttribute(coordinate_tag, "point", point_attr)) return Result::Failed;
+  point_attr = X3dCommasToBlanks(point_attr);
 
   Mesh result;
   ON_Mesh& raw = result.mesh_;
@@ -3909,6 +4351,8 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
     if (!ParseColladaDoubles(point_attr, numbers)) return Result::Failed;
     if (numbers.size() % 3 != 0) return Result::Failed;
     for (size_t v = 0; v + 2 < numbers.size(); v += 3) {
+      for (size_t k = 0; k < 3; ++k)
+        if (!std::isfinite(numbers[v + k]) || std::fabs(numbers[v + k]) > 3.4028234663852886e38) return Result::Failed;
       raw.m_V.Append(ON_3fPoint(numbers[v], numbers[v + 1], numbers[v + 2]));
     }
   }
@@ -3924,7 +4368,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
 
   {
     std::vector<int> indices;
-    if (!ParseColladaInts(coord_index_attr, indices)) return Result::Failed;
+    if (!ParseColladaInts(X3dCommasToBlanks(coord_index_attr), indices)) return Result::Failed;
 
     std::vector<int> current_face;
     for (int value : indices) {
@@ -3952,7 +4396,7 @@ Result Mesh::LoadX3d(const std::string& path, Mesh& out_mesh) {
     std::string color_attr;
     if (!ExtractX3dAttribute(color_tag, "color", color_attr)) return Result::Failed;
     std::vector<double> numbers;
-    if (!ParseColladaDoubles(color_attr, numbers)) return Result::Failed;
+    if (!ParseColladaDoubles(X3dCommasToBlanks(color_attr), numbers)) return Result::Failed;
     if (numbers.size() % 3 != 0) return Result::Failed;
     // Deliberately narrow, the same reasoning LoadVrml() already gives for
     // its own Color node: only one RGB triple per vertex is understood - a
