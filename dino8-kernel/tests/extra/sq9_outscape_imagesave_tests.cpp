@@ -241,11 +241,14 @@ D8_EXTRA_TEST(Sq9OutscapeSaveAsImageReadsBackAndFailureKeepsThePreviousFile) {
       struct rlimit lim = old;
       lim.rlim_cur = 64;
       setrlimit(RLIMIT_FSIZE, &lim);
-      std::string e5;
+      // 40 x 40 is larger than the stdio buffer (the error shows while writing); 8 x 8 is smaller (the error only shows when the buffer is flushed and the file closed).
+      std::string e5, e5b;
       const bool r = fmt.save(target.string(), 40, 40, true, e5);
+      const bool rb = fmt.save(target.string(), 8, 8, true, e5b);
       setrlimit(RLIMIT_FSIZE, &old);
       std::signal(SIGXFSZ, prev);
       Chk(!r && !e5.empty() && intact(), std::string(fmt.name) + ": a write error part-way fails the save, keeps the previous file and removes the partial temporary file");
+      Chk(!rb && !e5b.empty() && intact(), std::string(fmt.name) + ": a write error that only shows when the buffer is flushed also fails the save and keeps the previous file");
     }
 #endif
     // after all the failures a good save still replaces the file with the new content
