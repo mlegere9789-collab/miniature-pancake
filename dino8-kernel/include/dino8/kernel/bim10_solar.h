@@ -17,10 +17,12 @@ namespace bim10 {
 
 // A real calendar date (month 1..12, day inside the month, leap years included).
 inline bool ValidDate(int y, int m, int d) {
-  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  if (m < 1 || m > 12) return false;
   int yy, mm, dd;
   forma::CivilFromDays(forma::DaysFromCivil(y, m, d), yy, mm, dd);
-  return yy == y && mm == m && dd == d;
+  (void)yy;
+  (void)mm;
+  return dd == d;  // a day outside the month wraps into the next or previous month, to a different day number
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

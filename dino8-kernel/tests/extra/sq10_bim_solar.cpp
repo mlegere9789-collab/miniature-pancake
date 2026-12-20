@@ -139,6 +139,15 @@ D8_EXTRA_TEST(Sq10BimSunStudySeriesOverDatesAndTimes) {
   for (const bim10::SunFrame& f : BuildSunSeries(day).frames) best = std::max(best, f.sun.elevationDeg);
   d8test::Check(Near(best, 90.0 - (48.14 - 23.44), 0.3), "series: the highest elevation of 21 June at 48.14 N is 65.3 degrees");
 
+  // Every refusal says why, with a different reason for each kind; a series that works has no error text.
+  SunSeriesSpec e1 = a, e2 = a, e3 = a, e4 = a;
+  e1.intervalMinutes = 0;
+  e2.startMinute = 700; e2.endMinute = 600;
+  e3.day1 = 19;
+  e4.day0 = 31; e4.month0 = 4;
+  const std::string m1 = BuildSunSeries(e1).error, m2 = BuildSunSeries(e2).error, m3 = BuildSunSeries(e3).error, m4 = BuildSunSeries(e4).error;
+  d8test::Check(!m1.empty() && !m2.empty() && !m3.empty() && !m4.empty() && m1 != m2 && m1 != m3 && m1 != m4 && m2 != m3 && m2 != m4 && m3 != m4 && s90.error.empty(), "series refusals: a distinct reason for a bad interval, a bad time window, dates in the wrong order and a date that does not exist; none for a good series");
+  d8test::Check(BuildSunSeries(e1).frames.empty() && BuildSunSeries(e2).frames.empty() && BuildSunSeries(e3).frames.empty() && BuildSunSeries(e4).frames.empty(), "series refusals: no frames");
   // Refusals.
   SunSeriesSpec r = a;
   r.intervalMinutes = 0;
@@ -159,6 +168,7 @@ D8_EXTRA_TEST(Sq10BimSunStudySeriesOverDatesAndTimes) {
   d8test::Check(!BuildSunSeries(r).ok, "series refused: month 13");
   r = a; r.year0 = 2027; r.month0 = 2; r.day0 = 29; r.year1 = 2027; r.month1 = 3; r.day1 = 2;
   d8test::Check(!BuildSunSeries(r).ok && bim10::ValidDate(2028, 2, 29) && !bim10::ValidDate(2100, 2, 29) && bim10::ValidDate(2000, 2, 29), "series refused: 29 February 2027 does not exist (2028 and 2000 are leap years, 2100 is not)");
+  d8test::Check(!bim10::ValidDate(2026, 6, 0) && !bim10::ValidDate(2026, 6, 31) && !bim10::ValidDate(2026, 1, 32) && !bim10::ValidDate(2026, 0, 10) && !bim10::ValidDate(2026, 12, 0) && bim10::ValidDate(2026, 1, 31) && bim10::ValidDate(2026, 12, 31) && bim10::ValidDate(2026, 6, 30) && bim10::ValidDate(2026, 1, 1), "dates: day 0, day 31 of June, day 32, month 0 do not exist; 1 Jan, 31 Jan, 30 June, 31 Dec do");
 }
 
 // D8-REVIT-ANALYZE-0009 (narrowed): the sun path diagram of a date and place lists the sun at every whole local hour (azimuth, elevation, the
