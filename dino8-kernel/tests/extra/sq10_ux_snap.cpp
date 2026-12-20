@@ -477,6 +477,15 @@ D8_EXTRA_TEST(Sq10UxSnapTangent) {
   // A tangent point a rounding error before the start of an arc counts: the arc from 1e-12 radians to 0.5 radian, radius 5; base (5, 4, 0): the line x = 5 touches at (5, 0, 0).
   h = SnapTangent({ArcXY(Point3d(0, 0, 0), 5.0, 1e-12, 0.5)}, Point3d(5, 4, 0), Point3d(5, 0, 0), 0.1);
   d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-9), "the tangent point (5, 0, 0) at the very start of an arc counts");
+  // Two arcs in one curve: the quarter arc about the origin (radius 3, from (3,0,0) to (0,3,0)) then the quarter arc about (0, 6, 0) (radius 3, from (0,3,0) at -90 degrees
+  // to (3,6,0)). The base (0, 1, 0) is inside the first circle (1 < 3), so it has no tangent point there, and 5 from the centre of the second: along = 9/5, half width
+  // 3 sqrt(1 - 9/25) = 2.4; the tangent point at -36.87 degrees about (0, 6) is (2.4, 6 - 1.8) = (2.4, 4.2, 0) (right angle: (2.4, -1.8) . (2.4, 3.2) = 0), on the second arc.
+  {
+    NurbsCurve two = ArcXY(Point3d(0, 0, 0), 3.0, 0.0, kPi / 2);
+    two.Join(ArcXY(Point3d(0, 6, 0), 3.0, -kPi / 2, kPi / 2));
+    h = SnapTangent({two}, Point3d(0, 1, 0), Point3d(2.4, 4.2, 0), 0.1);
+    d8test::Check(h && h->detail == 1 && NearP(h->point, 2.4, 4.2, 0, 1e-9) && ThalesOk(h->point, Point3d(0, 6, 0), Point3d(0, 1, 0)), "a base inside the first arc's circle does not stop the search: the second arc of the curve gives (2.4, 4.2, 0), segment 1");
+  }
   // Lines, polylines and free-form curves give none.
   const NurbsCurve line = Line(Point3d(0, 0, 0), Point3d(10, 0, 0));
   const NurbsCurve poly = Poly({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 6, 0)});
@@ -601,6 +610,10 @@ D8_EXTRA_TEST(Sq10UxSnapIntersection) {
   d8test::Check(h && NearP(h->point, 1 + std::sqrt(0.1875), 1.25, 0, 1e-9), "a line meets a circle of radius 0.5 about (1, 1, 0) at (1.433, 1.25, 0)");
   // Gaps between segment ends and the other line: 1e-9 closes (within 1e-7), 1e-5 does not.
   d8test::Check(SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, 1e-9, 0), Point3d(5, 3, 0))}, Point3d(5, 0, 0), 5.0) && !SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, 1e-5, 0), Point3d(5, 3, 0))}, Point3d(5, 0, 0), 5.0), "a gap of 1e-9 between a segment end and the other line closes (within 1e-7), a gap of 1e-5 does not");
+  // Skew lines whose closest approach is 1e-9 (inside the 1e-7 closeness) or 1e-5 (outside it): (0,0,0)-(10,0,0) and the line x = 5 raised by that amount.
+  d8test::Check(SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, -3, 1e-9), Point3d(5, 3, 1e-9))}, Point3d(5, 0, 0), 0.1) &&
+                    !SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, -3, 1e-5), Point3d(5, 3, 1e-5))}, Point3d(5, 0, 0), 0.1),
+                "two lines passing 1e-9 apart meet, passing 1e-5 apart they do not");
   // Circles touching with a rounding error: centres 10 + 1e-12 apart, radius 5 each: one point near (5, 0, 0).
   h = SnapToIntersections({circle, CircleXY(Point3d(10 + 1e-12, 0, 0), 5.0)}, Point3d(5, 0.1, 0), 0.5);
   d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-6), "circles whose centres are 10 + 1e-12 apart with radius 5 touch near (5, 0, 0)");
