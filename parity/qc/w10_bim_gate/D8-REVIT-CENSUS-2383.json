@@ -1,0 +1,35 @@
+{
+ "row": "D8-REVIT-CENSUS-2383",
+ "tests": [
+  "extra::Sq10BimAutomaticRoomNumbers"
+ ],
+ "group_tests": [
+  "extra::Sq10BimAutomaticRoomNumbers"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim4_calc.h"
+ ],
+ "group": "room_numbers",
+ "evidence": "final run",
+ "commit": "f68b50f04194706304e0a2f758abcecf5b49a949",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 13,
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "first_run": {
+  "tried": 10,
+  "killed": 10,
+  "kill_rate": 1.0
+ },
+ "survivors": [],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 8,
+  "killed": 8,
+  "survivors": []
+ }
+}
