@@ -7,284 +7,11 @@
   "dino8-app/src/geom/Remesh.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 83,
- "killed": 68,
- "equivalent": 8,
- "unjustified_survivors": 7,
+ "mutants": 91,
+ "killed": 75,
+ "equivalent": 14,
+ "unjustified_survivors": 2,
  "mutants_list": [
-  {
-   "id": "0110_867_0",
-   "desc": "delete: facePlane(F[fi], A, B, C, D); -> ;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: Euler characteristic 2 (V 67)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_836_1",
-   "desc": "delete: out = Point3d(x[0], x[1], x[2]); -> ;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_903_2",
-   "desc": "negate: if (!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_t> -> if (!(!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_861_4",
-   "desc": " < : if (len < 1e-15) { A = B = C = D = 0; return; } -> if (len <= 1e-15) { A = B = C = D = 0; return; }",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "a degenerate-plane test on a length that is never within 1e-15 of zero for these triangles"
-  },
-  {
-   "id": "0110_927_5",
-   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.25: 319 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_851_6",
-   "desc": "\\b0\\b(?!\\.): if (f.vi[3] != f.vi[2]) F.push_back({f.vi[0], f.vi[2], f.vi[3]}); -> if (f.vi[3] != f.vi[2]) F.push_back({f.vi[1], f.vi[2], f.vi[3]});",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "(retested later: see re runs)"
-  },
-  {
-   "id": "0110_832_7",
-   "desc": "\\b2\\b(?![.e]): double d = M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] -> double d = M[0][0] * (M[1][1] * M[3][2] - M[1][2] * M[2][1]) - M[0][1]",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_829_8",
-   "desc": "\\+\\+: for (int col = 0; col < 3; ++col) { -> for (int col = 0; col < 3; --col) {",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: Euler characteristic 2 (V 67)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_865_9",
-   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": null
-  },
-  {
-   "id": "0110_912_10",
-   "desc": "\\bcontinue;: if (!alive_f[static_cast<size_t>(fi)]) continue; -> if (!alive_f[static_cast<size_t>(fi)]) break;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 44 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_810_11",
-   "desc": "\\b3\\b(?![.e]): a[0] += w * A * A; a[1] += w * A * B; a[2] += w * A * C; a[3] += w * A -> a[0] += w * A * A; a[1] += w * A * B; a[2] += w * A * C; a[4] += w * A",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_931_12",
-   "desc": "\\b2\\b(?![.e]): m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[0])], remap[static_ -> m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[0])], remap[static_",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_827_13",
-   "desc": "negate: if (std::fabs(det) < 1e-9) return false; -> if (!(std::fabs(det) < 1e-9)) return false;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: volume 3598.2 between 90 percent of the volume before and the ball plus 2 percent",
-   "equivalent": null
-  },
-  {
-   "id": "0110_874_14",
-   "desc": "negate: if (a > b) std::swap(a, b); -> if (!(a > b)) std::swap(a, b);",
-   "killed": true,
-   "first_failure": "FAILED: the same box reduced to 100 triangles: closed, Euler characteristic 2",
-   "equivalent": null
-  },
-  {
-   "id": "0110_826_15",
-   "desc": "\\b0\\b(?!\\.): A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]); -> A[1][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_930_16",
-   "desc": "\\b2\\b(?![.e]): if (remap[static_cast<size_t>(f[0])] < 0 || remap[static_cast<size_t>( -> if (remap[static_cast<size_t>(f[0])] < 0 || remap[static_cast<size_t>(",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 55 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_865_17",
-   "desc": "\\+\\+: for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 0; fi < F.size(); --fi) {",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_872_18",
-   "desc": "\\b0\\b(?!\\.): for (int k = 0; k < 3; ++k) { -> for (int k = 1; k < 3; ++k) {",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "edgeUse counts feed only the boundary tests, which are off for preserve_boundary false in this mesh"
-  },
-  {
-   "id": "0110_850_19",
-   "desc": "delete: F.push_back({f.vi[0], f.vi[1], f.vi[2]}); -> ;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 0 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_831_20",
-   "desc": "\\b3\\b(?![.e]): for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c == -> for (int r = 0; r < 4; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c ==",
-   "killed": true,
-   "first_failure": "exit -6",
-   "equivalent": null
-  },
-  {
-   "id": "0110_850_21",
-   "desc": "\\b2\\b(?![.e]): F.push_back({f.vi[0], f.vi[1], f.vi[2]}); -> F.push_back({f.vi[0], f.vi[1], f.vi[3]});",
-   "killed": true,
-   "first_failure": "FAILED: a 96-quad box becomes 192 triangles, closed and consistent",
-   "equivalent": null
-  },
-  {
-   "id": "0110_833_22",
-   "desc": "\\b1\\b(?![.e]): M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); -> M[0][2] * (M[0][0] * M[2][1] - M[1][1] * M[2][0]);",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_863_23",
-   "desc": " - : A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] -  -> A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] + ",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": null
-  },
-  {
-   "id": "0110_886_24",
-   "desc": " > : struct Cmp { bool operator()(const Cand& x, const Cand& y) const { ret -> struct Cmp { bool operator()(const Cand& x, const Cand& y) const { ret",
-   "killed": true,
-   "first_failure": "FAILED: the same box reduced to 100 triangles: closed, Euler characteristic 2",
-   "equivalent": null
-  },
-  {
-   "id": "0110_823_25",
-   "desc": "\\b3\\b(?![.e]): double A[3][3] = {{a[0], a[1], a[2]}, {a[1], a[4], a[5]}, {a[2], a[5], -> double A[4][3] = {{a[0], a[1], a[2]}, {a[1], a[4], a[5]}, {a[2], a[5],",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "an array declared one row larger: no effect"
-  },
-  {
-   "id": "0110_919_26",
-   "desc": " != : for (int t : touched) if (t != a) pushEdge(a, t); -> for (int t : touched) if (t == a) pushEdge(a, t);",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 688 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_810_27",
-   "desc": "delete: a[0] += w * A * A; a[1] += w * A * B; a[2] += w * A * C; a[3] += w * A -> ;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: every vertex within 5 percent of the radius (8.478 to 9.976)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_945_28",
-   "desc": " < : for (int i = 0; i < raw.VertexCount(); ++i) { -> for (int i = 0; i <= raw.VertexCount(); ++i) {",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "MaxDeviation is not called by the test"
-  },
-  {
-   "id": "0110_874_29",
-   "desc": " > : if (a > b) std::swap(a, b); -> if (a >= b) std::swap(a, b);",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "swap of two equal indices is a no-op"
-  },
-  {
-   "id": "0110_875_30",
-   "desc": "\\+\\+: ++edgeUse[{a, b}]; -> --edgeUse[{a, b}];",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": null
-  },
-  {
-   "id": "0110_856_31",
-   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) for (int vi : F[fi]) vTris[st -> for (size_t fi = 1; fi < F.size(); ++fi) for (int vi : F[fi]) vTris[st",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 126 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_859_32",
-   "desc": "\\b2\\b(?![.e]): Vector3d n = Cross(Sub(V[static_cast<size_t>(f[1])], V[static_cast<siz -> Vector3d n = Cross(Sub(V[static_cast<size_t>(f[1])], V[static_cast<siz",
-   "killed": true,
-   "first_failure": "exit -11",
-   "equivalent": null
-  },
-  {
-   "id": "0110_931_33",
-   "desc": "\\b0\\b(?!\\.): m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[0])], remap[static_ -> m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[1])], remap[static_",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_813_34",
-   "desc": "delete: a[9] += w * D * D; -> ;",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
-   "equivalent": null
-  },
-  {
-   "id": "0110_854_35",
-   "desc": "\\b1\\b(?![.e]): std::vector<char> alive_v(nv, 1), alive_f(F.size(), 1); -> std::vector<char> alive_v(nv, 0), alive_f(F.size(), 1);",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 0 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_856_36",
-   "desc": "\\+\\+: for (size_t fi = 0; fi < F.size(); ++fi) for (int vi : F[fi]) vTris[st -> for (size_t fi = 0; fi < F.size(); --fi) for (int vi : F[fi]) vTris[st",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 75 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
-  {
-   "id": "0110_890_37",
-   "desc": " && : if (preserve_boundary && (boundary[static_cast<size_t>(a)] || boundary -> if (preserve_boundary || (boundary[static_cast<size_t>(a)] || boundary",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": null
-  },
-  {
-   "id": "0110_863_38",
-   "desc": "\\b0\\b(?!\\.): A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] -  -> A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[1])] - ",
-   "killed": false,
-   "first_failure": "",
-   "equivalent": "index of a vertex on the same plane gives the same plane constant"
-  },
-  {
-   "id": "0110_903_39",
-   "desc": " == : if (!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_t> -> if (!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_t>",
-   "killed": true,
-   "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
-   "equivalent": null
-  },
   {
    "id": "0110_882_0",
    "desc": " < : if (preserve_boundary) for (int i = 0; i < static_cast<int>(nv); ++i)  -> if (preserve_boundary) for (int i = 0; i <= static_cast<int>(nv); ++i)",
@@ -325,7 +52,7 @@
    "desc": " - : A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] -  -> A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] + ",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "Point3d::Origin is the zero point, so the sign of that term changes nothing"
   },
   {
    "id": "0110_854_6",
@@ -426,6 +153,13 @@
    "equivalent": null
   },
   {
+   "id": "0110_831_20",
+   "desc": "\\b3\\b(?![.e]): for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c == -> for (int r = 0; r < 4; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c ==",
+   "killed": true,
+   "first_failure": "exit -6",
+   "equivalent": null
+  },
+  {
    "id": "0110_886_21",
    "desc": " > : struct Cmp { bool operator()(const Cand& x, const Cand& y) const { ret -> struct Cmp { bool operator()(const Cand& x, const Cand& y) const { ret",
    "killed": true,
@@ -521,7 +255,7 @@
    "desc": "\\b0\\b(?!\\.): std::vector<char> boundary(nv, 0); -> std::vector<char> boundary(nv, 1);",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "the initial boundary flags are only read behind the preserve_boundary test"
   },
   {
    "id": "0110_867_35",
@@ -570,7 +304,7 @@
    "desc": "\\b1\\b(?![.e]): if (remap[static_cast<size_t>(f[0])] < 0 || remap[static_cast<size_t>( -> if (remap[static_cast<size_t>(f[0])] < 0 || remap[static_cast<size_t>(",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "defensive test of a face that still names a removed vertex: such faces are already dead"
   },
   {
    "id": "0110_902_42",
@@ -591,6 +325,328 @@
    "desc": " < : for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 0; fi <= F.size(); ++fi) {",
    "killed": true,
    "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_895_0",
+   "desc": " \\+ : else if (!q.Optimum(opt)) opt = Point3d::Origin + ((V[static_cast<size -> else if (!q.Optimum(opt)) opt = Point3d::Origin - ((V[static_cast<size",
+   "killed": true,
+   "first_failure": "FAILED: the same box reduced to 100 triangles: exactly the target, closed, Euler characteristic 2",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_865_1",
+   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_932_2",
+   "desc": "\\b0\\b(?!\\.): alive_v[static_cast<size_t>(b)] = 0; -> alive_v[static_cast<size_t>(b)] = 1;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_914_5",
+   "desc": "\\b1\\b(?![.e]): const bool has_a = f[0] == c.a || f[1] == c.a || f[2] == c.a, has_b =  -> const bool has_a = f[0] == c.a || f[0] == c.a || f[2] == c.a, has_b = ",
+   "killed": true,
+   "first_failure": "FAILED: ... and still the exact box (volume 1000, area 600): collapses inside a flat face cost nothing (24 triangles)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_851_8",
+   "desc": "\\b3\\b(?![.e]): if (f.vi[3] != f.vi[2]) F.push_back({f.vi[0], f.vi[2], f.vi[3]}); -> if (f.vi[4] != f.vi[2]) F.push_back({f.vi[0], f.vi[2], f.vi[3]});",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 127 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_955_9",
+   "desc": "\\b1\\b(?![.e]): m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[0])], remap[static_ -> m.SetTriangle(fiOut++, remap[static_cast<size_t>(f[0])], remap[static_",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_950_10",
+   "desc": "\\b0\\b(?!\\.): int fiOut = 0; -> int fiOut = 1;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 0 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_912_14",
+   "desc": " \\|\\| : if (folds || !alive_f[static_cast<size_t>(fi)]) continue; -> if (folds && !alive_f[static_cast<size_t>(fi)]) continue;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a dead triangle is degenerate (a repeated vertex), so the fold test never flags it"
+  },
+  {
+   "id": "c0110_863_15",
+   "desc": "\\b0\\b(?!\\.): A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] -  -> A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[1])] - ",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the plane offset taken at another corner of the same triangle is the same number"
+  },
+  {
+   "id": "c0110_884_16",
+   "desc": "\\b0\\b(?!\\.): std::vector<int> version(nv, 0); -> std::vector<int> version(nv, 1);",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the vertex versions only need to agree with each other: the starting value is irrelevant"
+  },
+  {
+   "id": "c0110_954_19",
+   "desc": "\\b0\\b(?!\\.): if (remap[static_cast<size_t>(f[0])] < 0 || remap[static_cast<size_t>( -> if (remap[static_cast<size_t>(f[1])] < 0 || remap[static_cast<size_t>(",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "defensive test of a face that still names a removed vertex: such faces are already dead"
+  },
+  {
+   "id": "c0110_826_20",
+   "desc": " - : A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]); -> A[0][2] * (A[1][0] * A[2][1] + A[1][1] * A[2][0]);",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 158 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_810_21",
+   "desc": "\\b1\\b(?![.e]): a[0] += w * A * A; a[1] += w * A * B; a[2] += w * A * C; a[3] += w * A -> a[0] += w * A * A; a[0] += w * A * B; a[2] += w * A * C; a[3] += w * A",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 1034 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_850_22",
+   "desc": "\\b1\\b(?![.e]): F.push_back({f.vi[0], f.vi[1], f.vi[2]}); -> F.push_back({f.vi[0], f.vi[0], f.vi[2]});",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 407 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_895_24",
+   "desc": " \\* : else if (!q.Optimum(opt)) opt = Point3d::Origin + ((V[static_cast<size -> else if (!q.Optimum(opt)) opt = Point3d::Origin + ((V[static_cast<size",
+   "killed": true,
+   "first_failure": "FAILED: ... and still the exact box (volume 1000, area 600): collapses inside a flat face cost nothing (100 triangles)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_939_25",
+   "desc": " == : if (f[0] == f[1] || f[1] == f[2] || f[0] == f[2]) { alive_f[static_cas -> if (f[0] != f[1] || f[1] == f[2] || f[0] == f[2]) { alive_f[static_cas",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 127 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_813_26",
+   "desc": "delete: a[9] += w * D * D; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_827_27",
+   "desc": "negate: if (std::fabs(det) < 1e-9) return false; -> if (!(std::fabs(det) < 1e-9)) return false;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: volume 3598.2 between 90 percent of the volume before and the ball plus 2 percent",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_872_28",
+   "desc": "\\b0\\b(?!\\.): for (int k = 0; k < 3; ++k) { -> for (int k = 1; k < 3; ++k) {",
+   "killed": true,
+   "first_failure": "FAILED: flat sheet to 100 triangles with the boundary kept: exactly the target, still flat, area 64",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_859_29",
+   "desc": "\\b1\\b(?![.e]): Vector3d n = Cross(Sub(V[static_cast<size_t>(f[1])], V[static_cast<siz -> Vector3d n = Cross(Sub(V[static_cast<size_t>(f[0])], V[static_cast<siz",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_848_32",
+   "desc": "\\b0\\b(?!\\.): for (int i = 0; i < raw0.FaceCount(); ++i) { -> for (int i = 1; i < raw0.FaceCount(); ++i) {",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 127 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_819_33",
+   "desc": " \\+ : a[7] * z * z + 2 * a[8] * z + a[9]; -> a[7] * z * z - 2 * a[8] * z + a[9];",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: every vertex within 5 percent of the radius (10.000 to 12.848)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_878_34",
+   "desc": " == : for (const auto& kv : edgeUse) if (kv.second == 1 && (kv.first.first = -> for (const auto& kv : edgeUse) if (kv.second != 1 && (kv.first.first =",
+   "killed": true,
+   "first_failure": "FAILED: flat sheet to 100 triangles with the boundary kept: exactly the target, still flat, area 64",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_949_35",
+   "desc": " < : for (size_t i = 0; i < nv; ++i) if (alive_v[i]) { remap[i] = nvOut; m. -> for (size_t i = 0; i <= nv; ++i) if (alive_v[i]) { remap[i] = nvOut; m",
+   "killed": true,
+   "first_failure": "exit -6",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_829_36",
+   "desc": "\\b3\\b(?![.e]): for (int col = 0; col < 3; ++col) { -> for (int col = 0; col < 4; ++col) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "loop bound one too large reads one slot past an array of 3: undefined behaviour"
+  },
+  {
+   "id": "c0110_823_37",
+   "desc": "\\b1\\b(?![.e]): double A[3][3] = {{a[0], a[1], a[2]}, {a[1], a[4], a[5]}, {a[2], a[5], -> double A[3][3] = {{a[0], a[0], a[2]}, {a[1], a[4], a[5]}, {a[2], a[5],",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 836 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_836_38",
+   "desc": "\\b0\\b(?!\\.): out = Point3d(x[0], x[1], x[2]); -> out = Point3d(x[1], x[1], x[2]);",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 426 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_859_40",
+   "desc": "\\b0\\b(?!\\.): Vector3d n = Cross(Sub(V[static_cast<size_t>(f[1])], V[static_cast<siz -> Vector3d n = Cross(Sub(V[static_cast<size_t>(f[1])], V[static_cast<siz",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: closed, every edge once forward once backward",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_837_41",
+   "desc": "\\btrue\\b: return true; -> return false;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: volume 3598.2 between 90 percent of the volume before and the ball plus 2 percent",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_923_42",
+   "desc": " && : if (n0.Length() > 1e-12 && Dot(n0, n1) <= 0.0) folds = true; -> if (n0.Length() > 1e-12 || Dot(n0, n1) <= 0.0) folds = true;",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_824_43",
+   "desc": "\\b3\\b(?![.e]): double b[3] = {-a[3], -a[6], -a[8]}; -> double b[4] = {-a[3], -a[6], -a[8]};",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "an array declared one slot larger: no effect"
+  },
+  {
+   "id": "c0110_902_44",
+   "desc": " && : while (faceCount > std::max(4, target_faces) && !pq.empty()) { -> while (faceCount > std::max(4, target_faces) || !pq.empty()) {",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 0 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_836_45",
+   "desc": "\\b2\\b(?![.e]): out = Point3d(x[0], x[1], x[2]); -> out = Point3d(x[0], x[1], x[3]);",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: every vertex within 5 percent of the radius (0.787 to 14.038)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_861_46",
+   "desc": " < : if (len < 1e-15) { A = B = C = D = 0; return; } -> if (len <= 1e-15) { A = B = C = D = 0; return; }",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a triangle area that is exactly 1e-15 does not occur"
+  },
+  {
+   "id": "c0110_905_47",
+   "desc": " \\|\\| : if (!alive_v[static_cast<size_t>(c.a)] || !alive_v[static_cast<size_t> -> if (!alive_v[static_cast<size_t>(c.a)] && !alive_v[static_cast<size_t>",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 115 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_827_49",
+   "desc": " < : if (std::fabs(det) < 1e-9) return false; -> if (std::fabs(det) <= 1e-9) return false;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a determinant that is exactly 1e-9 does not occur"
+  },
+  {
+   "id": "c0110_923_50",
+   "desc": " > : if (n0.Length() > 1e-12 && Dot(n0, n1) <= 0.0) folds = true; -> if (n0.Length() >= 1e-12 && Dot(n0, n1) <= 0.0) folds = true;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a triangle normal of length exactly 1e-12 does not occur"
+  },
+  {
+   "id": "c0110_831_51",
+   "desc": " == : for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c == -> for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c !=",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 950 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_878_52",
+   "desc": "\\btrue\\b: for (const auto& kv : edgeUse) if (kv.second == 1 && (kv.first.first = -> for (const auto& kv : edgeUse) if (kv.second == 1 && (kv.first.first =",
+   "killed": true,
+   "first_failure": "FAILED: flat sheet to 100 triangles with the boundary kept: exactly the target, still flat, area 64",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_939_53",
+   "desc": "\\b1\\b(?![.e]): if (f[0] == f[1] || f[1] == f[2] || f[0] == f[2]) { alive_f[static_cas -> if (f[0] == f[0] || f[1] == f[2] || f[0] == f[2]) { alive_f[static_cas",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 127 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_917_56",
+   "desc": " < : for (int k = 0; k < 3; ++k) { -> for (int k = 0; k <= 3; ++k) {",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_832_57",
+   "desc": "\\b0\\b(?!\\.): double d = M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] -> double d = M[1][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1]",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "c0110_833_58",
+   "desc": " \\* : M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); -> M[0][2] / (M[1][0] * M[2][1] - M[1][1] * M[2][0]);",
+   "killed": true,
+   "first_failure": "FAILED: ratio 0.10: 1034 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "0110_865_9",
+   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < F.size(); ++fi) { -> for (size_t fi = 1; fi < F.size(); ++fi) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "0110_863_23",
+   "desc": " - : A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] -  -> A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] + ",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "Point3d::Origin is the zero point, so the sign of that term changes nothing"
+  },
+  {
+   "id": "0110_875_30",
+   "desc": "\\+\\+: ++edgeUse[{a, b}]; -> --edgeUse[{a, b}];",
+   "killed": true,
+   "first_failure": "FAILED: flat sheet to 100 triangles with the boundary kept: exactly the target, still flat, area 64",
    "equivalent": null
   }
  ]

@@ -8,15 +8,15 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 30,
- "killed": 28,
+ "killed": 29,
  "equivalent": 1,
- "unjustified_survivors": 1,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "0054_957_0",
    "desc": "delete: mp.ixy = mp.ixy_origin - mp.volume * cx * cy; -> ;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: turned box: product of inertia about the centroid Ixy = -5",
    "equivalent": null
   },
   {

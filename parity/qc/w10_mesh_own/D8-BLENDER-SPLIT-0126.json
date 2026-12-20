@@ -9,8 +9,8 @@
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 33,
  "killed": 28,
- "equivalent": 3,
- "unjustified_survivors": 2,
+ "equivalent": 5,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "f1",
@@ -199,7 +199,7 @@
    "desc": "\\bfalse\\b: ok = false; -> ok = true;",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "unreachable revisit guard (the walk over single tails always returns to its start)"
   },
   {
    "id": "b0126_1909_12",
@@ -241,7 +241,7 @@
    "desc": "delete: ok = false; -> ;",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "unreachable revisit guard (the walk over single tails always returns to its start)"
   }
  ]
 }

@@ -7,10 +7,10 @@
   "dino8-kernel/src/mesh_edit.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 8,
- "killed": 7,
- "equivalent": 0,
- "unjustified_survivors": 1,
+ "mutants": 14,
+ "killed": 13,
+ "equivalent": 1,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "r1",
@@ -57,8 +57,8 @@
   {
    "id": "0147_1191_4",
    "desc": "delete: best_d = d; -> ;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: of two vertices inside the threshold the closest to the mirror point is the counterpart (2.0 beats 1.9 at either index)",
    "equivalent": null
   },
   {
@@ -66,6 +66,48 @@
    "desc": "delete: best = static_cast<int>(w); -> ;",
    "killed": true,
    "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1188_6",
+   "desc": "\\b0\\b(?!\\.): for (size_t w = 0; w < s.p.size(); ++w) { -> for (size_t w = 1; w < s.p.size(); ++w) {",
+   "killed": true,
+   "first_failure": "FAILED: the counterpart may be vertex 0: {1} gives {0}, {0} gives {1}, with Extend {0, 1}",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1195_7",
+   "desc": "\\b0\\b(?!\\.): if (best >= 0) out.insert(best); -> if (best >= 1) out.insert(best);",
+   "killed": true,
+   "first_failure": "FAILED: the counterpart may be vertex 0: {1} gives {0}, {0} gives {1}, with Extend {0, 1}",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1190_8",
+   "desc": "negate: if (d <= best_d) { -> if (!(d <= best_d)) {",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1186_9",
+   "desc": "\\b1\\b(?![.e]): int best = -1; -> int best = -0;",
+   "killed": true,
+   "first_failure": "FAILED: a counterpart 0.3 off is missed at the default threshold",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1190_10",
+   "desc": " <= : if (d <= best_d) { -> if (d < best_d) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "(to be rerun)"
+  },
+  {
+   "id": "b0147_1195_1",
+   "desc": " >= : if (best >= 0) out.insert(best); -> if (best > 0) out.insert(best);",
+   "killed": true,
+   "first_failure": "FAILED: the counterpart may be vertex 0: {1} gives {0}, {0} gives {1}, with Extend {0, 1}",
    "equivalent": null
   }
  ]

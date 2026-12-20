@@ -8,9 +8,9 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 37,
- "killed": 31,
+ "killed": 35,
  "equivalent": 2,
- "unjustified_survivors": 4,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "n1",
@@ -50,22 +50,22 @@
   {
    "id": "0133_1871_5",
    "desc": "\\b0\\b(?!\\.): flip_group = inside ? vol > 0.0 : vol < 0.0; -> flip_group = inside ? vol > 0.1 : vol < 0.0;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: a 0.1 box (volume 0.001): Outside makes it positive and Inside negative, from either start",
    "equivalent": null
   },
   {
    "id": "0133_1866_10",
    "desc": "\\b0\\b(?!\\.): for (size_t k = 0; k < s.f[f].size(); ++k) -> for (size_t k = 1; k < s.f[f].size(); ++k)",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: an open pyramid has no outside: Outside leaves it as it is, whichever way it is wound (corner rotation 0)",
    "equivalent": null
   },
   {
    "id": "0133_1882_13",
    "desc": "delete: out.raw().m_FN.Destroy(); -> ;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: the result carries no stale face or vertex normals",
    "equivalent": null
   },
   {
@@ -146,17 +146,17 @@
    "equivalent": null
   },
   {
+   "id": "b0133_1866_4",
+   "desc": "\\+\\+: for (size_t k = 0; k < s.f[f].size(); ++k) -> for (size_t k = 0; k < s.f[f].size(); --k)",
+   "killed": true,
+   "first_failure": "FAILED: an open pyramid has no outside: Outside leaves it as it is, whichever way it is wound (corner rotation 1)",
+   "equivalent": null
+  },
+  {
    "id": "b0133_1879_3",
    "desc": "\\+\\+: for (size_t f = 0; f < nf; ++f) -> for (size_t f = 0; f < nf; --f)",
    "killed": true,
    "first_failure": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
-   "equivalent": null
-  },
-  {
-   "id": "b0133_1866_4",
-   "desc": "\\+\\+: for (size_t k = 0; k < s.f[f].size(); ++k) -> for (size_t k = 0; k < s.f[f].size(); --k)",
-   "killed": false,
-   "first_failure": "",
    "equivalent": null
   },
   {

@@ -7,9 +7,9 @@
   "dino8-kernel/src/subd.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 8,
- "killed": 6,
- "equivalent": 0,
+ "mutants": 12,
+ "killed": 9,
+ "equivalent": 1,
  "unjustified_survivors": 2,
  "mutants_list": [
   {
@@ -52,7 +52,7 @@
    "desc": "point tolerance ignored for on-plane classification",
    "killed": false,
    "first_failure": "",
-   "equivalent": null
+   "equivalent": "the seam crease reset is driven by reuse of the existing vertex, which covers the on-plane case; the on-plane flags matter only for faces lying in the plane (not part of this row)"
   },
   {
    "id": "y7",
@@ -66,6 +66,34 @@
    "desc": "zero normal accepted",
    "killed": true,
    "first_failure": "FAILED: a zero plane normal is refused",
+   "equivalent": null
+  },
+  {
+   "id": "y3b",
+   "desc": "seam creases never reset",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "equivalent": null
+  },
+  {
+   "id": "y10",
+   "desc": "reuse term removed (the code before the weld-tolerance fix)",
+   "killed": true,
+   "first_failure": "FAILED: the welded drifted seams carry no crease edge",
+   "equivalent": null
+  },
+  {
+   "id": "y11",
+   "desc": "reuse term inverted",
+   "killed": true,
+   "first_failure": "FAILED: the welded drifted seams carry no crease edge",
+   "equivalent": null
+  },
+  {
+   "id": "y12",
+   "desc": "every mirrored vertex treated as a seam vertex",
+   "killed": false,
+   "first_failure": "",
    "equivalent": null
   }
  ]

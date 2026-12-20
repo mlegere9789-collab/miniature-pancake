@@ -8,9 +8,9 @@
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
  "mutants": 6,
- "killed": 5,
+ "killed": 6,
  "equivalent": 0,
- "unjustified_survivors": 1,
+ "unjustified_survivors": 0,
  "mutants_list": [
   {
    "id": "l1",
@@ -43,8 +43,8 @@
   {
    "id": "0127_2096_1",
    "desc": "delete: out.raw().m_N.Destroy(); -> ;",
-   "killed": false,
-   "first_failure": "",
+   "killed": true,
+   "first_failure": "FAILED: the result carries no stale face or vertex normals",
    "equivalent": null
   },
   {
