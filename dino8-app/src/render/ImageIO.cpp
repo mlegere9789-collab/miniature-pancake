@@ -34,6 +34,29 @@ std::string LowerExt(const std::string& path) {
   return e;
 }
 
+// Writes `bytes` to `path` so that a failure at any point leaves an existing file at `path` exactly as it was: the bytes go to
+// "<path>.d8tmp" first (every write and the close are checked) and only a complete file is renamed over the target (an atomic
+// replace on POSIX). On any failure the temporary file is removed, `error` names what failed and false is returned.
+bool WriteFileAtomic(const std::string& path, const unsigned char* bytes, size_t n, std::string& error) {
+  const std::string tmp = path + ".d8tmp";
+  FILE* f = std::fopen(tmp.c_str(), "wb");
+  if (!f) { error = "Cannot write " + path; return false; }
+  bool ok = n == 0 || std::fwrite(bytes, 1, n, f) == n;
+  ok = std::fflush(f) == 0 && ok;
+  ok = std::fclose(f) == 0 && ok;
+  std::error_code ec;
+  if (ok) {
+    std::filesystem::rename(tmp, path, ec);
+    if (ec) ok = false;
+  }
+  if (!ok) {
+    std::filesystem::remove(tmp, ec);
+    error = "Cannot write " + path;
+    return false;
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // PPM / PGM (P2, P3, P5, P6)
 // ---------------------------------------------------------------------------
@@ -497,19 +520,18 @@ bool LoadImageHdr(const std::string& path, ImageHdr& out, std::string& error) {
 
 bool SaveImageHdr(const std::string& path, int w, int h, const std::vector<float>& rgb, std::string& error) {
   if (w <= 0 || h <= 0 || rgb.size() < static_cast<size_t>(w) * h * 3) { error = "Nothing to save"; return false; }
-  FILE* f = std::fopen(path.c_str(), "wb");
-  if (!f) { error = "Cannot write " + path; return false; }
-  std::fprintf(f, "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y %d +X %d\n", h, w);
-  std::vector<unsigned char> row(static_cast<size_t>(w) * 4);
+  char head[96];
+  const int hn = std::snprintf(head, sizeof head, "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y %d +X %d\n", h, w);
+  std::vector<unsigned char> buf(head, head + hn);
+  buf.resize(static_cast<size_t>(hn) + static_cast<size_t>(w) * h * 4);
+  unsigned char* out = buf.data() + hn;
   for (int y = 0; y < h; ++y) {
     for (int x = 0; x < w; ++x) {
       const size_t i = (static_cast<size_t>(y) * w + x) * 3;
-      EncodeRgbe(std::max(0.0f, rgb[i]), std::max(0.0f, rgb[i + 1]), std::max(0.0f, rgb[i + 2]), &row[static_cast<size_t>(x) * 4]);
+      EncodeRgbe(std::max(0.0f, rgb[i]), std::max(0.0f, rgb[i + 1]), std::max(0.0f, rgb[i + 2]), out + (static_cast<size_t>(y) * w + x) * 4);
     }
-    std::fwrite(row.data(), 1, row.size(), f);
   }
-  std::fclose(f);
-  return true;
+  return WriteFileAtomic(path, buf.data(), buf.size(), error);
 }
 
 // ---------------------------------------------------------------------------
@@ -780,41 +802,21 @@ bool SaveImageExr(const std::string& path, int w, int h, const std::vector<float
     }
   }
 
-  FILE* f = std::fopen(path.c_str(), "wb");
-  if (!f) { error = "Cannot write " + path; return false; }
-  std::fwrite(buf.data(), 1, buf.size(), f);
-  std::fclose(f);
-  return true;
+  return WriteFileAtomic(path, buf.data(), buf.size(), error);
 }
 
 bool SaveImageRGB(const std::string& path, int w, int h, const std::vector<unsigned char>& rgb, std::string& error) {
   if (w <= 0 || h <= 0 || rgb.size() < static_cast<size_t>(w) * h * 3) { error = "Nothing to save"; return false; }
-  FILE* f = std::fopen(path.c_str(), "wb");
-  if (!f) { error = "Cannot write " + path; return false; }
   if (LowerExt(path) == ".ppm") {
-    std::fprintf(f, "P6\n%d %d\n255\n", w, h);
-    std::fwrite(rgb.data(), 1, static_cast<size_t>(w) * h * 3, f);
-    std::fclose(f);
-    return true;
+    char head[48];
+    const int hn = std::snprintf(head, sizeof head, "P6\n%d %d\n255\n", w, h);
+    std::vector<unsigned char> buf(head, head + hn);
+    buf.insert(buf.end(), rgb.begin(), rgb.begin() + static_cast<std::ptrdiff_t>(static_cast<size_t>(w) * h * 3));
+    return WriteFileAtomic(path, buf.data(), buf.size(), error);
   }
-  const int row = (w * 3 + 3) & ~3;
-  const unsigned data_size = static_cast<unsigned>(row) * static_cast<unsigned>(h);
-  unsigned char hdr[54] = {'B', 'M'};
-  auto put32 = [&](int at, unsigned v) { for (int i = 0; i < 4; ++i) hdr[at + i] = static_cast<unsigned char>((v >> (8 * i)) & 0xff); };
-  auto put16 = [&](int at, unsigned v) { hdr[at] = static_cast<unsigned char>(v & 0xff); hdr[at + 1] = static_cast<unsigned char>((v >> 8) & 0xff); };
-  put32(2, 54 + data_size); put32(10, 54); put32(14, 40); put32(18, static_cast<unsigned>(w)); put32(22, static_cast<unsigned>(h));
-  put16(26, 1); put16(28, 24); put32(34, data_size);
-  std::fwrite(hdr, 1, 54, f);
-  std::vector<unsigned char> line(static_cast<size_t>(row), 0);
-  for (int y = h - 1; y >= 0; --y) {  // BMP rows are bottom-up
-    for (int x = 0; x < w; ++x) {
-      const unsigned char* p = &rgb[(static_cast<size_t>(y) * w + x) * 3];
-      line[static_cast<size_t>(x) * 3] = p[2]; line[static_cast<size_t>(x) * 3 + 1] = p[1]; line[static_cast<size_t>(x) * 3 + 2] = p[0];
-    }
-    std::fwrite(line.data(), 1, line.size(), f);
-  }
-  std::fclose(f);
-  return true;
+  std::vector<unsigned char> bmp;
+  if (!EncodeBmp(w, h, rgb, bmp, error)) return false;
+  return WriteFileAtomic(path, bmp.data(), bmp.size(), error);
 }
 
 bool EncodeBmp(int w, int h, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out, std::string& error) {

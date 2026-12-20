@@ -1,0 +1,89 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeClipHasDurationTimesRateFrames"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+ ],
+ "executed_line_count": 4,
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 328,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "slot": 0,
+   "original": "if (!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "mutated": "if (!(durationSeconds > 0.0) || !(fps > 1.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipHasDurationTimesRateFrames",
+   "first_failing_check": "FAILED: slow rates: 4 s at 0.5 fps is 2 frames, 1 s at 1 fps is 1, 3 s at 0.5 fps is 1.5 -> 2, 1 s at 0.5 fps is 0.5 -> 1 (halves up), 0.5 s at 0.5 fps is 0.25 -> 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 331,
+   "function": "dino8::kernel::outscape::FrameTime(int, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "slot": 0,
+   "original": "inline double FrameTime(int frame, double fps) { return frame / fps; }",
+   "mutated": "inline double FrameTime(int frame, double fps) { return frame * fps; }",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipHasDurationTimesRateFrames",
+   "first_failing_check": "FAILED: frame times i / fps: 0, 4 s for frame 100 at 25 fps, 19.96 s for the last frame of 20 s"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 329,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "slot": 0,
+   "original": "return static_cast<int>(std::floor(durationSeconds * fps + 0.5));",
+   "mutated": "return static_cast<int>(std::floor(durationSeconds * fps - 0.5));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipHasDurationTimesRateFrames",
+   "first_failing_check": "FAILED: for whole seconds at 24, 25, 30 and 60 fps the frame count is exactly duration x rate (480 combinations)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 328,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "slot": 1,
+   "original": "if (!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "mutated": "if (!(!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps))) return 0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipHasDurationTimesRateFrames",
+   "first_failing_check": "FAILED: for whole seconds at 24, 25, 30 and 60 fps the frame count is exactly duration x rate (480 combinations)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 329,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "slot": 1,
+   "original": "return static_cast<int>(std::floor(durationSeconds * fps + 0.5));",
+   "mutated": "return static_cast<int>(std::floor(durationSeconds * fps + 1.0));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipHasDurationTimesRateFrames",
+   "first_failing_check": "FAILED: for whole seconds at 24, 25, 30 and 60 fps the frame count is exactly duration x rate (480 combinations)"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-VIDEO-0007",
+ "gate_group": "video0007d",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {}
+}
