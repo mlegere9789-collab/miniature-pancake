@@ -34,6 +34,8 @@ D8_EXTRA_TEST(Sq10BimEdgeThatDefinesSlope) {
   d8test::Check(b3::SlopeFromDefiningLine({0, 0}, {10, 0}, 3.0, -0.25, 1, fall) && Near(fall.ZAt(5, 4), 2.0, 1e-12), "defining line: a negative slope falls away from the line, -0.25 over 4 m is -1");
   b3::SlopePlane flat;
   d8test::Check(b3::SlopeFromDefiningLine({0, 0}, {10, 0}, 3.0, 0.0, 1, flat) && Near(flat.ZAt(2, 9), 3.0, 1e-12), "defining line: slope 0 is a level plane");
+  b3::SlopePlane off;
+  d8test::Check(b3::SlopeFromDefiningLine({10, 10}, {10, 20}, 5.0, 0.5, 1, off) && Near(off.ZAt(8, 15), 6.0, 1e-12) && Near(off.ZAt(12, 15), 4.0, 1e-12) && Near(off.ZAt(10, 0), 5.0, 1e-12) && Near(off.ZAt(10, 99), 5.0, 1e-12), "defining line: a line away from the origin, (10, 10) -> (10, 20) at 5 m: 6.0 at 2 m left (x = 8), 4.0 at 2 m right, 5.0 along the line");
   b3::SlopePlane none;
   d8test::Check(!b3::SlopeFromDefiningLine({1, 1}, {1, 1}, 3.0, 0.5, 1, none), "defining line refused: a line of no length");
   d8test::Check(Near(p.AngleDeg(), 26.56505117707799, 1e-9) && Near(p.Percent(), 50.0, 1e-12), "defining line: slope 0.5 is 26.5651 degrees, 50 percent");
@@ -49,6 +51,8 @@ D8_EXTRA_TEST(Sq10BimBoundaryLineSlopeFromArrowAndParallelLines) {
   d8test::Check(b3::SlopeFromArrow({0, 0}, {4, 3}, 0.0, 2.5, a) && Near(a.slope, 0.5, 1e-12) && Near(a.Percent(), 50.0, 1e-12) && Near(a.AngleDeg(), 26.56505117707799, 1e-9), "arrow: 2.5 m over a 5 m run is slope 0.5, 50 percent");
   d8test::Check(Near(a.ZAt(4, 3), 2.5, 1e-12) && Near(a.ZAt(2, 1.5), 1.25, 1e-12) && Near(a.ZAt(0, 0), 0.0, 1e-12) && Near(a.ZAt(-4, -3), -2.5, 1e-12), "arrow: heights 2.5 at the head, 1.25 at the midpoint, 0 at the tail, -2.5 beyond the tail");
   d8test::Check(Near(a.ZAt(3, -4), 0.0, 1e-12) && Near(a.ZAt(-3, 4), 0.0, 1e-12), "arrow: a point at right angles to the arrow keeps the tail height");
+  b3::SlopePlane arrOff;
+  d8test::Check(b3::SlopeFromArrow({2, 3}, {6, 6}, 0.0, 2.5, arrOff) && Near(arrOff.slope, 0.5, 1e-12) && Near(arrOff.ZAt(6, 6), 2.5, 1e-12) && Near(arrOff.ZAt(4, 4.5), 1.25, 1e-12) && Near(arrOff.ZAt(2, 3), 0.0, 1e-12) && Near(arrOff.ZAt(0, 0), -1.7, 1e-12), "arrow: an arrow away from the origin, (2, 3) -> (6, 6) from 0 to 2.5 m: 1.25 half way, -1.7 at the origin, 3.4 m behind the tail");
   b3::SlopePlane down;
   d8test::Check(b3::SlopeFromArrow({0, 0}, {10, 0}, 5.0, 3.0, down) && Near(down.slope, -0.2, 1e-12) && Near(down.ZAt(5, 7), 4.0, 1e-12), "arrow: a lower head makes a falling plane, -0.2");
   b3::SlopePlane nope;
@@ -61,6 +65,12 @@ D8_EXTRA_TEST(Sq10BimBoundaryLineSlopeFromArrowAndParallelLines) {
   d8test::Check(b3::SlopeFromParallelLines({0, 0}, {10, 0}, 0.0, {0, -4}, {10, -4}, 1.0, pl3) && Near(pl3.slope, 0.25, 1e-12) && Near(pl3.ZAt(3, -2), 0.5, 1e-12), "parallel lines: the second line on the other side rises towards -y, z(x, -2) = 0.5");
   b3::SlopePlane tilt;
   d8test::Check(b3::SlopeFromParallelLines({0, 0}, {3, 4}, 0.0, {-8, 6}, {-5, 10}, 2.0, tilt) && Near(tilt.slope, 0.2, 1e-12) && Near(tilt.ZAt(-4, 3), 1.0, 1e-12), "parallel lines: slanted lines 10 m apart (the distance of (-8, 6) from the 3-4-5 line) at 0 and 2 m: slope 0.2, 1.0 half way");
+  b3::SlopePlane tilt2;
+  d8test::Check(b3::SlopeFromParallelLines({2, 1}, {5, 5}, 0.0, {-6, 7}, {-3, 11}, 2.0, tilt2) && Near(tilt2.slope, 0.2, 1e-12) && Near(tilt2.ZAt(-2, 4), 1.0, 1e-12) && Near(tilt2.ZAt(2, 1), 0.0, 1e-12) && Near(tilt2.ZAt(-6, 7), 2.0, 1e-12), "parallel lines: slanted lines away from the origin, (2, 1) -> (5, 5) at 0 m and the line through (-6, 7) at 2 m (10 m apart): slope 0.2, 1.0 half way at (-2, 4)");
+  b3::SlopePlane back;
+  d8test::Check(b3::SlopeFromParallelLines({5, 5}, {2, 1}, 0.0, {-3, 11}, {-6, 7}, 2.0, back) && Near(back.slope, 0.2, 1e-12) && Near(back.ZAt(-2, 4), 1.0, 1e-12), "parallel lines: both lines drawn in the opposite direction give the same plane");
+  b3::SlopePlane near1;
+  d8test::Check(!b3::SlopeFromParallelLines({0, 0}, {1000, 0}, 0.0, {0, 4}, {1000, 4.0001}, 1.0, near1) && b3::SlopeFromParallelLines({0, 0}, {1000, 0}, 0.0, {0, 4}, {1000, 4.0}, 1.0, near1), "parallel lines: a skew of 1e-7 (4 m to 4.0001 m over 1000 m) is not parallel, an exact pair is");
   b3::SlopePlane bad;
   d8test::Check(!b3::SlopeFromParallelLines({0, 0}, {10, 0}, 0.0, {0, 4}, {10, 5}, 1.0, bad), "parallel lines refused: lines that are not parallel");
   d8test::Check(!b3::SlopeFromParallelLines({0, 0}, {10, 0}, 0.0, {2, 0}, {8, 0}, 1.0, bad), "parallel lines refused: lines on top of each other");
