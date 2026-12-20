@@ -205,6 +205,12 @@ D8_EXTRA_TEST(Sq12DraftingBlockScaleAction) {
   p = {{4, 2, 7}};
   d8test::Check(s12::ScaleActionAlong(p, {2, 0, 0}, 0, 3, 3) && NearV(p[0], 4, 2, 7), "factor 1 changes nothing");
   p = {{3, 5, 2}};
+  d8test::Check(s12::ScaleActionAlong(p, {1, 2, 9}, 90, 1, 2) && NearV(p[0], 3, 8, 2), "base (1,2,9), direction 90 degrees, factor 2: the y offset 3 becomes 6, (3,8,2), z unchanged");
+  p = {{4, 2, 7}};
+  d8test::Check(s12::ScaleActionAlong(p, {2, 0, 0}, 0, 2, 0.5) && NearV(p[0], 2.5, 2, 7) && s12::ScaleActionAlong(p, {2, 0, 0}, 0, 0.5, 2) && NearV(p[0], 4, 2, 7), "values below 1 are valid: 2 -> 0.5 (factor 0.25) and 0.5 -> 2 (factor 4)");
+  p = {{3, 5, 2}};
+  d8test::Check(s12::ScaleActionXY(p, {1, 3, 0}, 0.5, 0.25, 1, 0.5) && NearV(p[0], 5, 3 + 2 * 2, 2), "XY with values below 1 and base y 3: x = 1 + 2 x 2 = 5, y = 3 + 2 x 2 = 7");
+  p = {{3, 5, 2}};
   d8test::Check(s12::ScaleActionXY(p, {1, 1, 0}, 2, 4, 4, 2) && NearV(p[0], 5, 3, 2), "XY: (3,5,2) about (1,1) with 2,4 -> 4,2 becomes (5,3,2)");
   p = {{3, 5, 2}};
   d8test::Check(s12::ScaleActionXY(p, {1, 1, 0}, 2, 4, 2, 4) && NearV(p[0], 3, 5, 2), "XY with no change keeps the point");
