@@ -202,6 +202,17 @@ D8_EXTRA_TEST(Sq8InteropObjExportTexturesNamesAndRefusals) {
     d8test::Check(s.f_mtl == std::vector<std::string>({"red", "blue", "blue"}), "the usemtl line in force at each face is red, blue, blue");
     d8test::Check(s.g_lines == 2 && s.usemtl_lines == 2, "a g / usemtl line is written only where the name changes (2 and 2, not one per face)");
   }
+  // --- a change TO the empty name is written as a bare g / usemtl line (so a face keeps "no group" and "no material")
+  {
+    Mesh m = MakeMesh({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}}, {{0, 1, 2}, {1, 3, 2}, {0, 1, 3}});
+    d8test::Check(m.SetFaceGroupNames({"a", "", "b"}) == Result::Ok && m.SetFaceMaterialNames({"m", "", "n"}) == Result::Ok, "names with an empty one in the middle are accepted");
+    const std::string path = TempPath("export_empty_names.obj");
+    d8test::Check(m.SaveObj(path) == Result::Ok, "SaveObj with an empty group and material name in the middle succeeds");
+    const sq8i::ObjScan s = ScanObj(sq8i::ReadFileBytes(path));
+    std::remove(path.c_str());
+    d8test::Check(s.f_group == std::vector<std::string>({"a", "", "b"}) && s.f_mtl == std::vector<std::string>({"m", "", "n"}), "the group in force at each face is a, none, b and the material m, none, n");
+    d8test::Check(s.g_lines == 3 && s.usemtl_lines == 3, "three g lines and three usemtl lines (the change to the empty name is a bare g / usemtl)");
+  }
   // --- refusals: nothing is promised on disk when the export cannot be done
   {
     const std::string bad = (std::filesystem::temp_directory_path() / "d8_sq8i_no_such_dir_xyz" / "x.obj").string();
@@ -290,6 +301,20 @@ D8_EXTRA_TEST(Sq8InteropObjImportIndicesPolygonsAndSyntax) {
     for (int f = 0; f < m.FaceCount(); ++f) ccw = ccw && ZCross(m, f) > 0;
     d8test::Check(m.FaceCount() == 3 && ccw, "the concave pentagon becomes 3 counter-clockwise triangles (a fan from corner 0 would flip one)");
     d8test::Check(NearF(TriangleSoupArea(m), 10.0, 1e-5), "their areas add to the concave polygon's area 10, not the fan's 14");
+  }
+  // Fixture 3c: negative vt indices count back from the vt entries defined so far, like negative v indices.
+  {
+    const std::string t = "v 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nvt 1 0\nvt 0 1\nf -3/-3 -2/-2 -1/-1\n";
+    const std::string path = WriteText("imp_negvt.obj", t);
+    Mesh m;
+    d8test::Check(Mesh::LoadObj(path, m) == Result::Ok, "negative vt indices load");
+    std::remove(path.c_str());
+    d8test::Check(m.VertexCount() == 3 && m.FaceCount() == 1 && m.HasTextureCoordinates(), "3 vertices, 1 face, texture coordinates present");
+    if (m.VertexCount() == 3 && m.HasTextureCoordinates()) {
+      d8test::Check(NearF(m.TextureCoordinateAt(0).x, 0, 1e-9) && NearF(m.TextureCoordinateAt(0).y, 0, 1e-9) && NearF(m.TextureCoordinateAt(1).x, 1, 1e-9) &&
+                        NearF(m.TextureCoordinateAt(1).y, 0, 1e-9) && NearF(m.TextureCoordinateAt(2).x, 0, 1e-9) && NearF(m.TextureCoordinateAt(2).y, 1, 1e-9),
+                    "-3/-2/-1 name the first, second and third vt: (0,0) (1,0) (0,1)");
+    }
   }
   // Fixture 4: corners in every legal form: v, v/vt, v//vn, v/vt/vn read the same vertex; vt with one component defaults v to 0.
   {
