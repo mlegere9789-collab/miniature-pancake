@@ -151,30 +151,29 @@ void AddVectors3() {
 // "{0;1;3}" -> 0 1 3. Spaces are allowed around the braces, the separators and the numbers; every index is a non-negative
 // integer; at least one index is needed.
 bool ParsePathText(const std::string& text, std::vector<int>& out) {
-  out.clear();
-  size_t a = 0, b = text.size();
-  while (a < b && std::isspace(static_cast<unsigned char>(text[a]))) ++a;
-  while (b > a && std::isspace(static_cast<unsigned char>(text[b - 1]))) --b;
-  if (b - a < 3 || text[a] != '{' || text[b - 1] != '}') return false;
-  ++a; --b;
-  size_t i = a;
-  while (i <= b) {
-    size_t j = i;
-    while (j < b && text[j] != ';') ++j;
-    size_t s = i, e = j;
-    while (s < e && std::isspace(static_cast<unsigned char>(text[s]))) ++s;
-    while (e > s && std::isspace(static_cast<unsigned char>(text[e - 1]))) --e;
-    if (s == e) return false;
+  static const char* const kBlanks = " \t\n\r\v\f";
+  const size_t first = text.find_first_not_of(kBlanks), last = text.find_last_not_of(kBlanks);
+  if (first == std::string::npos || text[first] != '{' || text[last] != '}' || last - first < 2) return false;
+  const std::string body = text.substr(first + 1, last - first - 1);
+  std::vector<int> result;
+  size_t from = 0;
+  while (true) {
+    const size_t semi = body.find(';', from);
+    const std::string part = body.substr(from, semi == std::string::npos ? std::string::npos : semi - from);
+    const size_t s = part.find_first_not_of(kBlanks), e = part.find_last_not_of(kBlanks);
+    if (s == std::string::npos) return false;  // an empty element
     long long v = 0;
-    for (size_t k = s; k < e; ++k) {
-      if (!std::isdigit(static_cast<unsigned char>(text[k]))) return false;
-      v = v * 10 + (text[k] - '0');
+    for (size_t k = s; k <= e; ++k) {
+      if (part[k] < '0' || part[k] > '9') return false;
+      v = v * 10 + (part[k] - '0');
       if (v > 1000000000LL) return false;
     }
-    out.push_back(static_cast<int>(v));
-    i = j + 1;
+    result.push_back(static_cast<int>(v));
+    if (semi == std::string::npos) break;
+    from = semi + 1;
   }
-  return !out.empty();
+  out = std::move(result);
+  return true;
 }
 
 void AddSets3() {

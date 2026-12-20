@@ -338,6 +338,27 @@ D8_EXTRA_TEST(Sq13FlowPathTextFormatAndParser) {
     n.FeedList(0, {I(1), I(-2)});
     n.Solve();
     Chk(!n.node->error.empty() && n.Out(0).ItemCount() == 0, "a negative index is flagged");
+    // an index that is not a number, not finite, or beyond 1e9 is refused
+    for (const Value& badv : {T("abc"), N(std::nan("")), N(HUGE_VAL), N(1e9 + 1), N(-0.6)}) {
+      Rig q("Construct Path");
+      q.FeedList(0, {I(1), badv});
+      q.Solve();
+      Chk(!q.node->error.empty() && q.Out(0).ItemCount() == 0, "the index " + badv.AsText() + " is refused");
+    }
+    {
+      Rig q("Construct Path");
+      q.FeedList(0, {I(1), N(1e9)});
+      q.Solve();
+      Chk(q.Texts(0) == std::vector<std::string>{"{1;1000000000}"}, "the index 1000000000 is the largest and is accepted");
+      Rig z("Construct Path");
+      z.FeedList(0, {N(-0.4)});
+      z.Solve();
+      Chk(!z.node->error.empty() && z.Out(0).ItemCount() == 0, "any negative index is refused, even -0.4 that would round to 0");
+      Rig h("Construct Path");
+      h.FeedList(0, {N(2.6), N(0.4)});
+      h.Solve();
+      Chk(h.Texts(0) == std::vector<std::string>{"{3;0}"}, "a fractional index is rounded to the nearest whole number: 2.6 -> 3, 0.4 -> 0");
+    }
     Rig fr("Construct Path");
     fr.FeedList(0, {N(1.5)});
     fr.Solve();
