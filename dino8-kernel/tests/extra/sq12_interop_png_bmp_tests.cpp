@@ -299,6 +299,8 @@ D8_EXTRA_TEST(Sq12InteropPngWriteDecoded) {
     d8test::Check(rawok, (std::string("png p4: the raw data is the rows top to bottom, each with filter byte 0, for ") + c.what).c_str());
     Bytes again;
     d8test::Check(app::EncodePng(c.w, c.h, c.rgb, again, err) && again == out, (std::string("png p5: the same input gives the same bytes for ") + c.what).c_str());
+    Bytes dirty = {9, 8, 7, 6, 5};
+    d8test::Check(app::EncodePng(c.w, c.h, c.rgb, dirty, err) && dirty == out, (std::string("png p5: an output vector that already holds bytes is replaced, not appended to, for ") + c.what).c_str());
     // p7
     app::Image img;
     std::string lerr;

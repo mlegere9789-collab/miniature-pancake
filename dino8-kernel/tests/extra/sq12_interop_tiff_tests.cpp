@@ -18,7 +18,7 @@
 //     273 LONG 1 180; 277 SHORT 1 3; 278 LONG 1 h; 279 LONG 1 3wh; 282 RATIONAL 1 at 164; 283 RATIONAL 1 at 172; 296 SHORT 1 2; next IFD offset 0; SHORT values inline
 //     in the first two bytes with the other two zero;
 //  w2 the BitsPerSample array at 158 is 8 8 8, the rationals at 164 and 172 are 72/1, the pixels start at 180 and are the input RGB bytes; the file is 180 + 3 w h
-//     bytes; (w, h) = (300, 2) and (2, 300) put the high byte of a 2-byte or 4-byte value in the right place;
+//     bytes; (w, h) = (300, 2), (2, 300) and (70000, 1) put the high bytes of 2-byte and 4-byte values in the right place (LONG values above 65535 are not cut);
 //  w3 a width or height of 0 and a buffer shorter than width x height x 3 are refused with a message; the same input gives the same bytes;
 //  w4 DecodeTiff and LoadImageTiff read the written bytes back as the input with alpha 255.
 // Clauses of Sq12InteropTiffReadVariants: RGB chunky uncompressed in both byte orders; gray black-is-zero and white-is-zero; RGBA (4 samples); StripOffsets and
@@ -142,7 +142,7 @@ D8_EXTRA_TEST(Sq12InteropTiffWriteDecoded) {
     int w, h;
     const char* what;
   };
-  const Case cases[] = {{1, 1, "1 x 1"}, {3, 2, "3 x 2"}, {300, 2, "300 x 2"}, {2, 300, "2 x 300"}};
+  const Case cases[] = {{1, 1, "1 x 1"}, {3, 2, "3 x 2"}, {300, 2, "300 x 2"}, {2, 300, "2 x 300"}, {70000, 1, "70000 x 1 (LONG values above 65535)"}};
   for (const Case& c : cases) {
     Bytes rgb(static_cast<size_t>(c.w) * c.h * 3);
     uint32_t s = static_cast<uint32_t>(c.w * 17 + c.h);
@@ -183,6 +183,8 @@ D8_EXTRA_TEST(Sq12InteropTiffWriteDecoded) {
     d8test::Check(std::equal(rgb.begin(), rgb.end(), out.begin() + 180), ("tiff w2: the pixels from byte 180 are the input RGB bytes" + tag).c_str());
     Bytes again;
     d8test::Check(app::EncodeTiff(c.w, c.h, rgb, again, err) && again == out, ("tiff w3: the same input gives the same bytes" + tag).c_str());
+    Bytes dirty = {1, 2, 3};
+    d8test::Check(app::EncodeTiff(c.w, c.h, rgb, dirty, err) && dirty == out, ("tiff w3: an output vector that already holds bytes is replaced, not appended to" + tag).c_str());
     Bytes want_rgba;
     for (size_t i = 0; i < static_cast<size_t>(c.w) * c.h; ++i) { want_rgba.push_back(rgb[i * 3]); want_rgba.push_back(rgb[i * 3 + 1]); want_rgba.push_back(rgb[i * 3 + 2]); want_rgba.push_back(255); }
     app::Image img;
@@ -221,6 +223,9 @@ D8_EXTRA_TEST(Sq12InteropTiffReadVariants) {
   shorts.dim_type = 3;
   shorts.off_type = 3;
   check(shorts, 3, 2, kRgba, "tiff read: ImageWidth, StripOffsets and StripByteCounts written as SHORT");
+  Spec bytes_dim = le;
+  bytes_dim.dim_type = 1;  // ImageWidth and ImageLength as BYTE (a reader takes any integer type of 1, 2 or 4 bytes)
+  check(bytes_dim, 3, 2, kRgba, "tiff read: ImageWidth and ImageLength written as BYTE fields are read");
   Spec shorts_be = shorts;
   shorts_be.le = false;
   check(shorts_be, 3, 2, kRgba, "tiff read: the same SHORT fields in big endian");
@@ -305,6 +310,7 @@ D8_EXTRA_TEST(Sq12InteropTiffRefusals) {
   bad(BuildTiff(true, {{256, 4, {3}}}, kRgb, 42, 100000), "tiff f1: an IFD offset beyond the file is refused");
   { bad(BuildTiff(true, {{257, 4, {2}}, {259, 3, {1}}, {262, 3, {2}}, {277, 3, {3}}, {258, 3, {8, 8, 8}}, {273, 4, {8}}, {279, 4, {18}}}, kRgb), "tiff f1: no ImageWidth is refused"); }
   bad(with({256, 4, {0}}), "tiff f1: ImageWidth 0 is refused");
+  bad(with({256, 5, {3, 1}}), "tiff f1: ImageWidth as a RATIONAL field is refused");
   bad(with({257, 4, {0}}), "tiff f1: ImageLength 0 is refused");
   bad(with({259, 3, {5}}), "tiff f1: compression 5 (LZW) is refused");
   bad(with({262, 3, {3}}), "tiff f1: photometric 3 (palette) is refused");

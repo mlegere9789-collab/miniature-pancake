@@ -171,12 +171,13 @@ D8_EXTRA_TEST(Sq12InteropTgaReadVariants) {
   check(n32, 2, 2, kTopDown, "tga read: 32 bit with 0 alpha bits in the descriptor is opaque");
   // 16 bit: 0x7C00 = r 31 -> (255,0,0); 0x83E0 = bit 15 + g 31 -> (0,255,0); 0x0010 = b 16 -> 132 (16 * 255 + 15) / 31 = 132; 0x03E0 g 31
   Tga p16;
-  p16.w = 4; p16.h = 1; p16.depth = 16; p16.desc = 0x21;  // top-left, 1 alpha bit
-  p16.body = {0x00, 0x7C, 0xE0, 0x83, 0x10, 0x00, 0x00, 0x00};
-  check(p16, 4, 1, Bytes{255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 132, 0, 0, 0, 0, 0}, "tga read: 16 bit A1R5G5B5 with 1 alpha bit: bit 15 is alpha, 31 -> 255, 16 -> 132");
+  p16.w = 5; p16.h = 1; p16.depth = 16; p16.desc = 0x21;  // top-left, 1 alpha bit
+  p16.body = {0x00, 0x7C, 0xE0, 0x83, 0x10, 0x00, 0x00, 0x00, 0x94, 0x52};  // the fifth pixel is r = g = b = 20: (20 * 255 + 15) div 31 = 165 exactly
+  check(p16, 5, 1, Bytes{255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 132, 0, 0, 0, 0, 0, 165, 165, 165, 0},
+        "tga read: 16 bit A1R5G5B5 with 1 alpha bit: bit 15 is alpha, 31 -> 255, 16 -> 132, 20 -> 165 in each of r, g, b");
   Tga q16 = p16;
   q16.desc = 0x20;
-  check(q16, 4, 1, Bytes{255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 132, 255, 0, 0, 0, 255}, "tga read: 16 bit without alpha bits is opaque");
+  check(q16, 5, 1, Bytes{255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 132, 255, 0, 0, 0, 255, 165, 165, 165, 255}, "tga read: 16 bit without alpha bits is opaque");
   // gray
   Tga g;
   g.w = 3; g.h = 1; g.type = 3; g.depth = 8; g.desc = 0x20;
