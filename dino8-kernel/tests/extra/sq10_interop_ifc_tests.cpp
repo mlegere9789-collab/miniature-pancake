@@ -873,7 +873,7 @@ D8_EXTRA_TEST(Sq10InteropIfcSplitAtStoreys) {
   IfcElementSpec beam = at(Elem(IfcElementKind::Beam, "Beam", 0.2, 0.5, 10), 0);   // spans all elevations, never cut
   IfcElementSpec lying = at(Elem(IfcElementKind::Column, "Lying", 0.4, 0.3, 9), 0);
   lying.axis_z = {1, 0, 0};                                                         // not vertical: never cut
-  IfcElementSpec down = at(Elem(IfcElementKind::Column, "Down", 0.4, 0.3, 9), 9);
+  IfcElementSpec down = at(Elem(IfcElementKind::Column, "Down", 0.4, 0.3, 9), 0);
   down.axis_z = {0, 0, -1};                                                         // downward extrusion: not cut
   IfcElementSpec below = at(Elem(IfcElementKind::Wall, "Below", 5, 0.2, 5), -2);   // -2 .. 3: starts below the lowest storey, one cut? no: cut at 0
   l1.elements = {col, wall, exact, near_top, near_bottom, slab, beam, lying, down, below};
