@@ -74,7 +74,7 @@ D8_EXTRA_TEST(Sq11FlowStringLengthCountsCharacters) {
 //   "12.5abc" -> 12.5 (4 chars); "-3" -> -3 (2); "+7" -> 7 (2); "1e3x" -> 1000 (3); "1E-2" -> 0.01 (4); "abc" -> 0 (0); "" -> 0 (0);
 //   ".5" -> 0.5 (2); "5." -> 5 (2); "1e" -> 1 (1, the e has no digits); "1e+" -> 1 (1); "-" -> 0 (0); "." -> 0 (0); "-.5e1" -> -5 (5); "1.5.2" -> 1.5 (3);
 //   " 5" -> 0 (0, a leading space is not part of a number); "0x10" -> 0 (1); "inf" -> 0 (0); "nan" -> 0 (0); "00012" -> 12 (5); "3,5" -> 3 (1); "1e2e3" -> 100 (3);
-//   "-0" -> 0 (2); "2.50" -> 2.5 (4); "7-3" -> 7 (1); "1e9x" -> 1e9 (3); "1.9x" -> 1.9 (3); ".9" -> 0.9 (2); "9.99e9" -> 9990000000 (6) (the digit 9 counts in every position).
+//   "-0" -> 0 (2); "2.50" -> 2.5 (4); "7-3" -> 7 (1); "1e+3x" -> 1000 (4); "2E+1" -> 20 (4); "1e9x" -> 1e9 (3); "1.9x" -> 1.9 (3); ".9" -> 0.9 (2); "9.99e9" -> 9990000000 (6) (the digit 9 counts in every position).
 D8_EXTRA_TEST(Sq11FlowStringToValueParsesTheNumberPrefix) {
   Chk(InPalette("String to Value", "Blender Geometry", "Text"), "String to Value is in the palette under Blender Geometry > Text");
   Chk(Documented("String to Value"), "String to Value carries a description in the palette");
@@ -83,7 +83,7 @@ D8_EXTRA_TEST(Sq11FlowStringToValueParsesTheNumberPrefix) {
       {"12.5abc", 12.5, 4}, {"-3", -3, 2}, {"+7", 7, 2}, {"1e3x", 1000, 3}, {"1E-2", 0.01, 4}, {"abc", 0, 0}, {"", 0, 0}, {".5", 0.5, 2}, {"5.", 5, 2},
       {"1e", 1, 1}, {"1e+", 1, 1}, {"-", 0, 0}, {".", 0, 0}, {"-.5e1", -5, 5}, {"1.5.2", 1.5, 3}, {" 5", 0, 0}, {"0x10", 0, 1}, {"inf", 0, 0},
       {"nan", 0, 0}, {"00012", 12, 5}, {"3,5", 3, 1}, {"1e2e3", 100, 3}, {"-0", 0, 2}, {"2.50", 2.5, 4}, {"7-3", 7, 1},
-      {"1e9x", 1e9, 3}, {"1.9x", 1.9, 3}, {".9", 0.9, 2}, {"9.99e9", 9.99e9, 6},
+      {"1e+3x", 1000, 4}, {"2E+1", 20, 4}, {"1e9x", 1e9, 3}, {"1.9x", 1.9, 3}, {".9", 0.9, 2}, {"9.99e9", 9.99e9, 6},
   };
   Rig r("String to Value");
   Chk(r.node != nullptr, "String to Value can be added to a graph");
@@ -191,7 +191,7 @@ D8_EXTRA_TEST(Sq11FlowFloatToIntegerFourModes) {
 //   "x={0}" with 0.1 -> "x=0.1", with 1/3 -> "x=0.333333333333333" (15 significant digits), with 1e20 -> "x=1e+20", with -2.0 -> "x=-2", integer 5 -> "x=5", true -> "x=true", false -> "x=false";
 //   "{0}{0}" with integer 12 -> "1212"; "{10}" with the eleven values 0..10 -> "10"; "{0}" with the text "{1}" -> "{1}" (a value is not expanded again);
 //   "a}}b{{c" -> "a}b{c"; a template that does not use all values is fine: "{1}" with [1, 2, 3] -> "2".
-// Refusals (flagged, no output): "{2}" with two values, "{}", "{a}", "{0" (no closing brace), "}", "a}b", "{", "{0}" with no values, "{-1}", "{ 0}", and a field of more than six digits ("{0000001}" would otherwise be item 1).
+// Refusals (flagged, no output): "{2}" with two values, "{}", "{a}", "{0" (no closing brace), "}", "a}b", "{", "{0}" with no values, "{-1}", "{ 0}", and a field of more than six digits ("{0000001}" would otherwise be item 1); a field of exactly six digits is fine ("{000001}" with [1, 2] -> "2").
 D8_EXTRA_TEST(Sq11FlowFormatStringFillsTheFields) {
   Chk(InPalette("Format String", "Blender Geometry", "Text"), "Format String is in the palette under Blender Geometry > Text");
   Chk(Documented("Format String"), "Format String carries a description in the palette");
@@ -217,6 +217,7 @@ D8_EXTRA_TEST(Sq11FlowFormatStringFillsTheFields) {
       {"a}}b{{c", {}, "a}b{c"},
       {"{1}", {I(1), I(2), I(3)}, "2"},
       {"[{0}] and [{1}]", {T("left"), T("")}, "[left] and []"},
+      {"{000001}", {I(1), I(2)}, "2"},
   };
   for (const Case& cs : cases) {
     Rig r("Format String");
