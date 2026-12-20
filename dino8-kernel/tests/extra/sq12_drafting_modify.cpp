@@ -108,6 +108,21 @@ D8_EXTRA_TEST(Sq12DraftingChamferTwoLines) {
     const double ang = std::atan2(b.y - a.y, b.x - a.x);  // direction a -> b; direction a -> corner is 180 degrees
     d8test::Check(Near(std::fabs(ang) * 180.0 / c2::kPi, 120.0, 1e-6), "the chamfer line leaves the first end at 60 degrees to the line back to the crossing point");
   }
+  // the Method setting: CHAMMODE 0 takes CHAMFERA and CHAMFERB, 1 takes CHAMFERC and the angle CHAMFERD
+  {
+    c2::sv::Store st(false);
+    st.SetText("CHAMFERA", "2");
+    st.SetText("CHAMFERB", "3");
+    st.SetText("CHAMFERC", "1");
+    st.SetText("CHAMFERD", "30");
+    c = s12::ChamferLinesWithSettings(st, o, xe, o, ye, {5, 0}, {0, 5});
+    d8test::Check(st.Num("CHAMMODE") == 0 && c.ok && NearP(c.a_end, 2, 0) && NearP(c.b_end, 0, 3), "Method distance (CHAMMODE 0): CHAMFERA 2 and CHAMFERB 3");
+    st.SetText("CHAMMODE", "1");
+    c = s12::ChamferLinesWithSettings(st, o, xe, o, ye, {5, 0}, {0, 5});
+    d8test::Check(c.ok && NearP(c.a_end, 1, 0) && NearP(c.b_end, 0, 0.57735026919), "Method angle (CHAMMODE 1): CHAMFERC 1 and CHAMFERD 30 give the second end (0, 0.57735)");
+    st.SetText("CHAMFERD", "95");
+    d8test::Check(!s12::ChamferLinesWithSettings(st, o, xe, o, ye, {5, 0}, {0, 5}).ok, "an angle of 95 degrees on a right angle has no chamfer");
+  }
   // refusals
   d8test::Check(!s12::ChamferLinesDistances(o, xe, o, ye, -1, 1, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, o, ye, 1, -1, {5, 0}, {0, 5}).ok, "a negative distance is refused");
   d8test::Check(!s12::ChamferLinesDistances(o, xe, o, ye, 10, 1, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistances(o, xe, o, ye, 1, 10, {5, 0}, {0, 5}).ok && s12::ChamferLinesDistances(o, xe, o, ye, 9.99, 9.99, {5, 0}, {0, 5}).ok,

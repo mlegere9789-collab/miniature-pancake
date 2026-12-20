@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "dino8/kernel/cad2d_geom.h"
+#include "dino8/kernel/cad2d_sysvars.h"
 #include "dino8/kernel/cad2d_units_calc.h"
 
 namespace dino8::kernel::cad2d::sq12 {
@@ -142,6 +143,13 @@ inline CornerResult ChamferLinesDistanceAngle(P2 a0, P2 a1, P2 b0, P2 b1, double
   const double sn = std::sin(c.theta + al);
   if (sn < 1e-9) { r.error = "the chamfer line does not meet the second line"; return r; }
   return ChamferLinesDistances(a0, a1, b0, b1, d1, d1 * std::sin(al) / sn, pick_a, pick_b);
+}
+
+// The chamfer command with the current settings: CHAMMODE 0 uses the two distances CHAMFERA and CHAMFERB, CHAMMODE 1 the length CHAMFERC along
+// the first line and the angle CHAMFERD (degrees from the first line).
+inline CornerResult ChamferLinesWithSettings(const sv::Store& s, P2 a0, P2 a1, P2 b0, P2 b1, P2 pick_a, P2 pick_b) {
+  if (s.Num("CHAMMODE") == 0) return ChamferLinesDistances(a0, a1, b0, b1, s.Num("CHAMFERA"), s.Num("CHAMFERB"), pick_a, pick_b);
+  return ChamferLinesDistanceAngle(a0, a1, b0, b1, s.Num("CHAMFERC"), s.Num("CHAMFERD"), pick_a, pick_b);
 }
 
 // ===========================================================================================================================
