@@ -185,6 +185,12 @@ D8_EXTRA_TEST(Sq12DraftingSysvarMonitor) {
   d8test::Check(mon.Add("DWGTITLED", "0") && mon.Check(s).empty(), "DWGTITLED preferred 0 equals its value");
   s.SetInternal("DWGTITLED", "1");
   d8test::Check(mon.Check(s).size() == 1 && mon.ResetAll(s) == 0 && mon.Check(s).size() == 1, "a read-only variable is reported but Reset All cannot change it");
+  // removing the last and the first entry of the list
+  d8test::Check(mon.Size() == 4 && mon.Remove("DWGTITLED") && mon.Size() == 3 && mon.Check(s).empty(), "the last entry (DWGTITLED) is removed and no longer reported");
+  s.SetText("FILLETRAD", "7");
+  d8test::Check(mon.Check(s).size() == 1 && mon.Remove("FILLETRAD") && mon.Size() == 2 && mon.Check(s).empty() && !mon.Remove("FILLETRAD"), "the first entry (FILLETRAD) is removed and no longer reported");
+  s.SetText("OSMODE", "2");
+  d8test::Check(mon.Check(s).size() == 1 && mon.Check(s)[0].name == "OSMODE", "the entries that are left are still watched");
 }
 
 }  // namespace
