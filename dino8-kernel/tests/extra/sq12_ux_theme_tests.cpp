@@ -232,6 +232,19 @@ D8_EXTRA_TEST(Sq12UxThemeCustomEditorAndCheck) {
   const auto sb = both.ContrastShortfalls(4.5, 3.0);
   d8test::Check(sb.size() == 2 && sb[0].role == "text" && sb[1].role == "border" && sb[0].surface == Surface::Menu && Near(sb[0].ratio, 1.0, 1e-12), "equal colours fail both, the text first, at ratio 1");
 
+  // The target is "must reach": a pair exactly at the target (ratio 1 for equal colours against a target of 1) passes; a hair above it fails.
+  Theme eq = Theme::FromPreset(ThemePreset::Light);
+  eq.SetColour(Surface::Dialog, "text", eq.Colours(Surface::Dialog).background);
+  eq.SetColour(Surface::Menu, "border", eq.Colours(Surface::Menu).background);
+  const auto at = eq.ContrastShortfalls(1.0, 1.0);
+  d8test::Check(at.empty(), "a text and a border pair at exactly the target (equal colours, ratio 1.0, target 1.0) are not shortfalls");
+  const auto above = eq.ContrastShortfalls(1.0000001, 1.0);
+  d8test::Check(above.size() >= 1 && above[0].surface == Surface::Dialog && above[0].role == "text" && above[0].required == 1.0000001, "a target a hair above the ratio lists the dialog text");
+  const auto above_b = eq.ContrastShortfalls(1.0, 1.0000001);
+  bool menu_border = false;
+  for (const auto& x : above_b) menu_border = menu_border || (x.surface == Surface::Menu && x.role == "border");
+  d8test::Check(menu_border, "and a border target a hair above lists the menu border");
+
   // Applying a custom theme to the window changes exactly the surfaces that differ.
   ThemeSwitcher sw;
   Theme edited = Theme::FromPreset(ThemePreset::Light);

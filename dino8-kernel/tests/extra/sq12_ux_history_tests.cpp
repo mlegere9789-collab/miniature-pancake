@@ -104,7 +104,7 @@ D8_EXTRA_TEST(Sq12UxTimelineSavedWithDocument) {
   UndoTimeline keep;
   keep.Record("keep");
   const char* bad[] = {"", "edit=a\n", "position=2\nedit=a\n", "position=-1\nedit=a\n", "position=x\nedit=a\n", "position=\n", "position=1\nposition=1\nedit=a\n",
-                       "position=1\nedit=a\nfoo\n", "position=1\nedits=a\n", "position=1234567890\nedit=a\n"};
+                       "position=1\nedit=a\nfoo\n", "position=1\nedits=a\n", "position=1234567890\nedit=a\n", "position=123456789012\nedit=a\n", "position=99999999999999999999\nedit=a\n"};
   bool refused = true;
   for (const char* b : bad) {
     UndoTimeline x = keep;

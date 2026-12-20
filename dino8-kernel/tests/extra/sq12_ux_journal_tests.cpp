@@ -4,6 +4,8 @@
 // Oracles. CRC-32: the published check value 0xCBF43926 of "123456789" and the hand-derivable CRC of the empty text (0) and of one byte. File states: a
 // crash is simulated at every step of the save and the file left behind is compared with what the step order allows (the old version or the new one, never
 // a mixture); damage is made by the test itself (truncating or flipping a byte of a file on disk); the expected versions after n saves are listed by hand.
+#include <chrono>
+#include <cstdint>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -23,7 +25,7 @@ struct TempDir {
   fs::path dir;
   TempDir() {
     static int counter = 0;
-    dir = fs::temp_directory_path() / ("d8sq12_journal_" + std::to_string(std::rand()) + "_" + std::to_string(++counter));
+    dir = fs::temp_directory_path() / ("d8sq12_journal_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + "_" + std::to_string(reinterpret_cast<std::uintptr_t>(&counter) & 0xffffff) + "_" + std::to_string(++counter));
     fs::remove_all(dir);
     fs::create_directories(dir);
   }
@@ -77,6 +79,9 @@ D8_EXTRA_TEST(Sq12UxJournalCrcAndFooter) {
   bad = bad && !CheckFooter(f.substr(0, f.size() - 1), c);                  // no final line break
   bad = bad && !CheckFooter("hello#dino8-save length=5 crc32=zzzzzzzz\n", c) && !CheckFooter("hello#dino8-save length= crc32=00000000\n", c);
   bad = bad && !CheckFooter("hello" + std::string("#dino8-save length=5 crc32=0000000\n"), c);   // seven digits
+  std::string trailing = f;
+  trailing.back() = 'X';                                                      // a stray byte where the footer's line break should be
+  bad = bad && !CheckFooter(trailing, c) && !CheckFooter(f + "\n", c) && !CheckFooter(f + "x\n", c);
   d8test::Check(bad && c == "keep", "a changed byte, a cut, a missing footer, a wrong length or crc, or a malformed footer is refused and the content is left alone");
 }
 

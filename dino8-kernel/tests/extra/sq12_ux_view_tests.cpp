@@ -84,6 +84,16 @@ D8_EXTRA_TEST(Sq12UxViewFrameSelected) {
   const auto outer = FrameBoxes(u, {{0, 0, 0, 4, 1, 1}});
   d8test::Check(inside && outer && NearP(inside->eye, outer->eye.x, outer->eye.y, outer->eye.z), "a box inside another changes nothing");
 
+  // Each side of the union comes from the box that reaches furthest on that axis. B1 = (0,0,0)-(1,1,1); B2 = (-1,-2,-3)-(0.5,0.5,0.5) reaches further in all
+  // three minima: union (-1,-2,-3)-(1,1,1), centre (0, -0.5, -1), half diagonal sqrt(4 + 9 + 16) / 2 = 2.6925824; B3 = (0,0,0)-(3,4,5) reaches further in all
+  // three maxima: union (0,0,0)-(3,4,5), centre (1.5, 2, 2.5), half diagonal sqrt(9 + 16 + 25) / 2 = 3.5355339. At 90 degrees d = r / sin 45 = r sqrt(2).
+  u.fov_degrees = 90.0;
+  f = FrameBoxes(u, {{0, 0, 0, 1, 1, 1}, {-1, -2, -3, 0.5, 0.5, 0.5}});
+  d8test::Check(f && NearP(f->target, 0, -0.5, -1) && Near(f->eye.DistanceTo(f->target), std::sqrt(29.0) / 2.0 * std::sqrt(2.0), 1e-9), "the lowest corner comes from the second box on all three axes: centre (0, -0.5, -1), distance sqrt(29) / 2 x sqrt 2 = 3.8078866");
+  f = FrameBoxes(u, {{0, 0, 0, 1, 1, 1}, {0, 0, 0, 3, 4, 5}});
+  d8test::Check(f && NearP(f->target, 1.5, 2, 2.5) && Near(f->eye.DistanceTo(f->target), std::sqrt(50.0) / 2.0 * std::sqrt(2.0), 1e-9), "the highest corner comes from the second box on all three axes: centre (1.5, 2, 2.5), distance sqrt(50) / 2 x sqrt 2 = 5");
+  f = FrameBoxes(u, {{0, 0, 0, 3, 4, 5}, {0, 0, 0, 1, 1, 1}, {-1, -2, -3, 0.5, 0.5, 0.5}});
+  d8test::Check(f && NearP(f->target, 1.0, 1.0, 1.0) && Near(f->eye.DistanceTo(f->target), std::sqrt(16.0 + 36.0 + 64.0) / 2.0 * std::sqrt(2.0), 1e-9), "three boxes together: union (-1,-2,-3)-(3,4,5), centre (1, 1, 1), distance sqrt(116) / 2 x sqrt 2");
   // Refusals: no boxes, an inverted box, a point, a bad angle of view, eye on the target.
   d8test::Check(!FrameBoxes(v, {}).has_value(), "no boxes: refused");
   d8test::Check(!FrameBoxes(v, {{2, 0, 0, 1, 1, 1}}).has_value() && !FrameBoxes(v, {{0, 2, 0, 1, 1, 1}}).has_value() && !FrameBoxes(v, {{0, 0, 2, 1, 1, 1}}).has_value(), "a box with a minimum above its maximum in x, y or z: refused");

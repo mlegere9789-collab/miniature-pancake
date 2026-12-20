@@ -157,7 +157,11 @@ D8_EXTRA_TEST(Sq12UxSnapSettingsCursorLandsOnNoDisabledSnap) {
   d8test::Check(h && h->kind == SnapKind::Point && Near(h->point.x, 20.0) && Near(h->point.y, 20.0), "a tool that enables only Point hits the point object");
   d8test::Check(!ResolveSnap(only, "pick", scene, Point3d(10, 0.05, 0), 0.5) && ResolveSnap(only, "line", scene, Point3d(10, 0.05, 0), 0.5), "and not the end of L1, which another tool without that restriction does hit");
   // The crossing: cursor (5.1, 0.1): Near on L1 is (5.1, 0) 0.1 away and on L2 (5, 0.1) 0.1 away: Near wins at 0.1; without Near: Mid or Intersection at (5, 0, 0).
-  h = ResolveSnap(s, "x", scene, Point3d(5.1, 0.1, 0), 0.5);
+  // With everything on, cursor (5.3, 0.1): the nearest point of L1 is (5.3, 0, 0), 0.1 away; the crossing (5, 0, 0) is sqrt(0.09 + 0.01) = 0.316 away (as a midpoint
+  // or an intersection) and L2's nearest point (5, 0.1, 0) is 0.3 away: the nearest of all, the nearest-point snap, wins.
+  const SnapSettings everything;
+  h = ResolveSnap(everything, "x", scene, Point3d(5.3, 0.1, 0), 0.5);
+  d8test::Check(h && h->kind == SnapKind::Near && Near(h->distance, 0.1, 1e-9) && Near(h->point.x, 5.3, 1e-9) && Near(h->point.y, 0.0, 1e-9), "with all kinds on, of several snaps in reach the nearest wins: the nearest point (5.3, 0, 0) at 0.1, not the crossing 0.316 away");
   SnapSettings m;
   m.SetKind(SnapKind::Near, false);
   const auto hm = ResolveSnap(m, "x", scene, Point3d(5.1, 0.1, 0), 0.5);
