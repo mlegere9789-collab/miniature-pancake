@@ -323,6 +323,36 @@ D8_EXTRA_TEST(Sq8InteropGltfExportUnitsAxesMaterials) {
     d8test::Check(d.ok, "the scaled file parses");
     if (d.ok) CheckQDecoded(d, "scale 0.001, Z-up to Y-up", 0.001, true);
   }
+  // the rotation turns a +y normal into -z: the triangle (0,0,0) (0,0,1) (1,0,0) has the right-hand normal (0,0,1) x (1,0,0) = (0,1,0); (x,y,z) -> (x,z,-y)
+  // sends it to (0,0,-1) (a rotation with the wrong sign on z would give (0,0,+1)); positions (0,0,1) -> (0,1,0) and (1,0,0) stay.
+  {
+    GltfModel model;
+    GltfPart part;
+    part.mesh = MakeMesh({{0, 0, 0}, {0, 0, 1}, {1, 0, 0}}, {{0, 1, 2}});
+    model.parts.push_back(part);
+    GltfWriteOptions plain, rot;
+    rot.z_up_to_y_up = true;
+    const std::string p1 = TempPath("export_ny.gltf"), p2 = TempPath("export_ny_rot.gltf");
+    d8test::Check(SaveGltfModel(p1, model, plain) == Result::Ok && SaveGltfModel(p2, model, rot) == Result::Ok, "SaveGltfModel of a +y-normal triangle with and without the rotation succeeds");
+    const Doc a = Load(p1), b = Load(p2);
+    std::remove(p1.c_str());
+    std::remove(p2.c_str());
+    const std::vector<PrimInfo> pa = a.ok ? Primitives(a) : std::vector<PrimInfo>(), pb = b.ok ? Primitives(b) : std::vector<PrimInfo>();
+    std::vector<double> na, nb, vb;
+    int nc = 0, ct = 0;
+    const bool ok = pa.size() == 1 && pb.size() == 1 && ReadAccessor(a, pa[0].nrm, na, nc, ct) && ReadAccessor(b, pb[0].nrm, nb, nc, ct) && ReadAccessor(b, pb[0].pos, vb, nc, ct) && na.size() == 9 && nb.size() == 9 && vb.size() == 9;
+    d8test::Check(ok, "both files decode");
+    if (ok) {
+      bool plain_ok = true, rot_ok = true;
+      for (size_t i = 0; i < 3; ++i) {
+        plain_ok = plain_ok && NearF(na[i * 3], 0, 1e-6) && NearF(na[i * 3 + 1], 1, 1e-6) && NearF(na[i * 3 + 2], 0, 1e-6);
+        rot_ok = rot_ok && NearF(nb[i * 3], 0, 1e-6) && NearF(nb[i * 3 + 1], 0, 1e-6) && NearF(nb[i * 3 + 2], -1, 1e-6);
+      }
+      d8test::Check(plain_ok, "without the rotation every normal is (0,1,0)");
+      d8test::Check(rot_ok, "with Z-up to Y-up every normal is (0,0,-1): (x,y,z) -> (x,z,-y) applies to normals too, with the sign on z");
+      d8test::Check(NearF(vb[3], 0, 1e-6) && NearF(vb[4], 1, 1e-6) && NearF(vb[5], 0, 1e-6) && NearF(vb[6], 1, 1e-6) && NearF(vb[7], 0, 1e-6) && NearF(vb[8], 0, 1e-6), "positions (0,0,1) and (1,0,0) become (0,1,0) and (1,0,0)");
+    }
+  }
   // normals None: no NORMAL attribute
   {
     GltfModel model;
@@ -759,6 +789,10 @@ D8_EXTRA_TEST(Sq8InteropGltfRoundTripUnitsAndAxes) {
     part.mesh = MakeMesh({{0, 0, 0}, {4000, 0, 0}, {4000, 2000, 0}, {0, 2000, 0}, {0, 0, 3000}}, {{0, 1, 2, 3}, {0, 3, 4}});
     part.material = PaintMaterial();
     model.parts.push_back(part);
+    GltfPart wing;  // a triangle in the x-z plane: right-hand normal +y (see the export test), which the rotation sends to -z in the file
+    wing.name = "wing";
+    wing.mesh = MakeMesh({{0, 0, 0}, {0, 0, 1000}, {1000, 0, 0}}, {{0, 1, 2}});
+    model.parts.push_back(wing);
     GltfWriteOptions w;
     w.scale = 0.001;
     w.z_up_to_y_up = true;
@@ -773,18 +807,40 @@ D8_EXTRA_TEST(Sq8InteropGltfRoundTripUnitsAndAxes) {
       const std::vector<PrimInfo> p = Primitives(d);
       std::vector<double> v;
       int nc = 0, ct = 0;
-      if (p.size() == 1 && ReadAccessor(d, p[0].pos, v, nc, ct) && v.size() == 15) {
+      if (p.size() == 2 && ReadAccessor(d, p[0].pos, v, nc, ct) && v.size() == 15) {
         // vertex 2 is (4000, 2000, 0) mm -> (4, 0, -2) m;  vertex 4 is (0, 0, 3000) mm -> (0, 3, 0) m
         seen = NearF(v[6], 4, 1e-6) && NearF(v[7], 0, 1e-6) && NearF(v[8], -2, 1e-6) && NearF(v[12], 0, 1e-6) && NearF(v[13], 3, 1e-6) && NearF(v[14], 0, 1e-6);
       }
     }
     d8test::Check(seen, (tag + ": the file holds metres in Y-up: (4000,2000,0) mm is (4,0,-2) and (0,0,3000) mm is (0,3,0)").c_str());
+    bool wing_file = false;
+    if (d.ok) {
+      const Json* nodes = d.root.Get("nodes");
+      const Json* meshes = d.root.Get("meshes");
+      // the second part's NORMAL accessor: every normal is (0,0,-1) in the file
+      if (nodes && meshes && nodes->Size() == 2) {
+        const Json* at = meshes->At(1).Get("primitives") ? meshes->At(1).Get("primitives")->At(0).Get("attributes") : nullptr;
+        std::vector<double> n;
+        int nc2 = 0, ct2 = 0;
+        if (at && at->Get("NORMAL") && ReadAccessor(d, static_cast<int>(at->Num("NORMAL")), n, nc2, ct2) && n.size() == 9) {
+          wing_file = true;
+          for (size_t i = 0; i < 3; ++i) wing_file = wing_file && NearF(n[i * 3], 0, 1e-6) && NearF(n[i * 3 + 1], 0, 1e-6) && NearF(n[i * 3 + 2], -1, 1e-6);
+        }
+      }
+    }
+    d8test::Check(wing_file, (tag + ": the +y normals of the wing part are (0,0,-1) in the file").c_str());
     GltfModel back;
     GltfReadOptions r;
     r.scale = 1000;
     r.y_up_to_z_up = true;
-    d8test::Check(LoadGltfModel(path, back, r) == Result::Ok && back.parts.size() == 1, (tag + ": read back with scale 1000 and Y-up to Z-up").c_str());
-    if (back.parts.size() == 1) {
+    d8test::Check(LoadGltfModel(path, back, r) == Result::Ok && back.parts.size() == 2, (tag + ": read back with scale 1000 and Y-up to Z-up").c_str());
+    if (back.parts.size() == 2) {
+      const ON_Mesh& wm = back.parts[1].mesh.raw();
+      d8test::Check(wm.m_N.Count() == 3 && NearF(wm.m_N[0].x, 0, 1e-6) && NearF(wm.m_N[0].y, 1, 1e-6) && NearF(wm.m_N[0].z, 0, 1e-6) && NearF(wm.m_N[2].y, 1, 1e-6) &&
+                        VertexNear(back.parts[1].mesh, 1, 0, 0, 1000, 1e-2) && VertexNear(back.parts[1].mesh, 2, 1000, 0, 0, 1e-2),
+                    (tag + ": the wing's normals are +y again and its vertices (0,0,1000) and (1000,0,0) come back").c_str());
+    }
+    if (back.parts.size() == 2) {
       const Mesh& mesh = back.parts[0].mesh;
       d8test::Check(mesh.VertexCount() == 5 && mesh.FaceCount() == 3, (tag + ": 5 vertices and 3 triangles (the quad became two)").c_str());
       bool ok = mesh.VertexCount() == 5;

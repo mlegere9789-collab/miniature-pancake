@@ -335,30 +335,32 @@ D8_EXTRA_TEST(Sq8InteropThreeMfReadBuiltPackages) {
                   (tag + ": convert_to_millimeters scales by 25.4 and reports millimeter").c_str());
     std::remove(p.c_str());
   }
-  // 2. assembly with component transforms, a transformed build item and a mirrored one (see the derivation below)
+  // 2. assembly with component transforms, a transformed build item and a mirrored one (derivation below)
   //   object 1: triangle (0,0,0) (1,0,0) (0,1,0). object 2: components of object 1:
-  //     A: transform "1 0 0 0 1 0 0 0 1 10 0 0"  (translate x + 10)       -> (10,0,0) (11,0,0) (10,1,0)
-  //     B: transform "0 1 0 -1 0 0 0 0 1 0 5 0"  (rows (0,1,0) (-1,0,0) (0,0,1), translation (0,5,0); [x y z 1] * M)
-  //        (0,0,0) -> (0,5,0); (1,0,0) -> 1*row0 + t = (0,6,0); (0,1,0) -> 1*row1 + t = (-1,5,0)
-  //   build item 1: object 2 with transform "1 0 0 0 1 0 0 0 1 0 0 100" (z + 100), item 2: object 1 with transform "-1 0 0 0 1 0 0 0 1 0 0 0" (mirror x)
-  //   item 1 -> one part: A then B, vertices (10,0,100) (11,0,100) (10,1,100) (0,5,100) (0,6,100) (-1,5,100), faces [0,1,2] [3,4,5]
-  //   item 2 -> (0,0,0) (-1,0,0) (0,1,0), determinant -1: winding reversed -> [0,2,1] (so the normal stays +z)
+  //     A: transform "1 0 0 0 1 0 0 0 1 10 0 0"  (translate x + 10)
+  //     B: transform "0 1 0 -1 0 0 0 0 1 0 5 0"  (rows (0,1,0) (-1,0,0) (0,0,1), translation (0,5,0); [x y z 1] * M, i.e. (x,y,z) -> (-y,x,z) then + (0,5,0))
+  //   build item 1: object 2 with transform "0 1 0 -1 0 0 0 0 1 0 0 100": rotate 90 degrees about z, then z + 100: (x,y,z) -> (-y, x, z + 100)
+  //     (the item's transform comes AFTER the component's, and a rotation does not commute with the component translations)
+  //     A: (0,0,0) -> (10,0,0) -> (0,10,100);  (1,0,0) -> (11,0,0) -> (0,11,100);  (0,1,0) -> (10,1,0) -> (-1,10,100)
+  //     B: (0,0,0) -> (0,5,0) -> (-5,0,100);   (1,0,0) -> (0,6,0) -> (-6,0,100);   (0,1,0) -> (-1,5,0) -> (-5,-1,100)
+  //   (applying the item's transform first would give (10,0,100) for A's first vertex instead)
+  //   build item 2: object 1 with transform "-1 0 0 0 1 0 0 0 1 0 0 0" (mirror x): (0,0,0) (-1,0,0) (0,1,0), determinant -1: winding reversed -> [0,2,1]
   {
     const std::string body = std::string(kTriObject) +
         "<object id=\"2\" type=\"model\"><components><component objectid=\"1\" transform=\"1 0 0 0 1 0 0 0 1 10 0 0\"/>"
         "<component objectid=\"1\" transform=\"0 1 0 -1 0 0 0 0 1 0 5 0\"/></components></object>"
-        "<build><item objectid=\"2\" transform=\"1 0 0 0 1 0 0 0 1 0 0 100\"/><item objectid=\"1\" transform=\"-1 0 0 0 1 0 0 0 1 0 0 0\"/></build>";
+        "<build><item objectid=\"2\" transform=\"0 1 0 -1 0 0 0 0 1 0 0 100\"/><item objectid=\"1\" transform=\"-1 0 0 0 1 0 0 0 1 0 0 0\"/></build>";
     const std::string p = WritePackage("r_assembly.3mf", Package(Model("millimeter", body)));
     ThreeMfModel m;
     d8test::Check(LoadThreeMf(p, m) == Result::Ok && m.parts.size() == 2, "an assembly and a mirrored item give two parts (one per build item)");
     std::remove(p.c_str());
     if (m.parts.size() == 2) {
       const Mesh& asm_mesh = m.parts[0].mesh;
-      const double w[6][3] = {{10, 0, 100}, {11, 0, 100}, {10, 1, 100}, {0, 5, 100}, {0, 6, 100}, {-1, 5, 100}};
+      const double w[6][3] = {{0, 10, 100}, {0, 11, 100}, {-1, 10, 100}, {-5, 0, 100}, {-6, 0, 100}, {-5, -1, 100}};
       bool ok = asm_mesh.VertexCount() == 6;
       for (int i = 0; ok && i < 6; ++i) ok = VertexNear(asm_mesh, i, w[i][0], w[i][1], w[i][2]);
-      d8test::Check(ok, "assembly vertices: component transform first, then the item's (+100 in z): (10,0,100) ... (-1,5,100)");
-      d8test::Check(asm_mesh.FaceCount() == 2 && Corners(asm_mesh, 0) == std::vector<int>({0, 1, 2}) && Corners(asm_mesh, 1) == std::vector<int>({3, 4, 5}), "a rotation keeps the winding: faces [0,1,2] and [3,4,5]");
+      d8test::Check(ok, "assembly vertices: component transform first, then the item's rotation and z + 100: (0,10,100) ... (-5,-1,100)");
+      d8test::Check(asm_mesh.FaceCount() == 2 && Corners(asm_mesh, 0) == std::vector<int>({0, 1, 2}) && Corners(asm_mesh, 1) == std::vector<int>({3, 4, 5}), "rotations keep the winding: faces [0,1,2] and [3,4,5]");
       const Mesh& mir = m.parts[1].mesh;
       d8test::Check(VertexNear(mir, 0, 0, 0, 0) && VertexNear(mir, 1, -1, 0, 0) && VertexNear(mir, 2, 0, 1, 0), "the mirrored item is (0,0,0) (-1,0,0) (0,1,0)");
       d8test::Check(mir.FaceCount() == 1 && Corners(mir, 0) == std::vector<int>({0, 2, 1}), "a negative determinant reverses the winding: [0,2,1]");
