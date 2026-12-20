@@ -235,7 +235,7 @@ D8_EXTRA_TEST(Sq12UxCustomUnitScale) {
   d8test::Check(odd && CustomUnit::FromText(odd->ToText())->MetresPerUnit() == 2.5 && CustomUnit::FromText(tiny->ToText())->MetresPerUnit() == 1e-15, "sizes of any magnitude read back exactly");
   bool refused = true;
   for (const char* bad : {"", "custom_unit=", "custom_unit=A|a", "custom_unit=A|a|", "custom_unit=A|a|x", "custom_unit=A|a|1x", "custom_unit=A|a|0", "custom_unit=A|a|-3", "custom_unit=|a|1", "custom_unit=A||1",
-                          "unit=A|a|1", "custom_unit=A|a|1|2", "custom_unit=A|a|1\ncustom_unit=B|b|2", "custom_unit=A|a|nan"}) {
+                          "unit=A|a|1", "custom_unit=A|a|1|2", "custom_unit=A|a|1\ncustom_unit=B|b|2", "custom_unit=A|a|nan", "custom_unit=A|a\n|1", "custom_unit=A\n|a|1", "custom_unit=A|a|1\n2"}) {
     refused = refused && !CustomUnit::FromText(bad).has_value();
   }
   d8test::Check(refused, "text with a missing, empty, non-numeric, zero or negative size, an empty name, a wrong key, an extra field or two lines is refused");
