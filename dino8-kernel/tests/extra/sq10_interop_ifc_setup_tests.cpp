@@ -17,8 +17,8 @@
 //  t4 refusals leave the setup untouched and name the line: wrong or missing first line, unknown key, repeated key, a line without '=', schema other
 //     than IFC4 / IFC2X3, a boolean other than true / false, an empty name;
 //  t5 applying a setup copies schema, view and the four switches into the model and changes nothing else;
-//  t6 base_quantities=false writes no IfcElementQuantity, no quantity entity and no relation to one, keeping property sets; property_sets=false the
-//     reverse; both true writes both;
+//  t6 base_quantities=false writes no IfcElementQuantity, no quantity entity and no relation to one for any of the four kinds, keeping property sets;
+//     property_sets=false the reverse; both true writes both;
 //  t7 end to end: setup text -> parse -> apply -> write gives an IFC2X3 file with the view, without the hidden element and with the cut pieces.
 //
 // Mapping clauses (m1..m9):
@@ -135,6 +135,13 @@ D8_EXTRA_TEST(Sq10InteropIfcExportSetup) {
                     back2.base_quantities && back2.property_sets,
                 "setup: the default text reads back as the default setup (t2)");
 
+  IfcExportSetup spaced;
+  spaced.name = "  spaced name  ";
+  spaced.view_definition = " V ";
+  IfcExportSetup spaced_back;
+  d8test::Check(IfcExportSetupFromText(IfcExportSetupToText(spaced), spaced_back) && spaced_back.name == "  spaced name  " && spaced_back.view_definition == " V ",
+                "setup: a name and a view with leading and trailing spaces survive the text form unchanged (t2)");
+
   // t3: any order, missing keys keep defaults, comments, blanks, CRLF.
   IfcExportSetup part;
   d8test::Check(IfcExportSetupFromText("ifc-export-setup 1\r\n# my setup\r\n\r\nvisible_only = true\r\nschema=IFC2X3\r\n", part) && part.schema == IfcSchema::Ifc2x3 && part.visible_only && part.name == "Default" &&
@@ -183,7 +190,7 @@ D8_EXTRA_TEST(Sq10InteropIfcExportSetup) {
   IfcApplyExportSetup(m, IfcExportSetup());
   d8test::Check(m.schema == IfcSchema::Ifc4 && m.view_definition.empty() && !m.visible_only && !m.split_multistorey && m.write_quantities && m.write_property_sets, "setup: applying the default setup switches everything back (t5)");
 
-  // t6: switches in the file. One wall with two property sets of 2 and 1 properties; base quantities of a wall are 6.
+  // t6: switches in the file. A wall with two property sets of 2 and 1 properties, a slab, a column and a beam without; base quantities 6 + 4 + 3 + 3 = 16.
   IfcModelSpec w;
   IfcStoreySpec st;
   IfcElementSpec wall = Elem(IfcElementKind::Wall, "W1", 5, 0.2, 3);
@@ -193,7 +200,7 @@ D8_EXTRA_TEST(Sq10InteropIfcExportSetup) {
   b.name = "Pset_B";
   b.properties = {{"P3", "y", false, 0}};
   wall.property_sets = {a, b};
-  st.elements = {wall};
+  st.elements = {wall, Elem(IfcElementKind::Slab, "S1", 6, 4, 0.25), Elem(IfcElementKind::Column, "C1", 0.4, 0.3, 3), Elem(IfcElementKind::Beam, "B1", 0.2, 0.5, 6)};
   w.storeys = {st};
   auto count = [&](bool q, bool p, int& qsets, int& qty, int& psets, int& props, int& rels) {
     IfcExportSetup es;
@@ -211,9 +218,12 @@ D8_EXTRA_TEST(Sq10InteropIfcExportSetup) {
     return ok;
   };
   int qs, qt, ps, pr, rl;
-  d8test::Check(count(true, true, qs, qt, ps, pr, rl) && qs == 1 && qt == 6 && ps == 2 && pr == 3 && rl == 3, "setup: with both switches on the wall has 1 quantity set (6 quantities), 2 property sets (3 properties), 3 relations (t6)");
-  d8test::Check(count(false, true, qs, qt, ps, pr, rl) && qs == 0 && qt == 0 && ps == 2 && pr == 3 && rl == 2, "setup: base_quantities=false: no quantity set, no quantity, 2 relations left for the property sets (t6)");
-  d8test::Check(count(true, false, qs, qt, ps, pr, rl) && qs == 1 && qt == 6 && ps == 0 && pr == 0 && rl == 1, "setup: property_sets=false: no property set or property, the quantity set and its relation stay (t6)");
+  d8test::Check(count(true, true, qs, qt, ps, pr, rl) && qs == 4 && qt == 16 && ps == 2 && pr == 3 && rl == 6,
+                "setup: with both switches on the four elements have 4 quantity sets (16 quantities), the wall 2 property sets (3 properties), 6 relations in all (t6)");
+  d8test::Check(count(false, true, qs, qt, ps, pr, rl) && qs == 0 && qt == 0 && ps == 2 && pr == 3 && rl == 2,
+                "setup: base_quantities=false: no quantity set and no quantity for any of the four elements, 2 relations left for the property sets (t6)");
+  d8test::Check(count(true, false, qs, qt, ps, pr, rl) && qs == 4 && qt == 16 && ps == 0 && pr == 0 && rl == 4,
+                "setup: property_sets=false: no property set or property, the four quantity sets and their relations stay (t6)");
   d8test::Check(count(false, false, qs, qt, ps, pr, rl) && qs == 0 && qt == 0 && ps == 0 && pr == 0 && rl == 0, "setup: both switches off: no definition relation at all (t6)");
 
   // t7: end to end.

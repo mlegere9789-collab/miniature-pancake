@@ -990,7 +990,7 @@ D8_EXTRA_TEST(Sq10InteropIfcSplitAtStoreys) {
 // Clauses (f1..f9):
 //  f1 header: FILE_DESCRIPTION(('ViewDefinition [<view>]'),'2;1'), FILE_NAME(<name>,<time stamp>,(<author>),(''),'Dino 8','Dino 8',''), FILE_SCHEMA, in that order,
 //     with the model's file name, time stamp and author written as string literals;
-//  f2 STEP strings: an apostrophe is doubled, a backslash is doubled, a character above 127 in the basic plane is \X2\hhhh\X0\, anything else that cannot be
+//  f2 STEP strings (project name with apostrophe, backslash and e-acute, site name with euro sign and a tab, building name with an emoji): an apostrophe is doubled, a backslash is doubled, a character above 127 in the basic plane is \X2\hhhh\X0\, anything else that cannot be
 //     written (a character outside the plane, a control character) becomes '?'; decoded by the rules of ISO 10303-21 the names read back as given;
 //  f3 STEP reals: every number in the file is an INTEGER or a REAL of the ISO 10303-21 grammar (a REAL has a point), also for 1e-7, 1.2e14 and for a
 //     non-finite input, which never appears as nan or inf;
@@ -1148,8 +1148,8 @@ std::pair<std::string, std::vector<QRow>> QuantitiesOf(const Ents& e, int el) {
 D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
   IfcModelSpec m;
   m.project_name = "P'1 \\ \xC3\xA9";                 // P'1 \ é
-  m.site_name = "Site \xE2\x82\xAC";                  // Site (euro sign)
-  m.building_name = "B\xF0\x9F\x98\x80\tX";           // B, an emoji outside the basic plane, a tab, X
+  m.site_name = "Site \xE2\x82\xAC\tS";               // Site, euro sign, tab, S
+  m.building_name = "B\xF0\x9F\x98\x80X";               // B, an emoji outside the basic plane, X
   m.file_name = "x'y.ifc";
   m.timestamp = "2027-02-03T04:05:06";
   m.author = "Zo\xC3\xAB";
@@ -1180,7 +1180,10 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
   // extreme numbers in L1
   IfcElementSpec x = Elem(IfcElementKind::Column, "X", 1e-7, 123456789012345.0, 0.5);
   x.origin = {std::nan(""), HUGE_VAL, 0};
-  l1.elements = {c, b, x};
+  // tilted reference direction: (1,0,1) made perpendicular to the axis +z is +x
+  IfcElementSpec tl = Elem(IfcElementKind::Wall, "T", 1, 1, 1);
+  tl.ref_x = {1, 0, 1};
+  l1.elements = {c, b, x, tl};
   l2.elements = {w, sl};
   m.storeys = {l1, l2};
 
@@ -1206,8 +1209,8 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
     if (pj.size() == 1 && si.size() == 1 && bl.size() == 1) {
       const std::string pn = DecodeStepString(f.ents.at(pj[0]).args[2], ok1), sn = DecodeStepString(f.ents.at(si[0]).args[2], ok2), bn = DecodeStepString(f.ents.at(bl[0]).args[2], ok3);
       d8test::Check(ok1 && pn == "P'1 \\ \xC3\xA9", (tag + ": the project name P'1 \\ e-acute decodes to what was given (f2)").c_str());
-      d8test::Check(ok2 && sn == "Site \xE2\x82\xAC", (tag + ": the site name with the euro sign decodes to what was given (f2)").c_str());
-      d8test::Check(ok3 && bn == "B??X", (tag + ": a character outside the basic plane and a tab become one '?' each (f2)").c_str());
+      d8test::Check(ok2 && sn == "Site \xE2\x82\xAC?S", (tag + ": the site name with the euro sign decodes to what was given, the tab became ? (f2)").c_str());
+      d8test::Check(ok3 && bn == "B?X", (tag + ": a character outside the basic plane becomes one '?' (f2)").c_str());
       d8test::Check(f.ents.at(pj[0]).args[2] == "'P''1 \\\\ \\X2\\00E9\\X0\\'", (tag + ": the project name literal is exactly 'P''1 \\\\ \\X2\\00E9\\X0\\' (f2)").c_str());
     } else {
       d8test::Check(false, (tag + ": project, site and building are written once (f2)").c_str());
@@ -1215,6 +1218,19 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
     // f3
     std::string bad;
     d8test::Check(AllNumbersAreStep(f.text, bad), (tag + ": every number in the DATA section is a STEP INTEGER or REAL (f3) " + bad).c_str());
+    {
+      // no empty list element: a zero is written 0., never as nothing
+      const std::string data = f.text.substr(f.text.find("\nDATA;\n"));
+      bool empty_elem = false, in_str = false;
+      for (size_t i = 1; i < data.size(); ++i) {
+        if (data[i] == '\'') in_str = !in_str;
+        if (in_str) continue;
+        const char a = data[i - 1], b = data[i];
+        if ((a == ',' && b == ',') || (a == '(' && b == ',') || (a == ',' && b == ')')) empty_elem = true;
+      }
+      d8test::Check(!empty_elem && f.text.find("IFCCARTESIANPOINT((0.,0.,0.))") != std::string::npos && f.text.find("IFCDIRECTION((1.,0.))") != std::string::npos,
+                    (tag + ": zero is written as 0. (the world origin is (0.,0.,0.)), no list element is empty (f3)").c_str());
+    }
     d8test::Check(f.text.find("nan") == std::string::npos && f.text.find("inf") == std::string::npos,
                   (tag + ": no nan or inf literal is written for the non-finite input (f3)").c_str());
     d8test::Check(f.text.find("1.E-07") != std::string::npos || f.text.find("1.E-7") != std::string::npos || f.text.find("1.0E-07") != std::string::npos, (tag + ": 1e-7 is written in exponent form with a point (f3)").c_str());
@@ -1251,6 +1267,8 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
       const double lenx = pbm.ok ? std::sqrt(pbm.x[0] * pbm.x[0] + pbm.x[1] * pbm.x[1] + pbm.x[2] * pbm.x[2]) : 0;
       d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && std::fabs(dotb) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
                     (tag + ": beam B: axis +x, a reference direction parallel to it is replaced by a unit vector perpendicular to the axis (f5)").c_str());
+      const Placed pt = element_placement("T");
+      d8test::Check(pt.ok && Vec3Near(pt.z, 0, 0, 1) && Vec3Near(pt.x, 1, 0, 0), (tag + ": element T: the direction (1,0,1) made perpendicular to the axis +z is +x (f5)").c_str());
       // f6 bodies
       for (const char* nm : {"W", "S", "C", "B", "X"}) {
         const int el = ElementId(f.ents, nm);
