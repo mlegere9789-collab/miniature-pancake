@@ -30,7 +30,7 @@ std::string IgesNum(double v) {
   if (!std::isfinite(v)) v = 0.0;
   if (std::fabs(v) < 1e-13) v = 0.0;
   char buf[64];
-  std::snprintf(buf, sizeof(buf), "%.9g", v);
+  std::snprintf(buf, sizeof(buf), "%.15g", v);  // the Global section declares 15 significant digits for doubles
   std::string s = buf;
   // An IGES real literal needs a decimal point (a bare "10" is read as an
   // integer by a strict parser) - same correction this codebase's own
@@ -422,6 +422,9 @@ Result NurbsCurve::LoadIges(const std::string& path, NurbsCurve& out, UnitSystem
     const int K = IgesPInt(p, 0), M = IgesPInt(p, 1);
     if (K < 0 || K > 100000 || M < 1 || M > 1000) return Result::Failed;
     const int n = K + 1, degree = M;
+    // The record must hold PROP1..PROP4, the knots (K + M + 2), the weights (K + 1) and the control points (3 (K + 1)); a short record is refused rather
+    // than read with zeros for what is missing.
+    if (p.size() < 6 + static_cast<size_t>(K + M + 2) + static_cast<size_t>(n) * 4) return fail("IGES Type 126 parameter data is shorter than its K and M need");
     size_t idx = 6;
     std::vector<double> knots(static_cast<size_t>(n + degree + 1));
     for (auto& k : knots) k = IgesPNum(p, idx++);

@@ -196,11 +196,12 @@ D8_EXTRA_TEST(Sq12InteropIfcStoredGuid) {
   const File fh = Parse(WriteIfc4(h));
   d8test::Check(ElementId(fh.ents, "W1") == -1 && IdOf(fh, "W2") == Param(*Find(h, "W2")), "guid u9: the visible-only export leaves the hidden element out and keeps the ids of the others");
 
-  // u9: a wall that crosses the storey at 3.0 (z 0 to 6) is cut in two by the export with split_multistorey; the ids are stored for the elements of the model (the
-  // uncut wall once), the ones a full export without cutting writes.
+  // u9: a wall that crosses the storey at 3.0 (z 0 to 6, listed in the storey at 3.0) is cut in two by the export with split_multistorey and its lower piece moves to
+  // the storey at 0, which shifts the positions (and so the generated ids) of the elements after it; the ids are stored for the elements of the model, the ones a full
+  // export without cutting writes (the uncut wall counts once).
   IfcModelSpec t2 = Model();
-  IfcElementSpec tall = Elem(IfcElementKind::Wall, "Tall", 4, 0.2, 6.0);
-  t2.storeys[0].elements.push_back(tall);
+  IfcElementSpec tall = Elem(IfcElementKind::Wall, "Tall", 4, 0.2, 6.0);  // listed first in the storey at 3.0 but starting at z 0: its lower piece goes to the storey at 0
+  t2.storeys[1].elements.insert(t2.storeys[1].elements.begin(), tall);
   t2.split_multistorey = true;
   IfcModelSpec unsplit = t2;
   unsplit.split_multistorey = false;
