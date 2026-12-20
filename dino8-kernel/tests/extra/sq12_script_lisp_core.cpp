@@ -498,6 +498,20 @@ D8_EXTRA_TEST(Sq12ScriptLisp0225List) {
   Run(in, "(setq lg nil)");
   ExpectPrinted(in, row, "(list (progn (setq lg (cons 'a lg)) 1) (progn (setq lg (cons 'b lg)) 2))", "(1 2)");
   ExpectPrinted(in, row, "lg", "(B A)");
+  // lists built by list pass through the list helpers unchanged in content: length, reverse and equal (with its optional tolerance) on them
+  ExpectInt(in, row, "(length (list 1 2 3))", 3);
+  ExpectInt(in, row, "(length (list))", 0);
+  ExpectPrinted(in, row, "(reverse (list 1 \"b\" 'c))", "(C \"b\" 1)");
+  ExpectT(in, row, "(equal (list 1 2) '(1 2))");
+  ExpectNil(in, row, "(equal (list 1 2) '(2 1))");
+  ExpectT(in, row, "(equal 1.0 1.4 0.5)");
+  ExpectNil(in, row, "(equal 1.0 1.6 0.5)");
+  ExpectErrorHas(in, row, "(length)", "too few arguments");
+  ExpectErrorHas(in, row, "(length '(1) '(2))", "too many arguments");
+  ExpectErrorHas(in, row, "(reverse)", "too few arguments");
+  ExpectErrorHas(in, row, "(reverse '(1) '(2))", "too many arguments");
+  ExpectErrorHas(in, row, "(equal 1)", "too few arguments");
+  ExpectErrorHas(in, row, "(equal 1 2 3 4)", "too many arguments");
 }
 
 // D8-AUTOCAD-LISP-0139: "cons, taking a new first element and a list or atom, which puts that element at the front of a list or, if the second argument is
