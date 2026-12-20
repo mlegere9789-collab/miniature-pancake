@@ -14,6 +14,7 @@ namespace c2 = dino8::kernel::cad2d;
 namespace s12 = dino8::kernel::cad2d::sq12;
 
 bool Near(double a, double b, double tol = 1e-9) { return std::fabs(a - b) <= tol; }
+bool NearPt(c2::P2 p, double x, double y) { return Near(p.x, x) && Near(p.y, y); }
 
 // True when the layout has exactly the given pieces (from, to, dot), each within 1e-9.
 struct Want { double from, to; bool dot; };
@@ -77,6 +78,20 @@ D8_EXTRA_TEST(Sq12DraftingLinetypeLayout) {
   // LTSCALE on a polyline: {1,-1} scaled 3 (d0 = 3, P = 6) on length 9: n = floor(6/6) = 1: dash [0,3] and the closing dash [6,9]
   pcs = s12::LinetypeAlongPolyline({1, -1}, {{0, 0}, {0, 9}}, 3.0, &ok);
   d8test::Check(ok && pcs.size() == 2 && Near(pcs[0].pts.back().y, 3) && Near(pcs[1].pts[0].y, 6) && Near(pcs[1].pts.back().y, 9), "LTSCALE 3 on a line of 9: dashes [0,3] and [6,9]");
+  // an oblique polyline (0,0)-(3,4)-(3,10): the first part is 5 long (the 3-4-5 triangle), the second 6, together 11.
+  //  {3,-1} (d0 = 3, P = 4): n = floor(8/4) = 2: dashes [0,3], [4,7] and the closing dash [8,11]. [0,3] ends 3/5 along the first part: (1.8,2.4);
+  //  [4,7] starts at (2.4,3.2), passes the corner (3,4) at 5 and ends 2 along the second part at (3,6); [8,11] is (3,7) to (3,10).
+  pcs = s12::LinetypeAlongPolyline({3, -1}, {{0, 0}, {3, 4}, {3, 10}}, 1.0, &ok);
+  d8test::Check(ok && pcs.size() == 3 && pcs[0].pts.size() == 2 && NearPt(pcs[0].pts[0], 0, 0) && NearPt(pcs[0].pts[1], 1.8, 2.4), "oblique polyline: the first dash runs 3 along the slanted part to (1.8,2.4)");
+  d8test::Check(pcs.size() == 3 && pcs[1].pts.size() == 3 && NearPt(pcs[1].pts[0], 2.4, 3.2) && NearPt(pcs[1].pts[1], 3, 4) && NearPt(pcs[1].pts[2], 3, 6) && pcs[2].pts.size() == 2 && NearPt(pcs[2].pts[0], 3, 7) && NearPt(pcs[2].pts[1], 3, 10),
+                "oblique polyline: the second dash bends at the corner (3,4), the closing dash is (3,7) to (3,10)");
+  //  {5,-1} (d0 = 5, P = 6): n = 1: dash [0,5] ends exactly at the corner: two points (0,0), (3,4); the closing dash [6,11] is (3,5) to (3,10).
+  pcs = s12::LinetypeAlongPolyline({5, -1}, {{0, 0}, {3, 4}, {3, 10}}, 1.0, &ok);
+  d8test::Check(ok && pcs.size() == 2 && pcs[0].pts.size() == 2 && NearPt(pcs[0].pts[0], 0, 0) && NearPt(pcs[0].pts[1], 3, 4) && pcs[1].pts.size() == 2 && NearPt(pcs[1].pts[0], 3, 5) && NearPt(pcs[1].pts[1], 3, 10), "a dash that ends exactly at a corner has no repeated corner point");
+  //  {1,-4} (d0 = 1, P = 5): n = 2: dashes [0,1], [5,6] and the closing dash [10,11]; the dash [5,6] starts exactly at the corner: (3,4), (3,5).
+  pcs = s12::LinetypeAlongPolyline({1, -4}, {{0, 0}, {3, 4}, {3, 10}}, 1.0, &ok);
+  d8test::Check(ok && pcs.size() == 3 && pcs[1].pts.size() == 2 && NearPt(pcs[1].pts[0], 3, 4) && NearPt(pcs[1].pts[1], 3, 5) && pcs[2].pts.size() == 2 && NearPt(pcs[2].pts[0], 3, 9) && NearPt(pcs[2].pts[1], 3, 10) && NearPt(pcs[0].pts[1], 0.6, 0.8),
+                "a dash that starts exactly at a corner has no repeated corner point");
   pcs = s12::LinetypeAlongPolyline({1, -1}, {{0, 0}}, 1.0, &ok);
   d8test::Check(!ok && pcs.empty(), "one point is not a line");
   pcs = s12::LinetypeAlongPolyline({1, -1}, {{1, 1}, {1, 1}}, 1.0, &ok);
