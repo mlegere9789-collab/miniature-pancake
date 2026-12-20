@@ -59,6 +59,17 @@ D8_EXTRA_TEST(Sq10ArchRoofPitchNotationsAndPlane) {
   double n[3];
   RoofPlaneNormal(RoofPlaneFromPitch({0, 0}, {10, 0}, 0.0, p45, true), n);
   d8test::Check(Near(n[0], 0.0, 1e-12) && Near(n[1], -0.7071067811865476, 1e-12) && Near(n[2], 0.7071067811865476, 1e-12), "plane: the normal of a 45 degree plane rising to +y is (0, -0.7071, 0.7071)");
+  // An eave that does not pass through the origin and whose up-slope direction has an x part: eave (5, 5) -> (5, 9) at 2.0, 25 percent rising to the
+  // left of +y, which is -x: z(3, 7) = 2 + 0.25 x 2 = 2.5, z(7, 7) = 1.5, z(5, 100) = 2.0 along the eave line.
+  const RoofPlane vert = RoofPlaneFromPitch({5, 5}, {5, 9}, 2.0, q25, true);
+  d8test::Check(vert.valid && Near(RoofPlaneElevationAt(vert, 3.0, 7.0), 2.5, 1e-12) && Near(RoofPlaneElevationAt(vert, 7.0, 7.0), 1.5, 1e-12) && Near(RoofPlaneElevationAt(vert, 5.0, 100.0), 2.0, 1e-12) && Near(RoofPlaneElevationAt(vert, 5.0, -3.0), 2.0, 1e-12), "plane: an eave away from the origin: 0.5 higher 2 m to the left, 0.5 lower 2 m to the right, level along the eave");
+  // The normal of the 45 degree plane over the 3-4-5 eave (0, 0) -> (3, 4) rises to (-0.8, 0.6): (0.8, -0.6, 1) / sqrt 2 = (0.565685, -0.424264, 0.707107).
+  double nn[3];
+  RoofPlaneNormal(RoofPlaneFromPitch({0, 0}, {3, 4}, 0.0, p45, true), nn);
+  d8test::Check(Near(nn[0], 0.8 * 0.7071067811865476, 1e-12) && Near(nn[1], -0.6 * 0.7071067811865476, 1e-12) && Near(nn[2], 0.7071067811865476, 1e-12) && Near(nn[0] * nn[0] + nn[1] * nn[1] + nn[2] * nn[2], 1.0, 1e-12), "plane: the unit normal over a slanted eave is (0.5657, -0.4243, 0.7071)");
+  double zz[3] = {9, 9, 9};
+  RoofPlaneNormal(RoofPlane(), zz);
+  d8test::Check(zz[0] == 0.0 && zz[1] == 0.0 && zz[2] == 0.0, "plane: an invalid plane has the normal (0, 0, 0)");
   d8test::Check(!RoofPlaneFromPitch({1, 1}, {1, 1}, 0.0, p45, true).valid && !RoofPlaneFromPitch({0, 0}, {1, 0}, 0.0, PitchFromDegrees(90.0), true).valid && std::isnan(RoofPlaneElevationAt(RoofPlane(), 0, 0)), "plane refused: coincident eave points, an invalid pitch; an invalid plane has no elevation");
 }
 
@@ -99,6 +110,12 @@ D8_EXTRA_TEST(Sq10ArchZoneCalculatedArea) {
   LowCeilingRule swapped = two;
   swapped.limit1 = 1.5; swapped.pct1 = 1.0; swapped.limit2 = 2.5; swapped.pct2 = 0.5;
   d8test::Check(Near(ZoneAreaUnderLowCeilings(ccw, 1.0, 0.5, 0.0, swapped).counted_area, 16.0, 1e-12), "low ceiling: the two limits may be given in either order");
+  // Different shares make the order matter: limits 2.5 (30 %) and 1.5 (90 %): 24 - 0.3 x (12 - 4) - 0.9 x 4 = 18.0 in either order.
+  LowCeilingRule o1;
+  o1.limit1 = 2.5; o1.pct1 = 0.3; o1.two_limits = true; o1.limit2 = 1.5; o1.pct2 = 0.9;
+  LowCeilingRule o2;
+  o2.limit1 = 1.5; o2.pct1 = 0.9; o2.two_limits = true; o2.limit2 = 2.5; o2.pct2 = 0.3;
+  d8test::Check(Near(ZoneAreaUnderLowCeilings(ccw, 1.0, 0.5, 0.0, o1).counted_area, 18.0, 1e-12) && Near(ZoneAreaUnderLowCeilings(ccw, 1.0, 0.5, 0.0, o2).counted_area, 18.0, 1e-12), "low ceiling: limits 2.5 (30 %) and 1.5 (90 %) count 18.0 m2 whichever limit is written first");
   d8test::Check(Near(ZoneAreaUnderLowCeilings(ccw, 5.0, 0.0, 0.0, one).counted_area, 24.0, 1e-12) && Near(ZoneAreaUnderLowCeilings(ccw, 1.0, 0.0, 0.0, one).counted_area, 12.0, 1e-12), "low ceiling: a flat ceiling at 5 m reduces nothing; one at 1 m below the limit reduces the whole zone to 50 %");
   const std::vector<WallRecess> rec = {{0.15, 0.3}, {0.05, 0.5}, {0.2, 0.05}};
   d8test::Check(Near(RecessAddedArea(rec, 0.1, 0.2, RecessRule::DepthAndArea), 0.3, 1e-12) && Near(RecessAddedArea(rec, 0.1, 0.2, RecessRule::DepthOrArea), 0.85, 1e-12), "recess: deep and large enough adds 0.3; deep or large enough adds 0.85");
