@@ -626,7 +626,8 @@ D8_EXTRA_TEST(Sq10UxSnapIntersection) {
   d8test::Check(h && NearP(h->point, -5, 0, 0, 1e-9), "a segment from (-10, 0, 0) to the centre meets the circle at (-5, 0, 0)");
   // A chord only 6.3e-6 long: the line y = 5 - 1e-12 meets the circle of radius 5 at x = +-sqrt(10e-12) = +-3.16228e-6 (two points, not one touching point).
   h = SnapToIntersections({circle, Line(Point3d(-10, 5 - 1e-12, 0), Point3d(10, 5 - 1e-12, 0))}, Point3d(3.1622776e-6, 5, 0), 1e-8);
-  d8test::Check(h && NearP(h->point, std::sqrt(10e-12), 5 - 1e-12, 0, 1e-9), "a line 1e-12 inside the tangent position meets the circle at two points 6.3e-6 apart; the one at x = +3.16e-6 is found");
+  const auto h_neg = SnapToIntersections({circle, Line(Point3d(-10, 5 - 1e-12, 0), Point3d(10, 5 - 1e-12, 0))}, Point3d(-3.1622776e-6, 5, 0), 1e-8);
+  d8test::Check(h && NearP(h->point, std::sqrt(10e-12), 5 - 1e-12, 0, 1e-9) && h_neg && NearP(h_neg->point, -std::sqrt(10e-12), 5 - 1e-12, 0, 1e-9), "a line 1e-12 inside the tangent position meets the circle at two points 6.3e-6 apart: x = +3.16e-6 and x = -3.16e-6 are both found");
   // Circles in planes tilted 1e-5 radians against each other do not meet (the second circle is about (6, 0, 0), in the plane with x axis (1,0,0), y axis (0, cos 1e-5, sin 1e-5)):
   // its points near y = +-4 are 4e-5 above and below the first circle's plane. Circles in parallel planes 1e-5 apart do not meet either.
   d8test::Check(!SnapToIntersections({circle, Arc(Point3d(6, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, std::cos(1e-5), std::sin(1e-5)), 5.0, 2 * kPi)}, Point3d(3, 4, 0), 5.0), "circles in planes tilted 1e-5 radians against each other do not meet");
