@@ -113,6 +113,7 @@ D8_EXTRA_TEST(Sq13ProjectLocationStoreAndSun) {
   notNum.replace(notNum.find("408"), 3, "4x8");
   d8test::Check(!LocationFromXml(noTz, back) && !LocationFromXml(badLat, back) && !LocationFromXml(notNum, back) && !LocationFromXml("<place/>", back) && !LocationFromXml("", back),
                 "location xml: a missing attribute, latitude 91, a non-number and foreign text are refused");
+  d8test::Check(!LocationFromXml("<location latitude=\"47.3 longitude=\"8.5", back) && !LocationFromXml("<location latitude=\"47.3", back), "location xml: an attribute without its closing quote is refused");
   ProjectLocation keep = z;
   d8test::Check(!LocationFromXml(badLat, keep) && keep.latDeg == z.latDeg, "location xml: a refused read leaves the target alone");
 
@@ -126,6 +127,7 @@ D8_EXTRA_TEST(Sq13ProjectLocationStoreAndSun) {
   d8test::Check(LocationFromKml("<kml><coordinates>8.5417,47.3769</coordinates></kml>", k) && Near(k.altitudeM, 0.0) && Near(k.latDeg, 47.3769, 1e-12),
                 "location kml: the altitude is optional and then 0");
   ProjectLocation kk = z;
+  d8test::Check(!LocationFromKml("<kml><coordinates>8.5,47.3,xx</coordinates></kml>", kk) && !LocationFromKml("<kml><coordinates>8.5,xx,100</coordinates></kml>", kk) && kk.altitudeM == z.altitudeM, "location kml: a text altitude or latitude is refused and the target stays");
   d8test::Check(!LocationFromKml("<kml><coordinates>8.5,95,0</coordinates></kml>", kk) && !LocationFromKml("<kml><coordinates>200,45,0</coordinates></kml>", kk) &&
                     !LocationFromKml("<kml><coordinates>8.5</coordinates></kml>", kk) && !LocationFromKml("<kml><coordinates>1,2,3,4</coordinates></kml>", kk) &&
                     !LocationFromKml("<kml><coordinates>a,b,c</coordinates></kml>", kk) && !LocationFromKml("<kml></kml>", kk) && !LocationFromKml("<kml><coordinates>1,2", kk) && !LocationFromKml("<kml><coordinates> , ,0</coordinates></kml>", kk) && !LocationFromKml("<kml><coordinates>  </coordinates></kml>", kk) && kk.latDeg == z.latDeg,
@@ -263,6 +265,15 @@ D8_EXTRA_TEST(Sq13SiteEnvelopeAndRules) {
   tfar.footprint = {{6, 6}, {30, 6}, {6, 12}};  // (30,6): 120 - 90 - 24 = 6 -> 1.2 m from the slanted edge
   d8test::Check(!CheckProposal(triPar, tsr, tin).setback && CheckProposal(triPar, tsr, tout).setback && CheckProposal(triPar, tsr, tfar).setback, "rules: the setback is checked on every edge of a triangular parcel, including the slanted one");
   d8test::Check(Near(CheckProposal({{0, 0}, {1, 0}, {2, 0}}, sr, tp).farValue, 0.0), "rules: a parcel without area gives a floor-area ratio of 0");
+  // Unit square parcel (every edge exactly 1 m long), setback 0.1: a footprint 0.05 from the left edge breaks the setback through an edge of length 1.
+  const std::vector<Pt> unitSq = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+  Proposal hug;
+  hug.footprint = {{0.05, 0.2}, {0.9, 0.2}, {0.9, 0.8}, {0.05, 0.8}};
+  Proposal okIn = hug;
+  okIn.footprint = {{0.1, 0.2}, {0.9, 0.2}, {0.9, 0.8}, {0.1, 0.8}};
+  d8test::Check(CheckProposal(unitSq, sr, hug).setback && !CheckProposal(unitSq, sr, okIn).setback, "rules: a footprint 0.05 m from an edge of exactly 1 m breaks the 0.1 m setback, 0.1 m does not");
+  const std::vector<Pt> twoPoints = {{0, 0}, {1, 0}};
+  d8test::Check(!CheckProposal(twoPoints, sr, hug).setback && !CheckProposal({}, sr, hug).setback, "rules: a parcel of fewer than three points has no setback to check");
   Proposal tall = p;
   tall.floorHeight = 3.01;
   v = CheckProposal(rect, r, tall);
@@ -358,10 +369,13 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(edgeTol, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}) && CheckAnalyticalModel(edgeTol, 0.009, 0.05).overlaps.empty(), "analytical model: a member exactly one tolerance away from the line still overlaps, one beyond it does not");
   const std::vector<Member> shortTouch = {{{0, 0}, {0, 0.5}}, {{0, 0.5}, {5, 0.5}}};
   d8test::Check(CheckAnalyticalModel(shortTouch, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(shortTouch, 0.01, 0.05).closeNodes.empty(), "analytical model: members joined at the far end of a short member are connected");
+  const std::vector<Member> touchDiag = {{{0, 0}, {6, 8}}, {{6, 8}, {12, 16}}};
+  d8test::Check(CheckAnalyticalModel(touchDiag, 0.01, 0.05).overlaps.empty() && CheckAnalyticalModel(touchDiag, 0.01, 0.05).unconnected.empty(), "analytical model: two collinear diagonal members that only share an end point do not overlap and are connected");
   const std::vector<Member> cross = {{{0, 0}, {4, 0}}, {{1, 0}, {3, 2}}};
   d8test::Check(CheckAnalyticalModel(cross, 0.01, 0.05).overlaps.empty(), "analytical model: a member that starts on another but leaves its line by 2 m is no overlap");
   const std::vector<Member> onTol = {{{0, 0}, {4, 0}}, {{4, 0.01}, {4, 5}}};
   d8test::Check(CheckAnalyticalModel(onTol, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(onTol, 0.0099, 0.05).unconnected == std::vector<int>({0, 1}), "analytical model: an end exactly one tolerance from another member touches it, a hair beyond it does not");
+  d8test::Check(CheckAnalyticalModel(onTol, 0.01, 0.05).closeNodes.empty() && CheckAnalyticalModel(onTol, 0.011, 0.05).closeNodes == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: ends exactly one tolerance apart are not close nodes, a hair closer are");
   const std::vector<Member> shifted = {{{10, 5}, {14, 5}}, {{12, 5}, {16, 5}}, {{30, 2}, {30, 8}}, {{30, 6}, {30, 12}}, {{-5, -5}, {-1, -2}}, {{-3, -3.4}, {1, 0.6}}};
   d8test::Check(CheckAnalyticalModel(shifted, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}, {2, 3}}), "analytical model: overlaps of 2 m and 2 m away from the origin, a 3-4-5 member offset from another is none");
   const std::vector<Member> unit = {{{0, 0}, {1, 0}}, {{0.5, 0}, {1.5, 0}}};

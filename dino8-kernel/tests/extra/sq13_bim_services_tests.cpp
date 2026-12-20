@@ -337,6 +337,7 @@ D8_EXTRA_TEST(Sq13FlowRateUnits) {
   d8test::Check(FormatFlow(0.0125, FlowUnit::CubicFeetPerMinute, 3) == "26.486 cfm" && FormatFlow(1.5e-3, FlowUnit::LitresPerMinute, 0) == "90 L/min" && FormatFlow(0.5, FlowUnit::CubicMetresPerSecond, 1) == "0.5 m3/s" &&
                     FormatFlow(1e-3, FlowUnit::UsGallonsPerMinute, 2) == "15.85 gpm",
                 "flow display: cfm, L/min, m3/s and gpm with their symbols");
+  d8test::Check(FormatFlow(0.0125, FlowUnit::LitresPerSecond, 12) == "12.500000000000 L/s" && FormatFlow(0.0125, FlowUnit::LitresPerSecond, 40) == "12.500000000000 L/s" && FormatFlow(0.0127, FlowUnit::LitresPerSecond, -3) == "13 L/s", "flow display: 12 decimals at most, none for a negative count");
   double back = 0;
   d8test::Check(ParseFlow(FormatFlow(0.0377, FlowUnit::LitresPerSecond, 6), back) && Near(back, 0.0377, 1e-9), "flow entry: a displayed value is read back");
 }
@@ -372,6 +373,7 @@ D8_EXTRA_TEST(Sq13SizeMismatchRepair) {
   const std::vector<Mismatch> tight = FindMismatches(cs, 0.0, 40.0);
   d8test::Check(tight.size() == 4 && tight[0].conn == 1 && tight[1].conn == 2 && tight[2].conn == 3 && tight[3].conn == 4, "size mismatch: with tolerance 0 the 0.5 mm difference also counts");
   d8test::Check(FindMismatches(cs, 0.1, 40.0).empty() && FindMismatches({}, 0.001, 40.0).empty(), "size mismatch: a wide tolerance and an empty list find nothing");
+  d8test::Check(Near(FindMismatches(cs, 0.001, 0.5)[0].length, 0.05 / (2.0 * std::tan(0.25 * kPi / 180.0)), 1e-9) && FindMismatches(cs, 0.001, 0.5)[0].length > 5.0, "size mismatch: a 0.5 degree repair transition is about 5.7 m long");
   d8test::Check(FindMismatches(cs, 0.001, 0.0)[0].length == -1.0, "size mismatch: an unusable transition angle marks the repair length invalid");
 }
 

@@ -94,6 +94,29 @@ D8_EXTRA_TEST(Sq13EpwWeatherImportAndCharts) {
   d8test::Check(std::isnan(gx[4][2]) && !std::isnan(gx[4][1]) && !std::isnan(gx[4][3]), "epw: the missing cell of the table is NaN, its neighbours are not");
   d8test::Check(Near(AnnualMeanDryBulb(gap), (7.676027397260274 * 8760.0 - 1.2) / 8759.0, 1e-9), "epw: the annual mean leaves the missing value out ((7.676027 x 8760 - 1.2)/8759)");
 
+  // Extremes in the middle of the day: dry bulb 20 except 25 at hour 7 and 12 at hour 19, so every month has maximum 25, minimum 12 and mean 20 + (5 - 8)/24 = 19.875 whatever its first and last values.
+  auto spike = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 20.0 + (h.hour == 7 ? 5.0 : 0.0) - (h.hour == 19 ? 8.0 : 0.0);
+    ghi = dni = dhi = 0;
+  };
+  const WeatherFile sp = ParseEpw(Year(2001, false, spike));
+  const std::vector<MonthStat> sm = MonthlyDryBulb(sp);
+  bool spikeOk = sp.ok && sm.size() == 12;
+  for (int m = 0; spikeOk && m < 12; ++m) spikeOk = Near(sm[m].max, 25.0) && Near(sm[m].min, 12.0) && Near(sm[m].mean, 19.875, 1e-9);
+  d8test::Check(spikeOk && Near(AnnualMeanDryBulb(sp), 19.875, 1e-9), "epw: the extremes of a month need not be its first or last value (25, 12, mean 19.875)");
+  // A month with a single valid value: only 1 January hour 1 has a dry bulb (7.5), every other January record is missing.
+  auto single = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = (h.month == 1 && !(h.day == 1 && h.hour == 1)) ? 99.9 : 7.5;
+    ghi = dni = dhi = 0;
+  };
+  const std::vector<MonthStat> one = MonthlyDryBulb(ParseEpw(Year(2001, false, single)));
+  d8test::Check(one[0].count == 1 && Near(one[0].mean, 7.5) && Near(one[0].min, 7.5) && Near(one[0].max, 7.5) && one[1].count == 28 * 24, "epw: a month with one valid value has that value as mean, minimum and maximum");
+  auto none = [](const Hour&, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 99.9;
+    ghi = dni = dhi = 0;
+  };
+  const std::vector<MonthStat> nm = MonthlyDryBulb(ParseEpw(Year(2001, false, none)));
+  d8test::Check(nm[0].count == 0 && Near(nm[0].mean, 0.0) && Near(nm[0].min, 0.0) && Near(nm[0].max, 0.0) && Near(AnnualMeanDryBulb(ParseEpw(Year(2001, false, none))), 0.0), "epw: a month without values has count 0 and zero statistics");
   const WeatherFile leap = ParseEpw(Year(2000, true, Pattern));
   const std::vector<std::vector<double>> lm = DryBulbDayHourMatrix(leap);
   d8test::Check(leap.ok && leap.records.size() == 8784 && lm.size() == 366 && Near(lm[58][0], 2.0) && Near(lm[59][0], 2.0) && Near(lm[60][0], 3.0) && Near(lm[365][0], 12.0), "epw: a leap-year file has 8784 records and 366 table rows, 29 February at row 59");
