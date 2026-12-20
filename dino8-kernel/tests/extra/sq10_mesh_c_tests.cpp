@@ -248,6 +248,23 @@ D8_EXTRA_TEST(Sq10MeshShrinkFattenWeightsAndEvenThickness) {
     d8test::Check(Near(pd.first, rho + 0.2, 1e-4) && Near(pd.second, rho + 0.2, 1e-4), W("icosahedron, even: inradius %.5f grows by exactly 0.2", rho));
     d8test::Check(Near(SignedVolume(out), c * std::pow((rho + 0.2) / rho, 3.0), 1e-3), "icosahedron, even: volume c ((rho + d)/rho)^3");
   }
+  {
+    // two faces of unequal area meeting at a ridge: F1 = x in [-3, 0], y in [0, 1] at z = 0 (area 3, normal +z), F2 = the wall x = 0, y in [0, 1], z in [0, 1] (area 1, normal +x).
+    // The ridge vertices B = (0,0,0) and C = (0,1,0) have the area-weighted normal (3 (0,0,1) + 1 (1,0,0)) / |.| = (1, 0, 3)/sqrt 10 (counting each face once would give
+    // (1,0,1)/sqrt 2): with d = 1, B goes to (0.316228, 0, 0.948683); A = (-3,0,0) belongs to F1 only and goes to (-3, 0, 1); E = (0,0,1) belongs to F2 only and goes to
+    // (1, 0, 1). Even thickness at B: the normals make cosines 3/sqrt 10 and 1/sqrt 10 with the two faces, mean 0.632456, so the step is 1/0.632456 = 1.581139 times longer: (0.5, 0, 1.5).
+    Mesh fold;
+    const float v[6][3] = {{-3, 0, 0}, {0, 0, 0}, {0, 1, 0}, {-3, 1, 0}, {0, 0, 1}, {0, 1, 1}};
+    for (const auto& p : v) fold.raw().m_V.Append(ON_3fPoint(p[0], p[1], p[2]));
+    AddQuad(fold, 0, 1, 2, 3);
+    AddQuad(fold, 1, 2, 5, 4);
+    const Mesh out = ShrinkFattenMesh(fold, 1.0);
+    const double s10 = std::sqrt(10.0);
+    d8test::Check(Vtx(out, 1).DistanceTo(Point3d(1.0 / s10, 0, 3.0 / s10)) < 1e-5 && Vtx(out, 2).DistanceTo(Point3d(1.0 / s10, 1, 3.0 / s10)) < 1e-5, "ridge vertices move along the area-weighted normal (1, 0, 3)/sqrt 10");
+    d8test::Check(Vtx(out, 0).DistanceTo(Point3d(-3, 0, 1)) < 1e-5 && Vtx(out, 4).DistanceTo(Point3d(1, 0, 1)) < 1e-5, "vertices of one face only move along that face's normal");
+    const Mesh even = ShrinkFattenMesh(fold, 1.0, {}, true);
+    d8test::Check(Vtx(even, 1).DistanceTo(Point3d(0.5, 0, 1.5)) < 1e-5 && Vtx(even, 0).DistanceTo(Point3d(-3, 0, 1)) < 1e-5, "even thickness at the ridge: the step is divided by the mean cosine 0.632456: (0.5, 0, 1.5); a one-face vertex moves by d");
+  }
   d8test::Check(Throws([&] { (void)ShrinkFattenMesh(oct, std::nan("")); }) && Throws([&] { (void)ShrinkFattenMesh(oct, INFINITY); }), "a distance that is not finite is refused");
   d8test::Check(Throws([&] { (void)ShrinkFattenMesh(oct, 1.0, {1.0, 1.0, 1.0}); }) && Throws([&] { (void)ShrinkFattenMesh(oct, 1.0, std::vector<double>(7, 1.0)); }), "a weight list of the wrong size is refused");
   d8test::Check(Throws([&] { (void)ShrinkFattenMesh(oct, 1.0, {1, 1, 1, 1, 1, std::nan("")}); }), "a weight that is not finite is refused");

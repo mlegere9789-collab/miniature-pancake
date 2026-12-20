@@ -65,6 +65,13 @@ D8_EXTRA_TEST(Sq10MeshMergeCollapseMergesEachConnectedGroupToItsOwnCentre) {
   d8test::Check(CountsOf(MergeVerticesCollapse(sheet, {3})).v == 9, "a single vertex stays");
   const Mesh one = MergeVerticesAt(sheet, {0, 1, 7, 8}, MergeTarget::Center);
   d8test::Check(CountsOf(one).v == 6 && IdAt(one, 1, 1, 0) >= 0 && CountsOf(one).v != CountsOf(two).v, "contrast: MergeVerticesAt Center makes one vertex at (1, 1, 0)");
+  {
+    // the closing edge of a face (last corner back to the first) joins vertices too: a single triangle with {0, 2} listed collapses to nothing (its face degenerates)
+    Mesh tri;
+    for (int i = 0; i < 3; ++i) tri.raw().m_V.Append(ON_3fPoint(float(i), float(i * i), 0.0f));
+    AddTri(tri, 0, 1, 2);
+    d8test::Check(MergeVerticesCollapse(tri, {0, 2}).raw().m_F.Count() == 0 && MergeVerticesCollapse(tri, {0, 1}).raw().m_F.Count() == 0 && MergeVerticesCollapse(tri, {0}).raw().m_F.Count() == 1, "a triangle with two joined corners listed (0-2 is its closing edge, 0-1 its first) loses its face; one corner alone changes nothing");
+  }
   d8test::Check(Throws([&] { (void)MergeVerticesCollapse(sheet, {}); }) && Throws([&] { (void)MergeVerticesCollapse(sheet, {9}); }) && Throws([&] { (void)MergeVerticesCollapse(sheet, {-1}); }), "an empty list or an index out of range is refused");
 }
 

@@ -445,7 +445,7 @@ D8_EXTRA_TEST(Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers) {
   for (double o : {-1.0, 0.0, 1.0, 0.5}) {
     const double ro = 1.0 + t * (1.0 + o) / 2.0, ri = 1.0 + t * (o - 1.0) / 2.0;
     const Mesh s = SolidifyMesh(ico, t, o);
-    d8test::Check(CountsOf(s).v == 24 && CountsOf(s).f == 40 && CountsOf(s).e == 60 && ClosedAndConsistent(s), W("offset %.1f: 24 vertices, 40 faces, 60 edges, closed", o));
+    d8test::Check(CountsOf(s).v == 24 && CountsOf(s).f == 40 && CountsOf(s).e == 60 && ClosedAndConsistent(s) && s.raw().m_V.Count() == 24, W("offset %.1f: 24 vertices (none unused), 40 faces, 60 edges, closed", o));
     d8test::Check(Near(SignedVolume(s), c * (ro * ro * ro - ri * ri * ri), 1e-4), W("offset %.1f: shell volume c (Ro^3 - Ri^3) = %.5f", o, c * (ro * ro * ro - ri * ri * ri)));
     int outer = 0, inner = 0;
     bool outer_ok = true, inner_ok = true;
