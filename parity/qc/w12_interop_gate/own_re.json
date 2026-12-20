@@ -1,0 +1,30 @@
+[
+ {
+  "id": "gate-iges-301",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "gate survivor line 301 (literal-float)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-img-838",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor 838 (relational)",
+  "tests": [
+   "Sq12InteropPngWriteDecoded",
+   "Sq12InteropPngReadVariants",
+   "Sq12InteropPngRefusals",
+   "Sq12InteropBmpWriteDecoded",
+   "Sq12InteropTgaWriteDecoded",
+   "Sq12InteropTgaReadVariants",
+   "Sq12InteropTgaRefusals",
+   "Sq12InteropTiffWriteDecoded",
+   "Sq12InteropTiffReadVariants",
+   "Sq12InteropTiffRefusals"
+  ]
+ }
+]

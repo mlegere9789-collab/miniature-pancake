@@ -1,0 +1,78 @@
+[
+ {
+  "id": "gate-mesh-3331",
+  "result": "killed",
+  "by": "Sq12InteropMeshWritersFullDevice",
+  "desc": "gate survivor 3331 (return-default)",
+  "tests": [
+   "Sq12InteropAmfWriteDecoded",
+   "Sq12InteropMeshWritersFullDevice"
+  ]
+ },
+ {
+  "id": "gate-mesh-3430",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor 3430 (logical)",
+  "tests": [
+   "Sq12InteropAmfUnitsAndRefusals"
+  ]
+ },
+ {
+  "id": "gate-mesh-3520",
+  "result": "killed",
+  "by": "Sq12InteropMeshWritersFullDevice",
+  "desc": "gate survivor 3520 (return-default)",
+  "tests": [
+   "Sq12InteropGtsWriteDecoded",
+   "Sq12InteropMeshWritersFullDevice"
+  ]
+ },
+ {
+  "id": "gate-mesh-3575",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor 3575 (literal-int)",
+  "tests": [
+   "Sq12InteropGtsRefusals",
+   "Sq12InteropGtsReadForms"
+  ]
+ },
+ {
+  "id": "gate-mesh-3632",
+  "result": "killed",
+  "by": "Sq12Interop3dsReadForms",
+  "desc": "gate survivor 3632 (relational)",
+  "tests": [
+   "Sq12Interop3dsReadForms"
+  ]
+ },
+ {
+  "id": "gate-mesh-3958",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor 3958 (return-default)",
+  "tests": [
+   "Sq12InteropVrmlRefusals"
+  ]
+ },
+ {
+  "id": "gate-mesh-4093",
+  "result": "killed",
+  "by": "Sq12InteropMeshWritersFullDevice",
+  "desc": "gate survivor 4093 (return-default)",
+  "tests": [
+   "Sq12InteropColladaWriteDecoded",
+   "Sq12InteropMeshWritersFullDevice"
+  ]
+ },
+ {
+  "id": "gate-mesh-4136",
+  "result": "killed",
+  "by": "Sq12InteropColladaRefusals",
+  "desc": "gate survivor 4136 (return-default)",
+  "tests": [
+   "Sq12InteropColladaRefusals"
+  ]
+ }
+]

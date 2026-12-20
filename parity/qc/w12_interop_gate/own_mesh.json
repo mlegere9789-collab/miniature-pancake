@@ -1,0 +1,183 @@
+[
+ {
+  "id": "3ds-flags",
+  "result": "killed",
+  "by": "Sq12Interop3dsWriteDecoded",
+  "desc": "3ds face flags 7 -> 3",
+  "tests": [
+   "Sq12Interop3dsWriteDecoded"
+  ]
+ },
+ {
+  "id": "3ds-repeat-verts",
+  "result": "killed",
+  "by": "Sq12Interop3dsReadForms",
+  "desc": "3ds repeated VERTICES chunk appended",
+  "tests": [
+   "Sq12Interop3dsReadForms"
+  ]
+ },
+ {
+  "id": "3ds-name",
+  "result": "killed",
+  "by": "Sq12Interop3dsWriteDecoded",
+  "desc": "3ds object name",
+  "tests": [
+   "Sq12Interop3dsWriteDecoded"
+  ]
+ },
+ {
+  "id": "3ds-nonfinite-load",
+  "result": "killed",
+  "by": "Sq12Interop3dsRefusals",
+  "desc": "3ds loader accepts non-finite vertex",
+  "tests": [
+   "Sq12Interop3dsRefusals"
+  ]
+ },
+ {
+  "id": "gts-quad-fan",
+  "result": "killed",
+  "by": "Sq12InteropGtsWriteDecoded",
+  "desc": "gts quad second triangle wrong corner",
+  "tests": [
+   "Sq12InteropGtsWriteDecoded"
+  ]
+ },
+ {
+  "id": "gts-edge-dedupe",
+  "result": "killed",
+  "by": "Sq12InteropGtsWriteDecoded",
+  "desc": "gts edge stored once per direction",
+  "tests": [
+   "Sq12InteropGtsWriteDecoded"
+  ]
+ },
+ {
+  "id": "gts-close-one-way",
+  "result": "killed",
+  "by": "Sq12InteropGtsReadForms",
+  "desc": "gts third edge accepted in one direction only",
+  "tests": [
+   "Sq12InteropGtsReadForms",
+   "Sq12InteropGtsRefusals"
+  ]
+ },
+ {
+  "id": "gts-winding-swap",
+  "result": "killed",
+  "by": "Sq12InteropGtsReadForms",
+  "desc": "gts winding swapped in second branch",
+  "tests": [
+   "Sq12InteropGtsReadForms"
+  ]
+ },
+ {
+  "id": "amf-feet",
+  "result": "killed",
+  "by": "Sq12InteropAmfUnitsAndRefusals",
+  "desc": "amf feet read as inches",
+  "tests": [
+   "Sq12InteropAmfUnitsAndRefusals"
+  ]
+ },
+ {
+  "id": "amf-default-unit",
+  "result": "killed",
+  "by": "Sq12InteropAmfUnitsAndRefusals",
+  "desc": "amf missing unit read as meters",
+  "tests": [
+   "Sq12InteropAmfUnitsAndRefusals"
+  ]
+ },
+ {
+  "id": "amf-micron",
+  "result": "killed",
+  "by": "Sq12InteropAmfUnitsAndRefusals",
+  "desc": "amf micron read as millimetre",
+  "tests": [
+   "Sq12InteropAmfUnitsAndRefusals"
+  ]
+ },
+ {
+  "id": "dae-yup-sign",
+  "result": "killed",
+  "by": "Sq12InteropColladaAssetUnitsAxes",
+  "desc": "collada Y_UP mirror",
+  "tests": [
+   "Sq12InteropColladaAssetUnitsAxes"
+  ]
+ },
+ {
+  "id": "dae-xup",
+  "result": "killed",
+  "by": "Sq12InteropColladaAssetUnitsAxes",
+  "desc": "collada X_UP wrong sign",
+  "tests": [
+   "Sq12InteropColladaAssetUnitsAxes"
+  ]
+ },
+ {
+  "id": "dae-scale-inverse",
+  "result": "killed",
+  "by": "Sq12InteropColladaAssetUnitsAxes",
+  "desc": "collada unit ratio inverted",
+  "tests": [
+   "Sq12InteropColladaAssetUnitsAxes"
+  ]
+ },
+ {
+  "id": "dae-zero-meter",
+  "result": "killed",
+  "by": "Sq12InteropColladaAssetUnitsAxes",
+  "desc": "collada zero meter accepted",
+  "tests": [
+   "Sq12InteropColladaAssetUnitsAxes"
+  ]
+ },
+ {
+  "id": "vrml-color-trunc",
+  "result": "killed",
+  "by": "Sq12InteropVrmlReadForms",
+  "desc": "vrml colour truncated not rounded",
+  "tests": [
+   "Sq12InteropVrmlReadForms"
+  ]
+ },
+ {
+  "id": "x3d-color-trunc",
+  "result": "killed",
+  "by": "Sq12InteropX3dReadForms",
+  "desc": "x3d colour truncated not rounded",
+  "tests": [
+   "Sq12InteropX3dReadForms"
+  ]
+ },
+ {
+  "id": "vrml-clamp",
+  "result": "killed",
+  "by": "Sq12InteropVrmlReadForms",
+  "desc": "vrml colour above 1 not clamped",
+  "tests": [
+   "Sq12InteropVrmlReadForms"
+  ]
+ },
+ {
+  "id": "x3d-clamp",
+  "result": "killed",
+  "by": "Sq12InteropX3dReadForms",
+  "desc": "x3d colour below 0 not clamped",
+  "tests": [
+   "Sq12InteropX3dReadForms"
+  ]
+ },
+ {
+  "id": "vrml-color-write",
+  "result": "killed",
+  "by": "Sq12InteropVrmlWriteDecoded",
+  "desc": "vrml colour channels g and b swapped",
+  "tests": [
+   "Sq12InteropVrmlWriteDecoded"
+  ]
+ }
+]

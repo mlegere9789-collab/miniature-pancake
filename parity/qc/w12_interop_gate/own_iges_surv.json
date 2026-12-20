@@ -1,0 +1,82 @@
+[
+ {
+  "id": "gate-iges-31",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "gate survivor line 31 (relational)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-39",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "gate survivor line 39 (relational)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-45",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor line 45 (loop-bound)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-47",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "gate survivor line 47 (arith)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-301",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "gate survivor line 301 (literal-float)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-350",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "gate survivor line 350 (logical)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-433",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "gate survivor line 433 (literal-float)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "gate-iges-254",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "gate survivor line 254 (literal-int)",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded",
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ }
+]
