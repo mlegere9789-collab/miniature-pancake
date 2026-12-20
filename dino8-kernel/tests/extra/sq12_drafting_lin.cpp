@@ -92,6 +92,11 @@ D8_EXTRA_TEST(Sq12DraftingLinetypeLayout) {
   pcs = s12::LinetypeAlongPolyline({1, -4}, {{0, 0}, {3, 4}, {3, 10}}, 1.0, &ok);
   d8test::Check(ok && pcs.size() == 3 && pcs[1].pts.size() == 2 && NearPt(pcs[1].pts[0], 3, 4) && NearPt(pcs[1].pts[1], 3, 5) && pcs[2].pts.size() == 2 && NearPt(pcs[2].pts[0], 3, 9) && NearPt(pcs[2].pts[1], 3, 10) && NearPt(pcs[0].pts[1], 0.6, 0.8),
                 "a dash that starts exactly at a corner has no repeated corner point");
+  // a polyline that does not start at the origin: {2,-1} (d0 = 2, P = 3) on (5,3)-(5,9), length 6: n = floor(4/3) = 1: dash [0,2] is (5,3) to (5,5),
+  // the closing dash [4,6] is (5,7) to (5,9).
+  pcs = s12::LinetypeAlongPolyline({2, -1}, {{5, 3}, {5, 9}}, 1.0, &ok);
+  d8test::Check(ok && pcs.size() == 2 && pcs[0].pts.size() == 2 && NearPt(pcs[0].pts[0], 5, 3) && NearPt(pcs[0].pts[1], 5, 5) && pcs[1].pts.size() == 2 && NearPt(pcs[1].pts[0], 5, 7) && NearPt(pcs[1].pts[1], 5, 9),
+                "a polyline starting at (5,3): the first dash starts there, the closing dash ends at (5,9)");
   pcs = s12::LinetypeAlongPolyline({1, -1}, {{0, 0}}, 1.0, &ok);
   d8test::Check(!ok && pcs.empty(), "one point is not a line");
   pcs = s12::LinetypeAlongPolyline({1, -1}, {{1, 1}, {1, 1}}, 1.0, &ok);
