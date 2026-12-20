@@ -57,10 +57,13 @@ D8_EXTRA_TEST(Sq12DraftingXrefLayerOverrides) {
     o.visible = false;
     o.lineweight = 50;
     d8test::Check(x.SetOverride("WALL", o) && !x.SetOverride("NOSUCH", o), "overriding a layer the reference has works, one it does not have is refused");
-    d8test::Check(Is(x, "WALL", false, "5", "CONTINUOUS", 50, "Normal", "xref walls") && Is(x, "DOOR", true, "3", "CONTINUOUS", 18, "Normal", "xref doors"), "WALL shows the overrides, the other properties and layers are unchanged");
+    LayerOverride od;
+    od.color = "9";
+    d8test::Check(x.SetOverride("DOOR", od) && Is(x, "DOOR", true, "9", "CONTINUOUS", 18, "Normal", "xref doors"), "DOOR is overridden to colour 9 as well (it disappears with version 2)");
+    d8test::Check(Is(x, "WALL", false, "5", "CONTINUOUS", 50, "Normal", "xref walls") && Is(x, "DOOR", true, "9", "CONTINUOUS", 18, "Normal", "xref doors"), "WALL shows the overrides, its other properties and the other layer are unchanged");
     d8test::Check(x.SetDescription("WALL", "Walls (host)") && !x.SetDescription("NOSUCH", "x") && Is(x, "WALL", false, "5", "CONTINUOUS", 50, "Normal", "Walls (host)"), "a description set in the host shows");
     const std::map<std::string, LayerOverride> rec = x.HostRecord(s);
-    d8test::Check(retain ? (rec.size() == 1 && rec.count("WALL") && rec.at("WALL").color == "5" && rec.at("WALL").lineweight == 50 && rec.at("WALL").visible == false && !rec.at("WALL").linetype) : rec.empty(),
+    d8test::Check(retain ? (rec.size() == 2 && rec.count("DOOR") && rec.at("DOOR").color == "9" && rec.count("WALL") && rec.at("WALL").color == "5" && rec.at("WALL").lineweight == 50 && rec.at("WALL").visible == false && !rec.at("WALL").linetype) : rec.empty(),
                   retain ? "VISRETAIN 1: the host drawing stores the overrides" : "VISRETAIN 0: the host drawing stores no overrides");
     const std::map<std::string, std::string> desc = x.HostDescriptions();
     d8test::Check(desc.size() == 1 && desc.at("WALL") == "Walls (host)", "the description is stored in either case");
@@ -107,11 +110,12 @@ D8_EXTRA_TEST(Sq12DraftingXrefLayerOverrides) {
     x.Attach(v1);
     LayerOverride a, b;
     a.color = "5";
+    a.lineweight = 40;
     b.color = "6";
     b.linetype = "DASHED";
     x.SetOverride("WALL", a);
     x.SetOverride("WALL", b);
-    d8test::Check(Is(x, "WALL", true, "6", "DASHED", 25, "Normal", "xref walls"), "a later colour replaces the earlier one and the linetype override is added");
+    d8test::Check(Is(x, "WALL", true, "6", "DASHED", 40, "Normal", "xref walls"), "a later colour replaces the earlier one, the linetype override is added and the earlier lineweight override stays");
   }
   // restoring what the host drawing stored
   {

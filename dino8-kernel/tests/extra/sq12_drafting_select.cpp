@@ -101,6 +101,13 @@ D8_EXTRA_TEST(Sq12DraftingSelectFenceAndPolygons) {
   s12::SelectionSession s = Scene();
   d8test::Check(s.Fence({{0, 1}, {2, 1}, {2, 6}}) && s.Selected() == IDs({1, 4, 9}), "Fence (0,1)-(2,1)-(2,6): line 1, circle 4, point 9");
   s = Scene();
+  {  // the fence is open: the line from its last point back to its first is not part of it
+    s12::SelectionSession f;
+    f.Add(Pt(3, 0));
+    f.Add(Pt(2, 1.5));
+    f.Add(Pt(4, 2));
+    d8test::Check(f.Fence({{0, 0}, {4, 0}, {4, 3}}) && f.Selected() == IDs({1, 3}), "fence (0,0)-(4,0)-(4,3): the points on its two parts, not (2,1.5) on the line from the last point back to the first");
+  }
   d8test::Check(!s.Fence({{20, 20}, {30, 30}}) && !s.Fence({{2, 2}}) && !s.Fence({}) && s.Selected().empty(), "a fence that touches nothing, one with a single point and an empty one select nothing");
   s = Scene();
   d8test::Check(s.Fence({{0, 0}}) && s.Selected() == IDs({6}), "a fence of one point selects the point object at that place");
@@ -190,6 +197,7 @@ D8_EXTRA_TEST(Sq12DraftingSelectModes) {
   d8test::Check(!s.Window({50, 50}, {51, 51}) && !s.Done(), "Single: an operation that selects nothing does not end it");
   d8test::Check(s.Window({0, 0}, {4, 4}) && s.Done() && s.Selected() == IDs({1, 4, 6}), "the first operation that selects something ends it");
   d8test::Check(!s.Fence({{0, 1}, {2, 1}, {2, 6}}) && !s.Group("WALLS") && !s.Pick({2, 1}, 0.1) && s.Selected() == IDs({1, 4, 6}), "later operations are ignored");
+  d8test::Check(s.Undo() && !s.Done() && s.Selected().empty() && s.Fence({{0, 1}, {2, 1}, {2, 6}}) && s.Done() && s.Selected() == IDs({1, 4, 9}), "Undo takes the selection back and the selection is open again for one more operation");
 }
 
 }  // namespace
