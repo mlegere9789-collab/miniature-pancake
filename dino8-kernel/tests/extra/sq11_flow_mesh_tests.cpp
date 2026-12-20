@@ -374,6 +374,7 @@ D8_EXTRA_TEST(Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean) {
     r.Solve();
     const Value m = r.Item(0);
     Chk(r.node->error.empty() && m.kind == Kind::Mesh && m.mesh && m.mesh->raw().VertexCount() == 14 && m.mesh->raw().FaceCount() == 3, "the face test mesh welds to 14 vertices and 3 faces");
+    Chk(r.node->warning.empty(), "an ordinary triangle and quad mesh gives no warning (the N-gon warning is for meshes with N-gon groups)");
     if (m.mesh && m.mesh->raw().FaceCount() == 3) {
       const ON_Mesh& om = m.mesh->raw();
       auto corner = [&](int face, int k) { const ON_3fPoint q = om.m_V[om.m_F[face].vi[k]]; return ON_3dPoint(q.x, q.y, q.z); };
