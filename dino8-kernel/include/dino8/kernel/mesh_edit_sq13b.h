@@ -31,4 +31,15 @@ std::vector<int> MirroredFaces(const Mesh& mesh, const std::vector<int>& selecte
 // std::invalid_argument for an axis outside 0..2 or a negative or non-finite threshold.
 Mesh SymmetrizeMesh(const Mesh& mesh, int axis, bool from_positive, double threshold = 1e-4);
 
+// Select Boundary of Selected (region to loop): the edges that border the selected faces. An edge is listed when at least one of its faces is
+// selected and it is either an edge of the mesh boundary (one face only) or also borders a face that is not selected. Edges between two
+// selected faces, and edges of no selected face, are not listed. Sorted. Throws std::invalid_argument for a face out of range.
+std::vector<MeshEdgeKey> RegionBoundaryEdges(const Mesh& mesh, const std::vector<int>& selected_faces);
+
+// Add UV Sphere: `rings` bands between the poles and `segments` points around. The north pole is vertex 0 at (0, 0, radius), then ring k = 1 .. rings - 1
+// (polar angle pi k / rings from +z, circle radius radius sin(pi k / rings) at height radius cos(pi k / rings)) follows with vertex i of the ring at the
+// angle 2 pi i / segments from +x (id 1 + (k - 1) segments + i), and the south pole is the last vertex. The polar bands are triangles, the others
+// quads, all wound outward. Throws std::invalid_argument for fewer than 3 segments, fewer than 2 rings or a radius that is not finite and positive.
+Mesh MakeUvSphereMesh(int segments = 32, int rings = 16, double radius = 1.0);
+
 }  // namespace dino8::kernel

@@ -111,6 +111,21 @@ D8_EXTRA_TEST(Sq13MeshSelectByPoleCountComparesTheEdgeValence) {
   d8test::Check(Is(SelectVerticesByPoleCount(book, 2, SidesCompare::Equal, false, {}, false), {2, 3, 4}), "book: apexes have valence 2");
   d8test::Check(SelectVerticesByPoleCount(book, 2, SidesCompare::Equal, true, {}, false).empty(), "book: apexes are on boundary edges, excluded");
 
+  // Three tetrahedra on the common edge A B (vertices 0, 1; tetrahedron k has the apexes 2 + 2k and 3 + 2k): the edge A B lies on 6 faces, every other edge
+  // on exactly 2, so only A and B touch a non-manifold edge (valence 1 + 2 * 3 = 7); the six apexes have valence 3 and are manifold.
+  Mesh fins;
+  for (int i = 0; i < 8; ++i) fins.raw().m_V.Append(ON_3fPoint(float(i), float(i % 3), float(i % 5)));
+  for (int k = 0; k < 3; ++k) {
+    const int c = 2 + 2 * k, d = 3 + 2 * k;
+    AddTri(fins, 0, 1, c);
+    AddTri(fins, 0, c, d);
+    AddTri(fins, 0, d, 1);
+    AddTri(fins, 1, d, c);
+  }
+  d8test::Check(Is(SelectVerticesByPoleCount(fins, 7, SidesCompare::Equal, false, {}, false), {0, 1}), "three tetrahedra: the shared edge's ends have valence 7");
+  d8test::Check(SelectVerticesByPoleCount(fins, 7, SidesCompare::Equal, true, {}, false).empty(), "three tetrahedra: the ends of the 6-face edge are excluded as non-manifold");
+  d8test::Check(Is(SelectVerticesByPoleCount(fins, 3, SidesCompare::Equal, true, {}, false), Range(2, 7)), "three tetrahedra: the six manifold apexes (valence 3) stay candidates");
+
   // A vertex no face uses has valence 0 and no non-manifold edge.
   Mesh loose = FlatSheet(1, 1.0);
   loose.raw().m_V.Append(ON_3fPoint(9, 9, 9));
@@ -199,11 +214,20 @@ D8_EXTRA_TEST(Sq13MeshCheckerDeselectKeepsTheDistancePattern) {
   // Not selected vertices are never added: vertex 10 at distance 2 (even) is not in the selection.
   d8test::Check(Is(CheckerDeselectVertices(grid, {12, 13}, active), {12}), "selected {12, 13}: 13 goes, nothing is added");
   d8test::Check(Is(CheckerDeselectVertices(grid, {12}, active), {12}), "a lone active vertex stays");
+  // The distance runs through the whole mesh, not only through selected vertices: 12 = (2,2) and 19 = (4,3) are 3 edges apart over unselected vertices.
+  d8test::Check(Is(CheckerDeselectVertices(grid, {12, 19}, active), {12}), "selected {12, 19}: 19 is 3 edges away (odd) through unselected vertices, so it goes");
+  d8test::Check(Is(CheckerDeselectVertices(grid, {12, 18}, active), {12, 18}), "selected {12, 18}: 18 = (3,3) is 2 edges away (even), it stays");
   // Vertices unreachable from the active vertex stay: two disjoint sheets.
   Mesh two = FlatSheet(1, 1.0);
   Append(two, FlatSheet(1, 1.0), 10, 0, 0);
   const std::vector<int> all8 = Range(0, 7);
   d8test::Check(Is(CheckerDeselectVertices(two, all8, 0), {0, 3, 4, 5, 6, 7}), "second sheet unreachable: stays; first sheet keeps distance 0 and 2 (vertices 0 and 3)");
+  // A single triangle: both other corners are one edge from the active vertex 0 (the edge 2-0 is the closing edge of the face), so only 0 stays.
+  Mesh tri;
+  for (int i = 0; i < 3; ++i) tri.raw().m_V.Append(ON_3fPoint(float(i), float(i * i), 0.0f));
+  AddTri(tri, 0, 1, 2);
+  d8test::Check(Is(CheckerDeselectVertices(tri, {0, 1, 2}, 0), {0}), "triangle: both neighbours are 1 edge away through the edges 0-1 and 2-0, only the active vertex stays");
+  d8test::Check(Is(CheckerDeselectVertices(tri, {0, 1, 2}, 1), {1}) && Is(CheckerDeselectVertices(tri, {0, 1, 2}, 2), {2}), "triangle: from vertex 1 or 2 likewise");
   d8test::Check(Throws([&] { CheckerDeselectVertices(grid, {1, 2}, active); }), "active vertex not selected is refused");
   d8test::Check(Throws([&] { CheckerDeselectVertices(grid, all, active, 0, 1, 0); }) && Throws([&] { CheckerDeselectVertices(grid, all, active, 1, 0, 0); }), "runs below 1 are refused");
   d8test::Check(Throws([&] { CheckerDeselectVertices(grid, {12, 25}, 12); }) && Throws([&] { CheckerDeselectVertices(grid, {12}, 25); }), "vertex out of range is refused");

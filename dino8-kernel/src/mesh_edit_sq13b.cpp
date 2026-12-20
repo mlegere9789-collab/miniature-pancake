@@ -162,4 +162,48 @@ Mesh SymmetrizeMesh(const Mesh& mesh, int axis, bool from_positive, double thres
   return out;
 }
 
+std::vector<MeshEdgeKey> RegionBoundaryEdges(const Mesh& mesh, const std::vector<int>& selected_faces) {
+  const std::vector<std::vector<int>> rings = Rings(mesh);
+  std::vector<char> chosen(rings.size(), 0);
+  for (int f : selected_faces) {
+    if (f < 0 || f >= static_cast<int>(rings.size())) Bad("RegionBoundaryEdges", "face index out of range");
+    chosen[static_cast<size_t>(f)] = 1;
+  }
+  std::map<MeshEdgeKey, std::pair<int, int>> use;  // edge -> (faces, selected faces)
+  for (size_t f = 0; f < rings.size(); ++f)
+    for (size_t k = 0; k < rings[f].size(); ++k) {
+      std::pair<int, int>& u = use[Key(rings[f][k], rings[f][(k + 1) % rings[f].size()])];
+      ++u.first;
+      if (chosen[f]) ++u.second;
+    }
+  std::vector<MeshEdgeKey> out;
+  for (const auto& e : use)
+    if (e.second.second >= 1 && (e.second.first == 1 || e.second.second < e.second.first)) out.push_back(e.first);
+  return out;
+}
+
+Mesh MakeUvSphereMesh(int segments, int rings, double radius) {
+  if (segments < 3 || rings < 2) Bad("MakeUvSphereMesh", "at least 3 segments and 2 rings");
+  if (!std::isfinite(radius) || !(radius > 0.0)) Bad("MakeUvSphereMesh", "radius must be finite and positive");
+  Mesh out;
+  ON_Mesh& m = out.raw();
+  const auto point = [&](double x, double y, double z) { m.m_V.Append(ON_3fPoint(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z))); };
+  point(0, 0, radius);
+  for (int k = 1; k < rings; ++k) {
+    const double theta = ON_PI * k / rings;
+    for (int i = 0; i < segments; ++i) {
+      const double phi = 2.0 * ON_PI * i / segments;
+      point(radius * std::sin(theta) * std::cos(phi), radius * std::sin(theta) * std::sin(phi), radius * std::cos(theta));
+    }
+  }
+  point(0, 0, -radius);
+  const int south = m.m_V.Count() - 1;
+  const auto ring_id = [&](int k, int i) { return 1 + (k - 1) * segments + (i % segments); };
+  for (int i = 0; i < segments; ++i) AddFace(m, {0, ring_id(1, i), ring_id(1, i + 1)});
+  for (int k = 1; k + 1 < rings; ++k)
+    for (int i = 0; i < segments; ++i) AddFace(m, {ring_id(k, i), ring_id(k + 1, i), ring_id(k + 1, i + 1), ring_id(k, i + 1)});
+  for (int i = 0; i < segments; ++i) AddFace(m, {south, ring_id(rings - 1, i + 1), ring_id(rings - 1, i)});
+  return out;
+}
+
 }  // namespace dino8::kernel

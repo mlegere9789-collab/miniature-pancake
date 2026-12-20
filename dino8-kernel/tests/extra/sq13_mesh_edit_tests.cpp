@@ -170,6 +170,23 @@ D8_EXTRA_TEST(Sq13MeshMergeByDistanceHonoursSelectionAndUnselected) {
   d8test::Check(CountAt(into_right, 1.0004, 0, 0, 1e-6) == 1 && CountAt(into_right, 1.0004, 1, 0, 1e-6) == 1 && CountAt(into_right, 1.0, 0, 0, 1e-6) == 0 && CountAt(into_right, 1.0, 1, 0, 1e-6) == 0,
                 "the unselected survivor keeps its position although its index is higher");
   d8test::Check(MergeVerticesByDistance(seam, 0.001, {1, 2}, false).raw().m_V.Count() == 8, "selected {1, 2}, no Unselected: nothing merges");
+  // Two unselected vertices within the distance of a selected one: it merges into the lower-numbered one, the other keeps its own faces.
+  Mesh two;
+  two.raw().m_V.Append(ON_3fPoint(0.0004f, 0, 0));   // 0 unselected
+  two.raw().m_V.Append(ON_3fPoint(0, 0, 0));          // 1 selected
+  two.raw().m_V.Append(ON_3fPoint(-0.0004f, 0, 0));  // 2 unselected
+  two.raw().m_V.Append(ON_3fPoint(5, 0, 0));
+  two.raw().m_V.Append(ON_3fPoint(5, 5, 0));
+  AddTri(two, 0, 3, 4);
+  AddTri(two, 1, 3, 4);
+  AddTri(two, 2, 3, 4);
+  const Mesh tm = MergeVerticesByDistance(two, 0.001, {1}, true);
+  int faces_on_first = 0;
+  for (int f = 0; f < tm.raw().m_F.Count(); ++f)
+    for (int v : Ring(tm, f))
+      if (Vtx(tm, v).DistanceTo(Point3d(0.0004, 0, 0)) < 1e-6) ++faces_on_first;
+  d8test::Check(tm.raw().m_V.Count() == 4 && tm.raw().m_F.Count() == 3 && faces_on_first == 2, "selected 1 between unselected 0 and 2: it merges into the lower-numbered 0 (two faces on it), 2 stays with its own face");
+  d8test::Check(CountAt(tm, -0.0004, 0, 0, 1e-6) == 1 && CountAt(tm, 0, 0, 0, 1e-6) == 0, "the selected vertex is gone, both unselected vertices keep their positions");
   // Unselected vertices are not merged among themselves: selecting only vertex 0 leaves the seam pairs apart even with the option.
   d8test::Check(MergeVerticesByDistance(seam, 0.001, {0}, true).raw().m_V.Count() == 8, "a selected vertex with no unselected vertex in range merges with nothing");
 
