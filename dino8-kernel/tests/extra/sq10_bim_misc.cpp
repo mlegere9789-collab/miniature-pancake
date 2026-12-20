@@ -43,8 +43,13 @@ D8_EXTRA_TEST(Sq10BimNumberedBackupsAndSaveReminder) {
   d8test::Check(p2.renames == std::vector<std::pair<int, int>>({{2, 3}, {1, 2}}) && p2.deleted.empty() && p2.after == std::vector<int>({1, 2, 3}), "backups: with {1, 2} the renames run from the highest number down, result {1, 2, 3}");
   const BackupPlan p3 = PlanBackups({1, 2, 3});
   d8test::Check(p3.renames == std::vector<std::pair<int, int>>({{2, 3}, {1, 2}}) && p3.deleted == std::vector<int>{3} && p3.after == std::vector<int>({1, 2, 3}), "backups: with {1, 2, 3} the oldest, number 3, is deleted by the default maximum of 3");
-  const BackupPlan unsorted = PlanBackups({3, 1, 2});
-  d8test::Check(unsorted.renames == p3.renames && unsorted.deleted == p3.deleted && unsorted.after == p3.after, "backups: the order of the numbers given does not matter");
+  bool anyOrder = true;
+  const std::vector<std::vector<int>> perms = {{1, 2, 3}, {1, 3, 2}, {2, 1, 3}, {2, 3, 1}, {3, 1, 2}, {3, 2, 1}};
+  for (const std::vector<int>& perm : perms) {
+    const BackupPlan q = PlanBackups(perm);
+    anyOrder = anyOrder && q.renames == p3.renames && q.deleted == p3.deleted && q.after == p3.after;
+  }
+  d8test::Check(anyOrder, "backups: the order of the numbers given does not matter (all six orders of {1, 2, 3})");
   const BackupPlan m1 = PlanBackups({1}, 1);
   d8test::Check(m1.renames.empty() && m1.deleted == std::vector<int>{1} && m1.after == std::vector<int>{1}, "backups: maximum 1 keeps only the newest");
   const BackupPlan m0 = PlanBackups({1}, 0);

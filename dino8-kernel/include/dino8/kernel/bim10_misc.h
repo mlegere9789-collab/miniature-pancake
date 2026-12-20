@@ -55,7 +55,7 @@ struct FlexConversion {
 };
 inline FlexConversion ConvertRunToFlex(double rigidRun, double requested, double maxFlex) {
   FlexConversion r;
-  if (!(rigidRun > 0) || !(requested > 0) || requested > rigidRun) return r;
+  if (!(requested > 0) || requested > rigidRun) return r;  // a run of 0 or less is covered: the length would exceed it
   r.ok = true;
   r.flexLength = requested;
   r.rigidRemaining = rigidRun - requested;
