@@ -4,6 +4,9 @@
 // .3dm Model wrapper (file_io.h) and the IGES / STEP curve exchange
 // (curve.h: SaveIges/LoadIges/SaveStep/LoadStep with a UnitSystem).
 
+#include <string>
+#include <vector>
+
 namespace dino8::kernel {
 
 // The length unit a Model's / exchange file's coordinates are measured in,
@@ -20,33 +23,43 @@ enum class UnitSystem {
   Yards,
   Miles,
   None,
+  // Added after None so the values of the first ten entries do not move.
+  Angstroms,
+  Nanometers,
+  Decimeters,
+  Dekameters,
+  Hectometers,
+  Megameters,
+  Gigameters,
+  Microinches,
+  Mils,
+  NauticalMiles,
+  AstronomicalUnits,
+  LightYears,
+  Parsecs,
 };
 
-// Exact metres per one unit of `u` (international inch = 0.0254 m by
-// definition; foot = 12 in, yard = 3 ft, mile = 5280 ft). 0.0 for
-// UnitSystem::None, which has no length.
-inline double MetersPerUnit(UnitSystem u) {
-  switch (u) {
-    case UnitSystem::Millimeters: return 0.001;
-    case UnitSystem::Centimeters: return 0.01;
-    case UnitSystem::Meters: return 1.0;
-    case UnitSystem::Kilometers: return 1000.0;
-    case UnitSystem::Microns: return 1e-6;
-    case UnitSystem::Inches: return 0.0254;
-    case UnitSystem::Feet: return 0.3048;
-    case UnitSystem::Yards: return 0.9144;
-    case UnitSystem::Miles: return 1609.344;
-    case UnitSystem::None: return 0.0;
-  }
-  return 0.0;
-}
+// Exact metres per one unit of `u` (units.cpp): international inch = 0.0254 m by definition; foot = 12 in, yard = 3 ft, mile = 5280 ft;
+// nautical mile = 1852 m; astronomical unit = 149597870700 m (IAU 2012); light year = c x 365.25 d = 9460730472580800 m; parsec = 648000/pi
+// astronomical units (IAU 2015). 0.0 for UnitSystem::None, which has no length.
+double MetersPerUnit(UnitSystem u);
+
+// Every unit that has a length (all but None) in declaration order.
+const std::vector<UnitSystem>& AllLengthUnits();
+
+// The English name of the unit in the plural ("Parsecs") and its abbreviation ("pc"; micron "um", microinch "uin"); both empty for an
+// unknown value. UnitSystem::None is named "None" with an empty abbreviation.
+const char* UnitName(UnitSystem u);
+const char* UnitAbbreviation(UnitSystem u);
+
+// Reads a unit from text: the plural or singular name in any letter case ("parsec", "Parsecs", "FEET", "foot"), or the abbreviation spelled
+// exactly (case matters there: "mm" millimetre, "Mm" megametre, "m" metre). Leading and trailing blanks are ignored. False (and `out`
+// untouched) for text that names no unit.
+bool ParseUnit(const std::string& text, UnitSystem& out);
 
 // The factor that converts a length measured in `from` into the same length
 // measured in `to` (`from` metres-per-unit over `to` metres-per-unit). 0.0
 // if either side is UnitSystem::None.
-inline double UnitScaleFactor(UnitSystem from, UnitSystem to) {
-  const double a = MetersPerUnit(from), b = MetersPerUnit(to);
-  return (a > 0.0 && b > 0.0) ? a / b : 0.0;
-}
+double UnitScaleFactor(UnitSystem from, UnitSystem to);
 
 }  // namespace dino8::kernel

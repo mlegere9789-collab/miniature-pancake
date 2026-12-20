@@ -128,6 +128,10 @@ add_library(dino8_kernel STATIC
   src/struct_calc.cpp
   src/ifc_writer.cpp
   src/geom_ops.cpp
+  src/units.cpp
+  src/ux_select.cpp
+  src/ux_settings.cpp
+  src/ux_snap.cpp
 )
 
 # windows.h (pulled in by opennurbs.h) defines min/max macros that break

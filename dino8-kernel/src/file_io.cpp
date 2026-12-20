@@ -103,19 +103,28 @@ ON::LengthUnitSystem ToLengthUnitSystem(UnitSystem units) {
     case UnitSystem::Yards: return ON::LengthUnitSystem::Yards;
     case UnitSystem::Miles: return ON::LengthUnitSystem::Miles;
     case UnitSystem::None: return ON::LengthUnitSystem::None;
+    case UnitSystem::Angstroms: return ON::LengthUnitSystem::Angstroms;
+    case UnitSystem::Nanometers: return ON::LengthUnitSystem::Nanometers;
+    case UnitSystem::Decimeters: return ON::LengthUnitSystem::Decimeters;
+    case UnitSystem::Dekameters: return ON::LengthUnitSystem::Dekameters;
+    case UnitSystem::Hectometers: return ON::LengthUnitSystem::Hectometers;
+    case UnitSystem::Megameters: return ON::LengthUnitSystem::Megameters;
+    case UnitSystem::Gigameters: return ON::LengthUnitSystem::Gigameters;
+    case UnitSystem::Microinches: return ON::LengthUnitSystem::Microinches;
+    case UnitSystem::Mils: return ON::LengthUnitSystem::Mils;
+    case UnitSystem::NauticalMiles: return ON::LengthUnitSystem::NauticalMiles;
+    case UnitSystem::AstronomicalUnits: return ON::LengthUnitSystem::AstronomicalUnits;
+    case UnitSystem::LightYears: return ON::LengthUnitSystem::LightYears;
+    case UnitSystem::Parsecs: return ON::LengthUnitSystem::Parsecs;
   }
   return ON::LengthUnitSystem::Millimeters;
 }
 
 // The read-side counterpart to ToLengthUnitSystem() above, for
 // Model::GetUnitSystem() below. Any ON::LengthUnitSystem this kernel's own
-// UnitSystem enum has no matching entry for (Angstroms, Nanometers,
-// Decimeters, Dekameters, Hectometers, Megameters, Gigameters,
-// Microinches, Mils, PrinterPoints, PrinterPicas, NauticalMiles,
-// AstronomicalUnits, LightYears, Parsecs, CustomUnits, Unset - a wider set
-// than any caller of SetUnitSystem() above could ever have written through
-// this API, reachable only from a .3dm this kernel didn't itself save with
-// that unit system) falls back to Millimeters, the same default
+// UnitSystem enum has no matching entry for (PrinterPoints, PrinterPicas,
+// CustomUnits, Unset - reachable only from a .3dm this kernel didn't itself
+// save) falls back to Millimeters, the same default
 // ON_3dmUnitsAndTolerances itself documents.
 UnitSystem FromLengthUnitSystem(ON::LengthUnitSystem units) {
   switch (units) {
@@ -129,6 +138,19 @@ UnitSystem FromLengthUnitSystem(ON::LengthUnitSystem units) {
     case ON::LengthUnitSystem::Yards: return UnitSystem::Yards;
     case ON::LengthUnitSystem::Miles: return UnitSystem::Miles;
     case ON::LengthUnitSystem::None: return UnitSystem::None;
+    case ON::LengthUnitSystem::Angstroms: return UnitSystem::Angstroms;
+    case ON::LengthUnitSystem::Nanometers: return UnitSystem::Nanometers;
+    case ON::LengthUnitSystem::Decimeters: return UnitSystem::Decimeters;
+    case ON::LengthUnitSystem::Dekameters: return UnitSystem::Dekameters;
+    case ON::LengthUnitSystem::Hectometers: return UnitSystem::Hectometers;
+    case ON::LengthUnitSystem::Megameters: return UnitSystem::Megameters;
+    case ON::LengthUnitSystem::Gigameters: return UnitSystem::Gigameters;
+    case ON::LengthUnitSystem::Microinches: return UnitSystem::Microinches;
+    case ON::LengthUnitSystem::Mils: return UnitSystem::Mils;
+    case ON::LengthUnitSystem::NauticalMiles: return UnitSystem::NauticalMiles;
+    case ON::LengthUnitSystem::AstronomicalUnits: return UnitSystem::AstronomicalUnits;
+    case ON::LengthUnitSystem::LightYears: return UnitSystem::LightYears;
+    case ON::LengthUnitSystem::Parsecs: return UnitSystem::Parsecs;
     default: return UnitSystem::Millimeters;
   }
 }
@@ -1558,7 +1580,9 @@ UnitSystem Model::GetUnitSystem() const {
 }
 
 double Model::UnitConversionFactor(UnitSystem from, UnitSystem to) {
-  return ON::UnitScale(ToLengthUnitSystem(from), ToLengthUnitSystem(to));
+  // The exact table of units.cpp: ON::UnitScale rounds the astronomical units (1.4959787e11 m, 3.08567758e16 m) to eight or nine digits.
+  if (from == UnitSystem::None || to == UnitSystem::None) return 1.0;
+  return UnitScaleFactor(from, to);
 }
 
 Result Model::ConvertUnits(UnitSystem to) {

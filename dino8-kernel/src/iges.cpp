@@ -142,7 +142,7 @@ IgesUnitDecl IgesDeclFor(UnitSystem u) {
     case UnitSystem::Kilometers: return {7, "KM"};
     case UnitSystem::Microns: return {9, "MICRON"};
     case UnitSystem::Centimeters: return {10, "CM"};
-    case UnitSystem::None: break;
+    default: break;  // None and the units IGES has no flag for
   }
   return {0, ""};
 }
