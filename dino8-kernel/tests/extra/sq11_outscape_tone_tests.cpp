@@ -80,6 +80,13 @@ D8_EXTRA_TEST(Sq11OutscapeFilmicCurveHasAToeAStraightMiddleAndARolledOffShoulder
     Chk(Near(os::FilmicToneMap(x, steep), 0.22 + 1.2 * (x - 0.22), 1e-12), "filmic: contrast 1.2 gives slope 1.2 in its middle at " + std::to_string(x));
   }
   Chk(Near(os::FilmicToneMap(0.48, steep), 0.532, 1e-12), "filmic: the contrast 1.2 middle ends at S0 = 0.48 with value 0.532");
+  // beyond S0 = 0.48 the shoulder 1 - 0.468 exp(-C2 (x - 0.48)) with C2 = 1.2 / 0.468 = 2.5641 takes over
+  Chk(Near(os::FilmicToneMap(0.5, steep), 0.555395, 1e-6) && Near(os::FilmicToneMap(0.6, steep), 0.655954, 1e-6) && Near(os::FilmicToneMap(1.0, steep), 0.876637, 1e-6),
+      "filmic: contrast 1.2 rolls off to 0.555395 at 0.5, 0.655954 at 0.6 and 0.876637 at 1.0");
+  os::FilmicCurve shortMid = def;
+  shortMid.linearLength = 0.2;  // S0 = 0.22 + 0.78 * 0.2 = 0.376
+  Chk(Near(os::FilmicToneMap(0.3, shortMid), 0.3, 1e-12) && Near(os::FilmicToneMap(0.5, shortMid), 0.488457, 1e-6) && Near(os::FilmicToneMap(0.6, shortMid), 0.564203, 1e-6),
+      "filmic: a linear length of 0.2 ends the straight part at 0.376 and gives 0.488457 at 0.5 and 0.564203 at 0.6");
   // shoulder
   Chk(Near(os::FilmicToneMap(0.8, def), 0.736034, 1e-6), "filmic: 0.8 rolls off to 0.736034");
   Chk(Near(os::FilmicToneMap(1.0, def), 1.0 - 0.468 / std::exp(1.0), 1e-9) && Near(os::FilmicToneMap(1.0, def), 0.827832, 1e-6), "filmic: 1.0 gives 1 - 0.468 / e = 0.827832");
