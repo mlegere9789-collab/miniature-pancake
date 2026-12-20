@@ -102,6 +102,37 @@ D8_EXTRA_TEST(Sq11DraftingSpiralAndHelix) {
   p = HelixPoints(d);
   d8test::Check(p.size() == 33 && NearV(p[32], {3, 1, 1}) && NearV(p[8], {1, 3, 1}), "an axis end equal to the centre gives a flat spiral");
 
+  // A slanted axis from (1,2,3) to (3,4,5): direction w = (1,1,1)/sqrt 3, height sqrt 12. Whatever the reference direction, every point of a 2-turn helix of radius 1 (1 to 3) lies at the
+  // distance r(t) = 1 + 2 t from the axis line, at the height 2 sqrt 3 t along it, the end is at the top radius 3 around the axis end (3,4,5) in the plane perpendicular to the axis, and the twist is right-handed about w for counter-clockwise (the cross
+  // product of two neighbouring radial vectors points along +w) and left-handed for clockwise.
+  for (int cw = 0; cw < 2; ++cw) {
+    HelixSpec t;
+    t.centre = {1, 2, 3};
+    t.has_axis_end = true;
+    t.axis_end = {3, 4, 5};
+    t.base_size = 1;
+    t.top_size = 3;
+    t.turns = 2;
+    t.clockwise = cw == 1;
+    p = HelixPoints(t);
+    const V3 w{1 / std::sqrt(3.0), 1 / std::sqrt(3.0), 1 / std::sqrt(3.0)};
+    bool on = p.size() == 65;
+    for (size_t i = 0; on && i < p.size(); ++i) {
+      const double tt = static_cast<double>(i) / 64.0;
+      const V3 rel = p[i] - V3{1, 2, 3};
+      const double along = Dot(rel, w);
+      const V3 radial = rel - along * w;
+      on = Near(along, 2 * std::sqrt(3.0) * tt, 1e-9) && Near(Len(radial), 1 + 2 * tt, 1e-9);
+      if (on && i + 1 < p.size()) {
+        const V3 rel2 = p[i + 1] - V3{1, 2, 3};
+        const V3 radial2 = rel2 - Dot(rel2, w) * w;
+        const double turn = Dot(Cross(radial, radial2), w);
+        on = cw == 1 ? turn < 0 : turn > 0;
+      }
+    }
+    d8test::Check(on && Near(Len(p[64] - V3{3, 4, 5}), 3.0, 1e-9) && Near(Dot(p[64] - V3{3, 4, 5}, w), 0.0, 1e-9), cw == 1 ? "slanted axis, clockwise: on the closed form, left-handed" : "slanted axis, counter-clockwise: on the closed form, right-handed");
+  }
+
   HelixSpec e;
   e.base_size = 2;
   e.top_size = 2;
@@ -210,10 +241,12 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
   d8test::Check(ArrayRect3d(seg, bad, &err).empty() && !err.empty(), "0 rows refused");
   bad.rows = 1;
   bad.cols = 0;
-  d8test::Check(ArrayRect3d(seg, bad).empty(), "0 columns refused");
+  err.clear();
+  d8test::Check(ArrayRect3d(seg, bad, &err).empty() && !err.empty(), "0 columns refused with a message");
   bad.cols = 1;
   bad.levels = -1;
-  d8test::Check(ArrayRect3d(seg, bad).empty(), "-1 levels refused");
+  err.clear();
+  d8test::Check(ArrayRect3d(seg, bad, &err).empty() && !err.empty(), "-1 levels refused with a message");
   bad.levels = 1;
   d8test::Check(ArrayRect3d(Selection{}, bad).empty(), "an empty selection is refused");
   d8test::Check(ArrayRect3d(seg, bad).size() == 1, "1 x 1 x 1 is the original alone");
@@ -276,7 +309,7 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
 //   gap 0 (extend): (0,-2), (12,-2), (12,10).   gap 1 (fillet): (0,-2), (10,-2) with bulge tan(90/4) = 0.41421356237309503, (12,0), (12,10): an arc of
 //   radius 2 about the corner counter-clockwise.   gap 2 (chamfer): (0,-2), (10,-2), (12,0), (12,10).
 //   To the left (side +1) the corner is inside: the segments cross, whatever the gap type: distance 2: (0,2), (8,2), (8,10); distance 9: (0,9), (1,9), (1,10);
-//   distance 11 the crossing (-1,11) is off the first segment: refused. Distance 0 gives the polyline itself.
+//   distance 11 the crossing (-1,11) is off the first segment: refused; for (0,0), (10,0), (10,3) a distance 5 puts the crossing (5,5) past the 3-long second segment's end: refused, 2 gives (0,2), (8,2), (8,3). Distance 0 gives the polyline itself.
 // Right turn R = (0,0), (10,0), (10,-10) offset to the left by 2 (outside): extend (0,2), (12,2), (12,-10); fillet (0,2), (10,2) with bulge -0.41421356237309503 (clockwise),
 //   (12,0), (12,-10); chamfer (0,2), (10,2), (12,0), (12,-10).
 // A 60 degree turn M = (0,0), (10,0), (15,8.660254037844386) offset right by 1: the right normals are (0,-1) and (0.866,-0.5); the extended corner lies where
@@ -298,6 +331,9 @@ D8_EXTRA_TEST(Sq11DraftingOffsetGapTypes) {
   }
   d8test::Check(OffsetOpenPolyline(L, 9, 1, 0, o) && o.size() == 3 && NearP(o[1].p, {1, 9}) && NearP(o[2].p, {1, 10}), "left by 9");
   d8test::Check(!OffsetOpenPolyline(L, 11, 1, 0, o), "left by 11 is too much for the corner");
+  const std::vector<P2> shortleg{{0, 0}, {10, 0}, {10, 3}};
+  d8test::Check(!OffsetOpenPolyline(shortleg, 5, 1, 0, o), "left by 5 is too much for a second segment of length 3");
+  d8test::Check(OffsetOpenPolyline(shortleg, 2, 1, 0, o) && o.size() == 3 && NearP(o[1].p, {8, 2}) && NearP(o[2].p, {8, 3}), "left by 2 fits a second segment of length 3");
   d8test::Check(OffsetOpenPolyline(L, 0, 1, 0, o) && o.size() == 3 && NearP(o[1].p, {10, 0}) && NearP(o[2].p, {10, 10}), "distance 0 is the polyline");
   const std::vector<P2> R{{0, 0}, {10, 0}, {10, -10}};
   d8test::Check(OffsetOpenPolyline(R, 2, 1, 0, o) && o.size() == 3 && NearP(o[1].p, {12, 2}) && NearP(o[2].p, {12, -10}), "right turn, left by 2, extended");

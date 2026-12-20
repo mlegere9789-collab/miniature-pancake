@@ -119,7 +119,15 @@ D8_EXTRA_TEST(Sq11DraftingBmpout) {
   // clipping at the window edges
   std::vector<Seg> far{{{-5, 0.5}, {2.5, 0.5}, red, true}, {{3.5, 2.5}, {9, 2.5}, blue, true}};
   const Raster c = RenderSelected(far, d, white);
-  d8test::Check(c.At(0, 2) == red && c.At(1, 2) == red && c.At(2, 2) == red && c.At(3, 2) == white && c.At(3, 0) == blue && c.At(4, 0) == blue && c.At(2, 0) == white, "a line leaving the window is cut at its edge");
+  bool cut = true;
+  for (int y = 0; y < 3; ++y)
+    for (int x = 0; x < 5; ++x) {
+      Rgb want = white;
+      if (y == 2 && x <= 2) want = red;
+      if (y == 0 && x >= 3) want = blue;
+      cut = cut && c.At(x, y) == want;
+    }
+  d8test::Check(cut, "a line leaving the window is cut at its edge and touches no other pixel");
   // the display zoom: 2 pixels per unit puts (1.25, 0.75) at column 2, row 3 - 1 - 1 = 1
   Display z = d;
   z.pixels_per_unit = 2;
@@ -244,6 +252,12 @@ D8_EXTRA_TEST(Sq11DraftingPlotStyleTable) {
   edge.screening = 100;
   edge.color = 0xFFFFFF;
   d8test::Check(t.Set(255, edge) && t.Set(1, edge) && t.Get(255).pen == 32, "index 255, pen 32 and the largest colour are accepted");
+  PlotStyle black;
+  black.color = 0x000000;
+  d8test::Check(t.Set(20, black), "style 20 set");
+  o.aci = 20;
+  o.color = {200, 100, 50};
+  d8test::Check(t.Apply(o).color == Rgb{0, 0, 0}, "a style colour of black (0x000000) is a set colour");
   d8test::Check(t.Get(254).pen == 0 && t.Get(254).screening == 100, "index 254 is untouched by index 255");
   const PlotStyle before = t.Get(10);
   PlotStyle bad = full;
@@ -274,6 +288,7 @@ D8_EXTRA_TEST(Sq11DraftingShadePlotNormal) {
   d8test::Check(ShadePlotDpi("Draft") == 0 && ShadePlotDpi("") == 0 && ShadePlotDpi("Norma") == 0 && ShadePlotDpi("Normal ") == 0, "other names are not Normal");
   int w = -1, h = -1;
   d8test::Check(ShadePlotPixels(210, 297, "Normal", w, h) && w == 2480 && h == 3508, "A4 at Normal is 2480 x 3508");
+  d8test::Check(ShadePlotPixels(297, 210, "Normal", w, h) && w == 3508 && h == 2480, "A4 landscape at Normal is 3508 x 2480 (the width rounds up too)");
   d8test::Check(ShadePlotPixels(215.9, 279.4, "normal", w, h) && w == 2550 && h == 3300, "Letter at Normal is 2550 x 3300");
   d8test::Check(ShadePlotPixels(25.4, 25.4, "Normal", w, h) && w == 300 && h == 300, "25.4 mm is 300 pixels");
   w = h = -1;

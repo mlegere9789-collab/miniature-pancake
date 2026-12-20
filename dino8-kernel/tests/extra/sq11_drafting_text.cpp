@@ -91,7 +91,7 @@ D8_EXTRA_TEST(Sq11DraftingPgpAliases) {
 // The shipped alias file: UN stands for UNITS in any case, UNITS itself stays UNITS, a neighbour that is not an alias (U, UNI, UNS) stays as typed.
 D8_EXTRA_TEST(Sq11DraftingAliasUn) {
   AliasTable t;
-  t.Load(DefaultPgpText());
+  d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("UN") == "UNITS" && t.Resolve("un") == "UNITS" && t.Resolve("Un") == "UNITS", "UN is UNITS");
   d8test::Check(t.Resolve("UNITS") == "UNITS", "UNITS stays UNITS");
   d8test::Check(t.Resolve("U") == "U" && t.Resolve("UNI") == "UNI" && t.Resolve("UNS") == "UNS", "near misses are not aliases");
@@ -101,7 +101,7 @@ D8_EXTRA_TEST(Sq11DraftingAliasUn) {
 // D8-AUTOCAD-CENSUS-0057: "Dino 8 provides the command alias IMP as a shortcut for IMPORT."
 D8_EXTRA_TEST(Sq11DraftingAliasImp) {
   AliasTable t;
-  t.Load(DefaultPgpText());
+  d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("IMP") == "IMPORT" && t.Resolve("imp") == "IMPORT", "IMP is IMPORT");
   d8test::Check(t.Resolve("IMPORT") == "IMPORT" && t.Resolve("IM") == "IM" && t.Resolve("IMPO") == "IMPO", "IMPORT stays, near misses are not aliases");
   d8test::Check(t.Resolve("UN") != "IMPORT" && t.Resolve("AA") != "IMPORT", "other aliases do not give IMPORT");
@@ -111,7 +111,7 @@ D8_EXTRA_TEST(Sq11DraftingAliasImp) {
 // AA and A are different aliases (AREA and ARC).
 D8_EXTRA_TEST(Sq11DraftingAliasAa) {
   AliasTable t;
-  t.Load(DefaultPgpText());
+  d8test::Check(t.Load(DefaultPgpText()) == 0 && t.Size() == 6, "the shipped file has six aliases and no bad line");
   d8test::Check(t.Resolve("AA") == "AREA" && t.Resolve("aa") == "AREA", "AA is AREA");
   d8test::Check(t.Resolve("A") == "ARC" && t.Resolve("AREA") == "AREA" && t.Resolve("AAA") == "AAA", "A is ARC, AREA stays, AAA is no alias");
   d8test::Check(t.Resolve("IMP") != "AREA" && t.Resolve("UN") != "AREA", "other aliases do not give AREA");
