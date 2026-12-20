@@ -73,6 +73,7 @@ D8_EXTRA_TEST(Sq10MeshDecimateToQuarterAndThreeQuartersKeepsTheSphere) {
     const Mesh loose = dino8::app::remesh::Decimate(sheet, 40, false);
     d8test::Check(loose.raw().m_F.Count() <= 42 && loose.raw().m_F.Count() >= 40 && TotalArea(loose) <= 64.0 + 1e-3, "without the boundary constraint the sheet also reaches the target (its outline may move in, area stays below 64)");
   }
+  d8test::Check(dino8::app::remesh::Decimate(sphere, 321, false).raw().m_F.Count() == 320, "an odd target 321 stops at 320 (the first even count at or below it: each collapse removes two faces)");
   const Mesh same = dino8::app::remesh::Decimate(sphere, faces + 100, false);
   d8test::Check(same.raw().m_F.Count() == faces && Near(SignedVolume(same), v0, 1e-3), "a target above the face count changes nothing");
 }

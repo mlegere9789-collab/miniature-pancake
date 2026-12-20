@@ -1,0 +1,58 @@
+{
+ "row": "D8-BLENDER-SPLIT-0127",
+ "tests": [
+  "extra::Sq10MeshFlipSelectedFacesOnly"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 6,
+ "killed": 5,
+ "equivalent": 0,
+ "unjustified_survivors": 1,
+ "mutants_list": [
+  {
+   "id": "l1",
+   "desc": "duplicates flipped twice",
+   "killed": true,
+   "first_failure": "FAILED: a face listed twice is flipped once",
+   "equivalent": null
+  },
+  {
+   "id": "l2",
+   "desc": "index == count accepted",
+   "killed": true,
+   "first_failure": "FAILED: a face index out of range is refused",
+   "equivalent": null
+  },
+  {
+   "id": "l3",
+   "desc": "one face skipped",
+   "killed": true,
+   "first_failure": "FAILED: flipping the faces on x = 10 and z = 10: volume 1000 - 4 x 333.33 = -333.33",
+   "equivalent": null
+  },
+  {
+   "id": "0127_2093_0",
+   "desc": "delete: unique.insert(fi); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: flipping the faces on x = 10 and z = 10: volume 1000 - 4 x 333.33 = -333.33",
+   "equivalent": null
+  },
+  {
+   "id": "0127_2096_1",
+   "desc": "delete: out.raw().m_N.Destroy(); -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "0127_2097_2",
+   "desc": "delete: out.raw().m_FN.Destroy(); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: the result carries no stale face normals",
+   "equivalent": null
+  }
+ ]
+}

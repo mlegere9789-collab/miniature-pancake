@@ -118,6 +118,15 @@ D8_EXTRA_TEST(Sq10MeshNonManifoldVerticesAndInteriorFaces) {
   const std::set<int> want{IdAt(edge, 1, 1, 0), IdAt(edge, 1, 1, 1)};
   d8test::Check(edge.raw().m_V.Count() == 14 && std::set<int>(ne.begin(), ne.end()) == want && ne.size() == 2, "two cubes sharing an edge: its two end vertices");
   d8test::Check(NonManifoldMeshVertices(Cube(0, 0, 0)).empty(), "a single cube has no non-manifold vertex");
+  {
+    // the corner vertex can be vertex 0, and a vertex that no face uses (here vertex 0 of a padded copy) is never listed and does not end the search
+    const Mesh first = Weld({Cube(1, 1, 1), Cube(0, 0, 0)});
+    d8test::Check(NonManifoldMeshVertices(first) == std::vector<int>{0} && IdAt(first, 1, 1, 1) == 0, "two cubes touching at a corner that is vertex 0: exactly vertex 0");
+    Mesh pad;
+    pad.raw().m_V.Append(ON_3fPoint(50.0f, 50.0f, 50.0f));
+    Append(pad, corner, 0, 0, 0);
+    d8test::Check(NonManifoldMeshVertices(pad) == std::vector<int>{IdAt(corner, 1, 1, 1) + 1} && InteriorMeshFaces(pad).empty(), "with an unused vertex 0 in front the corner is still found (index shifted by one)");
+  }
   d8test::Check(NonManifoldMeshVertices(FlatSheet(3, 1.0)).empty(), "an open sheet (boundary vertices, one fan each) has none");
   {
     // a quad glued to the cube edge (1,1,0)-(1,1,1) (ids 3 and 7)
@@ -179,6 +188,14 @@ D8_EXTRA_TEST(Sq10MeshSelectMirrorZAxisAndExtend) {
   d8test::Check(MirroredVertices(loose, {0}, 2).empty(), "a counterpart 0.3 off is missed at the default threshold");
   d8test::Check(MirroredVertices(loose, {0}, 2, 1e-4, true) == std::vector<int>{0}, "... and with Extend only the selection remains");
   d8test::Check(MirroredVertices(loose, {0}, 2, 0.5) == std::vector<int>{1}, "... and found at threshold 0.5");
+  {
+    // two vertices within the threshold of the mirror point: the closest one is the counterpart, whichever has the higher index
+    Mesh two_near;
+    for (const float z : {2.0f, -2.0f, -1.9f}) two_near.raw().m_V.Append(ON_3fPoint(1.0f, 1.0f, z));
+    Mesh two_near_b;
+    for (const float z : {2.0f, -1.9f, -2.0f}) two_near_b.raw().m_V.Append(ON_3fPoint(1.0f, 1.0f, z));
+    d8test::Check(MirroredVertices(two_near, {0}, 2, 0.5) == std::vector<int>{1} && MirroredVertices(two_near_b, {0}, 2, 0.5) == std::vector<int>{2}, "of two vertices inside the threshold the closest to the mirror point is the counterpart (2.0 beats 1.9 at either index)");
+  }
   d8test::Check(Throws([&] { (void)MirroredVertices(m, {p111}, 3); }) && Throws([&] { (void)MirroredVertices(m, {99}, 2); }), "axis 3 and a vertex out of range are refused");
 }
 

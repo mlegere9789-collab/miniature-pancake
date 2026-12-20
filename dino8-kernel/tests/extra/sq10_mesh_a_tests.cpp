@@ -130,6 +130,12 @@ D8_EXTRA_TEST(Sq10MeshTorusNonDefaultCountsAndExteriorInteriorRadii) {
     d8test::Check(Near(SignedVolume(t), 12.0 * std::sin(kPi / 6.0) * (4.0 * std::sin(kPi / 4.0)) * 4.0, 1e-4) && Near(SignedVolume(t), 67.88225, 1e-4), "volume 12 sin(30 deg) x (4 sin 45 deg) x 4 = 67.88225");
     d8test::Check(!Near(SignedVolume(t), SignedVolume(MakeTorusMesh(M, m, 5.0, 3.0)), 1.0), "the exterior and interior radii are not passed through as the major and minor radius");
   }
+  {
+    // other radii and an odd minor count: e 2.5, i 0.5 gives R = 1.5, r = 1; 9 x 5 with e 5, i 3 gives R = 4, r = 1
+    const Mesh a = MakeTorusMeshFromExteriorInterior(6, 6, 2.5, 0.5), b = MakeTorusMeshFromExteriorInterior(9, 5, 5.0, 3.0);
+    d8test::Check(SameVertexSet(a, TorusReference(6, 6, 1.5, 1.0), 1e-5) && Near(SignedVolume(a), TorusVolume(6, 6, 1.5, 1.0), 1e-4), "e 2.5, i 0.5, 6 x 6: the torus with R = 1.5 and r = 1");
+    d8test::Check(SameVertexSet(b, TorusReference(9, 5, 4.0, 1.0), 1e-5) && FacesAreLatticeCells(b, TorusReference(9, 5, 4.0, 1.0), 9, 5, 1e-5), "e 5, i 3, 9 x 5 (odd counts): the torus with R = 4 and r = 1");
+  }
   d8test::Check(Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, 3.0, 5.0); }), "interior larger than exterior is refused");
   d8test::Check(Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, 4.0, 4.0); }), "interior equal to exterior is refused");
   d8test::Check(Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, 4.0, 0.0); }), "interior 0 is refused");
@@ -266,7 +272,24 @@ D8_EXTRA_TEST(Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes) {
     Mesh box = QuadBox(0, 0, 0, 10, 10, 10);
     FlipFace(box, 2);
     box.raw().ComputeFaceNormals();
-    d8test::Check(box.raw().HasFaceNormals() && !RecalculateNormals(box, false).raw().HasFaceNormals(), "the result carries no stale face normals");
+    box.raw().ComputeVertexNormals();
+    const Mesh r = RecalculateNormals(box, false);
+    d8test::Check(box.raw().HasFaceNormals() && box.raw().HasVertexNormals() && !r.raw().HasFaceNormals() && !r.raw().HasVertexNormals(), "the result carries no stale face or vertex normals");
+    const Mesh t = TriangulateFaces(box, QuadTriangulation::Fixed, 4);
+    d8test::Check(!t.raw().HasFaceNormals(), "Triangulate drops the face normals (their count changed)");
+  }
+  {
+    // a closed triangle mesh (icosahedron, 20 faces) with four faces reversed
+    Mesh ico = MakeIcoSphereMesh(1, 1.0);
+    for (int f : {0, 5, 7, 19}) FlipFace(ico, f);
+    d8test::Check(!Consistent(ico), "fixture: the icosahedron with four reversed faces is inconsistent");
+    const Mesh out = RecalculateNormals(ico, false), in = RecalculateNormals(ico, true);
+    bool all_out = true, all_in = true;
+    for (int f = 0; f < 20; ++f) {
+      all_out = all_out && FaceLooksOutBy(out, f, Point3d::Origin) > 0.0;
+      all_in = all_in && FaceLooksOutBy(in, f, Point3d::Origin) < 0.0;
+    }
+    d8test::Check(all_out && ClosedAndConsistent(out) && SignedVolume(out) > 2.5 && all_in && ClosedAndConsistent(in) && SignedVolume(in) < -2.5, "icosahedron: Outside gives 20 faces looking out (volume +2.536), Inside 20 faces looking in (-2.536)");
   }
   {
     // volumes far below 1: the sign of the volume decides, not its size
@@ -355,6 +378,24 @@ D8_EXTRA_TEST(Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll) {
     Mesh tri_hole = MakeCylinderMesh(3, 1.0, 2.0, CapFill::Nothing);
     d8test::Check(FillHolesBySides(tri_hole, 3).raw().m_F.Count() == 3 + 2 && FillHolesBySides(tri_hole, 2).raw().m_F.Count() == 3, "a prism of 3 sides has two triangular holes: limit 3 closes both with one triangle each (3 + 2 faces), limit 2 leaves them open");
   }
+  {
+    // a 4 x 4 sheet with an L-shaped hole inside (faces 5, 6, 9 removed): the hole loop has 8 edges, the outer outline 16. Limit 8 closes only the (non-convex) L with
+    // 6 triangles facing +z, the outline stays open, the area is back to 16; limit 7 closes nothing; limit 16 closes the outline as well (a second cap of area 16)
+    Mesh sheet = FlatSheet(4, 1.0);
+    for (int f : {9, 6, 5}) sheet.raw().m_F.Remove(f);
+    d8test::Check(sheet.raw().m_F.Count() == 13 && NakedLoopCount(sheet) == 2 && Near(TotalArea(sheet), 13.0, 1e-6), "fixture: 13 quads left, two boundary loops");
+    const Mesh l8 = FillHolesBySides(sheet, 8);
+    bool up = true;
+    for (int f = 13; f < l8.raw().m_F.Count(); ++f) {
+      double nz = 0.0;
+      const std::vector<int> r = Ring(l8, f);
+      for (size_t k = 0; k < r.size(); ++k) nz += (Vtx(l8, r[k]).x - Vtx(l8, r[(k + 1) % r.size()]).x) * (Vtx(l8, r[k]).y + Vtx(l8, r[(k + 1) % r.size()]).y);
+      up = up && nz > 0.0;
+    }
+    d8test::Check(l8.raw().m_F.Count() == 13 + 6 && Near(TotalArea(l8), 16.0, 1e-5) && NakedLoopCount(l8) == 1 && up && Consistent(l8), "limit 8: the L-shaped hole is closed by 6 triangles facing +z (area back to 16), the 16-edge outline stays open");
+    d8test::Check(FillHolesBySides(sheet, 7).raw().m_F.Count() == 13 && NakedLoopCount(FillHolesBySides(sheet, 7)) == 2, "limit 7: nothing is closed");
+    d8test::Check(NakedLoopCount(FillHolesBySides(sheet, 16)) == 0 && Near(TotalArea(FillHolesBySides(sheet, 16)), 32.0, 1e-4), "limit 16: the outline is closed as well (a second cap of area 16)");
+  }
   d8test::Check(Throws([&] { (void)FillHolesBySides(all, -1); }), "a negative limit is refused");
 }
 
@@ -407,6 +448,12 @@ D8_EXTRA_TEST(Sq10MeshTriangulateQuadMethodsAndMinimumVertices) {
     d8test::Check(ta.raw().m_F.Count() == 2 && TriangleSets(ta) == r.a && AllTrianglesCounterClockwise(ta) && Near(TotalArea(ta), 10.0, 1e-6), na.c_str());
     d8test::Check(tb.raw().m_F.Count() == 2 && TriangleSets(tb) == r.b && AllTrianglesCounterClockwise(tb) && Near(TotalArea(tb), 10.0, 1e-6), nb.c_str());
     d8test::Check(ta.raw().m_V.Count() == 4 && Vtx(ta, 2).DistanceTo(pa[2]) < 1e-6 && Vtx(ta, 3).DistanceTo(pa[3]) < 1e-6, "vertices and their order are kept");
+  }
+  {
+    // a warped quad: P3 lifted to z = 5 makes the 3D diagonals sqrt 32 (0-2) and sqrt 42 (1-3), so the shortest is now 0-2 (in the plane it was 1-3), the longest 1-3
+    const Point3d pw[4] = {Point3d(0, 0, 0), Point3d(1, -2, 0), Point3d(4, 4, 0), Point3d(0, 2, 5)};
+    const Mesh w = OneQuad(pw);
+    d8test::Check(TriangleSets(TriangulateFaces(w, QuadTriangulation::ShortestDiagonal, 4)) == d02 && TriangleSets(TriangulateFaces(w, QuadTriangulation::LongestDiagonal, 4)) == d13, "warped quad (P3 at z = 5): the shortest diagonal is 0-2, the longest 1-3 (3D lengths sqrt 32 and sqrt 42)");
   }
   {
     // a square: both diagonals are equal, so the first one (0-2 of the face ring) is taken by shortest, longest and beauty
@@ -490,5 +537,22 @@ D8_EXTRA_TEST(Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers) {
     const Counts cc = CountsOf(s);
     d8test::Check(cc.v == 50 && cc.f == 48 && cc.e == 96 && ClosedAndConsistent(s), "sheet: V 50, F 48, E 96, closed manifold");
     d8test::Check(Near(SignedVolume(s), 200.0, 1e-3) && Near(TotalArea(s), 280.0, 1e-3), "sheet: volume 200 (area x thickness), area 280 (2 A + P t)");
+  }
+  {
+    // the same sheet stood up in the plane y = 0 (normal -y): the layers follow the normals, so for t = 2 they lie at y = -t (1 + o)/2 (outer) and -t (o - 1)/2 (inner)
+    Mesh wall = sheet;
+    for (int i = 0; i < wall.raw().m_V.Count(); ++i) {
+      const ON_3fPoint q = wall.raw().m_V[i];
+      wall.raw().m_V[i] = ON_3fPoint(q.x, -q.z, q.y);
+    }
+    for (double o : {-1.0, 0.0, 1.0}) {
+      const Mesh s = SolidifyMesh(wall, 2.0, o);
+      double ymin = 1e9, ymax = -1e9;
+      for (int i = 0; i < s.raw().m_V.Count(); ++i) {
+        ymin = std::min(ymin, Vtx(s, i).y);
+        ymax = std::max(ymax, Vtx(s, i).y);
+      }
+      d8test::Check(Near(ymax, -(2.0 * (o - 1.0) / 2.0), 1e-5) && Near(ymin, -(2.0 * (1.0 + o) / 2.0), 1e-5) && Near(SignedVolume(s), 200.0, 1e-3), W("sheet standing in y = 0, offset %.1f: the layers follow the normal (-y)", o));
+    }
   }
 }

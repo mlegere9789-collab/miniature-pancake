@@ -150,7 +150,11 @@ D8_EXTRA_TEST(Sq10MeshFlipSelectedFacesOnly) {
   {
     Mesh cached = box;
     cached.raw().ComputeFaceNormals();
-    d8test::Check(cached.raw().HasFaceNormals() && !FlipFaces(cached, {1}).raw().HasFaceNormals(), "the result carries no stale face normals");
+    cached.raw().ComputeVertexNormals();
+    const Mesh f1 = FlipFaces(cached, {1});
+    d8test::Check(cached.raw().HasFaceNormals() && cached.raw().HasVertexNormals() && !f1.raw().HasFaceNormals() && !f1.raw().HasVertexNormals(), "the result carries no stale face or vertex normals");
+    const Mesh sf = ShrinkFattenMesh(cached, 1.0);
+    d8test::Check(!sf.raw().HasFaceNormals() && !sf.raw().HasVertexNormals(), "Shrink/Fatten drops the stale normals too");
   }
   d8test::Check(Throws([&] { (void)FlipFaces(box, {6}); }) && Throws([&] { (void)FlipFaces(box, {-1}); }), "a face index out of range is refused");
 }
@@ -210,6 +214,15 @@ D8_EXTRA_TEST(Sq10MeshShrinkFattenWeightsAndEvenThickness) {
     for (int i = 0; i < 6; ++i) ok = ok && Vtx(out, i).DistanceTo(want[i]) < 1e-5;
     d8test::Check(ok, "weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis");
     d8test::Check(out.raw().m_F.Count() == 8 && Ring(out, 3) == Ring(oct, 3), "faces and vertex order unchanged");
+    {
+      const Mesh we = ShrinkFattenMesh(oct, 0.5, w, true);
+      const double st = 0.5 * std::sqrt(3.0);
+      const double rr[6] = {2.0 + st * 1, 2.0, 2.0 + st * 0.5, 2.0 + st * 2, 2.0 - st * 1, 2.0 + st * 0.25};
+      const Point3d wantv[6] = {Point3d(rr[0], 0, 0), Point3d(-rr[1], 0, 0), Point3d(0, rr[2], 0), Point3d(0, -rr[3], 0), Point3d(0, 0, rr[4]), Point3d(0, 0, -rr[5])};
+      bool okw = true;
+      for (int i = 0; i < 6; ++i) okw = okw && Vtx(we, i).DistanceTo(wantv[i]) < 1e-5;
+      d8test::Check(okw, "weights together with even thickness: vertex i moves by d w_i sqrt 3 along its axis");
+    }
     const Mesh plain = ShrinkFattenMesh(oct, 0.5);
     d8test::Check(Near(SignedVolume(plain), 4.0 / 3.0 * 2.5 * 2.5 * 2.5, 1e-4), "no weights: every vertex moves by 0.5, R' = 2.5");
     const Mesh ones = ShrinkFattenMesh(oct, 0.5, std::vector<double>(6, 1.0), false);

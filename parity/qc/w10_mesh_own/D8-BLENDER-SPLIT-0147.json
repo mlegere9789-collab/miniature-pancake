@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-SPLIT-0147",
+ "tests": [
+  "extra::Sq10MeshSelectMirrorZAxisAndExtend"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 8,
+ "killed": 7,
+ "equivalent": 0,
+ "unjustified_survivors": 1,
+ "mutants_list": [
+  {
+   "id": "r1",
+   "desc": "extend inverted",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "r2",
+   "desc": "extend ignored",
+   "killed": true,
+   "first_failure": "FAILED: with Extend the selection stays: both vertices, sorted",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1188_0",
+   "desc": "\\+\\+: for (size_t w = 0; w < s.p.size(); ++w) { -> for (size_t w = 0; w < s.p.size(); --w) {",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1197_1",
+   "desc": "negate: if (extend) out.insert(selected.begin(), selected.end()); -> if (!(extend)) out.insert(selected.begin(), selected.end());",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1195_2",
+   "desc": "negate: if (best >= 0) out.insert(best); -> if (!(best >= 0)) out.insert(best);",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1185_3",
+   "desc": "delete: m[axis] = -m[axis]; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1191_4",
+   "desc": "delete: best_d = d; -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "0147_1192_5",
+   "desc": "delete: best = static_cast<int>(w); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: Z mirror of (1,1,1) is (1,1,-1) only",
+   "equivalent": null
+  }
+ ]
+}

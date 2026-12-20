@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-SPLIT-0157",
+ "tests": [
+  "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+ ],
+ "files": [
+  "dino8-kernel/src/subd.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 8,
+ "killed": 6,
+ "equivalent": 0,
+ "unjustified_survivors": 2,
+ "mutants_list": [
+  {
+   "id": "y1",
+   "desc": "mirrored vertices never reflected",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "equivalent": null
+  },
+  {
+   "id": "y2",
+   "desc": "mirrored faces keep the original corner order",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: volume 1000, area 600",
+   "equivalent": null
+  },
+  {
+   "id": "y3",
+   "desc": "seam creases never reset",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "y4",
+   "desc": "weld tolerance roles swapped",
+   "killed": true,
+   "first_failure": "FAILED: drift 1e-4, weld tolerance 1e-3: the mirrored seam (2e-4 away) is welded",
+   "equivalent": null
+  },
+  {
+   "id": "y5",
+   "desc": "plane offset sign",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "equivalent": null
+  },
+  {
+   "id": "y6",
+   "desc": "point tolerance ignored for on-plane classification",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "y7",
+   "desc": "reflection halved",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::",
+   "equivalent": null
+  },
+  {
+   "id": "y8",
+   "desc": "zero normal accepted",
+   "killed": true,
+   "first_failure": "FAILED: a zero plane normal is refused",
+   "equivalent": null
+  }
+ ]
+}

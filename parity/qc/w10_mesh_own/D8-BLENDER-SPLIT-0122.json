@@ -1,0 +1,44 @@
+{
+ "row": "D8-BLENDER-SPLIT-0122",
+ "tests": [
+  "extra::Sq10MeshExtrudeRegionGroupsByEdgesAndMovesAlongTheAreaWeightedNormal"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 4,
+ "killed": 4,
+ "equivalent": 0,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "e1",
+   "desc": "regions never joined (ExtrudeFaceRegion)",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 32)",
+   "equivalent": null
+  },
+  {
+   "id": "e2",
+   "desc": "normal of the last face only",
+   "killed": true,
+   "first_failure": "FAILED: roof, both quads one region: every vertex copy lies exactly (0, 0, sqrt 2) above its original",
+   "equivalent": null
+  },
+  {
+   "id": "e3",
+   "desc": "normal not unitized",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 96.0000)",
+   "equivalent": null
+  },
+  {
+   "id": "e4",
+   "desc": "walls wound the other way",
+   "killed": true,
+   "first_failure": "FAILED: the walls are wound against their neighbours: consistent",
+   "equivalent": null
+  }
+ ]
+}

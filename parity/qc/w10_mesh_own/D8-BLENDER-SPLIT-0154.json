@@ -1,0 +1,156 @@
+{
+ "row": "D8-BLENDER-SPLIT-0154",
+ "tests": [
+  "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 20,
+ "killed": 16,
+ "equivalent": 3,
+ "unjustified_survivors": 1,
+ "mutants_list": [
+  {
+   "id": "s1",
+   "desc": "outer layer offset sign",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "equivalent": null
+  },
+  {
+   "id": "s2",
+   "desc": "inner layer offset shifted",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "(o+1)t/2 - t is algebraically (o-1)t/2: the same value"
+  },
+  {
+   "id": "s3",
+   "desc": "inner layer not reversed",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "equivalent": null
+  },
+  {
+   "id": "s4",
+   "desc": "offset ignored for sheets",
+   "killed": true,
+   "first_failure": "FAILED: sheet, offset -1.0: the two layers lie at z = -2.00 and 0.00",
+   "equivalent": null
+  },
+  {
+   "id": "s5",
+   "desc": "offset above 1 accepted",
+   "killed": true,
+   "first_failure": "FAILED: an offset outside [-1, 1] is refused",
+   "equivalent": null
+  },
+  {
+   "id": "s6",
+   "desc": "inside-out inner layer accepted",
+   "killed": true,
+   "first_failure": "FAILED: a thickness that turns the inner layer inside out is refused",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1986_0",
+   "desc": " > : if (!(v_in > 0.0) || !(v_in < v_out) || !outer.FindSelfIntersections() -> if (!(v_in >= 0.0) || !(v_in < v_out) || !outer.FindSelfIntersections(",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a volume of exactly 0 cannot occur for the closed meshes the check guards"
+  },
+  {
+   "id": "0154_1981_1",
+   "desc": " \\* : const double d_in = thickness * (offset - 1.0) / 2.0; -> const double d_in = thickness / (offset - 1.0) / 2.0;",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1998_2",
+   "desc": "delete: raw.m_F.Append(f); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: 24 vertices, 40 faces, 60 edges, closed",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1980_3",
+   "desc": "\\b2\\.0\\b: const double d_out = thickness * (1.0 + offset) / 2.0; -> const double d_out = thickness * (1.0 + offset) / 3.0;",
+   "killed": true,
+   "first_failure": "FAILED: offset 0.0: shell volume c (Ro^3 - Ri^3) = 1.52676",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1981_4",
+   "desc": "\\b0\\b(?!\\.): const double d_in = thickness * (offset - 1.0) / 2.0; -> const double d_in = thickness * (offset - 1.1) / 2.0;",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1980_5",
+   "desc": " \\* : const double d_out = thickness * (1.0 + offset) / 2.0; -> const double d_out = thickness / (1.0 + offset) / 2.0;",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers threw an uncaught exception instead of completing (dino8::kernel::Mesh::Off",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1997_6",
+   "desc": " < : for (int k = 0; k < 4; ++k) f.vi[k] += n; -> for (int k = 0; k <= 4; ++k) f.vi[k] += n;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "loop bound one too large writes the unused fourth slot of a copied face: undefined behaviour, no observable effect"
+  },
+  {
+   "id": "0154_1992_7",
+   "desc": "\\+\\+: for (int i = 0; i < n; ++i) raw.m_V.Append(inner.raw().m_V[i]); -> for (int i = 0; i < n; --i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1993_8",
+   "desc": " < : for (int i = 0; i < mesh.raw().m_F.Count(); ++i) raw.m_F.Append(mesh.r -> for (int i = 0; i <= mesh.raw().m_F.Count(); ++i) raw.m_F.Append(mesh.",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: 24 vertices, 40 faces, 60 edges, closed",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1997_9",
+   "desc": "\\b0\\b(?!\\.): for (int k = 0; k < 4; ++k) f.vi[k] += n; -> for (int k = 1; k < 4; ++k) f.vi[k] += n;",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: 24 vertices, 40 faces, 60 edges, closed",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1993_10",
+   "desc": "\\b0\\b(?!\\.): for (int i = 0; i < mesh.raw().m_F.Count(); ++i) raw.m_F.Append(mesh.r -> for (int i = 1; i < mesh.raw().m_F.Count(); ++i) raw.m_F.Append(mesh.r",
+   "killed": true,
+   "first_failure": "FAILED: offset -1.0: 24 vertices, 40 faces, 60 edges, closed",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1994_11",
+   "desc": "\\+\\+: for (int i = 0; i < mesh.raw().m_F.Count(); ++i) { -> for (int i = 0; i < mesh.raw().m_F.Count(); --i) {",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1992_12",
+   "desc": " < : for (int i = 0; i < n; ++i) raw.m_V.Append(inner.raw().m_V[i]); -> for (int i = 0; i <= n; ++i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": null
+  },
+  {
+   "id": "0154_1986_13",
+   "desc": "\\b0\\b(?!\\.): if (!(v_in > 0.0) || !(v_in < v_out) || !outer.FindSelfIntersections() -> if (!(v_in > 0.1) || !(v_in < v_out) || !outer.FindSelfIntersections()",
+   "killed": true,
+   "first_failure": "FAILED: thickness 0.9 (inner radius 0.1) is legal",
+   "equivalent": null
+  }
+ ]
+}
