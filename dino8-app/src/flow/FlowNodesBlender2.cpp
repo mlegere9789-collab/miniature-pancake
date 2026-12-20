@@ -582,13 +582,53 @@ void AddMeshOps() {
   }
   {
     NodeDef d; d.name = "Mesh to Points"; d.nick = "Mesh2Pts"; d.category = kCat; d.subcategory = "Mesh";
-    d.description = "Vertices mode: one point at every vertex of the mesh, as a mesh of vertices only (no edges or faces). The Radius and Selection fields and the Edges, Faces and Corners modes are not modelled.";
+    d.description = "Vertices mode: one point at every vertex of the mesh, as a mesh of vertices only (no edges or faces). Normal, Tangent and Rotation give one value per vertex, in vertex order. "
+                    "Normal is the unit vertex normal: the face normals of the faces around the vertex, each weighted by the angle the face has at that vertex, added and made unit length "
+                    "(a vertex with no face, or whose faces cancel out, gets +Z). Tangent is the world X axis made perpendicular to the Normal and unit length (the world Y axis when the Normal is along X). "
+                    "Rotation is the Euler angles in radians (X, Y, Z order, the matrix Rz * Ry * Rx) of the frame whose X axis is the Tangent, Y axis Normal x Tangent and Z axis the Normal. "
+                    "The Radius and Selection fields and the Edges, Faces and Corners modes are not modelled.";
     d.inputs = {In("Mesh", Kind::Mesh)};
-    d.outputs = {Out("Points", Kind::Mesh)};
+    d.outputs = {Out("Points", Kind::Mesh), Out("Normal", Kind::Vector), Out("Tangent", Kind::Vector), Out("Rotation", Kind::Vector)};
     d.eval = [](EvalContext& c) {
       const kernel::Mesh* m = MeshOf(c.In(0));
       if (!m) { c.Fail("Mesh to Points needs a mesh"); return; }
-      c.Out(0, Value::MeshV(PointsMesh(ReadMesh(m->raw()).v)));
+      const MD d0 = ReadMesh(m->raw());
+      std::vector<Vector3d> nrm(d0.v.size(), Vector3d(0, 0, 0));
+      std::vector<std::vector<int>> rings; bool wire = false;
+      if (!PolygonRings(d0, rings, wire)) c.Warn("The faces of the mesh could not be read: every Normal is +Z");
+      else for (const auto& ring : rings) {
+        Vector3d fn(0, 0, 0);
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const Point3d& a = d0.v[static_cast<size_t>(ring[i])];
+          const Point3d& b = d0.v[static_cast<size_t>(ring[(i + 1) % ring.size()])];
+          fn.x += (a.y - b.y) * (a.z + b.z); fn.y += (a.z - b.z) * (a.x + b.x); fn.z += (a.x - b.x) * (a.y + b.y);
+        }
+        if (!fn.Unitize()) continue;
+        for (size_t i = 0; i < ring.size(); ++i) {
+          const Point3d& cur = d0.v[static_cast<size_t>(ring[i])];
+          Vector3d e1 = d0.v[static_cast<size_t>(ring[(i + 1) % ring.size()])] - cur, e2 = d0.v[static_cast<size_t>(ring[(i + ring.size() - 1) % ring.size()])] - cur;
+          if (!e1.Unitize() || !e2.Unitize()) continue;
+          const double ang = std::acos(std::max(-1.0, std::min(1.0, e1.x * e2.x + e1.y * e2.y + e1.z * e2.z)));
+          nrm[static_cast<size_t>(ring[i])] += fn * ang;
+        }
+      }
+      std::vector<Value> nv, tv, rv;
+      for (Vector3d n : nrm) {
+        if (!n.Unitize()) n = Vector3d(0, 0, 1);
+        Vector3d t(1, 0, 0);
+        t -= n * n.x;
+        if (!t.Unitize()) { t = Vector3d(0, 1, 0); t -= n * n.y; t.Unitize(); }
+        const Vector3d b(n.y * t.z - n.z * t.y, n.z * t.x - n.x * t.z, n.x * t.y - n.y * t.x);
+        // The matrix with columns t, b, n: R[row][col].
+        const double r00 = t.x, r10 = t.y, r20 = t.z, r21 = b.z, r22 = n.z, r11 = b.y, r12 = n.y;
+        double ax, by, cz;
+        by = std::atan2(-r20, std::hypot(r21, r22));
+        if (std::fabs(r20) < 1.0 - 1e-12) { ax = std::atan2(r21, r22); cz = std::atan2(r10, r00); }
+        else { cz = 0; ax = std::atan2(-r12, r11); }
+        nv.push_back(Value::Vector(n)); tv.push_back(Value::Vector(t)); rv.push_back(Value::Vector(Vector3d(ax, by, cz)));
+      }
+      c.Out(0, Value::MeshV(PointsMesh(d0.v)));
+      c.OutList(1, nv); c.OutList(2, tv); c.OutList(3, rv);
     };
     r.Add(d);
   }

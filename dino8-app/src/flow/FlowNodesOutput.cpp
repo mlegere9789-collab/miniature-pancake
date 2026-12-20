@@ -17,6 +17,7 @@ void RegisterBlenderNodes2();
 void RegisterBlenderNodes3();
 void RegisterIntersectNodes();
 void RegisterSq6Nodes();
+void RegisterSq11FlowNodes();
 
 namespace {
 
@@ -78,6 +79,7 @@ void RegisterBuiltinNodes() {
   RegisterBlenderNodes3();
   RegisterIntersectNodes();
   RegisterSq6Nodes();
+  RegisterSq11FlowNodes();
   AddDisplay();
   AddOutput();
 }
