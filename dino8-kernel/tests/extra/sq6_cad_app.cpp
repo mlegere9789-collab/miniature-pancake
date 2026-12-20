@@ -292,6 +292,36 @@ D8_EXTRA_TEST(Sq6CadLinearDimensionGeometry) {
   const Seg vl = SegOf(curves[0]), ve0 = SegOf(curves[1]), ve1 = SegOf(curves[2]);
   d8test::Check(okv && Near(len, 4) && text.text == "4" && Near(vl.x0, 12) && Near(vl.y0, 2) && Near(vl.x1, 12) && Near(vl.y1, 6) && Near(ve0.x0, 1) && Near(ve0.x1, 12) && Near(ve0.y1, 2) && Near(ve1.x0, 7) && Near(ve1.y0, 6) && Near(ve1.x1, 12) && Near(ve1.y1, 6),
                 "linear dimension, vertical: dimension line (12,2)-(12,6), value 4, extension lines run sideways to it");
+  // H7 hardening. Each arrowhead points outwards along the dimension line with its base inside it: the head at (1,10) has its base 0.5 along the line at (1.5, 10 -+ 0.15), the head at (7,10) at (6.5, 10 -+ 0.15)
+  // (width 0.3 x the text height 0.5 = 0.15 each side). With the points given right to left, (7,6) then (1,2), the horizontal dimension is the same line and the label is still above it at (4,10.3). In the vertical
+  // dimension the arrowhead at (12,2) has its base 0.5 further along the line at (12 -+ 0.15, 2.5), the label (value 4) is 0.3 to the side of the line middle (12,4) (the side follows the picking direction), and the extension lines
+  // start at the picked points.
+  {
+    curves.clear();
+    BuildLinearDimensionGeometry(Point3d(1, 2, 0), Point3d(7, 6, 0), h, 0.5, curves, text, tags, &len);
+    const Point3d h0 = curves[3].ControlPointAt(0), h1 = curves[3].ControlPointAt(2), g0 = curves[4].ControlPointAt(0), g1 = curves[4].ControlPointAt(2);
+    d8test::Check(Near(h0.x, 1.5) && Near(h1.x, 1.5) && Near(std::fabs(h0.y - 10), 0.15) && Near(std::fabs(h1.y - 10), 0.15) && !Near(h0.y, h1.y) && Near(g0.x, 6.5) && Near(g1.x, 6.5) && Near(std::fabs(g0.y - 10), 0.15) && !Near(g0.y, g1.y) && curves[3].ControlPointCount() == 4,
+                  "linear dimension, horizontal: both arrowheads have their base inside the line, 0.5 from the tip and 0.15 to each side");
+    std::vector<NurbsCurve> rev;
+    DimGlyphSpec rtext;
+    double rlen = 0;
+    const bool okr = BuildLinearDimensionGeometry(Point3d(7, 6, 0), Point3d(1, 2, 0), h, 0.5, rev, rtext, tags, &rlen);
+    const Seg rd = SegOf(rev[0]), re0 = SegOf(rev[1]), re1 = SegOf(rev[2]);
+    d8test::Check(okr && rev.size() == 5 && Near(rlen, 6) && rtext.text == "6" && NearPt(rtext.plane.origin, 4, 10.3) && Near(rd.y0, 10) && Near(rd.y1, 10) && Near(rd.x0, 7) && Near(rd.x1, 1) && Near(re0.x0, 7) && Near(re0.y0, 6) && Near(re0.y1, 10) && Near(re1.x0, 1) && Near(re1.y0, 2) && Near(re1.y1, 10) && NearPt(rev[3].ControlPointAt(1), 7, 10) && NearPt(rev[4].ControlPointAt(1), 1, 10),
+                  "linear dimension, horizontal, points right to left: the same line and value, the label still above the line at (4,10.3)");
+    curves.clear();
+    BuildLinearDimensionGeometry(Point3d(1, 2, 0), Point3d(7, 6, 0), v, 0.5, curves, text, tags, &len);
+    const Point3d va0 = curves[3].ControlPointAt(0), va1 = curves[3].ControlPointAt(2);
+    d8test::Check(NearPt(curves[3].ControlPointAt(1), 12, 2) && NearPt(curves[4].ControlPointAt(1), 12, 6) && Near(va0.y, 2.5) && Near(va1.y, 2.5) && Near(std::fabs(va0.x - 12), 0.15) && !Near(va0.x, va1.x) && Near(std::fabs(text.plane.origin.x - 12), 0.3) && Near(text.plane.origin.y, 4) && Near(text.height, 0.5),
+                  "linear dimension, vertical: arrow tips on the line ends with their bases 0.5 inside, the label 0.3 beside the middle of the line");
+    // A dimension plane that is not the world plane: the plane through (0,0,5) with the same axes (a floor at height 5): the dimension line is on the plane at v = 10 and everything else keeps its z = 5 when the points are on the plane.
+    LinearDimLayout hp = h;
+    hp.plane = ON_Plane(ON_3dPoint(0, 0, 5), ON_xaxis, ON_yaxis);
+    std::vector<NurbsCurve> pc;
+    const bool okp = BuildLinearDimensionGeometry(Point3d(1, 2, 5), Point3d(7, 6, 5), hp, 0.5, pc, text, tags, &len);
+    const Seg pd = SegOf(pc[0]);
+    d8test::Check(okp && Near(len, 6) && Near(pd.x0, 1) && Near(pd.y0, 10) && Near(pd.x1, 7) && Near(pc[0].ControlPointAt(0).z, 5) && NearPt(text.plane.origin, 4, 10.3, 5), "linear dimension: on a plane at height 5 the dimension line and the label stay on that plane");
+  }
   std::vector<NurbsCurve> none;
   d8test::Check(!BuildLinearDimensionGeometry(Point3d(3, 2, 0), Point3d(3, 9, 0), h, 0.5, none, text, tags) && none.empty() && BuildLinearDimensionGeometry(Point3d(3, 2, 0), Point3d(3, 9, 0), v, 0.5, none, text, tags, &len) && Near(len, 7),
                 "linear dimension: two points above each other have no horizontal length (refused) but a vertical one of 7");
@@ -329,6 +359,31 @@ D8_EXTRA_TEST(Sq6CadDimDiameterGeometry) {
   BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, d, 0.5, curves, text, tags, &val, st);
   d8test::Check(two == "D 10.00" && text.text == "D 10.00 mm", "diameter dimension: the style's precision and suffix reach the label");
   d8test::Check(!BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 0, d, 0.5, curves, text, tags) && !BuildRadiusDimensionGeometry(Point3d(2, 3, 0), -1, d, 0.5, curves, text, tags), "diameter dimension: a radius of zero or less is refused");
+  // H7 hardening. The arrowheads of the diameter dimension point outwards on the circle with their bases inside (0.5 along the line, 0.15 to each side): the head at (-3,3) has its base at (-2.5, 3 -+ 0.15), the one at (7,3) at (6.5, 3 -+ 0.15);
+  // the label sits one text height (0.5) beyond the line end: (10.5,3). A direction that is not a unit vector, (3,4), is normalised: the circle points are (2,3) -+ 5 (0.6,0.8) = (-1,-1) and (5,7), the line ends at 8 along it, (6.8,9.4), the label 0.5 further
+  // at (7.1,9.8). A zero direction falls back to the plane's X axis. Without extra length the line ends on the circle at (7,3) and the label is at (7.5,3).
+  {
+    curves.clear();
+    BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, d, 0.5, curves, text, tags, &val);
+    const Point3d a0 = curves[1].ControlPointAt(0), a2 = curves[1].ControlPointAt(2), b0 = curves[2].ControlPointAt(0), b2 = curves[2].ControlPointAt(2);
+    d8test::Check(Near(a0.x, -2.5) && Near(a2.x, -2.5) && Near(std::fabs(a0.y - 3), 0.15) && !Near(a0.y, a2.y) && Near(b0.x, 6.5) && Near(b2.x, 6.5) && Near(std::fabs(b0.y - 3), 0.15) && !Near(b0.y, b2.y) && NearPt(text.plane.origin, 10.5, 3) && Near(text.height, 0.5),
+                  "diameter dimension: both arrowheads point outwards with their bases inside the circle, the label is one text height beyond the line end");
+    RadiusDimLayout slant = d;
+    slant.dir = Vector3d(3, 4, 0);
+    curves.clear();
+    const bool oks = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, slant, 0.5, curves, text, tags, &val);
+    const Seg sl = SegOf(curves[0]);
+    d8test::Check(oks && Near(val, 10) && Near(sl.x0, -1) && Near(sl.y0, -1) && Near(sl.x1, 6.8) && Near(sl.y1, 9.4) && NearPt(curves[1].ControlPointAt(1), -1, -1) && NearPt(curves[2].ControlPointAt(1), 5, 7) && NearPt(text.plane.origin, 7.1, 9.8), "diameter dimension: a direction (3,4) is normalised: circle points (-1,-1) and (5,7), line to (6.8,9.4)");
+    RadiusDimLayout zero_dir = d;
+    zero_dir.dir = Vector3d(0, 0, 0);
+    curves.clear();
+    const bool okz = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, zero_dir, 0.5, curves, text, tags, &val);
+    RadiusDimLayout no_extra = d;
+    no_extra.extra = 0;
+    std::vector<NurbsCurve> ne;
+    const bool okn = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, no_extra, 0.5, ne, text, tags, &val);
+    d8test::Check(okz && Near(SegOf(curves[0]).x0, -3) && Near(SegOf(curves[0]).x1, 10) && NearPt(curves[2].ControlPointAt(1), 7, 3) && okn && Near(SegOf(ne[0]).x0, -3) && Near(SegOf(ne[0]).x1, 7) && NearPt(text.plane.origin, 7.5, 3), "diameter dimension: a zero direction falls back to the X axis; without extra length the line ends on the circle");
+  }
   RadiusDimLayout up = d;
   up.diameter = false;
   up.dir = Vector3d(0, 1, 0);
@@ -363,6 +418,33 @@ D8_EXTRA_TEST(Sq6CadDimRadiusGeometry) {
   const bool oku = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, up, 0.5, curves, text, tags, &val);
   const Seg ru = SegOf(curves[0]);
   d8test::Check(oku && Near(ru.x1, 2) && Near(ru.y1, 11) && NearPt(curves[1].ControlPointAt(1), 2, 8), "radius dimension: a direction that is not a unit vector is normalised (line to (2,11), tip at (2,8))");
+  // H7 hardening. The arrowhead at (7,3) points outwards with its base 0.5 inside at (6.5, 3 -+ 0.15). A direction (3,4,0) is normalised: the circle point is (2,3) + 5 (0.6,0.8) = (5,7), the line runs from the centre to 8 along it,
+  // (6.8,9.4), and the label sits 0.5 further at (7.1,9.8). The dimension line starts at the centre, not on the circle. Without extra length the line ends on the circle at (7,3) and the label is at (7.5,3). A zero direction falls back to the X axis.
+  {
+    curves.clear();
+    BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, r, 0.5, curves, text, tags, &val);
+    const Point3d a0 = curves[1].ControlPointAt(0), a2 = curves[1].ControlPointAt(2);
+    d8test::Check(Near(a0.x, 6.5) && Near(a2.x, 6.5) && Near(std::fabs(a0.y - 3), 0.15) && !Near(a0.y, a2.y) && Near(text.height, 0.5), "radius dimension: the arrowhead points outwards with its base 0.5 inside the circle and 0.15 to each side");
+    RadiusDimLayout slant = r;
+    slant.dir = Vector3d(3, 4, 0);
+    curves.clear();
+    const bool oks = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, slant, 0.5, curves, text, tags, &val);
+    d8test::Check(oks && curves.size() == 2 && Near(val, 5) && Near(SegOf(curves[0]).x0, 2) && Near(SegOf(curves[0]).y0, 3) && Near(SegOf(curves[0]).x1, 6.8) && Near(SegOf(curves[0]).y1, 9.4) && NearPt(curves[1].ControlPointAt(1), 5, 7) && NearPt(text.plane.origin, 7.1, 9.8), "radius dimension: a direction (3,4) gives the circle point (5,7) and the line to (6.8,9.4)");
+    RadiusDimLayout zero_dir = r;
+    zero_dir.dir = Vector3d(0, 0, 0);
+    RadiusDimLayout no_extra = r;
+    no_extra.extra = 0;
+    std::vector<NurbsCurve> zc, nc;
+    const bool okz = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, zero_dir, 0.5, zc, text, tags, &val);
+    const bool okn = BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, no_extra, 0.5, nc, text, tags, &val);
+    d8test::Check(okz && Near(SegOf(zc[0]).x1, 10) && Near(SegOf(zc[0]).y1, 3) && okn && Near(SegOf(nc[0]).x0, 2) && Near(SegOf(nc[0]).x1, 7) && NearPt(text.plane.origin, 7.5, 3), "radius dimension: a zero direction falls back to the X axis; without extra length the line ends on the circle");
+    DimStyleParams ps;
+    ps.precision = 1;
+    ps.suffix = "m";
+    std::vector<NurbsCurve> sc;
+    BuildRadiusDimensionGeometry(Point3d(2, 3, 0), 5, r, 0.5, sc, text, tags, &val, ps);
+    d8test::Check(text.text == "R 5.0 m", "radius dimension: the style's precision and suffix reach the label (R 5.0 m)");
+  }
   const bool big = BuildRadiusDimensionGeometry(Point3d(0, 0, 0), 12.5, r, 0.5, curves, text, tags, &val);
   d8test::Check(big && Near(val, 12.5) && text.text == "R 12.5" && !BuildRadiusDimensionGeometry(Point3d(0, 0, 0), 0, r, 0.5, curves, text, tags), "radius dimension: a radius of 12.5 reads \"R 12.5\"; zero is refused");
 }
@@ -382,6 +464,20 @@ D8_EXTRA_TEST(Sq6CadLspListsDefinitions) {
   in.EvalText("(defun c:Zeta () nil)");
   const auto cmds = in.DefinedSymbols(Interp::SymbolKind::Command), fns = in.DefinedSymbols(Interp::SymbolKind::Function), vars = in.DefinedSymbols(Interp::SymbolKind::Variable);
   d8test::Check(cmds == std::vector<std::string>({"C:HELLO", "C:ZETA"}) && fns == std::vector<std::string>({"ADD2"}) && vars == std::vector<std::string>({"COUNTER", "LABEL"}), "LSP: commands C:HELLO and C:ZETA, function ADD2, variables COUNTER and LABEL");
+  // H7 hardening. The lists are sorted by the upper-case name, not in the order the interpreter keeps them: of a_b, aa and a1 the interpreter holds a1, a_b, aa (lower case, '_' sorts before 'a') but the sorted upper-case
+  // list is A1, AA, A_B ('A' is 0x41 and '_' is 0x5F); of the functions f_x and fx it is FX, F_X. A variable named c:foo is a variable, not a command (a command is a function), and a function c:a with a one-letter name after the prefix is a command.
+  {
+    Interp in2;
+    in2.EvalText("(setq c:foo 5)");
+    in2.EvalText("(defun c:a () 1)");
+    in2.EvalText("(setq a_b 1)");
+    in2.EvalText("(setq aa 2)");
+    in2.EvalText("(setq a1 3)");
+    in2.EvalText("(defun f_x () 1)");
+    in2.EvalText("(defun fx () 1)");
+    d8test::Check(in2.DefinedSymbols(Interp::SymbolKind::Command) == std::vector<std::string>({"C:A"}) && in2.DefinedSymbols(Interp::SymbolKind::Function) == std::vector<std::string>({"FX", "F_X"}) && in2.DefinedSymbols(Interp::SymbolKind::Variable) == std::vector<std::string>({"A1", "AA", "A_B", "C:FOO"}),
+                  "LSP: lists are sorted by the upper-case name (A1, AA, A_B; FX, F_X); a variable c:foo is a variable and a function c:a is a command");
+  }
   in.EvalText("(defun add2 (x) (+ x 3))");
   in.EvalText("(defun counter () 1)");
   const auto fns2 = in.DefinedSymbols(Interp::SymbolKind::Function), vars2 = in.DefinedSymbols(Interp::SymbolKind::Variable);
