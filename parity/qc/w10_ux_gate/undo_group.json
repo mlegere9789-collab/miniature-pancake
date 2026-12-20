@@ -1,0 +1,113 @@
+{
+ "tests": [
+  "extra::Sq10UxUndoStepLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "commit": "df779673a8cda72e790adcbbb1c36ea78ff57afe",
+ "seed": "1",
+ "executed_line_count": 52,
+ "mutants_tried": 49,
+ "killed": 48,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9796,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 192,
+   "function": "dino8::kernel::ux::UndoHistory::Push(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "original": "  return PushResult::Stored;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 17,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::Usage() const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::Trim()": {
+   "killed": 14,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::Push(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)": {
+   "killed": 9,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::SetMaxSteps(int)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::Undo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::Redo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::SetBudget(unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::UndoHistory::UndoLabels[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "undo",
+ "survivors_note": "equivalent: a value-initialised PushResult is Stored"
+}

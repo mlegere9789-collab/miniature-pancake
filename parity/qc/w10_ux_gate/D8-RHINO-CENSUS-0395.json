@@ -1,0 +1,18 @@
+{
+ "row": "D8-RHINO-CENSUS-0395",
+ "group": "quad",
+ "group_file": "parity/qc/w10_ux_gate/quad_group.json",
+ "tests": [
+  "extra::Sq10UxSnapQuadrant"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 55,
+ "killed": 46,
+ "survived": 5,
+ "compile_failed": 4,
+ "kill_rate": 0.902,
+ "seed": "1",
+ "survivors_note": "equivalent: return {} equals std::nullopt; OpenNURBS classification starts every arc at angle 0 so the start angle never changes a result; the comparisons at exactly 2 pi - 1e-9 or 1e-9 never occur"
+}

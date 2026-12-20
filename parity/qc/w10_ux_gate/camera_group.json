@@ -1,0 +1,141 @@
+{
+ "tests": [
+  "extra::Sq10UxViewportLens"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_camera.cpp"
+ ],
+ "commit": "b4bf396649cf305ea66fa5e2d16b25d18c5b620e",
+ "seed": "1",
+ "executed_line_count": 43,
+ "mutants_tried": 48,
+ "killed": 44,
+ "survived": 3,
+ "compile_failed": 1,
+ "kill_rate": 0.9362,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_camera.cpp",
+   "line": 30,
+   "function": "dino8::kernel::ux::ViewLens::SetFromFovDegrees(double)",
+   "original": "  if (!(fov_degrees > 0.0 && fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(fov_degrees > 0.0 && fov_degrees <= 180.0)) return false;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_camera.cpp",
+   "line": 30,
+   "function": "dino8::kernel::ux::ViewLens::SetFromFovDegrees(double)",
+   "original": "  if (!(fov_degrees > 0.0 && fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(fov_degrees > 1.0 && fov_degrees < 180.0)) return false;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0"
+  },
+  {
+   "file": "dino8-kernel/src/ux_camera.cpp",
+   "line": 40,
+   "function": "dino8::kernel::ux::ViewLens::ToText[abi:cxx11]() const",
+   "original": "  for (int digits = 15; digits <= 17; ++digits) {",
+   "mutated": "  for (int digits = 15; digits <= 18; ++digits) {",
+   "operator": "literal-int",
+   "desc": "17 -> 18"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::SetLensMm(double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::SetSensorMm(double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::FovDegrees() const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::SetFromFovDegrees(double)": {
+   "killed": 7,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::ToText[abi:cxx11]() const": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_camera.cpp :: dino8::kernel::ux::ViewLens::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::ViewLens&)": {
+   "killed": 22,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "camera",
+ "survivors_note": "equivalent: an angle of 180 degrees or below 1 degree needs a lens outside 1 to 250 mm, which the range check refuses anyway; 17 digits always read back so a loop bound of 18 is never reached; own mutant V5 (fov 180 accepted) is the same refused-by-range case"
+}

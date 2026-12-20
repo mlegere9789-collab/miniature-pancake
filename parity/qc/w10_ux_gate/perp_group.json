@@ -1,0 +1,182 @@
+{
+ "tests": [
+  "extra::Sq10UxSnapPerpendicular",
+  "extra::Sq10UxSnapPerpendicularEdge"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "commit": "5837d2a14f80639990cef93860bae98975344a69",
+ "seed": "1",
+ "executed_line_count": 60,
+ "mutants_tried": 67,
+ "killed": 52,
+ "survived": 8,
+ "compile_failed": 7,
+ "kill_rate": 0.8667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)",
+   "original": "  if (best == nullptr) return std::nullopt;",
+   "mutated": "  if (best == nullptr) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 130,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ToArc(dino8::kernel::CurveClassification const&, dino8::kernel::ux::(anonymous namespace)::ArcShape&)",
+   "original": "  a.a0 = k.arc.Domain()[0];",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)",
+   "original": "  double d = theta - a.a0;",
+   "mutated": "  double d = theta + a.a0;",
+   "operator": "arith",
+   "desc": "- -> +"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 139,
+   "function": "dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)",
+   "original": "  if (d > kTwoPi - kEps) d = 0.0;          // an angle a rounding error short of the start is the start",
+   "mutated": "  if (d >= kTwoPi - kEps) d = 0.0;          // an angle a rounding error short of the start is the start",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 213,
+   "function": "dino8::kernel::ux::SnapPerpendicular(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, ON_3dPoint, double)",
+   "original": "        if (in_plane.Length() < kEps) continue;",
+   "mutated": "        if (in_plane.Length() <= kEps) continue;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 215,
+   "function": "dino8::kernel::ux::SnapPerpendicular(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, ON_3dPoint, double)",
+   "original": "        for (int side = 0; side < 2; ++side) {",
+   "mutated": "        for (int side = 0; side <= 2; ++side) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 216,
+   "function": "dino8::kernel::ux::SnapPerpendicular(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, ON_3dPoint, double)",
+   "original": "          const double theta = phi + side * 0.5 * kTwoPi;",
+   "mutated": "          const double theta = phi + side * -0.5 * kTwoPi;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 205,
+   "function": "dino8::kernel::ux::SnapPerpendicular(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, ON_3dPoint, double)",
+   "original": "        if (len2 <= 0.0) continue;",
+   "mutated": "        if (len2 < 0.0) continue;",
+   "operator": "relational",
+   "desc": "<= -> <"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 10,
+   "survived": 1,
+   "compile_failed": 7
+  },
+  "relational": {
+   "killed": 8,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 14,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Dist(ON_3dPoint, ON_3dPoint)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::ToArc(dino8::kernel::CurveClassification const&, dino8::kernel::ux::(anonymous namespace)::ArcShape&)": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::OnCircle(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::AngleOf(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, ON_3dVector)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::SnapPerpendicular(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, ON_3dPoint, double)": {
+   "killed": 21,
+   "survived": 4,
+   "compile_failed": 4
+  }
+ },
+ "group": "perp",
+ "survivors_note": "equivalent: return {} equals std::nullopt; start angle always 0 (see quad); comparisons at exactly 2 pi - 1e-9, 1e-9 and a length of 0 (a zero-length edge gives NaN, which never hits); a third loop pass or a negated half turn only repeats a point already listed"
+}

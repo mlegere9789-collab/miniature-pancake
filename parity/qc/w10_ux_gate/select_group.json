@@ -1,0 +1,131 @@
+{
+ "tests": [
+  "extra::Sq10UxSelFilterSurfaces",
+  "extra::Sq10UxSelFilterPolysurfaces",
+  "extra::Sq10UxSelFilterSubDs",
+  "extra::Sq10UxSelFilterControlPoints",
+  "extra::Sq10UxSelFilterPointClouds"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_select.cpp"
+ ],
+ "commit": "fe933e9db3da1be1a353d2e35068d6739f050aa4",
+ "seed": "1",
+ "executed_line_count": 41,
+ "mutants_tried": 42,
+ "killed": 40,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.9524,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_select.cpp",
+   "line": 48,
+   "function": "dino8::kernel::ux::SelectionModel::BoxSelect(double, double, double, double, bool)",
+   "original": "  if (x0 > x1) std::swap(x0, x1);",
+   "mutated": "  if (x0 >= x1) std::swap(x0, x1);",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_select.cpp",
+   "line": 49,
+   "function": "dino8::kernel::ux::SelectionModel::BoxSelect(double, double, double, double, bool)",
+   "original": "  if (y0 > y1) std::swap(y0, y1);",
+   "mutated": "  if (y0 >= y1) std::swap(y0, y1);",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::Add(dino8::kernel::ux::SceneObject)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::Find(int) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::PassesFilters(dino8::kernel::ux::SceneObject const&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::IsVisible(int) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::Pick(std::vector<int, std::allocator<int> > const&)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::InBox(dino8::kernel::ux::SceneObject const&, double, double, double, double, bool) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::BoxSelect(double, double, double, double, bool)": {
+   "killed": 4,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_select.cpp :: dino8::kernel::ux::SelectionModel::HidePermanently(std::vector<int, std::allocator<int> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "select",
+ "survivors_note": "equivalent: swapping two equal corner values is a no-op (> to >=)"
+}

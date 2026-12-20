@@ -1,0 +1,163 @@
+{
+ "tests": [
+  "extra::Sq10UxShortcutExportFile",
+  "extra::Sq10UxShortcutSaveToFile",
+  "extra::Sq10UxShortcutConflictWarning"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "commit": "b4bf396649cf305ea66fa5e2d16b25d18c5b620e",
+ "seed": "1",
+ "executed_line_count": 137,
+ "mutants_tried": 62,
+ "killed": 57,
+ "survived": 3,
+ "compile_failed": 2,
+ "kill_rate": 0.95,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 373,
+   "function": "dino8::kernel::ux::ShortcutMap::Bind(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  return BindResult::Bound;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 387,
+   "function": "dino8::kernel::ux::ShortcutMap::CommandFor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  if (!CanonicalChord(chord, c)) return \"\";",
+   "mutated": "  if (!CanonicalChord(chord, c)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 411,
+   "function": "dino8::kernel::ux::ShortcutMap::SaveFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    out.flush();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 7,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 14,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::LowerAscii(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::CanonicalChord(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::CanonicalChord(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)::{lambda(char)#1}::operator()(char) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::Bind(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::Bind(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::Unbind(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::CommandFor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::ChordsFor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::ToText[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::SaveFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::ImportFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, dino8::kernel::ux::ShortcutMap::ImportReport&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::ShortcutMap::Import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "shortcut",
+ "survivors_note": "equivalent: value-initialised BindResult::Bound and empty string; the explicit flush before the stream is closed"
+}

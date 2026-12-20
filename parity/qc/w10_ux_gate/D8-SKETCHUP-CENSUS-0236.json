@@ -1,0 +1,18 @@
+{
+ "row": "D8-SKETCHUP-CENSUS-0236",
+ "group": "angle",
+ "group_file": "parity/qc/w10_ux_gate/angle_group.json",
+ "tests": [
+  "extra::Sq10UxAngleSnapIncrement"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "mutants_tried": 33,
+ "killed": 32,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9697,
+ "seed": "1",
+ "survivors_note": "equivalent: the line reader returns true with an empty value for a missing key and the parser refuses an empty value anyway"
+}

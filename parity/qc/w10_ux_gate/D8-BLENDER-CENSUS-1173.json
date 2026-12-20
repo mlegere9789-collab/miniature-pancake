@@ -1,0 +1,18 @@
+{
+ "row": "D8-BLENDER-CENSUS-1173",
+ "group": "undo",
+ "group_file": "parity/qc/w10_ux_gate/undo_group.json",
+ "tests": [
+  "extra::Sq10UxUndoStepLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "mutants_tried": 49,
+ "killed": 48,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9796,
+ "seed": "1",
+ "survivors_note": "equivalent: a value-initialised PushResult is Stored"
+}
