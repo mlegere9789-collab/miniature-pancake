@@ -221,6 +221,7 @@ D8_EXTRA_TEST(Sq11FlowPartitionListChunks) {
 // Oracle: the definition (drop the leading indices every branch path starts with), hand-worked:
 //   {0;0;0}[a] {0;0;1}[b] -> {0}[a] {1}[b];   {0;0;0}[a] {0;1;0}[b] -> {0;0}[a] {1;0}[b] (only {0} is shared);   {0}[a] {1}[b] -> unchanged (nothing shared);
 //   {4;2;7}[a] {5;2;8}[b] -> unchanged (a later index that happens to be equal does not count when the first differs);
+//   {5;2;7}[a] {4;2;8}[b] -> unchanged (the first indices differ whichever is larger);
 //   {0;1}[a] {0;1;2}[b] -> {0;1}[a] {2}[b] and {0;1;2}[a] {0;1}[b] -> {2}[a] {0;1}[b] (the shared prefix is {0;1}; a branch whose whole path it is keeps its path, so no branch is left without one);
 //   one branch {2;3}[a b] -> {0}[a b];   {0;1;5}[a] {0;1;7;1}[b] -> {5}[a] {7;1}[b] (different lengths, shared {0;1});   {4;2}[a] {5;2}[b] -> unchanged (the first index differs);
 //   the items and their order never change.
@@ -237,6 +238,7 @@ D8_EXTRA_TEST(Sq11FlowSimplifyTreeCommonPrefix) {
       {{{{0, 1, 5}, {"a"}}, {{0, 1, 7, 1}, {"b"}}}, "{5}[a];{7;1}[b]", "different lengths"},
       {{{{4, 2}, {"a"}}, {{5, 2}, {"b"}}}, "{4;2}[a];{5;2}[b]", "first index differs"},
       {{{{4, 2, 7}, {"a"}}, {{5, 2, 8}, {"b"}}}, "{4;2;7}[a];{5;2;8}[b]", "first index differs, later indices partly equal"},
+      {{{{5, 2, 7}, {"a"}}, {{4, 2, 8}, {"b"}}}, "{5;2;7}[a];{4;2;8}[b]", "first index differs, the later branch has the smaller one"},
       {{{{0, 1}, {"a"}}, {{0, 1, 2}, {"b"}}}, "{0;1}[a];{2}[b]", "a branch whose whole path is the shared prefix keeps its path"},
       {{{{0, 1, 2}, {"a"}}, {{0, 1}, {"b"}}}, "{2}[a];{0;1}[b]", "the shorter branch last"},
       {{{{0, 0, 0}, {"a", "b"}}, {{0, 0, 1}, {"c"}}, {{0, 0, 2}, {"d", "e", "f"}}}, "{0}[a,b];{1}[c];{2}[d,e,f]", "three branches, order of items kept"},
