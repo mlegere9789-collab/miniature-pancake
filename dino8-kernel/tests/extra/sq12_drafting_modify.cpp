@@ -101,6 +101,28 @@ D8_EXTRA_TEST(Sq12DraftingFilletTwoLines) {
   d8test::Check(s12::FilletLines(o, xe, o, ye, 6.0, {5, 0}, {0, 5}).ok && !s12::FilletLines(o, {5, 0}, o, ye, 6.0, {2, 0}, {0, 5}).ok && !s12::FilletLines(o, {5, 0}, o, ye, 5.0, {2, 0}, {0, 5}).ok && s12::FilletLines(o, {5, 0}, o, ye, 4.99, {2, 0}, {0, 5}).ok,
                 "a radius that does not fit on the shorter line (5 long) is refused, 4.99 fits; the longer line alone does not matter");
   d8test::Check(!s12::FilletLines(o, xe, o, {0, 5}, 6.0, {5, 0}, {0, 2}).ok && !s12::FilletLines(o, xe, o, {0, 5}, 5.0, {5, 0}, {0, 2}).ok && s12::FilletLines(o, xe, o, {0, 5}, 4.99, {5, 0}, {0, 2}).ok, "the same when the second line is the short one");
+  // near-parallel lines that run through the crossing point on both sides (the x axis and a line turned by 1e-10 radian about the origin): the two
+  // picked parts point the same way (angle 1e-10 between them) or the opposite way (pi - 1e-10): both are refused; the same lines with the second
+  // pick turned to a proper angle are fine.
+  {
+    const P2 nl0{-10, -1e-9}, nl1{10, 1e-9};
+    d8test::Check(!s12::FilletLines({-10, 0}, xe, nl0, nl1, 1.0, {5, 0}, {5, 5e-10}).ok && !s12::FilletLines({-10, 0}, xe, nl0, nl1, 1.0, {5, 0}, {-5, -5e-10}).ok && !s12::FilletLines({-10, 0}, xe, nl0, nl1, 1.0, {-5, 0}, {5, 5e-10}).ok,
+                  "long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused");
+    d8test::Check(s12::FilletLines({-10, 0}, xe, {0, -10}, ye, 1.0, {5, 0}, {0, 5}).ok, "control: the same call shape with a proper angle is accepted");
+  }
+  // a pick 5e-10 from the crossing point along its line is not 'on the crossing point': it still says which side (positive or negative) is kept
+  f = s12::FilletLines({-10, 0}, xe, {0, -10}, ye, 1.0, {5e-10, 0}, {0, 5});
+  d8test::Check(f.ok && NearP(f.a_end, 1, 0) && NearP(f.b_end, 0, 1) && NearP(f.centre, 1, 1) && NearP(f.a_far, 10, 0), "a pick 5e-10 on the positive side of the crossing keeps the positive part");
+  f = s12::FilletLines({-10, 0}, xe, {0, -10}, ye, 1.0, {-5e-10, 0}, {0, 5});
+  d8test::Check(f.ok && NearP(f.a_end, -1, 0) && NearP(f.centre, -1, 1) && NearP(f.a_far, -10, 0), "a pick 5e-10 on the negative side keeps the negative part");
+  // the arc start of the corner with the picks on the negative sides, turned by -5e-7 degrees about the origin: the start is 0 - 5e-7 = 359.9999995 degrees
+  // (not wrapped to 0: it is 5e-7 degrees below 360, far more than the 1e-9 degree tolerance)
+  {
+    const double ph = -5e-7 * c2::kPi / 180.0, cs = std::cos(ph), sn = std::sin(ph);
+    auto rot = [&](double x, double y) { return P2{cs * x - sn * y, sn * x + cs * y}; };
+    f = s12::FilletLines(rot(-10, 0), rot(10, 0), rot(0, -10), rot(0, 10), 1.0, rot(-5, 0), rot(0, -5));
+    d8test::Check(f.ok && Near(f.arc_start_deg, 359.9999995, 1e-9) && Near(f.arc_sweep_deg, 90, 1e-9), "the arc start 5e-7 degrees below 360 is kept, not wrapped to 0");
+  }
 }
 
 // D8-AUTOCAD-MODIFY-0083 (narrowed): chamfer of two lines by two distances or by a distance and an angle. Distances are measured from the
@@ -183,6 +205,21 @@ D8_EXTRA_TEST(Sq12DraftingChamferTwoLines) {
   d8test::Check(!s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 0, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 180, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 90, {5, 0}, {0, 5}).ok &&
                     !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 100, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 300, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 360, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, -30, {5, 0}, {0, 5}).ok && !s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 89, {5, 0}, {0, 5}).ok && s12::ChamferLinesDistanceAngle(o, xe, o, ye, 1, 80, {5, 0}, {0, 5}).ok,
                 "angle 0, 180, 90, 100, 300, 360 and -30 on a right angle are refused (the chamfer line does not meet the second line or is not a chamfer); 89 gives d2 = tan 89 = 57.3, longer than the 10 long line; 80 gives 5.67 and is fine");
+  // near-parallel long lines (1e-10 radian apart): the picked parts pointing the same way or the opposite way are refused
+  {
+    const P2 nl0{-10, -1e-9}, nl1{10, 1e-9};
+    d8test::Check(!s12::ChamferLinesDistances({-10, 0}, xe, nl0, nl1, 1, 1, {5, 0}, {5, 5e-10}).ok && !s12::ChamferLinesDistances({-10, 0}, xe, nl0, nl1, 1, 1, {5, 0}, {-5, -5e-10}).ok && !s12::ChamferLinesDistances({-10, 0}, xe, nl0, nl1, 1, 1, {-5, 0}, {5, 5e-10}).ok,
+                  "long lines 1e-10 radian apart: picked parts pointing the same way or the opposite way are refused");
+  }
+  // a pick 5e-10 from the crossing point along its line still says which side is kept
+  c = s12::ChamferLinesDistances({-10, 0}, xe, {0, -10}, ye, 2, 3, {5e-10, 0}, {0, 5});
+  d8test::Check(c.ok && NearP(c.a_end, 2, 0) && NearP(c.b_end, 0, 3), "a pick 5e-10 on the positive side keeps the positive part");
+  c = s12::ChamferLinesDistances({-10, 0}, xe, {0, -10}, ye, 2, 3, {-5e-10, 0}, {0, 5});
+  d8test::Check(c.ok && NearP(c.a_end, -2, 0) && NearP(c.b_end, 0, 3), "a pick 5e-10 on the negative side keeps the negative part");
+  // an angle that leaves the chamfer line almost parallel to the second line is still a chamfer: theta 90, alpha = 90 degrees - 5e-7 radian:
+  // d2 = d1 sin(alpha) / sin(theta + alpha) = cos(5e-7) / sin(5e-7) = 1 / tan(5e-7), 2e6 to 1e-6 relative (the second line is 1e7 long)
+  c = s12::ChamferLinesDistanceAngle(o, xe, o, {0, 1e7}, 1, 90.0 - 5e-7 * 180.0 / c2::kPi, {5, 0}, {0, 5});
+  d8test::Check(c.ok && NearP(c.a_end, 1, 0) && Near(c.b_end.x, 0) && Near(c.b_end.y / 2e6, 1.0, 1e-8), "a nearly parallel chamfer line (angle 5e-7 radian short of the second line) is accepted: second distance 1 / tan(5e-7) = 2e6");
 }
 
 // D8-AUTOCAD-BLOCK-0117 (narrowed): the scale action of a dynamic block with a linear or polar parameter (the offset of every point from the
