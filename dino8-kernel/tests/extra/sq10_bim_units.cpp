@@ -43,6 +43,9 @@ D8_EXTRA_TEST(Sq10BimUnitFormatRoundingSymbolZerosSign) {
   d8test::Check(FormatValue(Quantity::Currency, 5.0, Fm("usd", 2, 0.0, true, false, true)) == "+$5.00" && FormatValue(Quantity::Slope, 0.02, Fm("percent", 2, 0.0, true, false, true)) == "+2.00%", "sign: +$5.00 for a currency and +2.00% for a slope");
   d8test::Check(FormatValue(Quantity::Slope, 0.02, Fm("ratio", 0)) == "1:50" && FormatValue(Quantity::Slope, 0.25, Fm("rise12", 0, 0.0, true, false, true)) == "+3:12", "slope: 2 percent reads 1:50, a rise of 3 per 12 reads +3:12 with the sign");
 
+  // Slope notations: 0.5 rise per run is 26.57 degrees (atan 0.5 = 26.565), 1:2 as a ratio, 50 percent, 6:12; 100 percent is 1:1, 25 percent is 1:4; a level slope has no ratio.
+  d8test::Check(FormatValue(Quantity::Slope, 0.5, Fm("degrees", 2)) == "26.57\xC2\xB0" && FormatValue(Quantity::Slope, 0.5, Fm("ratio", 0)) == "1:2" && FormatValue(Quantity::Slope, 0.5, Fm("percent", 1)) == "50.0%" && FormatValue(Quantity::Slope, 0.5, Fm("rise12", 0)) == "6:12", "slope: 0.5 is 26.57 degrees, 1:2, 50.0 %, 6:12");
+  d8test::Check(FormatValue(Quantity::Slope, 1.0, Fm("ratio", 0)) == "1:1" && FormatValue(Quantity::Slope, 0.25, Fm("ratio", 0)) == "1:4" && FormatValue(Quantity::Slope, 0.0, Fm("ratio", 0)) == "level" && FormatValue(Quantity::Slope, 0.0, Fm("percent", 2)) == "0.00%" && DisplayValue(Quantity::Slope, 0.0, Fm("ratio", 0)) == 0.0, "slope: 100 percent is 1:1, 25 percent is 1:4, a level slope has no ratio and reads level, 0.00 %");
   UnitSettings u;
   d8test::Check(u.Set(Quantity::Length, Fm("ft", 2)) && u.Show(Quantity::Length, 3.048) == "10.00 ft", "settings: the length format can be set to feet");
   d8test::Check(u.Show(Quantity::Area, 10.0) == "10.00 m2" && u.Show(Quantity::Volume, 2.0) == "2.00 m3" && u.Show(Quantity::Angle, 3.14159265358979323846) == "180.00\xC2\xB0", "settings: the other quantities keep their own formats");
