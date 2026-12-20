@@ -242,6 +242,28 @@ D8_EXTRA_TEST(Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes) {
     d8test::Check(big_in && small_in && Near(SignedVolume(in), -1008.0, 1e-3), "inside: both boxes look inward, total volume -1008");
   }
   {
+    // an open pyramid (square base missing, triangles written (c_i, c_i+1, apex) so that only their first edge is a naked one) wound inward: it has no
+    // inside, so Outside leaves it as it is; written outward, Inside reverses it
+    Mesh pyr;
+    const float c[5][3] = {{1, 1, 0}, {-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {0, 0, 1}};
+    for (const auto& q : c) pyr.raw().m_V.Append(ON_3fPoint(q[0], q[1], q[2]));
+    Mesh pyr_in = pyr;
+    for (int i = 0; i < 4; ++i) {
+      AddTri(pyr, i, (i + 1) % 4, 4);
+      AddTri(pyr_in, (i + 1) % 4, i, 4);
+    }
+    d8test::Check(SignedVolume(pyr) > 0.0 && SignedVolume(pyr_in) < 0.0 && NakedLoopCount(pyr) == 1, "fixture: an open pyramid, outward and inward");
+    d8test::Check(SameFaces(RecalculateNormals(pyr_in, false), pyr_in) && SameFaces(RecalculateNormals(pyr, false), pyr), "an open pyramid has no outside: Outside leaves it as it is, whichever way it is wound");
+    d8test::Check(SameFaces(RecalculateNormals(pyr, true), pyr_in) || Near(SignedVolume(RecalculateNormals(pyr, true)), -SignedVolume(pyr), 1e-5), "Inside reverses the open pyramid");
+  }
+  {
+    // cached normals are dropped by the operator
+    Mesh box = QuadBox(0, 0, 0, 10, 10, 10);
+    FlipFace(box, 2);
+    box.raw().ComputeFaceNormals();
+    d8test::Check(box.raw().HasFaceNormals() && !RecalculateNormals(box, false).raw().HasFaceNormals(), "the result carries no stale face normals");
+  }
+  {
     // volumes far below 1: the sign of the volume decides, not its size
     Mesh tiny = QuadBox(0, 0, 0, 0.1, 0.1, 0.1);
     d8test::Check(Near(SignedVolume(tiny), 0.001, 1e-6), "fixture: a 0.1 box has volume 0.001");

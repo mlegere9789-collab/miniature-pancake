@@ -147,6 +147,11 @@ D8_EXTRA_TEST(Sq10MeshFlipSelectedFacesOnly) {
   AddQuad(mixed, 0, 1, 2, 3);
   const Mesh t = FlipFaces(mixed, {0});
   d8test::Check(CornerCount(t.raw().m_F[0]) == 3 && CyclicEqual(Ring(t, 0), {0, 2, 1}) && !CyclicEqual(Ring(t, 0), {0, 1, 2}) && Ring(t, 1) == Ring(mixed, 1), "a triangle stays a triangle with its corners reversed (0 2 1 as a cycle); the quad is untouched");
+  {
+    Mesh cached = box;
+    cached.raw().ComputeFaceNormals();
+    d8test::Check(cached.raw().HasFaceNormals() && !FlipFaces(cached, {1}).raw().HasFaceNormals(), "the result carries no stale face normals");
+  }
   d8test::Check(Throws([&] { (void)FlipFaces(box, {6}); }) && Throws([&] { (void)FlipFaces(box, {-1}); }), "a face index out of range is refused");
 }
 

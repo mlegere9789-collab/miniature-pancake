@@ -298,7 +298,7 @@ Mesh MakeTorusMeshFromExteriorInterior(int major_segments, int minor_segments, d
 // Recalculate Normals: every group of faces that touch along manifold (two-face) edges is made consistent (a face that walks a shared edge the same way as its
 // neighbour is reversed; the lowest-numbered face of a group keeps its direction). A group that is a closed manifold is then reversed as a whole when needed so that its
 // signed volume is positive (`inside` false: normals point outwards) or negative (`inside` true: normals point into the solid). A group that is open is only made
-// consistent: it has no inside, so for it `inside` reverses the consistent result (each open group is flipped as a whole). Vertices and the order of the faces are kept.
+// consistent: it has no inside, so for it `inside` reverses the consistent result (each open group is flipped as a whole). Vertices and the order of the faces are kept; cached normals of the result are dropped.
 Mesh RecalculateNormals(const Mesh& mesh, bool inside = false);
 
 // Fill Holes with its Sides limit: every boundary loop of the mesh with at most `max_sides` edges is closed by one polygon wound against the faces that border the hole
@@ -335,7 +335,7 @@ std::vector<int> InteriorMeshFaces(const Mesh& mesh);
 
 // Flip Normals on a selection: the corner order of every listed face is reversed exactly as Mesh::FlipNormals does for the whole mesh (a quad 0 1 2 3 becomes 3 2 1 0,
 // a triangle 0 1 2 becomes 2 1 0), all other faces
-// and all vertices are unchanged. A face listed twice is reversed once. An empty list changes nothing. Throws std::invalid_argument for an index out of range.
+// and all vertices are unchanged. A face listed twice is reversed once. An empty list changes nothing. Cached normals of the result are dropped. Throws std::invalid_argument for an index out of range.
 Mesh FlipFaces(const Mesh& mesh, const std::vector<int>& faces);
 
 // Shrink/Fatten with per-vertex weights and the even-thickness option: vertex i moves along its vertex normal n_i (the unit sum of the area-weighted normals of the faces

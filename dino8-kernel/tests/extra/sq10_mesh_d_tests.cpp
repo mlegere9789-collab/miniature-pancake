@@ -62,6 +62,30 @@ D8_EXTRA_TEST(Sq10MeshSolidMassPropertiesFollowTheTextbookClosedForms) {
     d8test::Check(Near(t.principal_moments[0], 26.0, 1e-3) && Near(t.principal_moments[1], 40.0, 1e-3) && Near(t.principal_moments[2], 50.0, 1e-3), "turned box: principal moments 26, 40, 50");
     d8test::Check(Near(t.radii_of_gyration[2], std::sqrt(50.0 / 24.0), 1e-5), "turned box: largest radius of gyration sqrt(50/24)");
   }
+  for (int about = 0; about < 2; ++about) {
+    // the same box turned by 45 degrees about x (then centroidal Ixy = Ixz = 0, Iyz = V (b^2 - c^2)/24 = -7, Ixx 50, Iyy = Izz = 33; origin products Ixy -48, Ixz 120,
+    // Iyz -7 - 240 = -247, origin moments 746, 657, 153) or about y (Ixz = V (c^2 - a^2)/24 = +12, Ixx = Izz = 38, Iyy 40; origin products Ixy -48, Ixz 12 + 120 = 132,
+    // Iyz -240, origin moments 734, 664, 158); both keep the principal moments 26, 40, 50
+    Mesh turned = QuadBox(-1, -1.5, -2, 1, 1.5, 2);
+    const double c45 = std::cos(kPi / 4.0), s45 = std::sin(kPi / 4.0);
+    for (int i = 0; i < turned.raw().m_V.Count(); ++i) {
+      const ON_3fPoint q = turned.raw().m_V[i];
+      if (about == 0) turned.raw().m_V[i] = ON_3fPoint(float(1.0 + q.x), float(-2.0 + q.y * c45 - q.z * s45), float(5.0 + q.y * s45 + q.z * c45));
+      else turned.raw().m_V[i] = ON_3fPoint(float(1.0 + q.x * c45 + q.z * s45), float(-2.0 + q.y), float(5.0 - q.x * s45 + q.z * c45));
+    }
+    const MassProperties t = turned.VolumeMassProperties();
+    const double want_c[2][6] = {{50, 33, 33, 0, 0, -7}, {38, 40, 38, 0, 12, 0}};         // ixx iyy izz ixy ixz iyz about the centroid
+    const double want_o[2][6] = {{746, 657, 153, -48, 120, -247}, {734, 664, 158, -48, 132, -240}};
+    const double got_c[6] = {t.ixx, t.iyy, t.izz, t.ixy, t.ixz, t.iyz}, got_o[6] = {t.ixx_origin, t.iyy_origin, t.izz_origin, t.ixy_origin, t.ixz_origin, t.iyz_origin};
+    bool ok_c = true, ok_o = true;
+    for (int k = 0; k < 6; ++k) {
+      ok_c = ok_c && Near(got_c[k], want_c[about][k], 2e-3);
+      ok_o = ok_o && Near(got_o[k], want_o[about][k], 2e-2);
+    }
+    d8test::Check(ok_c, about == 0 ? "box turned about x: centroidal moments 50, 33, 33 and products 0, 0, -7" : "box turned about y: centroidal moments 38, 40, 38 and products 0, 12, 0");
+    d8test::Check(ok_o, about == 0 ? "box turned about x: origin moments 746, 657, 153 and products -48, 120, -247" : "box turned about y: origin moments 734, 664, 158 and products -48, 132, -240");
+    d8test::Check(Near(t.principal_moments[0], 26.0, 1e-3) && Near(t.principal_moments[1], 40.0, 1e-3) && Near(t.principal_moments[2], 50.0, 1e-3), "turned box: principal moments 26, 40, 50");
+  }
   bool inside_out = false;
   try { (void)box.FlipNormals().VolumeMassProperties(); } catch (const std::invalid_argument&) { inside_out = true; }
   d8test::Check(inside_out, "an inside-out solid is refused (every moment would be negated)");
