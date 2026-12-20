@@ -272,6 +272,17 @@ D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
     run(line, 0.01, 0, 0, 9.99, &got, &count, &ok);
     Chk(ok && got.size() == 3 && std::fabs(got[1].x - 5) < 1e-12, "Max Length 9.99 on the length-10 line: one split at 5");
   }
+  {  // Max Length measures the true chord length in space: the line (0,0,0)-(3,4,12) is 13 long (3-4-12-13 box diagonal); Max Length 7 halves it once (6.5 each) at (1.5,2,6),
+     // 6.5 is not above 6.5, 6.4 halves again (3.25 each, 4 segments); an x-only or xy-only measure (3 or 5) would leave a single segment at 7 and 6.4
+    const Value diag = PolyCrv({ON_3dPoint(0, 0, 0), ON_3dPoint(3, 4, 12)});
+    std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
+    run(diag, 0.01, 0, 0, 7, &got, &count, &ok);
+    Chk(ok && got.size() == 3 && count == 2 && got[1].DistanceTo(ON_3dPoint(1.5, 2, 6)) < 1e-12, "Max Length 7 on the 13-long space diagonal: one split at (1.5, 2, 6)");
+    run(diag, 0.01, 0, 0, 6.5, &got, &count, &ok);
+    Chk(ok && got.size() == 3, "Max Length 6.5: halves of exactly 6.5 are not split again");
+    run(diag, 0.01, 0, 0, 6.4, &got, &count, &ok);
+    Chk(ok && got.size() == 5 && count == 4 && got[1].DistanceTo(ON_3dPoint(0.75, 1, 3)) < 1e-12, "Max Length 6.4: four segments, the first vertex at (0.75, 1, 3)");
+  }
   {  // Min Length
     std::vector<ON_3dPoint> got; double count = 0; bool ok = false;
     run(par, 1e-9, 0, 0.3, 0, &got, &count, &ok);
@@ -424,6 +435,16 @@ D8_EXTRA_TEST(Sq11FlowCurveToPolylineTolerances) {
       bool ok = true;
       run(par, b.tol, b.ang, b.minl, b.maxl, nullptr, nullptr, &ok);
       Chk(!ok, std::string("Curve to Polyline flags ") + b.why + " and gives no output");
+    }
+    {  // a straight line has zero deviation, so only the rule itself can refuse Tolerance 0 and a negative Tolerance
+      const Value line = PolyCrv({ON_3dPoint(0, 0, 0), ON_3dPoint(10, 0, 0)});
+      bool ok = true;
+      run(line, 0, 0, 0, 0, nullptr, nullptr, &ok);
+      Chk(!ok, "Tolerance 0 is flagged even when the curve is a straight line");
+      run(line, -0.5, 0, 0, 0, nullptr, nullptr, &ok);
+      Chk(!ok, "a negative Tolerance is flagged even when the curve is a straight line");
+      run(line, 0.01, 0, -0.5, 0, nullptr, nullptr, &ok);
+      Chk(!ok, "a negative Min Length is flagged even when the curve is a straight line");
     }
     Rig r("Curve to Polyline");
     r.Set(0, N(3));
