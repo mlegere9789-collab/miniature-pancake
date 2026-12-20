@@ -451,8 +451,8 @@ D8_EXTRA_TEST(Sq12InteropIgesUnitsAndRead) {
     g[2] = "9Ha,b;c,d e";
     g[3] = "5H;;;,,";
     NurbsCurve c3;
-    const std::string rec = "126, 3, 3, 0, 0, 1, 0, 0, 0, 0, 0, 1.0D+00, 1, 1, 1, 1, 1, 1, 1, 0.D0, 0.D0, 0, 1.0D0, 2, 0, 3, 2, 1, 4., 0., 1, 0., 1., 0., 0., 0.;";
-    d8test::Check(LoadIn(MakeIges(g, {{126, rec}}), c3, UnitSystem::Millimeters) && c3.raw().CVCount() == 4 && NearAbs(c3.raw().CV(1)[0], 1, 1e-12) && NearAbs(c3.raw().CV(1)[1], 2, 1e-12) && NearAbs(c3.raw().CV(3)[0], 4, 1e-12),
+    const std::string rec = "126, 3, 3, 0, 0, 1, 0, 0, 0, 0, 0, 1.0D+00, 1, 1, 1, 1, 1, 1, 1, 0.D0, 0.D0, 0, 1.0D0, 2, 0, 0.3D1, 2, 1, 4., 0., 1, 0., 1., 0., 0., 0.;";
+    d8test::Check(LoadIn(MakeIges(g, {{126, rec}}), c3, UnitSystem::Millimeters) && c3.raw().CVCount() == 4 && NearAbs(c3.raw().CV(1)[0], 1, 1e-12) && NearAbs(c3.raw().CV(1)[1], 2, 1e-12) && NearAbs(c3.raw().CV(2)[0], 3, 1e-12) && NearAbs(c3.raw().CV(3)[0], 4, 1e-12),
                   "iges r1: Hollerith strings holding delimiters, D exponents, integers where reals go and blanks before fields are read");
     // A 110 line entity before the curve is skipped, and the record spans several P lines (width 20).
     NurbsCurve c4;
@@ -511,8 +511,27 @@ D8_EXTRA_TEST(Sq12InteropIgesUnitsAndRead) {
     bad(MakeIges(mm, {{126, "126,3,3,0,0,1,0,0.,0.,0.;"}}), "iges f1: a record with only three of the eight knots is refused");
     bad(MakeIges(mm, {{126, "126,3,0,0,0,1,0,0.,0.,0.,0.,1.,1.,1.,1.,1.,1.,1.,1.,0.,0.,0.,1.,2.,0.,3.,2.,1.,4.,0.,1.,0.,1.,0.,0.,0.;"}}), "iges f1: degree 0 is refused");
     bad(MakeIges(mm, {{126, "126,-1,3,0,0,1,0,0.;"}}), "iges f1: K = -1 is refused");
-    bad(MakeIges(mm, {{126, "126,100001,3,0,0,1,0,0.;"}}), "iges f1: K = 100001 is refused");
-    bad(MakeIges(mm, {{126, "126,3,1001,0,0,1,0,0.;"}}), "iges f1: M = 1001 is refused");
+    // Records long enough for their K and M, so that only the range limits can refuse them: a Bezier of degree M with K = M, and a cubic with K control points.
+    auto bezier = [](int M) {
+      std::string r = "126," + std::to_string(M) + "," + std::to_string(M) + ",0,0,1,0,";
+      for (int i = 0; i <= M; ++i) r += "0.,";
+      for (int i = 0; i <= M; ++i) r += "1.,";
+      for (int i = 0; i <= M; ++i) r += "1.,";
+      for (int i = 0; i <= M; ++i) r += std::to_string(i) + ".,0.,0.,";
+      return r + "0.,1.,0.,0.,0.;";
+    };
+    { NurbsCurve c; d8test::Check(LoadIn(MakeIges(mm, {{126, bezier(1000)}}), c, UnitSystem::None) && c.raw().Degree() == 1000 && c.raw().CVCount() == 1001, "iges f1: degree 1000 with 1001 control points is accepted (negative control)"); }
+    bad(MakeIges(mm, {{126, bezier(1001)}}), "iges f1: a complete record of degree 1001 is refused (M above 1000)");
+    auto many = [](int count) {  // a cubic with `count` control points: K = count - 1, knots clamped, weights 1
+      std::string r = "126," + std::to_string(count - 1) + ",3,0,0,1,0,0.,0.,0.,0.,";
+      for (int i = 1; i < count - 3; ++i) r += std::to_string(i) + ".,";
+      r += std::to_string(count - 3) + ".," + std::to_string(count - 3) + ".," + std::to_string(count - 3) + ".," + std::to_string(count - 3) + ".,";
+      for (int i = 0; i < count; ++i) r += "1.,";
+      for (int i = 0; i < count; ++i) r += std::to_string(i) + ".,0.,0.,";
+      return r + "0.,1.,0.,0.,0.;";
+    };
+    { NurbsCurve c; d8test::Check(LoadIn(MakeIges(mm, {{126, many(100001)}}), c, UnitSystem::None) && c.raw().CVCount() == 100001, "iges f1: 100001 control points (K = 100000) are accepted (negative control)"); }
+    bad(MakeIges(mm, {{126, many(100002)}}), "iges f1: a complete record with 100002 control points (K = 100001) is refused");
     { NurbsCurve c; std::string err; d8test::Check(NurbsCurve::LoadIges((std::filesystem::temp_directory_path() / "d8_missing_sq12.igs").string(), c, UnitSystem::None, nullptr, &err) == Result::Failed && !err.empty(), "iges f1: a missing file fails with a message"); }
   }
 }
