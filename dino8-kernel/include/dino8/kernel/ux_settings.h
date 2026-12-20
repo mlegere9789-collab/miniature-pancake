@@ -148,7 +148,8 @@ class ShortcutMap {
 
   std::string ToText() const;     // one "chord=command" per line, sorted by chord, ends with a newline
   // Writes ToText() to the file at `path`, replacing whatever was there (nothing of the old content is left). False if the file cannot be written.
-  // The text goes to a temporary file next to it first, so a failed write never leaves a half-written shortcuts file.
+  // The text goes to the temporary file <path>.tmp first and replaces the file only when it was written completely, so a failed save leaves the old
+  // file as it was and no temporary file behind.
   bool SaveFile(const std::string& path) const;
   struct ImportReport {
     int bound = 0;                // lines that added a binding

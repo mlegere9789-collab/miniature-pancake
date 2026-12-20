@@ -43,7 +43,7 @@ std::optional<SnapHit> SnapToCurveCentres(const std::vector<NurbsCurve>& curves,
 // Snap to quadrant points: on every circle and arc (a segment of a curve) the points at 0, 90, 180 and 270 degrees measured from `ref_x`, the
 // reference x direction (the construction plane's x axis; default world x) projected into the plane of the circle. detail k is the point at
 // k x 90 degrees, counter-clockwise about the circle's own normal as the curve is traced. A circle has all four; an arc only those that lie on it
-// (its end points included). If `ref_x` is perpendicular to the plane of a circle, its world y direction is used instead.
+// (its end points included). If `ref_x` is perpendicular to the plane of a circle, the circle's own x axis (towards its start) is used instead.
 std::optional<SnapHit> SnapToQuadrants(const std::vector<NurbsCurve>& curves, Point3d cursor, double radius, ON_3dVector ref_x = ON_3dVector(1, 0, 0));
 // Snap to midpoints: the middle of every segment of every curve (a line or one edge of a polyline: halfway between its ends; an arc: half the
 // sweep; a circle: the point opposite its start; other segments: halfway along their length).

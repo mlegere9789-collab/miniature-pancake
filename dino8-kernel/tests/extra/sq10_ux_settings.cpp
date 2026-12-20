@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -223,6 +224,17 @@ D8_EXTRA_TEST(Sq10UxShortcutExportFile) {
   d8test::Check(empty.SaveFile(path) && Exists(path) && ReadAll(path).empty(), "an empty map is saved as an empty file");
   // A path in a directory that does not exist cannot be written: false, nothing created.
   d8test::Check(!m.SaveFile("sq10_no_such_dir/sub/shortcuts.txt") && !Exists("sq10_no_such_dir/sub/shortcuts.txt") && !Exists("sq10_no_such_dir/sub/shortcuts.txt.tmp"), "a path in a missing directory is refused and no file appears");
+  // A write that cannot be completed leaves the existing file as it was: here the temporary file next to it (<path>.tmp) cannot be created because a directory has that name.
+  WriteAll(path, "OLD=Old command\n");
+  std::filesystem::create_directory(path + ".tmp");
+  d8test::Check(!m.SaveFile(path) && ReadAll(path) == "OLD=Old command\n", "a save that fails leaves the old file exactly as it was");
+  std::filesystem::remove(path + ".tmp");
+  // Saving onto a path that is a directory fails, and no temporary file is left behind.
+  const std::string dir = "sq10_ux_shortcuts_dir";
+  std::filesystem::create_directory(dir);
+  d8test::Check(!m.SaveFile(dir) && std::filesystem::is_directory(dir) && !Exists(dir + ".tmp"), "saving onto a directory fails and leaves no temporary file");
+  std::filesystem::remove(dir);
+  d8test::Check(m.SaveFile(path) && ReadAll(path) == want, "after the failures the same save works again");
   // UTF-8 command names survive byte for byte.
   ShortcutMap u;
   u.Bind("ctrl+u", "Ansicht: Gr\xC3\xB6\xC3\x9F" "e \xE2\x82\xAC");

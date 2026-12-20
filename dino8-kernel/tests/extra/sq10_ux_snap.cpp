@@ -41,6 +41,14 @@ NurbsCurve CircleXY(Point3d c, double r, double seam = 0.0) { return ArcXY(c, r,
 const double kPi = std::acos(-1.0);
 const double kS2 = std::sqrt(2.0);
 
+// An outline: the line (0,0,0)-(4,0,0) followed by the quarter arc about (4, 3, 0), radius 3, from (4, 0, 0) (-90 degrees) to (7, 3, 0) (0 degrees).
+// Its segments are the line (index 0) and the arc (index 1).
+NurbsCurve Outline() {
+  NurbsCurve j = Line(Point3d(0, 0, 0), Point3d(4, 0, 0));
+  j.Join(ArcXY(Point3d(4, 3, 0), 3.0, -std::acos(-1.0) / 2, std::acos(-1.0) / 2));
+  return j;
+}
+
 // ---------------------------------------------------------------------------------------------------------------------------------
 // D8-RHINO-CENSUS-0395: the Quad object snap.
 D8_EXTRA_TEST(Sq10UxSnapQuadrant) {
@@ -103,6 +111,21 @@ D8_EXTRA_TEST(Sq10UxSnapQuadrant) {
   d8test::Check(h && h->detail == 0 && NearP(h->point, 14, 0, 0, 1e-9), "an arc from -45 to 45 degrees has quadrant 0 at (14, 0, 0)");
   d8test::Check(!SnapToQuadrants({across}, Point3d(10, 4, 0), 1.0) && !SnapToQuadrants({across}, Point3d(10, -4, 0), 1.0), "and none of the others");
   // An arc between two quadrants (100 to 170 degrees) has none.
+  // Rounding at the ends of an arc: a reference direction 1e-12 radians clockwise or counter-clockwise of x still finds the quadrant at the start and at the end.
+  const NurbsCurve short_arc = ArcXY(Point3d(10, 0, 0), 4.0, 0.0, 0.5);   // from 0 to 0.5 radian: sweep below 1
+  h = SnapToQuadrants({short_arc}, Point3d(14, 0.0, 0), 0.1, ON_3dVector(1, -1e-12, 0));
+  d8test::Check(h && h->detail == 0 && NearP(h->point, 14, 0, 0, 1e-9), "a reference direction 1e-12 radians below x still finds the quadrant at the start of an arc from 0 to 0.5 radian");
+  d8test::Check(!SnapToQuadrants({short_arc}, Point3d(14, 0.0, 0), 0.1, ON_3dVector(1, -1e-3, 0)), "but a reference direction 1e-3 radians below x puts that quadrant before the arc: none");
+  h = SnapToQuadrants({quarter}, Point3d(10, 4.0, 0), 0.1, ON_3dVector(1, 1e-12, 0));
+  d8test::Check(h && h->detail == 1 && NearP(h->point, 10, 4, 0, 1e-9), "and 1e-12 radians above x still finds the quadrant at its end");
+  // The outline (line, then quarter arc about (4, 3) from -90 to 0 degrees): quadrants 0 at (7, 3, 0) (the arc's end) and 3 at (4, 0, 0) (its start).
+  const NurbsCurve outline = Outline();
+  h = SnapToQuadrants({outline}, Point3d(7.1, 3.1, 0), 0.5);
+  d8test::Check(h && h->detail == 0 && NearP(h->point, 7, 3, 0, 1e-9), "the arc inside an outline has quadrant 0 at (7, 3, 0)");
+  h = SnapToQuadrants({outline}, Point3d(4.0, 0.1, 0), 0.5);
+  d8test::Check(h && h->detail == 3 && NearP(h->point, 4, 0, 0, 1e-9), "and quadrant 3 at (4, 0, 0), where the line meets it");
+  d8test::Check(!SnapToQuadrants({outline}, Point3d(0, 0, 0), 3.9) && !SnapToQuadrants({outline}, Point3d(4, 6, 0), 4.2), "but none at the line's far end or at the top (4, 6, 0) of the full circle");
+
   const NurbsCurve between = ArcXY(Point3d(10, 0, 0), 4.0, 100.0 * kPi / 180.0, 70.0 * kPi / 180.0);
   d8test::Check(!SnapToQuadrants({between}, Point3d(10, 4, 0), 50.0) && !SnapToQuadrants({between}, Point3d(6, 0, 0), 50.0), "an arc from 100 to 170 degrees has no quadrant point at any radius");
   // A three-quarter arc from 0 to 270 degrees has all four (270 is its end).
@@ -115,12 +138,16 @@ D8_EXTRA_TEST(Sq10UxSnapQuadrant) {
   d8test::Check(h && h->detail == 1 && NearP(h->point, 0, 0, 3), "a circle in the xz plane has quadrant 1 at (0, 0, 3)");
   h = SnapToQuadrants({xz}, Point3d(-3.1, 0, 0), 0.5);
   d8test::Check(h && h->detail == 2 && NearP(h->point, -3, 0, 0), "and quadrant 2 at (-3, 0, 0)");
-  // A circle in the yz plane is perpendicular to the reference x: the world y direction is used: points (0,3,0) (0,0,3) (0,-3,0) (0,0,-3) from y.
+  // A circle in the yz plane is perpendicular to the reference x: its own x axis (here world y) is used: points (0,3,0) (0,0,3) (0,-3,0) (0,0,-3).
   const NurbsCurve yz = Arc(Point3d(0, 0, 0), ON_3dVector(0, 1, 0), ON_3dVector(0, 0, 1), 3.0, 2 * kPi);
   h = SnapToQuadrants({yz}, Point3d(0, 3.05, 0), 0.2);
-  d8test::Check(h && h->detail == 0 && NearP(h->point, 0, 3, 0), "a circle in the yz plane (perpendicular to the reference x) measures from world y: quadrant 0 at (0, 3, 0)");
+  d8test::Check(h && h->detail == 0 && NearP(h->point, 0, 3, 0), "a circle in the yz plane (perpendicular to the reference x) measures from its own x axis: quadrant 0 at (0, 3, 0)");
   h = SnapToQuadrants({yz}, Point3d(0, 0.0, 3.05), 0.2);
   d8test::Check(h && h->detail == 1 && NearP(h->point, 0, 0, 3), "and quadrant 1 at (0, 0, 3)");
+  // The same circle with its own x axis turned 30 degrees (0, cos 30, sin 30): the fallback is that axis, so quadrant 0 is at (0, 2.598, 1.5).
+  const NurbsCurve yz30 = Arc(Point3d(0, 0, 0), ON_3dVector(0, std::cos(kPi / 6), std::sin(kPi / 6)), ON_3dVector(0, -std::sin(kPi / 6), std::cos(kPi / 6)), 3.0, 2 * kPi);
+  h = SnapToQuadrants({yz30}, Point3d(0, 2.6, 1.5), 0.1);
+  d8test::Check(h && h->detail == 0 && NearP(h->point, 0, 3 * std::cos(kPi / 6), 1.5, 1e-9), "a circle in the yz plane whose own x axis is turned 30 degrees has quadrant 0 at (0, 2.598, 1.5)");
   // A circle in a plane tilted 45 degrees about x (x axis (1,0,0), y axis (0, s, s), s = sqrt(0.5)), radius 2: reference (1,0,0) is in the plane: points
   // (2,0,0) (0, 1.414, 1.414) (-2,0,0) (0,-1.414,-1.414). Reference (1,1,0): its projection into the plane is (1, 0.5, 0.5) / sqrt(1.5) (see below).
   const double s = std::sqrt(0.5);
@@ -227,7 +254,13 @@ D8_EXTRA_TEST(Sq10UxSnapMidpoint) {
   h = SnapToMidpoints({cubic}, Point3d(want.x + 0.05, want.y + 0.05, 0), 0.5);
   d8test::Check(h && NearP(h->point, want.x, want.y, 0, 2e-4), "a free-form curve has its middle at half its length (sampled reference), not at the middle of the parameter");
   d8test::Check(!SnapToMidpoints({cubic}, Point3d(tmid.x, tmid.y, 0), 0.01), "the point at the middle of the parameter is not the snap point");
-  // Several curves: nearest wins; tie goes to the earlier curve.
+  // Several curves: nearest wins; tie goes to the earlier curve.  // An outline (line, then a quarter arc about (4, 3) from -90 to 0 degrees): the line's middle (2, 0, 0) is segment 0; the arc's middle at -45 degrees,
+  // (4 + 3 cos 45, 3 - 3 sin 45) = (6.1213, 0.8787, 0), is segment 1.
+  h = SnapToMidpoints({Outline()}, Point3d(2.1, 0.1, 0), 0.5);
+  d8test::Check(h && h->detail == 0 && NearP(h->point, 2, 0, 0, 1e-9), "the line of an outline has its middle (2, 0, 0) as segment 0");
+  h = SnapToMidpoints({Outline()}, Point3d(6.0, 1.0, 0), 0.5);
+  d8test::Check(h && h->detail == 1 && NearP(h->point, 4 + 3 * std::cos(kPi / 4), 3 - 3 * std::sin(kPi / 4), 0, 1e-9), "and its arc has its middle at -45 degrees, (6.121, 0.879, 0), as segment 1");
+
   const NurbsCurve l2 = Line(Point3d(0, 4, 0), Point3d(10, 4, 0));
   h = SnapToMidpoints({line, l2}, Point3d(5, 3, 0), 5.0);
   d8test::Check(h && h->source == 1 && NearP(h->point, 5, 4, 0) && Near(h->distance, 1.0), "of two lines the nearer middle wins");
@@ -284,6 +317,11 @@ D8_EXTRA_TEST(Sq10UxSnapPerpendicular) {
   // A free-form curve gives no foot.
   const NurbsCurve free_form = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(3, 4, 0), Point3d(6, -4, 0), Point3d(9, 0, 0)}, 3);
   d8test::Check(!SnapPerpendicular({free_form}, Point3d(4, 0, 0), Point3d(4, 0, 0), 50.0), "a free-form curve has no perpendicular snap");
+  // An outline (line (0,0,0)-(4,0,0), then the quarter arc about (4, 3) from (4, 0) to (7, 3)): from (10, 3, 0) the line's foot (10, 0, 0) is off the line;
+  // the arc's feet are (7, 3, 0) (on the arc, its end) and (1, 3, 0) (off it): one foot, on segment 1.
+  h = SnapPerpendicular({Outline()}, Point3d(10, 3, 0), Point3d(7.1, 3.0, 0), 0.5);
+  d8test::Check(h && h->detail == 1 && NearP(h->point, 7, 3, 0, 1e-9), "from (10, 3, 0) the foot on the arc of an outline is (7, 3, 0), segment 1");
+  d8test::Check(!SnapPerpendicular({Outline()}, Point3d(10, 3, 0), Point3d(10, 0, 0), 2.0) && !SnapPerpendicular({Outline()}, Point3d(10, 3, 0), Point3d(1, 3, 0), 2.0), "and neither the line's foot (10, 0, 0) nor the circle's far foot (1, 3, 0) counts");
   // Several curves: the foot nearest the cursor wins; tie to the earlier curve; negative radius none.
   const NurbsCurve l2 = Line(Point3d(0, 2, 0), Point3d(10, 2, 0));
   h = SnapPerpendicular({line, l2}, Point3d(4, 1, 0), Point3d(4, 1.6, 0), 1.0);
@@ -364,7 +402,10 @@ D8_EXTRA_TEST(Sq10UxSnapTangent) {
   // A tangent point at the end of the arc: base (8, 5, 0): the line from it touches the circle at (0, 5, 0) (the arc's end; (p - c) . (p - b) = (0,5) . (-8, 0) = 0).
   h = SnapTangent({quarter}, Point3d(8, 5, 0), Point3d(0.1, 5, 0), 0.5);
   d8test::Check(h && NearP(h->point, 0, 5, 0, 1e-9) && ThalesOk(h->point, Point3d(0, 0, 0), Point3d(8, 5, 0)), "a tangent point at the arc's end (0, 5, 0) counts");
-  // Lines, polylines and free-form curves give none.
+  // Lines, polylines and free-form curves give none.  // An outline (line, then the quarter arc about (4, 3) radius 3 from -90 to 0 degrees): from (10, 3, 0) the tangent points are at +-60 degrees about (4, 3):
+  // (5.5, 3 + 2.598) (off the arc) and (5.5, 3 - 2.598, 0) = (5.5, 0.402, 0) (at -60 degrees, on the arc), segment 1.
+  h = SnapTangent({Outline()}, Point3d(10, 3, 0), Point3d(5.5, 0.4, 0), 0.5);
+  d8test::Check(h && h->detail == 1 && NearP(h->point, 5.5, 3 - 3 * std::sqrt(0.75), 0, 1e-9) && !SnapTangent({Outline()}, Point3d(10, 3, 0), Point3d(5.5, 5.6, 0), 1.0), "the arc of an outline has one tangent point from (10, 3, 0), at (5.5, 0.402, 0) (segment 1); the upper one is off the arc");
   const NurbsCurve line = Line(Point3d(0, 0, 0), Point3d(10, 0, 0));
   const NurbsCurve poly = Poly({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 6, 0)});
   const NurbsCurve free_form = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(3, 4, 0), Point3d(6, -4, 0), Point3d(9, 0, 0)}, 3);
@@ -490,6 +531,8 @@ D8_EXTRA_TEST(Sq10UxSnapIntersection) {
   // Circles in different planes cross in space at (+-5, 0, 0) but are not coplanar: none. The xz circle of the same size.
   const NurbsCurve xz = Arc(Point3d(0, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 0, 1), 5.0, 2 * kPi);
   d8test::Check(!SnapToIntersections({circle, xz}, Point3d(5, 0, 0), 10.0), "circles in different planes give none (only circles in one plane are intersected)");
+  // The same circle raised 1 above: parallel planes: none.  // A circle in the xz plane centred (6, 0, 0): the circles do not meet (y = 0 and z = 0 force (+-5, 0, 0) on the first and x = 1 or 11 on the second).
+  d8test::Check(!SnapToIntersections({circle, Arc(Point3d(6, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 0, 1), 5.0, 2 * kPi)}, Point3d(3, 4, 0), 20.0), "circles in perpendicular planes that do not meet give none (the circle formula of one plane is not applied to the other)");
   // The same circle raised 1 above: parallel planes: none.
   d8test::Check(!SnapToIntersections({circle, CircleXY(Point3d(6, 0, 1), 5.0)}, Point3d(3, 4, 0), 10.0), "circles in parallel planes 1 apart give none");
   // Three curves: the nearest of all the intersections wins; the earlier pair wins a tie.

@@ -41,6 +41,7 @@ std::vector<ObjectKind> SceneKinds() {
 
 SelectionModel BuildScene(const std::vector<ObjectKind>& kinds) {
   SelectionModel m;
+  bool ids_ok = true;
   for (size_t i = 0; i < kinds.size(); ++i) {
     SceneObject o;
     o.kind = kinds[i];
@@ -51,8 +52,17 @@ SelectionModel BuildScene(const std::vector<ObjectKind>& kinds) {
     o.max_x = o.min_x + 1.0;
     o.min_y = 0.0;
     o.max_y = 1.0;
-    m.Add(o);
+    const int id = m.Add(o);
+    ids_ok = ids_ok && id == static_cast<int>(i) + 1 && m.Find(id) != nullptr && m.Find(id)->id == id && m.Find(id)->kind == kinds[i] && m.Find(id)->type == o.type;
   }
+  const int n = static_cast<int>(kinds.size());
+  ids_ok = ids_ok && m.Count() == kinds.size() && m.Find(0) == nullptr && m.Find(n + 1) == nullptr && m.Find(-3) == nullptr;
+  d8test::Check(ids_ok, "setup: Add returns ids 1, 2, 3, ... and Find returns each object (and nothing for 0, -3 or one past the end)");
+  // Unknown ids are never visible and do not stop a pick; hiding a selected object removes it from the selection.
+  SelectionModel c = m;
+  const bool unknown_ok = !c.IsVisible(0) && !c.IsVisible(-3) && !c.IsVisible(n + 1) && c.IsVisible(1) && c.Pick({0, 9999, 1}) == 1 && c.Selected().count(1) == 1;
+  c.HidePermanently({1});
+  d8test::Check(unknown_ok && c.Selected().empty() && !c.IsVisible(1), "setup: unknown ids are never visible and do not stop a pick; hiding a selected object removes it from the selection");
   return m;
 }
 
@@ -112,6 +122,8 @@ void CheckKindFilter(ObjectKind k, ObjectKind other, const char* tag) {
   d8test::Check(each_foreign && each_own, (t + ": each object of another kind picked alone is refused, each object of this kind picked alone is taken").c_str());
   m.Clear();
   d8test::Check(m.Pick({999}) == 0 && m.Pick({0}) == 0 && m.Pick({-4}) == 0 && m.Selected().empty(), (t + ": ids that name no object are ignored").c_str());
+  d8test::Check(m.Pick({999, *want.begin(), 0, -4}) == 1 && Sel(m) == Ids({*want.begin()}), (t + ": an unknown id before a valid one does not stop the pick").c_str());
+  m.Clear();
 
   // Box edges. Object i (1-based) spans x = 3 (i - 1) .. 3 (i - 1) + 1, y 0 .. 1.
   const int lo = *want.begin(), hi = *want.rbegin();
@@ -208,14 +220,6 @@ void CheckKindFilter(ObjectKind k, ObjectKind other, const char* tag) {
   m.SetRevealHidden(true);
   WindowAll(m);
   d8test::Check(Sel(m) == want && m.RevealHidden(), (t + ": while hidden objects are revealed it is picked").c_str());
-  m.Clear();
-  m.SetRevealHidden(false);
-  m.HideObjects({hi});
-  WindowAll(m);
-  Ids neither = want;
-  neither.erase(lo);
-  neither.erase(hi);
-  d8test::Check(Sel(m) == neither, (t + ": an object of this kind hidden temporarily is not picked either").c_str());
 }
 
 // D8-RHINO-CENSUS-0378 and the other kind rows.

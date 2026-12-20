@@ -118,7 +118,6 @@ struct ArcShape {
   double r = 0.0;
   double a0 = 0.0;
   double sweep = 0.0;
-  bool full = false;
 };
 
 bool ToArc(const CurveClassification& k, ArcShape& a) {
@@ -128,18 +127,16 @@ bool ToArc(const CurveClassification& k, ArcShape& a) {
   a.y = k.arc.Plane().yaxis;
   a.n = k.arc.Plane().zaxis;
   a.r = k.arc.Radius();
-  a.full = k.kind == CurveKind::Circle;
   a.a0 = k.arc.Domain()[0];
-  a.sweep = a.full ? kTwoPi : k.arc.AngleRadians();
+  a.sweep = k.kind == CurveKind::Circle ? kTwoPi : k.arc.AngleRadians();
   return a.r > 0.0;
 }
 
 // True if the angle `theta` (in the arc's own plane angles) lies on the arc, its end points included.
 bool OnArc(const ArcShape& a, double theta) {
-  if (a.full) return true;
-  double d = std::fmod(theta - a.a0, kTwoPi);
-  if (d < 0.0) d += kTwoPi;
-  if (d > kTwoPi - kEps) d = 0.0;
+  double d = theta - a.a0;
+  d -= kTwoPi * std::floor(d / kTwoPi);   // into [0, 2 pi)
+  if (d > kTwoPi - kEps) d = 0.0;          // an angle a rounding error short of the start is the start
   return d <= a.sweep + kEps;
 }
 
@@ -159,11 +156,8 @@ std::optional<SnapHit> SnapToQuadrants(const std::vector<NurbsCurve>& curves, Po
       ArcShape a;
       if (!ToArc(seg.shape, a)) continue;
       ON_3dVector u = ref_x - (ref_x * a.n) * a.n;
-      if (u.Length() < kEps) {
-        const ON_3dVector wy(0, 1, 0);
-        u = wy - (wy * a.n) * a.n;
-      }
-      if (!u.Unitize()) continue;
+      if (u.Length() < kEps) u = a.x;
+      u.Unitize();
       const ON_3dVector v = ON_CrossProduct(a.n, u);
       for (int k = 0; k < 4; ++k) {
         const double theta = AngleOf(a, u) + k * kHalfPi;
