@@ -477,6 +477,10 @@ D8_EXTRA_TEST(Sq12DraftingRotatedLinearDimension) {
   d8test::Check(u.Place(at).text == "A" && Near(u.Place(at).measured, 4.9641016151, 1e-9), "angle 30 and text A");
   d8test::Check(u.Undo() && u.Place(at).text == "4.9641" && Near(u.Place(at).measured, 4.9641016151, 1e-9), "undo takes back the text only");
   d8test::Check(u.Undo() && Near(u.Place(at).measured, 4) && !u.Undo(), "undo takes back the angle; then nothing is left");
+  s12::RotatedDimension u2(world, o0, o1);
+  u2.SetText("A");
+  u2.SetText("B");
+  d8test::Check(u2.Place(at).text == "B" && u2.Undo() && u2.Place(at).text == "A" && u2.Undo() && u2.Place(at).text == "4.0000" && !u2.Undo(), "undo of a second text brings back the first text, then the measurement");
   // a picked line gives the origins
   const s12::RotatedDimension l = s12::RotatedDimension::FromLine(world, {0, 0}, {4, 3});
   r = l.Place(at);
