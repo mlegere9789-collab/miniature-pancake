@@ -117,8 +117,8 @@ D8_EXTRA_TEST(Sq11DraftingBmpout) {
     d8test::Check(f[54] == 3 && f[55] == 2 && f[56] == 1, "pixel bytes are blue, green, red");
   }
   // clipping at the window edges
-  std::vector<Seg> far{{{-5, 0.5}, {2.5, 0.5}, red, true}, {{3.5, 2.5}, {9, 2.5}, blue, true}};
-  const Raster c = RenderSelected(far, d, white);
+  std::vector<Seg> outside{{{-5, 0.5}, {2.5, 0.5}, red, true}, {{3.5, 2.5}, {9, 2.5}, blue, true}};
+  const Raster c = RenderSelected(outside, d, white);
   bool cut = true;
   for (int y = 0; y < 3; ++y)
     for (int x = 0; x < 5; ++x) {
