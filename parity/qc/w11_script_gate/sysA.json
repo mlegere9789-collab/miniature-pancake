@@ -13,7 +13,7 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "e0e827953d1333737077e4a75c871f6f4ccc66f0",
+ "commit": "2ccba2af3c8b1c1af166b51d2bf463f867998d7e",
  "seed": "1",
  "executed_line_count": 24,
  "candidate_mutants": 40,
@@ -92,7 +92,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_5227715855831\" (type 4)]",
+   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_9029170571386\" (type 4)]",
    "killed_by": "extra::Sq11ScriptLisp0517FileCwd"
   },
   {
@@ -104,7 +104,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_5241095537537\" (type 4)]",
+   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_9029796230922\" (type 4)]",
    "killed_by": "extra::Sq11ScriptLisp0517FileCwd"
   },
   {
@@ -116,7 +116,7 @@
    "operator": "literal-int",
    "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5256477258440/sub\"   [got error: too few arguments to acet-file-chdir]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9032587937800/sub\"   [got error: too few arguments to acet-file-chdir]",
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir"
   },
   {
@@ -140,7 +140,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5279701592708/sub\"   [got error: bad argument type: stringp: T in acet-file-chdir]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9034568765011/sub\"   [got error: bad argument type: stringp: T in acet-file-chdir]",
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir"
   },
   {
@@ -152,7 +152,7 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5290543996678/sub\"   [got nil (type 0)]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9035933635465/sub\"   [got nil (type 0)]",
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir"
   },
   {
@@ -164,7 +164,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5305190352006/sub\"   [got \"/tmp/d8_sq11_script_chdir_5305190352006\" (type 4)]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9038600846698/sub\"   [got \"/tmp/d8_sq11_script_chdir_9038600846698\" (type 4)]",
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir"
   },
   {
@@ -176,7 +176,7 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5316625376462/sub\"   [got nil (type 0)]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9039376414550/sub\"   [got nil (type 0)]",
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir"
   },
   {
@@ -385,10 +385,10 @@
   }
  },
  "seconds": {
-  "wall_total": 231.4,
-  "per_mutant_wall": 9.6,
-  "per_mutant_worker_mean": 9.6,
-  "build_mean": 9.6,
+  "wall_total": 25.8,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 1.1,
+  "build_mean": 1.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -405,13 +405,13 @@
    "desc": "0 -> 1",
    "original": "      NeedArgs(\"acet-file-cwd\", a, 0, 0);",
    "mutated": "      NeedArgs(\"acet-file-cwd\", a, 0, 1);",
-   "build_seconds": 13.2,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0517FileCwd",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_5227715855831\" (type 4)]",
+   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_9029170571386\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 13.22
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -421,13 +421,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"acet-file-cwd\", a, 0, 0);",
    "mutated": "      ;",
-   "build_seconds": 13.34,
+   "build_seconds": 0.61,
    "killed_by": "extra::Sq11ScriptLisp0517FileCwd",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_5241095537537\" (type 4)]",
-   "test_seconds": 0.04,
-   "seconds": 13.41
+   "first_failing_check": "FAILED: LISP-0517 acet-file-cwd: (acet-file-cwd 1) -> an error   [got \"/tmp/d8_sq11_script_cwd_9029796230922\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 0.63
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -437,10 +437,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return ec ? Nil() : Str(p.string());",
    "mutated": "      return {};",
-   "build_seconds": 2.37,
+   "build_seconds": 2.11,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2629:15: error: returning initializer list",
-   "seconds": 2.38
+   "seconds": 2.12
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -450,13 +450,13 @@
    "desc": "1 -> 2",
    "original": "      NeedArgs(\"acet-file-chdir\", a, 1, 1);",
    "mutated": "      NeedArgs(\"acet-file-chdir\", a, 2, 1);",
-   "build_seconds": 12.94,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5256477258440/sub\"   [got error: too few arguments to acet-file-chdir]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9032587937800/sub\"   [got error: too few arguments to acet-file-chdir]",
    "test_seconds": 0.02,
-   "seconds": 12.97
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -466,13 +466,13 @@
    "desc": "insert unary minus before 1",
    "original": "      NeedArgs(\"acet-file-chdir\", a, 1, 1);",
    "mutated": "      NeedArgs(\"acet-file-chdir\", a, 1, -1);",
-   "build_seconds": 11.9,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"a\" \"b\") -> an error   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 11.93
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -482,13 +482,13 @@
    "desc": "0 -> 1",
    "original": "      const fs::path dir = in.ResolvePath(NeedStr(\"acet-file-chdir\", a[0]));",
    "mutated": "      const fs::path dir = in.ResolvePath(NeedStr(\"acet-file-chdir\", a[1]));",
-   "build_seconds": 11.27,
+   "build_seconds": 1.1,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5279701592708/sub\"   [got error: bad argument type: stringp: T in acet-file-chdir]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9034568765011/sub\"   [got error: bad argument type: stringp: T in acet-file-chdir]",
    "test_seconds": 0.02,
-   "seconds": 11.3
+   "seconds": 1.13
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -498,13 +498,13 @@
    "desc": "remove !",
    "original": "      if (!fs::is_directory(dir, ec)) return Nil();",
    "mutated": "      if (fs::is_directory(dir, ec)) return Nil();",
-   "build_seconds": 10.81,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5290543996678/sub\"   [got nil (type 0)]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9035933635465/sub\"   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 10.84
+   "seconds": 1.37
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -514,10 +514,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (!fs::is_directory(dir, ec)) return Nil();",
    "mutated": "      if (!fs::is_directory(dir, ec)) return {};",
-   "build_seconds": 2.15,
+   "build_seconds": 1.85,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2637:47: error: returning initializer list",
-   "seconds": 2.16
+   "seconds": 1.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -527,13 +527,13 @@
    "desc": "delete statement",
    "original": "      fs::current_path(dir, ec);",
    "mutated": "      ;",
-   "build_seconds": 12.45,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5305190352006/sub\"   [got \"/tmp/d8_sq11_script_chdir_5305190352006\" (type 4)]",
-   "test_seconds": 0.03,
-   "seconds": 12.49
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9038600846698/sub\"   [got \"/tmp/d8_sq11_script_chdir_9038600846698\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -543,13 +543,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (ec) return Nil();",
    "mutated": "      if (!(ec)) return Nil();",
-   "build_seconds": 11.41,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0515FileChdir",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_5316625376462/sub\"   [got nil (type 0)]",
+   "first_failing_check": "FAILED: LISP-0515 acet-file-chdir: (acet-file-chdir \"sub\") -> string \"/tmp/d8_sq11_script_chdir_9039376414550/sub\"   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 11.44
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -559,10 +559,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (ec) return Nil();",
    "mutated": "      if (ec) return {};",
-   "build_seconds": 1.84,
+   "build_seconds": 2.34,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2639:23: error: returning initializer list",
-   "seconds": 1.85
+   "seconds": 2.35
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -572,10 +572,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return Str(fs::current_path(ec).string());",
    "mutated": "      return {};",
-   "build_seconds": 1.84,
+   "build_seconds": 2.34,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2640:15: error: returning initializer list",
-   "seconds": 1.85
+   "seconds": 2.35
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -585,13 +585,13 @@
    "desc": "2 -> 3",
    "original": "      NeedArgs(\"setenv\", a, 2, 2);",
    "mutated": "      NeedArgs(\"setenv\", a, 3, 2);",
-   "build_seconds": 11.35,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269 setenv: (setenv \"D8_SQ11_A\" \"alpha\") -> string \"alpha\"   [got error: too few arguments to setenv]",
    "test_seconds": 0.01,
-   "seconds": 11.36
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -601,13 +601,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"setenv\", a, 2, 2);",
    "mutated": "      ;",
-   "build_seconds": 12.34,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 12.35
+   "test_seconds": 0.0,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -617,13 +617,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string& name = NeedStr(\"setenv\", a[0]);",
    "mutated": "      const std::string& name = NeedStr(\"setenv\", a[1]);",
-   "build_seconds": 11.36,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269: the C library sees the new value",
    "test_seconds": 0.01,
-   "seconds": 11.37
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -633,13 +633,13 @@
    "desc": "1 -> 0",
    "original": "      const std::string& value = NeedStr(\"setenv\", a[1]);",
    "mutated": "      const std::string& value = NeedStr(\"setenv\", a[0]);",
-   "build_seconds": 12.9,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269: the C library sees the new value",
-   "test_seconds": 0.01,
-   "seconds": 12.92
+   "test_seconds": 0.0,
+   "seconds": 0.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -649,13 +649,13 @@
    "desc": "1 -> 2",
    "original": "      const std::string& value = NeedStr(\"setenv\", a[1]);",
    "mutated": "      const std::string& value = NeedStr(\"setenv\", a[2]);",
-   "build_seconds": 12.25,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269 setenv: (setenv \"D8_SQ11_A\" \"alpha\") -> string \"alpha\"   [got error: bad argument type: stringp: nil in setenv]",
    "test_seconds": 0.01,
-   "seconds": 12.27
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -665,13 +665,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (name.empty() || name.find('=') != std::string::npos) Fail(\"bad argument value: setenv needs a variable name without '='\");",
    "mutated": "      if (!(name.empty() || name.find('=') != std::string::npos)) Fail(\"bad argument value: setenv needs a variable name without '='\");",
-   "build_seconds": 12.82,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269 setenv: (setenv \"D8_SQ11_A\" \"alpha\") -> string \"alpha\"   [got error: bad argument value: setenv needs a variable name without '=']",
-   "test_seconds": 0.01,
-   "seconds": 12.83
+   "test_seconds": 0.0,
+   "seconds": 0.68
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -681,12 +681,12 @@
    "desc": "|| -> &&",
    "original": "      if (name.empty() || name.find('=') != std::string::npos) Fail(\"bad argument value: setenv needs a variable name without '='\");",
    "mutated": "      if (name.empty() && name.find('=') != std::string::npos) Fail(\"bad argument value: setenv needs a variable name without '='\");",
-   "build_seconds": 12.07,
+   "build_seconds": 0.67,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 12.1
+   "seconds": 0.69
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -696,13 +696,13 @@
    "desc": "1 -> 0",
    "original": "      if (::setenv(name.c_str(), value.c_str(), 1) != 0) Fail(\"setenv: the variable could not be set\");",
    "mutated": "      if (::setenv(name.c_str(), value.c_str(), 0) != 0) Fail(\"setenv: the variable could not be set\");",
-   "build_seconds": 12.71,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0269Setenv",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0269: a second call replaces the value",
    "test_seconds": 0.01,
-   "seconds": 12.73
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -712,12 +712,12 @@
    "desc": "insert unary minus before 1",
    "original": "      if (::setenv(name.c_str(), value.c_str(), 1) != 0) Fail(\"setenv: the variable could not be set\");",
    "mutated": "      if (::setenv(name.c_str(), value.c_str(), -1) != 0) Fail(\"setenv: the variable could not be set\");",
-   "build_seconds": 12.18,
+   "build_seconds": 0.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 12.21
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -727,10 +727,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return a[1];",
    "mutated": "      return {};",
-   "build_seconds": 2.17,
+   "build_seconds": 1.98,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2743:15: error: returning initializer list",
-   "seconds": 2.18
+   "seconds": 2.0
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -740,13 +740,13 @@
    "desc": "0 -> 1",
    "original": "    t[\"gc\"] = [](Interp&, List& a) { NeedArgs(\"gc\", a, 0, 0); return Nil(); };",
    "mutated": "    t[\"gc\"] = [](Interp&, List& a) { NeedArgs(\"gc\", a, 0, 1); return Nil(); };",
-   "build_seconds": 0.75,
+   "build_seconds": 0.94,
    "killed_by": "extra::Sq11ScriptLisp0175Gc",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0175 gc: (gc 1) -> an error   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 0.96
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -756,13 +756,13 @@
    "desc": "0 -> 1",
    "original": "    t[\"gc\"] = [](Interp&, List& a) { NeedArgs(\"gc\", a, 0, 0); return Nil(); };",
    "mutated": "    t[\"gc\"] = [](Interp&, List& a) { NeedArgs(\"gc\", a, 1, 0); return Nil(); };",
-   "build_seconds": 12.5,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0175Gc",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0175 gc: (gc) -> nil   [got error: too few arguments to gc]",
    "test_seconds": 0.01,
-   "seconds": 12.52
+   "seconds": 0.78
   }
  ]
 }

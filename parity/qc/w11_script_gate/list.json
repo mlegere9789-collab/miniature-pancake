@@ -14,7 +14,7 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "388130b38c129d3a07357189093f8a39aba157f4",
+ "commit": "2ccba2af3c8b1c1af166b51d2bf463f867998d7e",
  "seed": "1",
  "executed_line_count": 53,
  "candidate_mutants": 107,
@@ -29,7 +29,7 @@
    ]
   },
   "extra::Sq11ScriptLisp0132Car": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks_ok": 24,
    "status": "survived",
    "first_fail": null,
@@ -47,7 +47,7 @@
    ]
   },
   "extra::Sq11ScriptLisp0351VlRemoveIf": {
-   "seconds": 0.0,
+   "seconds": 0.01,
    "checks_ok": 27,
    "status": "survived",
    "first_fail": null,
@@ -57,7 +57,7 @@
   },
   "extra::Sq11ScriptLisp0284Ssname": {
    "seconds": 0.01,
-   "checks_ok": 35,
+   "checks_ok": 37,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -792,10 +792,10 @@
   }
  },
  "seconds": {
-  "wall_total": 113.5,
-  "per_mutant_wall": 2.1,
-  "per_mutant_worker_mean": 2.1,
-  "build_mean": 2.0,
+  "wall_total": 45.2,
+  "per_mutant_wall": 0.8,
+  "per_mutant_worker_mean": 0.8,
+  "build_mean": 0.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -812,7 +812,7 @@
    "desc": "delete statement",
    "original": "    NeedArgs(name, a, 1, 1);",
    "mutated": "    ;",
-   "build_seconds": 0.78,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq11ScriptLisp0132Car",
    "status": "killed",
    "tag": "crash",
@@ -828,13 +828,13 @@
    "desc": "1 -> 0",
    "original": "    NeedArgs(name, a, 1, 1);",
    "mutated": "    NeedArgs(name, a, 0, 1);",
-   "build_seconds": 0.91,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0132Car",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 0.93
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -844,13 +844,13 @@
    "desc": "0 -> 1",
    "original": "    Value cur = a[0];",
    "mutated": "    Value cur = a[1];",
-   "build_seconds": 0.75,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.0,
-   "seconds": 0.76
+   "test_seconds": 0.01,
+   "seconds": 0.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -860,13 +860,13 @@
    "desc": "!= -> ==",
    "original": "    for (auto it = path.rbegin(); it != path.rend(); ++it) {",
    "mutated": "    for (auto it = path.rbegin(); it == path.rend(); ++it) {",
-   "build_seconds": 0.73,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar 'car '((1 2) (3 4) (5 6))) -> (1 3 5)   [got ((1 2) (3 4) (5 6)) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.75
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -876,12 +876,12 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (l.empty()) return Nil();",
    "mutated": "      if (l.empty()) return {};",
-   "build_seconds": 0.71,
+   "build_seconds": 0.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.04,
-   "seconds": 0.75
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -891,13 +891,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (l.empty()) return Nil();",
    "mutated": "      if (!(l.empty())) return Nil();",
-   "build_seconds": 0.87,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar 'car '((1 2) (3 4) (5 6))) -> (1 3 5)   [got (nil nil nil) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.88
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -907,13 +907,13 @@
    "desc": "0 -> 1",
    "original": "      if (*it == 'a') cur = l[0];",
    "mutated": "      if (*it == 'a') cur = l[1];",
-   "build_seconds": 0.8,
+   "build_seconds": 0.93,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar 'car '((1 2) (3 4) (5 6))) -> (1 3 5)   [got (2 4 6) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.82
+   "seconds": 0.96
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -923,13 +923,13 @@
    "desc": "== -> !=",
    "original": "      if (*it == 'a') cur = l[0];",
    "mutated": "      if (*it != 'a') cur = l[0];",
-   "build_seconds": 0.8,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar 'car '((1 2) (3 4) (5 6))) -> (1 3 5)   [got ((2) (4) (6)) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.81
+   "seconds": 0.88
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -939,13 +939,13 @@
    "desc": "+ -> -",
    "original": "      else cur = MakeList(List(l.begin() + 1, l.end()));",
    "mutated": "      else cur = MakeList(List(l.begin() - 1, l.end()));",
-   "build_seconds": 0.9,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0132Car",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 0.92
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -955,13 +955,13 @@
    "desc": "1 -> 0",
    "original": "      else cur = MakeList(List(l.begin() + 1, l.end()));",
    "mutated": "      else cur = MakeList(List(l.begin() + 0, l.end()));",
-   "build_seconds": 13.28,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0132Car",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0132 car: (car (cdr '(1))) -> nil   [got 1 (type 2)]",
    "test_seconds": 0.01,
-   "seconds": 13.3
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -971,13 +971,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return cur;",
    "mutated": "    return {};",
-   "build_seconds": 0.81,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar 'car '((1 2) (3 4) (5 6))) -> (1 3 5)   [got (nil nil nil) (type 6)]",
-   "test_seconds": 0.01,
-   "seconds": 0.82
+   "test_seconds": 0.0,
+   "seconds": 0.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -987,13 +987,13 @@
    "desc": "2 -> 3",
    "original": "      if (a.size() < 2) Fail(\"too few arguments to mapcar\");",
    "mutated": "      if (a.size() < 3) Fail(\"too few arguments to mapcar\");",
-   "build_seconds": 0.79,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: too few arguments to mapcar]",
    "test_seconds": 0.01,
-   "seconds": 0.81
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1003,13 +1003,13 @@
    "desc": "< -> >",
    "original": "      if (a.size() < 2) Fail(\"too few arguments to mapcar\");",
    "mutated": "      if (a.size() > 2) Fail(\"too few arguments to mapcar\");",
-   "build_seconds": 0.77,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: LISP-0232 mapcar: (mapcar '+ '(1 2 3) '(10 20 30)) -> (11 22 33)   [got error: too few arguments to mapcar]",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 0.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1019,13 +1019,13 @@
    "desc": "< -> >",
    "original": "      for (size_t k = 1; k < a.size(); ++k) n = std::min(n, NeedList(\"mapcar\", a[k]).size());",
    "mutated": "      for (size_t k = 1; k > a.size(); ++k) n = std::min(n, NeedList(\"mapcar\", a[k]).size());",
-   "build_seconds": 0.73,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 0.74
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1035,13 +1035,13 @@
    "desc": "insert unary minus before 1",
    "original": "      for (size_t k = 1; k < a.size(); ++k) n = std::min(n, NeedList(\"mapcar\", a[k]).size());",
    "mutated": "      for (size_t k = -1; k < a.size(); ++k) n = std::min(n, NeedList(\"mapcar\", a[k]).size());",
-   "build_seconds": 0.65,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.0,
-   "seconds": 0.67
+   "test_seconds": 0.01,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1051,13 +1051,13 @@
    "desc": "0 -> 1",
    "original": "      for (size_t i = 0; i < n; ++i) {",
    "mutated": "      for (size_t i = 1; i < n; ++i) {",
-   "build_seconds": 0.74,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got (3 4) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.75
+   "seconds": 0.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1067,13 +1067,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (size_t i = 0; i < n; ++i) {",
    "mutated": "      for (size_t i = 0; i + 1 < n; ++i) {",
-   "build_seconds": 0.73,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got (2 3) (type 6)]",
    "test_seconds": 0.01,
-   "seconds": 0.74
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1083,13 +1083,13 @@
    "desc": "insert unary minus before 1",
    "original": "        for (size_t k = 1; k < a.size(); ++k) args.push_back(Items(a[k])[i]);",
    "mutated": "        for (size_t k = -1; k < a.size(); ++k) args.push_back(Items(a[k])[i]);",
-   "build_seconds": 0.78,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: too few arguments to 1+]",
    "test_seconds": 0.01,
-   "seconds": 0.8
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1099,13 +1099,13 @@
    "desc": "1 -> 2",
    "original": "        for (size_t k = 1; k < a.size(); ++k) args.push_back(Items(a[k])[i]);",
    "mutated": "        for (size_t k = 2; k < a.size(); ++k) args.push_back(Items(a[k])[i]);",
-   "build_seconds": 0.9,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: too few arguments to 1+]",
    "test_seconds": 0.01,
-   "seconds": 0.91
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1115,13 +1115,13 @@
    "desc": "0 -> 1",
    "original": "        out.push_back(in.Apply(a[0], args));",
    "mutated": "        out.push_back(in.Apply(a[1], args));",
-   "build_seconds": 0.78,
+   "build_seconds": 0.71,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: bad function: (1 2 3)]",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1131,13 +1131,13 @@
    "desc": "delete statement",
    "original": "        out.push_back(in.Apply(a[0], args));",
    "mutated": "        ;",
-   "build_seconds": 16.29,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got nil (type 0)]",
-   "test_seconds": 0.01,
-   "seconds": 16.3
+   "test_seconds": 0.0,
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1147,10 +1147,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return MakeList(out);",
    "mutated": "      return {};",
-   "build_seconds": 2.48,
+   "build_seconds": 2.22,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:1924:15: error: returning initializer list",
-   "seconds": 2.48
+   "seconds": 2.22
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1160,12 +1160,12 @@
    "desc": "2 -> 1",
    "original": "      NeedArgs(\"ssname\", a, 2, 2);",
    "mutated": "      NeedArgs(\"ssname\", a, 1, 2);",
-   "build_seconds": 0.65,
+   "build_seconds": 0.74,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 0.69
+   "test_seconds": 0.04,
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1175,13 +1175,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"ssname\", a, 2, 2);",
    "mutated": "      ;",
-   "build_seconds": 0.69,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.02,
-   "seconds": 0.72
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1191,13 +1191,13 @@
    "desc": "0 -> 1",
    "original": "      const List& l = NeedList(\"ssname\", a[0]);",
    "mutated": "      const List& l = NeedList(\"ssname\", a[1]);",
-   "build_seconds": 0.67,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 0) -> integer 7   [got error: bad argument type: listp: 0 in ssname]",
    "test_seconds": 0.03,
-   "seconds": 0.71
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1207,13 +1207,13 @@
    "desc": "remove !",
    "original": "      if (!IsNum(a[1])) Fail(\"bad argument type: index in ssname\");",
    "mutated": "      if (IsNum(a[1])) Fail(\"bad argument type: index in ssname\");",
-   "build_seconds": 0.71,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 0) -> integer 7   [got error: bad argument type: index in ssname]",
    "test_seconds": 0.03,
-   "seconds": 0.74
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1223,13 +1223,13 @@
    "desc": "1 -> 2",
    "original": "      if (!IsNum(a[1])) Fail(\"bad argument type: index in ssname\");",
    "mutated": "      if (!IsNum(a[2])) Fail(\"bad argument type: index in ssname\");",
-   "build_seconds": 0.64,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 0) -> integer 7   [got error: bad argument type: index in ssname]",
    "test_seconds": 0.03,
-   "seconds": 0.68
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1239,13 +1239,13 @@
    "desc": "1 -> 0",
    "original": "      const double ix = D(a[1]);",
    "mutated": "      const double ix = D(a[0]);",
-   "build_seconds": 0.63,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 1) -> integer 8   [got 7 (type 2)]",
    "test_seconds": 0.03,
-   "seconds": 0.66
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1255,13 +1255,13 @@
    "desc": "1 -> 2",
    "original": "      const double ix = D(a[1]);",
    "mutated": "      const double ix = D(a[2]);",
-   "build_seconds": 0.79,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 1) -> integer 8   [got 7 (type 2)]",
-   "test_seconds": 0.04,
-   "seconds": 0.84
+   "test_seconds": 0.03,
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1271,13 +1271,13 @@
    "desc": ">= -> >",
    "original": "      if (ix < 0 || ix >= static_cast<double>(l.size())) return Nil();",
    "mutated": "      if (ix < 0 || ix > static_cast<double>(l.size())) return Nil();",
-   "build_seconds": 0.67,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq11ScriptLisp0284Ssname threw an uncaught exception instead of completing (std::bad_alloc)",
    "test_seconds": 0.02,
-   "seconds": 0.7
+   "seconds": 0.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1287,13 +1287,13 @@
    "desc": "0 -> 1",
    "original": "      if (ix < 0 || ix >= static_cast<double>(l.size())) return Nil();",
    "mutated": "      if (ix < 1 || ix >= static_cast<double>(l.size())) return Nil();",
-   "build_seconds": 0.71,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq11ScriptLisp0284Ssname",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0284 ssname: (ssname ss 0) -> integer 7   [got nil (type 0)]",
    "test_seconds": 0.03,
-   "seconds": 0.75
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1303,10 +1303,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return l[static_cast<size_t>(ix)];",
    "mutated": "      return {};",
-   "build_seconds": 1.9,
+   "build_seconds": 2.05,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2110:15: error: returning initializer list",
-   "seconds": 1.9
+   "seconds": 2.05
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1316,13 +1316,13 @@
    "desc": "2 -> 3",
    "original": "      NeedArgs(\"vl-remove-if\", a, 2, 2);",
    "mutated": "      NeedArgs(\"vl-remove-if\", a, 3, 2);",
-   "build_seconds": 0.8,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(-1 2 -3 4)) -> (2 4)   [got error: too few arguments to vl-remove-if]",
    "test_seconds": 0.02,
-   "seconds": 0.83
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1332,13 +1332,13 @@
    "desc": "insert unary minus before 2",
    "original": "      NeedArgs(\"vl-remove-if\", a, 2, 2);",
    "mutated": "      NeedArgs(\"vl-remove-if\", a, 2, -2);",
-   "build_seconds": 0.76,
+   "build_seconds": 0.71,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(1) '(2)) -> an error   [got (1) (type 6)]",
    "test_seconds": 0.02,
-   "seconds": 0.78
+   "seconds": 0.73
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1348,13 +1348,13 @@
    "desc": "1 -> 2",
    "original": "      const List src = NeedList(\"vl-remove-if\", a[1]);",
    "mutated": "      const List src = NeedList(\"vl-remove-if\", a[2]);",
-   "build_seconds": 0.93,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(-1 2 -3 4)) -> (2 4)   [got nil (type 0)]",
    "test_seconds": 0.02,
-   "seconds": 0.95
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1364,13 +1364,13 @@
    "desc": "1 -> 0",
    "original": "      const List src = NeedList(\"vl-remove-if\", a[1]);",
    "mutated": "      const List src = NeedList(\"vl-remove-if\", a[0]);",
-   "build_seconds": 0.9,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(-1 2 -3 4)) -> (2 4)   [got error: bad argument type: listp: MINUSP in vl-remove-if]",
-   "test_seconds": 0.03,
-   "seconds": 0.94
+   "test_seconds": 0.02,
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1380,13 +1380,13 @@
    "desc": "remove !",
    "original": "      for (const Value& v : src) if (!Truthy(in.Apply(a[0], {v}))) out.push_back(v);",
    "mutated": "      for (const Value& v : src) if (Truthy(in.Apply(a[0], {v}))) out.push_back(v);",
-   "build_seconds": 0.66,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(-1 2 -3 4)) -> (2 4)   [got (-1 -3) (type 6)]",
    "test_seconds": 0.02,
-   "seconds": 0.68
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1396,13 +1396,13 @@
    "desc": "0 -> 1",
    "original": "      for (const Value& v : src) if (!Truthy(in.Apply(a[0], {v}))) out.push_back(v);",
    "mutated": "      for (const Value& v : src) if (!Truthy(in.Apply(a[1], {v}))) out.push_back(v);",
-   "build_seconds": 0.65,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0351VlRemoveIf",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0351 vl-remove-if: (vl-remove-if 'minusp '(-1 2 -3 4)) -> (2 4)   [got error: bad function: (-1 2 -3 4)]",
    "test_seconds": 0.02,
-   "seconds": 0.67
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1412,10 +1412,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return MakeList(out);",
    "mutated": "      return {};",
-   "build_seconds": 2.13,
+   "build_seconds": 2.14,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2848:15: error: returning initializer list",
-   "seconds": 2.14
+   "seconds": 2.15
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1425,13 +1425,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n == \"foreach\") {",
    "mutated": "  if (!(n == \"foreach\")) {",
-   "build_seconds": 0.76,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: foreach needs a symbol and a list]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 0.65
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1441,13 +1441,13 @@
    "desc": "== -> !=",
    "original": "  if (n == \"foreach\") {",
    "mutated": "  if (n != \"foreach\") {",
-   "build_seconds": 12.51,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: foreach needs a symbol and a list]",
    "test_seconds": 0.01,
-   "seconds": 12.53
+   "seconds": 0.69
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1457,12 +1457,12 @@
    "desc": "< -> <=",
    "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"foreach needs a symbol and a list\");",
    "mutated": "    if (items.size() <= 3 || items[1].t != Value::T::Sym) Fail(\"foreach needs a symbol and a list\");",
-   "build_seconds": 0.66,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3)) -> nil   [got error: foreach needs a symbol and a list]",
-   "test_seconds": 0.02,
+   "test_seconds": 0.01,
    "seconds": 0.69
   },
   {
@@ -1473,13 +1473,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"foreach needs a symbol and a list\");",
    "mutated": "    if (!(items.size() < 3 || items[1].t != Value::T::Sym)) Fail(\"foreach needs a symbol and a list\");",
-   "build_seconds": 0.77,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got error: foreach needs a symbol and a list]",
-   "test_seconds": 0.02,
-   "seconds": 0.8
+   "test_seconds": 0.01,
+   "seconds": 0.68
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1489,13 +1489,13 @@
    "desc": "2 -> 3",
    "original": "    Value lst = Eval(items[2]);",
    "mutated": "    Value lst = Eval(items[3]);",
-   "build_seconds": 0.82,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got error: bad argument type: numberp: nil in +]",
    "test_seconds": 0.01,
-   "seconds": 0.84
+   "seconds": 0.69
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1505,13 +1505,13 @@
    "desc": "2 -> 1",
    "original": "    Value lst = Eval(items[2]);",
    "mutated": "    Value lst = Eval(items[1]);",
-   "build_seconds": 0.73,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got nil (type 0)]",
-   "test_seconds": 0.02,
-   "seconds": 0.76
+   "test_seconds": 0.01,
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1521,13 +1521,13 @@
    "desc": "remove !",
    "original": "    if (!IsList(lst) && !IsNil(lst)) Fail(\"bad argument type: listp: \" + Format(lst, true));",
    "mutated": "    if (!IsList(lst) && IsNil(lst)) Fail(\"bad argument type: listp: \" + Format(lst, true));",
-   "build_seconds": 1.03,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '() (setq ran 1)) -> nil   [got error: bad argument type: listp: nil]",
-   "test_seconds": 0.02,
-   "seconds": 1.06
+   "test_seconds": 0.01,
+   "seconds": 0.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1537,12 +1537,12 @@
    "desc": "true -> false",
    "original": "    if (!IsList(lst) && !IsNil(lst)) Fail(\"bad argument type: listp: \" + Format(lst, true));",
    "mutated": "    if (!IsList(lst) && !IsNil(lst)) Fail(\"bad argument type: listp: \" + Format(lst, false));",
-   "build_seconds": 0.67,
+   "build_seconds": 0.68,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 0.73
+   "test_seconds": 0.03,
+   "seconds": 0.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1552,13 +1552,13 @@
    "desc": "1 -> 2",
    "original": "    const std::string var = items[1].s;",
    "mutated": "    const std::string var = items[2].s;",
-   "build_seconds": 0.72,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got error: bad argument type: numberp: nil in +]",
-   "test_seconds": 0.01,
-   "seconds": 0.74
+   "test_seconds": 0.02,
+   "seconds": 0.68
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1568,13 +1568,13 @@
    "desc": "1 -> 0",
    "original": "    const std::string var = items[1].s;",
    "mutated": "    const std::string var = items[0].s;",
-   "build_seconds": 14.08,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got error: bad argument type: numberp: nil in +]",
-   "test_seconds": 0.02,
-   "seconds": 14.11
+   "test_seconds": 0.01,
+   "seconds": 0.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1584,13 +1584,13 @@
    "desc": "!= -> ==",
    "original": "    const bool had = it != globals_.end();",
    "mutated": "    const bool had = it == globals_.end();",
-   "build_seconds": 0.95,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq11ScriptLisp0174Foreach threw an uncaught exception instead of completing (std::bad_alloc)",
    "test_seconds": 0.02,
-   "seconds": 0.97
+   "seconds": 0.88
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1600,13 +1600,13 @@
    "desc": "insert unary minus before 3",
    "original": "    for (const Value& e : copy) { globals_[var] = e; for (size_t k = 3; k < items.size(); ++k) r = Eval(items[k]); }",
    "mutated": "    for (const Value& e : copy) { globals_[var] = e; for (size_t k = -3; k < items.size(); ++k) r = Eval(items[k]); }",
-   "build_seconds": 0.77,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got nil (type 0)]",
-   "test_seconds": 0.02,
-   "seconds": 0.79
+   "test_seconds": 0.01,
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1616,13 +1616,13 @@
    "desc": "< -> <=",
    "original": "    for (const Value& e : copy) { globals_[var] = e; for (size_t k = 3; k < items.size(); ++k) r = Eval(items[k]); }",
    "mutated": "    for (const Value& e : copy) { globals_[var] = e; for (size_t k = 3; k <= items.size(); ++k) r = Eval(items[k]); }",
-   "build_seconds": 13.61,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 13.64
+   "seconds": 0.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1632,13 +1632,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 0.78,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11ScriptLisp0174Foreach",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0174 foreach: (foreach x '(1 2 3) (setq s (+ s x))) -> integer 6   [got nil (type 0)]",
-   "test_seconds": 0.02,
-   "seconds": 0.8
+   "test_seconds": 0.01,
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1648,13 +1648,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n == \"vlax-for\") {",
    "mutated": "  if (!(n == \"vlax-for\")) {",
-   "build_seconds": 0.76,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: vlax-for needs a symbol and a collection]",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 0.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1664,13 +1664,13 @@
    "desc": "== -> !=",
    "original": "  if (n == \"vlax-for\") {",
    "mutated": "  if (n != \"vlax-for\") {",
-   "build_seconds": 0.73,
+   "build_seconds": 0.71,
    "killed_by": "extra::Sq11ScriptLisp0232Mapcar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0232 mapcar: (mapcar '1+ '(1 2 3)) -> (2 3 4)   [got error: vlax-for needs a symbol and a collection]",
    "test_seconds": 0.01,
-   "seconds": 0.74
+   "seconds": 0.72
   }
  ]
 }
