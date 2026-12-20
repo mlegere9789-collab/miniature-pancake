@@ -121,6 +121,20 @@ D8_EXTRA_TEST(Sq12DraftingSelectFenceAndPolygons) {
     e2.Add(Ln(-1, 2, 1, 2));
     e2.Add(Ln(2, 1, 2, 3));
     d8test::Check(e2.CPolygon({{0, 0}, {5, 0}, {0, 5}}) && e2.Selected() == IDs({1, 2}), "CPolygon: the line that crosses only the closing edge of the triangle is taken");
+    // a line with one end exactly on the window edge and the other end inside is wholly inside (the edge counts); one that goes through the edge is not
+    s12::SelectionSession e5;
+    e5.Add(Ln(0, 2, 2, 2));
+    e5.Add(Ln(2, 3, 0, 3));
+    e5.Add(Ln(-1, 1, 2, 1));
+    d8test::Check(e5.Window({0, 0}, {4, 4}) && e5.Selected() == IDs({1, 2}), "Window: lines that end exactly on the window edge from inside are taken, the line that goes through the edge is not");
+    s12::SelectionSession e6;
+    e6.Add(Ln(0, 2, 1, 2));
+    e6.Add(Ln(-1, 1, 1, 1));
+    d8test::Check(e6.WPolygon({{0, 0}, {5, 0}, {0, 5}}) && e6.Selected() == IDs({1}), "WPolygon: a line with an end on the edge of the triangle from inside is taken, the line that goes through it is not");
+    s12::SelectionSession e7;  // the same triangle written the other way round (clockwise): the result does not depend on the direction of the outline
+    e7.Add(Ln(0, 2, 1, 2));
+    e7.Add(Ln(-1, 1, 1, 1));
+    d8test::Check(e7.WPolygon({{0, 0}, {0, 5}, {5, 0}}) && e7.Selected() == IDs({1}), "WPolygon, outline written clockwise: the same line is taken, the one through the edge is not");
     s12::SelectionSession e3;
     e3.Add(Ln(2, 1, 2, 3));
     d8test::Check(!e3.Fence({{0, 0}, {4, 0}}) && e3.Selected().empty(), "a fence along y = 0 does not take the line (2,1)-(2,3) that only points at it");
