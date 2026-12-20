@@ -322,6 +322,7 @@ D8_EXTRA_TEST(Sq10UxShortcutConflictWarning) {
   // Digits and the Insert key are chords like any other, in every spelling: Ctrl+1 / Control + 1, Shift+Insert / shift+Ins.
   d8test::Check(m.Bind("ctrl+1", "View: One") == ShortcutMap::BindResult::Bound && m.Bind("Control + 1", "View: Other", false, &existing) == ShortcutMap::BindResult::Conflict && existing == "View: One" && m.CommandFor("CTRL+1") == "View: One", "the digit chord Ctrl+1 conflicts with Control + 1");
   d8test::Check(m.Bind("shift+insert", "Edit: Paste") == ShortcutMap::BindResult::Bound && m.Bind("Shift+Ins", "Edit: Other", false, &existing) == ShortcutMap::BindResult::Conflict && existing == "Edit: Paste" && m.Bind("Ctrl+12", "x") == ShortcutMap::BindResult::Invalid && m.Unbind("shift+insert") && m.Unbind("ctrl+1") && m.Size() == 3, "Shift+Insert conflicts with Shift+Ins; a two-digit key is no key");
+  d8test::Check(!m.Unbind("alt+s+d") && !m.Unbind("Ctrl+Q") && m.Size() == 3 && m.CommandFor("Ctrl+S") == "File: Save", "removing an invalid chord or one that is not bound reports false and changes nothing");
   // Resolving: replace.
   existing.clear();
   d8test::Check(m.Bind("ctrl+s", "Scene: Solo", true, &existing) == ShortcutMap::BindResult::Replaced && existing == "File: Save", "with replace allowed the chord moves to the new command (Replaced) and the old command is still named");

@@ -278,6 +278,20 @@ D8_EXTRA_TEST(Sq10UxSnapMidpoint) {
   h = SnapToMidpoints({Outline()}, Point3d(6.0, 1.0, 0), 0.5);
   d8test::Check(h && h->detail == 1 && NearP(h->point, 4 + 3 * std::cos(kPi / 4), 3 - 3 * std::sin(kPi / 4), 0, 1e-12), "and its arc has its middle at -45 degrees, (6.121, 0.879, 0), as segment 1");
 
+  // The parabola y = x^2 for x from 0 to 2 is the quadratic Bezier (0,0) (1,0) (2,4): C(t) = (2 t, 4 t^2). Its length from the vertex to x is
+  // s(x) = (x / 2) sqrt(1 + 4 x^2) + asinh(2 x) / 4 (the standard integral of sqrt(1 + 4 x^2)); the middle is the x with s(x) = s(2) / 2, found here by bisection.
+  {
+    auto s_of = [](double x) { return 0.5 * x * std::sqrt(1 + 4 * x * x) + 0.25 * std::asinh(2 * x); };
+    double lo = 0.0, hi = 2.0;
+    for (int i = 0; i < 200; ++i) {
+      const double mid_x = 0.5 * (lo + hi);
+      if (s_of(mid_x) < 0.5 * s_of(2.0)) lo = mid_x; else hi = mid_x;
+    }
+    const double xs = 0.5 * (lo + hi);
+    d8test::Check(std::fabs(xs - 1.0) > 0.3, "setup: the half-length point of the parabola is far from the middle of its parameter (x = 1)");
+    h = SnapToMidpoints({NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 4, 0)}, 2)}, Point3d(xs + 0.05, xs * xs + 0.05, 0), 0.5);
+    d8test::Check(h && NearP(h->point, xs, xs * xs, 0, 1e-9), "an unsymmetric parabola has its middle at the point where the closed-form length from its vertex is half the total (to 1e-9)");
+  }
   // An outline whose second segment is the free-form cubic (2,0) (3,9) (11,6) (12,0) after the line (0,0)-(2,0): segment 1 has its middle at half its length,
   // the cubic of the check above shifted by (2, 0, 0).
   {
@@ -399,6 +413,9 @@ D8_EXTRA_TEST(Sq10UxSnapPerpendicularEdge) {
   h = SnapPerpendicular({Line(Point3d(2, 3, 0), Point3d(2, 3, 10))}, Point3d(5, 7, 4), Point3d(2, 3, 4.2), 0.5);
   d8test::Check(h && NearP(h->point, 2, 3, 4), "from (5, 7, 4) the foot on the vertical edge is (2, 3, 4)");
   d8test::Check(!SnapPerpendicular({Line(Point3d(2, 3, 0), Point3d(2, 3, 10))}, Point3d(5, 7, 11), Point3d(2, 3, 10), 3.0), "a base above the top of the edge has its foot beyond it: no snap");
+  // A short edge, (0,0,0) to (0.5,0,0): the foot of (0.25, 2, 0) is (0.25, 0, 0).
+  h = SnapPerpendicular({Line(Point3d(0, 0, 0), Point3d(0.5, 0, 0))}, Point3d(0.25, 2, 0), Point3d(0.25, 0.1, 0), 0.5);
+  d8test::Check(h && NearP(h->point, 0.25, 0, 0, 1e-9), "an edge of length 0.5 has its foot (0.25, 0, 0) from (0.25, 2, 0)");
   // A zero-length edge has no direction: no foot.
   d8test::Check(!SnapPerpendicular({Line(Point3d(1, 1, 1), Point3d(1, 1, 1))}, Point3d(5, 5, 5), Point3d(1, 1, 1), 10.0), "an edge of zero length gives no foot");
 }
@@ -451,6 +468,12 @@ D8_EXTRA_TEST(Sq10UxSnapTangent) {
   // A small circle (radius 0.5 about (1, 1, 0)) from (3, 1, 0): d = 2, along = 0.125, half width 0.5 sqrt(15/16) = 0.484123: (1.125, 1 +- 0.484123).
   h = SnapTangent({CircleXY(Point3d(1, 1, 0), 0.5)}, Point3d(3, 1, 0), Point3d(1.13, 1.49, 0), 0.1);
   d8test::Check(h && NearP(h->point, 1.125, 1.0 + 0.5 * std::sqrt(15.0 / 16.0), 0, 1e-9), "from (3, 1, 0) a circle of radius 0.5 about (1, 1, 0) has its tangent point (1.125, 1.484, 0)");
+  // A base point inside the circle by less than 1e-9 times the larger of 1 and the radius counts as on it: radius 5, base 5e-10 inside; radius 0.5, base 7.5e-10 inside.
+  h = SnapTangent({CircleXY(Point3d(0, 0, 0), 5.0)}, Point3d(5 - 5e-10, 0, 0), Point3d(5, 0, 0), 0.1);
+  d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-8), "a base point 5e-10 inside a circle of radius 5 is on it for this snap");
+  h = SnapTangent({CircleXY(Point3d(1, 1, 0), 0.5)}, Point3d(1.5 - 7.5e-10, 1, 0), Point3d(1.5, 1, 0), 0.1);
+  d8test::Check(h && NearP(h->point, 1.5, 1.0, 0, 1e-8), "and a base point 7.5e-10 inside a circle of radius 0.5");
+  d8test::Check(!SnapTangent({CircleXY(Point3d(0, 0, 0), 5.0)}, Point3d(5 - 1e-6, 0, 0), Point3d(5, 0, 0), 0.1), "but one 1e-6 inside is inside");
   // A tangent point a rounding error before the start of an arc counts: the arc from 1e-12 radians to 0.5 radian, radius 5; base (5, 4, 0): the line x = 5 touches at (5, 0, 0).
   h = SnapTangent({ArcXY(Point3d(0, 0, 0), 5.0, 1e-12, 0.5)}, Point3d(5, 4, 0), Point3d(5, 0, 0), 0.1);
   d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-9), "the tangent point (5, 0, 0) at the very start of an arc counts");
@@ -618,6 +641,17 @@ D8_EXTRA_TEST(Sq10UxSnapIntersection) {
   d8test::Check(h && NearP(h->point, 5, 5, 0) && Near(h->distance, 1.0, 1e-9), "with three lines the nearest crossing (5, 5, 0), not (3, 3, 0) or (7, 3, 0), wins");
   h = SnapToIntersections({d1, d2, y3}, Point3d(3, 3.1, 0), 1.0);
   d8test::Check(h && NearP(h->point, 3, 3, 0) && h->source == 0 && h->detail == 2, "near (3, 3, 0) the crossing of the first diagonal with y = 3 is found (curves 0 and 2)");
+  // A T junction with the touching line first: (5,0,0)-(5,8,0) starts on the line (0,0,0)-(10,0,0).
+  h = SnapToIntersections({Line(Point3d(5, 0, 0), Point3d(5, 8, 0)), Line(Point3d(0, 0, 0), Point3d(10, 0, 0))}, Point3d(5, 0.1, 0), 0.5);
+  d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-9) && h->source == 0 && h->detail == 1, "a line that starts on another line meets it at its start, whichever line comes first");
+  // A line through the very start of an arc that starts 1e-12 radians after the 0 degree direction: (5, 0, 0) is a rounding error before the arc's start and counts.
+  h = SnapToIntersections({ArcXY(Point3d(0, 0, 0), 5.0, 1e-12, 0.5), Line(Point3d(4, -1, 0), Point3d(6, 1, 0))}, Point3d(5, 0, 0), 0.1);
+  d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-9), "a slanted line through (5, 0, 0) meets an arc that starts 1e-12 radians after the 0 degree direction there");
+  // Small circles touching with a gap of 8e-10 (radius 0.2 about the origin, radius 0.3 about (0.5 + 8e-10, 0)): one point near (0.2, 0, 0); a gap of 1e-6 gives none.
+  h = SnapToIntersections({CircleXY(Point3d(0, 0, 0), 0.2), CircleXY(Point3d(0.5 + 8e-10, 0, 0), 0.3)}, Point3d(0.2, 0.01, 0), 0.1);
+  d8test::Check(h && NearP(h->point, 0.2, 0, 0, 1e-8) && !SnapToIntersections({CircleXY(Point3d(0, 0, 0), 0.2), CircleXY(Point3d(0.5 + 1e-6, 0, 0), 0.3)}, Point3d(0.2, 0, 0), 0.1), "small circles with a gap of 8e-10 touch at (0.2, 0, 0); with a gap of 1e-6 they do not");
+  // A line 1e-6 beyond the tangent position of a circle of radius 5 does not touch it.
+  d8test::Check(!SnapToIntersections({circle, Line(Point3d(-10, 5 + 1e-6, 0), Point3d(10, 5 + 1e-6, 0))}, Point3d(0, 5, 0), 5.0), "a line 1e-6 beyond the tangent position does not touch the circle");
 }
 
 }  // namespace

@@ -60,6 +60,21 @@ D8_EXTRA_TEST(Sq10UxViewportLens) {
   // tan(87.5 degrees) = 22.9038 so 175 degrees needs 18 / 22.9038 = 0.786 mm (refused); tan(85 degrees) = 11.4301 so 170 degrees needs 1.5748 mm (accepted).
   const double before = v.LensMm();
   d8test::Check(!v.SetFromFovDegrees(175.0) && v.LensMm() == before && v.SetFromFovDegrees(170.0) && std::fabs(v.LensMm() - 18.0 / 11.4300523) < 1e-6, "175 degrees needs a lens under 1 mm and is refused; 170 degrees is accepted (a lens of 1.5748 mm)");
+  // A lens a rounding error outside the range counts as its end; one a visible amount outside does not. fov1 / fov250 are the angles of the 1 mm and 250 mm lens
+  // (2 atan(18 / lens)). d(lens) / d(fov) near 1 mm is about -9 per radian, so +1e-12 degree needs a lens 1.5e-13 below 1 mm (a rounding error: accepted as 1 mm) and
+  // +1e-6 degree one 1.5e-7 below (refused). Near 250 mm the lens changes by 1.2e-6 relative per 1e-6 degree.
+  {
+    ViewLens e;
+    e.SetLensMm(50.0);
+    const double fov1 = 2.0 * std::atan(18.0) * 180.0 / kPi, fov250 = 2.0 * std::atan(18.0 / 250.0) * 180.0 / kPi;
+    d8test::Check(e.SetFromFovDegrees(fov1 + 1e-12) && e.LensMm() == 1.0 && e.SetFromFovDegrees(fov250 - 1e-12) && e.LensMm() == 250.0, "an angle a rounding error beyond the ends gives exactly the 1 mm or the 250 mm lens");
+    e.SetLensMm(50.0);
+    d8test::Check(!e.SetFromFovDegrees(fov1 + 1e-6) && !e.SetFromFovDegrees(fov250 - 1e-6) && e.LensMm() == 50.0, "an angle 1e-6 degree beyond the ends is refused");
+  }
+  // Text of a lens: the shortest text that reads back exactly (1.1 is not 1.1000000000000001).
+  { ViewLens t; t.SetLensMm(1.1); d8test::Check(t.ToText() == "view_lens_mm=1.1\n", "1.1 mm is saved as view_lens_mm=1.1"); }
+  // Reading the lens leaves the sensor the caller has.
+  { ViewLens a; a.SetSensorMm(24.0); ViewLens b; b.SetLensMm(85.0); d8test::Check(ViewLens::FromText(b.ToText(), a) && a.LensMm() == 85.0 && a.SensorMm() == 24.0, "reading the saved lens keeps the sensor the object already had"); }
   // Persistence.
   ViewLens s;
   d8test::Check(s.ToText() == "view_lens_mm=50\n", "the default is saved as view_lens_mm=50");

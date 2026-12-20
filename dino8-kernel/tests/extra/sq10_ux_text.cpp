@@ -63,6 +63,7 @@ D8_EXTRA_TEST(Sq10UxLengthReadout) {
   d8test::Check(CurveLengthReadout(Arc(Point3d(0, 0, 0), 2.0, kPi / 2), mm, mm, 4) == "3.1416 mm", "a quarter circle of radius 2 reads 3.1416 mm (pi)");
   d8test::Check(CurveLengthReadout(Arc(Point3d(4, 4, 0), 1.5, kPi), mm, mm, 2) == "4.71 mm", "a half circle of radius 1.5 reads 4.71 mm (1.5 pi)");
   d8test::Check(CurveLengthReadout(Arc(Point3d(0, 0, 0), 5.0, 2 * kPi), mm, mm, 3) == "31.416 mm", "a circle of radius 5 reads 31.416 mm (10 pi)");
+  d8test::Check(CurveLengthReadout(Arc(Point3d(0, 0, 0), 2.0, kPi / 2), mm, mm, 9) == "3.141592654 mm" && CurveLengthReadout(Arc(Point3d(0, 0, 0), 5.0, 2 * kPi), mm, mm, 9) == "31.415926536 mm", "to 9 decimals the quarter circle of radius 2 reads 3.141592654 mm and the circle of radius 5 reads 31.415926536 mm (pi and 10 pi)");
   d8test::Check(CurveLengthReadout(Arc(Point3d(0, 0, 0), 5.0, 2 * kPi), mm, UnitSystem::Centimeters, 4) == "3.1416 cm", "and 3.1416 cm shown in centimetres");
   d8test::Check(CurveLengthReadout(Arc(Point3d(0, 0, 0), 0.5, 3 * kPi / 2), mm, mm, 5) == "2.35619 mm", "a three-quarter arc of radius 0.5 reads 2.35619 mm (0.75 pi)");
   // A free-form curve: the parabola with control points (0,0) (5,10) (10,0) is C(t) = (10 t, 20 t (1 - t)), speed |C'| = sqrt(100 + u^2) with u = 20 - 40 t, so

@@ -183,8 +183,11 @@ D8_EXTRA_TEST(Sq10UxFrameCacheLimit) {
   d8test::Check(c.Put(8, 0) == FrameCache::PutResult::Stored && c.Usage() == 100 && c.FramesOldestFirst() == Ints({6, 8}), "a zero-byte frame is cached without evicting anything");
   // Eviction and clear.
   d8test::Check(c.Evict(8) && !c.Evict(8) && c.FramesOldestFirst() == Ints({6}), "a frame can be dropped, once");
+  c.Put(14, 0);
+  c.Put(15, 0);
+  d8test::Check(c.Count() == 3 && c.Usage() == 100, "setup: three frames (one of 100 bytes, two of none)");
   c.Clear();
-  d8test::Check(c.Count() == 0 && c.Usage() == 0 && c.Limit() == 100, "clearing drops every frame and keeps the limit");
+  d8test::Check(c.Count() == 0 && c.Usage() == 0 && c.Limit() == 100 && !c.Contains(14) && !c.Contains(6) && c.FramesOldestFirst().empty(), "clearing drops every frame and keeps the limit");
   // Lowering the limit applies at once, least recently used first; raising keeps what is there.
   c.Put(1, 30);
   c.Put(2, 30);

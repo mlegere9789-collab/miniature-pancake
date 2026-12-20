@@ -55,7 +55,6 @@ bool ViewLens::FromText(const std::string& text, ViewLens& out) {
     while (!key.empty() && std::isspace(static_cast<unsigned char>(key.front()))) key.erase(key.begin());
     if (key != "view_lens_mm") continue;
     while (!value.empty() && std::isspace(static_cast<unsigned char>(value.back()))) value.pop_back();
-    while (!value.empty() && std::isspace(static_cast<unsigned char>(value.front()))) value.erase(value.begin());
     if (value.empty()) return false;
     char* end = nullptr;
     const double d = std::strtod(value.c_str(), &end);

@@ -177,13 +177,11 @@ std::optional<SnapHit> SnapToMidpoints(const std::vector<NurbsCurve>& curves, Po
     for (size_t s = 0; s < segs.size(); ++s) {
       const CurveSegment& seg = segs[s];
       ON_3dPoint p;
-      ArcShape a;
       if (seg.shape.kind == CurveKind::Line) {
         p = 0.5 * (seg.shape.line.from + seg.shape.line.to);
-      } else if (ToArc(seg.shape, a)) {
-        p = OnCircle(a, a.a0 + 0.5 * a.sweep);
       } else {
-        // Halfway along the length of the piece: trim a copy to the segment and ask for the parameter at half its length.
+        // Every other segment (an arc is half its sweep, a circle the point opposite its start): halfway along the length of the piece. Trim a copy
+        // to the segment and ask for the parameter at half its length.
         NurbsCurve piece = curves[i];
         if (piece.Trim(seg.t0, seg.t1) != Result::Ok) continue;
         p = piece.PointAt(piece.ParameterAtArcLength(0.5 * piece.LengthToTolerance(1e-10), 1e-10));
