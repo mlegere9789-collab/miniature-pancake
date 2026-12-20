@@ -304,10 +304,14 @@ Tree Tree::Simplified() const {
   // Drop leading path elements shared by every branch.
   const std::vector<int>& first = branches.front().path;
   size_t common = first.size();
-  for (const Branch& b : branches) common = static_cast<size_t>(std::mismatch(first.begin(), first.begin() + static_cast<long>(common), b.path.begin(), b.path.end()).first - first.begin());
+  for (const Branch& b : branches) {
+    size_t k = 0;
+    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;
+    common = k;
+  }
   Tree t = *this;
   for (Branch& b : t.branches) {
-    if (common > 0 && b.path.size() > common) b.path.erase(b.path.begin(), b.path.begin() + static_cast<long>(common));
+    if (b.path.size() > common) b.path.erase(b.path.begin(), b.path.begin() + static_cast<long>(common));
     if (b.path.empty()) b.path = {0};
   }
   return t;
