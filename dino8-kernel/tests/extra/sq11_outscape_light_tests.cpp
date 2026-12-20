@@ -253,6 +253,10 @@ D8_EXTRA_TEST(Sq11OutscapeBlackbodyColourFollowsThePlanckianLocus) {
   // negative control: 3000 K is far from the white point
   const os::Chromaticity w3 = os::PlanckianLocusXy(3000.0);
   Chk(std::hypot(w3.x - 0.3127, w3.y - 0.3290) > 0.1, "blackbody: negative control, 3000 K is far from D65");
+  for (double bad : {0.0, -5.0, std::nan(""), HUGE_VAL}) {
+    const os::Rgb3 c = os::BlackbodyRgb(bad);
+    Chk(c.r == 1.0 && c.g == 1.0 && c.b == 1.0, "blackbody: a temperature that is not a positive finite number gives white");
+  }
   // RGB colour carries the chromaticity of the locus point
   const M3 toXyz = RgbToXyz();
   for (double T : {2500.0, 3000.0, 4000.0, 5000.0, 6500.0, 9000.0, 12000.0, 20000.0}) {

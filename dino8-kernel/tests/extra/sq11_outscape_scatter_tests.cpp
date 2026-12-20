@@ -46,6 +46,7 @@ D8_EXTRA_TEST(Sq11OutscapeScatterCountIsDensityTimesArea) {
   Chk(os::ScatterCount(100.0, 50.0) == 5000, "scatter: 100 per m2 over 50 m2 is 5000");
   Chk(os::ScatterCount(-1.0, 2.0) == -1 && os::ScatterCount(1.0, -2.0) == -1, "scatter: a negative density or area is refused");
   Chk(os::ScatterCount(std::nan(""), 2.0) == -1 && os::ScatterCount(1.0, std::nan("")) == -1, "scatter: an unknown density or area is refused");
+  Chk(os::ScatterCount(1.0, 9.9e8) == 990000000L && os::ScatterCount(1.0, 1.0e9) == -1 && os::ScatterCount(1.0, 1.5e9) == -1, "scatter: a count of a billion or more is refused, 990 million is not");
   Chk(os::ScatterCount(INFINITY, 2.0) == -1 && os::ScatterCount(1e12, 1e12) == -1, "scatter: infinite or overflowing counts are refused");
   for (double d : {1.0, 7.0, 33.3, 120.0}) {
     const long n1 = os::ScatterCount(d, 3.0), n2 = os::ScatterCount(2.0 * d, 3.0);
@@ -59,6 +60,8 @@ D8_EXTRA_TEST(Sq11OutscapeScatterCountIsDensityTimesArea) {
   Chk(Same(a, b) && Same(a, c), "scatter: the corner order of the rectangle does not change the points");
   Chk(os::ScatterInRect(0, 0, 4, 4, -1.0, 7).empty() && os::ScatterInRect(0, 0, 4, 4, 0.0, 7).empty() && os::ScatterInRect(0, 0, 0, 4, 9.0, 7).empty(),
       "scatter: a refused or empty count returns no points");
+  Chk(os::ScatterInRect(0, 0, 1.0, 1.0, 1.0, 3).size() == 1 && os::ScatterInRect(0, 0, 2.0, 1.0, 0.5, 3).size() == 1 && os::ScatterInRect(0, 0, 1.0, 1.0, 0.4, 3).empty(),
+      "scatter: a count of exactly one gives one point, 0.4 rounds to none");
   Chk(os::ScatterInRect(0, 0, 3.0, 3.0, 5.0, 3).size() == 45 && os::ScatterInRect(0, 0, 1.0, 1.0, 25.0, 3).size() == 25, "scatter: 5 per m2 over 9 m2 is 45 points");
   Chk(os::ScatterInRect(0, 0, 3.0, 3.0, 5.0, 3).size() != 40, "scatter: negative control, not a different count");
 }

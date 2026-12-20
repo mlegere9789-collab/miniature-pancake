@@ -53,6 +53,8 @@ D8_EXTRA_TEST(Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels) {
   Chk(p.renderWidth == 150 && p.renderHeight == 75 && p.samplesPerOutputPixel == 2.25, "scale: 1.5 on 100 x 50 renders 150 x 75");
   p = os::PlanResolutionScale(100, 50, 0.333);
   Chk(p.renderWidth == 33 && p.renderHeight == 17 && p.upsample, "scale: 0.333 on 100 x 50 rounds to 33 x 17");
+  p = os::PlanResolutionScale(100, 50, 0.337);
+  Chk(p.renderWidth == 34 && p.renderHeight == 17, "scale: 0.337 on 100 x 50 rounds 33.7 up to 34 and 16.85 up to 17");
   p = os::PlanResolutionScale(10, 10, 0.01);
   Chk(p.renderWidth == 1 && p.renderHeight == 1, "scale: never below 1 x 1");
   Chk(os::PlanResolutionScale(100, 50, 0.0).renderWidth == 0 && os::PlanResolutionScale(100, 50, -2.0).renderWidth == 0 && os::PlanResolutionScale(100, 50, std::nan("")).renderWidth == 0 &&
@@ -81,6 +83,28 @@ D8_EXTRA_TEST(Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels) {
   Chk(Near(SumOf(r23) * (9.0 * 6.0) / (6.0 * 4.0), SumOf(ramp), 1e-9), "scale: the total light is kept when averaged down by 3 / 2");
   const std::vector<double> box = os::AreaDownsample(ramp, 9, 6, 3, 2);
   Chk(Near(box[0], (ramp[0] + ramp[1] + ramp[2] + ramp[9] + ramp[10] + ramp[11] + ramp[18] + ramp[19] + ramp[20]) / 9.0, 1e-12), "scale: an integer factor gives plain box means");
+  // different factors across and down: plain box means over the (sw / dw) x (sh / dh) blocks
+  {
+    struct Dim { int sw, sh, dw, dh; };
+    for (const Dim& d : {Dim{8, 3, 2, 3}, Dim{4, 6, 2, 2}, Dim{6, 8, 3, 1}, Dim{9, 2, 1, 2}}) {
+      std::vector<double> src(static_cast<size_t>(d.sw) * d.sh);
+      for (double& v : src) v = U01(&seed);
+      const std::vector<double> o = os::AreaDownsample(src, d.sw, d.sh, d.dw, d.dh);
+      const int bx = d.sw / d.dw, by = d.sh / d.dh;
+      bool ok = o.size() == static_cast<size_t>(d.dw) * d.dh;
+      for (int j = 0; j < d.dh && ok; ++j)
+        for (int i = 0; i < d.dw; ++i) {
+          double sum = 0.0;
+          for (int y = 0; y < by; ++y)
+            for (int x = 0; x < bx; ++x) sum += src[static_cast<size_t>(j * by + y) * d.sw + i * bx + x];
+          if (!Near(o[static_cast<size_t>(j) * d.dw + i], sum / (bx * by), 1e-12)) ok = false;
+        }
+      Chk(ok, "scale: box means for " + std::to_string(d.sw) + " x " + std::to_string(d.sh) + " down to " + std::to_string(d.dw) + " x " + std::to_string(d.dh));
+    }
+  }
+  Chk(os::PlanResolutionScale(1, 1, 2.0).renderWidth == 2 && os::PlanResolutionScale(1, 1, 2.0).renderHeight == 2 && os::PlanResolutionScale(1, 1, 2.0).samplesPerOutputPixel == 4.0,
+      "scale: an output of 1 x 1 pixel is valid and renders 2 x 2 at scale 2");
+  Chk(os::PlanResolutionScale(7, 3, 2.0).renderWidth == 14 && os::PlanResolutionScale(7, 3, 2.0).renderHeight == 6, "scale: width and height both follow the scale");
   // bilinear upsampling
   const std::vector<double> up = os::BilinearUpsample({0.0, 1.0}, 2, 1, 4, 1);
   Chk(up.size() == 4 && Near(up[0], 0.0, 1e-12) && Near(up[1], 0.25, 1e-12) && Near(up[2], 0.75, 1e-12) && Near(up[3], 1.0, 1e-12), "scale: 2 to 4 gives 0, 0.25, 0.75, 1");
@@ -96,6 +120,20 @@ D8_EXTRA_TEST(Sq11OutscapeResolutionScaleRendersMoreOrFewerPixels) {
       if (!Near(big[j * 20 + i], 2.0 * u - 0.5 * v + 1.0, 1e-12)) exact = false;
     }
   Chk(exact, "scale: a linear ramp is reproduced exactly by the resampling up");
+  {
+    // different factors across (3) and down (2): the ramp must still come back exactly
+    const std::vector<double> big2 = os::BilinearUpsample(lin, 5, 4, 15, 8);
+    bool ex2 = big2.size() == 120;
+    for (int j = 0; j < 8; ++j)
+      for (int i = 0; i < 15; ++i) {
+        const double u = (i + 0.5) * 5.0 / 15.0 - 0.5, v = (j + 0.5) * 4.0 / 8.0 - 0.5;
+        if (u < 0.0 || u > 4.0 || v < 0.0 || v > 3.0) continue;
+        if (!Near(big2[j * 15 + i], 2.0 * u - 0.5 * v + 1.0, 1e-12)) ex2 = false;
+      }
+    Chk(ex2, "scale: a linear ramp is reproduced exactly with different factors across and down");
+    // at the border the resampling holds the edge value (it does not extrapolate)
+    Chk(Near(big[0], 1.0, 1e-12) && Near(big[19], 9.0, 1e-12) && Near(big[15 * 20], 1.0 - 1.5, 1e-12), "scale: the corners hold the edge values of the source, not an extrapolation");
+  }
   const std::vector<double> cst = os::BilinearUpsample(std::vector<double>(3 * 3, 0.25), 3, 3, 7, 5);
   bool cc = true;
   for (double v : cst) cc = cc && Near(v, 0.25, 1e-12);
@@ -137,6 +175,23 @@ D8_EXTRA_TEST(Sq11OutscapeNoiseFallsWithTheSquareRootOfTheSampleCount) {
   for (double& v : extra) v = U01(&seed);
   Chk(!os::RefineProgressively(&img, false, extra) && img.mean == before, "noise: a frame past the limit is ignored and the image does not change");
   Chk(os::RefineProgressively(&img, true, extra) && img.samples == 1 && img.mean == extra, "noise: a camera move restarts from the new frame alone");
+  {
+    // the running mean is exact for every pixel, the last included: (1,2,3,4) and (3,2,1,0) average to (2,2,2,2); a third frame (5,5,5,5) gives (3,3,3,3)
+    os::ProgressiveImage tiny;
+    tiny.limit = 8;
+    os::RefineProgressively(&tiny, true, {1.0, 2.0, 3.0, 4.0});
+    os::RefineProgressively(&tiny, false, {3.0, 2.0, 1.0, 0.0});
+    Chk(tiny.samples == 2 && tiny.mean.size() == 4u && Near(tiny.mean[0], 2.0, 1e-12) && Near(tiny.mean[1], 2.0, 1e-12) && Near(tiny.mean[2], 2.0, 1e-12) && Near(tiny.mean[3], 2.0, 1e-12),
+        "noise: two frames average to the exact mean in every pixel");
+    os::RefineProgressively(&tiny, false, {5.0, 5.0, 5.0, 5.0});
+    Chk(tiny.samples == 3 && Near(tiny.mean[0], 3.0, 1e-12) && Near(tiny.mean[3], 3.0, 1e-12), "noise: a third frame moves the mean by (x - mean) / 3");
+    os::ProgressiveImage zeroLimit;
+    zeroLimit.limit = 0;
+    Chk(os::RefineProgressively(&zeroLimit, true, {1.0}) && !os::RefineProgressively(&zeroLimit, false, {9.0}) && zeroLimit.mean[0] == 1.0, "noise: a limit below 1 counts as 1, the first frame only");
+    os::ProgressiveImage resized;
+    os::RefineProgressively(&resized, true, {1.0, 1.0});
+    Chk(os::RefineProgressively(&resized, false, {2.0, 2.0, 2.0}) && resized.samples == 1 && resized.mean.size() == 3u, "noise: a frame of a different size restarts the average");
+  }
   Chk(sdAt[64] < 0.5 * sdAt[1], "noise: negative control, 64 samples are far quieter than 1");
 }
 
@@ -182,6 +237,10 @@ D8_EXTRA_TEST(Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed) {
     p = os::AssetPositionOnPath(ell, speed, 4.0, false);
     Chk(p.x == 0.0 && p.y == 0.0, "path: a speed that is not positive gives the start");
   }
+  p = os::AssetPositionOnPath(ell, INFINITY, 1.0, false);
+  Chk(p.x == 0.0 && p.y == 0.0, "path: an infinite speed counts as an unknown number and gives the start");
+  p = os::AssetPositionOnPath(ell, 2.0, INFINITY, true);
+  Chk(p.x == 0.0 && p.y == 0.0, "path: an infinite time gives the start too");
   p = os::AssetPositionOnPath(ell, 2.0, -3.0, false);
   Chk(p.x == 0.0 && p.y == 0.0, "path: a time before 0 gives the start");
   p = os::AssetPositionOnPath(ell, 2.0, std::nan(""), false);

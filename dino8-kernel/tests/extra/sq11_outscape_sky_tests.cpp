@@ -128,6 +128,7 @@ D8_EXTRA_TEST(Sq11OutscapeCloudsDimTheSunByTheExponentialLaw) {
   Chk(os::CloudSunTransmittance(1e-6, 0.01) > 0.99 && os::CloudSunTransmittance(1e-6, 0.01) < 1.0, "cloud: and 0.01 degrees above the horizon through very thin cloud");
   Chk(os::CloudSunTransmittance(1.0, 0.0) == 0.0, "cloud: a sun on the horizon passes nothing");
   Chk(os::CloudSunTransmittance(1.0, -10.0) == 0.0, "cloud: a sun below the horizon passes nothing");
+  Chk(os::CloudSunTransmittance(0.0, 0.0) == 0.0, "cloud: a sun exactly on the horizon passes nothing even without cloud");
   Chk(os::CloudSunTransmittance(0.0, -10.0) == 0.0, "cloud: nor does the sun below the horizon without cloud");
   double prev = 2.0;
   for (double tau = 0.0; tau <= 6.0; tau += 0.5) {

@@ -29,8 +29,8 @@ inline bool InsideAperture(double x, double y, double radius, int blades, double
   return true;
 }
 
-// The blur kernel of an out-of-focus point: a (2 n + 1) x (2 n + 1) grid of weights, n = ceil(radius) + 1, each the share of the
-// pixel's area that lies inside the aperture (8 x 8 sub-samples per pixel), scaled to sum to 1. Pixels wholly inside the aperture
+// The blur kernel of an out-of-focus point: a (2 n + 1) x (2 n + 1) grid of weights, n = ceil(radius) (the farthest pixel the aperture
+// can touch), each the share of the pixel's area that lies inside the aperture (16 x 16 sub-samples per pixel), scaled to sum to 1. Pixels wholly inside the aperture
 // all carry the same weight (uniform brightness); `*halfWidth` receives n. Empty for a radius that is not positive.
 inline std::vector<double> BokehKernel(double radius, int blades, double rotationRad, int* halfWidth) {
   std::vector<double> k;
@@ -38,9 +38,9 @@ inline std::vector<double> BokehKernel(double radius, int blades, double rotatio
     if (halfWidth) *halfWidth = 0;
     return k;
   }
-  const int n = static_cast<int>(std::ceil(radius)) + 1;
-  const int side = 2 * n + 1, sub = 8;
-  k.assign(static_cast<size_t>(side) * side, 0.0);
+  const int n = static_cast<int>(std::ceil(radius));
+  const int side = 2 * n + 1, sub = 16;
+  k.resize(static_cast<size_t>(side) * side);
   double sum = 0.0;
   for (int j = -n; j <= n; ++j)
     for (int i = -n; i <= n; ++i) {
@@ -48,7 +48,7 @@ inline std::vector<double> BokehKernel(double radius, int blades, double rotatio
       for (int b = 0; b < sub; ++b)
         for (int a = 0; a < sub; ++a)
           if (InsideAperture(i - 0.5 + (a + 0.5) / sub, j - 0.5 + (b + 0.5) / sub, radius, blades, rotationRad)) ++hit;
-      const double w = static_cast<double>(hit) / (sub * sub);
+      const double w = hit;  // the share of the pixel is hit / 256; the common factor drops out when the kernel is scaled to sum to 1
       k[static_cast<size_t>(j + n) * side + (i + n)] = w;
       sum += w;
     }
@@ -60,11 +60,11 @@ inline std::vector<double> BokehKernel(double radius, int blades, double rotatio
 // Blur of a plane by the aperture kernel with mirrored edges (every pixel's light spreads over the aperture). For an aperture that looks the same mirrored in x and in y (the
 // disc, or a polygon such as a hexagon or square with a corner on the x axis) the total light is kept exactly, also for light near the border.
 inline std::vector<double> BokehBlur(const std::vector<double>& plane, int w, int h, double radius, int blades, double rotationRad) {
-  int n = 0;
+  int n;
   const std::vector<double> k = BokehKernel(radius, blades, rotationRad, &n);
   if (k.empty()) return plane;
   const int side = 2 * n + 1;
-  std::vector<double> out(plane.size(), 0.0);
+  std::vector<double> out(plane.size());
   for (int y = 0; y < h; ++y)
     for (int x = 0; x < w; ++x) {
       double s = 0.0;

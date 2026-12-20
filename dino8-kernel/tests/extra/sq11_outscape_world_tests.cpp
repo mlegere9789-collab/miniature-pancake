@@ -177,6 +177,11 @@ D8_EXTRA_TEST(Sq11OutscapeWaterSurfaceReflectsWithFresnelWeight) {
     Chk(f > prev, "water: more reflection with every degree toward grazing, at " + std::to_string(deg));
     prev = f;
   }
+  {
+    // a view cosine beyond 0..1 counts as the nearest end: straight down above 1, grazing below 0
+    const os::Rgb3 over = os::WaterSurfaceMix({1, 0, 0}, {0, 1, 0}, 1.7, n), under = os::WaterSurfaceMix({1, 0, 0}, {0, 1, 0}, -0.3, n);
+    Chk(Near(over.r, nrm.r, 1e-12) && Near(under.r, 1.0, 1e-12) && Near(under.g, 0.0, 1e-12), "water: a view cosine above 1 is straight down and below 0 is grazing");
+  }
   Chk(os::WaterSurfaceMix({1, 1, 1}, {0, 0, 0}, std::cos(89.9 * kPi / 180.0), n).r > 0.9, "water: nearly all sky at grazing");
   Chk(nrm.g > 0.97, "water: nearly all the view below at normal incidence");
   const os::Rgb3 w = os::WaterSurfaceMix({0.7, 0.7, 0.7}, {0.7, 0.7, 0.7}, 0.3, n);
@@ -221,7 +226,7 @@ D8_EXTRA_TEST(Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex) {
 // footprint use level 0; the level is limited to the last level of the chain (9 levels for 256 x 256, so 8); MipLevelCount is floor(log2(max side)) + 1.
 D8_EXTRA_TEST(Sq11OutscapeTextureLevelIsLogTwoOfTexelsPerPixel) {
   Chk(os::MipLevelCount(256, 256) == 9 && os::MipLevelCount(512, 128) == 10 && os::MipLevelCount(1, 1) == 1 && os::MipLevelCount(300, 100) == 9 &&
-          os::MipLevelCount(2, 1) == 2 && os::MipLevelCount(1024, 1) == 11,
+          os::MipLevelCount(2, 1) == 2 && os::MipLevelCount(1024, 1) == 11 && os::MipLevelCount(128, 512) == 10 && os::MipLevelCount(1, 1024) == 11 && os::MipLevelCount(100, 300) == 9,
       "mip: the chain length is floor(log2(longest side)) + 1");
   Chk(os::MipLevelCount(0, 0) == 1, "mip: an empty texture has one level");
   Chk(Near(os::MipLevel(4.0 / 256, 0.0, 0.0, 4.0 / 256, 256, 256), 2.0, 1e-12), "mip: 4 texels per pixel selects level 2");

@@ -1,0 +1,250 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sky.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw": {
+   "seconds": 0.01,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 5,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  if (!(tauVertical > 0.0)) return 1.0;",
+   "mutated": "  if (!(tauVertical >= 0.0)) return 1.0;",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "mutated": "  if ((elevationDeg > 0.0)) return 0.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg < 0.0)) return 0.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  if (!(tauVertical > 0.0)) return 1.0;",
+   "mutated": "  if (!(tauVertical > 0.0)) return -1.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: no cloud passes everything",
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 90.0) * kDegToRad));",
+   "mutated": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 180.0) * kDegToRad));",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: a sun beyond the zenith counts as at the zenith",
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "original": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 90.0) * kDegToRad));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sky.h :: dino8::kernel::outscape::CloudSunTransmittance(double, double)": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 10.9,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "mutated": "  if ((elevationDeg > 0.0)) return 0.0;",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "test_seconds": 0.02,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg < 0.0)) return 0.0;",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "test_seconds": 0.01,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  if (!(tauVertical > 0.0)) return 1.0;",
+   "mutated": "  if (!(tauVertical > 0.0)) return -1.0;",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: no cloud passes everything",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(tauVertical > 0.0)) return 1.0;",
+   "mutated": "  if (!(tauVertical >= 0.0)) return 1.0;",
+   "build_seconds": 1.82,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "original": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 90.0) * kDegToRad));",
+   "mutated": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 180.0) * kDegToRad));",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: a sun beyond the zenith counts as at the zenith",
+   "test_seconds": 0.01,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::CloudSunTransmittance(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::exp(-tauVertical / std::sin(std::min(elevationDeg, 90.0) * kDegToRad));",
+   "mutated": "  return {};",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq11OutscapeCloudsDimTheSunByTheExponentialLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cloud: optical thickness 1 at the zenith passes exp(-1)",
+   "test_seconds": 0.01,
+   "seconds": 1.93
+  }
+ ]
+}

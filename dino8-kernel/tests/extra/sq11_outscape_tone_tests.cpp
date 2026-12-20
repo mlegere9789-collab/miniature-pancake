@@ -216,6 +216,10 @@ D8_EXTRA_TEST(Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace) {
   Chk(z.r == 128 && z.g == 128 && z.b == 255, "normal image: no normal gives the flat colour (128,128,255)");
   const os::NormalCode nn = os::NormalImagePixel(north, {std::nan(""), 0, 1}, os::NormalSpace::Camera);
   Chk(nn.r == 128 && nn.g == 128 && nn.b == 255, "normal image: an unknown normal gives the flat colour too");
+  const os::NormalCode inf = os::NormalImagePixel(north, {INFINITY, 0, 0}, os::NormalSpace::World);
+  Chk(inf.r == 128 && inf.g == 128 && inf.b == 255, "normal image: an infinite normal gives the flat colour too");
+  const os::NormalCode flat;
+  Chk(flat.r == 128 && flat.g == 128 && flat.b == 255, "normal image: the default code is the flat colour (128,128,255) of a surface facing the viewer");
   // decode: within 1/255 of the unit normal
   const os::Pt3 samples[] = {{0.267, 0.534, 0.802}, {-0.6, 0.0, 0.8}, {0.0, -1.0, 0.0}, {0.577, -0.577, 0.577}};
   for (const os::Pt3& s : samples) {

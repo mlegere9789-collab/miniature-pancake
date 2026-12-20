@@ -1,0 +1,192 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_world.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw": {
+   "seconds": 0.01,
+   "checks_ok": 96,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
+   "mutated": "  if (!(referenceDistance > 0.0) && !(distance >= 0.0)) return -1.0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: a non-positive reference distance is refused",
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
+   "mutated": "  if (!(referenceDistance > 0.0) || (distance >= 0.0)) return -1.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: gain 1 at the source",
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
+   "mutated": "  return distance <= referenceDistance ? 0.0 : referenceDistance / distance;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: gain 1 at the source",
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
+   "mutated": "  return distance <= referenceDistance ? 1.0 : referenceDistance * distance;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: 0.5 at 2 m and 0.25 at 4 m for a 1 m reference",
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_world.h :: dino8::kernel::outscape::DistanceGain(double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.2,
+  "per_mutant_wall": 2.3,
+  "per_mutant_worker_mean": 2.3,
+  "build_mean": 2.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
+   "mutated": "  if (!(referenceDistance > 0.0) && !(distance >= 0.0)) return -1.0;",
+   "build_seconds": 2.22,
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: a non-positive reference distance is refused",
+   "test_seconds": 0.01,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 20,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(referenceDistance > 0.0) || !(distance >= 0.0)) return -1.0;",
+   "mutated": "  if (!(referenceDistance > 0.0) || (distance >= 0.0)) return -1.0;",
+   "build_seconds": 2.14,
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: gain 1 at the source",
+   "test_seconds": 0.01,
+   "seconds": 2.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
+   "mutated": "  return distance <= referenceDistance ? 0.0 : referenceDistance / distance;",
+   "build_seconds": 2.15,
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: gain 1 at the source",
+   "test_seconds": 0.01,
+   "seconds": 2.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 21,
+   "function": "dino8::kernel::outscape::DistanceGain(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return distance <= referenceDistance ? 1.0 : referenceDistance / distance;",
+   "mutated": "  return distance <= referenceDistance ? 1.0 : referenceDistance * distance;",
+   "build_seconds": 2.62,
+   "killed_by": "extra::Sq11OutscapeSoundLoudnessFollowsTheInverseDistanceLaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sound: 0.5 at 2 m and 0.25 at 4 m for a 1 m reference",
+   "test_seconds": 0.01,
+   "seconds": 2.65
+  }
+ ]
+}

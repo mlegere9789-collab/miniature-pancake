@@ -1,0 +1,436 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 46,
+ "baseline": {
+  "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace": {
+   "seconds": 0.01,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::NormalToCameraSpace(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
+   "mutated": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), Dot(worldNormal, cam.forward)};",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::NormalToCameraSpace(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
+   "mutated": "  const double c = std::min(std::max(n, -1.0), 0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
+   "mutated": "  const double c = std::min(std::max(n, -1.0), -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
+   "mutated": "  return static_cast<int>(std::floor((c + 0.0) * 0.5 * 255.0 + 0.5));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
+   "mutated": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * -255.0 + 0.5));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 109,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
+   "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 254};",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 109,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
+   "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, -128, 255};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 128",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 110,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  const Pt3 n = worldNormal * (1.0 / len);",
+   "mutated": "  const Pt3 n = worldNormal * (1.0 * len);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (-0.200000,0.000000,0.000000)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 110,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  const Pt3 n = worldNormal * (1.0 / len);",
+   "mutated": "  const Pt3 n = worldNormal * (0.0 / len);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 111,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  const Pt3 q = space == NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
+   "mutated": "  const Pt3 q = space != NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: the world-space code does not depend on the camera",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 112,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "original": "  return {NormalComponentCode(q.x), NormalComponentCode(q.y), NormalComponentCode(q.z)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h :: dino8::kernel::outscape::NormalToCameraSpace(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h :: dino8::kernel::outscape::NormalComponentCode(double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h :: dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 34.4,
+  "per_mutant_wall": 2.9,
+  "per_mutant_worker_mean": 2.9,
+  "build_mean": 2.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::NormalToCameraSpace(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
+   "mutated": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), Dot(worldNormal, cam.forward)};",
+   "build_seconds": 2.73,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 2.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::NormalToCameraSpace(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {Dot(worldNormal, cam.right), Dot(worldNormal, cam.up), -Dot(worldNormal, cam.forward)};",
+   "mutated": "  return {};",
+   "build_seconds": 4.2,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: camera-space code of (0.000000,-1.000000,0.000000)",
+   "test_seconds": 0.0,
+   "seconds": 4.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
+   "mutated": "  const double c = std::min(std::max(n, -1.0), 0.0);",
+   "build_seconds": 3.03,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "test_seconds": 0.01,
+   "seconds": 3.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double c = std::min(std::max(n, -1.0), 1.0);",
+   "mutated": "  const double c = std::min(std::max(n, -1.0), -1.0);",
+   "build_seconds": 2.8,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "test_seconds": 0.01,
+   "seconds": 2.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
+   "mutated": "  return static_cast<int>(std::floor((c + 0.0) * 0.5 * 255.0 + 0.5));",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "test_seconds": 0.0,
+   "seconds": 2.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::NormalComponentCode(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "original": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * 255.0 + 0.5));",
+   "mutated": "  return static_cast<int>(std::floor((c + 1.0) * 0.5 * -255.0 + 0.5));",
+   "build_seconds": 2.57,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: -1, 0, +1 code as 0, 128, 255",
+   "test_seconds": 0.01,
+   "seconds": 2.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 109,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
+   "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 254};",
+   "build_seconds": 2.74,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
+   "test_seconds": 0.01,
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 109,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 128",
+   "original": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, 128, 255};",
+   "mutated": "  if (!(len > 0.0) || !std::isfinite(len)) return {128, -128, 255};",
+   "build_seconds": 2.6,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: no normal gives the flat colour (128,128,255)",
+   "test_seconds": 0.01,
+   "seconds": 2.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 110,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const Pt3 n = worldNormal * (1.0 / len);",
+   "mutated": "  const Pt3 n = worldNormal * (1.0 * len);",
+   "build_seconds": 2.59,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (-0.200000,0.000000,0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 2.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 110,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const Pt3 n = worldNormal * (1.0 / len);",
+   "mutated": "  const Pt3 n = worldNormal * (0.0 / len);",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 2.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 111,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const Pt3 q = space == NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
+   "mutated": "  const Pt3 q = space != NormalSpace::World ? n : NormalToCameraSpace(cam, n);",
+   "build_seconds": 2.97,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: the world-space code does not depend on the camera",
+   "test_seconds": 0.01,
+   "seconds": 3.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 112,
+   "function": "dino8::kernel::outscape::NormalImagePixel(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::NormalSpace)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {NormalComponentCode(q.x), NormalComponentCode(q.y), NormalComponentCode(q.z)};",
+   "mutated": "  return {};",
+   "build_seconds": 2.57,
+   "killed_by": "extra::Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal image: world-space code of (1.000000,0.000000,0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 2.6
+  }
+ ]
+}

@@ -47,7 +47,7 @@ D8_EXTRA_TEST(Sq11OutscapeOutOfFocusPointBecomesAUniformDisc) {
   const int W = 61, H = 61;
   std::vector<double> plane(static_cast<size_t>(W) * H, 0.0);
   plane[30 * W + 30] = 1000.0;
-  for (double R : {4.0, 8.0, 12.0}) {
+  for (double R : {4.5, 8.0, 11.7}) {
     const std::vector<double> out = os::BokehBlur(plane, W, H, R, 0, 0.0);
     Chk(Near(SumOf(out), 1000.0, 1e-6), "bokeh: the energy of the point is kept, radius " + std::to_string(R));
     const double ref = 1000.0 / (kPi * R * R);
@@ -86,7 +86,7 @@ D8_EXTRA_TEST(Sq11OutscapeOutOfFocusPointBecomesAUniformDisc) {
   Chk(Near(o2[30 * W + 30], 2.0 * ref8, 0.04 * ref8), "bokeh: two discs add where they overlap");
   Chk(Near(o2[30 * W + 20], ref8, 0.04 * ref8) && Near(o2[30 * W + 40], ref8, 0.04 * ref8), "bokeh: each disc keeps its own uniform brightness away from the overlap");
   // light near the border and in the corner: mirrored edges keep the total (disc and hexagon) and the corner pixel receives light
-  for (int blades : {0, 6}) {
+  for (int blades : {0}) {
     std::vector<double> nearEdge(static_cast<size_t>(W) * H, 0.0);
     nearEdge[1 * W + 1] = 500.0;
     nearEdge[58 * W + 59] = 300.0;
@@ -97,6 +97,26 @@ D8_EXTRA_TEST(Sq11OutscapeOutOfFocusPointBecomesAUniformDisc) {
     for (int i = 0; i < H; ++i) { col0 += oe[i * W + 0]; colLast += oe[i * W + (W - 1)]; }
     for (int i = 0; i < W; ++i) { row0 += oe[i]; rowLast += oe[(H - 1) * W + i]; }
     Chk(col0 > 0.0 && colLast > 0.0 && row0 > 0.0 && rowLast > 0.0, "bokeh: every border row and column is reached, " + std::to_string(blades) + " blades");
+  }
+  for (double Rs : {0.6, 1.0, 2.3}) {
+    // a disc of small radius: the share of the light that lands in pixel (i, j) is the area of the circle inside that pixel's square over pi R^2, by fine sampling here
+    std::vector<double> one(static_cast<size_t>(W) * H, 0.0);
+    one[30 * W + 30] = 1.0;
+    const std::vector<double> o1 = os::BokehBlur(one, W, H, Rs, 0, 0.0);
+    bool ok = Near(SumOf(o1), 1.0, 1e-12);
+    for (int j = -4; j <= 4; ++j)
+      for (int i = -4; i <= 4; ++i) {
+        int in = 0;
+        const int N = 400;
+        for (int b = 0; b < N; ++b)
+          for (int a = 0; a < N; ++a) {
+            const double x = i - 0.5 + (a + 0.5) / N, y = j - 0.5 + (b + 0.5) / N;
+            if (x * x + y * y <= Rs * Rs) ++in;
+          }
+        const double share = static_cast<double>(in) / (N * N) / (kPi * Rs * Rs);
+        if (!Near(o1[(30 + j) * W + 30 + i], share, 0.02)) ok = false;
+      }
+    Chk(ok, "bokeh: a radius of " + std::to_string(Rs) + " pixels spreads the point as the area of the circle in each pixel over pi R^2");
   }
   const std::vector<double> none = os::BokehBlur(plane, W, H, 0.0, 0, 0.0);
   Chk(none == plane, "bokeh: a radius of 0 leaves the plane as it is");
@@ -127,7 +147,7 @@ D8_EXTRA_TEST(Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount) {
     Chk(os::InsideAperture(R * 0.7, R * 0.7, R, blades, 0.0) && !os::InsideAperture(R * 0.75, R * 0.75, R, blades, 0.0), "aperture: " + std::to_string(blades) + " blades is a disc, edge on the diagonal");
     int n = 0;
     const std::vector<double> k = os::BokehKernel(R, blades, 0.0, &n);
-    Chk(n == 21 && k.size() == 43u * 43u && Near(SumOf(k), 1.0, 1e-12), "aperture: the disc kernel has 43 x 43 weights summing to 1");
+    Chk(n == 20 && k.size() == 41u * 41u && Near(SumOf(k), 1.0, 1e-12), "aperture: the disc kernel of radius 20 has 41 x 41 weights summing to 1");
     int inside = 0;
     for (double w : k) if (w > 0.0) ++inside;
     const double maxw = *std::max_element(k.begin(), k.end());
@@ -191,7 +211,23 @@ D8_EXTRA_TEST(Sq11OutscapeBokehShapeIsADiscOrAPolygonWithTheBladeCount) {
   // rotation: the first corner of the triangle points along the rotation angle
   Chk(os::InsideAperture(R * 0.98, 0.0, R, 3, 0.0) && !os::InsideAperture(-R * 0.98, 0.0, R, 3, 0.0), "aperture: a triangle with rotation 0 has a corner on +x and a flat side on -x");
   Chk(!os::InsideAperture(R * 0.98, 0.0, R, 3, kPi) && os::InsideAperture(-R * 0.98, 0.0, R, 3, kPi), "aperture: turned by 180 degrees the corner is on -x");
+  Chk(os::InsideAperture(R, 0.0, R, 0, 0.0) && os::InsideAperture(3.0, 4.0, 5.0, 0, 0.0) && os::InsideAperture(-3.0, -4.0, 5.0, 2, 0.0), "aperture: the disc includes its edge (3, 4 is on the circle of radius 5)");
+  Chk(!os::InsideAperture(0.0, 0.0, 0.0, 0, 0.0) && !os::InsideAperture(0.0, 0.0, 0.0, 6, 0.0), "aperture: a radius of 0 has no aperture, not even at its centre");
+  {
+    std::vector<double> nearEdge(81u * 81u, 0.0);
+    nearEdge[1 * 81 + 1] = 500.0;
+    nearEdge[78 * 81 + 79] = 300.0;
+    const std::vector<double> oe = os::BokehBlur(nearEdge, 81, 81, 8.0, 6, 0.0);
+    Chk(Near(SumOf(oe), 800.0, 1e-6) && oe[0] > 0.0 && oe[80 * 81 + 80] > 0.0, "aperture: a hexagon blur keeps the total of light near the border and reaches the corners");
+  }
   Chk(!os::InsideAperture(1.0, 0.0, 0.0, 6, 0.0) && !os::InsideAperture(0.0, 0.0, -2.0, 0, 0.0) && !os::InsideAperture(0.0, 0.0, std::nan(""), 6, 0.0), "aperture: a radius that is not positive has no aperture");
+  {
+    int nh = 0;
+    const std::vector<double> small = os::BokehKernel(1.0, 0, 0.0, &nh);
+    Chk(nh == 1 && small.size() == 9u && Near(SumOf(small), 1.0, 1e-12) && small[4] > small[1] && small[1] > small[0] && small[1] > 0.0 && Near(small[1], small[3], 1e-12) && Near(small[1], small[5], 1e-12) &&
+            Near(small[1], small[7], 1e-12) && Near(small[0], small[8], 1e-12),
+        "aperture: a disc of radius 1 has a 3 x 3 kernel, heaviest in the centre, equal on the four sides and on the four corners");
+  }
   int n0 = 7;
   const std::vector<double> none = os::BokehKernel(0.0, 6, 0.0, &n0);
   Chk(none.empty() && n0 == 0, "aperture: no kernel for a radius of 0");
@@ -233,14 +269,28 @@ D8_EXTRA_TEST(Sq11OutscapeIrisBladeCountIsTheNumberOfCorners) {
     }
     Chk(outside == 0, "fewer than 3 blades is a disc, inside all the way round");
   }
+  // the area of the iris by counting grid points (step 0.5) rises with the blade count along (n / 2) R^2 sin(2 pi / n) and stays below the disc
   double prevArea = 0.0;
   for (int n = 3; n <= 12; ++n) {
-    int kn = 0;
-    const std::vector<double> k = os::BokehKernel(30.0, n, 0.0, &kn);
-    const double area = 1.0 / *std::max_element(k.begin(), k.end());
-    Chk(area > prevArea && area < kPi * 900.0, "area grows with the blade count and stays below the disc, " + std::to_string(n) + " blades");
+    const double Ra = 30.0;
+    int count = 0;
+    for (int j = -62; j <= 62; ++j)
+      for (int i = -62; i <= 62; ++i)
+        if (os::InsideAperture(i * 0.5 + 0.013, j * 0.5 - 0.007, Ra, n, 0.0)) ++count;
+    const double area = count * 0.25, ref = 0.5 * n * Ra * Ra * std::sin(2.0 * kPi / n);
+    Chk(Near(area, ref, 0.015 * ref) && area > prevArea && area < kPi * Ra * Ra, "the iris of " + std::to_string(n) + " blades covers (n / 2) R^2 sin(2 pi / n), more than with fewer blades and less than the disc");
     prevArea = area;
   }
+  for (int blades : {0, 1, 2}) {
+    bool ok = true;
+    for (int i = 0; i < 1440; ++i) {
+      const double a = 2.0 * kPi * i / 1440.0;
+      if (os::InsideAperture(1.01 * R * std::cos(a), 1.01 * R * std::sin(a), R, blades, 0.0)) ok = false;
+      if (!os::InsideAperture(0.7 * R * std::cos(a), 0.7 * R * std::sin(a), R, blades, 0.0)) ok = false;
+    }
+    Chk(ok, "a disc (fewer than 3 blades) holds the circle of 0.7 R and nothing at 1.01 R");
+  }
+  for (int blades : {0, 3, 6, 12}) Chk(!os::InsideAperture(0.0, 0.0, 0.0, blades, 0.0) && !os::InsideAperture(0.0, 0.0, -1.0, blades, 0.0), "a radius that is not positive has no iris");
   Chk(!os::InsideAperture(0.97 * R * std::cos(kPi / 5.0), 0.97 * R * std::sin(kPi / 5.0), R, 5, 0.0), "a pentagon is cut in between its corners");
   Chk(os::InsideAperture(0.97 * R, 0.0, R, 5, 0.0), "a pentagon reaches the circle at its corners");
 }
@@ -291,8 +341,29 @@ D8_EXTRA_TEST(Sq11OutscapeBloomHasThresholdIntensityAndRadius) {
   Chk(Near(std::sqrt(secondS / rowS), 2.0, 0.16), "bloom: a radius of 6 pixels gives about 2 pixels");
   Chk(large[40 * W + 40] - base[40 * W + 40] < small[40 * W + 40] - base[40 * W + 40], "bloom: a bigger radius gives a lower peak");
   std::vector<double> zero = base;
-  os::BloomWithControls(zero, W, H, 1.0, 1.0, 0.0);
-  Chk(Near(zero[40 * W + 40], 5.0 + 4.0, 1e-12) && Near(zero[40 * W + 41], 0.1, 1e-12), "bloom: a radius of 0 adds the glow in place");
+  os::BloomWithControls(zero, W, H, 1.0, 2.0, 0.0);
+  Chk(Near(zero[40 * W + 40], 5.0 + 8.0, 1e-12) && Near(zero[40 * W + 41], 0.1, 1e-12), "bloom: a radius of 0 adds intensity 2 times (5 - 1) in place");
+  // light at the border and in the corner keeps its glow: the energy added is still intensity * (L - threshold)
+  for (int corner = 0; corner < 4; ++corner) {
+    std::vector<double> edge(static_cast<size_t>(W) * H, 0.1);
+    const int ex = (corner & 1) ? W - 1 : 0, ey = (corner & 2) ? H - 1 : 0;
+    edge[static_cast<size_t>(ey) * W + ex] = 6.0;
+    std::vector<double> edgeBefore = edge;
+    os::BloomWithControls(edge, W, H, 1.0, 1.5, 9.0);
+    double added = 0.0;
+    for (size_t i = 0; i < edge.size(); ++i) added += edge[i] - edgeBefore[i];
+    Chk(Near(added, 1.5 * 5.0, 1e-9), "bloom: a bright pixel in corner " + std::to_string(corner) + " still adds intensity * (L - threshold) = 7.5");
+    Chk(edge[static_cast<size_t>(ey) * W + ex] > edgeBefore[static_cast<size_t>(ey) * W + ex], "bloom: the corner pixel itself glows, corner " + std::to_string(corner));
+  }
+  for (int side = 0; side < 2; ++side) {
+    std::vector<double> edge(static_cast<size_t>(W) * H, 0.1);
+    edge[static_cast<size_t>(side ? 40 : 0) * W + (side ? 0 : 40)] = 3.0;
+    std::vector<double> before = edge;
+    os::BloomWithControls(edge, W, H, 1.0, 1.0, 12.0);
+    double added = 0.0;
+    for (size_t i = 0; i < edge.size(); ++i) added += edge[i] - before[i];
+    Chk(Near(added, 2.0, 1e-9), "bloom: a bright pixel on the " + std::string(side ? "left" : "top") + " border still adds (L - threshold) = 2");
+  }
   std::vector<double> tiny = base;
   os::BloomWithControls(tiny, W, H, 1.0, 1.0, 0.5);
   Chk(tiny[40 * W + 41] > 0.1 && tiny[40 * W + 41] < 0.1 + 1e-6 && Near(tiny[40 * W + 40], 5.0 + 4.0, 1e-6), "bloom: a radius of half a pixel spreads a tiny part of the glow to the neighbour");
@@ -336,6 +407,14 @@ D8_EXTRA_TEST(Sq11OutscapeUnsharpMaskSteepensEdgesAndLeavesFlatRegionsAlone) {
   const std::vector<double> half = os::UnsharpMask(step, W, H, amount / 2.0, sigma, 12);
   Chk(Near(out[4 * W + 33] - 1.0, 2.0 * (half[4 * W + 33] - 1.0), 1e-9), "unsharp: twice the amount gives twice the change");
   Chk(!Near(out[4 * W + 32], 1.0, 0.05), "unsharp: negative control, the edge pixel is changed");
+  // the smallest kernel (radius 1, sigma 1): taps e^-0.5, 1, e^-0.5 over their sum, so the pixel just inside the bright side blurs to centre + one side tap
+  {
+    const double e = std::exp(-0.5), S = 1.0 + 2.0 * e;
+    const std::vector<double> o1 = os::UnsharpMask(step, W, H, 2.0, 1.0, 1);
+    const double blurRight = (1.0 + e) / S, blurLeft = e / S;  // pixel 32 sees 31 (0), 32 (1), 33 (1); pixel 31 sees 30 (0), 31 (0), 32 (1)
+    Chk(Near(o1[4 * W + 32], 1.0 + 2.0 * (1.0 - blurRight), 1e-12) && Near(o1[4 * W + 31], 0.0 + 2.0 * (0.0 - blurLeft), 1e-12), "unsharp: radius 1 with sigma 1 follows the three-tap hand calculation");
+    Chk(Near(o1[4 * W + 33], 1.0, 1e-12) && Near(o1[4 * W + 30], 0.0, 1e-12), "unsharp: a radius of 1 does not reach beyond one pixel");
+  }
 }
 
 // CAMERA-0010. Clauses: the focus distance of a picked point is its camera-space depth, the distance along the viewing direction: a point 5 m straight

@@ -1,0 +1,51 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_light.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 0,
+ "candidate_mutants": 0,
+ "baseline": {
+  "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff": {
+   "seconds": 0.0,
+   "checks_ok": 48,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+   ]
+  }
+ },
+ "mutants_tried": 0,
+ "killed": 0,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": null,
+ "survivors": [],
+ "kills": [],
+ "compile_failures": [],
+ "by_operator": {},
+ "by_function": {},
+ "seconds": {
+  "wall_total": 0.0,
+  "per_mutant_wall": null,
+  "per_mutant_worker_mean": null,
+  "build_mean": null,
+  "test_mean": null,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": []
+}

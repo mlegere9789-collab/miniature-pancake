@@ -1,0 +1,159 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_lens.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 8,
+ "baseline": {
+  "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth": {
+   "seconds": 0.01,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth"
+   ]
+  }
+ },
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const double depth = Dot(point - cam.position, cam.forward);",
+   "mutated": "  const double depth = Dot(point + cam.position, cam.forward);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: depth 0.300000 of a point built in the frame of camera 0",
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 121,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return depth > 0.0 ? depth : -1.0;",
+   "mutated": "  return depth >= 0.0 ? depth : -1.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: a point in the plane of the camera gives -1",
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 121,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return depth > 0.0 ? depth : -1.0;",
+   "mutated": "  return depth > 0.0 ? depth : 1.0;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: a point behind the camera gives -1",
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_lens.h :: dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.1,
+  "per_mutant_wall": 3.7,
+  "per_mutant_worker_mean": 3.7,
+  "build_mean": 3.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double depth = Dot(point - cam.position, cam.forward);",
+   "mutated": "  const double depth = Dot(point + cam.position, cam.forward);",
+   "build_seconds": 3.19,
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: depth 0.300000 of a point built in the frame of camera 0",
+   "test_seconds": 0.01,
+   "seconds": 3.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 121,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  return depth > 0.0 ? depth : -1.0;",
+   "mutated": "  return depth >= 0.0 ? depth : -1.0;",
+   "build_seconds": 4.19,
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: a point in the plane of the camera gives -1",
+   "test_seconds": 0.01,
+   "seconds": 4.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 121,
+   "function": "dino8::kernel::outscape::FocusDistanceOfPoint(dino8::kernel::outscape::CameraPose const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return depth > 0.0 ? depth : -1.0;",
+   "mutated": "  return depth > 0.0 ? depth : 1.0;",
+   "build_seconds": 3.65,
+   "killed_by": "extra::Sq11OutscapeFocusDistanceOfAPickedPointIsItsCameraSpaceDepth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus: a point behind the camera gives -1",
+   "test_seconds": 0.02,
+   "seconds": 3.67
+  }
+ ]
+}
