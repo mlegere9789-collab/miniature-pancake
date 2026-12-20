@@ -3836,7 +3836,7 @@ Result Mesh::SaveVrml(const std::string& path) const {
   out << "   point [\n";
   for (int i = 0; i < mesh_.m_V.Count(); ++i) {
     const ON_3fPoint& v = mesh_.m_V[i];
-    out << "    " << v.x << ' ' << v.y << ' ' << v.z << ",\n";
+    out << "    " << FloatText(v.x) << ' ' << FloatText(v.y) << ' ' << FloatText(v.z) << ",\n";
   }
   out << "   ]\n";
   out << "  }\n";
@@ -3907,6 +3907,7 @@ Result Mesh::LoadVrml(const std::string& path, Mesh& out_mesh) {
     if (i >= tokens.size()) return Result::Failed;  // unterminated point [ ... ]
     if (numbers.size() % 3 != 0) return Result::Failed;
     for (size_t v = 0; v + 2 < numbers.size(); v += 3) {
+      if (!std::isfinite(numbers[v]) || !std::isfinite(numbers[v + 1]) || !std::isfinite(numbers[v + 2]) || std::fabs(numbers[v]) > 3.4028234663852886e38 || std::fabs(numbers[v + 1]) > 3.4028234663852886e38 || std::fabs(numbers[v + 2]) > 3.4028234663852886e38) return Result::Failed;  // a coordinate a float can hold
       raw.m_V.Append(ON_3fPoint(numbers[v], numbers[v + 1], numbers[v + 2]));
     }
   }
