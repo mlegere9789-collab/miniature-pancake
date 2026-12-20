@@ -118,6 +118,14 @@ D8_EXTRA_TEST(Sq12UxViewFrameSelected) {
   v.fov_degrees = 90.0;
   f = FrameBoxes(v, {{0, 0, 0, 2, 2, 0}});
   d8test::Check(f && NearP(f->target, 1, 1, 0) && Near(f->eye.z, std::sqrt(2.0) / std::sin(kPi / 4), 1e-9), "a flat box is framed about its centre (1, 1, 0) at distance 2");
+  // Small things work too: a view 0.5 from its target and a box (0,0,0)-(0.5,0,0): centre (0.25, 0, 0), half diagonal 0.25; at 90 degrees d = 0.25 / sin 45 = 0.35355339,
+  // along the old direction (0, 0, -1) from the target, so the eye is (0.25, 0, 0.35355339).
+  PerspectiveView sm;
+  sm.eye = Point3d(0, 0, 0.75);
+  sm.target = Point3d(0, 0, 0.25);
+  sm.fov_degrees = 90.0;
+  f = FrameBoxes(sm, {{0, 0, 0, 0.5, 0, 0}});
+  d8test::Check(f && NearP(f->target, 0.25, 0, 0) && NearP(f->eye, 0.25, 0, 0.25 / std::sin(kPi / 4), 1e-12) && Near(f->eye.z, 0.3535533905932738, 1e-12), "a box of half diagonal 0.25 seen from 0.5 away is framed at distance 0.35355339 (sizes and distances below 1 are not special)");
 }
 
 D8_EXTRA_TEST(Sq12UxViewPlanPerspectiveToggle) {

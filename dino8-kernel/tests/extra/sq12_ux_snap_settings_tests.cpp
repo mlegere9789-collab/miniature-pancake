@@ -127,6 +127,9 @@ D8_EXTRA_TEST(Sq12UxSnapSettingsPersistPerTool) {
   d8test::Check(refuses("snap.enabled=1\n" + k + "other=1\n") && refuses("snap.enabled=1\n" + k + "garbage\n"), "an unknown or malformed line is refused");
   SnapSettings ok;
   d8test::Check(SnapSettings::FromText("snap.enabled=1\nsnap.kinds=\n", ok) && ok.ActiveKinds("t").empty() && ok.Enabled(), "an empty default set is valid: every snap off");
+  SnapSettings gaps;
+  d8test::Check(SnapSettings::FromText("\nsnap.enabled=0\n\nsnap.kinds=point,end\n\nsnap.tool.a=mid\n\n", gaps) && !gaps.Enabled() && gaps.KindOn(SnapKind::Point) && gaps.KindOn(SnapKind::End) && !gaps.KindOn(SnapKind::Mid) && gaps.HasToolSet("a"),
+                "blank lines between and around the settings lines are ignored: all three settings after them are read");
 }
 
 D8_EXTRA_TEST(Sq12UxSnapSettingsCursorLandsOnNoDisabledSnap) {

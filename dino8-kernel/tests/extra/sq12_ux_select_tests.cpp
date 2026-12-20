@@ -128,6 +128,44 @@ D8_EXTRA_TEST(Sq12UxSelAddMatchesToSelection) {
   f.SetKindFilter(kAllKinds);
   f.SetCategoryFilter("Doors");
   d8test::Check(f.SelectMatching(oak) == 2 && Sel(f) == Ids({4, 5}) && f.SelectMatching(brick) == 0, "with category Doors pickable the oak doors can be added and the bricks cannot");
+  // Ids are handed out 1, 2, 3 ... and unknown ids are skipped without stopping the rest.
+  SelectionModel u;
+  SceneObject blank;
+  d8test::Check(u.Add(blank) == 1 && u.Add(blank) == 2 && u.Add(blank) == 3 && u.Count() == 3 && u.Find(3) != nullptr && u.Find(3)->id == 3 && u.Find(4) == nullptr && u.Find(0) == nullptr, "Add returns the new ids 1, 2, 3; Find knows exactly those");
+  d8test::Check(u.Pick({99, 0, -1, 2}) == 1 && Sel(u) == Ids({2}), "unknown ids in front of a known one do not stop the picking");
+  d8test::Check(!u.IsVisible(0) && !u.IsVisible(4) && u.IsVisible(1), "an unknown id is never visible, a known unhidden one is");
+  // Colour criteria (0xRRGGBB): display colour and diffuse colour must each equal the criterion when set; an object without the colour never matches.
+  SelectionModel k;
+  {
+    SceneObject o;
+    o.display_rgb = 0xFF0000u; o.diffuse_rgb = 0x00FF00u; k.Add(o);        // 1 red / green
+    o.display_rgb = 0xFF0000u; o.diffuse_rgb = 0x0000FFu; k.Add(o);        // 2 red / blue
+    o.display_rgb = 0x0000FFu; o.diffuse_rgb = 0x00FF00u; k.Add(o);        // 3 blue / green
+    SceneObject n;                                                         // 4 no colours at all
+    k.Add(n);
+  }
+  Criteria cc;
+  cc.display_rgb = 0xFF0000u;
+  d8test::Check(k.Match(cc) == std::vector<int>({1, 2}), "display colour red: objects 1 and 2");
+  cc.display_rgb = 0x0000FFu;
+  d8test::Check(k.Match(cc) == std::vector<int>({3}), "display colour blue: object 3 only");
+  cc.display_rgb = std::nullopt;
+  cc.diffuse_rgb = 0x00FF00u;
+  d8test::Check(k.Match(cc) == std::vector<int>({1, 3}), "diffuse colour green: objects 1 and 3");
+  cc.display_rgb = 0xFF0000u;
+  d8test::Check(k.Match(cc) == std::vector<int>({1}), "display red and diffuse green together: object 1 only");
+  cc.diffuse_rgb = 0x123456u;
+  d8test::Check(k.Match(cc).empty(), "a colour no object has matches nothing");
+  // A selected object that is then hidden for good, or hidden by isolating others, leaves the selection.
+  SelectionModel q = Scene();
+  q.Pick({1, 2, 3});
+  q.HidePermanently({2});
+  d8test::Check(Sel(q) == Ids({1, 3}), "hiding object 2 for good takes it out of the selection");
+  q.IsolateObjects({1});
+  d8test::Check(Sel(q) == Ids({1}) && q.Indicator().active && q.Indicator().hidden_count == 6, "isolating object 1 hides the others and takes the selected 3 out of the selection (7 hidden with the permanent one: 6 temporary)");
+  SelectionModel w = Scene();
+  w.IsolateObjects({1, 2, 3, 4, 5, 6, 7, 8});
+  d8test::Check(w.Indicator().active && w.Indicator().label == "Temporary Isolate" && w.Indicator().hidden_count == 0, "isolating everything still starts the temporary isolate state, with nothing hidden");
   // Adding is not replacing: an earlier selection outside the matches survives, and removing is a separate command.
   SelectionModel r = Scene();
   r.Pick({7});
@@ -178,6 +216,10 @@ D8_EXTRA_TEST(Sq12UxSelQuickSelectConnectedParts) {
   d8test::Check(m.QuickSelect(99) == 0 && m.QuickSelect(0) == 0 && Sel(m).size() == 6, "an unknown id selects nothing");
   m.Clear();
   d8test::Check(m.QuickSelect(3) == 3 && Sel(m) == Ids({1, 2, 3}), "starting from the other end of the chain gives the same group");
+  m.Clear();
+  d8test::Check(m.QuickSelect(5) == 2 && Sel(m) == Ids({4, 5}), "from an empty selection, touching 5 selects only its own group 4, 5 (the links 1-2 and 2-3 elsewhere add nothing)");
+  m.Clear();
+  d8test::Check(m.QuickSelect(8) == 1 && Sel(m) == Ids({8}), "from an empty selection, an object with no connections selects only itself although other links exist");
   // A ring does not loop forever and a longer chain is followed to its end.
   SelectionModel r = Scene();
   r.Connect(1, 2);
@@ -187,7 +229,6 @@ D8_EXTRA_TEST(Sq12UxSelQuickSelectConnectedParts) {
   r.Connect(4, 5);
   r.Connect(5, 6);
   d8test::Check(r.QuickSelect(6) == 6 && Sel(r) == Ids({1, 2, 3, 4, 5, 6}), "a ring (1, 2, 3) with a tail 3-4-5-6: touching the tail's end selects all six");
-  d8test::Check(!r.Click(8, false, true) || true, "(clicking elsewhere is unrelated)");
   // Hidden parts: they still pass the link on but are not selected.
   SelectionModel h = Scene();
   h.Connect(1, 2);

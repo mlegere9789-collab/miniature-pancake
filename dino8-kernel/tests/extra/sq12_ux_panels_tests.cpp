@@ -62,6 +62,12 @@ D8_EXTRA_TEST(Sq12UxPanelPinAndAutoHide) {
   d.PointerEnter("browser", 13100);
   d.PointerEnter("properties", 13100);
   d8test::Check(d.OverlayWidth(13100) == 550 && d.DockedWidth() == 60 && d.Visible("tools", 13100), "browser and properties both shown over the work area: overlay 300 + 250 = 550, docked 60");
+  // Setting auto-hide again while the panel is only waiting out its delay collapses it from that moment (nothing is in it).
+  d.PointerLeave("browser", 14000);
+  d.PointerLeave("properties", 14000);
+  d8test::Check(d.Visible("browser", 14200) && d.Visible("properties", 14200), "both left at 14000: still shown at 14200 (delay 400)");
+  d8test::Check(d.SetMode("browser", PanelMode::AutoHide, 14200) && !d.Visible("browser", 14200) && d.Visible("properties", 14200), "setting auto-hide on browser at 14200 collapses it from that moment; properties keeps waiting out its delay");
+  d8test::Check(d.SetMode("properties", PanelMode::AutoHide, 14300) && d.Visible("properties", 14299) == true && !d.Visible("properties", 14300), "and the same for properties at 14300");
 }
 
 D8_EXTRA_TEST(Sq12UxPanelDelayDefaultAndSettingsText) {
@@ -105,4 +111,5 @@ D8_EXTRA_TEST(Sq12UxPanelDelayDefaultAndSettingsText) {
   d8test::Check(refuses("panel.hide_delay_ms=5001\npanel.a=autohide\n") && refuses("panel.hide_delay_ms=-1\n") && refuses("panel.hide_delay_ms=\n") && refuses("panel.hide_delay_ms=1x\n"), "a delay that is out of range or not a number refuses it");
   d8test::Check(refuses("panel.a=autohide\npanel.a=pinned\n") && refuses("panel.default=up\n") && refuses("a=autohide\n") && refuses("panel.a\n") && refuses("panel.=pinned\n"), "a repeated panel, a bad default, a line without the panel. prefix or without =, or an empty id refuses it");
   d8test::Check(h.ApplyText("", 0) && h.ApplyText("\n\n", 0), "empty text and blank lines are fine");
+  d8test::Check(h.ApplyText("panel.a=autohide\n\npanel.b=autohide\n\n", 0) && h.Mode("a") == PanelMode::AutoHide && h.Mode("b") == PanelMode::AutoHide, "blank lines between settings lines do not stop the reading: both panels after them are set");
 }
