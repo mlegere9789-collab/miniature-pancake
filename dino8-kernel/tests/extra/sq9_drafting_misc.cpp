@@ -188,6 +188,8 @@ D8_EXTRA_TEST(Sq9DraftingSnapYBase) {
   d8test::Check(dx::SnapToRotatedGrid(3.4, 2.7, 0, -0.25, 1, 1, 0, ox, oy) && Near(ox, 3, 1e-12) && Near(oy, 2.75, 1e-12), "base y -0.25: nodes at y = -0.25 + j: (3, 2.75)");
   d8test::Check(dx::SnapToRotatedGrid(1.3, 4.4, 1, 2, 1, 1, 90, ox, oy) && Near(ox, 1, 1e-12) && Near(oy, 4, 1e-12), "rotated 90 degrees about base (1,2): cursor (1.3,4.4) snaps to (1,4)");
   d8test::Check(dx::SnapToRotatedGrid(4.4, 3.1, 0.5, 0.25, 2, 2, 0, ox, oy) && Near(ox, 4.5, 1e-12) && Near(oy, 2.25, 1e-12), "base (0.5, 0.25), spacing 2: cursor (4.4,3.1) snaps to (4.5, 2.25)");
+  d8test::Check(dx::SnapToRotatedGrid(1.3, 2.2, 0, 0.25, 1, 1, 30, ox, oy) && Near(ox, 2 * (std::sqrt(3.0) / 2) - 0.5, 1e-12) && Near(oy, 0.25 + 2 * 0.5 + std::sqrt(3.0) / 2, 1e-12),
+                "base y 0.25, angle 30: cursor (1.3,2.2) is 2.10 along u and 1.04 along v from the base and snaps to base + 2u + v = (sqrt3 - 0.5, 1.25 + sqrt3/2)");
   d8test::Check(dx::SnapToRotatedGrid(0.5, 0.25, 0.5, 0.25, 2, 3, 17, ox, oy) && Near(ox, 0.5, 1e-12) && Near(oy, 0.25, 1e-12), "the base point itself is a node whatever the spacing and angle");
   d8test::Check(dx::SnapToRotatedGrid(4.4, 3.1, 0.5, 0.25, 2, 0.5, 0, ox, oy) && Near(ox, 4.5, 1e-12) && Near(oy, 3.25, 1e-12), "base (0.5, 0.25), spacing 2 x 0.5: cursor (4.4,3.1) snaps to (4.5, 3.25)");
   d8test::Check(dx::SnapToRotatedGrid(2.1, 1.55, 0, 0.25, 1, 1, 30, ox, oy) && Near(ox, std::sqrt(3.0), 1e-12) && Near(oy, 1.25, 1e-12), "base y 0.25, angle 30: cursor (2.1,1.55) is 2.1,1.3 from the base and snaps to base + 2u = (sqrt3, 1.25)");
@@ -217,6 +219,8 @@ D8_EXTRA_TEST(Sq9DraftingLinFileDefinitions) {
       "A,1,x\n"
       "*LAST\n"
       "A,2,-1\n"
+      "A,9,-9\n"
+      "stray text outside any definition\n"
       "*CMT,comment between name and pattern\n"
       "; a note\n"
       "A,4,-2\n"
@@ -224,7 +228,7 @@ D8_EXTRA_TEST(Sq9DraftingLinFileDefinitions) {
       "A,1,\n"
       "A,3,-3\n";
   const std::vector<dx::Linetype> l = dx::ParseLin(text);
-  d8test::Check(l.size() == 4, "four of the nine definitions load");
+  d8test::Check(l.size() == 4, "four of the nine definitions load, stray lines between definitions are ignored");
   if (l.size() != 4) return;
   const std::vector<double> border = {0.5, -0.25, 0.5, -0.25, 0, -0.25}, dashdot = {1.25, -0.25, 0, -0.25}, last = {2, -1};
   d8test::Check(l[0].name == "BORDER" && l[0].description == "Border __ __ . __ __ ." && l[0].pattern == border, "BORDER: name, description and the six pattern lengths");

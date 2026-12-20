@@ -107,6 +107,7 @@ inline void ExpectRegistryBasics() {
                   "reading a variable as the wrong type fails and leaves the outputs alone");
     d8test::Check(s.GetNumber("HPSCALE", d) && d == 1 && s.GetNumber("hpassoc", d) && d == 1 && s.GetText("HpName", t) && t == "ANSI31" && s.GetPoint("hporigin", x, y) && x == 0 && y == 0,
                   "names are not case sensitive");
+    d8test::Check(s.Num("NOSUCHVAR") == 0 && s.Num("HPNAME") == 0 && s.Num("HPORIGIN") == 0 && s.Str("NOSUCHVAR").empty() && s.Str("HPSCALE").empty(), "reading a missing variable, or a variable of another type, gives 0 or an empty text");
     d8test::Check(s.SetPoint("HPSCALE", 1, 2) == sv::Res::BadType && s.Num("HPSCALE") == 1 && s.SetPoint("HPNAME", 1, 2) == sv::Res::BadType && s.Str("HPNAME") == "ANSI31",
                   "a point cannot be stored in a number or a text variable");
     d8test::Check(s.SetPoint("HPORIGIN", 3, 4) == sv::Res::Ok && s.GetPoint("HPORIGIN", x, y) && x == 3 && y == 4, "a point is stored in a point variable");
@@ -151,6 +152,7 @@ inline void ExpectRegistryBasics() {
         "DWGNAME=x.dwg\n"
         "USERI1=12\n";
     d8test::Check(s.LoadDrawing(text) == 5, "of 14 lines exactly five apply: HPCOLOR, HPLAYER, GRIDMODE@2, LIMMAX#1 and USERI1");
+    d8test::Check(s.CurrentViewport() == 1 && s.CurrentSpace() == 0, "loading the drawing text leaves the current viewport and space as they were");
     double x = 0, y = 0;
     d8test::Check(s.Str("HPCOLOR") == "3" && s.Str("HPLAYER") == "WALLS" && s.Num("PDMODE") == 0 && s.Num("HPSCALE") == 5 && s.Num("USERI1") == 12, "valid lines applied; PDMODE=5 refused; HPSCALE is not a drawing variable and is untouched");
     s.SetCurrentViewport(2);
