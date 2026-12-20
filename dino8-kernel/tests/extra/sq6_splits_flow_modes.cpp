@@ -59,6 +59,8 @@ const std::vector<Point3d> kRect = {Point3d(3, 2, 0), Point3d(-3, 2, 0), Point3d
 //  * 6 x 4 rectangle (perimeter 20), Length 3: floor(20/3) = 6 points, 20/6 apart along the perimeter from the corner (3,2,0);
 //  * Length 25 on the line: floor(0.4) + 1 = 1 point, raised to the open-curve minimum of 2 (both ends); Length 0 or negative is refused.
 // Negative controls: Count mode on the same line with Count 4 is the same as Length 3 here (z = 0, 10/3, 20/3, 10), and Length mode with Count 99 typed ignores it.
+// H7: the rounding is DOWN, so the gaps come out at least as long as Length (10/3 > 3), never shorter, except at the minimum of 2 or 3 points; the earlier wording "the spacing never exceeds
+// Length" was wrong for its own example (10/3 > 3).
 D8_EXTRA_TEST(Sq6SplFlowResampleCurveLengthMode) {
   const std::vector<Point3d> line = {Point3d(0, 0, 0), Point3d(0, 0, 10)};
   auto run = [&](double length, bool rectangle, int mode, int count, bool* ok_out = nullptr) {
@@ -87,7 +89,7 @@ D8_EXTRA_TEST(Sq6SplFlowResampleCurveLengthMode) {
   const PolyPts c3 = ReadPoly(run(3, false, 1, 99));
   Why sp;
   for (size_t k = 0; k + 1 < c3.pts.size(); ++k) sp.Num("spacing", c3.pts[k].DistanceTo(c3.pts[k + 1]), 10.0 / 3.0, 1e-12);
-  Chk(sp.first.empty() && 10.0 / 3.0 <= 3.0 + 1.0 / 3.0, "Resample Length 3: every spacing is 10/3, the length divided evenly [" + sp.first + "]");
+  Chk(sp.first.empty() && 10.0 / 3.0 >= 3.0, "Resample Length 3: every spacing is 10/3, the length divided evenly, and not shorter than Length (floor(10/3) = 3 gaps) [" + sp.first + "]");
   bool ok0 = true, ok_neg = true;
   run(0, false, 1, 99, &ok0);
   run(-1, false, 1, 99, &ok_neg);
@@ -95,6 +97,47 @@ D8_EXTRA_TEST(Sq6SplFlowResampleCurveLengthMode) {
   // negative controls: Count mode ignores Length (Count 4 gives the same 4 points; Count 7 does not), Length mode ignores Count
   Chk(CheckPolyAt(run(0.37, false, 0, 4), line, false, 4, false, 1e-12).empty(), "Resample Count mode, Count 4: 4 points whatever Length says");
   Chk(!CheckPolyAt(run(3, false, 0, 7), line, false, 4, false, 1e-12).empty(), "negative control: Count mode with Count 7 does not give the Length-3 result");
+  // H7 hardening. Counts at the exact multiples and just below them (the division is exact for 10 / 5 and 20 / 5, 20 / 4):
+  //   line 10, Length 10: floor(1) + 1 = 2 points (the two ends); Length 5: 3 points at z = 0, 5, 10; Length 9.99: floor(1.001) + 1 = 2; Length 4.9: floor(2.04) + 1 = 3 (gaps of 5);
+  //   Length 3.34: floor(2.994) + 1 = 3 points; Length 3.33: floor(3.003) + 1 = 4 points.
+  //   rectangle (perimeter 20): Length 5: floor(4) = 4 points a quarter of the perimeter apart (5 apart); Length 4: 5 points; Length 6.6: floor(3.03) = 3 points; Length 6.7: floor(2.985) = 2,
+  //   raised to the cyclic minimum of 3; Length 25: floor(0.8) = 0, raised to 3 points 20/3 apart; Length 20: floor(1) = 1, raised to 3.
+  Chk(CheckPolyAt(run(10, false, 1, 99), line, false, 2, false, 1e-12).empty() && CheckPolyAt(run(5, false, 1, 99), line, false, 3, false, 1e-12).empty() &&
+          CheckPolyAt(run(9.99, false, 1, 99), line, false, 2, false, 1e-12).empty() && CheckPolyAt(run(4.9, false, 1, 99), line, false, 3, false, 1e-12).empty() &&
+          CheckPolyAt(run(3.34, false, 1, 99), line, false, 3, false, 1e-12).empty() && CheckPolyAt(run(3.33, false, 1, 99), line, false, 4, false, 1e-12).empty(),
+      "Resample Length on the 10 line: Length 10 -> 2 points, 5 -> 3, 9.99 -> 2, 4.9 -> 3, 3.34 -> 3, 3.33 -> 4 (floor, then + 1)");
+  Chk(CheckPolyAt(run(5, true, 1, 99), kRect, true, 4, true, 1e-12).empty() && CheckPolyAt(run(4, true, 1, 99), kRect, true, 5, true, 1e-12).empty() &&
+          CheckPolyAt(run(6.6, true, 1, 99), kRect, true, 3, true, 1e-12).empty() && CheckPolyAt(run(6.7, true, 1, 99), kRect, true, 3, true, 1e-12).empty() &&
+          CheckPolyAt(run(25, true, 1, 99), kRect, true, 3, true, 1e-12).empty() && CheckPolyAt(run(20, true, 1, 99), kRect, true, 3, true, 1e-12).empty(),
+      "Resample Length on the cyclic rectangle: Length 5 -> 4 points, 4 -> 5, 6.6 -> 3, 6.7 -> 3 (cyclic minimum), 25 -> 3, 20 -> 3");
+  Chk(CheckPolyAt(run(2, true, 1, 99), kRect, true, 10, true, 1e-12).empty() && CheckPolyAt(run(1, true, 1, 3), kRect, true, 20, true, 1e-12).empty(), "Resample Length 2 on the rectangle: 10 points, Length 1: 20 points (Count 3 typed is ignored)");
+  // the spacing is at least Length wherever the minimum count does not apply: Length 4.9 on the line gives gaps of 5, Length 3.34 gaps of 5
+  const PolyPts c49 = ReadPoly(run(4.9, false, 1, 99));
+  Chk(c49.ok && c49.pts.size() == 3 && Near(c49.pts[0].DistanceTo(c49.pts[1]), 5.0, 1e-12) && Near(c49.pts[1].DistanceTo(c49.pts[2]), 5.0, 1e-12), "Resample Length 4.9: two gaps of 5, not shorter than Length");
+  // Length mode on a curve that is not axis-aligned and has several edges: the open polyline (3,2) (-3,2) (-3,-2) (3,-2) (the rectangle opened by Set Spline Cyclic false), perimeter 16, Length
+  // 5: floor(3.2) + 1 = 4 points 16/3 apart along the path: a walk along the polyline places them (point 1 at 16/3 = 5.333: 5.333 - 6 < 0 so on the first edge: (3 - 5.333, 2) = (-2.333, 2)).
+  {
+    Graph g;
+    Node* q = g.Add("Quadrilateral", -400, 0);
+    Type(q, 0, N(6));
+    Type(q, 1, N(4));
+    Node* cyc = g.Add("Set Spline Cyclic", -200, 0);
+    Type(cyc, 1, B(false));
+    Node* rs = g.Add("Resample Curve", 0, 0);
+    Type(rs, 2, I(1));
+    Type(rs, 3, N(5));
+    Link(g, q, 0, cyc, 0);
+    Link(g, cyc, 0, rs, 0);
+    Solve(g);
+    Chk(CheckPolyAt(Item(*rs, 0), kRect, false, 4, false, 1e-12).empty(), "Resample Length 5 on the opened rectangle (perimeter 16): 4 points 16/3 apart [" + CheckPolyAt(Item(*rs, 0), kRect, false, 4, false, 1e-12) + "]");
+  }
+  // a small Length: 0.25 on the 10 line is 40 gaps, 41 points; a tiny negative Length is refused like zero
+  bool tiny_ok = false;
+  const Value many = run(0.25, false, 1, 99, &tiny_ok);
+  Chk(tiny_ok && ReadPoly(many).pts.size() == 41 && CheckPolyAt(many, line, false, 41, false, 1e-12).empty(), "Resample Length 0.25 on the 10 line: 41 points 0.25 apart");
+  bool okneg = true;
+  run(-1e-9, false, 1, 99, &okneg);
+  Chk(!okneg, "a tiny negative Length is refused");
 }
 
 // D8-BLENDER-GEONODE-0251 (Spline Parameter on a cyclic spline). Quadrilateral 6 x 4: points (3,2), (-3,2), (-3,-2), (3,-2); edge lengths 6, 4, 6, 4, the
@@ -144,6 +187,24 @@ D8_EXTRA_TEST(Sq6SplFlowSplineParameterCyclicFactor) {
   const auto beyond = run(true, 4);
   const Node* out = beyond->sp;
   Chk(Num(*out, 0) == 0 && Num(*out, 1) == 0 && Num(*out, 2) == 0 && !out->warning.empty(), "Point Index 4 of a 4-point spline gives 0, 0, 0 with a warning");
+  // H7 hardening. (1) A valid index gives no warning, also index 0 and the last index 3, and the open spline's last index 3 gives Factor 1; (2) index -1 and index 7 give 0, 0, 0 with a
+  // warning, open and cyclic alike; (3) Length is the same for the open and the cyclic spline (the closing edge only enters the total): index 3 -> 16 in both.
+  bool quiet = true;
+  for (int k = 0; k < 4; ++k) {
+    quiet = quiet && run(true, k)->sp->warning.empty() && run(false, k)->sp->warning.empty();
+  }
+  Chk(quiet, "a point index inside the spline gives no warning (indexes 0 to 3, open and cyclic)");
+  for (bool cyc : {true, false}) {
+    for (int bad : {-1, 4, 7}) {
+      const auto r = run(cyc, bad);
+      const Node* n = r->sp;
+      Chk(Num(*n, 0) == 0 && Num(*n, 1) == 0 && Num(*n, 2) == 0 && !n->warning.empty(), std::string(cyc ? "cyclic" : "open") + " spline, Point Index " + std::to_string(bad) + ": 0, 0, 0 with a warning");
+    }
+  }
+  Chk(Near(Num(*run(true, 3)->sp, 1), 16.0, 1e-12) && Near(Num(*run(false, 3)->sp, 1), 16.0, 1e-12) && Near(Num(*run(false, 3)->sp, 0), 1.0, 1e-12) && Near(Num(*run(false, 0)->sp, 0), 0.0, 1e-12) &&
+          Near(Num(*run(true, 3)->sp, 0), 0.8, 1e-12),
+      "Length at the last point is 16 whether the spline is open or cyclic; Factor there is 1 for the open spline and 0.8 for the cyclic one");
+  Chk(Num(*run(true, 2)->sp, 2) == 2 && Num(*run(false, 3)->sp, 2) == 3, "the Index output is the point index");
 }
 
 // D8-BLENDER-GEONODE-0258 (Subdivide Curve, spacing of the new points). Line (0,0,0) to (0,0,10), Cuts 4: new points at 2, 4, 6, 8: six points, every
@@ -201,6 +262,56 @@ D8_EXTRA_TEST(Sq6SplFlowSubdivideCurveEvenSpacing) {
   const PolyPts nine = ReadPoly(Item(*sub, 0));
   Chk(nine.ok && nine.pts.size() == 11 && Near(nine.pts[1].z, 1.0) && Near(nine.pts[5].z, 5.0),
       "negative control: Cuts 9 gives 11 points a unit apart, not the 2 apart of Cuts 4");
+  // H7 hardening. (1) An OPEN curve of several edges has no closing edge: the 6 x 4 rectangle opened by Set Spline Cyclic false (corners (3,2) (-3,2) (-3,-2) (3,-2)), Cuts 2: three edges in
+  // thirds and the last corner: 3 x 3 + 1 = 10 points, the last one (3,-2,0), the first (3,2,0); the same quadrilateral cyclic has 12 (above). (2) Cuts 1: every edge in halves, the cyclic
+  // rectangle 8 points with the midpoints (0,2) (-3,0) (0,-2) (3,0) between the corners; Cuts 3 on the line: 5 points 2.5 apart.
+  {
+    Graph o;
+    Node* q = o.Add("Quadrilateral", -400, 0);
+    Type(q, 0, N(6));
+    Type(q, 1, N(4));
+    Node* cyc = o.Add("Set Spline Cyclic", -200, 0);
+    Type(cyc, 1, B(false));
+    Node* sb = o.Add("Subdivide Curve", 0, 0);
+    Type(sb, 1, I(2));
+    Link(o, q, 0, cyc, 0);
+    Link(o, cyc, 0, sb, 0);
+    Solve(o);
+    const PolyPts op = ReadPoly(Item(*sb, 0));
+    Why w2;
+    w2.Is("no poly spline", op.ok);
+    w2.Is("the result stays open", !op.closed);
+    w2.Num("point count", static_cast<double>(op.pts.size()), 10);
+    for (size_t e = 0; e < 3 && op.pts.size() == 10; ++e) {
+      for (size_t k = 0; k < 3; ++k) {
+        const double t = static_cast<double>(k) / 3.0;
+        const Point3d a = kRect[e], b = kRect[e + 1];
+        w2.Num("x", op.pts[e * 3 + k].x, a.x + (b.x - a.x) * t, 1e-12);
+        w2.Num("y", op.pts[e * 3 + k].y, a.y + (b.y - a.y) * t, 1e-12);
+      }
+    }
+    if (op.pts.size() == 10) {
+      w2.Num("last x", op.pts[9].x, 3, 1e-12);
+      w2.Num("last y", op.pts[9].y, -2, 1e-12);
+    }
+    Chk(w2.first.empty(), "Subdivide Curve, Cuts 2 on the opened rectangle: 10 points, three edges in thirds, no closing edge [" + w2.first + "]");
+  }
+  Type(sub2, 1, I(1));
+  Solve(h);
+  const PolyPts half = ReadPoly(Item(*sub2, 0));
+  const double hx[8] = {3, 0, -3, -3, -3, 0, 3, 3}, hy[8] = {2, 2, 2, 0, -2, -2, -2, 0};
+  Why hw;
+  hw.Is("no poly spline", half.ok);
+  hw.Num("point count", static_cast<double>(half.pts.size()), 8);
+  for (size_t k = 0; k < half.pts.size() && k < 8; ++k) {
+    hw.Num("x", half.pts[k].x, hx[k], 1e-12);
+    hw.Num("y", half.pts[k].y, hy[k], 1e-12);
+  }
+  Chk(hw.first.empty() && half.closed, "Subdivide Curve, Cuts 1 on the cyclic rectangle: the corners and the four edge midpoints, 8 points [" + hw.first + "]");
+  Type(sub, 1, I(3));
+  Solve(g);
+  const PolyPts three = ReadPoly(Item(*sub, 0));
+  Chk(three.ok && three.pts.size() == 5 && Near(three.pts[1].z, 2.5) && Near(three.pts[2].z, 5.0) && Near(three.pts[3].z, 7.5) && Near(three.pts[4].z, 10.0), "Subdivide Curve, Cuts 3 on the 10 line: 5 points 2.5 apart");
 }
 
 namespace {

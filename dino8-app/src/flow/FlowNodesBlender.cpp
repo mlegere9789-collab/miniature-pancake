@@ -186,7 +186,7 @@ void AddCurvePrimitives() {
   }
   {
     NodeDef d; d.name = "Resample Curve"; d.nick = "Resample"; d.category = kCat; d.subcategory = "Curve";
-    d.description = "Replaces the poly spline with points evenly spaced by length. Mode 0 (Count): Count points; an open curve keeps both end points (spacing length / (Count - 1)); a cyclic curve starts at its first point (spacing length / Count). Count is limited to 1..100000 (2 and up for an open curve, 3 and up for a cyclic one). Mode 1 (Length): the number of points follows from the Length input, floor(length / Length) + 1 for an open curve and floor(length / Length) for a cyclic one (so the spacing never exceeds Length), limited like Count, then spaced evenly as in Count mode. Length must be above zero.";
+    d.description = "Replaces the poly spline with points evenly spaced by length. Mode 0 (Count): Count points; an open curve keeps both end points (spacing length / (Count - 1)); a cyclic curve starts at its first point (spacing length / Count). Count is limited to 1..100000 (2 and up for an open curve, 3 and up for a cyclic one). Mode 1 (Length): the number of points follows from the Length input, floor(length / Length) + 1 for an open curve and floor(length / Length) for a cyclic one (so the points are never closer together than Length, except where the minimum count applies), limited like Count, then spaced evenly as in Count mode. Length must be above zero.";
     d.inputs = {In("Curve", Kind::Curve), In("Count", Kind::Integer, Access::Item, Value::Integer(10)), In("Mode", Kind::Integer, Access::Item, Value::Integer(0)),
                 In("Length", Kind::Number, Access::Item, Value::Number(0.1))};
     d.outputs = {Out("Curve", Kind::Curve)};

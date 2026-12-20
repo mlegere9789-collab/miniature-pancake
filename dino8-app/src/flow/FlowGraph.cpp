@@ -636,6 +636,19 @@ std::string JNum(double x) {
   return buf;
 }
 
+// A float (a node position) as JSON text that reads back to the same float: the shortest of 6 to 9 significant digits that does (the same text as a plain stream
+// insertion whenever that already read back exactly, so a position like 123.5 is written as before; a plain insertion keeps 6 digits only, so 1234.5678 came back
+// as 1234.57 after Save and Open).
+std::string JFloat(float x) {
+  if (!std::isfinite(x)) return "0";
+  char buf[40];
+  for (int digits = 6; digits <= 9; ++digits) {
+    std::snprintf(buf, sizeof buf, "%.*g", digits, static_cast<double>(x));
+    if (static_cast<float>(std::strtod(buf, nullptr)) == x) break;
+  }
+  return buf;
+}
+
 void WriteValue(std::ostream& os, const Value& v) {
   os << "{\"kind\":\"" << KindName(v.kind) << "\"";
   switch (v.kind) {
@@ -681,7 +694,7 @@ std::string Graph::ToJson(const std::vector<NodeId>* only) const {
   for (const auto& n : nodes_) {
     if (only && std::find(only->begin(), only->end(), n->id) == only->end()) continue;
     if (!first) os << ","; first = false;
-    os << "{\"id\":" << n->id << ",\"type\":\"" << JEsc(n->type) << "\",\"x\":" << n->x << ",\"y\":" << n->y
+    os << "{\"id\":" << n->id << ",\"type\":\"" << JEsc(n->type) << "\",\"x\":" << JFloat(n->x) << ",\"y\":" << JFloat(n->y)
        << ",\"enabled\":" << (n->enabled ? "true" : "false") << ",\"preview\":" << (n->preview ? "true" : "false")
        << ",\"slider_min\":" << JNum(n->slider_min) << ",\"slider_max\":" << JNum(n->slider_max) << ",\"slider_value\":" << JNum(n->slider_value)
        << ",\"slider_integer\":" << (n->slider_integer ? "true" : "false")

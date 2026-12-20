@@ -45,7 +45,21 @@ inline void Type(Node* n, int port, const Value& v) {
   n->inputs[static_cast<size_t>(port)].has_user_value = true;
 }
 
+// The wires the test asked for, as literals (component names and port numbers typed at each Link call), so that a reloaded graph can be checked against what the
+// test wrote and not against the graph that was saved.
+struct WireSpec {
+  std::string from_type;
+  int from_port;
+  std::string to_type;
+  int to_port;
+};
+inline std::vector<WireSpec>& WireLog() {
+  static std::vector<WireSpec> log;
+  return log;
+}
+
 inline void Link(Graph& g, Node* from, int fp, Node* to, int tp) {
+  WireLog().push_back({from->type, fp, to->type, tp});
   const bool ok = g.Connect(from->id, fp, to->id, tp);
   Chk(ok, "the wire " + from->type + "[" + std::to_string(fp) + "] -> " + to->type + "[" + std::to_string(tp) + "] can be made");
 }
@@ -140,9 +154,33 @@ using Verifier = std::function<std::string(const Node& under_test)>;
 inline void SaveReloadRow(const std::string& label, const Builder& build, const Verifier& verify, const std::vector<Typed>& typed,
                           const Typed& changed_to) {
   Graph a;
+  WireLog().clear();
   Node* under = build(a, true);
   Chk(under != nullptr, label + ": the component is in the palette");
   if (!under) return;
+  // Three more components stand beside the graph, unwired, with typed settings that need all their digits (1/3, 0.1 + 0.2 = 0.30000000000000004, 2/3), an
+  // integer, and a position that a short decimal text cannot hold (1234.5678 as a float needs 8 digits): they must all come back exactly.
+  const double third = 1.0 / 3.0, tenth_sum = 0.1 + 0.2;
+  Node* ring = a.Add("Curve Circle", 1234.5678f, -0.0123456789f);
+  Node* spoke = a.Add("Curve Line", 900.f, 100.f);
+  Node* flag = a.Add("Set Spline Cyclic", 900.f, 200.f);
+  if (ring && spoke && flag) {
+    Type(ring, 0, I(7));
+    Type(ring, 1, N(third));
+    Type(spoke, 0, I(1));
+    Type(spoke, 1, P(third, 2.0 / 3.0, tenth_sum));
+    Type(spoke, 3, V(2.0 / 3.0, third, tenth_sum));
+    Type(spoke, 4, N(tenth_sum));
+    Type(flag, 1, B(true));
+  }
+  Chk(ring && spoke && flag, label + ": the three probe components are in the palette");
+  // A wire that does not run from output 0 to input 0 (all wires of the graphs the tests build do): Spline Parameter's third output (Index, an integer) into Subdivide Curve's
+  // second input (Cuts, an integer): output 2 -> input 1. Loading must keep both port numbers.
+  Node* indexer = a.Add("Spline Parameter", 1100.f, 0.f);
+  Node* cutter = a.Add("Subdivide Curve", 1100.f, 100.f);
+  Chk(indexer && cutter, label + ": the two probe components of the second wire are in the palette");
+  if (indexer && cutter) Link(a, indexer, 2, cutter, 1);
+  const std::vector<WireSpec> wanted = WireLog();
   Solve(a);
   const std::string before = verify(*under);
   Chk(before.empty(), label + ": closed form before saving" + (before.empty() ? "" : " (" + before + ")"));
@@ -163,6 +201,33 @@ inline void SaveReloadRow(const std::string& label, const Builder& build, const 
   Chk(again != nullptr, label + ": the reloaded graph holds the component");
   if (!again) return;
   Chk(again->x == 123.5f && again->y == -45.25f && !again->preview && again->enabled, label + ": position (123.5, -45.25) and the preview flag survive");
+  // the wires the test made, by component name and port numbers (typed in the test at each Link call)
+  for (const WireSpec& w : wanted) {
+    bool found = false;
+    for (const Wire& x : b.Wires()) {
+      const Node* f = b.Find(x.from);
+      const Node* t = b.Find(x.to);
+      found = found || (f && t && f->type == w.from_type && t->type == w.to_type && x.from_port == w.from_port && x.to_port == w.to_port);
+    }
+    Chk(found, label + ": the wire " + w.from_type + "[" + std::to_string(w.from_port) + "] -> " + w.to_type + "[" + std::to_string(w.to_port) + "] is in the reloaded graph with its ports");
+  }
+  // the probes: exact values and the awkward position
+  Node* ring2 = nullptr;
+  Node* spoke2 = nullptr;
+  Node* flag2 = nullptr;
+  for (auto& nn : b.Nodes()) {
+    if (nn->type == "Curve Circle" && nn->x == 1234.5678f) ring2 = nn.get();
+    if (nn->type == "Curve Line" && nn->x == 900.f && nn->y == 100.f) spoke2 = nn.get();
+    if (nn->type == "Set Spline Cyclic" && nn->x == 900.f && nn->y == 200.f) flag2 = nn.get();
+  }
+  Chk(ring2 && ring2->y == -0.0123456789f, label + ": a position of 1234.5678 and -0.0123456789 (floats) comes back to the same floats");
+  if (ring && spoke && flag) {
+    Chk(ring2 && ring2->inputs[0].has_user_value && SameValue(ring2->inputs[0].user_value, I(7)) && SameValue(ring2->inputs[1].user_value, N(third)), label + ": an integer and the number 1/3 come back exactly");
+    Chk(spoke2 && SameValue(spoke2->inputs[0].user_value, I(1)) && SameValue(spoke2->inputs[1].user_value, P(third, 2.0 / 3.0, tenth_sum)) && SameValue(spoke2->inputs[3].user_value, V(2.0 / 3.0, third, tenth_sum)) &&
+            SameValue(spoke2->inputs[4].user_value, N(tenth_sum)),
+        label + ": a point, a vector and numbers with 17 significant digits (1/3, 2/3, 0.1 + 0.2) come back exactly");
+    Chk(flag2 && flag2->inputs[1].has_user_value && SameValue(flag2->inputs[1].user_value, B(true)), label + ": a typed true comes back");
+  }
   for (const Typed& t : typed) {
     Node* n = FindType(b, t.type);
     const bool ok = n && n->inputs[static_cast<size_t>(t.port)].has_user_value && SameValue(n->inputs[static_cast<size_t>(t.port)].user_value, t.value);
