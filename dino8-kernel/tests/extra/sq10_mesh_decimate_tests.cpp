@@ -172,6 +172,16 @@ D8_EXTRA_TEST(Sq10MeshDecimateToQuarterAndThreeQuartersKeepsTheSphere) {
         if (v != best.a && v != best.b && Vtx(one, i).DistanceTo(Vtx(ico, v)) < 1e-6) ++kept;
     }
     d8test::Check(at_reference == 1 && kept == 10, "the two ends of the cheapest edge are replaced by the vertex at the reference optimum, the other ten vertices stay where they were");
+    // A closed mesh has no boundary: asking to preserve the boundary must not move the interior optimum onto an end point.
+    const Mesh one_pb = dino8::app::remesh::Decimate(ico, 18, true);
+    int at_reference_pb = 0, kept_pb = 0;
+    for (int i = 0; i < one_pb.raw().m_V.Count(); ++i) {
+      if (Vtx(one_pb, i).DistanceTo(best.at) < 1e-4) ++at_reference_pb;
+      for (int v = 0; v < 12; ++v)
+        if (v != best.a && v != best.b && Vtx(one_pb, i).DistanceTo(Vtx(ico, v)) < 1e-6) ++kept_pb;
+    }
+    d8test::Check(one_pb.raw().m_F.Count() == 18 && ClosedAndConsistent(one_pb) && at_reference_pb == 1 && kept_pb == 10,
+                  "with preserve_boundary on a closed mesh the collapse still lands on the reference optimum (no boundary vertex exists to pin it to)");
   }
   const Mesh same = dino8::app::remesh::Decimate(sphere, faces + 100, false);
   d8test::Check(same.raw().m_F.Count() == faces && Near(SignedVolume(same), v0, 1e-3), "a target above the face count changes nothing");

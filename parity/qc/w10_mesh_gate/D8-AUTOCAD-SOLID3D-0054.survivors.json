@@ -1,0 +1,18 @@
+{
+ "row": "D8-AUTOCAD-SOLID3D-0054",
+ "gate_json": "parity/qc/w10_mesh_gate/D8-AUTOCAD-SOLID3D-0054.json",
+ "survivors": [
+  {
+   "survivor": "mesh.cpp:914:< -> <=",
+   "original": "for (int i = 0; i < mesh_.m_F.Count(); ++i) {",
+   "mutated": "for (int i = 0; i <= mesh_.m_F.Count(); ++i) {",
+   "justification": "the extra iteration reads one slot past the face array (undefined behaviour); it is a zeroed slot that adds no volume, so the result is unchanged and no assertion can observe it"
+  },
+  {
+   "survivor": "mesh.cpp:974:< -> <=",
+   "original": "std::sort(order.begin(), order.end(), [&](int p, int q) { return e[p] < e[q]; });",
+   "mutated": "std::sort(order.begin(), order.end(), [&](int p, int q) { return e[p] <= e[q]; });",
+   "justification": "only changes the order of two equal sort keys, and equal eigenvalues are interchangeable in the returned values"
+  }
+ ]
+}

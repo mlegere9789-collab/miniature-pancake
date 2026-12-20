@@ -7,8 +7,8 @@
   "dino8-app/src/geom/Remesh.cpp"
  ],
  "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
- "mutants": 133,
- "killed": 111,
+ "mutants": 134,
+ "killed": 112,
  "equivalent": 21,
  "unjustified_survivors": 1,
  "mutants_list": [
@@ -941,6 +941,13 @@
    "desc": "\\bfalse\\b: bool folds = false; -> bool folds = true;",
    "killed": true,
    "first_failure": "FAILED: ratio 0.10: 1280 faces, exactly the target (every collapse of a closed mesh removes two faces)",
+   "equivalent": null
+  },
+  {
+   "id": "gate894",
+   "desc": "&& -> || on the preserve-boundary pin",
+   "killed": true,
+   "first_failure": "FAILED: with preserve_boundary on a closed mesh the collapse still lands on the reference optimum (no boundary vertex exists to pin it to)",
    "equivalent": null
   }
  ]
