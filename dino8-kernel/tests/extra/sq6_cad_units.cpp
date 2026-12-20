@@ -180,6 +180,14 @@ D8_EXTRA_TEST(Sq6CadLineweights) {
                 "lineweight: with LWDISPLAY on 0.50, 2.11 and 1.00 mm show 2, 8 and 4 pixels at 96 dpi, thin weights at least 1");
   d8test::Check(Near(c2::PlottedLineweightMm(50), 0.5) && Near(c2::PlottedLineweightMm(211), 2.11) && Near(c2::PlottedLineweightMm(0), 0.0) && c2::ScreenLineweightPixels(50, true, 192) == 4,
                 "lineweight: the plot uses the assigned width exactly while the screen follows the resolution (192 dpi doubles 0.50 mm to 4 pixels)");
+  // H7 hardening. Oracles by hand. The DXF codes are -1 for BYLAYER, -2 for BYBLOCK and -3 for DEFAULT. A request exactly between two standard weights takes the lower one (the comment on the function): 16.5 lies
+  // between 15 and 18 -> 15, 7 between 5 and 9 -> 5, 45 between 40 and 50 -> 40, 205 between 200 and 211 is nearer 200 (5 against 6) -> 200. Switching LWUNITS to 1 is accepted. A layer or insert
+  // weight of 0 (the thinnest line) is a real weight, not "none": BYLAYER with a layer weight of 0 resolves to 0 and BYBLOCK with an insert weight of 0 to 0.
+  d8test::Check(c2::kLwByLayer == -1 && c2::kLwByBlock == -2 && c2::kLwDefault == -3 && c2::NearestStandardLineweight(16.5) == 15 && c2::NearestStandardLineweight(7) == 5 && c2::NearestStandardLineweight(45) == 40 && c2::NearestStandardLineweight(205) == 200,
+                "lineweight: the codes are -1, -2 and -3; a request exactly between two standard weights takes the lower one");
+  c2::LineweightSettings s2;
+  d8test::Check(c2::SetLwunits(s2, 1) && s2.lwunits == 1 && c2::SetLwunits(s2, 0) && s2.lwunits == 0 && c2::ResolveLineweight(c2::kLwByLayer, 0, 70, s2) == 0 && c2::ResolveLineweight(c2::kLwByBlock, 35, 0, s2) == 0,
+                "lineweight: LWUNITS 1 and 0 are accepted; a layer or insert weight of 0 is a real weight");
 }
 
 // D8-AUTOCAD-SYSVAR-0006: "the dimension system variables stored in the drawing and in dimension styles, including DIMSCALE (overall scale, default 1), DIMTXT,
@@ -203,6 +211,19 @@ D8_EXTRA_TEST(Sq6CadDimensionVariables) {
                     !c2::SetDimVar(v, "DIMTIH", 2) && !c2::SetDimVar(v, "DIMSCALE", -1) && !c2::SetDimVar(v, "DIMTXT", 0) && !c2::SetDimVar(v, "DIMLFAC", 0) &&
                     !c2::SetDimVar(v, "DIMFOO", 1) && Near(v["DIMDEC"], before),
                 "dimension variables: out-of-range, fractional integer, zero text height, zero DIMLFAC and unknown names are refused");
+  // H7 hardening. Oracles by hand from the row's table: every size variable takes a fraction (0.5) and the sizes DIMASZ, DIMEXO, DIMEXE, DIMDLI and DIMSCALE also take 0 (their range starts at 0, inclusive); the limit of 1e9 is
+  // inclusive and 2e9 is over it; DIMDEC takes 0 to 8, DIMTAD 0 to 4 and the switches DIMTIH, DIMTOH and DIMTOFL 0 or 1, all inclusive, and take whole numbers only (0.5 is refused for each of them); DIMGAP and DIMLFAC also take
+  // negative values (-0.5), DIMLFAC not zero.
+  c2::DimVars w = imp;
+  bool fractions = true, zeros = true, whole_only = true;
+  for (const char* n : {"DIMSCALE", "DIMTXT", "DIMASZ", "DIMEXO", "DIMEXE", "DIMGAP", "DIMDLI", "DIMLFAC"}) fractions = fractions && c2::SetDimVar(w, n, 0.5) && Near(w[n], 0.5);
+  for (const char* n : {"DIMSCALE", "DIMASZ", "DIMEXO", "DIMEXE", "DIMDLI", "DIMDEC", "DIMTAD", "DIMTIH", "DIMTOH", "DIMTOFL"}) zeros = zeros && c2::SetDimVar(w, n, 0) && Near(w[n], 0);
+  for (const char* n : {"DIMDEC", "DIMTAD", "DIMTIH", "DIMTOH", "DIMTOFL"}) whole_only = whole_only && !c2::SetDimVar(w, n, 0.5);
+  bool uppers = true;  // the limit of 1e9 is inclusive and 2e9 is over it for every size variable
+  for (const char* n : {"DIMSCALE", "DIMTXT", "DIMASZ", "DIMEXO", "DIMEXE", "DIMGAP", "DIMDLI", "DIMLFAC"}) uppers = uppers && c2::SetDimVar(w, n, 1e9) && !c2::SetDimVar(w, n, 2e9);
+  d8test::Check(fractions && zeros && whole_only && c2::SetDimVar(w, "DIMSCALE", 1e9) && !c2::SetDimVar(w, "DIMSCALE", 2e9) && c2::SetDimVar(w, "DIMDEC", 8) && c2::SetDimVar(w, "DIMTAD", 4) && c2::SetDimVar(w, "DIMTIH", 1) && c2::SetDimVar(w, "DIMTOH", 1) && c2::SetDimVar(w, "DIMTOFL", 1) &&
+                    c2::SetDimVar(w, "DIMGAP", -0.5) && c2::SetDimVar(w, "DIMLFAC", -0.5) && !c2::SetDimVar(w, "DIMTAD", -1) && !c2::SetDimVar(w, "DIMTOFL", 2) && !c2::SetDimVar(w, "DIMTOH", -1) && !c2::SetDimVar(w, "DIMTOH", 2) && !c2::SetDimVar(w, "DIMTAD", 5) && Near(w["DIMTOFL"], 1) && uppers,
+                "dimension variables: fractions, the inclusive ends of every range, whole numbers only for the integer variables, negative DIMGAP and DIMLFAC");
 
   // Stored in dimension styles: two styles, two dimensions, different effective values.
   std::map<std::string, c2::DimStyle> styles;
@@ -253,6 +274,14 @@ D8_EXTRA_TEST(Sq6CadDimOverride) {
                 "DIMOVERRIDE: a cleared dimension follows later style changes (0.25)");
   c2::DimOverrideClear(both);
   d8test::Check(d2.overrides.empty() && c2::EffectiveDimVar(styles, d2, "DIMSCALE", v) && Near(v, 1), "DIMOVERRIDE: Clear on both leaves no override");
+  // H7 hardening. Oracles by hand: a dimension on a style that does not exist, or on a style that does not hold the variable, reads no value unless it carries its own override (the override is read first, so 0.7 comes back
+  // for the dimension that has one); a name outside the table reads nothing, with or without an override.
+  styles["Bare"] = c2::DimStyle{"Bare", {}};
+  c2::Dimension orphan{"Missing", {}}, bare{"Bare", {}};
+  std::vector<c2::Dimension*> only_bare{&bare}, only_orphan{&orphan};
+  d8test::Check(!c2::EffectiveDimVar(styles, orphan, "DIMTXT", v) && !c2::EffectiveDimVar(styles, bare, "DIMTXT", v) && !c2::EffectiveDimVar(styles, d1, "DIMFOO", v) && c2::DimOverrideSet(only_bare, "DIMTXT", 0.7) && c2::DimOverrideSet(only_orphan, "DIMTXT", 0.7) &&
+                    c2::EffectiveDimVar(styles, bare, "DIMTXT", v) && Near(v, 0.7) && c2::EffectiveDimVar(styles, orphan, "DIMTXT", v) && Near(v, 0.7) && !c2::EffectiveDimVar(styles, bare, "DIMFOO", v),
+                "DIMOVERRIDE: a dimension of a missing style or of a style without the variable has no value until it is overridden; unknown names never have one");
 }
 
 // D8-AUTOCAD-DIM-0066: "DIMSPACE must evenly space or align (spacing 0) selected parallel linear or concentric angular dimensions of the same type that lie on
@@ -312,6 +341,34 @@ D8_EXTRA_TEST(Sq6CadDimSpace) {
   const double dli_before = 0.38, dli_after = 1.5;
   d8test::Check(Near(dims[1].pos, 5) && Near(dims[2].pos, 9) && Near(dims[0].pos, 13) && Near(c2::NextBaselinePos(dims[0].pos, dli_before), 13.38) && Near(c2::NextBaselinePos(dims[0].pos, dli_after), 14.5),
                 "DIMSPACE: the spaced positions are stored values; a later DIMDLI only affects dimensions added afterwards (13.38 then 14.5)");
+  // H7 hardening. Oracles by hand. Two dimensions are enough: lin(10,5) and lin(25,7) spaced 4 from the first give 5 and 9; a base index equal to the count is outside the selection. Dimensions measured along 45 degrees share an
+  // extension line when a measured point of each lies on the same line square to that direction: (1,1) and (3,-1) are both at x + y = 2, so the two dimensions measured from them are spaced (positions 3 and 8, spacing 2 from the
+  // first: 3 and 5); with the second dimension's points at (3,-0.9) and (5,2) (x + y = 2.1 and 7; the first one's are at 2 and 8) they share none and the call is refused. Rays 60 and 60.0000001 differ by 1e-7 degree,
+  // far below the tolerance, and are the same ray whichever dimension comes first. Angular dimensions about (0,0) with rays 30 and 60 (radius 5) and 60 and 90
+  // (radius 8) share the ray at 60 and are spaced 3 apart (5, 8); the same with a ray written as 420 (60 + 360) or -300 (60 - 360) shares it too; with the second one's rays at 60.001 and 90 they share none (the tolerance is
+  // far below 0.001 degree) and are refused.
+  dims = {lin(10, 5), lin(25, 7)};
+  const std::vector<c2::SpacedDim> three = {lin(10, 5), lin(25, 7), lin(40, 9)};
+  std::vector<c2::SpacedDim> three_copy = three;
+  d8test::Check(c2::DimSpace(dims, 0, 4) && Near(dims[0].pos, 5) && Near(dims[1].pos, 9) && !c2::DimSpace(three_copy, 3, 1) && Near(three_copy[0].pos, 5) && Near(three_copy[2].pos, 9), "DIMSPACE: two dimensions are enough; a base index equal to the count is refused");
+  c2::SpacedDim d45a, d45b;
+  d45a.p0 = {1, 1};
+  d45a.p1 = {4, 4};
+  d45a.dir_deg = 45;
+  d45a.pos = 3;
+  d45b.p0 = {3, -1};
+  d45b.p1 = {5, 2};
+  d45b.dir_deg = 45;
+  d45b.pos = 8;
+  std::vector<c2::SpacedDim> slant = {d45a, d45b};
+  d8test::Check(c2::DimSpace(slant, 0, 2) && Near(slant[0].pos, 3) && Near(slant[1].pos, 5), "DIMSPACE: dimensions measured along 45 degrees that share an extension line are spaced");
+  slant = {d45a, d45b};
+  slant[1].p0 = {3, -0.9};
+  d8test::Check(!c2::DimSpace(slant, 0, 2) && Near(slant[1].pos, 8), "DIMSPACE: dimensions along 45 degrees that share no extension line are refused");
+  auto rays = [](double r0, double r1, double radius) { c2::SpacedDim d; d.angular = true; d.a0 = r0; d.a1 = r1; d.pos = radius; return d; };
+  std::vector<c2::SpacedDim> shared = {rays(30, 60, 5), rays(60, 90, 8)}, shared360 = {rays(30, 60, 5), rays(420, 90, 8)}, shared_neg = {rays(30, 60, 5), rays(-300, 90, 8)}, apart = {rays(30, 60, 5), rays(60.001, 90, 8)}, near_a = {rays(30, 60, 5), rays(60.0000001, 90, 8)}, near_b = {rays(30, 60.0000001, 5), rays(60, 90, 8)};
+  d8test::Check(c2::DimSpace(shared, 0, 3) && Near(shared[0].pos, 5) && Near(shared[1].pos, 8) && c2::DimSpace(shared360, 0, 3) && Near(shared360[1].pos, 8) && c2::DimSpace(shared_neg, 0, 3) && Near(shared_neg[1].pos, 8) && !c2::DimSpace(apart, 0, 3) && Near(apart[1].pos, 8) && c2::DimSpace(near_a, 0, 3) && c2::DimSpace(near_b, 0, 3) && Near(near_b[1].pos, 8),
+                "DIMSPACE: angular dimensions sharing a ray (also written 360 degrees apart, or 1e-7 degree apart) are spaced; rays 0.001 degree apart are not shared");
 }
 
 // D8-AUTOCAD-SYSVAR-0013: "FILEDIA (default 1, 0 suppresses file dialogs in favor of command-line prompts, with a tilde forcing the dialog), CMDDIA (default 1, 0 hides
@@ -339,6 +396,24 @@ D8_EXTRA_TEST(Sq6CadSessionVariables) {
   d8test::Check(saved.find("FILEDIA=0") != std::string::npos && saved.find("CMDDIA=0") != std::string::npos && saved.find("CMDECHO") == std::string::npos && fresh.filedia == 0 &&
                     fresh.cmddia == 0 && fresh.cmdecho == 1 && c2::IsSavedSessionVar("FILEDIA") && c2::IsSavedSessionVar("CMDDIA") && !c2::IsSavedSessionVar("CMDECHO"),
                 "FILEDIA, CMDDIA, CMDECHO: FILEDIA and CMDDIA are saved, CMDECHO is not and starts at 1 in the next session");
+  // H7 hardening. Oracles by hand: every combination of the two saved variables comes back as it was saved (FILEDIA 1 and CMDDIA 0 gives "FILEDIA=1" and "CMDDIA=0" and loads as 1 and 0, and so on for 0/0, 0/1, 1/1);
+  // CMDECHO is never restored, even from a text that names it: "FILEDIA=0, CMDECHO=0, CMDDIA=0" loads as FILEDIA 0, CMDDIA 0 and CMDECHO 1; a value that is not 0 or 1 or a line that is not a setting leaves the default:
+  // "FILEDIA=5, junk, CMDDIA=0" loads as FILEDIA 1 (default) and CMDDIA 0.
+  bool round_trips = true;
+  for (int f = 0; f <= 1; ++f)
+    for (int d = 0; d <= 1; ++d) {
+      c2::SessionVars a;
+      a.filedia = f;
+      a.cmddia = d;
+      a.cmdecho = 0;
+      const std::string text = c2::SaveSessionVars(a);
+      const c2::SessionVars b = c2::LoadSessionVars(text);
+      round_trips = round_trips && text == "FILEDIA=" + std::to_string(f) + "\nCMDDIA=" + std::to_string(d) + "\n" && b.filedia == f && b.cmddia == d && b.cmdecho == 1;
+    }
+  const c2::SessionVars from_echo = c2::LoadSessionVars("FILEDIA=0\nCMDECHO=0\nCMDDIA=0\n");
+  const c2::SessionVars from_junk = c2::LoadSessionVars("FILEDIA=5\njunk\nCMDDIA=0\n");
+  d8test::Check(round_trips && from_echo.filedia == 0 && from_echo.cmddia == 0 && from_echo.cmdecho == 1 && from_junk.filedia == 1 && from_junk.cmddia == 0 && from_junk.cmdecho == 1,
+                "FILEDIA, CMDDIA, CMDECHO: all four saved combinations round trip, a saved CMDECHO is ignored, an invalid value or a stray line leaves the default");
 }
 
 }  // namespace

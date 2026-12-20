@@ -71,6 +71,28 @@ D8_EXTRA_TEST(Sq6CadCalcExpressions) {
   d8test::Check(Fails("ill([0,0],[1,0],[0,1],[1,1])") && Fails("ill([0,0,0],[1,0,0],[0,1,1],[0,2,1])") && Fails("ilp([0,0,0],[1,0,0],[0,0,1],[1,0,1],[0,1,1])") && Fails("ilp([0,0,0],[0,0,1],[0,0,0],[1,0,0],[2,0,0])") &&
                     Fails("nor([0,0,0],[1,0,0],[2,0,0])") && Fails("pld([1,1],[1,1],2)") && Fails("rot([1,0,0],[1,1,1],[1,1,1],10)"),
                 "CAL: parallel or skew lines, a line parallel to the plane, collinear plane points and coincident points are errors");
+  // H7 hardening. Oracles worked out by hand, none taken from the calculator.
+  // Subtraction is left associative: 10 - 4 - 3 = 3, 2 - 3 x 4 = -10, 5 - -2 = 7, [5,7,9] - [4,5,6] = [1,2,3]; a vector times a number: [1,2,3] x 2 = [2,4,6]; 100 / 10 / 5 = 2 (left to right);
+  // ".5 + .25" = 0.75, 2^-1 = 1/2, +5 = 5. A power with no real value is refused: (-8)^0.5 (a negative base with a fractional exponent) and 0^-1 (1/0). Domain edges are inclusive where the function exists:
+  // asin(-1) = -90, acos(1) = 0, acos(-1) = 180, sqrt(0) = 0, ln(1) = 0, log(1) = 0, but acos(2), acos(-2), asin(-2), ln(0), ln(-1), log(0) and log(-1) have no value. r2d(pi) = 180 and d2r(180) = pi
+  // (one function undoes the other, so the round trip alone cannot tell which is which). Apex angles: the lines to (1,1,1) and (2,2,2) from the origin are 0 apart, to (1,1,1) and (-1,-1,-1) 180 apart,
+  // to (1,0,0) and (-1,1,0) 135 apart (cos = -1 / sqrt2). One argument or the wrong count: sin(1,2), sin() and the one element vector [1] are refused.
+  d8test::Check(IsNum("10-4-3", 3) && IsNum("2-3*4", -10) && IsNum("5--2", 7) && IsVec("[5,7,9]-[4,5,6]", 1, 2, 3) && IsVec("[1,2,3]*2", 2, 4, 6) && IsNum("100/10/5", 2) && IsNum(".5+.25", 0.75) && IsNum("2^-1", 0.5) && IsNum("+5", 5),
+                "CAL: subtraction is left associative for numbers and vectors, a vector times a number, left to right division, a leading decimal point, a negative exponent and a unary plus");
+  d8test::Check(Fails("(-8)^0.5") && Fails("0^-1") && IsNum("asin(-1)", -90) && IsNum("acos(1)", 0) && IsNum("acos(-1)", 180) && IsNum("sqrt(0)", 0) && IsNum("ln(1)", 0) && IsNum("log(1)", 0) && Fails("acos(2)") && Fails("acos(-2)") && Fails("asin(-2)") &&
+                    Fails("ln(0)") && Fails("ln(-1)") && Fails("log(0)") && Fails("log(-1)") && IsNum("r2d(3.14159265358979323846)", 180) && IsNum("d2r(180)", 3.14159265358979323846) && Fails("sin(1,2)") && Fails("sin()") && Fails("[1]"),
+                "CAL: powers with no real value, inclusive domain edges, r2d and d2r each on their own, and wrong argument counts are handled");
+  d8test::Check(IsNum("ang([0,0,0],[1,1,1],[2,2,2])", 0) && IsNum("ang([0,0,0],[1,1,1],[-1,-1,-1])", 180) && IsNum("ang([0,0,0],[1,0,0],[-1,1,0])", 135), "CAL: the angle at an apex between parallel, opposite and obtuse directions");
+  // Intersections where the two lines are not crossed at the same fraction: (0,0)-(1,0) with (3,-1)-(3,5) meet at (3,0) (3 along the first line, 1/6 along the second); (0,0)-(2,2) with (10,0)-(10,3) meet at (10,10);
+  // the line (0,0,0)-(1,1,1) meets the plane x + y + z = 6 (through (6,0,0), (0,6,0), (0,0,6)) at (2,2,2). The normal of [3,4] is [-0.8,0.6,0] (turn a quarter counter-clockwise, length 5);
+  // 10 along (0,0)-(3,4) is [6,8,0].
+  d8test::Check(IsVec("ill([0,0],[1,0],[3,-1],[3,5])", 3, 0, 0) && IsVec("ill([0,0],[2,2],[10,0],[10,3])", 10, 10, 0) && IsVec("ilp([0,0,0],[1,1,1],[6,0,0],[0,6,0],[0,0,6])", 2, 2, 2) && IsVec("nor([3,4])", -0.8, 0.6, 0) && IsVec("pld([0,0],[3,4],10)", 6, 8, 0),
+                "CAL: ill, ilp, nor and pld on inputs where the two parameters differ");
+  // Rotations: about a point the height is kept ([1,0,5] about (0,0,2) by 90 is [0,1,5]); an axis of length 5 turns like a unit axis ([1,0,0] about (0,0)-(0,0,5) by 90 is [0,1,0]); a point with a component along the axis keeps it
+  // ([1,1,1] about the Z axis by 90 is [-1,1,1]); by 120 degrees about the diagonal (1,1,1) the X axis goes to the Y axis ([1,0,0] -> [0,1,0]); an axis through (1,1,0) along Z turns [2,1,0] to [1,2,0].
+  d8test::Check(IsVec("rot([1,0,5],[0,0,2],90)", 0, 1, 5) && IsVec("rot([1,0,0],[0,0,0],[0,0,5],90)", 0, 1, 0) && IsVec("rot([1,1,1],[0,0,0],[0,0,1],90)", -1, 1, 1) && IsVec("rot([1,0,0],[0,0,0],[1,1,1],120)", 0, 1, 0) &&
+                    IsVec("rot([2,1,0],[1,1,0],[1,1,1],90)", 1, 2, 0),
+                "CAL: rotation keeps the height, normalises the axis and keeps the axial part; 120 degrees about the diagonal permutes the axes");
   // Different answers for different inputs (a constant would fail one of them).
   d8test::Check(!IsNum("dist([0,0],[3,4])", 6) && !IsNum("ang([0,0],[1,1])", 90) && IsNum("dist([0,0],[6,8])", 10) && IsNum("ang([0,0],[0,1])", 90) && c2::FormatCalValue(c2::Calc("[1,2,3]+[4,5,6]").value) == "[5,7,9]" &&
                     c2::FormatCalValue(c2::Calc("1/4").value) == "0.25",
@@ -102,6 +124,14 @@ D8_EXTRA_TEST(Sq6CadModemacroDiesel) {
   vars["ORTHOMODE"] = "0";
   d8test::Check(c2::ModemacroText(macro, host) == "Layer: DOORS  free", "MODEMACRO: after the state changed the same macro shows DOORS and free");
   d8test::Check(c2::ModemacroText("Plan A-101", host) == "Plan A-101" && c2::ModemacroText("", host).empty() && c2::DieselEval("Plan A-101", host).ok, "MODEMACRO: constant text is shown unchanged");
+  // H7 hardening. Oracles by hand: with equal operands = <= >= are 1 and < > != are 0 (3 against 3); with 4 against 3, > >= != are 1 and < <= = are 0. Zero times minus five is zero, printed "0" (never "-0");
+  // 0 - 5 = -5; 0.5 + 0.25 = 0.75. A variable that holds macro text, MACRO = "$(+,1,1)", is returned as that text by getvar and only $(eval) turns it into the value 2.
+  vars["MACRO"] = "$(+,1,1)";
+  d8test::Check(ev("$(=,3,3)") == "1" && ev("$(<=,3,3)") == "1" && ev("$(>=,3,3)") == "1" && ev("$(<,3,3)") == "0" && ev("$(>,3,3)") == "0" && ev("$(!=,3,3)") == "0" &&
+                    ev("$(>,4,3)") == "1" && ev("$(>=,4,3)") == "1" && ev("$(!=,4,3)") == "1" && ev("$(<,4,3)") == "0" && ev("$(<=,4,3)") == "0" && ev("$(=,4,3)") == "0",
+                "MODEMACRO: each comparison on equal operands and on a larger left operand");
+  d8test::Check(ev("$(*,0,-5)") == "0" && ev("$(-,0,5)") == "-5" && ev("$(+,0.5,0.25)") == "0.75" && ev("$(getvar,MACRO)") == "$(+,1,1)" && ev("$(eval,$(getvar,MACRO))") == "2",
+                "MODEMACRO: zero is printed without a sign, decimals print as decimals, and eval evaluates the text it is given");
   // Negative controls: invalid macros give $? and are flagged, they never throw or show a stale value.
   d8test::Check(ev("$(foo,1)") == "$?" && !c2::DieselEval("$(foo,1)", host).ok && ev("$(+,1)") == "$?" && ev("$(+,a,2)") == "$?" && ev("$(/,1,0)") == "$?" && ev("$(+,1,2") == "$?" && !c2::DieselEval("$(+,1,2", host).ok &&
                     ev("$(getvar,NOSUCHVAR)") == "$?" && ev("$(substr,abc,0)") == "$?" && ev("$(if,x,a,b)") == "$?",

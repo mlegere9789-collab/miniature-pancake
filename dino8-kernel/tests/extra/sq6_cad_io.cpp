@@ -64,6 +64,16 @@ D8_EXTRA_TEST(Sq6CadSectionInfoCsv) {
   c2::SectionRecord big_hole{"Holey", {0, 0, 0}, {{P2{0, 0}, P2{2, 0}, P2{2, 2}, P2{0, 2}}, {P2{-5, -5}, P2{5, -5}, P2{5, 5}, P2{-5, 5}}}};
   c2::SectionRecord empty{"Nothing", {0, 0, 0}, {}};
   d8test::Check(!c2::SectionInfoCsv({big_hole}, csv, err) && err.find("Holey") != std::string::npos && !c2::SectionInfoCsv({a, empty}, csv, err) && err.find("Nothing") != std::string::npos, "section list: a hole larger than the outline or a section without an outline is refused, naming the section");
+  // H7 hardening. Oracles by hand. An outline drawn clockwise, (0,0) (0,4) (10,4) (10,0), is 10 x 4 = 40 as well; two 2 x 2 holes inside a 10 x 4 outline leave 40 - 4 - 4 = 32; a hole exactly the size of the outline is not
+  // larger, so the area is 0.000 and the section is listed ("Z,0.000,0.000,0.000,0.000" for a location written as -0, which prints without a sign); the sections come out in the order given (B before A), not sorted by name.
+  c2::SectionRecord cw{"CW", {1, 2, 3}, {{P2{0, 0}, P2{0, 4}, P2{10, 4}, P2{10, 0}}}};
+  c2::SectionRecord two{"Two", {0, 0, 0}, {{P2{0, 0}, P2{10, 0}, P2{10, 4}, P2{0, 4}}, {P2{1, 1}, P2{3, 1}, P2{3, 3}, P2{1, 3}}, {P2{6, 1}, P2{8, 1}, P2{8, 3}, P2{6, 3}}}};
+  c2::SectionRecord zero{"Z", {-0.0, 0, 0}, {{P2{0, 0}, P2{2, 0}, P2{2, 2}, P2{0, 2}}, {P2{0, 0}, P2{2, 0}, P2{2, 2}, P2{0, 2}}}};
+  d8test::Check(std::fabs(c2::SectionArea(cw.loops) - 40) < 1e-12 && std::fabs(c2::SectionArea(two.loops) - 32) < 1e-12 && std::fabs(c2::SectionArea(zero.loops)) < 1e-12 && c2::SectionArea(zero.loops) >= 0,
+                "section list: a clockwise outline, two holes, and a hole as big as the outline (area 0, not an error)");
+  d8test::Check(c2::SectionInfoCsv({zero}, csv, err) && csv == "Section,X,Y,Z,Area\r\nZ,0.000,0.000,0.000,0.000\r\n" && c2::SectionInfoCsv({b, cw}, csv, err) && csv == "Section,X,Y,Z,Area\r\nB,0.000,0.000,3.000,24.000\r\nCW,1.000,2.000,3.000,40.000\r\n" &&
+                    c2::SectionInfoCsv({cw, b}, csv, err) && csv == "Section,X,Y,Z,Area\r\nCW,1.000,2.000,3.000,40.000\r\nB,0.000,0.000,3.000,24.000\r\n",
+                "section list: a zero area is listed with no sign on the location, and the sections stay in the order given");
 }
 
 }  // namespace

@@ -120,6 +120,66 @@ D8_EXTRA_TEST(Sq6CadSketchRecordAndConvert) {
   d8test::Check(ell.strokes()[0].size() == 7 && bow > 0.05 && corner.size() == 1 && corner[0].pts.size() > 3 && Deviation(corner[0].pieces, ell.strokes()[0]) <= 0.01 + 1e-6,
                 "SKTOLERANCE 0.01 on an L-shaped stroke: the corner points alone would bow more than 0.05 from the legs, so more fit points are used and every recorded point ends within 0.01");
   d8test::Check(c2::ConvertSketch({}, sp).empty() && c2::ConvertSketch({{P2{1, 1}}}, sp).empty(), "sketch: nothing recorded, or a single point, gives no object");
+
+  // H7 hardening. Oracles by hand (no value taken from the code under test).
+  // (1) The recording rule is "at least": with SKETCHINC 0.25 and cursor positions 0.25, 0.5, 0.75, 1 (exact in binary) every position is exactly one increment from the last, so all four are recorded: 0, 0.25, 0.5, 0.75, 1
+  //     (five points); a position 0.24 away is not recorded and the next one, 0.25 from the last recorded point, is.
+  c2::SketchRecorder exact_inc(0.25);
+  exact_inc.PenDown({0, 0});
+  for (double x : {0.25, 0.5, 0.75, 1.0}) exact_inc.Move({x, 0});
+  exact_inc.PenUp();
+  d8test::Check(exact_inc.strokes().size() == 1 && exact_inc.strokes()[0].size() == 5 && Near(exact_inc.strokes()[0][1].x, 0.25) && Near(exact_inc.strokes()[0][2].x, 0.5) && Near(exact_inc.strokes()[0][3].x, 0.75) && Near(exact_inc.strokes()[0][4].x, 1.0),
+                "sketch: a cursor exactly SKETCHINC from the last recorded point is recorded (0, 0.25, 0.5, 0.75, 1)");
+  c2::SketchRecorder near_miss(0.25);
+  near_miss.PenDown({0, 0});
+  near_miss.Move({0.24, 0});
+  near_miss.Move({0.25, 0});
+  near_miss.Move({0.49, 0});
+  near_miss.PenUp();
+  d8test::Check(near_miss.strokes().size() == 1 && near_miss.strokes()[0].size() == 2 && Near(near_miss.strokes()[0][1].x, 0.25), "sketch: a cursor 0.24 from the last point is not recorded, 0.25 is, and 0.49 is only 0.24 from that");
+  // (2) The distance counts from the last recorded point, not from the pen-down point: with SKETCHINC 0.25 the run 0.2, 0.4, 0.6 records 0.4 only (0.2 is below the increment; 0.4 is 0.4 from the start; then 0.6 is
+  //     only 0.2 from 0.4), so the points are {0, 0.4}; measured from the pen-down point 0.6 would be recorded as well.
+  c2::SketchRecorder from_last(0.25);
+  from_last.PenDown({0, 0});
+  for (double x : {0.2, 0.4, 0.6}) from_last.Move({x, 0});
+  from_last.PenUp();
+  d8test::Check(from_last.strokes().size() == 1 && from_last.strokes()[0].size() == 2 && Near(from_last.strokes()[0][1].x, 0.4), "sketch: the distance is measured from the last recorded point: 0.2 and 0.6 are skipped, 0.4 is recorded");
+  // (3) A tolerance is a bound, inclusive: the points (0,0), (2,1), (4,0) have the middle point exactly 1 from the chord, so with SKTOLERANCE 1 the chord alone is enough (2 fit points, one piece) and with 0.99 the
+  //     middle point must stay (3 fit points). The points (0,0), (1,0.0001), (2,0) with SKTOLERANCE 0.0005 need only the two ends (0.0001 from the chord); with 0.00005 the middle point stays (3 points).
+  c2::SketchSettings tol;
+  tol.skpoly = 2;
+  tol.sktolerance = 1.0;
+  const std::vector<P2> tent = {{0, 0}, {2, 1}, {4, 0}};
+  const auto on_edge = c2::ConvertSketch({tent}, tol);
+  tol.sktolerance = 0.99;
+  const auto inside = c2::ConvertSketch({tent}, tol);
+  d8test::Check(on_edge.size() == 1 && on_edge[0].pts.size() == 2 && on_edge[0].pieces.size() == 1 && Deviation(on_edge[0].pieces, tent) <= 1.0 + 1e-6 && inside.size() == 1 && inside[0].pts.size() == 3 && Deviation(inside[0].pieces, tent) <= 0.99 + 1e-6,
+                "SKTOLERANCE 1 lets a point exactly 1 from the chord go, 0.99 keeps it");
+  const std::vector<P2> flat = {{0, 0}, {1, 0.0001}, {2, 0}};
+  tol.sktolerance = 0.0005;
+  const auto tiny = c2::ConvertSketch({flat}, tol);
+  tol.sktolerance = 0.00005;
+  const auto tinier = c2::ConvertSketch({flat}, tol);
+  d8test::Check(tiny.size() == 1 && tiny[0].pts.size() == 2 && tiny[0].pieces.size() == 1 && Deviation(tiny[0].pieces, flat) <= 0.0005 + 1e-6 && tinier.size() == 1 && tinier[0].pts.size() == 3 && Deviation(tinier[0].pieces, flat) <= 0.00005 + 1e-6,
+                "SKTOLERANCE 0.0005 drops a point 0.0001 from the chord, 0.00005 keeps it");
+  // (4) A hump (0,0) (1,0) (2,0) (3,0.5) (4,1) (5,0.5) (6,0) (7,0) (8,0) with SKTOLERANCE 0.5: the three points (0,0), (4,1), (8,0) are not enough (the spline through them strays more than 0.5 from the points beside the top,
+  //     measured by the brute-force distance), so more fit points are used, but fewer than all nine, and every recorded point is within 0.5.
+  const std::vector<P2> hump = {{0, 0}, {1, 0}, {2, 0}, {3, 0.5}, {4, 1}, {5, 0.5}, {6, 0}, {7, 0}, {8, 0}};
+  tol.sktolerance = 0.5;
+  const auto refined = c2::ConvertSketch({hump}, tol);
+  d8test::Check(Deviation(c2::sketch_detail::CatmullRom({P2{0, 0}, P2{4, 1}, P2{8, 0}}), hump) > 0.5 && refined.size() == 1 && refined[0].pts.size() > 3 && refined[0].pts.size() < hump.size() && Deviation(refined[0].pieces, hump) <= 0.5 + 1e-6,
+                "SKTOLERANCE 0.5 on a hump: three fit points stray more than 0.5, so the fit is refined to more points than three but fewer than all nine, every point within 0.5");
+  // (5) Several strokes convert one by one: strokes of 3 and 2 points give 2 + 1 = 3 lines (SKPOLY 0), two polylines with 3 and 2 vertices (1), two splines (2).
+  const std::vector<std::vector<P2>> pair = {{{0, 0}, {1, 1}, {2, 0}}, {{5, 5}, {6, 5}}};
+  c2::SketchSettings multi;
+  multi.skpoly = 0;
+  const auto m0 = c2::ConvertSketch(pair, multi);
+  multi.skpoly = 1;
+  const auto m1 = c2::ConvertSketch(pair, multi);
+  multi.skpoly = 2;
+  const auto m2 = c2::ConvertSketch(pair, multi);
+  d8test::Check(m0.size() == 3 && Near(m0[2].pts[0].x, 5) && m1.size() == 2 && m1[0].pts.size() == 3 && m1[1].pts.size() == 2 && Near(m1[1].pts[1].x, 6) && m2.size() == 2 && m2[0].kind == c2::SketchObject::Spline && m2[1].pts.size() == 2,
+                "sketch: several strokes convert one by one into 3 lines, 2 polylines or 2 splines");
 }
 
 }  // namespace
