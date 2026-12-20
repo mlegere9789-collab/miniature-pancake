@@ -171,6 +171,13 @@ D8_EXTRA_TEST(Sq11OutscapeAssetMovesAlongItsPathAtConstantSpeed) {
   Chk(Near(p.x, 0.0, 1e-9) && Near(p.y, 0.0, 1e-9), "path: looping, a whole length is the start again");
   p = os::AssetPositionOnPath(ell, 2.0, 11.5, true);
   Chk(Near(p.x, 8.0, 1e-9) && Near(p.y, 0.0, 1e-9), "path: looping, 23 m is 8 m along the second lap");
+  const std::vector<os::Pt3> shortPath = {{0, 0, 0}, {0.5, 0, 0}};
+  p = os::AssetPositionOnPath(shortPath, 1.0, 0.75, true);
+  Chk(Near(p.x, 0.25, 1e-12), "path: looping on a path shorter than 1 m, 0.75 m of travel on 0.5 m is 0.25 m past the start");
+  p = os::AssetPositionOnPath(shortPath, 1.0, 0.75, false);
+  Chk(Near(p.x, 0.5, 1e-12), "path: without looping the same travel stops at the end");
+  p = os::AssetPositionOnPath({{2, 2, 2}, {2, 2, 2}}, 1.0, 3.0, true);
+  Chk(p.x == 2.0 && p.y == 2.0 && p.z == 2.0, "path: a path of zero length loops in place without dividing by zero");
   for (double speed : {0.0, -1.0, std::nan("")}) {
     p = os::AssetPositionOnPath(ell, speed, 4.0, false);
     Chk(p.x == 0.0 && p.y == 0.0, "path: a speed that is not positive gives the start");

@@ -85,6 +85,19 @@ D8_EXTRA_TEST(Sq11OutscapeOutOfFocusPointBecomesAUniformDisc) {
   const double ref8 = 100.0 / (kPi * 64.0);
   Chk(Near(o2[30 * W + 30], 2.0 * ref8, 0.04 * ref8), "bokeh: two discs add where they overlap");
   Chk(Near(o2[30 * W + 20], ref8, 0.04 * ref8) && Near(o2[30 * W + 40], ref8, 0.04 * ref8), "bokeh: each disc keeps its own uniform brightness away from the overlap");
+  // light near the border and in the corner: mirrored edges keep the total (disc and hexagon) and the corner pixel receives light
+  for (int blades : {0, 6}) {
+    std::vector<double> nearEdge(static_cast<size_t>(W) * H, 0.0);
+    nearEdge[1 * W + 1] = 500.0;
+    nearEdge[58 * W + 59] = 300.0;
+    const std::vector<double> oe = os::BokehBlur(nearEdge, W, H, 8.0, blades, 0.0);
+    Chk(Near(SumOf(oe), 800.0, 1e-6), "bokeh: light near the border keeps its total, " + std::to_string(blades) + " blades");
+    Chk(oe[0] > 0.0 && oe[1 * W + 0] > 0.0 && oe[0 * W + 1] > 0.0 && oe[58 * W + 60] > 0.0 && oe[60 * W + 60] > 0.0, "bokeh: the pixels at the border and in the corners receive light, " + std::to_string(blades) + " blades");
+    double col0 = 0.0, row0 = 0.0, colLast = 0.0, rowLast = 0.0;
+    for (int i = 0; i < H; ++i) { col0 += oe[i * W + 0]; colLast += oe[i * W + (W - 1)]; }
+    for (int i = 0; i < W; ++i) { row0 += oe[i]; rowLast += oe[(H - 1) * W + i]; }
+    Chk(col0 > 0.0 && colLast > 0.0 && row0 > 0.0 && rowLast > 0.0, "bokeh: every border row and column is reached, " + std::to_string(blades) + " blades");
+  }
   const std::vector<double> none = os::BokehBlur(plane, W, H, 0.0, 0, 0.0);
   Chk(none == plane, "bokeh: a radius of 0 leaves the plane as it is");
   Chk(os::BokehBlur(plane, W, H, -3.0, 0, 0.0) == plane && os::BokehBlur(plane, W, H, std::nan(""), 0, 0.0) == plane, "bokeh: a negative or unknown radius leaves the plane as it is");
@@ -258,6 +271,9 @@ D8_EXTRA_TEST(Sq11OutscapeBloomHasThresholdIntensityAndRadius) {
   std::vector<double> zero = base;
   os::BloomWithControls(zero, W, H, 1.0, 1.0, 0.0);
   Chk(Near(zero[40 * W + 40], 5.0 + 4.0, 1e-12) && Near(zero[40 * W + 41], 0.1, 1e-12), "bloom: a radius of 0 adds the glow in place");
+  std::vector<double> tiny = base;
+  os::BloomWithControls(tiny, W, H, 1.0, 1.0, 0.5);
+  Chk(tiny[40 * W + 41] > 0.1 && tiny[40 * W + 41] < 0.1 + 1e-6 && Near(tiny[40 * W + 40], 5.0 + 4.0, 1e-6), "bloom: a radius of half a pixel spreads a tiny part of the glow to the neighbour");
   Chk(!Near(addA, 5.0, 0.5), "bloom: negative control, the glow is not the whole brightness");
 }
 

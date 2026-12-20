@@ -9,6 +9,7 @@
 
 #include "dino8/kernel/outscape_anim.h"
 #include "dino8/kernel/outscape_calc.h"
+#include "dino8/kernel/outscape_shade.h"
 
 namespace dino8::kernel::outscape {
 
@@ -46,6 +47,45 @@ inline double FilmicToneMap(double x, const FilmicCurve& p) {
   const double midV = m + a * (v - m);
   const double shoulderV = P - (P - s1) * std::exp(-c2 * (v - s0) / P);
   return toeV * w0 + midV * w1 + shoulderV * w2;
+}
+
+// ---- Greyscale and display devices ---------------------------------------------------------------------------------------
+// The greyscale option applied to a display-referred (sRGB-encoded, 0..1) colour: decode each channel to linear light, take the
+// Rec.709 luminance Y = 0.2126 R + 0.7152 G + 0.0722 B (the Y row of the Rec.709 / D65 RGB to XYZ matrix), encode Y again and use it for
+// all three channels. A grey keeps its value, white stays white and black stays black, and the luminance of the result equals that
+// of the input.
+inline Rgb3 GreyscaleDisplay(const Rgb3& encoded) {
+  const rendermath::Rgb lin = rendermath::SrgbToLinear(rendermath::Rgb{encoded.r, encoded.g, encoded.b});
+  const double g = rendermath::LinearToSrgb(rendermath::RgbToBw(lin));
+  return {g, g, g};
+}
+
+// Display devices (output colour spaces) for scene-linear Rec.709 values after tone mapping.
+enum class DisplayDevice { Srgb, Rec709, Gamma22, Gamma24, Linear, DisplayP3 };
+// The transfer function of the device for one linear channel limited to 0..1: sRGB and Display P3 use IEC 61966-2-1 (12.92 L below
+// 0.0031308, else 1.055 L^(1/2.4) - 0.055); Rec709 the ITU-R BT.709 camera function (4.5 L below 0.018, else 1.099 L^0.45 - 0.099);
+// Gamma22 and Gamma24 the pure powers L^(1/2.2) and L^(1/2.4); Linear leaves the value as it is.
+inline double DisplayEncodeChannel(DisplayDevice d, double linear) {
+  const double v = std::min(std::max(linear, 0.0), 1.0);
+  switch (d) {
+    case DisplayDevice::Srgb:
+    case DisplayDevice::DisplayP3: return v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) - 0.055;
+    case DisplayDevice::Rec709: return v < 0.018 ? 4.5 * v : 1.099 * std::pow(v, 0.45) - 0.099;
+    case DisplayDevice::Gamma22: return std::pow(v, 1.0 / 2.2);
+    case DisplayDevice::Gamma24: return std::pow(v, 1.0 / 2.4);
+    case DisplayDevice::Linear: return v;
+  }
+  return v;
+}
+// The colour sent to a display of the chosen device for a scene-linear Rec.709 colour: for Display P3 the colour is first converted to
+// the linear P3 primaries (D65 white), then every channel is limited to 0..1 and encoded with the device's transfer function.
+inline Rgb3 DisplayEncode(DisplayDevice d, const Rgb3& linearRec709) {
+  Rgb3 c = linearRec709;
+  if (d == DisplayDevice::DisplayP3) {
+    c = {0.8224621 * linearRec709.r + 0.1775380 * linearRec709.g, 0.0331941 * linearRec709.r + 0.9668058 * linearRec709.g,
+         0.0170827 * linearRec709.r + 0.0723974 * linearRec709.g + 0.9105199 * linearRec709.b};
+  }
+  return {DisplayEncodeChannel(d, c.r), DisplayEncodeChannel(d, c.g), DisplayEncodeChannel(d, c.b)};
 }
 
 // ---- Normal image -----------------------------------------------------------------------------------------------------

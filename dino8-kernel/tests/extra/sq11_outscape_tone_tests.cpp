@@ -211,3 +211,145 @@ D8_EXTRA_TEST(Sq11OutscapeNormalImageStoresTheNormalInCameraOrWorldSpace) {
     Chk(Near(dx, s.x / len, 1.0 / 255.0) && Near(dy, s.y / len, 1.0 / 255.0) && Near(dz, s.z / len, 1.0 / 255.0), "normal image: the code decodes to the unit normal within 1/255");
   }
 }
+
+// ---- greyscale and display devices -------------------------------------------------------------------------------------------------------------
+namespace {
+
+struct M3 { double a[3][3]; };
+M3 Inverse3(const M3& m) {
+  const auto& a = m.a;
+  const double d = a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0]) + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]);
+  M3 r;
+  r.a[0][0] = (a[1][1] * a[2][2] - a[1][2] * a[2][1]) / d;
+  r.a[0][1] = (a[0][2] * a[2][1] - a[0][1] * a[2][2]) / d;
+  r.a[0][2] = (a[0][1] * a[1][2] - a[0][2] * a[1][1]) / d;
+  r.a[1][0] = (a[1][2] * a[2][0] - a[1][0] * a[2][2]) / d;
+  r.a[1][1] = (a[0][0] * a[2][2] - a[0][2] * a[2][0]) / d;
+  r.a[1][2] = (a[0][2] * a[1][0] - a[0][0] * a[1][2]) / d;
+  r.a[2][0] = (a[1][0] * a[2][1] - a[1][1] * a[2][0]) / d;
+  r.a[2][1] = (a[0][1] * a[2][0] - a[0][0] * a[2][1]) / d;
+  r.a[2][2] = (a[0][0] * a[1][1] - a[0][1] * a[1][0]) / d;
+  return r;
+}
+M3 Mul3(const M3& x, const M3& y) {
+  M3 r;
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 3; ++j) r.a[i][j] = x.a[i][0] * y.a[0][j] + x.a[i][1] * y.a[1][j] + x.a[i][2] * y.a[2][j];
+  return r;
+}
+// linear RGB to XYZ for primaries (rx, ry), (gx, gy), (bx, by) and white (wx, wy): columns are the primaries at Y = 1 scaled so that RGB (1,1,1) is the white
+M3 RgbToXyzOf(double rx, double ry, double gx, double gy, double bx, double by, double wx, double wy) {
+  const double px[3] = {rx, gx, bx}, py[3] = {ry, gy, by};
+  M3 cols;
+  for (int j = 0; j < 3; ++j) {
+    cols.a[0][j] = px[j] / py[j];
+    cols.a[1][j] = 1.0;
+    cols.a[2][j] = (1.0 - px[j] - py[j]) / py[j];
+  }
+  const double w[3] = {wx / wy, 1.0, (1.0 - wx - wy) / wy};
+  const M3 ci = Inverse3(cols);
+  double s[3];
+  for (int i = 0; i < 3; ++i) s[i] = ci.a[i][0] * w[0] + ci.a[i][1] * w[1] + ci.a[i][2] * w[2];
+  M3 m;
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 3; ++j) m.a[i][j] = cols.a[i][j] * s[j];
+  return m;
+}
+double SrgbDecode(double e) { return e <= 0.04045 ? e / 12.92 : std::pow((e + 0.055) / 1.055, 2.4); }
+double SrgbEncode(double v) { return v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) - 0.055; }
+
+}  // namespace
+
+// STYLES-0016. Clauses: the Y row of the Rec.709 / D65 matrix derived from the primaries (0.64,0.33), (0.30,0.60), (0.15,0.06) and the white (0.3127,0.3290) is
+// 0.2126, 0.7152, 0.0722 (within 5e-5); the greyscale of a display colour is the same value in all three channels, equal to the encoded linear luminance: pure
+// red gives 0.49844, pure green 0.86248 and pure blue 0.29789 (hand-worked from sRGB decoding and Y), white stays white and black black, a grey stays itself
+// (0.1, 0.5, 0.8); for 40 test colours the linear luminance of the result equals the luminance of the input from the derived coefficients within 1e-4;
+// the result is not the plain average (red would give 0.3333) nor the luma of the encoded values (red would give 0.2126).
+D8_EXTRA_TEST(Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage) {
+  const M3 toXyz = RgbToXyzOf(0.64, 0.33, 0.30, 0.60, 0.15, 0.06, 0.3127, 0.3290);
+  Chk(Near(toXyz.a[1][0], 0.2126, 5e-5) && Near(toXyz.a[1][1], 0.7152, 5e-5) && Near(toXyz.a[1][2], 0.0722, 5e-5), "greyscale: the Y row of the Rec.709 matrix is 0.2126, 0.7152, 0.0722");
+  const os::Rgb3 r = os::GreyscaleDisplay({1, 0, 0}), g = os::GreyscaleDisplay({0, 1, 0}), b = os::GreyscaleDisplay({0, 0, 1});
+  Chk(r.r == r.g && r.g == r.b && Near(r.r, 0.49844, 2e-5), "greyscale: pure red gives grey 0.49844 in every channel");
+  Chk(g.r == g.g && g.g == g.b && Near(g.g, 0.86248, 2e-5), "greyscale: pure green gives grey 0.86248");
+  Chk(b.r == b.g && b.g == b.b && Near(b.b, 0.29789, 2e-5), "greyscale: pure blue gives grey 0.29789");
+  const os::Rgb3 w = os::GreyscaleDisplay({1, 1, 1}), k = os::GreyscaleDisplay({0, 0, 0});
+  Chk(Near(w.r, 1.0, 1e-9) && Near(w.g, 1.0, 1e-9) && Near(w.b, 1.0, 1e-9) && k.r == 0.0 && k.g == 0.0 && k.b == 0.0, "greyscale: white stays white and black stays black");
+  for (double v : {0.1, 0.5, 0.8}) {
+    const os::Rgb3 c = os::GreyscaleDisplay({v, v, v});
+    Chk(Near(c.r, v, 1e-9) && Near(c.g, v, 1e-9) && Near(c.b, v, 1e-9), "greyscale: a grey of " + std::to_string(v) + " stays itself");
+  }
+  uint64_t seed = 9;
+  auto u = [&]() { seed = seed * 6364136223846793005ull + 1442695040888963407ull; return static_cast<double>(seed >> 11) / 9007199254740992.0; };
+  bool lum = true;
+  for (int i = 0; i < 40; ++i) {
+    const os::Rgb3 c{u(), u(), u()};
+    const double yIn = toXyz.a[1][0] * SrgbDecode(c.r) + toXyz.a[1][1] * SrgbDecode(c.g) + toXyz.a[1][2] * SrgbDecode(c.b);
+    const os::Rgb3 o = os::GreyscaleDisplay(c);
+    const double yOut = toXyz.a[1][0] * SrgbDecode(o.r) + toXyz.a[1][1] * SrgbDecode(o.g) + toXyz.a[1][2] * SrgbDecode(o.b);
+    if (!(Near(yIn, yOut, 1e-4) && o.r == o.g && o.g == o.b)) lum = false;
+  }
+  Chk(lum, "greyscale: the linear luminance of 40 colours is kept (within 1e-4, the gap between the rounded code coefficients and the derived ones)");
+  Chk(!Near(r.r, 1.0 / 3.0, 0.05) && !Near(r.r, 0.2126, 0.05), "greyscale: negative control, not the plain average and not the luma of the encoded values");
+}
+
+// CENSUS-0756. Clauses: the display device chooses the encoding of the final colour. sRGB (IEC 61966-2-1): 0.18 gives 0.461356, 0.5 gives 0.735357, 0.0031308 gives
+// 0.040450, 0 and 1 map to 0 and 1; Rec.709 (ITU-R BT.709): 0.18 gives 0.409008, 0.018 gives 0.081248, 0.017 gives 4.5 * 0.017 = 0.0765, 1 gives 1; gamma 2.2 gives
+// 0.458656 at 0.18 and gamma 2.4 gives 0.489437; linear leaves values as they are; each device's encoding is inverted by its own decoding function written here (100
+// values round-trip within 1e-9); values above 1 clip to 1 and below 0 to 0; Display P3 uses the sRGB transfer function on primaries converted by the matrix derived
+// from the P3 primaries (0.68,0.32), (0.265,0.69), (0.15,0.06) with the D65 white: Rec.709 red, green, blue and white are checked against it (within 2e-6) and white stays (1,1,1);
+// the devices give different values for the same colour (negative control).
+D8_EXTRA_TEST(Sq11OutscapeDisplayDeviceChoosesTheOutputEncoding) {
+  using D = os::DisplayDevice;
+  Chk(Near(os::DisplayEncodeChannel(D::Srgb, 0.18), 0.461356, 2e-6) && Near(os::DisplayEncodeChannel(D::Srgb, 0.5), 0.735357, 2e-6), "display: sRGB gives 0.461356 at 0.18 and 0.735357 at 0.5");
+  Chk(Near(os::DisplayEncodeChannel(D::Srgb, 0.0031308), 0.04045, 1e-6) && os::DisplayEncodeChannel(D::Srgb, 0.0) == 0.0 && Near(os::DisplayEncodeChannel(D::Srgb, 1.0), 1.0, 1e-12), "display: sRGB at the knee 0.0031308 is 0.04045, ends 0 and 1");
+  Chk(Near(os::DisplayEncodeChannel(D::Srgb, 0.002), 12.92 * 0.002, 1e-12), "display: sRGB below the knee is 12.92 L");
+  Chk(Near(os::DisplayEncodeChannel(D::Rec709, 0.18), 0.409008, 2e-6) && Near(os::DisplayEncodeChannel(D::Rec709, 0.018), 0.081248, 2e-6), "display: Rec.709 gives 0.409008 at 0.18 and 0.081248 at 0.018");
+  Chk(Near(os::DisplayEncodeChannel(D::Rec709, 0.017), 0.0765, 1e-12) && Near(os::DisplayEncodeChannel(D::Rec709, 1.0), 1.0, 1e-12) && os::DisplayEncodeChannel(D::Rec709, 0.0) == 0.0, "display: Rec.709 is 4.5 L below 0.018 and 1 at 1");
+  Chk(Near(os::DisplayEncodeChannel(D::Gamma22, 0.18), 0.458656, 2e-6) && Near(os::DisplayEncodeChannel(D::Gamma24, 0.18), 0.489437, 2e-6), "display: gamma 2.2 gives 0.458656 and gamma 2.4 gives 0.489437 at 0.18");
+  Chk(os::DisplayEncodeChannel(D::Linear, 0.18) == 0.18 && os::DisplayEncodeChannel(D::Linear, 0.7) == 0.7, "display: linear leaves values as they are");
+  const D devices[] = {D::Srgb, D::Rec709, D::Gamma22, D::Gamma24, D::Linear, D::DisplayP3};
+  for (D d : devices) {
+    Chk(os::DisplayEncodeChannel(d, 7.0) == 1.0 || Near(os::DisplayEncodeChannel(d, 7.0), 1.0, 1e-12), "display: a value above 1 clips to 1, device " + std::to_string(static_cast<int>(d)));
+    Chk(os::DisplayEncodeChannel(d, -2.0) == 0.0, "display: a value below 0 clips to 0, device " + std::to_string(static_cast<int>(d)));
+    bool trip = true;
+    for (int i = 0; i <= 100; ++i) {
+      const double v = i / 100.0;
+      const double e = os::DisplayEncodeChannel(d, v);
+      double back = 0.0;
+      switch (d) {
+        case D::Srgb:
+        case D::DisplayP3: back = SrgbDecode(e); break;
+        case D::Rec709: back = e < 4.5 * 0.018 ? e / 4.5 : std::pow((e + 0.099) / 1.099, 1.0 / 0.45); break;
+        case D::Gamma22: back = std::pow(e, 2.2); break;
+        case D::Gamma24: back = std::pow(e, 2.4); break;
+        case D::Linear: back = e; break;
+      }
+      // Rec.709 has a 0.00025 step at the knee (the standard's two pieces do not quite meet), so the values 0.018 and 0.01x near it return approximately
+      const double tol = d == D::Rec709 ? 6e-5 : 1e-9;
+      if (!Near(back, v, tol)) trip = false;
+    }
+    Chk(trip, "display: the encoding is inverted by its own decoding function, device " + std::to_string(static_cast<int>(d)));
+  }
+  // Display P3: matrix from the primaries
+  const M3 rec = RgbToXyzOf(0.64, 0.33, 0.30, 0.60, 0.15, 0.06, 0.3127, 0.3290);
+  const M3 p3 = RgbToXyzOf(0.68, 0.32, 0.265, 0.69, 0.15, 0.06, 0.3127, 0.3290);
+  const M3 conv = Mul3(Inverse3(p3), rec);
+  const os::Rgb3 cols[] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 1}, {0.5, 0.25, 0.1}};
+  for (const os::Rgb3& c : cols) {
+    const double lr = conv.a[0][0] * c.r + conv.a[0][1] * c.g + conv.a[0][2] * c.b;
+    const double lg = conv.a[1][0] * c.r + conv.a[1][1] * c.g + conv.a[1][2] * c.b;
+    const double lb = conv.a[2][0] * c.r + conv.a[2][1] * c.g + conv.a[2][2] * c.b;
+    const os::Rgb3 o = os::DisplayEncode(D::DisplayP3, c);
+    const double er = SrgbEncode(std::min(std::max(lr, 0.0), 1.0)), eg = SrgbEncode(std::min(std::max(lg, 0.0), 1.0)), eb = SrgbEncode(std::min(std::max(lb, 0.0), 1.0));
+    Chk(Near(o.r, er, 2e-6) && Near(o.g, eg, 2e-6) && Near(o.b, eb, 2e-6), "display: Display P3 of (" + std::to_string(c.r) + "," + std::to_string(c.g) + "," + std::to_string(c.b) + ") follows the matrix derived from the P3 primaries");
+  }
+  const os::Rgb3 pw = os::DisplayEncode(D::DisplayP3, {1, 1, 1});
+  Chk(Near(pw.r, 1.0, 1e-6) && Near(pw.g, 1.0, 1e-6) && Near(pw.b, 1.0, 1e-6), "display: white stays (1,1,1) on Display P3");
+  const os::Rgb3 pr = os::DisplayEncode(D::DisplayP3, {1, 0, 0}), sr = os::DisplayEncode(D::Srgb, {1, 0, 0});
+  Chk(pr.r < sr.r && pr.g > sr.g, "display: Rec.709 red is less saturated on a P3 display than on sRGB (smaller red, some green)");
+  const os::Rgb3 mid{0.18, 0.18, 0.18};
+  const os::Rgb3 a = os::DisplayEncode(D::Srgb, mid), b = os::DisplayEncode(D::Rec709, mid), c = os::DisplayEncode(D::Gamma22, mid), d = os::DisplayEncode(D::Gamma24, mid);
+  Chk(std::fabs(a.r - b.r) > 0.04 && std::fabs(a.r - c.r) > 0.002 && std::fabs(a.r - d.r) > 0.02 && std::fabs(c.r - d.r) > 0.02, "display: the devices give different values for the same grey");
+  const os::Rgb3 rgb = os::DisplayEncode(D::Gamma22, {0.1, 0.5, 1.0});
+  Chk(Near(rgb.r, std::pow(0.1, 1.0 / 2.2), 1e-12) && Near(rgb.g, std::pow(0.5, 1.0 / 2.2), 1e-12) && Near(rgb.b, 1.0, 1e-12), "display: each channel is encoded on its own");
+}

@@ -57,7 +57,8 @@ inline std::vector<double> BokehKernel(double radius, int blades, double rotatio
   return k;
 }
 
-// Blur of a plane by the aperture kernel with mirrored edges (every pixel's light spreads over the aperture, the total is kept).
+// Blur of a plane by the aperture kernel with mirrored edges (every pixel's light spreads over the aperture). For an aperture that looks the same mirrored in x and in y (the
+// disc, or a polygon such as a hexagon or square with a corner on the x axis) the total light is kept exactly, also for light near the border.
 inline std::vector<double> BokehBlur(const std::vector<double>& plane, int w, int h, double radius, int blades, double rotationRad) {
   int n = 0;
   const std::vector<double> k = BokehKernel(radius, blades, rotationRad, &n);

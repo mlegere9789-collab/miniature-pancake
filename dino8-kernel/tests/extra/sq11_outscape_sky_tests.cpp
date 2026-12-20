@@ -124,6 +124,8 @@ D8_EXTRA_TEST(Sq11OutscapeCloudsDimTheSunByTheExponentialLaw) {
   Chk(os::CloudSunTransmittance(0.0, 40.0) == 1.0, "cloud: no cloud passes everything");
   Chk(os::CloudSunTransmittance(-1.0, 40.0) == 1.0, "cloud: a negative thickness counts as no cloud");
   Chk(os::CloudSunTransmittance(std::nan(""), 40.0) == 1.0, "cloud: an unknown thickness counts as no cloud");
+  Chk(Near(os::CloudSunTransmittance(0.001, 0.5), std::exp(-0.001 / std::sin(0.5 * kPi / 180.0)), 1e-12) && os::CloudSunTransmittance(0.001, 0.5) > 0.89, "cloud: a sun 0.5 degrees above the horizon still shines through thin cloud, exp(-0.1146)");
+  Chk(os::CloudSunTransmittance(1e-6, 0.01) > 0.99 && os::CloudSunTransmittance(1e-6, 0.01) < 1.0, "cloud: and 0.01 degrees above the horizon through very thin cloud");
   Chk(os::CloudSunTransmittance(1.0, 0.0) == 0.0, "cloud: a sun on the horizon passes nothing");
   Chk(os::CloudSunTransmittance(1.0, -10.0) == 0.0, "cloud: a sun below the horizon passes nothing");
   Chk(os::CloudSunTransmittance(0.0, -10.0) == 0.0, "cloud: nor does the sun below the horizon without cloud");
