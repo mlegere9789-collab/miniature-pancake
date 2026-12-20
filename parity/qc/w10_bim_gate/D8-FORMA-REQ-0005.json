@@ -14,19 +14,19 @@
  ],
  "group": "site_group",
  "evidence": "first run, survivors re-applied after test fixes",
- "commit": "3292d729d21b08a33ea02de5e20e5c25659a7491",
+ "commit": "1e6724d9d4194707976396f8ecd15edf78351a6c",
  "seed": "1",
  "max": 90,
  "executed_line_count": 110,
- "mutants_tried": 88,
- "killed": 87,
+ "mutants_tried": 90,
+ "killed": 89,
  "survived": 1,
  "compile_failed": 3,
- "kill_rate": 0.9886,
+ "kill_rate": 0.9889,
  "first_run": {
   "tried": 90,
-  "killed": 85,
-  "kill_rate": 0.9444
+  "killed": 86,
+  "kill_rate": 0.9556
  },
  "survivors": [
   {
@@ -47,23 +47,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
-   "line": 58,
+   "line": 176,
    "result": "killed"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
-   "line": 73,
+   "line": 186,
    "result": "killed"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
-   "line": 106,
-   "result": "gone"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
-   "line": 157,
-   "result": "gone"
+   "line": 217,
+   "result": "killed"
   }
  ],
  "own_mutants": {

@@ -14,8 +14,8 @@
   "dino8-kernel/include/dino8/kernel/bim3_calc.h"
  ],
  "group": "bim3_group",
- "evidence": "first run, survivors re-applied after test fixes",
- "commit": "f68b50f04194706304e0a2f758abcecf5b49a949",
+ "evidence": "final run",
+ "commit": "ef5c1d1f6dc7668beccdb86e829c8de05fdacb10",
  "seed": "1",
  "max": 60,
  "executed_line_count": 69,
@@ -26,8 +26,8 @@
  "kill_rate": 0.7667,
  "first_run": {
   "tried": 60,
-  "killed": 44,
-  "kill_rate": 0.7333
+  "killed": 46,
+  "kill_rate": 0.7667
  },
  "survivors": [
   {
@@ -95,15 +95,6 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "line": 544,
-   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
-   "original": "      x = nx;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "reason": "equivalent: the last update is below the convergence test, the friction factor agrees to 1e-13"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
    "line": 545,
    "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
    "original": "      break;",
@@ -113,12 +104,12 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "line": 567,
-   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
-   "original": "  double lo = 0.01, hi = 5.0;",
-   "mutated": "  double lo = 0.01, hi = 10.0;",
-   "operator": "literal-float",
-   "reason": "equivalent: a larger upper bound of the bisection does not change the diameter it converges to"
+   "line": 544,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "      x = nx;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "reason": "equivalent: the last update is below the convergence test, the friction factor agrees to 1e-13"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
@@ -128,6 +119,15 @@
    "mutated": "  if (FrictionGradient(q, hi, fl, roughness) >= target) return r;",
    "operator": "relational",
    "reason": "equivalent: a friction exactly equal to the target at 5 m does not occur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 567,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "  double lo = 0.01, hi = 5.0;",
+   "mutated": "  double lo = 0.01, hi = 10.0;",
+   "operator": "literal-float",
+   "reason": "equivalent: a larger upper bound of the bisection does not change the diameter it converges to"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
@@ -157,23 +157,7 @@
    "reason": "equivalent: an empty braced return is the default-constructed refused result, the same value"
   }
  ],
- "reapplied": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "line": 454,
-   "result": "survived"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "line": 454,
-   "result": "killed"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "line": 539,
-   "result": "killed"
-  }
- ],
+ "reapplied": [],
  "own_mutants": {
   "n": 4,
   "killed": 3,

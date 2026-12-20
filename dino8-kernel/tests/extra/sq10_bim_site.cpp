@@ -139,6 +139,14 @@ D8_EXTRA_TEST(Sq10BimCutFillAndSlopeLimit) {
   d8test::Check(SlopeViolations(g, 2.0).empty(), "slope limit 2.0: nothing exceeds it");
   const std::vector<SlopeViolation> v2 = SlopeViolations(g, 0.2);
   d8test::Check(v2.size() == 6 && v2[0].i0 == 0 && v2[0].j0 == 0 && v2[0].i1 == 1 && v2[0].j1 == 0 && v2[2].i0 == 1 && v2[2].j0 == 0 && v2[2].i1 == 1 && v2[2].j1 == 1 && Near(v2[2].slope, 0.25, 1e-12) && v2[3].i0 == 2 && v2[3].j1 == 1 && v2[5].i0 == 1 && v2[5].j0 == 1, "slope limit 0.2: six pairs, row by row, east before north");
+  d8test::Check(SlopeViolations(g, 0.25).size() == 3 && SlopeViolations(g, 0.25)[0].i0 == 0 && SlopeViolations(g, 0.25)[0].i1 == 1 && SlopeViolations(g, 0.25)[0].j0 == 0 && SlopeViolations(g, 0.25)[1].i0 == 1 && SlopeViolations(g, 0.25)[2].j0 == 1, "slope limit 0.25: the steps of exactly 0.25 (north and east) are not violations, the steps 0.5, 1.0 and 1.5 are");
+  GroundGrid row1;
+  row1.nx = 3; row1.ny = 1; row1.cell = 2.0; row1.z = {0, 1, 3};
+  GroundGrid col1;
+  col1.nx = 1; col1.ny = 3; col1.cell = 2.0; col1.z = {0, 1, 3};
+  const std::vector<SlopeViolation> vr = SlopeViolations(row1, 0.75), vc = SlopeViolations(col1, 0.75);
+  d8test::Check(vr.size() == 1 && vr[0].i0 == 1 && vr[0].i1 == 2 && vr[0].j0 == 0 && vr[0].j1 == 0 && Near(vr[0].slope, 1.0, 1e-12), "slope: a grid of one row has its east steps: 1.0 exceeds 0.75, 0.5 does not");
+  d8test::Check(vc.size() == 1 && vc[0].j0 == 1 && vc[0].j1 == 2 && vc[0].i0 == 0 && vc[0].i1 == 0 && Near(vc[0].slope, 1.0, 1e-12), "slope: a grid of one column has its north steps: 1.0 exceeds 0.75, 0.5 does not");
   GroundGrid g2 = g;
   g2.cell = 4.0;
   d8test::Check(SlopeViolations(g2, 0.5).size() == 1 && Near(SlopeViolations(g2, 0.5)[0].slope, 0.75, 1e-12), "slope: the slope is the height step over the cell size, 3.0 / 4 = 0.75");
@@ -198,7 +206,7 @@ D8_EXTRA_TEST(Sq10BimSurveyPointMapsProjectToMapCoordinates) {
   const P3 rot = RelativeToSurveyPoint(r90, {30, 40, 0});
   d8test::Check(Near(rot.x, -40, 1e-9) && Near(rot.y, 30, 1e-9), "relative: turned 90 degrees, P (30, 40) is (-40, 30) from the survey point");
   r90.easting = 777; r90.northing = 888; r90.elevation = 99;
-  d8test::Check(Near(RelativeToSurveyPoint(r90, {30, 40, 0}).x, -40, 1e-9) && Near(RelativeToSurveyPoint(r90, {30, 40, 7}).z, 7, 1e-12), "relative: the map coordinates of the survey point itself do not change the relative values, heights are relative too");
+  d8test::Check(Near(RelativeToSurveyPoint(r90, {30, 40, 0}).y, 30, 1e-9) && Near(RelativeToSurveyPoint(r90, {30, 40, 0}).x, -40, 1e-9) && Near(RelativeToSurveyPoint(r90, {30, 40, 7}).z, 7, 1e-12), "relative: the map coordinates of the survey point itself do not change the relative values, heights are relative too");
 
   SurveyPoint f;
   f.px = 100; f.py = 50; f.pz = 2; f.easting = 1000; f.northing = 2000; f.elevation = 30; f.northAngleDeg = 90.0;
