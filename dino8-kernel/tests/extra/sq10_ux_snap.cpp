@@ -614,6 +614,23 @@ D8_EXTRA_TEST(Sq10UxSnapIntersection) {
   d8test::Check(SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, -3, 1e-9), Point3d(5, 3, 1e-9))}, Point3d(5, 0, 0), 0.1) &&
                     !SnapToIntersections({Line(Point3d(0, 0, 0), Point3d(10, 0, 0)), Line(Point3d(5, -3, 1e-5), Point3d(5, 3, 1e-5))}, Point3d(5, 0, 0), 0.1),
                 "two lines passing 1e-9 apart meet, passing 1e-5 apart they do not");
+  // An arc about an off-origin centre: the quarter arc about (2, 3, 1), radius 5, from (7, 3, 1) to (2, 8, 1), and vertical lines through (5, 7, 1) (at 53 degrees: on the arc) and
+  // (-1, 7, 1) (at 127 degrees: off it).
+  {
+    const NurbsCurve qoff = Arc(Point3d(2, 3, 1), ON_3dVector(1, 0, 0), ON_3dVector(0, 1, 0), 5.0, kPi / 2);
+    d8test::Check(SnapToIntersections({qoff, Line(Point3d(5, 7, -2), Point3d(5, 7, 2))}, Point3d(5, 7, 1), 0.1) && !SnapToIntersections({qoff, Line(Point3d(-1, 7, -2), Point3d(-1, 7, 2))}, Point3d(-1, 7, 1), 5.0),
+                  "a vertical line through the quarter arc about (2, 3, 1) meets it at (5, 7, 1) (53 degrees) but not at (-1, 7, 1) (127 degrees)");
+  }
+  // A segment from (-10, 0, 0) to the centre meets the circle of radius 5 about the origin only at (-5, 0, 0): the first root of the quadratic is off the segment, the second is on it.
+  h = SnapToIntersections({circle, Line(Point3d(-10, 0, 0), Point3d(0, 0, 0))}, Point3d(-5, 0.1, 0), 0.5);
+  d8test::Check(h && NearP(h->point, -5, 0, 0, 1e-9), "a segment from (-10, 0, 0) to the centre meets the circle at (-5, 0, 0)");
+  // A chord only 6.3e-6 long: the line y = 5 - 1e-12 meets the circle of radius 5 at x = +-sqrt(10e-12) = +-3.16228e-6 (two points, not one touching point).
+  h = SnapToIntersections({circle, Line(Point3d(-10, 5 - 1e-12, 0), Point3d(10, 5 - 1e-12, 0))}, Point3d(3.1622776e-6, 5, 0), 1e-8);
+  d8test::Check(h && NearP(h->point, std::sqrt(10e-12), 5 - 1e-12, 0, 1e-9), "a line 1e-12 inside the tangent position meets the circle at two points 6.3e-6 apart; the one at x = +3.16e-6 is found");
+  // Circles in planes tilted 1e-5 radians against each other do not meet (the second circle is about (6, 0, 0), in the plane with x axis (1,0,0), y axis (0, cos 1e-5, sin 1e-5)):
+  // its points near y = +-4 are 4e-5 above and below the first circle's plane. Circles in parallel planes 1e-5 apart do not meet either.
+  d8test::Check(!SnapToIntersections({circle, Arc(Point3d(6, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, std::cos(1e-5), std::sin(1e-5)), 5.0, 2 * kPi)}, Point3d(3, 4, 0), 5.0), "circles in planes tilted 1e-5 radians against each other do not meet");
+  d8test::Check(!SnapToIntersections({circle, CircleXY(Point3d(6, 0, 1e-5), 5.0)}, Point3d(3, 4, 0), 5.0) && SnapToIntersections({circle, CircleXY(Point3d(6, 0, 1e-9), 5.0)}, Point3d(3, 4, 0), 5.0), "circles in parallel planes 1e-5 apart do not meet; 1e-9 apart they do");
   // Circles touching with a rounding error: centres 10 + 1e-12 apart, radius 5 each: one point near (5, 0, 0).
   h = SnapToIntersections({circle, CircleXY(Point3d(10 + 1e-12, 0, 0), 5.0)}, Point3d(5, 0.1, 0), 0.5);
   d8test::Check(h && NearP(h->point, 5, 0, 0, 1e-6), "circles whose centres are 10 + 1e-12 apart with radius 5 touch near (5, 0, 0)");
