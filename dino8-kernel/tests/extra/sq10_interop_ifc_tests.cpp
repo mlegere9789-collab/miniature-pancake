@@ -1014,7 +1014,7 @@ D8_EXTRA_TEST(Sq10InteropIfcSplitAtStoreys) {
 //  f2 STEP strings (project name with apostrophe, backslash and e-acute, site name with euro sign and a tab, building name with an emoji): an apostrophe is doubled, a backslash is doubled, a character above 127 in the basic plane is \X2\hhhh\X0\, anything else that cannot be
 //     written (a character outside the plane, a control character) becomes '?'; decoded by the rules of ISO 10303-21 the names read back as given;
 //  f3 STEP reals: every number in the file is an INTEGER or a REAL of the ISO 10303-21 grammar (a REAL has a point), also for 1e-7, 1.2e14 and for a
-//     non-finite input, which never appears as nan or inf;
+//     non-finite input, which never appears as nan or inf but is written as 0. (a zero is written 0., never as nothing);
 //  f4 units: length metre, area square metre, volume cubic metre, plane angle radian, in the project's unit assignment, and the model context of dimension 3;
 //  f5 placements: an element's location is its world origin minus the storey elevation, its axis the normalised axis_z, its reference direction the
 //     reference direction made perpendicular to the axis (unit length); an axis not given in unit length is normalised; the storey's own placement is at its
@@ -1288,6 +1288,8 @@ D8_EXTRA_TEST(Sq10InteropIfcFileContentBothSchemas) {
       const double lenx = pbm.ok ? std::sqrt(pbm.x[0] * pbm.x[0] + pbm.x[1] * pbm.x[1] + pbm.x[2] * pbm.x[2]) : 0;
       d8test::Check(pbm.ok && Vec3Near(pbm.loc, 0, 0, 2.5) && Vec3Near(pbm.z, 1, 0, 0) && std::fabs(dotb) < 1e-9 && std::fabs(lenx - 1) < 1e-9,
                     (tag + ": beam B: axis +x, a reference direction parallel to it is replaced by a unit vector perpendicular to the axis (f5)").c_str());
+      const Placed px = element_placement("X");
+      d8test::Check(px.ok && Vec3Near(px.loc, 0, 0, 0), (tag + ": element X with a NaN and an infinite coordinate of its origin is placed at (0,0,0): a non-finite number is written as 0. (f3)").c_str());
       const Placed pt = element_placement("T");
       d8test::Check(pt.ok && Vec3Near(pt.z, 0, 0, 1) && Vec3Near(pt.x, 1, 0, 0), (tag + ": element T: the direction (1,0,1) made perpendicular to the axis +z is +x (f5)").c_str());
       // f6 bodies

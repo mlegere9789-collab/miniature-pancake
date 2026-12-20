@@ -201,7 +201,8 @@ void IfcApplyPropertyMapping(IfcModelSpec& model, const std::vector<IfcPropertyM
 // names and positions, so the same model always yields the same bytes.
 std::string WriteIfc4(const IfcModelSpec& model, std::vector<std::string>* report = nullptr);
 
-// Formats a real in STEP syntax (always with a decimal point, "1.E-05" style exponents, shortest round-trip-safe 12 digits).
+// Formats a real in STEP syntax (always with a decimal point, "1.E-05" style exponents, shortest round-trip-safe 12 digits). A non-finite value is
+// written as 0. (STEP has no literal for it) and so is a negative zero.
 std::string IfcReal(double v);
 // STEP string literal: quotes doubled, backslash doubled, non-ASCII characters written as \X2\....\X0\ (BMP only; others '?').
 std::string IfcString(const std::string& utf8);
