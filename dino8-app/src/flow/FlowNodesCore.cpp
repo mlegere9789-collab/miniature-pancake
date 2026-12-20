@@ -135,6 +135,7 @@ void AddMaths() {
   }
   {
     NodeDef d; d.name = "Series"; d.nick = "Series"; d.category = "Maths"; d.subcategory = "Sequence";
+    d.description = "Count numbers Start, Start + Step, Start + 2 Step, ... (each worked out as Start + Step x index, so no error builds up along the list). A Count of 0 or less gives an empty list; Count is limited to 100000.";
     d.inputs = {In("Start", Kind::Number, Access::Item, Value::Number(0)), In("Step", Kind::Number, Access::Item, Value::Number(1)), In("Count", Kind::Integer, Access::Item, Value::Integer(10))};
     d.outputs = {Out("Series", Kind::Number)};
     d.eval = [](EvalContext& c) {
@@ -163,6 +164,8 @@ void AddMaths() {
   }
   {
     NodeDef d; d.name = "Remap Numbers"; d.nick = "ReMap"; d.category = "Maths"; d.subcategory = "Domain";
+    d.description = "Maps Value linearly from the source domain (Source Min to Source Max) to the target domain (Target Min to Target Max): Source Min gives Target Min and Source Max gives Target Max. Either domain may run backwards. "
+                    "A Value outside the source domain is extrapolated, not clamped. A source domain of zero width gives Target Min.";
     d.inputs = {In("Value", Kind::Number, Access::Item, Value::Number(0)), In("Source Min", Kind::Number, Access::Item, Value::Number(0)),
                 In("Source Max", Kind::Number, Access::Item, Value::Number(1)), In("Target Min", Kind::Number, Access::Item, Value::Number(0)),
                 In("Target Max", Kind::Number, Access::Item, Value::Number(1))};
@@ -209,6 +212,7 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "Reverse List"; d.nick = "Rev"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "Puts the items of the list in the opposite order (last first). The list is the one in branch {0}; the result goes to branch {0}.";
     d.inputs = {In("List", Kind::Any, Access::List)};
     d.outputs = {Out("Reversed", Kind::Any)};
     d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(0, l); };
@@ -262,13 +266,14 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "Partition List"; d.nick = "Partition"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "Cuts the list in branch {0} into consecutive chunks of Size items, one branch per chunk: {0;0}, {0;1}, ... and the last one holds what is left over. "
+                    "A Size of 0 or less counts as 1. An empty list gives no branches.";
     d.inputs = {In("List", Kind::Any, Access::List), In("Size", Kind::Integer, Access::Item, Value::Integer(3))};
     d.outputs = {Out("Chunk", Kind::Any)};
     d.eval = [](EvalContext& c) {
       const std::vector<Value>& l = c.List(0);
       const int size = std::max(1, c.Int(1));
       int branch = 0;
-      c.outputs.resize(1);
       for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {
         for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {
           std::vector<int> p = c.path; p.push_back(branch);
@@ -313,6 +318,8 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "Simplify Tree"; d.nick = "Simplify"; d.category = "Sets"; d.subcategory = "Tree";
+    d.description = "Removes the leading path indices that every branch shares ({0;0;0} and {0;0;1} become {0} and {1}); the items and their order are not changed. "
+                    "A tree with a single branch gets the path {0}. Branches that have nothing in common keep their paths, a branch whose whole path is the shared prefix keeps its path, and a branch with an empty path gets {0}.";
     d.inputs = {In("Tree", Kind::Any, Access::Tree)};
     d.outputs = {Out("Tree", Kind::Any)};
     d.eval = [](EvalContext& c) {

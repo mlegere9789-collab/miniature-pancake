@@ -1,0 +1,44 @@
+[
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "running sum",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "limit 99999",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "Count 0 gives one item",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "wrong default Count",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "Start and Step swapped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0030",
+  "test": "extra::Sq11FlowSeriesStartStepCount",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "wrong default Step",
+  "result": "killed"
+ }
+]

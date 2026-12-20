@@ -228,7 +228,7 @@ void AddRowSets() {
   }
   {
     NodeDef d; d.name = "Text Distance"; d.nick = "TxtDist"; d.category = "Sets"; d.subcategory = "Text";
-    d.description = "Levenshtein edit distance between two texts: the fewest single-character insertions, deletions and substitutions turning A into B.";
+    d.description = "Levenshtein edit distance between two texts: the fewest single-character insertions, deletions and substitutions turning A into B (a character is a Unicode code point of the UTF-8 text; swapping two neighbours costs 2; a byte that is not part of a complete UTF-8 character counts as a character of its own). Case Sensitive off ignores the case of the ASCII letters A to Z only. A text of more than 20000 characters is refused.";
     d.inputs = {In("A", Kind::Text, Access::Item, Value::Text("")), In("B", Kind::Text, Access::Item, Value::Text("")),
                 In("Case Sensitive", Kind::Boolean, Access::Item, Value::Boolean(true))};
     d.outputs = {Out("Distance", Kind::Integer)};

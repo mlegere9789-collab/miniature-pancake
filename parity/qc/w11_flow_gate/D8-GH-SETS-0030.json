@@ -1,0 +1,311 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowSeriesStartStepCount"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesCore.cpp:137-148"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "eb541e07746f71ca9c31a8c23e59b1773cc07d0e",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq11FlowSeriesStartStepCount": {
+   "seconds": 0.14,
+   "checks_ok": 31,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowSeriesStartStepCount"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 142,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double a = c.Num(0), s = c.Num(1);",
+   "mutated": "      const double a = c.Num(0), s = c.Num(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, 5, 10, 15, 20]",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 142,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double a = c.Num(0), s = c.Num(1);",
+   "mutated": "      const double a = c.Num(0), s = c.Num(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, 0, 0, 0, 0]",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(2), 0, 100000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 0, 100001);",
+   "operator": "literal-int",
+   "desc": "100000 -> 100001",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count 100001 is limited to 100000 items (0 .. 99999), got 100001",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(2), 0, 100000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 0, -100000);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100000",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 145,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a + s * i));",
+   "mutated": "      for (int i = 0; i > n; ++i) out.push_back(Value::Number(a + s * i));",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 145,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a + s * i));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a - s * i));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, -1, -2, -3, -4]",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 146,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 146,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 41.6,
+  "per_mutant_wall": 5.2,
+  "per_mutant_worker_mean": 5.2,
+  "build_mean": 5.1,
+  "test_mean": 0.1,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 142,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const double a = c.Num(0), s = c.Num(1);",
+   "mutated": "      const double a = c.Num(0), s = c.Num(2);",
+   "build_seconds": 4.74,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, 5, 10, 15, 20]",
+   "test_seconds": 0.16,
+   "seconds": 4.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 142,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double a = c.Num(0), s = c.Num(1);",
+   "mutated": "      const double a = c.Num(0), s = c.Num(-1);",
+   "build_seconds": 4.8,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, 0, 0, 0, 0]",
+   "test_seconds": 0.16,
+   "seconds": 4.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "100000 -> 100001",
+   "original": "      const int n = std::clamp(c.Int(2), 0, 100000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 0, 100001);",
+   "build_seconds": 5.0,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count 100001 is limited to 100000 items (0 .. 99999), got 100001",
+   "test_seconds": 0.14,
+   "seconds": 5.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100000",
+   "original": "      const int n = std::clamp(c.Int(2), 0, 100000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 0, -100000);",
+   "build_seconds": 6.19,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "test_seconds": 0.01,
+   "seconds": 6.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 145,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a + s * i));",
+   "mutated": "      for (int i = 0; i > n; ++i) out.push_back(Value::Number(a + s * i));",
+   "build_seconds": 5.6,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "test_seconds": 0.01,
+   "seconds": 5.62
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 145,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a + s * i));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(Value::Number(a - s * i));",
+   "build_seconds": 4.82,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got [0, -1, -2, -3, -4]",
+   "test_seconds": 0.15,
+   "seconds": 4.99
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 146,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "build_seconds": 4.76,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "test_seconds": 0.04,
+   "seconds": 4.81
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 146,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "build_seconds": 4.84,
+   "killed_by": "extra::Sq11FlowSeriesStartStepCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Series (0.000000, 1.000000, 5) [solved]: [0, 1, 2, 3, 4] got []",
+   "test_seconds": 0.08,
+   "seconds": 4.94
+  }
+ ]
+}

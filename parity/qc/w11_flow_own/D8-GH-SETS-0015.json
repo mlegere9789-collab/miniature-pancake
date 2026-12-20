@@ -1,0 +1,44 @@
+[
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "negative Size taken as its absolute value",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "wrong default Size",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "incoming path dropped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "Size 1 treated as 2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "very last item dropped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0015",
+  "test": "extra::Sq11FlowPartitionListChunks",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "Size 0 or less falls back to 3",
+  "result": "killed"
+ }
+]

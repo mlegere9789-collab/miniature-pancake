@@ -1,5 +1,6 @@
 #include "flow/FlowData.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -301,15 +302,16 @@ Tree Tree::Grafted() const {
 Tree Tree::Simplified() const {
   if (branches.size() <= 1) { Tree t = *this; for (Branch& b : t.branches) b.path = {0}; return t; }
   // Drop leading path elements shared by every branch.
-  size_t common = branches.front().path.size();
+  const std::vector<int>& first = branches.front().path;
+  size_t common = first.size();
   for (const Branch& b : branches) {
     size_t k = 0;
-    while (k < common && k < b.path.size() && b.path[k] == branches.front().path[k]) ++k;
+    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;
     common = k;
   }
   Tree t = *this;
   for (Branch& b : t.branches) {
-    if (common > 0 && b.path.size() > common) b.path.erase(b.path.begin(), b.path.begin() + static_cast<long>(common));
+    if (b.path.size() > common) b.path.erase(b.path.begin(), b.path.begin() + static_cast<long>(common));
     if (b.path.empty()) b.path = {0};
   }
   return t;
