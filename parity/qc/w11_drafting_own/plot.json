@@ -1,0 +1,926 @@
+[
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "constexpr int kMaxLayerTransparency = 90;",
+  "new": "constexpr int kMaxLayerTransparency = 100;",
+  "note": "maximum 100",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "1.0 - Percent(layer) / 100.0",
+  "new": "Percent(layer) / 100.0",
+  "note": "alpha not inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "plot_transparency ? ScreenAlpha(layer) : 1.0",
+  "new": "ScreenAlpha(layer)",
+  "note": "plot ignores the option",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "plot_transparency ? ScreenAlpha(layer) : 1.0",
+  "new": "1.0",
+  "note": "plot never transparent",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (percent < 0 || percent > kMaxLayerTransparency) return false;",
+  "new": "if (percent < 0) return false;\n    if (percent > kMaxLayerTransparency) percent = kMaxLayerTransparency;",
+  "note": "too large value clamped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (percent < 0 || percent > kMaxLayerTransparency) return false;",
+  "new": "if (percent > kMaxLayerTransparency) return false;",
+  "note": "negative accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "alpha * fg.r + (1 - alpha) * bg.r",
+  "new": "(1 - alpha) * fg.r + alpha * bg.r",
+  "note": "alpha direction swapped in red",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "return static_cast<int>(std::lround(v));",
+  "new": "return static_cast<int>(v);",
+  "note": "channel truncated",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "it == pct_.end() ? 0 : it->second",
+  "new": "it == pct_.end() ? 50 : it->second",
+  "note": "new layer 50 percent",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0019",
+  "tests": [
+   "extra::Sq11DraftingLayerTransparency"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "alpha * fg.g + (1 - alpha) * bg.g",
+  "new": "alpha * fg.g + (1 - alpha) * bg.b",
+  "note": "green channel mixes blue background",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "for (int y = r.h - 1; y >= 0; --y) {",
+  "new": "for (int y = 0; y < r.h; ++y) {",
+  "note": "rows written top-down",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "      s.push_back(static_cast<char>(p.b));\n      s.push_back(static_cast<char>(p.g));\n      s.push_back(static_cast<char>(p.r));",
+  "new": "      s.push_back(static_cast<char>(p.r));\n      s.push_back(static_cast<char>(p.g));\n      s.push_back(static_cast<char>(p.b));",
+  "note": "RGB instead of BGR",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "    for (uint32_t k = static_cast<uint32_t>(r.w) * 3; k < row; ++k) s.push_back('\\0');\n",
+  "new": "",
+  "note": "row padding missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "(r.w * 3 + 3) / 4 * 4",
+  "new": "r.w * 3",
+  "note": "rows not aligned to four bytes",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put32(s, 54);\n",
+  "new": "detail::Put32(s, 14);\n",
+  "note": "pixel offset 14",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "std::lround(dpi / 0.0254)",
+  "new": "std::lround(dpi / 0.254)",
+  "note": "pixels per metre x0.1",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put16(s, 24);",
+  "new": "detail::Put16(s, 32);",
+  "note": "32 bits",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put16(s, 1);\n  detail::Put16(s, 24);",
+  "new": "detail::Put16(s, 0);\n  detail::Put16(s, 24);",
+  "note": "planes 0",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (!s.selected) continue;",
+  "new": "",
+  "note": "unselected objects drawn",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "py = d.h - 1 - static_cast<int>(std::floor((p.y - d.lower_left.y) * d.pixels_per_unit));",
+  "new": "py = static_cast<int>(std::floor((p.y - d.lower_left.y) * d.pixels_per_unit));",
+  "note": "y axis not flipped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (typed == \"~\") return \"dialog\";",
+  "new": "",
+  "note": "typed tilde ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "return filedia != 0 ? \"dialog\" : \"command line\";",
+  "new": "return filedia == 1 ? \"dialog\" : \"command line\";",
+  "note": "FILEDIA 2 prompts",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put32(s, static_cast<uint32_t>(r.h));",
+  "new": "detail::Put32(s, static_cast<uint32_t>(-r.h));",
+  "note": "top-down height",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put32(s, 0);\n  detail::Put32(s, image);",
+  "new": "detail::Put32(s, 1);\n  detail::Put32(s, image);",
+  "note": "compression 1",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put32(s, image);\n  detail::Put32(s, ppm);",
+  "new": "detail::Put32(s, 0);\n  detail::Put32(s, ppm);",
+  "note": "image size 0",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "detail::Put32(s, 54 + image);",
+  "new": "detail::Put32(s, image);",
+  "note": "file size without headers",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "static_cast<int>(std::floor((p.x - d.lower_left.x) * d.pixels_per_unit))",
+  "new": "static_cast<int>(std::floor((p.x - d.lower_left.x)))",
+  "note": "zoom ignored in x",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (x0 == x1 && y0 == y1) break;",
+  "new": "if (x0 == x1) break;",
+  "note": "line stops at the target column",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "0.299 * c.r + 0.587 * c.g + 0.114 * c.b",
+  "new": "0.299 * c.r + 0.114 * c.g + 0.587 * c.b",
+  "note": "luma weights of green and blue swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "255.0 - (255.0 - v) * s.screening / 100.0",
+  "new": "v * s.screening / 100.0",
+  "note": "screening toward black",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (s.grayscale) {",
+  "new": "if (s.grayscale && false) {",
+  "note": "grayscale ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (s.color >= 0) c =",
+  "new": "if (s.color > 0) c =",
+  "note": "black style colour not applied",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "index > 255",
+  "new": "index > 256",
+  "note": "index 256 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "index < 1",
+  "new": "index < 0",
+  "note": "index 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.lineweight_mm >= 0 ? s.lineweight_mm : o.lineweight_mm",
+  "new": "s.lineweight_mm > 0 ? s.lineweight_mm : o.lineweight_mm",
+  "note": "lineweight 0 treated as unset",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.linetype.empty() ? o.linetype : s.linetype",
+  "new": "s.linetype",
+  "note": "empty linetype blanks the object",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "p.end = s.end == LineEnd::Object ? o.end : s.end;",
+  "new": "p.end = o.end;",
+  "note": "line end style ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "p.join = s.join == LineJoin::Object ? o.join : s.join;",
+  "new": "p.join = o.join;",
+  "note": "line join style ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "p.fill = s.fill == FillStyle::Object ? o.fill : s.fill;",
+  "new": "p.fill = o.fill;",
+  "note": "fill style ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.pen > 32",
+  "new": "s.pen > 33",
+  "note": "pen 33 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "p.dither = s.dither;",
+  "new": "p.dither = true;",
+  "note": "dither ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "p.pen = s.pen;",
+  "new": "p.pen = 0;",
+  "note": "pen ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.screening > 100",
+  "new": "s.screening > 101",
+  "note": "screening 101 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.color > 0xFFFFFF",
+  "new": "s.color > 0x1FFFFFF",
+  "note": "colour above 0xFFFFFF accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.color < -1",
+  "new": "s.color < -2",
+  "note": "colour -2 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "{(s.color >> 16) & 0xFF, (s.color >> 8) & 0xFF, s.color & 0xFF}",
+  "new": "{s.color & 0xFF, (s.color >> 8) & 0xFF, (s.color >> 16) & 0xFF}",
+  "note": "red and blue of the style colour swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "styles_[index] = s;",
+  "new": "styles_[index % 128] = s;",
+  "note": "indexes folded",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0004",
+  "tests": [
+   "extra::Sq11DraftingPlotStyleTable"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.pen < 0 ||",
+  "new": "",
+  "note": "negative pen accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "return u == \"NORMAL\" ? 300 : 0;",
+  "new": "return 300;",
+  "note": "every name is 300 dpi",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "return u == \"NORMAL\" ? 300 : 0;",
+  "new": "return u == \"NORMAL\" ? 200 : 0;",
+  "note": "Normal is 200 dpi",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "std::lround(width_mm / 25.4 * dpi)",
+  "new": "std::lround(height_mm / 25.4 * dpi)",
+  "note": "width from the height",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "px_w = static_cast<int>(std::lround(width_mm / 25.4 * dpi));",
+  "new": "px_w = static_cast<int>(width_mm / 25.4 * dpi);",
+  "note": "width truncated",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "px_h = static_cast<int>(std::lround(height_mm / 25.4 * dpi));",
+  "new": "px_h = static_cast<int>(height_mm / 25.4 * dpi);",
+  "note": "height truncated",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "static_cast<char>(std::toupper(static_cast<unsigned char>(c)))",
+  "new": "c",
+  "note": "case-sensitive name",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "width_mm / 25.4 * dpi",
+  "new": "width_mm / 25.0 * dpi",
+  "note": "width uses 25 mm per inch",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "!(width_mm > 0)",
+  "new": "!(width_mm >= 0)",
+  "note": "zero width accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "!(height_mm > 0)",
+  "new": "!(height_mm >= 0)",
+  "note": "zero height accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-1169",
+  "tests": [
+   "extra::Sq11DraftingShadePlotNormal"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "px_h = static_cast<int>(std::lround(height_mm / 25.4 * dpi));",
+  "new": "px_h = static_cast<int>(std::lround(height_mm / 25.4 * dpi)) + 1;",
+  "note": "height one too many",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "v * 25.4 * 100.0",
+  "new": "v * 25.4 * 10.0",
+  "note": "inch factor",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "lw.lwunits == 1 ? v * 100.0",
+  "new": "lw.lwunits == 1 ? v * 10.0",
+  "note": "millimetre factor",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "v < 0) return r;",
+  "new": "v <= 0) return r;",
+  "note": "zero width refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.SetNumber(\"CELWEIGHT\", kLwByLayer)",
+  "new": "s.SetNumber(\"CELWEIGHT\", kLwByBlock)",
+  "note": "BYLAYER sets BYBLOCK",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.SetNumber(\"CELWEIGHT\", kLwDefault)",
+  "new": "s.SetNumber(\"CELWEIGHT\", kLwByLayer)",
+  "note": "DEFAULT sets BYLAYER",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "s.SetNumber(\"CELWEIGHT\", kLwByBlock)",
+  "new": "s.SetNumber(\"CELWEIGHT\", kLwDefault)",
+  "note": "BYBLOCK sets DEFAULT",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "w.size() >= 3 &&",
+  "new": "w.size() >= 2 &&",
+  "note": "two-letter keyword accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "v == \"MM\" ? 1 : 0",
+  "new": "v == \"MM\" ? 0 : 1",
+  "note": "UNITS MM sets inches",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "lw.lwdisplay = v == \"ON\";",
+  "new": "lw.lwdisplay = v != \"ON\";",
+  "note": "DISPLAY inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "FormatLineweight(h, lw.lwunits)",
+  "new": "FormatLineweight(h, 1)",
+  "note": "list always in millimetres",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (n < 0) return r;\n",
+  "new": "",
+  "note": "too wide a value not refused",
+  "status": "SURVIVED"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "r.list.push_back(FormatLineweight(h, lw.lwunits));",
+  "new": "r.list.insert(r.list.begin(), FormatLineweight(h, lw.lwunits));",
+  "note": "list largest first",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "      r.ok = true;\n      return r;\n    }\n    double v = 0;",
+  "new": "      return r;\n    }\n    double v = 0;",
+  "note": "list entry not ok",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "(v == \"MM\" || v == \"IN\")",
+  "new": "(v == \"MM\")",
+  "note": "UNITS IN refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-LAYER-0050",
+  "tests": [
+   "extra::Sq11DraftingLweightCommand"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "(v == \"ON\" || v == \"OFF\")",
+  "new": "(v == \"ON\")",
+  "note": "DISPLAY OFF refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "sy = y0 < y1 ? 1 : -1;",
+  "new": "sy = y0 < y1 ? -1 : -1;",
+  "note": "lines never go down on screen",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "const int e2 = 2 * err;",
+  "new": "const int e2 = 3 * err;",
+  "note": "Bresenham error doubled wrongly",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (e2 >= dy) { err += dy; x0 += sx; }",
+  "new": "if (e2 >= dy) { err += dy; }",
+  "note": "x never advances in the dy branch",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-PLOT-0025",
+  "tests": [
+   "extra::Sq11DraftingBmpout"
+  ],
+  "tu": "sq11_drafting_plot.cpp",
+  "header": "cad2d_sq11_plot.h",
+  "old": "if (e2 <= dx) { err += dx; y0 += sy; }",
+  "new": "if (e2 <= dx) { err += dx; }",
+  "note": "y never advances",
+  "status": "killed"
+ }
+]

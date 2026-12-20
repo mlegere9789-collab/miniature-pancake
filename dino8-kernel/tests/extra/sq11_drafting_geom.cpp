@@ -304,10 +304,12 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
   d8test::Check(ArrayPolar3d(pt, e, &err).empty() && err == "the item count must be at least 1", "count 0 refused with its reason");
   e.count = 3;
   e.angle_deg = 0;
-  d8test::Check(ArrayPolar3d(pt, e).empty(), "angle 0 with 3 items refused");
+  err.clear();
+  d8test::Check(ArrayPolar3d(pt, e, &err).empty() && err == "the angle is zero", "angle 0 with 3 items refused with its reason");
   e.angle_deg = 90;
   e.b = e.a;
-  d8test::Check(ArrayPolar3d(pt, e, &err).empty() && !err.empty(), "equal axis points refused");
+  err.clear();
+  d8test::Check(ArrayPolar3d(pt, e, &err).empty() && err == "the two axis points coincide", "equal axis points refused with their reason");
   e.b = {0, 0, 1};
   err.clear();
   d8test::Check(ArrayPolar3d(Selection{}, e, &err).empty() && err == "nothing selected", "an empty polar selection is refused with its reason");

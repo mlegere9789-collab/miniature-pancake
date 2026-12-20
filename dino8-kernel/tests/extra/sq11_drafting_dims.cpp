@@ -144,6 +144,9 @@ D8_EXTRA_TEST(Sq11DraftingDimlunitFormats) {
   DimTextStyle dc;
   dc.dimlunit = 2;
   dc.dimdec = 2;
+  dc.dimzin = 8;  // the decimal format also takes DIMZIN bit 8 (trailing zeros dropped): 5432.1 is "5432.1" and 5432 is "5432"
+  d8test::Check(LinearText(dc, 5432.1) == "5432.1" && LinearText(dc, 5432.0) == "5432", "decimal text with DIMZIN 8 drops trailing zeros");
+  dc.dimzin = 0;
   d8test::Check(LinearText(dc, -1.234) == "-1.23" && LinearText(dc, -0.001) == "0.00" && LinearText(dc, -0.004) == "0.00" && LinearText(dc, -0.006) == "-0.01", "decimal: negatives and no minus zero");
   DimTextStyle keep = s, bad = s;
   bad.dimlunit = 0;
@@ -210,6 +213,9 @@ D8_EXTRA_TEST(Sq11DraftingDimaltuFormats) {
   ps.suffix = "S";
   ps.altprefix = "[";
   ps.altsuffix = "]";
+  ps.dimaltz = 8;  // the alternate decimal text takes DIMALTZ bit 8 (trailing zeros dropped): "[5432.1]"
+  d8test::Check(AlternateText(ps, 5432.1) == "[5432.1]" && AlternateText(ps, 5432.0) == "[5432]", "decimal alternate text with DIMALTZ 8 drops trailing zeros");
+  ps.dimaltz = 0;
   d8test::Check(AlternateText(ps, 5432.1) == "[5432.10]" && LinearText(ps, 5432.1) == "P5432.10S", "alternate prefix and suffix are separate from the primary ones");
   // Alternate rounding is DIMALTRND, not DIMRND: 40 mm x (1/25.4) = 1.5748 in; DIMALTRND 0.25 gives 1.50 (DIMRND 0 does not round), DIMRND 1 with DIMALTRND 0 leaves 1.57.
   DimTextStyle rn;

@@ -99,7 +99,7 @@ inline std::string StackFraction(const std::string& text, int dimfrac) {
   return text.substr(0, a) + "\\S" + text.substr(a, slash - a) + (dimfrac == 0 ? "/" : "#") + text.substr(slash + 1, b - slash - 1) + ";" + text.substr(b);
 }
 
-inline std::string Number(double v, int unit_code, int dec, int zin, int frac = 2) {
+inline std::string Number(double v, int unit_code, int dec, int zin, int frac) {
   if (unit_code == 2) {
     char b[96];
     std::snprintf(b, sizeof b, "%.*f", dec, v);
