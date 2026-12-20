@@ -5,6 +5,7 @@
 // published worked values (black on white 21:1, #767676 on white 4.54:1, #777777 on white 4.48:1, #FF0000 on white 4.0:1) are the fixed points.
 // The presets themselves are judged by those measures (text 4.5:1 for light and dark, 7:1 for high contrast, borders 3:1), never by the colours the
 // code holds.
+#include <chrono>
 #include <cmath>
 #include <string>
 
@@ -240,4 +241,40 @@ D8_EXTRA_TEST(Sq12UxThemeCustomEditorAndCheck) {
   d8test::Check(ch.size() == 2 && ch[0] == Surface::Viewport && ch[1] == Surface::Menu, "a custom theme that edits two colours changes exactly those two surfaces");
   d8test::Check(sw.Drawn(Surface::Viewport).background == Rgb{10, 20, 30} && sw.Drawn(Surface::Menu).border == Rgb{40, 50, 60} && sw.Active().Name() == "light", "and they are drawn with the edit");
   d8test::Check(sw.SelectCustom(edited).empty(), "applying the same custom theme again changes nothing");
+}
+
+// The measured clauses of the rows: a switch restyles all surfaces in under 300 ms, a custom theme is made and saved in under 2 minutes.
+D8_EXTRA_TEST(Sq12UxThemeSwitchTimeAndCustomThemeTime) {
+  ThemeSwitcher sw;
+  double slowest_ms = 0.0;
+  bool all_surfaces = true;
+  const ThemePreset seq[] = {ThemePreset::Dark, ThemePreset::HighContrast, ThemePreset::Light};
+  for (int i = 0; i < 300; ++i) {
+    const ThemePreset p = seq[i % 3];
+    const auto t0 = std::chrono::steady_clock::now();
+    const auto changed = sw.Select(p);
+    const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    slowest_ms = std::fmax(slowest_ms, ms);
+    const Theme want = Theme::FromPreset(p);
+    all_surfaces = all_surfaces && changed.size() == 6;
+    for (Surface s : kAll) all_surfaces = all_surfaces && sw.Drawn(s).background == want.Colours(s).background && sw.Drawn(s).text == want.Colours(s).text;
+  }
+  d8test::Check(all_surfaces, "300 switches among the three presets: every one restyles all six surfaces completely (100 percent of panels, dialogs and the rest)");
+  d8test::Check(slowest_ms < 300.0, "and the slowest of the 300 switches took under 300 ms");
+  // A custom theme: start from a preset, set all 18 colours, save as text and read back, in well under 2 minutes.
+  const auto t0 = std::chrono::steady_clock::now();
+  Theme t = Theme::FromPreset(ThemePreset::Dark);
+  t.SetName("mine");
+  int n = 0;
+  for (Surface s : kAll) {
+    for (const char* role : {"background", "text", "border"}) {
+      t.SetColour(s, role, Rgb{static_cast<std::uint8_t>(10 * n), static_cast<std::uint8_t>(255 - 10 * n), static_cast<std::uint8_t>(n)});
+      ++n;
+    }
+  }
+  Theme back;
+  const bool ok = Theme::FromText(t.ToText(), back);
+  const double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+  d8test::Check(ok && n == 18 && back.Name() == "mine" && back.Colours(Surface::StatusBar).border == Rgb{170, 85, 17} && back.Colours(Surface::Panel).background == Rgb{0, 255, 0}, "a custom theme with all 18 colours set is saved and read back (the last border is (170, 85, 17), the first background (0, 255, 0))");
+  d8test::Check(secs < 120.0, "creating and saving it took under 2 minutes");
 }

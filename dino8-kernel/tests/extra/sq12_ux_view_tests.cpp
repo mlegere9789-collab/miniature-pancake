@@ -155,6 +155,34 @@ D8_EXTRA_TEST(Sq12UxViewPlanPerspectiveToggle) {
   TogglePlanPerspective(h, 1.0);
   d8test::Check(NearP(h.perspective.target, 0, 0, 3) && NearP(h.perspective.eye, 0, 0, 13, 1e-9), "a target at height 3 stays at height 3 and the eye at 13 after two toggles");
   d8test::Check(h.selection.empty(), "an empty selection stays empty");
+
+  // The measured clause: 10 scenes toggled back and forth 5 times: the centre point drifts by under 1 m and the selection stays after every toggle.
+  double worst_drift = 0.0, worst_area = 0.0;
+  bool selection_kept = true, plan_ok = true;
+  for (int sc = 0; sc < 10; ++sc) {
+    ViewToggle v;
+    const double cx = 100.0 * sc - 300.0, cy = 37.0 * sc + 5.0, cz = 2.0 * sc, dist = 20.0 + 15.0 * sc, fov = 30.0 + 7.0 * sc, asp = 1.0 + 0.2 * sc;
+    v.perspective.target = Point3d(cx, cy, cz);
+    v.perspective.eye = Point3d(cx + 0.3 * dist, cy - 0.4 * dist, cz + std::sqrt(1.0 - 0.25) * dist);   // distance exactly dist: sqrt(0.09 + 0.16 + 0.75) = 1
+    v.perspective.fov_degrees = fov;
+    v.selection = {sc, sc + 1, 7 * sc + 3};
+    const std::vector<int> sel = v.selection;
+    const double half_h = dist * std::tan(fov / 2.0 * kPi / 180.0);   // the visible half height written out here
+    for (int round = 0; round < 5; ++round) {
+      TogglePlanPerspective(v, asp);
+      plan_ok = plan_ok && v.plan && Near(v.plan_view.half_height, half_h, 1e-9) && Near(v.plan_view.half_width, asp * half_h, 1e-9);
+      selection_kept = selection_kept && v.selection == sel;
+      worst_drift = std::fmax(worst_drift, std::hypot(v.plan_view.centre_x - cx, v.plan_view.centre_y - cy));
+      TogglePlanPerspective(v, asp);
+      selection_kept = selection_kept && v.selection == sel && !v.plan;
+      worst_drift = std::fmax(worst_drift, std::hypot(v.perspective.target.x - cx, v.perspective.target.y - cy));
+      worst_area = std::fmax(worst_area, std::fabs(VisibleAreaOnTargetPlane(v.perspective, asp).half_height - half_h));
+    }
+  }
+  d8test::Check(plan_ok, "in all 10 scenes the plan view shows the half height d tan(fov / 2) and half width aspect times that, at every toggle");
+  d8test::Check(selection_kept, "the selection is the same after each of the 100 toggles");
+  d8test::Check(worst_drift < 1.0 && worst_drift < 1e-6, "the centre point drifts by less than 1 m (in fact under a millionth) over 5 round trips in each scene");
+  d8test::Check(worst_area < 1e-6, "and the visible area after a round trip equals the one before");
 }
 
 D8_EXTRA_TEST(Sq12UxCustomUnitScale) {

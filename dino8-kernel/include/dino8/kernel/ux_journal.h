@@ -7,6 +7,7 @@
 // (n bytes, CRC-32 as in IEEE 802.3 / zip). A file without a footer that matches is damaged. Earlier versions are the files "<path>.v1" (the version
 // saved just before the current one) up to "<path>.v<keep>".
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <utility>
@@ -33,7 +34,9 @@ constexpr int kMaxKeep = 20;
 //  3. "<path>.tmp" is renamed over `path`.
 // `keep` is 0 (no versions) to 20. False for any failure, a keep outside 0..20, or when a simulated crash stopped the save (files are left as they were at
 // that point).
-bool SafeSave(const std::string& path, const std::string& content, int keep, SaveCrash crash = SaveCrash::None);
+// For MidTempWrite, `crash_bytes` is how many bytes of the new file reach the disk before the power goes (default: half of them).
+bool SafeSave(const std::string& path, const std::string& content, int keep, SaveCrash crash = SaveCrash::None,
+              std::size_t crash_bytes = static_cast<std::size_t>(-1));
 
 struct Recovered {
   bool found = false;

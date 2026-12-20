@@ -337,3 +337,113 @@ D8_EXTRA_TEST(Sq12UxJournalRecoveryOfferedAtNextStart) {
   s = RecoverSession(doc, jp);
   d8test::Check(!s.offer && s.edits.empty() && !s.journal_stale, "after a clean close nothing is offered");
 }
+
+namespace {
+struct Rnd {
+  unsigned long long s;
+  unsigned Next(unsigned n) { s = s * 6364136223846793005ULL + 1442695040888963407ULL; return static_cast<unsigned>((s >> 33) % n); }
+};
+}  // namespace
+
+// The measured clause of D8-AUTOCAD-PAIN-0015: the process is killed at 1000 random points during a save; every time the file is either readable (the old
+// or the new version, whole) or the previous version is restored, and the checksum is verified on every open.
+D8_EXTRA_TEST(Sq12UxJournalThousandRandomKillsDuringSave) {
+  Rnd rnd{4242};
+  int bad = 0, old_back = 0, new_back = 0, from_version = 0, nothing = 0;
+  TempDir t;
+  for (int trial = 0; trial < 1000; ++trial) {
+    const std::string p = t.P("m" + std::to_string(trial % 10) + ".d8");
+    fs::remove(p);
+    fs::remove(p + ".tmp");
+    for (int k = 1; k <= 3; ++k) fs::remove(p + ".v" + std::to_string(k));
+    std::string old1(40 + rnd.Next(200), 'a'), old2(40 + rnd.Next(200), 'b'), next(40 + rnd.Next(400), 'c');
+    old1[3] = '\n';
+    SafeSave(p, old1, 3);
+    SafeSave(p, old2, 3);
+    // Kill at a random point of the third save: in the middle of the temporary file at a random byte, after it, or after the versions were rotated.
+    const unsigned pick = rnd.Next(4);
+    bool completed = false;
+    if (pick == 0) SafeSave(p, next, 3, SaveCrash::MidTempWrite, rnd.Next(static_cast<unsigned>(WithFooter(next).size() + 1)));
+    else if (pick == 1) SafeSave(p, next, 3, SaveCrash::AfterTempWrite);
+    else if (pick == 2) SafeSave(p, next, 3, SaveCrash::AfterRotate);
+    else completed = SafeSave(p, next, 3);
+    // And on some trials the main file itself is torn at a random byte afterwards (a file system that does not rename atomically).
+    const bool tear = rnd.Next(4) == 0;
+    if (tear) {
+      const std::string full = Slurp(p);
+      Put(p, full.substr(0, rnd.Next(static_cast<unsigned>(full.size()))));
+    }
+    const Recovered r = RecoverFile(p);
+    // Expected: untouched file -> old2 (killed) or next (completed); torn file -> the newest whole version, v1: old2 if the save completed or had rotated the versions, else old1.
+    std::string want;
+    if (!tear) want = completed ? next : old2;
+    else want = (completed || pick == 2) ? old2 : old1;   // the torn file is dropped; v1 holds the version before it (old2 once the versions were rotated)
+    if (!r.found || r.content != want) ++bad;
+    else if (!tear && completed) ++new_back;
+    else if (!tear) ++old_back;
+    else ++from_version;
+    if (!r.found) ++nothing;
+  }
+  d8test::Check(bad == 0, "in 1000 random kills (and random tears of the file) recovery returns exactly the version the save order allows, whole, every time");
+  d8test::Check(nothing == 0, "and never nothing");
+  d8test::Check(old_back > 100 && new_back > 100 && from_version > 100, "the trials covered the old version back, the new version, and a version restored after the file was torn");
+}
+
+// The measured clause of D8-SKETCHUP-PAIN-0045: 100 kills at random moments: the session is recovered up to the last whole edit, the offer appears every
+// time there is something to recover, and 10 prior versions can be restored.
+D8_EXTRA_TEST(Sq12UxJournalHundredRandomKillsRecoverAllWholeEdits) {
+  Rnd rnd{99};
+  int bad = 0, offers_wrong = 0;
+  TempDir t;
+  for (int trial = 0; trial < 100; ++trial) {
+    const std::string doc = t.P("d" + std::to_string(trial) + ".d8"), jp = t.P("d" + std::to_string(trial) + ".journal");
+    SafeSave(doc, "saved document " + std::to_string(trial), 10);
+    EditJournal j(jp);
+    j.Begin("saved document " + std::to_string(trial));
+    const int n = static_cast<int>(rnd.Next(30));   // 0..29 edits
+    std::vector<std::string> edits;
+    size_t size = std::string("H 00000000\n").size();
+    std::vector<size_t> ends;   // file size after each whole record
+    for (int i = 0; i < n; ++i) {
+      std::string e = "edit " + std::to_string(i) + std::string(rnd.Next(40), static_cast<char>('a' + i % 26));
+      if (rnd.Next(5) == 0) e += "\nsecond line";
+      edits.push_back(e);
+      j.Append(e);
+      size += std::string("E ").size() + std::to_string(e.size()).size() + 1 + 8 + 1 + e.size() + 1;
+      ends.push_back(size);
+    }
+    // The kill: cut the journal at a random byte (anywhere from the first byte of the header to the end).
+    const std::string full = Slurp(jp);
+    const size_t cut = rnd.Next(static_cast<unsigned>(full.size() + 1));
+    Put(jp, full.substr(0, cut));
+    // Independent expectation: the edits whose whole record lies inside the cut (a cut inside the header leaves no journal to apply).
+    std::vector<std::string> want;
+    if (cut >= std::string("H 00000000\n").size()) {
+      for (int i = 0; i < n; ++i) if (ends[static_cast<size_t>(i)] <= cut) want.push_back(edits[static_cast<size_t>(i)]);
+    }
+    const SessionRecovery r = RecoverSession(doc, jp);
+    if (!r.found || r.base != "saved document " + std::to_string(trial) || r.edits != want) ++bad;
+    if (r.offer != !want.empty()) ++offers_wrong;
+  }
+  d8test::Check(bad == 0, "100 kills at random bytes: the saved document and every whole journalled edit come back, nothing partial");
+  d8test::Check(offers_wrong == 0, "and the recovery is offered exactly when at least one edit survived, every time");
+  // Ten prior versions can be restored.
+  TempDir u;
+  const std::string p = u.P("v.d8");
+  for (int i = 1; i <= 15; ++i) SafeSave(p, "rev" + std::to_string(i), 10);
+  bool versions = true;
+  for (int k = 1; k <= 10; ++k) {
+    std::string c;
+    versions = versions && CheckFooter(Slurp(p + ".v" + std::to_string(k)), c) && c == "rev" + std::to_string(15 - k);
+  }
+  d8test::Check(versions && !Exists(p + ".v11"), "after 15 saves ten prior versions (rev14 down to rev5) are on disk, whole, and no eleventh");
+  // Each of them can be restored in turn when the newer ones are damaged.
+  bool restore = true;
+  for (int k = 1; k <= 10; ++k) {
+    Put(p, "damaged");
+    for (int j = 1; j < k; ++j) Put(p + ".v" + std::to_string(j), "damaged");
+    const Recovered r = RecoverFile(p);
+    restore = restore && r.found && r.source == "v" + std::to_string(k) && r.content == "rev" + std::to_string(15 - k);
+  }
+  d8test::Check(restore, "with the file and the newer versions damaged, each of the ten versions is the one restored in turn");
+}

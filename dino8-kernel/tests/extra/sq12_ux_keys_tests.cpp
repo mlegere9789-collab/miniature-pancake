@@ -36,6 +36,12 @@ State Of(const DrawingWindow& w) { return State{w.GridOn(), w.OrthoOn(), w.Dynam
 void CheckMap(const std::string& chord, const std::string& command, const char* what) {
   d8test::Check(DefaultShortcuts().ToText() == kMapText, "the default shortcut map is exactly the eight chords");
   d8test::Check(DefaultShortcuts().CommandFor(chord) == command && DefaultShortcuts().ChordsFor(command) == std::vector<std::string>{chord}, what);
+  // A chord bound to a command the window does not know does nothing and is not reported as run.
+  ShortcutMap foreign;
+  foreign.Bind(chord, "layer.freeze");
+  DrawingWindow f(foreign, 3);
+  const State before = Of(f);
+  d8test::Check(f.Press(chord).empty() && Of(f) == before && !f.ClipboardHasBase() && f.HyperlinkOf(0).empty(), "a chord bound to a command the window does not know does nothing and is not reported as run");
 }
 
 // A toggle chord: pressing flips only `field` and returns the command; unrelated chords do nothing; a rebound map follows the user.

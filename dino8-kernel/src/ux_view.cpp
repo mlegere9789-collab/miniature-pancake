@@ -1,7 +1,6 @@
 #include "dino8/kernel/ux_view.h"
 
 #include <algorithm>
-#include <charconv>
 #include <cctype>
 #include <cmath>
 #include <cstdio>
@@ -12,6 +11,16 @@ namespace dino8::kernel::ux {
 namespace {
 
 const double kPi = 3.14159265358979323846;
+
+// The shortest decimal text that reads back as exactly `v` (floating-point std::to_chars is not in every standard library the project builds with).
+std::string ShortestDouble(double v) {
+  char buf[40];
+  for (int p = 1; p <= 17; ++p) {
+    std::snprintf(buf, sizeof buf, "%.*g", p, v);
+    if (std::strtod(buf, nullptr) == v) break;
+  }
+  return buf;
+}
 
 std::string Trim(const std::string& s) {
   size_t b = 0, e = s.size();
@@ -104,9 +113,7 @@ std::string CustomUnit::Format(double v, int decimals) const {
 }
 
 std::string CustomUnit::ToText() const {
-  char buf[40];
-  const auto res = std::to_chars(buf, buf + sizeof buf, metres_);
-  return "custom_unit=" + name_ + "|" + abbr_ + "|" + std::string(buf, res.ptr) + "\n";
+  return "custom_unit=" + name_ + "|" + abbr_ + "|" + ShortestDouble(metres_) + "\n";
 }
 
 std::optional<CustomUnit> CustomUnit::FromText(const std::string& text) {

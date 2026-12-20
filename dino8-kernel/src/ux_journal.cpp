@@ -1,5 +1,6 @@
 #include "dino8/kernel/ux_journal.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -82,12 +83,12 @@ bool CheckFooter(const std::string& text, std::string& content) {
   return true;
 }
 
-bool SafeSave(const std::string& path, const std::string& content, int keep, SaveCrash crash) {
+bool SafeSave(const std::string& path, const std::string& content, int keep, SaveCrash crash, std::size_t crash_bytes) {
   if (keep < 0 || keep > kMaxKeep) return false;
   const std::string tmp = path + ".tmp";
   const std::string full = WithFooter(content);
   if (crash == SaveCrash::MidTempWrite) {
-    WriteAll(tmp, full.substr(0, full.size() / 2));
+    WriteAll(tmp, full.substr(0, crash_bytes == static_cast<std::size_t>(-1) ? full.size() / 2 : std::min(crash_bytes, full.size())));
     return false;
   }
   if (!WriteAll(tmp, full)) return false;

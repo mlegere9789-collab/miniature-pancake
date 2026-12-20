@@ -1,12 +1,25 @@
 #include "dino8/kernel/ux_perf.h"
 
 #include <algorithm>
-#include <charconv>
+#include <cstdio>
 #include <cmath>
 #include <cstdlib>
 #include <sstream>
 
 namespace dino8::kernel::ux {
+
+namespace {
+
+// The shortest decimal text that reads back as exactly `v` (floating-point std::to_chars is not in every standard library the project builds with).
+std::string ShortestDouble(double v) {
+  char buf[40];
+  for (int p = 1; p <= 17; ++p) {
+    std::snprintf(buf, sizeof buf, "%.*g", p, v);
+    if (std::strtod(buf, nullptr) == v) break;
+  }
+  return buf;
+}
+}  // namespace
 
 double MedianSeconds(std::vector<double> v) {
   if (v.empty()) return 0.0;
@@ -41,10 +54,8 @@ std::string BaselineToText(const std::vector<BenchTiming>& b) {
   for (const BenchTiming& t : b) {
     s += t.name + "=";
     for (size_t i = 0; i < t.seconds.size(); ++i) {
-      char buf[40];
-      const auto res = std::to_chars(buf, buf + sizeof buf, t.seconds[i]);
       if (i > 0) s += " ";
-      s.append(buf, res.ptr);
+      s += ShortestDouble(t.seconds[i]);
     }
     s += "\n";
   }

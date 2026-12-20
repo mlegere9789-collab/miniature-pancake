@@ -197,3 +197,30 @@ D8_EXTRA_TEST(Sq12UxDeltaUndoRedoRestoresExactState) {
   d.Apply("no-op", {{Key(0), d.Contents().count(Key(0)) ? std::optional<std::string>(d.Contents().at(Key(0))) : std::nullopt}});
   d8test::Check(d.RedoDepth() == 2, "a no-op edit leaves the redo chain alone");
 }
+
+// The measured clause of D8-GH-REQ-0024: undo and redo for at least 1000 steps, and the history persists across save, close and reopen with full fidelity.
+D8_EXTRA_TEST(Sq12UxTimelineThousandStepsPersist) {
+  UndoTimeline t;
+  const int n = 1500;
+  for (int i = 1; i <= n; ++i) t.Record("edit " + std::to_string(i));
+  d8test::Check(t.Count() == n && t.Position() == n, "1500 edits recorded");
+  int undone = 0;
+  while (t.Undo()) ++undone;
+  d8test::Check(undone == n && t.Position() == 0, "all 1500 can be undone one at a time");
+  int redone = 0;
+  while (t.Redo()) ++redone;
+  d8test::Check(redone == n && t.Position() == n, "and redone one at a time");
+  // Save in the middle, close, reopen: every label, the count and the position come back, and the redo part still works.
+  t.JumpTo(700);
+  const std::string text = t.ToText();
+  UndoTimeline u;
+  d8test::Check(UndoTimeline::FromText(text, u) && u.Count() == n && u.Position() == 700, "the saved history reads back with 1500 edits at position 700");
+  bool same = true;
+  for (int i = 1; i <= n; ++i) same = same && u.LabelOfEdit(i) == "edit " + std::to_string(i);
+  d8test::Check(same, "all 1500 labels are identical after the reload");
+  d8test::Check(u.ToText() == text, "saving the reloaded history gives the same text");
+  int redo_after = 0;
+  while (u.Redo()) ++redo_after;
+  d8test::Check(redo_after == n - 700 && u.Position() == n, "the 800 edits after the saved position can still be redone after the reload");
+  d8test::Check(u.JumpTo(1).value_or(0) == 1 - n && u.Position() == 1 && u.Search("edit 1499") == std::vector<int>({1499}) && u.Search("edit 15").size() == 12, "a jump of 1499 steps back works; searching 'edit 1499' finds one edit and 'edit 15' finds the 12 labels 15, 150-159 and 1500");
+}
