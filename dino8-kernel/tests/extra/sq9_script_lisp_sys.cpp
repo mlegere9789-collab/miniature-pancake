@@ -249,6 +249,7 @@ D8_EXTRA_TEST(Sq9ScriptLisp0333FilenameMktemp) {
     check_name("(vl-filename-mktemp " + Lit(pdir + "/xyz") + ")", pdir + "/xyz", "", "pattern directory wins over TMP");
     check_name("(vl-filename-mktemp " + Lit(pdir + "/xyz") + " " + Lit(adir) + ")", adir + "/xyz", "", "directory argument wins over the pattern directory");
     check_name("(vl-filename-mktemp \"abc.tmp\")", tmp + "/abc", ".tmp", "pattern extension kept");
+    check_name("(vl-filename-mktemp \"a.t\")", tmp + "/a", ".t", "short pattern with an extension");
     check_name("(vl-filename-mktemp \"abc.tmp\" nil \".dat\")", tmp + "/abc", ".dat", "extension argument replaces the pattern extension");
     check_name("(vl-filename-mktemp nil nil \".log\")", tmp + "/$VL~~", ".log", "default pattern with extension");
   }
@@ -510,10 +511,23 @@ D8_EXTRA_TEST(Sq9ScriptLisp0084ErrorHandler) {
   Run(in, "(setq z 9)");
   ExpectInt(in, row, "z", 9);   // the next input runs normally
   ExpectInt(in, row, "n", 5);   // and no error means no call
+  Run(in, "(setq n3 0)");   // a runaway loop hits the evaluation step limit; the handler still gets a fresh step budget and runs to its end
+  Run(in, "(defun *error* (m) (setq msg3 m) (setq n3 (1+ n3)))");
+  o = Run(in, "(while T (setq zz 1))");
+  Report(!o.threw, row, "(while T ...) with a handler", "the step limit error goes to the handler", Show(o));
+  ExpectInt(in, row, "n3", 1);
+  o = Run(in, "msg3");
+  Report(!o.threw && o.v.t == Value::T::Str && !o.v.s.empty(), row, "msg3", "a non-empty string", Show(o));
+  Run(in, "(defun *error* (m) (setq msg m) (setq n (1+ n)))");
   Run(in, "(setq *error* 5)");   // a handler that is not a function: the error is raised
   ExpectError(in, row, "(error \"raised\")");
   Run(in, "(defun *error* (m) (car 5))");   // a handler that fails itself: the failure is raised
   ExpectError(in, row, "(error \"first\")");
+  in.host.read_file = [](const std::string& path, std::string& text) { if (path != "bad.lsp") return false; text = "(car 5)"; return true; };
+  Run(in, "(setq calls 0)");
+  Run(in, "(defun *error* (m) (setq calls (1+ calls)) (load \"bad.lsp\"))");   // a failing load inside the handler is raised, the handler is not entered again
+  ExpectError(in, row, "(error \"second\")");
+  ExpectInt(in, row, "calls", 1);
   Run(in, "(defun *error* (m) (setq msg2 m))");   // a fresh handler works again
   Run(in, "(error \"fresh\")");
   ExpectStr(in, row, "msg2", "fresh");

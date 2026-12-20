@@ -447,6 +447,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0235Member) {
   ExpectPrinted(in, row, "(member 2 '(1 2 3))", "(2 3)");
   ExpectNil(in, row, "(member 4 '(1 2 3))");
   ExpectPrinted(in, row, "(member '(1 2) '((0) (1 2) (3)))", "((1 2) (3))");
+  ExpectPrinted(in, row, "(member '(1 2) '((1 3) (1 2)))", "((1 2))");   // a list that differs in its last element only is skipped
+  ExpectNil(in, row, "(member '(1 2) '((1 3) (1 2 0)))");
   ExpectNil(in, row, "(member 'a nil)");
   ExpectNil(in, row, "(member 'a '())");
   ExpectPrinted(in, row, "(member 2.5 '(1 2.5 3))", "(2.5 3)");
@@ -467,6 +469,8 @@ D8_EXTRA_TEST(Sq9ScriptLisp0291Subst) {
   ExpectPrinted(in, row, "(subst 'x 'z '(a b))", "(A B)");
   ExpectPrinted(in, row, "(subst 5 'b '(a b))", "(A 5)");
   ExpectPrinted(in, row, "(subst 9 '(1 2) '((1 2) 3 (1 2)))", "(9 3 9)");
+  ExpectPrinted(in, row, "(subst 9 '(1 2) '((1 2) 3 (1 3)))", "(9 3 (1 3))");   // a list that differs in its last element only is not the old item
+  ExpectPrinted(in, row, "(subst 9 '(1 2) '((1 2 0) 3))", "((1 2 0) 3)");     // nor is a longer list
   ExpectNil(in, row, "(subst 'x 'a nil)");
   ExpectPrinted(in, row, "(subst \"new\" \"old\" '(\"old\" \"keep\" \"old\"))", "(\"new\" \"keep\" \"new\")");
   ExpectPrinted(in, row, "(subst 'x 'a '(a))", "(X)");
