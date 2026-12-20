@@ -1,0 +1,89 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+ ],
+ "executed_line_count": 7,
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 392,
+   "function": "dino8::kernel::outscape::LookAtFrame(dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::Pt3 const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "slot": 0,
+   "original": "Pt3 f = Unit(target - position);",
+   "mutated": "Pt3 f = Unit(target + position);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath",
+   "first_failing_check": "FAILED: t=2.5: the camera looks at (-5,20): forward (-5,20,0)/sqrt(425)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 457,
+   "function": "dino8::kernel::outscape::RigPosition(dino8::kernel::outscape::CameraRig const&, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "slot": 0,
+   "original": "return {EvaluateChannel(r.position[0], t), EvaluateChannel(r.position[1], t), EvaluateChannel(r.position[2], t)};",
+   "mutated": "return {EvaluateChannel(r.position[0], t), EvaluateChannel(r.position[0], t), EvaluateChannel(r.position[2], t)};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath",
+   "first_failing_check": "FAILED: t=3: the camera is at x = 6 from its own keys"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 460,
+   "function": "dino8::kernel::outscape::RigTarget(dino8::kernel::outscape::CameraRig const&, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "slot": 0,
+   "original": "return {EvaluateChannel(r.target[0], t), EvaluateChannel(r.target[1], t), EvaluateChannel(r.target[2], t)};",
+   "mutated": "return {EvaluateChannel(r.target[0], t), EvaluateChannel(r.target[0], t), EvaluateChannel(r.target[2], t)};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath",
+   "first_failing_check": "FAILED: t=2.5: the camera looks at (-5,20): forward (-5,20,0)/sqrt(425)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 457,
+   "function": "dino8::kernel::outscape::RigPosition(dino8::kernel::outscape::CameraRig const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "slot": 1,
+   "original": "return {EvaluateChannel(r.position[0], t), EvaluateChannel(r.position[1], t), EvaluateChannel(r.position[2], t)};",
+   "mutated": "return {};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath",
+   "first_failing_check": "FAILED: t=2.5: the camera looks at (-5,20): forward (-5,20,0)/sqrt(425)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 460,
+   "function": "dino8::kernel::outscape::RigTarget(dino8::kernel::outscape::CameraRig const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "slot": 1,
+   "original": "return {EvaluateChannel(r.target[0], t), EvaluateChannel(r.target[1], t), EvaluateChannel(r.target[2], t)};",
+   "mutated": "return {};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeCameraLooksAtATargetThatHasItsOwnPath",
+   "first_failing_check": "FAILED: t=2.5: the camera looks at (-5,20): forward (-5,20,0)/sqrt(425)"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-VIDEO-0014",
+ "gate_group": "video0014b",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {}
+}

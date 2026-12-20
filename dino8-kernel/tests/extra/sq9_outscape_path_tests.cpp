@@ -223,6 +223,16 @@ D8_EXTRA_TEST(Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep) {
     p.easeInOut = false;
     Chk(NearP(os::FlyPathPoint(p, 1.0), 2.5, 0, 0, 1e-12) && NearP(os::FlyPathPoint(p, 3.0), 7.5, 0, 0, 1e-12), "without easing the motion is linear: 2.5 and 7.5" + mode);
   }
+  // A path that starts at 10 s: u = (t - 10) / 4, the same eased values: t=11 -> 1.5625, t=12 -> 5, t=13 -> 8.4375.
+  for (int constant = 0; constant < 2; ++constant) {
+    os::FlyPath late;
+    late.keys = {{0, 0, 0}, {10, 0, 0}};
+    late.times = {10.0, 14.0};
+    late.constantSpeed = constant == 1;
+    late.easeInOut = true;
+    Chk(NearP(os::FlyPathPoint(late, 11.0), 1.5625, 0, 0, 1e-12) && NearP(os::FlyPathPoint(late, 12.0), 5.0, 0, 0, 1e-12) && NearP(os::FlyPathPoint(late, 13.0), 8.4375, 0, 0, 1e-12) && NearP(os::FlyPathPoint(late, 9.0), 0, 0, 0, 0.0),
+        std::string("eased path starting at 10 s: 1.5625, 5, 8.4375 at 11, 12, 13 s and held before the start") + (constant ? " (constant speed)" : " (keyed time)"));
+  }
   // Easing in front of a constant-speed polyline: Polyline() has length 19 over 10 s; u = 0.25 -> progress 0.15625 -> s = 2.96875 on the first segment.
   os::FlyPath poly = Polyline();
   poly.constantSpeed = true;
