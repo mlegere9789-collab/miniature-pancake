@@ -502,7 +502,7 @@ D8_EXTRA_TEST(Sq12InteropBmpWriteDecoded) {
     d8test::Check(out[0] == 'B' && out[1] == 'M' && le32(2) == out.size() && le32(6) == 0 && le32(10) == 54, ("bmp: BM, file size, reserved 0, pixel offset 54" + tag).c_str());
     d8test::Check(le32(14) == 40 && le32(18) == static_cast<uint32_t>(w) && le32(22) == static_cast<uint32_t>(h) && le16(26) == 1 && le16(28) == 24 && le32(30) == 0,
                   ("bmp: info header 40, width, positive height (bottom-up), 1 plane, 24 bits, BI_RGB" + tag).c_str());
-    d8test::Check(le32(34) == row * h && le32(46) == 0 && le32(50) == 0, ("bmp: the image size field is the padded rows, no palette colours" + tag).c_str());
+    d8test::Check(le32(34) == row * h && le32(38) == 0 && le32(42) == 0 && le32(46) == 0 && le32(50) == 0, ("bmp: the image size field is the padded rows, the resolution fields and the palette colour counts are 0" + tag).c_str());
     bool pix = true, padz = true;
     for (int y = 0; y < h; ++y) {
       const size_t line = 54 + row * static_cast<size_t>(h - 1 - y);  // the first stored row is the last input row

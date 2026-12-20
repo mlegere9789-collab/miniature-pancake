@@ -177,7 +177,7 @@ Result NurbsCurve::SaveIges(const std::string& path, UnitSystem units) const {
   for (const ON_3dPoint& q : pts) p += IgesNum(q.x) + "," + IgesNum(q.y) + "," + IgesNum(q.z) + ",";
   p += IgesNum(curve_.Domain().Min()) + "," + IgesNum(curve_.Domain().Max()) + ",";
   if (planar) p += IgesNum(plane.zaxis.x) + "," + IgesNum(plane.zaxis.y) + "," + IgesNum(plane.zaxis.z);
-  else p += "0,0,0";
+  else p += IgesNum(0.0) + "," + IgesNum(0.0) + "," + IgesNum(0.0);  // reals, so each has a decimal point
   const std::string record = "126," + p + ";";
 
   std::ofstream out(path);

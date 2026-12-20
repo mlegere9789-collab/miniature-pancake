@@ -30,7 +30,8 @@
 //     parameters and the exact mid point (sqrt(2)/2, sqrt(2)/2);
 //  w6 coordinates are written with 15 significant digits: a line with coordinates 123456.789012345, -0.000123456789, 1e-7 reads back within 1e-14 relative;
 //  w7 the same curve gives the same bytes but for the date fields, and the written file loads back as a curve with the same control points and knots.
-// Clauses of Sq12InteropIgesUnitsAndRead: SaveIges with each of the nine units writes its flag and name (IN 1, MM 2, YARD 3, FT 4, MI 5, M 6, KM 7, MICRON 9, CM 10) and the file
+//  w6b magnitudes below 1e-13 are written as zero while 1e-13 and larger are kept; every real has a decimal point or an exponent (w4); the loaded curve is three dimensional and rational exactly when the file has non-unit weights;
+// Clauses of Sq12InteropIgesUnitsAndRead (also: a Global section whose first two fields are omitted uses the default delimiters, unit names are read with blanks on both sides, a units flag of blanks counts as missing): SaveIges with each of the nine units writes its flag and name (IN 1, MM 2, YARD 3, FT 4, MI 5, M 6, KM 7, MICRON 9, CM 10) and the file
 // loads in millimetres as the coordinates times 25.4, 1, 914.4, 304.8, 1609344, 1000, 1e6, 0.001, 10 with the declared unit reported; a unit without a flag (none, nanometres)
 // is refused; the default is millimetres; a target of none leaves the numbers; flags 0, 8, 11, 12, flag 3 with another name, and a missing flag are refused when converting
 // (with a message) and accepted with target none; foreign files: Hollerith strings with delimiters inside, D exponents, integers where reals go, spaces, CRLF, a record over
@@ -334,6 +335,12 @@ D8_EXTRA_TEST(Sq12InteropIgesWriteDecoded) {
     for (size_t i = 0; same && i < r.weights.size(); ++i) same = NearAbs(r.weights[i], c.weights[i], 1e-14);
     for (size_t i = 0; same && i < r.pts.size(); ++i) same = NearAbs(r.pts[i][0], c.pts[i][0], 1e-14) && NearAbs(r.pts[i][1], c.pts[i][1], 1e-14) && NearAbs(r.pts[i][2], c.pts[i][2], 1e-14);
     d8test::Check(same, ("iges w4: knots (full clamped form), weights and control points equal those of the curve" + tag).c_str());
+    {  // every real of the record (all fields after the four PROP flags) is written with a decimal point or an exponent (IGES reals; "2" would be an integer)
+      const std::vector<std::string> tk = Fields(Join(f.P), ',', ';');
+      bool reals = tk.size() > 7;
+      for (size_t i = 7; i < tk.size(); ++i) reals = reals && tk[i].find_first_of(".eEdD") != std::string::npos;
+      d8test::Check(reals, ("iges w4: every knot, weight, coordinate, range value and normal component has a decimal point or an exponent" + tag).c_str());
+    }
     d8test::Check(NearAbs(r.v0, c.knots[static_cast<size_t>(c.M)], 1e-14) && NearAbs(r.v1, c.knots[c.knots.size() - 1 - static_cast<size_t>(c.M)], 1e-14), ("iges w4: V0 and V1 are the ends of the parameter range" + tag).c_str());
     if (c.planar) d8test::Check(NearAbs(r.nx, 0, 1e-12) && NearAbs(r.ny, 0, 1e-12) && NearAbs(std::fabs(r.nz), 1, 1e-12), ("iges w5: a planar curve in z = 0 has the normal (0, 0, +-1)" + tag).c_str());
     else d8test::Check(r.nx == 0 && r.ny == 0 && r.nz == 0, ("iges w5: a non planar curve has the normal 0 0 0" + tag).c_str());
@@ -374,6 +381,13 @@ D8_EXTRA_TEST(Sq12InteropIgesWriteDecoded) {
       d8test::Check(NearRel(r.pts[0][0], 123456.789012345, 1e-14) && NearRel(r.pts[0][1], -0.000123456789, 1e-14) && NearRel(r.pts[0][2], 1e-7, 1e-14) && NearRel(r.pts[1][1], 7.25e5, 1e-14),
                     "iges w6: 15 significant digits: 123456.789012345 and -0.000123456789 read back within 1e-14 relative (nine digits would give 1e-9)");
     }
+    {  // magnitudes below 1e-13 are written as zero; 1e-13 itself and anything larger are kept
+      NurbsCurve tiny = MakeCurve(1, {{1e-13, 9.9e-14, -1e-13}, {-9.9e-14, 2.5e-13, 0.5}}, {}, {0, 1});
+      Result rt;
+      const Rec rr = Decode(Scan(Written(tiny, rt)));
+      d8test::Check(rr.ok && rr.pts.size() == 2 && NearRel(rr.pts[0][0], 1e-13, 1e-14) && rr.pts[0][1] == 0.0 && NearRel(rr.pts[0][2], -1e-13, 1e-14) && rr.pts[1][0] == 0.0 && NearRel(rr.pts[1][1], 2.5e-13, 1e-14) && rr.pts[1][2] == 0.5,
+                    "iges w6: coordinates of magnitude below 1e-13 are written as zero, 1e-13 and 2.5e-13 are kept");
+    }
     NurbsCurve back;
     const std::string path = TempPath("sq12_iges_rt.igs");
     sq8i::WriteFileBytes(path, text);
@@ -390,7 +404,8 @@ D8_EXTRA_TEST(Sq12InteropIgesWriteDecoded) {
     sq8i::WriteFileBytes(path, text);
     const bool ok = NurbsCurve::LoadIges(path, back) == Result::Ok;
     std::remove(path.c_str());
-    bool same = ok && back.raw().CVCount() == cs[ci].curve.raw().CVCount() && back.raw().Degree() == cs[ci].curve.raw().Degree() && back.raw().KnotCount() == cs[ci].curve.raw().KnotCount();
+    bool same = ok && back.raw().CVCount() == cs[ci].curve.raw().CVCount() && back.raw().Degree() == cs[ci].curve.raw().Degree() && back.raw().KnotCount() == cs[ci].curve.raw().KnotCount() &&
+                back.raw().Dimension() == 3 && back.raw().IsRational() == (ci == 1);
     for (int i = 0; same && i < back.raw().KnotCount(); ++i) same = NearAbs(back.raw().Knot(i), cs[ci].curve.raw().Knot(i), 1e-14);
     for (int i = 0; same && i < back.raw().CVCount(); ++i) {
       ON_4dPoint a, b;
@@ -497,6 +512,32 @@ D8_EXTRA_TEST(Sq12InteropIgesUnitsAndRead) {
     std::string err2;
     d8test::Check(!LoadIn(MakeIges(shortg, {{126, BezierRecord()}}), c2, UnitSystem::Millimeters, nullptr, &err2) && !err2.empty(), "iges u4: a Global section without parameter 14 is refused when converting");
     d8test::Check(LoadIn(MakeIges(shortg, {{126, BezierRecord()}}), c3, UnitSystem::None) && c3.raw().CVCount() == 4, "iges u4: and loads with target none");
+  }
+  // Omitted delimiter fields (the first two Global parameters empty: the defaults , and ;), a unit name padded on both sides, a blank units flag.
+  {
+    std::vector<std::string> gd = GFields("2", "2HMM");
+    gd[0] = "";
+    gd[1] = "";
+    NurbsCurve cd;
+    UnitSystem fud = UnitSystem::None;
+    d8test::Check(LoadIn(MakeIges(gd, {{126, BezierRecord()}}), cd, UnitSystem::Meters, &fud) && fud == UnitSystem::Millimeters && cd.raw().CVCount() == 4 && NearRel(cd.raw().CV(3)[0], 4e-3, 1e-12),
+                  "iges r2: a Global section whose first two fields are omitted uses the default delimiters , and ; and still gives the units");
+    NurbsCurve cp;
+    UnitSystem fup = UnitSystem::None;
+    d8test::Check(LoadIn(MakeIges(GFields("3", "6H yd   "), {{126, BezierRecord()}}), cp, UnitSystem::Millimeters, &fup) && fup == UnitSystem::Yards && NearRel(cp.raw().CV(3)[0], 4 * 914.4, 1e-12),
+                  "iges u3: flag 3 with the name ' yd   ' (blanks on both sides) is yards");
+    NurbsCurve cb;
+    std::string errb;
+    d8test::Check(!LoadIn(MakeIges(GFields("   ", "2HMM"), {{126, BezierRecord()}}), cb, UnitSystem::Millimeters, nullptr, &errb) && errb.find("no units flag") != std::string::npos,
+                  "iges u4: a units flag of blanks counts as missing (refused when converting, with the no-flag message)");
+    NurbsCurve cb2;
+    d8test::Check(LoadIn(MakeIges(GFields("   ", "2HMM"), {{126, BezierRecord()}}), cb2, UnitSystem::None) && cb2.raw().CVCount() == 4, "iges u4: and loads with target none");
+  }
+  // A blank (omitted) real field reads as zero: the z of the third control point is left empty.
+  {
+    NurbsCurve cz;
+    d8test::Check(LoadIn(MakeIges(GFields("2", "2HMM"), {{126, BezierRecord("0.,0.,0.,1.,2.,0.,3.,2.,,4.,0.,1.,")}}), cz, UnitSystem::None) && cz.raw().CVCount() == 4 && cz.raw().CV(2)[2] == 0.0 && NearAbs(cz.raw().CV(2)[0], 3, 1e-12) && NearAbs(cz.raw().CV(3)[2], 1, 1e-12),
+                  "iges r3: an omitted real field reads as zero and the fields after it keep their places");
   }
   // Structure refusals.
   {
