@@ -148,9 +148,11 @@ D8_EXTRA_TEST(Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens) {
   Chk(Rel(flux, os::LambertianEmitterLumens(100.0, 2.0), 1e-6), "emitter: the intensity pattern integrates over the hemisphere to the lumens");
 }
 
-// LIGHT-0015. Clauses: E = I cos / d^2 with I = Phi / 4 pi (1000 lm at 2 m is 19.8944 lx); doubling the distance quarters the illuminance at
+// LIGHT-0015 (point, sphere, disc and spot lights). Clauses: E = I cos / d^2 with I = Phi / 4 pi (1000 lm at 2 m is 19.8944 lx); doubling the distance quarters the illuminance at
 // every distance from 1 cm to 10 000 km (no cutoff radius: a cutoff would drop it to zero); the flux through a sphere of any radius equals the
-// lamp's flux (energy conservation, 4 pi d^2 E = Phi); the cosine law; nothing from behind the receiver.
+// lamp's flux (energy conservation, 4 pi d^2 E = Phi); the cosine law; nothing from behind the receiver; a sphere light is exactly pi L r^2 / d^2 (equal to a point
+// of its flux) from 0.5 m to 1000 km; a disc light on its axis is inverse square within r^2 / d^2; a spot light is I / d^2 on its axis (1000 lm in 60 degrees: 1187.95 cd) and
+// nothing outside its cone.
 D8_EXTRA_TEST(Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff) {
   const double phi = 1000.0;
   const double I = os::CandelaFromIsotropicLumens(phi);
@@ -168,6 +170,28 @@ D8_EXTRA_TEST(Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff) {
   Chk(os::IlluminanceFromPoint(I, 4.0, -0.3) == 0.0, "light: a receiver facing away gets nothing");
   Chk(Rel(os::IlluminanceFromPoint(2.0 * I, 4.0, 1.0), 2.0 * os::IlluminanceFromPoint(I, 4.0, 1.0), 1e-12), "light: proportional to the intensity");
   Chk(!Near(os::IlluminanceFromPoint(I, 8.0, 1.0), os::IlluminanceFromPoint(I, 4.0, 1.0) / 2.0, 1e-3), "light: negative control, 1/d falloff would halve it");
+  // a sphere light of luminance L and radius r is exactly pi L r^2 / d^2 beyond its surface, the same as a point of the same flux, with no cutoff
+  const double Ls = 5000.0, rs = 0.3;
+  for (double d : {0.5, 1.0, 10.0, 1.0e3, 1.0e6}) {
+    const double es = os::SphereLightIlluminance(Ls, rs, d), ep = os::IlluminanceFromPoint(os::CandelaFromIsotropicLumens(os::SphereLightFlux(Ls, rs)), d, 1.0);
+    Chk(Rel(es, kPi * Ls * rs * rs / (d * d), 1e-12) && Rel(es, ep, 1e-12), "light: the sphere light at " + std::to_string(d) + " m is pi L r^2 / d^2, equal to a point of the same flux");
+    Chk(Rel(os::SphereLightIlluminance(Ls, rs, 2.0 * d), 0.25 * es, 1e-12), "light: doubling the distance of the sphere light quarters the illuminance at " + std::to_string(d) + " m");
+  }
+  // a disc light of luminance L and radius r on its axis is pi L r^2 / (r^2 + d^2): inverse square far away (the error is r^2 / d^2), without cutoff
+  for (double d : {3.0, 30.0, 300.0, 3.0e4, 3.0e6}) {
+    const double ed = os::DiscLightIlluminance(Ls, rs, d), far = kPi * Ls * rs * rs / (d * d);
+    Chk(Rel(ed, far, 2.0 * rs * rs / (d * d)), "light: the disc light at " + std::to_string(d) + " m is inverse square within r^2 / d^2");
+    Chk(Rel(os::DiscLightIlluminance(Ls, rs, 2.0 * d), 0.25 * ed, 4.0 * rs * rs / (d * d)), "light: doubling the distance of the disc light quarters the illuminance at " + std::to_string(d) + " m");
+  }
+  // a spot light's axis: the lumens in a cone of 60 degrees give I = Phi / (2 pi (1 - cos 30 degrees)), then I / d^2 on the axis, and nothing outside the cone
+  const double spotI = os::CandelaFromLumens(1000.0, kPi / 3.0);
+  Chk(Rel(spotI, 1000.0 / (2.0 * kPi * (1.0 - std::cos(kPi / 6.0))), 1e-12), "light: 1000 lm in a 60 degree cone is 1187.95 cd");
+  Chk(Near(spotI, 1187.95, 0.01), "light: 1187.95 cd to the hundredth");
+  for (double d : {2.0, 20.0, 2.0e5}) {
+    Chk(Rel(os::IlluminanceFromPoint(spotI * os::SpotConeFalloff(0.0, 0.3, 0.5), d, 1.0), spotI / (d * d), 1e-12), "light: the spot light on its axis is I / d^2 at " + std::to_string(d) + " m");
+    Chk(Rel(os::IlluminanceFromPoint(spotI * os::SpotConeFalloff(0.0, 0.3, 0.5), 2.0 * d, 1.0), 0.25 * os::IlluminanceFromPoint(spotI, d, 1.0), 1e-12), "light: doubling the distance of the spot light quarters it at " + std::to_string(d) + " m");
+  }
+  Chk(os::IlluminanceFromPoint(spotI * os::SpotConeFalloff(0.6, 0.3, 0.5), 5.0, 1.0) == 0.0, "light: the spot light gives nothing outside its cone");
 }
 
 // LIGHT-0032. Clauses: the display value of a lit diffuse patch is proportional to the lamp's lumens at a fixed manual exposure (doubling gives
