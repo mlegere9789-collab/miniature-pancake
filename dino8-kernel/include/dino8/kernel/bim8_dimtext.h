@@ -4,7 +4,10 @@
 //
 // Linear text: measured value x DIMLFAC, rounded to the nearest multiple of DIMRND (0 = no rounding), written in the primary format with
 // DIMDEC decimals, zero suppression, then the prefix and suffix. Decimal zero suppression: DIMZIN bit 4 drops the leading zero before the
-// decimal point, bit 8 drops trailing zeros (and a bare point); the feet-and-inches bits 1 and 2 are not interpreted here.
+// decimal point, bit 8 drops trailing zeros (and a bare point). For engineering and architectural text the low two bits of DIMZIN (values 0 to 3) pick
+// which zero parts of the feet-and-inches text are written: 0 neither a zero feet part nor a zero inches part, 1 both, 2 the zero feet part only, 3 the zero
+// inches part only; if nothing is left the text is "0". DIMFRAC (0 horizontal stack, 1 diagonal stack, 2 not stacked) writes the fraction of architectural
+// and fractional text as the stacked-fraction code of the multiline text format (\Snum/den; or \Snum#den;) or as plain n/d.
 // Angular text uses DIMAUNIT and DIMADEC only: DIMLFAC, DIMRND, the prefix and suffix and the alternate units do not apply to angles.
 // Alternate units: the raw measurement x DIMALTF in the alternate format, with its own decimals, rounding, zero suppression, prefix and
 // suffix, written after the primary text (one space) or below it (new line).
@@ -27,6 +30,7 @@ struct DimTextStyle {
   double dimrnd = 0.0;       // rounding multiple, 0 = none
   double dimlfac = 1.0;      // measurement scale factor, never 0
   int dimzin = 0;            // 0..15
+  int dimfrac = 2;           // 0 horizontal stacked, 1 diagonal stacked, 2 not stacked (architectural and fractional units)
   std::string prefix, suffix;
   // angular units
   int dimaunit = 0;          // 0 decimal degrees, 1 degrees-minutes-seconds, 2 gradians, 3 radians
@@ -44,7 +48,7 @@ struct DimTextStyle {
 
 inline bool StyleValid(const DimTextStyle& s) {
   return s.dimlunit >= 1 && s.dimlunit <= 5 && s.dimdec >= 0 && s.dimdec <= 8 && s.dimrnd >= 0.0 && std::isfinite(s.dimrnd) && s.dimlfac != 0.0 && std::isfinite(s.dimlfac) &&
-         s.dimzin >= 0 && s.dimzin <= 15 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&
+         s.dimzin >= 0 && s.dimzin <= 15 && s.dimfrac >= 0 && s.dimfrac <= 2 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&
          s.dimaltd <= 8 && s.dimaltf > 0.0 && std::isfinite(s.dimaltf) && s.dimaltrnd >= 0.0 && std::isfinite(s.dimaltrnd) && s.dimaltz >= 0 && s.dimaltz <= 15;
 }
 
@@ -62,7 +66,40 @@ inline double RoundToMultiple(double v, double m) {
   return (q < 0 ? -std::floor(-q + 0.5) : std::floor(q + 0.5)) * m;
 }
 
-inline std::string Number(double v, int unit_code, int dec, int zin) {
+// Feet-and-inches zero suppression (DIMZIN 0 to 3) on text written as [-]F'-I" (engineering: I is decimal; architectural: I may end in " n/d").
+inline std::string SuppressFeetInchesZeros(const std::string& text, int zin) {
+  const size_t q = text.find('\'');
+  if (q == std::string::npos || text.size() < q + 3 || text[q + 1] != '-' || text.back() != '"') return text;
+  const std::string sign = text[0] == '-' ? "-" : "";
+  const std::string feet = text.substr(sign.size(), q - sign.size());
+  const std::string inches = text.substr(q + 2, text.size() - q - 3);
+  const bool zero_feet = feet == "0";
+  bool zero_inches = true;  // precisely zero: no digit 1 to 9 anywhere in the inches part
+  for (char c : inches)
+    if (c >= '1' && c <= '9') zero_inches = false;
+  const int mode = zin & 3;
+  const bool keep_feet = mode == 1 || mode == 2;
+  const bool keep_inches = mode == 1 || mode == 3;
+  const bool drop_feet = zero_feet && !keep_feet;
+  const bool drop_inches = zero_inches && !keep_inches;
+  if (drop_feet && drop_inches) return "0";
+  if (drop_feet) return sign + inches + "\"";
+  if (drop_inches) return sign + feet + "'";
+  return text;
+}
+
+// The fraction n/d of architectural or fractional text as a stacked-fraction code (dimfrac 0 horizontal, 1 diagonal) or left plain (2).
+inline std::string StackFraction(const std::string& text, int dimfrac) {
+  if (dimfrac == 2) return text;
+  const size_t slash = text.find('/');
+  if (slash == std::string::npos) return text;
+  size_t a = slash, b = slash + 1;
+  while (a > 0 && text[a - 1] >= '0' && text[a - 1] <= '9') --a;
+  while (b < text.size() && text[b] >= '0' && text[b] <= '9') ++b;
+  return text.substr(0, a) + "\\S" + text.substr(a, slash - a) + (dimfrac == 0 ? "/" : "#") + text.substr(slash + 1, b - slash - 1) + ";" + text.substr(b);
+}
+
+inline std::string Number(double v, int unit_code, int dec, int zin, int frac) {
   if (unit_code == 2) {
     char b[96];
     std::snprintf(b, sizeof b, "%.*f", dec, v);
@@ -81,21 +118,24 @@ inline std::string Number(double v, int unit_code, int dec, int zin) {
   cad2d::DrawingUnits u;
   u.lunits = unit_code;
   u.luprec = dec;
-  return cad2d::FormatLength(v, u);
+  std::string t = cad2d::FormatLength(v, u);
+  if (unit_code == 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);
+  if (unit_code == 4 || unit_code == 5) t = StackFraction(t, frac);
+  return t;
 }
 }  // namespace dimdetail
 
 // The primary text of a linear measurement.
 inline std::string LinearText(const DimTextStyle& s, double measured) {
   const double v = dimdetail::RoundToMultiple(measured * s.dimlfac, s.dimrnd);
-  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin) + s.suffix;
+  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;
 }
 
 // The alternate text of a linear measurement (empty when alternate units are off).
 inline std::string AlternateText(const DimTextStyle& s, double measured) {
   if (!s.dimalt) return std::string();
   const double v = dimdetail::RoundToMultiple(measured * s.dimaltf, s.dimaltrnd);
-  return s.altprefix + dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz) + s.altsuffix;
+  return s.altprefix + dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac) + s.altsuffix;
 }
 
 // The whole text of a linear dimension: primary, then the alternate after it (a space) or below it (a new line).
