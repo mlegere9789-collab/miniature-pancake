@@ -320,7 +320,7 @@ void AddSets() {
   {
     NodeDef d; d.name = "Simplify Tree"; d.nick = "Simplify"; d.category = "Sets"; d.subcategory = "Tree";
     d.description = "Removes the leading path indices that every branch shares ({0;0;0} and {0;0;1} become {0} and {1}); the items and their order are not changed. "
-                    "A tree with a single branch gets the path {0}. Branches that have nothing in common keep their paths, and a branch whose whole path is the shared prefix keeps its path.";
+                    "A tree with a single branch gets the path {0}. Branches that have nothing in common keep their paths, a branch whose whole path is the shared prefix keeps its path, and a branch with an empty path gets {0}.";
     d.inputs = {In("Tree", Kind::Any, Access::Tree)};
     d.outputs = {Out("Tree", Kind::Any)};
     d.eval = [](EvalContext& c) {
