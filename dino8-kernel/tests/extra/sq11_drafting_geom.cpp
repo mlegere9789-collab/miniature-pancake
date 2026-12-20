@@ -102,36 +102,42 @@ D8_EXTRA_TEST(Sq11DraftingSpiralAndHelix) {
   p = HelixPoints(d);
   d8test::Check(p.size() == 33 && NearV(p[32], {3, 1, 1}) && NearV(p[8], {1, 3, 1}), "an axis end equal to the centre gives a flat spiral");
 
-  // A slanted axis from (1,2,3) to (3,4,5): direction w = (1,1,1)/sqrt 3, height sqrt 12. Whatever the reference direction, every point of a 2-turn helix of radius 1 (1 to 3) lies at the
-  // distance r(t) = 1 + 2 t from the axis line, at the height 2 sqrt 3 t along it, the end is at the top radius 3 around the axis end (3,4,5) in the plane perpendicular to the axis, and the twist is right-handed about w for counter-clockwise (the cross
+  // Axes from the centre (1,2,3): slanted to (3,4,5) (direction (1,1,1)/sqrt 3, height sqrt 12), along +X to (6,2,3) (height 5) and along -X to (-4,2,3) (height 5; the two X axes need another
+  // reference direction than X itself). Whatever the reference direction, every point of a 2-turn helix of radius 1 (1 to 3) lies at the distance r(t) = 1 + 2 t from the axis line, at the
+  // height H t along it, the end is at the top radius 3 around the axis end in the plane perpendicular to the axis, and the twist is right-handed about the axis direction w for counter-clockwise (the cross
   // product of two neighbouring radial vectors points along +w) and left-handed for clockwise.
-  for (int cw = 0; cw < 2; ++cw) {
-    HelixSpec t;
-    t.centre = {1, 2, 3};
-    t.has_axis_end = true;
-    t.axis_end = {3, 4, 5};
-    t.base_size = 1;
-    t.top_size = 3;
-    t.turns = 2;
-    t.clockwise = cw == 1;
-    p = HelixPoints(t);
-    const V3 w{1 / std::sqrt(3.0), 1 / std::sqrt(3.0), 1 / std::sqrt(3.0)};
-    bool on = p.size() == 65;
-    for (size_t i = 0; on && i < p.size(); ++i) {
-      const double tt = static_cast<double>(i) / 64.0;
-      const V3 rel = p[i] - V3{1, 2, 3};
-      const double along = Dot(rel, w);
-      const V3 radial = rel - along * w;
-      on = Near(along, 2 * std::sqrt(3.0) * tt, 1e-9) && Near(Len(radial), 1 + 2 * tt, 1e-9);
-      if (on && i + 1 < p.size()) {
-        const V3 rel2 = p[i + 1] - V3{1, 2, 3};
-        const V3 radial2 = rel2 - Dot(rel2, w) * w;
-        const double turn = Dot(Cross(radial, radial2), w);
-        on = cw == 1 ? turn < 0 : turn > 0;
+  const V3 axis_ends[3] = {{3, 4, 5}, {6, 2, 3}, {-4, 2, 3}};
+  const double axis_heights[3] = {2 * std::sqrt(3.0), 5.0, 5.0};
+  for (int ai = 0; ai < 3; ++ai)
+    for (int cw = 0; cw < 2; ++cw) {
+      const V3 c0{1, 2, 3};
+      const V3 w = (1.0 / axis_heights[ai]) * (axis_ends[ai] - c0);
+      HelixSpec t;
+      t.centre = c0;
+      t.has_axis_end = true;
+      t.axis_end = axis_ends[ai];
+      t.base_size = 1;
+      t.top_size = 3;
+      t.turns = 2;
+      t.clockwise = cw == 1;
+      p = HelixPoints(t);
+      bool on = p.size() == 65;
+      for (size_t i = 0; on && i < p.size(); ++i) {
+        const double tt = static_cast<double>(i) / 64.0;
+        const V3 rel = p[i] - c0;
+        const double along = Dot(rel, w);
+        const V3 radial = rel - along * w;
+        on = Near(along, axis_heights[ai] * tt, 1e-9) && Near(Len(radial), 1 + 2 * tt, 1e-9);
+        if (on && i + 1 < p.size()) {
+          const V3 rel2 = p[i + 1] - c0;
+          const V3 radial2 = rel2 - Dot(rel2, w) * w;
+          const double turn = Dot(Cross(radial, radial2), w);
+          on = cw == 1 ? turn < 0 : turn > 0;
+        }
       }
+      d8test::Check(on && Near(Len(p[64] - axis_ends[ai]), 3.0, 1e-9) && Near(Dot(p[64] - axis_ends[ai], w), 0.0, 1e-9),
+                    (std::string("axis ") + std::to_string(ai) + (cw == 1 ? ", clockwise: on the closed form, left-handed" : ", counter-clockwise: on the closed form, right-handed")).c_str());
     }
-    d8test::Check(on && Near(Len(p[64] - V3{3, 4, 5}), 3.0, 1e-9) && Near(Dot(p[64] - V3{3, 4, 5}, w), 0.0, 1e-9), cw == 1 ? "slanted axis, clockwise: on the closed form, left-handed" : "slanted axis, counter-clockwise: on the closed form, right-handed");
-  }
 
   HelixSpec e;
   e.base_size = 2;
@@ -179,14 +185,16 @@ D8_EXTRA_TEST(Sq11DraftingSpiralAndHelix) {
   f.top_size = 1;
   f.by_turn_height = true;
   f.turn_height = 0;
-  d8test::Check(HelixPoints(f).empty(), "turn height 0 refused");
+  std::string herr;
+  d8test::Check(HelixPoints(f, &herr).empty() && herr == "the turn height must be positive", "turn height 0 refused with its reason");
   f.turn_height = 1;
   f.height = 501;
   d8test::Check(HelixPoints(f).empty(), "501 turns from a turn height refused");
   f.height = 500;
   d8test::Check(HelixPoints(f).size() == 16001, "500 turns from a turn height accepted");
   f.height = 0;
-  d8test::Check(HelixPoints(f).empty(), "a turn height needs a height");
+  herr.clear();
+  d8test::Check(HelixPoints(f, &herr).empty() && herr == "a turn height needs a height", "a turn height needs a height, refused with its reason");
 }
 
 // D8-AUTOCAD-MODIFY-0042: "Create nonassociative 3D rectangular arrays (rows, columns, levels) or polar arrays about an axis through two points,
@@ -248,7 +256,8 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
   err.clear();
   d8test::Check(ArrayRect3d(seg, bad, &err).empty() && !err.empty(), "-1 levels refused with a message");
   bad.levels = 1;
-  d8test::Check(ArrayRect3d(Selection{}, bad).empty(), "an empty selection is refused");
+  err.clear();
+  d8test::Check(ArrayRect3d(Selection{}, bad, &err).empty() && err == "nothing selected", "an empty selection is refused with its reason");
   d8test::Check(ArrayRect3d(seg, bad).size() == 1, "1 x 1 x 1 is the original alone");
 
   ArrayPolar3dSpec p;
@@ -291,7 +300,8 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
   e.a = {0, 0, 0};
   e.b = {0, 0, 1};
   e.count = 0;
-  d8test::Check(ArrayPolar3d(pt, e).empty(), "count 0 refused");
+  err.clear();
+  d8test::Check(ArrayPolar3d(pt, e, &err).empty() && err == "the item count must be at least 1", "count 0 refused with its reason");
   e.count = 3;
   e.angle_deg = 0;
   d8test::Check(ArrayPolar3d(pt, e).empty(), "angle 0 with 3 items refused");
@@ -299,7 +309,22 @@ D8_EXTRA_TEST(Sq11DraftingArray3d) {
   e.b = e.a;
   d8test::Check(ArrayPolar3d(pt, e, &err).empty() && !err.empty(), "equal axis points refused");
   e.b = {0, 0, 1};
-  d8test::Check(ArrayPolar3d(Selection{}, e).empty(), "an empty polar selection is refused");
+  err.clear();
+  d8test::Check(ArrayPolar3d(Selection{}, e, &err).empty() && err == "nothing selected", "an empty polar selection is refused with its reason");
+  // A selection whose first point is not the lowest corner of its box: S = (2,1,1), (0,3,-1), box centre (1,2,0), 2 items over 360 degrees (step 180) about the Z axis through
+  // the origin: the centre goes to (-1,-2,0), so a non-rotating copy is S moved by (-2,-4,0): (0,-3,1), (-2,-1,-1); a rotating copy is S turned 180 degrees about Z: (-2,-1,1), (0,-3,-1).
+  ArrayPolar3dSpec h;
+  h.a = {0, 0, 0};
+  h.b = {0, 0, 1};
+  h.count = 2;
+  h.angle_deg = 360;
+  const Selection s3{{2, 1, 1}, {0, 3, -1}};
+  h.rotate = false;
+  q = ArrayPolar3d(s3, h);
+  d8test::Check(q.size() == 2 && NearV(q[0][0], {2, 1, 1}) && NearV(q[1][0], {0, -3, 1}) && NearV(q[1][1], {-2, -1, -1}), "non-rotating copy of a selection whose first point is not the box corner");
+  h.rotate = true;
+  q = ArrayPolar3d(s3, h);
+  d8test::Check(q.size() == 2 && NearV(q[1][0], {-2, -1, 1}) && NearV(q[1][1], {0, -3, -1}), "rotating copy of the same selection");
 }
 
 // D8-AUTOCAD-SYSVAR-0012: "The program must keep the default offset distance in OFFSETDIST (real, not saved, initial -1 where any negative value
@@ -325,7 +350,7 @@ D8_EXTRA_TEST(Sq11DraftingOffsetGapTypes) {
   d8test::Check(OffsetOpenPolyline(L, 2, -1, 0, o) && o.size() == 3 && NearP(o[0].p, {0, -2}) && NearP(o[1].p, {12, -2}) && NearP(o[2].p, {12, 10}) && o[1].bulge == 0, "right by 2, extended corner");
   d8test::Check(OffsetOpenPolyline(L, 2, -1, 1, o) && o.size() == 4 && NearP(o[0].p, {0, -2}) && NearP(o[1].p, {10, -2}) && Near(o[1].bulge, 0.41421356237309503, 1e-12) && NearP(o[2].p, {12, 0}) &&
                  NearP(o[3].p, {12, 10}) && o[0].bulge == 0 && o[2].bulge == 0, "right by 2, filleted corner");
-  d8test::Check(OffsetOpenPolyline(L, 2, -1, 2, o) && o.size() == 4 && NearP(o[1].p, {10, -2}) && NearP(o[2].p, {12, 0}) && o[1].bulge == 0 && NearP(o[3].p, {12, 10}), "right by 2, chamfered corner");
+  d8test::Check(OffsetOpenPolyline(L, 2, -1, 2, o) && o.size() == 4 && NearP(o[1].p, {10, -2}) && NearP(o[2].p, {12, 0}) && o[0].bulge == 0 && o[1].bulge == 0 && o[2].bulge == 0 && o[3].bulge == 0 && NearP(o[3].p, {12, 10}), "right by 2, chamfered corner, straight edges");
   for (int g = 0; g < 3; ++g) {
     d8test::Check(OffsetOpenPolyline(L, 2, 1, g, o) && o.size() == 3 && NearP(o[0].p, {0, 2}) && NearP(o[1].p, {8, 2}) && NearP(o[2].p, {8, 10}), ("left by 2, inside corner, gap type " + std::to_string(g)).c_str());
   }
@@ -347,6 +372,9 @@ D8_EXTRA_TEST(Sq11DraftingOffsetGapTypes) {
   d8test::Check(OffsetOpenPolyline(S, 2, -1, 2, o) && o.size() == 5 && NearP(o[1].p, {10, -2}) && NearP(o[2].p, {12, 0}) && NearP(o[3].p, {12, 8}) && NearP(o[4].p, {20, 8}), "S shape: an outside and an inside corner");
   const std::vector<P2> C{{0, 0}, {5, 0}, {10, 0}};
   d8test::Check(OffsetOpenPolyline(C, 1, 1, 0, o) && o.size() == 3 && NearP(o[0].p, {0, 1}) && NearP(o[1].p, {5, 1}) && NearP(o[2].p, {10, 1}), "collinear segments");
+  // A collinear corner followed by a turn: (0,0), (5,0), (10,0), (10,10) offset right by 2 with extended corners: (0,-2), (5,-2), (12,-2), (12,10).
+  const std::vector<P2> CT{{0, 0}, {5, 0}, {10, 0}, {10, 10}};
+  d8test::Check(OffsetOpenPolyline(CT, 2, -1, 0, o) && o.size() == 4 && NearP(o[0].p, {0, -2}) && NearP(o[1].p, {5, -2}) && NearP(o[2].p, {12, -2}) && NearP(o[3].p, {12, 10}), "a collinear corner followed by a turn");
   const std::vector<P2> Rev{{0, 0}, {10, 0}, {0, 0}};
   d8test::Check(!OffsetOpenPolyline(Rev, 1, 1, 0, o), "a reversal is refused");
   d8test::Check(!OffsetOpenPolyline({{0, 0}, {0, 0}, {5, 0}}, 1, 1, 0, o), "a zero-length segment is refused");
@@ -363,6 +391,12 @@ D8_EXTRA_TEST(Sq11DraftingOffsetGapTypes) {
   d8test::Check(NearestSegmentOffset(L, {5, 0}, dist, side) && Near(dist, 0) && side == 0, "through (5,0): on the line");
   d8test::Check(NearestSegmentOffset(L, {-3, 0}, dist, side) && Near(dist, 3), "beyond the start: distance to the end point");
   d8test::Check(!NearestSegmentOffset({{0, 0}}, {1, 1}, dist, side), "one point has no segment");
+  // One diagonal segment (2,3) to (6,7) lies on y = x + 1. From q = (2,7) the foot of the perpendicular is (4,5), distance sqrt 8 = 2.8284271247461903, q is on the left (+1);
+  // from q = (6,3) the same distance on the right (-1); from (7,9) the nearest point is the end (6,7): distance sqrt 5 = 2.23606797749979 (the projection parameter is clamped).
+  const std::vector<P2> D{{2, 3}, {6, 7}};
+  d8test::Check(NearestSegmentOffset(D, {2, 7}, dist, side) && Near(dist, 2.8284271247461903) && side == 1, "a single diagonal segment, q on the left");
+  d8test::Check(NearestSegmentOffset(D, {6, 3}, dist, side) && Near(dist, 2.8284271247461903) && side == -1, "a single diagonal segment, q on the right");
+  d8test::Check(NearestSegmentOffset(D, {7, 9}, dist, side) && Near(dist, 2.23606797749979) && side == 1, "beyond the end of a diagonal segment");
   sv::Store s(false);
   d8test::Check(Near(s.Num("OFFSETDIST"), -1) && Near(sv::Store(true).Num("OFFSETDIST"), -1), "OFFSETDIST starts at -1");
   d8test::Check(Near(ResolveOffsetDistance(s, 3.5), 3.5), "-1: through the point");
@@ -406,6 +440,10 @@ D8_EXTRA_TEST(Sq11DraftingMirrtext) {
   d8test::Check(NearP(m2.pos, {2, 3}) && Near(m2.angle_deg, 60) && m2.mirrored, "the line given backwards is the same line");
   m = MirrorText({{3, 2}, 350, false}, {0, 0}, {1, 0}, 1);
   d8test::Check(Near(m.angle_deg, 10) && m.mirrored, "direction 350 about the X axis becomes 10");
+  // A mirror line of direction phi = -179 degrees (through the origin and (cos 181, sin 181) = (-cos 1, -sin 1)) and a text of direction 20: 2 phi - 20 = -378, which is 342 once wrapped
+  // into 0..360 (a wrap that only adds 360 once would leave -18).
+  m = MirrorText({{3, 2}, 20, false}, {0, 0}, {-0.9998476951563913, -0.01745240643728351}, 1);
+  d8test::Check(Near(m.angle_deg, 342, 1e-9) && m.mirrored, "direction 20 about a line at -179 degrees is 2 phi - 20 = -378, wrapped to 342");
   const TextFrame back = MirrorText(MirrorText(t30, {0, 0}, {1, 1}, 1), {0, 0}, {1, 1}, 1);
   d8test::Check(NearP(back.pos, t30.pos) && Near(back.angle_deg, 30) && !back.mirrored, "mirroring twice returns the text");
   m = MirrorText({{3, 2}, 0, true}, {0, 0}, {0, 1}, 1);
@@ -460,6 +498,24 @@ D8_EXTRA_TEST(Sq11DraftingDimassoc) {
   d8test::Check(Near(doc.dims[0].measured, 8) && Near(doc.dims[1].measured, 12), "moving an unrelated point changes nothing");
   MoveDocPoint(doc, 0, {-2, 0});
   d8test::Check(Near(doc.dims[0].measured, 8) && Near(doc.dims[1].measured, 14), "moving P0: the tied dimension reads 14");
+  d8test::Check(Near(doc.dims[0].line_y, 4) && Near(doc.dims[1].line_y, 4), "the dimension line height 4 is kept");
+  // A dimension between P1 = (8,0) and P2 = (3,3), line height 7, measuring |3 - 8| = 5, tied to P1 and P2 only: moving P0 leaves it, P1 to (10,0) makes it 7, P2 to (1,3) makes it 9;
+  // the plain one made at the same time stays 5.
+  DimDoc d2;
+  d2.points = {{0, 0}, {8, 0}, {3, 3}};
+  s.SetNumber("DIMASSOC", 2);
+  CreateLinearDimension(s, d2, 1, 2, 7);
+  s.SetNumber("DIMASSOC", 1);
+  CreateLinearDimension(s, d2, 1, 2, 7);
+  d8test::Check(d2.dims.size() == 2 && d2.dims[0].associative && d2.dims[0].i0 == 1 && d2.dims[0].i1 == 2 && Near(d2.dims[0].measured, 5) && Near(d2.dims[0].line_y, 7) && !d2.dims[1].associative && Near(d2.dims[1].measured, 5) &&
+                    Near(d2.dims[1].line_y, 7),
+                "a dimension between P1 and P2 measures 5 and keeps its tie, its height and its kind");
+  MoveDocPoint(d2, 0, {-5, 0});
+  d8test::Check(Near(d2.dims[0].measured, 5), "moving P0 does not touch a dimension between P1 and P2");
+  MoveDocPoint(d2, 1, {10, 0});
+  d8test::Check(Near(d2.dims[0].measured, 7) && Near(d2.dims[1].measured, 5), "moving P1 to x = 10: the tied one reads 7, the plain one 5");
+  MoveDocPoint(d2, 2, {1, 3});
+  d8test::Check(Near(d2.dims[0].measured, 9) && Near(d2.dims[1].measured, 5), "moving P2 to x = 1: the tied one reads 9, the plain one 5");
 }
 
 // D8-AUTOCAD-CENSUS-0487: "Dino 8 provides the POLYSIDES system variable, which holds or controls: default number of polygon sides."

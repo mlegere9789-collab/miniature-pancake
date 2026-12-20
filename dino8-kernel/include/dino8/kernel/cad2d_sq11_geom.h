@@ -352,11 +352,11 @@ inline bool ParseAngleInput(const std::string& text, const DrawingUnits& u, doub
       double m = 0;
       if (!number(m) || i >= t.size() || t[i] != '\'') return false;
       ++i;
-      deg += (a < 0 ? -m : m) / 60.0;
+      deg += (std::signbit(a) ? -m : m) / 60.0;
       if (i < t.size()) {
         double sec = 0;
         if (!number(sec) || i + 1 != t.size() || t[i] != '"') return false;
-        deg += (a < 0 ? -sec : sec) / 3600.0;
+        deg += (std::signbit(a) ? -sec : sec) / 3600.0;
       }
     }
   } else {

@@ -44,6 +44,7 @@ D8_EXTRA_TEST(Sq11DraftingAngleInputAndRotate) {
   d8test::Check(Typed("45", u, Deg(45)) && Typed("45d", u, Deg(45)) && Typed("-30", u, Deg(-30)) && Typed("0", u, 0.0), "degrees");
   d8test::Check(Typed("100g", u, Deg(90)) && Typed("400g", u, Deg(360)) && Typed("-50G", u, Deg(-45)), "grads");
   d8test::Check(Typed("1.5r", u, 1.5) && Typed("1.5R", u, 1.5) && Typed("3.141592653589793r", u, kPiV), "radians");
+  d8test::Check(Typed("-45d30'15\"", u, Deg(-(45 + 30.0 / 60 + 15.0 / 3600))) && Typed("-0d0'30\"", u, Deg(-30.0 / 3600)) && Typed("-12d30'", u, Deg(-12.5)) && Typed("-0d30'", u, Deg(-0.5)), "negative degrees minutes seconds: all three parts carry the sign");
   d8test::Check(Typed("45d30'", u, Deg(45.5)) && Typed("45d30'15\"", u, Deg(45 + 30.0 / 60 + 15.0 / 3600)) && Typed("-45d30'", u, Deg(-45.5)) && Typed("0d30'", u, Deg(0.5)) && Typed("12d0'30.5\"", u, Deg(12 + 30.5 / 3600)), "degrees minutes seconds");
   DrawingUnits g = u;
   g.aunits = 2;
@@ -108,6 +109,11 @@ D8_EXTRA_TEST(Sq11DraftingAngleInputAndRotate) {
     out = RotatePoints({{2, 0}}, {1, 0}, a, false);
     d8test::Check(Near(out[0][0].x, 1, 1e-12) && Near(out[0][0].y, 1, 1e-12), (std::string("typed ") + t + " turns (2,0) to (1,1)").c_str());
   }
+  // (3,4) about (1,2) by 60 degrees (typed "60"): the offset (2,2) has length 2 sqrt 2 and direction 45, after the turn direction 105: 2 sqrt 2 (cos 105, sin 105) = (-0.7320508075688772, 2.732050807568877),
+  // so the point goes to (0.2679491924311228, 4.732050807568877); the same turn typed in grads "66.66666666666667g" gives the same point.
+  ParseAngleInput("60", u, a);
+  out = RotatePoints({{3, 4}}, {1, 2}, a, false);
+  d8test::Check(Near(out[0][0].x, 0.2679491924311228, 1e-12) && Near(out[0][0].y, 4.732050807568877, 1e-12), "(3,4) about (1,2) by 60 degrees");
   out = RotatePoints({{1, 0}, {0, 1}}, {0, 0}, Deg(90), false);
   d8test::Check(out.size() == 1 && out[0].size() == 2 && Near(out[0][0].x, 0) && Near(out[0][0].y, 1) && Near(out[0][1].x, -1) && Near(out[0][1].y, 0), "two points by 90 about the origin");
   out = RotatePoints({{1, 0}, {0, 1}}, {0, 0}, Deg(90), true);

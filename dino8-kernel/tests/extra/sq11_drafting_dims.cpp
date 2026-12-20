@@ -96,6 +96,10 @@ D8_EXTRA_TEST(Sq11DraftingDimZinFeetInches) {
   d8test::Check(LinearText(z13, 6.5) == "0'-6 1/2\"" && LinearText(z13, 12.0) == "1'-0\"", "dimzin 13 acts as 1 on architectural text");
   DimTextStyle z12 = Arch(2, 12);
   d8test::Check(LinearText(z12, 6.5) == "6 1/2\"", "dimzin 12 acts as 0 on architectural text");
+  // Text that is not in the feet-and-inches form is left exactly as it is, whatever DIMZIN says: no foot mark, no dash after it, no closing inch mark, empty text.
+  const char* odd[] = {"", "6.50", "-6.50\"", "5'", "5'6\"", "5'-6", "-6'"};
+  for (const char* t : odd)
+    for (int z = 0; z < 4; ++z) d8test::Check(dimdetail::SuppressFeetInchesZeros(t, z) == t, (std::string("text '") + t + "' is not feet-and-inches: unchanged for DIMZIN " + std::to_string(z)).c_str());
 }
 
 // D8-AUTOCAD-CENSUS-0303: "Dino 8 provides the DIMLUNIT system variable, which holds or controls: unit format of linear dimensions."
