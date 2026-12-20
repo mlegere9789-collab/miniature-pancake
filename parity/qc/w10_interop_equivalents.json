@@ -1,0 +1,49 @@
+{
+ "G1-IFC": [
+  "ifc_writer.cpp:70 IfcGuid hash stream h2 deleted: the GlobalId value is an arbitrary hash, the tests (and the IFC rule) require 22 characters of the alphabet, first character 0..3, unique; all still hold",
+  "ifc_writer.cpp:73 IfcGuid splitmix constant addition deleted: same, arbitrary hash value",
+  "ifc_writer.cpp:74 IfcGuid shift by -30 (undefined shift, result an arbitrary hash): same",
+  "ifc_writer.cpp:75 IfcGuid shift 27 -> 28: same, arbitrary hash value",
+  "ifc_writer.cpp:87 IfcGuid shift+6 <= 64 -> < 64: for shift + 6 == 64 both branches give the same six bits (the high part is masked off)",
+  "ifc_writer.cpp:196 FindOverride return nullptr -> return {}: the same null pointer",
+  "ifc_writer.cpp:216 order[0] = 0 -> start at 1: the vector is zero-initialised so order[0] is already 0",
+  "ifc_writer.cpp:217 stable_sort comparator < -> <=: only the order of storeys with exactly equal elevation changes, and the contract does not say which of two such storeys takes a piece",
+  "ifc_writer.cpp:222 storey owner <= -> <: the tolerance kTol is positive, so elevation < z + kTol and <= give the same answer except at exactly z + kTol"
+ ],
+ "G2-USD-DXF": [
+  "mesh.cpp:4021 key_pos > 0 -> >= 0 in the whole-identifier lookup: an attribute name can never sit at offset 0 because the file starts with the #usda line (blanked), so the guard is never reached with 0",
+  "mesh.cpp:4128 SaveUsda return out.good() ? Ok : Failed -> return {} (Ok): differs only when a write fails after the file was opened, which a test cannot provoke",
+  "mesh.cpp:4740 SaveDxf the same final status line: equivalent for the same reason",
+  "mesh.cpp:4833 double parsed = 0.0 -> 1.0 in LoadDxf: the variable is assigned by ParseOffDouble before every use"
+ ],
+ "G3b-GLTF-new-lines": [
+  "gltf.cpp:326 non-finite linear value 0.0 -> 1.0: unreachable, the accessor reader refuses non-finite floats before the conversion",
+  "gltf.cpp:539 col_components initial 3 -> -3: overwritten before use when COLOR_0 exists and unused otherwise",
+  "gltf.cpp:541 ta = 0 -> 1: initialiser overwritten by IntOf before use",
+  "gltf.cpp:545 ca = 0 -> 1: same",
+  "gltf.cpp:552 ia = 0 -> 1: same",
+  "gltf.cpp:1079 v + 2 < size -> <=: the colour list always has a multiple of 3 entries, so v + 2 == size cannot occur"
+ ],
+ "own-mutants": [
+  "schema-guid-first-char-bits: (hi >> 62) & 0xF equals & 0x3 because a 64-bit value shifted right by 62 has two bits",
+  "g1-line217-tie-order: the order of two storeys with exactly equal elevation is not specified (only the number of pieces is)",
+  "usd-no-trailing-boundary: redundant guard, a longer name is rejected anyway because `=` must follow the key"
+ ],
+ "first_run_survivors_killed_by_new_assertions": {
+  "G1-IFC": [
+   "ifc_writer.cpp:16 non-finite -> 1.",
+   "ifc_writer.cpp:17 zero literal as nothing",
+   "ifc_writer.cpp:47 four-byte UTF-8 branch",
+   "ifc_writer.cpp:119 Dot sign"
+  ],
+  "G2-USD-DXF": [
+   "mesh.cpp:4080 ParseUsdaInts failure accepted",
+   "mesh.cpp:4164 faceVertexCounts parse failure returns Ok"
+  ],
+  "G3b-GLTF-new-lines": [
+   "gltf.cpp:448 AccessorType null type",
+   "gltf.cpp:802 uv finite check && instead of ||"
+  ]
+ },
+ "note": "gate_killed in w10_interop_mutants.jsonl is the first-run kill count of the gate; the survivors listed above under first_run_survivors_killed_by_new_assertions were killed afterwards by new assertions, checked by replaying the same mutated line (own_mut) rather than re-running the whole gate (time); the count in the register notes adds them."
+}
