@@ -110,4 +110,30 @@ bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std
 bool EncodeBmp(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out,
                 std::string& error);
 
+// Truevision TGA (version 2.0 layout). EncodeTga writes an RGB buffer (top-down rows, 3 bytes per pixel) as an uncompressed true-colour file: the 18-byte
+// header (no image id, no colour map, image type 2, origin 0 0, width and height as 16-bit little endian, 24 bits per pixel, image descriptor 0x20 = rows
+// stored top to bottom, no alpha bits), then the pixels as b g r, then the 26-byte footer (extension and developer area offsets 0 and the signature
+// "TRUEVISION-XFILE." + NUL). A width or height of 0 or above 65535, or a buffer shorter than width * height * 3, is refused.
+bool EncodeTga(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out, std::string& error);
+// Reads a TGA file from memory / disk into top-down RGBA: image types 2 (true colour: 16 bit A1R5G5B5, 24 and 32 bit b g r [a]) and 3 (gray, 8 bit), and their
+// run-length coded types 10 and 11, an image id and a colour map before the pixels are skipped, the origin bits of the image descriptor are honoured (bit 5 set =
+// top row first, clear = bottom row first; bit 4 set = right to left). 32-bit pixels take their alpha from the fourth byte when the descriptor says 8 alpha bits,
+// else they are opaque; 16-bit pixels take bit 15 as alpha when the descriptor says 1 alpha bit. Colour-mapped types (1, 9), other types, other depths, a
+// width or height of 0, truncated pixel data and a run-length packet that runs past the last pixel are refused with a message.
+bool DecodeTga(const std::vector<unsigned char>& data, Image& out, std::string& error);
+bool LoadImageTga(const std::string& path, Image& out, std::string& error);
+
+// TIFF 6.0 baseline. EncodeTiff writes an RGB buffer (top-down rows, 3 bytes per pixel) as a little-endian, uncompressed, 8-bit RGB file with one strip: the header
+// "II" 42 and the offset 8 of the one image file directory, whose 12 entries (ImageWidth, ImageLength, BitsPerSample 8 8 8, Compression 1, PhotometricInterpretation 2,
+// StripOffsets, SamplesPerPixel 3, RowsPerStrip = height, StripByteCounts, XResolution 72/1, YResolution 72/1, ResolutionUnit 2 = inch) are sorted by tag, then the
+// BitsPerSample array, the two rationals and the pixels (starting at byte 180). A width or height of 0 or a buffer shorter than width * height * 3 is refused.
+bool EncodeTiff(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out, std::string& error);
+// Reads a TIFF from memory / disk into top-down RGBA: either byte order ("II" or "MM", version 42), the first image file directory only, 8 bits per sample, gray
+// (PhotometricInterpretation 0 = white is zero, 1 = black is zero; one sample), RGB (2; 3 samples, or 4 where the fourth is alpha), chunky planar configuration,
+// no predictor, orientation 1 (top left), compression 1 (none) or 32773 (PackBits), any number of strips (RowsPerStrip, StripOffsets, StripByteCounts as SHORT or
+// LONG, inline or by offset). Anything else (tiles, LZW or other compressions, planar data, palettes, 16-bit or floating samples, BigTIFF, other orientations), an
+// offset or strip that lies outside the file and data that is too short are refused with a message.
+bool DecodeTiff(const std::vector<unsigned char>& data, Image& out, std::string& error);
+bool LoadImageTiff(const std::string& path, Image& out, std::string& error);
+
 }  // namespace dino8::app
