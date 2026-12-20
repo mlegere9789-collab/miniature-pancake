@@ -119,7 +119,6 @@ inline bool CanonicalColor(const std::string& in, std::string& out) {
   for (int k = 0; k < 3; ++k) {
     const size_t comma = t.find(',', pos);
     const std::string part = t.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
-    if (k < 2 && comma == std::string::npos) return false;
     if (k == 2 && comma != std::string::npos) return false;
     if (!ParseInt(part, c[k]) || c[k] < 0 || c[k] > 255) return false;
     pos = comma == std::string::npos ? t.size() : comma + 1;
@@ -252,7 +251,7 @@ inline const Def* Find(const std::string& name) {
 // ---------------------------------------------------------------------------------------------------------------------------
 class Store {
  public:
-  explicit Store(bool metric = false) : metric_(metric) {}
+  explicit Store(bool metric) : metric_(metric) {}
   bool Metric() const { return metric_; }
 
   int CurrentViewport() const { return cvport_; }

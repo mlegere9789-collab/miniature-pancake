@@ -374,6 +374,7 @@ D8_EXTRA_TEST(Sq9DraftingLastResultVariables) {
   {
     sv::Store s(false);
     const char* names[4] = {"DISTANCE", "AREA", "PERIMETER", "LASTANGLE"};
+    d8test::Check(s.Num("DISTANCE") == 0 && s.Num("AREA") == 0 && s.Num("PERIMETER") == 0 && s.Num("LASTANGLE") == 0, "DISTANCE, AREA, PERIMETER and LASTANGLE are 0 until a command sets them");
     for (const char* n : names) d8test::Check(s.SetNumber(n, 1) == sv::Res::ReadOnly && s.SetText(n, "1") == sv::Res::ReadOnly, (std::string(n) + " is read-only").c_str());
     sv::RecordMeasurement(s, sv::MeasureCommand::Dist, 5, 99, 98);
     d8test::Check(s.Num("DISTANCE") == 5 && s.Num("AREA") == 0 && s.Num("PERIMETER") == 0, "DIST sets DISTANCE only");

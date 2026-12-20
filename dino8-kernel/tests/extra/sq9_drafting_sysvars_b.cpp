@@ -228,6 +228,12 @@ D8_EXTRA_TEST(Sq9DraftingTransparency) {
                   ("transparency object " + std::to_string(r.obj) + " layer " + std::to_string(r.layer) + " insert " + std::to_string(r.insert) + " shows " + std::to_string(r.shown)).c_str());
   sv::Store s(false);
   d8test::Check(s.Num("CETRANSPARENCY") == -1 && sv::NewObject(s).transparency == -1, "new objects are ByLayer when CETRANSPARENCY has not been set");
+  for (int v = -4; v <= 92; ++v) {
+    sv::Store t(false);
+    const bool want = v == -1 || v == -2 || (v >= 0 && v <= 90);
+    const bool ok = t.SetNumber("CETRANSPARENCY", v) == sv::Res::Ok;
+    d8test::Check(ok == want && sv::NewObject(t).transparency == (ok ? v : -1), ("new-object transparency " + std::to_string(v) + (want ? " accepted" : " refused")).c_str());
+  }
   d8test::Check(s.SetNumber("CETRANSPARENCY", 0) == sv::Res::Ok && s.SetNumber("CETRANSPARENCY", 90) == sv::Res::Ok && sv::NewObject(s).transparency == 90, "CETRANSPARENCY 0 and 90 are accepted and the new object takes 90");
   d8test::Check(s.SetNumber("CETRANSPARENCY", 91) == sv::Res::OutOfRange && s.SetNumber("CETRANSPARENCY", -3) == sv::Res::OutOfRange && sv::NewObject(s).transparency == 90, "91 and -3 are refused; the new object still takes 90");
   d8test::Check(s.SetNumber("CETRANSPARENCY", -2) == sv::Res::Ok && sv::NewObject(s).transparency == -2, "ByBlock (-2) is accepted for new objects");
