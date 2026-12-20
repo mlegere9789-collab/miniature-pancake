@@ -183,21 +183,10 @@ std::optional<SnapHit> SnapToMidpoints(const std::vector<NurbsCurve>& curves, Po
       } else if (ToArc(seg.shape, a)) {
         p = OnCircle(a, a.a0 + 0.5 * a.sweep);
       } else {
-        // Halfway along the length: chord lengths over 2000 equal parameter steps, then the parameter interpolated at half the total.
-        const int steps = 2000;
-        std::vector<double> acc(steps + 1, 0.0);
-        Point3d prev = curves[i].PointAt(seg.t0);
-        for (int n = 1; n <= steps; ++n) {
-          const Point3d cur = curves[i].PointAt(seg.t0 + (seg.t1 - seg.t0) * n / steps);
-          acc[n] = acc[n - 1] + Dist(prev, cur);
-          prev = cur;
-        }
-        const double half = 0.5 * acc[steps];
-        int n = 1;
-        while (n < steps && acc[n] < half) ++n;
-        const double span = acc[n] - acc[n - 1];
-        const double frac = span > 0.0 ? (half - acc[n - 1]) / span : 0.0;
-        p = curves[i].PointAt(seg.t0 + (seg.t1 - seg.t0) * (n - 1 + frac) / steps);
+        // Halfway along the length of the piece: trim a copy to the segment and ask for the parameter at half its length.
+        NurbsCurve piece = curves[i];
+        if (piece.Trim(seg.t0, seg.t1) != Result::Ok) continue;
+        p = piece.PointAt(piece.ParameterAtArcLength(0.5 * piece.LengthToTolerance(1e-10), 1e-10));
       }
       c.push_back({p, Dist(p, cursor), static_cast<int>(i), static_cast<int>(s)});
     }

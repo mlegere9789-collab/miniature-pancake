@@ -182,10 +182,7 @@ void UndoHistory::Trim() {
 
 UndoHistory::PushResult UndoHistory::Push(const std::string& label, std::uint64_t bytes) {
   redo_.clear();
-  if (max_steps_ == 0) {
-    undo_.clear();
-    return PushResult::Disabled;
-  }
+  if (max_steps_ == 0) return PushResult::Disabled;
   if (bytes > budget_) {
     undo_.clear();
     return PushResult::TooLarge;
@@ -447,13 +444,12 @@ ShortcutMap::ImportReport ShortcutMap::Import(const std::string& text, bool repl
     if (t.empty() || t[0] == '#') continue;
     const size_t eq = t.find('=');
     if (eq == std::string::npos) { r.bad_lines.push_back(n); continue; }
-    switch (Bind(Trim(t.substr(0, eq)), Trim(t.substr(eq + 1)), replace_existing)) {
-      case BindResult::Bound: ++r.bound; break;
-      case BindResult::Replaced: ++r.replaced; break;
-      case BindResult::Unchanged: ++r.unchanged; break;
-      case BindResult::Conflict: r.conflict_lines.push_back(n); break;
-      case BindResult::Invalid: r.bad_lines.push_back(n); break;
-    }
+    const BindResult b = Bind(Trim(t.substr(0, eq)), Trim(t.substr(eq + 1)), replace_existing);
+    if (b == BindResult::Bound) ++r.bound;
+    else if (b == BindResult::Replaced) ++r.replaced;
+    else if (b == BindResult::Unchanged) ++r.unchanged;
+    else if (b == BindResult::Conflict) r.conflict_lines.push_back(n);
+    else r.bad_lines.push_back(n);
   }
   return r;
 }
@@ -485,7 +481,7 @@ std::string AngleSnap::ToText() const {
 
 bool AngleSnap::FromText(const std::string& text, AngleSnap& out) {
   std::string v;
-  if (!LineValue(text, "angle_snap_degrees", v) || v.empty()) return false;
+  if (!LineValue(text, "angle_snap_degrees", v)) return false;
   char* end = nullptr;
   const double d = std::strtod(v.c_str(), &end);
   if (end == v.c_str() || *end != '\0') return false;

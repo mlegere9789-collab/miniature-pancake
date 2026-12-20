@@ -103,8 +103,9 @@ D8_EXTRA_TEST(Sq10UxAngleSnapIncrement) {
     bad = bad && !AngleSnap::FromText(text, keep) && keep.Increment() == 45.0;
   d8test::Check(bad, "missing, empty, unknown, non-numeric, negative or fractional text is refused and leaves the increment alone");
   AngleSnap blanks;
-  d8test::Check(AngleSnap::FromText("other=1\n angle_snap_degrees = 30 \n", blanks) && blanks.Increment() == 30.0 && AngleSnap::FromText("angle_snap_degrees=15.0\n", blanks) && blanks.Increment() == 15.0,
-                "blanks around the key and value are ignored, other lines skipped, and 15.0 reads as 15");
+  d8test::Check(AngleSnap::FromText("other=1\n angle_snap_degrees = 30 \n", blanks) && blanks.Increment() == 30.0 && AngleSnap::FromText("angle_snap_degrees=15.0\n", blanks) && blanks.Increment() == 15.0 &&
+                    AngleSnap::FromText("a line without a sign\nother=1\nangle_snap_degrees=45\n", blanks) && blanks.Increment() == 45.0,
+                "blanks around the key and value are ignored, other lines (also without an = sign) skipped, and 15.0 reads as 15");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -158,7 +159,21 @@ D8_EXTRA_TEST(Sq10UxUndoStepLimit) {
   for (int i = 1; i <= 3; ++i) c.Push("t" + std::to_string(i), 40);
   d8test::Check(c.UndoDepth() == 2 && Labels(c) == Strings({"t2", "t3"}) && c.Usage() == 80, "three 40-byte edits at 3 steps and budget 100 keep 2 (the budget binds first)");
   d8test::Check(c.Push("big", 101) == UndoHistory::PushResult::TooLarge && c.UndoDepth() == 0, "an edit above the budget is still TooLarge and clears the history");
-  d8test::Check(UndoHistory(100).Push("x", 100) == UndoHistory::PushResult::Stored, "an edit exactly at the budget is stored");
+  UndoHistory exact(100);
+  d8test::Check(exact.Push("x", 100) == UndoHistory::PushResult::Stored && exact.UndoDepth() == 1 && exact.Usage() == 100, "an edit exactly at the budget is stored and kept (usage 100 of 100)");
+  // With nothing to redo Redo says so; lowering the budget when only redo entries are left drops the farthest redo entry first.
+  UndoHistory redo_only(1000);
+  d8test::Check(!redo_only.Redo() && !redo_only.Undo(), "with nothing to undo or redo both report false");
+  redo_only.Push("a", 40);
+  redo_only.Push("b", 40);
+  redo_only.Undo();
+  redo_only.Undo();
+  d8test::Check(redo_only.UndoDepth() == 0 && redo_only.RedoDepth() == 2 && redo_only.Usage() == 80, "setup: two undos leave two redo entries (80 bytes)");
+  redo_only.SetBudget(50);
+  std::string next;
+  d8test::Check(redo_only.RedoDepth() == 1 && redo_only.Usage() == 40 && redo_only.Redo(&next) && next == "a", "lowering the budget to 50 drops the farthest redo entry (b) and keeps the next one (a)");
+  redo_only.SetBudget(10);
+  d8test::Check(redo_only.UndoDepth() == 0 && redo_only.RedoDepth() == 0 && redo_only.Usage() == 0, "a budget of 10 drops the rest");
   // Redo plus undo at the 256 boundary: 300 edits at the largest setting keep the newest 256.
   UndoHistory big(1000000);
   big.SetMaxSteps(256);
@@ -304,6 +319,9 @@ D8_EXTRA_TEST(Sq10UxShortcutConflictWarning) {
   d8test::Check(m.Bind("Ctrl+S", "File: Save") == ShortcutMap::BindResult::Unchanged && m.Size() == 1, "binding the same chord to the same command again is Unchanged, not a conflict");
   d8test::Check(m.Bind("Ctrl+Shift+S", "Scene: Solo") == ShortcutMap::BindResult::Bound && m.Bind("F2", "File: Save") == ShortcutMap::BindResult::Bound && m.ChordsFor("File: Save") == Strings({"Ctrl+S", "F2"}), "a different chord for any command, and a second chord for a command that has one, are no conflict");
   d8test::Check(m.Bind("Ctrl+Shift+S", "Scene: Solo") == ShortcutMap::BindResult::Unchanged && m.Bind("alt+s", "") == ShortcutMap::BindResult::Invalid && m.Bind("alt+s+d", "X") == ShortcutMap::BindResult::Invalid, "an empty command or an invalid chord is Invalid, not a conflict");
+  // Digits and the Insert key are chords like any other, in every spelling: Ctrl+1 / Control + 1, Shift+Insert / shift+Ins.
+  d8test::Check(m.Bind("ctrl+1", "View: One") == ShortcutMap::BindResult::Bound && m.Bind("Control + 1", "View: Other", false, &existing) == ShortcutMap::BindResult::Conflict && existing == "View: One" && m.CommandFor("CTRL+1") == "View: One", "the digit chord Ctrl+1 conflicts with Control + 1");
+  d8test::Check(m.Bind("shift+insert", "Edit: Paste") == ShortcutMap::BindResult::Bound && m.Bind("Shift+Ins", "Edit: Other", false, &existing) == ShortcutMap::BindResult::Conflict && existing == "Edit: Paste" && m.Bind("Ctrl+12", "x") == ShortcutMap::BindResult::Invalid && m.Unbind("shift+insert") && m.Unbind("ctrl+1") && m.Size() == 3, "Shift+Insert conflicts with Shift+Ins; a two-digit key is no key");
   // Resolving: replace.
   existing.clear();
   d8test::Check(m.Bind("ctrl+s", "Scene: Solo", true, &existing) == ShortcutMap::BindResult::Replaced && existing == "File: Save", "with replace allowed the chord moves to the new command (Replaced) and the old command is still named");

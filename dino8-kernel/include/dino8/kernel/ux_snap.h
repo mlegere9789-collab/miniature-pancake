@@ -53,8 +53,8 @@ std::optional<SnapHit> SnapToMidpoints(const std::vector<NurbsCurve>& curves, Po
 // into the circle's plane (nothing if that projection is the centre); on an arc those of them that lie on the arc. Free-form segments give none.
 std::optional<SnapHit> SnapPerpendicular(const std::vector<NurbsCurve>& curves, Point3d base, Point3d cursor, double radius);
 // Snap tangent to curves from `base`: the points of every circle and arc where the line from the base point (projected into the circle's plane)
-// touches the circle: two for a base point outside it, the base point itself on it, none inside; arcs keep those on the arc. Lines and
-// free-form segments give none.
+// touches the circle: two for a base point outside it (the one counter-clockwise from the direction of the base point first), the base point
+// itself on it, none inside; arcs keep those on the arc. Lines and free-form segments give none.
 std::optional<SnapHit> SnapTangent(const std::vector<NurbsCurve>& curves, Point3d base, Point3d cursor, double radius);
 // Snap to intersections of two different curves, for line segments (polyline edges), arcs and circles: a line with a line, with an arc or circle
 // (any plane: where the line meets the plane on the circle, or two points in the plane of the circle), an arc or circle with another in the same
