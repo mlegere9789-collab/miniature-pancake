@@ -4692,12 +4692,18 @@ namespace {
 // code in a fixed-width field (e.g. "  0" for a one-digit code), so both
 // lines need trimming, not just the value - reusing TrimAmfWhitespace()
 // above rather than writing a second near-identical trimmer.
-bool ReadDxfPair(std::istream& in, int& code, std::string& value) {
+bool ReadDxfPair(std::istream& in, int& code, std::string& value, bool* malformed = nullptr) {
   std::string code_line;
-  if (!std::getline(in, code_line)) return false;
-  if (!ParseOffInt(TrimAmfWhitespace(code_line), code)) return false;
+  if (!std::getline(in, code_line)) return false;  // a clean end of file
+  if (!ParseOffInt(TrimAmfWhitespace(code_line), code)) {
+    if (malformed) *malformed = true;  // a group code line that is not an integer
+    return false;
+  }
   std::string value_line;
-  if (!std::getline(in, value_line)) return false;
+  if (!std::getline(in, value_line)) {
+    if (malformed) *malformed = true;  // a group code with no value line after it
+    return false;
+  }
   value = TrimAmfWhitespace(value_line);
   return true;
 }
@@ -4709,6 +4715,7 @@ Result Mesh::SaveDxf(const std::string& path) const {
   if (!out) {
     return Result::Failed;
   }
+  out.precision(9);  // enough significant digits for every float to read back as the same float
   out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n";
   out << "0\nSECTION\n2\nENTITIES\n";
   for (int i = 0; i < mesh_.m_F.Count(); ++i) {
@@ -4791,14 +4798,30 @@ Result Mesh::LoadDxf(const std::string& path, Mesh& out_mesh) {
 
   int code = 0;
   std::string value;
-  while (ReadDxfPair(in, code, value)) {
+  std::string section;       // the SECTION being read ("" between sections)
+  bool expect_name = false;  // the pair after `0 SECTION` is the section's name (group code 2)
+  bool malformed = false;
+  while (ReadDxfPair(in, code, value, &malformed)) {
     if (code == 0) {
       if (!FlushFace()) return Result::Failed;
-      in_3dface = (value == "3DFACE");
+      in_3dface = false;
+      if (value == "EOF") break;  // anything after the end-of-file marker is not read
+      if (value == "SECTION") {
+        section.clear();
+        expect_name = true;
+      } else if (value == "ENDSEC") {
+        section.clear();
+        expect_name = false;
+      } else {
+        // Only entities of the ENTITIES section are model geometry (a BLOCKS section holds definitions, not placed geometry).
+        in_3dface = section == "ENTITIES" && value == "3DFACE";
+      }
       continue;
     }
-    if (code == 2 && value == "ENTITIES") {
-      seen_entities_section = true;
+    if (expect_name && code == 2) {
+      section = value;
+      expect_name = false;
+      if (value == "ENTITIES") seen_entities_section = true;
       continue;
     }
     if (!in_3dface) continue;
@@ -4812,6 +4835,7 @@ Result Mesh::LoadDxf(const std::string& path, Mesh& out_mesh) {
     coord[corner][axis] = parsed;
     have_coord[corner][axis] = true;
   }
+  if (malformed) return Result::Failed;
   if (!FlushFace()) return Result::Failed;  // a 3DFACE truncated before its own closing 0-code
   if (!seen_entities_section) return Result::Failed;
 
