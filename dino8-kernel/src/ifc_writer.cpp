@@ -1,9 +1,12 @@
 #include "dino8/kernel/ifc_writer.h"
 
+#include <cctype>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <algorithm>
 #include <cstring>
+#include <map>
 #include <sstream>
 
 namespace dino8::kernel {
@@ -168,9 +171,125 @@ std::string Dir(double x, double y, double z) { return "IFCDIRECTION((" + IfcRea
 
 }  // namespace
 
-std::string WriteIfc4(const IfcModelSpec& m) {
+namespace {
+
+struct OverrideClass {
+  const char* upper;  // STEP entity name
+  bool in_2x3;
+  bool tail_2x3;  // IFC2x3 entity has one optional trailing attribute (PredefinedType / CompositionType)
+};
+const OverrideClass kOverrideClasses[] = {
+    {"IFCWALL", true, false},   {"IFCSLAB", true, true},   {"IFCCOLUMN", true, false},
+    {"IFCBEAM", true, false},   {"IFCCOVERING", true, true}, {"IFCMEMBER", true, false},
+    {"IFCPLATE", true, false},  {"IFCBUILDINGELEMENTPROXY", true, true}, {"IFCFOOTING", false, false},
+};
+
+std::string UpperAscii(std::string s) {
+  for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+  return s;
+}
+const OverrideClass* FindOverride(const std::string& name, IfcSchema schema) {
+  const std::string u = UpperAscii(name);
+  for (const OverrideClass& c : kOverrideClasses)
+    if (u == c.upper && (schema == IfcSchema::Ifc4 || c.in_2x3)) return &c;
+  return nullptr;
+}
+
+std::string Clamp01Real(double v) {
+  if (!(v > 0)) v = 0;  // also NaN
+  if (v > 1) v = 1;
+  return IfcReal(v);
+}
+
+}  // namespace
+
+bool IfcClassOverrideSupported(const std::string& name, IfcSchema schema) { return FindOverride(name, schema) != nullptr; }
+
+std::vector<IfcStoreySpec> IfcSplitAtStoreys(const std::vector<IfcStoreySpec>& in) {
+  constexpr double kTol = 1e-6;
+  std::vector<IfcStoreySpec> out = in;
+  for (IfcStoreySpec& s : out) s.elements.clear();
+  if (in.empty()) return out;
+  // Storey indices ordered by elevation (stable for equal elevations).
+  std::vector<size_t> order(in.size());
+  for (size_t i = 0; i < order.size(); ++i) order[i] = i;
+  std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) { return in[a].elevation < in[b].elevation; });
+  // The storey that owns height z: the highest elevation at or below z (within tol), else the lowest storey.
+  auto owner = [&](double z) {
+    size_t best = order[0];
+    for (size_t k : order)
+      if (in[k].elevation <= z + kTol) best = k;
+    return best;
+  };
+  for (size_t si = 0; si < in.size(); ++si) {
+    for (const IfcElementSpec& e : in[si].elements) {
+      const bool vertical = (e.kind == IfcElementKind::Wall || e.kind == IfcElementKind::Column) && std::fabs(e.axis_z.x) < 1e-9 &&
+                            std::fabs(e.axis_z.y) < 1e-9 && e.axis_z.z > 0;
+      std::vector<double> cuts;
+      if (vertical) {
+        const double z0 = e.origin.z, z1 = e.origin.z + e.depth;
+        for (size_t k : order) {
+          const double el = in[k].elevation;
+          if (el > z0 + kTol && el < z1 - kTol && (cuts.empty() || el > cuts.back() + kTol)) cuts.push_back(el);
+        }
+      }
+      if (cuts.empty()) {
+        out[si].elements.push_back(e);
+        continue;
+      }
+      std::vector<double> bounds;
+      bounds.push_back(e.origin.z);
+      bounds.insert(bounds.end(), cuts.begin(), cuts.end());
+      bounds.push_back(e.origin.z + e.depth);
+      const size_t n = bounds.size() - 1;
+      for (size_t k = 0; k < n; ++k) {
+        IfcElementSpec piece = e;
+        piece.origin.z = bounds[k];
+        piece.depth = bounds[k + 1] - bounds[k];
+        piece.name = e.name + " [" + std::to_string(k + 1) + "/" + std::to_string(n) + "]";
+        out[owner(bounds[k])].elements.push_back(piece);
+      }
+    }
+  }
+  return out;
+}
+
+const std::vector<IfcExportPreset>& IfcExportPresets() {
+  static const std::vector<IfcExportPreset> v = {
+      {"ifc2x3-coordination-v2", "IFC2x3 Coordination View 2.0", IfcSchema::Ifc2x3, "CoordinationView_V2.0"},
+      {"ifc4-reference-view", "IFC4 Reference View", IfcSchema::Ifc4, "ReferenceView_V1.2"},
+      {"ifc4-design-transfer", "IFC4 Design Transfer View", IfcSchema::Ifc4, "DesignTransferView_V1.0"},
+  };
+  return v;
+}
+
+bool IfcApplyExportPreset(IfcModelSpec& model, const std::string& key) {
+  for (const IfcExportPreset& p : IfcExportPresets()) {
+    if (p.key != key) continue;
+    model.schema = p.schema;
+    model.view_definition = p.view_definition;
+    return true;
+  }
+  return false;
+}
+
+std::string WriteIfc4(const IfcModelSpec& m, std::vector<std::string>* report) {
   Out o;
+  const bool v23 = m.schema == IfcSchema::Ifc2x3;
   const std::string seed = m.project_name + "|" + m.site_name + "|" + m.building_name;
+  auto note = [&](const std::string& line) {
+    if (report) report->push_back(line);
+  };
+
+  // IFC2x3: every rooted entity needs an IfcOwnerHistory.
+  std::string oh = "$";
+  if (v23) {
+    const int person = o.Add("IFCPERSON($," + IfcString(m.author) + ",$,$,$,$,$,$)");
+    const int org = o.Add("IFCORGANIZATION($,'Dino 8',$,$,$)");
+    const int pando = o.Add("IFCPERSONANDORGANIZATION(" + Ref(person) + "," + Ref(org) + ",$)");
+    const int app = o.Add("IFCAPPLICATION(" + Ref(org) + ",'1.0','Dino 8','Dino8')");
+    oh = Ref(o.Add("IFCOWNERHISTORY(" + Ref(pando) + "," + Ref(app) + ",$,.ADDED.,$,$,$,0)"));
+  }
 
   // Context and units.
   const int origin = o.Add(Pt(0, 0, 0));
@@ -183,15 +302,26 @@ std::string WriteIfc4(const IfcModelSpec& m) {
   const int u_vol = o.Add("IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.)");
   const int u_ang = o.Add("IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.)");
   const int units = o.Add("IFCUNITASSIGNMENT(" + RefList({u_len, u_area, u_vol, u_ang}) + ")");
-  const int project = o.Add("IFCPROJECT('" + IfcGuid(seed + "|project") + "',$," + IfcString(m.project_name) + ",$,$,$,$," + RefList({ctx}) + "," + Ref(units) + ")");
+  const int project = o.Add("IFCPROJECT('" + IfcGuid(seed + "|project") + "'," + oh + "," + IfcString(m.project_name) + ",$,$,$,$," + RefList({ctx}) + "," + Ref(units) + ")");
 
   // Spatial structure: site -> building -> storeys, each placed relative to its parent.
   const int site_pl = o.Add("IFCLOCALPLACEMENT($," + Ref(world) + ")");
-  const int site = o.Add("IFCSITE('" + IfcGuid(seed + "|site") + "',$," + IfcString(m.site_name) + ",$,$," + Ref(site_pl) + ",$,$,.ELEMENT.,$,$,$,$,$)");
+  const int site = o.Add("IFCSITE('" + IfcGuid(seed + "|site") + "'," + oh + "," + IfcString(m.site_name) + ",$,$," + Ref(site_pl) + ",$,$,.ELEMENT.,$,$,$,$,$)");
   const int bld_pl = o.Add("IFCLOCALPLACEMENT(" + Ref(site_pl) + "," + Ref(world) + ")");
-  const int building = o.Add("IFCBUILDING('" + IfcGuid(seed + "|building") + "',$," + IfcString(m.building_name) + ",$,$," + Ref(bld_pl) + ",$,$,.ELEMENT.,$,$,$)");
-  o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-site") + "',$,$,$," + Ref(project) + "," + RefList({site}) + ")");
-  o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-building") + "',$,$,$," + Ref(site) + "," + RefList({building}) + ")");
+  const int building = o.Add("IFCBUILDING('" + IfcGuid(seed + "|building") + "'," + oh + "," + IfcString(m.building_name) + ",$,$," + Ref(bld_pl) + ",$,$,.ELEMENT.,$,$,$)");
+  o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-site") + "'," + oh + ",$,$," + Ref(project) + "," + RefList({site}) + ")");
+  o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-building") + "'," + oh + ",$,$," + Ref(site) + "," + RefList({building}) + ")");
+
+  // Walls and columns that cross storey elevations are cut first.
+  std::vector<IfcStoreySpec> storeys_cut;
+  if (m.split_multistorey) {
+    storeys_cut = IfcSplitAtStoreys(m.storeys);
+    size_t before = 0, after = 0;
+    for (const IfcStoreySpec& s : m.storeys) before += s.elements.size();
+    for (const IfcStoreySpec& s : storeys_cut) after += s.elements.size();
+    if (after > before) note(std::to_string(after - before) + " pieces added by cutting elements at storey elevations");
+  }
+  const std::vector<IfcStoreySpec>& storeys = m.split_multistorey ? storeys_cut : m.storeys;
 
   std::vector<int> storey_ids;
   int storey_index = 0;
@@ -201,23 +331,37 @@ std::string WriteIfc4(const IfcModelSpec& m) {
     const IfcStoreySpec* spec;
   };
   std::vector<StoreyInfo> infos;
-  for (const IfcStoreySpec& st : m.storeys) {
+  for (const IfcStoreySpec& st : storeys) {
     const int sp = o.Add(Pt(0, 0, st.elevation));
     const int ax = o.Add("IFCAXIS2PLACEMENT3D(" + Ref(sp) + "," + Ref(dz) + "," + Ref(dx) + ")");
     const int pl = o.Add("IFCLOCALPLACEMENT(" + Ref(bld_pl) + "," + Ref(ax) + ")");
-    const int id = o.Add("IFCBUILDINGSTOREY('" + IfcGuid(seed + "|storey|" + std::to_string(storey_index)) + "',$," + IfcString(st.name) + ",$,$," + Ref(pl) + ",$,$,.ELEMENT.," + IfcReal(st.elevation) + ")");
+    const int id = o.Add("IFCBUILDINGSTOREY('" + IfcGuid(seed + "|storey|" + std::to_string(storey_index)) + "'," + oh + "," + IfcString(st.name) + ",$,$," + Ref(pl) + ",$,$,.ELEMENT.," + IfcReal(st.elevation) + ")");
     storey_ids.push_back(id);
     infos.push_back({id, pl, st.elevation, &st});
     ++storey_index;
   }
-  if (!storey_ids.empty()) o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-storeys") + "',$,$,$," + Ref(building) + "," + RefList(storey_ids) + ")");
+  if (!storey_ids.empty()) o.Add("IFCRELAGGREGATES('" + IfcGuid(seed + "|agg-storeys") + "'," + oh + ",$,$," + Ref(building) + "," + RefList(storey_ids) + ")");
+
+  // Classification bookkeeping: systems and references in order of first use, with the elements that carry each reference.
+  struct RefUse {
+    IfcClassRef ref;
+    std::vector<int> elements;
+  };
+  std::vector<std::string> system_order;
+  std::vector<RefUse> ref_uses;
+  std::map<std::string, int> style_cache;  // colour key -> IfcSurfaceStyle id (shared by elements with the same colour)
 
   // Elements.
+  size_t hidden = 0;
   for (const StoreyInfo& si : infos) {
     std::vector<int> contained;
     int ei = 0;
     for (const IfcElementSpec& e : si.spec->elements) {
       const std::string eseed = seed + "|el|" + std::to_string(si.id) + "|" + std::to_string(ei++);
+      if (m.visible_only && !e.visible) {
+        ++hidden;
+        continue;
+      }
       const Vec z = Norm({e.axis_z.x, e.axis_z.y, e.axis_z.z}, {0, 0, 1});
       Vec x = {e.ref_x.x, e.ref_x.y, e.ref_x.z};
       const double d = Dot(x, z);
@@ -240,8 +384,45 @@ std::string WriteIfc4(const IfcModelSpec& m) {
       const int sol = o.Add("IFCEXTRUDEDAREASOLID(" + Ref(prof) + "," + Ref(sol_ax) + "," + Ref(dz) + "," + IfcReal(e.depth) + ")");
       const int rep = o.Add("IFCSHAPEREPRESENTATION(" + Ref(ctx) + ",'Body','SweptSolid'," + RefList({sol}) + ")");
       const int shape = o.Add("IFCPRODUCTDEFINITIONSHAPE($,$," + RefList({rep}) + ")");
-      const int el = o.Add(std::string(EntityName(e.kind)) + "('" + IfcGuid(eseed) + "',$," + IfcString(e.name) + ",$,$," + Ref(pl) + "," + Ref(shape) + ",$," + PredefinedType(e.kind) + ")");
+
+      // Class: the override when it is supported, else the class of the kind.
+      const OverrideClass* ov = nullptr;
+      if (!e.ifc_class.empty()) {
+        ov = FindOverride(e.ifc_class, m.schema);
+        if (!ov) note("element " + IfcString(e.name) + ": class override " + IfcString(e.ifc_class) + " is not supported, written as " + EntityName(e.kind));
+      }
+      std::string tail;  // the optional last attribute(s) after Tag
+      if (ov) tail = v23 ? (ov->tail_2x3 ? ",$" : "") : ",$";
+      else if (v23) tail = e.kind == IfcElementKind::Slab ? ",.FLOOR." : "";
+      else tail = std::string(",") + PredefinedType(e.kind);
+      const std::string cls = ov ? ov->upper : EntityName(e.kind);
+      const int el = o.Add(cls + "('" + IfcGuid(eseed) + "'," + oh + "," + IfcString(e.name) + ",$,$," + Ref(pl) + "," + Ref(shape) + ",$" + tail + ")");
       contained.push_back(el);
+
+      // Surface colour.
+      if (e.has_colour) {
+        const std::string key = Clamp01Real(e.colour_r) + "," + Clamp01Real(e.colour_g) + "," + Clamp01Real(e.colour_b) + "," + Clamp01Real(e.transparency);
+        auto it = style_cache.find(key);
+        if (it == style_cache.end()) {
+          const int col = o.Add("IFCCOLOURRGB($," + Clamp01Real(e.colour_r) + "," + Clamp01Real(e.colour_g) + "," + Clamp01Real(e.colour_b) + ")");
+          const int rend = o.Add("IFCSURFACESTYLERENDERING(" + Ref(col) + "," + Clamp01Real(e.transparency) + ",$,$,$,$,$,$,.NOTDEFINED.)");
+          int ss = o.Add("IFCSURFACESTYLE($,.BOTH.,(" + Ref(rend) + "))");
+          if (v23) ss = o.Add("IFCPRESENTATIONSTYLEASSIGNMENT((" + Ref(ss) + "))");
+          it = style_cache.emplace(key, ss).first;
+        }
+        o.Add("IFCSTYLEDITEM(" + Ref(sol) + ",(" + Ref(it->second) + "),$)");
+      }
+
+      // Classification references.
+      for (const IfcClassRef& cr : e.classifications) {
+        if (std::find(system_order.begin(), system_order.end(), cr.system) == system_order.end()) system_order.push_back(cr.system);
+        auto u = std::find_if(ref_uses.begin(), ref_uses.end(), [&](const RefUse& r) { return r.ref.system == cr.system && r.ref.identification == cr.identification; });
+        if (u == ref_uses.end()) {
+          ref_uses.push_back({cr, {el}});
+        } else if (std::find(u->elements.begin(), u->elements.end(), el) == u->elements.end()) {
+          u->elements.push_back(el);
+        }
+      }
 
       // Quantities: the derived base quantities, then the caller's extras, in one IfcElementQuantity.
       std::vector<IfcQuantity> qs = IfcBaseQuantities(e);
@@ -249,10 +430,10 @@ std::string WriteIfc4(const IfcModelSpec& m) {
       std::vector<int> qids;
       for (const IfcQuantity& q : qs) {
         const char* ent = q.kind == IfcQuantityKind::Length ? "IFCQUANTITYLENGTH" : q.kind == IfcQuantityKind::Area ? "IFCQUANTITYAREA" : "IFCQUANTITYVOLUME";
-        qids.push_back(o.Add(std::string(ent) + "(" + IfcString(q.name) + ",$,$," + IfcReal(q.value) + ",$)"));
+        qids.push_back(o.Add(std::string(ent) + "(" + IfcString(q.name) + ",$,$," + IfcReal(q.value) + (v23 ? "" : ",$") + ")"));
       }
-      const int qset = o.Add("IFCELEMENTQUANTITY('" + IfcGuid(eseed + "|qto") + "',$," + IfcString(QtoName(e.kind)) + ",$,$," + RefList(qids) + ")");
-      o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|qto-rel") + "',$,$,$," + RefList({el}) + "," + Ref(qset) + ")");
+      const int qset = o.Add("IFCELEMENTQUANTITY('" + IfcGuid(eseed + "|qto") + "'," + oh + "," + IfcString(ov ? "BaseQuantities" : QtoName(e.kind)) + ",$,$," + RefList(qids) + ")");
+      o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|qto-rel") + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(qset) + ")");
 
       int pi = 0;
       for (const IfcPropertySetSpec& ps : e.property_sets) {
@@ -261,19 +442,42 @@ std::string WriteIfc4(const IfcModelSpec& m) {
           const std::string val = p.is_real ? "IFCREAL(" + IfcReal(p.real) + ")" : "IFCLABEL(" + IfcString(p.text) + ")";
           props.push_back(o.Add("IFCPROPERTYSINGLEVALUE(" + IfcString(p.name) + ",$," + val + ",$)"));
         }
-        const int pset = o.Add("IFCPROPERTYSET('" + IfcGuid(eseed + "|pset|" + std::to_string(pi)) + "',$," + IfcString(ps.name) + ",$," + RefList(props) + ")");
-        o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|pset-rel|" + std::to_string(pi)) + "',$,$,$," + RefList({el}) + "," + Ref(pset) + ")");
+        const int pset = o.Add("IFCPROPERTYSET('" + IfcGuid(eseed + "|pset|" + std::to_string(pi)) + "'," + oh + "," + IfcString(ps.name) + ",$," + RefList(props) + ")");
+        o.Add("IFCRELDEFINESBYPROPERTIES('" + IfcGuid(eseed + "|pset-rel|" + std::to_string(pi)) + "'," + oh + ",$,$," + RefList({el}) + "," + Ref(pset) + ")");
         ++pi;
       }
     }
-    if (!contained.empty()) o.Add("IFCRELCONTAINEDINSPATIALSTRUCTURE('" + IfcGuid(seed + "|contained|" + std::to_string(si.id)) + "',$,$,$," + RefList(contained) + "," + Ref(si.id) + ")");
+    if (!contained.empty()) o.Add("IFCRELCONTAINEDINSPATIALSTRUCTURE('" + IfcGuid(seed + "|contained|" + std::to_string(si.id)) + "'," + oh + ",$,$," + RefList(contained) + "," + Ref(si.id) + ")");
+  }
+  if (hidden > 0) note(std::to_string(hidden) + " hidden elements left out");
+
+  // Classification systems, references and the relations that associate them with their elements.
+  std::map<std::string, int> system_ids;
+  for (const std::string& name : system_order) {
+    std::string source, edition;
+    for (const IfcClassificationSpec& c : m.classifications)
+      if (c.name == name) {
+        source = c.source;
+        edition = c.edition;
+        break;
+      }
+    const std::string src = source.empty() ? (v23 ? "''" : "$") : IfcString(source);
+    const std::string ed = edition.empty() ? (v23 ? "''" : "$") : IfcString(edition);
+    system_ids[name] = o.Add(std::string("IFCCLASSIFICATION(") + src + "," + ed + ",$," + IfcString(name) + (v23 ? "" : ",$,$,$") + ")");
+  }
+  int ri = 0;
+  for (const RefUse& u : ref_uses) {
+    const std::string nm = u.ref.name.empty() ? "$" : IfcString(u.ref.name);
+    const int cref = o.Add("IFCCLASSIFICATIONREFERENCE($," + IfcString(u.ref.identification) + "," + nm + "," + Ref(system_ids[u.ref.system]) + (v23 ? "" : ",$,$") + ")");
+    o.Add("IFCRELASSOCIATESCLASSIFICATION('" + IfcGuid(seed + "|classification|" + std::to_string(ri++)) + "'," + oh + ",$,$," + RefList(u.elements) + "," + Ref(cref) + ")");
   }
 
+  std::string vd = m.view_definition.empty() ? (v23 ? "CoordinationView_V2.0" : "CoordinationView") : m.view_definition;
   std::string head;
   head += "ISO-10303-21;\nHEADER;\n";
-  head += "FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');\n";
+  head += "FILE_DESCRIPTION(('ViewDefinition [" + vd + "]'),'2;1');\n";
   head += "FILE_NAME(" + IfcString(m.file_name) + "," + IfcString(m.timestamp) + ",(" + IfcString(m.author) + "),(''),'Dino 8','Dino 8','');\n";
-  head += "FILE_SCHEMA(('IFC4'));\nENDSEC;\nDATA;\n";
+  head += std::string("FILE_SCHEMA(('") + (v23 ? "IFC2X3" : "IFC4") + "'));\nENDSEC;\nDATA;\n";
   return head + o.Text() + "ENDSEC;\nEND-ISO-10303-21;\n";
 }
 
