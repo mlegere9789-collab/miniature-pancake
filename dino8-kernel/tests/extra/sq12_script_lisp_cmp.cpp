@@ -69,6 +69,7 @@ const CmpCase kCases[] = {
     {"\"ab\" \"a\"", false, false, true, true, true},
     {"\"a\" \"ab\"", true, true, false, false, true},
     {"\"abc\" \"abd\"", true, true, false, false, true},
+    {"\"abd\" \"abc\"", false, false, true, true, true},
     {"\"\" \"a\"", true, true, false, false, true},
     {"\"a\" \"\"", false, false, true, true, true},
     {"\"\" \"\"", false, true, false, true, false},
@@ -145,6 +146,15 @@ D8_EXTRA_TEST(Sq12ScriptLisp0089NotEqual) {
   Interp in;
   const char* row = "LISP-0089 /=";
   ExpectT(in, row, "(/= 1 2)");   // usable
+  // the complementary relation = on pairs and chains (every neighbour equal): the opposite answer to /= for two arguments
+  ExpectT(in, row, "(= 2 2)");
+  ExpectNil(in, row, "(= 1 2)");
+  ExpectT(in, row, "(= 1 1.0)");
+  ExpectT(in, row, "(= \"a\" \"a\")");
+  ExpectNil(in, row, "(= \"a\" \"A\")");
+  ExpectT(in, row, "(= 3 3 3)");
+  ExpectNil(in, row, "(= 3 3 4)");
+  ExpectNil(in, row, "(= 4 3 3)");
 }
 
 // D8-AUTOCAD-LISP-0083: "* returning the product of all arguments, the single argument unchanged, 0 for no arguments, and a real result when any argument is
@@ -234,6 +244,17 @@ D8_EXTRA_TEST(Sq12ScriptLisp0088Minus) {
   ExpectError(in, row, "(- nil)");
   ExpectError(in, row, "(- 5 '(1))");
   ExpectInt(in, row, "(- 9 3)", 6);
+  // the decrement and increment shorthands go through the same arithmetic (one argument exactly)
+  ExpectInt(in, row, "(1- 5)", 4);
+  ExpectInt(in, row, "(1- 0)", -1);
+  ExpectReal(in, row, "(1- 5.5)", 4.5, 0);
+  ExpectInt(in, row, "(1+ 5)", 6);
+  ExpectReal(in, row, "(1+ -0.5)", 0.5, 0);
+  ExpectErrorHas(in, row, "(1- 1 2)", "too many arguments");
+  ExpectErrorHas(in, row, "(1- )", "too few arguments");
+  ExpectErrorHas(in, row, "(1+ 1 2)", "too many arguments");
+  ExpectErrorHas(in, row, "(1+ )", "too few arguments");
+  ExpectError(in, row, "(1- \"a\")");
 }
 
 }  // namespace

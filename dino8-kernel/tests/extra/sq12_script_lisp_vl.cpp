@@ -37,6 +37,10 @@ D8_EXTRA_TEST(Sq12ScriptLisp0342VlPosition) {
   ExpectInt(in, row, "(vl-position nil '(1 nil 3))", 1);
   ExpectInt(in, row, "(vl-position 7 '(7))", 0);
   ExpectInt(in, row, "(vl-position 3.5 '(1 2 3.5))", 2);
+  // numbers match by value across integer and real, as in equal: 1 is found as 1.0 and 2.0 as 2
+  ExpectInt(in, row, "(vl-position 1.0 '(5 1))", 1);
+  ExpectInt(in, row, "(vl-position 2 '(1.0 2.0))", 1);
+  ExpectNil(in, row, "(vl-position 1.5 '(1 2))");
   ExpectNil(in, row, "(vl-position 1 nil)");
   ExpectNil(in, row, "(vl-position 1 '())");
   ExpectNil(in, row, "(vl-position 4 '(1 2 3))");
@@ -60,6 +64,7 @@ D8_EXTRA_TEST(Sq12ScriptLisp0350VlRemove) {
   ExpectPrinted(in, row, "(vl-remove pi (list pi t 0 \"abc\"))", "(T 0 \"abc\")");
   ExpectPrinted(in, row, "(vl-remove 1 '(1 2 1 3 1))", "(2 3)");
   ExpectPrinted(in, row, "(vl-remove 2 '(1 2 3))", "(1 3)");
+  ExpectPrinted(in, row, "(vl-remove 2 '(1 2.0 3))", "(1 3)");   // numbers match by value across integer and real
   ExpectPrinted(in, row, "(vl-remove 9 '(1 2))", "(1 2)");
   ExpectNil(in, row, "(vl-remove 1 '(1 1 1))");
   ExpectNil(in, row, "(vl-remove 1 nil)");
@@ -176,6 +181,10 @@ D8_EXTRA_TEST(Sq12ScriptLisp0353VlSome) {
   ExpectPrinted(in, row, "(vl-some '(lambda (x) (if (> x 1) (list x))) '(1 5 3))", "(5)");
   ExpectT(in, row, "(vl-some '(lambda (a b) (= a b)) '(1 2 3 4) '(9 8 3))");
   ExpectNil(in, row, "(vl-some '(lambda (a b) (= a b)) '(1 2 3 9) '(9 8 7))");
+  // long lists: the hit may sit at the fifth position, beyond any fixed small limit
+  ExpectT(in, row, "(vl-some 'minusp '(1 2 3 4 -5))");
+  ExpectNil(in, row, "(vl-some 'minusp '(1 2 3 4 5 6 7))");
+  ExpectInt(in, row, "(vl-some '(lambda (a b) (if (= a b) (* a 10))) '(1 2 3 4 5 6) '(0 0 0 0 0 6 7))", 60);
   ExpectNil(in, row, "(vl-some '(lambda (a b) (= a b)) '(9 8 7) '(1 2 3 9))");
   ExpectT(in, row, "(vl-some '(lambda (a b c) (= (+ a b) c)) '(1 5) '(1 5) '(9 10))");
   ExpectNil(in, row, "(vl-some '(lambda (a b c) (= (+ a b) c)) '(1 5) '(1 5) '(9 11))");
@@ -217,6 +226,10 @@ D8_EXTRA_TEST(Sq12ScriptLisp0321VlEvery) {
   ExpectNil(in, row, "(vl-every '< '(5 2 3) '(2 3 4))");
   ExpectNil(in, row, "(vl-every '< '(1 2 5) '(2 3 4))");
   ExpectT(in, row, "(vl-every '< '(1 2 3) '(2 3))");
+  // long lists: a failure at the fifth position is still found, and a success over six pairs is T
+  ExpectNil(in, row, "(vl-every 'numberp '(1 2 3 4 \"x\" 6))");
+  ExpectT(in, row, "(vl-every 'numberp '(1 2 3 4 5 6))");
+  ExpectNil(in, row, "(vl-every '< '(1 2 3 4 5 6) '(2 3 4 5 6 6))");
   ExpectT(in, row, "(vl-every '< '(1 2 0) '(2 3))");
   ExpectT(in, row, "(vl-every '< '(1 2) '(2 3 -9))");
   ExpectT(in, row, "(vl-every 'numberp '(1 2.0 3))");

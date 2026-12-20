@@ -703,6 +703,9 @@ D8_EXTRA_TEST(Sq12ScriptLisp0207Lambda) {
   ExpectPrinted(in, row, "(mapcar f '(1 2))", "(1 8)");
   ExpectError(in, row, "(apply '(lambda 5 x) '(1))");
   ExpectError(in, row, "(lambda)");
+  ExpectErrorHas(in, row, "(lambda 5 1)", "parameter list");
+  ExpectErrorHas(in, row, "(lambda \"x\" 1)", "parameter list");
+  ExpectErrorHas(in, row, "(lambda)", "parameter list");
   ExpectInt(in, row, "(apply '(lambda (q) q) '(9))", 9);
 }
 

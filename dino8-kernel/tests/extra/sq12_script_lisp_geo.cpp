@@ -52,12 +52,12 @@ D8_EXTRA_TEST(Sq12ScriptLisp0111Angle) {
   // refusals
   ExpectError(in, row, "(angle 5 '(1 1))");
   ExpectError(in, row, "(angle '(0 0) \"a\")");
-  ExpectError(in, row, "(angle '(0) '(1 1))");
-  ExpectError(in, row, "(angle '(0 0) '(1))");
+  ExpectErrorHas(in, row, "(angle '(0) '(1 1))", "bad point argument");
+  ExpectErrorHas(in, row, "(angle '(0 0) '(1))", "bad point argument");
   ExpectError(in, row, "(angle '(0 \"a\") '(1 1))");
-  ExpectError(in, row, "(angle '(0 0))");
+  ExpectErrorHas(in, row, "(angle '(0 0))", "too few arguments");
   ExpectError(in, row, "(angle)");
-  ExpectError(in, row, "(angle '(0 0) '(1 1) '(2 2))");
+  ExpectErrorHas(in, row, "(angle '(0 0) '(1 1) '(2 2))", "too many arguments");
   ExpectReal(in, row, "(angle '(0 0) '(0 2))", kPi / 2, h);
 }
 
@@ -94,12 +94,12 @@ D8_EXTRA_TEST(Sq12ScriptLisp0151Distance) {
   ExpectReal(in, row, "(distance '(1 1 1) '(2 2 2))", std::sqrt(3.0), h);
   ExpectError(in, row, "(distance 5 '(1 1))");
   ExpectError(in, row, "(distance '(0 0) \"a\")");
-  ExpectError(in, row, "(distance '(0) '(1 1))");
-  ExpectError(in, row, "(distance '(0 0) '(1))");
+  ExpectErrorHas(in, row, "(distance '(0) '(1 1))", "bad point argument");
+  ExpectErrorHas(in, row, "(distance '(0 0) '(1))", "bad point argument");
   ExpectError(in, row, "(distance '(0 \"a\") '(1 1))");
-  ExpectError(in, row, "(distance '(0 0))");
+  ExpectErrorHas(in, row, "(distance '(0 0))", "too few arguments");
   ExpectError(in, row, "(distance)");
-  ExpectError(in, row, "(distance '(0 0) '(1 1) '(2 2))");
+  ExpectErrorHas(in, row, "(distance '(0 0) '(1 1) '(2 2))", "too many arguments");
   ExpectReal(in, row, "(distance '(0 0) '(0 2))", 2.0, h);
 }
 
@@ -169,15 +169,20 @@ D8_EXTRA_TEST(Sq12ScriptLisp0204Inters) {
   // a 2D point among them: projected on the XY plane (the lines of the skew example meet in the projection at (1 0))
   ExpectPoint(in, row, "(inters '(0 0 0) '(2 0 0) '(1 -1) '(1 1))", {1, 0}, h);
   ExpectPoint(in, row, "(inters '(0 0 0) '(2 0 0) '(1 -1 1) '(1 1))", {1, 0}, h);
+  // the z of the 3D line is dropped, not weighed in: (0 0 0)-(4 0 4) projects to the X axis from 0 to 4, so the line x = 1 is met at (1 0)
+  ExpectPoint(in, row, "(inters '(0 0 0) '(4 0 4) '(1 -1) '(1 1))", {1, 0}, h);
+  ExpectPoint(in, row, "(inters '(1 -1) '(1 1) '(0 0 0) '(4 0 4))", {1, 0}, h);
   ExpectPoint(in, row, "(inters '(0 0) '(2 0) '(1 -1 4) '(1 1 9))", {1, 0}, h);
   // refusals
-  ExpectError(in, row, "(inters '(0 0) '(1 1) '(0 1))");
-  ExpectError(in, row, "(inters '(0 0) '(1 1))");
+  ExpectErrorHas(in, row, "(inters '(0 0) '(1 1) '(0 1))", "too few arguments");
+  ExpectErrorHas(in, row, "(inters '(0 0) '(1 1))", "too few arguments");
   ExpectError(in, row, "(inters)");
-  ExpectError(in, row, "(inters '(0 0) '(1 1) '(0 1) '(1 0) nil nil)");
+  ExpectErrorHas(in, row, "(inters '(0 0) '(1 1) '(0 1) '(1 0) nil nil)", "too many arguments");
   ExpectError(in, row, "(inters 5 '(1 1) '(0 1) '(1 0))");
   ExpectError(in, row, "(inters '(0 0) '(1 1) \"a\" '(1 0))");
-  ExpectError(in, row, "(inters '(0) '(1 1) '(0 1) '(1 0))");
+  ExpectErrorHas(in, row, "(inters '(0) '(1 1) '(0 1) '(1 0))", "bad point argument");
+  ExpectErrorHas(in, row, "(inters '(0 0 0 0) '(1 1) '(0 1) '(1 0))", "bad point argument");
+  ExpectErrorHas(in, row, "(inters '(0 0) '(1 1) '(0 1) '(1 0 0 0))", "bad point argument");
   ExpectError(in, row, "(inters '(0 0) '(1 \"a\") '(0 1) '(1 0))");
   ExpectPoint(in, row, "(inters '(0 0) '(2 2) '(0 2) '(2 0))", {1, 1}, h);
 }
