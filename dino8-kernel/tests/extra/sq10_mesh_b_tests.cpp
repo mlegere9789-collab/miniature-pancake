@@ -218,6 +218,7 @@ D8_EXTRA_TEST(Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances) {
         d8test::Check(full.Check().IsManifoldSingleBody(), (tag + ": one manifold body").c_str());
         const Mesh cage = full.ToApproximateMesh();
         d8test::Check(Near(SignedVolume(cage), 1000.0, 1e-3) && Near(TotalArea(cage), 600.0, 1e-3), (tag + ": volume 1000, area 600").c_str());
+        d8test::Check(full.CreaseEdgeCount() == 0, (tag + ": no crease edge is left on the welded seam").c_str());
         d8test::Check(cage.IsClosedManifold(), (tag + ": the control net is a closed manifold mesh (the seam is welded, not two coincident boundaries)").c_str());
         double lo[3] = {1e9, 1e9, 1e9}, hi[3] = {-1e9, -1e9, -1e9};
         for (int i = 0; i < cage.raw().m_V.Count(); ++i)
@@ -236,6 +237,7 @@ D8_EXTRA_TEST(Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances) {
     const auto count = [](const SubD& s) { return std::make_pair(s.VertexCount(), s.EdgeCount()); };
     const Vector3d nx(1, 0, 0);
     d8test::Check(count(drifted(1e-4).Symmetrize(nx, 5.0, 1e-3)) == std::make_pair(12, 20), "drift 1e-4, point tolerance 1e-3: seam welded, V 12, E 20");
+    d8test::Check(drifted(1e-4).Symmetrize(nx, 5.0, 1e-3).CreaseEdgeCount() == 0 && drifted(1e-4).Symmetrize(nx, 5.0, 1e-9, 1e-3).CreaseEdgeCount() == 0, "the welded drifted seams carry no crease edge");
     d8test::Check(drifted(1e-4).Symmetrize(nx, 5.0, 1e-3).ToApproximateMesh().IsClosedManifold() && drifted(1e-4).Symmetrize(nx, 5.0, 1e-9, 1e-3).ToApproximateMesh().IsClosedManifold(), "the welded drifted seam is a closed manifold control net (point tolerance 1e-3, and weld tolerance 1e-3)");
     const SubD apart = drifted(1e-4).Symmetrize(nx, 5.0);
     d8test::Check(count(apart) == std::make_pair(16, 24) && apart.FaceCount() == 10 && !apart.Check().IsManifoldSingleBody(), "drift 1e-4, default point tolerance 1e-9: not welded, V 16, E 24, two bodies");

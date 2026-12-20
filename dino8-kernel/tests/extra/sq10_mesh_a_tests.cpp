@@ -244,17 +244,22 @@ D8_EXTRA_TEST(Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes) {
   {
     // an open pyramid (square base missing, triangles written (c_i, c_i+1, apex) so that only their first edge is a naked one) wound inward: it has no
     // inside, so Outside leaves it as it is; written outward, Inside reverses it
-    Mesh pyr;
-    const float c[5][3] = {{1, 1, 0}, {-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {0, 0, 1}};
-    for (const auto& q : c) pyr.raw().m_V.Append(ON_3fPoint(q[0], q[1], q[2]));
-    Mesh pyr_in = pyr;
-    for (int i = 0; i < 4; ++i) {
-      AddTri(pyr, i, (i + 1) % 4, 4);
-      AddTri(pyr_in, (i + 1) % 4, i, 4);
+    for (int rot = 0; rot < 3; ++rot) {
+      Mesh pyr;
+      const float c[5][3] = {{1, 1, 0}, {-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {0, 0, 1}};
+      for (const auto& q : c) pyr.raw().m_V.Append(ON_3fPoint(q[0], q[1], q[2]));
+      Mesh pyr_in = pyr;
+      for (int i = 0; i < 4; ++i) {
+        const int a = i, b = (i + 1) % 4, apex = 4;
+        const int out[3][3] = {{a, b, apex}, {apex, a, b}, {b, apex, a}};   // the same triangle with its corners rotated: the naked edge a-b is the first, second or third
+        const int in[3][3] = {{b, a, apex}, {apex, b, a}, {a, apex, b}};
+        AddTri(pyr, out[rot][0], out[rot][1], out[rot][2]);
+        AddTri(pyr_in, in[rot][0], in[rot][1], in[rot][2]);
+      }
+      d8test::Check(SignedVolume(pyr) > 0.0 && SignedVolume(pyr_in) < 0.0 && NakedLoopCount(pyr) == 1, W("fixture: an open pyramid, outward and inward (naked edge is corner pair %.0f of its triangles)", rot));
+      d8test::Check(SameFaces(RecalculateNormals(pyr_in, false), pyr_in) && SameFaces(RecalculateNormals(pyr, false), pyr), W("an open pyramid has no outside: Outside leaves it as it is, whichever way it is wound (corner rotation %.0f)", rot));
+      d8test::Check(Near(SignedVolume(RecalculateNormals(pyr, true)), -SignedVolume(pyr), 1e-5) && Near(SignedVolume(RecalculateNormals(pyr_in, true)), -SignedVolume(pyr_in), 1e-5), "Inside reverses the open pyramid (either way wound)");
     }
-    d8test::Check(SignedVolume(pyr) > 0.0 && SignedVolume(pyr_in) < 0.0 && NakedLoopCount(pyr) == 1, "fixture: an open pyramid, outward and inward");
-    d8test::Check(SameFaces(RecalculateNormals(pyr_in, false), pyr_in) && SameFaces(RecalculateNormals(pyr, false), pyr), "an open pyramid has no outside: Outside leaves it as it is, whichever way it is wound");
-    d8test::Check(SameFaces(RecalculateNormals(pyr, true), pyr_in) || Near(SignedVolume(RecalculateNormals(pyr, true)), -SignedVolume(pyr), 1e-5), "Inside reverses the open pyramid");
   }
   {
     // cached normals are dropped by the operator
