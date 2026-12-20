@@ -226,6 +226,10 @@ D8_EXTRA_TEST(Sq11ScriptLisp0090Equal) {
   ExpectNil(in, row, "(= 4 3 3)");
   ExpectNil(in, row, "(= 3 4 3)");
   ExpectT(in, row, "(= 3 3.0 3)");
+  ExpectT(in, row, "(= 3 3 3 3 3 3)");
+  ExpectNil(in, row, "(= 3 3 3 3 4)");
+  ExpectNil(in, row, "(= 3 3 3 3 3 4)");
+  ExpectNil(in, row, "(= 3 3 3 4 3)");
   ExpectT(in, row, "(= \"a\" \"a\" \"a\")");
   ExpectNil(in, row, "(= \"a\" \"a\" \"b\")");
   ExpectNil(in, row, "(= \"b\" \"a\" \"a\")");

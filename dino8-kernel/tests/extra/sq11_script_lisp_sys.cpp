@@ -433,6 +433,14 @@ D8_EXTRA_TEST(Sq11ScriptLisp0316VlDirectoryFiles) {
   ExpectNames(sc.in, row, "(vl-directory-files)", both);
   ExpectNames(sc.in, row, "(vl-directory-files nil \"*.dat\")", {"b.dat"});
   ExpectNames(sc.in, row, "(vl-directory-files nil nil 1)", files);
+  // the working directory, not the drawing directory, is what an omitted directory means
+  {
+    const std::string other = sc.P("sub2.d").string();
+    sc.in.host.drawing_dir = [other]() { return other; };
+    ExpectNames(sc.in, row, "(vl-directory-files)", both);
+    ExpectNames(sc.in, row, "(vl-directory-files nil \"*.dat\")", {"b.dat"});
+    sc.in.host.drawing_dir = nullptr;
+  }
   fs::current_path(sc.P("sub1"));
   ExpectNil(sc.in, row, "(vl-directory-files)");
   ExpectNil(sc.in, row, "(vl-directory-files nil \"*.dat\")");

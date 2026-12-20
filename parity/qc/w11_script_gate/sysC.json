@@ -11,13 +11,13 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "388130b38c129d3a07357189093f8a39aba157f4",
+ "commit": "94199690caffbacea3adfe8faffcba834e5b5c46",
  "seed": "1",
  "executed_line_count": 38,
  "candidate_mutants": 108,
  "baseline": {
   "extra::Sq11ScriptLisp0544SysCommand": {
-   "seconds": 1.02,
+   "seconds": 1.03,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -27,7 +27,7 @@
   },
   "extra::Sq11ScriptLisp0144DefunQ": {
    "seconds": 0.01,
-   "checks_ok": 44,
+   "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -36,12 +36,12 @@
   }
  },
  "mutants_tried": 34,
- "killed": 27,
- "survived": 3,
+ "killed": 28,
+ "survived": 2,
  "compile_failed": 4,
  "timeout_killed": 0,
- "crash_killed": 2,
- "kill_rate": 0.9,
+ "crash_killed": 3,
+ "kill_rate": 0.9333,
  "survivors": [
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -60,15 +60,6 @@
    "mutated": "      if (rc == -1) return Int(-2);",
    "operator": "literal-int",
    "desc": "1 -> 2"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 2767,
-   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#151}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
-   "original": "      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
-   "mutated": "      if (def.empty() && !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
-   "operator": "logical",
-   "desc": "|| -> &&"
   }
  ],
  "kills": [
@@ -386,6 +377,18 @@
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2767,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#151}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
+   "mutated": "      if (def.empty() && !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11ScriptLisp0144DefunQ"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
    "line": 3400,
    "function": "dino8::lisp::Interp::EvalList(dino8::lisp::Value const&)",
    "original": "    if (Builtins::Table().count(name) || name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
@@ -453,8 +456,8 @@
    "compile_failed": 0
   },
   "logical": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -485,8 +488,8 @@
    "compile_failed": 1
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#151}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
-   "killed": 7,
-   "survived": 1,
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 1
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Interp::EvalList(dino8::lisp::Value const&)": {
@@ -501,10 +504,10 @@
   }
  },
  "seconds": {
-  "wall_total": 114.6,
-  "per_mutant_wall": 3.4,
-  "per_mutant_worker_mean": 3.4,
-  "build_mean": 2.5,
+  "wall_total": 61.5,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 0.9,
   "test_mean": 1.0,
   "baseline_tests": 1.0,
   "jobs": 1
@@ -521,13 +524,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"acet-sys-command\", a, 1, 1);",
    "mutated": "      ;",
-   "build_seconds": 0.7,
+   "build_seconds": 0.87,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 1.02,
-   "seconds": 1.73
+   "seconds": 1.9
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -537,13 +540,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string& cmd = NeedStr(\"acet-sys-command\", a[0]);",
    "mutated": "      const std::string& cmd = NeedStr(\"acet-sys-command\", a[1]);",
-   "build_seconds": 0.67,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0544 acet-sys-command: (acet-sys-command \"exit 0\") -> integer 0   [got error: bad argument type: stringp: T in acet-sys-command]",
    "test_seconds": 0.01,
-   "seconds": 0.69
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -553,12 +556,12 @@
    "desc": "delete statement",
    "original": "      in.FlushOutput();",
    "mutated": "      ;",
-   "build_seconds": 0.83,
+   "build_seconds": 0.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 1.03,
-   "seconds": 1.87
+   "seconds": 1.84
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -568,12 +571,12 @@
    "desc": "1 -> 2",
    "original": "      if (rc == -1) return Int(-1);",
    "mutated": "      if (rc == -1) return Int(-2);",
-   "build_seconds": 0.64,
+   "build_seconds": 0.72,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 1.02,
-   "seconds": 1.67
+   "test_seconds": 1.03,
+   "seconds": 1.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -583,10 +586,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (rc == -1) return Int(-1);",
    "mutated": "      if (rc == -1) return {};",
-   "build_seconds": 1.98,
+   "build_seconds": 2.65,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2699:29: error: returning initializer list",
-   "seconds": 1.99
+   "seconds": 2.66
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -596,13 +599,13 @@
    "desc": "remove unary minus",
    "original": "      return WIFEXITED(rc) ? Int(WEXITSTATUS(rc)) : Int(-1);",
    "mutated": "      return WIFEXITED(rc) ? Int(WEXITSTATUS(rc)) : Int(1);",
-   "build_seconds": 0.79,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0544 acet-sys-command: (acet-sys-command \"kill -9 $$\") -> integer -1   [got 1 (type 2)]",
    "test_seconds": 1.02,
-   "seconds": 1.82
+   "seconds": 1.75
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -612,13 +615,13 @@
    "desc": "insert unary minus before 1",
    "original": "      NeedArgs(\"defun-q-list-ref\", a, 1, 1);",
    "mutated": "      NeedArgs(\"defun-q-list-ref\", a, 1, -1);",
-   "build_seconds": 0.67,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-ref 'f 'g) -> an error   [got ((X) (* X 3)) (type 6)]",
-   "test_seconds": 1.02,
-   "seconds": 1.71
+   "test_seconds": 1.03,
+   "seconds": 1.72
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -628,13 +631,13 @@
    "desc": "1 -> 2",
    "original": "      NeedArgs(\"defun-q-list-ref\", a, 1, 1);",
    "mutated": "      NeedArgs(\"defun-q-list-ref\", a, 1, 2);",
-   "build_seconds": 0.65,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-ref 'f 'g) -> an error   [got ((X) (* X 3)) (type 6)]",
-   "test_seconds": 1.02,
-   "seconds": 1.69
+   "test_seconds": 1.03,
+   "seconds": 1.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -644,13 +647,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string& n = NeedSymName(\"defun-q-list-ref\", a[0]);",
    "mutated": "      const std::string& n = NeedSymName(\"defun-q-list-ref\", a[1]);",
-   "build_seconds": 0.66,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-ref 'f) -> ((X / Y) (SETQ Y (* X 2)) (+ Y 1))   [got error: bad argument type: symbolp:  in defun-q-list-ref]",
    "test_seconds": 1.03,
-   "seconds": 1.7
+   "seconds": 1.82
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -660,12 +663,12 @@
    "desc": "|| -> &&",
    "original": "      if (it == in.Globals().end() || it->second.t != Value::T::Lambda) return Nil();",
    "mutated": "      if (it == in.Globals().end() && it->second.t != Value::T::Lambda) return Nil();",
-   "build_seconds": 0.78,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.05,
+   "test_seconds": 1.03,
    "seconds": 1.85
   },
   {
@@ -676,13 +679,13 @@
    "desc": "== -> !=",
    "original": "      if (it == in.Globals().end() || it->second.t != Value::T::Lambda) return Nil();",
    "mutated": "      if (it != in.Globals().end() || it->second.t != Value::T::Lambda) return Nil();",
-   "build_seconds": 0.82,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-ref 'f) -> ((X / Y) (SETQ Y (* X 2)) (+ Y 1))   [got nil (type 0)]",
-   "test_seconds": 1.04,
-   "seconds": 1.88
+   "test_seconds": 1.03,
+   "seconds": 1.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -692,13 +695,13 @@
    "desc": "remove !",
    "original": "      if (!f.locals.empty()) { head.push_back(Sym(\"/\")); for (const std::string& l : f.locals) head.push_back(Sym(l)); }",
    "mutated": "      if (f.locals.empty()) { head.push_back(Sym(\"/\")); for (const std::string& l : f.locals) head.push_back(Sym(l)); }",
-   "build_seconds": 0.84,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-ref 'f) -> ((X / Y) (SETQ Y (* X 2)) (+ Y 1))   [got ((X) (SETQ Y (* X 2)) (+ Y 1)) (type 6)]",
-   "test_seconds": 1.04,
-   "seconds": 1.9
+   "test_seconds": 1.03,
+   "seconds": 1.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -708,10 +711,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return MakeList(out);",
    "mutated": "      return {};",
-   "build_seconds": 2.28,
+   "build_seconds": 1.91,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2759:15: error: returning initializer list",
-   "seconds": 2.31
+   "seconds": 1.92
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -721,13 +724,13 @@
    "desc": "2 -> 3",
    "original": "      NeedArgs(\"defun-q-list-set\", a, 2, 2);",
    "mutated": "      NeedArgs(\"defun-q-list-set\", a, 3, 2);",
-   "build_seconds": 1.01,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'f '((x) (* x 3))) -> F   [got error: too few arguments to defun-q-list-set]",
-   "test_seconds": 1.02,
-   "seconds": 2.04
+   "test_seconds": 1.03,
+   "seconds": 1.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -737,13 +740,13 @@
    "desc": "delete statement",
    "original": "      NeedArgs(\"defun-q-list-set\", a, 2, 2);",
    "mutated": "      ;",
-   "build_seconds": 0.8,
+   "build_seconds": 0.73,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'z '((x) x) 1) -> an error   [got Z (type 5)]",
-   "test_seconds": 1.04,
-   "seconds": 1.85
+   "test_seconds": 1.02,
+   "seconds": 1.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -753,13 +756,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string n = NeedSymName(\"defun-q-list-set\", a[0]);",
    "mutated": "      const std::string n = NeedSymName(\"defun-q-list-set\", a[1]);",
-   "build_seconds": 0.88,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'f '((x) (* x 3))) -> F   [got error: bad argument type: symbolp: ((X) (* X 3)) in defun-q-list-set]",
    "test_seconds": 1.03,
-   "seconds": 1.92
+   "seconds": 1.7
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -769,13 +772,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (IsBuiltinName(n)) Fail(\"cannot redefine the built-in function \" + Upper(n));",
    "mutated": "      if (!(IsBuiltinName(n))) Fail(\"cannot redefine the built-in function \" + Upper(n));",
-   "build_seconds": 0.95,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'f '((x) (* x 3))) -> F   [got error: cannot redefine the built-in function F]",
-   "test_seconds": 1.05,
-   "seconds": 2.03
+   "test_seconds": 1.03,
+   "seconds": 1.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -785,13 +788,13 @@
    "desc": "1 -> 2",
    "original": "      const List& def = NeedList(\"defun-q-list-set\", a[1]);",
    "mutated": "      const List& def = NeedList(\"defun-q-list-set\", a[2]);",
-   "build_seconds": 0.92,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'f '((x) (* x 3))) -> F   [got error: bad argument type: defun-q-list-set needs a list that starts with the parameter list]",
-   "test_seconds": 1.04,
-   "seconds": 1.98
+   "test_seconds": 1.03,
+   "seconds": 1.87
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -801,13 +804,13 @@
    "desc": "remove !",
    "original": "      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
    "mutated": "      if (def.empty() || (IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
-   "build_seconds": 0.78,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q-list-set 'f '((x) (* x 3))) -> F   [got error: bad argument type: defun-q-list-set needs a list that starts with the parameter list]",
    "test_seconds": 1.03,
-   "seconds": 1.82
+   "seconds": 1.73
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -817,13 +820,13 @@
    "desc": "delete statement",
    "original": "      in.Globals()[n] = in.Eval(MakeList(form));",
    "mutated": "      ;",
-   "build_seconds": 0.83,
+   "build_seconds": 0.98,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (f 2) -> integer 6   [got 5 (type 2)]",
-   "test_seconds": 1.04,
-   "seconds": 1.88
+   "test_seconds": 1.03,
+   "seconds": 2.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -833,10 +836,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return Sym(n);",
    "mutated": "      return {};",
-   "build_seconds": 2.37,
+   "build_seconds": 2.0,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:2771:15: error: returning initializer list",
-   "seconds": 2.38
+   "seconds": 2.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -846,13 +849,13 @@
    "desc": "== -> !=",
    "original": "  if (n == \"defun\" || n == \"defun-q\") {",
    "mutated": "  if (n == \"defun\" || n != \"defun-q\") {",
-   "build_seconds": 0.74,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0544 acet-sys-command: (acet-sys-command \"exit 0\") -> integer 0   [got error: defun needs a name and a parameter list]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -862,13 +865,13 @@
    "desc": "1 -> 0",
    "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
    "mutated": "    if (items.size() < 3 || items[0].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
-   "build_seconds": 0.93,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q 5 (x) x) -> an error   [got  (type 5)]",
-   "test_seconds": 1.07,
-   "seconds": 2.02
+   "test_seconds": 1.03,
+   "seconds": 1.76
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -878,13 +881,13 @@
    "desc": "< -> >",
    "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
    "mutated": "    if (items.size() > 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
-   "build_seconds": 14.7,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q f (x / y) (setq y (* x 2)) (+ y 1)) -> F   [got error: defun needs a name and a parameter list]",
    "test_seconds": 1.03,
-   "seconds": 15.74
+   "seconds": 1.71
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -894,13 +897,13 @@
    "desc": "1 -> 0",
    "original": "    const std::string name = items[1].s;",
    "mutated": "    const std::string name = items[0].s;",
-   "build_seconds": 0.64,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q f (x / y) (setq y (* x 2)) (+ y 1)) -> F   [got error: cannot redefine the built-in function DEFUN-Q]",
    "test_seconds": 1.03,
-   "seconds": 1.68
+   "seconds": 1.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -910,13 +913,13 @@
    "desc": "== -> !=",
    "original": "    if (Builtins::Table().count(name) || name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
    "mutated": "    if (Builtins::Table().count(name) || name == \"quote\" || name != \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
-   "build_seconds": 0.68,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q f (x / y) (setq y (* x 2)) (+ y 1)) -> F   [got error: cannot redefine the built-in function F]",
-   "test_seconds": 1.02,
-   "seconds": 1.72
+   "test_seconds": 1.03,
+   "seconds": 1.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -926,13 +929,13 @@
    "desc": "|| -> &&",
    "original": "        name == \"cond\" || name == \"while\" || name == \"repeat\" || name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name == \"defun-q\" || name == \"function\")",
    "mutated": "        name == \"cond\" || name == \"while\" || name == \"repeat\" || name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name == \"defun-q\" && name == \"function\")",
-   "build_seconds": 0.87,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q function (x) x) -> an error   [got FUNCTION (type 5)]",
    "test_seconds": 1.03,
-   "seconds": 1.91
+   "seconds": 1.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -942,10 +945,10 @@
    "desc": "+ -> -",
    "original": "      Fail(\"cannot redefine the built-in function \" + Upper(name));",
    "mutated": "      Fail(\"cannot redefine the built-in function \" - Upper(name));",
-   "build_seconds": 2.24,
+   "build_seconds": 2.48,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:3402:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [39]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.25
+   "seconds": 2.49
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -955,13 +958,13 @@
    "desc": "< -> <=",
    "original": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
    "mutated": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k <= items.size(); ++k) l.push_back(items[k]); return l; }()));",
-   "build_seconds": 0.8,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq11ScriptLisp0144DefunQ threw an uncaught exception instead of completing (std::bad_alloc)",
    "test_seconds": 1.03,
-   "seconds": 1.84
+   "seconds": 1.79
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -971,13 +974,13 @@
    "desc": "insert unary minus before 2",
    "original": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
    "mutated": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = -2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
-   "build_seconds": 0.88,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q f (x / y) (setq y (* x 2)) (+ y 1)) -> F   [got error: lambda needs a parameter list]",
    "test_seconds": 1.03,
-   "seconds": 1.92
+   "seconds": 1.82
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -987,13 +990,13 @@
    "desc": "insert unary minus before 1",
    "original": "      NeedArgs(\"acet-sys-command\", a, 1, 1);",
    "mutated": "      NeedArgs(\"acet-sys-command\", a, 1, -1);",
-   "build_seconds": 0.83,
+   "build_seconds": 1.1,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0544 acet-sys-command: (acet-sys-command \"exit 0\" \"exit 1\") -> an error   [got 0 (type 2)]",
    "test_seconds": 1.03,
-   "seconds": 1.87
+   "seconds": 2.13
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1003,13 +1006,13 @@
    "desc": "1 -> 0",
    "original": "      return WIFEXITED(rc) ? Int(WEXITSTATUS(rc)) : Int(-1);",
    "mutated": "      return WIFEXITED(rc) ? Int(WEXITSTATUS(rc)) : Int(-0);",
-   "build_seconds": 13.02,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq11ScriptLisp0544SysCommand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0544 acet-sys-command: (acet-sys-command \"kill -9 $$\") -> integer -1   [got 0 (type 2)]",
-   "test_seconds": 1.02,
-   "seconds": 14.05
+   "test_seconds": 1.04,
+   "seconds": 1.91
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1019,12 +1022,13 @@
    "desc": "|| -> &&",
    "original": "      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
    "mutated": "      if (def.empty() && !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
-   "build_seconds": 14.25,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.77,
+   "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "test_seconds": 1.03,
-   "seconds": 15.29
+   "seconds": 1.8
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -1034,13 +1038,13 @@
    "desc": "|| -> &&",
    "original": "    if (Builtins::Table().count(name) || name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
    "mutated": "    if (Builtins::Table().count(name) && name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
-   "build_seconds": 13.73,
+   "build_seconds": 0.92,
    "killed_by": "extra::Sq11ScriptLisp0144DefunQ",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0144 defun-q: (defun-q car (x) x) -> an error   [got CAR (type 5)]",
-   "test_seconds": 1.04,
-   "seconds": 14.79
+   "test_seconds": 1.03,
+   "seconds": 1.96
   }
  ]
 }

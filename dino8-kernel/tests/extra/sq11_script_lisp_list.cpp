@@ -207,6 +207,8 @@ D8_EXTRA_TEST(Sq11ScriptLisp0284Ssname) {
   ExpectInt(in, row, "(ssname ss 2.0)", 9);
   ExpectNil(in, row, "(ssname ss 3.0)");
   ExpectNil(in, row, "(ssname ss -1.0)");
+  ExpectNil(in, row, "(ssname ss -0.5)");
+  ExpectNil(in, row, "(ssname ss -0.9)");
   ExpectNil(in, row, "(ssname (ssadd) 0)");
   ExpectError(in, row, "(ssname ss \"0\")");
   ExpectError(in, row, "(ssname ss 'a)");
