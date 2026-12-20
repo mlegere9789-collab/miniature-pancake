@@ -1,0 +1,86 @@
+{
+ "label": "r0292",
+ "tests": [
+  "Sq9ScriptLisp0292Substr"
+ ],
+ "ranges": "cov:108-126,1913-1922",
+ "seed": 1,
+ "killed": 10,
+ "survived": 3,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 1914,
+   "new_line": "      NeedArgs(\"substr\", a, 1, 3);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "NeedArgs(\"substr\", a, 2, 3);"
+  },
+  {
+   "line": 1918,
+   "new_line": "      if (st > s.size()) return Str(\"\");",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "if (st >= s.size()) return Str(\"\");"
+  },
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1916,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1917,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1920,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1915,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1916,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1920,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1917,
+   "operator": "arith",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1914,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  },
+  {
+   "line": 1918,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0292Substr"
+  }
+ ]
+}

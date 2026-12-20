@@ -1,0 +1,111 @@
+{
+ "label": "r0040",
+ "tests": [
+  "Sq9ScriptLisp0040LoadFailure"
+ ],
+ "ranges": "cov:108-126,1962-1978",
+ "seed": 1,
+ "killed": 15,
+ "survived": 3,
+ "compile_failed": 5,
+ "survivors": [
+  {
+   "line": 1968,
+   "new_line": "      const bool has_ext = path.find('.', slash != std::string::npos ? 0 : slash) != std::string::npos;   // a dot in the file name itself",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "const bool has_ext = path.find('.', slash == std::string::npos ? 0 : slash) != std::string::npos;   // a dot in the file name itself"
+  },
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  },
+  {
+   "line": 1968,
+   "new_line": "      const bool has_ext = path.find('.', slash == std::string::npos ? 1 : slash) != std::string::npos;   // a dot in the file name itself",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "const bool has_ext = path.find('.', slash == std::string::npos ? 0 : slash) != std::string::npos;   // a dot in the file name itself"
+  }
+ ],
+ "kills": [
+  {
+   "line": 124,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1966,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1971,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1964,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1963,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1974,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1969,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1975,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1970,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1963,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1971,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1974,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1972,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  },
+  {
+   "line": 1975,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0040LoadFailure"
+  }
+ ]
+}

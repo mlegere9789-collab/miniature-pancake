@@ -94,6 +94,8 @@ struct LispHost {
   // The default drawing directory: the folder a relative file name of open, vl-file-* and the other file functions is taken from.
   // Unset or "" means the process's current directory.
   std::function<std::string()> drawing_dir;
+  // The directories (findfile) searches, in order: the support library and the trusted paths. Unset means none.
+  std::function<std::vector<std::string>()> support_dirs;
 };
 
 struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp
@@ -101,6 +103,9 @@ struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp
 class Interp {
  public:
   Interp();
+  ~Interp();   // removes the files (vl-filename-mktemp) named, as the application would on exit
+  Interp(const Interp&) = delete;
+  Interp& operator=(const Interp&) = delete;
   LispHost host;
 
   // Evaluates every top-level form in `text`; returns the last value. Throws
@@ -142,6 +147,8 @@ class Interp {
   std::map<std::string, int> tbl_next_;   // tblnext position per table
   std::map<long long, std::shared_ptr<OpenFile>> files_;   // the open file descriptors (Value::T::File, i = the key)
   long long next_file_ = 1;
+  std::vector<std::string> temp_names_;   // every name (vl-filename-mktemp) handed out, deleted when the interpreter ends
+  long long temp_counter_ = 0;
   std::string ResolvePath(const std::string& name) const;   // a relative name is taken from host.drawing_dir
   int init_bits_ = 0;             // (initget bits "Keyword ...") applies to the next get* call only
   std::string init_kw_;

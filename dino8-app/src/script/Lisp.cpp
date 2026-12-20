@@ -1779,13 +1779,13 @@ struct Builtins {
     };
     t["float"] = [](Interp&, List& a) { NeedArgs("float", a, 1, 1); return Real(NeedNum("float", a[0])); };
     t["min"] = [](Interp&, List& a) {
-      if (a.empty()) Fail("too few arguments to min");
+      if (a.empty()) return Int(0);   // no argument: the integer 0
       Value m = a[0]; bool real = false;
       for (const Value& v : a) { NeedNum("min", v); real |= v.t == Value::T::Real; if (D(v) < D(m)) m = v; }
       return real ? Real(D(m)) : m;
     };
     t["max"] = [](Interp&, List& a) {
-      if (a.empty()) Fail("too few arguments to max");
+      if (a.empty()) return Int(0);   // no argument: the integer 0
       Value m = a[0]; bool real = false;
       for (const Value& v : a) { NeedNum("max", v); real |= v.t == Value::T::Real; if (D(v) > D(m)) m = v; }
       return real ? Real(D(m)) : m;
@@ -1932,7 +1932,21 @@ struct Builtins {
       if (a.empty()) return Nil();
       in.Emit(Interp::Format(a[0], false)); return a[0];
     };
-    t["prin1"] = [](Interp& in, List& a) { if (a.empty()) return Nil(); in.Emit(Interp::Format(a[0], true)); return a[0]; };
+    // (prin1 [expr [fd]]): the machine-readable text of expr, no newline added, on the command line or in the open file fd; returns expr (nil with no argument).
+    t["prin1"] = [](Interp& in, List& a) {
+      NeedArgs("prin1", a, 0, 2);
+      if (a.empty()) return Nil();
+      const std::string text = Interp::Format(a[0], true);
+      if (a.size() == 2) {
+        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[1], true) + " in prin1");
+        OpenFile& f = *in.files_[a[1].i];
+        if (!f.writable) Fail("bad argument: the file is not open for writing in prin1");
+        std::fwrite(text.data(), 1, text.size(), f.fp);
+      } else {
+        in.Emit(text);
+      }
+      return a[0];
+    };
     t["print"] = [](Interp& in, List& a) { NeedArgs("print", a, 1, 1); in.Emit("\n" + Interp::Format(a[0], true) + "\n"); return a[0]; };
     t["terpri"] = [](Interp& in, List&) { in.Emit("\n"); return Nil(); };
     t["prompt"] = [](Interp& in, List& a) { NeedArgs("prompt", a, 1, 1); in.Emit(NeedStr("prompt", a[0]) + "\n"); return Nil(); };
@@ -2827,6 +2841,75 @@ struct Builtins {
     // (vl-some pred list ...) the first non-nil result; (vl-every pred list ...) T when every result is non-nil.
     t["vl-some"] = [](Interp& in, List& a) { return SomeEvery(in, "vl-some", a, true); };
     t["vl-every"] = [](Interp& in, List& a) { return SomeEvery(in, "vl-every", a, false); };
+    // (acet-str-collate str1 str2 [matchCase]): -1, 0 or 1 as str1 sorts before, with or after str2 in code point (UTF-8 byte) order; the ASCII letters are
+    // compared without regard to case unless matchCase is non-nil. A non-string argument reports the usage.
+    t["acet-str-collate"] = [](Interp&, List& a) {
+      static const char* kUsage = "usage: (acet-str-collate str1 str2 [matchCase])";
+      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a[2]);
+      const std::string x = match_case ? a[0].s : Lower(a[0].s), y = match_case ? a[1].s : Lower(a[1].s);
+      const int c = x.compare(y);   // std::string compares as unsigned char: the UTF-8 byte order
+      return Int(c < 0 ? -1 : c > 0 ? 1 : 0);
+    };
+    // (getenv name): the value of the environment variable of exactly that name, or nil.
+    t["getenv"] = [](Interp&, List& a) {
+      NeedArgs("getenv", a, 1, 1);
+      const char* v = std::getenv(NeedStr("getenv", a[0]).c_str());
+      return v ? Str(v) : Nil();
+    };
+    // (vl-filename-mktemp [pattern [directory [extension]]]): a new file name that does not exist: directory (the argument, else the directory part of the pattern, else
+    // TMP, else TEMP, else the current directory), the pattern's base name (default "$VL~~") and a unique suffix, then extension (the argument, else the pattern's own).
+    // Every name handed out is deleted when the interpreter ends.
+    t["vl-filename-mktemp"] = [](Interp& in, List& a) {
+      NeedArgs("vl-filename-mktemp", a, 0, 3);
+      auto opt = [&](size_t k) -> std::optional<std::string> {
+        if (k >= a.size() || IsNil(a[k])) return std::nullopt;
+        return NeedStr("vl-filename-mktemp", a[k]);
+      };
+      const std::string pattern = opt(0).value_or("$VL~~");
+      std::string dir;
+      if (std::optional<std::string> d = opt(1)) dir = *d;
+      else if (LastSep(pattern) != std::string::npos) dir = pattern.substr(0, LastSep(pattern));
+      else if (const char* e = std::getenv("TMP"); e && *e) dir = e;
+      else if (const char* e2 = std::getenv("TEMP"); e2 && *e2) dir = e2;
+      else dir = std::filesystem::current_path().string();
+      std::string stem = LastSep(pattern) == std::string::npos ? pattern : pattern.substr(LastSep(pattern) + 1);
+      std::string pat_ext;
+      const size_t dot = stem.find_last_of('.');
+      if (dot != std::string::npos && dot > 0) { pat_ext = stem.substr(dot); stem.erase(dot); }
+      const std::string ext = opt(2).value_or(pat_ext);
+      if (!dir.empty() && dir.back() != '/' && dir.back() != '\\') dir += '/';
+      for (;;) {
+        char suffix[16];
+        std::snprintf(suffix, sizeof suffix, "%05llX", static_cast<unsigned long long>(in.temp_counter_++));
+        const std::string name = dir + stem + suffix + ext;
+        std::error_code ec;
+        if (std::filesystem::exists(name, ec)) continue;
+        in.temp_names_.push_back(name);
+        return Str(name);
+      }
+    };
+    // (findfile name): the full name of the file or directory found in the host's support directories (in order, the first hit wins), or only in the directory
+    // given when the name carries a directory part (a relative one is taken from the drawing directory); nil when there is none.
+    t["findfile"] = [](Interp& in, List& a) {
+      NeedArgs("findfile", a, 1, 1);
+      namespace fs = std::filesystem;
+      const std::string& name = NeedStr("findfile", a[0]);
+      if (name.empty()) return Nil();
+      std::error_code ec;
+      auto full = [](const fs::path& p) { std::error_code e; return Str(fs::absolute(p, e).lexically_normal().string()); };
+      if (LastSep(name) != std::string::npos) {
+        const fs::path p = in.ResolvePath(name);
+        return fs::exists(p, ec) ? full(p) : Nil();
+      }
+      if (in.host.support_dirs) {
+        for (const std::string& d : in.host.support_dirs()) {
+          const fs::path p = fs::path(d) / name;
+          if (fs::exists(p, ec)) return full(p);
+        }
+      }
+      return Nil();
+    };
     AddRw2(t);
     return t;
   }
@@ -2844,6 +2927,10 @@ std::vector<std::string> BuiltinNames() {
 // ---- interpreter ------------------------------------------------------------
 Interp::Interp() {
   globals_["pi"] = Real(3.14159265358979323846);
+}
+
+Interp::~Interp() {
+  for (const std::string& n : temp_names_) { std::error_code ec; std::filesystem::remove(n, ec); }
 }
 
 List Interp::ParseAll(const std::string& text) {
