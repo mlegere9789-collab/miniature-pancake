@@ -236,3 +236,45 @@ D8_EXTRA_TEST(Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances) {
   }
   d8test::Check(Throws([&] { (void)HalfBoxCage(0, 0.0, 5.0, true).Symmetrize(Vector3d(0, 0, 0), 5.0); }), "a zero plane normal is refused");
 }
+
+// ---- D8-BLENDER-SPLIT-0145: Select More / Less in face mode, with and without the face step, and faces on the mesh boundary -----------------------------------
+// 5 x 5 quad sheet (face id j * 5 + i). A face is "removed by Less" when it has an unselected neighbour: with the face step a neighbour is any face sharing a vertex,
+// without it only faces sharing an edge; a face without a neighbour in some direction (the mesh boundary) is not removed for that reason. Selection = the 3 x 3 block
+// i, j in 1..3 without its corner (1,1): with the face step the centre (2,2) touches the missing corner and everything else has an outside neighbour, so nothing stays;
+// without it the centre keeps its four edge neighbours and stays: {12}. The full 3 x 3 block leaves {12} either way. The 3 x 3 block in the sheet's corner (i, j in
+// 0..2) leaves the 2 x 2 block {0, 1, 5, 6} either way (its faces on the mesh boundary stay). More from the single face (2,2): the 3 x 3 block with the face step (9
+// faces), the plus shape without (5); from the corner face (0,0): 4 faces and 3. Select-all stays select-all, an empty selection stays empty, More then Less of the
+// centre face returns it. The result is sorted without repeats; an index out of range is refused.
+D8_EXTRA_TEST(Sq10MeshSelectMoreLessInFaceModeFollowsTheFaceStepAndTheBoundary) {
+  const Mesh sheet = FlatSheet(5, 1.0);
+  const auto id = [](int i, int j) { return j * 5 + i; };
+  std::vector<int> block;
+  for (int j = 1; j <= 3; ++j)
+    for (int i = 1; i <= 3; ++i) block.push_back(id(i, j));
+  std::vector<int> notch;
+  for (int f : block)
+    if (f != id(1, 1)) notch.push_back(f);
+  using V = std::vector<int>;
+  d8test::Check(ShrinkFaceSelection(sheet, notch, true).empty(), "block without its corner, with the face step: nothing stays (the centre touches the missing corner)");
+  d8test::Check(ShrinkFaceSelection(sheet, notch, false) == V{id(2, 2)}, "the same without the face step: the centre keeps its four edge neighbours and stays");
+  d8test::Check(ShrinkFaceSelection(sheet, block, true) == V{12} && ShrinkFaceSelection(sheet, block, false) == V{12}, "the full 3 x 3 block leaves its centre either way");
+  V corner;
+  for (int j = 0; j <= 2; ++j)
+    for (int i = 0; i <= 2; ++i) corner.push_back(id(i, j));
+  const V keep{0, 1, 5, 6};
+  d8test::Check(ShrinkFaceSelection(sheet, corner, true) == keep && ShrinkFaceSelection(sheet, corner, false) == keep, "the 3 x 3 block in the corner leaves the 2 x 2 block: faces on the mesh boundary are not removed for lacking a neighbour");
+  const V plus{id(2, 1), id(1, 2), id(2, 2), id(3, 2), id(2, 3)};
+  V around;
+  for (int j = 1; j <= 3; ++j)
+    for (int i = 1; i <= 3; ++i) around.push_back(id(i, j));
+  d8test::Check(GrowFaceSelection(sheet, {12}, true) == around, "More from the centre face with the face step: the 3 x 3 block");
+  d8test::Check(GrowFaceSelection(sheet, {12}, false) == plus, "More without the face step: the plus of five faces");
+  d8test::Check(GrowFaceSelection(sheet, {0}, true) == V({0, 1, 5, 6}) && GrowFaceSelection(sheet, {0}, false) == V({0, 1, 5}), "More from the corner face: 4 faces with the face step, 3 without");
+  d8test::Check(ShrinkFaceSelection(sheet, GrowFaceSelection(sheet, {12}, true), true) == V{12} && ShrinkFaceSelection(sheet, GrowFaceSelection(sheet, {12}, false), false) == V{12}, "More then Less of the centre face returns it (both steps)");
+  V all(25);
+  for (int f = 0; f < 25; ++f) all[static_cast<size_t>(f)] = f;
+  d8test::Check(ShrinkFaceSelection(sheet, all, true) == all && ShrinkFaceSelection(sheet, all, false) == all && GrowFaceSelection(sheet, all, true) == all, "select-all stays select-all");
+  d8test::Check(ShrinkFaceSelection(sheet, {}, true).empty() && GrowFaceSelection(sheet, {}, false).empty(), "an empty selection stays empty");
+  d8test::Check(GrowFaceSelection(sheet, {12, 12, 0}, false) == V({0, 1, 5, 7, 11, 12, 13, 17}), "the result is sorted and has no repeats: from {12, 12, 0}");
+  d8test::Check(Throws([&] { (void)GrowFaceSelection(sheet, {25}, true); }) && Throws([&] { (void)ShrinkFaceSelection(sheet, {-1}, false); }), "an index out of range is refused");
+}

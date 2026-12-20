@@ -136,6 +136,7 @@ D8_EXTRA_TEST(Sq10MeshTorusNonDefaultCountsAndExteriorInteriorRadii) {
   d8test::Check(Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, std::nan(""), 1.0); }) && Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, 3.0, std::nan("")); }) && Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, INFINITY, 1.0); }), "a non-finite radius is refused");
   d8test::Check(Throws([] { (void)MakeTorusMeshFromExteriorInterior(2, 8, 5.0, 3.0); }) && Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 2, 5.0, 3.0); }), "fewer than 3 segments is refused");
   d8test::Check(!Throws([] { (void)MakeTorusMeshFromExteriorInterior(3, 3, 5.0, 3.0); }), "3 x 3 segments are legal");
+  d8test::Check(!Throws([] { (void)MakeTorusMeshFromExteriorInterior(12, 8, 1.0, 0.05); }), "a small positive interior radius (0.05) is legal");
 }
 
 namespace {
@@ -239,6 +240,14 @@ D8_EXTRA_TEST(Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes) {
     for (int f = 0; f < 6; ++f) big_in = big_in && FaceLooksOutBy(in, f, centre) < 0.0;
     for (int f = 6; f < 12; ++f) small_in = small_in && FaceLooksOutBy(in, f, Point3d(21, 1, 1)) < 0.0;
     d8test::Check(big_in && small_in && Near(SignedVolume(in), -1008.0, 1e-3), "inside: both boxes look inward, total volume -1008");
+  }
+  {
+    // volumes far below 1: the sign of the volume decides, not its size
+    Mesh tiny = QuadBox(0, 0, 0, 0.1, 0.1, 0.1);
+    d8test::Check(Near(SignedVolume(tiny), 0.001, 1e-6), "fixture: a 0.1 box has volume 0.001");
+    Mesh tiny_in = tiny;
+    for (int f = 0; f < 6; ++f) FlipFace(tiny_in, f);
+    d8test::Check(SignedVolume(RecalculateNormals(tiny_in, false)) > 0.0 && SignedVolume(RecalculateNormals(tiny, true)) < 0.0 && SignedVolume(RecalculateNormals(tiny, false)) > 0.0 && SignedVolume(RecalculateNormals(tiny_in, true)) < 0.0, "a 0.1 box (volume 0.001): Outside makes it positive and Inside negative, from either start");
   }
   {
     Mesh sheet = FlatSheet(3, 1.0);

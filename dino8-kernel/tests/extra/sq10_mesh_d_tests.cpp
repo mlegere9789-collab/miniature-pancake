@@ -16,7 +16,7 @@
 // integral(xz dV) = 336, integral(yz dV) = -84 (not negated). Principal moments 26, 40, 50 (ascending) about the z, y, x axes, radii of gyration sqrt(I / V) =
 // 1.04083, 1.29099, 1.44338. Hexagonal prism (circumradius R = 2, depth h = 3, axis z, centred): area (n/2) R^2 sin(2 pi/n) = 10.3923, V = 31.1769; the polar moment of
 // the regular n-gon is A (R^2/2)(1 - (2/3) sin^2(pi/n)), so Izz = V x 1.666667 = 51.9615 and Ixx = Iyy = V (1.666667/2 + h^2/12) = V x 1.583333 = 49.3636, radii
-// 1.25830 (twice) and 1.29099. An inside-out box is refused.
+// 1.25830 (twice) and 1.29099. The same box turned by 45 degrees about z (centre (1,-2,5)) has centroidal Ixx = Iyy = 45, Izz = 26, Ixy = -5 and origin products -53, 120, -240, moments 741, 669, 146. An inside-out box is refused.
 D8_EXTRA_TEST(Sq10MeshSolidMassPropertiesFollowTheTextbookClosedForms) {
   using namespace dino8::kernel;
   using namespace sq10;
@@ -43,6 +43,25 @@ D8_EXTRA_TEST(Sq10MeshSolidMassPropertiesFollowTheTextbookClosedForms) {
   d8test::Check(Near(h.izz, vol * j, 1e-3) && Near(vol * j, 51.9615, 1e-3), "hexagonal prism: Izz = V x 1.666667 = 51.9615");
   d8test::Check(Near(h.ixx, vol * (j / 2.0 + 9.0 / 12.0), 1e-3) && Near(h.iyy, h.ixx, 1e-3) && Near(h.ixx, 49.3636, 1e-3), "hexagonal prism: Ixx = Iyy = V x 1.583333 = 49.3636");
   d8test::Check(Near(h.radii_of_gyration[0], std::sqrt(j / 2.0 + 0.75), 1e-5) && Near(h.radii_of_gyration[1], std::sqrt(j / 2.0 + 0.75), 1e-5) && Near(h.radii_of_gyration[2], std::sqrt(j), 1e-5), "hexagonal prism: radii of gyration 1.2583, 1.2583, 1.29099");
+  {
+    // the 2 x 3 x 4 box turned by 45 degrees about z with its centre at (1, -2, 5): centroidal products Ixy = V (a^2 - b^2)/24 = -5 (Ixz = Iyz = 0), Ixx = Iyy =
+    // V ((a^2 + b^2)/24 + c^2/12) = 45, Izz = V (a^2 + b^2)/12 = 26; about the origin Ixy = -5 + 24 x 1 x (-2) = -53, Ixz = 24 x 1 x 5 = 120, Iyz = 24 x (-2) x 5 = -240,
+    // Ixx = 45 + 24 (4 + 25) = 741, Iyy = 45 + 24 (1 + 25) = 669, Izz = 26 + 24 (1 + 4) = 146; the principal moments are still 26, 40, 50 (45 -+ 5 and 26)
+    Mesh turned = QuadBox(-1, -1.5, -2, 1, 1.5, 2);
+    const double c45 = std::cos(kPi / 4.0), s45 = std::sin(kPi / 4.0);
+    for (int i = 0; i < turned.raw().m_V.Count(); ++i) {
+      const ON_3fPoint q = turned.raw().m_V[i];
+      turned.raw().m_V[i] = ON_3fPoint(float(1.0 + q.x * c45 - q.y * s45), float(-2.0 + q.x * s45 + q.y * c45), float(5.0 + q.z));
+    }
+    const MassProperties t = turned.VolumeMassProperties();
+    d8test::Check(Near(t.volume, 24.0, 1e-4) && Near(t.centroid.x, 1.0, 1e-5) && Near(t.centroid.y, -2.0, 1e-5) && Near(t.centroid.z, 5.0, 1e-5), "turned box: volume 24, centroid (1, -2, 5)");
+    d8test::Check(Near(t.ixx, 45.0, 1e-3) && Near(t.iyy, 45.0, 1e-3) && Near(t.izz, 26.0, 1e-3), "turned box: moments about the centroid 45, 45, 26");
+    d8test::Check(Near(t.ixy, -5.0, 1e-3) && Near(t.ixz, 0.0, 1e-3) && Near(t.iyz, 0.0, 1e-3), "turned box: product of inertia about the centroid Ixy = -5");
+    d8test::Check(Near(t.ixy_origin, -53.0, 1e-2) && Near(t.ixz_origin, 120.0, 1e-2) && Near(t.iyz_origin, -240.0, 1e-2), "turned box: products about the origin -53, 120, -240");
+    d8test::Check(Near(t.ixx_origin, 741.0, 1e-2) && Near(t.iyy_origin, 669.0, 1e-2) && Near(t.izz_origin, 146.0, 1e-2), "turned box: moments about the origin 741, 669, 146");
+    d8test::Check(Near(t.principal_moments[0], 26.0, 1e-3) && Near(t.principal_moments[1], 40.0, 1e-3) && Near(t.principal_moments[2], 50.0, 1e-3), "turned box: principal moments 26, 40, 50");
+    d8test::Check(Near(t.radii_of_gyration[2], std::sqrt(50.0 / 24.0), 1e-5), "turned box: largest radius of gyration sqrt(50/24)");
+  }
   bool inside_out = false;
   try { (void)box.FlipNormals().VolumeMassProperties(); } catch (const std::invalid_argument&) { inside_out = true; }
   d8test::Check(inside_out, "an inside-out solid is refused (every moment would be negated)");
