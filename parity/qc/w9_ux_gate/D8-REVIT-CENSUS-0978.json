@@ -1,0 +1,80 @@
+{
+ "row": "D8-REVIT-CENSUS-0978",
+ "group": "set_shortcuts",
+ "group_file": "parity/qc/w9_ux_gate/set_shortcuts.json",
+ "tests": [
+  "extra::Sq9UxShortcutImport"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "mutants_tried": 105,
+ "killed": 90,
+ "survived": 10,
+ "compile_failed": 5,
+ "kill_rate": 0.9,
+ "seed": 1,
+ "survivors": [
+  {
+   "file": "ux_settings.cpp",
+   "line": 14,
+   "original": "while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "while (b + 1 < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 311,
+   "original": "else if (p[0] == 'f' && p.size() >= 2 && p.size() <= 3 && std::all_of(p.begin() + 1, p.end(), [](char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; })) {",
+   "mutated": "else if (p[0] == 'f' && p.size() >= 2 && p.size() <= -3 && std::all_of(p.begin() + 1, p.end(), [](char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; })) {"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 357,
+   "original": "return BindResult::Bound;",
+   "mutated": "return {};"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 371,
+   "original": "if (!CanonicalChord(chord, c)) return \"\";",
+   "mutated": "if (!CanonicalChord(chord, c)) return {};"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 373,
+   "original": "return \"\";",
+   "mutated": "return {};"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 400,
+   "original": "case BindResult::Bound: ++r.bound; break;",
+   "mutated": "case BindResult::Bound: ++r.bound; continue;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 401,
+   "original": "case BindResult::Replaced: ++r.replaced; break;",
+   "mutated": "case BindResult::Replaced: ++r.replaced; continue;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 402,
+   "original": "case BindResult::Unchanged: ++r.unchanged; break;",
+   "mutated": "case BindResult::Unchanged: ++r.unchanged; continue;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 403,
+   "original": "case BindResult::Conflict: r.conflict_lines.push_back(n); break;",
+   "mutated": "case BindResult::Conflict: r.conflict_lines.push_back(n); continue;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 404,
+   "original": "case BindResult::Invalid: r.bad_lines.push_back(n); break;",
+   "mutated": "case BindResult::Invalid: r.bad_lines.push_back(n); continue;"
+  }
+ ],
+ "survivors_note": "equivalent: all-blank Trim (right trim removes the left-over blank); F-key digit-count guard subsumed by the 1..24 range check; return {} equals Bound and the empty string (3); break to continue as the last statement of the loop body (5)"
+}

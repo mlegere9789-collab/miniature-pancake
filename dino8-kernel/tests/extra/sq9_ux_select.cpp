@@ -33,6 +33,7 @@ struct Row {
 // Fills a model from the literal rows; id i + 1 is rows[i], placed at x = 3 i.
 SelectionModel Build(const std::vector<Row>& rows) {
   SelectionModel m;
+  bool ids_ok = true;
   for (size_t i = 0; i < rows.size(); ++i) {
     SceneObject o;
     o.kind = rows[i].kind;
@@ -44,8 +45,16 @@ SelectionModel Build(const std::vector<Row>& rows) {
     o.max_y = 1.0;
     if (rows[i].disp >= 0) o.display_rgb = static_cast<std::uint32_t>(rows[i].disp);
     if (rows[i].diff >= 0) o.diffuse_rgb = static_cast<std::uint32_t>(rows[i].diff);
-    m.Add(o);
+    const int id = m.Add(o);
+    ids_ok = ids_ok && id == static_cast<int>(i) + 1 && m.Find(id) != nullptr && m.Find(id)->id == id && m.Find(id)->type == rows[i].type && m.Find(id)->category == rows[i].category;
   }
+  ids_ok = ids_ok && m.Count() == rows.size() && m.Find(0) == nullptr && m.Find(static_cast<int>(rows.size()) + 1) == nullptr && m.Find(-3) == nullptr;
+  d8test::Check(ids_ok, "setup: Add returns ids 1, 2, 3, ... and Find returns each object (and nothing for 0, -3 or one past the end)");
+  // Unknown ids: never visible, ignored by a pick (which goes on to the valid ids after them), and hiding a selected object drops it from the selection.
+  SelectionModel c = m;
+  const bool unknown_ok = !c.IsVisible(0) && !c.IsVisible(-3) && !c.IsVisible(static_cast<int>(rows.size()) + 1) && c.IsVisible(1) && c.Pick({0, 9999, 1}) == 1 && c.Selected().count(1) == 1;
+  c.HidePermanently({1});
+  d8test::Check(unknown_ok && c.Selected().empty() && !c.IsVisible(1), "setup: unknown ids are never visible and do not stop a pick; hiding a selected object removes it from the selection");
   return m;
 }
 
@@ -64,6 +73,17 @@ const std::vector<Row>& KindScene() {
   return rows;
 }
 
+// KindScene with a category (even / odd position) and a type (position modulo 3) on every object.
+std::vector<Row> LabelledKindScene() {
+  std::vector<Row> rows = KindScene();
+  static const char* const types[3] = {"T0", "T1", "T2"};
+  for (size_t i = 0; i < rows.size(); ++i) {
+    rows[i].category = (i % 2 == 0) ? "Even" : "Odd";
+    rows[i].type = types[i % 3];
+  }
+  return rows;
+}
+
 Ids IdsOfKinds(const std::vector<Row>& rows, unsigned mask) {
   Ids s;
   for (size_t i = 0; i < rows.size(); ++i) if ((mask & KindBit(rows[i].kind)) != 0) s.insert(static_cast<int>(i) + 1);
@@ -72,13 +92,48 @@ Ids IdsOfKinds(const std::vector<Row>& rows, unsigned mask) {
 
 Ids Sel(const SelectionModel& m) { return Ids(m.Selected().begin(), m.Selected().end()); }
 
+// A filter probe for one object: its own kind, category and type let it be picked; any other kind, category or type refuse it.
+void FilterProbe(const std::vector<Row>& rows, int id, const char* what) {
+  const std::string w = what;
+  SelectionModel m = Build(rows);
+  const SceneObject* o = m.Find(id);
+  d8test::Check(o != nullptr, (w + ": probe object exists").c_str());
+  if (o == nullptr) return;
+  m.SetKindFilter(KindBit(o->kind));
+  const bool kind_in = m.Pick({id}) == 1;
+  m.Clear();
+  m.SetKindFilter(dino8::kernel::ux::kAllKinds & ~KindBit(o->kind));
+  const bool kind_out = m.Pick({id}) == 0;
+  m.Clear();
+  m.SetKindFilter(dino8::kernel::ux::kAllKinds);
+  bool cat_ok = true, type_ok = true;
+  if (!o->category.empty()) {
+    m.SetCategoryFilter(o->category);
+    cat_ok = m.Pick({id}) == 1;
+    m.Clear();
+    m.SetCategoryFilter(o->category + "x");
+    cat_ok = cat_ok && m.Pick({id}) == 0;
+    m.Clear();
+    m.SetCategoryFilter("");
+  }
+  if (!o->type.empty()) {
+    m.SetTypeFilter(o->type);
+    type_ok = m.Pick({id}) == 1;
+    m.Clear();
+    m.SetTypeFilter(o->type + "x");
+    type_ok = type_ok && m.Pick({id}) == 0;
+    m.Clear();
+  }
+  d8test::Check(kind_in && kind_out && cat_ok && type_ok, (w + ": the filters still apply to a pick: own kind, category and type accept the object, any other refuses it").c_str());
+}
+
 // The whole scene is inside x in [-1, 100], y in [-1, 5].
 int WindowAll(SelectionModel& m) { return m.BoxSelect(-1, -1, 100, 5, false); }
 
 // Every clause of "the selection filter for kind K restricts selection to objects of kind K".
 void CheckKindFilter(ObjectKind k, ObjectKind other, const char* tag) {
   const std::string t = tag;
-  const std::vector<Row>& rows = KindScene();
+  const std::vector<Row> rows = LabelledKindScene();
   const Ids all = IdsOfKinds(rows, dino8::kernel::ux::kAllKinds);
   const Ids want = IdsOfKinds(rows, KindBit(k));
   const Ids want_two = IdsOfKinds(rows, KindBit(k) | KindBit(other));
@@ -123,6 +178,70 @@ void CheckKindFilter(ObjectKind k, ObjectKind other, const char* tag) {
   d8test::Check(Sel(m) == (want.count(1) ? Ids({1}) : Ids()), (t + ": a crossing box whose right edge is at x = 0 touches object 1 only").c_str());
   m.Clear();
   d8test::Check(m.BoxSelect(-1, 0.0001, 100, 1, false) == 0 && m.BoxSelect(-1, 0, 100, 0.9999, false) == 0 && m.BoxSelect(-1, 0, 100, 1, false) == static_cast<int>(want.size()), (t + ": a window must hold the whole object: y 0.0001..1 and 0..0.9999 take none, 0..1 takes them all").c_str());
+
+  // Window and crossing edges at the first and last object of this kind (object i spans x = 3 (i - 1) .. 3 (i - 1) + 1).
+  const int lo = *want.begin(), hi = *want.rbegin();
+  const double xs = 3.0 * (lo - 1), xe = 3.0 * (hi - 1) + 1.0;
+  Ids no_lo = want, no_hi = want;
+  no_lo.erase(lo);
+  no_hi.erase(hi);
+  m.Clear();
+  m.BoxSelect(xs, -1, 100, 5, false);
+  d8test::Check(Sel(m) == want, (t + ": a window whose left edge touches the first object of this kind takes it (edges included)").c_str());
+  m.Clear();
+  m.BoxSelect(xs + 0.0001, -1, 100, 5, false);
+  d8test::Check(Sel(m) == no_lo, (t + ": a window 0.0001 inside that left edge cuts the first object and leaves it out").c_str());
+  m.Clear();
+  m.BoxSelect(-1, -1, xe, 5, false);
+  d8test::Check(Sel(m) == want, (t + ": a window whose right edge touches the last object of this kind takes it").c_str());
+  m.Clear();
+  m.BoxSelect(-1, -1, xe - 0.0001, 5, false);
+  d8test::Check(Sel(m) == no_hi, (t + ": a window 0.0001 short of that right edge cuts the last object and leaves it out").c_str());
+  m.Clear();
+  m.BoxSelect(xe, -1, xe + 0.5, 5, true);
+  d8test::Check(Sel(m) == Ids({hi}), (t + ": a crossing box starting at the last object's right edge touches only it").c_str());
+  m.Clear();
+  d8test::Check(m.BoxSelect(xe + 0.0001, -1, xe + 0.5, 5, true) == 0, (t + ": a crossing box starting 0.0001 beyond that edge touches nothing").c_str());
+  m.BoxSelect(xs - 0.5, -1, xs, 5, true);
+  d8test::Check(Sel(m) == Ids({lo}), (t + ": a crossing box ending at the first object's left edge touches only it").c_str());
+  m.Clear();
+  d8test::Check(m.BoxSelect(xs - 0.5, -1, xs - 0.0001, 5, true) == 0, (t + ": a crossing box ending 0.0001 before that edge touches nothing").c_str());
+  // Unknown ids in the middle of a list do not stop the pick; hiding a selected object drops it from the selection.
+  SelectionModel h2 = Build(rows);
+  h2.SetKindFilter(KindBit(k));
+  d8test::Check(h2.Pick({999, lo, 0}) == 1 && Sel(h2) == Ids({lo}), (t + ": an unknown id before a valid one does not stop the pick").c_str());
+  h2.HidePermanently({lo});
+  d8test::Check(h2.Selected().empty() && !h2.IsVisible(lo) && h2.IsVisible(hi) && !h2.IsVisible(999) && !h2.IsVisible(0) && !h2.IsVisible(-7), (t + ": hiding a selected object removes it from the selection").c_str());
+  m.Clear();
+  // The kind filter combines with a category filter and a type filter: the intersection (positions: even or odd; types T0, T1, T2 by position modulo 3).
+  m.SetKindFilter(KindBit(k));
+  Ids even_k, odd_k, t1_k, odd_t2_k;
+  for (int id : want) {
+    if ((id - 1) % 2 == 0) even_k.insert(id); else odd_k.insert(id);
+    if ((id - 1) % 3 == 1) t1_k.insert(id);
+    if ((id - 1) % 2 == 1 && (id - 1) % 3 == 2) odd_t2_k.insert(id);
+  }
+  m.SetCategoryFilter("Even");
+  WindowAll(m);
+  d8test::Check(Sel(m) == even_k && !even_k.empty() && even_k.size() < want.size(), (t + ": the kind filter and a category filter together take the objects of this kind in that category").c_str());
+  m.Clear();
+  m.SetCategoryFilter("Odd");
+  WindowAll(m);
+  d8test::Check(Sel(m) == odd_k && !odd_k.empty(), (t + ": the other category takes the remaining objects of this kind").c_str());
+  m.Clear();
+  m.SetCategoryFilter("");
+  m.SetTypeFilter("T1");
+  WindowAll(m);
+  d8test::Check(Sel(m) == t1_k, (t + ": the kind filter and a type filter together take the objects of this kind with that type").c_str());
+  m.Clear();
+  m.SetCategoryFilter("Odd");
+  m.SetTypeFilter("T2");
+  WindowAll(m);
+  d8test::Check(Sel(m) == odd_t2_k, (t + ": kind, category and type all have to hold").c_str());
+  m.Clear();
+  m.SetCategoryFilter("");
+  m.SetTypeFilter("");
+  m.SetKindFilter(KindBit(k));
 
   // Two kinds allowed: the union.
   m.Clear();
@@ -207,6 +326,15 @@ D8_EXTRA_TEST(Sq9UxSelCategoryTypeFilterBeforeAndDuring) {
   m.BoxSelect(15.5, 0.0, 21.0, 1.0, true);    // crossing x 15.5..21: door 6 (to 16) overlaps, 7 inside, 8 (starts at 21) touches
   d8test::Check(Sel(m) == Ids({6, 7, 8}), "a crossing box takes objects it overlaps or touches");
   m.Clear();
+  m.BoxSelect(15.0, 1.0, 22.0, 3.0, true);   // crossing, touching the top edges y = 1
+  d8test::Check(Sel(m) == Ids({6, 7, 8}), "a crossing box that only touches the top edges (y = 1) of the doors takes them");
+  m.Clear();
+  m.BoxSelect(15.0, -3.0, 22.0, 0.0, true);   // crossing, touching the bottom edges y = 0
+  d8test::Check(Sel(m) == Ids({6, 7, 8}), "a crossing box that only touches the bottom edges (y = 0) of the doors takes them");
+  m.Clear();
+  d8test::Check(m.BoxSelect(15.0, 1.0001, 22.0, 3.0, true) == 0 && m.BoxSelect(15.0, -3.0, 22.0, -0.0001, true) == 0 && m.BoxSelect(15.0, 0.0, 22.0, 0.9999, false) == 0, "0.0001 clear of the doors in y takes nothing; a window short of the top edge takes nothing");
+  FilterProbe(BuildingScene(), 7, "building scene");
+  m.Clear();
   m.BoxSelect(100, 5, -1, -1, false);     // corners given in the opposite order
   d8test::Check(Sel(m) == Ids({6, 7, 8}), "box corners may be given in either order");
 }
@@ -238,6 +366,7 @@ D8_EXTRA_TEST(Sq9UxSelSubtractMatching) {
   Criteria none;
   none.category = "Roofs";
   d8test::Check(m.SubtractMatching(none) == 0 && Sel(m) == Ids({9}), "criteria matching no object leave the selection alone");
+  FilterProbe(BuildingScene(), 3, "building scene");
   // Only the selected ones are touched: a fresh selection of two objects, subtract a type that spans selected and unselected.
   m.Clear();
   m.Pick({1, 4});
@@ -288,14 +417,15 @@ D8_EXTRA_TEST(Sq9UxSelByDisplayOrDiffuseColour) {
   red_mp.kinds = KindBit(ObjectKind::Mesh) | KindBit(ObjectKind::Point);
   m.Clear();
   d8test::Check(m.SelectMatching(red_mp) == 0, "display red restricted to meshes and points matches nothing");
+  FilterProbe(rows, 3, "colour scene");
 }
 
 // A scene for hide / isolate: types A (ids 1, 2, 3), B (4, 5), C (6, 7, 8, 9).
 const std::vector<Row>& TypeScene() {
   static const std::vector<Row> rows = {
-      {ObjectKind::Mesh, "", "A", -1, -1}, {ObjectKind::Mesh, "", "A", -1, -1}, {ObjectKind::Mesh, "", "A", -1, -1},
-      {ObjectKind::Mesh, "", "B", -1, -1}, {ObjectKind::Mesh, "", "B", -1, -1}, {ObjectKind::Mesh, "", "C", -1, -1},
-      {ObjectKind::Mesh, "", "C", -1, -1}, {ObjectKind::Mesh, "", "C", -1, -1}, {ObjectKind::Mesh, "", "C", -1, -1},
+      {ObjectKind::Mesh, "Cat", "A", -1, -1}, {ObjectKind::Mesh, "Cat", "A", -1, -1}, {ObjectKind::Mesh, "Cat", "A", -1, -1},
+      {ObjectKind::Mesh, "Cat", "B", -1, -1}, {ObjectKind::Mesh, "Cat", "B", -1, -1}, {ObjectKind::Mesh, "Cat", "C", -1, -1},
+      {ObjectKind::Mesh, "Cat", "C", -1, -1}, {ObjectKind::Mesh, "Cat", "C", -1, -1}, {ObjectKind::Mesh, "Cat", "C", -1, -1},
   };
   return rows;
 }
@@ -362,11 +492,19 @@ D8_EXTRA_TEST(Sq9UxHideIsolateByTypeAndSelection) {
   p.ApplyTemporary();
   p.ResetTemporary();
   d8test::Check(Visible(p) == Ids({2, 3, 6, 7, 8, 9}), "a temporary hide made permanent is not undone by restore");
-  // A type with no objects hides nothing; unknown ids are ignored.
+  // A type with no objects hides nothing; unknown ids are ignored (and do not stop the ones after them); a state that hid nothing is no temporary state.
   SelectionModel q = Build(TypeScene());
   q.HideType("Z");
   q.HideObjects({0, 99});
-  d8test::Check(Visible(q) == everyone, "a type or ids that match nothing hide nothing");
+  d8test::Check(Visible(q) == everyone && !q.Indicator().active && q.Indicator().hidden_count == 0, "a type or ids that match nothing hide nothing and leave no temporary state");
+  q.HideObjects({0, 99, 4});
+  d8test::Check(Visible(q) == Ids({1, 2, 3, 5, 6, 7, 8, 9}) && q.Indicator().hidden_count == 1 && !q.IsVisible(99) && !q.IsVisible(0) && !q.IsVisible(-1), "unknown ids before a valid one do not stop the hide; id 4 is hidden; unknown ids are never visible");
+  // Hiding a selected object permanently also takes it out of the selection.
+  SelectionModel hp = Build(TypeScene());
+  hp.Pick({1, 2});
+  hp.HidePermanently({1, 99});
+  d8test::Check(Sel(hp) == Ids({2}) && !hp.IsVisible(1) && hp.IsVisible(2), "a permanent hide removes the object from the selection; unknown ids are ignored");
+  FilterProbe(TypeScene(), 5, "typed scene");
 }
 
 // D8-REVIT-PAIN-0043: hide and isolate by type, per-selection restore, and the temporary-state indicator.
@@ -413,6 +551,15 @@ D8_EXTRA_TEST(Sq9UxTemporaryStateIndicator) {
   e.IsolateType("Z");
   ind = e.Indicator();
   d8test::Check(ind.active && ind.hidden_count == 9, "isolating a type with no objects hides all 9 and the indicator is on");
+  // Isolating everything hides nothing but is still an isolate state; restoring an empty selection does not end it.
+  SelectionModel all = Build(TypeScene());
+  all.IsolateObjects({1, 2, 3, 4, 5, 6, 7, 8, 9});
+  ind = all.Indicator();
+  d8test::Check(ind.active && ind.label == "Temporary Isolate" && ind.hidden_count == 0, "isolating all 9 objects hides none, yet the indicator reads Temporary Isolate with 0 hidden");
+  d8test::Check(all.UnhideSelection() == 0 && all.Indicator().active, "restoring an empty selection changes nothing and the isolate state stays");
+  all.ResetTemporary();
+  d8test::Check(!all.Indicator().active, "restore ends it");
+  FilterProbe(TypeScene(), 2, "typed scene");
 }
 
 }  // namespace

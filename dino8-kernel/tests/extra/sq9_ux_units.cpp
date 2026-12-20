@@ -167,6 +167,20 @@ void CheckUnitOption(UnitSystem u, const char* tag) {
   d8test::Check(std::string(dino8::kernel::UnitName(u)) == me->plural && std::string(dino8::kernel::UnitAbbreviation(u)) == me->abbr, (t + ": UnitName and UnitAbbreviation give the plural and the abbreviation").c_str());
   got = UnitSystem::Meters;
   d8test::Check(!dino8::kernel::ParseUnit(std::string(me->plural) + "x", got) && got == UnitSystem::Meters && !dino8::kernel::ParseUnit("", got), (t + ": an unknown word or empty text does not parse and leaves the result alone").c_str());
+  {
+    std::string wrong_first = me->plural, wrong_last = me->plural;
+    wrong_first[0] = wrong_first[0] == 'X' ? 'Y' : 'X';
+    wrong_last[wrong_last.size() - 1] = wrong_last[wrong_last.size() - 1] == 'x' ? 'y' : 'x';
+    got = UnitSystem::Meters;
+    d8test::Check(!dino8::kernel::ParseUnit(wrong_first, got) && !dino8::kernel::ParseUnit(wrong_last, got) && got == UnitSystem::Meters, (t + ": a name with a wrong first or last letter is not read as the unit").c_str());
+  }
+  {
+    // A model cannot be saved into a directory that does not exist, and a missing file does not load.
+    Model m2;
+    m2.SetUnitSystem(u);
+    Model loaded2;
+    d8test::Check(m2.Save("/sq9_no_such_directory/unit.3dm") == Result::Failed && Model::Load("/sq9_no_such_directory/unit.3dm", loaded2) == Result::Failed, (t + ": saving into a missing directory and loading a missing file both fail").c_str());
+  }
   bool distinct = true;
   for (const Ref& o : table) {
     UnitSystem g = UnitSystem::None;

@@ -39,7 +39,7 @@ const double kPi = std::acos(-1.0);
 D8_EXTRA_TEST(Sq9UxSnapPoint) {
   const std::vector<Point3d> pts = {Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(10, 10, 5), Point3d(3, 4, 0)};
   auto h = SnapToPoints(pts, Point3d(0.1, 0.1, 0.0), 1.0);
-  d8test::Check(h && h->kind == SnapKind::Point && h->source == 0 && NearP(h->point, 0, 0, 0) && Near(h->distance, std::sqrt(0.02)), "cursor (0.1, 0.1, 0) with radius 1 snaps to point 0 at distance sqrt(0.02)");
+  d8test::Check(h && h->kind == SnapKind::Point && h->source == 0 && h->detail == -1 && NearP(h->point, 0, 0, 0) && Near(h->distance, std::sqrt(0.02)), "cursor (0.1, 0.1, 0) with radius 1 snaps to point 0 at distance sqrt(0.02)");
   // Cursor (6, 8, 0): point 3 at (3, 4, 0) is 5 away (3-4-5); point 0 is 10 away.
   h = SnapToPoints(pts, Point3d(6, 8, 0), 5.0);
   d8test::Check(h && h->source == 3 && Near(h->distance, 5.0), "a point exactly at the radius (5) is hit: the edge is included");
@@ -76,7 +76,7 @@ Mesh CubeCorners() {
 D8_EXTRA_TEST(Sq9UxSnapMeshVertex) {
   const Mesh m = CubeCorners();
   auto h = SnapToMeshVertices(m, Point3d(2.1, -0.1, 0.05), 0.5);
-  d8test::Check(h && h->kind == SnapKind::Vertex && h->detail == 1 && NearP(h->point, 2, 0, 0, 1e-6) && Near(h->distance, 0.15, 1e-6), "cursor (2.1, -0.1, 0.05) snaps to vertex 1 at (2, 0, 0), 0.15 away");
+  d8test::Check(h && h->kind == SnapKind::Vertex && h->detail == 1 && h->source == 0 && NearP(h->point, 2, 0, 0, 1e-6) && Near(h->distance, 0.15, 1e-6), "cursor (2.1, -0.1, 0.05) snaps to vertex 1 at (2, 0, 0), 0.15 away");
   h = SnapToMeshVertices(m, Point3d(2.0, 2.0, 2.3), 0.5);
   d8test::Check(h && h->detail == 6 && NearP(h->point, 2, 2, 2, 1e-6) && Near(h->distance, 0.3, 1e-6), "above the corner (2, 2, 2) it snaps to vertex 6, 0.3 away");
   // The middle of an edge is 1 from both of its vertices: not a vertex snap with a smaller radius.
@@ -173,6 +173,43 @@ D8_EXTRA_TEST(Sq9UxSnapCurveKnot) {
   h = SnapToCurveKnots({poly}, Point3d(4, 1.5, 0), 1.5);
   d8test::Check(h && h->detail == 1 && NearP(h->point, 4, 0, 0, 1e-9), "radius 1.5 from (4, 1.5, 0) reaches vertices 1 and 2 (tie, 1.5 each): the earlier one wins");
   d8test::Check(!SnapToCurveKnots({poly}, Point3d(0, 0, 0), -1.0) && !SnapToCurveKnots({}, Point3d(0, 0, 0), 5.0), "a negative radius or no curves hit nothing");
+  // An unclamped uniform quadratic (knots 0 1 2 3 4, domain 1..3): only the knots inside the domain are snap knots, details 0, 1, 2 for t = 1, 2, 3.
+  NurbsCurve open;
+  {
+    const std::vector<Point3d> ocp = {Point3d(0, 0, 0), Point3d(3, 6, 0), Point3d(7, 6, 0), Point3d(10, 0, 0)};
+    ON_NurbsCurve& r = open.raw();
+    r.Create(3, false, 3, 4);
+    for (int i = 0; i < 4; ++i) r.SetCV(i, ocp[static_cast<size_t>(i)]);
+    for (int i = 0; i < 5; ++i) r.SetKnot(i, static_cast<double>(i));
+    const std::vector<double> ou = {0, 0, 1, 2, 3, 4, 4};
+    d8test::Check(open.Domain().min == 1.0 && open.Domain().max == 3.0, "setup: the unclamped curve has the domain 1 .. 3");
+    bool open_ok = true;
+    for (int i = 0; i < 3; ++i) {
+      const Point3d ref = DeBoor(ocp, 2, ou, 1.0 + i);
+      const auto hit = SnapToCurveKnots({open}, Point3d(ref.x + 0.02, ref.y + 0.01, 0), 0.1);
+      open_ok = open_ok && hit && hit->detail == i && Near(hit->point.x, ref.x, 1e-9) && Near(hit->point.y, ref.y, 1e-9);
+    }
+    d8test::Check(open_ok, "an unclamped curve: the knots 1, 2, 3 inside its domain are hit with details 0, 1, 2; the knots 0 and 4 outside it are not part of the curve");
+    const Point3d outside = open.PointAt(1.0);
+    d8test::Check(!SnapToCurveKnots({open}, Point3d(outside.x + 5, outside.y + 5, 0), 0.5), "far from every knot point nothing is hit");
+  }
+  // A double interior knot of a quadratic (5 control points, knots 0 0 .5 .5 1 1) is a corner point at a control point: P2. Distinct knots 0, 0.5, 1 have details 0, 1, 2.
+  {
+    const std::vector<Point3d> dcp = {Point3d(0, 0, 0), Point3d(2, 4, 0), Point3d(5, 5, 0), Point3d(8, 1, 0), Point3d(10, 0, 0)};
+    NurbsCurve dbl;
+    ON_NurbsCurve& r = dbl.raw();
+    r.Create(3, false, 3, 5);
+    for (int i = 0; i < 5; ++i) r.SetCV(i, dcp[static_cast<size_t>(i)]);
+    const double dk[6] = {0, 0, 0.5, 0.5, 1, 1};
+    for (int i = 0; i < 6; ++i) r.SetKnot(i, dk[i]);
+    const std::vector<double> du = {0, 0, 0, 0.5, 0.5, 1, 1, 1};
+    const Point3d mid = DeBoor(dcp, 2, du, 0.5);
+    d8test::Check(Near(mid.x, 5.0, 1e-12) && Near(mid.y, 5.0, 1e-12), "setup: a double interior knot of a quadratic puts the curve at the control point (5, 5, 0)");
+    auto hit = SnapToCurveKnots({dbl}, Point3d(5.1, 4.9, 0), 0.5);
+    d8test::Check(hit && hit->detail == 1 && NearP(hit->point, 5, 5, 0, 1e-9), "the repeated interior knot is one snap knot (detail 1) at (5, 5, 0)");
+    hit = SnapToCurveKnots({dbl}, Point3d(10.1, 0.1, 0), 0.5);
+    d8test::Check(hit && hit->detail == 2 && NearP(hit->point, 10, 0, 0, 1e-9), "the knot after it has detail 2, not 3 or 4: repeated knots count once");
+  }
   // Across two curves the nearest knot wins and `source` says which curve.
   h = SnapToCurveKnots({q, poly}, Point3d(7.9, 3.1, 0), 0.5);
   d8test::Check(h && h->source == 1 && h->detail == 3 && NearP(h->point, 8, 3, 0, 1e-9), "with two curves the last polyline vertex (8, 3, 0) is hit and the source is the second curve");
@@ -182,7 +219,7 @@ D8_EXTRA_TEST(Sq9UxSnapCurveKnot) {
 D8_EXTRA_TEST(Sq9UxSnapNearOnCurve) {
   const NurbsCurve a = Line(Point3d(0, 0, 0), Point3d(10, 0, 0));
   auto h = SnapToNearestOnCurves({a}, Point3d(4, 0.3, 0), 0.5);
-  d8test::Check(h && h->kind == SnapKind::Near && NearP(h->point, 4, 0, 0, 1e-6) && Near(h->distance, 0.3, 1e-6), "above the line at x = 4 the nearest point is (4, 0, 0), 0.3 away");
+  d8test::Check(h && h->kind == SnapKind::Near && h->detail == -1 && h->source == 0 && NearP(h->point, 4, 0, 0, 1e-6) && Near(h->distance, 0.3, 1e-6), "above the line at x = 4 the nearest point is (4, 0, 0), 0.3 away");
   d8test::Check(!SnapToNearestOnCurves({a}, Point3d(4, 0.6, 0), 0.5), "0.6 above the line is out of a 0.5 radius");
   // Beyond the end the nearest point is the end: cursor (11, 0.2, 0) is sqrt(1 + 0.04) = 1.0198 from (10, 0, 0).
   d8test::Check(!SnapToNearestOnCurves({a}, Point3d(11, 0.2, 0), 1.0), "past the end of the line the nearest point is the end, 1.0198 away: out at 1.0");
@@ -212,7 +249,7 @@ D8_EXTRA_TEST(Sq9UxSnapCentre) {
   const NurbsCurve circle = Arc(Point3d(0, 10, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 1, 0), 3.0, 2 * kPi);
   // Cursor (3.1, 10.2, 0): 3.1064 from the centre, so 0.1064 outside the circle.
   auto h = SnapToCurveCentres({circle}, Point3d(3.1, 10.2, 0), 0.2);
-  d8test::Check(h && h->kind == SnapKind::Center && NearP(h->point, 0, 10, 0, 1e-9) && Near(h->distance, std::sqrt(3.1 * 3.1 + 0.2 * 0.2) - 3.0, 1e-6), "near the circle the snap point is its centre (0, 10, 0); the pick distance is the cursor's distance to the circle");
+  d8test::Check(h && h->kind == SnapKind::Center && h->detail == -1 && h->source == 0 && NearP(h->point, 0, 10, 0, 1e-9) && Near(h->distance, std::sqrt(3.1 * 3.1 + 0.2 * 0.2) - 3.0, 1e-6), "near the circle the snap point is its centre (0, 10, 0); the pick distance is the cursor's distance to the circle");
   d8test::Check(!SnapToCurveCentres({circle}, Point3d(3.1, 10.2, 0), 0.1), "0.1064 from the circle is out of a 0.1 radius");
   d8test::Check(!SnapToCurveCentres({circle}, Point3d(0, 10, 0), 0.5), "with the cursor on the centre itself, 3 from the circle, nothing is hit");
   // A quarter arc about (20, 0, 0), radius 4, from angle 0 to 90 degrees: the centre is hit near the arc, not near the missing part.
@@ -231,6 +268,9 @@ D8_EXTRA_TEST(Sq9UxSnapCentre) {
   // Two circles: the one the cursor is nearer to gives its centre.
   h = SnapToCurveCentres({circle, upright}, Point3d(4.0, 3.05, 1.0), 0.2);
   d8test::Check(h && h->source == 1 && NearP(h->point, 4, 1, 1, 1e-9), "with two circles the centre of the nearer one is hit");
+  const NurbsCurve line2 = Line(Point3d(0, 0, 0), Point3d(10, 0, 0));
+  h = SnapToCurveCentres({line2, circle}, Point3d(3.1, 10.2, 0), 0.2);
+  d8test::Check(h && h->source == 1 && NearP(h->point, 0, 10, 0, 1e-9), "a line before the circle in the list does not stop the search: the circle (source 1) gives its centre");
   d8test::Check(!SnapToCurveCentres({circle}, Point3d(3, 10, 0), -0.1) && !SnapToCurveCentres({}, Point3d(0, 0, 0), 10.0), "a negative radius or no curves hit nothing");
 }
 

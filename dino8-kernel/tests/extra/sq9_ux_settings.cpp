@@ -59,6 +59,8 @@ D8_EXTRA_TEST(Sq9UxRecentFileListSize) {
   d8test::Check(RecentFileList::FromText(" recent_capacity = 3 \nrecent=\nrecent=a\n", x) && x.Capacity() == 3 && x.Entries() == Strings({"a"}), "blanks around the capacity are ignored and an empty recent= line is skipped");
   d8test::Check(!RecentFileList::FromText("recent_capacity=\n", x) && !RecentFileList::FromText("recent_capacity=-\n", x) && !RecentFileList::FromText("recent_capacity=1x\n", x) && !RecentFileList::FromText("recent_capacity=1234567890\n", x) && x.Capacity() == 3, "an empty, signed-only, partly numeric or huge capacity is refused");
   d8test::Check(RecentFileList::FromText("recent_capacity=50\n", x) && x.Capacity() == 50 && RecentFileList::FromText("recent_capacity=+4\n", x) && x.Capacity() == 4, "50 is read, and so is a plus sign");
+  d8test::Check(RecentFileList::FromText("recent_capacity=000000005\n", x) && x.Capacity() == 5 && !RecentFileList::FromText("recent_capacity=0000000005\n", x) && x.Capacity() == 5, "nine digits are read (000000005 is 5); ten digits are refused");
+  d8test::Check(RecentFileList::FromText("recent_capacity=3\n recent=lead\nxrecent=junk\nrecent=a\n", x) && x.Entries() == Strings({"a"}), "only lines that start with recent= count: a leading blank or letter makes the line foreign");
 }
 
 // D8-SKETCHUP-UX-0107: interface scale 75 to 300 percent independent of the system scale.
@@ -93,7 +95,10 @@ D8_EXTRA_TEST(Sq9UxUiScale75To300) {
   UiScale w;
   d8test::Check(UiScale::FromText(u.ToText(), w) && w.Percent() == 125, "the text reads back to 125");
   d8test::Check(UiScale::FromText("x=1\n ui_scale_percent = 75 \n", w) && w.Percent() == 75, "blanks and other lines are ignored when reading");
-  d8test::Check(!UiScale::FromText("ui_scale_percent=74\n", w) && !UiScale::FromText("ui_scale_percent=301\n", w) && !UiScale::FromText("ui_scale_percent=abc\n", w) && !UiScale::FromText("other=100\n", w) && w.Percent() == 75, "text with 74, 301, a word or no value is refused and the value stays");
+  d8test::Check(UiScale::FromText("ui_scale_percent=000000300\n", w) && w.Percent() == 300 && !UiScale::FromText("ui_scale_percent=0000000100\n", w) && w.Percent() == 300, "nine digits are read (000000300 is 300); ten digits are refused");
+  UiScale w2;
+  d8test::Check(UiScale::FromText("ui_scale_percent=75\n", w2) && w2.Percent() == 75 && UiScale::FromText("ui_scale_percent=300\n", w2) && w2.Percent() == 300 && !UiScale::FromText("ui_scale_percent=\n", w2) && !UiScale::FromText("ui_scale_percent=+\n", w2) && w2.Percent() == 300, "75 and 300 read back; an empty or sign-only value is refused");
+  d8test::Check(!UiScale::FromText("ui_scale_percent=74\n", w) && !UiScale::FromText("ui_scale_percent=301\n", w) && !UiScale::FromText("ui_scale_percent=abc\n", w) && !UiScale::FromText("other=100\n", w) && w.Percent() == 300, "text with 74, 301, a word or no value is refused and the value stays");
 }
 
 // D8-RHINO-CENSUS-0006: theme setting light, dark or follow the system.
@@ -148,6 +153,9 @@ D8_EXTRA_TEST(Sq9UxUndoBudgetStrict) {
   d8test::Check(h.Usage() == 100 && h.UndoLabels() == Strings({"G"}), "an edit as big as the whole cap pushes out everything older");
   d8test::Check(h.Push("H", 101) == UndoHistory::PushResult::TooLarge && h.Usage() == 0 && h.UndoDepth() == 0 && h.RedoDepth() == 0, "an edit of 101 bytes cannot be kept: refused and the history is cleared (no gap in the chain)");
   d8test::Check(h.Push("I", 100) == UndoHistory::PushResult::Stored && h.Usage() == 100, "exactly the cap is stored");
+  UndoHistory e(10);
+  std::string none_label = "unchanged";
+  d8test::Check(!e.Undo(&none_label) && !e.Redo(&none_label) && none_label == "unchanged" && e.Usage() == 0 && e.UndoDepth() == 0 && e.RedoDepth() == 0 && e.Budget() == 10, "undo and redo on an empty history report false and touch nothing");
   // Shrinking the budget applies at once.
   UndoHistory s(100);
   s.Push("a", 30);
@@ -229,6 +237,8 @@ D8_EXTRA_TEST(Sq9UxSliderExactValues) {
   NumberSlider m(0, 5000, 25, 3, 0);
   for (int i = 0; i < 5; ++i) m.Step(1);
   d8test::Check(m.ValueUnits() == 125 && m.Value() == 0.125 && m.Text() == "0.125", "five steps of 0.025 give exactly 0.125");
+  d8test::Check(m.SetFromText("1.5") && m.ValueUnits() == 1500 && m.Value() == 1.5 && m.SetFromText("2") && m.ValueUnits() == 2000 && m.SetFromText("0.07") && m.ValueUnits() == 70 && m.Text() == "0.070", "short text is padded to the decimals the slider holds: 1.5 is 1.500, 2 is 2.000, 0.07 is 0.070");
+  d8test::Check(!m.SetFromText("1234567890123456") && !m.SetFromText("12345678901234567890") && m.ValueUnits() == 70, "text with 16 or more integer digits is refused and changes nothing");
   d8test::Check(m.SetFromText("1.005") && m.ValueUnits() == 1005 && m.Text() == "1.005" && !m.SetFromText("1.0051"), "1.005 is held as typed; 1.0051 needs a fourth decimal");
   // The row's own figure: a typed value comes back exactly. 1001 values k/1000 typed as text equal the nearest double of the same text.
   NumberSlider t(0, 1000, 1, 3, 0);
@@ -365,6 +375,9 @@ D8_EXTRA_TEST(Sq9UxShortcutImport) {
   ShortcutMap empty;
   const ShortcutMap::ImportReport re = empty.Import("", false);
   d8test::Check(re.bound == 0 && re.bad_lines.empty() && empty.Size() == 0, "empty text imports nothing");
+  ShortcutMap bl;
+  const ShortcutMap::ImportReport rbl = bl.Import("   \n\t \nF6=   \n  F7 =  cmd7  \n   # a comment with blanks before it\n", false);
+  d8test::Check(rbl.bound == 1 && rbl.bad_lines == std::vector<int>({3}) && rbl.conflict_lines.empty() && bl.Size() == 1 && bl.CommandFor("F7") == "cmd7", "blank-only lines are skipped, an all-blank command is a bad line, blanks around chord, = and command are trimmed, and an indented # line is a comment");
   ShortcutMap eq;
   eq.Import("F1 = a=b\n", false);
   d8test::Check(eq.CommandFor("F1") == "a=b", "the line splits at the first = only: a command may contain =");
