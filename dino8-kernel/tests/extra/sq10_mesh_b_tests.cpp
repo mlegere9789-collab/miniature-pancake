@@ -129,6 +129,17 @@ D8_EXTRA_TEST(Sq10MeshNonManifoldVerticesAndInteriorFaces) {
   }
   d8test::Check(NonManifoldMeshVertices(FlatSheet(3, 1.0)).empty(), "an open sheet (boundary vertices, one fan each) has none");
   {
+    // triangle fans: a tetrahedron has none; two tetrahedra touching at a corner give that corner
+    Mesh tet;
+    const float tv[4][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+    for (const auto& q : tv) tet.raw().m_V.Append(ON_3fPoint(q[0], q[1], q[2]));
+    AddTri(tet, 0, 2, 1); AddTri(tet, 0, 1, 3); AddTri(tet, 0, 3, 2); AddTri(tet, 1, 2, 3);
+    d8test::Check(NonManifoldMeshVertices(tet).empty() && InteriorMeshFaces(tet).empty(), "a tetrahedron (four triangles around each vertex) has no non-manifold vertex");
+    // the mirror image of the tetrahedron through the origin shares only its corner (0,0,0)
+    const Mesh touching = Weld({tet, [&] { Mesh t2; for (const auto& q : tv) t2.raw().m_V.Append(ON_3fPoint(-q[0], -q[1], -q[2])); AddTri(t2, 0, 1, 2); AddTri(t2, 0, 3, 1); AddTri(t2, 0, 2, 3); AddTri(t2, 1, 3, 2); return t2; }()});
+    d8test::Check(touching.raw().m_V.Count() == 7 && NonManifoldMeshVertices(touching) == std::vector<int>{0}, "two tetrahedra touching at the corner (0,0,0): exactly that vertex");
+  }
+  {
     // a quad glued to the cube edge (1,1,0)-(1,1,1) (ids 3 and 7)
     Mesh fin2 = Cube(0, 0, 0);
     fin2.raw().m_V.Append(ON_3fPoint(2.0f, 2.0f, 0.0f));
@@ -196,6 +207,12 @@ D8_EXTRA_TEST(Sq10MeshSelectMirrorZAxisAndExtend) {
     for (const float z : {2.0f, -1.9f, -2.0f}) two_near_b.raw().m_V.Append(ON_3fPoint(1.0f, 1.0f, z));
     d8test::Check(MirroredVertices(two_near, {0}, 2, 0.5) == std::vector<int>{1} && MirroredVertices(two_near_b, {0}, 2, 0.5) == std::vector<int>{2}, "of two vertices inside the threshold the closest to the mirror point is the counterpart (2.0 beats 1.9 at either index)");
   }
+  {
+    // the counterpart can be vertex 0 (and the selected vertex can have any index)
+    Mesh zero;
+    for (const float z : {-2.0f, 2.0f}) zero.raw().m_V.Append(ON_3fPoint(1.0f, 1.0f, z));
+    d8test::Check(MirroredVertices(zero, {1}, 2) == std::vector<int>{0} && MirroredVertices(zero, {0}, 2) == std::vector<int>{1} && MirroredVertices(zero, {1}, 2, 1e-4, true) == std::vector<int>({0, 1}), "the counterpart may be vertex 0: {1} gives {0}, {0} gives {1}, with Extend {0, 1}");
+  }
   d8test::Check(Throws([&] { (void)MirroredVertices(m, {p111}, 3); }) && Throws([&] { (void)MirroredVertices(m, {99}, 2); }), "axis 3 and a vertex out of range are refused");
 }
 
@@ -259,6 +276,7 @@ D8_EXTRA_TEST(Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances) {
     const SubD apart = drifted(1e-4).Symmetrize(nx, 5.0);
     d8test::Check(count(apart) == std::make_pair(16, 24) && apart.FaceCount() == 10 && !apart.Check().IsManifoldSingleBody(), "drift 1e-4, default point tolerance 1e-9: not welded, V 16, E 24, two bodies");
     d8test::Check(count(drifted(1e-2).Symmetrize(nx, 5.0, 1e-3)) == std::make_pair(16, 24), "drift 1e-2 is beyond the point tolerance 1e-3: not welded");
+    d8test::Check(count(drifted(1e-4).Symmetrize(nx, 5.0, 1.5e-4)) == std::make_pair(12, 20) && count(drifted(1e-4).Symmetrize(nx, 5.0, 0.9e-4)) == std::make_pair(16, 24), "drift 1e-4: a point tolerance of 1.5e-4 counts the seam as on the plane (welded although its mirror image is 2e-4 away), 0.9e-4 does not");
     d8test::Check(count(drifted(1e-4).Symmetrize(nx, 5.0, 1e-9, 1e-3)) == std::make_pair(12, 20), "drift 1e-4, weld tolerance 1e-3: the mirrored seam (2e-4 away) is welded");
     d8test::Check(count(drifted(1e-4).Symmetrize(nx, 5.0, 1e-9, 1e-5)) == std::make_pair(16, 24), "weld tolerance 1e-5 is too small for a 2e-4 gap: not welded");
   }

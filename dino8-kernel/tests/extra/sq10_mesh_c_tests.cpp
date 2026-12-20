@@ -153,8 +153,7 @@ D8_EXTRA_TEST(Sq10MeshFlipSelectedFacesOnly) {
     cached.raw().ComputeVertexNormals();
     const Mesh f1 = FlipFaces(cached, {1});
     d8test::Check(cached.raw().HasFaceNormals() && cached.raw().HasVertexNormals() && !f1.raw().HasFaceNormals() && !f1.raw().HasVertexNormals(), "the result carries no stale face or vertex normals");
-    const Mesh sf = ShrinkFattenMesh(cached, 1.0);
-    d8test::Check(!sf.raw().HasFaceNormals() && !sf.raw().HasVertexNormals(), "Shrink/Fatten drops the stale normals too");
+
   }
   d8test::Check(Throws([&] { (void)FlipFaces(box, {6}); }) && Throws([&] { (void)FlipFaces(box, {-1}); }), "a face index out of range is refused");
 }
@@ -277,6 +276,13 @@ D8_EXTRA_TEST(Sq10MeshShrinkFattenWeightsAndEvenThickness) {
     d8test::Check(Vtx(out, 0).DistanceTo(Point3d(-3, 0, 1)) < 1e-5 && Vtx(out, 4).DistanceTo(Point3d(1, 0, 1)) < 1e-5, "vertices of one face only move along that face's normal");
     const Mesh even = ShrinkFattenMesh(fold, 1.0, {}, true);
     d8test::Check(Vtx(even, 1).DistanceTo(Point3d(0.5, 0, 1.5)) < 1e-5 && Vtx(even, 0).DistanceTo(Point3d(-3, 0, 1)) < 1e-5, "even thickness at the ridge: the step is divided by the mean cosine 0.632456: (0.5, 0, 1.5); a one-face vertex moves by d");
+  }
+  {
+    Mesh cached = QuadBox(0, 0, 0, 10, 10, 10);
+    cached.raw().ComputeFaceNormals();
+    cached.raw().ComputeVertexNormals();
+    const Mesh sf = ShrinkFattenMesh(cached, 1.0);
+    d8test::Check(cached.raw().HasFaceNormals() && cached.raw().HasVertexNormals() && !sf.raw().HasFaceNormals() && !sf.raw().HasVertexNormals(), "the result carries no stale face or vertex normals (the vertices moved)");
   }
   d8test::Check(Throws([&] { (void)ShrinkFattenMesh(oct, std::nan("")); }) && Throws([&] { (void)ShrinkFattenMesh(oct, INFINITY); }), "a distance that is not finite is refused");
   d8test::Check(Throws([&] { (void)ShrinkFattenMesh(oct, 1.0, {1.0, 1.0, 1.0}); }) && Throws([&] { (void)ShrinkFattenMesh(oct, 1.0, std::vector<double>(7, 1.0)); }), "a weight list of the wrong size is refused");
