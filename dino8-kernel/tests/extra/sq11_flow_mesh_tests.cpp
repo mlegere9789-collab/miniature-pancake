@@ -269,7 +269,7 @@ D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// D8-BLENDER-SPLIT-0071 Merge by Distance: the position of a welded group is the mean of its vertices, and the Distance setting survives save and reload.
+// D8-BLENDER-SPLIT-0071 Merge by Distance: the position of a welded group is the mean of its vertices, the faces are rebuilt on the welded vertices, and the Distance setting survives save and reload.
 // Oracle (all coordinates are multiples of 1/32, so the float mesh holds them exactly and the expected values are exact decimals worked by hand):
 //  * two quads side by side with a seam of duplicated vertices 1/16 apart: quad A (0,0,0)(1,0,0)(1,1,0)(0,1,0), quad B (1.0625,0,0)(2,0,0)(2,1,0)(1.0625,1,0). Distance 0.1 welds the two seam
 //    pairs: 8 -> 6 vertices, the welded ones at the pair means (1.03125,0,0) and (1.03125,1,0); the other four stay where they were; both faces survive;
@@ -330,6 +330,70 @@ D8_EXTRA_TEST(Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean) {
     Chk(ok && v.size() == 1 && std::fabs(v[0].x - 0.0625) < 1e-6, "a chain 0, 1/16, 1/8 at Distance 1/16 (neighbours exactly Distance apart) joins into one vertex at the mean 1/16");
     weld(s, 0.06, &v, nullptr, &ok);
     Chk(ok && v.size() == 3, "negative control: Distance 0.06 welds nothing in the chain (3 vertices)");
+  }
+  {  // far-apart and reversed-order pairs: the welding must not depend on where the points sit relative to the search cells
+    // Distance 100: (0,0,0) and (60,0,0) are 60 apart (the same for y and z) and weld at the mean (30,0,0); (-60,0,0) with (0,0,0) at mean (-30,0,0).
+    for (int axis = 0; axis < 3; ++axis) {
+      for (double sgn : {1.0, -1.0}) {
+        Solid s; s.name = "far pair"; s.f = {};
+        V3 b{0, 0, 0}; (axis == 0 ? b.x : axis == 1 ? b.y : b.z) = 60 * sgn;
+        s.v = {{0, 0, 0}, b};
+        std::vector<ON_3dPoint> v; bool ok = false;
+        weld(s, 100, &v, nullptr, &ok);
+        Chk(ok && v.size() == 1 && has(v, b.x / 2, b.y / 2, b.z / 2) == 1, "axis " + std::to_string(axis) + " sign " + std::to_string(static_cast<int>(sgn)) + ": two points 60 apart weld at Distance 100 to their mean");
+      }
+      // Distance 1: the earlier vertex lies in the neighbouring cell on the positive side: 1.5 then 0.9 are 0.6 apart and weld at 1.2; at Distance 0.5 they stay two points.
+      Solid t; t.name = "reversed pair"; t.f = {};
+      V3 a{0, 0, 0}, b{0, 0, 0}; (axis == 0 ? a.x : axis == 1 ? a.y : a.z) = 1.5; (axis == 0 ? b.x : axis == 1 ? b.y : b.z) = 0.9;
+      t.v = {a, b};
+      std::vector<ON_3dPoint> v; bool ok = false;
+      weld(t, 1, &v, nullptr, &ok);
+      Chk(ok && v.size() == 1 && has(v, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2) == 1, "axis " + std::to_string(axis) + ": 1.5 then 0.9 (0.6 apart, neighbouring cells) weld at Distance 1 to the mean 1.2");
+      weld(t, 0.5, &v, nullptr, &ok);
+      Chk(ok && v.size() == 2, "axis " + std::to_string(axis) + ": negative control, Distance 0.5 leaves 1.5 and 0.9 apart");
+    }
+  }
+  {  // faces after a weld, worked by hand (all coordinates dyadic, Distance 0.1; pairs 1/16 apart weld, everything else is at least 0.9 apart)
+     //  F0 quad (0,0,0)(1/16,0,0)(1,1,0)(0,1,0): its first two corners weld at (1/32,0,0), so it becomes the triangle (1/32,0,0)(1,1,0)(0,1,0);
+     //  F1 triangle (5,0,0)(6,0,0)(5,1,0) and F2 triangle (5+1/16,0,0)(6+1/16,0,0)(5+1/16,1,0) weld to the same three points: F2 repeats F1 and is removed, F1 sits at
+     //     (5+1/32,0,0)(6+1/32,0,0)(5+1/32,1,0);
+     //  F3 triangle (10,0,0)(10+1/16,0,0)(11,1,0) has two corners weld into one: only two distinct corners remain and the face is removed;
+     //  F4 quad (20,0,0)(21,0,0)(20+1/16,0,0)(21,1,0) welds its opposite corners 0 and 2 into one point visited twice: the face is removed;
+     //  F5 triangle (30,0,0)(31,0,0)(30,1,0) is untouched and comes last. Result: 14 vertices, faces F0, F1, F5 in that order, all three triangles.
+    const double u = 0.0625;
+    Solid s; s.name = "faces";
+    s.v = {{0, 0, 0}, {u, 0, 0}, {1, 1, 0}, {0, 1, 0},
+           {5, 0, 0}, {6, 0, 0}, {5, 1, 0}, {5 + u, 0, 0}, {6 + u, 0, 0}, {5 + u, 1, 0},
+           {10, 0, 0}, {10 + u, 0, 0}, {11, 1, 0},
+           {20, 0, 0}, {21, 0, 0}, {20 + u, 0, 0}, {21, 1, 0},
+           {30, 0, 0}, {31, 0, 0}, {30, 1, 0}};
+    s.f = {{0, 1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}, {13, 14, 15, 16}, {17, 18, 19}};
+    Rig r("Merge by Distance");
+    r.Feed(0, L({MeshValue(s)}));
+    r.Set(1, N(0.1));
+    r.Solve();
+    const Value m = r.Item(0);
+    Chk(r.node->error.empty() && m.kind == Kind::Mesh && m.mesh && m.mesh->raw().VertexCount() == 14 && m.mesh->raw().FaceCount() == 3, "the face test mesh welds to 14 vertices and 3 faces");
+    if (m.mesh && m.mesh->raw().FaceCount() == 3) {
+      const ON_Mesh& om = m.mesh->raw();
+      auto corner = [&](int face, int k) { const ON_3fPoint q = om.m_V[om.m_F[face].vi[k]]; return ON_3dPoint(q.x, q.y, q.z); };
+      auto near3 = [&](const ON_3dPoint& p, double x, double y, double z) { return std::fabs(p.x - x) < 1e-6 && std::fabs(p.y - y) < 1e-6 && std::fabs(p.z - z) < 1e-6; };
+      const double h = u / 2;
+      const bool f0 = near3(corner(0, 0), h, 0, 0) && near3(corner(0, 1), 1, 1, 0) && near3(corner(0, 2), 0, 1, 0) && om.m_F[0].vi[3] == om.m_F[0].vi[2];
+      const bool f1 = near3(corner(1, 0), 5 + h, 0, 0) && near3(corner(1, 1), 6 + h, 0, 0) && near3(corner(1, 2), 5 + h, 1, 0) && om.m_F[1].vi[3] == om.m_F[1].vi[2];
+      const bool f2 = near3(corner(2, 0), 30, 0, 0) && near3(corner(2, 1), 31, 0, 0) && near3(corner(2, 2), 30, 1, 0) && om.m_F[2].vi[3] == om.m_F[2].vi[2];
+      Chk(f0, "the quad that lost a corner to the weld is the triangle (1/32,0,0) (1,1,0) (0,1,0), corners in the original order");
+      Chk(f1, "the first of two faces that coincide after the weld stays, at the welded positions, as a triangle");
+      Chk(f2, "the face after the removed ones (collapsed to two corners, repeated corner set, bow-tie) is the untouched triangle (30,0,0) (31,0,0) (30,1,0)");
+    }
+    Solid q; q.name = "quad intact"; q.v = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {u, 0, 0}}; q.f = {{0, 1, 2, 3}};
+    Rig w("Merge by Distance");
+    w.Feed(0, L({MeshValue(q)}));
+    w.Set(1, N(0.1));
+    w.Solve();
+    const Value mq = w.Item(0);
+    Chk(mq.mesh && mq.mesh->raw().FaceCount() == 1 && mq.mesh->raw().VertexCount() == 4 && mq.mesh->raw().m_F[0].vi[0] != mq.mesh->raw().m_F[0].vi[3] && mq.mesh->raw().m_F[0].vi[2] != mq.mesh->raw().m_F[0].vi[3],
+        "a quad none of whose corners weld stays a quad with four distinct corners (the loose fifth point welds into the first corner: 4 vertices)");
   }
   {  // Distance typed in the graph survives save and reload
     Solid s; s.name = "pair"; s.v = {{0, 0, 0}, {0.5, 0, 0}, {5, 0, 0}}; s.f = {};
