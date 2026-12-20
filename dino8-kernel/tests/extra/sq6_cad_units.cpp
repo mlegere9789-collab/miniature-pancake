@@ -341,6 +341,34 @@ D8_EXTRA_TEST(Sq6CadDimSpace) {
   const double dli_before = 0.38, dli_after = 1.5;
   d8test::Check(Near(dims[1].pos, 5) && Near(dims[2].pos, 9) && Near(dims[0].pos, 13) && Near(c2::NextBaselinePos(dims[0].pos, dli_before), 13.38) && Near(c2::NextBaselinePos(dims[0].pos, dli_after), 14.5),
                 "DIMSPACE: the spaced positions are stored values; a later DIMDLI only affects dimensions added afterwards (13.38 then 14.5)");
+  // H7 hardening. Oracles by hand. Two dimensions are enough: lin(10,5) and lin(25,7) spaced 4 from the first give 5 and 9; a base index equal to the count is outside the selection. Dimensions measured along 45 degrees share an
+  // extension line when a measured point of each lies on the same line square to that direction: (1,1) and (3,-1) are both at x + y = 2, so the two dimensions measured from them are spaced (positions 3 and 8, spacing 2 from the
+  // first: 3 and 5); with the second dimension's points at (3,-0.9) and (5,2) (x + y = 2.1 and 7; the first one's are at 2 and 8) they share none and the call is refused. Rays 60 and 60.0000001 differ by 1e-7 degree,
+  // far below the tolerance, and are the same ray whichever dimension comes first. Angular dimensions about (0,0) with rays 30 and 60 (radius 5) and 60 and 90
+  // (radius 8) share the ray at 60 and are spaced 3 apart (5, 8); the same with a ray written as 420 (60 + 360) or -300 (60 - 360) shares it too; with the second one's rays at 60.001 and 90 they share none (the tolerance is
+  // far below 0.001 degree) and are refused.
+  dims = {lin(10, 5), lin(25, 7)};
+  const std::vector<c2::SpacedDim> three = {lin(10, 5), lin(25, 7), lin(40, 9)};
+  std::vector<c2::SpacedDim> three_copy = three;
+  d8test::Check(c2::DimSpace(dims, 0, 4) && Near(dims[0].pos, 5) && Near(dims[1].pos, 9) && !c2::DimSpace(three_copy, 3, 1) && Near(three_copy[0].pos, 5) && Near(three_copy[2].pos, 9), "DIMSPACE: two dimensions are enough; a base index equal to the count is refused");
+  c2::SpacedDim d45a, d45b;
+  d45a.p0 = {1, 1};
+  d45a.p1 = {4, 4};
+  d45a.dir_deg = 45;
+  d45a.pos = 3;
+  d45b.p0 = {3, -1};
+  d45b.p1 = {5, 2};
+  d45b.dir_deg = 45;
+  d45b.pos = 8;
+  std::vector<c2::SpacedDim> slant = {d45a, d45b};
+  d8test::Check(c2::DimSpace(slant, 0, 2) && Near(slant[0].pos, 3) && Near(slant[1].pos, 5), "DIMSPACE: dimensions measured along 45 degrees that share an extension line are spaced");
+  slant = {d45a, d45b};
+  slant[1].p0 = {3, -0.9};
+  d8test::Check(!c2::DimSpace(slant, 0, 2) && Near(slant[1].pos, 8), "DIMSPACE: dimensions along 45 degrees that share no extension line are refused");
+  auto rays = [](double r0, double r1, double radius) { c2::SpacedDim d; d.angular = true; d.a0 = r0; d.a1 = r1; d.pos = radius; return d; };
+  std::vector<c2::SpacedDim> shared = {rays(30, 60, 5), rays(60, 90, 8)}, shared360 = {rays(30, 60, 5), rays(420, 90, 8)}, shared_neg = {rays(30, 60, 5), rays(-300, 90, 8)}, apart = {rays(30, 60, 5), rays(60.001, 90, 8)}, near_a = {rays(30, 60, 5), rays(60.0000001, 90, 8)}, near_b = {rays(30, 60.0000001, 5), rays(60, 90, 8)};
+  d8test::Check(c2::DimSpace(shared, 0, 3) && Near(shared[0].pos, 5) && Near(shared[1].pos, 8) && c2::DimSpace(shared360, 0, 3) && Near(shared360[1].pos, 8) && c2::DimSpace(shared_neg, 0, 3) && Near(shared_neg[1].pos, 8) && !c2::DimSpace(apart, 0, 3) && Near(apart[1].pos, 8) && c2::DimSpace(near_a, 0, 3) && c2::DimSpace(near_b, 0, 3) && Near(near_b[1].pos, 8),
+                "DIMSPACE: angular dimensions sharing a ray (also written 360 degrees apart, or 1e-7 degree apart) are spaced; rays 0.001 degree apart are not shared");
 }
 
 // D8-AUTOCAD-SYSVAR-0013: "FILEDIA (default 1, 0 suppresses file dialogs in favor of command-line prompts, with a tilde forcing the dialog), CMDDIA (default 1, 0 hides
