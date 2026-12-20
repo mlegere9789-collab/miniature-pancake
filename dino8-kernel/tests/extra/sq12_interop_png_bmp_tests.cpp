@@ -352,6 +352,14 @@ D8_EXTRA_TEST(Sq12InteropPngReadVariants) {
     s.filters = {1, 4};
     check(s, 4, 2, Bytes{0, 0, 0, 255, 64, 64, 64, 255, 128, 128, 128, 255, 255, 255, 255, 255, 9, 9, 9, 255, 8, 8, 8, 255, 7, 7, 7, 255, 6, 6, 6, 255}, "png read: gray 8 bit (r = g = b, alpha 255)");
   }
+  // 2b. Paeth with a tie between the byte above (b) and the one above left (c): a = 100, b = 60, c = 140 give p = 20, pa = 80, pb = pc = 40, and a tie goes to b.
+  {
+    PngSpec s;
+    s.w = 2; s.h = 2; s.ctype = 0;
+    s.rows = {Bytes{140, 60}, Bytes{100, 77}};
+    s.filters = {0, 4};
+    check(s, 2, 2, Bytes{140, 140, 140, 255, 60, 60, 60, 255, 100, 100, 100, 255, 77, 77, 77, 255}, "png read: a Paeth tie between the byte above and the one above left goes to the byte above");
+  }
   // 3. gray 1, 2, 4 bits.
   {
     PngSpec s;  // 1 bit, 3 pixels 1 0 1 (bits 101 then 00000 padding): one byte per row 0b10100000 (padding bits 1 must be ignored: use 0b10111111)
