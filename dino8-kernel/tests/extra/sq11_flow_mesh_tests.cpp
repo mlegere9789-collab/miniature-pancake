@@ -116,7 +116,7 @@ std::vector<Solid> Fixtures() {
   {  // two faces of different corner angles at vertex 0: A = (0,0,0)(1,0,0)(0,1,0) normal +Z with angle 90 degrees, B = (0,0,0)(0,1,0)(-1,1,1) normal (1,0,1)/sqrt2 with angle acos(1/sqrt3)
     Solid s; s.name = "weighted corner"; s.v = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {-1, 1, 1}}; s.f = {{0, 1, 2}, {0, 2, 3}}; out.push_back(s);
   }
-  for (double phi : {1e-7, 1e-3}) {  // 11, 12: a triangle with normal (cos phi, 0, sin phi), almost along X (near the gimbal case of the Euler angles)
+  for (double phi : {1e-7, -1e-7, 1e-3}) {  // 11, 12: a triangle with normal (cos phi, 0, sin phi), almost along X (near the gimbal case of the Euler angles)
     Solid s; s.name = "triangle tilted " + std::to_string(phi); s.v = {{0, 0, 0}, {0, 1, 0}, {-std::sin(phi), 0, std::cos(phi)}}; s.f = {{0, 1, 2}}; out.push_back(s);
   }
   {  // the normal is almost along X with a sideways tilt of 4.9e-11 (a triangle (0,0,0) (4.9e-11,1,0) (-7e-6,0,1): the cross product is (1, -4.9e-11, 7e-6)): the tangent is
@@ -144,7 +144,7 @@ std::vector<Solid> Fixtures() {
 //   weighted corner: vertex 0 of two triangles with corner angles pi/2 (normal +Z) and acos(1/sqrt3) (normal (1,0,1)/sqrt2): n = (theta/sqrt2, 0, pi/2 + theta/sqrt2) made unit, so a plain sum of face normals is told apart from the angle-weighted one;
 //   pyramid apex: n = (0,0,1) (the four side faces are symmetric about the Z axis), t = (1,0,0);
 //   loose vertex: n = (0,0,1), t = (1,0,0), rotation (0,0,0);
-//   tilted triangles: n = (cos phi, 0, sin phi) with phi = 1e-7 and 1e-3, t = X - cos(phi) n = sin(phi) (sin(phi), 0, -cos(phi)) made unit = (sin phi, 0, -cos phi).
+//   tilted triangles: n = (cos phi, 0, sin phi) with phi = 1e-7, -1e-7 and 1e-3, t = X - cos(phi) n = sin(phi) (sin(phi), 0, -cos(phi)) made unit = sign(phi) (sin phi, 0, -cos phi): the tangent points to -Z for a positive phi and to +Z for a negative one.
 D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
   Chk(InPalette("Mesh to Points", "Blender Geometry", "Mesh"), "Mesh to Points is in the palette under Blender Geometry > Mesh");
   Chk(Documented("Mesh to Points"), "Mesh to Points carries a description in the palette");
@@ -178,7 +178,8 @@ D8_EXTRA_TEST(Sq11FlowMeshToPointsFrameOutputs) {
     else if (s.name == "loose vertex") { if (vi == 3) { n = ON_3dVector(0, 0, 1); t = ON_3dVector(1, 0, 0); } else have = false; }
     else if (s.name.rfind("triangle tilted", 0) == 0) {
       const double phi = s.v[2].x != 0 ? std::asin(-s.v[2].x) : 0;
-      n = ON_3dVector(std::cos(phi), 0, std::sin(phi)); t = ON_3dVector(std::sin(phi), 0, -std::cos(phi));
+      const double sg = phi < 0 ? -1.0 : 1.0;  // X - cos(phi) n = sin(phi) (sin phi, 0, -cos phi): unit length means dividing by |sin phi|, which flips the sign for a negative phi
+      n = ON_3dVector(std::cos(phi), 0, std::sin(phi)); t = ON_3dVector(sg * std::sin(phi), 0, -sg * std::cos(phi));
     }
     else have = false;
   };
