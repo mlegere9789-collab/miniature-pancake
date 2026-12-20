@@ -98,6 +98,11 @@ D8_EXTRA_TEST(Sq13PressureDropAndCriticalPath) {
   d8test::Check(CriticalPath(water, toStart, 2, 0).error == "an edge is not reachable from the start" && !CriticalPath(water, toStart, 2, 0).ok, "critical path: an edge into the start node from an unreachable node is refused");
   CriticalPathResult rev = CriticalPath(water, toStart, 2, 1);
   d8test::Check(rev.ok && rev.leaf == 0 && rev.edges == std::vector<int>({0}) && Near(rev.totalDrop, 25.464790894703256, 1e-9), "critical path: node 0 can be the leaf when the start is another node");
+  d8test::Check(CriticalPath(water, e, 5, 9).error == "start node out of range" && CriticalPath(water, e, 5, -1).error == "start node out of range" && CriticalPath(water, e, 5, 5).error == "start node out of range" && CriticalPath(water, e, 0, 0).error == "start node out of range",
+                "critical path: a start node outside the network is refused with its reason");
+  std::vector<NetEdge> idle = {{0, 1, {10.0, 0.02, 0.0, 0.0, 0.0}}, {0, 2, {5.0, 0.02, 0.0, 0.0, 0.0}}};
+  CriticalPathResult z = CriticalPath(water, idle, 3, 0);
+  d8test::Check(z.ok && z.leaf == 1 && z.edges == std::vector<int>({0}) && Near(z.totalDrop, 0.0), "critical path: with no flow every drop is 0 and the first leaf is still reported");
   CriticalPathResult single = CriticalPath(water, {}, 1, 0);
   d8test::Check(single.ok && single.leaf == -1 && Near(single.totalDrop, 0.0), "critical path: no edges gives no leaf and no drop");
 }

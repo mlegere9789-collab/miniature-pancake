@@ -65,11 +65,9 @@ CriticalPathResult CriticalPath(const Fluid& f, const std::vector<NetEdge>& edge
   std::vector<int> stack{start};
   seen[start] = 1;
   int reachedEdges = 0;
-  std::vector<int> order;
   while (!stack.empty()) {
     const int n = stack.back();
     stack.pop_back();
-    order.push_back(n);
     for (int ei : outgoing[n]) {
       const NetEdge& e = edges[ei];
       if (seen[e.to]) {
@@ -611,7 +609,7 @@ WeatherFile ParseEpw(const std::string& text) {
     r.month = static_cast<int>(v[1]);
     r.day = static_cast<int>(v[2]);
     r.hour = static_cast<int>(v[3]);
-    if (!DayInMonth(r.year > 0 ? r.year : 2001, r.month, r.day) || r.hour < 1 || r.hour > 24) {
+    if (!DayInMonth(r.year, r.month, r.day) || r.hour < 1 || r.hour > 24) {
       w.error = "record " + std::to_string(w.records.size() + 1) + " has an invalid date or hour";
       return w;
     }
@@ -700,10 +698,69 @@ double AnnualTiltedIrradiation(const WeatherFile& w, double surfAz, double tilt,
   double e = 0;
   for (const EpwRecord& r : w.records) {
     if (r.ghi >= 9999.0 || r.dni >= 9999.0 || r.dhi >= 9999.0) continue;
-    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year > 0 ? r.year : 2001, r.month, r.day, r.hour - 0.5);
+    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year, r.month, r.day, r.hour - 0.5);
     e += TiltedIrradiance(r.ghi, r.dni, r.dhi, s.azimuthDeg, s.elevationDeg, surfAz, tilt, albedo);
   }
   return e / 1000.0;
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+CostEstimate EstimateCost(const std::vector<CostLine>& lines, double budget) {
+  CostEstimate e;
+  if (!(budget > 0.0)) {
+    e.error = "the budget must be positive";
+    return e;
+  }
+  for (const CostLine& l : lines) {
+    if (!(l.area >= 0.0) || !(l.rate >= 0.0)) {
+      e.error = "area and rate must not be negative";
+      e.lineCost.clear();
+      e.total = 0;
+      return e;
+    }
+    e.lineCost.push_back(l.area * l.rate);
+    e.total += l.area * l.rate;
+  }
+  e.remaining = budget - e.total;
+  e.utilisationPercent = 100.0 * e.total / budget;
+  e.withinBudget = e.total <= budget * (1.0 + 1e-12);
+  e.ok = true;
+  return e;
+}
+
+std::vector<int> RankByCost(const std::vector<double>& totals) {
+  std::vector<int> idx(totals.size());
+  for (size_t i = 0; i < idx.size(); ++i) idx[i] = static_cast<int>(i);
+  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] < totals[b]; });
+  return idx;
+}
+
+MixResult ElectricityMix(const std::vector<MixShare>& mix) {
+  MixResult r;
+  double sum = 0;
+  for (const MixShare& m : mix) {
+    if (m.share < 0.0) return r;
+    sum += m.share;
+  }
+  if (std::fabs(sum - 1.0) > 1e-9) return r;
+  for (const MixShare& m : mix) {
+    r.co2PerKWh += m.share * m.co2PerKWh;
+    r.primaryFactor += m.share * m.primaryFactor;
+  }
+  r.ok = true;
+  return r;
+}
+
+EnergyTotals EvaluateEnergy(const std::vector<EnergyUse>& uses) {
+  EnergyTotals t;
+  for (const EnergyUse& u : uses) {
+    if (u.kWh < 0.0 || u.factors.co2PerKWh < 0.0 || u.factors.primaryFactor < 0.0 || u.factors.pricePerKWh < 0.0) return EnergyTotals();
+    t.carbonKg += u.kWh * u.factors.co2PerKWh;
+    t.primaryKWh += u.kWh * u.factors.primaryFactor;
+    t.cost += u.kWh * u.factors.pricePerKWh;
+  }
+  t.ok = true;
+  return t;
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

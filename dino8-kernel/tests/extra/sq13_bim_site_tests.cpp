@@ -236,6 +236,13 @@ D8_EXTRA_TEST(Sq13SiteEnvelopeAndRules) {
   c.maxFloorAreaRatio = 2.99;
   v = CheckProposal(rect, c, p);
   d8test::Check(v.floorArea && !v.height && !v.setback && !v.coverage, "rules: ratio 3.0 against 2.99 breaks only the floor-area rule");
+  Proposal raised = p;
+  raised.baseElevation = 36.0;  // ground floor 1 m above the ground at 35: top 54 against the limit 53
+  v = CheckProposal(rect, r, raised);
+  d8test::Check(v.height && Near(v.topElevation, 54.0, 1e-12) && !v.setback && !v.coverage && !v.floorArea, "rules: the top is measured from the base elevation of the building, not from the ground elevation (raised by 1 m: 54 > 53)");
+  Proposal sunk = p;
+  sunk.baseElevation = 34.0;
+  d8test::Check(!CheckProposal(rect, r, sunk).height && Near(CheckProposal(rect, r, sunk).topElevation, 52.0, 1e-12), "rules: a building sunk 1 m below the ground at 35 tops out at 52 and passes");
   Proposal tall = p;
   tall.floorHeight = 3.01;
   v = CheckProposal(rect, r, tall);
@@ -327,6 +334,8 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(par, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 2}}), "analytical model: a parallel member 0.5 away does not overlap, a partly shared stretch does");
   const std::vector<Member> diag = {{{0, 0}, {6, 8}}, {{3, 4}, {9, 12}}, {{1, 0}, {7, 8}}, {{20, 0}, {20, 10}}, {{20, 20}, {20, 4}}};
   d8test::Check(CheckAnalyticalModel(diag, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}, {3, 4}}), "analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one");
+  const std::vector<Member> cross = {{{0, 0}, {4, 0}}, {{1, 0}, {3, 2}}};
+  d8test::Check(CheckAnalyticalModel(cross, 0.01, 0.05).overlaps.empty(), "analytical model: a member that starts on another but leaves its line by 2 m is no overlap");
   const std::vector<Member> unit = {{{0, 0}, {1, 0}}, {{0.5, 0}, {1.5, 0}}};
   d8test::Check(CheckAnalyticalModel(unit, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: two unit-length members overlapping by 0.5 are found");
   const std::vector<Member> zeroLen = {{{0, 0}, {0, 0}}, {{0, 0}, {4, 0}}};
@@ -359,8 +368,8 @@ D8_EXTRA_TEST(Sq13PhotovoltaicYield) {
   d8test::Check(Near(PvYield(s, 0.20, 0.14), 26660.0, 1e-8), "pv yield: roof and facade give 26660 kWh/a");
   d8test::Check(Near(PvYield({s[0]}, 0.20, 0.14), 20640.0, 1e-8) && Near(PvYield({s[1]}, 0.20, 0.14), 6020.0, 1e-8), "pv yield: the roof alone gives 20640 and the facade alone 6020 (sum 26660)");
   d8test::Check(Near(PvYield(s, 0.20, 0.0), 31000.0, 1e-8) && Near(PvYield(s, 0.20, 1.0), 0.0, 1e-12) && Near(PvYield(s, 0.0, 0.1), 0.0, 1e-12), "pv yield: no loss 31000, total loss 0, zero efficiency 0");
-  d8test::Check(PvYield(s, 1.2, 0.1) < 0 && PvYield(s, -0.1, 0.1) < 0 && PvYield(s, 0.2, 1.1) < 0 && PvYield(s, 0.2, -0.1) < 0 && PvYield({{-1.0, 100.0}}, 0.2, 0.1) < 0 && PvYield({{1.0, -100.0}}, 0.2, 0.1) < 0, "pv yield: out-of-range inputs are refused");
-  d8test::Check(PvYield({{10.0, 100.0}, {-1.0, 100.0}}, 0.2, 0.1) < 0 && PvYield({{10.0, 100.0}, {1.0, -100.0}}, 0.2, 0.1) < 0, "pv yield: one negative surface among good ones still refuses the whole estimate");
+  d8test::Check(PvYield(s, 1.2, 0.1) == -1.0 && PvYield(s, -0.1, 0.1) == -1.0 && PvYield(s, 0.2, 1.1) == -1.0 && PvYield(s, 0.2, -0.1) == -1.0 && PvYield({{-1.0, 100.0}}, 0.2, 0.1) == -1.0 && PvYield({{1.0, -100.0}}, 0.2, 0.1) == -1.0, "pv yield: out-of-range inputs are refused with -1");
+  d8test::Check(PvYield({{10.0, 100.0}, {-1.0, 100.0}}, 0.2, 0.1) == -1.0 && PvYield({{10.0, 100.0}, {1.0, -100.0}}, 0.2, 0.1) == -1.0, "pv yield: one negative surface among good ones still refuses the whole estimate");
   d8test::Check(Near(PvYield({{0.5, 100.0}}, 1.0, 0.0), 50.0, 1e-12) && Near(PvYield({{0.0, 100.0}, {1.0, 10.0}}, 1.0, 0.0), 10.0, 1e-12) && Near(PvYield({{2.0, 0.0}}, 1.0, 0.0), 0.0, 1e-12), "pv yield: areas under 1 m2, a zero area and a zero irradiation are accepted");
   d8test::Check(Near(PvYield({}, 0.2, 0.1), 0.0), "pv yield: no surfaces give 0");
 }

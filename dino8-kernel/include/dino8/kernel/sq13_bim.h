@@ -228,6 +228,51 @@ double TiltedIrradiance(double ghi, double dni, double dhi, double sunAzDeg, dou
 double AnnualTiltedIrradiation(const WeatherFile& w, double surfaceAzDeg, double tiltDeg, double albedo);
 
 // ------------------------------------------------------------------------------------------------------------------------------
+// Construction cost of a proposal and its comparison with a budget.
+struct CostLine {
+  std::string category;
+  double area = 0;  // m2
+  double rate = 0;  // currency per m2
+};
+struct CostEstimate {
+  bool ok = false;
+  std::string error;
+  double total = 0;
+  std::vector<double> lineCost;
+  double remaining = 0;         // budget - total (negative when over)
+  double utilisationPercent = 0;
+  bool withinBudget = false;    // total <= budget (equal passes)
+};
+CostEstimate EstimateCost(const std::vector<CostLine>& lines, double budget);
+// Indices of the totals from the cheapest to the dearest; equal totals keep their original order.
+std::vector<int> RankByCost(const std::vector<double>& totals);
+
+// Energy carriers: carbon, primary energy and cost of consumptions.
+struct MixShare {
+  double share = 0;           // fraction of the electricity produced; the shares add up to 1
+  double co2PerKWh = 0;       // kg CO2e per kWh
+  double primaryFactor = 0;   // kWh primary energy per kWh delivered
+};
+struct CarrierFactors {
+  double co2PerKWh = 0, primaryFactor = 0, pricePerKWh = 0;
+};
+// Share-weighted factors of a production mix; ok is false when the shares do not add up to 1 (within 1e-9) or one is negative.
+struct MixResult {
+  bool ok = false;
+  double co2PerKWh = 0, primaryFactor = 0;
+};
+MixResult ElectricityMix(const std::vector<MixShare>& mix);
+struct EnergyUse {
+  CarrierFactors factors;
+  double kWh = 0;
+};
+struct EnergyTotals {
+  bool ok = false;
+  double carbonKg = 0, primaryKWh = 0, cost = 0;
+};
+EnergyTotals EvaluateEnergy(const std::vector<EnergyUse>& uses);  // negative consumption or factors refuse the whole evaluation
+
+// ------------------------------------------------------------------------------------------------------------------------------
 // Flow rate units.
 enum class FlowUnit { LitresPerSecond, CubicMetresPerHour, CubicMetresPerSecond, LitresPerMinute, CubicFeetPerMinute, UsGallonsPerMinute };
 double ToCubicMetresPerSecond(double v, FlowUnit u);

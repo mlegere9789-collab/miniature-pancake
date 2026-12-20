@@ -126,6 +126,7 @@ D8_EXTRA_TEST(Sq13WeatherFileUploadValidation) {
   const size_t firstRec = good.find("\n2001,1,1,1,") + 1;
   const std::string head = good.substr(0, firstRec), recs = good.substr(firstRec);
   d8test::Check(ParseEpw(head + "2001,1,1,1,60,A7A7*,1.0\n" + recs).error == "record 1 has fewer than 22 fields", "weather upload: a record with too few fields is refused and named by its number");
+  d8test::Check(ParseEpw(head + "2001,1,1,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180\n" + recs).error == "record 1 has fewer than 22 fields", "weather upload: a record with 21 fields is one short");
   d8test::Check(ParseEpw(head + "2001,1,1,1,60,A7A7*,xx,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number", "weather upload: a text dry bulb is refused");
   d8test::Check(ParseEpw(head + "2001,13,1,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "2001,2,30,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" &&
                     ParseEpw(head + "2001,1,1,25,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "2001,1,1,0,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" &&
@@ -201,6 +202,42 @@ D8_EXTRA_TEST(Sq13AnnualTiltedIrradiation) {
       }
     }
   const double annH = AnnualTiltedIrradiation(bw, 180, 0, 0.2), annS = AnnualTiltedIrradiation(bw, 180, 90, 0.2), annN = AnnualTiltedIrradiation(bw, 0, 90, 0.2), ann30 = AnnualTiltedIrradiation(bw, 180, 30, 0.2);
+  // One record only: 21 June, EPW hour 12 (the hour ending at 12:00, sun taken at 11:30 standard time), DNI 500, everything else 0.  Solar time = 11.5 + (8.57 - 15)/15 = 11.0713 h, hour
+  // angle -13.93 degrees, declination 23.45 sin(2 pi (284 + 172)/365) = 23.44 degrees: sin(el) = sin(lat) sin(dec) + cos(lat) cos(dec) cos(H) = 0.8958, so the horizontal beam is 0.4479 kWh/m2
+  // (within 0.5 %: the sun at 12:00 or 13:00 would give 0.4551 and 0.4536, 1.6 % and 1.3 % more).
+  auto oneHour = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 10;
+    ghi = 0;
+    dhi = 0;
+    dni = (h.month == 6 && h.day == 21 && h.hour == 12) ? 500 : 0;
+  };
+  const WeatherFile oh = ParseEpw(Year(2001, false, oneHour));
+  const double dec21 = 23.45 * std::sin(2.0 * kPi * (284.0 + 172.0) / 365.0) * kPi / 180.0;
+  const double H21 = 15.0 * (11.5 + (lon - 15.0) / 15.0 - 12.0) * kPi / 180.0;
+  const double sinEl21 = std::sin(lat) * std::sin(dec21) + std::cos(lat) * std::cos(dec21) * std::cos(H21);
+  d8test::Check(oh.ok && Near(sinEl21, 0.8958, 1e-3) && std::fabs(AnnualTiltedIrradiation(oh, 180, 0, 0.2) - 0.5 * sinEl21) < 0.005 * 0.5 * sinEl21, "annual irradiation: a single noon record uses the sun at the middle of its hour (0.4479 kWh/m2)");
+  // Missing values (9999) of any of the three radiation columns drop the record: the diffuse-only year loses one hour of 80 Wh/m2 at tilt 60, albedo 0.2.
+  auto gapG = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 10;
+    ghi = (h.month == 3 && h.day == 3 && h.hour == 3) ? 9999 : 100;
+    dni = 0;
+    dhi = 100;
+  };
+  auto gapN = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 10;
+    ghi = 100;
+    dni = (h.month == 3 && h.day == 3 && h.hour == 3) ? 9999 : 0;
+    dhi = 100;
+  };
+  auto gapD = [](const Hour& h, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 10;
+    ghi = 100;
+    dni = 0;
+    dhi = (h.month == 3 && h.day == 3 && h.hour == 3) ? 9999 : 100;
+  };
+  d8test::Check(Near(AnnualTiltedIrradiation(ParseEpw(Year(2001, false, gapG)), 180, 60, 0.2), 700.72, 1e-8) && Near(AnnualTiltedIrradiation(ParseEpw(Year(2001, false, gapN)), 180, 60, 0.2), 700.72, 1e-8) &&
+                    Near(AnnualTiltedIrradiation(ParseEpw(Year(2001, false, gapD)), 180, 60, 0.2), 700.72, 1e-8),
+                "annual irradiation: a record with a missing global, direct or diffuse value is skipped (700.72 instead of 700.8)");
   d8test::Check(std::fabs(annH - refH / 1000.0) < 0.02 * refH / 1000.0 && refH / 1000.0 > 900.0 && refH / 1000.0 < 1050.0, "annual irradiation: the beam on a horizontal plane at 47.38 N matches the textbook solar geometry within 2 %");
   d8test::Check(std::fabs(annS - refS / 1000.0) < 0.02 * refS / 1000.0 && annS > 0.0, "annual irradiation: the beam on a south wall matches the textbook solar geometry within 2 %");
   d8test::Check(annN < 0.35 * annS && annN > 0.0 && ann30 > annH && ann30 > annS, "annual irradiation: a north wall gets a fraction of a south wall, a 30 degree south plane more than horizontal or vertical");
