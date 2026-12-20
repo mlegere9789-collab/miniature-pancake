@@ -62,9 +62,45 @@ std::vector<int> SelectionModel::Match(const Criteria& c) const {
     if (!c.type.empty() && o.type != c.type) continue;
     if (c.display_rgb && (!o.display_rgb || *o.display_rgb != *c.display_rgb)) continue;
     if (c.diffuse_rgb && (!o.diffuse_rgb || *o.diffuse_rgb != *c.diffuse_rgb)) continue;
+    if (!c.material.empty() && o.material != c.material) continue;
     out.push_back(o.id);
   }
   return out;
+}
+
+bool SelectionModel::Click(int id, bool shift_held, bool shift_adds) {
+  const SceneObject* o = Find(id);
+  if (o == nullptr || (!reveal_ && !IsVisible(id)) || !PassesFilters(*o)) return false;
+  const std::set<int> before = selected_;
+  if (shift_adds) {
+    if (!shift_held) selected_.clear();
+    selected_.insert(id);
+  } else if (shift_held) {
+    selected_.erase(id);
+  } else {
+    selected_.insert(id);
+  }
+  return selected_ != before;
+}
+
+bool SelectionModel::Connect(int a, int b) {
+  if (a == b || Find(a) == nullptr || Find(b) == nullptr) return false;
+  return links_.insert({std::min(a, b), std::max(a, b)}).second;
+}
+
+int SelectionModel::QuickSelect(int id) {
+  if (Find(id) == nullptr) return 0;
+  std::set<int> seen{id};
+  std::vector<int> todo{id};
+  while (!todo.empty()) {
+    const int cur = todo.back();
+    todo.pop_back();
+    for (const auto& l : links_) {
+      const int other = l.first == cur ? l.second : l.second == cur ? l.first : 0;
+      if (other != 0 && seen.insert(other).second) todo.push_back(other);
+    }
+  }
+  return Pick(std::vector<int>(seen.begin(), seen.end()));
 }
 
 int SelectionModel::SelectMatching(const Criteria& c) { return Pick(Match(c)); }

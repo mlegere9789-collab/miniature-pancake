@@ -8,6 +8,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace dino8::kernel::ux {
@@ -26,6 +27,7 @@ struct SceneObject {
   double min_x = 0, min_y = 0, max_x = 0, max_y = 0;  // bounding box in the plane of the selection box
   std::optional<std::uint32_t> display_rgb;           // 0xRRGGBB colour shown for the object, if it has its own
   std::optional<std::uint32_t> diffuse_rgb;           // 0xRRGGBB diffuse colour of its material, if it has one
+  std::string material;                               // name of the building material it is made of; empty if none
 };
 
 // What a criteria search matches: every set field must match (a kind mask matches any kind in it; empty strings are not set).
@@ -35,6 +37,7 @@ struct Criteria {
   std::string type;
   std::optional<std::uint32_t> display_rgb;
   std::optional<std::uint32_t> diffuse_rgb;
+  std::string material;                // set: only objects made of exactly this material (an object without a material never matches)
 };
 
 struct TemporaryIndicator {
@@ -66,6 +69,15 @@ class SelectionModel {
   std::vector<int> Match(const Criteria& c) const;
   int SelectMatching(const Criteria& c);      // adds the visible matches that pass the filters
   int SubtractMatching(const Criteria& c);    // removes every match from the selection; returns the number removed
+  // A click on one object. With `shift_adds` on (the setting that uses Shift for additive selection) a click replaces the selection by that object and a
+  // Shift+click adds it; with the setting off every click adds and a Shift+click removes it. An unknown id, a hidden one (unless hidden objects are
+  // revealed) or one that fails the filters changes nothing. Returns true if the selection changed.
+  bool Click(int id, bool shift_held, bool shift_adds);
+  // Connections between parts: Connect(a, b) joins two known, different objects (in both directions). QuickSelect(id) adds `id` and every object
+  // reachable from it through connections (hidden objects still pass the link on) that is visible and passes the filters; returns the number newly selected
+  // (0 for an unknown id).
+  bool Connect(int a, int b);
+  int QuickSelect(int id);
   void Clear() { selected_.clear(); }
   const std::set<int>& Selected() const { return selected_; }
 
@@ -89,6 +101,7 @@ class SelectionModel {
   bool InBox(const SceneObject& o, double x0, double y0, double x1, double y1, bool crossing) const;
   std::vector<SceneObject> objects_;
   std::set<int> selected_, perm_hidden_, temp_hidden_;
+  std::set<std::pair<int, int>> links_;
   enum class Mode { None, Hide, Isolate } mode_ = Mode::None;
   unsigned kind_mask_ = kAllKinds;
   std::string category_filter_, type_filter_;
