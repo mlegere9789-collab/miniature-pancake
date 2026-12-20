@@ -224,15 +224,25 @@ bool LoadPng(const std::vector<unsigned char>& d, Image& img, std::string& error
     for (int x = 0; x < w; ++x) {
       unsigned char* px = &img.rgba[(static_cast<size_t>(y) * w + x) * 4];
       int s[4] = {0, 0, 0, 255};
-      if (depth == 8) for (int k = 0; k < channels; ++k) s[k] = cur[static_cast<size_t>(x) * channels + k];
-      else if (depth == 16) for (int k = 0; k < channels; ++k) s[k] = cur[(static_cast<size_t>(x) * channels + k) * 2];
+      int sv[4] = {0, 0, 0, 0};  // the samples as stored (16 bits for depth 16), what a tRNS colour key is compared with
+      if (depth == 8) for (int k = 0; k < channels; ++k) sv[k] = s[k] = cur[static_cast<size_t>(x) * channels + k];
+      else if (depth == 16) for (int k = 0; k < channels; ++k) {
+        s[k] = cur[(static_cast<size_t>(x) * channels + k) * 2];
+        sv[k] = (s[k] << 8) | cur[(static_cast<size_t>(x) * channels + k) * 2 + 1];
+      }
       else {
         const size_t bit = static_cast<size_t>(x) * depth;
         const int v = (cur[bit / 8] >> (8 - depth - bit % 8)) & ((1 << depth) - 1);
+        sv[0] = v;
         s[0] = ctype == 3 ? v : v * 255 / ((1 << depth) - 1);
       }
-      if (ctype == 0) { px[0] = px[1] = px[2] = static_cast<unsigned char>(s[0]); if (trns.size() >= 2 && s[0] == ((trns[0] << 8) | trns[1]) && depth == 8) px[3] = 0; }
-      else if (ctype == 2) { px[0] = static_cast<unsigned char>(s[0]); px[1] = static_cast<unsigned char>(s[1]); px[2] = static_cast<unsigned char>(s[2]); }
+      // PNG tRNS of a gray or RGB image is a colour key (16-bit values, the low `depth` bits used): a pixel with exactly these samples is transparent.
+      const int key_mask = (1 << depth) - 1;
+      if (ctype == 0) { px[0] = px[1] = px[2] = static_cast<unsigned char>(s[0]); if (trns.size() >= 2 && sv[0] == (((trns[0] << 8) | trns[1]) & key_mask)) px[3] = 0; }
+      else if (ctype == 2) {
+        px[0] = static_cast<unsigned char>(s[0]); px[1] = static_cast<unsigned char>(s[1]); px[2] = static_cast<unsigned char>(s[2]);
+        if (trns.size() >= 6 && sv[0] == (((trns[0] << 8) | trns[1]) & key_mask) && sv[1] == (((trns[2] << 8) | trns[3]) & key_mask) && sv[2] == (((trns[4] << 8) | trns[5]) & key_mask)) px[3] = 0;
+      }
       else if (ctype == 3) {
         const size_t pi = static_cast<size_t>(s[0]) * 3;
         if (pi + 2 < palette.size()) { px[0] = palette[pi]; px[1] = palette[pi + 1]; px[2] = palette[pi + 2]; }
