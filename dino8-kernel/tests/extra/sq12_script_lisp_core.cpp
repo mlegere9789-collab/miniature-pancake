@@ -344,7 +344,8 @@ D8_EXTRA_TEST(Sq12ScriptLisp0272Setq) {
   ExpectInt(in, row, "(setq FooBar 9)", 9);
   ExpectInt(in, row, "foobar", 9);
   // refusals
-  ExpectError(in, row, "(setq 5 1)");
+  ExpectErrorHas(in, row, "(setq 5 1)", "5");
+  ExpectErrorHas(in, row, "(setq \"abc\" 1)", "\"abc\"");   // the offending target is shown as written
   ExpectError(in, row, "(setq \"a\" 1)");
   ExpectError(in, row, "(setq '(a) 1)");
   ExpectError(in, row, "(setq a)");
@@ -450,7 +451,8 @@ D8_EXTRA_TEST(Sq12ScriptLisp0129Boundp) {
   ExpectNil(in, row, "(boundp 'a)");
   Run(in, "(setq a 1)");
   ExpectT(in, row, "(boundp 'a)");
-  ExpectError(in, row, "(boundp 5)");
+  ExpectErrorHas(in, row, "(boundp 5)", "5 in boundp");
+  ExpectErrorHas(in, row, "(boundp \"abc\")", "\"abc\" in boundp");
   ExpectError(in, row, "(boundp \"a\")");
   ExpectError(in, row, "(boundp)");
   ExpectError(in, row, "(boundp 'a 'b)");
@@ -535,9 +537,9 @@ D8_EXTRA_TEST(Sq12ScriptLisp0139Cons) {
   ExpectPrinted(in, row, "(cons '(1 . 2) nil)", "((1 . 2))");
   ExpectPrinted(in, row, "(cons '(1 . 2) 5)", "((1 . 2) . 5)");
   ExpectErrorHas(in, row, "(cons 1 '(2 . 3))", "dotted pair");
-  ExpectError(in, row, "(cons 1)");
-  ExpectError(in, row, "(cons)");
-  ExpectError(in, row, "(cons 1 2 3)");
+  ExpectErrorHas(in, row, "(cons 1)", "too few arguments");
+  ExpectErrorHas(in, row, "(cons)", "too few arguments");
+  ExpectErrorHas(in, row, "(cons 1 2 3)", "too many arguments");
   ExpectPrinted(in, row, "(cons 1 '(2))", "(1 2)");
 }
 
@@ -793,6 +795,8 @@ D8_EXTRA_TEST(Sq12ScriptLisp0163Eq) {
   ExpectNil(in, row, "(eq T nil)");
   ExpectNil(in, row, "(eq 'a \"a\")");
   ExpectNil(in, row, "(eq 1 1.0)");
+  ExpectT(in, row, "(eq 7 7)");   // the same integer is the same atom
+  ExpectT(in, row, "(eq \"s\" (car (list \"s\")))");
   ExpectNil(in, row, "(eq 1 2)");
   ExpectNil(in, row, "(eq f1 nil)");
   ExpectNil(in, row, "(eq nil f1)");
