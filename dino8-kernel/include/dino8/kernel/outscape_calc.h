@@ -86,6 +86,7 @@ inline double ToneHable(double x, double exposureBias = 2.0, double whitePoint =
 // Rational fit of the ACES reference rendering and output transform (Narkowicz 2015), clamped to [0, 1].
 inline double ToneAcesFit(double x) {
   if (x <= 0.0) return 0.0;
+  if (x >= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154
   const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
   return rendermath::Clamp(v, 0.0, 1.0);
 }
