@@ -204,6 +204,10 @@ void CheckUnitOption(UnitSystem u, const char* file_tag) {
     if (o.u != u && dino8::kernel::ParseUnit(o.abbr, g3) && g3 == u) distinct = false;
   }
   d8test::Check(distinct, (t + ": no other unit's abbreviation parses as this unit").c_str());
+  // The micro-sign spellings of um and uin; the sign alone is no unit.
+  got = UnitSystem::None;
+  d8test::Check(dino8::kernel::ParseUnit("\xC2\xB5m", got) && got == UnitSystem::Microns && dino8::kernel::ParseUnit("\xC2\xB5in", got) && got == UnitSystem::Microinches && !dino8::kernel::ParseUnit("\xC2\xB5", got) && !dino8::kernel::ParseUnit("\xC2\xB5mm", got),
+                (t + ": the micro-sign spellings of um and uin parse; the sign alone and a longer word with it do not").c_str());
   // The whole table reads the same way.
   bool table_ok = true;
   for (const Ref& o : table) {
