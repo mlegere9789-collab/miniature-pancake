@@ -63,6 +63,7 @@ D8_EXTRA_TEST(Sq10BimNumberedBackupsAndSaveReminder) {
   d8test::Check(gap.deleted == std::vector<int>{3} && gap.renames == std::vector<std::pair<int, int>>{{1, 2}} && gap.after == std::vector<int>({1, 2}), "backups: with a gap {1, 3} the number 3 is deleted and 1 becomes 2");
   // Reminder: due when at least the interval has passed; an interval of 0 or less is off.
   d8test::Check(!SaveReminderDue(29.9, 30.0) && SaveReminderDue(30.0, 30.0) && SaveReminderDue(31.0, 30.0), "reminder: due at the interval and after it, not before");
+  d8test::Check(SaveReminderDue(0.5, 0.5) && SaveReminderDue(1.0, 1.0) && !SaveReminderDue(0.4, 0.5) && SaveReminderDue(0.75, 0.5), "reminder: an interval of half a minute or of one minute works like any other");
   d8test::Check(!SaveReminderDue(0.0, 5.0) && !SaveReminderDue(1000.0, 0.0) && !SaveReminderDue(1000.0, -5.0), "reminder: nothing at zero minutes, and an interval of 0 or less is off");
 }
 
