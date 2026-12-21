@@ -132,6 +132,8 @@ LocalSun SunAtProjectLocation(const ProjectLocation& l, int y, int m, int d, dou
 struct Pt {
   double x = 0, y = 0;
 };
+inline bool operator<(const Pt& a, const Pt& b) { return a.x < b.x || (a.x == b.x && a.y < b.y); }
+inline bool operator==(const Pt& a, const Pt& b) { return a.x == b.x && a.y == b.y; }
 double PolygonAreaAbs(const std::vector<Pt>& p);
 // Convex polygon (either winding) moved inward by `distance` on every edge (mitre).  Empty when it collapses.
 std::vector<Pt> InsetConvex(const std::vector<Pt>& poly, double distance);

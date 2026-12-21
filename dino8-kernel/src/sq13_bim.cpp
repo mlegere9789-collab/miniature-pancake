@@ -482,33 +482,45 @@ FloorAreas ReportFloor(const FloorPlan& f, const std::vector<double>& binEdges) 
 // ------------------------------------------------------------------------------------------------------------------------------
 namespace {
 double Cross3(const Pt& o, const Pt& a, const Pt& b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
+// Andrew's monotone chain: counter-clockwise hull without collinear points; fewer than three distinct points give at most two.
 std::vector<Pt> ConvexHull(std::vector<Pt> p) {
-  std::sort(p.begin(), p.end(), [](const Pt& a, const Pt& b) { return a.x < b.x || (a.x == b.x && a.y < b.y); });
-  p.erase(std::unique(p.begin(), p.end(), [](const Pt& a, const Pt& b) { return a.x == b.x && a.y == b.y; }), p.end());
-  if (p.size() < 3) return p;
-  std::vector<Pt> h(2 * p.size());
-  size_t k = 0;
-  for (size_t i = 0; i < p.size(); ++i) {
-    while (k >= 2 && Cross3(h[k - 2], h[k - 1], p[i]) <= 0.0) --k;
-    h[k++] = p[i];
+  std::sort(p.begin(), p.end());
+  p.erase(std::unique(p.begin(), p.end()), p.end());
+  std::vector<Pt> h;
+  for (const Pt& q : p) {
+    while (h.size() >= 2 && Cross3(h[h.size() - 2], h.back(), q) <= 0.0) h.pop_back();
+    h.push_back(q);
   }
-  for (size_t i = p.size() - 1, t = k + 1; i > 0; --i) {
-    while (k >= t && Cross3(h[k - 2], h[k - 1], p[i - 1]) <= 0.0) --k;
-    h[k++] = p[i - 1];
+  const size_t lower = h.size() + 1;
+  for (size_t i = p.size(); i-- > 1;) {
+    while (h.size() >= lower && Cross3(h[h.size() - 2], h.back(), p[i - 1]) <= 0.0) h.pop_back();
+    h.push_back(p[i - 1]);
   }
-  h.resize(k - 1);
+  if (h.size() > 1) h.pop_back();  // the first point is repeated at the end
   return h;
 }
+// sin and cos of a compass azimuth in degrees; multiples of 90 degrees give the exact 0 and +-1.
+void AzimuthSinCos(double azimuthDeg, double& s, double& c) {
+  const double q = azimuthDeg / 90.0, r = std::round(q);
+  if (std::fabs(q - r) < 1e-12) {
+    static const double S[4] = {0.0, 1.0, 0.0, -1.0}, C[4] = {1.0, 0.0, -1.0, 0.0};
+    const int k = ((static_cast<int>(r) % 4) + 4) % 4;
+    s = S[k];
+    c = C[k];
+    return;
+  }
+  s = std::sin(azimuthDeg * kPi / 180.0);
+  c = std::cos(azimuthDeg * kPi / 180.0);
+}
+double ShadowLength(double height, double elevationDeg) { return elevationDeg >= 90.0 ? 0.0 : height / std::tan(elevationDeg * kPi / 180.0); }
 }  // namespace
 
 std::vector<Pt> PrismShadow(const std::vector<Pt>& footprint, double height, double azimuthDeg, double elevationDeg) {
   if (footprint.size() < 3 || !(elevationDeg > 0.0) || !(height >= 0.0)) return {};
-  const double len = height / std::tan(elevationDeg * kPi / 180.0);
-  const double az = azimuthDeg * kPi / 180.0;
-  double dx = -std::sin(az) * len, dy = -std::cos(az) * len;
-  if (len < 1e-9) dx = dy = 0.0;               // a sun overhead (tan 90 degrees is not infinite in floating point)
-  if (std::fabs(dx) < 1e-12 * len) dx = 0.0;  // sin(180 degrees) is not exactly 0
-  if (std::fabs(dy) < 1e-12 * len) dy = 0.0;
+  const double len = ShadowLength(height, elevationDeg);
+  double s = 0, c = 0;
+  AzimuthSinCos(azimuthDeg, s, c);
+  const double dx = -s * len, dy = -c * len;
   std::vector<Pt> all = footprint;
   for (const Pt& q : footprint) all.push_back({q.x + dx, q.y + dy});
   return ConvexHull(all);
@@ -521,7 +533,7 @@ std::vector<ShadowFrame> ShadowSeries(const std::vector<Pt>& footprint, double h
     s.sunUp = f.second > 0.0;
     s.outline = PrismShadow(footprint, height, f.first, f.second);
     s.area = PolygonAreaAbs(s.outline);
-    s.length = s.sunUp ? height / std::tan(f.second * kPi / 180.0) : 0.0;
+    s.length = s.sunUp ? ShadowLength(height, f.second) : 0.0;
     out.push_back(s);
   }
   return out;
