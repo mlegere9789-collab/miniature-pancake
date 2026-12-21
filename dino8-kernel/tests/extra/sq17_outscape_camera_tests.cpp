@@ -341,6 +341,7 @@ D8_EXTRA_TEST(Sq17OutscapeImageOutputSizeFollowsHeightAndAspect) {
       "a zero, negative, NaN or infinite aspect is refused");
   Chk(Near(os::AspectOfSize(1920, 1080), 16.0 / 9.0) && Near(os::AspectOfSize(1620, 1080), 1.5), "a size reads back as its aspect");
   Chk(os::AspectOfSize(100, 0) == 0.0, "a zero height has aspect 0");
+  Chk(Near(os::AspectOfSize(5, 1), 5.0) && os::PixelWidthForHeight(1, 1.0) == 1 && os::PixelWidthForHeight(1, 5.0) == 5, "a one pixel high frame: aspect 5 gives 5 pixels");
 
   os::ScalePlan p = os::PlanResolutionScale(1920, 1080, 2.0);
   Chk(p.renderWidth == 3840 && p.renderHeight == 2160, "scale 2 renders 3840 x 2160");
@@ -364,6 +365,8 @@ D8_EXTRA_TEST(Sq17OutscapeImageOutputSizeFollowsHeightAndAspect) {
   Chk(p.renderWidth == 0 && p.renderHeight == 0, "a zero output height is refused");
   p = os::PlanResolutionScale(1920, -5, 1.0);
   Chk(p.renderWidth == 0 && p.renderHeight == 0, "a negative output height is refused");
+  p = os::PlanResolutionScale(1, 1, 1.0);
+  Chk(p.renderWidth == 1 && p.renderHeight == 1, "a one pixel output renders one pixel");
   p = os::PlanResolutionScale(10, 10, 0.01);
   Chk(p.renderWidth == 1 && p.renderHeight == 1, "a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)");
   p = os::PlanResolutionScale(1920, 1080, 2.0);
