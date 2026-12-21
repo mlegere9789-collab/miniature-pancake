@@ -249,9 +249,8 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   d2.RestoreToDepth(1);
   Chk(d2.Contents().at("m") == "1" && d2.Contents().at("n") == "3", "redoing pair gives m = 1 and n = 3 again (the record holds the last value of n)");
   d2.RestoreToDepth(0);
-  const std::uint64_t before_mixed = d2.HistoryBytes();
   c = d2.Apply("mixed", {{"k", std::string("v")}, {"y", std::string("1")}});
-  Chk(c.entries == 1 && c.bytes == 2 && d2.UndoDepth() == 1 && d2.HistoryBytes() == before_mixed + 2 && d2.Contents().at("y") == "1", "k set to the value it has and y added in one edit: one entry of 2 bytes, only y is recorded");
+  Chk(c.entries == 1 && c.bytes == 2 && d2.UndoDepth() == 1 && d2.HistoryBytes() == 2 && d2.Contents().at("y") == "1", "k set to the value it has and y added in one edit: one entry of 2 bytes, only y is recorded (the old redo entry is dropped, so the history holds 2 bytes)");
   d2.RestoreToDepth(0);
   c = d2.Apply("gone", {{"q", std::string("1")}, {"q", std::nullopt}});
   Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0 && d2.Contents().count("q") == 0, "q added and removed again in one edit is no change");
