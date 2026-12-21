@@ -1,21 +1,21 @@
 {
  "row": "D8-BLENDER-SHDNODE-0046",
  "groups": [
-  "g2_math_nodes"
+  "g2b_math_nodes"
  ],
- "attributed_killed": 10,
+ "attributed_killed": 11,
  "attributed_survived": 2,
  "survivors": [
   [
-   "render_math.h:132:delete statement",
-   null
+   "render_math.h:130:0.0 -> 1.0",
+   "the initial value is never read: both branches assign result before it is used"
   ],
   [
-   "render_math.h:143:1.0 -> 2.0",
-   null
+   "render_math.h:132:delete statement",
+   "the result is initialised to 0.0 at its declaration, so the deleted assignment is redundant"
   ]
  ],
  "group_json": [
-  "g2_math_nodes"
+  "g2b_math_nodes"
  ]
 }

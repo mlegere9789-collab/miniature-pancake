@@ -1,17 +1,12 @@
 {
  "row": "D8-BLENDER-SHDNODE-0096",
  "groups": [
-  "g2_math_nodes"
+  "g2b_math_nodes"
  ],
  "attributed_killed": 17,
- "attributed_survived": 1,
- "survivors": [
-  [
-   "render_math.h:231:insert unary minus before 1.0",
-   null
-  ]
- ],
+ "attributed_survived": 0,
+ "survivors": [],
  "group_json": [
-  "g2_math_nodes"
+  "g2b_math_nodes"
  ]
 }
