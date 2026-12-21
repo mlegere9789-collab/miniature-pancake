@@ -218,7 +218,7 @@ D8_EXTRA_TEST(Sq15MeshMaxAspectRatioSubdividesTheLongSide) {
   // (9) refused values.
   {
     int refused = 0;
-    const double bad[4] = {0.999, 0.0, -2.0, std::nan("")};
+    const double bad[5] = {0.999, 0.0, -2.0, std::nan(""), INFINITY};
     for (const double r : bad) {
       try {
         Tessellate(Rectangle(O, Point3d(10, 0, 0), Point3d(0, 1, 0)), r, 1);
@@ -226,7 +226,7 @@ D8_EXTRA_TEST(Sq15MeshMaxAspectRatioSubdividesTheLongSide) {
         ++refused;
       }
     }
-    d8test::Check(refused == 4, W("a setting below 1, zero, negative or NaN is refused (%.0f of 4)", refused));
+    d8test::Check(refused == 5, W("a setting below 1, zero, negative, NaN or infinite is refused (%.0f of 5)", refused));
     bool exact_one_ok = true;
     try {
       Tessellate(Rectangle(O, Point3d(10, 0, 0), Point3d(0, 1, 0)), 1.0, 1);
