@@ -94,6 +94,36 @@ bool BuildTablesSection(const std::vector<Table>& tables, Section& out, std::str
 // The inverse. Fails for an unknown table, a missing or wrong 70 count, an entry of another type or a table without ENDTAB.
 bool ParseTablesSection(const Section& section, std::vector<Table>& out, std::string* error = nullptr);
 
+// ---- BLOCKS ----------------------------------------------------------------------------------------------------------------------
+// The BLOCKS section holds one definition per block: a BLOCK record, the entities of the block, an ENDBLK record. The records follow the public
+// DXF reference.
+//   AC1009 (R12):  0 BLOCK, 8 layer, 2 name, 70 flags, 10 20 30 base point, 3 name, [1 xref path] ... entities ... 0 ENDBLK, 8 layer
+//   AC1012 and later: 0 BLOCK, 5 handle, 330 owner (the block's BLOCK_RECORD handle), 100 AcDbEntity, 8 layer, 100 AcDbBlockBegin, 2 name, 70 flags,
+//                  10 20 30 base point, 3 name, [1 xref path] ... entities ... 0 ENDBLK, 5 handle, 330 owner, 100 AcDbEntity, 8 layer, 100 AcDbBlockEnd
+// Flags (70): 1 anonymous, 2 has attribute definitions, 4 external reference, 8 external reference overlay, 16 externally dependent, 32 resolved
+// external reference, 64 referenced external reference; a value outside 0..127 is refused. A block name is 1 to 255 characters, none of the characters
+// < > / \ " : ; ? * | , = ` , except that a name may start with * (the special and anonymous blocks, such as *Model_Space), and two names that differ
+// only in the case of ASCII letters are the same name.
+struct BlockDef {
+  std::string name;
+  std::string layer = "0";
+  int flags = 0;
+  double base_x = 0, base_y = 0, base_z = 0;
+  std::string xref_path;          // group 1; written only when it is not empty; needs flag 4 or 8, and flag 4 or 8 needs a path
+  std::string handle;             // BLOCK handle (5), owner (330) and ENDBLK handle (5): required from AC1012 on, not written in AC1009
+  std::string owner;
+  std::string end_handle;
+  std::vector<std::vector<Group>> entities;  // each record starts with its code-0 group; never BLOCK, ENDBLK, SECTION, ENDSEC or EOF
+};
+bool IsValidBlockName(const std::string& name);
+// One BLOCK ... ENDBLK pair per definition, in the order given, for the release `version`. Fails for an unknown release, an invalid or repeated name,
+// flags out of range or inconsistent with the xref path, a missing handle or owner (AC1012 and later), or a malformed entity record.
+bool BuildBlocksSection(const std::vector<BlockDef>& blocks, const std::string& version, Section& out, std::string* error = nullptr);
+// The inverse; accepts both layouts (the handle groups are read when present). Fails for a group before the first record, a record that is neither BLOCK nor
+// ENDBLK outside a block, a BLOCK inside a block, a block without ENDBLK or an ENDBLK without BLOCK, a BLOCK without name or with two 2 groups, a group 3
+// that differs from the name, an invalid or repeated name, a bad flags value, an ENDBLK whose owner differs from the BLOCK's, and the xref rule above.
+bool ParseBlocksSection(const Section& section, std::vector<BlockDef>& out, std::string* error = nullptr);
+
 // ---- OBJECTS ownership -----------------------------------------------------------------------------------------------------------
 // Objects are records with a handle (5) and an owner handle (330). The root is the one DICTIONARY whose owner is "0" (the named object
 // dictionary). OrderObjects returns the objects in a stable heap order: the root first and every object after the object that owns it
@@ -101,7 +131,7 @@ bool ParseTablesSection(const Section& section, std::vector<Table>& out, std::st
 // duplicate handle, or an ownership cycle.
 bool OrderObjects(const std::vector<Record>& objects, std::vector<Record>& ordered, std::string* error = nullptr);
 bool IsObjectHeapOrdered(const std::vector<Record>& objects, std::string* error = nullptr);
-// Whole-file checks used by Write: unique handles; every owner (330) of an OBJECTS record is "0" or a handle defined in the file; the
+// Whole-file checks used by Write: a BLOCKS section parses (ParseBlocksSection); unique handles; every owner (330) of an OBJECTS record is "0" or a handle defined in the file; the
 // objects a DICTIONARY lists (350 and 360 groups) are owned by it (their 330 is the dictionary's handle); every object or entity type
 // that is not a standard one is declared by a CLASS record (1 = record name, 2 = C++ class name, both non-empty) in CLASSES.
 bool CheckFile(const File& file, std::string* error = nullptr);

@@ -121,6 +121,9 @@ add_library(dino8_kernel STATIC
   src/point_cloud.cpp
   src/las.cpp
   src/dxf_doc.cpp
+  src/radiance_hdr.cpp
+  src/geo_marker.cpp
+  src/dxf_purge.cpp
   src/zip_pkg.cpp
   src/bcf.cpp
   src/analysis_export.cpp
