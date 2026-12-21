@@ -61,6 +61,8 @@ D8_EXTRA_TEST(Sq13FlowPlaneNormalIsTheUnitCrossProduct) {
       {"tilted", Pl(0, 0, 0, Vector3d(1, 0, 0), Vector3d(0, s, s)), 0, -s, s},
       {"long axes", Pl(0, 0, 0, Vector3d(2, 0, 0), Vector3d(0, 3, 0)), 0, 0, 1},
       {"tiny axes", Pl(0, 0, 0, Vector3d(1e-4, 0, 0), Vector3d(0, 2e-4, 0)), 0, 0, 1},
+      {"very tiny axes", Pl(0, 0, 0, Vector3d(1e-5, 0, 0), Vector3d(0, 1e-5, 0)), 0, 0, 1},
+      {"cross product 2e-12", Pl(0, 0, 0, Vector3d(2e-12, 0, 0), Vector3d(0, 1, 0)), 0, 0, 1},
       {"moved origin", Pl(10, -20, 30, Vector3d(1, 0, 0), Vector3d(0, 1, 0)), 0, 0, 1},
       {"oblique axes", Pl(0, 0, 0, Vector3d(1, 0, 0), Vector3d(1, 1, 0)), 0, 0, 1},
       {"oblique reversed", Pl(0, 0, 0, Vector3d(1, 1, 0), Vector3d(1, 0, 0)), 0, 0, -1},
@@ -85,6 +87,10 @@ D8_EXTRA_TEST(Sq13FlowPlaneNormalIsTheUnitCrossProduct) {
     z.Set(0, Pl(0, 0, 0, Vector3d(0, 0, 0), Vector3d(0, 1, 0)));
     z.Solve();
     Chk(!z.node->error.empty() && z.Out(0).ItemCount() == 0, "a zero axis: flagged, no normal");
+    Rig bnd("Plane.Normal");   // a cross product of exactly 1e-12 is too short
+    bnd.Set(0, Pl(0, 0, 0, Vector3d(1e-12, 0, 0), Vector3d(0, 1, 0)));
+    bnd.Solve();
+    Chk(!bnd.node->error.empty() && bnd.Out(0).ItemCount() == 0, "axes whose cross product is exactly 1e-12 have no normal: flagged");
     Rig o("Plane.Normal");
     o.Set(0, Pl(0, 0, 0, Vector3d(1, 0, 0), Vector3d(-3, 0, 0)));
     o.Solve();
@@ -226,6 +232,12 @@ D8_EXTRA_TEST(Sq13FlowCurveLengthClosedForms) {
     BothWays(q, "Curve Length list", [&](Rig& x, const std::string& w) {
       Chk(SameNums(x.Numbers(0), {5, 9, 3}, 1e-9), w + ": three lines of length 5, 9, 3 (got " + Join(x.Numbers(0)) + ")");
     });
+  }
+  // nothing connected: length 0
+  {
+    Rig e("Curve Length");
+    e.Solve();
+    Chk(e.Items(0).size() == 1 && e.Num(0) == 0.0, "nothing connected gives length 0");
   }
   // negative controls: the polyline is not the chord, and a circle is not 2 r
   Chk(!near_rel(Len("Circle", {xy, N(5)}), 10.0) && !near_rel(cases[0].got, 3 + 4 + 12 + 0.0), "negative control: a circle of radius 5 is not 10 long, a line is not the sum of its coordinate differences");
