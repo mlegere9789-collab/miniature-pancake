@@ -88,6 +88,38 @@ D8_EXTRA_TEST(Sq14ScriptLisp0184Getint) {
   ExpectErrorHas(t.in, row, "(getint \"c: \")", "Function cancelled");
   d8test::Check(t.input.queue.size() == 1, "LISP-0184: cancel stops after its own reply");
   t.input.queue.clear();
+  // initget restrictions apply to the next request only: no null (1), no zero (2), no negative (4), keywords
+  t.lines.clear();
+  t.input.queue = {"", "9"};
+  Run(t.in, "(initget 1)");
+  ExpectInt(t.in, row, "(getint)", 9);
+  d8test::Check(t.Count("Requires a value") == 1, "LISP-0184: initget 1 refuses the empty reply once and takes the next");
+  t.input.queue = {"", "9"};
+  Run(t.in, "(initget 2)");
+  ExpectNil(t.in, row, "(getint)");
+  d8test::Check(t.input.queue.size() == 1, "LISP-0184: with initget 2 the empty reply is still accepted (nil)");
+  t.input.queue.clear();
+  t.lines.clear();
+  t.input.queue = {"0", "5"};
+  Run(t.in, "(initget 2)");
+  ExpectInt(t.in, row, "(getint)", 5);
+  d8test::Check(t.Count("Value must be nonzero") == 1, "LISP-0184: initget 2 refuses 0 with the message");
+  t.input.queue = {"0"};
+  ExpectInt(t.in, row, "(getint)", 0);   // the restriction was for the previous request only
+  t.lines.clear();
+  t.input.queue = {"-3", "0"};
+  Run(t.in, "(initget 4)");
+  ExpectInt(t.in, row, "(getint)", 0);
+  d8test::Check(t.Count("Value must be positive") == 1, "LISP-0184: initget 4 refuses -3 and accepts 0");
+  t.input.queue = {"-4"};
+  ExpectInt(t.in, row, "(getint)", -4);   // the restriction is gone
+  t.input.queue = {"yes"};
+  Run(t.in, "(initget 1 \"Yes No\")");
+  ExpectStr(t.in, row, "(getint)", "Yes");   // a keyword is an answer
+  t.lines.clear();
+  t.input.queue = {"yes", "3"};
+  ExpectInt(t.in, row, "(getint)", 3);   // the keywords belonged to the previous request only
+  d8test::Check(t.Count("Requires an integer value") == 1, "LISP-0184: after the request the keywords are gone, yes is refused");
   // argument checks
   ExpectError(t.in, row, "(getint 5)");
   ExpectError(t.in, row, "(getint nil)");
@@ -136,6 +168,28 @@ D8_EXTRA_TEST(Sq14ScriptLisp0189Getreal) {
   t.input.queue.clear();
   ExpectNil(t.in, row, "(getreal \"Empty queue: \")");
   d8test::Check(t.Count("Empty queue: ") == 1, "LISP-0189: the prompt is shown even with nothing queued");
+  // initget restrictions: no null (1), no zero (2), no negative (4)
+  t.lines.clear();
+  t.input.queue = {"", "1.5"};
+  Run(t.in, "(initget 1)");
+  ExpectReal(t.in, row, "(getreal)", 1.5, 0);
+  d8test::Check(t.Count("Requires a value") == 1, "LISP-0189: initget 1 refuses the empty reply once");
+  t.input.queue = {"", "1.5"};
+  Run(t.in, "(initget 2)");
+  ExpectNil(t.in, row, "(getreal)");
+  t.input.queue.clear();
+  t.lines.clear();
+  t.input.queue = {"0", "2.5"};
+  Run(t.in, "(initget 2)");
+  ExpectReal(t.in, row, "(getreal)", 2.5, 0);
+  d8test::Check(t.Count("Value must be nonzero") == 1, "LISP-0189: initget 2 refuses 0");
+  t.lines.clear();
+  t.input.queue = {"-0.5", "0"};
+  Run(t.in, "(initget 4)");
+  ExpectReal(t.in, row, "(getreal)", 0.0, 0);
+  d8test::Check(t.Count("Value must be positive") == 1, "LISP-0189: initget 4 refuses -0.5 and accepts 0");
+  t.input.queue = {"-0.5"};
+  ExpectReal(t.in, row, "(getreal)", -0.5, 0);   // the restriction was for the previous request only
   // the result is a real number
   t.input.queue = {"2"};
   ExpectReal(t.in, row, "(* 1.5 (getreal))", 3.0, 0);

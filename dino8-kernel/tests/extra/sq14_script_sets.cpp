@@ -75,7 +75,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0279Ssadd) {
   ExpectError(in, row, "(ssadd \"10\")");
   ExpectError(in, row, "(ssadd 1.5)");
   ExpectError(in, row, "(ssadd 'e)");
-  ExpectError(in, row, "(ssadd 10 '(11))");
+  ExpectErrorHas(in, row, "(ssadd 10 '(11))", "(11)");   // the refusal shows the offending second argument, not the first
+  ExpectErrorHas(in, row, "(ssadd 10 '(11))", "in ssadd");
   ExpectError(in, row, "(ssadd 10 5)");
   ExpectError(in, row, "(ssadd 10 nil)");
   ExpectError(in, row, "(ssadd 10 ss ss)");
@@ -142,7 +143,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0280Ssdel) {
   // refused arguments
   ExpectError(in, row, "(ssdel \"12\" other)");
   ExpectError(in, row, "(ssdel 1.5 other)");
-  ExpectError(in, row, "(ssdel 12 '(12))");
+  ExpectErrorHas(in, row, "(ssdel 12 '(12))", "(12)");   // the refusal shows the offending second argument
+  ExpectErrorHas(in, row, "(ssdel 12 '(12))", "in ssdel");
   ExpectError(in, row, "(ssdel 12 12)");
   ExpectError(in, row, "(ssdel 12 nil)");
   ExpectError(in, row, "(ssdel 12)");
@@ -178,9 +180,10 @@ D8_EXTRA_TEST(Sq14ScriptLisp0282Sslength) {
   ExpectInt(in, row, "(sslength (ssget \"X\"))", 4);
   ExpectInt(in, row, "(sslength (ssadd 13))", 1);
   ExpectInt(in, row, "(sslength nil)", 0);   // ssget answers nil when nothing is selected
-  ExpectError(in, row, "(sslength '(1 2 3))");
-  ExpectError(in, row, "(sslength 5)");
-  ExpectError(in, row, "(sslength \"abc\")");
+  ExpectErrorHas(in, row, "(sslength '(1 2 3))", "(1 2 3)");   // the refusal shows the offending value
+  ExpectErrorHas(in, row, "(sslength '(1 2 3))", "in sslength");
+  ExpectErrorHas(in, row, "(sslength 5)", "lselsetp");
+  ExpectErrorHas(in, row, "(sslength \"abc\")", "\"abc\"");   // a string is shown with its quotes
   ExpectError(in, row, "(sslength)");
   ExpectError(in, row, "(sslength ss ss)");
 }
@@ -212,7 +215,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0283Ssmemb) {
   ExpectNil(in, row, "(ssmemb 14 (ssget \"X\"))");
   ExpectError(in, row, "(ssmemb \"11\" ss)");
   ExpectError(in, row, "(ssmemb 1.5 ss)");
-  ExpectError(in, row, "(ssmemb 11 '(11 12))");
+  ExpectErrorHas(in, row, "(ssmemb 11 '(11 12))", "(11 12)");
+  ExpectErrorHas(in, row, "(ssmemb 11 '(11 12))", "in ssmemb");
   ExpectError(in, row, "(ssmemb 11 11)");
   ExpectError(in, row, "(ssmemb 11)");
   ExpectError(in, row, "(ssmemb)");

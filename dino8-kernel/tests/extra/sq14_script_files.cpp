@@ -203,10 +203,15 @@ D8_EXTRA_TEST(Sq14ScriptLisp0520FileMove) {
 }
 
 // A host with one integer system variable DBMOD (anything else is unknown).
+using dino8::lisp::DxfItem;
+
 struct DbmodHost {
   long long dbmod = 0;
   bool refuse = false;
   int sets = 0;
+  DxfItem::K last_kind = DxfItem::K::Str;   // the kind and both numeric fields of the last value the runtime handed to setvar
+  long long last_i = -1;
+  double last_x = -1;
   void Attach(Interp& in) {
     in.host.getvar = [this](const std::string& name, dino8::lisp::DxfItem& out) {
       if (name != "DBMOD") return false;
@@ -217,6 +222,9 @@ struct DbmodHost {
     in.host.setvar = [this](const std::string& name, const dino8::lisp::DxfItem& v) -> std::string {
       if (name != "DBMOD") return "unknown";
       ++sets;
+      last_kind = v.k;
+      last_i = v.i;
+      last_x = v.x;
       if (refuse) return "read-only";
       dbmod = v.i;
       return "";
@@ -258,7 +266,11 @@ D8_EXTRA_TEST(Sq14ScriptLisp0098PushDbmod) {
   ExpectError(bare, row, "(acad-push-dbmod nil)");
   Interp other;
   other.host.getvar = [](const std::string&, dino8::lisp::DxfItem&) { return false; };
+  long long restored = -1;
+  other.host.setvar = [&restored](const std::string& name, const dino8::lisp::DxfItem& v) -> std::string { restored = name == "DBMOD" ? v.i : -2; return ""; };
   ExpectT(other, row, "(acad-push-dbmod)");
+  ExpectT(other, row, "(acad-pop-dbmod)");
+  d8test::Check(restored == 0, "LISP-0098: a host that does not know DBMOD stacks the value 0 (restored as 0 under the name DBMOD)");
   // the stack of `bare` holds two entries (the refused call stacked none), but without a host variable nothing can be restored: the pop answers nil
   ExpectNil(bare, row, "(acad-pop-dbmod)");
 }
@@ -284,6 +296,7 @@ D8_EXTRA_TEST(Sq14ScriptLisp0097PopDbmod) {
   h.dbmod = 5;   // the routine changes the drawing
   ExpectT(in, row, "(acad-pop-dbmod)");
   d8test::Check(h.dbmod == 0 && h.sets == 1, "LISP-0097: DBMOD is back to the saved 0 (one setting made)");
+  d8test::Check(h.last_kind == DxfItem::K::Int && h.last_i == 0 && h.last_x == 0.0, "LISP-0097: the host receives the value as an integer (kind Int, integer and real fields 0)");
   ExpectNil(in, row, "(acad-pop-dbmod)");
   d8test::Check(h.sets == 1, "LISP-0097: the second pop sets nothing");
   // nesting
@@ -296,6 +309,7 @@ D8_EXTRA_TEST(Sq14ScriptLisp0097PopDbmod) {
   h.dbmod = 8;
   ExpectT(in, row, "(acad-pop-dbmod)");
   d8test::Check(h.dbmod == 3, "LISP-0097: the innermost push is undone first (3)");
+  d8test::Check(h.last_kind == DxfItem::K::Int && h.last_i == 3 && h.last_x == 3.0, "LISP-0097: the restored 3 reaches the host as an integer with both numeric fields 3");
   ExpectT(in, row, "(acad-pop-dbmod)");
   d8test::Check(h.dbmod == 1, "LISP-0097: then 1");
   ExpectT(in, row, "(acad-pop-dbmod)");

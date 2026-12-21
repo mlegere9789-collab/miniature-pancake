@@ -117,7 +117,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0252Princ) {
   ExpectError(c.in, row, "(princ \"x\" g)");   // opened for reading
   Run(c.in, "(close g)");
   ExpectError(c.in, row, "(princ \"x\" 5)");
-  ExpectError(c.in, row, "(princ \"x\" \"p.txt\")");
+  ExpectErrorHas(c.in, row, "(princ \"x\" \"p.txt\")", "\"p.txt\"");   // the refusal shows the offending value (a string with its quotes)
+  ExpectErrorHas(c.in, row, "(princ \"x\" 5)", "in princ");
   ExpectError(c.in, row, "(princ \"x\" nil)");
   ExpectError(c.in, row, "(princ \"x\" f f)");
   d8test::Check(c.File("p.txt") == "to file42(A b)", "LISP-0252: refused calls wrote nothing");
@@ -184,7 +185,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0253Print) {
   Run(c.in, "(setq g " + c.Open("pr.txt", "r") + ")");
   ExpectError(c.in, row, "(print \"x\" g)");   // read-only descriptor
   Run(c.in, "(close g)");
-  ExpectError(c.in, row, "(print \"x\" 5)");
+  ExpectErrorHas(c.in, row, "(print \"x\" \"pr.txt\")", "\"pr.txt\"");
+  ExpectErrorHas(c.in, row, "(print \"x\" 5)", "in print");
   ExpectError(c.in, row, "(print \"x\" nil)");
   ExpectError(c.in, row, "(print)");
   ExpectError(c.in, row, "(print 1 f f)");
