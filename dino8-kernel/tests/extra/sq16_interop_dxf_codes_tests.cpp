@@ -30,7 +30,8 @@
 //  o6 a value of the wrong type for its code is refused in both encodings (40 text, 70 out of int16, 90 out of int32, 290 = 2, 310 odd hex digits);
 //  o3c the thumbnail section is the byte count and the bytes as upper case hex pairs in chunks of at most 127 bytes;
 //  o7 objects given owned before owner are written owner first (root dictionary, group, xrecord); the HEADER written keeps $ACADVER first and the other variables;
-//     a file cut short (ASCII inside the ENTITIES section, binary three bytes before the end) is refused by Read with a message and the output untouched.
+//     objects written in the order given when order_objects is false, and objects without a root dictionary refused; a TABLES section that does not start with TABLE is refused with a
+//     message; a file cut short (ASCII inside the ENTITIES section, binary three bytes before the end) is refused by Read with a message and the output untouched.
 //
 // Clauses of Sq16InteropDxfCommonEntityCodes:
 //  c1 a LINE, an ARC, a CIRCLE, an LWPOLYLINE and an INSERT, each with the whole set of common groups (5 330 100 8 6 48 60 62 284 347 370 390 420 430 440),
@@ -227,6 +228,26 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
       bool found = false;
       const std::vector<Pair> got = SectionPairs(all, "OBJECTS", found);
       Check(wrote && ok && found && SamePairs(got, ordered), binary ? "binary: objects given owner-last are written root dictionary, group, xrecord (o7)" : "ascii: objects given owner-last are written root dictionary, group, xrecord (o7)");
+    }
+    // order_objects = false writes the objects as given; objects that have no root dictionary cannot be put in order and are refused (also in a binary file).
+    {
+      const std::string path = sq14d::TempPath("obj_unordered.dxf");
+      dxf::WriteOptions o;
+      o.order_objects = false;
+      Check(dxf::Write(path, FileOf("AC1015", {{"OBJECTS", shuffled}}), o) == Result::Ok, "order_objects = false: the file is written (o7)");
+      bool ok = false;
+      bool found = false;
+      const std::vector<Pair> got = SectionPairs(sq14d::AsciiPairs(sq14d::ReadBytes(path), ok), "OBJECTS", found);
+      std::remove(path.c_str());
+      Check(ok && found && SamePairs(got, shuffled), "order_objects = false: the OBJECTS pairs are in the order given (o7)");
+      const std::vector<Pair> no_root = {{0, "XRECORD"}, {5, "D"}, {330, "0"}};
+      Check(Refused(FileOf("AC1015", {{"OBJECTS", no_root}}), false) && Refused(FileOf("AC1015", {{"OBJECTS", no_root}}), true), "objects without a root dictionary are refused in both encodings (o7)");
+    }
+    // The tables parser names the fault.
+    {
+      std::vector<dxf::Table> tv;
+      std::string terr;
+      Check(!dxf::ParseTablesSection(Sec("TABLES", {{0, "LAYER"}, {2, "X"}}), tv, &terr) && !terr.empty(), "a TABLES section that does not start with TABLE is refused with a message (o7)");
     }
     // The text of an ASCII file and the bytes of a binary one cut short are refused when read, the output file stays as it was.
     const dxf::File f = FileOf("AC1015", {{"ENTITIES", {{0, "LINE"}, {8, "0"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "1"}, {21, "0"}, {31, "0"}}}});
