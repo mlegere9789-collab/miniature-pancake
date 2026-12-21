@@ -43,6 +43,10 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteModeReplacesEveryMaterialAndKeepsTheLighting) {
   Chk(Near(w1.r, 127.32395447, 1e-6) && Near(w2.g, 509.29581790, 1e-6), "the white pixel follows the irradiance");
   Chk(w0.r == 0.0 && w0.g == 0.0 && w0.b == 0.0, "no light, no pixel");
   Chk(Near(os::LambertRadiance(os::Rgb3{1.0, 0.5, 0.25}, 3.14159265358979323846).g, 0.5, 1e-12), "Lambert radiance is a E / pi");
+  white.strength = 2.0;
+  Chk(os::StyledPixel(white, os::Rgb3{0.5, 0.2, 0.1}, 1000.0).g == os::StyledPixel(os::StyleSettings{os::VisualStyle::White, {0.6, 0.55, 0.5}, 1.0}, os::Rgb3{0.5, 0.2, 0.1}, 1000.0).g, "a strength above 1 counts as 1");
+  white.strength = std::nan("");
+  Chk(os::StyledPixel(white, os::Rgb3{0.5, 0.2, 0.1}, 1000.0).g == r.g, "an unknown strength counts as 0 (realistic)");
   white.strength = 0.0;
   const os::Rgb3 m0 = os::StyledPixel(white, os::Rgb3{0.5, 0.2, 0.1}, 1000.0);
   Chk(m0.r == r.r && m0.g == r.g && m0.b == r.b, "white mode at strength 0 is the realistic image (the strength is a blend, 0 is realistic)");

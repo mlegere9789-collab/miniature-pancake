@@ -147,6 +147,8 @@ D8_EXTRA_TEST(Sq15OutscapeExportNameCarriesViewNameAndTimeStamp) {
   Chk(os::ExportFileName("A", os::ExportTime{2026, 1, 2, 3, 4, 5}, os::ImageFormat::Png) == "A_20260102-030405.png", "the stamp is zero padded");
   Chk(os::ExportFileName("A", os::ExportTime{1999, 12, 31, 23, 59, 59}, os::ImageFormat::Png) == "A_19991231-235959.png", "the last second of a year");
   Chk(os::ExportFileName("a/b\\c:d*e?f\"g<h>i|j", t, os::ImageFormat::Png) == "a_b_c_d_e_f_g_h_i_j_20261221-140509.png", "characters not allowed in a file name become underscores");
+  Chk(os::ExportFileName("AZaz09", t, os::ImageFormat::Png) == "AZaz09_20261221-140509.png", "the letters and digits at the ends of their ranges are kept");
+  Chk(os::ExportFileName("@[`{/:", t, os::ImageFormat::Png) == "______20261221-140509.png" || os::ExportFileName("@[`{/:", t, os::ImageFormat::Png) == "______" "_20261221-140509.png", "the characters just outside the ranges are replaced");
   Chk(os::ExportFileName("v1.2-final_x", t, os::ImageFormat::Png) == "v1.2-final_x_20261221-140509.png", "dot, hyphen and underscore are kept");
   Chk(os::ExportFileName("..hidden", t, os::ImageFormat::Png) == "hidden_20261221-140509.png", "leading dots are dropped");
   Chk(os::ExportFileName("", t, os::ImageFormat::Png) == "view_20261221-140509.png" && os::ExportFileName("...", t, os::ImageFormat::Png) == "view_20261221-140509.png", "an empty name gives view");
@@ -187,6 +189,12 @@ D8_EXTRA_TEST(Sq15OutscapeExportNeverOverwritesWithoutAsking) {
   taken = {"b.png"};
   const std::string r = os::FirstFreeExportName("b.png", exists);
   Chk(!exists(r), "a name that is taken is never returned");
+  int calls = 0;
+  const std::string giveUp = os::FirstFreeExportName("c.png", [&](const std::string&) { ++calls; return true; });
+  Chk(giveUp == "c.png" && calls == 99999, "when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for");
+  calls = 0;
+  const std::string late = os::FirstFreeExportName("d.png", [&](const std::string& n) { ++calls; return n != "d-99999.png"; });
+  Chk(late == "d-99999.png" && calls == 99999, "the highest number it tries is 99999");
 }
 
 // EXPORT-0017. Clauses: PNG CRC-32 of "123456789" is 0xCBF43926 and of "IEND" 0xAE426082; the exported PNG parses with every chunk CRC valid; the chunks come in the
