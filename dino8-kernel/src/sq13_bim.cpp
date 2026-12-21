@@ -673,7 +673,6 @@ std::vector<std::vector<double>> DryBulbDayHourMatrix(const WeatherFile& w) {
     int doy = r.day - 1;
     for (int k = 0; k < r.month - 1; ++k) doy += dim[k];
     if (r.month > 2 && w.records.size() == 8784) ++doy;  // a leap-year file keeps 29 February as its own row
-    if (doy < 0) continue;
     if (static_cast<size_t>(doy) >= m.size()) m.resize(doy + 1, std::vector<double>(24, std::numeric_limits<double>::quiet_NaN()));
     if (r.hour >= 1 && r.hour <= 24 && r.dryBulb < 99.9) m[doy][r.hour - 1] = r.dryBulb;
   }

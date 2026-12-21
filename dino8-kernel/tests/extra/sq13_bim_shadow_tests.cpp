@@ -66,6 +66,13 @@ D8_EXTRA_TEST(Sq13ShadowSeriesForSunPositions) {
   const std::vector<Pt> tri = {{0, 0}, {8, 0}, {0, 6}};
   s = PrismShadow(tri, 5.0, 180.0, 45.0);
   d8test::Check(s.size() == 4 && Near(PolygonAreaAbs(s), 64.0, 1e-9) && Near(Bounds(s).y1, 11.0, 1e-9), "shadow: a triangular footprint swept 5 m north has 4 corners and 64 m2");
+  // A block away from the origin gives the same area, and the outline is counter-clockwise (positive signed area).
+  const std::vector<Pt> farFp = {{100, 50}, {110, 50}, {110, 56}, {100, 56}};
+  const std::vector<Pt> farShadow = PrismShadow(farFp, 12.0, 180.0, 45.0);
+  double signed2 = 0;
+  for (size_t i = 0; i < farShadow.size(); ++i) signed2 += farShadow[i].x * farShadow[(i + 1) % farShadow.size()].y - farShadow[(i + 1) % farShadow.size()].x * farShadow[i].y;
+  const std::vector<Pt> farSw = PrismShadow(farFp, 12.0, 225.0, 45.0);
+  d8test::Check(Near(PolygonAreaAbs(farShadow), 180.0, 1e-9) && Near(PolygonAreaAbs(farSw), 60.0 + 12.0 * WidthAcross(farFp, inv, inv), 1e-9) && signed2 > 0.0 && Near(signed2 / 2.0, 180.0, 1e-9), "shadow: a block at (100,50) casts the same shadow area and the outline runs counter-clockwise");
   const std::vector<Pt> small = {{0, 0}, {0.5, 0}, {0.5, 0.2}, {0, 0.2}};
   d8test::Check(Near(PolygonAreaAbs(PrismShadow(small, 0.1, 180.0, 45.0)), 0.1 + 0.1 * 0.5, 1e-12) && PrismShadow(small, 0.1, 180.0, 45.0).size() == 4, "shadow: a 0.5 x 0.2 m block of 0.1 m height keeps its exact hull (0.15 m2)");
   d8test::Check(!ShadowSeries(fp, 12.0, {{180.0, 0.0}})[0].sunUp && ShadowSeries(fp, 12.0, {{180.0, 0.0}})[0].outline.empty(), "shadow series: a sun exactly on the horizon is not up");

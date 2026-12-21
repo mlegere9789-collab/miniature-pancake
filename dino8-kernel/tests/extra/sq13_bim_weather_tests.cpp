@@ -65,6 +65,15 @@ D8_EXTRA_TEST(Sq13EpwWeatherImportAndCharts) {
   d8test::Check(w.city == "Zurich" && w.country == "CHE" && Near(w.latDeg, 47.38) && Near(w.lonDeg, 8.57) && Near(w.tzHours, 1.0) && Near(w.elevationM, 556.0), "epw: city, country, latitude, longitude, time zone and elevation come from the LOCATION line");
   d8test::Check(w.records[0].month == 1 && w.records[0].day == 1 && w.records[0].hour == 1 && Near(w.records[0].dryBulb, 1.0) && Near(w.records[0].ghi, 100.0) && Near(w.records[0].windSpeed, 2.5) && Near(w.records[0].windDir, 180.0) && Near(w.records[0].relHumidity, 50.0),
                 "epw: the first record is 1 January hour 1 with its dry bulb, radiation, wind and humidity fields");
+  d8test::Check(w.records[0].year == 2001 && w.records[0].hour == 1 && w.records[100].year == 2001 && w.records[100].day == 5 && w.records[100].hour == 5, "epw: the year, day and hour fields of the records are read");
+  {
+    // numbers may be padded with blanks in the file
+    std::string padded = Year(2001, false, Pattern);
+    const size_t at = padded.find("\n2001,1,1,1,60,A7A7*,1.0,") + 1;
+    padded.replace(at, std::string("2001,1,1,1,60,A7A7*,1.0,").size(), "  2001 , 1 ,1,1,60,A7A7*,  7.5  ,");
+    const WeatherFile pw = ParseEpw(padded);
+    d8test::Check(pw.ok && pw.records[0].year == 2001 && pw.records[0].month == 1 && Near(pw.records[0].dryBulb, 7.5), "epw: numbers padded with blanks are read (7.5 with blanks around it)");
+  }
   d8test::Check(w.records[8759].month == 12 && w.records[8759].day == 31 && w.records[8759].hour == 24 && Near(w.records[8759].dryBulb, 14.3) && Near(w.records[8759].ghi, 0.0), "epw: the last record is 31 December hour 24");
   const std::vector<MonthStat> ms = MonthlyDryBulb(w);
   bool months = ms.size() == 12;
@@ -175,6 +184,28 @@ D8_EXTRA_TEST(Sq13WeatherFileUploadValidation) {
     else withFeb29 += "2001,1,1,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n";
   }
   d8test::Check(ParseEpw(withFeb29).error == "expected 8784 hourly records, found 8760", "weather upload: 8760 records containing 29 February are refused (a leap year has 8784)");
+  {
+    // all records cut to 22 fields (up to the wind speed) are still a valid file; empty, nan and inf fields are not numbers
+    std::string cut22;
+    size_t pos = 0;
+    while (pos < recs.size()) {
+      const size_t nl = recs.find('\n', pos);
+      const std::string line = recs.substr(pos, nl - pos);
+      size_t commas = 0, k = 0;
+      for (; k < line.size() && commas < 22; ++k)
+        if (line[k] == ',') ++commas;
+      cut22 += line.substr(0, k > 0 ? k - 1 : 0) + "\n";
+      pos = nl + 1;
+    }
+    const WeatherFile c22 = ParseEpw(head + cut22);
+    d8test::Check(c22.ok && c22.records.size() == 8760 && Near(c22.records[0].windSpeed, 2.5), "weather upload: records with exactly 22 fields are accepted");
+    d8test::Check(ParseEpw(head + "2001,1,1,1,60,A7A7*,,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number" &&
+                      ParseEpw(head + "2001,1,1,1,60,A7A7*,nan,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number" &&
+                      ParseEpw(head + "2001,1,1,1,60,A7A7*,inf,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number" &&
+                      ParseEpw(head + "2001,1,1,1,60,A7A7*,1.0x,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number" &&
+                      ParseEpw(head + "2001,1,1,1,60,A7A7*,   ,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has a field that is not a number",
+                  "weather upload: an empty, blank, nan, inf or partly numeric field is not a number");
+  }
   std::string crlf;
   for (char ch : good) {
     if (ch == '\n') crlf += "\r\n";

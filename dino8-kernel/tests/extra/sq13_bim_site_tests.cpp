@@ -396,6 +396,8 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(unit, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: two unit-length members overlapping by 0.5 are found");
   // Members away from the origin: an end on the interior of a 3-4-5 member at (10,10)-(14,13) (the point (12, 11.5) lies on it) connects; a short member far from the origin is short; a
   // member shorter than the tolerance is no close-node pair with itself; a zero-length member listed first does not stop the overlap search.
+  const std::vector<Member> branchFirst = {{{20, 3}, {20, 8}}, {{15, 8}, {25, 8}}};
+  d8test::Check(CheckAnalyticalModel(branchFirst, 0.01, 0.05).unconnected.empty(), "analytical model: a member listed first whose end lies on the side of the second one is connected to it");
   const std::vector<Member> farTee = {{{10, 10}, {14, 13}}, {{12, 11.5}, {12, 20}}};
   d8test::Check(CheckAnalyticalModel(farTee, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(farTee, 0.01, 0.05).closeNodes.empty(), "analytical model: an end on the interior of a diagonal member away from the origin connects");
   const std::vector<Member> farShort = {{{10, 10}, {10.02, 10}}, {{10, 10}, {10, 15}}};
