@@ -135,6 +135,7 @@ D8_EXTRA_TEST(Sq15MassFloorsAtEachLevelGrossArea) {
   d8test::Check(g.ok && g.rows[0].has_floor && !g.rows[1].has_floor && g.rows[2].has_floor && Near(g.gross_floor_area, 32), "mass floors: a level in a gap between tiers has no floor");
   const MassSchedule none = ScheduleMassByLevel({}, {{"a", 0}});
   d8test::Check(none.ok && !none.rows[0].has_floor && none.gross_floor_area == 0.0, "mass floors: no tiers, no floors");
+  d8test::Check(!ScheduleMassByLevel(TwoTiers(), {}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 3}}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 1}}).ok && ScheduleMassByLevel(TwoTiers(), {{"a", 1}, {"b", 3}}).ok, "mass floors: no levels, equal and descending levels are refused");
 }
 
 // D8-REVIT-MASS-0005: "Schedule mass floor area, perimeter and volume per level for programme tracking."
@@ -148,7 +149,7 @@ D8_EXTRA_TEST(Sq15MassScheduleAreaPerimeterVolumePerLevel) {
   const MassSchedule s = ScheduleMassByLevel(TwoTiers(), lv);
   d8test::Check(s.ok && Near(s.rows[0].perimeter, 60) && Near(s.rows[2].perimeter, 60) && Near(s.rows[3].perimeter, 40) && Near(s.rows[5].perimeter, 40) && s.rows[6].perimeter == 0.0 && s.rows[7].perimeter == 0.0, "mass schedule: perimeters 60 and 40 (the L has the perimeter of its square)");
   d8test::Check(Near(s.rows[0].volume, 600) && Near(s.rows[1].volume, 600) && Near(s.rows[2].volume, 600) && Near(s.rows[3].volume, 225) && Near(s.rows[4].volume, 450) && Near(s.rows[5].volume, 225) && s.rows[6].volume == 0.0 && s.rows[7].volume == 0.0, "mass schedule: band volumes per level");
-  d8test::Check(Near(s.total_volume, 2700) && Near(s.total_volume, 200.0 * 9 + 75.0 * 12), "mass schedule: the bands add up to the volume of the mass");
+  d8test::Check(Near(s.total_volume, 2700) && Near(s.total_volume, 200.0 * 9 + 75.0 * 12) && Near(s.gross_floor_area, 825), "mass schedule: the bands add up to the volume of the mass, the floors to the gross area");
   const MassSchedule st = ScheduleMassByLevel(TwoTiers(), {{"a", 0}, {"b", 6}});
   d8test::Check(st.ok && Near(st.rows[0].volume, 1200) && Near(st.rows[1].volume, 1500) && Near(st.rows[1].floor_area, 200) && Near(st.total_volume, 2700), "mass schedule: a band that crosses a tier boundary is split there, the last level runs to the top of the mass");
   const MassSchedule lo = ScheduleMassByLevel(TwoTiers(), {{"b", -3}, {"g", 0}});
