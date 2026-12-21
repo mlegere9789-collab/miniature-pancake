@@ -23,7 +23,7 @@ bool Flagged15(Rig& r) { return !r.node->error.empty() && r.Out(0).ItemCount() =
 // D8-GH-DISPLAY-0002 Colour ARGB: a colour from alpha, red, green and blue channels, 0 to 255 each.
 // Clauses: (1) the stored fractions are channel / 255 in the order alpha, red, green, blue: (255,255,0,0) is opaque red (1,0,0,1); (128,64,32,16) is r = 64/255, g = 32/255, b = 16/255, a = 128/255 (all different, so a swapped channel shows);
 // (2) alpha is kept: alpha 0 is fully transparent, 255 opaque, 51 is 0.2 (51 = 255 x 0.2); (3) values outside 0..255 are clamped (300 -> 1, -5 -> 0, 255.5 -> 1) and a fractional channel keeps its fraction (127.5 -> 0.5);
-// (4) the defaults are black and opaque (A 255, R G B 0); (5) a list of alpha values gives a list of colours in order; (6) the stored values agree to 1e-6 (they are single precision); (7) .dflow save.
+// (4) the defaults are black and opaque (A 255, R G B 0); (5) a list of alpha values gives a list of colours in order; (6) the stored values agree to 1e-6 (they are single precision); (7) .dflow save; (8) a channel that is not a number (text) takes its default: alpha 255, the colour channels 0.
 D8_EXTRA_TEST(Sq15FlowColourArgbKeepsAlphaAndScalesChannels) {
   Chk(InPalette("Colour ARGB", "Display", "Colour"), "Colour ARGB is in the palette under Display > Colour");
   Chk(PortSignature(Palette("Colour ARGB")->inputs).rfind("Alpha:", 0) == 0, "the first input of Colour ARGB is Alpha");
@@ -60,6 +60,19 @@ D8_EXTRA_TEST(Sq15FlowColourArgbKeepsAlphaAndScalesChannels) {
     Chk(r.Item(0).kind == Kind::Colour && Near(c.r, 0, 1e-9) && Near(c.g, 0, 1e-9) && Near(c.b, 0, 1e-9) && Near(c.a, 1, 1e-9), "nothing typed: black and opaque");
   }
   {
+    // (8) a channel that is not a number takes its default: alpha 255, the colour channels 0
+    Rig r("Colour ARGB");
+    r.Set(0, T("abc")); r.Set(1, T("abc")); r.Set(2, T("abc")); r.Set(3, T("abc"));
+    r.Solve();
+    const Colour c = r.Item(0).colour;
+    Chk(r.Item(0).kind == Kind::Colour && Near(c.r, 0, 1e-9) && Near(c.g, 0, 1e-9) && Near(c.b, 0, 1e-9) && Near(c.a, 1, 1e-9), "channels that are not numbers take their defaults: opaque black");
+    Rig p("Colour ARGB");
+    p.Set(0, N(51)); p.Set(1, T("abc")); p.Set(2, N(255)); p.Set(3, T("abc"));
+    p.Solve();
+    const Colour d = p.Item(0).colour;
+    Chk(Near(d.a, 0.2, 1e-6) && Near(d.r, 0, 1e-9) && Near(d.g, 1, 1e-9) && Near(d.b, 0, 1e-9), "a mix: alpha 51 and green 255 are read, the two text channels are 0");
+  }
+  {
     Rig r("Colour ARGB");
     r.Set(1, N(255));
     r.FeedNums(0, {0, 51, 102, 153, 204, 255});
@@ -74,7 +87,7 @@ D8_EXTRA_TEST(Sq15FlowColourArgbKeepsAlphaAndScalesChannels) {
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-GH-DISPLAY-0009 Split CMYK: a colour split into cyan, magenta, yellow and black fractions by the plain device conversion.
 // Clauses: (1) K = 1 - max(R,G,B) and C,M,Y = (1 - channel - K) / (1 - K), derived by hand per row: red (1,0,0) -> C 0, M 1, Y 1, K 0; green -> 1,0,1,0 ... see rows; (0.25,0.5,0.75): K = 0.25, C = (1 - 0.25 - 0.25)/0.75 = 2/3, M = (1 - 0.5 - 0.25)/0.75 = 1/3, Y = 0;
-// (2) black (0,0,0) has K = 1 and C = M = Y = 0 (no division by zero); white has all four 0; mid grey 0.5 has K = 0.5 and C = M = Y = 0; (3) channels outside 0..1 are clamped first: (2,-1,0.5) acts as (1,0,0.5) -> C 0, M 1, Y 0.5, K 0;
+// (2) black (0,0,0) has K = 1 and C = M = Y = 0 (no division by zero); white has all four 0; mid grey 0.5 has K = 0.5 and C = M = Y = 0; (3) channels outside 0..1 are clamped first, each one on its own: (2,-1,0.5) acts as (1,0,0.5) -> C 0, M 1, Y 0.5, K 0; (0.5,1.5,-0.5) acts as (0.5,1,0) -> C 0.5, M 0, Y 1, K 0; (0,-2,7) acts as (0,0,1) -> C 1, M 1, Y 0, K 0;
 // (4) the colour comes back as R = (1 - C)(1 - K) etc. for 125 colours on a 5 x 5 x 5 grid, within 1e-12; (5) Alpha is the colour's opacity; (6) all outputs are numbers; (7) .dflow save.
 D8_EXTRA_TEST(Sq15FlowSplitCmykIsTheDeviceConversion) {
   Chk(InPalette("Split CMYK", "Display", "Colour"), "Split CMYK is in the palette under Display > Colour");
@@ -93,6 +106,8 @@ D8_EXTRA_TEST(Sq15FlowSplitCmykIsTheDeviceConversion) {
       {"quarter half three quarters", 0.25, 0.5, 0.75, 1, 2.0 / 3, 1.0 / 3, 0, 0.25},
       {"dark yellow", 0.5, 0.5, 0, 1, 0, 0, 1, 0.5},
       {"above range", 2, -1, 0.5, 1, 0, 1, 0.5, 0},
+      {"green above and blue below", 0.5, 1.5, -0.5, 1, 0.5, 0, 1, 0},
+      {"green below and blue above", 0, -2, 7, 1, 1, 1, 0, 0},
       {"alpha kept", 0.25, 0.25, 0.25, 0.5, 0, 0, 0, 0.75},
       {"transparent black", 0, 0, 0, 0, 0, 0, 0, 1},
   };

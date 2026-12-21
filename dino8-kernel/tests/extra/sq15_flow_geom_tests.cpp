@@ -192,6 +192,7 @@ D8_EXTRA_TEST(Sq15FlowDivideDomain2GivesRowsOfEqualCells) {
       {"0..0.3 into 7", 0, 0.3, 0, 0.7, 7, 3},
       {"zero width", 5, 5, 2, 2, 3, 2},
       {"one column many rows", 0, 4, 0, 9, 1, 9},
+      {"ends not exact by addition", 0.3, 0.9, 0.7, 0.1, 3, 3},
   };
   for (const Dom& d : doms) {
     Rig r("Divide Domain2");

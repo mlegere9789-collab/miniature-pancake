@@ -327,6 +327,50 @@ void RegisterSq15FlowNodes() {
     };
     r.Add(d);
   }
+  {
+    NodeDef d; d.name = "Clamp"; d.nick = "Clamp"; d.category = bl::kCat; d.subcategory = "Utilities";
+    d.description = "Limits a number to a range. Clamp Type 0 (Min Max) gives min(max(Value, Min), Max): a number below Min becomes Min, one above Max becomes Max, the bounds themselves pass; if Min is above Max the result is Max. "
+                    "Clamp Type 1 (Range) first puts the two bounds in order (the smaller one is the lower bound), so a reversed range works like the same range the right way round. Any other type, and not-a-number, are flagged. "
+                    "Defaults: Value 1, Min 0, Max 1, type 0.";
+    d.inputs = {In("Value", Kind::Number, Access::Item, Value::Number(1)), In("Min", Kind::Number, Access::Item, Value::Number(0)), In("Max", Kind::Number, Access::Item, Value::Number(1)),
+                In("Clamp Type", Kind::Integer, Access::Item, Value::Integer(0))};
+    d.outputs = {Out("Result", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const double v = c.Num(0), lo = c.Num(1), hi = c.Num(2);
+      const int type = c.Int(3, 0);
+      if (std::isnan(v) || std::isnan(lo) || std::isnan(hi)) { c.Fail("Clamp needs numbers, not NaN"); return; }
+      if (type != 0 && type != 1) { c.Fail("Clamp Type must be 0 (Min Max) or 1 (Range)"); return; }
+      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;
+      c.Out(0, Value::Number(std::min(std::max(v, a), b)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Integer"; d.nick = "Int"; d.category = bl::kCat; d.subcategory = "Input";
+    d.description = "A constant whole number: the typed number rounded to the nearest whole number (halves away from zero: 2.5 is 3, -2.5 is -3), kept within the 32-bit range -2147483648 to 2147483647 (a number beyond it becomes the nearest bound). "
+                    "Infinity and not-a-number are flagged. The default is 0.";
+    d.inputs = {In("Integer", Kind::Integer, Access::Item, Value::Integer(0))};
+    d.outputs = {Out("Integer", Kind::Integer)};
+    d.eval = [](EvalContext& c) {
+      double x;
+      if (!c.In(0).AsNumber(x) || !std::isfinite(x)) { c.Fail("The value is not a finite number"); return; }
+      x = std::clamp(x, -2147483648.0, 2147483647.0);
+      c.Out(0, Value::Integer(std::llround(x)));
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Value"; d.nick = "Val"; d.category = bl::kCat; d.subcategory = "Input";
+    d.description = "A constant number: the typed number passes on unchanged to the last bit of a double, also after the graph is saved and opened again. A whole number or true/false is widened, text that is wholly a number is read, "
+                    "anything else, infinity and not-a-number are flagged. The default is 0.5.";
+    d.inputs = {In("Value", Kind::Number, Access::Item, Value::Number(0.5))};
+    d.outputs = {Out("Value", Kind::Number)};
+    d.eval = [](EvalContext& c) {
+      const NodeDef* number = Registry::Get().Find("Number");
+      if (number) number->eval(c);
+    };
+    r.Add(d);
+  }
 }
 
 }  // namespace dino8::flow
