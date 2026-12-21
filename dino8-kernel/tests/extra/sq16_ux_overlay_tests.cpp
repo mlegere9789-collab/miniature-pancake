@@ -103,6 +103,11 @@ D8_EXTRA_TEST(Sq16UxOverlayEdgeLengths) {
   bad3.faces = {{0, -1, 2}};
   OverlayMesh bad4 = t;
   bad4.vertices[1] = Point3d(kNaN, 0, 0);
+  OverlayMesh bad5 = t;
+  bad5.vertices[1] = Point3d(0, kNaN, 0);
+  OverlayMesh bad6 = t;
+  bad6.vertices[2] = Point3d(0, 0, std::numeric_limits<double>::infinity());
+  d8test::Check(!EdgeLengthLabels(bad5, 1.0, 2) && !EdgeLengthLabels(bad6, 1.0, 2), "a point with y not a number or z infinite is refused as well");
   d8test::Check(!EdgeLengthLabels(bad, 1.0, 2) && !EdgeLengthLabels(bad2, 1.0, 2) && !EdgeLengthLabels(bad3, 1.0, 2) && !EdgeLengthLabels(bad4, 1.0, 2), "a face with 2 points, an index past the points, a negative index or a point that is not finite is refused");
 }
 
@@ -237,6 +242,13 @@ D8_EXTRA_TEST(Sq16UxOverlayFaceAngles) {
   z.faces = {{0, 1, 1, 2}};
   const auto za = FaceAngles(z);
   d8test::Check(za && (*za)[0].size() == 4 && Near((*za)[0][0], 90.0) && (*za)[0][1] == 0.0 && (*za)[0][2] == 0.0 && Near((*za)[0][3], 45.0), "a repeated point: the two corners at it are 0, the others 90 and 45");
+  // A face of three collinear points with irregular numbers: the corner in the middle is straight (180), the other two fold back (0); the dot product of the unit
+  // directions rounds to just beyond 1 or -1 here and must still give a number.
+  OverlayMesh line;
+  line.vertices = {Point3d(2.5, 1.9, -1.5), Point3d(1.3, 2.9, 0.30000000000000004), Point3d(-0.5, 4.4, 3.0)};
+  line.faces = {{0, 1, 2}};
+  const auto lia = FaceAngles(line);
+  d8test::Check(lia && Near((*lia)[0][0], 0.0, 1e-6) && Near((*lia)[0][1], 180.0, 1e-6) && Near((*lia)[0][2], 0.0, 1e-6), "three collinear points: 0, 180 and 0 degrees, not a number that is not a number");
   d8test::Check(FaceAngles(OverlayMesh{}) && FaceAngles(OverlayMesh{})->empty(), "an empty mesh has no angles");
   OverlayMesh bad = t;
   bad.faces = {{0, 1, 5}};
@@ -264,6 +276,24 @@ D8_EXTRA_TEST(Sq16UxOverlaySharpEdges) {
     const auto n = SharpEdges(h, 40.1);
     d8test::Check(n && n->empty(), same ? "wound the same way, a 40.1 degree threshold finds nothing" : "a 40.1 degree threshold finds nothing: the other 4 edges belong to one face only");
   }
+  // The same hinge with the points of each face started at another place: the shared edge may then be the one that closes the face.
+  bool rotated_ok = true;
+  for (int r0 = 0; r0 < 3; ++r0) for (int r1 = 0; r1 < 3; ++r1) for (bool same : {false, true}) {
+    OverlayMesh h = Hinge(40.0, same);
+    std::rotate(h.faces[0].begin(), h.faces[0].begin() + r0, h.faces[0].end());
+    std::rotate(h.faces[1].begin(), h.faces[1].begin() + r1, h.faces[1].end());
+    const auto e = SharpEdges(h, 39.9);
+    rotated_ok = rotated_ok && e && e->size() == 1 && (*e)[0].a == 0 && (*e)[0].b == 1 && Near((*e)[0].angle, 40.0, 1e-9);
+    const auto n = SharpEdges(h, 40.1);
+    rotated_ok = rotated_ok && n && n->empty();
+  }
+  d8test::Check(rotated_ok, "the 40 degree hinge is found whichever point each face starts at (18 combinations with both windings)");
+  // Faces back to back on all three edges: the normals are opposite, 180 degrees apart (also for irregular numbers whose normalised dot product rounds below -1).
+  OverlayMesh bb;
+  bb.vertices = {Point3d(2.2, -1.7, -1.7), Point3d(2.9, 2.2, -1.3), Point3d(2.8, 0.2, 1.1)};
+  bb.faces = {{0, 1, 2}, {0, 2, 1}};
+  const auto eb = SharpEdges(bb, 179.99);
+  d8test::Check(eb && eb->size() == 3 && Near((*eb)[0].angle, 180.0, 1e-6) && Near((*eb)[1].angle, 180.0, 1e-6) && Near((*eb)[2].angle, 180.0, 1e-6), "two faces back to back are 180 degrees apart on each of the 3 edges");
   for (double t : {10.0, 90.0, 135.0, 170.0}) {
     const auto e = SharpEdges(Hinge(t), 1.0);
     d8test::Check(e && e->size() == 1 && Near((*e)[0].angle, t, 1e-9), ("a hinge of " + std::to_string(static_cast<int>(t)) + " degrees reports that angle").c_str());
@@ -330,6 +360,19 @@ D8_EXTRA_TEST(Sq16UxOverlayFaceDistortion) {
   d8test::Check(r && Near((*r)[0].degrees, std::acos(1.0 / 1.01) * 180.0 / kPi) && (*r)[0].degrees > 8.0 && (*r)[0].degrees < 8.1 && (*r)[0].distorted, "lifted by 0.1: 8.07 degrees, above 5");
   r = FaceDistortion(Warped(0.1, 0), 10.0);
   d8test::Check(r && !(*r)[0].distorted, "and not above a threshold of 10");
+  // Flat faces are not above a threshold of 0 (the comparison is strict).
+  r = FaceDistortion(Warped(0.0, 0), 0.0);
+  d8test::Check(r && (*r)[0].degrees == 0.0 && !(*r)[0].distorted, "a flat quad is not above a threshold of 0");
+  // A fan of three triangles from the origin: p1 = (1,0,0), p2 = (1,1,0), p3 = (0,1,0.5), p4 = (-1,0,1). Normals p1 x p2 = (0,0,1), p2 x p3 = (0.5,-0.5,1),
+  // p3 x p4 = (1,-0.5,1) (length 1.5). The angles are 35.26 (first, second), 48.19 = acos(2/3) (first, third) and 17.8 (second, third): the largest is the pair of the first and last.
+  OverlayMesh three;
+  three.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0.5), Point3d(-1, 0, 1)};
+  three.faces = {{0, 1, 2, 3, 4}};
+  r = FaceDistortion(three, 5.0);
+  d8test::Check(r && Near((*r)[0].degrees, std::acos(2.0 / 3.0) * 180.0 / kPi) && (*r)[0].distorted, "three fan triangles: the largest angle is between the first and the last, 48.19 degrees");
+  // A triangle is not above a threshold of 0 either.
+  const auto tri0 = FaceDistortion(Hinge(40.0), 0.0);
+  d8test::Check(tri0 && !(*tri0)[0].distorted && !(*tri0)[1].distorted, "a triangle is not above a threshold of 0");
   // A triangle and a cube: always 0.
   const auto cu = FaceDistortion(Cube(), 1.0);
   bool flat = cu && cu->size() == 6;
