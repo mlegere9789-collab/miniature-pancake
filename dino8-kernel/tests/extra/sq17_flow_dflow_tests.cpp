@@ -13,6 +13,7 @@
 #include <set>
 #include <utility>
 
+#include "flow/FlowBlenderCommon.h"
 #include "sq6_splits_flow.h"
 
 namespace {
@@ -286,6 +287,34 @@ D8_EXTRA_TEST(Sq17SplDflowMeshCircle) {
     return w.first;
   };
   SaveReloadRow("Mesh Circle", build, verify, {{"Integer", 0, I(6)}, {"Mesh Circle", 1, N(3)}, {"Mesh Circle", 2, I(2)}}, {"Mesh Circle", 2, I(0)});
+  // the other fills and the limits, counted the way Blender counts a mesh (an n-gon is one face with n corners; a wire edge is an edge only):
+  // Fill Type 0 (none, the default): n points, n edges, no face; 1 (n-gon): n points, n edges, 1 face, n corners; 2 (fan): n + 1 points, 2 n edges, n faces, 3 n corners;
+  // Fill Type below 0 is read as 0 and above 2 as 2; Vertices is limited to 3 .. 10000 (2 is read as 3, 12000 as 10000); the default is 32 vertices of radius 1, no fill
+  struct Mc { long long n, fill; long long pts, edges, faces, corners; };
+  const Mc mcs[] = {
+      {6, 0, 6, 6, 0, 0}, {6, 1, 6, 6, 1, 6}, {6, 2, 7, 12, 6, 18}, {6, -3, 6, 6, 0, 0}, {6, 9, 7, 12, 6, 18},
+      {2, 0, 3, 3, 0, 0}, {3, 1, 3, 3, 1, 3}, {12000, 0, 10000, 10000, 0, 0}, {5, 2, 6, 10, 5, 15},
+  };
+  for (const Mc& w : mcs) {
+    Graph g;
+    Node* mc = g.Add("Mesh Circle", 0, 0);
+    Type(mc, 0, I(w.n)); Type(mc, 1, N(3)); Type(mc, 2, I(w.fill));
+    Solve(g);
+    const Value m = Item(*mc, 0);
+    const dino8::flow::bl::MeshCounts k = m.mesh ? dino8::flow::bl::CountMesh(m.mesh->raw()) : dino8::flow::bl::MeshCounts{};
+    Chk(m.mesh && k.points == w.pts && k.edges == w.edges && k.faces == w.faces && k.corners == w.corners,
+        "Vertices " + std::to_string(w.n) + ", Fill Type " + std::to_string(w.fill) + ": " + std::to_string(w.pts) + " points, " + std::to_string(w.edges) + " edges, " + std::to_string(w.faces) + " faces, " + std::to_string(w.corners) + " corners (got " +
+            std::to_string(k.points) + ", " + std::to_string(k.edges) + ", " + std::to_string(k.faces) + ", " + std::to_string(k.corners) + ")");
+  }
+  {
+    Graph g;
+    Node* mc = g.Add("Mesh Circle", 0, 0);
+    Solve(g);
+    const Value m = Item(*mc, 0);
+    const dino8::flow::bl::MeshCounts k = m.mesh ? dino8::flow::bl::CountMesh(m.mesh->raw()) : dino8::flow::bl::MeshCounts{};
+    Chk(m.mesh && k.points == 32 && k.edges == 32 && k.faces == 0 && HasPoint(*m.mesh, 1, 0, 0, 1e-6), "the default circle: 32 points on radius 1 starting at (1,0,0), 32 edges, no face");
+    Chk(m.mesh && HasPoint(*m.mesh, std::cos(2 * kPi * 8 / 32), std::sin(2 * kPi * 8 / 32), 0, 1e-6), "the default circle has the point at a quarter turn, (0,1,0)");
+  }
 }
 
 // D8-BLENDER-GEONODE-0167 (Cube). Size (2, 4, 6), 3 x 3 x 3 lattice points (wired from an Integer node for Vertices X): the surface lattice has V = 27 - 1 = 26 vertices (8 corners, 12 edge midpoints, 6 face centres) and
@@ -326,6 +355,38 @@ D8_EXTRA_TEST(Sq17SplDflowCube) {
     return w.first;
   };
   SaveReloadRow("Cube", build, verify, {{"Integer", 0, I(3)}, {"Cube", 0, V(2, 4, 6)}, {"Cube", 2, I(3)}, {"Cube", 3, I(3)}}, {"Cube", 2, I(2)});
+  // the default cube (size 1, 2 x 2 x 2 lattice points): the 8 corners (+-1/2, +-1/2, +-1/2), 6 quads, 12 edges, volume 1;
+  // an uneven lattice: size (3,5,7) with 2 x 3 x 4 points: all 24 lattice points x in {-3/2, 3/2}, y in {-5/2, 0, 5/2}, z in {-7/2, -7/6, 7/6, 7/2} are vertices (V = 24 - 0 = 24), F = 2 (1 x 2 + 2 x 3 + 1 x 3) = 22, volume 105;
+  // a count below 2 is read as 2, and above 100 as 100 (V = 100 x 2 x 2 = 400 for 150 x 2 x 2)
+  {
+    Graph g;
+    Node* cube = g.Add("Cube", 0, 0);
+    Solve(g);
+    const Value m = Item(*cube, 0);
+    bool corners = m.mesh != nullptr;
+    for (int a = -1; corners && a <= 1; a += 2) for (int b = -1; corners && b <= 1; b += 2) for (int c = -1; corners && c <= 1; c += 2) corners = HasPoint(*m.mesh, a * 0.5, b * 0.5, c * 0.5, 1e-6);
+    Chk(m.mesh && corners && m.mesh->VertexCount() == 8 && m.mesh->FaceCount() == 6 && EdgeCount(*m.mesh) == 12 && std::fabs(MeshVolume(*m.mesh) - 1.0) < 1e-5, "the default cube: 8 corners at +-1/2, 6 quads, 12 edges, volume 1");
+  }
+  {
+    Graph g;
+    Node* cube = g.Add("Cube", 0, 0);
+    Type(cube, 0, V(3, 5, 7)); Type(cube, 1, I(2)); Type(cube, 2, I(3)); Type(cube, 3, I(4));
+    Solve(g);
+    const Value m = Item(*cube, 0);
+    int hits = 0;
+    const double ys[3] = {-2.5, 0, 2.5}, zs[4] = {-3.5, -7.0 / 6.0, 7.0 / 6.0, 3.5};
+    if (m.mesh) for (double x : {-1.5, 1.5}) for (double y : ys) for (double z : zs) if (HasPoint(*m.mesh, x, y, z, 1e-5)) ++hits;
+    Chk(m.mesh && hits == 24 && m.mesh->VertexCount() == 24 && m.mesh->FaceCount() == 22 && std::fabs(MeshVolume(*m.mesh) - 105.0) < 1e-4, "size (3,5,7) with 2 x 3 x 4 points: the 24 lattice points are the vertices, 22 quads, volume 105");
+  }
+  struct Cl { long long n; int vertices; };
+  for (const Cl& w : {Cl{1, 8}, Cl{0, 8}, Cl{-5, 8}, Cl{150, 400}}) {
+    Graph g;
+    Node* cube = g.Add("Cube", 0, 0);
+    Type(cube, 1, I(w.n)); Type(cube, 2, I(2)); Type(cube, 3, I(2));
+    Solve(g);
+    const Value m = Item(*cube, 0);
+    Chk(m.mesh && m.mesh->VertexCount() == w.vertices, "Vertices X " + std::to_string(w.n) + " with 2 x 2 points in the other two directions gives " + std::to_string(w.vertices) + " vertices (limits 2 and 100) (got " + std::to_string(m.mesh ? m.mesh->VertexCount() : -1) + ")");
+  }
 }
 
 // D8-BLENDER-GEONODE-0171 (Ico Sphere). Radius 2 (wired from a Value node), Subdivisions 1: the icosahedron: 12 vertices, 20 triangles, 30 different edges, every vertex at distance 2 from the origin, edge a = 4 R / sqrt(10 + 2 sqrt 5),
@@ -393,6 +454,28 @@ D8_EXTRA_TEST(Sq17SplDflowIcoSphere) {
     return w.first;
   };
   SaveReloadRow("Ico Sphere (2 subdivisions)", build2, verify2, {{"Value", 0, N(2)}, {"Ico Sphere", 1, I(2)}}, {"Ico Sphere", 1, I(1)});
+  // Subdivisions below 1 is read as 1 (the icosahedron), 3 gives 10 x 16 + 2 = 162 vertices and 20 x 16 = 320 faces; the default is the unit icosahedron (12 vertices at distance 1, poles (0,0,+-1))
+  for (long long sub : {0LL, -2LL}) {
+    Graph g;
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    Type(ico, 1, I(sub));
+    Solve(g);
+    const Value m = Item(*ico, 0);
+    Chk(m.mesh && m.mesh->VertexCount() == 12 && m.mesh->FaceCount() == 20, "Subdivisions " + std::to_string(sub) + " is read as 1: 12 vertices, 20 triangles");
+  }
+  {
+    Graph g;
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    Type(ico, 1, I(3));
+    Solve(g);
+    const Value m = Item(*ico, 0);
+    Chk(m.mesh && m.mesh->VertexCount() == 162 && m.mesh->FaceCount() == 320 && EdgeCount(*m.mesh) == 480, "Subdivisions 3: 162 vertices, 320 triangles, 480 edges");
+    Graph d;
+    Node* def = d.Add("Ico Sphere", 0, 0);
+    Solve(d);
+    const Value dm = Item(*def, 0);
+    Chk(dm.mesh && dm.mesh->VertexCount() == 12 && HasPoint(*dm.mesh, 0, 0, 1, 1e-6) && HasPoint(*dm.mesh, 0, 0, -1, 1e-6), "the default Ico Sphere: 12 vertices, radius 1, poles (0,0,+-1)");
+  }
 }
 
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
