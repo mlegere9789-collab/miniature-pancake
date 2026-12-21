@@ -139,6 +139,8 @@ D8_EXTRA_TEST(Sq16UxViewDolly) {
   r = DollyView(base, 9.999);
   d8test::Check(r && NearP(r->eye, 0, -0.001, 0, 1e-9), "dolly 9.999 stops just in front of the target");
   d8test::Check(!DollyView(base, 10) && !DollyView(base, 10.5) && !DollyView(base, 1000), "dolly 10 or more would reach or pass the target: refused");
+  d8test::Check(!DollyView(Cam(Point3d(1, 1, 1), Point3d(1, 1, 1), Vector3d(0, 0, 1)), -0.5) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 1, 0)), -1.0) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 0)), -1.0),
+                "moving away from a camera whose eye is on the target, whose up is along the view or is zero is refused too");
   d8test::Check(!DollyView(base, kNaN) && !DollyView(base, kInf) && !DollyView(base, -kInf), "a distance that is not finite: refused");
   d8test::Check(base.eye.y == -10 && base.target.y == 0, "the camera given is not modified");
 

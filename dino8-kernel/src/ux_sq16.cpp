@@ -73,8 +73,11 @@ bool UnitVectors(const Vector3d& x_dir, const Vector3d& y_dir, Vector3d& xu, Vec
   return std::fabs(xu * yu) <= 1e-9;
 }
 
-bool FinitePoint(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
-bool FiniteVector(const Vector3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
+bool AllFinite(std::initializer_list<double> values) {
+  for (double x : values) if (!std::isfinite(x)) return false;
+  return true;
+}
+bool FinitePoint(const Point3d& p) { return AllFinite({p.x, p.y, p.z}); }
 
 // The offset of "distance<angle" in the plane; nullopt for any other text.
 std::optional<Vector3d> PolarOffset(const std::string& text, const Vector3d& xu, const Vector3d& yu) {
@@ -359,7 +362,7 @@ std::optional<Point3d> OrthoConstrain(const Point3d& base, const Point3d& cursor
 namespace {
 
 bool ValidCamera(const ViewCamera& v, Vector3d& back, Vector3d& up_unit, double& dist) {
-  if (!FinitePoint(v.eye) || !FinitePoint(v.target) || !FiniteVector(v.up) || !std::isfinite(v.fov_degrees) || !std::isfinite(v.ortho_half_height)) return false;
+  if (!AllFinite({v.eye.x, v.eye.y, v.eye.z, v.target.x, v.target.y, v.target.z, v.up.x, v.up.y, v.up.z, v.fov_degrees, v.ortho_half_height})) return false;
   if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;
   if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;
   const Vector3d to_eye = v.eye - v.target;
@@ -382,7 +385,7 @@ std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
   const double a = degrees * kPi / 180.0;
   ViewCamera r = v;
   const Vector3d rolled = up * std::cos(a) + ON_CrossProduct(back, up) * std::sin(a);
-  r.up = rolled / rolled.Length();
+  r.up = rolled;   // a unit vector: the level up direction and the direction at right angles to it and to the view are both unit and at right angles
   return r;
 }
 
