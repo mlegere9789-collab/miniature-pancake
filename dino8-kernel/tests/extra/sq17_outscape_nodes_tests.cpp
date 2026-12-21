@@ -76,6 +76,10 @@ D8_EXTRA_TEST(Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl) {
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1, 0, 0}), 0.0, 1.0, 0.5), "HSL of red is (0, 1, 0.5)");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1.0, 0.0, 0.5}), 11.0 / 12.0, 1.0, 0.5), "HSL of (1, 0, 0.5): the negative hue part wraps to 11/12");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.5, 0.25, 0.75}), 0.75, 0.5, 0.5), "HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)");
+  // chroma 0.5 (not 1): the hue is (g - b) / d / 6 for a red maximum and (2 + (b - r) / d) / 6 for a green maximum; lightness 0.5, saturation 0.5 / (1 - 0) = 0.5
+  Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.75, 0.5, 0.25}), 1.0 / 12.0, 0.5, 0.5), "HSL of (0.75, 0.5, 0.25) is (1/12, 0.5, 0.5)");
+  Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.25, 0.75, 0.5}), 5.0 / 12.0, 0.5, 0.5), "HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)");
+  Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.5, 0.25, 0.75}), 0.75, 0.5, 0.5), "HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5) again, a blue maximum with chroma 0.5");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.4, 0.4, 0.4}), 0.0, 0.0, 0.4), "HSL of a grey is (0, 0, 0.4)");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1, 1, 1}), 0.0, 0.0, 1.0), "HSL of white is (0, 0, 1)");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.8, 0.6, 0.6}), 0.0, 1.0 / 3.0, 0.7), "HSL of (0.8, 0.6, 0.6) is (0, 1/3, 0.7)");
@@ -98,6 +102,8 @@ D8_EXTRA_TEST(Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl) {
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.0, 1.0, 0.5), 1.0, 0.0, 0.0), "HSL (0, 1, 0.5) is red");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 1.0 / 3.0, 1.0, 0.5), 0.0, 1.0, 0.0), "HSL (1/3, 1, 0.5) is green");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.0, 1.0, 0.25), 0.5, 0.0, 0.0), "HSL (0, 1, 0.25) is (0.5, 0, 0)");
+  Chk(NearRgb(rm::CombineColor(CM::Hsl, 11.0 / 12.0, 1.0, 0.5), 1.0, 0.0, 0.5), "HSL hue 11/12 (the last sixth) is (1, 0, 0.5)");
+  Chk(NearRgb(rm::CombineColor(CM::Hsl, 1.0 / 12.0, 1.0, 0.5), 1.0, 0.5, 0.0), "HSL hue 1/12 (the first sixth) is (1, 0.5, 0)");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.5, 0.5, 0.5), 0.25, 0.75, 0.75), "HSL (0.5, 0.5, 0.5) is (0.25, 0.75, 0.75)");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.7, 0.9, 1.0), 1.0, 1.0, 1.0), "HSL lightness 1 is white");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.2, 0.0, 0.3), 0.3, 0.3, 0.3), "HSL saturation 0 is a grey of the lightness");
