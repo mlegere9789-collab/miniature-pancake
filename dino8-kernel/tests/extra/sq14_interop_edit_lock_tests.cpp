@@ -31,6 +31,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <set>
 #include <string>
 #include <thread>
 #include <vector>
@@ -72,6 +73,12 @@ Editor Ed(const std::string& user, const std::string& machine, long long pid, lo
   return e;
 }
 
+std::set<std::string> Names(const std::string& dir) {
+  std::set<std::string> n;
+  for (const auto& e : fs::directory_iterator(dir)) n.insert(e.path().filename().string());
+  return n;
+}
+
 D8_EXTRA_TEST(Sq14InteropEditLockExclusive) {
   const std::string dir = Dir("excl");
   const std::string file = dir + "/plan.dwg";
@@ -86,6 +93,7 @@ D8_EXTRA_TEST(Sq14InteropEditLockExclusive) {
   d8test::Check(AcquireLock(file, alice, 1000, 600, &st, &err) && st.state == LockState::HeldByYou && st.owner.user == "alice" && st.owner.since == 1000, "edit lock: the first editor takes the lock");
   d8test::Check(ReadAll(lock) == "user=alice\nmachine=PC-1\npid=4242\nsince=1000\n", "edit lock: the lock file holds user, machine, pid and time, one per line");
   const std::string original = ReadAll(lock);
+  d8test::Check(Names(dir) == std::set<std::string>({"plan.dwg", ".plan.dwg.d8lock"}), "edit lock: acquiring leaves no temporary file behind, only the lock next to the file");
   // Who is who.
   const LockStatus asBob = InspectLock(file, bob, 1100, 600);
   d8test::Check(asBob.state == LockState::HeldByOther && asBob.owner.user == "alice" && asBob.owner.machine == "PC-1" && asBob.owner.pid == 4242 && asBob.owner.since == 1000 && !asBob.corrupt, "edit lock: another editor sees the lock held by alice, with her machine, pid and time");
@@ -97,7 +105,7 @@ D8_EXTRA_TEST(Sq14InteropEditLockExclusive) {
   std::string berr;
   d8test::Check(!AcquireLock(file, bob, 1100, 600, &bst, &berr) && bst.state == LockState::HeldByOther && bst.owner.user == "alice" && berr.find("alice") != std::string::npos && ReadAll(lock) == original,
                 "edit lock: a second editor cannot take a live lock, is told who holds it, and the lock file is left as it was");
-  d8test::Check(!AcquireLock(file, bob, 1100, 600) && ReadAll(lock) == original, "edit lock: the status and error pointers are optional");
+  d8test::Check(!AcquireLock(file, bob, 1100, 600) && ReadAll(lock) == original && Names(dir) == std::set<std::string>({"plan.dwg", ".plan.dwg.d8lock"}), "edit lock: the status and error pointers are optional, and a refused acquire leaves no temporary file");
   // Alice again: keeps the original time.
   LockStatus again;
   d8test::Check(AcquireLock(file, alice, 1200, 600, &again) && again.state == LockState::HeldByYou && again.owner.since == 1000 && ReadAll(lock) == original, "edit lock: taking your own lock again changes nothing, the time stays 1000");
@@ -111,6 +119,7 @@ D8_EXTRA_TEST(Sq14InteropEditLockExclusive) {
   d8test::Check(AcquireLock(file, bob, 1601, 600, &take) && take.state == LockState::Stale && take.owner.user == "alice" && ReadAll(lock) == "user=bob\nmachine=PC-2\npid=77\nsince=1601\n", "edit lock: a stale lock is taken over, the old holder is reported and the lock now says bob");
   d8test::Check(InspectLock(file, alice, 1700, 600).state == LockState::HeldByOther && InspectLock(file, alice, 1700, 600).owner.user == "bob" && InspectLock(file, bob, 1700, 600).state == LockState::HeldByYou, "edit lock: after the takeover alice sees bob's lock");
   // Release.
+  d8test::Check(Names(dir) == std::set<std::string>({"plan.dwg", ".plan.dwg.d8lock"}), "edit lock: a takeover leaves no temporary file either");
   d8test::Check(ReleaseLock(file, alice) == ReleaseResult::NotYours && fs::exists(lock) && ReadAll(lock).find("bob") != std::string::npos, "edit lock: you cannot release another editor's lock");
   d8test::Check(ReleaseLock(file, bob) == ReleaseResult::Released && !fs::exists(lock) && ReleaseLock(file, bob) == ReleaseResult::NotHeld && ReleaseLock(dir + "/other.dwg", bob) == ReleaseResult::NotHeld, "edit lock: releasing your lock removes it; releasing again or a file never locked says NotHeld");
   d8test::Check(AcquireLock(file, alice, 5000, 600) && InspectLock(file, bob, 5000, 600).state == LockState::HeldByOther && ReleaseLock(file, alice) == ReleaseResult::Released && InspectLock(file, bob, 5000, 600).state == LockState::Free, "edit lock: after a release the file is free for the next editor");
@@ -161,6 +170,11 @@ D8_EXTRA_TEST(Sq14InteropEditLockExclusive) {
     if (text != (a ? "user=alice\nmachine=PC-1\npid=4242\nsince=100\n" : "user=bob\nmachine=PC-2\npid=77\nsince=100\n")) ++wrongOwner;
     fs::remove(LockFilePath(f));
   }
+  int leftovers = 0;
+  for (const std::string& n : Names(dir)) {
+    if (n.size() > 4 && n.compare(n.size() - 4, 4, ".tmp") == 0) ++leftovers;
+  }
+  d8test::Check(leftovers == 0, "edit lock: the races leave no temporary files");
   d8test::Check(bothOrNone == 0 && wrongOwner == 0, "edit lock: in 300 races of two threads for one lock exactly one wins and the lock file names the winner");
 }
 

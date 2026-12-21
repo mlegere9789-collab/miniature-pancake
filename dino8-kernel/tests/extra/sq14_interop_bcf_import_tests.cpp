@@ -225,6 +225,15 @@ D8_EXTRA_TEST(Sq14InteropBcfImportBuiltArchives) {
   std::vector<ZEntry> spacey = {E("bcf.version", "<Version\tVersionId = \"2.1\"\r\n/>"), E(g1 + "/markup.bcf", "<Markup\r\n><Topic\n\tGuid\t=\t'" + g1 + "'\r\n><Title >x</Title ></Topic ></Markup\n>")};
   std::vector<bcf::Topic> ts;
   d8test::Check(LoadBytes(BuildZip(spacey), ts) && ts.size() == 1 && ts[0].guid == g1 && ts[0].title == "x", "BCF import: tabs, line breaks and spaces inside tags, around equals signs and before the closing bracket are skipped");
+  // A comment directly followed by the next markup (no separator) and a number whose only trailing whitespace is a carriage return.
+  std::vector<ZEntry> tight = ForeignEntries();
+  tight[6] = E(std::string(kG1) + "/vp1.bcfv", "<!--c--><VisualizationInfo><PerspectiveCamera><CameraViewPoint><X>1.5\r</X><Y>\r2</Y><Z>3</Z></CameraViewPoint><CameraDirection><X>0</X><Y>1</Y><Z>0</Z></CameraDirection><CameraUpVector><X>0</X><Y>0</Y><Z>1</Z></CameraUpVector><FieldOfView>60</FieldOfView></PerspectiveCamera></VisualizationInfo>");
+  std::vector<bcf::Topic> tt;
+  d8test::Check(LoadBytes(BuildZip(tight), tt) && tt.size() == 2 && tt[1].viewpoints[0].has_camera && Near(tt[1].viewpoints[0].camera.position.x, 1.5) && Near(tt[1].viewpoints[0].camera.position.y, 2) && Near(tt[1].viewpoints[0].camera.position.z, 3),
+                "BCF import: a comment immediately followed by an element is skipped exactly, and a number with a trailing or leading carriage return parses");
+  std::vector<ZEntry> tight2 = {E("bcf.version", "<Version VersionId=\"2.1\"/>"), E(g1 + "/markup.bcf", "<!--c--><Markup><!--d--><Topic Guid=\"" + g1 + "\"><Title>x</Title></Topic><!--e--></Markup>")};
+  std::vector<bcf::Topic> tt2;
+  d8test::Check(LoadBytes(BuildZip(tight2), tt2) && tt2.size() == 1 && tt2[0].title == "x", "BCF import: comments adjacent to elements at the document and element level are skipped without consuming the next character");
   // Selection tolerance: a Component with the attribute IfcGuid empty is not selection.
   std::vector<ZEntry> emptyGuid = ForeignEntries();
   emptyGuid[6] = E(std::string(kG1) + "/vp1.bcfv", "<VisualizationInfo><Components><Selection><Component IfcGuid=\"\"/><Component IfcGuid=\"2MlTq9vS0DCBsZ3bNu4KfG\"/></Selection></Components></VisualizationInfo>");
