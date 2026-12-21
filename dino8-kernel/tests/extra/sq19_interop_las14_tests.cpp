@@ -163,6 +163,14 @@ D8_EXTRA_TEST(Sq19InteropLas14Write) {
   o.channels = &ch;
   std::string err;
   Check(SaveLas14(Four(false), p, o, &err) == Result::Ok, "write: four points without colours");
+  {
+    PointCloud one;
+    one.AppendPoint(Point3d(7, 8, 9));
+    PointCloud one_back;
+    Check(SaveLas14(one, p) == Result::Ok && ReadAll(p).size() == 375 + 30 && LoadLas14(p, one_back) == Result::Ok && one_back.PointCount() == 1 && one_back.PointAt(0).x == 7 && one_back.PointAt(0).z == 9,
+          "write: a single point is written and read back exactly (it is its own offset)");
+    SaveLas14(Four(false), p, o, &err);
+  }
   Bytes b = ReadAll(p);
   Check(b.size() == 375 + 4 * 30, "write: the file is 375 + 4 x 30 bytes");
   Check(std::memcmp(&b[0], "LASF", 4) == 0 && b[24] == 1 && b[25] == 4 && U(b, 94, 2) == 375 && U(b, 96, 4) == 375 && b[104] == 6 && U(b, 105, 2) == 30 && U(b, 100, 4) == 0, "write: LASF, version 1.4, header size 375, points at 375, format 6, 30 bytes, no VLR");
@@ -366,7 +374,7 @@ D8_EXTRA_TEST(Sq19InteropLas14Refusals) {
   Foreign g7 = g;
   g7.fmt = 7;
   const Bytes good7 = g7.Build();
-  auto run = [&](Bytes b, const char* what, bool want_ok) {
+  auto run = [&](Bytes b, const char* what, bool want_ok, const char* message = nullptr) {
     WriteAll(p, b);
     PointCloud keep;
     keep.AppendPoint(Point3d(9, 9, 9));
@@ -377,7 +385,8 @@ D8_EXTRA_TEST(Sq19InteropLas14Refusals) {
     if (want_ok) {
       d8test::Check(r == Result::Ok && keep.PointCount() == 2, (std::string("accepted: ") + what).c_str());
     } else {
-      d8test::Check(r == Result::Failed && !err.empty() && keep.PointCount() == 1 && keep.PointAt(0).x == 9 && kc.intensity.size() == 1 && kc.intensity[0] == 77, (std::string("refused with a message, outputs untouched: ") + what).c_str());
+      d8test::Check(r == Result::Failed && !err.empty() && keep.PointCount() == 1 && keep.PointAt(0).x == 9 && kc.intensity.size() == 1 && kc.intensity[0] == 77 && (!message || err.find(message) != std::string::npos),
+                    (std::string("refused with a message, outputs untouched: ") + what).c_str());
     }
   };
   run(good, "the undamaged format 6 file", true);
@@ -387,7 +396,7 @@ D8_EXTRA_TEST(Sq19InteropLas14Refusals) {
   { Bytes b = good; b[25] = 2; run(b, "version 1.2", false); }
   { Bytes b = good; b[24] = 2; run(b, "version 2.4", false); }
   for (int fmt : {0, 1, 2, 3, 4, 5, 9, 10}) { Bytes b = good; b[104] = static_cast<unsigned char>(fmt); run(b, ("point format " + std::to_string(fmt)).c_str(), false); }
-  { Bytes b = good; b[104] = 0x86; run(b, "the compressed flag on format 6", false); }
+  { Bytes b = good; b[104] = 0x86; run(b, "the compressed flag on format 6", false, "compressed"); }
   { Bytes b = good; SetU(b, 94, 227, 2); run(b, "header size 227", false); }
   { Bytes b = good; b.resize(300); run(b, "a file shorter than the header", false); }
   { Bytes b = good; b.resize(374); run(b, "a file of 374 bytes", false); }
@@ -411,7 +420,10 @@ D8_EXTRA_TEST(Sq19InteropLas14Refusals) {
     }
   }
   { Bytes b = good; SetU(b, 247, 3, 8); run(b, "a count of 3 for two records", false); }
-  { Bytes b = good; SetU(b, 247, 2147483648ull, 8); run(b, "a count of 2^31", false); }
+  { Bytes b = good; SetU(b, 247, 2147483648ull, 8); run(b, "a count of 2^31", false, "above"); }
+  { Bytes b = good; SetU(b, 4, 7, 2); SetU(b, 6, 0x11, 2); run(b, "a file source id of 7 and a global encoding of 0x11 (nothing to refuse)", true); }
+  { Bytes b = good; b[3] = 'X'; run(b, "the signature LASX", false, "signature"); }
+  { Bytes b = good; b[25] = 3; run(b, "version 1.3 names the version", false, "1.4"); }
   { Bytes b = good; SetU(b, 247, 0xFFFFFFFFFFFFFFFFull, 8); run(b, "a count of 2^64 - 1", false); }
   { Bytes b = good; SetU(b, 96, 300, 4); run(b, "offset to the points 300, below the header size", false); }
   { Bytes b = good; SetU(b, 96, 1000000, 4); run(b, "offset to the points beyond the file", false); }

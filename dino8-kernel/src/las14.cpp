@@ -30,12 +30,12 @@ void PutF64(std::vector<unsigned char>& b, size_t at, double v) {
 uint16_t GetU16(const std::vector<unsigned char>& b, size_t at) { return static_cast<uint16_t>(b[at] | (b[at + 1] << 8)); }
 uint32_t GetU32(const std::vector<unsigned char>& b, size_t at) {
   uint32_t v = 0;
-  for (int i = 3; i >= 0; --i) v = (v << 8) | b[at + static_cast<size_t>(i)];
+  for (int i = 0; i < 4; ++i) v |= static_cast<uint32_t>(b[at + static_cast<size_t>(i)]) << (8 * i);
   return v;
 }
 uint64_t GetU64(const std::vector<unsigned char>& b, size_t at) {
   uint64_t v = 0;
-  for (int i = 7; i >= 0; --i) v = (v << 8) | b[at + static_cast<size_t>(i)];
+  for (int i = 0; i < 8; ++i) v |= static_cast<uint64_t>(b[at + static_cast<size_t>(i)]) << (8 * i);
   return v;
 }
 double GetF64(const std::vector<unsigned char>& b, size_t at) {
