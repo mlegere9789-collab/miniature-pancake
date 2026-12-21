@@ -123,8 +123,20 @@ D8_EXTRA_TEST(Sq15FormulaGlobalParametersFromGlobals) {
   d8test::Check(Near(r.results.at("area").value.num, 24.0) && Near(r.results.at("vol").value.num, 60.0) && Near(r.results.at("ratio").value.num, 8.0 / 3.0, 1e-15), "globals: changing one global updates the dependants");
   defs.push_back(F("bad", "g_w + area"));
   defs.push_back(F("lost", "g_w * nothing"));
+  defs.push_back(F("vol2", "g_t * area"));
+  defs.push_back(F("up", "area / g_t"));
+  defs.push_back(F("diff", "g_w - g_h"));
+  ParamDef label;
+  label.name = "label";
+  label.value = Value::Txt("x");
+  defs.push_back(label);
+  defs.push_back(F("textmul", "g_w * label"));
+  defs.push_back(F("textdiv", "g_w / label"));
+  defs.push_back(F("textmul2", "label * g_w"));
   r = ResolveParameters(defs);
-  d8test::Check(!r.results.at("bad").ok && !r.results.at("lost").ok && r.results.at("lost").error == "unknown name: nothing" && r.results.at("area").ok, "globals: a length plus an area and an unknown global are errors of their own parameter only");
+  d8test::Check(!r.results.at("bad").ok && !r.results.at("lost").ok && r.results.at("lost").error == "unknown name: nothing" && r.results.at("area").ok && r.results.at("bad").error == "cannot add or subtract different dimensions", "globals: a length plus an area and an unknown global are errors of their own parameter only");
+  d8test::Check(r.results.at("vol2").ok && Near(r.results.at("vol2").value.num, 60.0) && r.results.at("vol2").value.dim == Dim::Volume && r.results.at("up").ok && Near(r.results.at("up").value.num, 24.0 / 2.5) && r.results.at("up").value.dim == Dim::Length && Near(r.results.at("diff").value.num, 5.0) && r.results.at("diff").value.dim == Dim::Length, "globals: length x area and area / length, a difference of two lengths");
+  d8test::Check(r.results.at("textmul").error == "a number is required" && r.results.at("textdiv").error == "a number is required" && r.results.at("textmul2").error == "a number is required" && r.results.at("label").ok && r.results.at("label").value.text == "x", "globals: a text global is not a factor");
 }
 
 // D8-REVIT-PARAM-0015 (CSV text and file, key columns, fallback; the family categories and the instance-parameter intent are split off): "Lookup tables keep type data in
