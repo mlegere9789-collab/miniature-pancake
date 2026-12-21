@@ -214,6 +214,14 @@ D8_EXTRA_TEST(Sq19InteropPointTableRefusals) {
   p.g = 4;
   p.b = 5;
   opts.push_back({p, "red on the z column"});
+  for (int which = 0; which < 3; ++which) {
+    p = PointTableOptions();
+    p.x = 3;
+    p.y = 4;
+    p.z = 5;
+    (which == 0 ? p.r : which == 1 ? p.g : p.b) = 0;
+    opts.push_back({p, which == 0 ? "only the red column, in column 0" : which == 1 ? "only the green column, in column 0" : "only the blue column, in column 0"});
+  }
   p = PointTableOptions();
   p.color_scale = 0;
   opts.push_back({p, "scale 0"});
