@@ -174,7 +174,7 @@ D8_EXTRA_TEST(Sq17FlowUnitAxesTakeAListOfFactors) {
 // D8-REVIT-CENSUS-1555 Line.ByStartPointDirectionLength: a line from a start point, a direction and a length.
 // Clauses: (1) ports: Start (point), Direction (vector), Length (number) in; Line (curve) out, Curve > Primitive; defaults start (0,0,0), direction X, length 1; (2) the line runs from Start to Start + unit(Direction) * Length, whatever the
 // size of Direction: start (1,2,3), direction (0,0,7), length 2 -> end (1,2,5); direction (3,4,0), length 10 from the origin -> end (6,8,0); direction (1,1,1), length sqrt 3 -> end (1,1,1) + start; (3) a negative length runs against the
-// direction: start (0,0,0), direction X, length -4 -> end (-4,0,0); (4) the curve is a straight segment whose length is |Length|: 10 for the 3-4-5 case, 4 for the negative one; (5) a zero direction is flagged with no line, a nan
+// direction: start (0,0,0), direction X, length -4 -> end (-4,0,0); (4) the curve is a straight segment whose length is |Length|: 10 for the 3-4-5 case, 4 for the negative one; (5) a zero direction (no longer than 1e-12) is flagged with no line while one of 2e-12 is a direction, a nan
 // length is flagged; (6) a list of lengths [1, 2, 3] gives three lines in order, ending at x = 1, 2, 3; (7) the same after .dflow save and load; within 1e-12.
 D8_EXTRA_TEST(Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection) {
   Chk(InPalette("Line SDL", "Curve", "Primitive"), "Line SDL is in the palette under Curve > Primitive");
@@ -186,6 +186,7 @@ D8_EXTRA_TEST(Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection) {
       {"diagonal", {5, -1, 2}, {1, 1, 1}, std::sqrt(3.0), {6, 0, 3}, std::sqrt(3.0)},
       {"negative length", {0, 0, 0}, {1, 0, 0}, -4, {-4, 0, 0}, 4},
       {"tiny direction", {0, 0, 0}, {0, 2e-9, 0}, 5, {0, 5, 0}, 5},
+      {"direction of 2e-12", {0, 0, 0}, {2e-12, 0, 0}, 5, {5, 0, 0}, 5},
       {"huge direction", {0, 1, 0}, {-1e200, 0, 0}, 3, {-3, 1, 0}, 3},
   };
   for (const Row& w : rows) {
@@ -212,6 +213,10 @@ D8_EXTRA_TEST(Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection) {
     r.Set(0, P(0, 0, 0)); r.Set(1, V(0, 0, 0)); r.Set(2, N(3));
     r.Solve();
     Chk(Flagged(r), "a zero direction is flagged, no line");
+    Rig e("Line SDL");
+    e.Set(0, P(0, 0, 0)); e.Set(1, V(1e-12, 0, 0)); e.Set(2, N(3));
+    e.Solve();
+    Chk(Flagged(e), "a direction of length exactly 1e-12 counts as zero: flagged, no line");
     Rig q("Line SDL");
     q.Set(2, N(std::nan("")));
     q.Solve();

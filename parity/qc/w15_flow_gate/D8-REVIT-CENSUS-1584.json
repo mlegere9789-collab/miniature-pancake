@@ -1,0 +1,534 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesCurve.cpp:517-534"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCurve.cpp"
+ ],
+ "commit": "ca7e2a138d7f7d51fb21839ac0255e37825eb1ce",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 33,
+ "baseline": {
+  "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength": {
+   "seconds": 0.02,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 13,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 2,
+ "crash_killed": 4,
+ "kill_rate": 0.8125,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 525,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double total = crv.LengthToTolerance(1e-10);",
+   "mutated": "      const double total = crv.LengthToTolerance(1e-7);",
+   "operator": "literal-tolerance",
+   "desc": "1e-10 -> 1e-7"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 527,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = total > 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "mutated": "      const double t = total > 1e-9 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 530,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(2, Value::Number(t));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 522,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 522,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 523,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(c.Num(1))) { c.Fail(\"The length must be a number\"); return; }",
+   "mutated": "      if (std::isnan(c.Num(0))) { c.Fail(\"The length must be a number\"); return; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 523,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(c.Num(1))) { c.Fail(\"The length must be a number\"); return; }",
+   "mutated": "      if (!(std::isnan(c.Num(1)))) { c.Fail(\"The length must be a number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 524,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const auto& crv = *c.In(0).curve;",
+   "mutated": "      const auto& crv = *c.In(1).curve;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 526,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "mutated": "      const double target = std::clamp(c.Bool(-2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 526,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "mutated": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 1.0, total);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline zero [solved]: the point ([0, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 527,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = total > 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "mutated": "      const double t = total < 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 528,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(crv.PointAt(t)));",
+   "mutated": "      c.Out(1, Value::Point(crv.PointAt(t)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 528,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(crv.PointAt(t)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 529,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Vector(crv.TangentAt(t)));",
+   "mutated": "      c.Out(-1, Value::Vector(crv.TangentAt(t)));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 529,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Vector(crv.TangentAt(t)));",
+   "mutated": "      c.Out(2, Value::Vector(crv.TangentAt(t)));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 5 [solved]: the unit tangent",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 530,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(2, Value::Number(t));",
+   "mutated": "      c.Out(-2, Value::Number(t));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCurve.cpp :: dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 13,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 142.5,
+  "per_mutant_wall": 8.9,
+  "per_mutant_worker_mean": 8.9,
+  "build_mean": 6.4,
+  "test_mean": 2.5,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 522,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "build_seconds": 7.2,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.01,
+   "seconds": 7.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 522,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Evaluate Length needs a curve\"); return; }",
+   "build_seconds": 5.8,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.01,
+   "seconds": 5.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 523,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      if (std::isnan(c.Num(1))) { c.Fail(\"The length must be a number\"); return; }",
+   "mutated": "      if (std::isnan(c.Num(0))) { c.Fail(\"The length must be a number\"); return; }",
+   "build_seconds": 6.37,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 26.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 523,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (std::isnan(c.Num(1))) { c.Fail(\"The length must be a number\"); return; }",
+   "mutated": "      if (!(std::isnan(c.Num(1)))) { c.Fail(\"The length must be a number\"); return; }",
+   "build_seconds": 7.22,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 27.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 524,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const auto& crv = *c.In(0).curve;",
+   "mutated": "      const auto& crv = *c.In(1).curve;",
+   "build_seconds": 6.67,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 525,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-10 -> 1e-7",
+   "original": "      const double total = crv.LengthToTolerance(1e-10);",
+   "mutated": "      const double total = crv.LengthToTolerance(1e-7);",
+   "build_seconds": 6.34,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 526,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "mutated": "      const double target = std::clamp(c.Bool(-2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "build_seconds": 5.81,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.01,
+   "seconds": 5.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 526,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 0.0, total);",
+   "mutated": "      const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 1.0, total);",
+   "build_seconds": 7.32,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline zero [solved]: the point ([0, 0, 0])",
+   "test_seconds": 0.02,
+   "seconds": 7.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 527,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "      const double t = total > 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "mutated": "      const double t = total > 1e-9 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "build_seconds": 7.17,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 7.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 527,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      const double t = total > 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "mutated": "      const double t = total < 1e-12 ? crv.ParameterAtArcLength(target, 1e-10) : crv.Domain().min;",
+   "build_seconds": 6.92,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.02,
+   "seconds": 6.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 528,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Point(crv.PointAt(t)));",
+   "mutated": "      c.Out(1, Value::Point(crv.PointAt(t)));",
+   "build_seconds": 6.29,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.01,
+   "seconds": 6.32
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 528,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Point(crv.PointAt(t)));",
+   "mutated": "      ;",
+   "build_seconds": 6.14,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 3 [solved]: the point ([3, 0, 0])",
+   "test_seconds": 0.01,
+   "seconds": 6.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 529,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Vector(crv.TangentAt(t)));",
+   "mutated": "      c.Out(-1, Value::Vector(crv.TangentAt(t)));",
+   "build_seconds": 6.36,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 529,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      c.Out(1, Value::Vector(crv.TangentAt(t)));",
+   "mutated": "      c.Out(2, Value::Vector(crv.TangentAt(t)));",
+   "build_seconds": 6.61,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Evaluate Length polyline 5 [solved]: the unit tangent",
+   "test_seconds": 0.02,
+   "seconds": 6.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 530,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      c.Out(2, Value::Number(t));",
+   "mutated": "      c.Out(-2, Value::Number(t));",
+   "build_seconds": 4.95,
+   "killed_by": "extra::Sq17FlowEvaluateLengthGivesThePointAtAnArcLength",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 4.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 530,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#23}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(2, Value::Number(t));",
+   "mutated": "      ;",
+   "build_seconds": 4.59,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.62
+  }
+ ]
+}
