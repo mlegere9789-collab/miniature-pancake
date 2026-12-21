@@ -1,0 +1,391 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16UxGridThickEveryNLines"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/ux_prefs.cpp:94-101,125-125,164-164"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_prefs.cpp"
+ ],
+ "commit": "9a940147eded3a93848f6f3f6a862bb513870be0",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 33,
+ "baseline": {
+  "extra::Sq16UxGridThickEveryNLines": {
+   "seconds": 0.02,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16UxGridThickEveryNLines"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 96,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "original": "  if (n < 1 || n > 100) return false;",
+   "mutated": "  if (n < 1 && n > 100) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0, negative values and anything above 100 are refused and the spacing stays 4",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 96,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "original": "  if (n < 1 || n > 100) return false;",
+   "mutated": "  if (n < 1 || n > -100) return false;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 97,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "original": "  thick_every_ = n;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 98,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 101,
+   "function": "dino8::kernel::ux::DisplayColours::GridLineColour(int) const",
+   "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
+   "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 1 ? thick_grid_ : thin_grid_; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: line k is thick exactly when k is a multiple of the spacing, for 11 spacings and 601 lines each",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 101,
+   "function": "dino8::kernel::ux::DisplayColours::GridLineColour(int) const",
+   "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
+   "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ != 0 ? thick_grid_ : thin_grid_; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: line k is thick exactly when k is a multiple of the spacing, for 11 spacings and 601 lines each",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 125,
+   "function": "dino8::kernel::ux::DisplayColours::ToText[abi:cxx11]() const",
+   "original": "  s += \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the spacing 7 reads back from the saved text and drives the lines",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 164,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
+   "original": "  if (!kv.empty() || tr > 1 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "mutated": "  if (!kv.empty() || tr > 0 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a saved text with the translucent selection on reads back, with the default spacing 5",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 164,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
+   "original": "  if (!kv.empty() || tr > 1 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "mutated": "  if (!kv.empty() || tr > 1 || d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the spacing 7 reads back from the saved text and drives the lines",
+   "killed_by": "extra::Sq16UxGridThickEveryNLines"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 125,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "  s -= \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
+   "message": "../src/dino8-kernel/src/ux_prefs.cpp:125:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)"
+  }
+ ],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::SetThickEvery(int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::GridLineColour(int) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::ToText[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_prefs.cpp :: dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 16.0,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 3.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 96,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (n < 1 || n > 100) return false;",
+   "mutated": "  if (n < 1 && n > 100) return false;",
+   "build_seconds": 3.53,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0, negative values and anything above 100 are refused and the spacing stays 4",
+   "test_seconds": 0.02,
+   "seconds": 3.58
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 96,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100",
+   "original": "  if (n < 1 || n > 100) return false;",
+   "mutated": "  if (n < 1 || n > -100) return false;",
+   "build_seconds": 3.73,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "test_seconds": 0.01,
+   "seconds": 3.77
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 97,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  thick_every_ = n;",
+   "mutated": "  ;",
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "test_seconds": 0.02,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 98,
+   "function": "dino8::kernel::ux::DisplayColours::SetThickEvery(int)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 3.32,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 1 is accepted",
+   "test_seconds": 0.02,
+   "seconds": 3.36
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 101,
+   "function": "dino8::kernel::ux::DisplayColours::GridLineColour(int) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
+   "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 1 ? thick_grid_ : thin_grid_; }",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: line k is thick exactly when k is a multiple of the spacing, for 11 spacings and 601 lines each",
+   "test_seconds": 0.02,
+   "seconds": 2.58
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 101,
+   "function": "dino8::kernel::ux::DisplayColours::GridLineColour(int) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ == 0 ? thick_grid_ : thin_grid_; }",
+   "mutated": "Rgb DisplayColours::GridLineColour(int k) const { return k % thick_every_ != 0 ? thick_grid_ : thin_grid_; }",
+   "build_seconds": 3.21,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: line k is thick exactly when k is a multiple of the spacing, for 11 spacings and 601 lines each",
+   "test_seconds": 0.02,
+   "seconds": 3.25
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 125,
+   "function": "dino8::kernel::ux::DisplayColours::ToText[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "  s += \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
+   "mutated": "  s -= \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
+   "build_seconds": 1.29,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_prefs.cpp:125:5: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 1.32
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 125,
+   "function": "dino8::kernel::ux::DisplayColours::ToText[abi:cxx11]() const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s += \"grid.thick_every=\" + std::to_string(thick_every_) + \"\\n\";",
+   "mutated": "  ;",
+   "build_seconds": 3.26,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the spacing 7 reads back from the saved text and drives the lines",
+   "test_seconds": 0.02,
+   "seconds": 3.31
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 164,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (!kv.empty() || tr > 1 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "mutated": "  if (!kv.empty() || tr > 0 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "build_seconds": 2.98,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a saved text with the translucent selection on reads back, with the default spacing 5",
+   "test_seconds": 0.02,
+   "seconds": 3.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_prefs.cpp",
+   "line": 164,
+   "function": "dino8::kernel::ux::DisplayColours::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::DisplayColours&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!kv.empty() || tr > 1 || !d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "mutated": "  if (!kv.empty() || tr > 1 || d.SetThickEvery(te) || !d.SetSelectionOpacity(op)) return false;",
+   "build_seconds": 2.95,
+   "killed_by": "extra::Sq16UxGridThickEveryNLines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the spacing 7 reads back from the saved text and drives the lines",
+   "test_seconds": 0.02,
+   "seconds": 2.98
+  }
+ ]
+}
