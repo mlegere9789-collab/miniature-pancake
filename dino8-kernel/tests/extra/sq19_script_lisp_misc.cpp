@@ -163,6 +163,25 @@ std::vector<double> PiecePoint(const std::string& s) {
   return out;
 }
 
+
+// Output the program has written (without a final line break) reaches the screen before the command line runs the command.
+void CheckOutputBeforeCommand(Interp& in, CmdHost& h, const char* row, const char* fn) {
+  std::vector<std::string> printed;
+  std::vector<size_t> printed_at_call;
+  in.host.print = [&printed](const std::string& line) { printed.push_back(line); };
+  in.host.command = [&h, &printed, &printed_at_call](const std::vector<std::string>& parts) {
+    printed_at_call.push_back(printed.size());
+    h.calls.push_back(parts);
+    return h.accept;
+  };
+  h.calls.clear();
+  Run(in, std::string("(princ \"partial text\") (") + fn + " \"regen\")");
+  Report(printed_at_call == std::vector<size_t>({1}) && printed == std::vector<std::string>({"partial text"}), row, "output before the command", "the text is shown before the command runs",
+         std::to_string(printed.size()) + " lines, command saw " + std::to_string(printed_at_call.empty() ? 99 : printed_at_call[0]));
+  in.host.print = nullptr;
+  h.Attach(in);
+}
+
 // D8-AUTOCAD-LISP-0314 (narrowed): "vl-cmdf evaluates every argument first, runs the named command with the strings, numbers and points (two or three coordinates)
 // supplied, a nil or empty string standing for Enter, and returns T; if an argument is bad (it fails to evaluate, or it is a list that is not a point) the command is not started at
 // all; a command line that refuses the input is an error."
@@ -231,6 +250,8 @@ D8_EXTRA_TEST(Sq19ScriptLisp0314VlCmdf) {
   Report(h.calls.size() == 1, row, "refused command", "the command line was called once", std::to_string(h.calls.size()));
   h.accept = true;
   h.calls.clear();
+  CheckOutputBeforeCommand(in, h, row, "vl-cmdf");
+  h.calls.clear();
   // The result is T for a one-piece call too, and the interpreter goes on.
   ExpectT(in, row, "(vl-cmdf \"regen\")");
   Report(h.calls.size() == 1 && h.calls[0] == std::vector<std::string>({"regen"}), row, "one piece", "(regen)", "?");
@@ -283,6 +304,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0136Command) {
   h.accept = false;
   ExpectError(in, row, "(command \"._line\" \"0,0\")");
   h.accept = true;
+  CheckOutputBeforeCommand(in, h, row, "command");
   ExpectNil(in, row, "(command \"regen\")");
 }
 
