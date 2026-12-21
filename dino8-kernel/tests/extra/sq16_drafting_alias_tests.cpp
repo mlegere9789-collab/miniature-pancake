@@ -69,9 +69,22 @@ void CheckPair(const Pair& p) {
   AliasTable f;
   f.Load(FullShippedPgpText());
   ok(f.Load(al + ", *FROMFILE\n") == 0 && f.Resolve(al) == "FROMFILE", "a later line of a user file wins");
+  // A user file may space and comment its lines; lines that are not valid are counted and define nothing.
+  AliasTable g;
+  g.Load(FullShippedPgpText());
+  const size_t n = g.Size();
+  ok(g.Load("  " + Lower(al) + " ,  * fromfile  ; a comment, with *stars\n\n   \n; only a comment\n") == 0 && g.Resolve(al) == "FROMFILE" && g.Size() == n, "spaces and comments in a user line are read");
+  ok(g.Load("junk without comma\nXX, NOSTAR\n, *EMPTYALIAS\nYY, *\nA B, *SPACED\nZZ, *TWO WORDS\n") == 6 && g.Size() == n && g.Resolve(al) == "FROMFILE" && !g.Has("XX") && !g.Has("YY") && !g.Has("ZZ"),
+     "six invalid lines are counted and define nothing, and the line after each is still read");
+  ok(g.Load("bad line\n" + al + ", *AFTERBAD\n") == 1 && g.Resolve(al) == "AFTERBAD", "a valid line after an invalid one is read");
+  ok(!g.Set("", cmd) && !g.Set(al, "") && !g.Set(al + ",", cmd) && !g.Set(al + ";", cmd) && !g.Set(al + " x", cmd) && !g.Set(al, "A B") && !g.Set(al, "*" + cmd) && !g.Set(al, cmd + ";") && g.Resolve(al) == "AFTERBAD" && g.Size() == n,
+     "the editor refuses an empty, spaced, comma, semicolon or star name and changes nothing");
+  ok(g.Set(al, cmd) && g.Resolve(al) == cmd && !g.Set("", "") && !g.Set(al, ""), "the editor accepts a good pair, and refuses when only one part is bad");
+  ok(!g.Remove("NOSUCHALIAS") && g.Size() == n, "removing an alias that is not there changes nothing");
   AliasTable e;
   e.Load(FullShippedPgpText());
   ok(e.Load("; no line break at the end\n" + al + ", *LASTLINE") == 0 && e.Resolve(al) == "LASTLINE", "a last line without a line break is read");
+  ok(e.Load("\t" + al + "\t,\t*\tTABBED\t\n") == 0 && e.Resolve(al) == "TABBED" && e.Load(al + ",*NOBLANK\r\n") == 0 && e.Resolve(al) == "NOBLANK", "tabs and a carriage return round a line are blanks");
   AliasTable r;
   r.Load(FullShippedPgpText());
   ok(r.Remove(al) && !r.Has(al) && r.Resolve(al) == al && r.Resolve(cmd) == cmd && !r.Remove(al) && r.Size() == kEarlier + kN - 1, "removed, the word is itself again and the others stay");
