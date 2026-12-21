@@ -129,6 +129,8 @@ D8_EXTRA_TEST(Sq15MassFloorsAtEachLevelGrossArea) {
   d8test::Check(Near(s.rows[0].floor_area, 200) && Near(s.rows[2].floor_area, 200) && Near(s.rows[3].floor_area, 75) && Near(s.rows[5].floor_area, 75) && s.rows[6].floor_area == 0.0 && s.rows[7].floor_area == 0.0 && Near(s.gross_floor_area, 825), "mass floors: floor areas 200 and 75, gross floor area 825");
   d8test::Check(s.rows[0].name == "L0" && s.rows[5].name == "L5" && Near(s.rows[4].elevation, 12), "mass floors: rows keep the level names and elevations");
   d8test::Check(Near(s.rows[0].perimeter, 60) && Near(s.rows[3].perimeter, 40) && s.rows[6].perimeter == 0.0 && Near(s.rows[0].volume, 600) && Near(s.rows[4].volume, 450) && Near(s.total_volume, 2700), "mass floors: the perimeter of each floor and the volume of each band come with it (60 and 40, 600 and 450, total 2700)");
+  const MassSchedule two = ScheduleMassByLevel(TwoTiers(), {{"a", 0}, {"b", 6}});
+  d8test::Check(two.ok && two.rows[0].has_floor && two.rows[1].has_floor && Near(two.rows[0].floor_area, 200) && Near(two.rows[1].floor_area, 200) && Near(two.rows[0].volume, 1200) && Near(two.rows[1].volume, 1500) && Near(two.gross_floor_area, 400), "mass floors: two levels, the first band ends at the second level, the last at the top of the mass");
   MassTier tri;
   tri.outline = {{0, 0}, {4, 0}, {0, 3}};
   tri.z0 = 0;
