@@ -118,6 +118,15 @@ add_library(dino8_kernel STATIC
   src/convex_hull.cpp
   src/point_cloud.cpp
   src/las.cpp
+  src/dxf_doc.cpp
+  src/zip_pkg.cpp
+  src/bcf.cpp
+  src/analysis_export.cpp
+  src/ifc_merge.cpp
+  src/ifc_package.cpp
+  src/edit_lock.cpp
+  src/vector_export.cpp
+  src/file_naming.cpp
   src/sheet_metal.cpp
   src/trimmed_offset.cpp
   src/offset_solid.cpp
