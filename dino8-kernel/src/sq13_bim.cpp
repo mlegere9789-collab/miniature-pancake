@@ -827,7 +827,10 @@ std::string FormatFlow(double si, FlowUnit u, int decimals) {
 // ------------------------------------------------------------------------------------------------------------------------------
 double ElbowCentreRadius(double diameter, double bendFactor) { return bendFactor * diameter; }
 
-double ElbowArcLength(double diameter, double bendFactor, double turnDeg) { return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0; }
+double ElbowArcLength(double diameter, double bendFactor, double turnDeg) {
+  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;
+  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;
+}
 
 double ElbowTangentLength(double diameter, double bendFactor, double turnDeg) {
   if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;

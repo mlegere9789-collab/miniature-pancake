@@ -286,7 +286,7 @@ std::string FormatFlow(double si, FlowUnit u, int decimals);
 // ------------------------------------------------------------------------------------------------------------------------------
 // Fittings and connections.
 double ElbowCentreRadius(double diameter, double bendFactor);               // R = bendFactor x D
-double ElbowArcLength(double diameter, double bendFactor, double turnDeg);  // R x angle
+double ElbowArcLength(double diameter, double bendFactor, double turnDeg);  // R x angle; -1 for a turn outside (0, 180) degrees like the tangent
 double ElbowTangentLength(double diameter, double bendFactor, double turnDeg);  // R tan(angle / 2)
 double TransitionLength(double d1, double d2, double includedAngleDeg);        // |d2 - d1| / (2 tan(alpha / 2))
 struct PortConn {
