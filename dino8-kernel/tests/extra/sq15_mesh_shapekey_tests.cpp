@@ -40,7 +40,7 @@ RelativeShapeKey Key(std::vector<Point3d> pts, double value) {
 // (3) a slider value is clamped to the key's range (default 0..1: 1.5 acts as 1 and -0.5 as 0; a range -1..2 lets 1.5 and -0.5 through); (4) vertex weights scale the
 // offset per vertex (weight 0 leaves the vertex alone); (5) a key measured from another key moves by the difference to that key (not to the basis) and the
 // reference key's own slider does not matter; (6) a muted key does nothing; (7) different point count, weight count, a relative_to that is not -1 or a key index,
-// and an empty slider range are refused.
+// and an empty slider range (min above max) are refused, one value (min = max) is a valid range.
 D8_EXTRA_TEST(Sq15ShapeKeysRelativeBlendAddsTheWeightedOffsets) {
   const std::vector<Point3d> basis = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
   const std::vector<Point3d> raise = {Point3d(0, 0, 2), Point3d(1, 0, 2), Point3d(0, 1, 0)};
@@ -71,6 +71,10 @@ D8_EXTRA_TEST(Sq15ShapeKeysRelativeBlendAddsTheWeightedOffsets) {
     over.slider_min = -1.0;
     over.slider_max = 2.0;
     d8test::Check(At(EvaluateRelativeShapeKeys(basis, {over})[0], 0, 0, 4), "slider 5 in the range -1..2 acts as 2: z = 4");
+    RelativeShapeKey pinned = Key(raise, 1.0);
+    pinned.slider_min = 0.5;
+    pinned.slider_max = 0.5;
+    d8test::Check(At(EvaluateRelativeShapeKeys(basis, {pinned})[0], 0, 0, 1), "a slider range of one value (0.5 to 0.5) is allowed and pins the key at 0.5: z = 1");
   }
   {
     RelativeShapeKey s = Key(shift, 1.0);

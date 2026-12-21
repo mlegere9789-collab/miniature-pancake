@@ -178,7 +178,7 @@ bool NearV(const Vector3d& a, double x, double y, double z, double tol) { return
 // around a vertex are averaged weighted by their interior angle at the vertex, not by area and not equally (a fold of 60 degrees whose faces have 90
 // and 45 degree corners at one vertex: normal (0, sin 60, 2 + cos 60) / |.|); (4) the edge angle is the face-normal angle, so the same fold is flat
 // at 59 degrees and smooth at 61 degrees; (5) an edge shared by three faces never joins them; (6) one list of corner normals per face, 3 for a
-// triangle and 4 for a quad; (7) an angle of 0 joins coplanar faces only, and angles below 0 or above 180 or NaN are refused.
+// triangle and 4 for a quad; (7) an angle of 0 joins coplanar faces only, and angles below 0 or above 180 or NaN are refused; (8) faces reached only through a chain of neighbours around the vertex are included (a square pyramid at 70 degrees shares one apex normal across its opposite faces).
 D8_EXTRA_TEST(Sq15MeshAutoSmoothCornerNormalsFollowTheAngleRule) {
   const double s3 = 1.0 / std::sqrt(3.0);
   // (1) cube.
@@ -270,6 +270,30 @@ D8_EXTRA_TEST(Sq15MeshAutoSmoothCornerNormalsFollowTheAngleRule) {
     const auto sm2 = AutoSmoothCornerNormals(book2, 180.0);
     d8test::Check(NearV(sm2[0][0], 0, 0, 1, 1e-6) && NearV(sm2[1][0], 0, 0, 1, 1e-6), "two coplanar faces on an edge are joined (normal (0, 0, 1) from both)");
   }
+  // (8) a square pyramid (base (+-1, +-1, 0), apex (0, 0, 4/3)): face normals (0.8, 0, 0.6), (0, 0.8, 0.6), (-0.8, 0, 0.6), (0, -0.8, 0.6), so neighbouring faces
+  // differ by acos 0.36 = 68.9 degrees and opposite faces by acos(-0.28) = 106.3 degrees. At 70 degrees the neighbours join and the opposite faces are
+  // reached through them, so all four share the apex normal (0, 0, 1); a base corner (1, 1, 0) joins two faces with equal corner angles: (0.8, 0.8, 1.2) / 1.6492.
+  // At 60 degrees nothing joins.
+  {
+    const double h = 4.0 / 3.0;
+    const Mesh pyr = Triangles({Point3d(1, -1, 0), Point3d(1, 1, 0), Point3d(-1, 1, 0), Point3d(-1, -1, 0), Point3d(0, 0, h)}, {{0, 1, 4}, {1, 2, 4}, {2, 3, 4}, {3, 0, 4}});
+    const Vector3d n0 = FaceNormal(pyr, 0);
+    d8test::Check(NearV(n0, 0.8, 0.0, 0.6, 1e-6) && NearV(FaceNormal(pyr, 2), -0.8, 0.0, 0.6, 1e-6), "pyramid fixture: the +x face normal is (0.8, 0, 0.6), the -x face (-0.8, 0, 0.6)");
+    const auto sm = AutoSmoothCornerNormals(pyr, 70.0);
+    bool apex = true;
+    for (size_t f = 0; f < 4; ++f) apex = apex && NearV(sm[f][2], 0, 0, 1, 1e-6);
+    d8test::Check(apex, "pyramid at 70 degrees: all four faces share the apex normal (0, 0, 1), the opposite faces being reached through their neighbours");
+    const double l = std::sqrt(0.8 * 0.8 + 0.8 * 0.8 + 1.2 * 1.2);
+    d8test::Check(NearV(sm[0][1], 0.8 / l, 0.8 / l, 1.2 / l, 1e-6) && NearV(sm[1][0], 0.8 / l, 0.8 / l, 1.2 / l, 1e-6), "pyramid at 70 degrees: the base corner (1, 1, 0) gets (0.8, 0.8, 1.2) / 1.6492 from both faces");
+    const auto lo = AutoSmoothCornerNormals(pyr, 60.0);
+    bool flat = true;
+    for (size_t f = 0; f < 4; ++f)
+      for (size_t k = 0; k < 3; ++k) {
+        const Vector3d fn = FaceNormal(pyr, static_cast<int>(f));
+        flat = flat && NearV(lo[f][k], fn.x, fn.y, fn.z, 1e-6);
+      }
+    d8test::Check(flat, "pyramid at 60 degrees: nothing joins, every corner keeps its face normal");
+  }
   // (7) angle 0 and refusals.
   {
     const Mesh flat = FlatSheet(2, 1.0);
@@ -303,7 +327,7 @@ D8_EXTRA_TEST(Sq15SlopeEntryRotatesByTheRiseOverRunAngle) {
     const bool ok = angle_of(g.text, &a);
     d8test::Check(ok && std::abs(a * 180.0 / kPi - g.degrees) < 1e-9, W(std::string(std::string("slope entry '") + g.text + "' is " + std::to_string(g.degrees) + " degrees (got %.9f)").c_str(), ok ? a * 180.0 / kPi : 999.0));
   }
-  for (const char* bad : {"", "8", "8:", ":12", "8:12:3", "a:b", "0:0", "8:-12", "8:+12", "8::12", "8 12", ".:1", "1:.", "1e1:2", "8:12x", "--1:2", "   "}) {
+  for (const char* bad : {"", "8", "8:", ":12", "8:12:3", "a:b", "0:0", "8:-12", "8:+12", "8::12", "8 12", ".:1", "1:.", "1e1:2", "1.2.3:4", "8:1.2.3", "8:12x", "--1:2", "   "}) {
     double a = 7.5;
     const bool ok = angle_of(bad, &a);
     d8test::Check(!ok && a == 7.5, W(std::string(std::string("slope entry '") + bad + "' is refused and leaves the angle alone").c_str()));

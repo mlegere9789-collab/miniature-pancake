@@ -100,6 +100,11 @@ D8_EXTRA_TEST(Sq15CursorToSelectionIsTheMedianOrTheBoundsCentre) {
   const std::vector<Point3d> skew = {Point3d(0, 0, -1), Point3d(0, 0, 0), Point3d(0, 0, 5)};
   d8test::Check(P(CursorPositionForSelection(skew, false), 0, 0, 4.0 / 3.0) && P(CursorPositionForSelection(skew, true), 0, 0, 2.0), "an uneven column: mean z 4/3, bounds centre z 2 (the two differ)");
   d8test::Check(P(CursorPositionForSelection({Point3d(-3, 8, 1), Point3d(5, -4, 2)}, true), 1, 2, 1.5) && P(CursorPositionForSelection({Point3d(-3, 8, 1), Point3d(5, -4, 2)}, false), 1, 2, 1.5), "two points: both rules give the midpoint (1, 2, 1.5)");
+  {
+    // no coordinate has its extreme at the first point: x in [-1, 5], y in [-4, 5], z in [-2, 8]; the mean is (7/3, 1, 11/3).
+    const std::vector<Point3d> spread = {Point3d(5, 5, 5), Point3d(-1, 2, 8), Point3d(3, -4, -2)};
+    d8test::Check(P(CursorPositionForSelection(spread, true), 2.0, 0.5, 3.0) && P(CursorPositionForSelection(spread, false), 7.0 / 3.0, 1.0, 11.0 / 3.0), "(5,5,5), (-1,2,8), (3,-4,-2): bounds centre (2, 0.5, 3), median point (7/3, 1, 11/3)");
+  }
   d8test::Check(Throws([] { CursorPositionForSelection({}, false); }) && Throws([] { CursorPositionForSelection({}, true); }), "an empty selection is refused");
 }
 
