@@ -8,6 +8,7 @@
 
 #include "dino8/kernel/cad2d_geom.h"
 #include "dino8/kernel/cad2d_model.h"
+#include "dino8/kernel/cad2d_text.h"
 #include "dino8/kernel/cad2d_view.h"
 #include "test_registry.h"
 
@@ -108,6 +109,37 @@ D8_EXTRA_TEST(Sq18R4ColourFillValueToleranceIsStrictAtOneNanoUnit) {
                 "colour fill: a value exactly 1e-9 from the entry is not matched, 9e-10 either side is");
   const auto lg = c2::LegendRows(v);
   d8test::Check(lg.size() == 2 && lg[0].label == "0" && lg[0].rgb == 0xFF0000 && lg[1].label == "1e-09" && lg[1].rgb == 0x00FF00, "colour fill: the legend lists 0 before 1e-09");
+}
+
+// D8-REVIT-ANNOT-0026 (material keynote): a material that stores no keynote value is asked for one; when there is nobody to ask (no chooser is available) nothing is placed and the question
+// still counts as asked and cancelled. A material that stores a value needs no chooser at all. Table: "03 30 00" is "Cast-in-place concrete".
+D8_EXTRA_TEST(Sq18R4MaterialKeynoteWithoutAChooserPlacesNothingUnlessAValueIsStored) {
+  const std::map<std::string, std::string> table = {{"03 30 00", "Cast-in-place concrete"}, {"04 20 00", "Unit masonry"}};
+  const c2::KeynoteResult none = c2::PlaceKeynote("", table, nullptr);
+  d8test::Check(!none.ok && none.prompted && none.text.empty() && none.key.empty() && none.error == "cancelled", "material keynote: nothing stored and nobody to ask: nothing is placed, the question was cancelled");
+  const c2::KeynoteResult empty_fn = c2::PlaceKeynote("", table, std::function<bool(std::string&)>());
+  d8test::Check(!empty_fn.ok && empty_fn.prompted && empty_fn.text.empty(), "material keynote: an empty chooser function is the same as no chooser");
+  const c2::KeynoteResult stored = c2::PlaceKeynote("04 20 00", table, nullptr);
+  d8test::Check(stored.ok && !stored.prompted && stored.key == "04 20 00" && stored.text == "Unit masonry", "material keynote: a stored value is placed without any chooser");
+}
+
+// D8-AUTOCAD-CMDLINE-0119 (AutoLISP loaded with a customization file): each file is loaded once, whatever the case it is written in, and the first spelling is the one kept. Every file exists
+// for these checks. The customization file is "dir/Menu.cuix", so its MNL file is "dir/Menu.mnl" (the name of the customization file with the last extension changed). By hand:
+//  * a LISP Files node listing "LISP/A.LSP" and then "lisp/a.lsp" (the same file twice in different case) loads "dir/LISP/A.LSP" once: the plan is MNL, "dir/LISP/A.LSP";
+//  * a node listing "menu.mnl" (the MNL file in another case) adds nothing, the MNL file has been loaded already: the plan is just "dir/Menu.mnl";
+//  * in the LT edition there is no MNL, so "menu.mnl" listed in the node is an ordinary file and is loaded: the plan is "dir/menu.mnl";
+//  * a listed file that exists is loaded once however often it is listed, and a missing file is reported and not loaded.
+D8_EXTRA_TEST(Sq18R4CuixLispIsLoadedOnceWhateverTheCaseOfTheName) {
+  const auto any_file = [](const std::string&) { return true; };
+  const c2::LispLoadPlan twice = c2::PlanCustomizationLisp("dir/Menu.cuix", {"LISP/A.LSP", "lisp/a.lsp"}, false, any_file);
+  d8test::Check(twice.files == std::vector<std::string>({"dir/Menu.mnl", "dir/LISP/A.LSP"}) && twice.missing.empty(), "CUIx loading: the same LSP file listed twice in different case is loaded once, with its first spelling");
+  const c2::LispLoadPlan mnl_again = c2::PlanCustomizationLisp("dir/Menu.cuix", {"menu.mnl"}, false, any_file);
+  d8test::Check(mnl_again.files == std::vector<std::string>({"dir/Menu.mnl"}), "CUIx loading: the MNL file listed again in another case is not loaded twice");
+  const c2::LispLoadPlan lt = c2::PlanCustomizationLisp("dir/Menu.cuix", {"menu.mnl"}, true, any_file);
+  d8test::Check(lt.files == std::vector<std::string>({"dir/menu.mnl"}), "CUIx loading: in the LT edition a listed menu.mnl is an ordinary file and is loaded");
+  const auto only_a = [](const std::string& p) { return p == "dir/a.lsp"; };
+  const c2::LispLoadPlan miss = c2::PlanCustomizationLisp("dir/m.cuix", {"a.lsp", "b.lsp", "a.lsp"}, true, only_a);
+  d8test::Check(miss.files == std::vector<std::string>({"dir/a.lsp"}) && miss.missing == std::vector<std::string>({"dir/b.lsp"}), "CUIx loading: the file that exists is loaded once, the missing one is reported");
 }
 
 }  // namespace
