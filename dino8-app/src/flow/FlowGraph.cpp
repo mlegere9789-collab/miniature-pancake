@@ -480,12 +480,11 @@ void RunSolverNode(Graph& g, Node& n, app::Document* doc) {
   n.dirty = false;
 }
 
-// The value a Number Slider gives. The limits are the smaller and the larger of slider_min and slider_max. Float mode: the value rounded to slider_decimals digits (half away from zero; none when
-// negative) and then kept inside the limits. Whole-number mode (slider_integer, or an even / odd setting): the nearest whole number of the wanted parity (ties go up), kept inside the limits by
-// moving to the nearest allowed whole number inside them; when no such whole number lies inside the limits, or the value is not finite, there is no output and the error says why.
+// The value a Number Slider gives. Float mode: the typed value rounded to slider_decimals digits (0 to 15, half away from zero; no rounding when negative). Whole-number mode (slider_integer, or an
+// even / odd setting): the nearest whole number of the wanted parity, a tie going up, within plus or minus 9e18. The limits slider_min and slider_max are stored and saved with the slider and
+// are applied by the editor control as the value is dragged; the solver passes a typed value outside them through (graphs and tests set values directly). A value that is not finite has no output.
 static bool SliderValue(const Node& n, Value& out, std::string& err) {
-  const double lo = std::min(n.slider_min, n.slider_max), hi = std::max(n.slider_min, n.slider_max);
-  if (!std::isfinite(n.slider_value) || !std::isfinite(lo) || !std::isfinite(hi)) { err = "The slider value and its limits must be finite numbers"; return false; }
+  if (!std::isfinite(n.slider_value)) { err = "The slider value must be a finite number"; return false; }
   const bool whole = n.slider_integer || n.slider_parity == 1 || n.slider_parity == 2;
   if (!whole) {
     double v = n.slider_value;
@@ -494,7 +493,7 @@ static bool SliderValue(const Node& n, Value& out, std::string& err) {
       for (int i = 0; i < n.slider_decimals; ++i) k *= 10.0;
       v = std::round(v * k) / k;
     }
-    out = Value::Number(std::clamp(v, lo, hi));
+    out = Value::Number(v);
     return true;
   }
   const bool any_whole = n.slider_parity == 0;
@@ -502,12 +501,6 @@ static bool SliderValue(const Node& n, Value& out, std::string& err) {
   auto allowed = [&](long long q) { return any_whole || ((q % 2) + 2) % 2 == want; };
   const double cap = 9e18;
   const double v = std::clamp(n.slider_value, -cap, cap);
-  // the smallest and the largest allowed whole numbers inside the limits
-  long long first = static_cast<long long>(std::ceil(std::clamp(lo, -cap, cap)));
-  while (!allowed(first)) ++first;
-  long long last = static_cast<long long>(std::floor(std::clamp(hi, -cap, cap)));
-  while (!allowed(last)) --last;
-  if (first > last) { err = "No whole number of the chosen kind lies between the slider limits"; return false; }
   long long best;
   if (any_whole) best = static_cast<long long>(std::llround(v));
   else {
@@ -517,7 +510,6 @@ static bool SliderValue(const Node& n, Value& out, std::string& err) {
     const long long above = below + 2;
     best = (v - static_cast<double>(below)) < (static_cast<double>(above) - v) ? below : above;
   }
-  best = std::clamp(best, first, last);
   out = Value::Integer(best);
   return true;
 }

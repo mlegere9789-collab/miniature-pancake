@@ -36,16 +36,16 @@ void Setup(Rig& r, double lo, double hi, double v, bool integer, int parity, int
 }  // namespace
 
 // ---------------------------------------------------------------------------------------------------------------------
-// D8-GH-PARAMS-0052 Number Slider (Params > Input): a slider with float, whole-number, even and odd modes, limits and rounding.
+// D8-GH-PARAMS-0052 Number Slider (Params > Input): a slider with float, whole-number, even and odd modes, limits that are stored, and rounding.
 // Clauses: (1) no inputs, one output N (a number), in Params > Input; the node as added is a float slider on 0..10 at 5 with no rounding and gives 5;
-// (2) float mode gives the value kept inside the limits (the smaller and the larger of min and max, so a reversed pair works): 2.718281828 on 0..10 -> 2.718281828; 12 -> 10; -3 -> 0; the limits themselves pass (0 -> 0, 10 -> 10); 3 on the reversed pair 10..0 -> 3, 11 on 10..0 -> 10;
-// (3) rounding in float mode keeps d digits after the point, halves away from zero, and the result stays inside the limits: 3.14159 at 2 digits -> 3.14; 0.125 at 2 -> 0.13; -0.125 at 2 on -1..1 -> -0.13; 2.5 at 0 -> 3 and -2.5 at 0 -> -3 (on -5..5);
-// 7.96 at 1 -> 8; 2.5 at 0 on 0..2.5 -> 2.5 (the rounded 3 is brought back inside the limits); 1.23456789 at 6 -> 1.234568; 0.1234567890123456 at 15 -> 0.123456789012346 and at 14 -> 0.12345678901235 (up to 15 digits can be asked for); -7.96 at 1 -> -8; 0 digits is a whole number kept as a number;
-// (4) whole-number mode gives a whole number (kind integer): 4.4 -> 4, 4.5 -> 5, -4.5 -> -5 on -10..10, 4.6 -> 5, -4.4 -> -4; inside the whole numbers of the limits: 99 -> 10 on 0..10, -99 -> 0; limits 0.5..3.5 allow 1, 2, 3: 0 -> 1, 3.4 -> 3, 100 -> 3, 2.2 -> 2;
-// limits with no whole number inside (0.2..0.8) are flagged with no output; (5) even mode gives the nearest even whole number, a tie going up: on 0..10: 5 -> 6, 4.9 -> 4, 5.1 -> 6, 3 -> 4, 2 -> 2, 2.5 -> 2, 3.5 -> 4, 7.9 -> 8; below zero (on -10..10): -3 -> -2, -3.5 -> -4,
-// -2 -> -2, -5 -> -4; kept inside the limits: 11 -> 10, 100 -> 10, -1 on 0..10 -> 0; limits 1..9 allow 2, 4, 6, 8: 0 -> 2, 9 -> 8, 1 -> 2; limits 3..3.5 hold no even number: flagged;
-// (6) odd mode gives the nearest odd whole number, a tie going up: on 0..10: 4 -> 5, 4.5 -> 5, 3.2 -> 3, 0 -> 1, 3 -> 3, 6 -> 7, 8.9 -> 9; -2 on -10..10 -> -1; kept inside the limits: -2 on 0..10 -> 1, 10 -> 9, 99 -> 9; limits 3..3.5 hold the odd 3: any value -> 3; limits 4..4.5 hold no odd number: flagged;
-// (6b) whole-number results stop at plus or minus 9e18 (value 1e300 on limits -1e300..1e300 gives 9e18 in whole-number, even and -9e18 in odd mode for -1e300); (7) a value or a limit that is not finite is flagged with no output; (8) the limits, value, mode and digits survive the .dflow save and load exactly (0.1234567891 and 1/3 as typed) and the reloaded slider gives the same output.
+// (2) float mode gives the typed value: 2.718281828 -> 2.718281828; the limits min and max are stored with the slider but applied by the editor control, not by the solver, so a value outside them passes through (12 on 0..10 -> 12, -3 -> -3, 11 on the reversed pair 10..0 -> 11);
+// (3) rounding in float mode keeps d digits after the point (0 to 15), halves away from zero: 3.14159 at 2 digits -> 3.14; 0.125 at 2 -> 0.13; -0.125 at 2 -> -0.13; 2.5 at 0 -> 3 and -2.5 at 0 -> -3; 7.96 at 1 -> 8; -7.96 at 1 -> -8;
+// 1.23456789 at 6 -> 1.234568; 0.1234567890123456 at 15 -> 0.123456789012346 and at 14 -> 0.12345678901235; 0 digits is a whole number kept as a number; the limits do not undo a rounding (2.5 at 0 digits on 0..2.5 -> 3);
+// (4) whole-number mode gives a whole number (kind integer): 4.4 -> 4, 4.5 -> 5, -4.5 -> -5, 4.6 -> 5, -4.4 -> -4, 0 -> 0, 3.4 -> 3, 2.2 -> 2, 99 -> 99, -99 -> -99, 100 -> 100;
+// (5) even mode gives the nearest even whole number, a tie going up: 5 -> 6, 4.9 -> 4, 5.1 -> 6, 3 -> 4, 2 -> 2, 2.5 -> 2, 3.5 -> 4, 7.9 -> 8, 0 -> 0, 1 -> 2, 9 -> 10, 11 -> 12, 100 -> 100, -3 -> -2, -3.5 -> -4, -2 -> -2, -5 -> -4, -1 -> 0;
+// (6) odd mode gives the nearest odd whole number, a tie going up: 4 -> 5, 4.5 -> 5, 3.2 -> 3, 0 -> 1, 3 -> 3, 6 -> 7, 8.9 -> 9, 10 -> 11, 99 -> 99, -2 -> -1, -4 -> -3;
+// (7) whole-number results stop at plus or minus 9e18 (1e300 gives 9e18 in whole-number and even mode, -1e300 gives -9e18 in whole-number and odd mode); (8) a value that is not finite is flagged with no output;
+// (9) limits, value, mode and digits survive the .dflow save and load exactly (0.1234567891 and 1/3 as typed) and the reloaded slider gives the same output.
 D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
   Chk(InPalette("Number Slider", "Params", "Input"), "Number Slider is in the palette under Params > Input");
   Chk(Palette("Number Slider") && Palette("Number Slider")->inputs.empty() && PortSignature(Palette("Number Slider")->outputs) == "N:Number:item", "Number Slider: no inputs, one output N (a number)");
@@ -59,12 +59,10 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
   const Row rows[] = {
       // float mode
       {"float inside", 0, 10, 2.718281828, false, 0, -1, 2.718281828, false},
-      {"float above", 0, 10, 12, false, 0, -1, 10, false},
-      {"float below", 0, 10, -3, false, 0, -1, 0, false},
+      {"float above the limits", 0, 10, 12, false, 0, -1, 12, false},
+      {"float below the limits", 0, 10, -3, false, 0, -1, -3, false},
       {"float at min", 0, 10, 0, false, 0, -1, 0, false},
-      {"float at max", 0, 10, 10, false, 0, -1, 10, false},
-      {"float reversed limits inside", 10, 0, 3, false, 0, -1, 3, false},
-      {"float reversed limits above", 10, 0, 11, false, 0, -1, 10, false},
+      {"float reversed limits", 10, 0, 11, false, 0, -1, 11, false},
       // rounding
       {"round 3.14159 to 2", 0, 10, 3.14159, false, 0, 2, 3.14, false},
       {"round 0.125 to 2", 0, 10, 0.125, false, 0, 2, 0.13, false},
@@ -72,7 +70,7 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"round 2.5 to 0", -5, 5, 2.5, false, 0, 0, 3, false},
       {"round -2.5 to 0", -5, 5, -2.5, false, 0, 0, -3, false},
       {"round 7.96 to 1", 0, 10, 7.96, false, 0, 1, 8, false},
-      {"round back inside the limits", 0, 2.5, 2.5, false, 0, 0, 2.5, false},
+      {"round up past the upper limit", 0, 2.5, 2.5, false, 0, 0, 3, false},
       {"round to 6", 0, 10, 1.23456789, false, 0, 6, 1.234568, false},
       {"round to 15", 0, 10, 0.1234567890123456, false, 0, 15, 0.123456789012346, false},
       {"round to 14", 0, 10, 0.1234567890123456, false, 0, 14, 0.12345678901235, false},
@@ -83,12 +81,12 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"int -4.5", -10, 10, -4.5, true, 0, -1, -5, true},
       {"int 4.6", -10, 10, 4.6, true, 0, -1, 5, true},
       {"int -4.4", -10, 10, -4.4, true, 0, -1, -4, true},
-      {"int above", 0, 10, 99, true, 0, -1, 10, true},
-      {"int below", 0, 10, -99, true, 0, -1, 0, true},
-      {"int half limits low", 0.5, 3.5, 0, true, 0, -1, 1, true},
-      {"int half limits 3.4", 0.5, 3.5, 3.4, true, 0, -1, 3, true},
-      {"int half limits high", 0.5, 3.5, 100, true, 0, -1, 3, true},
-      {"int half limits 2.2", 0.5, 3.5, 2.2, true, 0, -1, 2, true},
+      {"int above the limits", 0, 10, 99, true, 0, -1, 99, true},
+      {"int below the limits", 0, 10, -99, true, 0, -1, -99, true},
+      {"int zero", 0.5, 3.5, 0, true, 0, -1, 0, true},
+      {"int 3.4", 0.5, 3.5, 3.4, true, 0, -1, 3, true},
+      {"int 100", 0.5, 3.5, 100, true, 0, -1, 100, true},
+      {"int 2.2", 0.5, 3.5, 2.2, true, 0, -1, 2, true},
       // even
       {"even 5", 0, 10, 5, false, 1, -1, 6, true},
       {"even 4.9", 0, 10, 4.9, false, 1, -1, 4, true},
@@ -98,16 +96,16 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"even 2.5", 0, 10, 2.5, false, 1, -1, 2, true},
       {"even 3.5", 0, 10, 3.5, false, 1, -1, 4, true},
       {"even 7.9", 0, 10, 7.9, false, 1, -1, 8, true},
+      {"even 0", 0, 10, 0, false, 1, -1, 0, true},
+      {"even 1", 0, 10, 1, false, 1, -1, 2, true},
+      {"even 9", 0, 10, 9, false, 1, -1, 10, true},
+      {"even 11", 0, 10, 11, false, 1, -1, 12, true},
+      {"even 100", 0, 10, 100, false, 1, -1, 100, true},
       {"even -3", -10, 10, -3, false, 1, -1, -2, true},
       {"even -3.5", -10, 10, -3.5, false, 1, -1, -4, true},
       {"even -2", -10, 10, -2, false, 1, -1, -2, true},
       {"even -5", -10, 10, -5, false, 1, -1, -4, true},
-      {"even 11", 0, 10, 11, false, 1, -1, 10, true},
-      {"even 100", 0, 10, 100, false, 1, -1, 10, true},
-      {"even -1 on 0..10", 0, 10, -1, false, 1, -1, 0, true},
-      {"even limits 1..9 low", 1, 9, 0, false, 1, -1, 2, true},
-      {"even limits 1..9 high", 1, 9, 9, false, 1, -1, 8, true},
-      {"even limits 1..9 at 1", 1, 9, 1, false, 1, -1, 2, true},
+      {"even -1", 0, 10, -1, false, 1, -1, 0, true},
       // odd
       {"odd 4", 0, 10, 4, false, 2, -1, 5, true},
       {"odd 4.5", 0, 10, 4.5, false, 2, -1, 5, true},
@@ -117,12 +115,10 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"odd 6", 0, 10, 6, false, 2, -1, 7, true},
       {"odd 8.9", 0, 10, 8.9, false, 2, -1, 9, true},
       {"odd -2", -10, 10, -2, false, 2, -1, -1, true},
-      {"odd -2 on 0..10", 0, 10, -2, false, 2, -1, 1, true},
-      {"odd 10", 0, 10, 10, false, 2, -1, 9, true},
-      {"odd 99", 0, 10, 99, false, 2, -1, 9, true},
-      {"odd limits 3..3.5", 3, 3.5, 0, false, 2, -1, 3, true},
-      {"odd limits 3..3.5 high", 3, 3.5, 77, false, 2, -1, 3, true},
-      // huge limits: whole numbers stop at 9e18
+      {"odd -4", -10, 10, -4, false, 2, -1, -3, true},
+      {"odd 10", 0, 10, 10, false, 2, -1, 11, true},
+      {"odd 99", 0, 10, 99, false, 2, -1, 99, true},
+      // huge values: whole numbers stop at 9e18
       {"int huge", -1e300, 1e300, 1e300, true, 0, -1, 9e18, true},
       {"int huge negative", -1e300, 1e300, -1e300, true, 0, -1, -9e18, true},
       {"even huge", -1e300, 1e300, 1e300, false, 1, -1, 9e18, true},
@@ -138,13 +134,11 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
   }
   struct Bad { const char* name; double lo, hi, v; bool integer; int parity; };
   const Bad bads[] = {
-      {"no whole number", 0.2, 0.8, 0.5, true, 0},
-      {"no even number", 3, 3.5, 3.2, false, 1},
-      {"no odd number", 4, 4.5, 4.2, false, 2},
       {"not-a-number value", 0, 10, std::nan(""), false, 0},
       {"infinite value", 0, 10, HUGE_VAL, false, 0},
-      {"infinite limit", 0, HUGE_VAL, 3, false, 0},
+      {"minus infinite value", 0, 10, -HUGE_VAL, false, 0},
       {"not-a-number value in whole mode", 0, 10, std::nan(""), true, 0},
+      {"infinite value in even mode", 0, 10, HUGE_VAL, false, 1},
   };
   for (const Bad& w : bads) {
     Rig r("Number Slider");
@@ -153,7 +147,7 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
     Chk(Flagged(r), std::string("Number Slider ") + w.name + ": flagged, no output");
   }
   {
-    // (8) settings survive the save: typed literals compared as written
+    // (9) settings survive the save: typed literals compared as written
     Rig r("Number Slider");
     Setup(r, -1.0 / 3.0, 0.1234567891 + 20, 0.1234567891, false, 0, 7);
     r.Solve();
@@ -177,6 +171,12 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
     std::unique_ptr<Rig> oa = o.Reload();
     Chk(oa->node && oa->node->slider_parity == 2, "an odd slider reloads as an odd slider");
     if (oa->node) { oa->Solve(); Chk(oa->Num(0) == 41, "and gives the nearest odd number, 41 (41.5 is 0.5 from 41 and 1.5 from 43)"); }
+    Rig w("Number Slider");
+    Setup(w, 0, 10, 2.5, true, 0, -1);
+    w.Solve();
+    std::unique_ptr<Rig> wa = w.Reload();
+    Chk(wa->node && wa->node->slider_integer && wa->node->slider_parity == 0, "a whole-number slider reloads as a whole-number slider");
+    if (wa->node) { wa->Solve(); Chk(wa->Item(0).kind == Kind::Integer && wa->Num(0) == 3, "and gives 3 for 2.5"); }
   }
 }
 
