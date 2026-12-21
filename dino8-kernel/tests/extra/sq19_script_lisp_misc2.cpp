@@ -150,6 +150,18 @@ D8_EXTRA_TEST(Sq19ScriptLisp0304Untrace) {
   ExpectPrinted(in, row, "(trace foo)", "FOO");                                    // switched on again
   ExpectInt(in, row, "(foo 4)", 8);
   Report(out.v == std::vector<std::string>({"Entering (FOO 4)", "Result: 8"}), row, "traced again", "foo prints again", std::to_string(out.v.size()));
+  // The function that is still traced prints its lines in the form of trace: nested calls indented by two spaces, string arguments and results in quotes.
+  Run(in, "(defun greet (name) (strcat \"hi \" name))");
+  Run(in, "(defun outer (name) (greet name))");
+  Run(in, "(trace outer greet)");
+  out.v.clear();
+  ExpectStr(in, row, "(outer \"bob\")", "hi bob");
+  Report(out.v == std::vector<std::string>({"Entering (OUTER \"bob\")", "  Entering (GREET \"bob\")", "  Result: \"hi bob\"", "Result: \"hi bob\""}), row, "nested traced calls",
+         "indent of two spaces, strings in quotes", std::to_string(out.v.size()));
+  ExpectPrinted(in, row, "(untrace outer)", "OUTER");
+  out.v.clear();
+  ExpectStr(in, row, "(outer \"al\")", "hi al");
+  Report(out.v == std::vector<std::string>({"Entering (GREET \"al\")", "Result: \"hi al\""}), row, "after untrace of the outer function", "only the inner call prints, at depth 0", std::to_string(out.v.size()));
   ExpectError(in, row, "(untrace 5)");
   ExpectError(in, row, "(untrace \"foo\")");
   ExpectError(in, row, "(untrace foo 7)");
