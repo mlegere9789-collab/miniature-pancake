@@ -100,6 +100,7 @@ D8_EXTRA_TEST(Sq19UxDeselectAllClearsOnlyTheSelection) {
   Chk(!j.Indicator().active && j.Indicator().label.empty(), "hiding an unknown object starts no temporary state");
   j.IsolateObjects({1, 2});
   Chk(j.Indicator().active && j.Indicator().label == "Temporary Isolate" && j.Indicator().hidden_count == 2, "isolating 1 and 2 hides 3 and 4: label Temporary Isolate, 2 hidden");
+  Chk(j.Selected().empty(), "isolating 1 and 2 takes the hidden 3 and 4 out of the selection");
   j.DeselectAll();
   Chk(j.Indicator().active && j.Indicator().label == "Temporary Isolate" && j.Indicator().hidden_count == 2 && !j.IsVisible(3), "Deselect All leaves the isolate state as it was");
 
