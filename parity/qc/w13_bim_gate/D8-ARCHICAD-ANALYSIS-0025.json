@@ -1,0 +1,401 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13EnergyCarbonPrimaryAndCost"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "b1d6659b545ea4ae99ed6faeb6bc312a038ceaf8",
+ "seed": "1",
+ "executed_line_count": 21,
+ "candidate_mutants": 54,
+ "baseline": {
+  "extra::Sq13EnergyCarbonPrimaryAndCost": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13EnergyCarbonPrimaryAndCost"
+   ]
+  }
+ },
+ "mutants_tried": 25,
+ "killed": 24,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.96,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 741,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  if (std::fabs(sum - 1.0) > 1e-9) return r;",
+   "mutated": "  if (std::fabs(sum - 1.0) > 1e-9) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 736,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  double sum = 0;",
+   "mutated": "  double sum = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 738,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    if (m.share < 0.0) return r;",
+   "mutated": "    if (m.share > 0.0) return r;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 738,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    if (m.share < 0.0) return r;",
+   "mutated": "    if (m.share < 1.0) return r;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 739,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    sum += m.share;",
+   "mutated": "    sum -= m.share;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 739,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    sum += m.share;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 741,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  if (std::fabs(sum - 1.0) > 1e-9) return r;",
+   "mutated": "  if (std::fabs(sum - 2.0) > 1e-9) return r;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 743,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    r.co2PerKWh += m.share * m.co2PerKWh;",
+   "mutated": "    r.co2PerKWh += m.share / m.co2PerKWh;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 743,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    r.co2PerKWh += m.share * m.co2PerKWh;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 744,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    r.primaryFactor += m.share * m.primaryFactor;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 744,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "    r.primaryFactor += m.share * m.primaryFactor;",
+   "mutated": "    r.primaryFactor += m.share / m.primaryFactor;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 746,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 746,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 747,
+   "function": "dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy mix: the electricity factors are 0.168 kg CO2e/kWh and 1.57",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 753,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    if (u.kWh < 0.0 || u.factors.co2PerKWh < 0.0 || u.factors.primaryFactor < 0.0 || u.factors.pricePerKWh < 0.0) return EnergyTotals();",
+   "mutated": "    if (u.kWh < 0.0 || u.factors.co2PerKWh < 0.0 || u.factors.primaryFactor < 0.0 && u.factors.pricePerKWh < 0.0) return EnergyTotals();",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: a negative consumption or factor refuses the evaluation",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 753,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    if (u.kWh < 0.0 || u.factors.co2PerKWh < 0.0 || u.factors.primaryFactor < 0.0 || u.factors.pricePerKWh < 0.0) return EnergyTotals();",
+   "mutated": "    if (u.kWh < 0.0 || u.factors.co2PerKWh < 0.0 || u.factors.primaryFactor < 0.0 || u.factors.pricePerKWh > 0.0) return EnergyTotals();",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 754,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.carbonKg += u.kWh * u.factors.co2PerKWh;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 754,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.carbonKg += u.kWh * u.factors.co2PerKWh;",
+   "mutated": "    t.carbonKg -= u.kWh * u.factors.co2PerKWh;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 755,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.primaryKWh += u.kWh * u.factors.primaryFactor;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 755,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.primaryKWh += u.kWh * u.factors.primaryFactor;",
+   "mutated": "    t.primaryKWh += u.kWh / u.factors.primaryFactor;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 756,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.cost += u.kWh * u.factors.pricePerKWh;",
+   "mutated": "    t.cost += u.kWh / u.factors.pricePerKWh;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 756,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "    t.cost += u.kWh * u.factors.pricePerKWh;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 758,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "  t.ok = true;",
+   "mutated": "  t.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 758,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "  t.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 759,
+   "function": "dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: energy results: 8076 kg CO2e, 51840 kWh primary energy and a cost of 6600",
+   "killed_by": "extra::Sq13EnergyCarbonPrimaryAndCost"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ElectricityMix(std::vector<dino8::kernel::sq13bim::MixShare, std::allocator<dino8::kernel::sq13bim::MixShare> > const&)": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::EvaluateEnergy(std::vector<dino8::kernel::sq13bim::EnergyUse, std::allocator<dino8::kernel::sq13bim::EnergyUse> > const&)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 142.1,
+  "per_mutant_wall": 5.7,
+  "per_mutant_worker_mean": 5.7,
+  "build_mean": 5.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

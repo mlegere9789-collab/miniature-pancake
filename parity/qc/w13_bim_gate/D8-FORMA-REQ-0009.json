@@ -1,0 +1,839 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13SiteEnvelopeAndRules"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 72,
+ "candidate_mutants": 186,
+ "baseline": {
+  "extra::Sq13SiteEnvelopeAndRules": {
+   "seconds": 0.0,
+   "checks_ok": 30,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13SiteEnvelopeAndRules"
+   ]
+  }
+ },
+ "mutants_tried": 60,
+ "killed": 55,
+ "survived": 5,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 373,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a -= u.x * v.y - v.x * u.y;",
+   "operator": "arith",
+   "desc": "+= -> -="
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 390,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Ccw(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  if (TwiceSignedArea(p) < 0) std::reverse(p.begin(), p.end());",
+   "mutated": "  if (TwiceSignedArea(p) <= 0) std::reverse(p.begin(), p.end());",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 444,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "      if (inward < r.setback - 1e-9) v.setback = true;",
+   "mutated": "      if (inward < r.setback - 1e-6) v.setback = true;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 451,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.coverage = v.coverageValue > r.maxCoverage + 1e-12;",
+   "mutated": "  v.coverage = v.coverageValue > r.maxCoverage + 1e-9;",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 452,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.floorArea = v.farValue > r.maxFloorAreaRatio + 1e-12;",
+   "mutated": "  v.floorArea = v.farValue >= r.maxFloorAreaRatio + 1e-12;",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 368,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  double a = 0;",
+   "mutated": "  double a = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 370,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i > n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i + 2) % n];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i - 1) % n];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a 30-40-50 triangle inset by 4 keeps 216 m2",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return std::fabs(a) * 2.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 380,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  double a = 0;",
+   "mutated": "  double a = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a counter-clockwise or clockwise 1 x 0.5 m plate with setback 0.1 keeps 0.24 m2 (volume 2.4)",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 382,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i <= n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 382,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 1; i < n; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a parcel far from the origin, wound either way, gives the same envelope",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 384,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i + -1) % n];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 384,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i - 1) % n];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 385,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a += u.x * v.y + v.x * u.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: the winding of the parcel does not matter",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 385,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: the winding of the parcel does not matter",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 387,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return a;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: the winding of the parcel does not matter",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 390,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Ccw(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  if (TwiceSignedArea(p) < 0) std::reverse(p.begin(), p.end());",
+   "mutated": "  if (TwiceSignedArea(p) < 1) std::reverse(p.begin(), p.end());",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a repeated vertex is ignored, a 1 x 0.4 m plate with setback 0.1 keeps 0.16 m2",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 391,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Ccw(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  return p;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 396,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "  if (poly.size() < 3) return {};",
+   "mutated": "  if (poly.size() <= 3) return {};",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a 30-40-50 triangle inset by 4 keeps 216 m2",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 400,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "  for (size_t i = 0; i < n && !cur.empty(); ++i) {",
+   "mutated": "  for (size_t i = 0; i < n && cur.empty(); ++i) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 401,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    const Pt p0 = src[i], p1 = src[(i + 1) % n];",
+   "mutated": "    const Pt p0 = src[i], p1 = src[(i - 1) % n];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 402,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    const double dx = p1.x - p0.x, dy = p1.y - p0.y;",
+   "mutated": "    const double dx = p1.x - p0.x, dy = p1.y + p0.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 404,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    if (len == 0) continue;",
+   "mutated": "    if (len == 0) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a repeated vertex is ignored, a 1 x 0.4 m plate with setback 0.1 keeps 0.16 m2",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 405,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    const double nx = -dy / len, ny = dx / len;  // inward for counter-clockwise order",
+   "mutated": "    const double nx = -dy * len, ny = dx / len;  // inward for counter-clockwise order",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 407,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    for (size_t k = 0; k < cur.size(); ++k) {",
+   "mutated": "    for (size_t k = 0; k <= cur.size(); ++k) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 408,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      const Pt a = cur[k], b = cur[(k + 1) % cur.size()];",
+   "mutated": "      const Pt a = cur[k], b = cur[(k - 1) % cur.size()];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 409,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      const double da = (a.x - p0.x) * nx + (a.y - p0.y) * ny - distance;",
+   "mutated": "      const double da = (a.x - p0.x) * nx + (a.y - p0.y) * ny + distance;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 409,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      const double da = (a.x - p0.x) * nx + (a.y - p0.y) * ny - distance;",
+   "mutated": "      const double da = (a.x + p0.x) * nx + (a.y - p0.y) * ny - distance;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 410,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      const double db = (b.x - p0.x) * nx + (b.y - p0.y) * ny - distance;",
+   "mutated": "      const double db = (b.x + p0.x) * nx + (b.y - p0.y) * ny - distance;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 411,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      if (da >= 0) next.push_back(a);",
+   "mutated": "      if (!(da >= 0)) next.push_back(a);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 412,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "      if ((da >= 0) != (db >= 0)) {",
+   "mutated": "      if ((da >= 0) == (db >= 0)) {",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 413,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "        const double t = da / (da - db);",
+   "mutated": "        const double t = da / (da + db);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 413,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "        const double t = da / (da - db);",
+   "mutated": "        const double t = da * (da - db);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 414,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "        next.push_back({a.x + t * (b.x - a.x), a.y + t * (b.y - a.y)});",
+   "mutated": "        next.push_back({a.x + t * (b.x + a.x), a.y + t * (b.y - a.y)});",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 417,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "    cur = next;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 419,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "  if (cur.size() < 3 || PolygonAreaAbs(cur) < 1e-12) return {};",
+   "mutated": "  if (cur.size() < 4 || PolygonAreaAbs(cur) < 1e-12) return {};",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: a 30-40-50 triangle inset by 4 keeps 216 m2",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 419,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "  if (cur.size() < 3 || PolygonAreaAbs(cur) < 1e-12) return {};",
+   "mutated": "  if (!(cur.size() < 3 || PolygonAreaAbs(cur) < 1e-12)) return {};",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 420,
+   "function": "dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)",
+   "original": "  return cur;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 425,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  e.allowedHeight = std::max(0.0, r.maxTopElevation - r.groundElevation);",
+   "mutated": "  e.allowedHeight = std::max(0.0, r.maxTopElevation + r.groundElevation);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 425,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  e.allowedHeight = std::max(0.0, r.maxTopElevation - r.groundElevation);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 426,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  e.footprintArea = PolygonAreaAbs(InsetConvex(parcel, r.setback));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 427,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  e.volume = e.footprintArea * e.allowedHeight;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 427,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  e.volume = e.footprintArea * e.allowedHeight;",
+   "mutated": "  e.volume = e.footprintArea / e.allowedHeight;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 428,
+   "function": "dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)",
+   "original": "  return e;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: envelope: 40 x 30 parcel, setback 5, 35 -> 53 m gives 600 m2 x 18 m = 10800 m3",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 433,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.topElevation = p.baseElevation + p.floors * p.floorHeight;",
+   "mutated": "  v.topElevation = p.baseElevation + p.floors / p.floorHeight;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: a building exactly on every limit passes (top 53, coverage 0.5, ratio 3.0)",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 434,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.height = v.topElevation > r.maxTopElevation + 1e-9;",
+   "mutated": "  v.height = v.topElevation > r.maxTopElevation + 1e-6;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: a top 1e-7 m above the limit is already a height violation, exactly on it is not",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 437,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  for (size_t i = 0; i < n && n >= 3; ++i) {",
+   "mutated": "  for (size_t i = 0; i < n && n >= 2; ++i) {",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: a parcel of fewer than three points has no setback to check",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 438,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "    const Pt p0 = poly[i], p1 = poly[(i + 1) % n];",
+   "mutated": "    const Pt p0 = poly[i], p1 = poly[(i + 2) % n];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 438,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "    const Pt p0 = poly[i], p1 = poly[(i + 1) % n];",
+   "mutated": "    const Pt p0 = poly[i], p1 = poly[(i + -1) % n];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 439,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "    const double dx = p1.x - p0.x, dy = p1.y - p0.y;",
+   "mutated": "    const double dx = p1.x - p0.x, dy = p1.y + p0.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 441,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "    if (len == 0) continue;",
+   "mutated": "    if (!(len == 0)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: the setback is checked on every edge of a triangular parcel, including the slanted one",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 443,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "      const double inward = ((q.x - p0.x) * -dy + (q.y - p0.y) * dx) / len;",
+   "mutated": "      const double inward = ((q.x - p0.x) * dy + (q.y - p0.y) * dx) / len;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 444,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "      if (inward < r.setback - 1e-9) v.setback = true;",
+   "mutated": "      if (inward > r.setback - 1e-9) v.setback = true;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 449,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.coverageValue = parcelArea > 0 ? fp / parcelArea : 0.0;",
+   "mutated": "  v.coverageValue = parcelArea > 0 ? fp / parcelArea : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: a parcel without area gives coverage 0 instead of a division by zero",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 450,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.farValue = parcelArea > 0 ? fp * p.floors / parcelArea : 0.0;",
+   "mutated": "  v.farValue = parcelArea > 0 ? fp * p.floors / parcelArea : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: a parcel without area gives a floor-area ratio of 0",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 451,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  v.coverage = v.coverageValue > r.maxCoverage + 1e-12;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.5 against 0.49 breaks only the coverage rule",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 453,
+   "function": "dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: rules: coverage 0.48 and ratio 0.96 on a half-square-metre parcel",
+   "killed_by": "extra::Sq13SiteEnvelopeAndRules"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 18,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::TwiceSignedArea(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::Ccw(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::InsetConvex(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double)": {
+   "killed": 20,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::BuildingEnvelope(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::CheckProposal(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, dino8::kernel::sq13bim::SiteRules const&, dino8::kernel::sq13bim::Proposal const&)": {
+   "killed": 13,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 288.1,
+  "per_mutant_wall": 4.8,
+  "per_mutant_worker_mean": 4.8,
+  "build_mean": 4.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

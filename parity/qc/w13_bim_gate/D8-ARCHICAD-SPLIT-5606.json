@@ -1,0 +1,326 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13FlowRateUnits"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 34,
+ "candidate_mutants": 30,
+ "baseline": {
+  "extra::Sq13FlowRateUnits": {
+   "seconds": 0.0,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13FlowRateUnits"
+   ]
+  }
+ },
+ "mutants_tried": 18,
+ "killed": 17,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 767,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::FlowFactor(dino8::kernel::sq13bim::FlowUnit)",
+   "original": "  return factor[static_cast<int>(u)];",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow units: 1 L/s is 3.6 m3/h",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 771,
+   "function": "dino8::kernel::sq13bim::ToCubicMetresPerSecond(double, dino8::kernel::sq13bim::FlowUnit)",
+   "original": "double ToCubicMetresPerSecond(double v, FlowUnit u) { return v * FlowFactor(u); }",
+   "mutated": "double ToCubicMetresPerSecond(double v, FlowUnit u) { return v / FlowFactor(u); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow units: 1 L/s is 3.6 m3/h",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 772,
+   "function": "dino8::kernel::sq13bim::FromCubicMetresPerSecond(double, dino8::kernel::sq13bim::FlowUnit)",
+   "original": "double FromCubicMetresPerSecond(double si, FlowUnit u) { return si / FlowFactor(u); }",
+   "mutated": "double FromCubicMetresPerSecond(double si, FlowUnit u) { return si * FlowFactor(u); }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow units: 1 L/s is 3.6 m3/h",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 790,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (end == s || !std::isfinite(v) || v < 0) return false;",
+   "mutated": "  if (end == s || !std::isfinite(v) || v > 0) return false;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 790,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (end == s || !std::isfinite(v) || v < 0) return false;",
+   "mutated": "  if (!(end == s || !std::isfinite(v) || v < 0)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 791,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (*end == ' ') ++end;",
+   "mutated": "  while (*end != ' ') ++end;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 793,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (!unit.empty() && unit.back() == ' ') unit.pop_back();",
+   "mutated": "  while (unit.empty() && unit.back() == ' ') unit.pop_back();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: case and surrounding blanks are ignored",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 793,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (!unit.empty() && unit.back() == ' ') unit.pop_back();",
+   "mutated": "  while (!unit.empty() && unit.back() != ' ') unit.pop_back();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 800,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "    if (unit == sym) {",
+   "mutated": "    if (!(unit == sym)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 800,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "    if (unit == sym) {",
+   "mutated": "    if (unit != sym) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 801,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "      si = ToCubicMetresPerSecond(v, u);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 802,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "      return true;",
+   "mutated": "      return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: '12.5 L/s' is 0.0125 m3/s",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 805,
+   "function": "dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow entry: no unit, wrong unit, no number, negative values and trailing text are refused",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 809,
+   "function": "dino8::kernel::sq13bim::FormatFlow[abi:cxx11](double, dino8::kernel::sq13bim::FlowUnit, int)",
+   "original": "  decimals = std::min(std::max(decimals, 0), 12);",
+   "mutated": "  decimals = std::min(std::max(decimals, 0), 11);",
+   "operator": "literal-int",
+   "desc": "12 -> 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow display: 12 decimals at most, none for a negative count",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 809,
+   "function": "dino8::kernel::sq13bim::FormatFlow[abi:cxx11](double, dino8::kernel::sq13bim::FlowUnit, int)",
+   "original": "  decimals = std::min(std::max(decimals, 0), 12);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow display: 12 decimals at most, none for a negative count",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 811,
+   "function": "dino8::kernel::sq13bim::FormatFlow[abi:cxx11](double, dino8::kernel::sq13bim::FlowUnit, int)",
+   "original": "  std::snprintf(b, sizeof b, \"%.*f\", decimals, FromCubicMetresPerSecond(si, u));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow display: 0.0125 m3/s is 12.5 L/s and 45.00 m3/h",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 812,
+   "function": "dino8::kernel::sq13bim::FormatFlow[abi:cxx11](double, dino8::kernel::sq13bim::FlowUnit, int)",
+   "original": "  return std::string(b) + \" \" + FlowUnitSymbol(u);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: flow display: 0.0125 m3/s is 12.5 L/s and 45.00 m3/h",
+   "killed_by": "extra::Sq13FlowRateUnits"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 812,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return std::string(b) + \" \" - FlowUnitSymbol(u);",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:812:31: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::FlowFactor(dino8::kernel::sq13bim::FlowUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ToCubicMetresPerSecond(double, dino8::kernel::sq13bim::FlowUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::FromCubicMetresPerSecond(double, dino8::kernel::sq13bim::FlowUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ParseFlow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::FormatFlow[abi:cxx11](double, dino8::kernel::sq13bim::FlowUnit, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 57.8,
+  "per_mutant_wall": 3.2,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

@@ -1,0 +1,352 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13AnnualTiltedIrradiation"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/sq13_bim.cpp:682-702"
+ ],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 68,
+ "baseline": {
+  "extra::Sq13AnnualTiltedIrradiation": {
+   "seconds": 0.32,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13AnnualTiltedIrradiation"
+   ]
+  }
+ },
+ "mutants_tried": 21,
+ "killed": 21,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 683,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  const double rad = kPi / 180.0;",
+   "mutated": "  const double rad = kPi / -180.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 683,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  const double rad = kPi / 180.0;",
+   "mutated": "  const double rad = kPi / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 684,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  const double cosT = std::cos(tilt * rad);",
+   "mutated": "  const double cosT = std::cos(tilt / rad);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 685,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  double beam = 0.0;",
+   "mutated": "  double beam = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a north wall facing away from the sun gets only 50 + 20",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 686,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  if (sunEl > 0.0) {",
+   "mutated": "  if (sunEl > 1.0) {",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: the beam on a south wall matches the textbook solar geometry within 2 %",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 686,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  if (sunEl > 0.0) {",
+   "mutated": "  if (!(sunEl > 0.0)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 687,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "    const double ci = std::sin(sunEl * rad) * cosT + std::cos(sunEl * rad) * std::sin(tilt * rad) * std::cos((sunAz - surfAz) * rad);",
+   "mutated": "    const double ci = std::sin(sunEl * rad) / cosT + std::cos(sunEl * rad) * std::sin(tilt * rad) * std::cos((sunAz - surfAz) * rad);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 687,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "    const double ci = std::sin(sunEl * rad) * cosT + std::cos(sunEl * rad) * std::sin(tilt * rad) * std::cos((sunAz - surfAz) * rad);",
+   "mutated": "    const double ci = std::sin(sunEl * rad) * cosT - std::cos(sunEl * rad) * std::sin(tilt * rad) * std::cos((sunAz - surfAz) * rad);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 688,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "    if (ci > 0.0) beam = dni * ci;",
+   "mutated": "    if (ci < 0.0) beam = dni * ci;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 688,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "    if (ci > 0.0) beam = dni * ci;",
+   "mutated": "    if (ci > 1.0) beam = dni * ci;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 690,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  return beam + dhi * (1.0 + cosT) / 2.0 + ghi * albedo * (1.0 - cosT) / 2.0;",
+   "mutated": "  return beam + dhi * (1.0 + cosT) / 2.0 + ghi * albedo * (1.0 + cosT) / 2.0;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 690,
+   "function": "dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)",
+   "original": "  return beam + dhi * (1.0 + cosT) / 2.0 + ghi * albedo * (1.0 - cosT) / 2.0;",
+   "mutated": "  return beam + dhi * (1.0 + cosT) / -2.0 + ghi * albedo * (1.0 - cosT) / 2.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: tilted irradiance: a plane facing the sun gets its full beam, 0.75 of the diffuse and 0.25 of the reflection (585)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 694,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "  double e = 0;",
+   "mutated": "  double e = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 696,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    if (r.ghi >= 9999.0 || r.dni >= 9999.0 || r.dhi >= 9999.0) continue;",
+   "mutated": "    if (r.ghi >= 9999.0 || r.dni <= 9999.0 || r.dhi >= 9999.0) continue;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 696,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    if (r.ghi >= 9999.0 || r.dni >= 9999.0 || r.dhi >= 9999.0) continue;",
+   "mutated": "    if (r.ghi >= 9999.0 || r.dni >= -9999.0 || r.dhi >= 9999.0) continue;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 9999.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 697,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year, r.month, r.day, r.hour - 0.5);",
+   "mutated": "    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year, r.month, r.day, r.hour + 0.5);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: a single noon record uses the sun at the middle of its hour (0.4479 kWh/m2)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 697,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year, r.month, r.day, r.hour - 0.5);",
+   "mutated": "    const forma::SunPos s = forma::SunPositionLocal(w.latDeg, w.lonDeg, w.tzHours, r.year, r.month, r.day, r.hour - 1.0);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: a single noon record uses the sun at the middle of its hour (0.4479 kWh/m2)",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 698,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    e += TiltedIrradiance(r.ghi, r.dni, r.dhi, s.azimuthDeg, s.elevationDeg, surfAz, tilt, albedo);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 698,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "    e += TiltedIrradiance(r.ghi, r.dni, r.dhi, s.azimuthDeg, s.elevationDeg, surfAz, tilt, albedo);",
+   "mutated": "    e -= TiltedIrradiance(r.ghi, r.dni, r.dhi, s.azimuthDeg, s.elevationDeg, surfAz, tilt, albedo);",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 700,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "  return e / 1000.0;",
+   "mutated": "  return e / -1000.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1000.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 700,
+   "function": "dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)",
+   "original": "  return e / 1000.0;",
+   "mutated": "  return e / 2000.0;",
+   "operator": "literal-float",
+   "desc": "1000.0 -> 2000.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: annual irradiation: diffuse-only weather gives 700.8, 876 and 657 kWh/m2",
+   "killed_by": "extra::Sq13AnnualTiltedIrradiation"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::TiltedIrradiance(double, double, double, double, double, double, double, double)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::AnnualTiltedIrradiation(dino8::kernel::sq13bim::WeatherFile const&, double, double, double)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 42.3,
+  "per_mutant_wall": 2.0,
+  "per_mutant_worker_mean": 2.0,
+  "build_mean": 1.8,
+  "test_mean": 0.2,
+  "baseline_tests": 0.3,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

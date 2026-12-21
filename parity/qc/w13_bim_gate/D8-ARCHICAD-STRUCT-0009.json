@@ -1,0 +1,87 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13AnalyticalMemberFlag"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "8bc8bf8bb09b92f48dcedbc49efb897f1df563c8",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::Sq13AnalyticalMemberFlag": {
+   "seconds": 0.01,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13AnalyticalMemberFlag"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 896,
+   "function": "dino8::kernel::sq13bim::GeneratesAnalyticalMember(bool, bool, bool)",
+   "original": "bool GeneratesAnalyticalMember(bool loadBearing, bool structuralMemberOption, bool hasCore) { return loadBearing && structuralMemberOption && hasCore; }",
+   "mutated": "bool GeneratesAnalyticalMember(bool loadBearing, bool structuralMemberOption, bool hasCore) { return loadBearing || structuralMemberOption && hasCore; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical member: only load-bearing + option + core generates a member",
+   "killed_by": "extra::Sq13AnalyticalMemberFlag"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 896,
+   "function": "dino8::kernel::sq13bim::GeneratesAnalyticalMember(bool, bool, bool)",
+   "original": "bool GeneratesAnalyticalMember(bool loadBearing, bool structuralMemberOption, bool hasCore) { return loadBearing && structuralMemberOption && hasCore; }",
+   "mutated": "bool GeneratesAnalyticalMember(bool loadBearing, bool structuralMemberOption, bool hasCore) { return loadBearing && structuralMemberOption || hasCore; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical member: only load-bearing + option + core generates a member",
+   "killed_by": "extra::Sq13AnalyticalMemberFlag"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::GeneratesAnalyticalMember(bool, bool, bool)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.2,
+  "per_mutant_wall": 4.6,
+  "per_mutant_worker_mean": 4.6,
+  "build_mean": 4.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

@@ -1,0 +1,879 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13EpwWeatherImportAndCharts",
+  "extra::Sq13WeatherFileUploadValidation"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "b1d6659b545ea4ae99ed6faeb6bc312a038ceaf8",
+ "seed": "1",
+ "executed_line_count": 128,
+ "candidate_mutants": 478,
+ "baseline": {
+  "extra::Sq13EpwWeatherImportAndCharts": {
+   "seconds": 0.23,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13EpwWeatherImportAndCharts"
+   ]
+  },
+  "extra::Sq13WeatherFileUploadValidation": {
+   "seconds": 0.33,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13WeatherFileUploadValidation"
+   ]
+  }
+ },
+ "mutants_tried": 61,
+ "killed": 57,
+ "survived": 3,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 17,
+ "kill_rate": 0.95,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 278,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "mutated": "  while (a <= b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 551,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DayInMonth(int, int, int)",
+   "original": "  return d <= dim[m - 1] + ((m == 2 && leap) ? 1 : 0);",
+   "mutated": "  return d <= dim[m - 1] + ((m == 2 && leap) ? 2 : 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 618,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    r.dhi = v[15];",
+   "mutated": "    r.dhi = v[14];",
+   "operator": "literal-int",
+   "desc": "15 -> 14"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 277,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  size_t a = 0, b = t.size();",
+   "mutated": "  size_t a = 1, b = t.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 279,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(t[b - 1]))) --b;",
+   "mutated": "  while (b < a && std::isspace(static_cast<unsigned char>(t[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: numbers padded with blanks are read (7.5 with blanks around it)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 280,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  t = t.substr(a, b - a);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: numbers padded with blanks are read (7.5 with blanks around it)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 281,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (t.empty()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: an empty, blank, nan, inf or partly numeric field is not a number",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 283,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  out = std::strtod(t.c_str(), &end);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 284,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  return *end == '\\0' && std::isfinite(out);",
+   "mutated": "  return *end == '\\0' || std::isfinite(out);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: a latitude that is not a number is refused",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 534,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  size_t pos = 0;",
+   "mutated": "  size_t pos = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the year, day and hour fields of the records are read",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 537,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (c == std::string::npos) {",
+   "mutated": "    if (c != std::string::npos) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 538,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      f.push_back(line.substr(pos));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 539,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      break;",
+   "mutated": "      continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13EpwWeatherImportAndCharts threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 541,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    f.push_back(line.substr(pos, c - pos));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 542,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    pos = c + 1;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13EpwWeatherImportAndCharts threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 544,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return f;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 549,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DayInMonth(int, int, int)",
+   "original": "  if (m < 1 || m > 12 || d < 1) return false;",
+   "mutated": "  if (m > 1 || m > 12 || d < 1) return false;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 550,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DayInMonth(int, int, int)",
+   "original": "  const bool leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;",
+   "mutated": "  const bool leap = (y % 4 == 0 || y % 100 != 0) || y % 400 == 0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: 29 February needs a leap year (2004 and 2000 pass, 2001, 1900 and 2100 do not)",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 564,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    pos = nl + 1;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 571,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (loc.size() < 10 || !ToNumber(loc[6], w.latDeg) || !ToNumber(loc[7], w.lonDeg) || !ToNumber(loc[8], w.tzHours) || !ToNumber(loc[9], w.elevationM)) {",
+   "mutated": "  if (loc.size() < 10 || !ToNumber(loc[6], w.latDeg) || !ToNumber(loc[7], w.lonDeg) || !ToNumber(loc[8], w.tzHours) || !ToNumber(loc[10], w.elevationM)) {",
+   "operator": "literal-int",
+   "desc": "9 -> 10",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 576,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    w.error = \"the location is out of range\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: latitude beyond +-90, longitude beyond +-180 and a time zone outside -12..+14 are refused",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 585,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool feb29 = false;",
+   "mutated": "  bool feb29 = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 587,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (lines[i].empty()) continue;",
+   "mutated": "    if (!(lines[i].empty())) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 597,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        continue;  // the data source flags are text",
+   "mutated": "        break;  // the data source flags are text",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the first record is 1 January hour 1 with its dry bulb, radiation, wind and humidity fields",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 601,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        return w;",
+   "mutated": "        return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: a text dry bulb is refused",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 605,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    r.year = static_cast<int>(v[0]);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the year, day and hour fields of the records are read",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 616,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    r.ghi = v[13];",
+   "mutated": "    r.ghi = v[12];",
+   "operator": "literal-int",
+   "desc": "13 -> 12",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the first record is 1 January hour 1 with its dry bulb, radiation, wind and humidity fields",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 621,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    w.records.push_back(r);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 623,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  const size_t expected = feb29 ? 8784u : 8760u;",
+   "mutated": "  const size_t expected = feb29 ? 8783u : 8760u;",
+   "operator": "literal-int",
+   "desc": "8784u -> 8783u",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: a leap-year file has 8784 records and 366 table rows, 29 February at row 59",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 624,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (w.records.size() != expected) {",
+   "mutated": "  if (w.records.size() == expected) {",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 629,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return w;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: a generated typical year of 8760 records is accepted",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 633,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  std::vector<MonthStat> m(12);",
+   "mutated": "  std::vector<MonthStat> m(13);",
+   "operator": "literal-int",
+   "desc": "12 -> 13",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 634,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  std::vector<double> sum(12, 0.0);",
+   "mutated": "  std::vector<double> sum(-12, 0.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 12",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13EpwWeatherImportAndCharts threw an uncaught exception instead of completing (cannot create std::vector larger than max_size())",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 635,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  for (int i = 0; i < 12; ++i) m[i].month = i + 1;",
+   "mutated": "  for (int i = 0; i < 12; ++i) m[i].month = i + 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 637,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (r.dryBulb >= 99.9 || r.month < 1 || r.month > 12) continue;",
+   "mutated": "    if (r.dryBulb >= 99.9 || r.month < 1 || r.month < 12) continue;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 638,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    MonthStat& s = m[r.month - 1];",
+   "mutated": "    MonthStat& s = m[r.month + 1];",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 639,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (s.count == 0 || r.dryBulb < s.min) s.min = r.dryBulb;",
+   "mutated": "    if (s.count == 0 || r.dryBulb > s.min) s.min = r.dryBulb;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 640,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (s.count == 0 || r.dryBulb > s.max) s.max = r.dryBulb;",
+   "mutated": "    if (s.count == 0 || r.dryBulb < s.max) s.max = r.dryBulb;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 641,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    sum[r.month - 1] += r.dryBulb;",
+   "mutated": "    sum[r.month - 0] += r.dryBulb;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 642,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    ++s.count;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 644,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  for (int i = 0; i < 12; ++i)",
+   "mutated": "  for (int i = 0; i < 11; ++i)",
+   "operator": "literal-int",
+   "desc": "12 -> 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 645,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (m[i].count > 0) m[i].mean = sum[i] / m[i].count;",
+   "mutated": "    if (m[i].count < 0) m[i].mean = sum[i] / m[i].count;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 646,
+   "function": "dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  return m;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: every month has mean month + 1.15, minimum month, maximum month + 2.3 and 24 x days values",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 650,
+   "function": "dino8::kernel::sq13bim::MonthlyGlobalHorizontal(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  std::vector<double> e(12, 0.0);",
+   "mutated": "  std::vector<double> e(12, 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the monthly global radiation is 7.8 kWh/m2 per day (241.8 in January)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 652,
+   "function": "dino8::kernel::sq13bim::MonthlyGlobalHorizontal(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (r.ghi >= 9999.0 || r.month < 1 || r.month > 12) continue;",
+   "mutated": "    if (r.ghi > 9999.0 || r.month < 1 || r.month > 12) continue;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: a missing radiation value is left out of the January sum (241.5)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 653,
+   "function": "dino8::kernel::sq13bim::MonthlyGlobalHorizontal(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    e[r.month - 1] += r.ghi / 1000.0;",
+   "mutated": "    e[r.month - 1] += r.ghi * 1000.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the monthly global radiation is 7.8 kWh/m2 per day (241.8 in January)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 655,
+   "function": "dino8::kernel::sq13bim::MonthlyGlobalHorizontal(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  return e;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: the monthly global radiation is 7.8 kWh/m2 per day (241.8 in January)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 659,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  double s = 0;",
+   "mutated": "  double s = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean dry bulb is 7.6760",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 660,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  int n = 0;",
+   "mutated": "  int n = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean dry bulb is 7.6760",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 662,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (r.dryBulb >= 99.9) continue;",
+   "mutated": "    if (r.dryBulb > 99.9) continue;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean leaves the missing value out ((7.676027 x 8760 - 1.2)/8759)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 663,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    s += r.dryBulb;",
+   "mutated": "    s -= r.dryBulb;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean dry bulb is 7.6760",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 664,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    ++n;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean dry bulb is 7.6760",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 666,
+   "function": "dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  return n > 0 ? s / n : 0.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the annual mean dry bulb is 7.6760",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 673,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    int doy = r.day - 1;",
+   "mutated": "    int doy = r.day - 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 674,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    for (int k = 0; k < r.month - 1; ++k) doy += dim[k];",
+   "mutated": "    for (int k = 0; k < r.month - 1; ++k) doy -= dim[k];",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13EpwWeatherImportAndCharts threw an uncaught exception instead of completing (vector::_M_fill_insert)",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 675,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (r.month > 2 && w.records.size() == 8784) ++doy;  // a leap-year file keeps 29 February as its own row",
+   "mutated": "    if (r.month < 2 && w.records.size() == 8784) ++doy;  // a leap-year file keeps 29 February as its own row",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: a leap-year file has 8784 records and 366 table rows, 29 February at row 59",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 676,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (static_cast<size_t>(doy) >= m.size()) m.resize(doy + 1, std::vector<double>(24, std::numeric_limits<double>::quiet_NaN()));",
+   "mutated": "    if (static_cast<size_t>(doy) >= m.size()) m.resize(doy + 2, std::vector<double>(24, std::numeric_limits<double>::quiet_NaN()));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the day-by-hour table has 365 rows of 24 values in calendar order",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 677,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "    if (r.hour >= 1 && r.hour <= 24 && r.dryBulb < 99.9) m[doy][r.hour - 1] = r.dryBulb;",
+   "mutated": "    if (r.hour >= 1 && r.hour <= 24 && r.dryBulb < 99.9) m[doy][r.hour - 0] = r.dryBulb;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: epw: the day-by-hour table has 365 rows of 24 values in calendar order",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 679,
+   "function": "dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)",
+   "original": "  return m;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: epw: the day-by-hour table has 365 rows of 24 values in calendar order",
+   "killed_by": "extra::Sq13EpwWeatherImportAndCharts"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 592,
+   "function": "dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      return w;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: weather upload: a record with too few fields is refused and named by its number",
+   "killed_by": "extra::Sq13WeatherFileUploadValidation"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 625,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    w.error = \"expected \" + std::to_string(expected) + \" hourly records, found \" - std::to_string(w.records.size());",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:625:82: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 14,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::SplitCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::DayInMonth(int, int, int)": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ParseEpw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 14,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::MonthlyDryBulb(dino8::kernel::sq13bim::WeatherFile const&)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::MonthlyGlobalHorizontal(dino8::kernel::sq13bim::WeatherFile const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::AnnualMeanDryBulb(dino8::kernel::sq13bim::WeatherFile const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::DryBulbDayHourMatrix(dino8::kernel::sq13bim::WeatherFile const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 313.6,
+  "per_mutant_wall": 5.1,
+  "per_mutant_worker_mean": 5.1,
+  "build_mean": 3.9,
+  "test_mean": 1.2,
+  "baseline_tests": 0.6,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}
