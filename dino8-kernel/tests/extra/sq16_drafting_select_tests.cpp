@@ -107,7 +107,9 @@ D8_EXTRA_TEST(Sq16QuickSelectByTypeAndProperty) {
   d8test::Check(!QuickSelect(Drawing(), {}, F("", "layer", QOp::Greater, PropValue::Text("A")), inc, out) && !QuickSelect(Drawing(), {}, F("", "layer", QOp::Less, PropValue::Text("A")), inc, out) &&
                     !QuickSelect(Drawing(), {}, F("", "radius", QOp::Wildcard, PropValue::Num(5)), inc, out) && out == Ids({-5, -6}),
                 "Greater and Less with text, Wildcard with a number: refused, the output stays");
-  d8test::Check(Sel(F("", "layer", QOp::Equals, PropValue::Num(1)), inc, {}, {}) && Sel(F("", "radius", QOp::Equals, PropValue::Text("5")), inc, {}, {}), "a value of the wrong kind matches nothing");
+  d8test::Check(Sel(F("", "layer", QOp::Equals, PropValue::Num(1)), inc, {}, {}) && Sel(F("", "radius", QOp::Equals, PropValue::Text("5")), inc, {}, {}) && Sel(F("", "color", QOp::NotEqual, PropValue::Text("x")), inc, {}, {}) &&
+                    Sel(F("", "layer", QOp::NotEqual, PropValue::Num(5)), inc, {}, {}),
+                "a value of the wrong kind matches nothing, not even with the not-equal operator");
 }
 
 }  // namespace
