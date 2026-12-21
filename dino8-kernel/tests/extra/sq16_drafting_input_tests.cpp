@@ -89,6 +89,7 @@ D8_EXTRA_TEST(Sq16PolarangPolarTracking) {
   d8test::Check(track(s, {0, 0}, {10, 0.5}, 5, d1, 0, 0) && track(s, {0, 0}, {0.5, 10}, 5, 0, d1, 90) && track(s, {0, 0}, {10, 0.85}, 5, std::sqrt(100 + 0.7225), 0, 0) && none(s, {0, 0}, {10, 0.9}, 5),
                 "90: close to the X or Y axis it snaps onto it, 4.86 degrees yes, 5.14 no");
   d8test::Check(track(s, {0, 0}, {10, -0.5}, 5, d1, 0, 0) && track(s, {0, 0}, {-10, 0.1}, 5, -std::sqrt(100.01), 0, 180) && track(s, {0, 0}, {0.2, -10}, 5, 0, -std::sqrt(100.04), 270), "across the ends of the circle and at 180 and 270 degrees");
+  d8test::Check(track(s, {0, 0}, {5, 0}, 0, 5, 0, 0) && track(s, {0, 0}, {0, 5}, 0, 0, 5, 90) && none(s, {0, 0}, {5, 0.1}, 0), "a cursor exactly on a direction is tracked even with tolerance 0, a hair off it is not");
   d8test::Check(none(s, {0, 0}, {7, 7}, 5) && none(s, {0, 0}, {-7, 7}, 5) && none(s, {0, 0}, {0, 0}, 5), "45 degrees is no multiple of 90; a cursor on the base has no direction");
   d8test::Check(s.SetNumber("POLARANG", 45) == sv::Res::Ok && s.Num("POLARANG") == 45, "45 is accepted");
   const double d2 = std::sqrt(181.0), q = std::sqrt(0.5);
