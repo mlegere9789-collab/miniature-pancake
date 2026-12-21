@@ -52,6 +52,12 @@ D8_EXTRA_TEST(Sq19ObjectTrackOrthogonalOnly) {
   // A cursor 0.5 degrees above the X axis is 0.5 degrees from the 0 degree path: tracked with a tolerance of 0.6, not with 0.4.
   const P2 half{std::cos(0.5 * kPi / 180), std::sin(0.5 * kPi / 180)};
   d8test::Check(ObjectTrack(s, {0, 0}, half, 0.6, out, ang) && Near(ang, 0) && !ObjectTrack(s, {0, 0}, half, 0.4, out, ang), "0.5 degrees off the path: tracked within 0.6, not within 0.4");
+  // A cursor exactly between two paths, (1,1) at 45 degrees from both the 0 and 90 degree paths, takes the lower path 0 and lands at distance sqrt 2: (1.4142,0), within a tolerance of 50.
+  d8test::Check(ObjectTrack(s, {0, 0}, {1, 1}, 50, out, ang) && Near(ang, 0) && Near(out.x, std::sqrt(2.0)) && Near(out.y, 0), "a tie between two paths takes the lower one");
+  // The tolerance is inclusive: the cursor (2,1) is 30 - atan2(1,2) = 3.43495 degrees from the 30 degree path (POLARMODE 2, POLARANG 30), tracked with exactly that tolerance and not with the next smaller one.
+  s.SetNumber("POLARMODE", 2);
+  const double edge = 30 - std::atan2(1.0, 2.0) * 180.0 / kPi;
+  d8test::Check(ObjectTrack(s, {0, 0}, {2, 1}, edge, out, ang) && Near(ang, 30) && !ObjectTrack(s, {0, 0}, {2, 1}, std::nextafter(edge, 0.0), out, ang), "the tolerance is inclusive: tracked at 3.43495, not below");
   s.SetNumber("POLARMODE", 2);
   a = ObjectTrackAngles(s);
   d8test::Check(a.size() == 12 && a[0] == 0 && a[1] == 30 && a[11] == 330, "bit set, POLARANG 30: twelve paths 0 to 330");
