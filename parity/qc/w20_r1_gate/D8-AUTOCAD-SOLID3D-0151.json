@@ -1,0 +1,643 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+  "extra::Sq20R1SliceOfALongRodWithItsFarEndAtTheLowestCoordinate",
+  "extra::Sq20R1SliceOfALongPlainBoxRodReachesItsFarEnd"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/boolean.cpp:467-520"
+ ],
+ "files": [
+  "dino8-kernel/src/boolean.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 23,
+ "candidate_mutants": 38,
+ "baseline": {
+  "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide": {
+   "seconds": 0.15,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+   ]
+  },
+  "extra::Sq20R1SliceOfALongRodWithItsFarEndAtTheLowestCoordinate": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R1SliceOfALongRodWithItsFarEndAtTheLowestCoordinate"
+   ]
+  },
+  "extra::Sq20R1SliceOfALongPlainBoxRodReachesItsFarEnd": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R1SliceOfALongPlainBoxRodReachesItsFarEnd"
+   ]
+  }
+ },
+ "mutants_tried": 19,
+ "killed": 16,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8421,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 491,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  double max_dist = 0.0;",
+   "mutated": "  double max_dist = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 494,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "      for (int zi = 0; zi < 2; ++zi) {",
+   "mutated": "      for (int zi = 0; zi <= 2; ++zi) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 499,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  const double half_extent = max_dist * 2.0 + 10.0;",
+   "mutated": "  const double half_extent = max_dist * 4.0 + 10.0;",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 468,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  if (plane_normal.Length() <= 0.0) {",
+   "mutated": "  if (plane_normal.Length() <= 1.0) {",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 468,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  if (plane_normal.Length() <= 0.0) {",
+   "mutated": "  if (plane_normal.Length() >= 0.0) {",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 471,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  if (brep.FaceCount() == 0) {",
+   "mutated": "  if (brep.FaceCount() == 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: SplitByPlane refuses a zero normal and an empty solid, naming the reason",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 471,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  if (brep.FaceCount() == 0) {",
+   "mutated": "  if (brep.FaceCount() != 0) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 475,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  n.Unitize();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: SplitByPlane with the normal (0, 0, 2) and offset 0.5: the plane z = 0.5, halves 18 and 6",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 476,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n * plane_offset;",
+   "mutated": "  const Point3d origin_on_plane = ON_3dPoint::Origin - n * plane_offset;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 476,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n * plane_offset;",
+   "mutated": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n / plane_offset;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 488,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "    bbox = ON_BoundingBox(ON_3dPoint(tight.min.x, tight.min.y, tight.min.z), ON_3dPoint(tight.max.x, tight.max.y, tight.max.z));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: a long rod made by Brep::Box cut at its middle plane gives two equal halves",
+   "killed_by": "extra::Sq20R1SliceOfALongPlainBoxRodReachesItsFarEnd"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 492,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  for (int xi = 0; xi < 2; ++xi) {",
+   "mutated": "  for (int xi = 0; xi > 2; ++xi) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 492,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  for (int xi = 0; xi < 2; ++xi) {",
+   "mutated": "  for (int xi = 0; xi < 1; ++xi) {",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a rod [0,100] x [0,1] x [0,1]: z = 0.5 gives 50 and 50, x = 90 gives 10 (the +x side) and 90 (the tool must reach the far end)",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 493,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "    for (int yi = 0; yi < 2; ++yi) {",
+   "mutated": "    for (int yi = 0; yi < 1; ++yi) {",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: rods along y and z: y = 20 gives 80 and 20, z = 10 gives 90 and 10",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 493,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "    for (int yi = 0; yi < 2; ++yi) {",
+   "mutated": "    for (int yi = 0; yi + 1 < 2; ++yi) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: rods along y and z: y = 20 gives 80 and 20, z = 10 gives 90 and 10",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 494,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "      for (int zi = 0; zi < 2; ++zi) {",
+   "mutated": "      for (int zi = 1; zi < 2; ++zi) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a long rod cut at its middle plane gives two halves of volume 202 each",
+   "killed_by": "extra::Sq20R1SliceOfALongRodWithItsFarEndAtTheLowestCoordinate"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 495,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "        max_dist = std::max(max_dist, origin_on_plane.DistanceTo(bbox.Corner(xi, yi, zi)));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 499,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  const double half_extent = max_dist * 2.0 + 10.0;",
+   "mutated": "  const double half_extent = max_dist * 2.0 + -10.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: volumes 18 (above) and 6 (below) (got 0.085362 and 23.914638)",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 517,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "original": "  return {std::move(side_along_normal), std::move(opposite_side)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/boolean.cpp :: dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)": {
+   "killed": 16,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 559.3,
+  "per_mutant_wall": 29.4,
+  "per_mutant_worker_mean": 29.4,
+  "build_mean": 29.2,
+  "test_mean": 0.3,
+  "baseline_tests": 0.2,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 468,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (plane_normal.Length() <= 0.0) {",
+   "mutated": "  if (plane_normal.Length() <= 1.0) {",
+   "build_seconds": 29.77,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "test_seconds": 0.98,
+   "seconds": 30.76
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 468,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (plane_normal.Length() <= 0.0) {",
+   "mutated": "  if (plane_normal.Length() >= 0.0) {",
+   "build_seconds": 28.29,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "test_seconds": 0.89,
+   "seconds": 29.18
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 471,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (brep.FaceCount() == 0) {",
+   "mutated": "  if (brep.FaceCount() == 1) {",
+   "build_seconds": 29.42,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SplitByPlane refuses a zero normal and an empty solid, naming the reason",
+   "test_seconds": 0.14,
+   "seconds": 29.57
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 471,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (brep.FaceCount() == 0) {",
+   "mutated": "  if (brep.FaceCount() != 0) {",
+   "build_seconds": 26.69,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: each half is a box again (6 faces, 8 vertices)",
+   "test_seconds": 0.84,
+   "seconds": 27.54
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 475,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.Unitize();",
+   "mutated": "  ;",
+   "build_seconds": 28.08,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SplitByPlane with the normal (0, 0, 2) and offset 0.5: the plane z = 0.5, halves 18 and 6",
+   "test_seconds": 0.16,
+   "seconds": 28.25
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 476,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n * plane_offset;",
+   "mutated": "  const Point3d origin_on_plane = ON_3dPoint::Origin - n * plane_offset;",
+   "build_seconds": 27.27,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "test_seconds": 0.01,
+   "seconds": 27.28
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 476,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n * plane_offset;",
+   "mutated": "  const Point3d origin_on_plane = ON_3dPoint::Origin + n / plane_offset;",
+   "build_seconds": 27.15,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "test_seconds": 0.13,
+   "seconds": 27.29
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 488,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    bbox = ON_BoundingBox(ON_3dPoint(tight.min.x, tight.min.y, tight.min.z), ON_3dPoint(tight.max.x, tight.max.y, tight.max.z));",
+   "mutated": "    ;",
+   "build_seconds": 32.05,
+   "killed_by": "extra::Sq20R1SliceOfALongPlainBoxRodReachesItsFarEnd",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a long rod made by Brep::Box cut at its middle plane gives two equal halves",
+   "test_seconds": 0.18,
+   "seconds": 32.23
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 491,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double max_dist = 0.0;",
+   "mutated": "  double max_dist = 1.0;",
+   "build_seconds": 33.03,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 33.21
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 492,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int xi = 0; xi < 2; ++xi) {",
+   "mutated": "  for (int xi = 0; xi > 2; ++xi) {",
+   "build_seconds": 30.63,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other",
+   "test_seconds": 0.16,
+   "seconds": 30.8
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 492,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  for (int xi = 0; xi < 2; ++xi) {",
+   "mutated": "  for (int xi = 0; xi < 1; ++xi) {",
+   "build_seconds": 31.13,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a rod [0,100] x [0,1] x [0,1]: z = 0.5 gives 50 and 50, x = 90 gives 10 (the +x side) and 90 (the tool must reach the far end)",
+   "test_seconds": 0.14,
+   "seconds": 31.29
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 493,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "    for (int yi = 0; yi < 2; ++yi) {",
+   "mutated": "    for (int yi = 0; yi < 1; ++yi) {",
+   "build_seconds": 30.41,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rods along y and z: y = 20 gives 80 and 20, z = 10 gives 90 and 10",
+   "test_seconds": 0.14,
+   "seconds": 30.56
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 493,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (int yi = 0; yi < 2; ++yi) {",
+   "mutated": "    for (int yi = 0; yi + 1 < 2; ++yi) {",
+   "build_seconds": 27.27,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rods along y and z: y = 20 gives 80 and 20, z = 10 gives 90 and 10",
+   "test_seconds": 0.15,
+   "seconds": 27.43
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 494,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (int zi = 0; zi < 2; ++zi) {",
+   "mutated": "      for (int zi = 1; zi < 2; ++zi) {",
+   "build_seconds": 26.52,
+   "killed_by": "extra::Sq20R1SliceOfALongRodWithItsFarEndAtTheLowestCoordinate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a long rod cut at its middle plane gives two halves of volume 202 each",
+   "test_seconds": 0.16,
+   "seconds": 26.69
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 494,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (int zi = 0; zi < 2; ++zi) {",
+   "mutated": "      for (int zi = 0; zi <= 2; ++zi) {",
+   "build_seconds": 26.91,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.16,
+   "seconds": 27.07
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 495,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        max_dist = std::max(max_dist, origin_on_plane.DistanceTo(bbox.Corner(xi, yi, zi)));",
+   "mutated": "        ;",
+   "build_seconds": 28.92,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other",
+   "test_seconds": 0.15,
+   "seconds": 29.09
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 499,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  const double half_extent = max_dist * 2.0 + 10.0;",
+   "mutated": "  const double half_extent = max_dist * 4.0 + 10.0;",
+   "build_seconds": 31.68,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.16,
+   "seconds": 31.85
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 499,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10.0",
+   "original": "  const double half_extent = max_dist * 2.0 + 10.0;",
+   "mutated": "  const double half_extent = max_dist * 2.0 + -10.0;",
+   "build_seconds": 28.55,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: volumes 18 (above) and 6 (below) (got 0.085362 and 23.914638)",
+   "test_seconds": 0.17,
+   "seconds": 28.72
+  },
+  {
+   "file": "dino8-kernel/src/boolean.cpp",
+   "line": 517,
+   "function": "dino8::kernel::SplitByPlane(dino8::kernel::Brep const&, ON_3dVector, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {std::move(side_along_normal), std::move(opposite_side)};",
+   "mutated": "  return {};",
+   "build_seconds": 30.5,
+   "killed_by": "extra::Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plane z = 0.5: both halves are valid closed solids",
+   "test_seconds": 0.02,
+   "seconds": 30.53
+  }
+ ]
+}
