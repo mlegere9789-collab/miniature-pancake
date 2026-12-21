@@ -49,4 +49,18 @@ D8_EXTRA_TEST(Sq20R4LookupResultsTakePartInOperatorsAndFunctions) {
   d8test::Check(len.ok && len.value.dim == Dim::Length && Near(len.value.num, 1.5), "lookup times a length: 0.75 * 2 m = 1.5 m (Length)");
   const EvalResult area = Evaluate(w20 + " * 1m * 1m", none, &tables);
   d8test::Check(area.ok && area.value.dim == Dim::Area && Near(area.value.num, 0.75), "lookup times two lengths: 0.75 m2 (Area)");
+  d8test::Check(Near(num("(" + w20 + " + 0.25) * 2"), 2.0) && Near(num("2 * (" + w15 + " + (" + w25 + " - 0.25))"), 3.0), "lookup in parentheses: (0.75 + 0.25) * 2 = 2 and 2 * (0.5 + (1.25 - 0.25)) = 3");
+  // Unit suffixes on a factor: 0.75 * 300mm = 0.225 m, 0.75 * 5cm = 0.0375 m. Division: 0.75 / 1 = 0.75 and 0.75 / 0 is refused (division by zero); a text is no operand of * or /.
+  const EvalResult mm = Evaluate(w20 + " * 300mm", none, &tables), cm = Evaluate(w20 + " * 5cm", none, &tables);
+  d8test::Check(mm.ok && mm.value.dim == Dim::Length && Near(mm.value.num, 0.225) && cm.ok && cm.value.dim == Dim::Length && Near(cm.value.num, 0.0375), "lookup times 300mm and 5cm: 0.225 m and 0.0375 m");
+  d8test::Check(Near(num(w20 + " / 1"), 0.75) && !Evaluate(w20 + " / 0", none, &tables).ok && !Evaluate(w20 + " / (1 - 1)", none, &tables).ok, "lookup divided by 1 is itself; by zero is refused");
+  d8test::Check(!Evaluate("\"a\" * 2", none, &tables).ok && !Evaluate("2 * \"a\"", none, &tables).ok && !Evaluate("\"a\" / 2", none, &tables).ok && !Evaluate("2 / \"a\"", none, &tables).ok, "a text as an operand of * or / is refused");
+  // A text key holding a doubled quote: in a formula the text "say ""hi""" is the characters say "hi"; the table below has that text as the key of its row.
+  LookupTable q;
+  d8test::Check(LookupTable::ParseCsv("Series,Weight\n\"say \"\"hi\"\"\",1.25\nplain,0.5\n", q, err), "quoted-key table parses");
+  Tables qt;
+  qt["q"] = q;
+  const EvalResult hit = Evaluate("size_lookup(\"q\", \"Weight\", -1, \"say \"\"hi\"\"\")", none, &qt);
+  const EvalResult miss = Evaluate("size_lookup(\"q\", \"Weight\", -1, \"say hi\")", none, &qt);
+  d8test::Check(hit.ok && Near(hit.value.num, 1.25) && miss.ok && Near(miss.value.num, -1.0), "a text key with a doubled quote finds the row whose key is say \"hi\"; the text without quotes does not");
 }
