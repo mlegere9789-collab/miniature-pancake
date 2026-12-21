@@ -518,7 +518,7 @@ double ShadowLength(double height, double elevationDeg) { return elevationDeg >=
 std::vector<Pt> PrismShadow(const std::vector<Pt>& footprint, double height, double azimuthDeg, double elevationDeg) {
   if (footprint.size() < 3 || !(elevationDeg > 0.0) || !(height >= 0.0)) return {};
   const double len = ShadowLength(height, elevationDeg);
-  double s = 0, c = 0;
+  double s, c;
   AzimuthSinCos(azimuthDeg, s, c);
   const double dx = -s * len, dy = -c * len;
   std::vector<Pt> all = footprint;
