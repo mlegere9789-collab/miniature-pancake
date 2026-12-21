@@ -72,6 +72,9 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceAtReferenceAndZeroTintIsIdentity) {
   Chk(warm.r < c.r && warm.b > c.b && cool.r > c.r && cool.b < c.b, "a warm source is corrected toward blue and a cool one toward red");
   const Rgb3 t = os::ApplyWhiteBalance(c, 6500.0, 0.25);
   Chk(t.g != c.g && t.r == c.r && t.b == c.b, "a tint alone changes only green");
+  Chk(Near(t.g, c.g * std::exp2(-0.25), 1e-15) && t.g < c.g, "a positive tint lowers green by 2^-tint");
+  const Rgb3 tn = os::ApplyWhiteBalance(c, 6500.0, -0.25);
+  Chk(Near(tn.g, c.g * std::exp2(0.25), 1e-15) && tn.g > c.g, "a negative tint raises green");
   const Rgb3 nanT = os::ApplyWhiteBalance(c, std::nan(""), std::nan(""));
   Chk(nanT.r == c.r && nanT.g == c.g && nanT.b == c.b, "an unknown temperature and tint count as the neutral values");
 }
@@ -93,6 +96,9 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceTemperatureNeutralisesTheSource) {
   Chk(warm.r < 1.0 && warm.b > 1.0, "a warm source is corrected toward blue");
   Chk(cool.r > 1.0 && cool.b < 1.0, "a cool source is corrected toward red");
   Chk(os::WhiteBalanceGains(2500.0, 0.0).b > os::WhiteBalanceGains(4000.0, 0.0).b && os::WhiteBalanceGains(4000.0, 0.0).b > os::WhiteBalanceGains(5500.0, 0.0).b, "the blue gain grows as the source gets warmer");
+  Chk(os::WhiteBalanceGains(4500.0, std::nan("")).g == 1.0, "an unknown tint leaves green alone");
+  const Rgb3 tinted = os::ApplyWhiteBalance(Rgb3{0.4, 0.5, 0.6}, 4500.0, 0.5), untinted = os::ApplyWhiteBalance(Rgb3{0.4, 0.5, 0.6}, 4500.0, 0.0);
+  Chk(tinted.r == untinted.r && tinted.b == untinted.b && Near(tinted.g, 0.5 * std::exp2(-0.5), 1e-12), "applying the gains multiplies green by the tint's factor");
   const Rgb3 unk = os::WhiteBalanceGains(std::nan(""), 0.0);
   Chk(unk.r == 1.0 && unk.g == 1.0 && unk.b == 1.0, "an unknown temperature gives the identity gains");
   Chk(os::WhiteBalanceGains(4500.0, 0.5).g == std::exp2(-0.5) && os::WhiteBalanceGains(4500.0, 0.5).r == os::WhiteBalanceGains(4500.0, 0.0).r, "the temperature stage does not touch the tint's green gain");
@@ -118,6 +124,8 @@ D8_EXTRA_TEST(Sq15OutscapeTintMovesAlongGreenMagentaAxisIndependentOfTemperature
   Chk(over.g == m.g / 0.8 && under.g == gr.g / 0.8, "the tint is limited to -1..1");
   const Rgb3 nanTint = os::WhiteBalanceGains(6500.0, std::nan(""));
   Chk(nanTint.g == 1.0, "an unknown tint counts as 0");
+  const Rgb3 nanK = os::WhiteBalanceGains(std::nan(""), 0.3);
+  Chk(nanK.r == 1.0 && nanK.b == 1.0 && nanK.g == std::exp2(-0.3), "an unknown temperature leaves red and blue alone and the tint still works");
   for (double k : {2800.0, 4500.0, 6500.0, 8500.0, 11000.0}) {
     for (double t : {-1.0, -0.4, 0.0, 0.3, 1.0}) {
       const Rgb3 both = os::WhiteBalanceGains(k, t), temp = os::WhiteBalanceGains(k, 0.0), tin = os::WhiteBalanceGains(6500.0, t);
@@ -229,7 +237,7 @@ D8_EXTRA_TEST(Sq15OutscapeShadowsAndHighlightsLeaveMiddleGreyAlone) {
   for (double x : {0.01, 0.05, 0.12, 0.18}) Chk(os::ShadowsHighlightsCurve(x, 0.0, 1.0) == x, "highlights leave " + S(x) + " (at or below middle grey) alone");
   Chk(os::ShadowsHighlightsCurve(0.09, 0.0, 0.0) == 0.09 && os::ShadowsHighlightsCurve(0.59, 0.0, 0.0) == 0.59, "both at zero is the identity");
   Chk(os::ShadowsHighlightsCurve(0.09, 9.0, 0.0) == os::ShadowsHighlightsCurve(0.09, 1.0, 0.0) && os::ShadowsHighlightsCurve(0.59, 0.0, -9.0) == os::ShadowsHighlightsCurve(0.59, 0.0, -1.0), "settings are limited to -1..1");
-  Chk(os::ShadowsHighlightsCurve(0.09, std::nan(""), std::nan("")) == 0.09, "unknown settings count as 0");
+  Chk(os::ShadowsHighlightsCurve(0.09, std::nan(""), std::nan("")) == 0.09 && os::ShadowsHighlightsCurve(0.59, std::nan(""), std::nan("")) == 0.59, "unknown settings count as 0 on both sides of middle grey");
   Chk(os::ShadowsHighlightsCurve(0.5, 0.0, 1.0, 0.4) != os::ShadowsHighlightsCurve(0.5, 0.0, 1.0, 0.18), "the middle grey is a parameter of the bumps");
 }
 
