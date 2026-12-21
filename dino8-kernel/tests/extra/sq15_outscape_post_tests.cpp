@@ -528,12 +528,12 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
   os::LensEffects off;
   std::vector<Rgb3> o = os::ApplyLensStage(src, 4, 3, off, Mock());
   Chk(g_calls.empty() && SameImage(o, src), "every effect off: nothing is run and the image is returned as it is");
-  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, off), src), "every effect off with the real effects: the plain image bit for bit");
+  Chk(SameImage(os::ApplyLensStage(src, 4, 3, off, os::LensStageOps{}), src), "every effect off with the real effects: the plain image bit for bit");
   os::LensEffects off2;
   off2.bloomIntensity = 0.0; off2.bloomThreshold = 0.1; off2.bloomRadiusFractionOfHeight = 0.3; off2.grainSeed = 99u; off2.vignette = -0.5; off2.grain = -1.0; off2.chromaticAberration = 0.0;
   o = os::ApplyLensStage(src, 4, 3, off2, Mock());
   Chk(g_calls.empty() && SameImage(o, src), "off effects that carry other settings still run nothing");
-  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, off2), src), "and the real stage returns the plain image for them too");
+  Chk(SameImage(os::ApplyLensStage(src, 4, 3, off2, os::LensStageOps{}), src), "and the real stage returns the plain image for them too");
   os::LensEffects negBloom;
   negBloom.bloomIntensity = -0.5;
   o = os::ApplyLensStage(src, 4, 3, negBloom, Mock());
@@ -640,7 +640,11 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsRunInTheFixedOrderAndRepeat) {
   g_calls.clear();
   const std::vector<Rgb3> second = os::ApplyLensStage(src, 4, 3, all, Mock());
   Chk(Names() == namesFirst && SameImage(first, second) && SameImage(first, o), "running the stage again, also after another run, gives the same calls and image");
-  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, all), os::ApplyLensEffects(src, 4, 3, all)), "the real stage is repeatable too");
+  os::LensEffects strong = all;
+  strong.grain = 0.9;
+  g_calls.clear();
+  const std::vector<Rgb3> o9 = os::ApplyLensStage(src, 4, 3, strong, Mock());
+  Chk(Names() == "bloom aberration vignette grain " && Near(o9[4].r, 48.0, 1e-12), "a strong grain runs once, in the same place");
 }
 
 // Not a Register row: the bloom on a colour image reaches fraction x height pixels and adds exactly intensity x excess over the threshold (an impulse of 5 over threshold 1 at intensity 0.5 and

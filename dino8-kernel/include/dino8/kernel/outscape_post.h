@@ -241,6 +241,5 @@ inline std::vector<Rgb3> ApplyLensStage(const std::vector<Rgb3>& image, int w, i
   if (fx.grain > 0.0) ops.grain(&out, w, h, fx.grain, fx.grainSeed);
   return out;
 }
-inline std::vector<Rgb3> ApplyLensEffects(const std::vector<Rgb3>& image, int w, int h, const LensEffects& fx) { return ApplyLensStage(image, w, h, fx, LensStageOps{}); }
 
 }  // namespace dino8::kernel::outscape
