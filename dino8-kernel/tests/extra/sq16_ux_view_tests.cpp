@@ -122,6 +122,12 @@ D8_EXTRA_TEST(Sq16UxViewRoll) {
                     !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, kNaN), 10), "a field of view of 0, 180 or not a number: refused");
   d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, 0.0), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, -1.0), 10), "an orthographic camera with half height 0 or less: refused");
   d8test::Check(!RollView(Cam(Point3d(kNaN, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1)), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, kInf, 0), Vector3d(0, 0, 1)), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, kNaN)), 10), "eye, target or up that is not finite: refused");
+  // Limits of the numbers that count: any angle of view above 0 and below 180 degrees, any positive orthographic half height, and a half height that is a number.
+  d8test::Check(RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 0.5), 10) && RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 179.5), 10) &&
+                    RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, 0.5), 10) && RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, 1e-9), 10),
+                "angles of view of 0.5 and 179.5 degrees and orthographic half heights of 0.5 and 1e-9 are valid");
+  d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, kNaN), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, kInf), 10) &&
+                    !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, kInf), 10), "a half height or an angle of view that is not finite is refused even for a perspective camera");
   // A perspective camera with half height 0 is fine: that number is not used.
   d8test::Check(RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, 0.0), 10).has_value(), "a perspective camera does not need an orthographic half height");
 }
