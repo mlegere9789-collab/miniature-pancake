@@ -40,6 +40,11 @@ D8_EXTRA_TEST(Sq13FlowColorNodeIsAConstantColour) {
   Rig d("Color");
   d.Solve();
   Chk(d.Item(0).kind == Kind::Colour && d.Item(0).colour.r == 0.5f && d.Item(0).colour.g == 0.5f && d.Item(0).colour.b == 0.5f && d.Item(0).colour.a == 1.f, "with nothing typed: opaque mid grey");
+  // something that is not a colour counts as the default mid grey
+  Rig nc("Color");
+  nc.Set(0, T("abc"));
+  nc.Solve();
+  Chk(nc.Item(0).kind == Kind::Colour && nc.Item(0).colour.r == 0.5f && nc.Item(0).colour.g == 0.5f && nc.Item(0).colour.b == 0.5f && nc.Item(0).colour.a == 1.f, "text that is not a colour counts as the default opaque mid grey");
   // wired
   Rig w("Color");
   Node* rgb = w.g.Add("Colour RGB", -300, 0);

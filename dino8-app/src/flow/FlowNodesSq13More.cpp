@@ -10,8 +10,8 @@ namespace dino8::flow {
 
 namespace {
 
-PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {
-  PortDef p; p.name = name; p.nick = name; p.kind = k; p.access = acc; p.def = std::move(def); p.optional = optional; return p;
+PortDef In(std::string name, Kind k, Value def) {
+  PortDef p; p.name = name; p.nick = name; p.kind = k; p.def = std::move(def); return p;
 }
 PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name; p.kind = k; return p; }
 
@@ -29,7 +29,7 @@ void RegisterSq13MoreNodes() {
   {
     NodeDef d; d.name = "Color"; d.nick = "Color"; d.category = bl::kCat; d.subcategory = "Input";
     d.description = "A constant colour: the colour typed into the node (red, green, blue and alpha as fractions, kept exactly, also above 1) is passed on unchanged. With nothing typed it is opaque mid grey, 0.5, 0.5, 0.5, alpha 1.";
-    d.inputs = {In("Color", Kind::Colour, Access::Item, Value::ColourV(Colour{0.5f, 0.5f, 0.5f, 1.f}))};
+    d.inputs = {In("Color", Kind::Colour, Value::ColourV(Colour{0.5f, 0.5f, 0.5f, 1.f}))};
     d.outputs = {Out("Color", Kind::Colour)};
     d.eval = [](EvalContext& c) {
       Colour col{0.5f, 0.5f, 0.5f, 1.f};
@@ -42,7 +42,7 @@ void RegisterSq13MoreNodes() {
     NodeDef d; d.name = "Hash Value"; d.nick = "Hash"; d.category = bl::kCat; d.subcategory = "Utilities";
     d.description = "A hash of a value: the 32-bit FNV-1a hash (offset basis 2166136261, prime 16777619) of the UTF-8 bytes of the value's text form (a number is hashed as the text it prints as, 12345 as 12345). "
                     "Hash is a whole number from 0 to 4294967295; equal values always give the same hash.";
-    d.inputs = {In("Value", Kind::Any, Access::Item, Value::Text(""))};
+    d.inputs = {In("Value", Kind::Any, Value::Text(""))};
     d.outputs = {Out("Hash", Kind::Integer)};
     d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(static_cast<long long>(Fnv1a32(c.In(0).AsText())))); };
     r.Add(d);
