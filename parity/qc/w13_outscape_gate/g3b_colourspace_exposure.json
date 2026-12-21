@@ -1,0 +1,272 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::RenderRowCompConvertColorspace",
+  "extra::RenderRowCompExposure"
+ ],
+ "control": null,
+ "lines": [
+  "render_math.h:26-38"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_math.h"
+ ],
+ "commit": "0518a7735b12aca7fda3d7f4fd4f88a37156c58f",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::RenderRowCompConvertColorspace": {
+   "seconds": 0.0,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::RenderRowCompConvertColorspace"
+   ]
+  },
+  "extra::RenderRowCompExposure": {
+   "seconds": 0.0,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::RenderRowCompExposure"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 5,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 29,
+   "function": "dino8::kernel::rendermath::LinearToSrgb(double)",
+   "original": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "mutated": "inline double LinearToSrgb(double c) { return c < 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "operator": "relational",
+   "desc": "<= -> <"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 28,
+   "function": "dino8::kernel::rendermath::SrgbToLinear(double)",
+   "original": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "mutated": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 25.84 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "operator": "literal-float",
+   "desc": "12.92 -> 25.84",
+   "tag": "check",
+   "first_failing_check": "FAILED: the linear toe ends at 0.04045 -> 0.0031308",
+   "killed_by": "extra::RenderRowCompConvertColorspace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 28,
+   "function": "dino8::kernel::rendermath::SrgbToLinear(double)",
+   "original": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "mutated": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, -2.4); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.4",
+   "tag": "check",
+   "first_failing_check": "FAILED: sRGB 0.5 -> linear 0.21404114",
+   "killed_by": "extra::RenderRowCompConvertColorspace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 29,
+   "function": "dino8::kernel::rendermath::LinearToSrgb(double)",
+   "original": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "mutated": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c / 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: below 0.0031308 the transfer is 12.92 c",
+   "killed_by": "extra::RenderRowCompConvertColorspace"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 36,
+   "function": "dino8::kernel::rendermath::Exposure(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {c.r * k, c.g * k, c.b * k};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: +1 stop doubles",
+   "killed_by": "extra::RenderRowCompExposure"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 36,
+   "function": "dino8::kernel::rendermath::Exposure(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {c.r * k, c.g * k, c.b * k};",
+   "mutated": "  return {c.r * k, c.g * k, c.b / k};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: +1 stop doubles",
+   "killed_by": "extra::RenderRowCompExposure"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_math.h :: dino8::kernel::rendermath::SrgbToLinear(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/render_math.h :: dino8::kernel::rendermath::LinearToSrgb(double)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/render_math.h :: dino8::kernel::rendermath::Exposure(dino8::kernel::rendermath::Rgb const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 108.4,
+  "per_mutant_wall": 18.1,
+  "per_mutant_worker_mean": 36.1,
+  "build_mean": 36.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 20,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 28,
+   "function": "dino8::kernel::rendermath::SrgbToLinear(double)",
+   "operator": "literal-float",
+   "desc": "12.92 -> 25.84",
+   "original": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "mutated": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 25.84 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "build_seconds": 32.64,
+   "killed_by": "extra::RenderRowCompConvertColorspace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the linear toe ends at 0.04045 -> 0.0031308",
+   "test_seconds": 0.01,
+   "seconds": 32.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 28,
+   "function": "dino8::kernel::rendermath::SrgbToLinear(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.4",
+   "original": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }",
+   "mutated": "inline double SrgbToLinear(double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, -2.4); }",
+   "build_seconds": 33.79,
+   "killed_by": "extra::RenderRowCompConvertColorspace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sRGB 0.5 -> linear 0.21404114",
+   "test_seconds": 0.01,
+   "seconds": 33.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 29,
+   "function": "dino8::kernel::rendermath::LinearToSrgb(double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "mutated": "inline double LinearToSrgb(double c) { return c < 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "build_seconds": 33.03,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 33.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 29,
+   "function": "dino8::kernel::rendermath::LinearToSrgb(double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c * 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "mutated": "inline double LinearToSrgb(double c) { return c <= 0.0031308 ? c / 12.92 : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055; }",
+   "build_seconds": 32.56,
+   "killed_by": "extra::RenderRowCompConvertColorspace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: below 0.0031308 the transfer is 12.92 c",
+   "test_seconds": 0.01,
+   "seconds": 32.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 36,
+   "function": "dino8::kernel::rendermath::Exposure(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {c.r * k, c.g * k, c.b * k};",
+   "mutated": "  return {};",
+   "build_seconds": 41.55,
+   "killed_by": "extra::RenderRowCompExposure",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: +1 stop doubles",
+   "test_seconds": 0.01,
+   "seconds": 41.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 36,
+   "function": "dino8::kernel::rendermath::Exposure(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {c.r * k, c.g * k, c.b * k};",
+   "mutated": "  return {c.r * k, c.g * k, c.b / k};",
+   "build_seconds": 42.65,
+   "killed_by": "extra::RenderRowCompExposure",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: +1 stop doubles",
+   "test_seconds": 0.02,
+   "seconds": 42.68
+  }
+ ]
+}

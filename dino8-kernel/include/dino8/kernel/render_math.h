@@ -127,7 +127,7 @@ inline Rgb MixColors(MixBlend m, double fac, const Rgb& a, const Rgb& b, bool cl
 enum class MapRangeMode { Linear, Stepped, SmoothStep, SmootherStep };
 inline double MapRange(double v, double fromMin, double fromMax, double toMin, double toMax, MapRangeMode mode,
                        double steps, bool clampResult) {
-  double result;
+  double result = 0.0;
   if (fromMax == fromMin) {
     result = 0.0;
   } else {

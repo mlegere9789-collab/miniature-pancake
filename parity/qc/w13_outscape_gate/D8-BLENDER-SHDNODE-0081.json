@@ -1,0 +1,17 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0081",
+ "groups": [
+  "g3_fresnel_mapping_ramp"
+ ],
+ "attributed_killed": 9,
+ "attributed_survived": 1,
+ "survivors": [
+  [
+   "render_math.h:345:0.0 -> 1.0",
+   "every case of the switch assigns r before it is read"
+  ]
+ ],
+ "group_json": [
+  "g3_fresnel_mapping_ramp"
+ ]
+}
