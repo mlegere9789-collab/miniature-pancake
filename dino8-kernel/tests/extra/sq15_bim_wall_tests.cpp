@@ -132,6 +132,13 @@ D8_EXTRA_TEST(Sq15CutAndFillBetweenExistingAndProposed) {
   GroundGrid cols = e;
   cols.nx = 2;
   cols.ny = 4;
+  GroundGrid nox = e;
+  nox.nx = 0;
+  nox.z.clear();
+  GroundGrid noy = e;
+  noy.ny = 0;
+  noy.z.clear();
+  d8test::Check(!CutAndFill(nox, nox).ok && !CutAndFill(noy, noy).ok && !CutAndFill(GroundGrid{}, GroundGrid{}).ok, "cut and fill: a grid without columns or rows is refused");
   d8test::Check(!CutAndFill(e, rows3).ok && !CutAndFill(rows3, e).ok && !CutAndFill(e, cols).ok && CutAndFill(e, e).ok, "cut and fill: the same number of heights in a different row and column count is refused");
   d8test::Check(!CutAndFill(e, bigger).ok && !CutAndFill(e, cell).ok && !CutAndFill(zero, zero2).ok && !CutAndFill(e, few).ok && !CutAndFill(few, e).ok, "cut and fill: different sizes, cell sizes, a zero cell or missing heights are refused");
   GroundGrid half = e, halfp = e;
