@@ -14,13 +14,13 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq13Flow.cpp"
  ],
- "commit": "4b1ab3265332b8f7b7954359b1a258afd1a8baba",
+ "commit": "e66f59a52dcb623b657a6b23dcedc7ed2e984a36",
  "seed": "1",
  "executed_line_count": 107,
  "candidate_mutants": 591,
  "baseline": {
   "extra::Sq13FlowConstructDateIsCalendarCorrect": {
-   "seconds": 0.88,
+   "seconds": 0.52,
    "checks_ok": 210,
    "status": "survived",
    "first_fail": null,
@@ -29,7 +29,7 @@
    ]
   },
   "extra::Sq13FlowConstructTimeComponents": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks_ok": 77,
    "status": "survived",
    "first_fail": null,
@@ -38,7 +38,7 @@
    ]
   },
   "extra::Sq13FlowInterpolateDateBetweenTwoDates": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks_ok": 75,
    "status": "survived",
    "first_fail": null,
@@ -48,7 +48,7 @@
   },
   "extra::Sq13FlowDateParameterRoundTripsIso8601": {
    "seconds": 0.01,
-   "checks_ok": 82,
+   "checks_ok": 89,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -57,23 +57,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 59,
- "survived": 1,
+ "killed": 60,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 5,
- "kill_rate": 0.9833,
- "survivors": [
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
-   "line": 313,
-   "function": "dino8::flow::(anonymous namespace)::ParseDate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
-   "original": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) || s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
-   "mutated": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) && s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -449,6 +439,18 @@
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
+   "line": 313,
+   "function": "dino8::flow::(anonymous namespace)::ParseDate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
+   "original": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) || s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
+   "mutated": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) && s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: '2024-01-01Txx:00:00' is flagged and gives no output",
+   "killed_by": "extra::Sq13FlowDateParameterRoundTripsIso8601"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
    "line": 314,
    "function": "dino8::flow::(anonymous namespace)::ParseDate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
    "original": "    if (hh > 23 || mi > 59 || ss > 59) return false;",
@@ -696,7 +698,7 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: Interpolate Date table [solved]: row 0 2024-01-01 .. 2024-01-03 at 0.500000 want 2024-01-02T00:00:00 got 2231621-07-12T13:45:21",
+   "first_failing_check": "FAILED: Interpolate Date table [solved]: row 0 2024-01-01 .. 2024-01-03 at 0.500000 want 2024-01-02T00:00:00 got 2231825-09-06T23:27:45",
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates"
   },
   {
@@ -812,8 +814,8 @@
    "compile_failed": 0
   },
   "logical": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -879,8 +881,8 @@
    "compile_failed": 0
   },
   "dino8-app/src/flow/FlowNodesSq13Flow.cpp :: dino8::flow::(anonymous namespace)::ParseDate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-app/src/flow/FlowNodesSq13Flow.cpp :: dino8::flow::(anonymous namespace)::AddTime()": {
@@ -910,12 +912,12 @@
   }
  },
  "seconds": {
-  "wall_total": 424.1,
-  "per_mutant_wall": 7.1,
-  "per_mutant_worker_mean": 7.1,
-  "build_mean": 6.0,
-  "test_mean": 1.0,
-  "baseline_tests": 0.9,
+  "wall_total": 81.9,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 0.7,
+  "test_mean": 0.6,
+  "baseline_tests": 0.5,
   "jobs": 1
  },
  "jobs": 1,
@@ -930,13 +932,13 @@
    "desc": "<= -> >=",
    "original": "  y -= m <= 2;  // year 1 is the smallest valid year, so y stays at 0 or above and the era is plain division",
    "mutated": "  y -= m >= 2;  // year 1 is the smallest valid year, so y stays at 0 or above and the era is plain division",
-   "build_seconds": 5.74,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1971-01-01T00:00:00)",
-   "test_seconds": 1.25,
-   "seconds": 7.01
+   "test_seconds": 0.65,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -946,13 +948,13 @@
    "desc": "insert unary minus before 400",
    "original": "  const long long era = y / 400;",
    "mutated": "  const long long era = y / -400;",
-   "build_seconds": 5.3,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-12-24T00:00:00)",
-   "test_seconds": 0.88,
-   "seconds": 6.21
+   "test_seconds": 0.53,
+   "seconds": 1.29
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -962,13 +964,13 @@
    "desc": "* -> /",
    "original": "  const long long yoe = y - era * 400;",
    "mutated": "  const long long yoe = y - era / 400;",
-   "build_seconds": 6.09,
+   "build_seconds": 0.64,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 3569-12-28T00:00:00)",
-   "test_seconds": 0.89,
-   "seconds": 7.0
+   "test_seconds": 0.51,
+   "seconds": 1.16
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -978,13 +980,13 @@
    "desc": "2 -> 3",
    "original": "  const long long doy = (153LL * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;",
    "mutated": "  const long long doy = (153LL * (m + (m > 2 ? -3 : 9)) + 3) / 5 + d - 1;",
-   "build_seconds": 5.6,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 1 text 1969-12-31T00:00:00 (got 1970-01-01T00:00:00)",
-   "test_seconds": 1.06,
-   "seconds": 6.68
+   "test_seconds": 0.55,
+   "seconds": 1.22
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -994,13 +996,13 @@
    "desc": "+ -> -",
    "original": "  const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;",
    "mutated": "  const long long doe = yoe * 365 - yoe / 4 - yoe / 100 + doy;",
-   "build_seconds": 6.26,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-07-01T00:00:00)",
-   "test_seconds": 1.08,
-   "seconds": 7.36
+   "test_seconds": 0.54,
+   "seconds": 1.24
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1010,13 +1012,13 @@
    "desc": "+ -> -",
    "original": "  return era * 146097 + doe - 719468;",
    "mutated": "  return era * 146097 - doe - 719468;",
-   "build_seconds": 5.63,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1230-04-30T00:00:00)",
-   "test_seconds": 1.0,
-   "seconds": 6.65
+   "test_seconds": 0.55,
+   "seconds": 1.22
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1026,13 +1028,13 @@
    "desc": "719468 -> 719467",
    "original": "  z += 719468;",
    "mutated": "  z += 719467;",
-   "build_seconds": 5.94,
+   "build_seconds": 0.66,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-12-31T00:00:00)",
-   "test_seconds": 0.96,
-   "seconds": 6.93
+   "test_seconds": 0.55,
+   "seconds": 1.22
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1042,13 +1044,13 @@
    "desc": "insert unary minus before 1460",
    "original": "  const long long yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;",
    "mutated": "  const long long yoe = (doe - doe / -1460 + doe / 36524 - doe / 146096) / 365;",
-   "build_seconds": 5.83,
+   "build_seconds": 0.65,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1971-02--28T00:00:00)",
-   "test_seconds": 1.12,
-   "seconds": 6.97
+   "test_seconds": 0.55,
+   "seconds": 1.21
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1058,13 +1060,13 @@
    "desc": "insert unary minus before 400",
    "original": "  y = yoe + era * 400;",
    "mutated": "  y = yoe + era * -400;",
-   "build_seconds": 7.12,
+   "build_seconds": 0.67,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got -1230-01-01T00:00:00)",
-   "test_seconds": 0.79,
-   "seconds": 7.92
+   "test_seconds": 0.55,
+   "seconds": 1.22
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1074,13 +1076,13 @@
    "desc": "365 -> 364",
    "original": "  const long long doy = doe - (365 * yoe + yoe / 4 - yoe / 100);",
    "mutated": "  const long long doy = doe - (364 * yoe + yoe / 4 - yoe / 100);",
-   "build_seconds": 6.65,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-13-03T00:00:00)",
-   "test_seconds": 0.87,
-   "seconds": 7.54
+   "test_seconds": 0.55,
+   "seconds": 1.24
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1090,13 +1092,13 @@
    "desc": "insert unary minus before 2",
    "original": "  const long long mp = (5 * doy + 2) / 153;",
    "mutated": "  const long long mp = (5 * doy + -2) / 153;",
-   "build_seconds": 5.38,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-12-32T00:00:00)",
-   "test_seconds": 0.97,
-   "seconds": 6.37
+   "test_seconds": 0.56,
+   "seconds": 1.26
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1106,13 +1108,13 @@
    "desc": "delete statement",
    "original": "  y += m <= 2;",
    "mutated": "  ;",
-   "build_seconds": 4.95,
+   "build_seconds": 0.68,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 1969-01-01T00:00:00)",
-   "test_seconds": 0.82,
-   "seconds": 5.82
+   "test_seconds": 0.54,
+   "seconds": 1.23
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1122,13 +1124,13 @@
    "desc": "0 -> 1",
    "original": "bool IsLeapYear(long long y) { return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0; }",
    "mutated": "bool IsLeapYear(long long y) { return (y % 4 == 0 && y % 100 != 1) || y % 400 == 0; }",
-   "build_seconds": 5.12,
+   "build_seconds": 0.7,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: not a date [1900, 2, 29] is flagged and gives no output",
-   "test_seconds": 0.91,
-   "seconds": 6.05
+   "test_seconds": 0.57,
+   "seconds": 1.28
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1138,13 +1140,13 @@
    "desc": "&& -> ||",
    "original": "  return m == 2 && IsLeapYear(y) ? 29 : dm[m - 1];",
    "mutated": "  return m == 2 || IsLeapYear(y) ? 29 : dm[m - 1];",
-   "build_seconds": 5.65,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: one date per row (34)",
-   "test_seconds": 0.85,
-   "seconds": 6.52
+   "test_seconds": 0.69,
+   "seconds": 1.5
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1154,13 +1156,13 @@
    "desc": "<= -> <",
    "original": "  return y >= 1 && y <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= DaysInMonth(y, static_cast<int>(m));",
    "mutated": "  return y >= 1 && y < 9999 && m >= 1 && m <= 12 && d >= 1 && d <= DaysInMonth(y, static_cast<int>(m));",
-   "build_seconds": 5.33,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: one date per row (35)",
-   "test_seconds": 1.0,
-   "seconds": 6.37
+   "test_seconds": 0.69,
+   "seconds": 1.48
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1170,13 +1172,13 @@
    "desc": "* -> /",
    "original": "long long SecondsOf(long long y, int m, int d, int hh, int mm, int ss) { return DaysFromCivil(y, m, d) * 86400LL + hh * 3600LL + mm * 60LL + ss; }",
    "mutated": "long long SecondsOf(long long y, int m, int d, int hh, int mm, int ss) { return DaysFromCivil(y, m, d) * 86400LL + hh / 3600LL + mm * 60LL + ss; }",
-   "build_seconds": 5.41,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Interpolate Date table [solved]: row 7 1969-12-31T23:59:58 .. 1970-01-01T00:00:01 at 0.500000 want 1970-01-01T00:00:00 got 1969-12-31T12:30:00",
-   "test_seconds": 0.79,
-   "seconds": 6.24
+   "test_seconds": 0.7,
+   "seconds": 1.5
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1186,13 +1188,13 @@
    "desc": "/ -> *",
    "original": "  long long days = seconds / 86400;",
    "mutated": "  long long days = seconds * 86400;",
-   "build_seconds": 5.55,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 1 text 1969-12-31T00:00:00 (got -20436397-09-17T00:00:00)",
-   "test_seconds": 1.16,
-   "seconds": 6.73
+   "test_seconds": 0.67,
+   "seconds": 1.48
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1202,13 +1204,13 @@
    "desc": "86400 -> 86399",
    "original": "  long long rem = seconds % 86400;",
    "mutated": "  long long rem = seconds % 86399;",
-   "build_seconds": 5.26,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 1 text 1969-12-31T00:00:00 (got 1969-12-30T23:59:59)",
-   "test_seconds": 0.92,
-   "seconds": 6.19
+   "test_seconds": 0.57,
+   "seconds": 1.35
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1218,13 +1220,13 @@
    "desc": "86400 -> 86401",
    "original": "  if (rem < 0) { rem += 86400; --days; }",
    "mutated": "  if (rem < 0) { rem += 86401; --days; }",
-   "build_seconds": 6.2,
+   "build_seconds": 0.69,
    "killed_by": "extra::Sq13FlowDateParameterRoundTripsIso8601",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Date table [solved]: row 3 text 1969-12-31T23:59:59 (got 1969-12-31T24:00:00)",
-   "test_seconds": 0.93,
-   "seconds": 7.15
+   "test_seconds": 0.57,
+   "seconds": 1.26
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1234,13 +1236,13 @@
    "desc": "delete statement",
    "original": "  CivilFromDays(days, y, m, d);",
    "mutated": "  ;",
-   "build_seconds": 4.79,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got 0000-00-00T00:00:00)",
-   "test_seconds": 0.95,
-   "seconds": 5.76
+   "test_seconds": 0.65,
+   "seconds": 1.45
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1250,13 +1252,13 @@
    "desc": "3600 -> 3599",
    "original": "  std::snprintf(b, sizeof b, \"%04lld-%02d-%02dT%02d:%02d:%02d\", y, m, d, static_cast<int>(rem / 3600), static_cast<int>(rem % 3600 / 60), static_cast<int>(rem % 60));",
    "mutated": "  std::snprintf(b, sizeof b, \"%04lld-%02d-%02dT%02d:%02d:%02d\", y, m, d, static_cast<int>(rem / 3600), static_cast<int>(rem % 3599 / 60), static_cast<int>(rem % 60));",
-   "build_seconds": 6.3,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowDateParameterRoundTripsIso8601",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Date table [solved]: row 1 text 2028-02-29T23:59:59 (got 2028-02-29T23:00:59)",
-   "test_seconds": 1.25,
-   "seconds": 7.57
+   "test_seconds": 0.66,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1266,13 +1268,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return b;",
    "mutated": "  return {};",
-   "build_seconds": 6.12,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: row 0 text 1970-01-01T00:00:00 (got )",
-   "test_seconds": 1.05,
-   "seconds": 7.2
+   "test_seconds": 0.62,
+   "seconds": 1.38
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1282,13 +1284,13 @@
    "desc": "0 -> 1",
    "original": "  int v = 0;",
    "mutated": "  int v = 1;",
-   "build_seconds": 5.81,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.19,
-   "seconds": 7.01
+   "test_seconds": 0.64,
+   "seconds": 1.39
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1298,13 +1300,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i <= n; ++i) {",
-   "build_seconds": 5.74,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.05,
-   "seconds": 6.8
+   "test_seconds": 0.66,
+   "seconds": 1.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1314,13 +1316,13 @@
    "desc": "+ -> -",
    "original": "    const char ch = s[pos + i];",
    "mutated": "    const char ch = s[pos - i];",
-   "build_seconds": 5.19,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.07,
-   "seconds": 6.28
+   "test_seconds": 0.63,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1330,13 +1332,13 @@
    "desc": "< -> >",
    "original": "    if (ch < '0' || ch > '9') return false;",
    "mutated": "    if (ch > '0' || ch > '9') return false;",
-   "build_seconds": 6.75,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.02,
-   "seconds": 7.78
+   "test_seconds": 0.63,
+   "seconds": 1.39
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1346,13 +1348,13 @@
    "desc": "delete statement",
    "original": "  out = v;",
    "mutated": "  ;",
-   "build_seconds": 5.94,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 0.93,
-   "seconds": 6.88
+   "test_seconds": 0.64,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1362,13 +1364,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.86,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.36,
-   "seconds": 7.23
+   "test_seconds": 0.65,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1378,13 +1380,13 @@
    "desc": "!= -> ==",
    "original": "  if (s.size() != 10 && s.size() != 19) return false;",
    "mutated": "  if (s.size() != 10 && s.size() == 19) return false;",
-   "build_seconds": 5.99,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.12,
-   "seconds": 7.12
+   "test_seconds": 0.66,
+   "seconds": 1.48
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1394,13 +1396,13 @@
    "desc": "false -> true",
    "original": "  if (!Digits(s, 0, 4, y) || s[4] != '-' || !Digits(s, 5, 2, mo) || s[7] != '-' || !Digits(s, 8, 2, d)) return false;",
    "mutated": "  if (!Digits(s, 0, 4, y) || s[4] != '-' || !Digits(s, 5, 2, mo) || s[7] != '-' || !Digits(s, 8, 2, d)) return true;",
-   "build_seconds": 6.37,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowDateParameterRoundTripsIso8601",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 'abcd-ef-gh' is flagged and gives no output",
-   "test_seconds": 1.19,
-   "seconds": 7.58
+   "test_seconds": 0.69,
+   "seconds": 1.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1410,13 +1412,13 @@
    "desc": "19 -> 18",
    "original": "  if (s.size() == 19) {",
    "mutated": "  if (s.size() == 18) {",
-   "build_seconds": 5.74,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Interpolate Date table [solved]: row 3 2024-01-01T00:00:00 .. 2024-01-01T00:00:03 at 0.500000 want 2024-01-01T00:00:02 got 2024-01-01T00:00:00",
-   "test_seconds": 0.84,
-   "seconds": 6.61
+   "test_seconds": 0.65,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1426,12 +1428,13 @@
    "desc": "|| -> &&",
    "original": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) || s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
    "mutated": "    if (s[10] != 'T' || !Digits(s, 11, 2, hh) && s[13] != ':' || !Digits(s, 14, 2, mi) || s[16] != ':' || !Digits(s, 17, 2, ss)) return false;",
-   "build_seconds": 5.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.07,
-   "seconds": 6.35
+   "build_seconds": 0.74,
+   "killed_by": "extra::Sq13FlowDateParameterRoundTripsIso8601",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: '2024-01-01Txx:00:00' is flagged and gives no output",
+   "test_seconds": 0.67,
+   "seconds": 1.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1441,13 +1444,13 @@
    "desc": "insert unary minus before 59",
    "original": "    if (hh > 23 || mi > 59 || ss > 59) return false;",
    "mutated": "    if (hh > 23 || mi > -59 || ss > 59) return false;",
-   "build_seconds": 6.04,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.02,
-   "seconds": 7.08
+   "test_seconds": 0.64,
+   "seconds": 1.38
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1457,13 +1460,13 @@
    "desc": "remove !",
    "original": "  if (!CivilValid(y, mo, d)) return false;",
    "mutated": "  if (CivilValid(y, mo, d)) return false;",
-   "build_seconds": 5.95,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.01,
-   "seconds": 6.98
+   "test_seconds": 0.63,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1473,13 +1476,13 @@
    "desc": "delete statement",
    "original": "  seconds = SecondsOf(y, mo, d, hh, mi, ss);",
    "mutated": "  ;",
-   "build_seconds": 6.18,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.01,
-   "seconds": 7.21
+   "test_seconds": 0.64,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1489,13 +1492,13 @@
    "desc": "1970 -> 1969",
    "original": "    d.inputs = {In(\"Year\", Kind::Integer, Access::Item, Value::Integer(1970)), In(\"Month\", Kind::Integer, Access::Item, Value::Integer(1)), In(\"Day\", Kind::Integer, Access::Item, Value::Integer(1))};",
    "mutated": "    d.inputs = {In(\"Year\", Kind::Integer, Access::Item, Value::Integer(1969)), In(\"Month\", Kind::Integer, Access::Item, Value::Integer(1)), In(\"Day\", Kind::Integer, Access::Item, Value::Integer(1))};",
-   "build_seconds": 5.63,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: defaults give 1970-01-01",
-   "test_seconds": 1.13,
-   "seconds": 6.77
+   "test_seconds": 0.65,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1505,13 +1508,13 @@
    "desc": "1 -> 2",
    "original": "      const double yd = c.Num(0, 1970), md = c.Num(1, 1), dd = c.Num(2, 1);",
    "mutated": "      const double yd = c.Num(0, 1970), md = c.Num(1, 1), dd = c.Num(2, 2);",
-   "build_seconds": 6.15,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a day that is not a number counts as 1 (got [2024-05-02T00:00:00])",
-   "test_seconds": 1.17,
-   "seconds": 7.34
+   "test_seconds": 0.65,
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1521,13 +1524,13 @@
    "desc": "!= -> ==",
    "original": "      if (!std::isfinite(yd) || !std::isfinite(md) || !std::isfinite(dd) || yd != std::floor(yd) || md != std::floor(md) || dd != std::floor(dd) || !CivilValid(static_cast<long long>(yd), static_cast<long long>(md), static_cast<long long>(dd))) {",
    "mutated": "      if (!std::isfinite(yd) || !std::isfinite(md) || !std::isfinite(dd) || yd != std::floor(yd) || md == std::floor(md) || dd != std::floor(dd) || !CivilValid(static_cast<long long>(yd), static_cast<long long>(md), static_cast<long long>(dd))) {",
-   "build_seconds": 6.53,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: one date per row (0)",
-   "test_seconds": 1.34,
-   "seconds": 7.88
+   "test_seconds": 0.64,
+   "seconds": 1.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1537,13 +1540,13 @@
    "desc": "delete statement",
    "original": "        c.Fail(\"Not a calendar date: year 1 to 9999, month 1 to 12 and a day that exists in that month\");",
    "mutated": "        ;",
-   "build_seconds": 6.42,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: not a date [2027, 2, 29] is flagged and gives no output",
-   "test_seconds": 0.99,
-   "seconds": 7.43
+   "test_seconds": 0.66,
+   "seconds": 1.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1553,13 +1556,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Text(DateText(days * 86400LL)));",
    "mutated": "      ;",
-   "build_seconds": 5.68,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Date table [solved]: one date per row (0)",
-   "test_seconds": 0.98,
-   "seconds": 6.68
+   "test_seconds": 0.64,
+   "seconds": 1.42
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1569,13 +1572,13 @@
    "desc": "insert unary minus before 1",
    "original": "      c.Out(1, Value::Integer(days));",
    "mutated": "      c.Out(-1, Value::Integer(days));",
-   "build_seconds": 5.68,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 5.71
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1585,13 +1588,13 @@
    "desc": "delete statement",
    "original": "    d.description = \"A time of day from hour (0 to 23), minute (0 to 59) and second (0 to 59); anything else is flagged and gives no output. Time is the text hh:mm:ss and Seconds the number of seconds since midnight (hour x 3600 + minute x 60 + second).\";",
    "mutated": "    ;",
-   "build_seconds": 5.54,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Time carries a description in the palette",
-   "test_seconds": 0.94,
-   "seconds": 6.49
+   "test_seconds": 0.66,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1601,13 +1604,13 @@
    "desc": "0 -> 1",
    "original": "    d.inputs = {In(\"Hour\", Kind::Integer, Access::Item, Value::Integer(0)), In(\"Minute\", Kind::Integer, Access::Item, Value::Integer(0)), In(\"Second\", Kind::Integer, Access::Item, Value::Integer(0))};",
    "mutated": "    d.inputs = {In(\"Hour\", Kind::Integer, Access::Item, Value::Integer(0)), In(\"Minute\", Kind::Integer, Access::Item, Value::Integer(0)), In(\"Second\", Kind::Integer, Access::Item, Value::Integer(1))};",
-   "build_seconds": 7.26,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: defaults give 00:00:00",
-   "test_seconds": 1.4,
-   "seconds": 8.67
+   "test_seconds": 0.67,
+   "seconds": 1.47
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1617,13 +1620,13 @@
    "desc": "delete statement",
    "original": "    d.outputs = {Out(\"Time\", Kind::Text), Out(\"Seconds\", Kind::Integer)};",
    "mutated": "    ;",
-   "build_seconds": 7.27,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.36,
-   "seconds": 8.65
+   "test_seconds": 0.66,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1633,13 +1636,13 @@
    "desc": "0 -> 1",
    "original": "      const double h = c.Num(0), m = c.Num(1), s = c.Num(2);",
    "mutated": "      const double h = c.Num(1), m = c.Num(1), s = c.Num(2);",
-   "build_seconds": 7.23,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Time table [solved]: one time per row",
-   "test_seconds": 1.38,
-   "seconds": 8.63
+   "test_seconds": 0.65,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1649,13 +1652,13 @@
    "desc": "|| -> &&",
    "original": "      if (!std::isfinite(h) || !std::isfinite(m) || !std::isfinite(s) || h != std::floor(h) || m != std::floor(m) || s != std::floor(s) || h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) {",
    "mutated": "      if (!std::isfinite(h) || !std::isfinite(m) || !std::isfinite(s) || h != std::floor(h) || m != std::floor(m) || s != std::floor(s) || h < 0 && h > 23 || m < 0 || m > 59 || s < 0 || s > 59) {",
-   "build_seconds": 7.29,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: not a time [24, 0, 0] is flagged and gives no output",
-   "test_seconds": 1.12,
-   "seconds": 8.42
+   "test_seconds": 0.67,
+   "seconds": 1.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1665,13 +1668,13 @@
    "desc": "delete statement",
    "original": "        c.Fail(\"Not a time of day: hour 0 to 23, minute 0 to 59, second 0 to 59\");",
    "mutated": "        ;",
-   "build_seconds": 7.74,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: not a time [24, 0, 0] is flagged and gives no output",
-   "test_seconds": 1.35,
-   "seconds": 9.12
+   "test_seconds": 0.68,
+   "seconds": 1.45
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1681,13 +1684,13 @@
    "desc": "delete statement",
    "original": "      std::snprintf(b, sizeof b, \"%02d:%02d:%02d\", static_cast<int>(h), static_cast<int>(m), static_cast<int>(s));",
    "mutated": "      ;",
-   "build_seconds": 7.3,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Time table [solved]: row 0 text 00:00:00 (got )",
-   "test_seconds": 1.37,
-   "seconds": 8.71
+   "test_seconds": 0.66,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1697,13 +1700,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Text(b));",
    "mutated": "      c.Out(1, Value::Text(b));",
-   "build_seconds": 6.2,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Time table [solved]: one time per row",
-   "test_seconds": 1.09,
-   "seconds": 7.32
+   "test_seconds": 0.67,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1713,13 +1716,13 @@
    "desc": "3600 -> 3599",
    "original": "      c.Out(1, Value::Integer(static_cast<long long>(h) * 3600 + static_cast<long long>(m) * 60 + static_cast<long long>(s)));",
    "mutated": "      c.Out(1, Value::Integer(static_cast<long long>(h) * 3599 + static_cast<long long>(m) * 60 + static_cast<long long>(s)));",
-   "build_seconds": 5.41,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq13FlowConstructTimeComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Construct Time table [solved]: row 1 seconds 86399",
-   "test_seconds": 0.9,
-   "seconds": 6.33
+   "test_seconds": 0.66,
+   "seconds": 1.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1729,13 +1732,13 @@
    "desc": "delete statement",
    "original": "    d.inputs = {In(\"A\", Kind::Text, Access::Item, Value::Text(\"1970-01-01\")), In(\"B\", Kind::Text, Access::Item, Value::Text(\"1970-01-02\")), In(\"t\", Kind::Number, Access::Item, Value::Number(0.5))};",
    "mutated": "    ;",
-   "build_seconds": 6.56,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Interpolate Date table [solved]: one date per row (0)",
-   "test_seconds": 0.95,
-   "seconds": 7.53
+   "test_seconds": 0.66,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1745,13 +1748,13 @@
    "desc": "delete statement",
    "original": "    d.outputs = {Out(\"Date\", Kind::Text)};",
    "mutated": "    ;",
-   "build_seconds": 5.68,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.0,
-   "seconds": 6.7
+   "test_seconds": 0.66,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1761,13 +1764,13 @@
    "desc": "|| -> &&",
    "original": "      if (!ParseDate(c.Text(0), a) || !ParseDate(c.Text(1), b)) { c.Fail(\"A and B must be dates written YYYY-MM-DD or YYYY-MM-DDThh:mm:ss\"); return; }",
    "mutated": "      if (!ParseDate(c.Text(0), a) && !ParseDate(c.Text(1), b)) { c.Fail(\"A and B must be dates written YYYY-MM-DD or YYYY-MM-DDThh:mm:ss\"); return; }",
-   "build_seconds": 6.17,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Interpolate Date table [solved]: row 0 2024-01-01 .. 2024-01-03 at 0.500000 want 2024-01-02T00:00:00 got 2231621-07-12T13:45:21",
-   "test_seconds": 0.64,
-   "seconds": 6.83
+   "first_failing_check": "FAILED: Interpolate Date table [solved]: row 0 2024-01-01 .. 2024-01-03 at 0.500000 want 2024-01-02T00:00:00 got 2231825-09-06T23:27:45",
+   "test_seconds": 0.66,
+   "seconds": 1.42
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1777,13 +1780,13 @@
    "desc": "1.0 -> 2.0",
    "original": "      const double t = std::clamp(c.Num(2, 0.5), 0.0, 1.0);",
    "mutated": "      const double t = std::clamp(c.Num(2, 0.5), 0.0, 2.0);",
-   "build_seconds": 6.28,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Interpolate Date table [solved]: row 21 2024-01-01 .. 2024-01-03 at 2.000000 want 2024-01-03T00:00:00 got 2024-01-05T00:00:00",
-   "test_seconds": 0.99,
-   "seconds": 7.3
+   "test_seconds": 0.66,
+   "seconds": 1.43
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1793,13 +1796,13 @@
    "desc": "- -> +",
    "original": "      const double s = static_cast<double>(a) + t * static_cast<double>(b - a);",
    "mutated": "      const double s = static_cast<double>(a) + t * static_cast<double>(b + a);",
-   "build_seconds": 5.76,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Interpolate Date table [solved]: row 0 2024-01-01 .. 2024-01-03 at 0.500000 want 2024-01-02T00:00:00 got 2078-01-01T00:00:00",
-   "test_seconds": 1.03,
-   "seconds": 6.81
+   "test_seconds": 0.67,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1809,13 +1812,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Text(DateText(static_cast<long long>(std::floor(s + 0.5)))));",
    "mutated": "      ;",
-   "build_seconds": 4.9,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowInterpolateDateBetweenTwoDates",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Interpolate Date table [solved]: one date per row (0)",
-   "test_seconds": 0.93,
-   "seconds": 5.86
+   "test_seconds": 0.69,
+   "seconds": 1.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1825,13 +1828,13 @@
    "desc": "delete statement",
    "original": "    d.inputs = {In(\"Date\", Kind::Text, Access::Item, Value::Text(\"1970-01-01T00:00:00\"))};",
    "mutated": "    ;",
-   "build_seconds": 6.11,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 0.67,
-   "seconds": 6.8
+   "test_seconds": 0.4,
+   "seconds": 1.18
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1841,13 +1844,13 @@
    "desc": "0 -> 1",
    "original": "      if (!ParseDate(c.Text(0), s)) { c.Fail(\"Not a date: write YYYY-MM-DD or YYYY-MM-DDThh:mm:ss with a real calendar date and time\"); return; }",
    "mutated": "      if (!ParseDate(c.Text(1), s)) { c.Fail(\"Not a date: write YYYY-MM-DD or YYYY-MM-DDThh:mm:ss with a real calendar date and time\"); return; }",
-   "build_seconds": 6.69,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.31,
-   "seconds": 8.02
+   "test_seconds": 0.67,
+   "seconds": 1.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1857,13 +1860,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Text(DateText(s)));",
    "mutated": "      ;",
-   "build_seconds": 6.98,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the Date parameter writes back the same 2880 texts",
-   "test_seconds": 1.28,
-   "seconds": 8.28
+   "test_seconds": 0.65,
+   "seconds": 1.42
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq13Flow.cpp",
@@ -1873,13 +1876,13 @@
    "desc": "insert unary minus before 1",
    "original": "      c.Out(1, Value::Integer(s));",
    "mutated": "      c.Out(-1, Value::Integer(s));",
-   "build_seconds": 6.11,
+   "build_seconds": 0.63,
    "killed_by": "extra::Sq13FlowConstructDateIsCalendarCorrect",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.57,
-   "seconds": 6.7
+   "test_seconds": 0.28,
+   "seconds": 0.92
   }
  ]
 }
