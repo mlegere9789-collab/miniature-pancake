@@ -302,6 +302,15 @@ D8_EXTRA_TEST(Sq14UxJournalRecordsActions) {
   WriteFile(path, text.substr(0, last_rec) + "E 1x " + Hex8(RefCrc("A")) + "\nA\n");
   c = EditJournal(path).Read();
   d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a length that is not a number (1x) is damaged even when the CRC fits the next line: three actions read");
+  WriteFile(path, text.substr(0, last_rec) + "X 5 " + Hex8(RefCrc("hello")) + "\nhello\n");
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a record that does not start with E is damaged even when its length and CRC fit: three actions read");
+  WriteFile(path, text + "x");
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries.size() == 4, "a stray character after the last record is reported as damage; the four actions still read");
+  WriteFile(path, "H zzzzzzzz\n");
+  c = EditJournal(path).Read();
+  d8test::Check(c.exists && !c.header_ok && c.entries.empty(), "a header whose CRC is not hexadecimal is no header, though the file exists");
   WriteFile(path, "X 00000000\n");
   c = EditJournal(path).Read();
   d8test::Check(c.exists && !c.header_ok && c.entries.empty(), "a file without the header is not a journal");
