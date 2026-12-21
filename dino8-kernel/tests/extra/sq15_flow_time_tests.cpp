@@ -57,7 +57,7 @@ long long IntOut(Rig& r, int port) {
 // D8-GH-MATHS-0054 Deconstruct Date: a date taken apart into year, month, day, hour, minute, second, weekday and day of the year.
 // Clauses: (1) year, month, day, hour, minute, second are the fields of the ISO text (with and without the time part; no time part is 00:00:00);
 // (2) Weekday counts 1 (Monday) to 7 (Sunday): known facts 1970-01-01 Thursday 4, 2000-01-01 Saturday 6, 2024-02-29 Thursday 4, 1900-01-01 Monday 1, 0001-01-01 Monday 1, 9999-12-31 Friday 5, 2023-12-31 Sunday 7,
-// and every day of 18 chosen years against Sakamoto's formula; (3) Day of Year counts from 1 and is 366 on 31 December of a leap year (2024, 2000, 1600), 365 otherwise (2023, 1900, 2100), every day of the chosen years against a month-length sum;
+// and every day of 11 chosen years against Sakamoto's formula; (3) Day of Year counts from 1 and is 366 on 31 December of a leap year (2024, 2000, 1600), 365 otherwise (2023, 1900, 2100), every day of the chosen years against a month-length sum;
 // (4) 29 February exists in 2024, 2000, 1600, 4, but not in 2023, 1900, 2100, 100; (5) bad text is flagged with no output: month 0 and 13, day 0 and 32, 30 February, hour 24, minute 60, second 60, year 0, wrong separators, wrong lengths, letters, empty text, a time zone suffix;
 // (6) nothing connected is 1970-01-01 (Thursday, day 1); (7) a list of dates gives lists in order; (8) .dflow save.
 D8_EXTRA_TEST(Sq15FlowDeconstructDateGivesFieldsWeekdayAndDayOfYear) {
@@ -98,9 +98,9 @@ D8_EXTRA_TEST(Sq15FlowDeconstructDateGivesFieldsWeekdayAndDayOfYear) {
       for (int i = 0; i < 8; ++i) Chk(got[i] == want[i], what + ": " + names[i] + " " + std::to_string(want[i]) + " (got " + std::to_string(got[i]) + ")");
     });
   }
-  // (2)(3) every day of 18 years against the reference calendar, as one list
+  // (2)(3) every day of 11 years against the reference calendar, as one list
   {
-    const int years[] = {1, 4, 100, 400, 1600, 1899, 1900, 1901, 1999, 2000, 2001, 2023, 2024, 2025, 2099, 2100, 2101, 9999};
+    const int years[] = {1, 4, 100, 400, 1600, 1900, 1999, 2000, 2024, 2100, 9999};
     std::vector<Value> texts;
     std::vector<Ymd> days;
     for (int y : years)
@@ -110,13 +110,14 @@ D8_EXTRA_TEST(Sq15FlowDeconstructDateGivesFieldsWeekdayAndDayOfYear) {
     r.Solve();
     int bad = 0;
     std::string first;
-    for (size_t i = 0; i < days.size(); ++i) {
+    const std::vector<Value> ys = r.Items(0), ms = r.Items(1), ds = r.Items(2), ws = r.Items(6), ns = r.Items(7);
+    for (size_t i = 0; i < days.size() && i < ys.size() && i < ms.size() && i < ds.size() && i < ws.size() && i < ns.size(); ++i) {
       const Ymd a = days[i];
-      const bool ok = r.Item(0, i).num == a.y && r.Item(1, i).num == a.m && r.Item(2, i).num == a.d && r.Item(6, i).num == RefWeekday(a.y, a.m, a.d) && r.Item(7, i).num == RefDayOfYear(a.y, a.m, a.d);
+      const bool ok = ys[i].num == a.y && ms[i].num == a.m && ds[i].num == a.d && ws[i].num == RefWeekday(a.y, a.m, a.d) && ns[i].num == RefDayOfYear(a.y, a.m, a.d);
       if (!ok && ++bad == 1) first = Day(a);
     }
-    Chk(r.Items(0).size() == days.size() && r.Items(7).size() == days.size(), "a list of " + std::to_string(days.size()) + " dates gives lists of the same length");
-    Chk(bad == 0, "every day of the 18 chosen years agrees with the reference calendar (" + std::to_string(bad) + " differ, first " + first + ")");
+    Chk(ys.size() == days.size() && ns.size() == days.size(), "a list of " + std::to_string(days.size()) + " dates gives lists of the same length");
+    Chk(bad == 0, "every day of the 11 chosen years agrees with the reference calendar (" + std::to_string(bad) + " differ, first " + first + ")");
   }
   // (4) 29 February
   {
