@@ -95,6 +95,12 @@ D8_EXTRA_TEST(Sq19CustomPatHatchFill) {
   const std::vector<P2> house{{0, 0}, {4, 0}, {4, 2}, {2, 4}, {0, 2}};
   s = HatchSegments(*Load(lib, "HORZ"), house);
   d8test::Check(s.size() == 7 && Near(HatchLength(s), 22) && HasSeg(s, 0, 2.0, 4, 2.0) && HasSeg(s, 0.5, 2.5, 3.5, 2.5) && HasSeg(s, 1.5, 3.5, 2.5, 3.5), "house: seven segments, 22 long");
+  // The same house with VERT (lines x = 0.5k, from the origin 0 and 4 along the edges): x 0 and 4 lie on the left and right edges and are left out, x 0.5 to 2.0 have the height x + 2 (up to the roof edge
+  // y = x + 2): 2.5, 3, 3.5, 4; x 2.5 to 3.5 have the height 6 - x: 3.5, 3, 2.5: seven segments, 22 long, none on x = 0 or x = 4.
+  s = HatchSegments(*Load(lib, "VERT"), house);
+  bool on_edges = false;
+  for (const HatchSeg& g : s) on_edges = on_edges || Near(g.a.x, 0) || Near(g.a.x, 4);
+  d8test::Check(s.size() == 7 && Near(HatchLength(s), 22) && !on_edges && HasSeg(s, 0.5, 0, 0.5, 2.5) && HasSeg(s, 2.0, 0, 2.0, 4.0) && HasSeg(s, 3.5, 0, 3.5, 2.5), "house, vertical lines: seven segments, 22 long, none along the side edges");
   // Dashes. A family whose only dash number is 0 has no period and is drawn solid: 2 segments, 4 long on R. LONG (2 on, 1 off, period 3) on (7.2,0.1)-(9.9,1.3), lines y 0.5 and 1.0: the dashes
   // [6,8] and [9,11] cut to [7.2,8.0] and [9.0,9.9]: two per line, 1.7 per line, 3.4 in all. TWO (0.5 on, 0.25 off, 0.25 on, 0.5 off, period 1.5) on R: [0.1,0.5], [0.75,1.0], [1.5,2.0] per line (the
   // next dash [2.25,2.5] is outside): six segments, 0.4 + 0.25 + 0.5 = 1.15 per line, 2.3 in all. DOT (0.5 on, 0.25 off, a dot, 0.25 off, period 1) on R, the one line y = 1.0: dashes [0.1,0.5], [1.0,1.5],
