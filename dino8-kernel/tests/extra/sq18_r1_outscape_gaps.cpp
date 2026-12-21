@@ -100,4 +100,15 @@ D8_EXTRA_TEST(Sq18R1SpecularControlStaysInItsRange) {
   d8test::Check(!Near18(hi.r, 0.16, 0.05), "specular negative control: the unclamped value 2 would give 0.16");
 }
 
+// D8-ENSCAPE-GLASS-0006 (grazing incidence). With i = 90 degrees, sin(i - r) = sin 90 cos r - cos 90 sin r = cos r, so d = t sin(i - r) / cos r = t EXACTLY for every index n > 1: a ray grazing the
+// pane shifts by the whole thickness (10 mm slab: 10 mm for n = 1.5, 2 and 1.33). A slab of index 1 does not bend the ray at any angle, grazing included: no displacement (0, not NaN).
+// Negative control: the 45 degree value of the SQ8 test (3.2914 mm) is not the grazing one.
+D8_EXTRA_TEST(Sq18R1GrazingIncidenceShiftsByTheWholeThickness) {
+  const double half_pi = 3.14159265358979323846 / 2.0;
+  d8test::Check(Near18(GlassLateralShift(10.0, half_pi, 1.5, true), 10.0, 1e-9) && Near18(GlassLateralShift(10.0, half_pi, 2.0, true), 10.0, 1e-9) && Near18(GlassLateralShift(10.0, half_pi, 1.33, true), 10.0, 1e-9), "glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33");
+  const double none = GlassLateralShift(10.0, half_pi, 1.0, true);
+  d8test::Check(!std::isnan(none) && Near18(none, 0.0, 1e-9), "glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)");
+  d8test::Check(!Near18(GlassLateralShift(10.0, half_pi, 1.5, true), 3.291423081773203, 1.0), "glass shift negative control: the grazing value is not the 45 degree value");
+}
+
 }  // namespace
