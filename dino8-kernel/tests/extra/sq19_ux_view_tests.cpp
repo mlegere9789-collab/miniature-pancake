@@ -270,6 +270,55 @@ D8_EXTRA_TEST(Sq19UxViewOrbitTurnsTheEyeAboutTheTarget) {
   tilted.up = Vector3d(0, 1, 1);
   r = OrbitView(tilted, 90, 0);
   Chk(r && NearP(r->eye, 10, 0, 0) && NearV(Vector3d(r->up), 0, 0, 1), "an up direction (0, 1, 1) turns about the true up (+z): the same eye as +z, up (0, 0, 1)");
+  // An inclined camera, eye (0, -6, 8) looking at the origin with up +z: forward (0, 0.6, -0.8), right (1, 0, 0), the picture's up (0, 0.8, 0.6); the eye offset is at
+  // right angles to that up. Yaw 90 turns the offset about the up: up x offset = (0, 0.8, 0.6) x (0, -6, 8) = (10, 0, 0): eye (10, 0, 0), the up stays and the right
+  // turns to up x right = (0, 0.6, -0.8). Pitch 90 on the original raises the eye about -right: (-1, 0, 0) x (0, -6, 8) = (0, 8, 6): eye (0, 8, 6) and the up becomes
+  // (-1, 0, 0) x (0, 0.8, 0.6) = (0, 0.6, -0.8). Both: raise the eye (10, 0, 0) about -(0, 0.6, -0.8): (0, -0.6, 0.8) x (10, 0, 0) = (0, 8, 6), up (-1, 0, 0).
+  ViewCamera inclined = o;
+  inclined.eye = Point3d(0, -6, 8);
+  r = OrbitView(inclined, 90, 0);
+  Chk(r && NearP(r->eye, 10, 0, 0) && NearV(Vector3d(r->up), 0, 0.8, 0.6), "an inclined camera: yaw 90 gives eye (10, 0, 0) and keeps the up (0, 0.8, 0.6)");
+  r = OrbitView(inclined, 0, 90);
+  Chk(r && NearP(r->eye, 0, 8, 6) && NearV(Vector3d(r->up), 0, 0.6, -0.8), "an inclined camera: pitch 90 gives eye (0, 8, 6) and up (0, 0.6, -0.8)");
+  r = OrbitView(inclined, 90, 90);
+  Chk(r && NearP(r->eye, 0, 8, 6) && NearV(Vector3d(r->up), -1, 0, 0), "an inclined camera: yaw 90 then pitch 90 gives eye (0, 8, 6) and up (-1, 0, 0)");
+  // What makes a camera valid: perspective needs a field of view above 0 and below 180 (the half height is not looked at), orthographic needs a half height above 0
+  // (the field of view is not looked at); the up direction may be 1e-7 but not 1e-11 off the view direction (relative cross product above 1e-9).
+  ViewCamera odd = o;
+  odd.fov_degrees = 0.0;
+  Chk(OrbitView(odd, 10, 10).has_value(), "an orthographic camera with a field of view of 0 is valid");
+  odd = Persp90();
+  odd.ortho_half_height = 0.0;
+  Chk(OrbitView(odd, 10, 10).has_value(), "a perspective camera with a half height of 0 is valid");
+  odd.fov_degrees = 179.0;
+  Chk(OrbitView(odd, 10, 10).has_value(), "a field of view of 179 degrees is valid");
+  odd.fov_degrees = 180.0;
+  Chk(!OrbitView(odd, 10, 10), "a field of view of 180 degrees is refused");
+  odd.fov_degrees = 0.5;
+  Chk(OrbitView(odd, 10, 10).has_value(), "a field of view of 0.5 degrees is valid");
+  odd.fov_degrees = 0.0;
+  Chk(!OrbitView(odd, 10, 10), "a field of view of 0 degrees is refused");
+  odd.fov_degrees = kNaN;
+  Chk(!OrbitView(odd, 10, 10), "a field of view that is not a number is refused");
+  odd = o;
+  odd.ortho_half_height = kNaN;
+  Chk(!OrbitView(odd, 10, 10), "an orthographic half height that is not a number is refused");
+  odd.ortho_half_height = -1.0;
+  Chk(!OrbitView(odd, 10, 10), "a negative orthographic half height is refused");
+  odd = o;
+  odd.up = Vector3d(1e-7, 1, 0);
+  Chk(OrbitView(odd, 10, 10).has_value(), "an up direction 1e-7 off the view direction is valid");
+  odd.up = Vector3d(1e-11, 1, 0);
+  Chk(!OrbitView(odd, 10, 10), "an up direction 1e-11 off the view direction is refused");
+  odd = o;
+  odd.target = Point3d(0, kNaN, 0);
+  Chk(!OrbitView(odd, 10, 10), "a target that is not a number is refused");
+  odd = o;
+  odd.up = Vector3d(0, 0, kInf);
+  Chk(!OrbitView(odd, 10, 10), "an infinite up direction is refused");
+  odd = o;
+  odd.up = Vector3d(0, 0, 0);
+  Chk(!OrbitView(odd, 10, 10), "a zero up direction is refused");
   // Zero turn: same eye, target and projection; the input is as it was.
   r = OrbitView(o, 0, 0);
   Chk(r && NearP(r->eye, 0, -10, 0) && NearP(r->target, 0, 0, 0) && NearV(Vector3d(r->up), 0, 0, 1), "no turn: the same view");
