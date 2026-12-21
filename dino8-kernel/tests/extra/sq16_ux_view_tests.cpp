@@ -252,7 +252,13 @@ D8_EXTRA_TEST(Sq16UxViewFrameAll) {
   d8test::Check(!FrameAllBoxes(f, {}), "no boxes: refused");
   d8test::Check(!FrameAllBoxes(f, {Box3{1, 1, 1, 1, 1, 1}}) && !FrameAllBoxes(f, {Box3{1, 1, 1, 1, 1, 1}, Box3{1, 1, 1, 1, 1, 1}}), "boxes that are a single point: refused");
   d8test::Check(!FrameAllBoxes(f, {Box3{2, 0, 0, 1, 1, 1}}) && !FrameAllBoxes(f, {cube, Box3{0, 2, 0, 1, 1, 1}}) && !FrameAllBoxes(f, {cube, Box3{0, 0, 2, 1, 1, 1}}), "a box with a minimum above its maximum (x, y or z, also after a good one): refused");
-  d8test::Check(!FrameAllBoxes(f, {Box3{kNaN, 0, 0, 1, 1, 1}}) && !FrameAllBoxes(f, {Box3{0, 0, 0, kInf, 1, 1}}), "a box that is not finite: refused");
+  bool nonfinite = true;
+  for (int field = 0; field < 6; ++field) for (double bad : {kNaN, kInf, -kInf}) {
+    double v[6] = {0, 0, 0, 1, 1, 1};
+    v[field] = bad;
+    nonfinite = nonfinite && !FrameAllBoxes(f, {Box3{v[0], v[1], v[2], v[3], v[4], v[5]}}) && !FrameAllBoxes(f, {cube, Box3{v[0], v[1], v[2], v[3], v[4], v[5]}});
+  }
+  d8test::Check(nonfinite, "a box with a NaN, +inf or -inf in any one of its six numbers (alone or after a good box): refused");
   d8test::Check(!FrameAllBoxes(Cam(Point3d(0, 0, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1)), {cube}) && !FrameAllBoxes(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 0.0), {cube}) &&
                     !FrameAllBoxes(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 1, 0)), {cube}), "an invalid camera (eye on target, field of view 0, up along the view): refused");
 }

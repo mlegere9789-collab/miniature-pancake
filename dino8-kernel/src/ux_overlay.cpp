@@ -45,7 +45,7 @@ bool IsValidOverlayMesh(const OverlayMesh& m) {
 }
 
 std::optional<std::vector<EdgeLabel>> EdgeLengthLabels(const OverlayMesh& m, double scale, int decimals) {
-  if (!IsValidOverlayMesh(m) || !(scale > 0.0) || !std::isfinite(scale) || decimals < 0 || decimals > 8) return std::nullopt;
+  if (!IsValidOverlayMesh(m) || !(scale > 0.0) || !std::isfinite(scale) || decimals < 0 || decimals > 8) return {};
   std::map<std::pair<int, int>, int> edges;
   for (const std::vector<int>& f : m.faces) {
     for (size_t i = 0; i < f.size(); ++i) {
@@ -72,7 +72,7 @@ std::optional<std::vector<EdgeLabel>> EdgeLengthLabels(const OverlayMesh& m, dou
 }
 
 std::optional<std::vector<NormalLine>> NormalLines(const OverlayMesh& m, NormalKind kind, double length) {
-  if (!IsValidOverlayMesh(m) || !(length > 0.0) || !std::isfinite(length)) return std::nullopt;
+  if (!IsValidOverlayMesh(m) || !(length > 0.0) || !std::isfinite(length)) return {};
   std::vector<NormalLine> out;
   if (kind == NormalKind::Face) {
     for (size_t fi = 0; fi < m.faces.size(); ++fi) {
@@ -109,7 +109,7 @@ std::optional<std::vector<NormalLine>> NormalLines(const OverlayMesh& m, NormalK
 }
 
 std::optional<std::vector<std::vector<double>>> FaceAngles(const OverlayMesh& m) {
-  if (!IsValidOverlayMesh(m)) return std::nullopt;
+  if (!IsValidOverlayMesh(m)) return {};
   std::vector<std::vector<double>> out;
   for (const std::vector<int>& f : m.faces) {
     std::vector<double> angles;
@@ -126,7 +126,7 @@ std::optional<std::vector<std::vector<double>>> FaceAngles(const OverlayMesh& m)
 }
 
 std::optional<std::vector<SharpEdge>> SharpEdges(const OverlayMesh& m, double threshold_degrees) {
-  if (!IsValidOverlayMesh(m) || !(threshold_degrees >= 0.0 && threshold_degrees <= 180.0)) return std::nullopt;
+  if (!IsValidOverlayMesh(m) || !(threshold_degrees >= 0.0 && threshold_degrees <= 180.0)) return {};
   struct Use { int face; int dir; };   // dir +1: the face goes from the smaller to the larger index
   std::map<std::pair<int, int>, std::vector<Use>> edges;
   for (size_t fi = 0; fi < m.faces.size(); ++fi) {
@@ -151,7 +151,7 @@ std::optional<std::vector<SharpEdge>> SharpEdges(const OverlayMesh& m, double th
 }
 
 std::optional<std::vector<FaceDistortionResult>> FaceDistortion(const OverlayMesh& m, double threshold_degrees) {
-  if (!IsValidOverlayMesh(m) || !(threshold_degrees >= 0.0 && threshold_degrees <= 180.0)) return std::nullopt;
+  if (!IsValidOverlayMesh(m) || !(threshold_degrees >= 0.0 && threshold_degrees <= 180.0)) return {};
   std::vector<FaceDistortionResult> out;
   for (size_t fi = 0; fi < m.faces.size(); ++fi) {
     const std::vector<int>& f = m.faces[fi];

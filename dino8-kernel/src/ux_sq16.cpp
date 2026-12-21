@@ -16,11 +16,15 @@ namespace {
 const double kPi = 3.14159265358979323846;
 
 std::string TrimBlanks(const std::string& s) {
-  size_t b = 0, e = s.size();
-  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;
-  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;
-  return s.substr(b, e - b);
+  const char* blanks = " \t\n\v\f\r";
+  const size_t b = s.find_first_not_of(blanks);
+  if (b == std::string::npos) return "";
+  return s.substr(b, s.find_last_not_of(blanks) - b + 1);
 }
+
+bool IsAsciiLetter(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+
+char UpperAscii(char c) { return c >= 'a' && c <= 'z' ? static_cast<char>(c - 'a' + 'A') : c; }
 
 // The value of the one line "key=value" of the text; false when the key is missing or appears on more than one line.
 bool OneValue(const std::string& text, const std::string& key, std::string& value) {
@@ -58,11 +62,10 @@ bool ReadNumber(const std::string& raw, double& out) {
   return true;
 }
 
+// The directions as unit vectors. A zero, infinite or not-a-number direction gives a not-a-number dot product, which fails the last comparison.
 bool UnitVectors(const Vector3d& x_dir, const Vector3d& y_dir, Vector3d& xu, Vector3d& yu) {
-  const double lx = x_dir.Length(), ly = y_dir.Length();
-  if (!(lx > 0.0) || !(ly > 0.0) || !std::isfinite(lx) || !std::isfinite(ly)) return false;
-  xu = x_dir / lx;
-  yu = y_dir / ly;
+  xu = x_dir / x_dir.Length();
+  yu = y_dir / y_dir.Length();
   return std::fabs(xu * yu) <= 1e-9;
 }
 
@@ -72,9 +75,9 @@ bool FiniteVector(const Vector3d& p) { return std::isfinite(p.x) && std::isfinit
 // The offset of "distance<angle" in the plane; nullopt for any other text.
 std::optional<Vector3d> PolarOffset(const std::string& text, const Vector3d& xu, const Vector3d& yu) {
   const size_t lt = text.find('<');
-  if (lt == std::string::npos || text.find('<', lt + 1) != std::string::npos) return std::nullopt;
-  double dist = 0, angle = 0;
-  if (!ReadNumber(text.substr(0, lt), dist) || !ReadNumber(text.substr(lt + 1), angle)) return std::nullopt;
+  if (lt == std::string::npos || text.find('<', lt + 1) != std::string::npos) return {};
+  double dist{}, angle{};
+  if (!ReadNumber(text.substr(0, lt), dist) || !ReadNumber(text.substr(lt + 1), angle)) return {};
   const double a = angle * kPi / 180.0;
   return xu * (dist * std::cos(a)) + yu * (dist * std::sin(a));
 }
@@ -123,8 +126,8 @@ SequenceShortcuts::BindResult SequenceShortcuts::Bind(const std::string& keys, c
   if (keys.size() != 2 || command.empty()) return BindResult::Invalid;
   std::string k;
   for (char c : keys) {
-    if (!std::isalpha(static_cast<unsigned char>(c)) || static_cast<unsigned char>(c) > 127) return BindResult::Invalid;
-    k.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(c))));
+    if (!IsAsciiLetter(c)) return BindResult::Invalid;
+    k.push_back(UpperAscii(c));
   }
   auto it = bindings_.find(k);
   if (it == bindings_.end()) {
@@ -140,14 +143,14 @@ SequenceShortcuts::BindResult SequenceShortcuts::Bind(const std::string& keys, c
 bool SequenceShortcuts::Unbind(const std::string& keys) {
   if (keys.size() != 2) return false;
   std::string k;
-  for (char c : keys) k.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(c))));
+  for (char c : keys) k.push_back(UpperAscii(c));
   return bindings_.erase(k) > 0;
 }
 
 std::string SequenceShortcuts::CommandFor(const std::string& keys) const {
   if (keys.size() != 2) return "";
   std::string k;
-  for (char c : keys) k.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(c))));
+  for (char c : keys) k.push_back(UpperAscii(c));
   auto it = bindings_.find(k);
   return it == bindings_.end() ? "" : it->second;
 }
@@ -160,11 +163,11 @@ bool SequenceShortcuts::SetTimeoutMs(int ms) {
 
 SequenceShortcuts::KeyResult SequenceShortcuts::Press(char key, long long time_ms) {
   KeyResult r;
-  if (!std::isalpha(static_cast<unsigned char>(key)) || static_cast<unsigned char>(key) > 127) {
+  if (!IsAsciiLetter(key)) {
     pending_ = false;
     return r;
   }
-  const char k = static_cast<char>(std::toupper(static_cast<unsigned char>(key)));
+  const char k = UpperAscii(key);
   if (pending_ && time_ms - first_time_ > timeout_ms_) pending_ = false;
   if (pending_) {
     pending_ = false;
@@ -219,8 +222,7 @@ void PromptHistory::Add(const std::string& text) {
 }
 
 std::vector<std::string> PromptHistory::Last(int n) const {
-  if (n <= 0) return {};
-  const size_t take = std::min(lines_.size(), static_cast<size_t>(n));
+  const size_t take = std::min(lines_.size(), static_cast<size_t>(std::max(n, 0)));
   return std::vector<std::string>(lines_.end() - static_cast<std::ptrdiff_t>(take), lines_.end());
 }
 
@@ -243,7 +245,7 @@ bool CrosshairSize::SetPercent(int p) {
 }
 
 std::optional<CrosshairArms> CrosshairSize::Arms(double cx, double cy, double w, double h) const {
-  if (!(w > 0.0) || !(h > 0.0) || !std::isfinite(w) || !std::isfinite(h) || !std::isfinite(cx) || !std::isfinite(cy)) return std::nullopt;
+  if (!(w > 0.0) || !(h > 0.0) || !std::isfinite(w) || !std::isfinite(h) || !std::isfinite(cx) || !std::isfinite(cy)) return {};
   CrosshairArms a;
   a.hy = cy;
   a.vx = cx;
@@ -302,7 +304,7 @@ std::vector<int> SelectionSets::Members(const std::string& name) const {
 
 std::optional<int> SelectionSets::Recall(SelectionModel& model, const std::string& name) const {
   auto it = sets_.find(Trim(name));
-  if (it == sets_.end()) return std::nullopt;
+  if (it == sets_.end()) return {};
   model.Clear();
   return model.Pick(std::vector<int>(it->second.begin(), it->second.end()));
 }
@@ -310,31 +312,31 @@ std::optional<int> SelectionSets::Recall(SelectionModel& model, const std::strin
 // ---------------------------------------------------------------------------------------------------------------------------------
 std::optional<Point3d> PolarPoint(const std::string& text, const Point3d& from, const Vector3d& x_dir, const Vector3d& y_dir) {
   Vector3d xu, yu;
-  if (!FinitePoint(from) || !UnitVectors(x_dir, y_dir, xu, yu)) return std::nullopt;
+  if (!FinitePoint(from) || !UnitVectors(x_dir, y_dir, xu, yu)) return {};
   const std::optional<Vector3d> off = PolarOffset(text, xu, yu);
-  if (!off) return std::nullopt;
+  if (!off) return {};
   return from + *off;
 }
 
 std::optional<Point3d> SnapFromReference(const Point3d& reference, const std::string& offset, const Vector3d& x_dir, const Vector3d& y_dir) {
   Vector3d xu, yu;
-  if (!FinitePoint(reference) || !UnitVectors(x_dir, y_dir, xu, yu)) return std::nullopt;
+  if (!FinitePoint(reference) || !UnitVectors(x_dir, y_dir, xu, yu)) return {};
   if (offset.find('<') != std::string::npos) {
     const std::optional<Vector3d> off = PolarOffset(offset, xu, yu);
-    if (!off) return std::nullopt;
+    if (!off) return {};
     return reference + *off;
   }
   std::vector<double> parts;
   size_t start = 0;
   while (true) {
     const size_t comma = offset.find(',', start);
-    double v = 0;
-    if (!ReadNumber(offset.substr(start, comma == std::string::npos ? std::string::npos : comma - start), v)) return std::nullopt;
+    double v{};
+    if (!ReadNumber(offset.substr(start, comma == std::string::npos ? std::string::npos : comma - start), v)) return {};
     parts.push_back(v);
     if (comma == std::string::npos) break;
     start = comma + 1;
   }
-  if (parts.size() < 2 || parts.size() > 3) return std::nullopt;
+  if (parts.size() < 2 || parts.size() > 3) return {};
   const Vector3d zu = ON_CrossProduct(xu, yu);
   Vector3d off = xu * parts[0] + yu * parts[1];
   if (parts.size() == 3) off += zu * parts[2];
@@ -343,7 +345,7 @@ std::optional<Point3d> SnapFromReference(const Point3d& reference, const std::st
 
 std::optional<Point3d> OrthoConstrain(const Point3d& base, const Point3d& cursor, const Vector3d& right, const Vector3d& up) {
   Vector3d ru, uu;
-  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return std::nullopt;
+  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return {};
   const Vector3d d = cursor - base;
   const double a = d * ru, b = d * uu;
   if (std::fabs(a) >= std::fabs(b)) return base + ru * a;
@@ -373,7 +375,7 @@ bool ValidCamera(const ViewCamera& v, Vector3d& back, Vector3d& up_unit, double&
 std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
   Vector3d back, up;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || !std::isfinite(degrees)) return std::nullopt;
+  if (!ValidCamera(v, back, up, dist) || !std::isfinite(degrees)) return {};
   const double a = degrees * kPi / 180.0;
   ViewCamera r = v;
   const Vector3d rolled = up * std::cos(a) + ON_CrossProduct(back, up) * std::sin(a);
@@ -384,9 +386,9 @@ std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
 std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
   Vector3d back, up;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || !std::isfinite(distance)) return std::nullopt;
+  if (!ValidCamera(v, back, up, dist) || !std::isfinite(distance)) return {};
   const double nd = dist - distance;
-  if (!(nd > 0.0)) return std::nullopt;
+  if (!(nd > 0.0)) return {};
   ViewCamera r = v;
   r.eye = v.target + back * nd;
   if (v.orthographic) r.ortho_half_height = v.ortho_half_height * nd / dist;
@@ -396,7 +398,7 @@ std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
 std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
   Vector3d back, up;
   double dist;
-  if (!ValidCamera(v, back, up, dist)) return std::nullopt;
+  if (!ValidCamera(v, back, up, dist)) return {};
   const double half_tan = std::tan(0.5 * v.fov_degrees * kPi / 180.0);
   ViewCamera r = v;
   if (v.orthographic) {
@@ -412,11 +414,11 @@ std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
 std::optional<ViewCamera> FrameAllBoxes(const ViewCamera& v, const std::vector<Box3>& boxes) {
   Vector3d back, up;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || boxes.empty()) return std::nullopt;
+  if (!ValidCamera(v, back, up, dist) || boxes.empty()) return {};
   Box3 u = boxes[0];
   for (const Box3& b : boxes) {
-    if (!(b.min_x <= b.max_x && b.min_y <= b.max_y && b.min_z <= b.max_z)) return std::nullopt;
-    if (!std::isfinite(b.min_x + b.max_x + b.min_y + b.max_y + b.min_z + b.max_z)) return std::nullopt;
+    if (!(b.min_x <= b.max_x && b.min_y <= b.max_y && b.min_z <= b.max_z)) return {};
+    for (double x : {b.min_x, b.max_x, b.min_y, b.max_y, b.min_z, b.max_z}) if (!std::isfinite(x)) return {};
     u.min_x = std::min(u.min_x, b.min_x);
     u.min_y = std::min(u.min_y, b.min_y);
     u.min_z = std::min(u.min_z, b.min_z);
@@ -426,7 +428,7 @@ std::optional<ViewCamera> FrameAllBoxes(const ViewCamera& v, const std::vector<B
   }
   const double dx = u.max_x - u.min_x, dy = u.max_y - u.min_y, dz = u.max_z - u.min_z;
   const double radius = 0.5 * std::sqrt(dx * dx + dy * dy + dz * dz);
-  if (!(radius > 0.0)) return std::nullopt;
+  if (!(radius > 0.0)) return {};
   ViewCamera r = v;
   r.target = Point3d(0.5 * (u.min_x + u.max_x), 0.5 * (u.min_y + u.max_y), 0.5 * (u.min_z + u.max_z));
   if (v.orthographic) {
@@ -440,14 +442,14 @@ std::optional<ViewCamera> FrameAllBoxes(const ViewCamera& v, const std::vector<B
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 std::optional<ScreenCalibration> ScreenCalibration::FromMeasurement(double drawn_px, double measured_mm) {
-  if (!(drawn_px > 0.0) || !(measured_mm > 0.0) || !std::isfinite(drawn_px) || !std::isfinite(measured_mm)) return std::nullopt;
+  if (!(drawn_px > 0.0) || !(measured_mm > 0.0) || !std::isfinite(drawn_px) || !std::isfinite(measured_mm)) return {};
   ScreenCalibration c;
   c.ppi_ = drawn_px / (measured_mm / 25.4);
   return c;
 }
 
 std::optional<ScreenCalibration> ScreenCalibration::FromDiagonal(int width_px, int height_px, double diagonal_inches) {
-  if (width_px <= 0 || height_px <= 0 || !(diagonal_inches > 0.0) || !std::isfinite(diagonal_inches)) return std::nullopt;
+  if (width_px <= 0 || height_px <= 0 || !(diagonal_inches > 0.0) || !std::isfinite(diagonal_inches)) return {};
   ScreenCalibration c;
   c.ppi_ = std::sqrt(static_cast<double>(width_px) * width_px + static_cast<double>(height_px) * height_px) / diagonal_inches;
   return c;
@@ -455,16 +457,13 @@ std::optional<ScreenCalibration> ScreenCalibration::FromDiagonal(int width_px, i
 
 std::optional<double> ScreenCalibration::ModelWidthAtOneToOne(UnitSystem unit, double viewport_px) const {
   const double m = MetersPerUnit(unit);
-  if (!(m > 0.0) || !(viewport_px >= 0.0) || !std::isfinite(viewport_px)) return std::nullopt;
+  if (!(m > 0.0) || !(viewport_px >= 0.0) || !std::isfinite(viewport_px)) return {};
   return viewport_px * (0.0254 / ppi_) / m;
 }
 
 std::string ScreenCalibration::ToText() const {
   char buf[64];
-  for (int digits = 15; digits <= 17; ++digits) {
-    std::snprintf(buf, sizeof buf, "%.*g", digits, ppi_);
-    if (std::strtod(buf, nullptr) == ppi_) break;
-  }
+  std::snprintf(buf, sizeof buf, "%.17g", ppi_);   // 17 significant digits always read back to the same number
   return std::string("screen_pixels_per_inch=") + buf + "\n";
 }
 

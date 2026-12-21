@@ -112,6 +112,13 @@ D8_EXTRA_TEST(Sq16UxTwoLetterShortcuts) {
   bool refused = true;
   for (const char* b : bad) refused = refused && q.Bind(b, "x") == R::Invalid;
   d8test::Check(refused && q.Bind("QQ", "") == R::Invalid && q.Size() == 2, "anything but exactly two ASCII letters is invalid, so is an empty command; nothing is added");
+  // The ends of the alphabet and the characters next to them in ASCII.
+  d8test::Check(q.Bind("aZ", "edge.az") == R::Bound && q.CommandFor("AZ") == "edge.az" && q.CommandFor("az") == "edge.az" && q.Bind("za", "edge.za") == R::Bound && q.CommandFor("ZA") == "edge.za", "a and Z, z and A are letters");
+  d8test::Check(q.Bind("@A", "x") == R::Invalid && q.Bind("A@", "x") == R::Invalid && q.Bind("[A", "x") == R::Invalid && q.Bind("A[", "x") == R::Invalid && q.Bind("`a", "x") == R::Invalid && q.Bind("a`", "x") == R::Invalid &&
+                    q.Bind("{a", "x") == R::Invalid && q.Bind("a{", "x") == R::Invalid, "@ [ ` and { are not letters");
+  d8test::Check(q.Press('a', 100000).status == S::Pending && q.Press('z', 100010).status == S::Run && q.Press('Z', 100100).status == S::Pending && q.Press('a', 100110).status == S::Run, "the keys a, z and Z, a type those sequences");
+  d8test::Check(q.Press('@', 100200).status == S::NoMatch && q.Press('[', 100210).status == S::NoMatch && q.Press('`', 100220).status == S::NoMatch && q.Press('{', 100230).status == S::NoMatch && !q.IsPending(), "@ [ ` and { start nothing");
+  d8test::Check(q.Unbind("AZ") && q.Unbind("za") && q.Size() == 2, "the two edge sequences are removed again");
   d8test::Check(q.ToText() == "DI=dimension\nWA=wall.draw\n", "the text lists the upper-case sequences sorted");
 
   // Typing: W then A runs the command.
@@ -246,6 +253,9 @@ D8_EXTRA_TEST(Sq16UxCrosshairSizePercent) {
   c.SetPercent(20);
   a = c.Arms(100, 500, 800, 600);
   d8test::Check(a && std::fabs(a->hx0 - 20) < 1e-9 && std::fabs(a->hx1 - 180) < 1e-9 && std::fabs(a->vy0 - 440) < 1e-9 && std::fabs(a->vy1 - 560) < 1e-9, "20 percent at (100, 500): x from 20 to 180, y from 440 to 560 (not moved to keep it centred)");
+  c.SetPercent(20);
+  a = c.Arms(10, 590, 800, 600);
+  d8test::Check(a && std::fabs(a->hx0 + 70) < 1e-9 && std::fabs(a->hx1 - 90) < 1e-9 && std::fabs(a->vy0 - 530) < 1e-9 && std::fabs(a->vy1 - 650) < 1e-9, "20 percent at (10, 590) reaches outside the viewport: x from -70 to 90, y from 530 to 650 (not clipped)");
   c.SetPercent(99);
   a = c.Arms(400, 300, 800, 600);
   d8test::Check(a && std::fabs(a->hx0 - 4) < 1e-9 && std::fabs(a->hx1 - 796) < 1e-9 && std::fabs(a->vy0 - 3) < 1e-9 && std::fabs(a->vy1 - 597) < 1e-9, "99 percent still stops short of the edges: x from 4 to 796, y from 3 to 597");
@@ -313,7 +323,7 @@ D8_EXTRA_TEST(Sq16UxSelectionSetRecall) {
   m.SetRevealHidden(false);
 
   // Names: blanks around are removed, empty names refused, sorted listing, replace, remove.
-  d8test::Check(!sets.Store("", {1}) && !sets.Store("   ", {1}), "an empty or blank name is refused");
+  d8test::Check(!sets.Store("", {1}) && !sets.Store("   ", {1}) && !sets.Store("\t \n", {1}) && sets.Store("\tB2\n", {1}) && sets.Has("B2") && sets.Remove("B2"), "an empty or blank name (also tabs and line breaks) is refused; tabs and line breaks around a name are removed");
   d8test::Check(sets.Store("  B  ", {6, 2, 4}) && sets.Has("B") && sets.Members("B") == std::vector<int>({2, 4, 6}), "a name with blanks around is stored without them; members are listed ascending");
   sets.Store("a", {});
   d8test::Check(sets.Names() == std::vector<std::string>({"B", "a", "walls"}), "names are listed sorted (B before a before walls)");
@@ -338,6 +348,7 @@ D8_EXTRA_TEST(Sq16UxPolarCoordinateEntry) {
   d8test::Check(NearP(PolarPoint("0<45", from), 1, 2, 3) && NearP(PolarPoint("2.5<0", from), 3.5, 2, 3), "distance 0 stays put; 2.5 is a decimal distance");
   d8test::Check(NearP(PolarPoint(" 10 < 90 ", from), 1, 12, 3) && NearP(PolarPoint("1e1<9e1", from), 1, 12, 3) && NearP(PolarPoint("+10<+90", from), 1, 12, 3), "blanks around the parts, exponents and plus signs are read");
 
+  d8test::Check(NearP(PolarPoint("\t10\t<\t90\n", from), 1, 12, 3) && NearP(PolarPoint("\n 10<90 \r\n", from), 1, 12, 3), "tabs and line breaks around the parts are blanks too");
   const char* bad[] = {"", "10", "<30", "10<", "10<30<40", "a<30", "10<b", "10,30", "nan<30", "inf<30", "10<nan", "10<inf", "0x10<0", "10<30deg", "1 0<30", "<", "10<<30", "--10<30", "1e999<30"};
   bool refused = true;
   for (const char* b : bad) refused = refused && !PolarPoint(b, from);
@@ -377,7 +388,8 @@ D8_EXTRA_TEST(Sq16UxFromSnapOffset) {
   d8test::Check(NearP(SnapFromReference(ref, "1,1,1", Vector3d(1, 0, 0), Vector3d(0, -1, 0)), 2, 1, 2), "in a plane with y down the world, z is down too: 1,1,1 gives (2, 1, 2)");
   d8test::Check(NearP(SnapFromReference(ref, "2,0,0", Vector3d(4, 0, 0), Vector3d(0, 9, 0)), 3, 2, 3), "axes of other lengths count as directions only");
 
-  const char* bad[] = {"", "4", "4,5,6,7", "4,,6", "a,b", ",", "4,5,", ",4,5", "4;5", "4<", "4,5<30", "<30", "nan,1", "1,inf", "0x1,2", "1 2,3", "10<30<5"};
+  d8test::Check(NearP(SnapFromReference(ref, "0,2,0", Vector3d(4, 0, 0), Vector3d(0, 9, 0)), 1, 4, 3) && NearP(SnapFromReference(ref, "0,0,2", Vector3d(4, 0, 0), Vector3d(0, 9, 0)), 1, 2, 5), "axes of length 4 and 9: 0,2,0 moves 2 along y and 0,0,2 moves 2 along z");
+  const char* bad[] = {"1e999,1", "1,1e999", "", "4", "4,5,6,7", "4,,6", "a,b", ",", "4,5,", ",4,5", "4;5", "4<", "4,5<30", "<30", "nan,1", "1,inf", "0x1,2", "1 2,3", "10<30<5"};
   bool refused = true;
   for (const char* b : bad) refused = refused && !SnapFromReference(ref, b);
   d8test::Check(refused, "one number, four numbers, empty parts, letters, a mixed form and non-finite numbers are refused");
