@@ -380,12 +380,14 @@ D8_EXTRA_TEST(Sq17SplDflowCube) {
   }
   struct Cl { long long n; int vertices; };
   for (const Cl& w : {Cl{1, 8}, Cl{0, 8}, Cl{-5, 8}, Cl{150, 400}}) {
-    Graph g;
-    Node* cube = g.Add("Cube", 0, 0);
-    Type(cube, 1, I(w.n)); Type(cube, 2, I(2)); Type(cube, 3, I(2));
-    Solve(g);
-    const Value m = Item(*cube, 0);
-    Chk(m.mesh && m.mesh->VertexCount() == w.vertices, "Vertices X " + std::to_string(w.n) + " with 2 x 2 points in the other two directions gives " + std::to_string(w.vertices) + " vertices (limits 2 and 100) (got " + std::to_string(m.mesh ? m.mesh->VertexCount() : -1) + ")");
+    for (int axis = 0; axis < 3; ++axis) {
+      Graph g;
+      Node* cube = g.Add("Cube", 0, 0);
+      for (int k = 0; k < 3; ++k) Type(cube, 1 + k, I(k == axis ? w.n : 2));
+      Solve(g);
+      const Value m = Item(*cube, 0);
+      Chk(m.mesh && m.mesh->VertexCount() == w.vertices, std::string("Vertices ") + "XYZ"[axis] + " " + std::to_string(w.n) + " with 2 points in the other two directions gives " + std::to_string(w.vertices) + " vertices (limits 2 and 100) (got " + std::to_string(m.mesh ? m.mesh->VertexCount() : -1) + ")");
+    }
   }
 }
 
