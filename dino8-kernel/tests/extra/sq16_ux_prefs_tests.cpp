@@ -99,6 +99,62 @@ D8_EXTRA_TEST(Sq16UxGridThickEveryNLines) {
     d8test::Check(!DisplayColours::FromText(too_big, c) && !DisplayColours::FromText(zero, c) && c.ThickEvery() == 9, "saved text with 101 or 0 is refused and the target is left alone");
     d8test::Check(DisplayColours::FromText(hundred, c) && c.ThickEvery() == 100, "saved text with 100 is accepted");
   }
+  // The whole saved text: the defaults written out line by line (hand-written fixture), every line needed, nothing repeated or unknown, numbers as digits only.
+  const DisplayColours defaults;
+  const std::string default_text = "colour.background=#F0F0F0\ncolour.grid_thick=#808080\ncolour.grid_thin=#C8C8C8\ncolour.locked=#969696\ncolour.selection=#FFA500\ncolour.grip_unselected=#0000FF\n"
+                                   "colour.grip_hover=#FF8000\ncolour.grip_selected=#FF0000\ngrid.thick_every=5\nselection.translucent=0\nselection.opacity=50\n";
+  d8test::Check(defaults.ToText() == default_text, "a new set of display colours is saved as the 11 default lines, spacing 5, translucent 0, opacity 50");
+  DisplayColours custom;
+  custom.SetBackground(Rgb{1, 2, 3});
+  custom.SetThickGridLine(Rgb{4, 5, 6});
+  custom.SetThinGridLine(Rgb{7, 8, 9});
+  custom.SetLockedObject(Rgb{10, 11, 12});
+  custom.SetSelectionColour(Rgb{13, 14, 15});
+  custom.SetGrip(GripState::Unselected, Rgb{16, 17, 18});
+  custom.SetGrip(GripState::Hover, Rgb{19, 20, 21});
+  custom.SetGrip(GripState::Selected, Rgb{22, 23, 24});
+  custom.SetThickEvery(12);
+  custom.SetSelectionTranslucent(true);
+  d8test::Check(custom.SetSelectionOpacity(30) && custom.SelectionOpacity() == 30 && custom.SetSelectionOpacity(0) && custom.SelectionOpacity() == 0 && custom.SetSelectionOpacity(100) && custom.SelectionOpacity() == 100 && !custom.SetSelectionOpacity(101) && !custom.SetSelectionOpacity(-1) &&
+                    custom.SelectionOpacity() == 100 && custom.SetSelectionOpacity(30), "the selection opacity is 0 to 100; 101 and -1 are refused and leave it");
+  DisplayColours cback;
+  const bool cread = DisplayColours::FromText(custom.ToText(), cback);
+  d8test::Check(cread && cback.Background() == Rgb{1, 2, 3} && cback.ThickGridLine() == Rgb{4, 5, 6} && cback.ThinGridLine() == Rgb{7, 8, 9} && cback.LockedObject() == Rgb{10, 11, 12} && cback.SelectionColour() == Rgb{13, 14, 15} && cback.Grip(GripState::Unselected) == Rgb{16, 17, 18} &&
+                    cback.Grip(GripState::Hover) == Rgb{19, 20, 21} && cback.Grip(GripState::Selected) == Rgb{22, 23, 24} && cback.ThickEvery() == 12 && cback.SelectionTranslucent() && cback.SelectionOpacity() == 30,
+                "all 8 colours, the spacing 12, translucent on and opacity 30 read back one by one");
+  // Each line removed in turn, or written twice, or an unknown line added: refused, the target is left alone.
+  std::vector<std::string> dlines;
+  for (size_t b = 0; b < default_text.size();) {
+    const size_t e = default_text.find('\n', b);
+    dlines.push_back(default_text.substr(b, e - b));
+    b = e + 1;
+  }
+  bool lines_ok = dlines.size() == 11;
+  DisplayColours target;
+  target.SetThickEvery(33);
+  for (size_t drop = 0; lines_ok && drop < dlines.size(); ++drop) {
+    std::string without, twice;
+    for (size_t i = 0; i < dlines.size(); ++i) {
+      if (i != drop) without += dlines[i] + "\n";
+      twice += dlines[i] + "\n" + (i == drop ? dlines[i] + "\n" : "");
+    }
+    lines_ok = lines_ok && !DisplayColours::FromText(without, target) && !DisplayColours::FromText(twice, target) && target.ThickEvery() == 33;
+  }
+  d8test::Check(lines_ok, "saved text with any one of the 11 lines missing, or any one written twice, is refused and the target keeps its spacing");
+  d8test::Check(!DisplayColours::FromText(default_text + "colour.extra=#000000\n", target) && !DisplayColours::FromText(default_text + "no equals sign\n", target) && target.ThickEvery() == 33, "an unknown line or a line without = is refused");
+  auto with = [&](const std::string& key, const std::string& value) {
+    std::string s;
+    for (const std::string& l : dlines) s += (l.rfind(key + "=", 0) == 0 ? key + "=" + value : l) + "\n";
+    return s;
+  };
+  d8test::Check(!DisplayColours::FromText(with("grid.thick_every", "1x"), target) && !DisplayColours::FromText(with("grid.thick_every", ""), target) && !DisplayColours::FromText(with("grid.thick_every", "-5"), target) && !DisplayColours::FromText(with("grid.thick_every", "0000000005"), target) &&
+                    !DisplayColours::FromText(with("selection.opacity", "101"), target) && !DisplayColours::FromText(with("selection.opacity", "x"), target) && !DisplayColours::FromText(with("selection.translucent", "2"), target) && !DisplayColours::FromText(with("colour.locked", "#12345"), target) &&
+                    !DisplayColours::FromText(with("colour.locked", "red"), target) && target.ThickEvery() == 33,
+                "numbers with letters, a sign, nothing or 10 digits, an opacity of 101, a translucent flag of 2 and bad colours are refused");
+  DisplayColours lim;
+  d8test::Check(DisplayColours::FromText(with("selection.opacity", "0"), lim) && lim.SelectionOpacity() == 0 && DisplayColours::FromText(with("selection.opacity", "100"), lim) && lim.SelectionOpacity() == 100 && DisplayColours::FromText(with("grid.thick_every", "000000007"), lim) && lim.ThickEvery() == 7 &&
+                    DisplayColours::FromText("  colour.background  =  #F0F0F0  \n" + default_text.substr(default_text.find('\n') + 1), lim) && lim.ThickEvery() == 5,
+                "opacity 0 and 100, 9 digits (000000007) and blanks around a key and value are accepted");
   // The other saved display settings do not disturb the spacing: with the translucent selection on, the text still reads back with the default spacing 5.
   DisplayColours tr_on;
   tr_on.SetSelectionTranslucent(true);
@@ -174,6 +230,7 @@ D8_EXTRA_TEST(Sq16UxRecentListItemCount) {
   cnt.SetCapacity(6);
   d8test::Check(RecentFileList::FromText("  recent_capacity  =  12  \n", cnt) && cnt.Capacity() == 12 && RecentFileList::FromText("recent_capacity=+5\n", cnt) && cnt.Capacity() == 5 && RecentFileList::FromText("recent_capacity=000000007\n", cnt) && cnt.Capacity() == 7,
                 "a count with blanks around it, with a plus sign and with 9 digits (000000007) is read");
+  d8test::Check(RecentFileList::FromText("a line without an equals sign\nrecent_capacity=3\nrecent=/q\n", cnt) && cnt.Capacity() == 3 && cnt.Entries() == std::vector<std::string>({"/q"}), "a line without = before the count is skipped");
   cnt.SetCapacity(6);
   d8test::Check(!RecentFileList::FromText("recent_capacity=\n", cnt) && !RecentFileList::FromText("recent_capacity=-\n", cnt) && !RecentFileList::FromText("recent_capacity=+\n", cnt) && !RecentFileList::FromText("recent_capacity=12x\n", cnt) &&
                     !RecentFileList::FromText("recent_capacity=1 2\n", cnt) && !RecentFileList::FromText("recent_capacity=0000000007\n", cnt) && !RecentFileList::FromText("recent_capacity=x5\n", cnt) && cnt.Capacity() == 6,
