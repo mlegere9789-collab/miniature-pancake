@@ -75,7 +75,7 @@ bool Throws(F&& f) {
 // Clause list: (1) a closed planar profile extruded by h is a closed solid of volume area x h (L shape of area 6 by 2.5: 15; square 2 by 3: 12) and a negative direction gives the same
 // volume below the profile plane; (2) pushing the top of a 4 x 3 x 2 box out by 5 gives 84, 10 faces and the new top at z = 7; (3) pulling it in by 1 gives 12, 6 faces and the top at z = 1;
 // (4) repeating: a push of 2 then of 3 on the new top equals one push of 5 (84); a push of 5 followed by a pull of 4 equals a push of 1 (volume 36); (5) on a non-box solid (a regular
-// triangular prism of inradius 1, height 4) a side face of area 2 sqrt 3 x 4 pushed by 0.5 adds 4 sqrt 3 = 6.928; (6) pulling a side face of the triangular prism by 0.3 removes the trapezoid slab 4 (2 sqrt 3 d - d^2 / sqrt 3), its neighbours being oblique; (7) a zero or non-finite distance and a face index out of range are
+// triangular prism of inradius 1, height 4) a side face of area 2 sqrt 3 x 4 pushed by 0.5 adds 4 sqrt 3 = 6.928; (6) pulling a side face of the triangular prism by 0.3 removes the trapezoid slab 4 (2 sqrt 3 d - d^2 / sqrt 3), its neighbours being oblique; (7) the first face of a box and the triangular caps of the prism (three corners) can be pushed and pulled; (8) a zero or non-finite distance and a face index out of range are
 // refused, and so is a pull deeper than the solid.
 D8_EXTRA_TEST(Sq15PressPullExtrudesProfilesAndMovesPlanarFaces) {
   using dino8::kernel::NurbsCurve;
@@ -144,6 +144,28 @@ D8_EXTRA_TEST(Sq15PressPullExtrudesProfilesAndMovesPlanarFaces) {
     d8test::Check(side >= 0 && std::abs(PolyVolume(pulled) - (3.0 * std::sqrt(3.0) * H - removed)) < 1e-9, W("triangular prism side pulled by 0.3: volume %.6f (closed form, trapezoid slab)", 3.0 * std::sqrt(3.0) * H - removed));
     const int moved = FaceWithNormal(pulled, Vector3d(0, -1, 0), 1.0 - d);
     d8test::Check(moved >= 0, "the pulled face now lies on the plane y = -(1 - 0.3)");
+  }
+  {
+    // the first face of the solid (index 0, whatever its direction) and the triangular caps of the prism (faces of 3 corners): a push adds the slab face area x distance, a pull removes it.
+    const auto faces = box.PlanarFaces();
+    double area0 = 0;
+    for (size_t i = 1; i + 1 < faces[0].loop.size(); ++i) area0 += 0.5 * ON_CrossProduct(faces[0].loop[i] - faces[0].loop[0], faces[0].loop[i + 1] - faces[0].loop[0]).Length();
+    const Brep up0 = dino8::kernel::PushPullFace(box, 0, 1.0), dn0 = dino8::kernel::PushPullFace(box, 0, -0.5);
+    d8test::Check(area0 > 0 && std::abs(PolyVolume(up0) - (24.0 + area0 * 1.0)) < 1e-9 && std::abs(PolyVolume(dn0) - (24.0 - area0 * 0.5)) < 1e-9,
+                  W("face 0 (area %.1f): pushed by 1 adds its area, pulled by 0.5 removes half of it (volumes %.6f and %.6f)", area0, PolyVolume(up0), PolyVolume(dn0)));
+    const double R = 2.0, H = 4.0;
+    std::vector<Point3d> pts;
+    for (int k = 0; k < 3; ++k) {
+      const double a = 2.0 * 3.14159265358979323846 * k / 3.0 + 3.14159265358979323846 / 2.0;
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), 0.0));
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), H));
+    }
+    const Brep prism = dino8::kernel::ExactConvexHull(pts);
+    const int cap = FaceWithNormal(prism, Vector3d(0, 0, 1), H);
+    const double cap_area = 3.0 * std::sqrt(3.0), whole = cap_area * H;
+    d8test::Check(cap >= 0 && prism.PlanarFaces()[static_cast<size_t>(cap)].loop.size() == 3 && std::abs(PolyVolume(dino8::kernel::PushPullFace(prism, cap, 1.0)) - (whole + cap_area)) < 1e-9 &&
+                      std::abs(PolyVolume(dino8::kernel::PushPullFace(prism, cap, -1.0)) - (whole - cap_area)) < 1e-9,
+                  "the triangular cap (3 corners) of the prism pushed by 1 adds 3 sqrt 3 and pulled by 1 removes it");
   }
   d8test::Check(ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, 0.0); }, "nonzero, finite") && ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, std::nan("")); }, "nonzero, finite") &&
                     ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, INFINITY); }, "nonzero, finite"),
