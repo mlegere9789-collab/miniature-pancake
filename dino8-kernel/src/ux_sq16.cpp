@@ -75,7 +75,7 @@ bool FiniteVector(const Vector3d& p) { return std::isfinite(p.x) && std::isfinit
 // The offset of "distance<angle" in the plane; nullopt for any other text.
 std::optional<Vector3d> PolarOffset(const std::string& text, const Vector3d& xu, const Vector3d& yu) {
   const size_t lt = text.find('<');
-  if (lt == std::string::npos || text.find('<', lt + 1) != std::string::npos) return {};
+  if (lt == std::string::npos) return {};   // a second '<' ends up in the angle text, which ReadNumber refuses
   double dist{}, angle{};
   if (!ReadNumber(text.substr(0, lt), dist) || !ReadNumber(text.substr(lt + 1), angle)) return {};
   const double a = angle * kPi / 180.0;

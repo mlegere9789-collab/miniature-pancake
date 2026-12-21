@@ -218,6 +218,8 @@ D8_EXTRA_TEST(Sq16UxDarkThemeColours) {
   d8test::Check(light_text, "and light text (luminance above 0.5)");
   d8test::Check(text_ok, "text reaches 4.5:1 on its background on every surface");
   d8test::Check(border_ok, "borders reach 3:1 on their background on every surface");
+  const Theme high = Theme::FromPreset(ThemePreset::HighContrast);
+  d8test::Check(dark.ToText() != high.ToText() && dark.ToText() != light.ToText() && dark.Colours(Surface::Panel).background != high.Colours(Surface::Panel).background, "the dark theme is its own preset: not the high-contrast one and not the light one");
   d8test::Check(differs && lighter_than_light, "the light theme is the opposite: different, and at least 0.3 brighter on every surface");
   d8test::Check(dark.ContrastShortfalls(4.5, 3.0).empty() && light.Colours(Surface::Canvas).text != light.Colours(Surface::Canvas).background, "the built-in checker agrees that the dark theme passes AA");
 
@@ -273,6 +275,7 @@ D8_EXTRA_TEST(Sq16UxSliderLowerAndUpperBounds) {
   d8test::Check(s.SetFromText("0") && s.ValueUnits() == 0 && s.SetFromText("+3.1") && s.ValueUnits() == 310, "values inside the range are taken");
 
   d8test::Check(s.SetFromText("7.2500") && s.ValueUnits() == 725 && s.SetFromText("-2.50") && s.ValueUnits() == -250 && !s.SetFromText("7.2501"), "trailing zeros beyond the decimals are no extra precision: 7.2500 is 7.25, 7.2501 is refused");
+  d8test::Check(!s.SetFromText("1.005") && !s.SetFromText("-1.005") && !s.SetFromText("0.001") && s.ValueUnits() == -250 && s.SetFromText("1.000") && s.ValueUnits() == 100, "a value that needs a third decimal (1.005, -1.005, 0.001) is refused although it lies inside the range; 1.000 is 1.00");
   const long long before = s.ValueUnits();
   const char* junk[] = {"", " ", "abc", "-", "+", ".", "1..2", "1.5x", "1,5", "--1", "1e1", "0x10", "1 2"};
   bool junk_refused = true;
