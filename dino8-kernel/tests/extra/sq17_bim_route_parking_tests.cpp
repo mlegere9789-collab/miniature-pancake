@@ -22,7 +22,7 @@ const double kPi = 3.14159265358979323846;
 // and no smaller size exists: infeasible; Q 0.0: velocity 0 < 0.5: infeasible.
 D8_EXTRA_TEST(Sq17RouteResizeReportsChanges) {
   using namespace dino8::kernel::sq13bim;
-  const std::vector<double> en = {0.4, 0.1, 0.125, 0.16, 0.2, 0.25, 0.315, 0.5, 0.63, 0.8};  // unsorted on purpose
+  const std::vector<double> en = {0.5, 0.4, 0.1, 0.125, 0.16, 0.2, 0.25, 0.315, 0.63, 0.8};  // unsorted on purpose, 0.5 first
   const SizeLimits duct{2.0, 6.0, 0.1, 0.8};
   RouteResize r = ResizeRoute({0.5, 0.1, 0.02, 3.0, 5.0}, {0.25, 0.16, 0.2, 0.63, 0.5}, en, duct);
   const double want[5] = {0.4, 0.16, 0.1, 0.8, 0.5};
@@ -40,6 +40,12 @@ D8_EXTRA_TEST(Sq17RouteResizeReportsChanges) {
   d8test::Check(!same.anyChanged && same.infeasible == 0 && same.elements.size() == 2 && !same.elements[0].changed && !same.elements[1].changed, "route resize: a route that already fits is not changed");
   RouteResize stuck = ResizeRoute({5.0, 6.0}, {0.5, 0.63}, en, duct);
   d8test::Check(!stuck.anyChanged && stuck.infeasible == 2 && Near(stuck.elements[0].diameter, 0.5) && Near(stuck.elements[1].diameter, 0.63), "route resize: a route where nothing fits is unchanged with 2 infeasible elements");
+  RouteResize cap = ResizeRoute({0.5}, {0.25}, en, SizeLimits{2.0, 6.0, 0.1, 0.35});
+  d8test::Check(cap.elements.size() == 1 && !cap.elements[0].feasible && Near(cap.elements[0].diameter, 0.25) && cap.infeasible == 1 && !cap.anyChanged, "route resize: a maximum diameter of 0.35 leaves no size for 0.5 m3/s, the duct is kept");
+  RouteResize floor = ResizeRoute({0.5}, {0.25}, en, SizeLimits{2.0, 6.0, 0.5, 0.8});
+  d8test::Check(floor.elements.size() == 1 && floor.elements[0].feasible && Near(floor.elements[0].diameter, 0.5) && floor.anyChanged && Near(floor.elements[0].velocity, 2.5464790894703255, 1e-9), "route resize: a minimum diameter of 0.5 forces 0.5 m (2.5465 m/s)");
+  RouteResize near = ResizeRoute({0.5, 0.5}, {0.4000005, 0.4 + 1e-12}, en, duct);
+  d8test::Check(near.elements.size() == 2 && near.elements[0].changed && Near(near.elements[0].diameter, 0.4) && !near.elements[1].changed && near.anyChanged, "route resize: a diameter 5e-7 off the chosen size is changed, 1e-12 off is rounding noise");
   RouteResize one = ResizeRoute({0.5, 0.1}, {0.4, 0.2}, en, duct);
   d8test::Check(one.anyChanged && !one.elements[0].changed && one.elements[1].changed && Near(one.elements[1].diameter, 0.16), "route resize: one changed element is enough to report a change");
   const std::vector<double> dn = {0.065, 0.016, 0.02, 0.025, 0.032, 0.04, 0.05};
@@ -56,7 +62,7 @@ D8_EXTRA_TEST(Sq17RouteResizeReportsChanges) {
 }
 
 // D8-FORMA-SITE-0013 (narrowed): parking spot counts and parking area are carried on each building and reported in the proposal area metrics.
-// Site 100 x 80 = 8000. B1 40 x 20 footprint: one retail floor and two parking basements: GFA 800 above, 1600 below, 100 spots on 1600 m2. B2 30 x 20: four residential
+// Site 100 x 80 = 8000 (zones: landscape 30 x 20 + 10 x 10 = 700, paving 20 x 10 = 200). B1 40 x 20 footprint: one retail floor and two parking basements: GFA 800 above, 1600 below, 100 spots on 1600 m2. B2 30 x 20: four residential
 // floors 2400, 40 units of 50 m2 and 20 of 80 m2, no parking (0, 0). B3 20 x 20: two office floors and one basement: 800 above, 400 below, 35 spots on 437.5 m2.
 // Totals: 135 spots, 2037.5 m2 of parking; GFA above 4000, below 2000, total 6000; footprint 800 + 600 + 400 = 1800, coverage 0.225; 60 units. The parking area is the stated figure,
 // not the parking floor area (2000). Ratios: 2037.5 / 135 = 15.0925926 m2 per spot, 135 / 60 = 2.25 spots per unit, spots per GFA 135 / 6000 = 0.0225; a zero denominator gives 0.
@@ -83,12 +89,17 @@ D8_EXTRA_TEST(Sq17ParkingCountsInProposalMetrics) {
   b3.parkingSpots = 35;
   b3.parkingArea = 437.5;
   const std::vector<P2> site = rect(0, 0, 100, 80);
-  const Metrics m = ProposalMetrics(site, {b1, b2, b3});
+  const std::vector<Zone> zones = {{"landscape", rect(0, 60, 30, 80)}, {"paving", rect(40, 60, 60, 70)}, {"landscape", rect(70, 60, 80, 70)}};
+  const Metrics m = ProposalMetrics(site, {b1, b2, b3}, zones);
   d8test::Check(m.parkingSpots == 135 && Near(m.parkingArea, 2037.5) && MetricValue(m, "parking_spots") == 135.0 && Near(MetricValue(m, "parking_area"), 2037.5), "parking metrics: 100 + 0 + 35 spots and 1600 + 0 + 437.5 m2 add up to 135 spots and 2037.5 m2, readable under parking_spots and parking_area");
   d8test::Check(Near(m.siteArea, 8000) && Near(m.gfaAbove, 4000) && Near(m.gfaBelow, 2000) && Near(m.gfaTotal, 6000) && Near(m.groundFootprint, 1800) && Near(m.coverage, 0.225) && m.unitCount == 60, "parking metrics: the area program is unaffected (GFA 4000 above, 2000 below, coverage 0.225, 60 units)");
   d8test::Check(Near(m.gfaByFunction.at("parking"), 2000) && !Near(m.parkingArea, m.gfaByFunction.at("parking"), 1.0) && m.gfaByFunction.size() == 4, "parking metrics: the stated parking area (2037.5) is not the parking floor area of the levels (2000)");
   d8test::Check(m.unitsByType.at("1BR") == 40 && m.unitsByType.at("2BR") == 20 && Near(m.unitAreaByType.at("1BR"), 2000) && Near(m.unitAreaByType.at("2BR"), 1600), "parking metrics: unit counts per type are not mixed with parking spots");
   d8test::Check(Near(CustomRatio(m, "parking_area", "parking_spots"), 2037.5 / 135.0) && Near(CustomRatio(m, "parking_spots", "units"), 2.25) && Near(CustomRatio(m, "parking_spots", "gfa"), 0.0225) && CustomRatio(m, "parking_spots", "nothing") == 0.0, "parking metrics: 15.0926 m2 per spot, 2.25 spots per unit, 0.0225 spots per m2 of GFA, and a zero denominator gives 0");
+  d8test::Check(Near(m.zoneAreaByType.at("landscape"), 700.0) && Near(m.zoneAreaByType.at("paving"), 200.0) && m.zoneAreaByType.size() == 2, "parking metrics: zones add up per type (landscape 600 + 100, paving 200)");
+  d8test::Check(Near(MetricValue(m, "gfa"), 6000) && Near(MetricValue(m, "gfa_above"), 4000) && Near(MetricValue(m, "gfa_below"), 2000) && Near(MetricValue(m, "site_area"), 8000) && Near(MetricValue(m, "footprint"), 1800) && Near(MetricValue(m, "coverage"), 0.225) && MetricValue(m, "units") == 60.0 && MetricValue(m, "nothing") == 0.0, "parking metrics: every built-in metric key reads its own figure");
+  const Metrics nosite = ProposalMetrics({}, {b1});
+  d8test::Check(nosite.siteArea == 0.0 && nosite.coverage == 0.0 && nosite.parkingSpots == 100, "parking metrics: without a site the coverage is 0 and the parking is still reported");
   const Metrics swapped = ProposalMetrics(site, {b3, b1, b2});
   d8test::Check(swapped.parkingSpots == 135 && Near(swapped.parkingArea, 2037.5), "parking metrics: the order of the buildings does not matter");
   const Metrics one = ProposalMetrics(site, {b3});

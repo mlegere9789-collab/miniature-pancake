@@ -151,6 +151,9 @@ add_library(dino8_kernel STATIC
   src/sq17_bim_site.cpp
   src/sq17_bim_marks.cpp
   src/sq17_bim_profile.cpp
+  src/sq17_bim_stair.cpp
+  src/sq17_bim_comfort.cpp
+  src/sq17_bim_classify.cpp
   src/ifc_writer.cpp
   src/geom_ops.cpp
   src/units.cpp

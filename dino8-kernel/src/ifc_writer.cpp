@@ -804,11 +804,35 @@ std::string WriteIfcImpl(const IfcModelSpec& m, std::vector<std::string>* report
       }
 
       int pi = 0;
-      for (const IfcPropertySetSpec& ps : e.property_sets) {
+      std::vector<IfcPropertySetSpec> psets = e.property_sets;
+      if ((e.load_bearing || e.exterior) && m.write_property_sets) {
+        if (!e.ifc_class.empty()) {
+          note("element " + IfcString(e.name) + ": a class override has no standard common property set, LoadBearing and IsExternal are not written");
+        } else {
+          const std::string psn = e.kind == IfcElementKind::Wall ? "Pset_WallCommon" : e.kind == IfcElementKind::Slab ? "Pset_SlabCommon" : e.kind == IfcElementKind::Column ? "Pset_ColumnCommon" : "Pset_BeamCommon";
+          auto at = std::find_if(psets.begin(), psets.end(), [&](const IfcPropertySetSpec& s) { return s.name == psn; });
+          if (at == psets.end()) {
+            psets.push_back({psn, {}});
+            at = psets.end() - 1;
+          }
+          auto put = [&](const char* name, bool value) {
+            IfcProperty p;
+            p.name = name;
+            p.is_bool = true;
+            p.boolean = value;
+            auto old = std::find_if(at->properties.begin(), at->properties.end(), [&](const IfcProperty& q) { return q.name == name; });
+            if (old != at->properties.end()) *old = p;
+            else at->properties.push_back(p);
+          };
+          if (e.exterior) put("IsExternal", *e.exterior);
+          if (e.load_bearing) put("LoadBearing", *e.load_bearing);
+        }
+      }
+      for (const IfcPropertySetSpec& ps : psets) {
         if (!m.write_property_sets) break;
         std::vector<int> props;
         for (const IfcProperty& p : ps.properties) {
-          const std::string val = p.is_real ? "IFCREAL(" + IfcReal(p.real) + ")" : "IFCLABEL(" + IfcString(p.text) + ")";
+          const std::string val = p.is_bool ? std::string("IFCBOOLEAN(") + (p.boolean ? ".T." : ".F.") + ")" : p.is_real ? "IFCREAL(" + IfcReal(p.real) + ")" : "IFCLABEL(" + IfcString(p.text) + ")";
           props.push_back(o.Add("IFCPROPERTYSINGLEVALUE(" + IfcString(p.name) + ",$," + val + ",$)"));
         }
         const int pset = o.Add("IFCPROPERTYSET('" + IfcGuid(eseed + "|pset|" + std::to_string(pi)) + "'," + oh + "," + IfcString(ps.name) + ",$," + RefList(props) + ")");

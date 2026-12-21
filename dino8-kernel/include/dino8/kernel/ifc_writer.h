@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -35,6 +36,8 @@ struct IfcProperty {
   std::string text;
   bool is_real = false;
   double real = 0;
+  bool is_bool = false;  // written as IfcBoolean (.T. / .F.) taken from `boolean`; wins over is_real
+  bool boolean = false;
 };
 struct IfcPropertySetSpec {
   std::string name;  // e.g. "Pset_WallCommon"
@@ -101,6 +104,13 @@ struct IfcElementSpec {
   // materials of the layers as one IfcMaterialList instead (what a composite without a layer structure gets), also for a column or beam.
   std::vector<std::pair<std::string, double>> layers;
   bool material_list = false;
+  // Classification of the element: structural function (load-bearing or not) and position (exterior or interior). A value that is set is written as
+  // the IfcBoolean property LoadBearing and IsExternal (in that order of the IFC property set definition: IsExternal first) of the standard common property
+  // set of the element's kind (Pset_WallCommon, Pset_SlabCommon, Pset_ColumnCommon, Pset_BeamCommon); an unset value writes nothing. The properties are added to
+  // a property set of the same name from `property_sets` when there is one (a property of the same name there is replaced), else a new set follows the others. An
+  // element with a class override gets no classification properties (the report says so), and nothing is written when write_property_sets is false.
+  std::optional<bool> load_bearing;
+  std::optional<bool> exterior;
 };
 
 // Georeference of the file. `enabled` false writes nothing of it. IFC4 writes one IfcProjectedCRS and one IfcMapConversion (source = the model context,

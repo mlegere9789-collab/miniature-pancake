@@ -85,6 +85,16 @@ D8_EXTRA_TEST(Sq17CeilingSlopeArrowAndEdgeHeights) {
   p = SlopeFromVertexHeights({{0, 0}, {4, 0}, {0, 3}}, {1.0, 1.4, 1.3}, 1e-9);
   d8test::Check(p.ok && Near(p.a, 0.1) && Near(p.b, 0.1) && Near(p.c, 1.0), "ceiling edge heights: three vertices determine the plane");
   d8test::Check(!SlopeFromVertexHeights({{0, 0}, {4, 0}}, {1, 2}, 1e-9).ok && !SlopeFromVertexHeights(rect4, {1, 2, 3}, 1e-9).ok && !SlopeFromVertexHeights({{0, 0}, {1, 1}, {2, 2}, {3, 3}}, {1, 2, 3, 4}, 1e-9).ok, "ceiling edge heights: two vertices, a missing height or collinear vertices are refused");
+  p = SlopeFromArrow({10, 20}, {13, 24}, 5.0, 5.5);
+  d8test::Check(p.ok && Near(p.Gradient(), 0.1) && Near(p.HeightAt(10, 20), 5.0) && Near(p.HeightAt(13, 24), 5.5) && Near(p.HeightAt(11.5, 22), 5.25) && Near(p.HeightAt(14, 17), 5.0) && Near(p.HeightAt(0, 0), 2.8), "ceiling slope arrow: an arrow away from the origin, (10,20) -> (13,24) rising 0.5 over 5 m, is 10 % and constant across it (z(0,0) = 2.8)");
+  p = SlopeFromVertexHeights({{2, 1}, {5, 3}, {1, 6}, {6, -1}}, {2.15, 2.35, 1.8, 2.65}, 1e-9);
+  d8test::Check(p.ok && Near(p.a, 0.1) && Near(p.b, -0.05) && Near(p.c, 2.0) && Near(p.HeightAt(10, 10), 2.5), "ceiling edge heights: an irregular quadrilateral away from the origin gives z = 2 + 0.1 x - 0.05 y");
+  p = SlopeFromVertexHeights({{0, 0}, {2, 2}, {4, 4}, {4, 0}}, {1.0, 1.6, 2.2, 1.4}, 1e-9);
+  d8test::Check(p.ok && Near(p.a, 0.1) && Near(p.b, 0.2) && Near(p.c, 1.0), "ceiling edge heights: three leading vertices on a diagonal line are skipped (z = 1 + 0.1 x + 0.2 y)");
+  const std::vector<P2> offCcw = {{2, 3}, {8, 3}, {8, 7}, {2, 7}}, offCw = {{2, 3}, {2, 7}, {8, 7}, {8, 3}};
+  p = SlopeFromVertexHeights(offCcw, {3.2, 3.8, 3.8, 3.2}, 1e-9);
+  d8test::Check(p.ok && Near(PolygonPlanArea(offCcw), 24.0) && Near(PolygonPlanArea(offCw), 24.0) && Near(PolygonSurfaceArea(offCw, p), 24.119701490690133, 1e-9) && Near(PolygonPlanArea({{0, 0}, {4, 0}, {0, 3}}), 6.0), "ceiling area: a polygon away from the origin has the same area whichever way it winds (24 m2, 24.1197 m2 sloped), a triangle 6 m2");
+  d8test::Check(!SlopeFromVertexHeights({{0, 0}, {2, 0}}, {1, 2}, 1e-9).error.empty() && !SlopeFromVertexHeights({{0, 0}, {1, 1}, {2, 2}}, {1, 2, 3}, 1e-9).error.empty(), "ceiling edge heights: every refusal carries a message");
   d8test::Check(Near(SlopeFromArrow({0, 0}, {5, 0}, 2.7, 2.7).AreaFactor(), 1.0) && Near(SlopeFromArrow({0, 0}, {1, 0}, 0, 1).AngleDeg(), 45.0, 1e-12), "ceiling slope: a level ceiling has area factor 1 and a 1:1 slope is 45 degrees");
 }
 
@@ -112,6 +122,16 @@ D8_EXTRA_TEST(Sq17SlabSlopeEdgeAngleAndAxisPitch) {
   SlopePlane ax3 = SlopeFromAxisPitch({1, 1}, {4, 5}, 0.0, 30.0);
   const double t30 = 0.5773502691896257;
   d8test::Check(ax3.ok && Near(ax3.HeightAt(1, 1), 0.0) && Near(ax3.HeightAt(4, 5), 0.0) && Near(ax3.HeightAt(1 - 0.8, 1 + 0.6), t30, 1e-12) && Near(ax3.Gradient(), t30, 1e-12), "slab axis pitch: an inclined axis (3,4,5) rises tan 30 per metre at right angles to it");
+  SlopePlane inc = SlopeFromEdgeAngle({2, 1}, {7, 4}, 3.0, 15.0, {4, 6});
+  d8test::Check(inc.ok && Near(inc.HeightAt(4, 6), 3.873105240448292, 1e-12) && Near(inc.HeightAt(2, 1), 3.0) && Near(inc.HeightAt(7, 4), 3.0, 1e-12) && Near(inc.HeightAt(4.5, 2.5), 3.0, 1e-12), "slab edge angle: an inclined edge (2,1)-(7,4), 15 degrees, interior (4,6): 3 + 3.2585 tan15 = 3.8731 there, the edge line stays at 3.0");
+  SlopePlane incr = SlopeFromEdgeAngle({2, 1}, {7, 4}, 3.0, 15.0, {6, 0});
+  d8test::Check(incr.ok && Near(incr.HeightAt(6, 0), 3.781199425664261, 1e-12) && Near(incr.HeightAt(4, 6), 3.0 - 3.2584731177076676 * 0.2679491924311227, 1e-12), "slab edge angle: with the interior on the right of the edge the slab rises to the right (3.7812 at (6,0)) and falls away from it");
+  SlopePlane close = SlopeFromEdgeAngle({0, 0}, {1, 0}, 0.0, 45.0, {0.5, 0.25});
+  d8test::Check(close.ok && Near(close.HeightAt(0.5, 0.25), 0.25, 1e-12) && Near(close.HeightAt(0.5, 0.75), 0.75, 1e-12), "slab edge angle: an interior point very close to the edge (0.25 m) still decides the side");
+  d8test::Check(!SlopeFromEdgeAngle({0, 0}, {6, 0}, 0, 10, {3, 0}).error.empty() && !SlopeFromAxisPitch({1, 1}, {1, 1}, 0, 10).error.empty() && !SlopeFromAxisPitch({0, 0}, {1, 0}, 0, 95).error.empty(), "slab slope: every refusal carries a message");
+  const std::vector<P2> slabOff = {{2, 3}, {8, 3}, {8, 7}, {2, 7}}, slabCw = {{2, 3}, {2, 7}, {8, 7}, {8, 3}};
+  const double f30 = 1.1547005383792515;
+  d8test::Check(Near(ax3.AreaFactor(), f30, 1e-12) && Near(ax3.AngleDeg(), 30.0, 1e-9) && Near(PolygonSurfaceArea(slabOff, ax3), 24.0 * f30, 1e-9) && Near(PolygonSurfaceArea(slabCw, ax3), 24.0 * f30, 1e-9), "slab pitch: a 30 degree plane inclined in both directions has area factor 1/cos30 = 1.1547 whichever way the outline winds");
   d8test::Check(!SlopeFromAxisPitch({1, 1}, {1, 1}, 0, 10).ok && !SlopeFromAxisPitch({0, 0}, {1, 0}, 0, 90).ok && !SlopeFromAxisPitch({0, 0}, {1, 0}, 0, -90).ok && SlopeFromAxisPitch({0, 0}, {1, 0}, 0, 89.9).ok && !SlopeFromEdgeAngle({0, 0}, {6, 0}, 0, 10, {3, 0}).ok, "slab slope: a zero-length axis, a pitch of 90 degrees or more, or an interior point on the edge line is refused");
   d8test::Check(Near(SlopeFromAxisPitch({0, 0}, {1, 0}, 2.0, 0.0).Gradient(), 0.0) && Near(SlopeFromAxisPitch({0, 0}, {1, 0}, 2.0, 0.0).HeightAt(7, 9), 2.0), "slab slope: a pitch of 0 is a level slab at z0");
 }
@@ -137,6 +157,7 @@ D8_EXTRA_TEST(Sq17ExposedSurfaceAreaDiscountsCovers) {
   f.covers.push_back({5, 2, 8, 4});
   r = ExposedArea(f);
   d8test::Check(r.ok && Near(r.covered, 5.04, 1e-12) && Near(r.exposed, 12.96, 1e-12), "exposed area: a cover sticking out of the wall counts only where it lies on the wall (1 m2)");
+  f.covers.push_back({1, 4, 2, 6});
   f.covers.push_back({7, 0, 9, 1});
   f.covers.push_back({6, 0, 7, 3});
   f.covers.push_back({-2, -2, 0, 3});
@@ -161,10 +182,13 @@ D8_EXTRA_TEST(Sq17ExposedSurfaceAreaDiscountsCovers) {
     grid = grid && e.ok && Near(e.covered, cells * 0.25, 1e-12) && Near(e.exposed, 16.0 - cells * 0.25, 1e-12);
   }
   d8test::Check(grid, "exposed area: the union of three overlapping rectangle sets equals the cell count of an independent grid");
-  const std::vector<SurfaceFace> faces = {{"brick", wall, {{1, 0, 2, 2.1}, {3, 1, 4.2, 2.2}, {1.5, 0, 2.5, 1}, {5, 2, 8, 4}}}, {"plaster", wall, {}}, {"brick", {0, 0, 4, 2.5}, {{0, 0, 1, 1}}}};
+  const std::vector<SurfaceFace> faces = {{"brick", wall, {{1, 0, 2, 2.1}, {3, 1, 4.2, 2.2}, {1.5, 0, 2.5, 1}, {5, 2, 8, 4}}}, {"glass", wall, {}}, {"brick", {0, 0, 4, 2.5}, {{0, 0, 1, 1}}}};
   bool ok = false;
   const std::vector<MaterialArea> m = ExposedByMaterial(faces, &ok);
-  d8test::Check(ok && m.size() == 2 && m[0].material == "brick" && Near(m[0].gross, 28.0) && Near(m[0].exposed, 21.96, 1e-12) && m[1].material == "plaster" && Near(m[1].gross, 18.0) && Near(m[1].exposed, 18.0), "exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance");
+  d8test::Check(ok && m.size() == 2 && m[0].material == "brick" && Near(m[0].gross, 28.0) && Near(m[0].exposed, 21.96, 1e-12) && m[1].material == "glass" && Near(m[1].gross, 18.0) && Near(m[1].exposed, 18.0), "exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance");
+  r = ExposedArea({"x", {10, 20, 14, 23}, {{11, 20, 12, 22}, {11.5, 21, 13, 23}, {13.5, 19, 15, 21}}});
+  d8test::Check(r.ok && Near(r.gross, 12.0) && Near(r.covered, 5.0, 1e-12) && Near(r.exposed, 7.0, 1e-12), "exposed area: a face away from the origin, 4 x 3 at (10,20): covers 2 + 3 - 0.5 overlap + 0.5 clipped = 5, exposed 7");
+  d8test::Check(!ExposedArea({"x", {0, 2, 3, 2}, {}}).ok && !ExposedArea({"x", {1, 0, 1, 2}, {}}).ok && !ExposedArea({"x", {0, 0, 3, 3}, {{0, 1, 2, 1}}}).ok, "exposed area: a face or cover of zero height or zero width is refused");
   d8test::Check(!ExposedArea({"x", {0, 0, 0, 3}, {}}).ok && !ExposedArea({"x", {0, 0, 3, 3}, {{1, 1, 1, 2}}}).ok && !ExposedArea({"x", {2, 0, 1, 3}, {}}).ok && !ExposedArea({"x", {0, 3, 3, 1}, {}}).ok, "exposed area: a face or cover with no extent is refused");
   bool ok2 = true;
   const std::vector<MaterialArea> bad = ExposedByMaterial({{"a", wall, {}}, {"b", {0, 0, 0, 0}, {}}}, &ok2);
@@ -260,8 +284,14 @@ D8_EXTRA_TEST(Sq17BuildingHeightFromFloorsOrTypedHeight) {
   d8test::Check(b.floors == 5 && Near(b.floor_height, 2.7, 1e-12), "building height: 13.5 m at 3 m floors (4.5) drives 5 floors of 2.7 m");
   b = BuildingFromHeight(2.0, 3.2);
   d8test::Check(b.floors == 1 && Near(b.floor_height, 2.0) && Near(b.height, 2.0), "building height: a typed height below one floor gives one floor");
+  b = BuildingFromFloors(3, 0.5);
+  d8test::Check(b.floors == 3 && Near(b.floor_height, 0.5) && Near(b.height, 1.5), "building height: 3 floors of 0.5 m make 1.5 m (any positive floor height is valid)");
+  b = BuildingFromHeight(2.0, 0.5);
+  d8test::Check(b.floors == 4 && Near(b.floor_height, 0.5), "building height: typing 2 m with 0.5 m floors gives 4 floors");
+  b = BuildingFromHeight(1.0, 3.2);
+  d8test::Check(b.floors == 1 && Near(b.floor_height, 1.0) && Near(b.height, 1.0), "building height: 1 m typed with 3.2 m floors (0.31 of a floor) is still one floor of 1.0 m");
   b = BuildingFromHeight(3.0, 3.0);
   d8test::Check(b.floors == 1 && Near(b.floor_height, 3.0), "building height: exactly one floor height is one floor");
-  d8test::Check(BuildingFromFloors(0, 3.2).floors == 0 && BuildingFromFloors(-2, 3.2).floors == 0 && BuildingFromFloors(5, 0.0).floors == 0 && BuildingFromFloors(5, -3.0).floors == 0 && BuildingFromFloors(1, 3.0).floors == 1, "building height: zero or negative floors or floor height are refused");
-  d8test::Check(BuildingFromHeight(0.0, 3.2).floors == 0 && BuildingFromHeight(-4.0, 3.2).floors == 0 && BuildingFromHeight(10.0, 0.0).floors == 0 && BuildingFromHeight(10.0, -3.0).floors == 0 && Near(BuildingFromHeight(0, 3.2).height, 0.0), "building height: a typed height or floor height of zero or less is refused");
+  d8test::Check(BuildingFromFloors(0, 3.2).floors == 0 && BuildingFromFloors(0, 3.2).floor_height == 0.0 && BuildingFromFloors(0, 3.2).height == 0.0 && BuildingFromFloors(-2, 3.2).floors == 0 && BuildingFromFloors(5, 0.0).floors == 0 && BuildingFromFloors(5, 0.0).height == 0.0 && BuildingFromFloors(5, -3.0).floors == 0 && BuildingFromFloors(1, 3.0).floors == 1, "building height: zero or negative floors or floor height are refused");
+  d8test::Check(BuildingFromHeight(0.0, 3.2).floors == 0 && BuildingFromHeight(-4.0, 3.2).floors == 0 && BuildingFromHeight(10.0, 0.0).floors == 0 && BuildingFromHeight(10.0, 0.0).height == 0.0 && BuildingFromHeight(10.0, -3.0).floors == 0 && BuildingFromHeight(-1.0, 3.0).floor_height == 0.0 && Near(BuildingFromHeight(0, 3.2).height, 0.0), "building height: a typed height or floor height of zero or less is refused");
 }

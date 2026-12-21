@@ -75,3 +75,48 @@ D8_EXTRA_TEST(Sq17RebarCustomSpacingLayout) {
   in.array_length = 3.0;
   d8test::Check(ComputeBarLayout(in).count == 7 && ComputeBarLayout(in).positions.empty(), "custom spacing: other rules do not report custom positions");
 }
+
+// D8-REVIT-STRUCT-0062, boundaries of the other five rules (their interior cases are in extra::StructRebarLayoutRules): a count of 1 is valid where it makes sense, a
+// count of 0 is not, a zero array length is one bar, and a short array fits one bar without dividing by zero.
+// Fixed number 1 over 3.0: 1 bar, spacing 0, span 0; fixed number 2 over 3.0: spacing 3.0 (one gap); number with spacing 1 at 0.15: 1 bar, span 0, number 0 refused;
+// maximum spacing 0.2 over a zero length: ceil(0) + 1 = 1 bar, spacing 0; minimum clear spacing 0.05 for d 0.016 over 0.05 (shorter than the pitch 0.066): 1 bar, spacing 0.
+D8_EXTRA_TEST(Sq17RebarLayoutBoundaryCases) {
+  BarLayoutInput in;
+  in.rule = BarLayoutRule::FixedNumber;
+  in.number = 1;
+  in.array_length = 3.0;
+  BarLayout l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 1 && l.spacing == 0.0 && l.span == 0.0, "rebar layout: a fixed number of 1 is one bar with no spacing");
+  in.number = 2;
+  l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 2 && Near(l.spacing, 3.0) && Near(l.span, 3.0), "rebar layout: a fixed number of 2 over 3.0 has one gap of 3.0");
+  in.array_length = -1.0;
+  d8test::Check(!ComputeBarLayout(in).ok, "rebar layout: a negative array length is refused");
+  in.rule = BarLayoutRule::NumberWithSpacing;
+  in.number = 1;
+  in.spacing = 0.15;
+  l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 1 && l.span == 0.0 && Near(l.spacing, 0.15), "rebar layout: one bar at a spacing of 0.15 has span 0");
+  in.number = 0;
+  d8test::Check(!ComputeBarLayout(in).ok, "rebar layout: number with spacing needs at least one bar");
+  in.number = 3;
+  in.spacing = 0.0;
+  d8test::Check(!ComputeBarLayout(in).ok, "rebar layout: number with spacing needs a positive spacing");
+  in.rule = BarLayoutRule::MaximumSpacing;
+  in.spacing = 0.2;
+  in.array_length = 0.0;
+  l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 1 && l.spacing == 0.0 && l.span == 0.0, "rebar layout: a maximum spacing over a zero length is one bar");
+  in.rule = BarLayoutRule::MinimumClearSpacing;
+  in.bar_diameter = 0.016;
+  in.min_clear = 0.05;
+  in.array_length = 0.05;
+  l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 1 && l.spacing == 0.0 && l.span == 0.0, "rebar layout: an array shorter than the bar pitch holds one bar");
+  in.array_length = 0.066;
+  l = ComputeBarLayout(in);
+  d8test::Check(l.ok && l.count == 2 && Near(l.spacing, 0.066, 1e-12), "rebar layout: an array exactly one pitch long holds two bars");
+  in.bar_diameter = 0.0;
+  in.min_clear = 0.0;
+  d8test::Check(!ComputeBarLayout(in).ok, "rebar layout: a zero pitch is refused");
+}

@@ -52,10 +52,10 @@ std::vector<int> Idx(const DuctSizingResult& r) {
 // (9) bad input is refused.
 // Candidates at Q = 0.5 m3/s (numbers from continuity and the bisection reference):
 //   0 round 0.315: v 6.41592, 1.46260 Pa/m   1 round 0.4: v 3.97887, 0.452021   2 rect 0.5x0.3: v 3.33333, 0.353594, aspect 5/3
-//   3 rect 0.4x0.2: v 6.25, 1.707685, aspect 2   4 rect 0.8x0.2: v 3.125, 0.381751, aspect 4   5 rect 0.3x0.3: v 5.55556, 1.188566
+//   3 rect 0.4x0.2: v 6.25, 1.707685, aspect 2   4 rect 0.2x0.8 (tall): v 3.125, 0.381751, aspect 4   5 rect 0.3x0.3: v 5.55556, 1.188566
 //   6 round 0.2: v 15.9155, 14.0851   7 round 0.5: v 2.54648, 0.152239
 D8_EXTRA_TEST(Sq17DuctSizingCriteriaList) {
-  const std::vector<DuctSize> sz = {{0.315, 0, true}, {0.4, 0, true}, {0.5, 0.3, false}, {0.4, 0.2, false}, {0.8, 0.2, false}, {0.3, 0.3, false}, {0.2, 0, true}, {0.5, 0, true}};
+  const std::vector<DuctSize> sz = {{0.315, 0, true}, {0.4, 0, true}, {0.5, 0.3, false}, {0.4, 0.2, false}, {0.2, 0.8, false}, {0.3, 0.3, false}, {0.2, 0, true}, {0.5, 0, true}};
   const AirProps air;
   const double q = 0.5;
   // (6) no criterion active: all eight, in order, values from continuity / hydraulic diameter / the bisection reference.
@@ -96,7 +96,7 @@ D8_EXTRA_TEST(Sq17DuctSizingCriteriaList) {
   DuctCriteria ca;
   ca.use_aspect = true;
   ca.max_aspect = 2.0;
-  d8test::Check(Idx(QualifyingDuctSizes(q, sz, ca)) == std::vector<int>({0, 1, 2, 3, 5, 6, 7}), "duct sizing: aspect ratio at most 2 drops only the 0.8 x 0.2 duct (aspect 4); round ducts have aspect 1");
+  d8test::Check(Idx(QualifyingDuctSizes(q, sz, ca)) == std::vector<int>({0, 1, 2, 3, 5, 6, 7}), "duct sizing: aspect ratio at most 2 drops only the 0.2 x 0.8 duct (aspect 4, taller than wide); round ducts have aspect 1");
   ca.max_aspect = 1.999;
   d8test::Check(Idx(QualifyingDuctSizes(q, sz, ca)) == std::vector<int>({0, 1, 2, 5, 6, 7}), "duct sizing: aspect ratio at most 1.999 drops the 0.4 x 0.2 duct (aspect exactly 2)");
 

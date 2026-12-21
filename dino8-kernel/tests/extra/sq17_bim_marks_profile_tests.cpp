@@ -100,6 +100,7 @@ D8_EXTRA_TEST(Sq17OperationProfileHourlyYear) {
   OperationProfile w = p;
   d8test::Check(SetScheduleHour(w, ProfileChannel::OccupantGain, DayType::Weekend, 12, 0.0) && Near(AnnualSum(ExpandToYear(w, 0), ProfileChannel::OccupantGain), 26620.0 - 520.0), "operation profile: zeroing the weekend noon gain removes 5 x 104 = 520");
   OperationProfile u = p;
+  d8test::Check(SetScheduleHour(u, ProfileChannel::Humidity, DayType::Weekday, 0, 2.0) && u.day[static_cast<int>(ProfileChannel::Humidity)][0].hour[0] == 2.0, "operation profile: hour 0 can be edited");
   d8test::Check(!SetScheduleHour(u, ProfileChannel::HotWater, DayType::Weekday, 24, 9) && !SetScheduleHour(u, ProfileChannel::HotWater, DayType::Weekday, -1, 9) && Near(AnnualSum(ExpandToYear(u, 0), ProfileChannel::HotWater), 1095.0) && SetScheduleHour(u, ProfileChannel::HotWater, DayType::Weekend, 23, 1), "operation profile: hours outside 0..23 are refused and change nothing; hour 23 is valid");
   d8test::Check(ValidAnnualSeries(std::vector<double>(8760, 1.0)) && !ValidAnnualSeries(std::vector<double>(8784, 1.0)) && !ValidAnnualSeries(std::vector<double>(8759, 1.0)) && !ValidAnnualSeries({}), "operation profile: an explicit annual series needs exactly 8760 values");
   ProfileLibrary lib;

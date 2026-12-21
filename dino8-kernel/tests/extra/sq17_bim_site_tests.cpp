@@ -61,6 +61,13 @@ D8_EXTRA_TEST(Sq17CutAndFillTrianglesShareATriangulation) {
   d8test::Check(r.ok && Near(r.fill, 4.5) && Near(r.cut, 0.5) && Near(r.net, 4.0), "cut and fill: d = (3,-1,0) fills 4.5 m3 and cuts 0.5 m3 (net 4)");
   r = CutAndFillTin(t0, WithZ(t0, {0, 0, 0}));
   d8test::Check(r.ok && r.fill == 0.0 && r.cut == 0.0 && r.net == 0.0, "cut and fill: identical surfaces move nothing");
+  // the single positive vertex may be any of the three
+  r = CutAndFillTin(t0, WithZ(t0, {-1, -1, 2}));
+  d8test::Check(r.ok && Near(r.fill, 16.0 / 9.0) && Near(r.cut, 16.0 / 9.0), "cut and fill: d = (-1,-1,2) fills and cuts 16/9 m3 each");
+  r = CutAndFillTin(t0, WithZ(t0, {-1, 0, 3}));
+  d8test::Check(r.ok && Near(r.fill, 4.5) && Near(r.cut, 0.5), "cut and fill: d = (-1,0,3) fills 4.5 m3 and cuts 0.5 m3 like (3,-1,0)");
+  r = CutAndFillTin(t0, WithZ(t0, {0, 3, -1}));
+  d8test::Check(r.ok && Near(r.fill, 4.5) && Near(r.cut, 0.5), "cut and fill: d = (0,3,-1) fills 4.5 m3 and cuts 0.5 m3 too");
   // swapping existing and proposed swaps cut and fill
   const TinSurface hi = WithZ(t0, {3, -1, 0});
   r = CutAndFillTin(hi, t0);
@@ -97,6 +104,12 @@ D8_EXTRA_TEST(Sq17CutAndFillTrianglesShareATriangulation) {
   TinSurface moved = WithZ(s0, {0, 0, 0, 0});
   moved.verts[1].x = 2.5;
   d8test::Check(!CutAndFillTin(s0, moved).ok && !CutAndFillTin(s0, moved).error.empty(), "cut and fill: a plan position that differs is refused");
+  TinSurface movedY = WithZ(s0, {0, 0, 0, 0});
+  movedY.verts[2].y = 2.5;
+  d8test::Check(!CutAndFillTin(s0, movedY).ok, "cut and fill: a plan position that differs only in y is refused");
+  TinSurface movedLast = WithZ(s0, {0, 0, 0, 0});
+  movedLast.verts[3].x = -0.5;
+  d8test::Check(!CutAndFillTin(s0, movedLast).ok, "cut and fill: the last vertex is compared as well");
   TinSurface other = Make(sq, {{0, 1, 3}, {1, 2, 3}});
   d8test::Check(!CutAndFillTin(s0, other).ok, "cut and fill: a different triangulation is refused");
   TinSurface fewer = Make({sq[0], sq[1], sq[2]}, {{0, 1, 2}, {0, 2, 3}});
