@@ -10,10 +10,10 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq17Flow.cpp"
  ],
- "commit": "e1d28de7d8750dbb81ce8a6635dcd59d1cae9803",
+ "commit": "65fa1954ad48cac555c430b287b6504eebe435dd",
  "seed": "1",
  "executed_line_count": 19,
- "candidate_mutants": 89,
+ "candidate_mutants": 87,
  "baseline": {
   "extra::Sq17FlowSplitAhslIsTheStandardHslConversion": {
    "seconds": 0.01,
@@ -26,23 +26,13 @@
   }
  },
  "mutants_tried": 32,
- "killed": 31,
- "survived": 1,
+ "killed": 32,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 3,
- "kill_rate": 0.9688,
- "survivors": [
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
-   "line": 96,
-   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "original": "        if (mx == rr) h = std::fmod((gg - bb) / dl, 6.0);",
-   "mutated": "        if (mx == rr) h = std::fmod((gg - bb) / dl, -6.0);",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 6.0"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -216,8 +206,20 @@
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
    "line": 96,
    "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "original": "        if (mx == rr) h = std::fmod((gg - bb) / dl, 6.0);",
-   "mutated": "        if (mx == rr) h = std::fmod((gg - bb) * dl, 6.0);",
+   "original": "        if (mx == rr) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "mutated": "        if (!(mx == rr)) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split AHSL red [solved]: Hue 0.000000 (got 0.833333)",
+   "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 96,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (mx == rr) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "mutated": "        if (mx == rr) h = (gg - bb) * dl;  // in -1..1, a negative hue is brought back by the +1 below",
    "operator": "arith",
    "desc": "/ -> *",
    "tag": "check",
@@ -420,7 +422,7 @@
  "compile_failures": [],
  "by_operator": {
   "negation": {
-   "killed": 3,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -441,7 +443,7 @@
   },
   "unary-minus": {
    "killed": 7,
-   "survived": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "arith": {
@@ -462,16 +464,16 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq17Flow.cpp :: dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 31,
-   "survived": 1,
+   "killed": 32,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 129.9,
-  "per_mutant_wall": 4.1,
-  "per_mutant_worker_mean": 4.1,
-  "build_mean": 4.0,
+  "wall_total": 138.2,
+  "per_mutant_wall": 4.3,
+  "per_mutant_worker_mean": 4.3,
+  "build_mean": 4.3,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -488,13 +490,13 @@
    "desc": "remove !",
    "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
    "mutated": "      if (c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
-   "build_seconds": 4.08,
+   "build_seconds": 5.61,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Alpha 1.000000 (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 4.11
+   "seconds": 5.64
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -504,13 +506,13 @@
    "desc": "0 -> 1",
    "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
    "mutated": "      if (!c.In(1).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
-   "build_seconds": 3.82,
+   "build_seconds": 5.07,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Alpha 1.000000 (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 3.85
+   "seconds": 5.09
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -520,13 +522,13 @@
    "desc": "|| -> &&",
    "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
    "mutated": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) && std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
-   "build_seconds": 4.31,
+   "build_seconds": 4.9,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a not-a-number in channel 2 is flagged, no output",
    "test_seconds": 0.01,
-   "seconds": 4.36
+   "seconds": 4.93
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -536,13 +538,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
    "mutated": "      if (!(std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a))) { c.Fail(\"A channel of the colour is not a number\"); return; }",
-   "build_seconds": 4.14,
+   "build_seconds": 4.05,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Alpha 1.000000 (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 4.18
+   "seconds": 4.09
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -552,13 +554,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      const double rr = std::clamp(static_cast<double>(col.r), 0.0, 1.0), gg = std::clamp(static_cast<double>(col.g), 0.0, 1.0), bb = std::clamp(static_cast<double>(col.b), 0.0, 1.0);",
    "mutated": "      const double rr = std::clamp(static_cast<double>(col.r), 0.0, 1.0), gg = std::clamp(static_cast<double>(col.g), 0.0, 1.0), bb = std::clamp(static_cast<double>(col.b), 1.0, 1.0);",
-   "build_seconds": 3.48,
+   "build_seconds": 3.79,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Hue 0.000000 (got 0.833333)",
    "test_seconds": 0.01,
-   "seconds": 3.52
+   "seconds": 3.81
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -568,13 +570,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "      const double rr = std::clamp(static_cast<double>(col.r), 0.0, 1.0), gg = std::clamp(static_cast<double>(col.g), 0.0, 1.0), bb = std::clamp(static_cast<double>(col.b), 0.0, 1.0);",
    "mutated": "      const double rr = std::clamp(static_cast<double>(col.r), 0.0, -1.0), gg = std::clamp(static_cast<double>(col.g), 0.0, 1.0), bb = std::clamp(static_cast<double>(col.b), 0.0, 1.0);",
-   "build_seconds": 3.57,
+   "build_seconds": 3.87,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Hue 0.000000 (got 0.500000)",
    "test_seconds": 0.01,
-   "seconds": 3.59
+   "seconds": 3.89
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -584,13 +586,13 @@
    "desc": "/ -> *",
    "original": "      const double l = (mx + mn) / 2.0, dl = mx - mn;",
    "mutated": "      const double l = (mx + mn) * 2.0, dl = mx - mn;",
-   "build_seconds": 3.78,
+   "build_seconds": 3.85,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got -0.500000)",
    "test_seconds": 0.01,
-   "seconds": 3.81
+   "seconds": 3.87
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -600,13 +602,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "      const double l = (mx + mn) / 2.0, dl = mx - mn;",
    "mutated": "      const double l = (mx + mn) / -2.0, dl = mx - mn;",
-   "build_seconds": 3.59,
+   "build_seconds": 3.78,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got -1.000000)",
    "test_seconds": 0.01,
-   "seconds": 3.62
+   "seconds": 3.81
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -616,13 +618,13 @@
    "desc": "0 -> 1",
    "original": "      double h = 0, s = 0;",
    "mutated": "      double h = 0, s = 1;",
-   "build_seconds": 3.66,
+   "build_seconds": 3.59,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL white [solved]: Saturation 0.000000 (got 1.000000)",
    "test_seconds": 0.01,
-   "seconds": 3.68
+   "seconds": 3.61
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -632,13 +634,13 @@
    "desc": "0 -> 1",
    "original": "      double h = 0, s = 0;",
    "mutated": "      double h = 1, s = 0;",
-   "build_seconds": 3.93,
+   "build_seconds": 3.67,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL white [solved]: Hue 0.000000 (got 1.000000)",
-   "test_seconds": 0.01,
-   "seconds": 3.96
+   "test_seconds": 0.02,
+   "seconds": 3.7
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -648,13 +650,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (dl > 0) {",
    "mutated": "      if (!(dl > 0)) {",
-   "build_seconds": 3.59,
+   "build_seconds": 4.2,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 3.61
+   "seconds": 4.23
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -664,13 +666,13 @@
    "desc": "> -> <",
    "original": "      if (dl > 0) {",
    "mutated": "      if (dl < 0) {",
-   "build_seconds": 3.38,
+   "build_seconds": 4.23,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got 0.000000)",
-   "test_seconds": 0.01,
-   "seconds": 3.4
+   "test_seconds": 0.02,
+   "seconds": 4.26
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -680,13 +682,13 @@
    "desc": "2.0 -> 4.0",
    "original": "        s = dl / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "        s = dl / (1.0 - std::fabs(4.0 * l - 1.0));",
-   "build_seconds": 3.17,
+   "build_seconds": 4.47,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got inf)",
    "test_seconds": 0.01,
-   "seconds": 3.19
+   "seconds": 4.49
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -696,28 +698,29 @@
    "desc": "/ -> *",
    "original": "        s = dl / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "        s = dl * (1.0 - std::fabs(2.0 * l - 1.0));",
-   "build_seconds": 4.0,
+   "build_seconds": 3.78,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL dark red [solved]: Saturation 1.000000 (got 0.062500)",
    "test_seconds": 0.01,
-   "seconds": 4.03
+   "seconds": 3.8
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
    "line": 96,
    "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 6.0",
-   "original": "        if (mx == rr) h = std::fmod((gg - bb) / dl, 6.0);",
-   "mutated": "        if (mx == rr) h = std::fmod((gg - bb) / dl, -6.0);",
-   "build_seconds": 4.32,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 4.35
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (mx == rr) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "mutated": "        if (!(mx == rr)) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "build_seconds": 5.17,
+   "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split AHSL red [solved]: Hue 0.000000 (got 0.833333)",
+   "test_seconds": 0.02,
+   "seconds": 5.2
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -725,15 +728,15 @@
    "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
    "operator": "arith",
    "desc": "/ -> *",
-   "original": "        if (mx == rr) h = std::fmod((gg - bb) / dl, 6.0);",
-   "mutated": "        if (mx == rr) h = std::fmod((gg - bb) * dl, 6.0);",
-   "build_seconds": 4.42,
+   "original": "        if (mx == rr) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "mutated": "        if (mx == rr) h = (gg - bb) * dl;  // in -1..1, a negative hue is brought back by the +1 below",
+   "build_seconds": 4.76,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL orange-ish [solved]: Hue 0.083333 (got 0.020833)",
-   "test_seconds": 0.01,
-   "seconds": 4.46
+   "test_seconds": 0.02,
+   "seconds": 4.8
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -743,13 +746,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "        else if (mx == gg) h = (bb - rr) / dl + 2.0;",
    "mutated": "        else if (mx == gg) h = (bb - rr) / dl + -2.0;",
-   "build_seconds": 5.18,
+   "build_seconds": 4.59,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL green [solved]: Hue 0.333333 (got 0.666667)",
    "test_seconds": 0.01,
-   "seconds": 5.21
+   "seconds": 4.63
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -759,13 +762,13 @@
    "desc": "2.0 -> 4.0",
    "original": "        else if (mx == gg) h = (bb - rr) / dl + 2.0;",
    "mutated": "        else if (mx == gg) h = (bb - rr) / dl + 4.0;",
-   "build_seconds": 4.97,
+   "build_seconds": 4.65,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL green [solved]: Hue 0.333333 (got 0.666667)",
-   "test_seconds": 0.02,
-   "seconds": 5.01
+   "test_seconds": 0.01,
+   "seconds": 4.68
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -775,13 +778,13 @@
    "desc": "+ -> -",
    "original": "        else h = (rr - gg) / dl + 4.0;",
    "mutated": "        else h = (rr - gg) / dl - 4.0;",
-   "build_seconds": 4.77,
+   "build_seconds": 5.21,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL blue [solved]: Hue 0.666667 (got 0.333333)",
    "test_seconds": 0.01,
-   "seconds": 4.81
+   "seconds": 5.23
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -791,13 +794,13 @@
    "desc": "4.0 -> 8.0",
    "original": "        else h = (rr - gg) / dl + 4.0;",
    "mutated": "        else h = (rr - gg) / dl + 8.0;",
-   "build_seconds": 5.16,
+   "build_seconds": 4.63,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL blue [solved]: Hue 0.666667 (got 1.333333)",
-   "test_seconds": 0.01,
-   "seconds": 5.19
+   "test_seconds": 0.02,
+   "seconds": 4.69
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -807,13 +810,13 @@
    "desc": "/= -> *=",
    "original": "        h /= 6.0;",
    "mutated": "        h *= 6.0;",
-   "build_seconds": 3.97,
+   "build_seconds": 3.82,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL yellow [solved]: Hue 0.166667 (got 6.000000)",
    "test_seconds": 0.01,
-   "seconds": 4.0
+   "seconds": 3.87
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -823,13 +826,13 @@
    "desc": "insert unary minus before 6.0",
    "original": "        h /= 6.0;",
    "mutated": "        h /= -6.0;",
-   "build_seconds": 4.47,
+   "build_seconds": 4.33,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL yellow [solved]: Hue 0.166667 (got 0.833333)",
-   "test_seconds": 0.01,
-   "seconds": 4.49
+   "test_seconds": 0.02,
+   "seconds": 4.36
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -839,13 +842,13 @@
    "desc": "+= -> -=",
    "original": "        if (h < 0) h += 1.0;",
    "mutated": "        if (h < 0) h -= 1.0;",
-   "build_seconds": 4.04,
+   "build_seconds": 3.82,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL magenta [solved]: Hue 0.833333 (got -1.166667)",
    "test_seconds": 0.01,
-   "seconds": 4.06
+   "seconds": 3.85
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -855,13 +858,13 @@
    "desc": "1.0 -> 0.0",
    "original": "        if (h < 0) h += 1.0;",
    "mutated": "        if (h < 0) h += 0.0;",
-   "build_seconds": 3.98,
+   "build_seconds": 4.29,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL magenta [solved]: Hue 0.833333 (got -0.166667)",
    "test_seconds": 0.01,
-   "seconds": 4.01
+   "seconds": 4.31
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -871,13 +874,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Number(std::clamp(static_cast<double>(col.a), 0.0, 1.0)));",
    "mutated": "      c.Out(1, Value::Number(std::clamp(static_cast<double>(col.a), 0.0, 1.0)));",
-   "build_seconds": 3.74,
+   "build_seconds": 4.08,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Alpha 1.000000 (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 3.76
+   "seconds": 4.12
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -887,13 +890,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Number(std::clamp(static_cast<double>(col.a), 0.0, 1.0)));",
    "mutated": "      ;",
-   "build_seconds": 3.66,
+   "build_seconds": 4.64,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Alpha 1.000000 (got 0.000000)",
-   "test_seconds": 0.01,
-   "seconds": 3.69
+   "test_seconds": 0.02,
+   "seconds": 4.67
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -903,13 +906,13 @@
    "desc": "insert unary minus before 1",
    "original": "      c.Out(1, Value::Number(h));",
    "mutated": "      c.Out(-1, Value::Number(h));",
-   "build_seconds": 3.82,
+   "build_seconds": 4.44,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.85
+   "seconds": 4.47
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -919,13 +922,13 @@
    "desc": "delete statement",
    "original": "      c.Out(1, Value::Number(h));",
    "mutated": "      ;",
-   "build_seconds": 3.59,
+   "build_seconds": 4.3,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Hue 0.000000 (got 0.000000)",
-   "test_seconds": 0.01,
-   "seconds": 3.62
+   "test_seconds": 0.02,
+   "seconds": 4.33
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -935,13 +938,13 @@
    "desc": "2 -> 1",
    "original": "      c.Out(2, Value::Number(s));",
    "mutated": "      c.Out(1, Value::Number(s));",
-   "build_seconds": 4.34,
+   "build_seconds": 4.54,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Saturation 1.000000 (got 0.000000)",
-   "test_seconds": 0.02,
-   "seconds": 4.38
+   "test_seconds": 0.01,
+   "seconds": 4.57
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -951,13 +954,13 @@
    "desc": "insert unary minus before 2",
    "original": "      c.Out(2, Value::Number(s));",
    "mutated": "      c.Out(-2, Value::Number(s));",
-   "build_seconds": 3.75,
+   "build_seconds": 3.49,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.77
+   "seconds": 3.52
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -967,13 +970,13 @@
    "desc": "insert unary minus before 3",
    "original": "      c.Out(3, Value::Number(l));",
    "mutated": "      c.Out(-3, Value::Number(l));",
-   "build_seconds": 3.86,
+   "build_seconds": 3.68,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.87
+   "seconds": 3.71
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -983,13 +986,13 @@
    "desc": "3 -> 2",
    "original": "      c.Out(3, Value::Number(l));",
    "mutated": "      c.Out(2, Value::Number(l));",
-   "build_seconds": 4.44,
+   "build_seconds": 3.94,
    "killed_by": "extra::Sq17FlowSplitAhslIsTheStandardHslConversion",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Split AHSL red [solved]: Lightness 0.500000 (got 0.000000)",
-   "test_seconds": 0.01,
-   "seconds": 4.47
+   "test_seconds": 0.02,
+   "seconds": 3.98
   }
  ]
 }

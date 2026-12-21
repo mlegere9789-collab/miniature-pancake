@@ -28,6 +28,27 @@ bool HasPoint(const dino8::kernel::Mesh& m, double x, double y, double z, double
     if (std::fabs(r.m_V[i].x - x) < tol && std::fabs(r.m_V[i].y - y) < tol && std::fabs(r.m_V[i].z - z) < tol) return true;
   return false;
 }
+// The index of the vertex at a position, or -1.
+int IndexAt(const dino8::kernel::Mesh& m, double x, double y, double z, double tol) {
+  const ON_Mesh& r = m.raw();
+  for (int i = 0; i < r.VertexCount(); ++i)
+    if (std::fabs(r.m_V[i].x - x) < tol && std::fabs(r.m_V[i].y - y) < tol && std::fabs(r.m_V[i].z - z) < tol) return i;
+  return -1;
+}
+// True when some face (a wire edge is a face with a repeated vertex) joins the vertices a and b one after the other.
+bool HasEdge(const dino8::kernel::Mesh& m, int a, int b) {
+  if (a < 0 || b < 0 || a == b) return false;
+  const ON_Mesh& r = m.raw();
+  for (int f = 0; f < r.FaceCount(); ++f) {
+    const ON_MeshFace& q = r.m_F[f];
+    const int n = q.IsQuad() ? 4 : 3;
+    for (int k = 0; k < n; ++k) {
+      const int u = q.vi[k], v = q.vi[(k + 1) % n];
+      if ((u == a && v == b) || (u == b && v == a)) return true;
+    }
+  }
+  return false;
+}
 // The number of different undirected edges of the faces of a mesh (a quad has 4, a triangle 3).
 int EdgeCount(const dino8::kernel::Mesh& m) {
   const ON_Mesh& r = m.raw();
@@ -305,6 +326,27 @@ D8_EXTRA_TEST(Sq17SplDflowMeshCircle) {
     Chk(m.mesh && k.points == w.pts && k.edges == w.edges && k.faces == w.faces && k.corners == w.corners,
         "Vertices " + std::to_string(w.n) + ", Fill Type " + std::to_string(w.fill) + ": " + std::to_string(w.pts) + " points, " + std::to_string(w.edges) + " edges, " + std::to_string(w.faces) + " faces, " + std::to_string(w.corners) + " corners (got " +
             std::to_string(k.points) + ", " + std::to_string(k.edges) + ", " + std::to_string(k.faces) + ", " + std::to_string(k.corners) + ")");
+  }
+  {
+    // who is joined to whom: Fill Type 0 joins each rim point to the next one and to no other (6 points, radius 3); Fill Type 2 also joins the centre to every rim point
+    for (int fill : {0, 2}) {
+      Graph g;
+      Node* mc = g.Add("Mesh Circle", 0, 0);
+      Type(mc, 0, I(6)); Type(mc, 1, N(3)); Type(mc, 2, I(fill));
+      Solve(g);
+      const Value m = Item(*mc, 0);
+      bool ring_ok = m.mesh != nullptr, no_chord = m.mesh != nullptr, spokes = m.mesh != nullptr;
+      int idx[6] = {-1, -1, -1, -1, -1, -1};
+      if (m.mesh) for (int j = 0; j < 6; ++j) idx[j] = IndexAt(*m.mesh, 3 * std::cos(2 * kPi * j / 6), 3 * std::sin(2 * kPi * j / 6), 0, 1e-5);
+      const int ctr = m.mesh ? IndexAt(*m.mesh, 0, 0, 0, 1e-5) : -1;
+      for (int j = 0; m.mesh && j < 6; ++j) {
+        ring_ok = ring_ok && HasEdge(*m.mesh, idx[j], idx[(j + 1) % 6]);
+        no_chord = no_chord && !HasEdge(*m.mesh, idx[j], idx[(j + 2) % 6]) && !HasEdge(*m.mesh, idx[j], idx[(j + 3) % 6]);
+        spokes = spokes && HasEdge(*m.mesh, ctr, idx[j]);
+      }
+      Chk(ring_ok && no_chord, "Fill Type " + std::to_string(fill) + ": each rim point is joined to the next one (j, j + 1) and to no other rim point");
+      Chk(fill == 2 ? spokes : (ctr < 0), fill == 2 ? "Fill Type 2: the centre is joined to all six rim points" : "Fill Type 0 has no centre vertex");
+    }
   }
   {
     Graph g;

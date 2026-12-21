@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq6.cpp"
  ],
- "commit": "ee23b8a398ab720160d4483c09a66acb270e5140",
+ "commit": "a83fc37692e040d183173fe60c1997d5e637064d",
  "seed": "1",
  "executed_line_count": 13,
  "candidate_mutants": 112,
  "baseline": {
   "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind": {
-   "seconds": 0.01,
-   "checks_ok": 23,
+   "seconds": 0.02,
+   "checks_ok": 46,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 20,
- "killed": 14,
- "survived": 6,
+ "killed": 17,
+ "survived": 3,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.7,
+ "kill_rate": 0.85,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -41,24 +41,6 @@
    "mutated": "      const long long nx = c.Int(4, 3), ny = c.Int(5, -3), nz = c.Int(6, 1);",
    "operator": "unary-minus",
    "desc": "insert unary minus before 3"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 614,
-   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (nx <= 0 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
-   "mutated": "      if (nx <= 1 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 615,
-   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny * nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
-   "mutated": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny / nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
-   "operator": "arith",
-   "desc": "* -> /"
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -77,15 +59,6 @@
    "mutated": "      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(0, -1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 620,
-   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
-   "original": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z + k * uz.z);",
-   "mutated": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z - k * uz.z);",
-   "operator": "arith",
-   "desc": "+ -> -"
   }
  ],
  "kills": [
@@ -111,6 +84,30 @@
    "desc": "<= -> >=",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 614,
+   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (nx <= 0 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
+   "mutated": "      if (nx <= 1 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count X 1, Count Y 2: two copies, at (5,5,5) and (5,8,5)",
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 615,
+   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny * nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
+   "mutated": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny / nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 100 x 100 x 2 (20000 copies) is flagged, no output",
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind"
   },
   {
@@ -207,6 +204,18 @@
    "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, -nan},{1, 0, -nan},{0, 1, inf},{1, 1, inf},{10, 0, -nan},{11, 0, -nan},{10, 1, inf},{11, 1, inf}])",
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 620,
+   "function": "dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z + k * uz.z);",
+   "mutated": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z - k * uz.z);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rectangular Array 2 x 2 x 2 [solved]: copy 4 is at ([0.125, 0.25, 4])",
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind"
   },
   {
@@ -261,8 +270,8 @@
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -276,8 +285,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 1,
-   "survived": 2,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -293,16 +302,16 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddMisc()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 14,
-   "survived": 6,
+   "killed": 17,
+   "survived": 3,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 289.7,
-  "per_mutant_wall": 14.5,
-  "per_mutant_worker_mean": 14.5,
-  "build_mean": 14.4,
+  "wall_total": 16.1,
+  "per_mutant_wall": 0.8,
+  "per_mutant_worker_mean": 0.8,
+  "build_mean": 0.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -319,13 +328,13 @@
    "desc": "4 -> 3",
    "original": "      const long long nx = c.Int(4, 3), ny = c.Int(5, 3), nz = c.Int(6, 1);",
    "mutated": "      const long long nx = c.Int(3, 3), ny = c.Int(5, 3), nz = c.Int(6, 1);",
-   "build_seconds": 16.91,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, 0},{0, 1, 0},{10, 0, 0},{10, 1, 0}])",
    "test_seconds": 0.01,
-   "seconds": 16.95
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -335,12 +344,12 @@
    "desc": "insert unary minus before 3",
    "original": "      const long long nx = c.Int(4, 3), ny = c.Int(5, 3), nz = c.Int(6, 1);",
    "mutated": "      const long long nx = c.Int(4, 3), ny = c.Int(5, -3), nz = c.Int(6, 1);",
-   "build_seconds": 15.97,
+   "build_seconds": 0.77,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 16.0
+   "test_seconds": 0.02,
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -350,13 +359,13 @@
    "desc": "<= -> >=",
    "original": "      if (nx <= 0 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
    "mutated": "      if (nx <= 0 || ny <= 0 || nz >= 0) { c.OutList(0, out); return; }",
-   "build_seconds": 16.57,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
    "test_seconds": 0.01,
-   "seconds": 16.6
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -366,12 +375,13 @@
    "desc": "0 -> 1",
    "original": "      if (nx <= 0 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
    "mutated": "      if (nx <= 1 || ny <= 0 || nz <= 0) { c.OutList(0, out); return; }",
-   "build_seconds": 14.95,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 15.0
+   "build_seconds": 0.76,
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count X 1, Count Y 2: two copies, at (5,5,5) and (5,8,5)",
+   "test_seconds": 0.02,
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -381,12 +391,13 @@
    "desc": "* -> /",
    "original": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny * nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
    "mutated": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny / nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
-   "build_seconds": 12.94,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 12.97
+   "build_seconds": 0.75,
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 100 x 100 x 2 (20000 copies) is flagged, no output",
+   "test_seconds": 0.03,
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -396,13 +407,13 @@
    "desc": "insert unary minus before 100",
    "original": "      if (nx > 100 || ny > 100 || nz > 100 || nx * ny * nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
    "mutated": "      if (nx > 100 || ny > 100 || nz > -100 || nx * ny * nz > 10000) { c.Fail(\"Rectangular Array is limited to 100 copies per direction and 10000 in all\"); return; }",
-   "build_seconds": 14.41,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
    "test_seconds": 0.01,
-   "seconds": 14.43
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -412,12 +423,12 @@
    "desc": "0 -> 1",
    "original": "      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(0, 1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));",
    "mutated": "      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(1, 1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));",
-   "build_seconds": 13.54,
+   "build_seconds": 0.75,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 13.58
+   "test_seconds": 0.02,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -427,12 +438,12 @@
    "desc": "insert unary minus before 1",
    "original": "      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(0, 1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));",
    "mutated": "      const Vector3d ux = c.Vec(1, Vector3d(1, 0, 0)), uy = c.Vec(2, Vector3d(0, -1, 0)), uz = c.Vec(3, Vector3d(0, 0, 1));",
-   "build_seconds": 12.52,
+   "build_seconds": 0.73,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 12.58
+   "test_seconds": 0.02,
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -442,13 +453,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (long long k = 0; k < nz; ++k)",
    "mutated": "      for (long long k = 0; k + 1 < nz; ++k)",
-   "build_seconds": 13.4,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
-   "test_seconds": 0.02,
-   "seconds": 13.44
+   "test_seconds": 0.01,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -458,13 +469,13 @@
    "desc": "< -> >",
    "original": "      for (long long k = 0; k < nz; ++k)",
    "mutated": "      for (long long k = 0; k > nz; ++k)",
-   "build_seconds": 13.04,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
    "test_seconds": 0.01,
-   "seconds": 13.08
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -474,13 +485,13 @@
    "desc": "< -> <=",
    "original": "        for (long long j = 0; j < ny; ++j)",
    "mutated": "        for (long long j = 0; j <= ny; ++j)",
-   "build_seconds": 13.59,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, 0},{1, 0, 0},{0, 1, 0},{1, 1, 0},{0, 2, 0},{1, 2, 0},{10, 0, 0},{11, 0, 0},{10, 1, 0},{11, 1, 0},{10, 2, 0},{11, 2, 0}])",
-   "test_seconds": 0.01,
-   "seconds": 13.62
+   "test_seconds": 0.02,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -490,13 +501,13 @@
    "desc": "0 -> 1",
    "original": "        for (long long j = 0; j < ny; ++j)",
    "mutated": "        for (long long j = 1; j < ny; ++j)",
-   "build_seconds": 13.99,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 1, 0},{1, 1, 0},{10, 1, 0},{11, 1, 0}])",
-   "test_seconds": 0.01,
-   "seconds": 14.03
+   "test_seconds": 0.02,
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -506,13 +517,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "          for (long long i = 0; i < nx; ++i) {",
    "mutated": "          for (long long i = 0; i + 1 < nx; ++i) {",
-   "build_seconds": 14.42,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, 0},{0, 1, 0},{10, 0, 0},{10, 1, 0}])",
-   "test_seconds": 0.01,
-   "seconds": 14.46
+   "test_seconds": 0.02,
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -522,13 +533,13 @@
    "desc": "< -> <=",
    "original": "          for (long long i = 0; i < nx; ++i) {",
    "mutated": "          for (long long i = 0; i <= nx; ++i) {",
-   "build_seconds": 14.51,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, 0},{1, 0, 0},{2, 0, 0},{0, 1, 0},{1, 1, 0},{2, 1, 0},{10, 0, 0},{11, 0, 0},{12, 0, 0},{10, 1, 0},{11, 1, 0},{12, 1, 0}])",
-   "test_seconds": 0.01,
-   "seconds": 14.53
+   "test_seconds": 0.02,
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -538,13 +549,13 @@
    "desc": "* -> /",
    "original": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z + k * uz.z);",
    "mutated": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j / uy.z + k * uz.z);",
-   "build_seconds": 13.71,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{0, 0, -nan},{1, 0, -nan},{0, 1, inf},{1, 1, inf},{10, 0, -nan},{11, 0, -nan},{10, 1, inf},{11, 1, inf}])",
-   "test_seconds": 0.01,
-   "seconds": 13.74
+   "test_seconds": 0.02,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -554,12 +565,13 @@
    "desc": "+ -> -",
    "original": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z + k * uz.z);",
    "mutated": "            const Vector3d s(i * ux.x + j * uy.x + k * uz.x, i * ux.y + j * uy.y + k * uz.y, i * ux.z + j * uy.z - k * uz.z);",
-   "build_seconds": 13.38,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.8,
+   "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rectangular Array 2 x 2 x 2 [solved]: copy 4 is at ([0.125, 0.25, 4])",
    "test_seconds": 0.02,
-   "seconds": 13.42
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -569,13 +581,13 @@
    "desc": "delete statement",
    "original": "            out.push_back(c.In(0).Transformed(ON_Xform::TranslationTransformation(s)));",
    "mutated": "            ;",
-   "build_seconds": 15.68,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
    "test_seconds": 0.01,
-   "seconds": 15.71
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -585,13 +597,13 @@
    "desc": "0 -> 1",
    "original": "            out.push_back(c.In(0).Transformed(ON_Xform::TranslationTransformation(s)));",
    "mutated": "            out.push_back(c.In(1).Transformed(ON_Xform::TranslationTransformation(s)));",
-   "build_seconds": 14.59,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got {0}[{1, 0, 0},{1, 0, 0},{1, 0, 0},{1, 0, 0},{1, 0, 0},{1, 0, 0},{1, 0, 0},{1, 0, 0}])",
-   "test_seconds": 0.02,
-   "seconds": 14.63
+   "test_seconds": 0.01,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -601,13 +613,13 @@
    "desc": "delete statement",
    "original": "      c.OutList(0, out);",
    "mutated": "      ;",
-   "build_seconds": 15.75,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
-   "test_seconds": 0.02,
-   "seconds": 15.78
+   "test_seconds": 0.01,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -617,13 +629,13 @@
    "desc": "0 -> 1",
    "original": "      c.OutList(0, out);",
    "mutated": "      c.OutList(1, out);",
-   "build_seconds": 15.12,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17FlowRectangularArrayCopiesEveryInputAndKind",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Rectangular Array of two points [solved]: one branch {0} with two 2 x 2 lattices, the second after the first (got )",
-   "test_seconds": 0.02,
-   "seconds": 15.16
+   "test_seconds": 0.01,
+   "seconds": 0.78
   }
  ]
 }

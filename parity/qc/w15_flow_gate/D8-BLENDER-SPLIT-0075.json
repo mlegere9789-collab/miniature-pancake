@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesBlender.cpp"
  ],
- "commit": "30dc6c536e952994176dd73fbfcd04e58cac71c9",
+ "commit": "1e1ab0f5e31241f310873a96203fb5dbae4d22fe",
  "seed": "1",
  "executed_line_count": 24,
  "candidate_mutants": 282,
  "baseline": {
   "extra::Sq17SplDflowCube": {
    "seconds": 0.01,
-   "checks_ok": 29,
+   "checks_ok": 43,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 34,
- "killed": 29,
- "survived": 4,
+ "killed": 30,
+ "survived": 3,
  "compile_failed": 1,
  "timeout_killed": 0,
  "crash_killed": 9,
- "kill_rate": 0.8788,
+ "kill_rate": 0.9091,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -59,7 +59,9 @@
    "mutated": "      const int nx = ClampInt(c.Int(1, -2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 2, 100);",
    "operator": "unary-minus",
    "desc": "insert unary minus before 2"
-  },
+  }
+ ],
+ "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
    "line": 237,
@@ -67,10 +69,11 @@
    "original": "      const int nx = ClampInt(c.Int(1, 2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 2, 100);",
    "mutated": "      const int nx = ClampInt(c.Int(1, 2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 1, 100);",
    "operator": "literal-int",
-   "desc": "2 -> 1"
-  }
- ],
- "kills": [
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vertices Z 1 with 2 points in the other two directions gives 8 vertices (limits 2 and 100) (got 4)",
+   "killed_by": "extra::Sq17SplDflowCube"
+  },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
    "line": 239,
@@ -272,7 +275,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq17SplDflowCube"
   },
   {
@@ -344,7 +347,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 1",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
    "killed_by": "extra::Sq17SplDflowCube"
   },
   {
@@ -432,8 +435,8 @@
  ],
  "by_operator": {
   "literal-int": {
-   "killed": 11,
-   "survived": 2,
+   "killed": 12,
+   "survived": 1,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -469,8 +472,8 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddMeshPrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 22,
-   "survived": 4,
+   "killed": 23,
+   "survived": 3,
    "compile_failed": 0
   },
   "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddMeshPrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(int, int, int)#1}::operator()(int, int, int) const": {
@@ -490,10 +493,10 @@
   }
  },
  "seconds": {
-  "wall_total": 258.3,
-  "per_mutant_wall": 7.6,
-  "per_mutant_worker_mean": 7.6,
-  "build_mean": 7.6,
+  "wall_total": 40.8,
+  "per_mutant_wall": 1.2,
+  "per_mutant_worker_mean": 1.2,
+  "build_mean": 1.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -510,12 +513,12 @@
    "desc": "1 -> 2",
    "original": "      const Vector3d sz = c.Vec(0, Vector3d(1, 1, 1));",
    "mutated": "      const Vector3d sz = c.Vec(0, Vector3d(1, 1, 2));",
-   "build_seconds": 6.44,
+   "build_seconds": 0.94,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 6.46
+   "seconds": 0.97
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -525,12 +528,12 @@
    "desc": "insert unary minus before 1",
    "original": "      const Vector3d sz = c.Vec(0, Vector3d(1, 1, 1));",
    "mutated": "      const Vector3d sz = c.Vec(0, Vector3d(1, 1, -1));",
-   "build_seconds": 6.16,
+   "build_seconds": 1.28,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 6.19
+   "seconds": 1.3
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -540,12 +543,12 @@
    "desc": "insert unary minus before 2",
    "original": "      const int nx = ClampInt(c.Int(1, 2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 2, 100);",
    "mutated": "      const int nx = ClampInt(c.Int(1, -2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 2, 100);",
-   "build_seconds": 6.71,
+   "build_seconds": 1.27,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 6.74
+   "seconds": 1.29
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -555,12 +558,13 @@
    "desc": "2 -> 1",
    "original": "      const int nx = ClampInt(c.Int(1, 2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 2, 100);",
    "mutated": "      const int nx = ClampInt(c.Int(1, 2), 2, 100), ny = ClampInt(c.Int(2, 2), 2, 100), nz = ClampInt(c.Int(3, 2), 1, 100);",
-   "build_seconds": 7.03,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq17SplDflowCube",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vertices Z 1 with 2 points in the other two directions gives 8 vertices (limits 2 and 100) (got 4)",
    "test_seconds": 0.01,
-   "seconds": 7.06
+   "seconds": 1.29
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -570,13 +574,13 @@
    "desc": "remove unary minus",
    "original": "      std::vector<int> id(static_cast<size_t>(nx) * ny * nz, -1);",
    "mutated": "      std::vector<int> id(static_cast<size_t>(nx) * ny * nz, 1);",
-   "build_seconds": 7.2,
+   "build_seconds": 1.37,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 7.22
+   "seconds": 1.4
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -586,13 +590,13 @@
    "desc": "* -> /",
    "original": "      std::vector<int> id(static_cast<size_t>(nx) * ny * nz, -1);",
    "mutated": "      std::vector<int> id(static_cast<size_t>(nx) * ny / nz, -1);",
-   "build_seconds": 7.13,
+   "build_seconds": 1.28,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 7.16
+   "seconds": 1.31
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -602,13 +606,13 @@
    "desc": "+ -> -",
    "original": "      auto at = [&](int i, int j, int k) -> int& { return id[(static_cast<size_t>(k) * ny + j) * nx + i]; };",
    "mutated": "      auto at = [&](int i, int j, int k) -> int& { return id[(static_cast<size_t>(k) * ny - j) * nx + i]; };",
-   "build_seconds": 7.76,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (vertex count is 20, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 7.79
+   "seconds": 1.16
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -618,13 +622,13 @@
    "desc": "* -> /",
    "original": "      auto at = [&](int i, int j, int k) -> int& { return id[(static_cast<size_t>(k) * ny + j) * nx + i]; };",
    "mutated": "      auto at = [&](int i, int j, int k) -> int& { return id[(static_cast<size_t>(k) / ny + j) * nx + i]; };",
-   "build_seconds": 7.34,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 9, expected 26)",
-   "test_seconds": 0.02,
-   "seconds": 7.38
+   "test_seconds": 0.01,
+   "seconds": 1.16
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -634,13 +638,13 @@
    "desc": "1 -> 2",
    "original": "        if (slot < 0) slot = mb.V((static_cast<double>(i) / (nx - 1) - 0.5) * sz.x, (static_cast<double>(j) / (ny - 1) - 0.5) * sz.y,",
    "mutated": "        if (slot < 0) slot = mb.V((static_cast<double>(i) / (nx - 1) - 0.5) * sz.x, (static_cast<double>(j) / (ny - 2) - 0.5) * sz.y,",
-   "build_seconds": 6.83,
+   "build_seconds": 1.2,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (volume is 96, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 6.86
+   "seconds": 1.23
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -650,13 +654,13 @@
    "desc": "- -> +",
    "original": "        if (slot < 0) slot = mb.V((static_cast<double>(i) / (nx - 1) - 0.5) * sz.x, (static_cast<double>(j) / (ny - 1) - 0.5) * sz.y,",
    "mutated": "        if (slot < 0) slot = mb.V((static_cast<double>(i) / (nx - 1) + 0.5) * sz.x, (static_cast<double>(j) / (ny - 1) - 0.5) * sz.y,",
-   "build_seconds": 6.72,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (lattice points found among the vertices is 9, expected 26)",
-   "test_seconds": 0.02,
-   "seconds": 6.75
+   "test_seconds": 0.01,
+   "seconds": 1.2
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -666,13 +670,13 @@
    "desc": "1 -> 2",
    "original": "                                  (static_cast<double>(k) / (nz - 1) - 0.5) * sz.z);",
    "mutated": "                                  (static_cast<double>(k) / (nz - 2) - 0.5) * sz.z);",
-   "build_seconds": 5.97,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (volume is 96, expected 48)",
-   "test_seconds": 0.02,
-   "seconds": 6.0
+   "test_seconds": 0.01,
+   "seconds": 1.19
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -682,13 +686,13 @@
    "desc": "- -> +",
    "original": "                                  (static_cast<double>(k) / (nz - 1) - 0.5) * sz.z);",
    "mutated": "                                  (static_cast<double>(k) / (nz - 1) + 0.5) * sz.z);",
-   "build_seconds": 6.91,
+   "build_seconds": 1.15,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (lattice points found among the vertices is 9, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 6.92
+   "seconds": 1.17
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -698,10 +702,10 @@
    "desc": "return <expr> -> return {}",
    "original": "        return slot;",
    "mutated": "        return {};",
-   "build_seconds": 1.59,
+   "build_seconds": 1.84,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/flow/FlowNodesBlender.cpp:245:17: error: returning initializer list",
-   "seconds": 1.61
+   "seconds": 1.86
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -711,13 +715,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      auto quad = [&](int a, int b, int cc, int dd, bool flip) { if (flip) mb.Quad(a, dd, cc, b); else mb.Quad(a, b, cc, dd); };",
    "mutated": "      auto quad = [&](int a, int b, int cc, int dd, bool flip) { if (!(flip)) mb.Quad(a, dd, cc, b); else mb.Quad(a, b, cc, dd); };",
-   "build_seconds": 6.01,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (volume is -48, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 6.03
+   "seconds": 1.21
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -727,13 +731,13 @@
    "desc": "< -> >",
    "original": "      for (int j = 0; j + 1 < ny; ++j) for (int k = 0; k + 1 < nz; ++k) {      // -X and +X",
    "mutated": "      for (int j = 0; j + 1 < ny; ++j) for (int k = 0; k + 1 > nz; ++k) {      // -X and +X",
-   "build_seconds": 6.0,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 24, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 6.03
+   "seconds": 1.19
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -743,13 +747,13 @@
    "desc": "0 -> 1",
    "original": "      for (int j = 0; j + 1 < ny; ++j) for (int k = 0; k + 1 < nz; ++k) {      // -X and +X",
    "mutated": "      for (int j = 1; j + 1 < ny; ++j) for (int k = 0; k + 1 < nz; ++k) {      // -X and +X",
-   "build_seconds": 6.11,
+   "build_seconds": 1.23,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (face count is 20, expected 24)",
    "test_seconds": 0.01,
-   "seconds": 6.13
+   "seconds": 1.27
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -759,13 +763,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(0, j, k), vert(0, j, k + 1), vert(0, j + 1, k + 1), vert(0, j + 1, k), false);",
    "mutated": "        quad(vert(0, j, k), vert(0, j, k + 1), vert(0, j + 1, k + 1), vert(0, j - 1, k), false);",
-   "build_seconds": 6.15,
+   "build_seconds": 1.29,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (edge count is 53, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 6.18
+   "seconds": 1.31
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -775,13 +779,13 @@
    "desc": "0 -> 1",
    "original": "        quad(vert(0, j, k), vert(0, j, k + 1), vert(0, j + 1, k + 1), vert(0, j + 1, k), false);",
    "mutated": "        quad(vert(1, j, k), vert(0, j, k + 1), vert(0, j + 1, k + 1), vert(0, j + 1, k), false);",
-   "build_seconds": 7.85,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 7.89
+   "seconds": 1.12
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -791,13 +795,13 @@
    "desc": "1 -> 0",
    "original": "        quad(vert(nx - 1, j, k), vert(nx - 1, j + 1, k), vert(nx - 1, j + 1, k + 1), vert(nx - 1, j, k + 1), false);",
    "mutated": "        quad(vert(nx - 1, j, k), vert(nx - 1, j + 1, k), vert(nx - 0, j + 1, k + 1), vert(nx - 1, j, k + 1), false);",
-   "build_seconds": 7.88,
+   "build_seconds": 1.12,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (edge count is 56, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 7.9
+   "seconds": 1.14
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -807,13 +811,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(nx - 1, j, k), vert(nx - 1, j + 1, k), vert(nx - 1, j + 1, k + 1), vert(nx - 1, j, k + 1), false);",
    "mutated": "        quad(vert(nx - 1, j, k), vert(nx - 1, j + 1, k), vert(nx - 1, j - 1, k + 1), vert(nx - 1, j, k + 1), false);",
-   "build_seconds": 9.2,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 50, expected 48)",
-   "test_seconds": 0.01,
-   "seconds": 9.24
+   "test_seconds": 0.02,
+   "seconds": 1.11
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -823,13 +827,13 @@
    "desc": "1 -> 0",
    "original": "      for (int i = 0; i + 1 < nx; ++i) for (int k = 0; k + 1 < nz; ++k) {      // -Y and +Y",
    "mutated": "      for (int i = 0; i + 0 < nx; ++i) for (int k = 0; k + 1 < nz; ++k) {      // -Y and +Y",
-   "build_seconds": 9.41,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (face count is 28, expected 24)",
    "test_seconds": 0.01,
-   "seconds": 9.43
+   "seconds": 0.93
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -839,13 +843,13 @@
    "desc": "+ -> -",
    "original": "      for (int i = 0; i + 1 < nx; ++i) for (int k = 0; k + 1 < nz; ++k) {      // -Y and +Y",
    "mutated": "      for (int i = 0; i + 1 < nx; ++i) for (int k = 0; k - 1 < nz; ++k) {      // -Y and +Y",
-   "build_seconds": 8.68,
+   "build_seconds": 1.11,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
+   "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 8.7
+   "seconds": 1.13
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -855,13 +859,13 @@
    "desc": "0 -> 1",
    "original": "        quad(vert(i, 0, k), vert(i + 1, 0, k), vert(i + 1, 0, k + 1), vert(i, 0, k + 1), false);",
    "mutated": "        quad(vert(i, 1, k), vert(i + 1, 0, k), vert(i + 1, 0, k + 1), vert(i, 0, k + 1), false);",
-   "build_seconds": 8.44,
+   "build_seconds": 1.01,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
-   "test_seconds": 0.02,
-   "seconds": 8.48
+   "test_seconds": 0.01,
+   "seconds": 1.03
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -871,13 +875,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(i, 0, k), vert(i + 1, 0, k), vert(i + 1, 0, k + 1), vert(i, 0, k + 1), false);",
    "mutated": "        quad(vert(i, 0, k), vert(i - 1, 0, k), vert(i + 1, 0, k + 1), vert(i, 0, k + 1), false);",
-   "build_seconds": 9.64,
+   "build_seconds": 1.1,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 53, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 9.66
+   "seconds": 1.13
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -887,13 +891,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(i, ny - 1, k), vert(i, ny - 1, k + 1), vert(i + 1, ny - 1, k + 1), vert(i + 1, ny - 1, k), false);",
    "mutated": "        quad(vert(i, ny - 1, k), vert(i, ny - 1, k - 1), vert(i + 1, ny - 1, k + 1), vert(i + 1, ny - 1, k), false);",
-   "build_seconds": 8.68,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (edge count is 53, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 8.72
+   "seconds": 1.11
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -903,13 +907,13 @@
    "desc": "1 -> 0",
    "original": "        quad(vert(i, ny - 1, k), vert(i, ny - 1, k + 1), vert(i + 1, ny - 1, k + 1), vert(i + 1, ny - 1, k), false);",
    "mutated": "        quad(vert(i, ny - 1, k), vert(i, ny - 1, k + 1), vert(i + 1, ny - 1, k + 1), vert(i + 1, ny - 0, k), false);",
-   "build_seconds": 9.27,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 56, expected 48)",
-   "test_seconds": 0.02,
-   "seconds": 9.3
+   "test_seconds": 0.01,
+   "seconds": 1.09
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -919,13 +923,13 @@
    "desc": "< -> >",
    "original": "      for (int i = 0; i + 1 < nx; ++i) for (int j = 0; j + 1 < ny; ++j) {      // -Z and +Z",
    "mutated": "      for (int i = 0; i + 1 < nx; ++i) for (int j = 0; j + 1 > ny; ++j) {      // -Z and +Z",
-   "build_seconds": 9.5,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 24, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 9.54
+   "seconds": 1.17
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -935,13 +939,13 @@
    "desc": "insert unary minus before 1",
    "original": "      for (int i = 0; i + 1 < nx; ++i) for (int j = 0; j + 1 < ny; ++j) {      // -Z and +Z",
    "mutated": "      for (int i = 0; i + -1 < nx; ++i) for (int j = 0; j + 1 < ny; ++j) {      // -Z and +Z",
-   "build_seconds": 8.9,
+   "build_seconds": 1.12,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "first_failing_check": "terminated by signal 11: FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 8.95
+   "seconds": 1.13
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -951,13 +955,13 @@
    "desc": "0 -> 1",
    "original": "        quad(vert(i, j, 0), vert(i, j + 1, 0), vert(i + 1, j + 1, 0), vert(i + 1, j, 0), false);",
    "mutated": "        quad(vert(i, j, 0), vert(i, j + 1, 1), vert(i + 1, j + 1, 0), vert(i + 1, j, 0), false);",
-   "build_seconds": 9.74,
+   "build_seconds": 1.13,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (vertex count is 27, expected 26)",
    "test_seconds": 0.01,
-   "seconds": 9.78
+   "seconds": 1.16
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -967,13 +971,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(i, j, 0), vert(i, j + 1, 0), vert(i + 1, j + 1, 0), vert(i + 1, j, 0), false);",
    "mutated": "        quad(vert(i, j, 0), vert(i, j + 1, 0), vert(i + 1, j - 1, 0), vert(i + 1, j, 0), false);",
-   "build_seconds": 7.55,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 53, expected 48)",
-   "test_seconds": 0.02,
-   "seconds": 7.59
+   "test_seconds": 0.01,
+   "seconds": 1.1
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -983,13 +987,13 @@
    "desc": "1 -> 0",
    "original": "        quad(vert(i, j, nz - 1), vert(i + 1, j, nz - 1), vert(i + 1, j + 1, nz - 1), vert(i, j + 1, nz - 1), false);",
    "mutated": "        quad(vert(i, j, nz - 1), vert(i + 1, j, nz - 1), vert(i + 1, j + 1, nz - 1), vert(i, j + 0, nz - 1), false);",
-   "build_seconds": 7.59,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 56, expected 48)",
    "test_seconds": 0.01,
-   "seconds": 7.62
+   "seconds": 1.08
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -999,13 +1003,13 @@
    "desc": "+ -> -",
    "original": "        quad(vert(i, j, nz - 1), vert(i + 1, j, nz - 1), vert(i + 1, j + 1, nz - 1), vert(i, j + 1, nz - 1), false);",
    "mutated": "        quad(vert(i, j, nz - 1), vert(i + 1, j, nz - 1), vert(i + 1, j - 1, nz - 1), vert(i, j + 1, nz - 1), false);",
-   "build_seconds": 7.98,
+   "build_seconds": 1.11,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (edge count is 54, expected 48)",
-   "test_seconds": 0.01,
-   "seconds": 8.01
+   "test_seconds": 0.02,
+   "seconds": 1.15
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -1015,13 +1019,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::MeshV(mb.Build()));",
    "mutated": "      ;",
-   "build_seconds": 9.21,
+   "build_seconds": 1.46,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (the node gave no mesh)",
-   "test_seconds": 0.02,
-   "seconds": 9.25
+   "test_seconds": 0.01,
+   "seconds": 1.49
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -1031,13 +1035,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::MeshV(mb.Build()));",
    "mutated": "      c.Out(1, Value::MeshV(mb.Build()));",
-   "build_seconds": 9.63,
+   "build_seconds": 1.25,
    "killed_by": "extra::Sq17SplDflowCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Cube: closed form before saving (the node gave no mesh)",
    "test_seconds": 0.01,
-   "seconds": 9.66
+   "seconds": 1.28
   }
  ]
 }

@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesBlender.cpp"
  ],
- "commit": "30dc6c536e952994176dd73fbfcd04e58cac71c9",
+ "commit": "1e1ab0f5e31241f310873a96203fb5dbae4d22fe",
  "seed": "1",
  "executed_line_count": 9,
  "candidate_mutants": 42,
  "baseline": {
   "extra::Sq17SplDflowCurveLine": {
    "seconds": 0.01,
-   "checks_ok": 29,
+   "checks_ok": 63,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 15,
- "killed": 8,
- "survived": 7,
+ "killed": 11,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.5333,
+ "kill_rate": 0.7333,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -41,15 +41,6 @@
    "mutated": "      Point3d b = c.Pt(2, Point3d(0, 0, 0));",
    "operator": "literal-int",
    "desc": "1 -> 0"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
-   "line": 44,
-   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
-   "mutated": "      Point3d b = c.Pt(-2, Point3d(0, 0, 1));",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 2"
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -77,24 +68,6 @@
    "mutated": "        b = a + dir * c.Num(4, -1);",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
-   "line": 50,
-   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
-   "mutated": "      if (a.DistanceTo(b) < 1e-9) { c.Fail(\"The line has zero length\"); return; }",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
-   "line": 50,
-   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
-   "mutated": "      if (a.DistanceTo(b) <= 1e-12) { c.Fail(\"The line has zero length\"); return; }",
-   "operator": "relational",
-   "desc": "< -> <="
   }
  ],
  "kills": [
@@ -120,6 +93,18 @@
    "desc": "insert unary minus before 1",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 0, expected 0.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 44,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
+   "mutated": "      Point3d b = c.Pt(-2, Point3d(0, 0, 1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line (Points mode): closed form before saving (end x is 0, expected 4)",
    "killed_by": "extra::Sq17SplDflowCurveLine"
   },
   {
@@ -168,6 +153,30 @@
    "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) < 1e-9) { c.Fail(\"The line has zero length\"); return; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line from (0,0,0) to (0,0,1e-12) is made",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) <= 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line from (0,0,0) to (0,0,1e-12) is made",
    "killed_by": "extra::Sq17SplDflowCurveLine"
   },
   {
@@ -203,13 +212,13 @@
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 2,
-   "survived": 2,
+   "killed": 3,
+   "survived": 1,
    "compile_failed": 0
   },
   "relational": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -218,8 +227,8 @@
    "compile_failed": 0
   },
   "literal-tolerance": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -235,16 +244,16 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 8,
-   "survived": 7,
+   "killed": 11,
+   "survived": 4,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 110.8,
-  "per_mutant_wall": 7.4,
-  "per_mutant_worker_mean": 7.4,
-  "build_mean": 7.4,
+  "wall_total": 12.0,
+  "per_mutant_wall": 0.8,
+  "per_mutant_worker_mean": 0.8,
+  "build_mean": 0.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -261,13 +270,13 @@
    "desc": "1 -> 0",
    "original": "      const Point3d a = c.Pt(1);",
    "mutated": "      const Point3d a = c.Pt(0);",
-   "build_seconds": 10.08,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 1, expected 0.1234567891)",
    "test_seconds": 0.01,
-   "seconds": 10.11
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -277,13 +286,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const Point3d a = c.Pt(1);",
    "mutated": "      const Point3d a = c.Pt(-1);",
-   "build_seconds": 8.87,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 0, expected 0.1234567891)",
-   "test_seconds": 0.02,
-   "seconds": 8.91
+   "test_seconds": 0.01,
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -293,12 +302,12 @@
    "desc": "1 -> 0",
    "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
    "mutated": "      Point3d b = c.Pt(2, Point3d(0, 0, 0));",
-   "build_seconds": 9.9,
+   "build_seconds": 0.77,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 9.93
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -308,12 +317,13 @@
    "desc": "insert unary minus before 2",
    "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
    "mutated": "      Point3d b = c.Pt(-2, Point3d(0, 0, 1));",
-   "build_seconds": 8.5,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.77,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line (Points mode): closed form before saving (end x is 0, expected 4)",
    "test_seconds": 0.01,
-   "seconds": 8.53
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -323,13 +333,13 @@
    "desc": "== -> !=",
    "original": "      if (c.Int(0) == 1) {",
    "mutated": "      if (c.Int(0) != 1) {",
-   "build_seconds": 7.71,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
-   "test_seconds": 0.02,
-   "seconds": 7.75
+   "test_seconds": 0.01,
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -339,13 +349,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (c.Int(0) == 1) {",
    "mutated": "      if (!(c.Int(0) == 1)) {",
-   "build_seconds": 7.28,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
-   "test_seconds": 0.02,
-   "seconds": 7.32
+   "test_seconds": 0.01,
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -355,12 +365,12 @@
    "desc": "0 -> 1",
    "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
    "mutated": "        Vector3d dir = c.Vec(3, Vector3d(1, 0, 1));",
-   "build_seconds": 5.83,
+   "build_seconds": 0.79,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.85
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -370,13 +380,13 @@
    "desc": "insert unary minus before 3",
    "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
    "mutated": "        Vector3d dir = c.Vec(-3, Vector3d(0, 0, 1));",
-   "build_seconds": 7.4,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0.1234567891, expected 6.1234567891)",
    "test_seconds": 0.01,
-   "seconds": 7.43
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -386,13 +396,13 @@
    "desc": "remove !",
    "original": "        if (!dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
    "mutated": "        if (dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
-   "build_seconds": 6.31,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
    "test_seconds": 0.01,
-   "seconds": 6.34
+   "seconds": 0.87
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -402,12 +412,12 @@
    "desc": "1 -> 0",
    "original": "        b = a + dir * c.Num(4, 1);",
    "mutated": "        b = a + dir * c.Num(4, 0);",
-   "build_seconds": 6.93,
+   "build_seconds": 0.83,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 6.95
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -417,12 +427,12 @@
    "desc": "insert unary minus before 1",
    "original": "        b = a + dir * c.Num(4, 1);",
    "mutated": "        b = a + dir * c.Num(4, -1);",
-   "build_seconds": 5.3,
+   "build_seconds": 0.84,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.31
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -432,12 +442,13 @@
    "desc": "1e-12 -> 1e-9",
    "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
    "mutated": "      if (a.DistanceTo(b) < 1e-9) { c.Fail(\"The line has zero length\"); return; }",
-   "build_seconds": 5.58,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.88,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line from (0,0,0) to (0,0,1e-12) is made",
    "test_seconds": 0.01,
-   "seconds": 5.62
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -447,12 +458,13 @@
    "desc": "< -> <=",
    "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
    "mutated": "      if (a.DistanceTo(b) <= 1e-12) { c.Fail(\"The line has zero length\"); return; }",
-   "build_seconds": 6.07,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.77,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line from (0,0,0) to (0,0,1e-12) is made",
    "test_seconds": 0.01,
-   "seconds": 6.1
+   "seconds": 0.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -462,13 +474,13 @@
    "desc": "false -> true",
    "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
    "mutated": "      c.Out(0, Value::Curve(PolyCurve({a, b}, true)));",
-   "build_seconds": 7.83,
+   "build_seconds": 0.77,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (the line is open)",
    "test_seconds": 0.01,
-   "seconds": 7.85
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
@@ -478,13 +490,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
    "mutated": "      ;",
-   "build_seconds": 6.81,
+   "build_seconds": 0.74,
    "killed_by": "extra::Sq17SplDflowCurveLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
-   "test_seconds": 0.02,
-   "seconds": 6.84
+   "test_seconds": 0.01,
+   "seconds": 0.75
   }
  ]
 }
