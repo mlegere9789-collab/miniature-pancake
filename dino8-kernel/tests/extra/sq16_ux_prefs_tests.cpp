@@ -154,6 +154,11 @@ D8_EXTRA_TEST(Sq16UxRecentListItemCount) {
   keep.SetCapacity(6);
   d8test::Check(!RecentFileList::FromText("recent_capacity=51\nrecent=/a\n", keep) && !RecentFileList::FromText("recent_capacity=-1\n", keep) && !RecentFileList::FromText("recent=/a\n", keep) && keep.Capacity() == 6,
                 "saved text with a count of 51 or -1, or without a count, is refused and the target is left alone");
+  RecentFileList zero;
+  zero.SetCapacity(7);
+  d8test::Check(RecentFileList::FromText("recent_capacity=0\nrecent=/a\n", zero) && zero.Capacity() == 0 && zero.Entries().empty(), "saved text with a count of 0 is accepted and keeps nothing");
+  RecentFileList fifty;
+  d8test::Check(RecentFileList::FromText("recent_capacity=50\nrecent=/a\nrecent=/b\nrecent=/a\nrecent=\n", fifty) && fifty.Capacity() == 50 && fifty.Entries() == std::vector<std::string>({"/a", "/b"}), "a count of 50 is accepted; a repeated path and an empty path in the saved text are left out");
   RecentFileList big;
   d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=/x\nrecent=/y\nrecent=/z\n", big) && big.Entries() == std::vector<std::string>({"/x", "/y"}), "saved text with more entries than the count keeps the first (newest) ones");
 }
@@ -235,6 +240,19 @@ D8_EXTRA_TEST(Sq16UxDarkThemeColours) {
   d8test::Check(ThemeFromText("theme=dark\n", t) && t == ThemeChoice::Dark && ThemeFromText("theme= DARK \n", t) && t == ThemeChoice::Dark, "it reads back, letter case and blanks ignored");
   t = ThemeChoice::Light;
   d8test::Check(!ThemeFromText("theme=darker\n", t) && !ThemeFromText("", t) && t == ThemeChoice::Light, "an unknown name or no line is refused and leaves the choice alone");
+  ThemePreset pr = ThemePreset::Light;
+  d8test::Check(ParsePreset(" DARK ", pr) && pr == ThemePreset::Dark && std::string(PresetName(ThemePreset::Dark)) == "dark" && !ParsePreset("dar", pr) && !ParsePreset("", pr) && pr == ThemePreset::Dark, "the preset is named dark, read in any letter case with blanks around; other names are refused and leave the target alone");
+  std::string tt = dark.ToText();
+  const size_t bg = tt.find("panel.background=");
+  d8test::Check(bg != std::string::npos, "the saved theme has a panel.background line");
+  if (bg != std::string::npos) {
+    std::string badhex = tt, dup = tt + "panel.text=#FFFFFF\n", missing = tt;
+    badhex.replace(bg + 17, 7, "#12345G");
+    missing.erase(bg, tt.find('\n', bg) + 1 - bg);
+    Theme keep = Theme::FromPreset(ThemePreset::Light);
+    d8test::Check(!Theme::FromText(badhex, keep) && !Theme::FromText(dup, keep) && !Theme::FromText(missing, keep) && keep.Colours(Surface::Panel).background == Theme::FromPreset(ThemePreset::Light).Colours(Surface::Panel).background,
+                  "a theme text with an invalid colour, a repeated line or a missing line is refused and leaves the target alone");
+  }
   Theme back;
   d8test::Check(Theme::FromText(dark.ToText(), back) && back.Colours(Surface::Viewport).background == dark.Colours(Surface::Viewport).background && back.Name() == "dark", "the dark theme reads back from its text");
 }
@@ -254,6 +272,14 @@ D8_EXTRA_TEST(Sq16UxSliderLowerAndUpperBounds) {
   d8test::Check(!s.SetFromText("100") && !s.SetFromText("-100") && !s.SetFromText("7.250001") && s.ValueUnits() == -250, "far outside values and a value needing a third decimal beyond the bound are refused");
   d8test::Check(s.SetFromText("0") && s.ValueUnits() == 0 && s.SetFromText("+3.1") && s.ValueUnits() == 310, "values inside the range are taken");
 
+  d8test::Check(s.SetFromText("7.2500") && s.ValueUnits() == 725 && s.SetFromText("-2.50") && s.ValueUnits() == -250 && !s.SetFromText("7.2501"), "trailing zeros beyond the decimals are no extra precision: 7.2500 is 7.25, 7.2501 is refused");
+  const long long before = s.ValueUnits();
+  const char* junk[] = {"", " ", "abc", "-", "+", ".", "1..2", "1.5x", "1,5", "--1", "1e1", "0x10", "1 2"};
+  bool junk_refused = true;
+  for (const char* j : junk) junk_refused = junk_refused && !s.SetFromText(j) && s.ValueUnits() == before;
+  d8test::Check(junk_refused, "text that is not a number (empty, letters, a lone sign or point, two points, exponents, hexadecimal, a blank inside) is refused and the value stays");
+  d8test::Check(s.SetFromText(" 3.5 ") && s.ValueUnits() == 350 && s.SetFromText(".5") && s.ValueUnits() == 50 && s.SetFromText("2.") && s.ValueUnits() == 200, "blanks around, a leading point and a trailing point are read");
+  d8test::Check(s.SetFromText("0") && s.Text() == "0.00" && s.SetFromText("-0.05") && s.Text() == "-0.05" && s.SetFromText("0.05") && s.Text() == "0.05", "the value 0 is written 0.00 without a minus sign; -0.05 and 0.05 keep theirs");
   // Stepping stops at the bounds.
   s.SetFromText("7.00");
   d8test::Check(s.Step(1) == 725 && s.ValueUnits() == 725, "from 7.00 one step of 0.25 lands exactly on the upper bound 7.25");
