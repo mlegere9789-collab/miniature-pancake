@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_tools.cpp"
  ],
- "commit": "6b0047cfe53d40f3abd3c7bf974bc29adfb0ce98",
+ "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
  "seed": "1",
  "executed_line_count": 17,
  "candidate_mutants": 52,
  "baseline": {
   "extra::Sq14UxJournalCleanupRules": {
    "seconds": 0.01,
-   "checks_ok": 10,
+   "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 45,
- "killed": 37,
- "survived": 6,
+ "killed": 38,
+ "survived": 5,
  "compile_failed": 2,
  "timeout_killed": 0,
  "crash_killed": 3,
- "kill_rate": 0.8605,
+ "kill_rate": 0.8837,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -77,30 +77,9 @@
    "mutated": "  for (size_t r = 1; r < order.size(); ++r) rank[order[r]] = r;",
    "operator": "literal-int",
    "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 102,
-   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
-   "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
-   "mutated": "    const bool over_cap = rules.max_files > 1 && rank[i] >= static_cast<size_t>(rules.max_files);",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   }
  ],
  "kills": [
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 88,
-   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
-   "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
-   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest > 0 || rules.max_files < 0) return std::nullopt;",
-   "operator": "relational",
-   "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "killed_by": "extra::Sq14UxJournalCleanupRules"
-  },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 88,
@@ -118,11 +97,11 @@
    "line": 88,
    "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
-   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 1) return std::nullopt;",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest > 0 || rules.max_files < 0) return std::nullopt;",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "check",
-   "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
+   "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
    "killed_by": "extra::Sq14UxJournalCleanupRules"
   },
   {
@@ -133,6 +112,18 @@
    "mutated": "  if (!(rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0)) return std::nullopt;",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
+   "killed_by": "extra::Sq14UxJournalCleanupRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 88,
+   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
+   "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
+   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 1) return std::nullopt;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "killed_by": "extra::Sq14UxJournalCleanupRules"
@@ -447,6 +438,18 @@
    "desc": "> -> >=",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
+   "killed_by": "extra::Sq14UxJournalCleanupRules"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 102,
+   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
+   "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
+   "mutated": "    const bool over_cap = rules.max_files > 1 && rank[i] >= static_cast<size_t>(rules.max_files);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a cap of 1 keeps only the newest journal (e): a, b, c, d go",
    "killed_by": "extra::Sq14UxJournalCleanupRules"
   },
   {
@@ -553,24 +556,24 @@
   }
  ],
  "by_operator": {
-  "relational": {
-   "killed": 19,
-   "survived": 2,
-   "compile_failed": 0
-  },
   "logical": {
    "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-int": {
-   "killed": 4,
-   "survived": 3,
+  "relational": {
+   "killed": 19,
+   "survived": 2,
    "compile_failed": 0
   },
   "negation": {
    "killed": 3,
    "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 2,
    "compile_failed": 0
   },
   "return-default": {
@@ -596,8 +599,8 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_tools.cpp :: dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)": {
-   "killed": 33,
-   "survived": 4,
+   "killed": 34,
+   "survived": 3,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_tools.cpp :: dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)::{lambda(unsigned long, unsigned long)#1}::operator()(unsigned long, unsigned long) const": {
@@ -607,34 +610,18 @@
   }
  },
  "seconds": {
-  "wall_total": 183.5,
-  "per_mutant_wall": 4.1,
-  "per_mutant_worker_mean": 4.1,
-  "build_mean": 4.0,
+  "wall_total": 72.3,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
-  "jobs": 1
+  "jobs": 2
  },
- "jobs": 1,
+ "jobs": 2,
  "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 88,
-   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
-   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest > 0 || rules.max_files < 0) return std::nullopt;",
-   "build_seconds": 4.34,
-   "killed_by": "extra::Sq14UxJournalCleanupRules",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.01,
-   "seconds": 4.36
-  },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 88,
@@ -643,29 +630,29 @@
    "desc": "|| -> &&",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
    "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 && rules.max_files < 0) return std::nullopt;",
-   "build_seconds": 4.02,
+   "build_seconds": 3.17,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative age, keep count or cap is refused; zeros are valid",
    "test_seconds": 0.01,
-   "seconds": 4.06
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 88,
    "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "operator": "relational",
+   "desc": "< -> >",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
-   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 1) return std::nullopt;",
-   "build_seconds": 4.44,
+   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest > 0 || rules.max_files < 0) return std::nullopt;",
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.01,
-   "seconds": 4.46
+   "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
+   "test_seconds": 0.02,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -675,13 +662,29 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
    "mutated": "  if (!(rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0)) return std::nullopt;",
-   "build_seconds": 3.62,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 3.64
+   "seconds": 2.92
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 88,
+   "function": "dino8::kernel::ux::JournalsToDelete[abi:cxx11](std::vector<dino8::kernel::ux::JournalFile, std::allocator<dino8::kernel::ux::JournalFile> > const&, long long, dino8::kernel::ux::CleanupRules const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
+   "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 1) return std::nullopt;",
+   "build_seconds": 3.0,
+   "killed_by": "extra::Sq14UxJournalCleanupRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
+   "test_seconds": 0.01,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -691,12 +694,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
    "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return {};",
-   "build_seconds": 5.03,
+   "build_seconds": 2.49,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.06
+   "seconds": 2.51
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -706,13 +709,13 @@
    "desc": "< -> >",
    "original": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;",
    "mutated": "  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files > 0) return std::nullopt;",
-   "build_seconds": 5.26,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cap of 2 keeps the two newest (e, d); a cap of 5 or 0 (no cap) deletes none by count; a cap of 4 deletes a",
-   "test_seconds": 0.01,
-   "seconds": 5.29
+   "test_seconds": 0.02,
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -722,13 +725,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < order.size(); ++i) order[i] = i;",
    "mutated": "  for (size_t i = 0; i > order.size(); ++i) order[i] = i;",
-   "build_seconds": 4.53,
+   "build_seconds": 3.41,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.01,
-   "seconds": 4.56
+   "test_seconds": 0.02,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -738,13 +741,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < order.size(); ++i) order[i] = i;",
    "mutated": "  for (size_t i = 0; i + 1 < order.size(); ++i) order[i] = i;",
-   "build_seconds": 4.42,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.01,
-   "seconds": 4.44
+   "test_seconds": 0.02,
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -754,12 +757,12 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < order.size(); ++i) order[i] = i;",
    "mutated": "  for (size_t i = 1; i < order.size(); ++i) order[i] = i;",
-   "build_seconds": 4.5,
+   "build_seconds": 3.42,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 4.52
+   "test_seconds": 0.02,
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -769,13 +772,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < order.size(); ++i) order[i] = i;",
    "mutated": "  for (size_t i = 0; i <= order.size(); ++i) order[i] = i;",
-   "build_seconds": 4.91,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
    "test_seconds": 0.01,
-   "seconds": 4.94
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -785,13 +788,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
    "mutated": "    if (!(files[a].modified_s != files[b].modified_s)) return files[a].modified_s > files[b].modified_s;",
-   "build_seconds": 4.35,
+   "build_seconds": 3.6,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with equal times the one later in the input counts as newer and is the one kept",
-   "test_seconds": 0.01,
-   "seconds": 4.37
+   "test_seconds": 0.02,
+   "seconds": 3.64
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -801,10 +804,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
    "mutated": "    if (files[a].modified_s != files[b].modified_s) return {};",
-   "build_seconds": 1.36,
+   "build_seconds": 3.37,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_tools.cpp:93:61: error: returning initializer list",
-   "seconds": 1.38
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -814,12 +817,12 @@
    "desc": "> -> >=",
    "original": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
    "mutated": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s >= files[b].modified_s;",
-   "build_seconds": 3.26,
+   "build_seconds": 3.5,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.29
+   "test_seconds": 0.02,
+   "seconds": 3.55
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -829,13 +832,13 @@
    "desc": "> -> <",
    "original": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
    "mutated": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s < files[b].modified_s;",
-   "build_seconds": 3.85,
+   "build_seconds": 3.57,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.01,
-   "seconds": 3.9
+   "test_seconds": 0.02,
+   "seconds": 3.6
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -845,13 +848,13 @@
    "desc": "!= -> ==",
    "original": "    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
    "mutated": "    if (files[a].modified_s == files[b].modified_s) return files[a].modified_s > files[b].modified_s;",
-   "build_seconds": 4.27,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with equal times the one later in the input counts as newer and is the one kept",
    "test_seconds": 0.01,
-   "seconds": 4.29
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -861,10 +864,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    return a > b;",
    "mutated": "    return {};",
-   "build_seconds": 1.28,
+   "build_seconds": 3.26,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_tools.cpp:94:13: error: returning initializer list",
-   "seconds": 1.29
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -874,12 +877,12 @@
    "desc": "> -> >=",
    "original": "    return a > b;",
    "mutated": "    return a >= b;",
-   "build_seconds": 4.02,
+   "build_seconds": 3.47,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.03
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -889,13 +892,13 @@
    "desc": "> -> <",
    "original": "    return a > b;",
    "mutated": "    return a < b;",
-   "build_seconds": 4.07,
+   "build_seconds": 3.53,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with equal times the one later in the input counts as newer and is the one kept",
-   "test_seconds": 0.01,
-   "seconds": 4.11
+   "test_seconds": 0.02,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -905,13 +908,13 @@
    "desc": "< -> >",
    "original": "  for (size_t r = 0; r < order.size(); ++r) rank[order[r]] = r;",
    "mutated": "  for (size_t r = 0; r > order.size(); ++r) rank[order[r]] = r;",
-   "build_seconds": 4.55,
+   "build_seconds": 3.46,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.02,
-   "seconds": 4.58
+   "test_seconds": 0.01,
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -921,12 +924,12 @@
    "desc": "0 -> 1",
    "original": "  for (size_t r = 0; r < order.size(); ++r) rank[order[r]] = r;",
    "mutated": "  for (size_t r = 1; r < order.size(); ++r) rank[order[r]] = r;",
-   "build_seconds": 3.54,
+   "build_seconds": 3.25,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.57
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -936,13 +939,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t r = 0; r < order.size(); ++r) rank[order[r]] = r;",
    "mutated": "  for (size_t r = 0; r + 1 < order.size(); ++r) rank[order[r]] = r;",
-   "build_seconds": 3.78,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
-   "test_seconds": 0.01,
-   "seconds": 3.8
+   "test_seconds": 0.02,
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -952,13 +955,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t r = 0; r < order.size(); ++r) rank[order[r]] = r;",
    "mutated": "  for (size_t r = 0; r <= order.size(); ++r) rank[order[r]] = r;",
-   "build_seconds": 4.72,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
    "test_seconds": 0.01,
-   "seconds": 4.76
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -968,13 +971,13 @@
    "desc": "* -> /",
    "original": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86400LL;",
    "mutated": "  const long long limit = static_cast<long long>(rules.max_age_days) / 86400LL;",
-   "build_seconds": 3.28,
+   "build_seconds": 3.22,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.02,
-   "seconds": 3.32
+   "test_seconds": 0.01,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -984,13 +987,13 @@
    "desc": "insert unary minus before 86400LL",
    "original": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86400LL;",
    "mutated": "  const long long limit = static_cast<long long>(rules.max_age_days) * -86400LL;",
-   "build_seconds": 3.39,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 3.41
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1000,13 +1003,13 @@
    "desc": "86400LL -> 86401LL",
    "original": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86400LL;",
    "mutated": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86401LL;",
-   "build_seconds": 3.61,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exactly 30 days old is kept, one second more is deleted, one second less is kept",
-   "test_seconds": 0.01,
-   "seconds": 3.66
+   "test_seconds": 0.02,
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1016,13 +1019,13 @@
    "desc": "86400LL -> 86399LL",
    "original": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86400LL;",
    "mutated": "  const long long limit = static_cast<long long>(rules.max_age_days) * 86399LL;",
-   "build_seconds": 3.89,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exactly 30 days old is kept, one second more is deleted, one second less is kept",
    "test_seconds": 0.01,
-   "seconds": 3.92
+   "seconds": 3.19
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1032,13 +1035,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < files.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 < files.size(); ++i) {",
-   "build_seconds": 3.67,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: with 0 days a journal written this second is kept, one second older goes",
    "test_seconds": 0.01,
-   "seconds": 3.7
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1048,13 +1051,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < files.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < files.size(); ++i) {",
-   "build_seconds": 3.11,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 3.14
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1064,13 +1067,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < files.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i <= files.size(); ++i) {",
-   "build_seconds": 3.57,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.6
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1080,13 +1083,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < files.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i > files.size(); ++i) {",
-   "build_seconds": 4.72,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 4.75
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1096,13 +1099,13 @@
    "desc": "> -> >=",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s - files[i].modified_s >= limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 4.93,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exactly 30 days old is kept, one second more is deleted, one second less is kept",
    "test_seconds": 0.01,
-   "seconds": 4.95
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1112,13 +1115,13 @@
    "desc": "&& -> ||",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s - files[i].modified_s > limit || rank[i] >= static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 4.46,
+   "build_seconds": 2.66,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 4.51
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1128,13 +1131,13 @@
    "desc": "- -> +",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s + files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 4.42,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 4.45
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1144,13 +1147,13 @@
    "desc": ">= -> <=",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] <= static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 5.01,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.01,
-   "seconds": 5.04
+   "test_seconds": 0.02,
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1160,13 +1163,13 @@
    "desc": "> -> <",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s - files[i].modified_s < limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 4.32,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.01,
-   "seconds": 4.34
+   "test_seconds": 0.02,
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1176,13 +1179,13 @@
    "desc": ">= -> >",
    "original": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] >= static_cast<size_t>(rules.keep_newest);",
    "mutated": "    const bool too_old = now_s - files[i].modified_s > limit && rank[i] > static_cast<size_t>(rules.keep_newest);",
-   "build_seconds": 5.03,
+   "build_seconds": 3.45,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: keep 2 newest (d and c): a, b go; keep 3: only a; keep 4 or more: nothing; keep 1 (d only): a, b, c",
    "test_seconds": 0.01,
-   "seconds": 5.05
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1192,13 +1195,13 @@
    "desc": "> -> >=",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files >= 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
-   "build_seconds": 3.69,
+   "build_seconds": 3.13,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.02,
-   "seconds": 3.73
+   "test_seconds": 0.01,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1208,12 +1211,13 @@
    "desc": "0 -> 1",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files > 1 && rank[i] >= static_cast<size_t>(rules.max_files);",
-   "build_seconds": 3.88,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq14UxJournalCleanupRules",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a cap of 1 keeps only the newest journal (e): a, b, c, d go",
    "test_seconds": 0.01,
-   "seconds": 3.9
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1223,13 +1227,13 @@
    "desc": "&& -> ||",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files > 0 || rank[i] >= static_cast<size_t>(rules.max_files);",
-   "build_seconds": 4.24,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
    "test_seconds": 0.01,
-   "seconds": 4.28
+   "seconds": 3.18
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1239,13 +1243,13 @@
    "desc": "> -> <",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files < 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
-   "build_seconds": 4.88,
+   "build_seconds": 3.44,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cap of 2 keeps the two newest (e, d); a cap of 5 or 0 (no cap) deletes none by count; a cap of 4 deletes a",
    "test_seconds": 0.02,
-   "seconds": 4.92
+   "seconds": 3.49
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1255,13 +1259,13 @@
    "desc": ">= -> >",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files > 0 && rank[i] > static_cast<size_t>(rules.max_files);",
-   "build_seconds": 3.79,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cap of 2 keeps the two newest (e, d); a cap of 5 or 0 (no cap) deletes none by count; a cap of 4 deletes a",
-   "test_seconds": 0.01,
-   "seconds": 3.82
+   "test_seconds": 0.02,
+   "seconds": 3.19
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1271,13 +1275,13 @@
    "desc": ">= -> <=",
    "original": "    const bool over_cap = rules.max_files > 0 && rank[i] >= static_cast<size_t>(rules.max_files);",
    "mutated": "    const bool over_cap = rules.max_files > 0 && rank[i] <= static_cast<size_t>(rules.max_files);",
-   "build_seconds": 5.25,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cap of 2 keeps the two newest (e, d); a cap of 5 or 0 (no cap) deletes none by count; a cap of 4 deletes a",
    "test_seconds": 0.01,
-   "seconds": 5.27
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1287,13 +1291,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (too_old || over_cap) out.push_back(files[i].name);",
    "mutated": "    if (!(too_old || over_cap)) out.push_back(files[i].name);",
-   "build_seconds": 4.04,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.02,
-   "seconds": 4.08
+   "test_seconds": 0.03,
+   "seconds": 3.18
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1303,13 +1307,13 @@
    "desc": "|| -> &&",
    "original": "    if (too_old || over_cap) out.push_back(files[i].name);",
    "mutated": "    if (too_old && over_cap) out.push_back(files[i].name);",
-   "build_seconds": 3.36,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.01,
-   "seconds": 3.37
+   "test_seconds": 0.02,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1319,13 +1323,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 3.51,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxJournalCleanupRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 30 days, keep none: a (50), b (40), c (35) are deleted, d (5) is kept",
-   "test_seconds": 0.01,
-   "seconds": 3.54
+   "test_seconds": 0.02,
+   "seconds": 2.88
   }
  ]
 }

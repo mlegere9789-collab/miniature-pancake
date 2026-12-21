@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_slider.cpp"
  ],
- "commit": "6b0047cfe53d40f3abd3c7bf974bc29adfb0ce98",
+ "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
  "seed": "1",
  "executed_line_count": 26,
  "candidate_mutants": 60,
  "baseline": {
   "extra::Sq14UxSliderAnimation": {
-   "seconds": 0.02,
-   "checks_ok": 10,
+   "seconds": 0.01,
+   "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 53,
- "killed": 46,
- "survived": 7,
+ "killed": 47,
+ "survived": 6,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8679,
+ "kill_rate": 0.8868,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -41,15 +41,6 @@
    "mutated": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/ux_slider.cpp",
-   "line": 79,
-   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
-   "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "mutated": "  if (!RangeOk(min, max) || !(duration_s > 1.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -148,6 +139,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
+   "line": 79,
+   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
+   "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
+   "mutated": "  if (!RangeOk(min, max) || !(duration_s > 1.0) || !std::isfinite(duration_s)) return std::nullopt;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "killed_by": "extra::Sq14UxSliderAnimation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_slider.cpp",
    "line": 80,
    "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
    "original": "  if (!SnapSliderValue(min, kind, min, max)) return std::nullopt;   // the range holds no number this kind of slider may return",
@@ -208,18 +211,6 @@
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
-   "line": 86,
-   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
-   "original": "  a.kind_ = kind;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: integer animation: 1.25 -> 1, 1.75 -> 2, 2.5 -> 3; odd animation: 0 -> 1, 2.5 -> 3, 5 -> 5, 10 -> 9 (the largest odd number inside 0..10)",
-   "killed_by": "extra::Sq14UxSliderAnimation"
-  },
-  {
-   "file": "dino8-kernel/src/ux_slider.cpp",
    "line": 87,
    "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
    "original": "  return a;",
@@ -228,6 +219,18 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
+   "killed_by": "extra::Sq14UxSliderAnimation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_slider.cpp",
+   "line": 86,
+   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
+   "original": "  a.kind_ = kind;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: integer animation: 1.25 -> 1, 1.75 -> 2, 2.5 -> 3; odd animation: 0 -> 1, 2.5 -> 3, 5 -> 5, 10 -> 9 (the largest odd number inside 0..10)",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -515,7 +518,7 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -539,7 +542,7 @@
    "operator": "relational",
    "desc": "> -> <",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -575,7 +578,7 @@
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -587,7 +590,7 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -599,7 +602,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -611,7 +614,7 @@
    "operator": "literal-int",
    "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -623,7 +626,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 1",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -635,7 +638,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   },
   {
@@ -647,7 +650,7 @@
    "operator": "literal-int",
    "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "killed_by": "extra::Sq14UxSliderAnimation"
   }
  ],
@@ -663,19 +666,19 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "relational": {
-   "killed": 7,
-   "survived": 2,
-   "compile_failed": 0
-  },
   "return-default": {
    "killed": 4,
    "survived": 4,
    "compile_failed": 0
   },
-  "literal-float": {
+  "relational": {
    "killed": 7,
-   "survived": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -701,8 +704,8 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_slider.cpp :: dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)": {
-   "killed": 11,
-   "survived": 3,
+   "killed": 12,
+   "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_slider.cpp :: dino8::kernel::ux::SliderAnimation::Position(double) const": {
@@ -722,15 +725,15 @@
   }
  },
  "seconds": {
-  "wall_total": 108.6,
-  "per_mutant_wall": 2.0,
-  "per_mutant_worker_mean": 2.0,
-  "build_mean": 2.0,
+  "wall_total": 80.3,
+  "per_mutant_wall": 1.5,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 3.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
-  "jobs": 1
+  "jobs": 2
  },
- "jobs": 1,
+ "jobs": 2,
  "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
@@ -742,13 +745,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
    "mutated": "  if (!(!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s))) return std::nullopt;",
-   "build_seconds": 2.28,
+   "build_seconds": 2.47,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
-   "test_seconds": 0.01,
-   "seconds": 2.3
+   "test_seconds": 0.02,
+   "seconds": 2.52
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -758,29 +761,13 @@
    "desc": "|| -> &&",
    "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
    "mutated": "  if (!RangeOk(min, max) && !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "build_seconds": 2.17,
+   "build_seconds": 2.51,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: refused: a duration of 0, a negative or NaN one, an inverted or infinite range, odd numbers in 4..4; a one-value range 3..3 is fine",
-   "test_seconds": 0.0,
-   "seconds": 2.19
-  },
-  {
-   "file": "dino8-kernel/src/ux_slider.cpp",
-   "line": 79,
-   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
-   "operator": "relational",
-   "desc": "> -> <",
-   "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "mutated": "  if (!RangeOk(min, max) || !(duration_s < 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "build_seconds": 1.72,
-   "killed_by": "extra::Sq14UxSliderAnimation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
-   "test_seconds": 0.0,
-   "seconds": 1.74
+   "test_seconds": 0.02,
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -790,27 +777,28 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
    "mutated": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return {};",
-   "build_seconds": 2.34,
+   "build_seconds": 2.68,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.37
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
    "line": 79,
    "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
+   "operator": "relational",
+   "desc": "> -> <",
    "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "mutated": "  if (!RangeOk(min, max) || !(duration_s > 1.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "build_seconds": 1.7,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.72
+   "mutated": "  if (!RangeOk(min, max) || !(duration_s < 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
+   "build_seconds": 2.79,
+   "killed_by": "extra::Sq14UxSliderAnimation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
+   "test_seconds": 0.02,
+   "seconds": 2.85
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -820,13 +808,29 @@
    "desc": "remove !",
    "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
    "mutated": "  if (!RangeOk(min, max) || (duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
-   "build_seconds": 1.42,
+   "build_seconds": 3.05,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
-   "test_seconds": 0.01,
-   "seconds": 1.44
+   "test_seconds": 0.02,
+   "seconds": 3.1
+  },
+  {
+   "file": "dino8-kernel/src/ux_slider.cpp",
+   "line": 79,
+   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;",
+   "mutated": "  if (!RangeOk(min, max) || !(duration_s > 1.0) || !std::isfinite(duration_s)) return std::nullopt;",
+   "build_seconds": 3.53,
+   "killed_by": "extra::Sq14UxSliderAnimation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -836,12 +840,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!SnapSliderValue(min, kind, min, max)) return std::nullopt;   // the range holds no number this kind of slider may return",
    "mutated": "  if (!SnapSliderValue(min, kind, min, max)) return {};   // the range holds no number this kind of slider may return",
-   "build_seconds": 1.81,
+   "build_seconds": 3.23,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 1.84
+   "test_seconds": 0.02,
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -851,13 +855,13 @@
    "desc": "remove !",
    "original": "  if (!SnapSliderValue(min, kind, min, max)) return std::nullopt;   // the range holds no number this kind of slider may return",
    "mutated": "  if (SnapSliderValue(min, kind, min, max)) return std::nullopt;   // the range holds no number this kind of slider may return",
-   "build_seconds": 1.57,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
-   "test_seconds": 0.01,
-   "seconds": 1.59
+   "test_seconds": 0.02,
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -867,13 +871,13 @@
    "desc": "delete statement",
    "original": "  a.min_ = min;",
    "mutated": "  ;",
-   "build_seconds": 1.85,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: -5..5 over 10 s is -2.5 at 2.5 s and 0 at 5 s; 20..30 ping-pong over 2 s is 22.5 at 0.5 s, 25 at 3 s, 20 at 4 s",
-   "test_seconds": 0.01,
-   "seconds": 1.88
+   "test_seconds": 0.02,
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -883,13 +887,13 @@
    "desc": "delete statement",
    "original": "  a.max_ = max;",
    "mutated": "  ;",
-   "build_seconds": 1.95,
+   "build_seconds": 3.53,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 3.57
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -899,13 +903,13 @@
    "desc": "delete statement",
    "original": "  a.duration_ = duration_s;",
    "mutated": "  ;",
-   "build_seconds": 1.77,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 1.79
+   "test_seconds": 0.02,
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -915,29 +919,13 @@
    "desc": "delete statement",
    "original": "  a.mode_ = mode;",
    "mutated": "  ;",
-   "build_seconds": 1.71,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: loop: 1 s -> 2.5, 4 s -> 0 again, 5 s -> 2.5, 7 s -> 7.5, 8 s -> 0, 11 s -> 7.5",
-   "test_seconds": 0.01,
-   "seconds": 1.73
-  },
-  {
-   "file": "dino8-kernel/src/ux_slider.cpp",
-   "line": 86,
-   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  a.kind_ = kind;",
-   "mutated": "  ;",
-   "build_seconds": 1.21,
-   "killed_by": "extra::Sq14UxSliderAnimation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: integer animation: 1.25 -> 1, 1.75 -> 2, 2.5 -> 3; odd animation: 0 -> 1, 2.5 -> 3, 5 -> 5, 10 -> 9 (the largest odd number inside 0..10)",
-   "test_seconds": 0.01,
-   "seconds": 1.22
+   "test_seconds": 0.02,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -947,13 +935,29 @@
    "desc": "return <expr> -> return {}",
    "original": "  return a;",
    "mutated": "  return {};",
-   "build_seconds": 1.23,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: the three animations of 0..10 over 4 s are made",
-   "test_seconds": 0.01,
-   "seconds": 1.24
+   "test_seconds": 0.02,
+   "seconds": 2.95
+  },
+  {
+   "file": "dino8-kernel/src/ux_slider.cpp",
+   "line": 86,
+   "function": "dino8::kernel::ux::SliderAnimation::Make(double, double, double, dino8::kernel::ux::AnimationMode, dino8::kernel::ux::SliderKind)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  a.kind_ = kind;",
+   "mutated": "  ;",
+   "build_seconds": 3.5,
+   "killed_by": "extra::Sq14UxSliderAnimation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: integer animation: 1.25 -> 1, 1.75 -> 2, 2.5 -> 3; odd animation: 0 -> 1, 2.5 -> 3, 5 -> 5, 10 -> 9 (the largest odd number inside 0..10)",
+   "test_seconds": 0.02,
+   "seconds": 3.54
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -963,12 +967,12 @@
    "desc": "> -> >=",
    "original": "  if (!(t > 0.0)) return 0.0;",
    "mutated": "  if (!(t >= 0.0)) return 0.0;",
-   "build_seconds": 1.33,
+   "build_seconds": 2.91,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.34
+   "test_seconds": 0.02,
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -978,29 +982,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(t > 0.0)) return 0.0;",
    "mutated": "  if (!(t > 0.0)) return 1.0;",
-   "build_seconds": 1.34,
+   "build_seconds": 3.08,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 1.36
-  },
-  {
-   "file": "dino8-kernel/src/ux_slider.cpp",
-   "line": 91,
-   "function": "dino8::kernel::ux::SliderAnimation::Position(double) const",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!(t > 0.0)) return 0.0;",
-   "mutated": "  if ((t > 0.0)) return 0.0;",
-   "build_seconds": 1.68,
-   "killed_by": "extra::Sq14UxSliderAnimation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 1.7
+   "test_seconds": 0.02,
+   "seconds": 3.15
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1010,12 +998,28 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!(t > 0.0)) return 0.0;",
    "mutated": "  if (!(t > 0.0)) return {};",
-   "build_seconds": 1.59,
+   "build_seconds": 2.69,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.62
+   "seconds": 2.73
+  },
+  {
+   "file": "dino8-kernel/src/ux_slider.cpp",
+   "line": 91,
+   "function": "dino8::kernel::ux::SliderAnimation::Position(double) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(t > 0.0)) return 0.0;",
+   "mutated": "  if ((t > 0.0)) return 0.0;",
+   "build_seconds": 3.31,
+   "killed_by": "extra::Sq14UxSliderAnimation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
+   "test_seconds": 0.02,
+   "seconds": 3.35
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1025,13 +1029,13 @@
    "desc": "> -> <",
    "original": "  if (!(t > 0.0)) return 0.0;",
    "mutated": "  if (!(t < 0.0)) return 0.0;",
-   "build_seconds": 1.93,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 1.95
+   "test_seconds": 0.02,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1041,13 +1045,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(t > 0.0)) return 0.0;",
    "mutated": "  if (!(t > 1.0)) return 0.0;",
-   "build_seconds": 2.0,
+   "build_seconds": 3.18,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
    "test_seconds": 0.01,
-   "seconds": 2.03
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1057,13 +1061,13 @@
    "desc": "/ -> *",
    "original": "  const double u = t / duration_;",
    "mutated": "  const double u = t * duration_;",
-   "build_seconds": 2.27,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
    "test_seconds": 0.01,
-   "seconds": 2.3
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1073,12 +1077,12 @@
    "desc": "> -> >=",
    "original": "    case AnimationMode::Once: return u > 1.0 ? 1.0 : u;",
    "mutated": "    case AnimationMode::Once: return u >= 1.0 ? 1.0 : u;",
-   "build_seconds": 2.63,
+   "build_seconds": 2.75,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.65
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1088,13 +1092,13 @@
    "desc": "> -> <",
    "original": "    case AnimationMode::Once: return u > 1.0 ? 1.0 : u;",
    "mutated": "    case AnimationMode::Once: return u < 1.0 ? 1.0 : u;",
-   "build_seconds": 1.85,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
    "test_seconds": 0.01,
-   "seconds": 1.88
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1104,13 +1108,13 @@
    "desc": "- -> +",
    "original": "    case AnimationMode::Loop: return u - std::floor(u);",
    "mutated": "    case AnimationMode::Loop: return u + std::floor(u);",
-   "build_seconds": 2.26,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: loop: 1 s -> 2.5, 4 s -> 0 again, 5 s -> 2.5, 7 s -> 7.5, 8 s -> 0, 11 s -> 7.5",
    "test_seconds": 0.02,
-   "seconds": 2.31
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1120,13 +1124,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u - 2.0 * std::floor(u / -2.0);   // 0 .. 2",
-   "build_seconds": 1.71,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 1.74
+   "test_seconds": 0.02,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1136,13 +1140,13 @@
    "desc": "* -> /",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u - 2.0 / std::floor(u / 2.0);   // 0 .. 2",
-   "build_seconds": 1.9,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 1.92
+   "test_seconds": 0.02,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1152,13 +1156,13 @@
    "desc": "2.0 -> 4.0",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u - 4.0 * std::floor(u / 2.0);   // 0 .. 2",
-   "build_seconds": 2.21,
+   "build_seconds": 2.58,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.22
+   "test_seconds": 0.02,
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1168,13 +1172,13 @@
    "desc": "/ -> *",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u - 2.0 * std::floor(u * 2.0);   // 0 .. 2",
-   "build_seconds": 2.69,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
    "test_seconds": 0.01,
-   "seconds": 2.7
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1184,13 +1188,13 @@
    "desc": "- -> +",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u + 2.0 * std::floor(u / 2.0);   // 0 .. 2",
-   "build_seconds": 2.4,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.43
+   "test_seconds": 0.02,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1200,13 +1204,13 @@
    "desc": "2.0 -> 4.0",
    "original": "      const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2",
    "mutated": "      const double f = u - 2.0 * std::floor(u / 4.0);   // 0 .. 2",
-   "build_seconds": 2.36,
+   "build_seconds": 2.92,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.39
+   "test_seconds": 0.02,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1216,13 +1220,13 @@
    "desc": "1.0 -> 2.0",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return f <= 2.0 ? f : 2.0 - f;",
-   "build_seconds": 2.32,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.34
+   "test_seconds": 0.02,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1232,13 +1236,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return f <= -1.0 ? f : 2.0 - f;",
-   "build_seconds": 2.66,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.69
+   "test_seconds": 0.02,
+   "seconds": 2.63
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1248,13 +1252,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return {};",
-   "build_seconds": 2.23,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.02,
-   "seconds": 2.26
+   "test_seconds": 0.01,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1264,13 +1268,13 @@
    "desc": "<= -> >=",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return f >= 1.0 ? f : 2.0 - f;",
-   "build_seconds": 1.9,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 1.92
+   "test_seconds": 0.02,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1280,13 +1284,13 @@
    "desc": "- -> +",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return f <= 1.0 ? f : 2.0 + f;",
-   "build_seconds": 2.33,
+   "build_seconds": 2.53,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.37
+   "test_seconds": 0.02,
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1296,13 +1300,13 @@
    "desc": "1.0 -> 0.0",
    "original": "      return f <= 1.0 ? f : 2.0 - f;",
    "mutated": "      return f <= 0.0 ? f : 2.0 - f;",
-   "build_seconds": 2.64,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ping-pong: 2 s -> 5, 4 s -> 10, 5 s -> 7.5, 6 s -> 5, 8 s -> 0, 9 s -> 2.5, 12 s -> 10",
-   "test_seconds": 0.01,
-   "seconds": 2.67
+   "test_seconds": 0.02,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1312,13 +1316,13 @@
    "desc": "- -> +",
    "original": "  const double raw = min_ + Position(t) * (max_ - min_);",
    "mutated": "  const double raw = min_ + Position(t) * (max_ + min_);",
-   "build_seconds": 2.12,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: -5..5 over 10 s is -2.5 at 2.5 s and 0 at 5 s; 20..30 ping-pong over 2 s is 22.5 at 0.5 s, 25 at 3 s, 20 at 4 s",
-   "test_seconds": 0.01,
-   "seconds": 2.16
+   "test_seconds": 0.02,
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1328,13 +1332,13 @@
    "desc": "* -> /",
    "original": "  const double raw = min_ + Position(t) * (max_ - min_);",
    "mutated": "  const double raw = min_ + Position(t) / (max_ - min_);",
-   "build_seconds": 2.49,
+   "build_seconds": 2.65,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 2.52
+   "test_seconds": 0.02,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1344,13 +1348,13 @@
    "desc": "+ -> -",
    "original": "  const double raw = min_ + Position(t) * (max_ - min_);",
    "mutated": "  const double raw = min_ - Position(t) * (max_ - min_);",
-   "build_seconds": 2.44,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 2.46
+   "test_seconds": 0.02,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1360,13 +1364,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return *SnapSliderValue(raw, kind_, min_, max_);",
    "mutated": "  return {};",
-   "build_seconds": 2.42,
+   "build_seconds": 3.42,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: once: 0 s -> 0, 1 s -> 2.5, 2 s -> 5, 4 s -> 10, then it stays at 10; before 0 s it is 0",
-   "test_seconds": 0.01,
-   "seconds": 2.45
+   "test_seconds": 0.02,
+   "seconds": 3.47
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1376,13 +1380,13 @@
    "desc": "remove !",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if ((fps > 0.0)) return 0;",
-   "build_seconds": 2.3,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.0,
-   "seconds": 2.32
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1392,12 +1396,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if (!(fps > 0.0)) return {};",
-   "build_seconds": 2.24,
+   "build_seconds": 3.21,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 2.26
+   "test_seconds": 0.01,
+   "seconds": 3.25
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1407,13 +1411,13 @@
    "desc": "0 -> 1",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if (!(fps > 0.0)) return 1;",
-   "build_seconds": 1.92,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 1.95
+   "test_seconds": 0.02,
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1423,13 +1427,13 @@
    "desc": "> -> <",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if (!(fps < 0.0)) return 0;",
-   "build_seconds": 2.3,
+   "build_seconds": 3.44,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 2.32
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1439,13 +1443,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if (!(fps > 1.0)) return 0;",
-   "build_seconds": 2.28,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 2.32
+   "test_seconds": 0.02,
+   "seconds": 3.35
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1455,13 +1459,13 @@
    "desc": "> -> >=",
    "original": "  if (!(fps > 0.0)) return 0;",
    "mutated": "  if (!(fps >= 0.0)) return 0;",
-   "build_seconds": 1.86,
+   "build_seconds": 3.42,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 1.89
+   "test_seconds": 0.02,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1471,13 +1475,13 @@
    "desc": "* -> /",
    "original": "  const int n = static_cast<int>(std::lround(duration_ * fps));",
    "mutated": "  const int n = static_cast<int>(std::lround(duration_ / fps));",
-   "build_seconds": 1.59,
+   "build_seconds": 2.73,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "test_seconds": 0.01,
-   "seconds": 1.62
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1487,13 +1491,13 @@
    "desc": "== -> !=",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return mode_ != AnimationMode::Once ? n + 1 : n;",
-   "build_seconds": 1.57,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "test_seconds": 0.01,
-   "seconds": 1.59
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1503,13 +1507,13 @@
    "desc": "+ -> -",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return mode_ == AnimationMode::Once ? n - 1 : n;",
-   "build_seconds": 1.88,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "test_seconds": 0.01,
-   "seconds": 1.92
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1519,13 +1523,13 @@
    "desc": "1 -> 2",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return mode_ == AnimationMode::Once ? n + 2 : n;",
-   "build_seconds": 1.89,
+   "build_seconds": 2.73,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 1.92
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1535,13 +1539,13 @@
    "desc": "insert unary minus before 1",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return mode_ == AnimationMode::Once ? n + -1 : n;",
-   "build_seconds": 2.02,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
    "test_seconds": 0.01,
-   "seconds": 2.05
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1551,13 +1555,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return {};",
-   "build_seconds": 2.4,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 2.42
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/ux_slider.cpp",
@@ -1567,13 +1571,13 @@
    "desc": "1 -> 0",
    "original": "  return mode_ == AnimationMode::Once ? n + 1 : n;",
    "mutated": "  return mode_ == AnimationMode::Once ? n + 0 : n;",
-   "build_seconds": 2.53,
+   "build_seconds": 3.24,
    "killed_by": "extra::Sq14UxSliderAnimation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2",
-   "test_seconds": 0.01,
-   "seconds": 2.56
+   "first_failing_check": "FAILED: a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps",
+   "test_seconds": 0.02,
+   "seconds": 3.3
   }
  ]
 }

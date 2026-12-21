@@ -10,7 +10,7 @@
  "files": [
   "dino8-kernel/src/ux_search.cpp"
  ],
- "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
+ "commit": "bf82f0d8c0231d2b7723b60a21bebdd48f176314",
  "seed": "1",
  "executed_line_count": 40,
  "candidate_mutants": 92,
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 65,
- "killed": 53,
- "survived": 7,
+ "killed": 54,
+ "survived": 6,
  "compile_failed": 5,
  "timeout_killed": 0,
  "crash_killed": 16,
- "kill_rate": 0.8833,
+ "kill_rate": 0.9,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -86,30 +86,9 @@
    "mutated": "    if (a.sub != b.sub) return a.sub <= b.sub;",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 118,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "original": "    if (limit > 0 && out.size() >= limit) break;",
-   "mutated": "    if (limit > 1 && out.size() >= limit) break;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   }
  ],
  "kills": [
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 79,
-   "function": "dino8::kernel::ux::ToolSearch::Add(dino8::kernel::ux::ToolEntry const&)",
-   "original": "  if (name.empty()) return false;",
-   "mutated": "  if (name.empty()) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
-  },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
    "line": 79,
@@ -120,6 +99,18 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: setup: nine tools in the toolbox",
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 79,
+   "function": "dino8::kernel::ux::ToolSearch::Add(dino8::kernel::ux::ToolEntry const&)",
+   "original": "  if (name.empty()) return false;",
+   "mutated": "  if (name.empty()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -235,9 +226,9 @@
    "line": 97,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
-   "mutated": "  for (size_t i = 0; i > entries_.size(); ++i) {",
-   "operator": "relational",
-   "desc": "< -> >",
+   "mutated": "  for (size_t i = 1; i < entries_.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
@@ -247,9 +238,9 @@
    "line": 97,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
-   "mutated": "  for (size_t i = 1; i < entries_.size(); ++i) {",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "mutated": "  for (size_t i = 0; i > entries_.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
@@ -355,11 +346,11 @@
    "line": 105,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
-   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (!(HasAllWords(Lower(s), words))) { field = 1; break; }",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -367,11 +358,11 @@
    "line": 105,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
-   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
+   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (!(HasAllWords(Lower(s), words))) { field = 1; break; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -403,9 +394,9 @@
    "line": 106,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "mutated": "    if (field > 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "operator": "relational",
-   "desc": "< -> >",
+   "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = -2; break; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
@@ -415,9 +406,9 @@
    "line": 106,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = -2; break; }",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 2",
+   "mutated": "    if (field > 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
@@ -448,18 +439,6 @@
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 108,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "original": "    if (field < 0) continue;",
-   "mutated": "    if (field < 1) continue;",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
    "line": 107,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 3;",
@@ -468,6 +447,30 @@
    "desc": "< -> >",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 108,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "original": "    if (field < 0) continue;",
+   "mutated": "    if (field > 0) continue;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 108,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "original": "    if (field < 0) continue;",
+   "mutated": "    if (field < 1) continue;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -487,11 +490,11 @@
    "line": 108,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (field < 0) continue;",
-   "mutated": "    if (field > 0) continue;",
-   "operator": "relational",
-   "desc": "< -> >",
+   "mutated": "    if (field < 0) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "first_failing_check": "FAILED: how long finds Curve Length by its phrase how long is a curve",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -504,18 +507,6 @@
    "desc": "delete statement",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 108,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "original": "    if (field < 0) continue;",
-   "mutated": "    if (field < 0) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "tag": "check",
-   "first_failing_check": "FAILED: how long finds Curve Length by its phrase how long is a curve",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -559,11 +550,11 @@
    "line": 113,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
    "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
-   "mutated": "    if (a.sub != b.sub) return a.sub > b.sub;",
-   "operator": "relational",
-   "desc": "< -> >",
+   "mutated": "    if (!(a.sub != b.sub)) return a.sub < b.sub;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -571,11 +562,11 @@
    "line": 113,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
    "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
-   "mutated": "    if (!(a.sub != b.sub)) return a.sub < b.sub;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "    if (a.sub != b.sub) return a.sub > b.sub;",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "check",
-   "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
+   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -604,18 +595,6 @@
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 118,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "original": "    if (limit > 0 && out.size() >= limit) break;",
-   "mutated": "    if (limit > 0 || out.size() >= limit) break;",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
    "line": 114,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
    "original": "    if (a.name_lower != b.name_lower) return a.name_lower < b.name_lower;",
@@ -631,11 +610,23 @@
    "line": 118,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
    "original": "    if (limit > 0 && out.size() >= limit) break;",
+   "mutated": "    if (limit > 0 || out.size() >= limit) break;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 118,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "original": "    if (limit > 0 && out.size() >= limit) break;",
    "mutated": "    if (limit < 0 && out.size() >= limit) break;",
    "operator": "relational",
    "desc": "> -> <",
    "tag": "check",
-   "first_failing_check": "FAILED: a limit of 2 keeps the first two; 100 or 0 keep all five",
+   "first_failing_check": "FAILED: a limit of 1 keeps the first, 2 keeps the first two; 100 or 0 keep all five",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -648,6 +639,18 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 118,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "original": "    if (limit > 0 && out.size() >= limit) break;",
+   "mutated": "    if (limit > 1 && out.size() >= limit) break;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a limit of 1 keeps the first, 2 keeps the first two; 100 or 0 keep all five",
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation"
   },
   {
@@ -778,13 +781,13 @@
   }
  ],
  "by_operator": {
-  "bool-literal": {
-   "killed": 3,
+  "negation": {
+   "killed": 12,
    "survived": 0,
    "compile_failed": 0
   },
-  "negation": {
-   "killed": 12,
+  "bool-literal": {
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
@@ -809,8 +812,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 8,
-   "survived": 3,
+   "killed": 9,
+   "survived": 2,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -841,8 +844,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/ux_search.cpp :: dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const": {
-   "killed": 36,
-   "survived": 6,
+   "killed": 37,
+   "survived": 5,
    "compile_failed": 2
   },
   "dino8-kernel/src/ux_search.cpp :: dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const": {
@@ -852,10 +855,10 @@
   }
  },
  "seconds": {
-  "wall_total": 329.5,
-  "per_mutant_wall": 5.1,
-  "per_mutant_worker_mean": 9.9,
-  "build_mean": 9.8,
+  "wall_total": 74.7,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 2.3,
+  "build_mean": 2.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -868,33 +871,33 @@
    "file": "dino8-kernel/src/ux_search.cpp",
    "line": 79,
    "function": "dino8::kernel::ux::ToolSearch::Add(dino8::kernel::ux::ToolEntry const&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "  if (name.empty()) return false;",
-   "mutated": "  if (name.empty()) return true;",
-   "build_seconds": 8.75,
+   "mutated": "  if (!(name.empty())) return false;",
+   "build_seconds": 2.29,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
-   "test_seconds": 0.01,
-   "seconds": 8.78
+   "first_failing_check": "terminated by signal 11: FAILED: setup: nine tools in the toolbox",
+   "test_seconds": 0.02,
+   "seconds": 2.36
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
    "line": 79,
    "function": "dino8::kernel::ux::ToolSearch::Add(dino8::kernel::ux::ToolEntry const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "operator": "bool-literal",
+   "desc": "false -> true",
    "original": "  if (name.empty()) return false;",
-   "mutated": "  if (!(name.empty())) return false;",
-   "build_seconds": 8.82,
+   "mutated": "  if (name.empty()) return true;",
+   "build_seconds": 2.38,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: setup: nine tools in the toolbox",
+   "first_failing_check": "terminated by signal 11: FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
    "test_seconds": 0.01,
-   "seconds": 8.85
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -904,13 +907,13 @@
    "desc": "== -> !=",
    "original": "  for (const ToolEntry& x : entries_) if (Lower(x.name) == Lower(name)) return false;",
    "mutated": "  for (const ToolEntry& x : entries_) if (Lower(x.name) != Lower(name)) return false;",
-   "build_seconds": 8.18,
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: nine tools in the toolbox",
-   "test_seconds": 0.02,
-   "seconds": 8.22
+   "test_seconds": 0.01,
+   "seconds": 2.27
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -920,13 +923,13 @@
    "desc": "false -> true",
    "original": "  for (const ToolEntry& x : entries_) if (Lower(x.name) == Lower(name)) return false;",
    "mutated": "  for (const ToolEntry& x : entries_) if (Lower(x.name) == Lower(name)) return true;",
-   "build_seconds": 8.82,
+   "build_seconds": 2.34,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
    "test_seconds": 0.01,
-   "seconds": 8.87
+   "seconds": 2.37
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -936,13 +939,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  for (const ToolEntry& x : entries_) if (Lower(x.name) == Lower(name)) return false;",
    "mutated": "  for (const ToolEntry& x : entries_) if (!(Lower(x.name) == Lower(name))) return false;",
-   "build_seconds": 9.37,
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: setup: nine tools in the toolbox",
-   "test_seconds": 0.02,
-   "seconds": 9.42
+   "test_seconds": 0.01,
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -952,13 +955,13 @@
    "desc": "delete statement",
    "original": "  copy.name = name;",
    "mutated": "  ;",
-   "build_seconds": 8.95,
+   "build_seconds": 2.31,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
-   "test_seconds": 0.01,
-   "seconds": 8.99
+   "test_seconds": 0.02,
+   "seconds": 2.33
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -968,13 +971,13 @@
    "desc": "delete statement",
    "original": "  entries_.push_back(copy);",
    "mutated": "  ;",
-   "build_seconds": 9.33,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: setup: nine tools in the toolbox",
    "test_seconds": 0.01,
-   "seconds": 9.39
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -984,13 +987,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 9.65,
+   "build_seconds": 2.36,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an empty name and a repeat in another letter case are refused; the name is trimmed",
    "test_seconds": 0.02,
-   "seconds": 9.71
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1000,12 +1003,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (q.empty()) return out;",
    "mutated": "  if (q.empty()) return {};",
-   "build_seconds": 9.66,
+   "build_seconds": 2.16,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 9.69
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1015,13 +1018,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (q.empty()) return out;",
    "mutated": "  if (!(q.empty())) return out;",
-   "build_seconds": 9.34,
+   "build_seconds": 2.53,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.01,
-   "seconds": 9.39
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1031,13 +1034,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 < entries_.size(); ++i) {",
-   "build_seconds": 9.48,
+   "build_seconds": 2.56,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "test_seconds": 0.01,
-   "seconds": 9.51
+   "seconds": 2.59
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1047,29 +1050,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i <= entries_.size(); ++i) {",
-   "build_seconds": 9.64,
+   "build_seconds": 2.41,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq14UxToolboxSearchFieldsAndLocation threw an uncaught exception instead of completing (basic_string::_M_create)",
    "test_seconds": 0.01,
-   "seconds": 9.67
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 97,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
-   "mutated": "  for (size_t i = 0; i > entries_.size(); ++i) {",
-   "build_seconds": 9.24,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.01,
-   "seconds": 9.29
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1079,13 +1066,29 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < entries_.size(); ++i) {",
-   "build_seconds": 10.08,
+   "build_seconds": 1.93,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "test_seconds": 0.01,
+   "seconds": 1.96
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 97,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < entries_.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > entries_.size(); ++i) {",
+   "build_seconds": 2.35,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.02,
-   "seconds": 10.12
+   "seconds": 2.39
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1095,13 +1098,13 @@
    "desc": "remove unary minus",
    "original": "    int field = -1, sub = 0;",
    "mutated": "    int field = 1, sub = 0;",
-   "build_seconds": 9.73,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.01,
-   "seconds": 9.76
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1111,12 +1114,12 @@
    "desc": "0 -> 1",
    "original": "    int field = -1, sub = 0;",
    "mutated": "    int field = -1, sub = 1;",
-   "build_seconds": 9.89,
+   "build_seconds": 2.77,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 9.93
+   "test_seconds": 0.03,
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1126,12 +1129,12 @@
    "desc": "1 -> 2",
    "original": "    int field = -1, sub = 0;",
    "mutated": "    int field = -2, sub = 0;",
-   "build_seconds": 10.44,
+   "build_seconds": 2.62,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 10.48
+   "test_seconds": 0.01,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1141,13 +1144,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (HasAllWords(name_lower, words)) {",
    "mutated": "    if (!(HasAllWords(name_lower, words))) {",
-   "build_seconds": 11.46,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 11.5
+   "test_seconds": 0.01,
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1157,13 +1160,13 @@
    "desc": "delete statement",
    "original": "      field = 0;",
    "mutated": "      ;",
-   "build_seconds": 10.53,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 10.58
+   "test_seconds": 0.01,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1173,13 +1176,13 @@
    "desc": "0 -> 1",
    "original": "      field = 0;",
    "mutated": "      field = 1;",
-   "build_seconds": 10.82,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 10.86
+   "test_seconds": 0.01,
+   "seconds": 2.32
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1189,13 +1192,13 @@
    "desc": "insert unary minus before 2",
    "original": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 0 ? 1 : 2);",
    "mutated": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 0 ? 1 : -2);",
-   "build_seconds": 11.42,
+   "build_seconds": 2.7,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.02,
-   "seconds": 11.46
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1205,13 +1208,13 @@
    "desc": "== -> !=",
    "original": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 0 ? 1 : 2);",
    "mutated": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) != 0 ? 1 : 2);",
-   "build_seconds": 10.98,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
-   "test_seconds": 0.02,
-   "seconds": 11.02
+   "test_seconds": 0.01,
+   "seconds": 2.17
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1221,13 +1224,13 @@
    "desc": "0 -> 1",
    "original": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 0 ? 1 : 2);",
    "mutated": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 1 ? 1 : 2);",
-   "build_seconds": 11.72,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "test_seconds": 0.01,
-   "seconds": 11.75
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1237,29 +1240,13 @@
    "desc": "delete statement",
    "original": "      sub = name_lower == q ? 0 : (name_lower.compare(0, q.size(), q) == 0 ? 1 : 2);",
    "mutated": "      ;",
-   "build_seconds": 11.48,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "test_seconds": 0.02,
-   "seconds": 11.52
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 105,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
-   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (!(HasAllWords(Lower(s), words))) { field = 1; break; }",
-   "build_seconds": 12.39,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 12.44
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1269,13 +1256,29 @@
    "desc": "1 -> 2",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
    "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "build_seconds": 11.28,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
-   "test_seconds": 0.02,
-   "seconds": 11.35
+   "test_seconds": 0.01,
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 105,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
+   "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (!(HasAllWords(Lower(s), words))) { field = 1; break; }",
+   "build_seconds": 2.71,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "test_seconds": 0.01,
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1285,13 +1288,13 @@
    "desc": "< -> <=",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
    "mutated": "    if (field <= 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
-   "build_seconds": 11.23,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.01,
-   "seconds": 11.26
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1301,27 +1304,12 @@
    "desc": "break -> continue",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
    "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; continue; }",
-   "build_seconds": 12.0,
+   "build_seconds": 2.39,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 12.04
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 106,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; continue; }",
-   "build_seconds": 10.39,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 10.44
+   "test_seconds": 0.01,
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1331,29 +1319,28 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
    "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (!(HasAllWords(Lower(s), words))) { field = 2; break; }",
-   "build_seconds": 11.61,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.03,
-   "seconds": 11.66
+   "test_seconds": 0.02,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
    "line": 106,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "relational",
-   "desc": "< -> >",
+   "operator": "break-continue",
+   "desc": "break -> continue",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "mutated": "    if (field > 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "build_seconds": 11.24,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; continue; }",
+   "build_seconds": 1.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 11.28
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1363,13 +1350,29 @@
    "desc": "insert unary minus before 2",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
    "mutated": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = -2; break; }",
-   "build_seconds": 12.26,
+   "build_seconds": 2.07,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.01,
-   "seconds": 12.3
+   "seconds": 2.11
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 106,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
+   "mutated": "    if (field > 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "test_seconds": 0.01,
+   "seconds": 2.12
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1379,13 +1382,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 3;",
    "mutated": "    if (!(field < 0 && HasAllWords(Lower(e.description), words))) field = 3;",
-   "build_seconds": 10.72,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 10.77
+   "test_seconds": 0.01,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1395,29 +1398,13 @@
    "desc": "&& -> ||",
    "original": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 3;",
    "mutated": "    if (field < 0 || HasAllWords(Lower(e.description), words)) field = 3;",
-   "build_seconds": 9.95,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.01,
-   "seconds": 9.99
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 108,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "    if (field < 0) continue;",
-   "mutated": "    if (field < 1) continue;",
-   "build_seconds": 11.2,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.01,
-   "seconds": 11.25
+   "test_seconds": 0.02,
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1427,29 +1414,13 @@
    "desc": "< -> >",
    "original": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 3;",
    "mutated": "    if (field > 0 && HasAllWords(Lower(e.description), words)) field = 3;",
-   "build_seconds": 11.36,
+   "build_seconds": 2.06,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.02,
-   "seconds": 11.41
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 108,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (field < 0) continue;",
-   "mutated": "    if (!(field < 0)) continue;",
-   "build_seconds": 11.04,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 11.09
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1459,29 +1430,45 @@
    "desc": "< -> >",
    "original": "    if (field < 0) continue;",
    "mutated": "    if (field > 0) continue;",
-   "build_seconds": 11.75,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 11.8
+   "test_seconds": 0.01,
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 109,
+   "line": 108,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab + \" > \" + e.panel, field}});",
-   "mutated": "    ;",
-   "build_seconds": 9.62,
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (field < 0) continue;",
+   "mutated": "    if (field < 1) continue;",
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.02,
-   "seconds": 9.67
+   "seconds": 3.01
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 108,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (field < 0) continue;",
+   "mutated": "    if (!(field < 0)) continue;",
+   "build_seconds": 2.55,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "test_seconds": 0.02,
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1491,13 +1478,13 @@
    "desc": "continue -> break",
    "original": "    if (field < 0) continue;",
    "mutated": "    if (field < 0) break;",
-   "build_seconds": 11.12,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: how long finds Curve Length by its phrase how long is a curve",
    "test_seconds": 0.02,
-   "seconds": 11.16
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1507,10 +1494,26 @@
    "desc": "+ -> -",
    "original": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab + \" > \" + e.panel, field}});",
    "mutated": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab + \" > \" - e.panel, field}});",
-   "build_seconds": 1.48,
+   "build_seconds": 1.44,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_search.cpp:109:73: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.54
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 109,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab + \" > \" + e.panel, field}});",
+   "mutated": "    ;",
+   "build_seconds": 2.76,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
+   "test_seconds": 0.01,
+   "seconds": 2.79
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1520,10 +1523,10 @@
    "desc": "+ -> -",
    "original": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab + \" > \" + e.panel, field}});",
    "mutated": "    ranked.push_back({field, sub, name_lower, i, {e.name, e.tab - \" > \" + e.panel, field}});",
-   "build_seconds": 1.73,
+   "build_seconds": 1.36,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_search.cpp:109:65: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [4]\u2019)",
-   "seconds": 1.78
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1533,10 +1536,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (a.field != b.field) return a.field < b.field;",
    "mutated": "    if (a.field != b.field) return {};",
-   "build_seconds": 1.61,
+   "build_seconds": 1.44,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_search.cpp:112:37: error: returning initializer list",
-   "seconds": 1.64
+   "seconds": 1.45
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1546,13 +1549,13 @@
    "desc": "< -> >",
    "original": "    if (a.field != b.field) return a.field < b.field;",
    "mutated": "    if (a.field != b.field) return a.field > b.field;",
-   "build_seconds": 10.55,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.02,
-   "seconds": 10.6
+   "seconds": 2.89
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1562,13 +1565,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (a.field != b.field) return a.field < b.field;",
    "mutated": "    if (!(a.field != b.field)) return a.field < b.field;",
-   "build_seconds": 10.95,
+   "build_seconds": 2.56,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.02,
-   "seconds": 10.99
+   "seconds": 2.59
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1578,42 +1581,13 @@
    "desc": "!= -> ==",
    "original": "    if (a.field != b.field) return a.field < b.field;",
    "mutated": "    if (a.field == b.field) return a.field < b.field;",
-   "build_seconds": 10.38,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
-   "test_seconds": 0.0,
-   "seconds": 10.4
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 113,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
-   "mutated": "    if (a.sub != b.sub) return a.sub > b.sub;",
-   "build_seconds": 12.49,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
-   "test_seconds": 0.02,
-   "seconds": 12.54
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 113,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
-   "mutated": "    if (a.sub != b.sub) return {};",
-   "build_seconds": 1.66,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/ux_search.cpp:113:33: error: returning initializer list",
-   "seconds": 1.7
+   "test_seconds": 0.01,
+   "seconds": 1.76
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1623,28 +1597,42 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
    "mutated": "    if (!(a.sub != b.sub)) return a.sub < b.sub;",
-   "build_seconds": 12.44,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "test_seconds": 0.02,
-   "seconds": 12.49
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
    "line": 113,
    "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
    "operator": "relational",
-   "desc": "< -> <=",
+   "desc": "< -> >",
    "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
-   "mutated": "    if (a.sub != b.sub) return a.sub <= b.sub;",
-   "build_seconds": 7.22,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 7.26
+   "mutated": "    if (a.sub != b.sub) return a.sub > b.sub;",
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
+   "test_seconds": 0.02,
+   "seconds": 2.96
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
+   "mutated": "    if (a.sub != b.sub) return {};",
+   "build_seconds": 1.4,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_search.cpp:113:33: error: returning initializer list",
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1654,13 +1642,28 @@
    "desc": "!= -> ==",
    "original": "    if (a.name_lower != b.name_lower) return a.name_lower < b.name_lower;",
    "mutated": "    if (a.name_lower == b.name_lower) return a.name_lower < b.name_lower;",
-   "build_seconds": 11.79,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two tools with the synonym tube are listed by name: Cylinder, Pipe (Pipe was added first)",
    "test_seconds": 0.02,
-   "seconds": 11.83
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::{lambda(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&)#1}::operator()(dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&, dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const::Ranked const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
+   "mutated": "    if (a.sub != b.sub) return a.sub <= b.sub;",
+   "build_seconds": 2.46,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.49
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1670,10 +1673,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (a.name_lower != b.name_lower) return a.name_lower < b.name_lower;",
    "mutated": "    if (a.name_lower != b.name_lower) return {};",
-   "build_seconds": 1.25,
+   "build_seconds": 1.18,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_search.cpp:114:47: error: returning initializer list",
-   "seconds": 1.27
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1683,29 +1686,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (a.name_lower != b.name_lower) return a.name_lower < b.name_lower;",
    "mutated": "    if (!(a.name_lower != b.name_lower)) return a.name_lower < b.name_lower;",
-   "build_seconds": 12.72,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two tools with the synonym tube are listed by name: Cylinder, Pipe (Pipe was added first)",
-   "test_seconds": 0.02,
-   "seconds": 12.76
-  },
-  {
-   "file": "dino8-kernel/src/ux_search.cpp",
-   "line": 118,
-   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "original": "    if (limit > 0 && out.size() >= limit) break;",
-   "mutated": "    if (limit > 0 || out.size() >= limit) break;",
-   "build_seconds": 9.55,
-   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 9.6
+   "test_seconds": 0.01,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1715,13 +1702,29 @@
    "desc": "< -> >",
    "original": "    if (a.name_lower != b.name_lower) return a.name_lower < b.name_lower;",
    "mutated": "    if (a.name_lower != b.name_lower) return a.name_lower > b.name_lower;",
-   "build_seconds": 11.27,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two tools with the synonym tube are listed by name: Cylinder, Pipe (Pipe was added first)",
+   "test_seconds": 0.03,
+   "seconds": 1.41
+  },
+  {
+   "file": "dino8-kernel/src/ux_search.cpp",
+   "line": 118,
+   "function": "dino8::kernel::ux::ToolSearch::Search(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (limit > 0 && out.size() >= limit) break;",
+   "mutated": "    if (limit > 0 || out.size() >= limit) break;",
+   "build_seconds": 2.69,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.01,
-   "seconds": 11.3
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1731,13 +1734,13 @@
    "desc": "> -> <",
    "original": "    if (limit > 0 && out.size() >= limit) break;",
    "mutated": "    if (limit < 0 && out.size() >= limit) break;",
-   "build_seconds": 11.1,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a limit of 2 keeps the first two; 100 or 0 keep all five",
-   "test_seconds": 0.01,
-   "seconds": 11.13
+   "first_failing_check": "FAILED: a limit of 1 keeps the first, 2 keeps the first two; 100 or 0 keep all five",
+   "test_seconds": 0.0,
+   "seconds": 2.26
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1747,13 +1750,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (limit > 0 && out.size() >= limit) break;",
    "mutated": "    if (!(limit > 0 && out.size() >= limit)) break;",
-   "build_seconds": 12.01,
+   "build_seconds": 2.49,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 12.07
+   "test_seconds": 0.01,
+   "seconds": 2.55
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1763,12 +1766,13 @@
    "desc": "0 -> 1",
    "original": "    if (limit > 0 && out.size() >= limit) break;",
    "mutated": "    if (limit > 1 && out.size() >= limit) break;",
-   "build_seconds": 12.68,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 12.71
+   "build_seconds": 2.67,
+   "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a limit of 1 keeps the first, 2 keeps the first two; 100 or 0 keep all five",
+   "test_seconds": 0.01,
+   "seconds": 2.71
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1778,13 +1782,13 @@
    "desc": "delete statement",
    "original": "    out.push_back(r.hit);",
    "mutated": "    ;",
-   "build_seconds": 12.39,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.02,
-   "seconds": 12.42
+   "seconds": 2.59
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1794,13 +1798,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 8.94,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
-   "test_seconds": 0.02,
-   "seconds": 9.0
+   "test_seconds": 0.01,
+   "seconds": 2.46
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1810,13 +1814,13 @@
    "desc": "1 -> 0",
    "original": "    int field = -1, sub = 0;",
    "mutated": "    int field = -0, sub = 0;",
-   "build_seconds": 9.64,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the name loft finds Loft (name match) and shows Surface > Freeform",
    "test_seconds": 0.02,
-   "seconds": 9.67
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1826,13 +1830,13 @@
    "desc": "insert unary minus before 1",
    "original": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = 1; break; }",
    "mutated": "    if (field < 0) for (const std::string& s : e.synonyms) if (HasAllWords(Lower(s), words)) { field = -1; break; }",
-   "build_seconds": 10.96,
+   "build_seconds": 2.33,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.01,
-   "seconds": 11.0
+   "seconds": 2.36
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1842,13 +1846,13 @@
    "desc": "0 -> 1",
    "original": "    if (field < 0) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
    "mutated": "    if (field < 1) for (const std::string& s : e.phrases) if (HasAllWords(Lower(s), words)) { field = 2; break; }",
-   "build_seconds": 9.5,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
    "test_seconds": 0.02,
-   "seconds": 9.54
+   "seconds": 1.57
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1858,13 +1862,13 @@
    "desc": "3 -> 4",
    "original": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 3;",
    "mutated": "    if (field < 0 && HasAllWords(Lower(e.description), words)) field = 4;",
-   "build_seconds": 9.35,
+   "build_seconds": 2.57,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: curve: Curve Length (starts with it), Offset Curve (name), Loft (synonym surface through curves), Extrude (phrase turn a curve into a solid), Circle (description)",
-   "test_seconds": 0.01,
-   "seconds": 9.38
+   "test_seconds": 0.02,
+   "seconds": 2.61
   },
   {
    "file": "dino8-kernel/src/ux_search.cpp",
@@ -1874,13 +1878,13 @@
    "desc": "!= -> ==",
    "original": "    if (a.sub != b.sub) return a.sub < b.sub;",
    "mutated": "    if (a.sub == b.sub) return a.sub < b.sub;",
-   "build_seconds": 9.28,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxToolboxSearchFieldsAndLocation",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle: the exact name first, then the name that starts with it, then the one that contains it",
    "test_seconds": 0.02,
-   "seconds": 9.32
+   "seconds": 2.44
   }
  ]
 }

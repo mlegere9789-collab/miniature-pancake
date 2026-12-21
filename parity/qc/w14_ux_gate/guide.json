@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_tools.cpp"
  ],
- "commit": "6b0047cfe53d40f3abd3c7bf974bc29adfb0ce98",
+ "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
  "seed": "1",
  "executed_line_count": 18,
  "candidate_mutants": 63,
  "baseline": {
   "extra::Sq14UxPerpendicularGuide": {
    "seconds": 0.01,
-   "checks_ok": 12,
+   "checks_ok": 14,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 55,
- "killed": 50,
- "survived": 5,
+ "killed": 51,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9091,
+ "kill_rate": 0.9273,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -41,15 +41,6 @@
    "mutated": "  if (!(len2 > 0.0)) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 113,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(len2 > 1.0)) return std::nullopt;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -106,6 +97,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 112,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "original": "  const double len2 = ex * ex + ey * ey;",
+   "mutated": "  const double len2 = ex * ex - ey * ey;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
+   "killed_by": "extra::Sq14UxPerpendicularGuide"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 111,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  const double ex = bx - ax, ey = by - ay;",
@@ -121,19 +124,7 @@
    "line": 112,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  const double len2 = ex * ex + ey * ey;",
-   "mutated": "  const double len2 = ex * ex - ey * ey;",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "killed_by": "extra::Sq14UxPerpendicularGuide"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 112,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "original": "  const double len2 = ex * ex + ey * ey;",
-   "mutated": "  const double len2 = ex / ex + ey * ey;",
+   "mutated": "  const double len2 = ex * ex + ey / ey;",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
@@ -145,7 +136,7 @@
    "line": 112,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  const double len2 = ex * ex + ey * ey;",
-   "mutated": "  const double len2 = ex * ex + ey / ey;",
+   "mutated": "  const double len2 = ex / ex + ey * ey;",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
@@ -169,11 +160,11 @@
    "line": 113,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  if (!(len2 > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(len2 < 0.0)) return std::nullopt;",
-   "operator": "relational",
-   "desc": "> -> <",
+   "mutated": "  if (!(len2 > 1.0)) return std::nullopt;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
+   "first_failing_check": "FAILED: a half-unit edge gives a guide: foot (0.25,0), t 0.5, direction (0,1), distance 1",
    "killed_by": "extra::Sq14UxPerpendicularGuide"
   },
   {
@@ -181,11 +172,11 @@
    "line": 113,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  if (!(len2 > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(len2 >= 0.0)) return std::nullopt;",
+   "mutated": "  if (!(len2 < 0.0)) return std::nullopt;",
    "operator": "relational",
-   "desc": "> -> >=",
+   "desc": "> -> <",
    "tag": "check",
-   "first_failing_check": "FAILED: an edge of zero length and non-finite numbers give no guide",
+   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "killed_by": "extra::Sq14UxPerpendicularGuide"
   },
   {
@@ -198,6 +189,18 @@
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
+   "killed_by": "extra::Sq14UxPerpendicularGuide"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(len2 >= 0.0)) return std::nullopt;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edge of zero length and non-finite numbers give no guide",
    "killed_by": "extra::Sq14UxPerpendicularGuide"
   },
   {
@@ -658,24 +661,24 @@
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 126,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
-   "mutated": "  r.on_edge = r.t <= 0.0 && r.t <= 1.0;",
-   "operator": "relational",
-   "desc": ">= -> <=",
-   "tag": "check",
-   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "killed_by": "extra::Sq14UxPerpendicularGuide"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 127,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "original": "  return r;",
    "mutated": "  return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
+   "killed_by": "extra::Sq14UxPerpendicularGuide"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 126,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
+   "mutated": "  r.on_edge = r.t <= 0.0 && r.t <= 1.0;",
+   "operator": "relational",
+   "desc": ">= -> <=",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "killed_by": "extra::Sq14UxPerpendicularGuide"
@@ -699,8 +702,8 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -726,21 +729,21 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_tools.cpp :: dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)": {
-   "killed": 50,
-   "survived": 5,
+   "killed": 51,
+   "survived": 4,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 213.8,
-  "per_mutant_wall": 3.9,
-  "per_mutant_worker_mean": 3.9,
-  "build_mean": 3.9,
+  "wall_total": 80.7,
+  "per_mutant_wall": 1.5,
+  "per_mutant_worker_mean": 2.9,
+  "build_mean": 2.9,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
-  "jobs": 1
+  "jobs": 2
  },
- "jobs": 1,
+ "jobs": 2,
  "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
@@ -752,13 +755,13 @@
    "desc": "remove !",
    "original": "  for (double v : {ax, ay, bx, by, cx, cy}) if (!std::isfinite(v)) return std::nullopt;",
    "mutated": "  for (double v : {ax, ay, bx, by, cx, cy}) if (std::isfinite(v)) return std::nullopt;",
-   "build_seconds": 4.46,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 4.48
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -768,29 +771,13 @@
    "desc": "- -> +",
    "original": "  const double ex = bx - ax, ey = by - ay;",
    "mutated": "  const double ex = bx + ax, ey = by - ay;",
-   "build_seconds": 4.22,
+   "build_seconds": 3.45,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
-   "test_seconds": 0.01,
-   "seconds": 4.26
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 111,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  const double ex = bx - ax, ey = by - ay;",
-   "mutated": "  const double ex = bx - ax, ey = by + ay;",
-   "build_seconds": 4.62,
-   "killed_by": "extra::Sq14UxPerpendicularGuide",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
-   "test_seconds": 0.01,
-   "seconds": 4.65
+   "test_seconds": 0.02,
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -800,29 +787,29 @@
    "desc": "+ -> -",
    "original": "  const double len2 = ex * ex + ey * ey;",
    "mutated": "  const double len2 = ex * ex - ey * ey;",
-   "build_seconds": 4.4,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.01,
-   "seconds": 4.43
+   "test_seconds": 0.02,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 112,
+   "line": 111,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
    "operator": "arith",
-   "desc": "* -> /",
-   "original": "  const double len2 = ex * ex + ey * ey;",
-   "mutated": "  const double len2 = ex / ex + ey * ey;",
-   "build_seconds": 4.04,
+   "desc": "- -> +",
+   "original": "  const double ex = bx - ax, ey = by - ay;",
+   "mutated": "  const double ex = bx - ax, ey = by + ay;",
+   "build_seconds": 3.47,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
+   "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
    "test_seconds": 0.01,
-   "seconds": 4.06
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -832,29 +819,29 @@
    "desc": "* -> /",
    "original": "  const double len2 = ex * ex + ey * ey;",
    "mutated": "  const double len2 = ex * ex + ey / ey;",
-   "build_seconds": 4.21,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 4.24
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 113,
+   "line": 112,
    "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
-   "mutated": "  if ((len2 > 0.0)) return std::nullopt;",
-   "build_seconds": 3.92,
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double len2 = ex * ex + ey * ey;",
+   "mutated": "  const double len2 = ex / ex + ey * ey;",
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.94
+   "test_seconds": 0.02,
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -864,12 +851,28 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!(len2 > 0.0)) return std::nullopt;",
    "mutated": "  if (!(len2 > 0.0)) return {};",
-   "build_seconds": 3.77,
+   "build_seconds": 2.83,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 3.8
+   "test_seconds": 0.01,
+   "seconds": 2.86
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
+   "mutated": "  if ((len2 > 0.0)) return std::nullopt;",
+   "build_seconds": 2.9,
+   "killed_by": "extra::Sq14UxPerpendicularGuide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
+   "test_seconds": 0.01,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -879,12 +882,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(len2 > 0.0)) return std::nullopt;",
    "mutated": "  if (!(len2 > 1.0)) return std::nullopt;",
-   "build_seconds": 4.11,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 4.12
+   "build_seconds": 3.06,
+   "killed_by": "extra::Sq14UxPerpendicularGuide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a half-unit edge gives a guide: foot (0.25,0), t 0.5, direction (0,1), distance 1",
+   "test_seconds": 0.01,
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -894,29 +898,13 @@
    "desc": "> -> <",
    "original": "  if (!(len2 > 0.0)) return std::nullopt;",
    "mutated": "  if (!(len2 < 0.0)) return std::nullopt;",
-   "build_seconds": 4.2,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 4.23
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 113,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(len2 >= 0.0)) return std::nullopt;",
-   "build_seconds": 4.58,
-   "killed_by": "extra::Sq14UxPerpendicularGuide",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: an edge of zero length and non-finite numbers give no guide",
-   "test_seconds": 0.01,
-   "seconds": 4.61
+   "test_seconds": 0.02,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -926,13 +914,29 @@
    "desc": "- -> +",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  r.t = ((cx - ax) * ex + (cy + ay) * ey) / len2;",
-   "build_seconds": 3.44,
+   "build_seconds": 2.76,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
-   "test_seconds": 0.02,
-   "seconds": 3.48
+   "test_seconds": 0.01,
+   "seconds": 2.88
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 113,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(len2 > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(len2 >= 0.0)) return std::nullopt;",
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq14UxPerpendicularGuide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an edge of zero length and non-finite numbers give no guide",
+   "test_seconds": 0.01,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -942,13 +946,13 @@
    "desc": "delete statement",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  ;",
-   "build_seconds": 4.69,
+   "build_seconds": 2.8,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 4.73
+   "test_seconds": 0.03,
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -958,13 +962,13 @@
    "desc": "/ -> *",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) * len2;",
-   "build_seconds": 5.59,
+   "build_seconds": 3.47,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 5.63
+   "test_seconds": 0.02,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -974,13 +978,13 @@
    "desc": "* -> /",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  r.t = ((cx - ax) * ex + (cy - ay) / ey) / len2;",
-   "build_seconds": 4.96,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 5.01
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -990,13 +994,13 @@
    "desc": "* -> /",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  r.t = ((cx - ax) / ex + (cy - ay) * ey) / len2;",
-   "build_seconds": 4.26,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 4.28
+   "test_seconds": 0.02,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1006,13 +1010,13 @@
    "desc": "+ -> -",
    "original": "  r.t = ((cx - ax) * ex + (cy - ay) * ey) / len2;",
    "mutated": "  r.t = ((cx - ax) * ex - (cy - ay) * ey) / len2;",
-   "build_seconds": 3.29,
+   "build_seconds": 2.79,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.02,
-   "seconds": 3.32
+   "test_seconds": 0.01,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1022,13 +1026,13 @@
    "desc": "delete statement",
    "original": "  r.foot_x = ax + r.t * ex;",
    "mutated": "  ;",
-   "build_seconds": 3.39,
+   "build_seconds": 3.37,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.43
+   "test_seconds": 0.02,
+   "seconds": 3.41
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1038,13 +1042,13 @@
    "desc": "* -> /",
    "original": "  r.foot_x = ax + r.t * ex;",
    "mutated": "  r.foot_x = ax + r.t / ex;",
-   "build_seconds": 3.62,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.64
+   "test_seconds": 0.02,
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1054,13 +1058,13 @@
    "desc": "+ -> -",
    "original": "  r.foot_x = ax + r.t * ex;",
    "mutated": "  r.foot_x = ax - r.t * ex;",
-   "build_seconds": 3.99,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 4.0
+   "test_seconds": 0.02,
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1070,13 +1074,13 @@
    "desc": "+ -> -",
    "original": "  r.foot_y = ay + r.t * ey;",
    "mutated": "  r.foot_y = ay - r.t * ey;",
-   "build_seconds": 3.55,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.01,
-   "seconds": 3.57
+   "test_seconds": 0.02,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1086,13 +1090,13 @@
    "desc": "delete statement",
    "original": "  r.foot_y = ay + r.t * ey;",
    "mutated": "  ;",
-   "build_seconds": 4.22,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.01,
-   "seconds": 4.24
+   "test_seconds": 0.02,
+   "seconds": 2.85
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1102,13 +1106,13 @@
    "desc": "* -> /",
    "original": "  r.foot_y = ay + r.t * ey;",
    "mutated": "  r.foot_y = ay + r.t / ey;",
-   "build_seconds": 3.72,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.76
+   "test_seconds": 0.03,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1118,13 +1122,13 @@
    "desc": "- -> +",
    "original": "  const double dx = cx - r.foot_x, dy = cy - r.foot_y;",
    "mutated": "  const double dx = cx - r.foot_x, dy = cy + r.foot_y;",
-   "build_seconds": 2.99,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.0,
-   "seconds": 3.01
+   "test_seconds": 0.01,
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1134,13 +1138,13 @@
    "desc": "- -> +",
    "original": "  const double dx = cx - r.foot_x, dy = cy - r.foot_y;",
    "mutated": "  const double dx = cx + r.foot_x, dy = cy - r.foot_y;",
-   "build_seconds": 2.46,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 2.48
+   "seconds": 2.89
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1150,13 +1154,13 @@
    "desc": "* -> /",
    "original": "  r.distance = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  r.distance = std::sqrt(dx * dx + dy / dy);",
-   "build_seconds": 3.15,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.17
+   "test_seconds": 0.02,
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1166,13 +1170,13 @@
    "desc": "delete statement",
    "original": "  r.distance = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  ;",
-   "build_seconds": 3.04,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 3.06
+   "test_seconds": 0.03,
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1182,13 +1186,13 @@
    "desc": "* -> /",
    "original": "  r.distance = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  r.distance = std::sqrt(dx / dx + dy * dy);",
-   "build_seconds": 3.01,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.03
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1198,13 +1202,13 @@
    "desc": "+ -> -",
    "original": "  r.distance = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  r.distance = std::sqrt(dx * dx - dy * dy);",
-   "build_seconds": 3.35,
+   "build_seconds": 2.92,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.38
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1214,13 +1218,13 @@
    "desc": "- -> +",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex * (cy - ay) - ey * (cx + ax)) / len;",
-   "build_seconds": 3.47,
+   "build_seconds": 2.95,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
-   "test_seconds": 0.02,
-   "seconds": 3.52
+   "test_seconds": 0.01,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1230,13 +1234,13 @@
    "desc": "- -> +",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex * (cy - ay) + ey * (cx - ax)) / len;",
-   "build_seconds": 3.04,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the same edge written the other way round (4,4)-(0,0): same foot, same direction toward the cursor, t still 0.5",
-   "test_seconds": 0.0,
-   "seconds": 3.07
+   "test_seconds": 0.02,
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1246,13 +1250,13 @@
    "desc": "- -> +",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex * (cy + ay) - ey * (cx - ax)) / len;",
-   "build_seconds": 3.28,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: for 25 edges and cursors the direction is a unit vector at right angles to the edge and cursor = foot + distance x direction",
-   "test_seconds": 0.01,
-   "seconds": 3.3
+   "test_seconds": 0.02,
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1262,13 +1266,13 @@
    "desc": "* -> /",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex * (cy - ay) - ey / (cx - ax)) / len;",
-   "build_seconds": 3.62,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
    "test_seconds": 0.01,
-   "seconds": 3.64
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1278,12 +1282,12 @@
    "desc": "/ -> *",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) * len;",
-   "build_seconds": 3.58,
+   "build_seconds": 2.98,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.6
+   "test_seconds": 0.02,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1293,13 +1297,13 @@
    "desc": "* -> /",
    "original": "  const double cross = (ex * (cy - ay) - ey * (cx - ax)) / len;",
    "mutated": "  const double cross = (ex / (cy - ay) - ey * (cx - ax)) / len;",
-   "build_seconds": 3.49,
+   "build_seconds": 2.55,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (4,0) on the other side: direction (0.7071, -0.7071)",
-   "test_seconds": 0.01,
-   "seconds": 3.52
+   "test_seconds": 0.02,
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1309,13 +1313,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross >= 0.0 ? -1.0 : -1.0;",
-   "build_seconds": 3.3,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.32
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1325,13 +1329,13 @@
    "desc": ">= -> >",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross > 0.0 ? 1.0 : -1.0;",
-   "build_seconds": 3.29,
+   "build_seconds": 2.26,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cursor on the line: distance 0, direction (0,1) (the edge direction turned a quarter turn anticlockwise)",
-   "test_seconds": 0.01,
-   "seconds": 3.31
+   "test_seconds": 0.02,
+   "seconds": 2.34
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1341,13 +1345,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross >= 0.0 ? 0.0 : -1.0;",
-   "build_seconds": 3.64,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.0,
-   "seconds": 3.65
+   "test_seconds": 0.01,
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1357,13 +1361,13 @@
    "desc": "remove unary minus",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross >= 0.0 ? 1.0 : 1.0;",
-   "build_seconds": 4.16,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: below the edge the direction points down: (0,-1)",
    "test_seconds": 0.01,
-   "seconds": 4.18
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1373,13 +1377,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross >= 1.0 ? 1.0 : -1.0;",
-   "build_seconds": 3.65,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a cursor on the line: distance 0, direction (0,1) (the edge direction turned a quarter turn anticlockwise)",
    "test_seconds": 0.01,
-   "seconds": 3.68
+   "seconds": 2.54
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1389,13 +1393,29 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double side = cross >= 0.0 ? 1.0 : -1.0;",
    "mutated": "  const double side = cross >= 0.0 ? 1.0 : -2.0;",
-   "build_seconds": 4.06,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: below the edge the direction points down: (0,-1)",
+   "test_seconds": 0.02,
+   "seconds": 2.54
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 124,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.dir_x = -ey / len * side;",
+   "mutated": "  ;",
+   "build_seconds": 2.42,
+   "killed_by": "extra::Sq14UxPerpendicularGuide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
    "test_seconds": 0.01,
-   "seconds": 4.07
+   "seconds": 2.44
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1405,28 +1425,12 @@
    "desc": "* -> /",
    "original": "  r.dir_x = -ey / len * side;",
    "mutated": "  r.dir_x = -ey / len / side;",
-   "build_seconds": 4.0,
+   "build_seconds": 3.02,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.03
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 124,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.dir_x = -ey / len * side;",
-   "mutated": "  ;",
-   "build_seconds": 3.48,
-   "killed_by": "extra::Sq14UxPerpendicularGuide",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
-   "test_seconds": 0.01,
-   "seconds": 3.49
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1436,13 +1440,13 @@
    "desc": "remove unary minus",
    "original": "  r.dir_x = -ey / len * side;",
    "mutated": "  r.dir_x = ey / len * side;",
-   "build_seconds": 4.25,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
    "test_seconds": 0.01,
-   "seconds": 4.27
+   "seconds": 2.71
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1452,13 +1456,13 @@
    "desc": "/ -> *",
    "original": "  r.dir_x = -ey / len * side;",
    "mutated": "  r.dir_x = -ey * len * side;",
-   "build_seconds": 3.83,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted edge (0,0)-(4,4), cursor (0,4): foot (2,2), direction (-0.7071, 0.7071), distance 2.828",
    "test_seconds": 0.01,
-   "seconds": 3.86
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1468,13 +1472,13 @@
    "desc": "/ -> *",
    "original": "  r.dir_y = ex / len * side;",
    "mutated": "  r.dir_y = ex * len * side;",
-   "build_seconds": 4.41,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 2.7
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1484,13 +1488,13 @@
    "desc": "delete statement",
    "original": "  r.dir_y = ex / len * side;",
    "mutated": "  ;",
-   "build_seconds": 4.19,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.0,
-   "seconds": 4.21
+   "test_seconds": 0.01,
+   "seconds": 2.54
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1500,12 +1504,12 @@
    "desc": "* -> /",
    "original": "  r.dir_y = ex / len * side;",
    "mutated": "  r.dir_y = ex / len / side;",
-   "build_seconds": 4.05,
+   "build_seconds": 2.8,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.08
+   "seconds": 2.83
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1515,13 +1519,13 @@
    "desc": ">= -> >",
    "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
    "mutated": "  r.on_edge = r.t > 0.0 && r.t <= 1.0;",
-   "build_seconds": 4.01,
+   "build_seconds": 2.79,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: t = 0 and t = 1 are on the edge; 10.001 and -0.001 are not",
-   "test_seconds": 0.01,
-   "seconds": 4.06
+   "test_seconds": 0.02,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1531,13 +1535,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
    "mutated": "  r.on_edge = r.t >= 0.0 && r.t <= -1.0;",
-   "build_seconds": 3.76,
+   "build_seconds": 3.13,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.79
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1547,13 +1551,13 @@
    "desc": "delete statement",
    "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
    "mutated": "  ;",
-   "build_seconds": 4.12,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 4.14
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1563,13 +1567,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
    "mutated": "  r.on_edge = r.t >= 0.0 && r.t <= 0.0;",
-   "build_seconds": 3.92,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.93
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1579,29 +1583,13 @@
    "desc": "&& -> ||",
    "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
    "mutated": "  r.on_edge = r.t >= 0.0 || r.t <= 1.0;",
-   "build_seconds": 4.5,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (15,2): foot (15,0) at t 1.5 is not on the edge, direction (0,1)",
    "test_seconds": 0.01,
-   "seconds": 4.52
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 126,
-   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
-   "operator": "relational",
-   "desc": ">= -> <=",
-   "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
-   "mutated": "  r.on_edge = r.t <= 0.0 && r.t <= 1.0;",
-   "build_seconds": 4.25,
-   "killed_by": "extra::Sq14UxPerpendicularGuide",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
-   "test_seconds": 0.01,
-   "seconds": 4.29
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1611,13 +1599,29 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 3.67,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxPerpendicularGuide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
    "test_seconds": 0.01,
-   "seconds": 3.7
+   "seconds": 2.81
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 126,
+   "function": "dino8::kernel::ux::PerpendicularGuide(double, double, double, double, double, double)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  r.on_edge = r.t >= 0.0 && r.t <= 1.0;",
+   "mutated": "  r.on_edge = r.t <= 0.0 && r.t <= 1.0;",
+   "build_seconds": 3.45,
+   "killed_by": "extra::Sq14UxPerpendicularGuide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cursor (3,4) over the edge (0,0)-(10,0): foot (3,0), t 0.3, direction (0,1), distance 4, on the edge",
+   "test_seconds": 0.02,
+   "seconds": 3.5
   }
  ]
 }

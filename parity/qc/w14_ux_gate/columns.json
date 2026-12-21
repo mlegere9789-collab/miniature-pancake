@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_tools.cpp"
  ],
- "commit": "6b0047cfe53d40f3abd3c7bf974bc29adfb0ce98",
+ "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
  "seed": "1",
  "executed_line_count": 13,
  "candidate_mutants": 59,
  "baseline": {
   "extra::Sq14UxPanelColumnsFitNarrowPanels": {
    "seconds": 0.01,
-   "checks_ok": 8,
+   "checks_ok": 9,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,22 +26,13 @@
   }
  },
  "mutants_tried": 42,
- "killed": 39,
- "survived": 3,
+ "killed": 40,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 5,
- "kill_rate": 0.9286,
+ "kill_rate": 0.9524,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 152,
-   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
-   "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
-   "mutated": "  if (panel_width <= 1 || min_column <= 0 || gap < 0 || padding < 0) return r;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 152,
@@ -91,11 +82,11 @@
    "line": 152,
    "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
-   "mutated": "  if (!(panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0)) return r;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "  if (panel_width <= 1 || min_column <= 0 || gap < 0 || padding < 0) return r;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
+   "first_failing_check": "FAILED: a 1 px panel with no padding gets one column of 1 px (too narrow); 2 px with minimum 1 and no gap gets two columns of 1 px",
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
   },
   {
@@ -106,6 +97,18 @@
    "mutated": "  if (panel_width <= 0 || min_column <= 0 || gap > 0 || padding < 0) return r;",
    "operator": "relational",
    "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
+   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 152,
+   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
+   "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
+   "mutated": "  if (!(panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0)) return r;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
@@ -167,7 +170,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: a panel width or minimum of 0 or less, a negative gap or padding, or a panel with no room inside its padding (16 px with padding 8) gives no columns; 17 px gives one",
+   "first_failing_check": "FAILED: a 1 px panel with no padding gets one column of 1 px (too narrow); 2 px with minimum 1 and no gap gets two columns of 1 px",
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
   },
   {
@@ -391,11 +394,11 @@
    "line": 160,
    "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
-   "mutated": "  const long long total = space - static_cast<long long>(gap) * (n - 2);",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
+   "mutated": "  const long long total = space - static_cast<long long>(gap) / (n - 1);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
   },
   {
@@ -403,11 +406,11 @@
    "line": 160,
    "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
-   "mutated": "  const long long total = space - static_cast<long long>(gap) / (n - 1);",
-   "operator": "arith",
-   "desc": "* -> /",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 8",
+   "mutated": "  const long long total = space - static_cast<long long>(gap) * (n - 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels"
   },
   {
@@ -544,8 +547,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 11,
-   "survived": 1,
+   "killed": 12,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -586,21 +589,21 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_tools.cpp :: dino8::kernel::ux::LayoutColumns(int, int, int, int)": {
-   "killed": 39,
-   "survived": 3,
+   "killed": 40,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 207.9,
-  "per_mutant_wall": 4.9,
-  "per_mutant_worker_mean": 4.9,
-  "build_mean": 4.9,
+  "wall_total": 58.7,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 2.7,
+  "build_mean": 2.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
-  "jobs": 1
+  "jobs": 2
  },
- "jobs": 1,
+ "jobs": 2,
  "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
@@ -612,13 +615,13 @@
    "desc": "|| -> &&",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
    "mutated": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 && padding < 0) return r;",
-   "build_seconds": 4.71,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a panel width or minimum of 0 or less, a negative gap or padding, or a panel with no room inside its padding (16 px with padding 8) gives no columns; 17 px gives one",
    "test_seconds": 0.01,
-   "seconds": 4.74
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -628,13 +631,13 @@
    "desc": "<= -> >=",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
    "mutated": "  if (panel_width <= 0 || min_column >= 0 || gap < 0 || padding < 0) return r;",
-   "build_seconds": 5.42,
+   "build_seconds": 3.13,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 5.45
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -644,12 +647,13 @@
    "desc": "0 -> 1",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
    "mutated": "  if (panel_width <= 1 || min_column <= 0 || gap < 0 || padding < 0) return r;",
-   "build_seconds": 5.83,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 1 px panel with no padding gets one column of 1 px (too narrow); 2 px with minimum 1 and no gap gets two columns of 1 px",
    "test_seconds": 0.01,
-   "seconds": 5.87
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -659,28 +663,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
    "mutated": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return {};",
-   "build_seconds": 6.04,
+   "build_seconds": 2.39,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 6.08
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 152,
-   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
-   "mutated": "  if (!(panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0)) return r;",
-   "build_seconds": 6.16,
-   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 6.2
+   "test_seconds": 0.02,
+   "seconds": 2.44
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -690,13 +678,29 @@
    "desc": "< -> >",
    "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
    "mutated": "  if (panel_width <= 0 || min_column <= 0 || gap > 0 || padding < 0) return r;",
-   "build_seconds": 4.9,
+   "build_seconds": 1.74,
+   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
+   "test_seconds": 0.02,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 152,
+   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;",
+   "mutated": "  if (!(panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0)) return r;",
+   "build_seconds": 2.92,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 4.91
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -706,13 +710,13 @@
    "desc": "2LL -> 3LL",
    "original": "  const long long space = static_cast<long long>(panel_width) - 2LL * padding;",
    "mutated": "  const long long space = static_cast<long long>(panel_width) - 3LL * padding;",
-   "build_seconds": 5.71,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 5.75
+   "test_seconds": 0.02,
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -722,13 +726,13 @@
    "desc": "* -> /",
    "original": "  const long long space = static_cast<long long>(panel_width) - 2LL * padding;",
    "mutated": "  const long long space = static_cast<long long>(panel_width) - 2LL / padding;",
-   "build_seconds": 5.51,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8: FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 5.54
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -738,13 +742,13 @@
    "desc": "2LL -> 1LL",
    "original": "  const long long space = static_cast<long long>(panel_width) - 2LL * padding;",
    "mutated": "  const long long space = static_cast<long long>(panel_width) - 1LL * padding;",
-   "build_seconds": 5.0,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 5.04
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -754,13 +758,13 @@
    "desc": "- -> +",
    "original": "  const long long space = static_cast<long long>(panel_width) - 2LL * padding;",
    "mutated": "  const long long space = static_cast<long long>(panel_width) + 2LL * padding;",
-   "build_seconds": 5.51,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 5.54
+   "test_seconds": 0.02,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -770,13 +774,13 @@
    "desc": "0 -> 1",
    "original": "  if (space <= 0) return r;",
    "mutated": "  if (space <= 1) return r;",
-   "build_seconds": 4.64,
+   "build_seconds": 3.03,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a panel width or minimum of 0 or less, a negative gap or padding, or a panel with no room inside its padding (16 px with padding 8) gives no columns; 17 px gives one",
+   "first_failing_check": "FAILED: a 1 px panel with no padding gets one column of 1 px (too narrow); 2 px with minimum 1 and no gap gets two columns of 1 px",
    "test_seconds": 0.01,
-   "seconds": 4.67
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -786,28 +790,13 @@
    "desc": "<= -> <",
    "original": "  if (space <= 0) return r;",
    "mutated": "  if (space < 0) return r;",
-   "build_seconds": 4.85,
+   "build_seconds": 2.36,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a panel width or minimum of 0 or less, a negative gap or padding, or a panel with no room inside its padding (16 px with padding 8) gives no columns; 17 px gives one",
-   "test_seconds": 0.01,
-   "seconds": 4.88
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 154,
-   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (space <= 0) return r;",
-   "mutated": "  if (space <= 0) return {};",
-   "build_seconds": 5.01,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 5.04
+   "test_seconds": 0.02,
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -817,13 +806,28 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (space <= 0) return r;",
    "mutated": "  if (!(space <= 0)) return r;",
-   "build_seconds": 5.56,
+   "build_seconds": 2.35,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 5.61
+   "seconds": 2.37
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 154,
+   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (space <= 0) return r;",
+   "mutated": "  if (space <= 0) return {};",
+   "build_seconds": 2.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -833,13 +837,13 @@
    "desc": "<= -> >=",
    "original": "  if (space <= 0) return r;",
    "mutated": "  if (space >= 0) return r;",
-   "build_seconds": 5.56,
+   "build_seconds": 2.47,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 5.6
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -849,13 +853,13 @@
    "desc": "+ -> -",
    "original": "  long long n = (space + gap) / (static_cast<long long>(min_column) + gap);",
    "mutated": "  long long n = (space + gap) / (static_cast<long long>(min_column) - gap);",
-   "build_seconds": 5.09,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
    "test_seconds": 0.01,
-   "seconds": 5.11
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -865,13 +869,13 @@
    "desc": "+ -> -",
    "original": "  long long n = (space + gap) / (static_cast<long long>(min_column) + gap);",
    "mutated": "  long long n = (space - gap) / (static_cast<long long>(min_column) + gap);",
-   "build_seconds": 5.72,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
    "test_seconds": 0.01,
-   "seconds": 5.76
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -881,13 +885,13 @@
    "desc": "/ -> *",
    "original": "  long long n = (space + gap) / (static_cast<long long>(min_column) + gap);",
    "mutated": "  long long n = (space + gap) * (static_cast<long long>(min_column) + gap);",
-   "build_seconds": 5.26,
+   "build_seconds": 2.92,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.02,
-   "seconds": 5.31
+   "test_seconds": 0.03,
+   "seconds": 2.98
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -897,13 +901,13 @@
    "desc": "< -> >",
    "original": "  if (n < 1) {",
    "mutated": "  if (n > 1) {",
-   "build_seconds": 5.28,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
-   "test_seconds": 0.01,
-   "seconds": 5.3
+   "test_seconds": 0.03,
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -913,13 +917,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n < 1) {",
    "mutated": "  if (!(n < 1)) {",
-   "build_seconds": 4.94,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 4.98
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -929,13 +933,13 @@
    "desc": "1 -> 0",
    "original": "  if (n < 1) {",
    "mutated": "  if (n < 0) {",
-   "build_seconds": 4.96,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8",
    "test_seconds": 0.01,
-   "seconds": 4.98
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -945,13 +949,13 @@
    "desc": "< -> <=",
    "original": "  if (n < 1) {",
    "mutated": "  if (n <= 1) {",
-   "build_seconds": 4.56,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 4.58
+   "test_seconds": 0.02,
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -961,13 +965,13 @@
    "desc": "1 -> 2",
    "original": "  if (n < 1) {",
    "mutated": "  if (n < 2) {",
-   "build_seconds": 3.16,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 3.18
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -977,13 +981,13 @@
    "desc": "true -> false",
    "original": "    r.too_narrow = true;",
    "mutated": "    r.too_narrow = false;",
-   "build_seconds": 3.03,
+   "build_seconds": 3.09,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
    "test_seconds": 0.01,
-   "seconds": 3.05
+   "seconds": 3.13
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -993,13 +997,13 @@
    "desc": "delete statement",
    "original": "    r.too_narrow = true;",
    "mutated": "    ;",
-   "build_seconds": 2.74,
+   "build_seconds": 3.03,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.02,
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1009,13 +1013,13 @@
    "desc": "delete statement",
    "original": "    n = 1;",
    "mutated": "    ;",
-   "build_seconds": 5.52,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 4",
    "test_seconds": 0.01,
-   "seconds": 5.57
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1025,13 +1029,13 @@
    "desc": "1 -> 0",
    "original": "    n = 1;",
    "mutated": "    n = 0;",
-   "build_seconds": 5.07,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 4",
    "test_seconds": 0.01,
-   "seconds": 5.08
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1041,13 +1045,13 @@
    "desc": "insert unary minus before 1",
    "original": "    n = 1;",
    "mutated": "    n = -1;",
-   "build_seconds": 4.39,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
    "test_seconds": 0.01,
-   "seconds": 4.41
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1057,13 +1061,13 @@
    "desc": "1 -> 2",
    "original": "    n = 1;",
    "mutated": "    n = 2;",
-   "build_seconds": 4.68,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 296 px is just wide enough for one column of 280; 295 px gets one column of 279 and is flagged too narrow",
    "test_seconds": 0.01,
-   "seconds": 4.7
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1073,29 +1077,13 @@
    "desc": "- -> +",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
    "mutated": "  const long long total = space + static_cast<long long>(gap) * (n - 1);",
-   "build_seconds": 4.46,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two columns need 2 x 280 + 8 = 568 px of space: 583 px (space 567) is one column of 567, 584 px two columns of 280",
    "test_seconds": 0.01,
-   "seconds": 4.48
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 160,
-   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
-   "mutated": "  const long long total = space - static_cast<long long>(gap) * (n - 2);",
-   "build_seconds": 5.0,
-   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 5.03
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1105,13 +1093,29 @@
    "desc": "* -> /",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
    "mutated": "  const long long total = space - static_cast<long long>(gap) / (n - 1);",
-   "build_seconds": 4.5,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 8",
    "test_seconds": 0.01,
-   "seconds": 4.53
+   "seconds": 1.59
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 160,
+   "function": "dino8::kernel::ux::LayoutColumns(int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
+   "mutated": "  const long long total = space - static_cast<long long>(gap) * (n - 2);",
+   "build_seconds": 2.86,
+   "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
+   "test_seconds": 0.01,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1121,13 +1125,13 @@
    "desc": "1 -> 0",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
    "mutated": "  const long long total = space - static_cast<long long>(gap) * (n - 0);",
-   "build_seconds": 4.47,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 4.5
+   "seconds": 1.93
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1137,13 +1141,13 @@
    "desc": "- -> +",
    "original": "  const long long total = space - static_cast<long long>(gap) * (n - 1);",
    "mutated": "  const long long total = space - static_cast<long long>(gap) * (n + 1);",
-   "build_seconds": 4.79,
+   "build_seconds": 2.65,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 4.82
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1153,13 +1157,13 @@
    "desc": "/ -> *",
    "original": "  const long long base = total / n, extra = total % n;",
    "mutated": "  const long long base = total * n, extra = total % n;",
-   "build_seconds": 4.62,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two columns need 2 x 280 + 8 = 568 px of space: 583 px (space 567) is one column of 567, 584 px two columns of 280",
    "test_seconds": 0.01,
-   "seconds": 4.65
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1169,13 +1173,13 @@
    "desc": "0 -> 1",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 1)));",
-   "build_seconds": 4.41,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1185,13 +1189,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i + 1 < extra ? 1 : 0)));",
-   "build_seconds": 4.43,
+   "build_seconds": 2.67,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 600 px: two columns of 288; 601 px: the spare pixel goes to the first column",
    "test_seconds": 0.01,
-   "seconds": 4.45
+   "seconds": 2.74
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1201,13 +1205,13 @@
    "desc": "insert unary minus before 1",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? -1 : 0)));",
-   "build_seconds": 4.42,
+   "build_seconds": 2.92,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 600 px: two columns of 288; 601 px: the spare pixel goes to the first column",
    "test_seconds": 0.01,
-   "seconds": 4.45
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1217,13 +1221,13 @@
    "desc": "< -> >",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 0; i > n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
-   "build_seconds": 6.44,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.02,
-   "seconds": 6.5
+   "test_seconds": 0.01,
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1233,13 +1237,13 @@
    "desc": "+ -> -",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base - (i < extra ? 1 : 0)));",
-   "build_seconds": 4.74,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 600 px: two columns of 288; 601 px: the spare pixel goes to the first column",
    "test_seconds": 0.01,
-   "seconds": 4.76
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1249,13 +1253,13 @@
    "desc": "0 -> 1",
    "original": "  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
    "mutated": "  for (long long i = 1; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));",
-   "build_seconds": 4.64,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 4.67
+   "test_seconds": 0.02,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1265,13 +1269,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 4.89,
+   "build_seconds": 2.98,
    "killed_by": "extra::Sq14UxPanelColumnsFitNarrowPanels",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 320 px panel has one column of 304 px",
-   "test_seconds": 0.01,
-   "seconds": 4.91
+   "test_seconds": 0.02,
+   "seconds": 3.04
   }
  ]
 }

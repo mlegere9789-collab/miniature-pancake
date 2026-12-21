@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_tools.cpp"
  ],
- "commit": "6b0047cfe53d40f3abd3c7bf974bc29adfb0ce98",
+ "commit": "2cb4ef8b73833a3b364ab00efb2d052eb1d939a5",
  "seed": "1",
  "executed_line_count": 14,
  "candidate_mutants": 71,
  "baseline": {
   "extra::Sq14UxZoomToBorder": {
-   "seconds": 0.0,
-   "checks_ok": 8,
+   "seconds": 0.01,
+   "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 47,
- "killed": 40,
- "survived": 7,
+ "killed": 44,
+ "survived": 3,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8511,
+ "kill_rate": 0.9362,
  "survivors": [
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -47,15 +47,6 @@
    "line": 135,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(view.half_width > 1.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 135,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
@@ -65,36 +56,9 @@
    "line": 137,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(bw > 0.0) || !(bh > 1.0)) return std::nullopt;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 137,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw > 0.0) || !(bh > 0.0)) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 137,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(bw > 1.0) || !(bh > 0.0)) return std::nullopt;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 140,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "original": "  const double f = std::min(window_w / bw, window_h / bh);",
-   "mutated": "  const double f = std::min(window_w / bw, window_h * bh);",
-   "operator": "arith",
-   "desc": "/ -> *"
   }
  ],
  "kills": [
@@ -104,6 +68,18 @@
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "    if (!std::isfinite(v)) return std::nullopt;",
    "mutated": "    if (std::isfinite(v)) return std::nullopt;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "killed_by": "extra::Sq14UxZoomToBorder"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 135,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(view.half_width > 0.0) || (view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
@@ -127,11 +103,11 @@
    "line": 135,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(view.half_width > 0.0) || (view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "operator": "negation",
-   "desc": "remove !",
+   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) && !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "operator": "logical",
+   "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
    "killed_by": "extra::Sq14UxZoomToBorder"
   },
   {
@@ -139,11 +115,11 @@
    "line": 135,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) && !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "operator": "logical",
-   "desc": "|| -> &&",
+   "mutated": "  if (!(view.half_width > 1.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
+   "first_failing_check": "FAILED: a view with half sizes 0.5 and 0.25 (below 1) zooms by 10: centre (-0.45, 0.225), half 0.05 x 0.025",
    "killed_by": "extra::Sq14UxZoomToBorder"
   },
   {
@@ -163,7 +139,7 @@
    "line": 136,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 - b.y0);",
-   "mutated": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 + b.y0);",
+   "mutated": "  const double bw = std::fabs(b.x1 + b.x0), bh = std::fabs(b.y1 - b.y0);",
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
@@ -175,7 +151,7 @@
    "line": 136,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 - b.y0);",
-   "mutated": "  const double bw = std::fabs(b.x1 + b.x0), bh = std::fabs(b.y1 - b.y0);",
+   "mutated": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 + b.y0);",
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
@@ -192,6 +168,18 @@
    "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "killed_by": "extra::Sq14UxZoomToBorder"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(bw > 0.0) || !(bh > 1.0)) return std::nullopt;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border smaller than a pixel still zooms: factor 1600, centre (-7.995, 5.9975)",
    "killed_by": "extra::Sq14UxZoomToBorder"
   },
   {
@@ -216,6 +204,18 @@
    "desc": "|| -> &&",
    "tag": "check",
    "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
+   "killed_by": "extra::Sq14UxZoomToBorder"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(bw > 1.0) || !(bh > 0.0)) return std::nullopt;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border smaller than a pixel still zooms: factor 1600, centre (-7.995, 5.9975)",
    "killed_by": "extra::Sq14UxZoomToBorder"
   },
   {
@@ -352,18 +352,6 @@
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 139,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "mutated": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 4.0 * view.half_height / window_h;",
-   "operator": "literal-float",
-   "desc": "2.0 -> 4.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "killed_by": "extra::Sq14UxZoomToBorder"
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 140,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  const double f = std::min(window_w / bw, window_h / bh);",
@@ -376,6 +364,18 @@
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 139,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
+   "mutated": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 4.0 * view.half_height / window_h;",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "killed_by": "extra::Sq14UxZoomToBorder"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
    "line": 142,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
@@ -384,6 +384,18 @@
    "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "killed_by": "extra::Sq14UxZoomToBorder"
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 140,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "original": "  const double f = std::min(window_w / bw, window_h / bh);",
+   "mutated": "  const double f = std::min(window_w / bw, window_h * bh);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border 100 x 600 px is limited by its height: zoom 1, centre (-7, 0)",
    "killed_by": "extra::Sq14UxZoomToBorder"
   },
   {
@@ -499,9 +511,9 @@
    "line": 143,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
-   "mutated": "  out.centre_y = view.centre_y + (my - 0.5 * window_h) * world_per_px_y;",
+   "mutated": "  out.centre_y = view.centre_y - (my - 0.5 / window_h) * world_per_px_y;",
    "operator": "arith",
-   "desc": "- -> +",
+   "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "killed_by": "extra::Sq14UxZoomToBorder"
@@ -511,9 +523,9 @@
    "line": 143,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
-   "mutated": "  out.centre_y = view.centre_y - (my - 0.5 / window_h) * world_per_px_y;",
+   "mutated": "  out.centre_y = view.centre_y + (my - 0.5 * window_h) * world_per_px_y;",
    "operator": "arith",
-   "desc": "* -> /",
+   "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "killed_by": "extra::Sq14UxZoomToBorder"
@@ -602,13 +614,13 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 6,
-   "survived": 3,
+   "killed": 9,
+   "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 19,
-   "survived": 1,
+   "killed": 20,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -624,21 +636,21 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_tools.cpp :: dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)": {
-   "killed": 40,
-   "survived": 7,
+   "killed": 44,
+   "survived": 3,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 209.3,
-  "per_mutant_wall": 4.5,
-  "per_mutant_worker_mean": 4.5,
-  "build_mean": 4.4,
+  "wall_total": 62.1,
+  "per_mutant_wall": 1.3,
+  "per_mutant_worker_mean": 2.6,
+  "build_mean": 2.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
-  "jobs": 1
+  "jobs": 2
  },
- "jobs": 1,
+ "jobs": 2,
  "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
@@ -650,13 +662,13 @@
    "desc": "remove !",
    "original": "    if (!std::isfinite(v)) return std::nullopt;",
    "mutated": "    if (std::isfinite(v)) return std::nullopt;",
-   "build_seconds": 3.37,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 3.39
+   "test_seconds": 0.02,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -666,28 +678,12 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (!std::isfinite(v)) return std::nullopt;",
    "mutated": "    if (!std::isfinite(v)) return {};",
-   "build_seconds": 3.02,
+   "build_seconds": 2.95,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.05
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 135,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w >= 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "build_seconds": 3.68,
-   "killed_by": "extra::Sq14UxZoomToBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
-   "test_seconds": 0.01,
-   "seconds": 3.7
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -697,13 +693,29 @@
    "desc": "remove !",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "mutated": "  if (!(view.half_width > 0.0) || (view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "build_seconds": 3.32,
+   "build_seconds": 2.16,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.0,
-   "seconds": 3.34
+   "test_seconds": 0.01,
+   "seconds": 2.18
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 135,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w >= 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
+   "test_seconds": 0.01,
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -713,13 +725,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) && !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "build_seconds": 2.76,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
    "test_seconds": 0.01,
-   "seconds": 2.78
+   "seconds": 2.51
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -729,27 +741,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "mutated": "  if (!(view.half_width > 1.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "build_seconds": 3.43,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.81,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a view with half sizes 0.5 and 0.25 (below 1) zooms by 10: centre (-0.45, 0.225), half 0.05 x 0.025",
    "test_seconds": 0.01,
-   "seconds": 3.45
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 135,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return {};",
-   "build_seconds": 3.72,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.74
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -759,29 +757,28 @@
    "desc": "> -> <",
    "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
    "mutated": "  if (!(view.half_width < 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
-   "build_seconds": 4.03,
-   "killed_by": "extra::Sq14UxZoomToBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.02,
-   "seconds": 4.06
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 136,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 - b.y0);",
-   "mutated": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 + b.y0);",
-   "build_seconds": 4.89,
+   "build_seconds": 2.37,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.92
+   "seconds": 2.43
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 135,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(view.half_width > 0.0) || !(view.half_height > 0.0) || !(window_w > 0.0) || !(window_h > 0.0)) return {};",
+   "build_seconds": 3.11,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -791,28 +788,29 @@
    "desc": "- -> +",
    "original": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 - b.y0);",
    "mutated": "  const double bw = std::fabs(b.x1 + b.x0), bh = std::fabs(b.y1 - b.y0);",
-   "build_seconds": 4.02,
+   "build_seconds": 2.57,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 4.05
+   "test_seconds": 0.03,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 137,
+   "line": 136,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
-   "mutated": "  if (!(bw > 0.0) || !(bh > 1.0)) return std::nullopt;",
-   "build_seconds": 4.7,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 4.72
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 - b.y0);",
+   "mutated": "  const double bw = std::fabs(b.x1 - b.x0), bh = std::fabs(b.y1 + b.y0);",
+   "build_seconds": 2.71,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "test_seconds": 0.02,
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -822,13 +820,29 @@
    "desc": "remove !",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw > 0.0) || (bh > 0.0)) return std::nullopt;",
-   "build_seconds": 2.89,
+   "build_seconds": 2.38,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 2.41
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
+   "mutated": "  if (!(bw > 0.0) || !(bh > 1.0)) return std::nullopt;",
+   "build_seconds": 2.79,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border smaller than a pixel still zooms: factor 1600, centre (-7.995, 5.9975)",
+   "test_seconds": 0.01,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -838,13 +852,13 @@
    "desc": "> -> >=",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw >= 0.0) || !(bh > 0.0)) return std::nullopt;",
-   "build_seconds": 3.03,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
    "test_seconds": 0.01,
-   "seconds": 3.04
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -854,12 +868,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw > 0.0) || !(bh > 0.0)) return {};",
-   "build_seconds": 3.11,
+   "build_seconds": 2.77,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 3.13
+   "test_seconds": 0.01,
+   "seconds": 2.79
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -869,13 +883,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw > 0.0) && !(bh > 0.0)) return std::nullopt;",
-   "build_seconds": 3.11,
+   "build_seconds": 2.62,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a border of zero width or height, a window of zero or negative size, a view half size not above 0 and non-finite numbers give no view",
    "test_seconds": 0.01,
-   "seconds": 3.13
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -885,12 +899,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(bw > 0.0) || !(bh > 0.0)) return std::nullopt;",
    "mutated": "  if (!(bw > 1.0) || !(bh > 0.0)) return std::nullopt;",
-   "build_seconds": 4.19,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border smaller than a pixel still zooms: factor 1600, centre (-7.995, 5.9975)",
    "test_seconds": 0.01,
-   "seconds": 4.22
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -900,13 +915,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = 0.5 * (b.x0 + b.x1), my = 1.0 * (b.y0 + b.y1);",
-   "build_seconds": 4.14,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.16
+   "seconds": 2.63
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -916,13 +931,13 @@
    "desc": "+ -> -",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 - b.y1);",
-   "build_seconds": 3.78,
+   "build_seconds": 2.75,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 3.83
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -932,13 +947,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = -0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
-   "build_seconds": 5.32,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.36
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -948,13 +963,13 @@
    "desc": "+ -> -",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = 0.5 * (b.x0 - b.x1), my = 0.5 * (b.y0 + b.y1);",
-   "build_seconds": 5.77,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.8
+   "seconds": 2.41
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -964,13 +979,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = 1.0 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
-   "build_seconds": 5.19,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.22
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -980,13 +995,13 @@
    "desc": "* -> /",
    "original": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 * (b.y0 + b.y1);",
    "mutated": "  const double mx = 0.5 * (b.x0 + b.x1), my = 0.5 / (b.y0 + b.y1);",
-   "build_seconds": 5.45,
+   "build_seconds": 2.3,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 5.48
+   "test_seconds": 0.02,
+   "seconds": 2.34
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -996,13 +1011,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
    "mutated": "  const double world_per_px_x = -2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "build_seconds": 4.43,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.48
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1012,13 +1027,13 @@
    "desc": "/ -> *",
    "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
    "mutated": "  const double world_per_px_x = 2.0 * view.half_width * window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "build_seconds": 5.02,
+   "build_seconds": 2.3,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 5.05
+   "test_seconds": 0.02,
+   "seconds": 2.33
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1028,13 +1043,13 @@
    "desc": "2.0 -> 4.0",
    "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
    "mutated": "  const double world_per_px_x = 4.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "build_seconds": 5.44,
+   "build_seconds": 1.77,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.47
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1044,13 +1059,13 @@
    "desc": "* -> /",
    "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
    "mutated": "  const double world_per_px_x = 2.0 / view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "build_seconds": 3.36,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 3.41
+   "seconds": 2.8
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1060,29 +1075,13 @@
    "desc": "* -> /",
    "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
    "mutated": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 / view.half_height / window_h;",
-   "build_seconds": 6.18,
-   "killed_by": "extra::Sq14UxZoomToBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 6.24
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 139,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "literal-float",
-   "desc": "2.0 -> 4.0",
-   "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
-   "mutated": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 4.0 * view.half_height / window_h;",
-   "build_seconds": 6.05,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.02,
-   "seconds": 6.1
+   "seconds": 2.51
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1092,28 +1091,29 @@
    "desc": "/ -> *",
    "original": "  const double f = std::min(window_w / bw, window_h / bh);",
    "mutated": "  const double f = std::min(window_w * bw, window_h / bh);",
-   "build_seconds": 5.89,
+   "build_seconds": 2.45,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a border 800 x 300 px limits the zoom by its width: zoom 1, centre (0, 3), the same half sizes",
    "test_seconds": 0.01,
-   "seconds": 5.92
+   "seconds": 2.47
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 140,
+   "line": 139,
    "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  const double f = std::min(window_w / bw, window_h / bh);",
-   "mutated": "  const double f = std::min(window_w / bw, window_h * bh);",
-   "build_seconds": 5.15,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 2.0 * view.half_height / window_h;",
+   "mutated": "  const double world_per_px_x = 2.0 * view.half_width / window_w, world_per_px_y = 4.0 * view.half_height / window_h;",
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.18
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1123,13 +1123,29 @@
    "desc": "* -> /",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) / world_per_px_x;",
-   "build_seconds": 4.82,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.84
+   "seconds": 2.08
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 140,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double f = std::min(window_w / bw, window_h / bh);",
+   "mutated": "  const double f = std::min(window_w / bw, window_h * bh);",
+   "build_seconds": 3.01,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a border 100 x 600 px is limited by its height: zoom 1, centre (-7, 0)",
+   "test_seconds": 0.02,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1139,13 +1155,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  out.centre_x = view.centre_x + (mx - 1.0 * window_w) * world_per_px_x;",
-   "build_seconds": 4.47,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 4.49
+   "test_seconds": 0.02,
+   "seconds": 2.93
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1155,13 +1171,13 @@
    "desc": "delete statement",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  ;",
-   "build_seconds": 4.61,
+   "build_seconds": 3.22,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 4.63
+   "test_seconds": 0.02,
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1171,13 +1187,13 @@
    "desc": "* -> /",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  out.centre_x = view.centre_x + (mx - 0.5 / window_w) * world_per_px_x;",
-   "build_seconds": 4.87,
+   "build_seconds": 2.54,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.89
+   "seconds": 2.57
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1187,13 +1203,13 @@
    "desc": "+ -> -",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  out.centre_x = view.centre_x - (mx - 0.5 * window_w) * world_per_px_x;",
-   "build_seconds": 4.58,
+   "build_seconds": 3.09,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.61
+   "seconds": 3.12
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1203,13 +1219,13 @@
    "desc": "- -> +",
    "original": "  out.centre_x = view.centre_x + (mx - 0.5 * window_w) * world_per_px_x;",
    "mutated": "  out.centre_x = view.centre_x + (mx + 0.5 * window_w) * world_per_px_x;",
-   "build_seconds": 4.55,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.57
+   "seconds": 2.49
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1219,13 +1235,13 @@
    "desc": "- -> +",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
    "mutated": "  out.centre_y = view.centre_y - (my + 0.5 * window_h) * world_per_px_y;",
-   "build_seconds": 4.52,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.54
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1235,13 +1251,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
    "mutated": "  out.centre_y = view.centre_y - (my - 1.0 * window_h) * world_per_px_y;",
-   "build_seconds": 4.89,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 4.92
+   "test_seconds": 0.02,
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1251,13 +1267,13 @@
    "desc": "delete statement",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
    "mutated": "  ;",
-   "build_seconds": 4.69,
+   "build_seconds": 2.66,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.73
+   "seconds": 2.7
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1267,29 +1283,13 @@
    "desc": "* -> /",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
    "mutated": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) / world_per_px_y;",
-   "build_seconds": 4.73,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.76
-  },
-  {
-   "file": "dino8-kernel/src/ux_tools.cpp",
-   "line": 143,
-   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
-   "mutated": "  out.centre_y = view.centre_y + (my - 0.5 * window_h) * world_per_px_y;",
-   "build_seconds": 4.59,
-   "killed_by": "extra::Sq14UxZoomToBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
-   "test_seconds": 0.01,
-   "seconds": 4.62
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1299,13 +1299,29 @@
    "desc": "* -> /",
    "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
    "mutated": "  out.centre_y = view.centre_y - (my - 0.5 / window_h) * world_per_px_y;",
-   "build_seconds": 5.43,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 5.45
+   "seconds": 2.54
+  },
+  {
+   "file": "dino8-kernel/src/ux_tools.cpp",
+   "line": 143,
+   "function": "dino8::kernel::ux::ZoomToBorder(dino8::kernel::ux::PlanView const&, double, double, dino8::kernel::ux::ScreenRect)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  out.centre_y = view.centre_y - (my - 0.5 * window_h) * world_per_px_y;",
+   "mutated": "  out.centre_y = view.centre_y + (my - 0.5 * window_h) * world_per_px_y;",
+   "build_seconds": 2.64,
+   "killed_by": "extra::Sq14UxZoomToBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
+   "test_seconds": 0.01,
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1315,13 +1331,13 @@
    "desc": "/ -> *",
    "original": "  out.half_width = view.half_width / f;",
    "mutated": "  out.half_width = view.half_width * f;",
-   "build_seconds": 4.58,
+   "build_seconds": 2.39,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.6
+   "seconds": 2.44
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1331,13 +1347,13 @@
    "desc": "delete statement",
    "original": "  out.half_width = view.half_width / f;",
    "mutated": "  ;",
-   "build_seconds": 4.44,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.47
+   "seconds": 2.77
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1347,13 +1363,13 @@
    "desc": "/ -> *",
    "original": "  out.half_height = view.half_height / f;",
    "mutated": "  out.half_height = view.half_height * f;",
-   "build_seconds": 4.71,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.74
+   "seconds": 2.55
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1363,13 +1379,13 @@
    "desc": "delete statement",
    "original": "  out.half_height = view.half_height / f;",
    "mutated": "  ;",
-   "build_seconds": 4.58,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.6
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_tools.cpp",
@@ -1379,13 +1395,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 4.46,
+   "build_seconds": 2.31,
    "killed_by": "extra::Sq14UxZoomToBorder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: border 200 x 150 px: zoom 4, new centre (-2, 1.5), half sizes 2 and 1.5",
    "test_seconds": 0.01,
-   "seconds": 4.49
+   "seconds": 2.34
   }
  ]
 }
