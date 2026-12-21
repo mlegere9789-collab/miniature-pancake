@@ -66,3 +66,49 @@ D8_EXTRA_TEST(Sq20R1BendReportsTheDeviationItMeasuredAndRefusesNonFiniteMaps) {
   d8test::Check(Throws20d([&] { NurbsCurve o; DeformCurve(bar, [](Point3d p) { return p.x > 5.0 ? Point3d(0, -INFINITY, 0) : p; }, 1e-4, o); }), "a map that fails only at the far end of the bar is refused");
   (void)untouched;
 }
+
+// The verification of a deformed curve looks at the quarter points of every span of the mesh of knots: a map that only disturbs the bar near 3/4 of its length must be refused
+// at round 0, so the bar is refined until the disturbance is followed. The tent map p -> p + (0, max(0, 1/2 (1 - |x - 7.5| / 0.625)), 0) is piecewise linear with kinks at x = 6.875, 7.5 and
+// 8.125, all at multiples of 10/16 of the bar, so the refined degree 1 bar follows it exactly once it has 16 spans: the result at x = 7.5 (3/4 of the bar) must be (7.5, 0.5, 0).
+// A rational curve is deformed through its Euclidean control points and keeps its weights: the quarter circle (5,0,2) to (0,5,2) of radius 5 about (0,0,2) (weights 1, sqrt2/2, 1)
+// bent by pi/2 stays within 1e-2 of the bend of the original arc at the same 17 parameters, in z as well.
+D8_EXTRA_TEST(Sq20R1DeformCurveFollowsADisturbanceAt3Over4AndKeepsRationalWeights) {
+  const double kPi = 3.14159265358979323846;
+  const NurbsCurve bar = NurbsCurve::FromControlPoints(std::vector<Point3d>{Point3d(0, 0, 0), Point3d(10, 0, 0)}, 1);
+  const PointMap tent = [](Point3d p) { return Point3d(p.x, p.y + std::max(0.0, 0.5 * (1.0 - std::fabs(p.x - 7.5) / 0.625)), p.z); };
+  NurbsCurve out;
+  DeformReport rep;
+  const Result r = DeformCurve(bar, tent, 1e-4, out, &rep);
+  d8test::Check(r == Result::Ok && rep.refinements >= 1 && rep.achieved_deviation <= 1e-4, "tent: the bar is refined until the disturbance near 3/4 of its length is followed");
+  const Interval dom = out.Domain();
+  const Point3d mid = out.PointAt(dom.min + 0.75 * (dom.max - dom.min));
+  d8test::Check(std::fabs(mid.x - 7.5) < 1e-9 && std::fabs(mid.y - 0.5) < 1e-4 && std::fabs(mid.z) < 1e-9, "tent: the result at 3/4 of the bar is (7.5, 0.5, 0)");
+
+  ON_NurbsCurve nc(3, true, 3, 3);
+  const double w = std::sqrt(2.0) / 2;
+  nc.SetCV(0, ON_4dPoint(5, 0, 2, 1));
+  nc.SetCV(1, ON_4dPoint(5 * w, 5 * w, 2 * w, w));
+  nc.SetCV(2, ON_4dPoint(0, 5, 2, 1));
+  nc.SetKnot(0, 0.0); nc.SetKnot(1, 0.0); nc.SetKnot(2, 1.0); nc.SetKnot(3, 1.0);
+  NurbsCurve arc;
+  arc.raw() = nc;
+  const PointMap bend = MakeBendByAngle(Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(5, 1, 0), kPi / 2);
+  NurbsCurve bent;
+  DeformReport rr;
+  const Result rq = DeformCurve(arc, bend, 1e-3, bent, &rr);
+  d8test::Check(rq == Result::Ok && bent.raw().IsRational(), "arc: the deformed rational quarter circle is accepted and stays rational");
+  double worst = 0.0;
+  for (int i = 0; i <= 16; ++i) {
+    const double u = i / 16.0;
+    const Interval ad = arc.Domain(), bd = bent.Domain();
+    const Point3d expect = bend(arc.PointAt(ad.min + u * (ad.max - ad.min)));
+    worst = std::max(worst, expect.DistanceTo(bent.PointAt(bd.min + u * (bd.max - bd.min))));
+  }
+  d8test::Check(worst < 1e-2, "arc: the bent rational arc stays within 1e-2 of the bend of the original arc, z included");
+}
+
+// MakeBendByAngle: a spine of length exactly 1e-12 is refused as having no length, 2e-12 is accepted.
+D8_EXTRA_TEST(Sq20R1BendSpineLengthLimit) {
+  d8test::Check(Throws20d([] { MakeBendByAngle(Point3d(0, 0, 0), Point3d(1e-12, 0, 0), Point3d(0, 1, 0), 1.0); }), "bend: a spine of length 1e-12 is refused");
+  d8test::Check(!Throws20d([] { MakeBendByAngle(Point3d(0, 0, 0), Point3d(2e-12, 0, 0), Point3d(0, 1, 0), 1.0); }), "bend: a spine of length 2e-12 is accepted");
+}
