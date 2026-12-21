@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
  ],
- "commit": "dbb52d1ab081b21923c43f14a844356d06b7dca5",
+ "commit": "4709a7f915567a33b11010396e6d76cd83ce8595",
  "seed": "1",
- "executed_line_count": 18,
- "candidate_mutants": 51,
+ "executed_line_count": 19,
+ "candidate_mutants": 52,
  "baseline": {
   "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl": {
-   "seconds": 0.0,
-   "checks_ok": 28,
+   "seconds": 0.01,
+   "checks_ok": 30,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,13 +25,13 @@
    ]
   }
  },
- "mutants_tried": 42,
- "killed": 34,
- "survived": 3,
- "compile_failed": 5,
+ "mutants_tried": 43,
+ "killed": 35,
+ "survived": 2,
+ "compile_failed": 6,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9189,
+ "kill_rate": 0.9459,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -50,15 +50,6 @@
    "mutated": "  switch (static_cast<int>(std::floor(h6)) % 7) {",
    "operator": "literal-int",
    "desc": "6 -> 7"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 56,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
-   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 5) {",
-   "operator": "literal-int",
-   "desc": "6 -> 5"
   }
  ],
  "kills": [
@@ -263,7 +254,7 @@
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "tag": "check",
-   "first_failing_check": "FAILED: HSL lightness 1 is white",
+   "first_failing_check": "FAILED: HSL hue 11/12 (the last sixth) is (1, 0, 0.5)",
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl"
   },
   {
@@ -288,6 +279,18 @@
    "desc": "0.0 -> 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
+   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 5) {",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL hue 11/12 (the last sixth) is (1, 0, 0.5)",
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl"
   },
   {
@@ -511,6 +514,14 @@
    "desc": "break -> continue",
    "mutated": "    case 4: r = x; b = chroma; continue;",
    "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:61:32: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 62,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    default: r = chroma; b = x; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:62:33: error: continue statement not within a loop"
   }
  ],
  "by_operator": {
@@ -530,14 +541,14 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 1,
+   "survived": 1,
    "compile_failed": 0
   },
   "break-continue": {
    "killed": 0,
    "survived": 0,
-   "compile_failed": 5
+   "compile_failed": 6
   },
   "return-default": {
    "killed": 4,
@@ -557,9 +568,9 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)": {
-   "killed": 27,
-   "survived": 3,
-   "compile_failed": 5
+   "killed": 28,
+   "survived": 2,
+   "compile_failed": 6
   },
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::CombineColor(dino8::kernel::rendermath::ColorModel, double, double, double)": {
    "killed": 7,
@@ -568,10 +579,10 @@
   }
  },
  "seconds": {
-  "wall_total": 36.6,
-  "per_mutant_wall": 0.9,
-  "per_mutant_worker_mean": 0.9,
-  "build_mean": 0.9,
+  "wall_total": 67.2,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.5,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -588,13 +599,13 @@
    "desc": "- -> +",
    "original": "  const double h = hsl.r - std::floor(hsl.r), s = hsl.g, l = hsl.b;",
    "mutated": "  const double h = hsl.r + std::floor(hsl.r), s = hsl.g, l = hsl.b;",
-   "build_seconds": 0.7,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL hue -0.25 wraps to 0.75: (0.5, 0.25, 0.75)",
    "test_seconds": 0.01,
-   "seconds": 0.72
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -604,13 +615,13 @@
    "desc": "2.0 -> 4.0",
    "original": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
    "mutated": "  const double chroma = (1.0 - std::fabs(4.0 * l - 1.0)) * s;",
-   "build_seconds": 0.81,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.82
+   "test_seconds": 0.01,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -620,13 +631,13 @@
    "desc": "* -> /",
    "original": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
    "mutated": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) / s;",
-   "build_seconds": 0.79,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0.5, 0.5, 0.5) is (0.25, 0.75, 0.75)",
-   "test_seconds": 0.01,
-   "seconds": 0.8
+   "test_seconds": 0.02,
+   "seconds": 1.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -636,13 +647,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
    "mutated": "  const double chroma = (-1.0 - std::fabs(2.0 * l - 1.0)) * s;",
-   "build_seconds": 0.79,
+   "build_seconds": 1.7,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 0.81
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -652,13 +663,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
    "mutated": "  const double chroma = (2.0 - std::fabs(2.0 * l - 1.0)) * s;",
-   "build_seconds": 1.62,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 1.63
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -674,7 +685,7 @@
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 1.59
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -684,13 +695,13 @@
    "desc": "- -> +",
    "original": "  const double chroma = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
    "mutated": "  const double chroma = (1.0 - std::fabs(2.0 * l + 1.0)) * s;",
-   "build_seconds": 1.52,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 1.53
+   "test_seconds": 0.01,
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -700,13 +711,13 @@
    "desc": "* -> /",
    "original": "  const double h6 = h * 6.0;",
    "mutated": "  const double h6 = h / 6.0;",
-   "build_seconds": 0.76,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -716,13 +727,13 @@
    "desc": "insert unary minus before 6.0",
    "original": "  const double h6 = h * 6.0;",
    "mutated": "  const double h6 = h * -6.0;",
-   "build_seconds": 0.78,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -732,13 +743,13 @@
    "desc": "6.0 -> 12.0",
    "original": "  const double h6 = h * 6.0;",
    "mutated": "  const double h6 = h * 12.0;",
-   "build_seconds": 0.72,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
    "test_seconds": 0.01,
-   "seconds": 0.73
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -748,13 +759,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma * (-1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
-   "build_seconds": 0.72,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 0.73
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -764,13 +775,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 2.0));",
-   "build_seconds": 0.86,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 0.87
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -780,13 +791,13 @@
    "desc": "* -> /",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma / (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
-   "build_seconds": 0.84,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 0.85
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -796,13 +807,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma * (2.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
-   "build_seconds": 1.57,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 1.58
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -812,13 +823,13 @@
    "desc": "- -> +",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma * (1.0 + std::fabs(std::fmod(h6, 2.0) - 1.0));",
-   "build_seconds": 1.54,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
    "test_seconds": 0.01,
-   "seconds": 1.55
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -828,6 +839,258 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));",
    "mutated": "  const double x = chroma * (1.0 - std::fabs(std::fmod(h6, 2.0) - 0.0));",
+   "build_seconds": 1.92,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.0,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 55,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
+   "mutated": "  double r = 0.0, g = 1.0, b = 0.0;",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL hue 11/12 (the last sixth) is (1, 0, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 1.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 55,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
+   "mutated": "  double r = 0.0, g = 0.0, b = 1.0;",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 55,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
+   "mutated": "  double r = 1.0, g = 0.0, b = 0.0;",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
+   "test_seconds": 0.01,
+   "seconds": 1.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6",
+   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
+   "mutated": "  switch (static_cast<int>(std::floor(h6)) % -6) {",
+   "build_seconds": 1.94,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-int",
+   "desc": "6 -> 7",
+   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
+   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 7) {",
+   "build_seconds": 1.67,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.0,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
+   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 5) {",
+   "build_seconds": 1.65,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL hue 11/12 (the last sixth) is (1, 0, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 57,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 0: r = chroma; g = x; break;",
+   "mutated": "    case 0: r = chroma; g = x; continue;",
+   "build_seconds": 0.58,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:57:32: error: continue statement not within a loop",
+   "seconds": 0.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 58,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 1: r = x; g = chroma; break;",
+   "mutated": "    case 1: r = x; g = chroma; continue;",
+   "build_seconds": 0.34,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:58:32: error: continue statement not within a loop",
+   "seconds": 0.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 59,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 2: g = chroma; b = x; break;",
+   "mutated": "    case 2: g = chroma; b = x; continue;",
+   "build_seconds": 0.49,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:59:32: error: continue statement not within a loop",
+   "seconds": 0.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 60,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 3: g = x; b = chroma; break;",
+   "mutated": "    case 3: g = x; b = chroma; continue;",
+   "build_seconds": 0.56,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:60:32: error: continue statement not within a loop",
+   "seconds": 0.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 61,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 4: r = x; b = chroma; break;",
+   "mutated": "    case 4: r = x; b = chroma; continue;",
+   "build_seconds": 0.51,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:61:32: error: continue statement not within a loop",
+   "seconds": 0.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 62,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    default: r = chroma; b = x; break;",
+   "mutated": "    default: r = chroma; b = x; continue;",
+   "build_seconds": 0.36,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:62:33: error: continue statement not within a loop",
+   "seconds": 0.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 64,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  const double m = l - chroma / 2.0;",
+   "mutated": "  const double m = l - chroma / 4.0;",
+   "build_seconds": 1.96,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.02,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 64,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  const double m = l - chroma / 2.0;",
+   "mutated": "  const double m = l - chroma / -2.0;",
+   "build_seconds": 1.88,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.01,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 64,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double m = l - chroma / 2.0;",
+   "mutated": "  const double m = l - chroma * 2.0;",
+   "build_seconds": 1.96,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.01,
+   "seconds": 1.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 64,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double m = l - chroma / 2.0;",
+   "mutated": "  const double m = l + chroma / 2.0;",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
+   "test_seconds": 0.01,
+   "seconds": 1.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 65,
+   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {r + m, g + m, b + m};",
+   "mutated": "  return {};",
    "build_seconds": 1.52,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
@@ -838,257 +1101,19 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 55,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
-   "mutated": "  double r = 0.0, g = 1.0, b = 0.0;",
-   "build_seconds": 0.82,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL lightness 1 is white",
-   "test_seconds": 0.0,
-   "seconds": 0.83
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 55,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
-   "mutated": "  double r = 0.0, g = 0.0, b = 1.0;",
-   "build_seconds": 0.78,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.79
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 55,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  double r = 0.0, g = 0.0, b = 0.0;",
-   "mutated": "  double r = 1.0, g = 0.0, b = 0.0;",
-   "build_seconds": 0.78,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (1/3, 1, 0.5) is green",
-   "test_seconds": 0.0,
-   "seconds": 0.79
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 56,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 6",
-   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
-   "mutated": "  switch (static_cast<int>(std::floor(h6)) % -6) {",
-   "build_seconds": 0.85,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 0.87
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 56,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-int",
-   "desc": "6 -> 7",
-   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
-   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 7) {",
-   "build_seconds": 0.73,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 0.74
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 56,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-int",
-   "desc": "6 -> 5",
-   "original": "  switch (static_cast<int>(std::floor(h6)) % 6) {",
-   "mutated": "  switch (static_cast<int>(std::floor(h6)) % 5) {",
-   "build_seconds": 1.4,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 1.41
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 57,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case 0: r = chroma; g = x; break;",
-   "mutated": "    case 0: r = chroma; g = x; continue;",
-   "build_seconds": 0.32,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:57:32: error: continue statement not within a loop",
-   "seconds": 0.33
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 58,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case 1: r = x; g = chroma; break;",
-   "mutated": "    case 1: r = x; g = chroma; continue;",
-   "build_seconds": 0.32,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:58:32: error: continue statement not within a loop",
-   "seconds": 0.32
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 59,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case 2: g = chroma; b = x; break;",
-   "mutated": "    case 2: g = chroma; b = x; continue;",
-   "build_seconds": 0.31,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:59:32: error: continue statement not within a loop",
-   "seconds": 0.31
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 60,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case 3: g = x; b = chroma; break;",
-   "mutated": "    case 3: g = x; b = chroma; continue;",
-   "build_seconds": 0.32,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:60:32: error: continue statement not within a loop",
-   "seconds": 0.32
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 61,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case 4: r = x; b = chroma; break;",
-   "mutated": "    case 4: r = x; b = chroma; continue;",
-   "build_seconds": 0.33,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:61:32: error: continue statement not within a loop",
-   "seconds": 0.33
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 64,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "literal-float",
-   "desc": "2.0 -> 4.0",
-   "original": "  const double m = l - chroma / 2.0;",
-   "mutated": "  const double m = l - chroma / 4.0;",
-   "build_seconds": 0.74,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.75
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 64,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 2.0",
-   "original": "  const double m = l - chroma / 2.0;",
-   "mutated": "  const double m = l - chroma / -2.0;",
-   "build_seconds": 0.7,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.71
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 64,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  const double m = l - chroma / 2.0;",
-   "mutated": "  const double m = l - chroma * 2.0;",
-   "build_seconds": 0.7,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.71
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 64,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  const double m = l - chroma / 2.0;",
-   "mutated": "  const double m = l + chroma / 2.0;",
-   "build_seconds": 1.38,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 1.39
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 65,
-   "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return {r + m, g + m, b + m};",
-   "mutated": "  return {};",
-   "build_seconds": 0.7,
-   "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.71
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
    "line": 65,
    "function": "dino8::kernel::rendermath::HslToRgb(dino8::kernel::rendermath::Rgb const&)",
    "operator": "arith",
    "desc": "+ -> -",
    "original": "  return {r + m, g + m, b + m};",
    "mutated": "  return {r - m, g + m, b + m};",
-   "build_seconds": 0.69,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0.5, 0.5, 0.5) is (0.25, 0.75, 0.75)",
-   "test_seconds": 0.0,
-   "seconds": 0.71
+   "test_seconds": 0.02,
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1098,13 +1123,13 @@
    "desc": "+ -> -",
    "original": "  return {r + m, g + m, b + m};",
    "mutated": "  return {r + m, g - m, b + m};",
-   "build_seconds": 0.7,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0.5, 0.5, 0.5) is (0.25, 0.75, 0.75)",
-   "test_seconds": 0.0,
-   "seconds": 0.71
+   "test_seconds": 0.01,
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1114,13 +1139,13 @@
    "desc": "+ -> -",
    "original": "  return {r + m, g + m, b + m};",
    "mutated": "  return {r + m, g + m, b - m};",
-   "build_seconds": 1.36,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0.5, 0.5, 0.5) is (0.25, 0.75, 0.75)",
-   "test_seconds": 0.0,
-   "seconds": 1.37
+   "test_seconds": 0.01,
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1130,13 +1155,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (model == ColorModel::Hsv) return HsvToRgb({a, b, c});",
    "mutated": "  if (!(model == ColorModel::Hsv)) return HsvToRgb({a, b, c});",
-   "build_seconds": 0.68,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB passes its inputs through",
-   "test_seconds": 0.0,
-   "seconds": 0.69
+   "test_seconds": 0.01,
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1146,13 +1171,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (model == ColorModel::Hsv) return HsvToRgb({a, b, c});",
    "mutated": "  if (model == ColorModel::Hsv) return {};",
-   "build_seconds": 0.74,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSV (0.5, 1, 1) is cyan",
-   "test_seconds": 0.0,
-   "seconds": 0.75
+   "test_seconds": 0.01,
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1162,13 +1187,13 @@
    "desc": "== -> !=",
    "original": "  if (model == ColorModel::Hsv) return HsvToRgb({a, b, c});",
    "mutated": "  if (model != ColorModel::Hsv) return HsvToRgb({a, b, c});",
-   "build_seconds": 0.7,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB passes its inputs through",
-   "test_seconds": 0.0,
-   "seconds": 0.71
+   "test_seconds": 0.01,
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1178,13 +1203,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (model == ColorModel::Hsl) return HslToRgb({a, b, c});",
    "mutated": "  if (model == ColorModel::Hsl) return {};",
-   "build_seconds": 0.71,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL (0, 1, 0.5) is red",
-   "test_seconds": 0.0,
-   "seconds": 0.72
+   "test_seconds": 0.01,
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1194,13 +1219,13 @@
    "desc": "== -> !=",
    "original": "  if (model == ColorModel::Hsl) return HslToRgb({a, b, c});",
    "mutated": "  if (model != ColorModel::Hsl) return HslToRgb({a, b, c});",
-   "build_seconds": 0.71,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB passes its inputs through",
-   "test_seconds": 0.0,
-   "seconds": 0.72
+   "test_seconds": 0.01,
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1210,13 +1235,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (model == ColorModel::Hsl) return HslToRgb({a, b, c});",
    "mutated": "  if (!(model == ColorModel::Hsl)) return HslToRgb({a, b, c});",
-   "build_seconds": 0.76,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB passes its inputs through",
-   "test_seconds": 0.0,
-   "seconds": 0.77
+   "test_seconds": 0.01,
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1226,13 +1251,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {a, b, c};",
    "mutated": "  return {};",
-   "build_seconds": 0.77,
+   "build_seconds": 1.48,
    "killed_by": "extra::Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB passes its inputs through",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 1.5
   }
  ]
 }
