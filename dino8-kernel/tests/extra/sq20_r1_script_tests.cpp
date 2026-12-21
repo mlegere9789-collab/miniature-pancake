@@ -45,10 +45,10 @@ D8_EXTRA_TEST(Sq20R1CommandRefusalNamesTheCommandAndPiecesKeepTwelveDigits) {
   ExpectNil(in, row, "(command \"_.circle\" 123456789012345 0.1234567890123456 '(1.0000000000004 2))");
   Report(calls.size() == 1 && calls[0].size() == 4 && calls[0][1] == "123456789012345" && calls[0][2] == "0.123456789012" && calls[0][3] == "1,2",
          row, "digits", "the integer in full, 12 significant digits for a real (0.123456789012), the point 1,2 (1.0000000000004 rounds to 1 at 12 digits)", calls.empty() ? "no call" : calls[0][1] + " " + calls[0][2] + " " + calls[0][3]);
-  // A bad value is refused with its printed form in the text, and starts nothing.
+  // A bad value is refused with its printed form in the text, and starts nothing; a symbol is printed in upper case, as the command line prints symbols.
   calls.clear();
-  ExpectErrorHas(in, row, "(command \"._circle\" 'center)", "center");
-  ExpectErrorHas(in, row, "(vl-cmdf \"._circle\" 'center)", "center");
+  ExpectErrorHas(in, row, "(command \"._circle\" 'center)", "CENTER");
+  ExpectErrorHas(in, row, "(vl-cmdf \"._circle\" 'center)", "CENTER");
   Report(calls.empty(), row, "bad argument", "the command line was not called", std::to_string(calls.size()));
 }
 
