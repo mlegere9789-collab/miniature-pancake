@@ -126,6 +126,15 @@ D8_EXTRA_TEST(Sq13EpwWeatherImportAndCharts) {
   };
   const std::vector<MonthStat> nm = MonthlyDryBulb(ParseEpw(Year(2001, false, none)));
   d8test::Check(nm[0].count == 0 && Near(nm[0].mean, 0.0) && Near(nm[0].min, 0.0) && Near(nm[0].max, 0.0) && Near(AnnualMeanDryBulb(ParseEpw(Year(2001, false, none))), 0.0), "epw: a month without values has count 0 and zero statistics");
+  // The three radiation columns are read from their own positions: global 100, direct normal 200, diffuse horizontal 300 Wh/m2.
+  auto columns = [](const Hour&, double& dry, double& ghi, double& dni, double& dhi) {
+    dry = 12.5;
+    ghi = 100;
+    dni = 200;
+    dhi = 300;
+  };
+  const WeatherFile col = ParseEpw(Year(2001, false, columns));
+  d8test::Check(col.ok && Near(col.records[5].ghi, 100.0) && Near(col.records[5].dni, 200.0) && Near(col.records[5].dhi, 300.0) && Near(col.records[5].dryBulb, 12.5) && Near(col.records[5].relHumidity, 50.0), "epw: global, direct normal and diffuse horizontal radiation are read from their own columns");
   const WeatherFile leap = ParseEpw(Year(2000, true, Pattern));
   const std::vector<std::vector<double>> lm = DryBulbDayHourMatrix(leap);
   d8test::Check(leap.ok && leap.records.size() == 8784 && lm.size() == 366 && Near(lm[58][0], 2.0) && Near(lm[59][0], 2.0) && Near(lm[60][0], 3.0) && Near(lm[365][0], 12.0), "epw: a leap-year file has 8784 records and 366 table rows, 29 February at row 59");
@@ -176,6 +185,8 @@ D8_EXTRA_TEST(Sq13WeatherFileUploadValidation) {
                     ParseEpw(head + "2001,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "1900,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" &&
                     ParseEpw(head + "2100,2,29,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour",
                 "weather upload: 29 February needs a leap year (2004 and 2000 pass, 2001, 1900 and 2100 do not)");
+  d8test::Check(ParseEpw(head + "2000,2,30,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour" && ParseEpw(head + "2000,4,31,1,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n" + recs).error == "record 1 has an invalid date or hour",
+                "weather upload: 30 February of a leap year and 31 April are not dates");
   d8test::Check(ParseEpw(head + recs.substr(recs.find('\n') + 1)).error == "expected 8760 hourly records, found 8759", "weather upload: 8759 records are refused with the count");
   d8test::Check(ParseEpw(good + "2001,12,31,24,60,A7A7*,1.0,0.0,50,101325,0,0,300,0,0,0,0,0,0,0,180,2.5,0\n").error == "expected 8760 hourly records, found 8761", "weather upload: 8761 records are refused with the count");
   std::string withFeb29 = head;
