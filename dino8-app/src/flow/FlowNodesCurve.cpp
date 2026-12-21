@@ -515,11 +515,12 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Evaluate Length"; d.nick = "EvalLen"; d.category = "Curve"; d.subcategory = "Analysis";
-    d.description = "The point, tangent and parameter at a distance measured along the curve from its start (to 1e-10); Normalized reads the distance as a fraction of the whole length.";
+    d.description = "The point, tangent and parameter at a distance measured along the curve from its start (to 1e-10); Normalized reads the distance as a fraction of the whole length. A distance beyond the curve gives its end and a negative one its start. A missing curve or a not-a-number distance is flagged.";
     d.inputs = {In("Curve", Kind::Curve), In("Length", Kind::Number, Access::Item, Value::Number(0)), In("Normalized", Kind::Boolean, Access::Item, Value::Boolean(false))};
     d.outputs = {Out("Point", Kind::Point), Out("Tangent", Kind::Vector), Out("Parameter", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      if (!c.In(0).curve) return;
+      if (!c.In(0).curve) { c.Fail("Evaluate Length needs a curve"); return; }
+      if (std::isnan(c.Num(1))) { c.Fail("The length must be a number"); return; }
       const auto& crv = *c.In(0).curve;
       const double total = crv.LengthToTolerance(1e-10);
       const double target = std::clamp(c.Bool(2) ? c.Num(1) * total : c.Num(1), 0.0, total);
@@ -555,12 +556,13 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Line SDL"; d.nick = "LnSDL"; d.category = "Curve"; d.subcategory = "Primitive";
-    d.description = "A line from a start point along a direction for a length: the end is start + unit(direction) * length.";
+    d.description = "A line from a start point along a direction for a length: the end is start + unit(direction) * length. A negative length runs against the direction; a zero direction and a length that is not a finite number are flagged.";
     d.inputs = {In("Start", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))), In("Length", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Line", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));
       if (!(dir.Length() > 1e-12)) { c.Fail("Direction must not be the zero vector"); return; }
+      if (!std::isfinite(c.Num(2, 1))) { c.Fail("Length must be a finite number"); return; }
       dir.Unitize();
       const Point3d a = c.Pt(0);
       c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, 1)));

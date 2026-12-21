@@ -126,11 +126,21 @@ void AddVector() {
   }
   {
     NodeDef d; d.name = "Plane 3Pt"; d.nick = "Pl3Pt"; d.category = "Vector"; d.subcategory = "Plane";
+    d.description = "The plane through three points A (Origin), B (X Point) and C (Y Point): the origin is A, the X axis is the unit vector from A toward B, the Y axis is the unit vector in the plane perpendicular to X on the side of C, "
+                    "and the normal is X cross Y (the direction of (B - A) x (C - A)). Three points on one line, a repeated point, or a third point so close to the line AB that sin of the angle at A is 1e-12 or less, "
+                    "give no plane: the node is flagged.";
     d.inputs = {In("Origin", Kind::Point), In("X Point", Kind::Point), In("Y Point", Kind::Point)};
     d.outputs = {Out("Plane", Kind::Plane)};
     d.eval = [](EvalContext& c) {
-      ON_Plane pl(c.Pt(0), c.Pt(1), c.Pt(2));
-      c.Out(0, Value::PlaneV(Plane::FromON(pl)));
+      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(2);
+      Vector3d u = b - a, w = q - a;
+      const double lu = u.Length(), lw = w.Length();
+      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail("The three points are on one line (or coincide): no plane"); return; }
+      u.Unitize();
+      Vector3d y = w - u * ON_DotProduct(w, u);
+      y.Unitize();
+      Plane pl; pl.origin = a; pl.x = u; pl.y = y;
+      c.Out(0, Value::PlaneV(pl));
     };
     r.Add(d);
   }

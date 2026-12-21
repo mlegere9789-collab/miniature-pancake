@@ -164,6 +164,8 @@ class Node {
   // Per-node state for special nodes.
   double slider_min = 0, slider_max = 10, slider_value = 5;
   bool slider_integer = false;
+  int slider_parity = 0;       // Number Slider: 0 any whole number, 1 only even, 2 only odd (a parity forces whole numbers)
+  int slider_decimals = -1;    // Number Slider, float mode: digits kept after the point (rounding), -1 for no rounding
   std::string text;            // Panel text / expression / text tag / names
   bool toggle = false;
   std::vector<std::uint64_t> refs;  // referenced document object ids
