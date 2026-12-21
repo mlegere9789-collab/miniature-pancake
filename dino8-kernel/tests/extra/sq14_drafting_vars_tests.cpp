@@ -208,20 +208,33 @@ D8_EXTRA_TEST(Sq14FillOnOffRegen) {
   FillView v(s);
   const FillKind solids[3] = {FillKind::Hatch, FillKind::Solid2D, FillKind::WidePolyline};
   d8test::Check(s.Num("FILLMODE") == 1 && v.ShowsSolid(FillKind::Hatch) && PlotShowsSolid(s, FillKind::Solid2D), "fill is on at the start: hatches, solids, wide polylines show solid");
-  const std::string before = s.SaveDrawing();
+  // Every variable of the registry, whatever its type, as text.
+  auto snapshot = [](const sv::Store& st) {
+    std::string out;
+    for (const sv::Def& d : sv::Table()) {
+      char b[96];
+      if (d.type == sv::Type::Text) out += d.name + "=" + st.Str(d.name) + ";";
+      else if (d.type == sv::Type::Point) { double x = 0, y = 0; st.GetPoint(d.name, x, y); std::snprintf(b, sizeof b, "%.17g,%.17g", x, y); out += d.name + "=" + b + ";"; }
+      else { std::snprintf(b, sizeof b, "%.17g", st.Num(d.name)); out += d.name + "=" + b + ";"; }
+    }
+    return out;
+  };
+  const std::string before = snapshot(s);
+  d8test::Check(!v.ShowsSolid(FillKind::Line) && !PlotShowsSolid(s, FillKind::Line) && v.ShowsSolid(FillKind::Hatch), "with fill on a plain line is still a line");
   d8test::Check(FillCommand(s, "Off") && s.Num("FILLMODE") == 0, "FILL Off sets FILLMODE 0");
   for (FillKind k : solids) d8test::Check(v.ShowsSolid(k), "existing objects still show solid on screen until the regeneration");
   for (FillKind k : solids) d8test::Check(!PlotShowsSolid(s, k), "a plot after FILL Off shows outlines");
   v.Regen(s);
   for (FillKind k : solids) d8test::Check(!v.ShowsSolid(k), "after the regeneration the screen shows outlines");
   d8test::Check(!v.ShowsSolid(FillKind::Line) && !PlotShowsSolid(s, FillKind::Line), "a plain line is no fill either way");
-  // Only FILLMODE changed.
-  std::string after = s.SaveDrawing();
-  size_t fm = after.find("FILLMODE=0");
-  d8test::Check(fm != std::string::npos && after.replace(fm, 10, "FILLMODE=1") == before, "FILL changed FILLMODE and no other variable of the drawing");
+  // Only FILLMODE changed, among every variable of the registry (so no lineweight setting either).
+  std::string after = snapshot(s);
+  const size_t fm = after.find("FILLMODE=0;");
+  d8test::Check(fm != std::string::npos && after.replace(fm, 11, "FILLMODE=1;") == before, "FILL changed FILLMODE and no other variable");
   d8test::Check(FillCommand(s, "on") && s.Num("FILLMODE") == 1 && !v.ShowsSolid(FillKind::Hatch), "FILL On: the screen waits for the regeneration");
   v.Regen(s);
   for (FillKind k : solids) d8test::Check(v.ShowsSolid(k) && PlotShowsSolid(s, k), "after FILL On and a regeneration everything is solid again");
+  d8test::Check(snapshot(s) == before, "FILL On brought every variable back to its first value, and changed no other");
   d8test::Check(FillCommand(s, "of") && s.Num("FILLMODE") == 0 && FillCommand(s, " OFF ") && s.Num("FILLMODE") == 0, "OF and OFF with spaces are Off");
   for (const char* bad : {"", "O", "maybe", "ONN", "1"}) d8test::Check(!FillCommand(s, bad) && s.Num("FILLMODE") == 0, (std::string("FILL '") + bad + "' is refused, FILLMODE stays").c_str());
   d8test::Check(FillView(s).ShowsSolid(FillKind::Hatch) == false, "a view made while fill is off starts with outlines");
@@ -239,6 +252,8 @@ D8_EXTRA_TEST(Sq14SnapBaseOrigin) {
   d8test::Check(s.SetText("SNAPBASE", "0.25,0.1") == sv::Res::Ok && s.GetPoint("SNAPBASE", bx, by) && bx == 0.25 && by == 0.1, "0.25,0.1 is accepted");
   d8test::Check(SnapPointOf(s, 1.3, 1.2, ox, oy) && Near(ox, 1.25) && Near(oy, 1.1), "origin (0.25,0.1): the cursor (1.3,1.2) snaps to (1.25,1.1)");
   d8test::Check(SnapPointOf(s, -0.4, -0.3, ox, oy) && Near(ox, -0.25) && Near(oy, -0.4), "origin (0.25,0.1): (-0.4,-0.3) snaps to (-0.25,-0.4)");
+  d8test::Check(s.SetText("SNAPUNIT", "0.5,0.25") == sv::Res::Ok && SnapPointOf(s, 1.3, 1.3, ox, oy) && Near(ox, 1.25) && Near(oy, 1.35), "with the spacing (0.5,0.25) the cursor (1.3,1.3) from (0.25,0.1) snaps to (1.25,1.35): each direction has its own spacing");
+  s.SetText("SNAPUNIT", "0.5,0.5");
   d8test::Check(s.SetText("SNAPBASE", "7") == sv::Res::BadType && s.SetText("SNAPBASE", "a,b") == sv::Res::BadType && s.GetPoint("SNAPBASE", bx, by) && bx == 0.25 && by == 0.1, "one number and letters are refused");
   const std::vector<c2::sq11::GridLine> g = c2::sq11::GridLines(0, 3, bx, 1, 5);
   d8test::Check(g.size() == 3 && Near(g[0].pos, 0.25) && Near(g[1].pos, 1.25) && Near(g[2].pos, 2.25), "grid lines of spacing 1 run from the same origin: 0.25, 1.25, 2.25");

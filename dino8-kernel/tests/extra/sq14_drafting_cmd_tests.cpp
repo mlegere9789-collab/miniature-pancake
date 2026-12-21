@@ -144,6 +144,8 @@ D8_EXTRA_TEST(Sq14SolidZigzagAndFill) {
   d8test::Check(s.size() == 1 && s[0].outline.size() == 3 && Near(s[0].area, 6) && !s[0].bowtie && !s[0].filled, "triangle: area 6, not filled when the flag is off");
   s = SolidStrip(pts({{10, 20}, {14, 20}, {10, 23}, {14, 23}}), true);
   d8test::Check(s.size() == 1 && Near(s[0].area, 12) && !s[0].bowtie && NearP(s[0].outline[2], 14, 23) && NearP(s[0].outline[3], 10, 23), "the same rectangle away from the origin: area 12");
+  s = SolidStrip(pts({{0, 0}, {4, 0}, {4, 3}, {1, 3}}), true);
+  d8test::Check(s.size() == 1 && s[0].bowtie && Near(s[0].area, 0), "points (0,0), (4,0), (4,3), (1,3): the outline (0,0),(4,0),(1,3),(4,3) crosses itself, and its signed area (1.5) is not the area of the shape: area 0");
   s = SolidStrip(pts({{0, 0}, {4, 3}, {0, 3}, {4, 0}}), true);
   d8test::Check(s.size() == 1 && s[0].bowtie && Near(s[0].area, 0), "points typed (0,0), (4,3), (0,3), (4,0): the outline (0,0),(4,3),(4,0),(0,3) crosses itself (the diagonals)");
   s = SolidStrip(pts({{0, 0}, {4, 0}, {2, 5}, {2, 0}}), true);
@@ -189,6 +191,11 @@ D8_EXTRA_TEST(Sq14DimeditOptions) {
   d8test::Check(DimText(d, 2) == "4.00" && NearP(f.foot0, 1, 4) && NearP(f.foot1, 5, 4) && Near(f.length, 4) && Near(DimTextAngle(d), 0), "before editing: text 4.00, feet (1,4) and (5,4), text along the dimension line");
   d8test::Check(DimNewText(sel, "<> TYP") && DimText(d, 2) == "4.00 TYP" && DimText(other, 2) == "4.00", "New: '<> TYP' reads 4.00 TYP; the unselected dimension is unchanged");
   d8test::Check(DimNewText(sel, "ABC") && DimText(d, 2) == "ABC" && d.has_text, "New: a replacement without <> replaces the measurement");
+  {
+    LinearDim e1 = other, e2 = other;
+    std::vector<LinearDim*> two{&e1, &e2};
+    d8test::Check(DimNewText(two, "X<>Y") && DimText(e1, 2) == "X4.00Y" && DimText(e2, 2) == "X4.00Y" && DimText(other, 2) == "4.00", "New on two selected dimensions changes both");
+  }
   d8test::Check(!DimNewText(sel, "") && DimText(d, 2) == "ABC", "New: an empty string is refused");
   DimRotateText(sel, 90);
   d8test::Check(Near(DimTextAngle(d), 90) && d.text_rotated && Near(DimTextAngle(other), 0), "Rotate 90: the text angle is 90, the other dimension keeps 0");

@@ -359,7 +359,7 @@ D8_EXTRA_TEST(Sq14OsnapKeywordQuick) {
 // The centre of a closed shape is the centre of its area. Circle and ellipse: their centre. Polygons (any winding, any place):
 //  triangle (0,0),(6,0),(0,9): the mean of the corners (2,3); the same triangle clockwise (0,0),(0,9),(6,0) gives the same point;
 //  rectangle (2,1),(8,1),(8,5),(2,5): (5,3); L shape of the CEN test: (1.5,1); a regular hexagon of circumradius 4 about (7,-3): its centre (7,-3);
-//  the L shape moved by (1e6,1e6): (1000001.5,1000001) to 1e-6; the trapezoid (0,0),(6,0),(5,2),(1,2), cut into the middle box [1,5] x [0,2] (area 8, centre (3,1)) and
+//  the L shape moved by (1e8,1e8): (100000001.5,100000001) to 1e-6; the trapezoid (0,0),(6,0),(5,2),(1,2), cut into the middle box [1,5] x [0,2] (area 8, centre (3,1)) and
 //  two triangles of area 1 with centres (2/3,2/3) and (16/3,2/3): x = (8*3 + 2/3 + 16/3)/10 = 3, y = (8*1 + 2/3 + 2/3)/10 = 0.93333.
 // An open polygon, fewer than three corners, and corners on one line (zero area) have no centre.
 D8_EXTRA_TEST(Sq14ClosedShapeCentreSnap) {
@@ -374,8 +374,8 @@ D8_EXTRA_TEST(Sq14ClosedShapeCentreSnap) {
   for (int k = 0; k < 6; ++k) hexa.v.push_back({7 + 4 * std::cos(k * 3.14159265358979323846 / 3), -3 + 4 * std::sin(k * 3.14159265358979323846 / 3)});
   d8test::Check(PolygonCentre(hexa, c) && NearP(c, 7, -3, 1e-12), "regular hexagon: its centre (7,-3)");
   SnapPoly far = ell;
-  for (P2& p : far.v) { p.x += 1e6; p.y += 1e6; }
-  d8test::Check(PolygonCentre(far, c) && NearP(c, 1000001.5, 1000001, 1e-6), "the L shape moved a million units away: (1000001.5,1000001)");
+  for (P2& p : far.v) { p.x += 1e8; p.y += 1e8; }
+  d8test::Check(PolygonCentre(far, c) && NearP(c, 100000001.5, 100000001, 1e-6), "the L shape moved a hundred million units away: (100000001.5,100000001) to 1e-6");
   SnapPoly trap{{{0, 0}, {6, 0}, {5, 2}, {1, 2}}, true};
   d8test::Check(PolygonCentre(trap, c) && NearP(c, 3, 0.9333333333333333, 1e-9), "trapezoid: (3,0.93333)");
   SnapPoly open = tri;
