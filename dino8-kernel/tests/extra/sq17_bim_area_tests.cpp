@@ -85,6 +85,7 @@ D8_EXTRA_TEST(Sq17AreaBoundaryLinesPartitionTheOuterBoundary) {
   }
   d8test::Check(allRotations, "area lines: the concave L-shaped boundary is refused whichever vertex the list starts with");
   d8test::Check(PartitionByBoundaryLines({{0, 0}, {1, 1}}, {}).error.find("3 vertices") != std::string::npos && PartitionByBoundaryLines({{0, 0}, {1, 1}, {2, 2}}, {}).error.find("no area") != std::string::npos && PartitionByBoundaryLines(rect, {L{{3, 3}, {3, 3}}}).error.find("length") != std::string::npos, "area lines: the refusal says what is wrong (too few vertices, no area, no length)");
+  d8test::Check(PartitionByBoundaryLines(rect, {L{{0, 0}, {10, 0}}}).error.find("inside") != std::string::npos && PartitionByBoundaryLines(rect, {L{{4, 0}, {4, 3}}}).error.find("end on the boundary") != std::string::npos, "area lines: a line along the outer boundary is not inside any area, a line that stops short does not end on the boundary");
   p = PartitionByBoundaryLines(rect, {L{{4, 0}, {4, 6}}, L{{4, 2}, {8, 2}}});
   d8test::Check(!p.ok, "area lines: a line that ends inside the area it divides (8,2) is refused");
   p = PartitionByBoundaryLines(rect, {L{{0, 3}, {10, 3}}, L{{5, 0}, {5, 3}}, L{{5, 3}, {5, 6}}, L{{2, 3}, {2, 6}}});
