@@ -205,7 +205,7 @@ D8_EXTRA_TEST(Sq17FlowSplitAhslIsTheStandardHslConversion) {
 // D8-GH-SETS-0090 Merge 3 (Sets > Tree): merge three inputs into one list or tree.
 // Clauses: (1) three optional tree inputs A, B, C (kind any), one output Result, in Sets > Tree; (2) lists: A = [a1, a2], B = [b1], C = [c1, c2, c3] give [a1, a2, b1, c1, c2, c3] in one branch {0}; the order of the wires matters
 // (A = [b1], B = [a1] gives [b1, a1]); (3) trees: branches with the same path are joined, A's items first: A {0}[a], {1}[b]; B {1}[c], {2}[d]; C {0}[e] give {0}[a,e];{1}[b,c];{2}[d] (branches in the order their paths first appear);
-// deeper paths {0;1} and {0;0} stay apart; (4) an unconnected input adds nothing (only A and C connected: A then C; only C connected: C); nothing connected gives nothing; (5) items keep their kind (numbers, text, points) and are not changed;
+// deeper paths {0;1} and {0;0} stay apart; (4) an unconnected input adds nothing (only A and C connected: A then C; only C connected: C); nothing connected gives nothing; (5) items keep their kind (numbers, text, points) and are not changed; a branch with no items adds nothing and does not stop the merge of the branches and inputs after it ({0}[a], an empty {1}, {2}[b] on A, an empty branch on B, {2}[c] and {3}[d] on C give {0}[a];{2}[b,c];{3}[d]);
 // (6) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq17FlowMerge3JoinsListsAndTreesByPath) {
   Chk(InPalette("Merge 3", "Sets", "Tree"), "Merge 3 is in the palette under Sets > Tree");
@@ -254,6 +254,20 @@ D8_EXTRA_TEST(Sq17FlowMerge3JoinsListsAndTreesByPath) {
     Chk(z.Out(0).ItemCount() == 0 && z.node->error.empty(), "nothing connected: no items, no error");
   }
   {
+    // a branch with no items adds nothing and does not stop the later branches or inputs from being merged
+    Tree a = TreeOf({{{0}, {"a"}}});
+    a.branches.push_back(Branch{{1}, {}});
+    a.Add(T("b"), {2});
+    Tree e;
+    e.branches.push_back(Branch{{0}, {}});
+    Rig r("Merge 3");
+    r.Feed(0, a);
+    r.Feed(1, e);
+    r.Feed(2, TreeOf({{{2}, {"c"}}, {{3}, {"d"}}}));
+    r.Solve();
+    Chk(Dump(r.Out(0)) == "{0}[a];{2}[b,c];{3}[d]", "empty branches add nothing and the merge goes on past them: {0}[a];{2}[b,c];{3}[d] (got " + Dump(r.Out(0)) + ")");
+  }
+  {
     Rig r("Merge 3");
     r.Feed(0, Tree::FromList({N(1.5), N(2)}));
     r.Feed(1, Tree::FromList({T("x"), P(1, 2, 3)}));
@@ -269,7 +283,7 @@ D8_EXTRA_TEST(Sq17FlowMerge3JoinsListsAndTreesByPath) {
 // D8-GH-SETS-0091 Merge 8 (Sets > Tree): merge up to eight inputs.
 // Clauses: (1) eight optional tree inputs A to H (kind any), one output Result, in Sets > Tree; (2) with one item on each of the eight inputs (item k on input k) the result is [1, 2, 3, 4, 5, 6, 7, 8] in order, so every input
 // reaches its own place (a pair of inputs mixed up would show); (3) any subset merges in input order: only D, G and B connected give B, D, G; only H gives H; (4) trees: same-path branches join in input order, other paths appear in
-// the order they first occur, across all eight inputs: A {0}[a]; C {1}[c]; E {0}[e],{2}[x]; H {1}[h] give {0}[a,e];{1}[c,h];{2}[x]; (5) nothing connected gives nothing; (6) the same after .dflow save and load.
+// the order they first occur, across all eight inputs: A {0}[a]; C {1}[c]; E {0}[e],{2}[x]; H {1}[h] give {0}[a,e];{1}[c,h];{2}[x]; (5) nothing connected gives nothing; (5b) a branch with no items adds nothing and does not stop the merge of the branches and inputs after it; (6) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq17FlowMerge8JoinsUpToEightInputs) {
   Chk(InPalette("Merge 8", "Sets", "Tree"), "Merge 8 is in the palette under Sets > Tree");
   Chk(Palette("Merge 8") && PortSignature(Palette("Merge 8")->inputs) == "A:Any:tree, B:Any:tree, C:Any:tree, D:Any:tree, E:Any:tree, F:Any:tree, G:Any:tree, H:Any:tree" && PortSignature(Palette("Merge 8")->outputs) == "Result:Any:item",
@@ -294,6 +308,20 @@ D8_EXTRA_TEST(Sq17FlowMerge8JoinsUpToEightInputs) {
     Rig z("Merge 8");
     z.Solve();
     Chk(z.Out(0).ItemCount() == 0 && z.node->error.empty(), "nothing connected: no items, no error");
+  }
+  {
+    // a branch with no items adds nothing and does not stop the later branches or inputs from being merged
+    Tree a = TreeOf({{{0}, {"a"}}});
+    a.branches.push_back(Branch{{1}, {}});
+    a.Add(T("b"), {2});
+    Tree e;
+    e.branches.push_back(Branch{{0}, {}});
+    Rig r("Merge 8");
+    r.Feed(0, a);
+    r.Feed(1, e);
+    r.Feed(5, TreeOf({{{2}, {"c"}}, {{3}, {"d"}}}));
+    r.Solve();
+    Chk(Dump(r.Out(0)) == "{0}[a];{2}[b,c];{3}[d]", "empty branches add nothing and the merge goes on past them: {0}[a];{2}[b,c];{3}[d] (got " + Dump(r.Out(0)) + ")");
   }
   {
     Rig r("Merge 8");
