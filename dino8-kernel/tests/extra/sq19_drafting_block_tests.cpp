@@ -30,6 +30,7 @@ c2::Props P(const char* layer, int color, const char* lt, int lw) {
 //  f) layer DOORS, everything ByBlock, reference ByLayer on WALLS: on DOORS, with the reference's 1, DASHED, 50;
 //  g) layer 0 with an explicit colour 6, the rest ByLayer: layer WALLS, colour 6, linetype DASHED (WALLS'), weight 50;
 //  h) the same object in a reference on layer 0 (nothing to take): layer 0, colour 7 (layer 0's), CONTINUOUS, 25;
+//  k) the weight DEFAULT is 0.25 mm, not the 0.50 mm of WALLS; the report names the object kind and the innermost reference;
 //  j) not in any block, everything ByBlock: nothing to take, so layer 0, colour 7, CONTINUOUS, 25; a missing layer is named in the refusal;
 //  i) nested: an inner reference on layer 0, ByLayer, inside the WALLS reference, holding an object on layer 0 ByLayer: WALLS, 1, DASHED, 50; and an inner reference with explicit colour 4 holding a
 //     ByBlock object: layer WALLS (the inner reference is on 0), colour 4, linetype DASHED (inner reference ByLayer on WALLS), weight 50.
@@ -71,6 +72,15 @@ D8_EXTRA_TEST(Sq19BlockObjectPropertiesFromTheInsertion) {
   }
   // Outside any block there is nothing to take: by-block properties show colour 7, CONTINUOUS and 0.25 mm; layer 0 stays layer 0.
   d8test::Check(show({}, P("0", ByBlock, "BYBLOCK", LwB), layer, color, lt, lw) && layer == "0" && color == 7 && lt == "CONTINUOUS" && lw == 25, "j) not in a block, everything ByBlock: layer 0, 7, CONTINUOUS, 25");
+  // The report names the kind of object and the reference that holds it (the innermost one); the default weight is 0.25 mm whatever the layer says (WALLS has 0.50 mm).
+  {
+    const c2::XlistReport r1 = c2::Xlist({ins}, "ARC", P("0", ByLayer, "BYLAYER", LwL), layers);
+    const c2::XlistReport r2 = c2::Xlist({ins, inner}, "CIRCLE", P("0", ByLayer, "BYLAYER", LwL), layers);
+    const c2::XlistReport r3 = c2::Xlist({}, "LINE", P("0", ByLayer, "BYLAYER", LwL), layers);
+    d8test::Check(r1.ok && r1.type == "ARC" && r1.block == "B" && r2.ok && r2.type == "CIRCLE" && r2.block == "C" && r3.ok && r3.type == "LINE" && r3.block.empty(), "the report has the object kind and the innermost reference (B, C, none)");
+    const c2::XlistReport d = c2::Xlist({ins}, "LINE", P("0", ByLayer, "BYLAYER", c2::kLwDefault), layers);
+    d8test::Check(d.ok && d.layer == "WALLS" && d.lineweight == 25, "the default weight is 25 whatever the layer says");
+  }
   // Exploding the reference.
   c2::BlockRef br;
   br.props = P("WALLS", ByLayer, "BYLAYER", LwL);
