@@ -400,6 +400,8 @@ struct Ev {
   const DieselHost& host;
   bool ok = true;
   int depth = 0;
+  bool marked = false;   // embed the markers $(name,??) and $(name)?? for bad arguments and unknown functions
+  std::vector<std::string> names;  // the calls being applied, as typed (for the markers)
   explicit Ev(const DieselHost& h) : host(h) {}
 
   // Evaluates `text`: plain characters are kept, every $( ... ) call is replaced by its value.
@@ -454,18 +456,35 @@ struct Ev {
     if (k >= p.size() || !ToNum(Arg(p, k), d)) { ok = false; return false; }
     return true;
   }
-  std::string Bad() { ok = false; return "$?"; }
+  // A bad argument list: $? as ever, or in marked mode $(name,??) (a call without a name is a syntax error, $?).
+  std::string Bad() {
+    ok = false;
+    if (!marked || names.empty() || names.back().empty()) return "$?";
+    return "$(" + names.back() + ",?" + "?)";
+  }
+  // A function that does not exist: $? as ever, or in marked mode $(name)??.
+  std::string Unknown() {
+    ok = false;
+    if (!marked || names.empty() || names.back().empty()) return "$?";
+    return "$(" + names.back() + ")?" + "?";
+  }
 
   std::string Apply(const std::vector<std::string>& p) {
-    std::string f = Trim(p.empty() ? "" : p[0]);
+    names.push_back(Trim(p.empty() ? "" : p[0]));
+    const std::string r = ApplyBody(p);
+    names.pop_back();
+    return r;
+  }
+  std::string ApplyBody(const std::vector<std::string>& p) {
+    std::string f = names.back();
     for (char& c : f) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     const size_t n = p.size() - 1;  // argument count
     if (f == "+" || f == "*" || f == "-" || f == "/") {
       if (n < 2 || n > 9) return Bad();
       double acc = 0, x = 0;
-      if (!Num(p, 1, acc)) return "$?";
+      if (!Num(p, 1, acc)) return Bad();
       for (size_t k = 2; k <= n; ++k) {
-        if (!Num(p, k, x)) return "$?";
+        if (!Num(p, k, x)) return Bad();
         if (f == "+") acc += x; else if (f == "-") acc -= x; else if (f == "*") acc *= x;
         else { if (x == 0) return Bad(); acc /= x; }
       }
@@ -480,10 +499,10 @@ struct Ev {
     if (f == "and" || f == "or" || f == "xor") {
       if (n < 2 || n > 9) return Bad();
       double d = 0;
-      if (!Num(p, 1, d)) return "$?";
+      if (!Num(p, 1, d)) return Bad();
       long long acc = static_cast<long long>(d);
       for (size_t k = 2; k <= n; ++k) {
-        if (!Num(p, k, d)) return "$?";
+        if (!Num(p, k, d)) return Bad();
         const long long v = static_cast<long long>(d);
         acc = f == "and" ? (acc & v) : f == "or" ? (acc | v) : (acc ^ v);
       }
@@ -493,7 +512,7 @@ struct Ev {
     if (f == "if") {
       if (n < 2 || n > 3) return Bad();
       double c = 0;
-      if (!Num(p, 1, c)) return "$?";
+      if (!Num(p, 1, c)) return Bad();
       if (c != 0) return Arg(p, 2);
       return n == 3 ? Arg(p, 3) : "";
     }
@@ -515,14 +534,14 @@ struct Ev {
     if (f == "substr") {  // substr(string, start [, length]), start counts from 1
       if (n < 2 || n > 3) return Bad();
       double st = 0, len = 1e9;
-      if (!Num(p, 2, st) || (n == 3 && !Num(p, 3, len))) return "$?";
+      if (!Num(p, 2, st) || (n == 3 && !Num(p, 3, len))) return Bad();
       const std::string s = Arg(p, 1);
       if (st < 1 || len < 0) return Bad();
       const size_t b = static_cast<size_t>(st) - 1;
       if (b >= s.size()) return "";
       return s.substr(b, static_cast<size_t>(std::min(len, 1e9)));
     }
-    return Bad();
+    return Unknown();
   }
 };
 
@@ -533,6 +552,22 @@ inline DieselResult DieselEval(const std::string& text, const DieselHost& host) 
   DieselResult r;
   r.text = ev.Eval(text);
   r.ok = ev.ok;
+  return r;
+}
+
+// DieselEval with the errors written into the text instead of the bare $?: a call with bad arguments (wrong number, not a number, division by zero, unknown variable) shows $(name,??), a call to a
+// function that does not exist $(name)??, a call that is not closed or has no name $? (the rest of the text is dropped there), and an output longer than `max_length` characters is cut to the
+// first max_length - 5 characters followed by $(++). Everything else in the text is evaluated as usual; `ok` is false when any marker is in the text.
+inline DieselResult DieselEvalMarked(const std::string& text, const DieselHost& host, size_t max_length = 2048) {
+  diesel_detail::Ev ev(host);
+  ev.marked = true;
+  DieselResult r;
+  r.text = ev.Eval(text);
+  r.ok = ev.ok;
+  if (max_length >= 5 && r.text.size() > max_length) {
+    r.text = r.text.substr(0, max_length - 5) + "$(++)";
+    r.ok = false;
+  }
   return r;
 }
 
