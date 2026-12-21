@@ -27,7 +27,7 @@ Value Spline(const std::vector<Point3d>& cv, int degree) {
 // D8-GH-CURVE-0017 Is Linear (Curve > Analysis): test whether a curve is linear within a tolerance.
 // Clauses: (1) a straight line (2 points) is linear, also along a diagonal in space, also very short (1e-3 long) and very long (1e6); (2) a polyline whose points all lie on one line is linear (three, then five collinear points, not evenly spaced, and a point back over the line); a cubic spline whose control points are collinear is linear;
 // (3) a bump of height h in the middle of a 10 long line: linear when Tolerance is 2 h or more (h = 1e-4: Tolerance 2e-4 true, 1e-3 true) and not linear when Tolerance is h / 2 or less (Tolerance 5e-5 and 1e-6 false); the default Tolerance 1e-6 gives false for h = 1e-4 and true for h = 1e-8;
-// (4) an arc and a circle are not linear (a quarter circle of radius 5, a full circle; the circle's ends coincide), a closed polygon is not linear, a polyline turning a corner (0,0)-(5,0)-(5,5) is not linear, a cubic Bezier bending by 1 is not linear for Tolerance 0.1 and is for Tolerance 1.5;
+// (4) an arc and a circle are not linear (a quarter circle of radius 5, a full circle; the circle's ends coincide), a closed polygon is not linear, a polyline turning a corner (0,0)-(5,0)-(5,5) is not linear, and neither is a tiny one (1e-3 across), a cubic Bezier bending by 1 is not linear for Tolerance 0.1 and is for Tolerance 1.5;
 // (5) a negative or zero tolerance counts as the smallest (1e-12): a line stays linear, a bump of 1e-4 does not; (6) a missing curve, a value that is not a curve and a NaN tolerance are flagged with no output; (7) a list of curves gives a list in order; (8) the output is a true/false value.
 D8_EXTRA_TEST(Sq15FlowIsLinearTestsAStraightCurveWithinATolerance) {
   using dino8::kernel::NurbsCurve;
@@ -54,6 +54,8 @@ D8_EXTRA_TEST(Sq15FlowIsLinearTestsAStraightCurveWithinATolerance) {
   rows.push_back({"bump 1e-4, tolerance 0", bump(1e-4), 0, false});
   rows.push_back({"bump 1e-4, negative tolerance", bump(1e-4), -5, false});
   rows.push_back({"line, tolerance 0", PolyOf({Point3d(0, 0, 0), Point3d(3, 4, 0)}), 0, true});
+  rows.push_back({"tiny corner", PolyOf({Point3d(0, 0, 0), Point3d(1e-3, 0, 0), Point3d(1e-3, 1e-3, 0)}), kDefault, false});
+  rows.push_back({"tiny bump of 1e-9 on a short line", PolyOf({Point3d(0, 0, 0), Point3d(5e-4, 1e-9, 0), Point3d(1e-3, 0, 0)}), kDefault, true});
   rows.push_back({"corner", PolyOf({Point3d(0, 0, 0), Point3d(5, 0, 0), Point3d(5, 5, 0)}), kDefault, false});
   rows.push_back({"closed polygon", PolyOf({Point3d(0, 0, 0), Point3d(5, 0, 0), Point3d(5, 5, 0), Point3d(0, 5, 0)}, true), kDefault, false});
   {

@@ -281,7 +281,7 @@ D8_EXTRA_TEST(Sq15FlowDivideDomain2GivesRowsOfEqualCells) {
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-GH-CURVE-0021 Length Domain: the length of the part of a curve between two of its parameters.
 // Clauses: (1) with Start and End left empty the whole curve counts; (2) a straight line of length 5 from parameter 0 to 1: [0.25,0.75] -> 2.5, whole -> 5; a line whose domain is 10..20: [12,15] -> 5 x 3/10 = 1.5 (parameters are the curve's own, not fractions);
-// (3) a three-segment polyline with lengths 3, 4, 12 on knots 0,1,2,3: [0.5,2.25] -> 1.5 + 4 + 3 = 8.5, [1,2] -> 4, [0,3] -> 19; (4) the parabola y = x^2 as a Bezier (0,0),(0.5,0),(1,1), x = t: from a to b the length is F(b) - F(a) with F(t) = t sqrt(1+4t^2)/2 + asinh(2t)/4;
+// (3) a three-segment polyline with lengths 3, 4, 12 on knots 0,1,2,3: [0.5,2.25] -> 1.5 + 4 + 3 = 8.5, [1,2] -> 4, [0,3] -> 19; (4) the parabola y = x^2 as a Bezier (0,0),(0.5,0),(1,1), x = t: from a to b the length is F(b) - F(a) with F(t) = t sqrt(1+4t^2)/2 + asinh(2t)/4, and the steep parabolas y = k x^2 (k = 20, 50, 200) with F_k(t) = t sqrt(1+4k^2t^2)/2 + asinh(2kt)/(4k);
 // (5) the rational quarter circle of radius 2 (symmetric, so parameter 1/2 is 45 degrees): [0,0.5] -> pi/4 x 2, [0.5,1] -> pi/2, whole -> pi; (6) only Start given: the part to the end of the curve; only End given: from the start;
 // (7) a reversed domain gives the same length; (8) parameters outside the curve's domain are moved to its ends: [-5,0.5] equals [0,0.5], [0.5,9] equals [0.5,1], [2,3] on a 0..1 curve is empty (0); (9) a domain of zero width has length 0;
 // (10) lengths add: L(a,b) + L(b,c) = L(a,c) on the parabola within 1e-9; (11) no curve, NaN parameter: flagged; (12) tolerance 1e-9 absolute; (13) .dflow save.
@@ -327,6 +327,14 @@ D8_EXTRA_TEST(Sq15FlowLengthDomainMeasuresTheSubCurve) {
     return Value::Curve(c);
   };
   auto F = [](double t) { return t * std::sqrt(1 + 4 * t * t) / 2 + std::asinh(2 * t) / 4; };
+  // the steep parabola y = k x^2 (Bezier (0,0), (0.5,0), (1,k)), length from 0 to t: t sqrt(1 + 4 k^2 t^2) / 2 + asinh(2 k t) / (4 k)
+  auto steep = [](double k) {
+    ON_NurbsCurve nc(3, false, 3, 3);
+    nc.SetCV(0, ON_3dPoint(0, 0, 0)); nc.SetCV(1, ON_3dPoint(0.5, 0, 0)); nc.SetCV(2, ON_3dPoint(1, k, 0));
+    nc.SetKnot(0, 0.0); nc.SetKnot(1, 0.0); nc.SetKnot(2, 1.0); nc.SetKnot(3, 1.0);
+    NurbsCurve c; c.raw() = nc; return Value::Curve(c);
+  };
+  auto Fk = [](double k, double t) { return t * std::sqrt(1 + 4 * k * k * t * t) / 2 + std::asinh(2 * k * t) / (4 * k); };
   const double nan_ = std::nan("");
   struct Row { const char* name; Value curve; double a, b; double want; };   // a or b NaN = left empty
   const std::vector<Row> rows = {
@@ -343,6 +351,10 @@ D8_EXTRA_TEST(Sq15FlowLengthDomainMeasuresTheSubCurve) {
       {"parabola reversed 0.9..0.3", parabola(), 0.9, 0.3, F(0.9) - F(0.3)},
       {"parabola start only", parabola(), 0.4, nan_, F(1) - F(0.4)},
       {"parabola end only", parabola(), nan_, 0.6, F(0.6) - F(0)},
+      {"steep parabola k=20 whole", steep(20), nan_, nan_, Fk(20, 1)},
+      {"steep parabola k=20, 0.1..0.8", steep(20), 0.1, 0.8, Fk(20, 0.8) - Fk(20, 0.1)},
+      {"steep parabola k=50, 0.25..0.95", steep(50), 0.25, 0.95, Fk(50, 0.95) - Fk(50, 0.25)},
+      {"steep parabola k=200, 0.02..0.5", steep(200), 0.02, 0.5, Fk(200, 0.5) - Fk(200, 0.02)},
       {"quarter circle first half", quarter(), 0, 0.5, kPi15 / 4 * 2},
       {"quarter circle second half", quarter(), 0.5, 1, kPi15 / 4 * 2},
       {"quarter circle whole", quarter(), nan_, nan_, kPi15},
