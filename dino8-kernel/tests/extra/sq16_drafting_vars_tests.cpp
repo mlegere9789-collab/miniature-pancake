@@ -42,25 +42,24 @@ D8_EXTRA_TEST(Sq16HpobjWarningHatchBoundaryCount) {
 D8_EXTRA_TEST(Sq16ArrayTypeQuickArrayKind) {
   using Kind = c2::sq14::ArrayObject::Kind;
   sv::Store s(false);
-  Kind k = Kind::Polar;
-  d8test::Check(s.Num("ARRAYTYPE") == 0 && DefaultArrayKind(s, k) && k == Kind::Rect, "ARRAYTYPE is 0 at the start: rectangular");
+  d8test::Check(s.Num("ARRAYTYPE") == 0 && DefaultArrayKind(s) == Kind::Rect, "ARRAYTYPE is 0 at the start: rectangular");
   const std::vector<c2::sq14::Obj> src{{{0, 0}, {1, 0}}};
   c2::sq14::ArrayObject r = c2::sq14::ArrayObject::MakeRect(s, src, {0, 0}, 2, 3, 4, 5, 0);
-  d8test::Check(k == c2::sq14::ArrayObject::Rect && r.items().size() == 6 && Near(r.items()[1].pos.x, 5) && Near(r.items()[3].pos.y, 4) && Near(r.items()[5].pos.x, 10) && Near(r.items()[5].pos.y, 4),
+  d8test::Check(DefaultArrayKind(s) == c2::sq14::ArrayObject::Rect && r.items().size() == 6 && Near(r.items()[1].pos.x, 5) && Near(r.items()[3].pos.y, 4) && Near(r.items()[5].pos.x, 10) && Near(r.items()[5].pos.y, 4),
                 "kind 0 makes the rectangular array of six items");
-  d8test::Check(s.SetNumber("ARRAYTYPE", 1) == sv::Res::Ok && DefaultArrayKind(s, k) && k == Kind::Path, "1: path");
+  d8test::Check(s.SetNumber("ARRAYTYPE", 1) == sv::Res::Ok && DefaultArrayKind(s) == Kind::Path, "1: path");
   c2::sq14::PathCurve seg;
   seg.pts = {{0, 0}, {8, 0}};
   c2::sq14::ArrayObject p = c2::sq14::ArrayObject::MakePath(s, src, {0, 0}, seg, 3, false);
   d8test::Check(p.items().size() == 3 && Near(p.items()[1].pos.x, 4) && Near(p.items()[2].pos.x, 8) && Near(p.items()[2].pos.y, 0), "kind 1 makes the path array: (0,0) (4,0) (8,0)");
-  d8test::Check(s.SetNumber("ARRAYTYPE", 2) == sv::Res::Ok && DefaultArrayKind(s, k) && k == Kind::Polar, "2: polar");
+  d8test::Check(s.SetNumber("ARRAYTYPE", 2) == sv::Res::Ok && DefaultArrayKind(s) == Kind::Polar, "2: polar");
   c2::sq14::ArrayObject o = c2::sq14::ArrayObject::MakePolar(s, src, {3, 0}, {0, 0}, 4, 360, true);
   d8test::Check(o.items().size() == 4 && Near(o.items()[1].pos.x, 0) && Near(o.items()[1].pos.y, 3) && Near(o.items()[2].pos.x, -3) && Near(o.items()[3].pos.y, -3), "kind 2 makes the polar array: (3,0) (0,3) (-3,0) (0,-3)");
   d8test::Check(s.SetNumber("ARRAYTYPE", 3) == sv::Res::OutOfRange && s.SetNumber("ARRAYTYPE", -1) == sv::Res::OutOfRange && s.SetText("ARRAYTYPE", "0.5") == sv::Res::BadType && s.SetText("ARRAYTYPE", "polar") == sv::Res::BadType &&
-                    s.Num("ARRAYTYPE") == 2 && DefaultArrayKind(s, k) && k == Kind::Polar,
+                    s.Num("ARRAYTYPE") == 2 && DefaultArrayKind(s) == Kind::Polar,
                 "3, -1, 0.5 and text are refused and the value stays");
   s.SetNumber("ARRAYTYPE", 0);
-  d8test::Check(DefaultArrayKind(s, k) && k == Kind::Rect, "back to 0: rectangular");
+  d8test::Check(DefaultArrayKind(s) == Kind::Rect, "back to 0: rectangular");
 }
 
 // D8-AUTOCAD-CENSUS-0367: "Dino 8 provides the GFANG system variable, which holds or controls: gradient angle."

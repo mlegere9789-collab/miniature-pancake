@@ -18,14 +18,10 @@ namespace dino8::kernel::cad2d::sq16 {
 // A hatch built from `boundary_objects` objects warns the user when that number is larger than HPOBJWARNING (equal to it does not warn).
 inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) > s.Num("HPOBJWARNING"); }
 
-// The quick array makes the kind ARRAYTYPE names: 0 rectangular, 1 path, 2 polar.
-inline bool DefaultArrayKind(const sv::Store& s, sq14::ArrayObject::Kind& out) {
-  switch (static_cast<int>(s.Num("ARRAYTYPE"))) {
-    case 0: out = sq14::ArrayObject::Rect; return true;
-    case 1: out = sq14::ArrayObject::Path; return true;
-    case 2: out = sq14::ArrayObject::Polar; return true;
-    default: return false;
-  }
+// The quick array makes the kind ARRAYTYPE names: 0 rectangular, 1 path, 2 polar (the variable takes no other value).
+inline sq14::ArrayObject::Kind DefaultArrayKind(const sv::Store& s) {
+  const int v = static_cast<int>(s.Num("ARRAYTYPE"));
+  return v == 1 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;
 }
 
 // A linear gradient over the box lo..hi runs in the direction GFANG (degrees counter-clockwise from the X axis). Its parameter is 0 at the edge or corner of the box
