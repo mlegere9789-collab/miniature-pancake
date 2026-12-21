@@ -54,6 +54,27 @@ double RefContrast(Rgb a, Rgb b) {
   return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
 }
 
+// The numbers of a camera that count, checked through any one of the view changes: an angle of view above 0 and below 180 degrees, an orthographic half height above
+// 0 (any size), and every number finite (also the half height of a perspective camera, which is not otherwise used).
+template <class Op>
+bool CameraLimitsHold(Op op) {
+  auto cam = [](bool ortho, double fov, double half) { return Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), ortho, fov, half); };
+  bool ok = op(cam(false, 0.5, 1.0)).has_value() && op(cam(false, 179.5, 1.0)).has_value() && op(cam(true, 50.0, 0.5)).has_value() && op(cam(true, 50.0, 1e-9)).has_value();
+  ok = ok && !op(cam(false, 0.0, 1.0)) && !op(cam(false, 180.0, 1.0)) && !op(cam(false, kNaN, 1.0)) && !op(cam(false, kInf, 1.0)) && !op(cam(false, -5.0, 1.0));
+  ok = ok && !op(cam(true, 50.0, 0.0)) && !op(cam(true, 50.0, -1.0)) && !op(cam(true, 50.0, kNaN)) && !op(cam(false, 50.0, kNaN)) && !op(cam(false, 50.0, kInf));
+  // Eye, target and up: one coordinate that is not finite is refused, whichever it is.
+  for (int k = 0; k < 9; ++k) for (double bad : {kNaN, kInf, -kInf}) {
+    double c[9] = {0, -10, 0, 0, 0, 0, 0, 0, 1};
+    c[k] = bad;
+    ViewCamera v = cam(false, 50.0, 1.0);
+    v.eye = Point3d(c[0], c[1], c[2]);
+    v.target = Point3d(c[3], c[4], c[5]);
+    v.up = Vector3d(c[6], c[7], c[8]);
+    ok = ok && !op(v);
+  }
+  return ok;
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -128,6 +149,7 @@ D8_EXTRA_TEST(Sq16UxViewRoll) {
                 "angles of view of 0.5 and 179.5 degrees and orthographic half heights of 0.5 and 1e-9 are valid");
   d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, kNaN), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, kInf), 10) &&
                     !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, kInf), 10), "a half height or an angle of view that is not finite is refused even for a perspective camera");
+  d8test::Check(CameraLimitsHold([](const ViewCamera& c) { return RollView(c, 10.0); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
   // A perspective camera with half height 0 is fine: that number is not used.
   d8test::Check(RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 50, 0.0), 10).has_value(), "a perspective camera does not need an orthographic half height");
 }
@@ -172,6 +194,7 @@ D8_EXTRA_TEST(Sq16UxViewDolly) {
   d8test::Check(r && Near(r->ortho_half_height, 0.5), "orthographic, dolly 7.5: half height 2 x 2.5 / 10 = 0.5");
   d8test::Check(!DollyView(ortho, 10), "orthographic, dolly 10: refused");
 
+  d8test::Check(CameraLimitsHold([](const ViewCamera& c) { return DollyView(c, 1.0); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
   // Invalid cameras.
   d8test::Check(!DollyView(Cam(Point3d(1, 1, 1), Point3d(1, 1, 1), Vector3d(0, 0, 1)), 0.5) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 0)), 1) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 1, 0)), 1), "eye on target, zero up, up along the view: refused");
   d8test::Check(!DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 190), 1) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, 0.0), 1), "a field of view of 190 degrees, an orthographic half height of 0: refused");
@@ -213,6 +236,7 @@ D8_EXTRA_TEST(Sq16UxViewToggleProjection) {
   d8test::Check(there && Near(there->ortho_half_height, std::sqrt(4.0 + 9.0 + 121.0) * std::tan(0.5 * 37.5 * kPi / 180), 1e-12), "the intermediate half height is distance x tan(fov / 2) = sqrt 134 tan 18.75 degrees");
   // The input is not modified.
   d8test::Check(!start.orthographic && start.ortho_half_height == 1.0, "the camera given is not modified");
+  d8test::Check(CameraLimitsHold([](const ViewCamera& c) { return ToggleProjection(c); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
   // Refusals.
   d8test::Check(!ToggleProjection(Cam(Point3d(0, 0, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1))) && !ToggleProjection(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 0.0)) &&
                     !ToggleProjection(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 180.0)) && !ToggleProjection(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50.0, 0.0)) &&
@@ -256,6 +280,7 @@ D8_EXTRA_TEST(Sq16UxViewFrameAll) {
   d8test::Check(boxes.size() == 2 && boxes[0].min_x == 10 && boxes[0].max_z == 12 && boxes[1].min_y == -2 && boxes[1].max_x == 0, "the boxes (the model) are not changed");
   d8test::Check(f.target.x == 0 && f.eye.y == -10, "the camera given is not modified");
 
+  d8test::Check(CameraLimitsHold([&cube](const ViewCamera& c) { return FrameAllBoxes(c, {cube}); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
   // Refusals.
   d8test::Check(!FrameAllBoxes(f, {}), "no boxes: refused");
   d8test::Check(!FrameAllBoxes(f, {Box3{1, 1, 1, 1, 1, 1}}) && !FrameAllBoxes(f, {Box3{1, 1, 1, 1, 1, 1}, Box3{1, 1, 1, 1, 1, 1}}), "boxes that are a single point: refused");

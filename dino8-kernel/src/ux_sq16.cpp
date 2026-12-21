@@ -361,7 +361,7 @@ std::optional<Point3d> OrthoConstrain(const Point3d& base, const Point3d& cursor
 // ---------------------------------------------------------------------------------------------------------------------------------
 namespace {
 
-bool ValidCamera(const ViewCamera& v, Vector3d& back, Vector3d& up_unit, double& dist) {
+bool ValidCamera(const ViewCamera& v, Vector3d& back, double& dist) {
   if (!AllFinite({v.eye.x, v.eye.y, v.eye.z, v.target.x, v.target.y, v.target.z, v.up.x, v.up.y, v.up.z, v.fov_degrees, v.ortho_half_height})) return false;
   if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;
   if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;
@@ -371,17 +371,17 @@ bool ValidCamera(const ViewCamera& v, Vector3d& back, Vector3d& up_unit, double&
   back = to_eye / dist;
   Vector3d u = v.up - back * (v.up * back);   // the part of the up direction at right angles to the view
   const double ul = u.Length();
-  if (!(ul > 1e-9 * v.up.Length())) return false;
-  up_unit = u / ul;
-  return true;
+  return ul > 1e-9 * v.up.Length();
 }
 
 }  // namespace
 
 std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
-  Vector3d back, up;
+  Vector3d back;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || !std::isfinite(degrees)) return {};
+  if (!ValidCamera(v, back, dist) || !std::isfinite(degrees)) return {};
+  const Vector3d level = v.up - back * (v.up * back);
+  const Vector3d up = level / level.Length();
   const double a = degrees * kPi / 180.0;
   ViewCamera r = v;
   const Vector3d rolled = up * std::cos(a) + ON_CrossProduct(back, up) * std::sin(a);
@@ -390,9 +390,9 @@ std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
 }
 
 std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
-  Vector3d back, up;
+  Vector3d back;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || !std::isfinite(distance)) return {};
+  if (!ValidCamera(v, back, dist) || !std::isfinite(distance)) return {};
   const double nd = dist - distance;
   if (!(nd > 0.0)) return {};
   ViewCamera r = v;
@@ -402,9 +402,9 @@ std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
 }
 
 std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
-  Vector3d back, up;
+  Vector3d back;
   double dist;
-  if (!ValidCamera(v, back, up, dist)) return {};
+  if (!ValidCamera(v, back, dist)) return {};
   const double half_tan = std::tan(0.5 * v.fov_degrees * kPi / 180.0);
   ViewCamera r = v;
   if (v.orthographic) {
@@ -418,9 +418,9 @@ std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
 }
 
 std::optional<ViewCamera> FrameAllBoxes(const ViewCamera& v, const std::vector<Box3>& boxes) {
-  Vector3d back, up;
+  Vector3d back;
   double dist;
-  if (!ValidCamera(v, back, up, dist) || boxes.empty()) return {};
+  if (!ValidCamera(v, back, dist) || boxes.empty()) return {};
   Box3 u = boxes[0];
   for (const Box3& b : boxes) {
     if (!(b.min_x <= b.max_x && b.min_y <= b.max_y && b.min_z <= b.max_z)) return {};
