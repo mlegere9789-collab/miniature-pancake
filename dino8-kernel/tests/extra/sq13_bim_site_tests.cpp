@@ -400,6 +400,16 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   // member shorter than the tolerance is no close-node pair with itself; a zero-length member listed first does not stop the overlap search.
   const std::vector<Member> branchFirst = {{{20, 3}, {20, 8}}, {{15, 8}, {25, 8}}};
   d8test::Check(CheckAnalyticalModel(branchFirst, 0.01, 0.05).unconnected.empty(), "analytical model: a member listed first whose end lies on the side of the second one is connected to it");
+  // Boundaries with exactly representable numbers (tolerance 0.25): an end exactly one tolerance from the side of another member joins them, whichever member is listed first; a
+  // shared stretch of exactly one tolerance is no overlap, twice that is one.
+  const std::vector<Member> tolFirst = {{{20, 3}, {20, 7.75}}, {{15, 8}, {25, 8}}};
+  const std::vector<Member> tolSecond = {{{15, 8}, {25, 8}}, {{20, 3}, {20, 7.75}}};
+  d8test::Check(CheckAnalyticalModel(tolFirst, 0.25, 0.05).unconnected.empty() && CheckAnalyticalModel(tolSecond, 0.25, 0.05).unconnected.empty() &&
+                    CheckAnalyticalModel(tolFirst, 0.2499, 0.05).unconnected == std::vector<int>({0, 1}) && CheckAnalyticalModel(tolSecond, 0.2499, 0.05).unconnected == std::vector<int>({0, 1}),
+                "analytical model: an end exactly one tolerance from the side of the other member joins them in either listing order, a hair beyond does not");
+  const std::vector<Member> stretch1 = {{{0, 0}, {4, 0}}, {{3.75, 0}, {8, 0}}};
+  const std::vector<Member> stretch2 = {{{0, 0}, {4, 0}}, {{3.5, 0}, {8, 0}}};
+  d8test::Check(CheckAnalyticalModel(stretch1, 0.25, 0.05).overlaps.empty() && CheckAnalyticalModel(stretch2, 0.25, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: a shared stretch of exactly one tolerance is no overlap, twice that is");
   const std::vector<Member> farTee = {{{10, 10}, {14, 13}}, {{12, 11.5}, {12, 20}}};
   d8test::Check(CheckAnalyticalModel(farTee, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(farTee, 0.01, 0.05).closeNodes.empty(), "analytical model: an end on the interior of a diagonal member away from the origin connects");
   const std::vector<Member> farShort = {{{10, 10}, {10.02, 10}}, {{10, 10}, {10, 15}}};
