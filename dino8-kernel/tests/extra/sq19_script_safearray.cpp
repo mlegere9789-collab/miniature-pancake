@@ -236,6 +236,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0448SafearrayFill) {
   ExpectError(in, row, "(vlax-safearray-fill d 5)");                              // the values are not a list
   ExpectError(in, row, "(vlax-safearray-fill '(1 2 3) '(1 2 3))");                // the array is not a safearray
   ExpectError(in, row, "(vlax-safearray-fill nil '(1))");
+  ExpectError(in, row, "(vlax-safearray-fill (vlax-get-acad-object) '(1))");
   ExpectError(in, row, "(vlax-safearray-fill d)");
   ExpectError(in, row, "(vlax-safearray-fill d '(1) '(2))");
 }
@@ -317,6 +318,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0450SafearrayGetElement) {
   ExpectError(in, row, "(vlax-safearray-get-element '(1 2 3) 0)");                // not a safearray
   ExpectError(in, row, "(vlax-safearray-get-element nil 0)");
   ExpectError(in, row, "(vlax-safearray-get-element 7 0)");
+  ExpectError(in, row, "(vlax-safearray-get-element (vlax-get-acad-object) 0)");
 }
 
 // D8-AUTOCAD-LISP-0451: "vlax-safearray-get-l-bound, which returns the lower index bound of a given dimension (dimensions numbered from 1) of a safearray."
@@ -351,6 +353,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0451SafearrayGetLBound) {
   ExpectError(in, row, "(vlax-safearray-get-l-bound a 1 1)");
   ExpectError(in, row, "(vlax-safearray-get-l-bound '(0 1) 1)");
   ExpectError(in, row, "(vlax-safearray-get-l-bound 5 1)");
+  ExpectError(in, row, "(vlax-safearray-get-l-bound (vlax-get-acad-object) 1)");               // an object that is not a safearray
   ExpectError(in, row, "(vlax-safearray-get-l-bound)");
 }
 
@@ -379,6 +382,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0452SafearrayGetUBound) {
   ExpectError(in, row, "(vlax-safearray-get-u-bound a 1 1)");
   ExpectError(in, row, "(vlax-safearray-get-u-bound '(0 1) 1)");
   ExpectError(in, row, "(vlax-safearray-get-u-bound 5 1)");
+  ExpectError(in, row, "(vlax-safearray-get-u-bound (vlax-get-acad-object) 1)");
   ExpectError(in, row, "(vlax-safearray-get-u-bound)");
 }
 
@@ -433,6 +437,7 @@ D8_EXTRA_TEST(Sq19ScriptLisp0453SafearrayPutElement) {
   ExpectError(in, row, "(vlax-safearray-put-element d)");
   ExpectError(in, row, "(vlax-safearray-put-element '(1 2 3) 0 1)");
   ExpectError(in, row, "(vlax-safearray-put-element nil 0 1)");
+  ExpectError(in, row, "(vlax-safearray-put-element (vlax-get-acad-object) 0 1)");
   ExpectPrinted(in, row, "(vlax-safearray->list d)", "(100.0 2.5 0.0)");
   ExpectPrinted(in, row, "(vlax-safearray->list m)", "((\"\" \"b\") (\"c\" \"\"))");
   // Booleans and objects.

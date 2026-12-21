@@ -330,6 +330,7 @@ D8_EXTRA_TEST(Sq19ScriptSplit5310MktempDeletedAtEnd) {
   auto in_dir = [&](const std::string& n) { return n.compare(0, d.size(), d) == 0; };
   auto tail = [&](const std::string& n) { return n.substr(d.size()); };
   std::string n1, n2, n3, nb, skip;
+  std::vector<std::string> many;
   {
     Interp in;
     const Outcome sk = Run(in, "(vl-filename-mktemp \"sq19v\" \"" + d + "\" \".tmp\")");   // the first call: suffixes 00000 and 00001 are taken
@@ -347,6 +348,20 @@ D8_EXTRA_TEST(Sq19ScriptSplit5310MktempDeletedAtEnd) {
     Report(!fs::exists(n1) && !fs::exists(n2) && !fs::exists(n3) && !fs::exists(skip), row, "names are new", "no such file yet", "exists");
     Report(skip != taken0.generic_string() && skip != taken1.generic_string() && in_dir(skip), row,
            "existing files are skipped", "neither taken name is handed out", skip);
+    // Many names: all of the form with five upper-case hex digits (a letter shows up among sixteen), all different, none an existing file.
+    {
+      std::set<std::string> seen;
+      bool letter = false, form_ok = true;
+      for (int k = 0; k < 16; ++k) {
+        const Outcome m = Run(in, "(vl-filename-mktemp \"sq19x\" \"" + d + "\" \".tmp\")");
+        const bool ok = !m.threw && m.v.t == Value::T::Str && in_dir(m.v.s) && std::regex_match(tail(m.v.s), tail_tmp) && !fs::exists(m.v.s);
+        form_ok = form_ok && ok;
+        if (ok) { seen.insert(m.v.s); letter = letter || std::regex_search(tail(m.v.s), std::regex("[A-F]\\.tmp$")); }
+        make(m.v.s);
+        many.push_back(m.v.s);
+      }
+      Report(form_ok && seen.size() == 16 && letter, row, "sixteen names", "dir/sq19x<5 upper-case hex>.tmp, all different, a letter among them", std::to_string(seen.size()));
+    }
     make(n1); make(n2); make(n3); make(skip);
     ExpectInt(in, row, "(+ 1 2)", 3);
     Report(fs::exists(n1) && fs::exists(n2) && fs::exists(n3) && fs::exists(skip), row, "while the interpreter lives", "the files stay", "deleted");
@@ -363,6 +378,11 @@ D8_EXTRA_TEST(Sq19ScriptSplit5310MktempDeletedAtEnd) {
     Report(fs::exists(n1) && fs::exists(n2) && fs::exists(n3) && fs::exists(skip) && fs::exists(keep), row, "other interpreter ended", "the files of the first stay", "deleted");
   }
   Report(!fs::exists(n1) && !fs::exists(n2) && !fs::exists(n3) && !fs::exists(skip), row, "interpreter ended", "all generated files are deleted", "left");
+  {
+    bool gone = !many.empty();
+    for (const std::string& m : many) gone = gone && !fs::exists(m);
+    Report(gone, row, "interpreter ended", "the sixteen further files are deleted too", "left");
+  }
   Report(!fs::exists(nb), row, "a name without a file", "nothing to delete, no error", "exists");
   Report(fs::exists(keep) && fs::exists(taken0) && fs::exists(taken1), row, "files the program made itself", "not touched", "deleted");
   std::error_code ec;
