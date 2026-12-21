@@ -203,6 +203,25 @@ D8_EXTRA_TEST(Sq16InteropHdrWriteDecoded) {
     const size_t at3 = PixelStart(s3, 1, 2);
     const unsigned char want3[8] = {128, 128, 128, 129, 128, 64, 32, 128};
     Check(at3 != std::string::npos && s3.size() == at3 + 8 && std::memcmp(s3.data() + at3, want3, 8) == 0, "w2: the first row of the buffer is the first row of the file");
+    // a black pixel under a bright one: the row buffer of an earlier row never leaks into a later one
+    std::string s7;
+    Check(Writes(Img(1, 3, {1, 1, 1, 0, 0, 0, 0.5f, 0.25f, 0.125f}), s7), "three rows encode");
+    const size_t at7 = PixelStart(s7, 1, 3);
+    const unsigned char want7[12] = {128, 128, 128, 129, 0, 0, 0, 0, 128, 64, 32, 128};
+    Check(at7 != std::string::npos && s7.size() == at7 + 12 && std::memcmp(s7.data() + at7, want7, 12) == 0, "w2: (1, 1, 1), (0, 0, 0), (0.5, 0.25, 0.125) in three rows: black stays 0 0 0 0");
+    // the byte level conversion in both directions
+    {
+      unsigned char px[4] = {7, 7, 7, 7};
+      dino8::kernel::FloatToRgbe(0, 0, 0, px);
+      Check(px[0] == 0 && px[1] == 0 && px[2] == 0 && px[3] == 0, "w2: FloatToRgbe writes all four bytes for black");
+      float f[3] = {9, 9, 9};
+      const unsigned char dark[4] = {200, 100, 50, 0};
+      dino8::kernel::RgbeToFloat(dark, f);
+      Check(f[0] == 0 && f[1] == 0 && f[2] == 0, "w6: RgbeToFloat writes all three components for E = 0");
+      const unsigned char one[4] = {128, 64, 32, 129};
+      dino8::kernel::RgbeToFloat(one, f);
+      Check(f[0] == 1.0f && f[1] == 0.5f && f[2] == 0.25f, "w6: RgbeToFloat of 128 64 32 129 is (1, 0.5, 0.25)");
+    }
     // w5: negative clamps to 0; same input same bytes.
     std::string s4, s5;
     Check(Writes(Img(1, 1, {-3, 1, -0.5f}), s4) && Writes(Img(1, 1, {-3, 1, -0.5f}), s5) && s4 == s5, "w5: the same input gives the same bytes");
@@ -350,7 +369,12 @@ D8_EXTRA_TEST(Sq16InteropHdrWriteDecoded) {
           "w6: Save then Load gives the decoded image");
     std::remove(path.c_str());
     Check(dino8::kernel::LoadRadianceHdr(TempPath("missing.hdr"), loaded, &err) == Result::Failed && !err.empty(), "w6: a missing file is refused");
-    Check(dino8::kernel::SaveRadianceHdr("/nonexistent_dir_sq16/x.hdr", img, &err) == Result::Failed, "w6: an unwritable path is refused");
+    err.clear();
+    Check(dino8::kernel::SaveRadianceHdr("/nonexistent_dir_sq16/x.hdr", img, &err) == Result::Failed && !err.empty(), "w6: an unwritable path is refused with a message");
+    if (::access("/dev/full", W_OK) == 0) {
+      err.clear();
+      Check(dino8::kernel::SaveRadianceHdr("/dev/full", img, &err) == Result::Failed && !err.empty(), "w6: a device that is full is reported (the write fails)");
+    }
     Check(dino8::kernel::SaveRadianceHdr(TempPath("bad.hdr"), Img(0, 0, {}), &err) == Result::Failed, "w6: an empty image is not saved");
     Check(::access(TempPath("bad.hdr").c_str(), F_OK) != 0, "w6: and no file is created for it");
   }
@@ -410,6 +434,15 @@ D8_EXTRA_TEST(Sq16InteropHdrReadForeignAndRefusals) {
     Check(refused("#RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 1 +X 1\n" + px4) && refused("RADIANCE\n\n-Y 1 +X 1\n" + px4), "r2: no #? line");
     Check(refused("#?RADIANCE\nFORMAT=32-bit_rle_xyze\n\n-Y 1 +X 1\n" + px4), "r2: FORMAT=32-bit_rle_xyze");
     Check(refused("#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n-Y 1 +X 1\n" + px4), "r2: no empty line before the resolution line");
+    {
+      HdrImage o2;
+      std::string e2;
+      Check(!DecodeRadianceHdr("#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n-Y 1 +X 1\n", o2, &e2) && e2.find("empty line") != std::string::npos, "r2: a header that ends without the empty line says so");
+      e2.clear();
+      Check(!DecodeRadianceHdr("#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n", o2, &e2) && e2.find("empty line") != std::string::npos, "r2: a header cut after the FORMAT line says so");
+      e2.clear();
+      Check(!DecodeRadianceHdr(head, o2, &e2) && e2.find("resolution") != std::string::npos, "r2: a header with the empty line and nothing after it names the resolution line");
+    }
     Check(refused("#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n"), "r2: no resolution line");
     Check(refused(head + "+Y 1 +X 1\n" + px4) && refused(head + "-Y 1 -X 1\n" + px4) && refused(head + "+Y 1 -X 1\n" + px4), "r2: other orientations");
     Check(refused(head + "-Y 0 +X 1\n" + px4) && refused(head + "-Y 1 +X 0\n") && refused(head + "-Y -1 +X 1\n" + px4) && refused(head + "-Y 1 +X -1\n" + px4), "r2: zero and negative sizes");
