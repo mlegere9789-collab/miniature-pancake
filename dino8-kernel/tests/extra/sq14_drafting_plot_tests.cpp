@@ -81,6 +81,11 @@ D8_EXTRA_TEST(Sq14TifoutSelectedAndAll) {
     d8test::Check(t[256].value == 12 && t[257].value == 8 && t[256].type == 4 && t[257].type == 4 && t[256].count == 1, (w + "width 12 and height 8 as LONG").c_str());
     d8test::Check(t[258].type == 3 && t[258].count == 3 && Rd(f, t[258].value, 2) == 8 && Rd(f, t[258].value + 2, 2) == 8 && Rd(f, t[258].value + 4, 2) == 8, (w + "BitsPerSample is 8 8 8").c_str());
     d8test::Check(t[259].value == 1 && t[262].value == 2 && t[277].value == 3 && t[278].value == 8 && t[279].value == 288 && t[296].value == 2, (w + "no compression, RGB, 3 samples, 8 rows per strip, 288 bytes, inch").c_str());
+    // TIFF 6.0 field types: 3 SHORT, 4 LONG, 5 RATIONAL; every entry here holds one value except BitsPerSample (three).
+    d8test::Check(t[256].type == 4 && t[257].type == 4 && t[258].type == 3 && t[259].type == 3 && t[262].type == 3 && t[273].type == 4 && t[277].type == 3 && t[278].type == 4 && t[279].type == 4 && t[282].type == 5 && t[283].type == 5 && t[296].type == 3,
+                  (w + "the field types are SHORT, LONG or RATIONAL as the specification gives them").c_str());
+    d8test::Check(t[259].count == 1 && t[262].count == 1 && t[273].count == 1 && t[277].count == 1 && t[278].count == 1 && t[279].count == 1 && t[282].count == 1 && t[283].count == 1 && t[296].count == 1 && t[273].value == 8,
+                  (w + "one value in each single-value entry; the pixel strip starts right after the 8-byte header").c_str());
     d8test::Check(t[282].type == 5 && Rd(f, t[282].value, 4) == 300 && Rd(f, t[282].value + 4, 4) == 1 && Rd(f, t[283].value, 4) == 300 && Rd(f, t[283].value + 4, 4) == 1, (w + "300/1 dots per inch both ways").c_str());
     const std::vector<c2::sq11::Rgb> want = expected(all);
     bool same = t[273].value + 288 <= f.size();
@@ -198,6 +203,13 @@ D8_EXTRA_TEST(Sq14PageSetupsNamedAndApplied) {
   d8test::Check(!m.Apply("NoSuch", one) && l3.name == "keep" && m.Apply("A4-2x", one) && l3.paper == "A4" && !l3.landscape && l3.scale == "2:1", "an unknown name changes nothing; another setup applies to the third layout");
   const std::string text = m.Save();
   d8test::Check(text == "PAGESETUP|A3-Mono|DWG To PDF|A3|EXTENTS|1:50|L\nPAGESETUP|A4-2x|Plotter|A4|LAYOUT|2:1|P\n", "the text stored with the drawing");
+  PageSetupManager order;
+  PageSetup z1{"  Zed  ", "Dev", " a4 ", " layout ", " 1:1 ", false};
+  PageSetup b1{"Bee", "Dev", "A3", "Display", "1:20", true};
+  PageSetup a1{"Aye", "Dev", "A2", "Window", "Fit", false};
+  d8test::Check(order.Create(z1) && order.Create(b1) && order.Create(a1) && order.Names() == std::vector<std::string>({"Aye", "Bee", "Zed"}), "created in the order Zed, Bee, Aye the names come sorted, and the padded name is stored trimmed");
+  d8test::Check(order.Find("Zed")->name == "Zed" && order.Find("Zed")->paper == "A4" && order.Find("Zed")->area == "LAYOUT" && order.Find("Zed")->scale == "1:1" && order.Save().find("PAGESETUP|Zed|Dev|A4|LAYOUT|1:1|P") == 0,
+                "the padded paper, area and scale are stored trimmed and in capitals; the file keeps the creation order");
   PageSetupManager back;
   d8test::Check(back.Load(text) == 2 && back.Save() == text && back.Find("A4-2x")->device == "Plotter" && !back.Find("A4-2x")->landscape, "read back equal");
   d8test::Check(back.Load("garbage\nPAGESETUP|Z|D|A9|Layout|1:1|P\nPAGESETUP|Z|D|A3|Layout|1:1|X\nPAGESETUP|Z|D|A3|Layout|1:1\nPAGESETUP|OK|D|A3|Layout|1:1|P\n") == 1 && back.Size() == 1 && back.Find("OK") != nullptr,
