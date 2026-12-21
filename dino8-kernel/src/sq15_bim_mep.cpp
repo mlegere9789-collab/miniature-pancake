@@ -199,4 +199,64 @@ RebarLength RebarBarLength(const RebarBendTypes& type, const std::vector<double>
   return r;
 }
 
+namespace {
+double Snap(double q) {
+  const double r = std::round(q);
+  return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;
+}
+}  // namespace
+
+PipeSizingResult QualifyingPipeSizes(double flow, double c, const std::vector<double>& sizes, const PipeSizingCriteria& cr) {
+  PipeSizingResult r;
+  if (!(flow >= 0) || !(c > 0) || !(cr.tolerance >= 0)) { r.error = "flow, roughness coefficient and tolerance must not be negative or zero"; return r; }
+  for (double d : sizes)
+    if (!(d > 0)) { r.error = "every size must be positive"; return r; }
+  if ((cr.use_friction && !(cr.max_friction > 0)) || (cr.use_velocity && !(cr.max_velocity > 0))) { r.error = "an active limit must be positive"; return r; }
+  for (size_t i = 0; i < sizes.size(); ++i) {
+    const double d = sizes[i];
+    if (d < cr.min_diameter || d > cr.max_diameter) continue;
+    QualifyingSize q;
+    q.index = static_cast<int>(i);
+    q.diameter = d;
+    q.velocity = 4.0 * flow / (kPi * d * d);
+    q.friction = 10.67 * std::pow(flow, 1.852) / (std::pow(c, 1.852) * std::pow(d, 4.87));
+    if (cr.use_friction && q.friction > cr.max_friction * (1.0 + cr.tolerance)) continue;
+    if (cr.use_velocity && q.velocity > cr.max_velocity * (1.0 + cr.tolerance)) continue;
+    r.sizes.push_back(q);
+  }
+  r.ok = true;
+  return r;
+}
+
+bool ApplyPipeSize(const PipeSizingResult& list, int index, double& diameter) {
+  for (const QualifyingSize& q : list.sizes)
+    if (q.index == index) {
+      diameter = q.diameter;
+      return true;
+    }
+  return false;
+}
+
+FabricLayout PlaceFabric(double aw, double al, const FabricSpec& s) {
+  FabricLayout r;
+  if (!(aw > 0) || !(al > 0)) { r.error = "the area must be positive"; return r; }
+  if (!(s.sheet_width > 0) || !(s.sheet_length > 0) || !(s.wire_spacing_across > 0) || !(s.wire_spacing_along > 0)) { r.error = "sheet size and wire spacing must be positive"; return r; }
+  if (!(s.lap_across >= 0 && s.lap_across < s.sheet_width) || !(s.lap_along >= 0 && s.lap_along < s.sheet_length)) { r.error = "a lap must be at least 0 and smaller than the sheet"; return r; }
+  const double pa = s.sheet_width - s.lap_across, pl = s.sheet_length - s.lap_along;
+  r.sheets_across = aw <= s.sheet_width ? 1 : 1 + static_cast<int>(std::ceil(Snap((aw - s.sheet_width) / pa)));
+  r.sheets_along = al <= s.sheet_length ? 1 : 1 + static_cast<int>(std::ceil(Snap((al - s.sheet_length) / pl)));
+  r.total = r.sheets_across * r.sheets_along;
+  r.covered_width = s.sheet_width + (r.sheets_across - 1) * pa;
+  r.covered_length = s.sheet_length + (r.sheets_along - 1) * pl;
+  r.sheet_area_total = r.total * s.sheet_width * s.sheet_length;
+  r.waste_area = r.sheet_area_total - aw * al;
+  for (int j = 0; j < r.sheets_along; ++j)
+    for (int i = 0; i < r.sheets_across; ++i) r.origins.push_back({i * pa, j * pl});
+  r.wires_across_per_sheet = static_cast<int>(std::floor(Snap(s.sheet_width / s.wire_spacing_across))) + 1;
+  r.wires_along_per_sheet = static_cast<int>(std::floor(Snap(s.sheet_length / s.wire_spacing_along))) + 1;
+  r.wire_length_per_sheet = r.wires_across_per_sheet * s.sheet_length + r.wires_along_per_sheet * s.sheet_width;
+  r.ok = true;
+  return r;
+}
+
 }  // namespace dino8::kernel::sq15

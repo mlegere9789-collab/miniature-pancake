@@ -257,4 +257,47 @@ struct TaperedWallResult {
 // Constant layers of total thickness `fixed` plus one variable-width layer that is `variable_bottom` thick at the foot and `variable_top` at the head.
 TaperedWallResult TaperedWall(double length, double height, double fixed, double variable_bottom, double variable_top);
 
+// ---------------------------------------------------------------------------------------------------------------------------
+// Pipe sizing criteria and fabric reinforcement sheets.
+struct PipeSizingCriteria {
+  bool use_friction = false;
+  double max_friction = 0;  // metres of head per metre of pipe (Hazen-Williams gradient)
+  bool use_velocity = false;
+  double max_velocity = 0;  // m/s
+  double tolerance = 0;     // the tolerance slider: a limit may be exceeded by this share (>= 0)
+  double min_diameter = 0, max_diameter = 1e9;  // size limits on the inside diameter, inclusive
+};
+struct QualifyingSize {
+  int index = 0;  // position in the list of sizes
+  double diameter = 0, velocity = 0, friction = 0;
+};
+struct PipeSizingResult {
+  bool ok = false;
+  std::string error;
+  std::vector<QualifyingSize> sizes;  // the sizes that pass every active criterion, in the order given
+};
+// Friction (head loss per metre) = 10.67 Q^1.852 / (C^1.852 d^4.87), velocity = 4 Q / (pi d^2). A size qualifies when it lies within the size limits and, for every
+// active criterion, its value is at most limit x (1 + tolerance). With no active criterion every size inside the limits qualifies.
+PipeSizingResult QualifyingPipeSizes(double flow, double hazen_williams_c, const std::vector<double>& inside_diameters, const PipeSizingCriteria& criteria);
+// Applying a size: only a size of the qualifying list can be applied (by its index in the original list); false otherwise.
+bool ApplyPipeSize(const PipeSizingResult& list, int index, double& diameter);
+
+struct FabricSpec {
+  double sheet_width = 0, sheet_length = 0;       // across (x) and along (y)
+  double lap_across = 0, lap_along = 0;           // overlap of neighbouring sheets, 0 <= lap < sheet size
+  double wire_spacing_across = 0, wire_spacing_along = 0;  // wires parallel to the sheet length are spaced across the width, and the other way round
+};
+struct FabricLayout {
+  bool ok = false;
+  std::string error;
+  int sheets_across = 0, sheets_along = 0, total = 0;
+  double covered_width = 0, covered_length = 0;  // what the sheets reach: sheet + (n - 1) x (sheet - lap)
+  double sheet_area_total = 0, waste_area = 0;   // total sheets x sheet area, and that minus the area of the region (laps and overhang)
+  std::vector<std::pair<double, double>> origins;  // lower left corner of every sheet, across first
+  int wires_across_per_sheet = 0, wires_along_per_sheet = 0;  // wires at 0, s, 2s, ... within the sheet
+  double wire_length_per_sheet = 0;
+};
+// Covers a rectangle of area_width x area_length: the fewest sheets in each direction whose lapped cover reaches the area.
+FabricLayout PlaceFabric(double area_width, double area_length, const FabricSpec& spec);
+
 }  // namespace dino8::kernel::sq15
