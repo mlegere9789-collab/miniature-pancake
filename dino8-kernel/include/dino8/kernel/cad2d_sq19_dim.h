@@ -178,4 +178,27 @@ inline DimTextPlacement ResetDimensionText(const LinearDimGeom& g) {
   return r;
 }
 
+// ---------------------------------------------------------------------------------------------------------------------------------------------------
+// The in-place text editor of a dimension. In it "<>" stands for the measurement and "[]" for the alternate units. A dimension keeps the text the user typed
+// (empty: the text is generated). Opening the editor on a dimension without typed text shows its generated text as markers: "<>", and "<> []" when the dimension
+// has alternate units; with typed text the editor shows that text as it is. Writing back: text that is empty or is exactly the markers of the generated text clears
+// the typed text (the dimension follows its measurement again); any other text is kept as typed.
+struct DimTextRecord {
+  std::string user_text;
+  bool alt_units_on = false;
+};
+inline std::string OpenDimensionTextEditor(const DimTextRecord& d) {
+  if (!d.user_text.empty()) return d.user_text;
+  return d.alt_units_on ? "<> []" : "<>";
+}
+inline void WriteBackDimensionText(DimTextRecord& d, const std::string& edited) {
+  const std::string generated = d.alt_units_on ? "<> []" : "<>";
+  if (edited.empty() || edited == generated) d.user_text.clear();
+  else d.user_text = edited;
+}
+// The text the dimension shows: the typed text with its markers filled in, or the generated text (with the alternate units in brackets when it has them).
+inline std::string ShownDimensionText(const DimTextRecord& d, const std::string& primary, const std::string& alternate, const sq16::DimTextStyle& st) {
+  return sq16::ComposeDimensionText(d.user_text.empty() ? std::string(d.alt_units_on ? "<> []" : "<>") : d.user_text, primary, alternate, st);
+}
+
 }  // namespace dino8::kernel::cad2d::sq19
