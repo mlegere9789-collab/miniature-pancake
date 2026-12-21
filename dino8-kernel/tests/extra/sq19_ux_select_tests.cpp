@@ -51,18 +51,21 @@ struct Lcg {
 D8_EXTRA_TEST(Sq19UxDeselectAllClearsOnlyTheSelection) {
   SelectionModel m;
   Chk(m.DeselectAll() == 0 && m.Selected().empty(), "on an empty model nothing is selected and 0 is returned");
-  m.Add(Obj(ObjectKind::Curve, "Walls", "W1"));      // 1
-  m.Add(Obj(ObjectKind::Curve, "Walls", "W2"));      // 2
-  m.Add(Obj(ObjectKind::Mesh, "Slabs", "S1"));       // 3
+  Chk(m.Add(Obj(ObjectKind::Curve, "Walls", "W1")) == 1, "the first object added is number 1");        // 1
+  Chk(m.Add(Obj(ObjectKind::Curve, "Walls", "W2")) == 2, "the second is number 2");                    // 2
+  Chk(m.Add(Obj(ObjectKind::Mesh, "Slabs", "S1")) == 3, "the third is number 3");                      // 3
   m.Add(Obj(ObjectKind::Light, "Lamps", "L1"));      // 4
   m.Add(Obj(ObjectKind::Block, "Doors", "D1"));      // 5
   m.Add(Obj(ObjectKind::Annotation, "Notes", "N1")); // 6
   Chk(m.DeselectAll() == 0, "objects but no selection: 0 is returned");
-  Chk(m.Pick({1, 2, 3, 4}) == 4 && m.Selected() == std::set<int>({1, 2, 3, 4}), "four objects are selected");
-  m.Connect(1, 2);
-  m.HidePermanently({5});
-  m.HideObjects({6});
+  Chk(m.Pick({1, 2, 3, 4, 5, 6}) == 6 && m.Selected() == std::set<int>({1, 2, 3, 4, 5, 6}), "six objects are selected");
+  Chk(!m.Connect(1, 1) && !m.Connect(1, 99) && !m.Connect(99, 1) && m.Connect(1, 2) && !m.Connect(2, 1), "a part cannot be joined to itself or to an unknown one, and a joined pair is joined once");
+  m.HidePermanently({99, 5});
+  Chk(!m.IsVisible(5) && m.Selected() == std::set<int>({1, 2, 3, 4, 6}), "hiding for good (an unknown id is skipped) takes 5 out of the selection");
+  m.HideObjects({99, 6});
+  Chk(!m.IsVisible(6) && m.Selected() == std::set<int>({1, 2, 3, 4}), "hiding for now takes 6 out of the selection");
   m.SetCategoryFilter("Walls");
+  m.SetTypeFilter("W1");
   m.SetKindFilter(kAllKinds & ~KindBit(ObjectKind::Light));
   m.SetRevealHidden(true);
   SelectionSets sets;
@@ -77,11 +80,28 @@ D8_EXTRA_TEST(Sq19UxDeselectAllClearsOnlyTheSelection) {
   Chk(m.KindFilter() == (kAllKinds & ~KindBit(ObjectKind::Light)), "the kind filter is as it was (every kind but lights)");
   Chk(sets.Members("keep") == std::vector<int>({1, 2, 3, 4}), "a stored selection set is not touched");
   m.SetRevealHidden(false);
-  Chk(m.Pick({1, 3, 5}) == 1 && m.Selected() == std::set<int>({1}), "the Walls filter still holds: of 1, 3 and 5 only the wall is picked");
+  Chk(m.Pick({1, 2, 3, 5}) == 1 && m.Selected() == std::set<int>({1}), "the Walls and W1 filters still hold: of 1, 2, 3 and 5 only the wall of type W1 is picked");
   m.DeselectAll();
+  m.SetTypeFilter("");
   Chk(m.QuickSelect(1) == 2 && m.Selected() == std::set<int>({1, 2}), "the connection 1-2 is still there: QuickSelect of 1 selects 1 and 2");
+  Chk(m.QuickSelect(99) == 0, "QuickSelect of an unknown id selects nothing");
   Chk(m.DeselectAll() == 2 && m.DeselectAll() == 0 && m.Selected().empty(), "a second Deselect All returns 0");
   Chk(sets.Recall(m, "keep") == 2 && m.Selected() == std::set<int>({1, 2}), "the stored set can be recalled afterwards (the two walls pass the filter)");
+
+  // Connections between other parts stay too, and parts that are not joined are not pulled in: 1-2 and 3-4, no filters.
+  SelectionModel j;
+  for (int i = 0; i < 4; ++i) j.Add(Obj(ObjectKind::Curve, "A", "t", i, 0));
+  j.Connect(1, 2);
+  j.Connect(3, 4);
+  Chk(j.QuickSelect(3) == 2 && j.Selected() == std::set<int>({3, 4}), "QuickSelect of 3 selects the joined pair 3 and 4 only");
+  Chk(j.DeselectAll() == 2 && j.QuickSelect(3) == 2 && j.Selected() == std::set<int>({3, 4}), "after Deselect All the joined pair is still joined");
+  // The temporary state that is not hiding: isolating keeps its label and the model is not left in a hiding state when nothing was hidden.
+  j.HideObjects({99});
+  Chk(!j.Indicator().active && j.Indicator().label.empty(), "hiding an unknown object starts no temporary state");
+  j.IsolateObjects({1, 2});
+  Chk(j.Indicator().active && j.Indicator().label == "Temporary Isolate" && j.Indicator().hidden_count == 2, "isolating 1 and 2 hides 3 and 4: label Temporary Isolate, 2 hidden");
+  j.DeselectAll();
+  Chk(j.Indicator().active && j.Indicator().label == "Temporary Isolate" && j.Indicator().hidden_count == 2 && !j.IsVisible(3), "Deselect All leaves the isolate state as it was");
 
   // A large selection.
   SelectionModel big;
@@ -212,9 +232,11 @@ D8_EXTRA_TEST(Sq19UxSelectByQueryOutlinerOrFilterReachesOffScreenObjects) {
     // The filter: a kind mask (never empty), maybe a category.
     const unsigned mask = 1u + g.Next(kAllKinds);
     const int filter_cat = static_cast<int>(g.Next(5)) - 1;   // -1: none
+    const int filter_type = g.Next(4) == 0 ? static_cast<int>(g.Next(3)) : -1;   // a type filter (t0, t1 or t2) in a quarter of the scenes
     m.SetKindFilter(mask);
     if (filter_cat >= 0) m.SetCategoryFilter(cats[filter_cat]);
-    auto passes_filter = [&](const Ref& r) { return (mask & KindBit(r.kind)) != 0 && (filter_cat < 0 || r.cat == filter_cat); };
+    if (filter_type >= 0) m.SetTypeFilter(types[filter_type]);
+    auto passes_filter = [&](const Ref& r) { return (mask & KindBit(r.kind)) != 0 && (filter_cat < 0 || r.cat == filter_cat) && (filter_type < 0 || r.type == filter_type); };
 
     // The query.
     Criteria c;
