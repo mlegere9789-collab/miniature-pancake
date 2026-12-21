@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <set>
+#include <string>
 #include <stdexcept>
 #include <vector>
 
@@ -77,6 +78,17 @@ bool Throws(F&& f) {
   return false;
 }
 
+// Refused with std::invalid_argument whose message contains `what`.
+template <typename F>
+bool ThrowsWith(F&& f, const char* what) {
+  try {
+    f();
+  } catch (const std::invalid_argument& e) {
+    return std::string(e.what()).find(what) != std::string::npos;
+  }
+  return false;
+}
+
 }  // namespace
 
 // Clause list: (1) box 10 x 8 x 6 shelled by 1.5 with the top removed: volume 480 - 7 x 5 x 4.5 = 322.5, 5 kept faces twice plus 4 rim quads = 14 faces;
@@ -84,7 +96,7 @@ bool Throws(F&& f) {
 // the cavity-facing normal) and the removed face's plane z = 6 holds the 4 rim quads; (3) no opening: closed cavity, volume 480 - 7 x 5 x 3 = 375, 12 faces;
 // (4) top and bottom both removed: 270; (5) a triangular prism shelled by 0.4 with the top removed has the cavity prism of inradius r - t; (6) the inward
 // offset is refused at or beyond the half thickness of the thinnest direction (closed shell, t = 3 for the 6 high box) and accepted just below (t = 2.9: volume 480
-// - 4.2 x 2.2 x 0.2), zero, negative, NaN thickness and an out-of-range removed face are refused; (7) negative control: the opening really is open (the volume
+// - 4.2 x 2.2 x 0.2), zero, negative, NaN thickness and an out-of-range removed face are refused; (8) every single face of the box removed in turn (352.5, 343.5, 322.5), top and front 275.25, left and right 330, a side of the prism by its closed form, and removing every face refused; (7) negative control: the opening really is open (the volume
 // of the open-top shell is larger than the closed one by the cavity column 7 x 5 x 1.5).
 D8_EXTRA_TEST(Sq15ShellOffsetsEveryFaceInwardAndOpensTheRemovedFaces) {
   const Brep box = Brep::Box(0, 0, 0, 10, 8, 6);
@@ -143,14 +155,57 @@ D8_EXTRA_TEST(Sq15ShellOffsetsEveryFaceInwardAndOpensTheRemovedFaces) {
     d8test::Check(std::abs(PolyVolume(shell) - (area * H - cavity)) < 1e-9, W("triangular prism shell: volume %.6f (closed form %.6f)", PolyVolume(shell), area * H - cavity));
     d8test::Check(shell.FaceCount() == 4 * 2 + 3, W("triangular prism shell: 4 kept faces twice + 3 rim quads = 11 faces (got %.0f)", shell.FaceCount()));
   }
+  // (8) every single face of the box removed in turn, then adjacent pairs, then a side face of the triangular prism. The cavity stops at the removed face's own plane:
+  // x faces: (10 - 1.5) x 5 x 3 = 127.5 -> 352.5; y faces: 7 x (8 - 1.5) x 3 = 136.5 -> 343.5; z faces: 7 x 5 x 4.5 = 157.5 -> 322.5; 14 faces each (5 x 2 + 4 rim quads).
+  {
+    const struct {
+      double nx, ny, nz, off, volume;
+    } singles[6] = {{1, 0, 0, 10, 352.5}, {-1, 0, 0, 0, 352.5}, {0, 1, 0, 8, 343.5}, {0, -1, 0, 0, 343.5}, {0, 0, 1, 6, 322.5}, {0, 0, -1, 0, 322.5}};
+    bool all_ok = true;
+    for (const auto& sg : singles) {
+      const int idx = FaceWithNormal(boxw, Vector3d(sg.nx, sg.ny, sg.nz), sg.off);
+      if (idx < 0) {
+        all_ok = false;
+        continue;
+      }
+      const Brep sh = ShellConvexPlanar(boxw, {idx}, t);
+      all_ok = all_ok && std::abs(PolyVolume(sh) - sg.volume) < 1e-9 && sh.FaceCount() == 14;
+    }
+    d8test::Check(all_ok, "removing each of the six faces in turn: volumes 352.5 (x), 343.5 (y), 322.5 (z), 14 faces each");
+    // top (z = 6) and front (y = 0) removed: cavity x in [1.5, 8.5], y in [0, 6.5], z in [1.5, 6]: 7 x 6.5 x 4.5 = 204.75 -> 275.25; the opening has 6 rim edges: 4 x 2 + 6 = 14 faces.
+    const int front = FaceWithNormal(boxw, Vector3d(0, -1, 0), 0.0);
+    const Brep two = ShellConvexPlanar(boxw, {top, front}, t);
+    d8test::Check(std::abs(PolyVolume(two) - 275.25) < 1e-9 && two.FaceCount() == 14, W("top and front removed: 480 - 7 x 6.5 x 4.5 = 275.25, 14 faces (got %.6f, %.0f)", PolyVolume(two), two.FaceCount()));
+    // left (x = 0) and right (x = 10) removed: cavity x full, y in [1.5, 6.5], z in [1.5, 4.5]: 10 x 5 x 3 = 150 -> 330.
+    const int left = FaceWithNormal(boxw, Vector3d(-1, 0, 0), 0.0), right = FaceWithNormal(boxw, Vector3d(1, 0, 0), 10.0);
+    d8test::Check(std::abs(PolyVolume(ShellConvexPlanar(boxw, {left, right}, t)) - 330.0) < 1e-9, "left and right removed: 480 - 10 x 5 x 3 = 330");
+  }
+  {
+    // triangular prism (inradius 1, height 4, wall 0.4) with the side face of normal (0, -1, 0) removed: with r' = 1 - 0.4 the cavity section is the triangle (0, 2 r'), (+-x, -1) with
+    // x = (r' + 1/2) / (sqrt 3 / 2), area x (2 r' + 1), and it is 4 - 2 x 0.4 = 3.2 high (the caps are kept).
+    const double R = 2.0, H = 4.0, th = 0.4, rp = 1.0 - th;
+    std::vector<Point3d> pts;
+    for (int k = 0; k < 3; ++k) {
+      const double a = 2.0 * 3.14159265358979323846 * k / 3.0 + 3.14159265358979323846 / 2.0;
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), 0.0));
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), H));
+    }
+    const Brep prism = dino8::kernel::ExactConvexHull(pts);
+    const int side = FaceWithNormal(prism, Vector3d(0, -1, 0), 1.0);
+    const double x = (rp + 0.5) / (std::sqrt(3.0) / 2.0), cavity = x * (2.0 * rp + 1.0) * (H - 2.0 * th), whole = 3.0 * std::sqrt(3.0) * H;
+    d8test::Check(side >= 0 && std::abs(PolyVolume(ShellConvexPlanar(prism, {side}, th)) - (whole - cavity)) < 1e-9, W("triangular prism with a side removed: volume %.6f (closed form)", whole - cavity));
+  }
   // (6)
   {
     d8test::Check(Throws([&] { ShellConvexPlanar(boxw, {}, 3.0); }), "closed shell with the wall at half the 6 unit thickness is refused");
     const Brep thin = ShellConvexPlanar(boxw, {}, 2.9);
     d8test::Check(std::abs(PolyVolume(thin) - (480.0 - 4.2 * 2.2 * 0.2)) < 1e-9, W("closed shell with wall 2.9: volume 480 - 4.2 x 2.2 x 0.2 (got %.6f)", PolyVolume(thin)));
-    d8test::Check(Throws([&] { ShellConvexPlanar(boxw, {top}, 0.0); }) && Throws([&] { ShellConvexPlanar(boxw, {top}, -1.0); }) && Throws([&] { ShellConvexPlanar(boxw, {top}, std::nan("")); }),
-                  "wall thickness 0, negative or NaN is refused");
-    d8test::Check(Throws([&] { ShellConvexPlanar(boxw, {17}, t); }) && Throws([&] { ShellConvexPlanar(boxw, {-1}, t); }), "a removed face index out of range is refused");
+    d8test::Check(ThrowsWith([&] { ShellConvexPlanar(boxw, {top}, 0.0); }, "finite and positive") && ThrowsWith([&] { ShellConvexPlanar(boxw, {top}, -1.0); }, "finite and positive") &&
+                      ThrowsWith([&] { ShellConvexPlanar(boxw, {top}, std::nan("")); }, "finite and positive") && ThrowsWith([&] { ShellConvexPlanar(boxw, {top}, INFINITY); }, "finite and positive"),
+                  "wall thickness 0, negative, NaN or infinite is refused with the reason 'finite and positive'");
+    d8test::Check(ThrowsWith([&] { ShellConvexPlanar(boxw, {0, 1, 2, 3, 4, 5}, t); }, "every face is listed"), "removing every face leaves nothing and is refused with that reason");
+    d8test::Check(ThrowsWith([&] { ShellConvexPlanar(boxw, {17}, t); }, "out of range") && ThrowsWith([&] { ShellConvexPlanar(boxw, {-1}, t); }, "out of range") && ThrowsWith([&] { ShellConvexPlanar(boxw, {6}, t); }, "out of range"),
+                  "a removed face index out of range (-1, 6 = the face count, 17) is refused");
   }
   (void)box;
 }

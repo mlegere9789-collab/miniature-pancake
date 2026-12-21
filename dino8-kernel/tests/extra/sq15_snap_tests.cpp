@@ -50,6 +50,12 @@ D8_EXTRA_TEST(Sq15SnapToNearestFacePointIsTheClosestPointOfTheFaces) {
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(1.5, 1.5, 0.5), 2.0), 1, 1, 0, std::sqrt(0.75), 0), "cursor beyond the hypotenuse: foot (1, 1, 0), distance sqrt 0.75");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(-1, 1, 0), 2.0), 0, 1, 0, 1.0, 0), "cursor beyond the edge x = 0: foot (0, 1, 0), distance 1");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 0), 0.0), 0.5, 0.5, 0, 0.0, 0), "cursor on the face with radius 0: hit at distance 0");
+  // the remaining regions of the triangle (0,0,0) (2,0,0) (0,2,0): the edge y = 0, the corners (0,0,0) and (0,2,0), and an edge foot lifted off the plane.
+  d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(1, -1, 0), 2.0), 1, 0, 0, 1.0, 0), "cursor below the edge y = 0: foot (1, 0, 0), distance 1");
+  d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(-1, -1, 0), 2.0), 0, 0, 0, std::sqrt(2.0), 0), "cursor beyond the corner (0,0,0): that vertex, distance sqrt 2");
+  d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(-1, 3, 0), 2.0), 0, 2, 0, std::sqrt(2.0), 0), "cursor beyond the corner (0,2,0): that vertex, distance sqrt 2");
+  d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, -1, 2), 3.0), 0.5, 0, 0, std::sqrt(5.0), 0), "cursor above and below the edge y = 0: foot (0.5, 0, 0), distance sqrt 5");
+  d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0, 3.5, 0), 2.0), 0, 2, 0, 1.5, 0) && Hit(SnapToNearestOnMeshFaces(m, Point3d(-0.5, 2.5, 1), 2.0), 0, 2, 0, std::sqrt(1.5), 0), "beyond the corner (0,2,0) along the edge x = 0: the corner at 1.5; off to the side and up: sqrt 1.5");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(9, 0.5, 1), 2.0), 10, 0.5, 0, std::sqrt(2.0), 1), "the nearer of two faces wins: face 1 at (10, 0.5, 0)");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 3.0), 0.5, 0.5, 0, 3.0, 0) && !SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 2.999), "the radius is inclusive: 3.0 hits at distance 3, 2.999 does not");
   d8test::Check(!SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), -1.0) && !SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), std::nan("")) && !SnapToNearestOnMeshFaces(Mesh(), Point3d(0, 0, 0), 5.0),
@@ -72,7 +78,7 @@ D8_EXTRA_TEST(Sq15SnapToNearestFacePointIsTheClosestPointOfTheFaces) {
     AddQuad(q, 0, 1, 2, 3);
     const double n[3] = {-2.0 / std::sqrt(20.0), 0.0, 4.0 / std::sqrt(20.0)};
     const Point3d cur(2.0 / 3.0 + 2 * n[0], 4.0 / 3.0 + 2 * n[1], 1.0 / 3.0 + 2 * n[2]);
-    const auto h = SnapToNearestOnMeshFaces(q, cur, 3.0);
+    const auto h = SnapToNearestOnMeshFaces(q, cur, 2.05);
     d8test::Check(h && h->face == 0 && h->point.DistanceTo(Point3d(2.0 / 3.0, 4.0 / 3.0, 1.0 / 3.0)) < 1e-5 && std::abs(h->distance - 2.0) < 1e-5, "a quad is two triangles: the centroid of the second one is found at distance 2");
   }
 }
@@ -86,7 +92,8 @@ D8_EXTRA_TEST(Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple) {
   d8test::Check(P(SnapToWorldGrid(Point3d(3, -7, 0), 1.0), 3, -7, 0) && P(SnapToWorldGrid(Point3d(1.5, 2.5, -1.5), 1.0), 2, 3, -1), "spacing 1: a grid point stays; 1.5, 2.5, -1.5 go up to 2, 3, -1");
   d8test::Check(P(SnapToWorldGrid(Point3d(-2.4, -2.6, 2.4), 5.0), 0, -5, 0), "spacing 5: -2.4 -> 0, -2.6 -> -5, 2.4 -> 0");
   d8test::Check(Throws([] { SnapToWorldGrid(Point3d(1, 1, 1), 0.0); }) && Throws([] { SnapToWorldGrid(Point3d(1, 1, 1), -1.0); }) && Throws([] { SnapToWorldGrid(Point3d(1, 1, 1), std::nan("")); }) &&
-                    Throws([] { SnapToWorldGrid(Point3d(1, 1, 1), INFINITY); }) && Throws([] { SnapToWorldGrid(Point3d(std::nan(""), 1, 1), 1.0); }),
+                    Throws([] { SnapToWorldGrid(Point3d(1, 1, 1), INFINITY); }) && Throws([] { SnapToWorldGrid(Point3d(std::nan(""), 1, 1), 1.0); }) && Throws([] { SnapToWorldGrid(Point3d(1, std::nan(""), 1), 1.0); }) && Throws([] { SnapToWorldGrid(Point3d(1, 1, std::nan("")), 1.0); }) &&
+                    Throws([] { SnapToWorldGrid(Point3d(1, INFINITY, 1), 1.0); }) && Throws([] { SnapToWorldGrid(Point3d(1, 1, -INFINITY), 1.0); }),
                 "a spacing of 0, negative, NaN or infinite and a NaN coordinate are refused");
 }
 
@@ -134,5 +141,15 @@ D8_EXTRA_TEST(Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX) {
            std::abs(p.xaxis.Length() - 1.0) < 1e-9 && std::abs(p.yaxis.Length() - 1.0) < 1e-9 && (ON_CrossProduct(p.xaxis, p.yaxis) - p.zaxis).Length() < 1e-9 && p.yaxis.z >= -1e-12;
     }
   d8test::Check(ok, "30 other normals: orthonormal right-handed axes, Z the unit normal, X horizontal, Y never pointing down");
+  {
+    // a normal that leans 2e-7 off the vertical still gets the rule: X = (0, 1, 0) (along (0,0,1) x normal), Y = Z x X; one that leans 1e-12 is vertical for the purpose: X = world X.
+    const ON_Plane lean = NormalOrientation(Vector3d(2e-7, 0, 1));
+    d8test::Check((lean.xaxis - Vector3d(0, 1, 0)).Length() < 1e-9 && std::abs(lean.xaxis * lean.zaxis) < 1e-12 && std::abs(lean.yaxis.Length() - 1.0) < 1e-12, "a normal 2e-7 off vertical: X = (0, 1, 0), orthogonal to Z and Y of unit length");
+    const ON_Plane vert = NormalOrientation(Vector3d(1e-12, 0, 1));
+    d8test::Check((vert.xaxis - Vector3d(1, 0, 0)).Length() < 1e-12, "a normal 1e-12 off vertical counts as vertical: X is the world X axis");
+    // the plane is a valid plane whose equation matches its origin and Z axis: the signed distance of origin + 2 z is 2.
+    const ON_Plane pl = NormalOrientation(Vector3d(1, 2, 2), Point3d(1, 2, 3));
+    d8test::Check(pl.IsValid() && std::abs(pl.DistanceTo(Point3d(1, 2, 3) + pl.zaxis * 2.0) - 2.0) < 1e-12 && std::abs(pl.DistanceTo(Point3d(1, 2, 3))) < 1e-12 && std::abs(pl.yaxis.Length() - 1.0) < 1e-12, "the plane is valid and its equation matches: the signed distance of origin + 2 Z is 2");
+  }
   d8test::Check(Throws([] { NormalOrientation(Vector3d(0, 0, 0)); }) && Throws([] { NormalOrientation(Vector3d(std::nan(""), 0, 1)); }), "a zero or NaN normal is refused");
 }

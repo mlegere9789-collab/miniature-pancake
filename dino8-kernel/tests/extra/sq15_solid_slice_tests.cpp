@@ -77,7 +77,7 @@ constexpr double kPi = 3.14159265358979323846;
 // (12 and 12) with both halves closed and on their sides; (4) a corner plane cuts off the tetrahedron of volume 1/6 with 4 faces and 4 vertices, the rest is 24 - 1/6; (5) a
 // plane that misses the solid leaves one empty half and the whole solid (volume 24); (6) a planar sheet larger than the box as the cutter gives the two halves
 // 18 and 6 (the positive side first when the sheet's normal points up); (7) a cylinder cut across by z = 1 gives pi r^2 x 3 and pi r^2 x 1 (1e-3 relative) with both
-// halves closed; (8) a zero plane normal, a non-positive tolerance and an empty solid are refused.
+// halves closed; (8) a normal of any length is unitized (0, 0, 2 with offset 0.5 is z = 0.5) and a box away from the origin is cut by the plane x = 11 into 18 and 6, and two parallel cuts give three slabs 6, 12, 6; (9) a zero plane normal, a non-positive tolerance and an empty solid are refused.
 D8_EXTRA_TEST(Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide) {
   const Brep box = Brep::BoxWelded(0, 0, 0, 4, 3, 2);
   d8test::Check(std::abs(PolyVolume(box) - 24.0) < 1e-12 && Closed(box), "fixture: the 4 x 3 x 2 box has volume 24 and is a closed solid");
@@ -110,6 +110,28 @@ D8_EXTRA_TEST(Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide) {
     d8test::Check(h.first.FaceCount() == 0 && std::abs(PolyVolume(h.second) - 24.0) < 1e-9, "plane z = 5 misses the box: the half above is empty, the half below is the whole solid");
     const auto g = dino8::kernel::SplitBrepByPlane(box, Vector3d(0, 0, 1), -3.0);
     d8test::Check(g.second.FaceCount() == 0 && std::abs(PolyVolume(g.first) - 24.0) < 1e-9, "plane z = -3 misses the box: the half below is empty, the half above is the whole solid");
+  }
+  {
+    // a normal of any length gives the same plane (the offset is a distance along the unit normal): (0, 0, 2) with offset 0.5 is z = 0.5.
+    const auto h = dino8::kernel::SplitBrepByPlane(box, Vector3d(0, 0, 2), 0.5);
+    d8test::Check(std::abs(PolyVolume(h.first) - 18.0) < 1e-9 && std::abs(PolyVolume(h.second) - 6.0) < 1e-9, "a normal (0, 0, 2) with offset 0.5 is the plane z = 0.5: 18 and 6");
+    // a box away from the origin: [10, 14] x [20, 23] x [30, 32] cut by x = 11 gives 3 x 3 x 2 = 18 above and 1 x 3 x 2 = 6 below.
+    const Brep far = Brep::BoxWelded(10, 20, 30, 14, 23, 32);
+    const auto g = dino8::kernel::SplitBrepByPlane(far, Vector3d(1, 0, 0), 11.0);
+    d8test::Check(std::abs(PolyVolume(g.first) - 18.0) < 1e-9 && std::abs(PolyVolume(g.second) - 6.0) < 1e-9 && Closed(g.first) && Closed(g.second), "box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other");
+    // the planar route and the general route agree on the same cut of a box (the general engine is reached through a cylinder only; here the two halves of a box by two parallel planes add up).
+    const auto top = dino8::kernel::SplitBrepByPlane(box, Vector3d(0, 0, 1), 1.5);
+    const auto bottom = dino8::kernel::SplitBrepByPlane(top.second, Vector3d(0, 0, 1), 0.5);
+    d8test::Check(std::abs(PolyVolume(top.first) - 6.0) < 1e-9 && std::abs(PolyVolume(bottom.first) - 12.0) < 1e-9 && std::abs(PolyVolume(bottom.second) - 6.0) < 1e-9,
+                  "two parallel cuts z = 1.5 then z = 0.5 give the slabs 6 (top), 12 (middle) and 6 (bottom)");
+  }
+  {
+    // the exact planar entry point itself (SplitByPlane): a normal of any length is a direction, the offset a distance along it; a zero normal and an empty solid are refused.
+    const auto h = dino8::kernel::SplitByPlane(box, Vector3d(0, 0, 2), 0.5);
+    d8test::Check(Closed(h.first) && Closed(h.second) && std::abs(PolyVolume(h.first) - 18.0) < 1e-9 && std::abs(PolyVolume(h.second) - 6.0) < 1e-9, "SplitByPlane with the normal (0, 0, 2) and offset 0.5: the plane z = 0.5, halves 18 and 6");
+    const auto g = dino8::kernel::SplitByPlane(box, Vector3d(0, 0, -3), -1.5);
+    d8test::Check(std::abs(PolyVolume(g.first) - 18.0) < 1e-9 && std::abs(PolyVolume(g.second) - 6.0) < 1e-9, "SplitByPlane with the normal (0, 0, -3) and offset -1.5: the plane z = 1.5, the first half is the one below it (the side the normal points to): 18, then 6");
+    d8test::Check(Throws([&] { dino8::kernel::SplitByPlane(box, Vector3d(0, 0, 0), 0.0); }) && Throws([&] { dino8::kernel::SplitByPlane(Brep(), Vector3d(0, 0, 1), 0.5); }), "SplitByPlane refuses a zero normal and an empty solid");
   }
   {
     // sheet z = 0.5 over [-1, 5] x [-1, 4]; control grid index u * 2 + v, normal Su x Sv = +z.

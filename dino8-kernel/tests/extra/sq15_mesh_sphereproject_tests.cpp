@@ -23,7 +23,7 @@ bool Uv(const Point2d& p, double u, double v, double tol = 1e-9) { return std::a
 
 // Clause list: (1) the axis points map to the values above (+x (0.5, 0.5), +y, -y, -x at u = 1, +z and -z at v = 1 and 0 with the mean u of the other corner); (2) the centre moves the origin of the
 // angles; (3) on a UV sphere of 8 segments and 4 rings every corner has u, v of the closed form (u or u + 1 when unwrapped); (4) exactly the 4 faces on the +y side of the -x meridian (one per quad
-// band and one polar triangle per pole) are unwrapped and no face spans more than 0.5 in u; (5) a pole corner takes the mean u of the other corners of its face (0.5625 and 1.0625); (6) a
+// band and one polar triangle per pole) are unwrapped and no face spans more than 0.5 in u; (5) a pole corner takes the mean u of the other corners of its face (0.5625 and 1.0625; 0.625 for a pole between two corners, 0.75 for two poles and one corner), and a face whose first corner is the one to unwrap (-170 degrees -> 1.027778 beside +170 degrees 0.972222) is unwrapped corner by corner; (6) a
 // non-finite centre is refused.
 D8_EXTRA_TEST(Sq15SphereProjectionFollowsLongitudeAndLatitude) {
   {
@@ -105,6 +105,35 @@ D8_EXTRA_TEST(Sq15SphereProjectionFollowsLongitudeAndLatitude) {
       means = means && std::abs(n[0].x - 0.5 * (n[1].x + n[2].x)) < 1e-6 && std::abs(so[0].x - 0.5 * (so[1].x + so[2].x)) < 1e-6;
     }
     d8test::Check(means && std::abs(uv[0][0].x - 0.5625) < 1e-6 && std::abs(uv[4][0].x - 1.0625) < 1e-6, "polar triangles: the pole corner has the mean u of the other two (0.5625 for the first, 1.0625 at the seam)");
+  }
+  {
+    // A face whose FIRST corner is the one to unwrap, with a corner just below the seam: A at longitude -170 degrees (u = 0.027778 -> 1.027778), B at +170 (u = 0.972222, stays), C on the seam
+    // at latitude 10 degrees (u = 1, v = 0.555556); spread 0.972 - 0.028 > 0.5 so the corners below 0.5 get 1 added and B (0.97) does not.
+    const double c10 = std::cos(10.0 * kPi / 180.0), s10 = std::sin(10.0 * kPi / 180.0);
+    Mesh m;
+    m.raw().m_V.Append(ON_3fPoint(float(-c10), float(-s10), 0.0f));
+    m.raw().m_V.Append(ON_3fPoint(float(-c10), float(s10), 0.0f));
+    m.raw().m_V.Append(ON_3fPoint(float(-c10), 0.0f, float(s10)));
+    AddTri(m, 0, 1, 2);
+    const auto uv = SphereProjectCornerUVs(m, Point3d(0, 0, 0));
+    d8test::Check(Uv(uv[0][0], 1.0 + (-170.0 / 360.0 + 0.5), 0.5, 1e-6), "the seam face's first corner (-170 degrees) is unwrapped to 1.027778");
+    d8test::Check(Uv(uv[0][1], 170.0 / 360.0 + 0.5, 0.5, 1e-6) && Uv(uv[0][2], 1.0, 0.5 + 10.0 / 180.0, 1e-6), "its other corners stay: +170 degrees 0.972222 (above 0.5, not unwrapped), the seam corner (1, 0.555556)");
+    // poles that are not the last corner: [(1, 0, 0.5), +z, (0, 1, 0.5)] gives the pole the mean of 0.5 and 0.75: 0.625; [+z, +y, -z] gives both poles the u of +y (0.75), v 1 and 0.
+    Mesh p2;
+    p2.raw().m_V.Append(ON_3fPoint(1, 0, 0.5f));
+    p2.raw().m_V.Append(ON_3fPoint(0, 0, 1));
+    p2.raw().m_V.Append(ON_3fPoint(0, 1, 0.5f));
+    AddTri(p2, 0, 1, 2);
+    const auto u2 = SphereProjectCornerUVs(p2, Point3d(0, 0, 0));
+    const double lat = 0.5 + std::atan2(0.5, 1.0) / kPi;
+    d8test::Check(Uv(u2[0][0], 0.5, lat, 1e-6) && Uv(u2[0][1], 0.625, 1.0, 1e-6) && Uv(u2[0][2], 0.75, lat, 1e-6), "a pole between two ring corners takes their mean u (0.625); v follows the latitude");
+    Mesh p3;
+    p3.raw().m_V.Append(ON_3fPoint(0, 0, 1));
+    p3.raw().m_V.Append(ON_3fPoint(0, 1, 0));
+    p3.raw().m_V.Append(ON_3fPoint(0, 0, -1));
+    AddTri(p3, 0, 1, 2);
+    const auto u3 = SphereProjectCornerUVs(p3, Point3d(0, 0, 0));
+    d8test::Check(Uv(u3[0][0], 0.75, 1.0) && Uv(u3[0][1], 0.75, 0.5) && Uv(u3[0][2], 0.75, 0.0), "two poles and one ring corner (+y, u = 0.75): both poles take u = 0.75");
   }
   {
     bool refused = false;

@@ -178,7 +178,7 @@ bool NearV(const Vector3d& a, double x, double y, double z, double tol) { return
 // around a vertex are averaged weighted by their interior angle at the vertex, not by area and not equally (a fold of 60 degrees whose faces have 90
 // and 45 degree corners at one vertex: normal (0, sin 60, 2 + cos 60) / |.|); (4) the edge angle is the face-normal angle, so the same fold is flat
 // at 59 degrees and smooth at 61 degrees; (5) an edge shared by three faces never joins them; (6) one list of corner normals per face, 3 for a
-// triangle and 4 for a quad; (7) an angle of 0 joins coplanar faces only, and angles below 0 or above 180 or NaN are refused; (8) faces reached only through a chain of neighbours around the vertex are included (a square pyramid at 70 degrees shares one apex normal across its opposite faces).
+// triangle and 4 for a quad; (7) an angle of 0 joins coplanar faces only, and angles below 0 or above 180 or NaN are refused; (9) a degenerate face has the zero normal and adds nothing to its neighbours; (8) faces reached only through a chain of neighbours around the vertex are included (a square pyramid at 70 degrees shares one apex normal across its opposite faces).
 D8_EXTRA_TEST(Sq15MeshAutoSmoothCornerNormalsFollowTheAngleRule) {
   const double s3 = 1.0 / std::sqrt(3.0);
   // (1) cube.
@@ -294,6 +294,17 @@ D8_EXTRA_TEST(Sq15MeshAutoSmoothCornerNormalsFollowTheAngleRule) {
       }
     d8test::Check(flat, "pyramid at 60 degrees: nothing joins, every corner keeps its face normal");
   }
+  // (9) a degenerate face (three collinear points: zero area, no normal) has the zero normal and is ignored by its neighbours. A = (0,0,0) (1,0,0) (0,1,0) has the normal +z; B = (0,0,0)
+  // (1,0,0) (2,0,0) shares the edge 0-1 with A and has an interior angle of 180 degrees at its middle vertex (1,0,0). At 180 degrees B is joined to A there, but it adds nothing to the sum, so A keeps
+  // (0,0,1) at that vertex; a lone degenerate face has the zero vector at every corner.
+  {
+    const Mesh two = Triangles({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(2, 0, 0)}, {{0, 1, 2}, {0, 1, 3}});
+    const auto sm = AutoSmoothCornerNormals(two, 180.0);
+    d8test::Check(NearV(sm[0][1], 0, 0, 1, 1e-6) && NearV(sm[0][0], 0, 0, 1, 1e-6), "a degenerate neighbour with a 180 degree corner adds nothing: the normals of the real triangle stay (0, 0, 1)");
+    const Mesh lone = Triangles({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0)}, {{0, 1, 2}});
+    const auto z = AutoSmoothCornerNormals(lone, 90.0);
+    d8test::Check(z.size() == 1 && z[0].size() == 3 && NearV(z[0][0], 0, 0, 0, 1e-12) && NearV(z[0][1], 0, 0, 0, 1e-12) && NearV(z[0][2], 0, 0, 0, 1e-12), "a lone degenerate triangle has the zero vector at all three corners");
+  }
   // (7) angle 0 and refusals.
   {
     const Mesh flat = FlatSheet(2, 1.0);
@@ -327,7 +338,7 @@ D8_EXTRA_TEST(Sq15SlopeEntryRotatesByTheRiseOverRunAngle) {
     const bool ok = angle_of(g.text, &a);
     d8test::Check(ok && std::abs(a * 180.0 / kPi - g.degrees) < 1e-9, W(std::string(std::string("slope entry '") + g.text + "' is " + std::to_string(g.degrees) + " degrees (got %.9f)").c_str(), ok ? a * 180.0 / kPi : 999.0));
   }
-  for (const char* bad : {"", "8", "8:", ":12", "8:12:3", "a:b", "0:0", "8:-12", "8:+12", "8::12", "8 12", ".:1", "1:.", "1e1:2", "1.2.3:4", "8:1.2.3", "8:12x", "--1:2", "   "}) {
+  for (const char* bad : {"", "8", "8:", ":12", "8:12:3", "a:b", "0:0", "8:-12", "8:+12", "8::12", "8 12", ".:1", "1:.", "1e1:2", "1.2.3:4", "8:1.2.3", "  :1", "1:  ", "\t:1", "8:12x", "--1:2", "   "}) {
     double a = 7.5;
     const bool ok = angle_of(bad, &a);
     d8test::Check(!ok && a == 7.5, W(std::string(std::string("slope entry '") + bad + "' is refused and leaves the angle alone").c_str()));

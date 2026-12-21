@@ -4,6 +4,7 @@
 // the triple products of its tessellation.
 #include <cmath>
 #include <set>
+#include <string>
 #include <stdexcept>
 #include <vector>
 
@@ -50,6 +51,16 @@ double MaxZ(const Brep& b) {
 }
 
 template <typename F>
+bool ThrowsWith(F&& f, const char* what) {
+  try {
+    f();
+  } catch (const std::invalid_argument& e) {
+    return std::string(e.what()).find(what) != std::string::npos;
+  }
+  return false;
+}
+
+template <typename F>
 bool Throws(F&& f) {
   try {
     f();
@@ -64,7 +75,7 @@ bool Throws(F&& f) {
 // Clause list: (1) a closed planar profile extruded by h is a closed solid of volume area x h (L shape of area 6 by 2.5: 15; square 2 by 3: 12) and a negative direction gives the same
 // volume below the profile plane; (2) pushing the top of a 4 x 3 x 2 box out by 5 gives 84, 10 faces and the new top at z = 7; (3) pulling it in by 1 gives 12, 6 faces and the top at z = 1;
 // (4) repeating: a push of 2 then of 3 on the new top equals one push of 5 (84); a push of 5 followed by a pull of 4 equals a push of 1 (volume 36); (5) on a non-box solid (a regular
-// triangular prism of inradius 1, height 4) a side face of area 2 sqrt 3 x 4 pushed by 0.5 adds 4 sqrt 3 = 6.928; (6) a zero or non-finite distance and a face index out of range are
+// triangular prism of inradius 1, height 4) a side face of area 2 sqrt 3 x 4 pushed by 0.5 adds 4 sqrt 3 = 6.928; (6) pulling a side face of the triangular prism by 0.3 removes the trapezoid slab 4 (2 sqrt 3 d - d^2 / sqrt 3), its neighbours being oblique; (7) a zero or non-finite distance and a face index out of range are
 // refused, and so is a pull deeper than the solid.
 D8_EXTRA_TEST(Sq15PressPullExtrudesProfilesAndMovesPlanarFaces) {
   using dino8::kernel::NurbsCurve;
@@ -115,7 +126,30 @@ D8_EXTRA_TEST(Sq15PressPullExtrudesProfilesAndMovesPlanarFaces) {
     const double area = 2.0 * std::sqrt(3.0) * H;
     d8test::Check(std::abs(PolyVolume(pushed) - (3.0 * std::sqrt(3.0) * 1.0 * H + area * 0.5)) < 1e-9, W("triangular prism side face pushed by 0.5: volume + 4 sqrt 3 = %.6f (got %.6f)", 3.0 * std::sqrt(3.0) * H + area * 0.5, PolyVolume(pushed)));
   }
-  d8test::Check(Throws([&] { dino8::kernel::PushPullFace(box, top, 0.0); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, std::nan("")); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, INFINITY); }) &&
-                    Throws([&] { dino8::kernel::PushPullFace(box, 99, 1.0); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, -3.0); }),
-                "zero, NaN and infinite distances, a face index out of range and a pull deeper than the box are refused");
+  {
+    // pulling a side face of the triangular prism (oblique neighbours at 60 degrees) removes the trapezoid slab, not the rectangle: the width of the section at height y above the
+    // pulled face is 2 sqrt 3 - 2 y / sqrt 3, so the area removed is 2 sqrt 3 d - d^2 / sqrt 3 and the volume removed is 4 times that: d = 0.3 gives 3.949 (the rectangle slab 4 x 2 sqrt 3 x 0.3 = 4.157 is not the answer).
+    const double R = 2.0, H = 4.0;
+    std::vector<Point3d> pts;
+    for (int k = 0; k < 3; ++k) {
+      const double a = 2.0 * 3.14159265358979323846 * k / 3.0 + 3.14159265358979323846 / 2.0;
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), 0.0));
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), H));
+    }
+    const Brep prism = dino8::kernel::ExactConvexHull(pts);
+    const int side = FaceWithNormal(prism, Vector3d(0, -1, 0), 1.0);
+    const double d = 0.3;
+    const double removed = H * (2.0 * std::sqrt(3.0) * d - d * d / std::sqrt(3.0));
+    const Brep pulled = dino8::kernel::PushPullFace(prism, side, -d);
+    d8test::Check(side >= 0 && std::abs(PolyVolume(pulled) - (3.0 * std::sqrt(3.0) * H - removed)) < 1e-9, W("triangular prism side pulled by 0.3: volume %.6f (closed form, trapezoid slab)", 3.0 * std::sqrt(3.0) * H - removed));
+    const int moved = FaceWithNormal(pulled, Vector3d(0, -1, 0), 1.0 - d);
+    d8test::Check(moved >= 0, "the pulled face now lies on the plane y = -(1 - 0.3)");
+  }
+  d8test::Check(ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, 0.0); }, "nonzero, finite") && ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, std::nan("")); }, "nonzero, finite") &&
+                    ThrowsWith([&] { dino8::kernel::PushPullFace(box, top, INFINITY); }, "nonzero, finite"),
+                "a zero, NaN or infinite distance is refused with the reason 'nonzero, finite'");
+  d8test::Check(ThrowsWith([&] { dino8::kernel::PushPullFace(box, 99, 1.0); }, "out of range") && ThrowsWith([&] { dino8::kernel::PushPullFace(box, 6, 1.0); }, "out of range") &&
+                    ThrowsWith([&] { dino8::kernel::PushPullFace(box, -1, 1.0); }, "out of range"),
+                "a face index out of range (-1, 6 = the face count, 99) is refused");
+  d8test::Check(Throws([&] { dino8::kernel::PushPullFace(box, top, -3.0); }), "a pull of 3 on the 2 high box (deeper than the solid) is refused");
 }

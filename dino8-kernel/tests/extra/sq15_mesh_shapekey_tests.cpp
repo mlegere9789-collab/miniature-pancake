@@ -99,6 +99,8 @@ D8_EXTRA_TEST(Sq15ShapeKeysRelativeBlendAddsTheWeightedOffsets) {
     m.mute = true;
     const auto out = EvaluateRelativeShapeKeys(basis, {m});
     d8test::Check(At(out[0], 0, 0, 0) && At(out[1], 1, 0, 0), "a muted key does nothing");
+    const auto after = EvaluateRelativeShapeKeys(basis, {m, Key(shift, 1.0)});
+    d8test::Check(At(after[0], 1, 0, 0) && At(after[1], 2, 0, 0) && At(after[2], 1, 1, 0), "a muted key does not stop the keys after it: the shift after a muted raise still applies");
   }
   {
     RelativeShapeKey bad_count = Key({Point3d(0, 0, 0)}, 1.0);
@@ -124,7 +126,7 @@ D8_EXTRA_TEST(Sq15ShapeKeysRelativeBlendAddsTheWeightedOffsets) {
 // Clause list: (1) Linear between neighbouring keys (t = 1.25 gives 1.75, t = 2.5 gives 6.5, keys exactly at integer times); (2) times outside 0..n-1 clamp to the first and last
 // key; (3) CatmullRom passes through the keys and is the cubic with tangent (next - previous) / 2: 2.25 at t = 1.5 where Linear gives 2.5; (4) BSpline does not pass
 // through the keys: (0 + 4 + 4) / 6 at t = 1, 15.5 / 6 at 1.5; (5) at the ends the first and last key are repeated (CatmullRom 0.3125 at t = 0.5, BSpline 1/6 at t = 0);
-// (6) the three coordinates and the vertices are independent; (7) one key is a constant; (8) no keys, differing point counts and a non-finite time are refused.
+// (6) the three coordinates and the vertices are independent; (7) one key is a constant, two keys interpolate over the single span; (8) no keys, differing point counts and a non-finite time are refused.
 D8_EXTRA_TEST(Sq15ShapeKeysAbsoluteInterpolationFollowsTheCubicWeights) {
   // one vertex per key: (k^2, 2k, -k) for k = 0..3, a second vertex at the constant (5, 5, 5).
   std::vector<std::vector<Point3d>> keys;
@@ -150,6 +152,24 @@ D8_EXTRA_TEST(Sq15ShapeKeysAbsoluteInterpolationFollowsTheCubicWeights) {
   {
     const Point3d q = bs(0.0)[0];
     d8test::Check(std::abs(q.x - 1.0 / 6.0) < 1e-12 && std::abs(q.y - 2.0 / 6.0) < 1e-12 && std::abs(q.z + 1.0 / 6.0) < 1e-12, "BSpline at t = 0 repeats the first key: (0 + 0 + 1) / 6 in x, 2 / 6 in y, -1/6 in z");
+  }
+  {
+    // t = 2.5 between the keys 2 and 3 with the last key repeated beyond the end: x keys (1, 4, 9, 9), y (2, 4, 6, 6), z (-1, -2, -3, -3); at f = 0.5 the weights are
+    // Catmull-Rom (-1/16, 9/16, 9/16, -1/16) and B-spline (1, 23, 23, 1)/48: x 6.6875 and 6.4375, y 5.125 and 4.958333, z -2.5625 and -2.479167.
+    const Point3d c = cr(2.5)[0], b = bs(2.5)[0];
+    d8test::Check(std::abs(c.x - 6.6875) < 1e-12 && std::abs(c.y - 5.125) < 1e-12 && std::abs(c.z + 2.5625) < 1e-12, "CatmullRom at t = 2.5 (last key repeated): (6.6875, 5.125, -2.5625)");
+    d8test::Check(std::abs(b.x - 6.4375) < 1e-12 && std::abs(b.y - 29.75 / 6.0) < 1e-12 && std::abs(b.z + 29.75 / 12.0) < 1e-12, "BSpline at t = 2.5 (last key repeated): (6.4375, 4.958333, -2.479167)");
+  }
+  {
+    // two keys only: A = (0, 0, 0) and B = (4, 8, 12). Linear at 0.25 is (1, 2, 3); with both ends repeated Catmull-Rom at 0.25 has the weights (-0.0703125, 0.8671875, 0.2265625, -0.0234375),
+    // so x = 4 (0.2265625 - 0.0234375) = 0.8125, and B-spline the weights (0.0703125, 0.6119792, 0.3151042, 0.0026042), so x = 4 (0.3151042 + 0.0026042) = 1.270833; at 0.5 both are the midpoint 2.
+    const std::vector<std::vector<Point3d>> two = {{Point3d(0, 0, 0)}, {Point3d(4, 8, 12)}};
+    const Point3d l = EvaluateAbsoluteShapeKeys(two, 0.25, KeyInterpolation::Linear)[0], c = EvaluateAbsoluteShapeKeys(two, 0.25, KeyInterpolation::CatmullRom)[0], b = EvaluateAbsoluteShapeKeys(two, 0.25, KeyInterpolation::BSpline)[0];
+    d8test::Check(At(l, 1, 2, 3) && std::abs(c.x - 0.8125) < 1e-12 && std::abs(c.y - 1.625) < 1e-12 && std::abs(c.z - 2.4375) < 1e-12 && std::abs(b.x - 4.0 * (0.3151041666666667 + 0.0026041666666666665)) < 1e-12,
+                  "two keys at t = 0.25: Linear (1, 2, 3), Catmull-Rom x 0.8125, B-spline x 1.270833");
+    const Point3d m = EvaluateAbsoluteShapeKeys(two, 0.5, KeyInterpolation::CatmullRom)[0], mb = EvaluateAbsoluteShapeKeys(two, 0.5, KeyInterpolation::BSpline)[0];
+    d8test::Check(At(m, 2, 4, 6) && At(mb, 2, 4, 6) && At(EvaluateAbsoluteShapeKeys(two, 1.0, KeyInterpolation::Linear)[0], 4, 8, 12) && At(EvaluateAbsoluteShapeKeys(two, 7.0, KeyInterpolation::CatmullRom)[0], 4, 8, 12),
+                  "two keys at t = 0.5: Catmull-Rom and B-spline give the midpoint; Linear at t = 1 and a time past the end give the last key");
   }
   d8test::Check(At(lin(1.7)[1], 5, 5, 5) && At(cr(1.7)[1], 5, 5, 5) && At(bs(1.7)[1], 5, 5, 5), "a vertex whose keys are all equal stays where it is in every mode");
   {

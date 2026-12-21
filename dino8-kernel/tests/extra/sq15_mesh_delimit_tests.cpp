@@ -70,6 +70,11 @@ D8_EXTRA_TEST(Sq15SelectLinkedDelimitsAtSeamsSharpEdgesAndMaterials) {
     AddTri(book, 0, 1, 4);
     d8test::Check(LinkedFacesDelimited(book, 1, none, {}, {}, {}) == V({0, 1, 2}) && LinkedFacesDelimited(book, 1, s, {{0, 1}}, {}, {}) == V({1}) && LinkedFacesDelimited(book, 2, h, {}, {{0, 1}}, {}) == V({2}),
                   "an edge of three faces links all three; delimiting that edge (seam or sharp flag) keeps the seed alone");
+    // the material flag on the same three pages with materials 0, 1, 0: from page 0 the page of material 1 is not crossed but page 2 (same material, same edge) is: {0, 2}; from page 1 alone.
+    LinkedDelimit mm;
+    mm.material = true;
+    d8test::Check(LinkedFacesDelimited(book, 0, mm, {}, {}, V{0, 1, 0}) == V({0, 2}) && LinkedFacesDelimited(book, 1, mm, {}, {}, V{0, 1, 0}) == V({1}) && LinkedFacesDelimited(book, 2, mm, {}, {}, V{0, 0, 1}) == V({2}),
+                  "three pages on one edge with materials 0, 1, 0: from page 0 the page of the other material is skipped and the third page (same material) is still reached");
   }
   d8test::Check(LinkedFacesDelimited(sheet, 8, s, {{99, 100}}, {}, {}) == all, "an edge that is not in the mesh is ignored");
   d8test::Check(Throws([&] { LinkedFacesDelimited(sheet, 9, none, {}, {}, {}); }) && Throws([&] { LinkedFacesDelimited(sheet, -1, none, {}, {}, {}); }) && Throws([&] { LinkedFacesDelimited(sheet, 0, m, {}, {}, V{0, 1}); }) &&
