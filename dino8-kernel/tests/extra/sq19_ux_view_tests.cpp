@@ -261,6 +261,10 @@ D8_EXTRA_TEST(Sq19UxViewOrbitTurnsTheEyeAboutTheTarget) {
   // looking along -x here, so the right axis is +y and the up +z; R_z(90)(1, 0, 0) = (0, 1, 0).
   r = OrbitView(off, 90, 0);
   Chk(r && NearP(r->eye, 5, 3, 3) && NearP(r->target, 5, 2, 3), "about a target at (5, 2, 3) the eye turns to (5, 3, 3)");
+  r = OrbitView(off, 0, 0);
+  Chk(r && NearP(r->eye, 6, 2, 3) && NearP(r->target, 5, 2, 3), "no turn about a target at (5, 2, 3): the eye stays at (6, 2, 3)");
+  r = OrbitView(off, 0, 90);
+  Chk(r && NearP(r->eye, 5, 2, 4) && NearP(r->target, 5, 2, 3), "pitch 90 about a target at (5, 2, 3): the eye rises to (5, 2, 4)");
   // A given up that is not at right angles to the view is replaced by the camera's own up: (0, 1, 1) is +z.
   ViewCamera tilted = o;
   tilted.up = Vector3d(0, 1, 1);
