@@ -1,0 +1,253 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeExposureAdaptsExponentially"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 4,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq8OutscapeExposureAdaptsExponentially": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeExposureAdaptsExponentially"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  if (tauSeconds <= 0.0) return target;",
+   "mutated": "  if (tauSeconds >= 0.0) return target;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  if (tauSeconds <= 0.0) return target;",
+   "mutated": "  if (!(tauSeconds <= 0.0)) return target;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  if (dtSeconds <= 0.0) return current;",
+   "mutated": "  if (dtSeconds <= 0.0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: a zero or negative step changes nothing",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  if (dtSeconds <= 0.0) return current;",
+   "mutated": "  if (dtSeconds >= 0.0) return current;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  return target + (current - target) * std::exp(-dtSeconds / tauSeconds);",
+   "mutated": "  return target + (current - target) * std::exp(dtSeconds / tauSeconds);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "original": "  return target + (current - target) * std::exp(-dtSeconds / tauSeconds);",
+   "mutated": "  return target + (current - target) / std::exp(-dtSeconds / tauSeconds);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 61.1,
+  "per_mutant_wall": 10.2,
+  "per_mutant_worker_mean": 10.2,
+  "build_mean": 10.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (tauSeconds <= 0.0) return target;",
+   "mutated": "  if (tauSeconds >= 0.0) return target;",
+   "build_seconds": 9.69,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "test_seconds": 0.01,
+   "seconds": 9.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (tauSeconds <= 0.0) return target;",
+   "mutated": "  if (!(tauSeconds <= 0.0)) return target;",
+   "build_seconds": 9.92,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "test_seconds": 0.01,
+   "seconds": 9.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (dtSeconds <= 0.0) return current;",
+   "mutated": "  if (dtSeconds <= 0.0) return {};",
+   "build_seconds": 10.11,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: a zero or negative step changes nothing",
+   "test_seconds": 0.01,
+   "seconds": 10.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (dtSeconds <= 0.0) return current;",
+   "mutated": "  if (dtSeconds >= 0.0) return current;",
+   "build_seconds": 11.04,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "test_seconds": 0.01,
+   "seconds": 11.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return target + (current - target) * std::exp(-dtSeconds / tauSeconds);",
+   "mutated": "  return target + (current - target) * std::exp(dtSeconds / tauSeconds);",
+   "build_seconds": 9.76,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "test_seconds": 0.01,
+   "seconds": 9.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AdaptExposureScale(double, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return target + (current - target) * std::exp(-dtSeconds / tauSeconds);",
+   "mutated": "  return target + (current - target) / std::exp(-dtSeconds / tauSeconds);",
+   "build_seconds": 10.41,
+   "killed_by": "extra::Sq8OutscapeExposureAdaptsExponentially",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)",
+   "test_seconds": 0.01,
+   "seconds": 10.43
+  }
+ ]
+}
