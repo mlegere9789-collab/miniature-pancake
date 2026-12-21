@@ -17,7 +17,7 @@ namespace dino8::kernel {
 // is "<set name>/<property name>".
 //   IfcLabel, IfcText, IfcIdentifier and IfcDescriptiveMeasure values give their text (STEP escapes decoded: '' is a quote, \\ a backslash, \X2\hhhh..\X0\ UTF-16
 //   units), IfcBoolean gives "true" / "false", IfcInteger its decimal digits, IfcReal and the other measure types its shortest text that reads back as the
-//   same double (std::to_chars: the shorter of the fixed and the scientific form, fixed on a tie: "0.25", "2" for 2.0, "1e-05", "1e+05"), an unset value ($) gives "". Quantities (IfcElementQuantity) are not properties and are not read.
+//   same double (std::to_chars: the shorter of the fixed and the scientific form, fixed on a tie: "0.25", "2" for 2.0, "1e-05", "1e+05"), an unset value ($) gives "", a measure whose text is not a number gives that text as it is. Quantities (IfcElementQuantity) are not properties and are not read.
 // Classification references come from IfcRelAssociatesClassification -> IfcClassificationReference (identification = attribute 2, name = attribute 3, the
 // classification system name = the Name (attribute 4) of the IfcClassification it refers to; a reference without a classification has the system "").
 struct UpdElement {

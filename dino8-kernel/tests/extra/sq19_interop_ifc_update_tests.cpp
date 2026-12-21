@@ -218,6 +218,9 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   Check(IfcDecodeStepString("'\\X2\\00DC\\X0\\ber'") == "\xC3\x9C" "ber" && IfcDecodeStepString("'\\X2\\00DC00FC\\X0\\'") == "\xC3\x9C\xC3\xBC", "step string: \\X2\\ units, one and two");
   Check(IfcDecodeStepString("'\\X2\\D83DDE00\\X0\\!'") == "\xF0\x9F\x98\x80!" && IfcDecodeStepString("'\\X2\\20AC\\X0\\'") == "\xE2\x82\xAC", "step string: a surrogate pair is U+1F600, 20AC is the euro sign");
   Check(IfcDecodeStepString("'a'''") == "a'" && IfcDecodeStepString("''''") == "'" && IfcDecodeStepString("'\\X2\\00DC123'") == "\xC3\x9C", "step string: a doubled quote at the end; an unterminated \\X2\\ run keeps its complete units only");
+  Check(IfcDecodeStepString("'\\X2\\D800DC00\\X0\\'") == "\xF0\x90\x80\x80" && IfcDecodeStepString("'\\X2\\DBFFDFFF\\X0\\'") == "\xF4\x8F\xBF\xBF" && IfcDecodeStepString("'\\X2\\FFFF\\X0\\'") == "\xEF\xBF\xBF" &&
+            IfcDecodeStepString("'\\X2\\007F0080\\X0\\'") == "\x7F\xC2\x80" && IfcDecodeStepString("'\\X2\\07FF0800\\X0\\'") == "\xDF\xBF\xE0\xA0\x80",
+        "step string: U+10000 and U+10FFFF as surrogate pairs, U+FFFF, and the edges of the one, two and three byte forms");
   Check(IfcDecodeStepString("noquotes") == "noquotes", "step string: text without quotes is returned as it is");
   Check(IfcShortestReal(2.0) == "2" && IfcShortestReal(0.25) == "0.25" && IfcShortestReal(0.1) == "0.1" && IfcShortestReal(-3.5) == "-3.5" && IfcShortestReal(123456.0) == "123456", "real text: 2, 0.25, 0.1, -3.5, 123456");
   // the shorter of the fixed and the scientific form wins (a tie is the fixed form): 100000 is 6 characters but 1e+05 is 5, 0.00001 is 7 but 1e-05 is 5
@@ -243,7 +246,8 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
       "#9=IFCPROPERTYSINGLEVALUE('U',$,$,$);\n"
       "#10=IFCPROPERTYSINGLEVALUE('M',$,IFCPOSITIVELENGTHMEASURE(0.5),$);\n"
       "#11=IFCPROPERTYSINGLEVALUE('ID',$,IFCIDENTIFIER('X-1'),$);\n"
-      "#12=IFCPROPERTYSET('0aaaaaaaaaaaaaaaaaaaa2',$,'P',$,(#2,#3,#4,#5,#6,#7,#8,#9,#10,#11));\n"
+      "#14=IFCPROPERTYSINGLEVALUE('W',$,IFCLENGTHMEASURE(abc),$);\n"
+      "#12=IFCPROPERTYSET('0aaaaaaaaaaaaaaaaaaaa2',$,'P',$,(#2,#3,#4,#5,#6,#7,#8,#9,#10,#11,#14));\n"
       "#13=IFCRELDEFINESBYPROPERTIES('0aaaaaaaaaaaaaaaaaaaa3',$,$,$,(#1),#12);\n"
       "ENDSEC;\nEND-ISO-10303-21;\n";
   UpdElement e;
@@ -256,15 +260,15 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   const auto& pr = p[0].properties;
   Check(p[0].name == "Wall 'A'; (B), C" && rep.changed_names == 1, "values: the name with doubled quotes, a semicolon, parentheses and a comma is Wall 'A'; (B), C");
   Check(pr.at("P/L") == "lab" && pr.at("P/T") == "a, b (c); d" && pr.at("P/B1") == "true" && pr.at("P/B2") == "false", "values: label, text with comma, parentheses and semicolon, true, false");
-  Check(pr.at("P/R1") == "2" && pr.at("P/R2") == "1e-05" && pr.at("P/I") == "-7" && pr.at("P/U") == "" && pr.at("P/M") == "0.5" && pr.at("P/ID") == "X-1" && pr.size() == 10 && rep.changed_properties == 10,
-        "values: reals 2. and 1.E-05 as 2 and 1e-05, integer -7, unset as empty, a length measure 0.5, an identifier; ten properties");
+  Check(pr.at("P/R1") == "2" && pr.at("P/R2") == "1e-05" && pr.at("P/I") == "-7" && pr.at("P/U") == "" && pr.at("P/M") == "0.5" && pr.at("P/ID") == "X-1" && pr.at("P/W") == "abc" && pr.size() == 11 && rep.changed_properties == 11,
+        "values: reals 2. and 1.E-05 as 2 and 1e-05, integer -7, unset as empty, a length measure 0.5, an identifier, a measure with non-numeric text kept as it is; eleven properties");
   // a value that equals the project's text is not a change, a numerically equal but differently written text is
   UpdElement f;
   f.global_id = "1aaaaaaaaaaaaaaaaaaaa1";
   f.name = "Wall 'A'; (B), C";
   f.properties = {{"P/R1", "2"}, {"P/R2", "0.00001"}, {"P/L", "lab"}};
   std::vector<UpdElement> p2 = {f};
-  Check(UpdateFromIfc(p2, file, &rep) && rep.changed_properties == 8 && p2[0].properties.at("P/R2") == "1e-05" && rep.changed_names == 0, "values: equal texts (2, lab) are no change; 0.00001 and 1e-05 are different texts, so that one is rewritten");
+  Check(UpdateFromIfc(p2, file, &rep) && rep.changed_properties == 9 && p2[0].properties.at("P/R2") == "1e-05" && rep.changed_names == 0, "values: equal texts (2, lab) are no change; 0.00001 and 1e-05 are different texts, so that one is rewritten");
   // properties are keyed by set name: the same property name in two sets
   const std::string two =
       "ISO-10303-21;\nDATA;\n#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,$,$,$,$,$,$,$);\n#2=IFCPROPERTYSINGLEVALUE('N',$,IFCLABEL('a'),$);\n#3=IFCPROPERTYSINGLEVALUE('N',$,IFCLABEL('b'),$);\n"
@@ -305,6 +309,17 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
     z2.name = "keep";
     std::vector<UpdElement> pz = {z, z2};
     Check(UpdateFromIfc(pz, three, &rep) && pz[0].name == "Zone A" && pz[1].name == "keep" && rep.matched == 2 && rep.changed_names == 1, "values: three attributes carry the name; two attributes carry none; empty statements are skipped");
+  }
+  // an empty list of related objects relates nothing; an empty property list defines no property
+  {
+    const std::string empty_lists =
+        "ISO-10303-21;\nDATA;\n#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,'E',$,$,$,$,$,$);\n#2=IFCPROPERTYSET('0aaaaaaaaaaaaaaaaaaaa2',$,'S',$,());\n#3=IFCRELDEFINESBYPROPERTIES('0aaaaaaaaaaaaaaaaaaaa3',$,$,$,(#1),#2);\n"
+        "#4=IFCPROPERTYSINGLEVALUE('N',$,IFCLABEL('x'),$);\n#5=IFCPROPERTYSET('0aaaaaaaaaaaaaaaaaaaa4',$,'T',$,(#4));\n#6=IFCRELDEFINESBYPROPERTIES('0aaaaaaaaaaaaaaaaaaaa5',$,$,$,( ),#5);\nENDSEC;\nEND-ISO-10303-21;\n";
+    UpdElement q;
+    q.global_id = "1aaaaaaaaaaaaaaaaaaaa1";
+    q.name = "E";
+    std::vector<UpdElement> pq = {q};
+    Check(UpdateFromIfc(pq, empty_lists, &rep) && pq[0].properties.empty() && rep.changed_properties == 0 && rep.matched == 1, "values: an empty property list and an empty list of related objects are accepted and relate nothing");
   }
   // a classification reference without a classification has the system ""; entities over several lines
   const std::string cls =

@@ -95,7 +95,9 @@ std::vector<int> RefList(const std::string& a) {
   std::vector<int> out;
   const std::string t = Trim(a);
   if (t.size() < 2 || t.front() != '(' || t.back() != ')') return out;
-  for (const std::string& p : SplitTop(t.substr(1, t.size() - 2))) out.push_back(RefOf(p));
+  const std::string inner = Trim(t.substr(1, t.size() - 2));
+  if (inner.empty()) return out;
+  for (const std::string& p : SplitTop(inner)) out.push_back(RefOf(p));
   return out;
 }
 
