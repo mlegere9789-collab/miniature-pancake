@@ -426,8 +426,9 @@ D8_EXTRA_TEST(Sq16InteropHdrReadForeignAndRefusals) {
     Check(refused(head + "-Y 1 +X 8\n" + wrong_width), "r2: a scanline header that names another width");
     std::string long_run = std::string({2, 2, 0, 8}) + std::string({static_cast<char>(128 + 9), 10});
     Check(refused(head + "-Y 1 +X 8\n" + long_run + long_run.substr(4) + long_run.substr(4) + long_run.substr(4)), "r2: a run beyond the scanline");
-    std::string empty_lit = std::string({2, 2, 0, 8, 0, 5});
-    Check(refused(head + "-Y 1 +X 8\n" + empty_lit), "r2: an empty literal packet");
+    // an empty literal packet (count 0) in front of otherwise valid packets: the red channel is `0`, then the run of 8, then the other three channels
+    std::string empty_lit = std::string({2, 2, 0, 8, 0}) + rle_ok.substr(4);
+    Check(refused(head + "-Y 1 +X 8\n" + empty_lit), "r2: an empty literal packet (count 0) in front of valid packets");
     std::string long_lit = std::string({2, 2, 0, 8, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9});
     Check(refused(head + "-Y 1 +X 8\n" + long_lit), "r2: a literal packet beyond the scanline");
     std::string old_rle = std::string({1, 1, 1, 5}) + std::string(28, '\0');
