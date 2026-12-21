@@ -54,12 +54,12 @@ Vector3d Cross(const Vector3d& a, const Vector3d& b) {
   return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-// Rodrigues rotation of v about the unit axis k by `rad` radians, right-handed.
+// Rotation of v about the unit axis k by `rad` radians, right-handed, for a v at right angles to k (every use here: the eye offset and the camera's own axes are
+// at right angles to the axis they turn about): v cos + (k x v) sin.
 Vector3d Rotate(const Vector3d& v, const Vector3d& k, double rad) {
   const double c = std::cos(rad), s = std::sin(rad);
   const Vector3d kv = Cross(k, v);
-  const double kd = k.x * v.x + k.y * v.y + k.z * v.z;
-  return Vector3d(v.x * c + kv.x * s + k.x * kd * (1 - c), v.y * c + kv.y * s + k.y * kd * (1 - c), v.z * c + kv.z * s + k.z * kd * (1 - c));
+  return Vector3d(v.x * c + kv.x * s, v.y * c + kv.y * s, v.z * c + kv.z * s);
 }
 
 bool ValidCamera(const ViewCamera& v) {

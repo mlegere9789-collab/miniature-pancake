@@ -137,6 +137,13 @@ D8_EXTRA_TEST(Sq19UxPanViewFollowsThePointer) {
   bad = o;
   bad.up = Vector3d(0, 0, 0);
   Chk(!PanView(bad, 1, 1, 400), "a zero up direction is refused");
+  // The up direction may be close to the view direction, down to 1e-9 of the relative cross product: (1e-7, 1, 0) is accepted (cross 1e-6 > 1e-8), (1e-11, 1, 0)
+  // is refused (cross 1e-10 < 1e-8).
+  bad = o;
+  bad.up = Vector3d(1e-7, 1, 0);
+  Chk(PanView(bad, 1, 1, 400).has_value(), "an up direction 1e-7 off the view direction is still valid");
+  bad.up = Vector3d(1e-11, 1, 0);
+  Chk(!PanView(bad, 1, 1, 400), "an up direction 1e-11 off the view direction is refused");
   bad = o;
   bad.ortho_half_height = 0.0;
   Chk(!PanView(bad, 1, 1, 400), "an orthographic half height of 0 is refused");

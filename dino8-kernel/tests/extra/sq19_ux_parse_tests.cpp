@@ -127,6 +127,13 @@ D8_EXTRA_TEST(Sq19UxNumbersTypedInSixLocalesAreRead) {
   // A character from outside ASCII is named whole.
   const NumberParse inf = ParseLocalizedNumber("\xE2\x88\x9E");
   Chk(!inf.ok && inf.message == "'\xE2\x88\x9E' is not a number: the character '\xE2\x88\x9E' does not belong.", "an infinity sign is named whole in the message");
+  // Characters of two, three (above) and four bytes are named whole; a cut-off sequence is taken byte by byte.
+  const NumberParse e_acute = ParseLocalizedNumber("5\xC3\xA9");
+  Chk(!e_acute.ok && e_acute.message == "'5\xC3\xA9' is not a number: the character '\xC3\xA9' does not belong.", "a two-byte character (e acute) is named whole");
+  const NumberParse smile = ParseLocalizedNumber("5\xF0\x9F\x98\x80");
+  Chk(!smile.ok && smile.message == "'5\xF0\x9F\x98\x80' is not a number: the character '\xF0\x9F\x98\x80' does not belong.", "a four-byte character is named whole");
+  const NumberParse cut = ParseLocalizedNumber("\xE2\x80");
+  Chk(!cut.ok && cut.message == "'\xE2\x80' is not a number: the character '\xE2' does not belong.", "a cut-off three-byte sequence is named by its first byte");
   // A value that fails leaves value untouched at 0.
   Chk(!ParseLocalizedNumber("abc").ok && ParseLocalizedNumber("abc").value == 0.0, "a refused text gives value 0");
 }
