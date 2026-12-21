@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include "dino8/kernel/brep.h"
@@ -21,6 +22,16 @@ namespace {
 
 using namespace dino8::kernel;
 using namespace sq10;
+
+template <typename F>
+bool ThrowsWith(F&& f, const char* what) {
+  try {
+    f();
+  } catch (const std::invalid_argument& e) {
+    return std::string(e.what()).find(what) != std::string::npos;
+  }
+  return false;
+}
 
 template <typename F>
 bool Throws(F&& f) {
@@ -100,9 +111,9 @@ D8_EXTRA_TEST(Sq15SolidToMeshFollowsTheChordToleranceAndPlanarOutlinesExactly) {
       d8test::Check(ClosedAndConsistent(m) && Near(SignedVolume(m), 24.0, 1e-4) && Near(TotalArea(m), 52.0, 1e-4), W("box at chord tolerance %.3f: closed, volume 24 and area 52 exactly", tol));
     }
   }
-  d8test::Check(Throws([&] { ExtractRenderMesh(sphere, 0.0); }) && Throws([&] { ExtractRenderMesh(sphere, -0.1); }) && Throws([&] { ExtractRenderMesh(sphere, std::nan("")); }) &&
-                    Throws([&] { ExtractRenderMesh(sphere, INFINITY); }),
-                "a chord tolerance of 0, negative, NaN or infinite is refused");
+  d8test::Check(ThrowsWith([&] { ExtractRenderMesh(sphere, 0.0); }, "positive and finite") && ThrowsWith([&] { ExtractRenderMesh(sphere, -0.1); }, "positive and finite") &&
+                    ThrowsWith([&] { ExtractRenderMesh(sphere, std::nan("")); }, "positive and finite") && ThrowsWith([&] { ExtractRenderMesh(sphere, INFINITY); }, "positive and finite"),
+                "a chord tolerance of 0, negative, NaN or infinite is refused with the reason 'positive and finite'");
   {
     const std::vector<Point3d> ell = {Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 1, 0), Point3d(1, 1, 0), Point3d(1, 3, 0), Point3d(0, 3, 0)};
     const Mesh m = MeshFromClosedPolyline(ell);
@@ -160,6 +171,14 @@ D8_EXTRA_TEST(Sq15SolidToMeshFollowsTheChordToleranceAndPlanarOutlinesExactly) {
     }
     d8test::Check(along && Near(TotalArea(ms), 6.0, 1e-5), "the L outline in a plane with the normal e1 x e2 (a slanted plane): 4 triangles facing e1 x e2, area 6");
     d8test::Check(Throws([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0), Point3d(3, 0, 0)}); }), "four collinear corners (no area) are refused");
+    d8test::Check(ThrowsWith([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, std::nan(""), 0), Point3d(1, 1, 0)}); }, "not finite") && ThrowsWith([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 0, INFINITY), Point3d(1, 1, 0)}); }, "not finite") &&
+                      ThrowsWith([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(std::nan(""), 0, 0), Point3d(1, 1, 0)}); }, "not finite"),
+                  "a corner with a NaN or infinite coordinate (x, y or z) is refused as not finite");
+    // a plane away from the origin: the L moved to (3, -2, 5) + (x, y, 0) is still planar (the flatness is measured against the polygon's own centre, not the origin), 4 triangles, area 6.
+    std::vector<Point3d> off;
+    for (const Point3d& p : ell) off.push_back(Point3d(p.x + 3.0, p.y - 2.0, p.z + 5.0));
+    const Mesh mo = MeshFromClosedPolyline(off);
+    d8test::Check(mo.raw().m_F.Count() == 4 && Near(TotalArea(mo), 6.0, 1e-6), "the L outline moved to z = 5 (a plane away from the origin) is accepted: 4 triangles, area 6");
     d8test::Check(Throws([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 0, 0)}); }) && Throws([&] { MeshFromClosedPolyline({Point3d(0, 0, 0), Point3d(1, 1, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)}); }),
                   "fewer than 3 corners and a bow-tie outline are refused");
   }
