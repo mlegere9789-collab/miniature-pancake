@@ -55,7 +55,8 @@ D8_EXTRA_TEST(Sq18R2EpwLeapRuleEmptyFieldsAndRecordOrder) {
   }
   for (int y : {1900, 2100}) {
     const WeatherFile w = ParseEpw(EpwYear(y, true));
-    d8test::Check(!w.ok && w.error.find("invalid date") != std::string::npos, ("epw: " + std::to_string(y) + " is no leap year, its 29 February is refused").c_str());
+    // the refused record is the first of 29 February: 31 + 28 days of 24 hourly records come before it, so it is record 59 x 24 + 1 = 1417
+    d8test::Check(!w.ok && w.error == "record 1417 has an invalid date or hour", ("epw: " + std::to_string(y) + " is no leap year, its 29 February (record 1417) is refused").c_str());
   }
   d8test::Check(ParseEpw(EpwYear(2001, false)).ok && ParseEpw(EpwYear(1900, false)).ok && ParseEpw(EpwYear(2100, false)).ok, "epw: 8760 records of 2001, 1900 and 2100 are accepted");
   const WeatherFile blank = ParseEpw(EpwYear(2001, false, "x"));
