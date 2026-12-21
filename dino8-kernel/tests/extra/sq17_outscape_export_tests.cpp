@@ -549,6 +549,11 @@ D8_EXTRA_TEST(Sq17OutscapeExportSavesPngJpegTgaAndExr) {
     Chk(j.jfifMajor == 1 && j.jfifMinor == 1, "JPEG: a JFIF 1.01 header");
     Chk(got.size() > 4 && got[0] == 0xff && got[1] == 0xd8 && got[got.size() - 2] == 0xff && got[got.size() - 1] == 0xd9, "JPEG: starts with SOI and ends with EOI");
     Chk(MaxErr(j.rgb, want) <= 4, "JPEG at quality 100: every channel within 4 codes of the sRGB code");
+    // the quality of SaveImageAs reaches the file: quality 25 doubles the base table (16 -> 32, 17 -> 34); the default of the call is not 100
+    const std::string path25 = (dir / "q25.jpg").string();
+    Chk(app::SaveImageAs(path25, app::ImageFileFormat::Jpeg, w, h, lin, 25, err) && ReadAll(path25, &got), "JPEG: a quality 25 file is saved");
+    const Jpeg j25 = DecodeJpeg(got);
+    Chk(j25.why.empty() && j25.qt[0][0] == 32 && j25.qt[1][0] == 34, "JPEG: the saved file carries the tables of quality 25");
   }
   // refusals
   Chk(!app::SaveImageAs((dir / "x.png").string(), app::ImageFileFormat::Png, 0, 2, lin, 90, err), "a width of 0 is refused");
@@ -566,7 +571,7 @@ D8_EXTRA_TEST(Sq17OutscapeExportSavesPngJpegTgaAndExr) {
 D8_EXTRA_TEST(Sq17OutscapeExportJpegQualityScalesTheTablesAndTheError) {
   std::string err;
   const Bytes img = Smooth(40, 24, 3, 8);
-  for (int q : {1, 10, 49, 50, 51, 75, 90, 100}) {
+  for (int q : {1, 10, 30, 45, 49, 50, 51, 75, 90, 100}) {
     Bytes f;
     Chk(app::EncodeJpeg(40, 24, img, q, f, err), "quality " + std::to_string(q) + ": encoded");
     const Jpeg j = DecodeJpeg(f);
