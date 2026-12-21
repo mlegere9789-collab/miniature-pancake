@@ -66,7 +66,7 @@ D8_EXTRA_TEST(Sq16DimDsepDecimalSeparator) {
 // The number text of a dimension puts the setting's character between the whole part and the fraction, and nowhere else. 7.25 with 2 places: "7.25" or with ',' "7,25", with '.'
 // replaced by 'x' "7x25". 1000.5 with 1 place and ',' is "1000,5": the whole part keeps no thousands mark. 0.75 with 3 places is "0,750". Whole numbers (5 with 0 places) carry no separator;
 // 5 with 2 places and ',' is "5,00" (a separator between the whole 5 and the fraction 00). A length times the length factor: 4 x 2.5 = 10 with 1 place is "10,0". The separator character is one of the
-// setting's single characters; a longer text is refused.
+// setting's single characters; a longer text is refused. The places are 0 to 8: 2.5 with 12 places is 2.50000000 (8 places), 2.6 with -2 places is 3.
 D8_EXTRA_TEST(Sq16DimensionDecimalSeparatorSetting) {
   sv::Store s(false);
   auto num = [&](double v, int dec) { return PrimaryMeasurementText(s, v, 1, dec); };
@@ -81,6 +81,8 @@ D8_EXTRA_TEST(Sq16DimensionDecimalSeparatorSetting) {
   s.SetText("DIMDSEP", ",");
   const std::string t = num(98765.4321, 3);
   d8test::Check(t == "98765,432" && t.find('.') == std::string::npos && t.find(',') == t.rfind(','), "98765,432: one separator, no full stop left");
+  // The places are 0 to 8: more are cut to 8, fewer than 0 are 0 (2.5 with 12 places is 2.50000000, 2.6 with -2 places is 3).
+  d8test::Check(DimNumber(2.5, 12, ".", 0) == "2.50000000" && DimNumber(2.5, 8, ",", 0) == "2,50000000" && DimNumber(2.6, -2, ".", 0) == "3" && DimNumber(2.5, 9, ".", 0).size() == 10, "at most 8 places, at least 0");
 }
 
 // D8-AUTOCAD-CENSUS-0270: "Dino 8 provides the DIMADEC system variable, which holds or controls: decimal places for angular dimensions."
