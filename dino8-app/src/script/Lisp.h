@@ -145,6 +145,10 @@ class Interp {
   std::map<std::string, Value> globals_;
   bool in_error_handler_ = false;
   std::map<std::string, int> tbl_next_;   // tblnext position per table
+  std::vector<long long> dbmod_stack_;    // DBMOD values saved by acad-push-dbmod, newest last
+  long long alloc_segment_ = 100;         // the node segment size set by (alloc n)
+  // The interpreter's own key store for vl-registry-* and acet-reg-*: upper-cased key path -> (upper-cased value name -> text); the default value has name "".
+  std::map<std::string, std::map<std::string, std::string>> registry_;
   std::map<long long, std::shared_ptr<OpenFile>> files_;   // the open file descriptors (Value::T::File, i = the key)
   long long next_file_ = 1;
   std::vector<std::string> temp_names_;   // every name (vl-filename-mktemp) handed out, deleted when the interpreter ends

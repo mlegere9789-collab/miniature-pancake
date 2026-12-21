@@ -526,7 +526,7 @@ bool ParseWholeInt(const std::string& s, long long& out) {
   return end && *end == 0;
 }
 bool ParseWholeReal(const std::string& s, double& out) {
-  if (s.empty()) return false;
+  if (s.empty() || s.find_first_of("xX") != std::string::npos) return false;   // no hexadecimal floating-point spelling
   char* end = nullptr;
   out = std::strtod(s.c_str(), &end);
   return end && *end == 0 && end != s.c_str() && std::isfinite(out);
@@ -1707,6 +1707,69 @@ struct Builtins {
     return some ? Nil() : True();
   }
 
+  // T when the directory was made by this call; nil when it exists already or cannot be made (a missing parent included).
+  static Value MakeDirectory(const std::filesystem::path& p) {
+    std::error_code ec;
+    if (std::filesystem::exists(p, ec)) return Nil();
+    return Bool(std::filesystem::create_directory(p, ec) && !ec);
+  }
+
+  // The key store (Interp::registry_): upper-cased paths with single backslashes. needs_root: the path must start with a HKEY_ root (vl-registry-*);
+  // otherwise a path without one is taken below HKEY_CURRENT_USER (acet-reg-*). "" is returned for an empty path.
+  static std::string RegKey(const std::string& raw, bool needs_root) {
+    std::string k = Upper(raw);
+    if (!k.empty() && k.back() == '\\') k.pop_back();   // one trailing separator does not matter
+    if (!k.empty() && !needs_root && k.compare(0, 5, "HKEY_") != 0) k = "HKEY_CURRENT_USER\\" + k;
+    return k;
+  }
+  static bool RegRootAllowed(const std::string& key) {
+    const std::string root = key.substr(0, key.find('\\'));
+    return root == "HKEY_CURRENT_USER" || root == "HKEY_CLASSES_ROOT" || root == "HKEY_CURRENT_CONFIG";
+  }
+  // Creates key (and the keys above it) and stores data under the value name; with key_only nothing is stored. False for an empty key, a refused root or
+  // a key that is only a root.
+  static bool RegWrite(Interp& in, const std::string& key, const std::string& name, const std::string& data, bool key_only = false) {
+    if (key.empty() || !RegRootAllowed(key) || key.find('\\') == std::string::npos) return false;
+    for (size_t at = key.find('\\'); at != std::string::npos; at = key.find('\\', at + 1)) {
+      const size_t next = key.find('\\', at + 1);
+      in.registry_[key.substr(0, next)];   // each prefix below the root exists from now on
+    }
+    if (!key_only) in.registry_[key][Upper(name)] = data;
+    return true;
+  }
+  static Value RegRead(Interp& in, const std::string& key, const std::string& name) {
+    const auto k = in.registry_.find(key);
+    if (k == in.registry_.end()) return Nil();
+    const auto v = k->second.find(Upper(name));
+    return v == k->second.end() ? Nil() : Str(v->second);
+  }
+  static Value RegDelete(Interp& in, const std::string& key, bool by_name, const std::string& name) {
+    const auto k = in.registry_.find(key);
+    if (k == in.registry_.end()) return Nil();
+    if (by_name) return Bool(k->second.erase(Upper(name)) > 0);
+    const auto sub = in.registry_.lower_bound(key + "\\");
+    if (sub != in.registry_.end() && sub->first.compare(0, key.size() + 1, key + "\\") == 0) return Nil();   // a subkey exists: the key stays
+    in.registry_.erase(k);
+    return True();
+  }
+
+  // Writes text on the command line, or into the open file fd (a File value opened for writing) when fd is given.
+  static void OutText(Interp& in, const char* name, const Value* fd, const std::string& text) {
+    if (!fd) { in.Emit(text); return; }
+    if (fd->t != Value::T::File || !in.files_.count(fd->i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(*fd, true) + " in " + name);
+    OpenFile& f = *in.files_[fd->i];
+    if (!f.writable) Fail(std::string("bad argument: the file is not open for writing in ") + name);
+    std::fwrite(text.data(), 1, text.size(), f.fp);
+  }
+
+  // A selection set argument: nil is the empty set, anything that is not a selection set is refused.
+  static const List& NeedSet(const char* name, const Value& v) {
+    static const List empty;
+    if (IsNil(v)) return empty;
+    if (v.t != Value::T::List || !v.pickset) Fail("bad argument type: lselsetp: " + Interp::Format(v, true) + " in " + name);
+    return *v.l;
+  }
+
   // getint / getreal / getdist / getpoint / getkword / getstring: the prompt is printed, then the next
   // queued typed input is read (there is no blocking prompt: with nothing queued the result is nil).
   // initget bits: 1 no null input, 2 no zero, 4 no negative. Enter gives nil (getstring: ""), Cancel
@@ -1745,7 +1808,7 @@ struct Builtins {
       switch (kind) {
         case 's': return Str(s);
         case 'i':
-          if (!ParseWholeInt(s, iv)) { in.Emit("Requires an integer value.\n"); continue; }
+          if (!ParseWholeInt(s, iv) || iv < -32768 || iv > 32767) { in.Emit("Requires an integer value.\n"); continue; }   // a 16-bit integer: -32768 to 32767
           if ((bits & 2) && iv == 0) { in.Emit("Value must be nonzero.\n"); continue; }
           if ((bits & 4) && iv < 0) { in.Emit("Value must be positive.\n"); continue; }
           return Int(iv);
@@ -1993,27 +2056,30 @@ struct Builtins {
       return Str(a.size() == 2 && Truthy(a[1]) ? Lower(NeedStr("strcase", a[0])) : Upper(NeedStr("strcase", a[0])));
     };
     // output
+    // (princ [expr [fd]]): the display text of expr (strings without quotes), no newline added, on the command line or in the open file fd; returns expr (nil
+    // with no argument, which prints nothing).
     t["princ"] = [](Interp& in, List& a) {
+      NeedArgs("princ", a, 0, 2);
       if (a.empty()) return Nil();
-      in.Emit(Interp::Format(a[0], false)); return a[0];
+      OutText(in, "princ", a.size() == 2 ? &a[1] : nullptr, Interp::Format(a[0], false));
+      return a[0];
     };
     // (prin1 [expr [fd]]): the machine-readable text of expr, no newline added, on the command line or in the open file fd; returns expr (nil with no argument).
     t["prin1"] = [](Interp& in, List& a) {
       NeedArgs("prin1", a, 0, 2);
       if (a.empty()) return Nil();
-      const std::string text = Interp::Format(a[0], true);
-      if (a.size() == 2) {
-        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail("bad argument type: file descriptor of an open file: " + Interp::Format(a[1], true) + " in prin1");
-        OpenFile& f = *in.files_[a[1].i];
-        if (!f.writable) Fail("bad argument: the file is not open for writing in prin1");
-        std::fwrite(text.data(), 1, text.size(), f.fp);
-      } else {
-        in.Emit(text);
-      }
+      OutText(in, "prin1", a.size() == 2 ? &a[1] : nullptr, Interp::Format(a[0], true));
       return a[0];
     };
-    t["print"] = [](Interp& in, List& a) { NeedArgs("print", a, 1, 1); in.Emit("\n" + Interp::Format(a[0], true) + "\n"); return a[0]; };
-    t["terpri"] = [](Interp& in, List&) { in.Emit("\n"); return Nil(); };
+    // (print expr [fd]): a newline, the machine-readable text of expr and a space, on the command line or in the open file fd; returns expr.
+    t["print"] = [](Interp& in, List& a) {
+      NeedArgs("print", a, 1, 2);
+      OutText(in, "print", a.size() == 2 ? &a[1] : nullptr, "\n" + Interp::Format(a[0], true) + " ");
+      return a[0];
+    };
+    // (terpri): a newline on the command line; nil. It never touches a file.
+    t["terpri"] = [](Interp& in, List& a) { NeedArgs("terpri", a, 0, 0); in.Emit("\n"); return Nil(); };
+    // (prompt msg): shows msg as a line of the command prompt area; nil.
     t["prompt"] = [](Interp& in, List& a) { NeedArgs("prompt", a, 1, 1); in.Emit(NeedStr("prompt", a[0]) + "\n"); return Nil(); };
     t["alert"] = [](Interp& in, List& a) { NeedArgs("alert", a, 1, 1); in.Emit(NeedStr("alert", a[0]) + "\n"); return Nil(); };
     // evaluation
@@ -2131,7 +2197,7 @@ struct Builtins {
       }
       return ids.empty() ? Nil() : MakeSet(ids);
     };
-    t["sslength"] = [](Interp&, List& a) { NeedArgs("sslength", a, 1, 1); return Int(static_cast<long long>(NeedList("sslength", a[0]).size())); };
+    t["sslength"] = [](Interp&, List& a) { NeedArgs("sslength", a, 1, 1); return Int(static_cast<long long>(NeedSet("sslength", a[0]).size())); };
     t["ssname"] = [](Interp&, List& a) {
       NeedArgs("ssname", a, 2, 2);
       const List& l = NeedList("ssname", a[0]);
@@ -2166,7 +2232,7 @@ struct Builtins {
     t["ssmemb"] = [](Interp&, List& a) {
       NeedArgs("ssmemb", a, 2, 2);
       const long long id = NeedEname("ssmemb", a[0]);
-      for (const Value& v : NeedList("ssmemb", a[1])) if (v.t == Value::T::Int && v.i == id) return a[0];
+      for (const Value& v : NeedSet("ssmemb", a[1])) if (v.t == Value::T::Int && v.i == id) return a[0];
       return Nil();
     };
     // entity access
@@ -2724,6 +2790,111 @@ struct Builtins {
         if (fs::remove(f, ec) && !ec) ++n;
       }
       return Int(n);
+    };
+    // (vl-mkdir dir): creates the directory dir (the folder above it must exist); T when it was made, nil when it already exists or cannot be made.
+    t["vl-mkdir"] = [](Interp& in, List& a) {
+      NeedArgs("vl-mkdir", a, 1, 1);
+      return MakeDirectory(in.ResolvePath(NeedStr("vl-mkdir", a[0])));
+    };
+    // (acet-file-mkdir dir): creates the directory dir; T on success, nil when it exists already or cannot be made.
+    t["acet-file-mkdir"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-mkdir", a, 1, 1);
+      return MakeDirectory(in.ResolvePath(NeedStr("acet-file-mkdir", a[0])));
+    };
+    // (acet-file-rmdir dir): removes the empty directory dir; T on success, nil for a missing name, a file or a directory that still holds entries.
+    t["acet-file-rmdir"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-rmdir", a, 1, 1);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path p = in.ResolvePath(NeedStr("acet-file-rmdir", a[0]));
+      if (!fs::is_directory(p, ec)) return Nil();
+      return Bool(fs::remove(p, ec) && !ec);
+    };
+    // (acet-file-move source destination): moves or renames a file or directory; T on success, nil (nothing changes) when the source does not exist or the
+    // destination name is already taken.
+    t["acet-file-move"] = [](Interp& in, List& a) {
+      NeedArgs("acet-file-move", a, 2, 2);
+      namespace fs = std::filesystem;
+      std::error_code ec;
+      const fs::path from = in.ResolvePath(NeedStr("acet-file-move", a[0])), to = in.ResolvePath(NeedStr("acet-file-move", a[1]));
+      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();
+      fs::rename(from, to, ec);
+      return Bool(!ec);
+    };
+    // (acad-push-dbmod): saves the host's DBMOD value on the stack; always T. (acad-pop-dbmod): restores the newest saved value and returns T, nil when the
+    // stack is empty (or the host refuses to restore it).
+    t["acad-push-dbmod"] = [](Interp& in, List& a) {
+      NeedArgs("acad-push-dbmod", a, 0, 0);
+      DxfItem d;
+      long long v = 0;
+      if (in.host.getvar && in.host.getvar("DBMOD", d)) v = d.i;
+      in.dbmod_stack_.push_back(v);
+      return True();
+    };
+    t["acad-pop-dbmod"] = [](Interp& in, List& a) {
+      NeedArgs("acad-pop-dbmod", a, 0, 0);
+      if (in.dbmod_stack_.empty()) return Nil();
+      const long long v = in.dbmod_stack_.back();
+      in.dbmod_stack_.pop_back();
+      if (!in.host.setvar) return Nil();
+      DxfItem d;
+      d.k = DxfItem::K::Int;
+      d.i = v;
+      d.x = static_cast<double>(v);
+      return Bool(in.host.setvar("DBMOD", d).empty());
+    };
+    // (alloc n): sets the node segment size (a positive integer) and returns the setting it replaces.
+    t["alloc"] = [](Interp& in, List& a) {
+      NeedArgs("alloc", a, 1, 1);
+      if (a[0].t != Value::T::Int || a[0].i < 1) Fail("bad argument type: positive integer: " + Interp::Format(a[0], true) + " in alloc");
+      const long long old = in.alloc_segment_;
+      in.alloc_segment_ = a[0].i;
+      return Int(old);
+    };
+    // (vl-registry-write key [name [data]]): writes the text data (default "") under the value name (default: the key's default value) of key, creating the
+    // key and the keys above it; returns data, or nil when the root is refused (HKEY_USERS, HKEY_LOCAL_MACHINE or an unknown root).
+    t["vl-registry-write"] = [](Interp& in, List& a) {
+      NeedArgs("vl-registry-write", a, 1, 3);
+      const std::string key = RegKey(NeedStr("vl-registry-write", a[0]), true);
+      std::string name, data;
+      if (a.size() >= 2 && !IsNil(a[1])) name = NeedStr("vl-registry-write", a[1]);
+      if (a.size() == 3 && !IsNil(a[2])) data = NeedStr("vl-registry-write", a[2]);
+      if (!RegWrite(in, key, name, data)) return Nil();
+      return Str(data);
+    };
+    // (vl-registry-read key [name]): the text stored under the value name (default value when omitted) of key; nil when the key or value does not exist.
+    t["vl-registry-read"] = [](Interp& in, List& a) {
+      NeedArgs("vl-registry-read", a, 1, 2);
+      const std::string key = RegKey(NeedStr("vl-registry-read", a[0]), true);
+      const std::string name = a.size() == 2 && !IsNil(a[1]) ? NeedStr("vl-registry-read", a[1]) : std::string();
+      return RegRead(in, key, name);
+    };
+    // (vl-registry-delete key [name]): deletes the named value of key, or the whole key with its values when no name is given; T on success, nil when it is
+    // not there or when the key still has subkeys.
+    t["vl-registry-delete"] = [](Interp& in, List& a) {
+      NeedArgs("vl-registry-delete", a, 1, 2);
+      const std::string key = RegKey(NeedStr("vl-registry-delete", a[0]), true);
+      return RegDelete(in, key, a.size() == 2 && !IsNil(a[1]), a.size() == 2 && !IsNil(a[1]) ? NeedStr("vl-registry-delete", a[1]) : std::string());
+    };
+    // (acet-reg-put key [name value]): writes the key, or the text value under the name in it; T on success. A key without HKEY_ root is below HKEY_CURRENT_USER.
+    t["acet-reg-put"] = [](Interp& in, List& a) {
+      NeedArgs("acet-reg-put", a, 1, 3);
+      if (a.size() == 2) Fail("too few arguments to acet-reg-put");
+      const std::string key = RegKey(NeedStr("acet-reg-put", a[0]), false);
+      if (a.size() == 1) return Bool(RegWrite(in, key, "", std::string(), true));
+      return Bool(RegWrite(in, key, NeedStr("acet-reg-put", a[1]), NeedStr("acet-reg-put", a[2])));
+    };
+    // (acet-reg-get key [name]): the text stored under the name (default value when omitted) of key, nil when it does not exist.
+    t["acet-reg-get"] = [](Interp& in, List& a) {
+      NeedArgs("acet-reg-get", a, 1, 2);
+      const std::string key = RegKey(NeedStr("acet-reg-get", a[0]), false);
+      return RegRead(in, key, a.size() == 2 && !IsNil(a[1]) ? NeedStr("acet-reg-get", a[1]) : std::string());
+    };
+    // (acet-reg-del key [name]): deletes only the named value of key, or the key itself (never its subkeys) when no name is given; T on success.
+    t["acet-reg-del"] = [](Interp& in, List& a) {
+      NeedArgs("acet-reg-del", a, 1, 2);
+      const std::string key = RegKey(NeedStr("acet-reg-del", a[0]), false);
+      return RegDelete(in, key, a.size() == 2 && !IsNil(a[1]), a.size() == 2 && !IsNil(a[1]) ? NeedStr("acet-reg-del", a[1]) : std::string());
     };
     // (acet-sys-command cmd): runs the command line in the system shell, waits for it and returns its exit code; -1 when the shell cannot be started or
     // the command is cut short by a signal.
