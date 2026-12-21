@@ -165,7 +165,7 @@ D8_EXTRA_TEST(Sq19UxRelativePolarInputFromTheLastPoint) {
   Chk(!PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1e-7, 1, 0)), "axes 1e-7 off a right angle give nothing");
   Chk(NearP(PolarPoint("10<90", last, Vector3d(1, 0, 0), Vector3d(1e-10, 1, 0)), 2, 13, 0, 1e-6), "axes 1e-10 off a right angle are accepted");
   // Text that is not a distance and an angle gives nothing.
-  for (const char* bad : {"10", "10<", "<90", "a<b", "10<90<5", "", "<", "10 90", "10<nan", "10<inf"}) {
+  for (const char* bad : {"10", "10<", "<90", "a<b", "10<90<5", "", "<", "10 90", "10<nan", "10<inf", "10<1e999", "1e999<0", "10<1-2", "10<--5", "1e<90", "10<0x1A"}) {
     Chk(!PolarPoint(bad, last), std::string("no point from '") + bad + "'");
   }
   // A last point that is not finite gives nothing.
