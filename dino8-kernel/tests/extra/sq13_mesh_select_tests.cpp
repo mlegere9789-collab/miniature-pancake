@@ -308,6 +308,20 @@ D8_EXTRA_TEST(Sq13MeshSelectMoreLessOnEdgesFollowsTheVertexAndFaceStep) {
   d8test::Check(GrowEdgeSelection(sheet, {{6, 5}}, false) == want7, "edge key (6, 5) is the edge 5-6");
   d8test::Check(Throws([&] { GrowEdgeSelection(sheet, {{0, 5}}); }) && Throws([&] { ShrinkEdgeSelection(sheet, {{0, 5}}); }), "an edge that is not in the mesh is refused");
 
+  // A single triangle: every pair of its three edges shares a vertex, so More from one edge gives all three edges (with or without face step) and Less from
+  // two of them gives nothing (each of their vertices also touches the unselected third edge).
+  Mesh one_tri;
+  for (int i = 0; i < 3; ++i) one_tri.raw().m_V.Append(ON_3fPoint(float(i), float(i * i), 0.0f));
+  AddTri(one_tri, 0, 1, 2);
+  const std::vector<MeshEdgeKey> three{E(0, 1), E(0, 2), E(1, 2)};
+  d8test::Check(GrowEdgeSelection(one_tri, {E(0, 1)}, false) == three && GrowEdgeSelection(one_tri, {E(0, 1)}, true) == three, "triangle: More from the edge 0-1 gives all three edges");
+  d8test::Check(ShrinkEdgeSelection(one_tri, three, false) == three && ShrinkEdgeSelection(one_tri, three, true) == three, "triangle: Less on all three edges keeps them");
+  d8test::Check(ShrinkEdgeSelection(one_tri, {E(0, 1), E(1, 2)}, false).empty() && ShrinkEdgeSelection(one_tri, {E(0, 1), E(1, 2)}, true).empty(), "triangle: Less on two of the edges leaves none");
+
+  // Vertex mode More from the corner 0: face step adds the corners of the cell around it (0, 1, 4, 5), edge step only its two neighbours (0, 1, 4).
+  d8test::Check(Is(GrowVertexSelection(sheet, {0}, true), {0, 1, 4, 5}) && Is(GrowVertexSelection(sheet, {0}, false), {0, 1, 4}), "vertex More from corner 0: 4 vertices with face step, 3 with edge step");
+  d8test::Check(Is(GrowVertexSelection(sheet, {5}, true), {0, 1, 2, 4, 5, 6, 8, 9, 10}) && Is(GrowVertexSelection(sheet, {5}, false), {1, 4, 5, 6, 9}), "vertex More from the inner vertex 5: the 3 x 3 block with face step, the cross of 5 without");
+
   // Vertex mode Less on the boundary: all 16 vertices selected stay; with the corner 0 unselected, face step removes 1, 4, 5 (the other corners of
   // its cell), edge step removes 1 and 4 (its two neighbours).
   const std::vector<int> v16 = Range(0, 15), no0 = Range(1, 15);

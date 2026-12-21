@@ -67,6 +67,21 @@ D8_EXTRA_TEST(Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex) {
   d8test::Check(VerticesByAxis(m, 13, 0, AxisSide::Positive, 0.5).empty() && VerticesByAxis(m, 13, 0, AxisSide::Negative, 0.5).empty(), "threshold 0.5: nothing is strictly more than 0.5 away");
   d8test::Check(VerticesByAxis(m, 13, 0, AxisSide::Aligned, 0.5).size() == 27, "threshold 0.5: Aligned reaches the layers at exactly 0.5 (inclusive): all 27");
   d8test::Check(VerticesByAxis(m, 13, 1, AxisSide::Positive, 0.25).size() == 9 && VerticesByAxis(m, 13, 1, AxisSide::Aligned, 0.25).size() == 9, "threshold 0.25: positive layer 9, aligned layer 9");
+  // An active vertex whose three coordinates differ: id 11 = (2, 0, 1) in lattice steps, i.e. (1, 0, 0.5). Each axis uses its own coordinate.
+  const auto layers_from = [&](int axis, int lo, int hi) {
+    std::vector<int> r;
+    for (int id = 0; id < 27; ++id) {
+      const int c[3] = {id % 3, (id / 3) % 3, id / 9};
+      if (c[axis] >= lo && c[axis] <= hi) r.push_back(id);
+    }
+    return r;
+  };
+  d8test::Check(VerticesByAxis(m, 11, 0, AxisSide::Positive).empty() && Is(VerticesByAxis(m, 11, 0, AxisSide::Negative), layers_from(0, 0, 1)) && Is(VerticesByAxis(m, 11, 0, AxisSide::Aligned), layers_from(0, 2, 2)),
+                "active (1, 0, 0.5), x: nothing above, 18 below, 9 aligned");
+  d8test::Check(Is(VerticesByAxis(m, 11, 1, AxisSide::Positive), layers_from(1, 1, 2)) && VerticesByAxis(m, 11, 1, AxisSide::Negative).empty() && Is(VerticesByAxis(m, 11, 1, AxisSide::Aligned), layers_from(1, 0, 0)),
+                "active (1, 0, 0.5), y: 18 above, nothing below, 9 aligned");
+  d8test::Check(Is(VerticesByAxis(m, 11, 2, AxisSide::Positive), layers_from(2, 2, 2)) && Is(VerticesByAxis(m, 11, 2, AxisSide::Negative), layers_from(2, 0, 0)) && Is(VerticesByAxis(m, 11, 2, AxisSide::Aligned), layers_from(2, 1, 1)),
+                "active (1, 0, 0.5), z: 9 above, 9 below, 9 aligned");
   // From a corner vertex (0, 0, 0) = id 0: everything else is positive on each axis except its own layer.
   d8test::Check(VerticesByAxis(m, 0, 2, AxisSide::Positive).size() == 18 && VerticesByAxis(m, 0, 2, AxisSide::Negative).empty() && VerticesByAxis(m, 0, 2, AxisSide::Aligned).size() == 9, "from the corner: 18 above, none below, 9 aligned");
   d8test::Check(Throws([&] { VerticesByAxis(m, 13, 3, AxisSide::Positive); }) && Throws([&] { VerticesByAxis(m, 13, -1, AxisSide::Aligned); }), "an axis outside 0..2 is refused");
@@ -109,6 +124,16 @@ D8_EXTRA_TEST(Sq13MeshSelectInteriorFacesFindsTheInnerWalls) {
   }
   AddQuad(tee, id(1, 0, 0), id(1, 1, 0), id(1, 1, 1), id(1, 0, 1));
   d8test::Check(tee.raw().m_F.Count() == 11 && Is(InteriorMeshFaces(tee), {10}), "one wall in a box: only the wall (edges of exactly 3 faces) is interior");
+  // The same with the side face y = 0 of the first cube left out: the wall's last edge (1,0,1)-(1,0,0) is then on 2 faces only, so the wall is no longer interior.
+  Mesh tee_open;
+  for (int v = 0; v < joined.raw().m_V.Count(); ++v) tee_open.raw().m_V.Append(joined.raw().m_V[v]);
+  for (int f = 0; f < joined.raw().m_F.Count(); ++f) {
+    if (f == 1 || f == 4 || f == 9) continue;
+    const std::vector<int> r = Ring(joined, f);
+    AddQuad(tee_open, r[0], r[1], r[2], r[3]);
+  }
+  AddQuad(tee_open, id(1, 0, 0), id(1, 1, 0), id(1, 1, 1), id(1, 0, 1));
+  d8test::Check(tee_open.raw().m_F.Count() == 10 && InteriorMeshFaces(tee_open).empty(), "one edge of the wall on only two faces: the wall is not interior (every edge counts, the last one too)");
   const Mesh one = QuadBox(0, 0, 0, 1, 1, 1);
   d8test::Check(InteriorMeshFaces(one).empty(), "a single cube has no interior face");
   d8test::Check(InteriorMeshFaces(FlatSheet(3, 1.0)).empty(), "an open sheet has no interior face");
@@ -228,6 +253,9 @@ D8_EXTRA_TEST(Sq13MeshAddUvSphereHasTheClosedFormBands) {
   // Two rings: a double cone (octahedron-like) with one ring at the equator: n = 4 gives the octahedron of volume 4/3 R^3.
   const Mesh oct = MakeUvSphereMesh(4, 2, 1.0);
   d8test::Check(oct.raw().m_V.Count() == 6 && oct.raw().m_F.Count() == 8 && Near(SignedVolume(oct), 4.0 / 3.0, 1e-5) && Near(TotalArea(oct), 4.0 * std::sqrt(3.0), 1e-5), "4 segments, 2 rings: the octahedron of volume 4/3 and area 4 sqrt 3");
+  // The smallest allowed sphere: 3 segments, 2 rings = two triangular pyramids of height 1 on the triangle of circumradius 1 (area 3/2 sin 120 degrees): V 5, F 6, volume 2 * (1/3) * 1.29904 = 0.86603.
+  const Mesh bipyramid = MakeUvSphereMesh(3, 2, 1.0);
+  d8test::Check(bipyramid.raw().m_V.Count() == 5 && bipyramid.raw().m_F.Count() == 6 && ClosedAndConsistent(bipyramid) && Near(SignedVolume(bipyramid), 2.0 / 3.0 * 1.5 * std::sin(2.0 * kPi / 3.0), 1e-5), "3 segments, 2 rings: the bipyramid, V 5, F 6, volume 0.86603");
   d8test::Check(Throws([] { MakeUvSphereMesh(2, 4, 1.0); }) && Throws([] { MakeUvSphereMesh(8, 1, 1.0); }) && Throws([] { MakeUvSphereMesh(8, 4, 0.0); }) && Throws([] { MakeUvSphereMesh(8, 4, -1.0); }) && Throws([] { MakeUvSphereMesh(8, 4, std::nan("")); }),
                 "fewer than 3 segments, fewer than 2 rings or a bad radius is refused");
 }
@@ -288,5 +316,16 @@ D8_EXTRA_TEST(Sq13MeshEdgeRingSelectCrossesOppositeEdgesOfQuads) {
   tee.raw().m_V.Append(ON_3fPoint(1, 1, 1));
   AddQuad(tee, 3, 4, 10, 9);
   d8test::Check(EdgeRingThrough(tee, 0, 1).edges == (Edges{E(0, 1), E(3, 4)}), "an edge shared by three faces ends the ring (it is listed, not crossed)");
+  // A triangle on the edge 3-4 as the third face (its closing edge 3-4 is the last of the corner list 4 9 3) also ends the ring there: without it the ring would go on to 6-7.
+  Mesh tee2 = FlatSheet(2, 1.0);
+  tee2.raw().m_V.Append(ON_3fPoint(0, 1, 1));
+  AddTri(tee2, 4, 9, 3);
+  d8test::Check(EdgeRingThrough(tee2, 0, 1).edges == (Edges{E(0, 1), E(3, 4)}), "a triangle as the third face on the edge 3-4: the ring ends there as well");
+  // The same triangle written (3 4 9): the triple edge 3-4 is its first edge here.
+  Mesh tee3 = FlatSheet(2, 1.0);
+  tee3.raw().m_V.Append(ON_3fPoint(0, 1, 1));
+  AddTri(tee3, 3, 4, 9);
+  d8test::Check(EdgeRingThrough(tee3, 0, 1).edges == (Edges{E(0, 1), E(3, 4)}), "the triangle (3 4 9) on the edge 3-4: the ring ends there as well");
+  d8test::Check(EdgeRingThrough(tee2, 6, 7).edges == (Edges{E(3, 4), E(6, 7)}), "from the other side the ring is the pair 6-7 and 3-4");
   d8test::Check(Throws([&] { EdgeRingThrough(sheet, 0, 6); }) && Throws([&] { EdgeRingThrough(sheet, 0, 99); }), "an edge that is not in the mesh is refused");
 }

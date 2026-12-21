@@ -335,6 +335,26 @@ D8_EXTRA_TEST(Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals) {
   d8test::Check(Vtx(we, 0).DistanceTo(Point3d(-9.0 * d / 13.0, -12.0 * d / 13.0, -18.0 * d / 13.0)) < 1e-5 && Vtx(we, 1).DistanceTo(Point3d(4, 0, 0)) < 1e-6 &&
                     Vtx(we, 2).DistanceTo(Point3d(0, 3 - d * 3.0 * s61 / 4.0, 0)) < 1e-4 && Vtx(we, 3).DistanceTo(Point3d(0, 0, 2 + d * s61)) < 1e-4,
                 "weights 1, 0, -1, 2 with even thickness: A as before, B stays, C goes back by d 3 sqrt 61 / 4, D forward by d sqrt 61");
+  // A zero-area face in front of the others (three collinear extra vertices) adds nothing to any vertex and does not stop the even-thickness pass over the rest.
+  Mesh withflat;
+  for (int i = 0; i < 3; ++i) withflat.raw().m_V.Append(ON_3fPoint(10.0f + i, 0, 0));
+  for (int i = 0; i < 4; ++i) withflat.raw().m_V.Append(tet.raw().m_V[i]);
+  AddTri(withflat, 0, 1, 2);
+  AddTri(withflat, 3, 5, 4);
+  AddTri(withflat, 3, 4, 6);
+  AddTri(withflat, 3, 6, 5);
+  AddTri(withflat, 4, 5, 6);
+  const Mesh wf = ShrinkFattenMesh(withflat, d, {}, true);
+  d8test::Check(Vtx(wf, 3).DistanceTo(Point3d(-9.0 * d / 13.0, -12.0 * d / 13.0, -18.0 * d / 13.0)) < 1e-5 && Vtx(wf, 4).DistanceTo(Point3d(4 + d * s61, 0, 0)) < 1e-4 &&
+                    Vtx(wf, 0).DistanceTo(Point3d(10, 0, 0)) < 1e-9 && Vtx(wf, 2).DistanceTo(Point3d(12, 0, 0)) < 1e-9,
+                "a zero-area face first: its vertices do not move and the tetrahedron moves as before (even thickness)");
+  // Cached normals of the result are dropped.
+  Mesh cached = tet;
+  cached.raw().ComputeFaceNormals();
+  cached.raw().ComputeVertexNormals();
+  d8test::Check(cached.raw().m_FN.Count() == 4 && cached.raw().m_N.Count() == 4, "fixture: cached face and vertex normals exist");
+  const Mesh nc = ShrinkFattenMesh(cached, d);
+  d8test::Check(nc.raw().m_FN.Count() == 0 && nc.raw().m_N.Count() == 0, "the result carries no cached normals");
   // Faces and vertex count unchanged.
   d8test::Check(f.raw().m_V.Count() == 4 && f.raw().m_F.Count() == 4 && Ring(f, 3) == Ring(tet, 3), "faces and vertex order are kept");
 
