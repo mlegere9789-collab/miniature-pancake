@@ -161,7 +161,7 @@ D8_EXTRA_TEST(Sq17SplDflowSpiral) {
 }
 
 // D8-BLENDER-GEONODE-0165 (Mesh Circle), triangle-fan fill. Vertices 6 (wired from an Integer node), Radius 3, Fill Type 2: 7 vertices (six on the circle at (3 cos(2 pi j / 6), 3 sin(2 pi j / 6), 0) and the centre), 6 triangles,
-// 12 different edges (6 rim + 6 spokes), and the total area is the regular hexagon's (n/2) r^2 sin(2 pi / n) = 3 x 9 x sqrt 3 / 2 = 23.3826859 (single precision vertices: 1e-4).
+// 12 different edges (6 rim + 6 spokes), every triangle faces +Z (counter-clockwise seen from above), and the total area is the regular hexagon's (n/2) r^2 sin(2 pi / n) = 3 x 9 x sqrt 3 / 2 = 23.3826859 (single precision vertices: 1e-4).
 D8_EXTRA_TEST(Sq17SplDflowMeshCircle) {
   auto build = [](Graph& g, bool on) {
     Node* cnt = g.Add("Integer", -300, 0);
@@ -187,6 +187,15 @@ D8_EXTRA_TEST(Sq17SplDflowMeshCircle) {
       for (int j = 0; j < 6; ++j) if (HasPoint(*m.mesh, 3 * std::cos(2 * kPi * j / 6), 3 * std::sin(2 * kPi * j / 6), 0, 1e-5)) ++hits;
       w.Num("rim points found among the vertices", hits, 6);
       w.Is("the centre vertex is there", HasPoint(*m.mesh, 0, 0, 0, 1e-5));
+      // every triangle runs counter-clockwise seen from +Z: the z of the cross product of its first two edges is positive
+      const ON_Mesh& rm = m.mesh->raw();
+      int up = 0;
+      for (int f = 0; f < rm.FaceCount(); ++f) {
+        const ON_MeshFace& q = rm.m_F[f];
+        const double ux = rm.m_V[q.vi[1]].x - rm.m_V[q.vi[0]].x, uy = rm.m_V[q.vi[1]].y - rm.m_V[q.vi[0]].y, vx = rm.m_V[q.vi[2]].x - rm.m_V[q.vi[0]].x, vy = rm.m_V[q.vi[2]].y - rm.m_V[q.vi[0]].y;
+        if (ux * vy - uy * vx > 0) ++up;
+      }
+      w.Num("triangles facing +Z", up, 6);
     }
     return w.first;
   };

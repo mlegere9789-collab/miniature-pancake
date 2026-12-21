@@ -1,0 +1,359 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:217-233"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "ee23b8a398ab720160d4483c09a66acb270e5140",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc": {
+   "seconds": 0.01,
+   "checks_ok": 58,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 9,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 224,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(2), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), -1, 10000);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 224,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(2), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 2, 10000);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: one copy [solved]: 1 copies (got 2)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 225,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Plane pl = c.PlaneIn(1);",
+   "mutated": "      Plane pl = c.PlaneIn(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: about the plane at (1,1,0), two copies: the second is turned half a turn, (0,1,0)-(-1,1,0)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 225,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Plane pl = c.PlaneIn(1);",
+   "mutated": "      Plane pl = c.PlaneIn(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: about the plane at (1,1,0), two copies: the second is turned half a turn, (0,1,0)-(-1,1,0)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 226,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double total = c.Num(3);",
+   "mutated": "      const double total = c.Num(4);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 226,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double total = c.Num(3);",
+   "mutated": "      const double total = c.Num(-3);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "mutated": "      for (int i = 1; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 3)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i * n, pl.Normal(), pl.origin)));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 229,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 0)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 229,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 0)",
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 65.9,
+  "per_mutant_wall": 6.6,
+  "per_mutant_worker_mean": 6.6,
+  "build_mean": 6.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 224,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const int n = std::clamp(c.Int(2), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), 2, 10000);",
+   "build_seconds": 6.49,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: one copy [solved]: 1 copies (got 2)",
+   "test_seconds": 0.02,
+   "seconds": 6.53
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 224,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const int n = std::clamp(c.Int(2), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(2), -1, 10000);",
+   "build_seconds": 5.85,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 225,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      Plane pl = c.PlaneIn(1);",
+   "mutated": "      Plane pl = c.PlaneIn(-1);",
+   "build_seconds": 5.74,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: about the plane at (1,1,0), two copies: the second is turned half a turn, (0,1,0)-(-1,1,0)",
+   "test_seconds": 0.02,
+   "seconds": 5.77
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 225,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      Plane pl = c.PlaneIn(1);",
+   "mutated": "      Plane pl = c.PlaneIn(2);",
+   "build_seconds": 6.7,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: about the plane at (1,1,0), two copies: the second is turned half a turn, (0,1,0)-(-1,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 6.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 226,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      const double total = c.Num(3);",
+   "mutated": "      const double total = c.Num(4);",
+   "build_seconds": 5.86,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "test_seconds": 0.01,
+   "seconds": 5.89
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 226,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      const double total = c.Num(3);",
+   "mutated": "      const double total = c.Num(-3);",
+   "build_seconds": 7.26,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "test_seconds": 0.02,
+   "seconds": 7.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "mutated": "      for (int i = 1; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "build_seconds": 6.43,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 3)",
+   "test_seconds": 0.01,
+   "seconds": 6.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i / n, pl.Normal(), pl.origin)));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(RotateXform(total * i * n, pl.Normal(), pl.origin)));",
+   "build_seconds": 6.14,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: copy 1 ends at ([1.41421356237, 1.41421356237, 0])",
+   "test_seconds": 0.01,
+   "seconds": 6.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 229,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "build_seconds": 7.18,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 0)",
+   "test_seconds": 0.02,
+   "seconds": 7.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 229,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "build_seconds": 7.92,
+   "killed_by": "extra::Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Polar Array of a curve: four copies over pi [solved]: 4 copies (got 0)",
+   "test_seconds": 0.02,
+   "seconds": 7.96
+  }
+ ]
+}

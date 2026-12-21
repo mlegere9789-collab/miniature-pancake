@@ -490,15 +490,16 @@ static bool SliderValue(const Node& n, Value& out, std::string& err) {
   if (!whole) {
     double v = n.slider_value;
     if (n.slider_decimals >= 0 && n.slider_decimals <= 15) {
-      const double k = std::pow(10.0, n.slider_decimals);
+      double k = 1.0;  // 10 ^ digits, exact in a double up to 10 ^ 22
+      for (int i = 0; i < n.slider_decimals; ++i) k *= 10.0;
       v = std::round(v * k) / k;
     }
     out = Value::Number(std::clamp(v, lo, hi));
     return true;
   }
-  const long long step = n.slider_parity == 0 ? 1 : 2;
-  const long long want = n.slider_parity == 2 ? 1 : 0;  // the remainder of an allowed number divided by the step
-  auto allowed = [&](long long q) { return step == 1 || ((q % 2) + 2) % 2 == want; };
+  const bool any_whole = n.slider_parity == 0;
+  const long long want = n.slider_parity == 2 ? 1 : 0;  // the remainder of an allowed number divided by 2
+  auto allowed = [&](long long q) { return any_whole || ((q % 2) + 2) % 2 == want; };
   const double cap = 9e18;
   const double v = std::clamp(n.slider_value, -cap, cap);
   // the smallest and the largest allowed whole numbers inside the limits
@@ -508,7 +509,7 @@ static bool SliderValue(const Node& n, Value& out, std::string& err) {
   while (!allowed(last)) --last;
   if (first > last) { err = "No whole number of the chosen kind lies between the slider limits"; return false; }
   long long best;
-  if (step == 1) best = static_cast<long long>(std::llround(v));
+  if (any_whole) best = static_cast<long long>(std::llround(v));
   else {
     // the nearest allowed number: of the two neighbours (spaced 2 apart) the nearer one; a tie goes up
     long long below = static_cast<long long>(std::floor(v));

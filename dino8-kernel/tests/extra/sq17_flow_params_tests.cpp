@@ -40,7 +40,7 @@ void Setup(Rig& r, double lo, double hi, double v, bool integer, int parity, int
 // Clauses: (1) no inputs, one output N (a number), in Params > Input; the node as added is a float slider on 0..10 at 5 with no rounding and gives 5;
 // (2) float mode gives the value kept inside the limits (the smaller and the larger of min and max, so a reversed pair works): 2.718281828 on 0..10 -> 2.718281828; 12 -> 10; -3 -> 0; the limits themselves pass (0 -> 0, 10 -> 10); 3 on the reversed pair 10..0 -> 3, 11 on 10..0 -> 10;
 // (3) rounding in float mode keeps d digits after the point, halves away from zero, and the result stays inside the limits: 3.14159 at 2 digits -> 3.14; 0.125 at 2 -> 0.13; -0.125 at 2 on -1..1 -> -0.13; 2.5 at 0 -> 3 and -2.5 at 0 -> -3 (on -5..5);
-// 7.96 at 1 -> 8; 2.5 at 0 on 0..2.5 -> 2.5 (the rounded 3 is brought back inside the limits); 1.23456789 at 6 -> 1.234568; 0 digits is a whole number kept as a number;
+// 7.96 at 1 -> 8; 2.5 at 0 on 0..2.5 -> 2.5 (the rounded 3 is brought back inside the limits); 1.23456789 at 6 -> 1.234568; 0.1234567890123456 at 15 -> 0.123456789012346 and at 14 -> 0.12345678901235 (up to 15 digits can be asked for); -7.96 at 1 -> -8; 0 digits is a whole number kept as a number;
 // (4) whole-number mode gives a whole number (kind integer): 4.4 -> 4, 4.5 -> 5, -4.5 -> -5 on -10..10, 4.6 -> 5, -4.4 -> -4; inside the whole numbers of the limits: 99 -> 10 on 0..10, -99 -> 0; limits 0.5..3.5 allow 1, 2, 3: 0 -> 1, 3.4 -> 3, 100 -> 3, 2.2 -> 2;
 // limits with no whole number inside (0.2..0.8) are flagged with no output; (5) even mode gives the nearest even whole number, a tie going up: on 0..10: 5 -> 6, 4.9 -> 4, 5.1 -> 6, 3 -> 4, 2 -> 2, 2.5 -> 2, 3.5 -> 4, 7.9 -> 8; below zero (on -10..10): -3 -> -2, -3.5 -> -4,
 // -2 -> -2, -5 -> -4; kept inside the limits: 11 -> 10, 100 -> 10, -1 on 0..10 -> 0; limits 1..9 allow 2, 4, 6, 8: 0 -> 2, 9 -> 8, 1 -> 2; limits 3..3.5 hold no even number: flagged;
@@ -74,6 +74,9 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"round 7.96 to 1", 0, 10, 7.96, false, 0, 1, 8, false},
       {"round back inside the limits", 0, 2.5, 2.5, false, 0, 0, 2.5, false},
       {"round to 6", 0, 10, 1.23456789, false, 0, 6, 1.234568, false},
+      {"round to 15", 0, 10, 0.1234567890123456, false, 0, 15, 0.123456789012346, false},
+      {"round to 14", 0, 10, 0.1234567890123456, false, 0, 14, 0.12345678901235, false},
+      {"round to 1 below zero", -10, 10, -7.96, false, 0, 1, -8, false},
       // whole numbers
       {"int 4.4", -10, 10, 4.4, true, 0, -1, 4, true},
       {"int 4.5", -10, 10, 4.5, true, 0, -1, 5, true},
