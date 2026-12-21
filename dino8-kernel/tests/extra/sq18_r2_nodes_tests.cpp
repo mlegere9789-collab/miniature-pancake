@@ -403,4 +403,47 @@ D8_EXTRA_TEST(Sq18R2ArcSedUnusableDirectionTakesTheDefault) {
   Chk(Near(a.x, 0, 1e-9) && Near(a.y, 0, 1e-9) && Near(a.z, 0, 1e-9) && Near(b.x, 10, 1e-9) && Near(b.y, 10, 1e-9) && Near(b.z, 0, 1e-9), "the arc runs from (0,0,0) to (10,10,0)");
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// D8-GH-XFORM-0016 Rectangular Array: an input that holds no number or no vector is read as its default (counts 3, 3, 1; units (1,0,0) (0,1,0) (0,0,1)).
+// Oracle: copy (i,j,k) of the origin point is i UX + j UY + k UZ, i fastest. Count Z the text "x" (no number) is the default 1: with counts (2,2) that is 4 copies
+// (0,0,0) (1,0,0) (0,1,0) (1,1,0). Unit X the text "x" is (1,0,0): counts (2,1,1) give (0,0,0) (1,0,0). Unit Y the text "x" is (0,1,0): counts (1,2,1) give (0,0,0) (0,1,0).
+D8_EXTRA_TEST(Sq18R2RectangularArrayUnusableInputsTakeTheirDefaults) {
+  {
+    Rig r("Rectangular Array");
+    r.Set(0, P(0, 0, 0)); r.Set(4, I(2)); r.Set(5, I(2)); r.Set(6, T("x"));
+    r.Solve();
+    const std::vector<Value> g = r.Items(0);
+    Chk(r.node->error.empty() && g.size() == 4 && PointIs(g[0], 0, 0, 0) && PointIs(g[1], 1, 0, 0) && PointIs(g[2], 0, 1, 0) && PointIs(g[3], 1, 1, 0), "Count Z that is no number is 1: four copies in the plane z = 0");
+  }
+  {
+    Rig r("Rectangular Array");
+    r.Set(0, P(0, 0, 0)); r.Set(1, T("x")); r.Set(4, I(2)); r.Set(5, I(1)); r.Set(6, I(1));
+    r.Solve();
+    const std::vector<Value> g = r.Items(0);
+    Chk(g.size() == 2 && PointIs(g[0], 0, 0, 0) && PointIs(g[1], 1, 0, 0), "Unit X that is no vector is (1,0,0)");
+  }
+  {
+    Rig r("Rectangular Array");
+    r.Set(0, P(0, 0, 0)); r.Set(2, T("x")); r.Set(4, I(1)); r.Set(5, I(2)); r.Set(6, I(1));
+    r.Solve();
+    const std::vector<Value> g = r.Items(0);
+    Chk(g.size() == 2 && PointIs(g[0], 0, 0, 0) && PointIs(g[1], 0, 1, 0), "Unit Y that is no vector is (0,1,0)");
+  }
+  {
+    // a Unit Z with all three components: copy k of the point (1,1,1) is (1,1,1) + k (1,2,3); counts (1,1,3) give (1,1,1) (2,3,4) (3,5,7)
+    Rig r("Rectangular Array");
+    r.Set(0, P(1, 1, 1)); r.Set(3, V(1, 2, 3)); r.Set(4, I(1)); r.Set(5, I(1)); r.Set(6, I(3));
+    r.Solve();
+    const std::vector<Value> g = r.Items(0);
+    Chk(g.size() == 3 && PointIs(g[0], 1, 1, 1) && PointIs(g[1], 2, 3, 4) && PointIs(g[2], 3, 5, 7), "a slanted Unit Z (1,2,3): the layers are (1,1,1) (2,3,4) (3,5,7)");
+  }
+  {
+    Rig r("Rectangular Array");
+    r.Set(0, P(0, 0, 0)); r.Set(3, T("x")); r.Set(4, I(1)); r.Set(5, I(1)); r.Set(6, I(2));
+    r.Solve();
+    const std::vector<Value> g = r.Items(0);
+    Chk(g.size() == 2 && PointIs(g[0], 0, 0, 0) && PointIs(g[1], 0, 0, 1), "Unit Z that is no vector is (0,0,1)");
+  }
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
