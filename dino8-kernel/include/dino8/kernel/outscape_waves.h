@@ -22,6 +22,10 @@ struct WaveSettings {
   double directionDeg = 0.0;       // the way the waves travel: 0 along +x, 90 along +y
 };
 
+// A wave setting that makes waves: a finite height above 0 and a finite wavelength above 0. Anything else is the flat sea.
+inline bool WaveIsValid(const WaveSettings& w) {
+  return std::isfinite(w.heightMetres) && w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;
+}
 // Angular frequency of a deep-water gravity wave (the dispersion relation w^2 = g k, k = 2 pi / wavelength). A wavelength that is not
 // positive and finite has no wave: 0.
 inline double WaveAngularFrequency(double wavelengthMetres) {
@@ -32,7 +36,7 @@ inline double WaveAngularFrequency(double wavelengthMetres) {
 // A pure function of position and time (nothing carried from one call to the next), so any frame of a clip can be rendered alone or in any order and
 // equals the same frame of a full run. A height of 0 or less, or a wavelength that is not positive, gives the flat surface 0.
 inline double WaveHeightAt(const WaveSettings& w, double x, double y, double timeSeconds) {
-  if (!(w.heightMetres > 0.0) || !std::isfinite(w.heightMetres) || !std::isfinite(w.wavelengthMetres) || !(w.wavelengthMetres > 0.0)) return 0.0;
+  if (!WaveIsValid(w)) return 0.0;
   const double d = w.directionDeg * (kWaveTwoPi / 360.0);
   const double k = kWaveTwoPi / w.wavelengthMetres;
   return 0.5 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);
@@ -46,7 +50,7 @@ inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && 
 // true normal of the height field.
 inline Dir3 WaterNormalWithRipple(const WaveSettings& w, double x, double y, double timeSeconds, double rippleStrength) {
   const double q = std::isfinite(rippleStrength) ? std::min(std::max(rippleStrength, 0.0), 4.0) : 0.0;
-  if (q == 0.0 || !(w.heightMetres > 0.0) || !std::isfinite(w.heightMetres) || !std::isfinite(w.wavelengthMetres) || !(w.wavelengthMetres > 0.0)) return {0.0, 0.0, 1.0};
+  if (q == 0.0 || !WaveIsValid(w)) return {0.0, 0.0, 1.0};
   const double d = w.directionDeg * (kWaveTwoPi / 360.0);
   const double k = kWaveTwoPi / w.wavelengthMetres;
   const double phase = k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds;

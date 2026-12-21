@@ -26,6 +26,8 @@ bool Near(double a, double b, double tol) { return std::fabs(a - b) <= tol; }
 bool Rel(double a, double b, double tol) { return std::fabs(a - b) <= tol * std::max(std::fabs(a), std::fabs(b)); }
 std::string S(double v) { char b[64]; std::snprintf(b, sizeof b, "%g", v); return b; }
 
+struct SkyCaseDay { double e, lux; };
+
 }  // namespace
 
 // SKY-0016. Clauses: the sky brightness is 1 with the sun on or above the horizon; below it it falls steadily (every half degree to 17.5 degrees
@@ -55,25 +57,31 @@ D8_EXTRA_TEST(Sq15OutscapeSkyBrightnessFallsThroughTwilightToDarkAtEighteenDegre
   for (const SkyCase& c : sky) Chk(Rel(os::SkyDiffuseHorizontalLux(c.e), c.lux, 1e-6), "the sky dome illuminance at " + S(c.e) + " degrees is " + S(c.lux) + " lx");
   Chk(os::SkyDiffuseHorizontalLux(-18.0) == 0.0 && os::SkyDiffuseHorizontalLux(-30.0) == 0.0, "the sky dome is dark from 18 degrees down");
   for (double e : {-1.0, -6.0, -12.0}) Chk(os::SunNormalIlluminance(e) == 0.0, "the sun gives no light at " + S(e) + " degrees");
+  const SkyCaseDay dayCases[] = {{90, 16836.98612}, {30, 14763.82866}, {5, 5827.090847}};
+  for (const SkyCaseDay& c : dayCases) Chk(Rel(os::SkyDiffuseHorizontalLux(c.e), c.lux, 1e-8), "the sky dome illuminance at " + S(c.e) + " degrees is " + S(c.lux) + " lx");
+  Chk(Rel(os::SkyDiffuseHorizontalLux(std::nan("")), 334.494395, 1e-6) && Rel(os::SkyDiffuseHorizontalLux(200.0), 16836.98612, 1e-8), "an unknown elevation counts as the horizon and one beyond the zenith as the zenith");
   Chk(os::SkyDiffuseHorizontalLux(-6.0) < os::SkyDiffuseHorizontalLux(-3.0) && os::SkyDiffuseHorizontalLux(-3.0) < os::SkyDiffuseHorizontalLux(0.0), "the sky dome illuminance falls through twilight");
 }
 
-// SKY-0011. Clauses: the direct sun illuminance is the multiplier times the unscaled value, linearly (multipliers 0, 0.25, 1, 2, 3.7 at 90, 30 and 5
-// degrees: hand values 100126.03, 75038.49 and 6737.35 lx at multiplier 1); the sky dome stays at its own value for every multiplier (16836.99,
-// 14763.83 and 5827.09 lx); a multiplier of 0 switches the sun off; negative and unknown multipliers count as 0; the sun does not move; below the
-// horizon the sun stays dark for any multiplier while the twilight sky remains.
+// SKY-0011. Clauses: the direct sun illuminance is the sun multiplier times the unscaled value, linearly, whatever the sky multiplier is (sun multipliers 0, 0.25, 1, 2, 3.7 against sky
+// multipliers 0.5 and 2.5 at 90, 30 and 5 degrees: hand values 100126.03, 75038.49 and 6737.35 lx at multiplier 1); the sky dome stays at its own multiplier times its value
+// (16836.99, 14763.83 and 5827.09 lx) for every sun multiplier; a sun multiplier of 0 switches the sun off and leaves the sky; negative and unknown sun multipliers count as 0
+// (unknown sky multipliers likewise); the sun does not move; below the horizon the sun stays dark for any multiplier while the twilight sky remains (30.8593 lx at 3 degrees down),
+// from 18 degrees down the sky is dark too; an unknown elevation gives no sun and the horizon sky.
 D8_EXTRA_TEST(Sq15OutscapeSunBrightnessMultiplierScalesTheDirectSunAndNotTheSky) {
   struct Case { double e, sun, sky; };
   const Case cases[] = {{90, 100126.0278, 16836.98612}, {30, 75038.49289, 14763.82866}, {5, 6737.349934, 5827.090847}};
   for (const Case& c : cases) {
-    for (double m : {0.0, 0.25, 1.0, 2.0, 3.7}) {
-      os::SunSkySettings s;
-      s.sunBrightness = m;
-      const os::SunSkyLight l = os::ComputeSunSkyLight(c.e, s);
-      Chk(Rel(l.sunNormalLux, m * c.sun, 1e-9) || (m == 0.0 && l.sunNormalLux == 0.0), "sun at " + S(c.e) + " degrees with multiplier " + S(m));
-      Chk(Rel(l.skyHorizontalLux, c.sky, 1e-9), "the sky is untouched by the sun multiplier " + S(m) + " at " + S(c.e) + " degrees");
-      Chk(l.sunElevationDeg == c.e, "the sun does not move");
-    }
+    for (double k : {0.5, 2.5})
+      for (double m : {0.0, 0.25, 1.0, 2.0, 3.7}) {
+        os::SunSkySettings s;
+        s.sunBrightness = m;
+        s.skyBrightness = k;
+        const os::SunSkyLight l = os::ComputeSunSkyLight(c.e, s);
+        Chk(Rel(l.sunNormalLux, m * c.sun, 1e-9) || (m == 0.0 && l.sunNormalLux == 0.0), "sun at " + S(c.e) + " degrees with multiplier " + S(m) + " and sky multiplier " + S(k));
+        Chk(Rel(l.skyHorizontalLux, k * c.sky, 1e-9), "the sky is untouched by the sun multiplier " + S(m) + " at " + S(c.e) + " degrees");
+        Chk(l.sunElevationDeg == c.e, "the sun does not move");
+      }
     os::SunSkySettings a, b;
     a.sunBrightness = 0.7; b.sunBrightness = 1.4;
     Chk(Rel(os::ComputeSunSkyLight(c.e, b).sunNormalLux, 2.0 * os::ComputeSunSkyLight(c.e, a).sunNormalLux, 1e-12), "doubling the multiplier doubles the sun at " + S(c.e) + " degrees");
@@ -83,27 +91,37 @@ D8_EXTRA_TEST(Sq15OutscapeSunBrightnessMultiplierScalesTheDirectSunAndNotTheSky)
   nan.sunBrightness = std::nan("");
   Chk(os::ComputeSunSkyLight(60.0, neg).sunNormalLux == 0.0 && os::ComputeSunSkyLight(60.0, nan).sunNormalLux == 0.0, "negative and unknown multipliers count as 0");
   Chk(os::ComputeSunSkyLight(60.0, neg).skyHorizontalLux == os::ComputeSunSkyLight(60.0, os::SunSkySettings{}).skyHorizontalLux, "and still leave the sky alone");
+  os::SunSkySettings skyNan;
+  skyNan.skyBrightness = std::nan("");
+  Chk(os::ComputeSunSkyLight(60.0, skyNan).skyHorizontalLux == 0.0 && os::ComputeSunSkyLight(60.0, skyNan).sunNormalLux == os::ComputeSunSkyLight(60.0, os::SunSkySettings{}).sunNormalLux, "an unknown sky multiplier counts as 0 and leaves the sun alone");
   os::SunSkySettings big;
   big.sunBrightness = 5.0;
   const os::SunSkyLight dusk = os::ComputeSunSkyLight(-3.0, big);
   Chk(dusk.sunNormalLux == 0.0 && Rel(dusk.skyHorizontalLux, 30.8593099, 1e-6), "below the horizon no multiplier brings the sun back and the twilight sky stays");
+  const os::SunSkyLight night = os::ComputeSunSkyLight(-20.0, big);
+  Chk(night.sunNormalLux == 0.0 && night.skyHorizontalLux == 0.0, "20 degrees down both are dark");
+  const os::SunSkyLight unk = os::ComputeSunSkyLight(std::nan(""), big);
+  Chk(unk.sunNormalLux == 0.0 && Rel(unk.skyHorizontalLux, 334.494395, 1e-6), "an unknown elevation gives no sun and the horizon sky");
 }
 
-// SKY-0018. Clauses: the sky dome illuminance is the multiplier times the unscaled value, linearly (multipliers 0, 0.25, 1, 2, 3.7 at 90, 30 and 5
-// degrees; hand values as in the sun test); the direct sun stays at its own value for every multiplier; a multiplier of 0 darkens the dome; negative
-// and unknown count as 0; the sun does not move; the multiplier also scales the twilight dome (30.8593 lx at 3 degrees down at multiplier 1).
+// SKY-0018. Clauses: the sky dome illuminance is the sky multiplier times the unscaled value, linearly, whatever the sun multiplier is (sky multipliers 0, 0.25, 1, 2, 3.7 against
+// sun multipliers 0.5 and 2.5 at 90, 30 and 5 degrees; hand values as in the sun test); the direct sun stays at its own multiplier times its value for every sky multiplier; a sky
+// multiplier of 0 darkens the dome; negative and unknown count as 0; the sun does not move; the multiplier also scales the twilight dome (30.8593 lx at 3 degrees down at multiplier
+// 1, doubled at 2) and the dome is dark from 18 degrees down at any multiplier; an unknown elevation gives the horizon dome.
 D8_EXTRA_TEST(Sq15OutscapeSkyBrightnessMultiplierScalesTheDomeAndDoesNotMoveTheSun) {
   struct Case { double e, sun, sky; };
   const Case cases[] = {{90, 100126.0278, 16836.98612}, {30, 75038.49289, 14763.82866}, {5, 6737.349934, 5827.090847}};
   for (const Case& c : cases) {
-    for (double m : {0.0, 0.25, 1.0, 2.0, 3.7}) {
-      os::SunSkySettings s;
-      s.skyBrightness = m;
-      const os::SunSkyLight l = os::ComputeSunSkyLight(c.e, s);
-      Chk(Rel(l.skyHorizontalLux, m * c.sky, 1e-9) || (m == 0.0 && l.skyHorizontalLux == 0.0), "sky at " + S(c.e) + " degrees with multiplier " + S(m));
-      Chk(Rel(l.sunNormalLux, c.sun, 1e-9), "the sun is untouched by the sky multiplier " + S(m) + " at " + S(c.e) + " degrees");
-      Chk(l.sunElevationDeg == c.e, "the sun stays where it is");
-    }
+    for (double k : {0.5, 2.5})
+      for (double m : {0.0, 0.25, 1.0, 2.0, 3.7}) {
+        os::SunSkySettings s;
+        s.skyBrightness = m;
+        s.sunBrightness = k;
+        const os::SunSkyLight l = os::ComputeSunSkyLight(c.e, s);
+        Chk(Rel(l.skyHorizontalLux, m * c.sky, 1e-9) || (m == 0.0 && l.skyHorizontalLux == 0.0), "sky at " + S(c.e) + " degrees with multiplier " + S(m) + " and sun multiplier " + S(k));
+        Chk(Rel(l.sunNormalLux, k * c.sun, 1e-9), "the sun is untouched by the sky multiplier " + S(m) + " at " + S(c.e) + " degrees");
+        Chk(l.sunElevationDeg == c.e, "the sun stays where it is");
+      }
     os::SunSkySettings a, b;
     a.skyBrightness = 0.7; b.skyBrightness = 1.4;
     Chk(Rel(os::ComputeSunSkyLight(c.e, b).skyHorizontalLux, 2.0 * os::ComputeSunSkyLight(c.e, a).skyHorizontalLux, 1e-12), "doubling the multiplier doubles the sky at " + S(c.e) + " degrees");
@@ -115,6 +133,13 @@ D8_EXTRA_TEST(Sq15OutscapeSkyBrightnessMultiplierScalesTheDomeAndDoesNotMoveTheS
   Chk(os::ComputeSunSkyLight(60.0, neg).skyHorizontalLux == 0.0 && os::ComputeSunSkyLight(60.0, nan).skyHorizontalLux == 0.0, "negative and unknown multipliers count as 0");
   Chk(Rel(os::ComputeSunSkyLight(-3.0, tw).skyHorizontalLux, 2.0 * 30.8593099, 1e-6), "the twilight dome is scaled too");
   Chk(os::ComputeSunSkyLight(60.0, neg).sunNormalLux == os::ComputeSunSkyLight(60.0, os::SunSkySettings{}).sunNormalLux, "a negative sky multiplier leaves the sun alone");
+  os::SunSkySettings sunNan;
+  sunNan.sunBrightness = std::nan("");
+  Chk(os::ComputeSunSkyLight(60.0, sunNan).sunNormalLux == 0.0 && os::ComputeSunSkyLight(60.0, sunNan).skyHorizontalLux == os::ComputeSunSkyLight(60.0, os::SunSkySettings{}).skyHorizontalLux, "an unknown sun multiplier counts as 0 and leaves the sky alone");
+  os::SunSkySettings big;
+  big.skyBrightness = 7.0;
+  Chk(os::ComputeSunSkyLight(-20.0, big).skyHorizontalLux == 0.0 && os::ComputeSunSkyLight(-18.0, big).skyHorizontalLux == 0.0, "the dome is dark from 18 degrees down at any multiplier");
+  Chk(Rel(os::ComputeSunSkyLight(std::nan(""), tw).skyHorizontalLux, 2.0 * 334.494395, 1e-6), "an unknown elevation gives the horizon dome");
 }
 
 // SKY-0014. Clauses: the Rayleigh optical depth of the air is 0.0973 at 550 nm (within 1 %, the standard-atmosphere value) and follows the inverse
@@ -185,7 +210,8 @@ D8_EXTRA_TEST(Sq15OutscapeFullCloudCoverRemovesTheSunAndLeavesTheStandardOvercas
   }
   ec *= 2.0 * kPi * (kPi / 2.0) / steps;
   Chk(Near(ec, kPi, 1e-6), "an even clear sky gives pi Lz");
-  Chk(Near(os::CloudSkyLuminance(Lz, 0.0, 7.0), Lz, 1e-9) && Near(os::CloudSkyLuminance(Lz, kPi / 2.0, -3.0), Lz, 1e-9), "cover beyond 0..1 is limited in the sky too");
+  Chk(Near(os::CloudSkyLuminance(Lz, kPi / 2.0, 7.0), Lz / 3.0, 1e-9) && Near(os::CloudSkyLuminance(Lz, kPi / 2.0, -3.0), Lz, 1e-9), "cover beyond 0..1 is limited in the sky too");
+  Chk(Near(os::CloudSkyLuminance(Lz, kPi / 2.0, std::nan("")), Lz, 1e-9), "an unknown cover counts as clear in the sky too");
 }
 
 namespace {
@@ -198,6 +224,21 @@ std::vector<char> Mask(uint32_t seed, int m, double cover) {
   return v;
 }
 size_t Count(const std::vector<char>& v) { return static_cast<size_t>(std::count(v.begin(), v.end(), 1)); }
+// The rank of a cell written out from the documented steps: n = 2^m, x = j n + i, s = seed * 0x9E3779B97F4A7C15, and three rounds r = 0, 1, 2 of
+// x = (x + (s >> (8 r + 3))) mod N, x = x * ((0x2545F491 xor ((s >> (11 + 7 r)) * 2)) or 1) mod N, x = x xor (x >> (m + 1)), with N = 4^m and m limited to 1..12.
+uint32_t RefRank(uint32_t seed, int i, int j, int m0) {
+  const int m = m0 < 1 ? 1 : (m0 > 12 ? 12 : m0);
+  const uint64_t n = 1ULL << m, N = 1ULL << (2 * m);
+  uint64_t x = (uint64_t(j) & (n - 1)) * n + (uint64_t(i) & (n - 1));
+  const uint64_t s = uint64_t(seed) * 0x9E3779B97F4A7C15ULL;
+  for (int r = 0; r < 3; ++r) {
+    x = (x + (s >> (8 * r + 3))) % N;
+    const uint64_t mulr = (0x2545F491ULL ^ ((s >> (11 + 7 * r)) * 2ULL)) | 1ULL;
+    x = (x * mulr) % N;
+    x ^= x >> (m + 1);
+  }
+  return static_cast<uint32_t>(x);
+}
 }  // namespace
 
 // CLOUDS-0001. Clauses (16 x 16 cells, N = 256): the ranks of the cells are a permutation of 0..255 for every seed tried; the covered cells number
@@ -227,6 +268,18 @@ D8_EXTRA_TEST(Sq15OutscapeCloudCoverageGrowsMonotonicallyFromClearToOvercast) {
   }
   Chk(Count(Mask(5u, 4, 7.0)) == 256 && Count(Mask(5u, 4, -2.0)) == 0 && Count(Mask(5u, 4, std::nan(""))) == 0, "cover beyond 0..1 is limited and unknown counts as clear");
   Chk(Count(Mask(9u, 2, 0.5)) == 8 && Count(Mask(9u, 6, 0.5)) == 2048, "the count is ceil(c N) on other grid sizes");
+  Chk(Count(Mask(3u, 7, 0.5)) == 8192, "and on a 128 x 128 sky");
+  for (uint32_t seed : {0u, 1u, 77u, 123456u}) {
+    bool same = true;
+    for (int j = 0; j < 16; ++j)
+      for (int i = 0; i < 16; ++i) same = same && os::CloudCellRank(seed, i, j, 4) == RefRank(seed, i, j, 4);
+    Chk(same, "the cell ranks follow the documented steps for seed " + S(seed));
+  }
+  bool limits = true;
+  for (int m : {-3, 0, 1, 2}) limits = limits && os::CloudCellRank(5u, 1, 1, m) == RefRank(5u, 1, 1, m);
+  for (int m : {12, 13, 20}) limits = limits && os::CloudCellRank(5u, 1000, 3000, m) == RefRank(5u, 1000, 3000, m);
+  Chk(limits, "the grid size is limited to 1..12");
+  Chk(os::CloudCellRank(5u, 3, 2, 1) == os::CloudCellRank(5u, 1, 0, 1) && os::CloudCellRank(5u, 4, 4, 2) == os::CloudCellRank(5u, 0, 0, 2), "cell indices wrap around the grid");
 }
 
 // CLOUDS-0003. Clauses: for seeds 1, 2, 3 and 4 the covered count is the same exactly (128 of 256 at cover 0.5, 26 at 0.1, 231 at 0.9), so the seed
@@ -241,6 +294,7 @@ D8_EXTRA_TEST(Sq15OutscapeCloudSeedChangesThePatternAndNotTheCoverage) {
     Chk(Count(masks.back()) == 128, "seed " + S(s) + " covers exactly half the cells at cover 0.5");
     Chk(Count(Mask(s, 4, 0.1)) == 26 && Count(Mask(s, 4, 0.9)) == 231, "seed " + S(s) + " keeps the counts at 0.1 and 0.9");
     Chk(Mask(s, 4, 0.5) == masks.back(), "the same seed gives the identical pattern");
+    Chk(Count(Mask(s, 4, std::nan(""))) == 0, "an unknown cover counts as clear for seed " + S(s));
   }
   for (size_t a = 0; a < masks.size(); ++a)
     for (size_t b = a + 1; b < masks.size(); ++b) {

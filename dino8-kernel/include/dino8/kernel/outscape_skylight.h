@@ -94,10 +94,11 @@ inline double CloudSkyLuminance(double zenithLuminance, double zenithAngle, doub
   const double c = std::isfinite(cover) ? std::min(std::max(cover, 0.0), 1.0) : 0.0;
   return zenithLuminance * ((1.0 - c) + c * (1.0 + 2.0 * std::cos(zenithAngle)) / 3.0);
 }
-// The sky is a square grid of 2^m x 2^m cells. Each cell gets a rank in 0 .. N - 1 (N = 4^m) from the seed, every rank used exactly once (a
-// bijection of the cell index made of odd multiplications, additions and xor-shifts modulo N), and a cell is covered when its rank is below
-// c N. So the number of covered cells is exactly ceil(c N) whatever the seed, a larger cover only adds cells to the covered set, cover 0 covers
-// none and cover 1 all, and another seed arranges the same number of cells differently. m is limited to 1..12.
+// The sky is a square grid of 2^m x 2^m cells (n = 2^m, N = 4^m, m limited to 1..12; cell indices wrap around the grid). Each cell gets a rank in 0 .. N - 1 from
+// the seed, every rank used exactly once, and a cell is covered when its rank is below c N. The rank: x = j n + i, s = seed * 0x9E3779B97F4A7C15, then three rounds
+// r = 0, 1, 2 of x = (x + (s >> (8 r + 3))) mod N, x = x * ((0x2545F491 xor ((s >> (11 + 7 r)) * 2)) or 1) mod N, x = x xor (x >> (m + 1)); each step is a bijection
+// of 0 .. N - 1 (an odd factor, an addition, an xor-shift), so the ranks are a permutation. So the number of covered cells is exactly ceil(c N) whatever the seed, a larger
+// cover only adds cells to the covered set, cover 0 covers none and cover 1 all, and another seed arranges the same number of cells differently.
 inline uint32_t CloudCellRank(uint32_t seed, int i, int j, int log2Side) {
   const int m = std::min(std::max(log2Side, 1), 12);
   const int bits = 2 * m;

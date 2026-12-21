@@ -68,6 +68,8 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceAtReferenceAndZeroTintIsIdentity) {
     Chk(o.r != c.r && o.b != c.b, "another temperature changes red and blue (" + S(k) + " K)");
     Chk(o.g == c.g, "a temperature alone leaves green alone (" + S(k) + " K)");
   }
+  const Rgb3 warm = os::ApplyWhiteBalance(c, 3000.0, 0.0), cool = os::ApplyWhiteBalance(c, 9000.0, 0.0);
+  Chk(warm.r < c.r && warm.b > c.b && cool.r > c.r && cool.b < c.b, "a warm source is corrected toward blue and a cool one toward red");
   const Rgb3 t = os::ApplyWhiteBalance(c, 6500.0, 0.25);
   Chk(t.g != c.g && t.r == c.r && t.b == c.b, "a tint alone changes only green");
   const Rgb3 nanT = os::ApplyWhiteBalance(c, std::nan(""), std::nan(""));
@@ -91,6 +93,9 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceTemperatureNeutralisesTheSource) {
   Chk(warm.r < 1.0 && warm.b > 1.0, "a warm source is corrected toward blue");
   Chk(cool.r > 1.0 && cool.b < 1.0, "a cool source is corrected toward red");
   Chk(os::WhiteBalanceGains(2500.0, 0.0).b > os::WhiteBalanceGains(4000.0, 0.0).b && os::WhiteBalanceGains(4000.0, 0.0).b > os::WhiteBalanceGains(5500.0, 0.0).b, "the blue gain grows as the source gets warmer");
+  const Rgb3 unk = os::WhiteBalanceGains(std::nan(""), 0.0);
+  Chk(unk.r == 1.0 && unk.g == 1.0 && unk.b == 1.0, "an unknown temperature gives the identity gains");
+  Chk(os::WhiteBalanceGains(4500.0, 0.5).g == std::exp2(-0.5) && os::WhiteBalanceGains(4500.0, 0.5).r == os::WhiteBalanceGains(4500.0, 0.0).r, "the temperature stage does not touch the tint's green gain");
   const Rgb3 lo = os::WhiteBalanceGains(500.0, 0.0), lo2 = os::WhiteBalanceGains(2000.0, 0.0), hi = os::WhiteBalanceGains(40000.0, 0.0), hi2 = os::WhiteBalanceGains(12000.0, 0.0);
   Chk(lo.r == lo2.r && lo.b == lo2.b, "below 2000 K counts as 2000 K");
   Chk(hi.r == hi2.r && hi.b == hi2.b, "above 12000 K counts as 12000 K");
@@ -120,8 +125,13 @@ D8_EXTRA_TEST(Sq15OutscapeTintMovesAlongGreenMagentaAxisIndependentOfTemperature
       Chk(Near(both.g, temp.g * tin.g, 1e-15), "the green gain is the tint's alone at " + S(k) + " K, tint " + S(t));
       Chk(Near(both.g, std::pow(2.0, -t), 1e-12), "the green gain is 2^-tint at " + S(k) + " K");
       if (t != 0.0) Chk(both.g != temp.g, "a non-zero tint moves the green gain");
+      const Rgb3 lit = PlanckRgbOverGreen(k), refw = PlanckRgbOverGreen(6500.0);
+      const Rgb3 o = os::ApplyWhiteBalance(lit, k, t);
+      Chk(Near((o.r / o.b) / (refw.r / refw.b), 1.0, 0.04), "the red to blue balance is still corrected at " + S(k) + " K with tint " + S(t));
     }
   }
+  const Rgb3 w3 = os::ApplyWhiteBalance(Rgb3{0.5, 0.5, 0.5}, 3000.0, 0.5);
+  Chk(w3.r < 0.5 && w3.b > 0.5 && Near(w3.g, 0.5 * std::exp2(-0.5), 1e-12), "a tinted warm correction lowers red, raises blue and scales green by the tint");
 }
 
 // EXPOSURE-0018. Clauses (k = 1 + v (1 - s), s = (max - min) / max, c' = Y + k (c - Y)): hand values for a dull colour (0.6, 0.5, 0.4) at v 0.9
@@ -275,14 +285,25 @@ D8_EXTRA_TEST(Sq15OutscapeVignetteStrengthDarkensEdgesAndZeroDoesNothing) {
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, 2.0) == os::ArtisticVignetteGain(0, 0, 5, 5, 1.0), "strength above 1 counts as 1");
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, -1.0) == 1.0, "a negative strength counts as 0");
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, std::nan("")) == 1.0, "an unknown strength counts as 0");
-  // through the stack on a flat image: pixel * gain, every channel, only that effect on
+  // applied to a flat image: pixel * gain, every channel
   std::vector<Rgb3> flat(5 * 5, Rgb3{2.0, 1.0, 0.5});
-  os::LensEffects fx;
-  fx.vignette = 0.5;
-  const std::vector<Rgb3> out = os::ApplyLensEffects(flat, 5, 5, fx);
-  Chk(Near(out[0].r, 2.0 * 0.68, 1e-12) && Near(out[0].g, 0.68, 1e-12) && Near(out[0].b, 0.34, 1e-12), "the stack darkens the corner of a flat image by 0.68");
-  Chk(out[12].r == 2.0 && out[12].g == 1.0 && out[12].b == 0.5, "the stack leaves the middle pixel alone");
-  Chk(Near(out[1 * 5 + 2].g, 0.96, 1e-12), "the stack darkens pixel (2, 1) by 0.96");
+  os::ApplyArtisticVignette(&flat, 5, 5, 0.5);
+  Chk(Near(flat[0].r, 2.0 * 0.68, 1e-12) && Near(flat[0].g, 0.68, 1e-12) && Near(flat[0].b, 0.34, 1e-12), "the corner of a flat image is darkened by 0.68 in every channel");
+  Chk(flat[12].r == 2.0 && flat[12].g == 1.0 && flat[12].b == 0.5, "the middle pixel is left alone");
+  Chk(Near(flat[1 * 5 + 2].g, 0.96, 1e-12), "pixel (2, 1) is darkened by 0.96");
+  Chk(Near(flat[4 * 5 + 4].b, 0.5 * 0.68, 1e-12) && Near(flat[4 * 5].r, 2.0 * 0.68, 1e-12) && Near(flat[2 * 5 + 4].g, 1.0 - 0.5 * 0.5 * 0.64, 1e-12), "the other corners and an edge middle");
+  std::vector<Rgb3> same(5 * 5, Rgb3{2.0, 1.0, 0.5});
+  os::ApplyArtisticVignette(&same, 5, 5, 0.0);
+  os::ApplyArtisticVignette(&same, 5, 5, -0.5);
+  bool untouched = true;
+  for (const Rgb3& p : same) untouched = untouched && p.r == 2.0 && p.g == 1.0 && p.b == 0.5;
+  Chk(untouched, "strength 0 and below leaves the image untouched");
+  std::vector<Rgb3> wrong(7, Rgb3{1.0, 1.0, 1.0});
+  os::ApplyArtisticVignette(&wrong, 5, 5, 0.5);
+  Chk(wrong[0].r == 1.0, "a buffer that does not match the size is left alone");
+  std::vector<Rgb3> wide(9 * 5, Rgb3{1.0, 1.0, 1.0});
+  os::ApplyArtisticVignette(&wide, 9, 5, 1.0);
+  Chk(Near(wide[2 * 9 + 0].r, 0.6049382716, 1e-9) && Near(wide[0 * 9 + 4].r, 0.68, 1e-12) && Near(wide[4 * 9 + 8].g, 1.0 - 0.715061728395, 1e-9), "a 9 x 5 image: edge middles and the far corner");
 }
 
 // LENS-0008. Clauses: the noise is uniform in [-1, 1) with mean 0 and variance 1/3 (over a 256 x 256 frame: mean within 5 sigma = 0.0113, variance
@@ -336,78 +357,92 @@ D8_EXTRA_TEST(Sq15OutscapeFilmGrainIsZeroMeanAndScalesWithStrength) {
   Chk(!neg, "a strength beyond 1 is limited so no value turns negative");
   Chk(os::ApplyFilmGrain(0.7, std::nan(""), 3, 4) == 0.7 && os::ApplyFilmGrain(0.7, -2.0, 3, 4) == 0.7, "an unknown or negative strength counts as 0");
   Chk(os::ApplyFilmGrain(0.0, 1.0, 3, 4) == 0.0, "black stays black");
-  // through the stack: one grain value per pixel for all channels, mean kept
+  // applied to a flat image: one grain value per pixel for all channels, mean kept
   std::vector<Rgb3> flat(64 * 64, Rgb3{1.0, 2.0, 4.0});
-  os::LensEffects fx;
-  fx.grain = 0.6;
-  fx.grainSeed = 11u;
-  const std::vector<Rgb3> out = os::ApplyLensEffects(flat, 64, 64, fx);
+  os::ApplyFilmGrainToImage(&flat, 64, 64, 0.6, 11u);
   double mr = 0, mg = 0, mb = 0;
-  bool ratios = true;
-  for (const Rgb3& p : out) {
-    mr += p.r; mg += p.g; mb += p.b;
-    ratios = ratios && Near(p.g, 2.0 * p.r, 1e-12) && Near(p.b, 4.0 * p.r, 1e-12) && p.r >= 0.4 && p.r < 1.6;
-  }
-  Chk(ratios, "the stack's grain multiplies the three channels of a pixel alike and stays within 1 +- strength");
-  Chk(std::fabs(mr / out.size() - 1.0) < 5.0 * 0.6 * std::sqrt(1.0 / 3.0 / out.size()) && std::fabs(mg / out.size() - 2.0) < 0.05 && std::fabs(mb / out.size() - 4.0) < 0.1, "the stack keeps the average brightness");
+  bool ratios = true, perPixel = true;
+  for (int y = 0; y < 64; ++y)
+    for (int x = 0; x < 64; ++x) {
+      const Rgb3& p = flat[y * 64 + x];
+      mr += p.r; mg += p.g; mb += p.b;
+      ratios = ratios && Near(p.g, 2.0 * p.r, 1e-12) && Near(p.b, 4.0 * p.r, 1e-12) && p.r >= 0.4 && p.r < 1.6;
+      perPixel = perPixel && p.r == os::ApplyFilmGrain(1.0, 0.6, x, y, 11u);
+    }
+  Chk(ratios, "the grain multiplies the three channels of a pixel alike and stays within 1 +- strength");
+  Chk(perPixel, "the grain of a pixel is the noise of its own position and the seed");
+  Chk(std::fabs(mr / flat.size() - 1.0) < 5.0 * 0.6 * std::sqrt(1.0 / 3.0 / flat.size()) && std::fabs(mg / flat.size() - 2.0) < 0.05 && std::fabs(mb / flat.size() - 4.0) < 0.1, "the average brightness is kept");
+  std::vector<Rgb3> off(16 * 16, Rgb3{1.0, 2.0, 4.0});
+  os::ApplyFilmGrainToImage(&off, 16, 16, 0.0, 11u);
+  os::ApplyFilmGrainToImage(&off, 16, 16, -0.5, 11u);
+  bool untouched = true;
+  for (const Rgb3& p : off) untouched = untouched && p.r == 1.0 && p.g == 2.0 && p.b == 4.0;
+  Chk(untouched, "strength 0 and below leaves the image untouched");
+  std::vector<Rgb3> wrong(7, Rgb3{1.0, 1.0, 1.0});
+  os::ApplyFilmGrainToImage(&wrong, 16, 16, 0.5, 1u);
+  Chk(wrong[0].r == 1.0, "a buffer that does not match the size is left alone");
+  std::vector<Rgb3> seeded(16 * 16, Rgb3{1.0, 1.0, 1.0}), seeded2(16 * 16, Rgb3{1.0, 1.0, 1.0});
+  os::ApplyFilmGrainToImage(&seeded, 16, 16, 0.5, 1u);
+  os::ApplyFilmGrainToImage(&seeded2, 16, 16, 0.5, 2u);
+  Chk(seeded[5].r != seeded2[5].r || seeded[77].r != seeded2[77].r, "the seed of the image grain changes the grain");
 }
 
-// LENS-0006. Clauses (a = strength, red read from c + (p - c) / (1 + a), blue from c + (p - c) / (1 - a), c the frame middle, green unchanged):
-// on a ramp image whose every channel equals the x coordinate of the pixel centre (9 x 7, a = 0.1) the output red is 4.5 + (x - 4) / 1.1,
-// blue 4.5 + (x - 4) / 0.9 limited to the first and last centre (0.5 and 8.5), green is x + 0.5, so right of the middle red is below green and blue
-// above it (red moves outward, blue inward), and left of it the reverse; the middle pixel is unchanged in all channels; a vertical ramp gives
-// the same along y; a diagonal ramp x + y is shifted along both axes; the opposite strength swaps red and blue; strength 0 changes nothing;
-// the strength is limited to +-0.2.
+// LENS-0006. Clauses (a = strength, red read from c + (p - c) / (1 + a), blue from c + (p - c) / (1 - a), c the frame middle, green unchanged): on a ramp image
+// whose red, green and blue channels are 1, 2 and 3 times the x coordinate of the pixel centre (9 x 7, a = 0.1) the output red is 4.5 + (x - 4) / 1.1, blue 3 (4.5 + (x - 4) / 0.9)
+// limited to the first and last centre (0.5 and 8.5, so 3 times those), green is 2 (x + 0.5), so right of the middle red (per unit) is below green and blue above it
+// (red moves outward, blue inward), and left of it the reverse; each channel reads from its own plane; the middle pixel is unchanged in all channels; a vertical ramp gives
+// the same along y; a diagonal ramp x + y is shifted along both axes; the opposite strength swaps red and blue; strength 0 changes nothing; the strength is limited to +-0.2
+// (5 counts as 0.2 and -5 as -0.2); a buffer that does not match the size is returned as it is.
 D8_EXTRA_TEST(Sq15OutscapeChromaticAberrationShiftsRedAndBlueOppositelyAndNotAtTheCentre) {
   const int w = 9, h = 7;
   std::vector<Rgb3> ramp(w * h);
   for (int y = 0; y < h; ++y)
-    for (int x = 0; x < w; ++x) ramp[y * w + x] = {x + 0.5, x + 0.5, x + 0.5};
-  os::LensEffects fx;
-  fx.chromaticAberration = 0.1;
-  const std::vector<Rgb3> out = os::ApplyLensEffects(ramp, w, h, fx);
+    for (int x = 0; x < w; ++x) ramp[y * w + x] = {1.0 * (x + 0.5), 2.0 * (x + 0.5), 3.0 * (x + 0.5)};
+  const std::vector<Rgb3> out = os::ApplyChromaticAberration(ramp, w, h, 0.1);
   for (int y = 0; y < h; ++y)
     for (int x = 0; x < w; ++x) {
       const Rgb3& p = out[y * w + x];
-      const double red = 4.5 + (x - 4.0) / 1.1, blue = std::min(8.5, std::max(0.5, 4.5 + (x - 4.0) / 0.9));
-      Chk(Near(p.r, std::min(8.5, std::max(0.5, red)), 1e-9), "red at (" + S(x) + ", " + S(y) + ")");
-      Chk(Near(p.b, blue, 1e-9), "blue at (" + S(x) + ", " + S(y) + ")");
-      Chk(p.g == x + 0.5, "green is unchanged at (" + S(x) + ", " + S(y) + ")");
-      if (x > 4) Chk(p.r < p.g && p.b > p.g - 1e-12, "right of the middle red is pulled in and blue pushed out at x " + S(x));
-      if (x < 4) Chk(p.r > p.g && p.b < p.g + 1e-12, "left of the middle red is pulled in and blue pushed out at x " + S(x));
+      const double red = 4.5 + (x - 4.0) / 1.1, blue = 4.5 + (x - 4.0) / 0.9;
+      Chk(Near(p.r, 1.0 * std::min(8.5, std::max(0.5, red)), 1e-9), "red at (" + S(x) + ", " + S(y) + ")");
+      Chk(Near(p.b, 3.0 * std::min(8.5, std::max(0.5, blue)), 1e-9), "blue at (" + S(x) + ", " + S(y) + ")");
+      Chk(p.g == 2.0 * (x + 0.5), "green is unchanged at (" + S(x) + ", " + S(y) + ")");
+      if (x > 4) Chk(p.r < 0.5 * p.g && p.b > 1.5 * p.g - 1e-12, "right of the middle red is pulled in and blue pushed out at x " + S(x));
+      if (x < 4) Chk(p.r > 0.5 * p.g && p.b < 1.5 * p.g + 1e-12, "left of the middle red is pulled in and blue pushed out at x " + S(x));
     }
   const Rgb3& mid = out[3 * w + 4];
-  Chk(mid.r == 4.5 && mid.g == 4.5 && mid.b == 4.5, "no shift at the middle of the frame");
-  Chk(out[3 * w + 8].b == 8.5 && out[3 * w + 0].b == 0.5, "blue is limited to the edge values");
+  Chk(mid.r == 4.5 && mid.g == 9.0 && mid.b == 13.5, "no shift at the middle of the frame");
+  Chk(out[3 * w + 8].b == 25.5 && out[3 * w + 0].b == 1.5, "blue is limited to the edge values");
   // vertical ramp
   std::vector<Rgb3> vr(w * h);
   for (int y = 0; y < h; ++y)
-    for (int x = 0; x < w; ++x) vr[y * w + x] = {y + 0.5, y + 0.5, y + 0.5};
-  const std::vector<Rgb3> vo = os::ApplyLensEffects(vr, w, h, fx);
+    for (int x = 0; x < w; ++x) vr[y * w + x] = {1.0 * (y + 0.5), 2.0 * (y + 0.5), 3.0 * (y + 0.5)};
+  const std::vector<Rgb3> vo = os::ApplyChromaticAberration(vr, w, h, 0.1);
   for (int y = 0; y < h; ++y) {
-    const double red = 3.5 + (y - 3.0) / 1.1, blue = std::min(6.5, std::max(0.5, 3.5 + (y - 3.0) / 0.9));
-    Chk(Near(vo[y * w + 4].r, std::min(6.5, std::max(0.5, red)), 1e-9) && Near(vo[y * w + 4].b, blue, 1e-9), "the vertical ramp is shifted the same way at y " + S(y));
+    const double red = 3.5 + (y - 3.0) / 1.1, blue = 3.5 + (y - 3.0) / 0.9;
+    Chk(Near(vo[y * w + 4].r, std::min(6.5, std::max(0.5, red)), 1e-9) && Near(vo[y * w + 4].b, 3.0 * std::min(6.5, std::max(0.5, blue)), 1e-9) && vo[y * w + 4].g == 2.0 * (y + 0.5), "the vertical ramp is shifted the same way at y " + S(y));
   }
   // diagonal ramp x + y at an interior pixel (6, 5): red at (4.5 + 2/1.1, 3.5 + 2/1.1), value sum of the two coordinates; bilinear of a linear ramp is exact
   std::vector<Rgb3> dr(w * h);
   for (int y = 0; y < h; ++y)
     for (int x = 0; x < w; ++x) dr[y * w + x] = {x + y + 1.0, 0.0, x + y + 1.0};
-  const std::vector<Rgb3> dout = os::ApplyLensEffects(dr, w, h, fx);
+  const std::vector<Rgb3> dout = os::ApplyChromaticAberration(dr, w, h, 0.1);
   Chk(Near(dout[5 * w + 6].r, (4.5 + 2.0 / 1.1) + (3.5 + 2.0 / 1.1), 1e-9), "red of a diagonal ramp reads the point shifted along both axes");
   Chk(Near(dout[5 * w + 6].b, (4.5 + 2.0 / 0.9) + (3.5 + 2.0 / 0.9), 1e-9), "blue of a diagonal ramp reads the point shifted along both axes");
   // opposite strength swaps the roles
-  fx.chromaticAberration = -0.1;
-  const std::vector<Rgb3> neg = os::ApplyLensEffects(ramp, w, h, fx);
-  Chk(Near(neg[3 * w + 7].r, 4.5 + 3.0 / 0.9, 1e-9) && Near(neg[3 * w + 7].b, 4.5 + 3.0 / 1.1, 1e-9), "a negative strength swaps red and blue");
+  const std::vector<Rgb3> neg = os::ApplyChromaticAberration(ramp, w, h, -0.1);
+  Chk(Near(neg[3 * w + 7].r, 4.5 + 3.0 / 0.9, 1e-9) && Near(neg[3 * w + 7].b, 3.0 * (4.5 + 3.0 / 1.1), 1e-9), "a negative strength swaps red and blue");
   // strength 0 and the limit
-  fx.chromaticAberration = 0.0;
-  const std::vector<Rgb3> none = os::ApplyLensEffects(ramp, w, h, fx);
+  const std::vector<Rgb3> none = os::ApplyChromaticAberration(ramp, w, h, 0.0);
   bool same = true;
   for (size_t i = 0; i < ramp.size(); ++i) same = same && none[i].r == ramp[i].r && none[i].g == ramp[i].g && none[i].b == ramp[i].b;
   Chk(same, "strength 0 changes nothing");
-  fx.chromaticAberration = 5.0;
-  const std::vector<Rgb3> big = os::ApplyLensEffects(ramp, w, h, fx);
-  Chk(Near(big[3 * w + 6].r, 4.5 + 2.0 / 1.2, 1e-9) && Near(big[3 * w + 6].b, 4.5 + 2.0 / 0.8, 1e-9), "the strength is limited to 0.2");
+  const std::vector<Rgb3> big = os::ApplyChromaticAberration(ramp, w, h, 5.0), bigNeg = os::ApplyChromaticAberration(ramp, w, h, -5.0);
+  Chk(Near(big[3 * w + 6].r, 4.5 + 2.0 / 1.2, 1e-9) && Near(big[3 * w + 6].b, 3.0 * (4.5 + 2.0 / 0.8), 1e-9), "the strength is limited to 0.2");
+  Chk(Near(bigNeg[3 * w + 6].r, 4.5 + 2.0 / 0.8, 1e-9) && Near(bigNeg[3 * w + 6].b, 3.0 * (4.5 + 2.0 / 1.2), 1e-9), "and to -0.2");
+  const std::vector<Rgb3> nanS = os::ApplyChromaticAberration(ramp, w, h, std::nan(""));
+  Chk(nanS[3 * w + 6].r == ramp[3 * w + 6].r && nanS[3 * w + 6].b == ramp[3 * w + 6].b, "an unknown strength counts as 0");
+  const std::vector<Rgb3> mism = os::ApplyChromaticAberration(std::vector<Rgb3>(10, Rgb3{1, 2, 3}), w, h, 0.1);
+  Chk(mism.size() == 10 && mism[3].r == 1.0 && mism[3].b == 3.0, "a buffer that does not match the size is returned as it is");
   // the sampling positions themselves
   const os::ChromaSource s0 = os::ChromaticAberrationSource(4, 3, w, h, 0.15);
   Chk(s0.rx == 4.5 && s0.ry == 3.5 && s0.bx == 4.5 && s0.by == 3.5, "the middle pixel reads its own centre");
@@ -435,7 +470,7 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
   os::LensEffects off;
   Chk(equal(os::ApplyLensEffects(img, w, h, off), img), "every effect off returns the plain image");
   os::LensEffects off2;
-  off2.bloomIntensity = 0.0; off2.bloomThreshold = 0.1; off2.bloomRadiusFractionOfHeight = 0.3; off2.grainSeed = 99u; off2.vignette = -0.5; off2.grain = -1.0; off2.chromaticAberration = 0.0;
+  off2.bloomIntensity = -0.5; off2.bloomThreshold = 0.1; off2.bloomRadiusFractionOfHeight = 0.3; off2.grainSeed = 99u; off2.vignette = -0.5; off2.grain = -1.0; off2.chromaticAberration = 0.0;
   Chk(equal(os::ApplyLensEffects(img, w, h, off2), img), "off effects that carry other settings still change nothing");
   Chk(equal(os::ApplyLensEffects(img, w + 1, h, os::LensEffects{0.5, 1.0, 0.1, 0.1, 0.5, 0.5, 1u}), img), "a size that does not match the buffer returns the image as it is");
   // bloom
@@ -487,4 +522,35 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
   bool greenSame = true;
   for (size_t i = 0; i < img.size(); ++i) greenSame = greenSame && oc[i].g == img[i].g;
   Chk(!equal(oc, img) && greenSame, "the aberration on its own changes red and blue and not green");
+  // all four on: the fixed order bloom, aberration, vignette, grain (written out here from the single-effect functions), and not another order
+  os::LensEffects all;
+  all.bloomIntensity = 0.5; all.bloomThreshold = 1.0; all.bloomRadiusFractionOfHeight = 0.25; all.chromaticAberration = 0.1; all.vignette = 0.4; all.grain = 0.3; all.grainSeed = 5u;
+  const int W2 = 16, H2 = 16;
+  std::vector<Rgb3> src(W2 * H2);
+  for (int y = 0; y < H2; ++y)
+    for (int x = 0; x < W2; ++x) src[y * W2 + x] = {0.5 + 0.1 * x, 0.4 + 0.05 * y, 0.3 + 0.02 * (x + y)};
+  src[3 * W2 + 12] = {6.0, 5.0, 4.0};
+  const std::vector<Rgb3> both = os::ApplyLensEffects(src, W2, H2, all);
+  std::vector<Rgb3> ref = src;
+  os::ApplyBloomToImage(&ref, W2, H2, 1.0, 0.5, 0.25);
+  ref = os::ApplyChromaticAberration(ref, W2, H2, 0.1);
+  os::ApplyArtisticVignette(&ref, W2, H2, 0.4);
+  os::ApplyFilmGrainToImage(&ref, W2, H2, 0.3, 5u);
+  Chk(equal(both, ref), "with all four effects on the stack equals bloom, aberration, vignette, grain in that order");
+  std::vector<Rgb3> other = src;
+  os::ApplyArtisticVignette(&other, W2, H2, 0.4);
+  os::ApplyBloomToImage(&other, W2, H2, 1.0, 0.5, 0.25);
+  other = os::ApplyChromaticAberration(other, W2, H2, 0.1);
+  os::ApplyFilmGrainToImage(&other, W2, H2, 0.3, 5u);
+  double worst = 0;
+  for (size_t i = 0; i < ref.size(); ++i) worst = std::max(worst, std::fabs(ref[i].r - other[i].r));
+  Chk(worst > 1e-3, "a different order gives a different image (vignette before bloom differs by " + S(worst) + ")");
+  std::vector<Rgb3> other2 = src;
+  os::ApplyBloomToImage(&other2, W2, H2, 1.0, 0.5, 0.25);
+  os::ApplyFilmGrainToImage(&other2, W2, H2, 0.3, 5u);
+  other2 = os::ApplyChromaticAberration(other2, W2, H2, 0.1);
+  os::ApplyArtisticVignette(&other2, W2, H2, 0.4);
+  double worst2 = 0;
+  for (size_t i = 0; i < ref.size(); ++i) worst2 = std::max(worst2, std::fabs(ref[i].r - other2[i].r));
+  Chk(worst2 > 1e-3, "grain before the aberration differs from grain last (" + S(worst2) + ")");
 }

@@ -43,6 +43,12 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteModeReplacesEveryMaterialAndKeepsTheLighting) {
   Chk(Near(w1.r, 127.32395447, 1e-6) && Near(w2.g, 509.29581790, 1e-6), "the white pixel follows the irradiance");
   Chk(w0.r == 0.0 && w0.g == 0.0 && w0.b == 0.0, "no light, no pixel");
   Chk(Near(os::LambertRadiance(os::Rgb3{1.0, 0.5, 0.25}, 3.14159265358979323846).g, 0.5, 1e-12), "Lambert radiance is a E / pi");
+  white.strength = 0.0;
+  const os::Rgb3 m0 = os::StyledPixel(white, os::Rgb3{0.5, 0.2, 0.1}, 1000.0);
+  Chk(m0.r == r.r && m0.g == r.g && m0.b == r.b, "white mode at strength 0 is the realistic image (the strength is a blend, 0 is realistic)");
+  white.strength = 0.5;
+  const os::Rgb3 mh = os::StyledPixel(white, os::Rgb3{0.5, 0.2, 0.1}, 1000.0);
+  Chk(Near(mh.r, 0.5 * (159.15494309 + 254.64790895), 1e-6) && Near(mh.g, 0.5 * (63.66197724 + 254.64790895), 1e-6), "white mode at strength 0.5 is the mean of realistic and white, lit the same");
 }
 
 // STYLES-0007. Clauses (material (0.5, 0.2, 0.1), irradiance 1000, white style): strength 0 is the realistic pixel exactly; 1 is the full white pixel; 0.25 gives 0.75 realistic
@@ -108,6 +114,7 @@ D8_EXTRA_TEST(Sq15OutscapeDepthViewMapsDistanceToGrey) {
     pd = a; pl = b;
   }
   Chk(os::DepthViewGrey(5.0, 11.0, 11.0, true) == 0.0 && os::DepthViewGrey(5.0, 11.0, 1.0, true) == 0.0, "an empty or reversed range gives 0");
+  Chk(os::DepthViewGrey(11.0, 11.0, 11.0, true) == 0.0 && os::DepthViewGrey(11.0, 11.0, 11.0, false) == 0.0 && os::DepthViewGrey(11.0, 1.0, 1.0, false) == 0.0, "an empty range gives 0 also at its own distance");
   Chk(os::DepthViewGrey(std::nan(""), 1.0, 11.0, true) == 0.0 && os::DepthViewGrey(5.0, std::nan(""), 11.0, true) == 0.0 && os::DepthViewGrey(5.0, 1.0, std::nan(""), false) == 0.0, "unknown values give 0");
   Chk(Near(os::DepthViewGrey(40.0, 20.0, 100.0, true), 0.25, 1e-15), "another range: 40 in 20..100 is 0.25");
 }

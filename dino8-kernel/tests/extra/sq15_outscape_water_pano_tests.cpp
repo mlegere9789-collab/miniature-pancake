@@ -123,12 +123,24 @@ D8_EXTRA_TEST(Sq15OutscapeWavePhaseIsAPureFunctionOfTime) {
     }
   Chk(os::ClipFrameTimeSeconds(12, 24.0) == 0.5 && os::ClipFrameTimeSeconds(90, 30.0) == 3.0 && os::ClipFrameTimeSeconds(0, 60.0) == 0.0, "the frame time is frame / fps");
   Chk(os::ClipFrameTimeSeconds(10, 0.0) == 0.0 && os::ClipFrameTimeSeconds(10, -24.0) == 0.0, "a clip rate that is not positive gives time 0");
-  const os::Dir3 a = os::WaterNormalWithRipple(w, 0.4, 1.3, 2.0, 1.0);
-  (void)os::WaterNormalWithRipple(w, 0.4, 1.3, 9.0, 1.0);
-  const os::Dir3 b = os::WaterNormalWithRipple(w, 0.4, 1.3, 2.0, 1.0);
-  Chk(a.x == b.x && a.y == b.y && a.z == b.z, "the normal at a time does not depend on earlier calls");
-  const os::Dir3 c = os::WaterNormalWithRipple(w, 0.4, 1.3, 2.3, 1.0);
-  Chk(c.x != a.x || c.y != a.y, "the normal changes with time");
+  Chk(os::WaveAngularFrequency(0.0) == 0.0 && os::WaveAngularFrequency(-3.0) == 0.0 && os::WaveAngularFrequency(std::nan("")) == 0.0 && os::WaveAngularFrequency(1.0 / 0.0) == 0.0, "no wave without a positive finite wavelength");
+  Chk(Near(os::WaveAngularFrequency(1.7), std::sqrt(9.80665 * 2.0 * kPi / 1.7), 1e-12), "the dispersion relation w = sqrt(g k)");
+  os::WaveSettings bad = w;
+  bad.wavelengthMetres = 0.0;
+  Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "no wavelength: flat at any time");
+  bad = w;
+  bad.heightMetres = -0.3;
+  Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "negative height: flat at any time");
+  bad = w;
+  bad.heightMetres = std::nan("");
+  Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "unknown height: flat at any time");
+  bad = w;
+  bad.wavelengthMetres = 1.0 / 0.0;
+  Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "infinite wavelength: flat at any time");
+  // a later frame rendered after an earlier one equals the same frame rendered first (no state is carried)
+  const double late = os::WaveHeightAt(w, 0.4, 1.3, os::ClipFrameTimeSeconds(1000, 24.0));
+  (void)os::WaveHeightAt(w, 0.4, 1.3, 0.0);
+  Chk(os::WaveHeightAt(w, 0.4, 1.3, os::ClipFrameTimeSeconds(1000, 24.0)) == late && late == forward[5 * 9 + 1 * 3 + 1], "frame 1000 rendered again after frame 0 is the same");
 }
 
 // WATER-0003. Clauses (waves of height 0.2 and wavelength 2 pi, so A = 0.1 and k = 1; at x = 0, t = 0 the slope is 0.1): strength 1 gives the normal
@@ -173,6 +185,23 @@ D8_EXTRA_TEST(Sq15OutscapeRippleStrengthScalesTheNormalTiltAndZeroIsAFlatMirror)
   Chk(big.x == cap.x && big.z == cap.z, "a strength above 4 counts as 4");
   const os::Dir3 neg = os::WaterNormalWithRipple(w, 0.0, 0.0, 0.0, -2.0), nan = os::WaterNormalWithRipple(w, 0.0, 0.0, 0.0, std::nan(""));
   Chk(neg.x == 0.0 && neg.z == 1.0 && nan.x == 0.0 && nan.z == 1.0, "a negative or unknown strength counts as 0");
+  const double halfPeriod = kPi / std::sqrt(9.80665);  // w t = pi: the phase at x = 0 is -pi, cos = -1, the slope -0.1
+  const os::Dir3 later = os::WaterNormalWithRipple(w, 0.0, 0.0, halfPeriod, 1.0), quarter = os::WaterNormalWithRipple(w, 0.0, 0.0, halfPeriod / 2.0, 2.0);
+  Chk(Near(later.x, 0.09950371902099893, 1e-9) && Near(later.z, 0.9950371902099893, 1e-9), "half a period later the normal tilts the other way");
+  Chk(Near(quarter.x, 0.0, 1e-9) && Near(quarter.z, 1.0, 1e-9), "a quarter period later the slope is zero at x = 0");
+  os::WaveSettings bad = w;
+  bad.wavelengthMetres = 0.0;
+  const os::Dir3 b0 = os::WaterNormalWithRipple(bad, 0.3, 0.2, 0.7, 1.0);
+  bad = w;
+  bad.wavelengthMetres = -2.0;
+  const os::Dir3 b1 = os::WaterNormalWithRipple(bad, 0.3, 0.2, 0.7, 1.0);
+  bad = w;
+  bad.heightMetres = -0.2;
+  const os::Dir3 b2 = os::WaterNormalWithRipple(bad, 0.3, 0.2, 0.7, 1.0);
+  bad = w;
+  bad.heightMetres = std::nan("");
+  const os::Dir3 b3 = os::WaterNormalWithRipple(bad, 0.3, 0.2, 0.7, 1.0);
+  Chk(b0.x == 0.0 && b0.z == 1.0 && b1.x == 0.0 && b1.z == 1.0 && b2.x == 0.0 && b2.z == 1.0 && b3.x == 0.0 && b3.z == 1.0, "no wavelength, a negative wavelength or height and an unknown height all give the flat normal");
   const os::Dir3 slopeless = os::WaterNormalWithRipple(w, kPi / 2.0, 0.0, 0.0, 3.0);
   Chk(Near(slopeless.x, 0.0, 1e-12) && Near(slopeless.z, 1.0, 1e-12), "the normal is flat at the crest where the slope is zero");
   os::WaveSettings up = w;
@@ -223,6 +252,8 @@ D8_EXTRA_TEST(Sq15OutscapeStereoPanoramaHoldsTwoEyesStackedOrSideBySide) {
   Chk(st.width == 4096 && st.height == 4096 && st.leftX == 0 && st.leftY == 0 && st.rightX == 0 && st.rightY == 2048 && st.eyeWidth == 4096 && st.eyeHeight == 2048, "stacked layout");
   const os::StereoPanoImage sb = os::StereoPanoLayoutFor(os::StereoLayout::SideBySide, 4096, 2048);
   Chk(sb.width == 8192 && sb.height == 2048 && sb.leftX == 0 && sb.leftY == 0 && sb.rightX == 4096 && sb.rightY == 0 && sb.eyeWidth == 4096 && sb.eyeHeight == 2048, "side by side layout");
+  const os::StereoPanoImage tiny = os::StereoPanoLayoutFor(os::StereoLayout::Stacked, 1, 1), tiny2 = os::StereoPanoLayoutFor(os::StereoLayout::SideBySide, 1, 1);
+  Chk(tiny.width == 1 && tiny.height == 2 && tiny.rightY == 1 && tiny2.width == 2 && tiny2.height == 1 && tiny2.rightX == 1, "one pixel eyes are laid out too");
   const os::StereoPanoImage bad = os::StereoPanoLayoutFor(os::StereoLayout::Stacked, 0, 2048), bad2 = os::StereoPanoLayoutFor(os::StereoLayout::SideBySide, 4096, -1);
   Chk(bad.width == 0 && bad.height == 0 && bad.eyeWidth == 0 && bad2.width == 0 && bad2.rightX == 0, "a size below 1 gives an empty layout");
   const double sep = 0.064;

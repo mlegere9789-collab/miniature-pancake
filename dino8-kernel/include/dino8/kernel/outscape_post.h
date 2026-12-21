@@ -155,6 +155,63 @@ inline double SampleChannelBilinear(const std::vector<double>& plane, int w, int
   return a * (1.0 - ty) + b * ty;
 }
 
+// The artistic vignette applied to a scene-linear image (row-major, w x h): every pixel (all three channels) times ArtisticVignetteGain. Strength 0 or less leaves the
+// image untouched.
+inline void ApplyArtisticVignette(std::vector<Rgb3>* image, int w, int h, double strength) {
+  if (!image || w < 1 || h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength > 0.0)) return;
+  for (int y = 0; y < h; ++y)
+    for (int x = 0; x < w; ++x) {
+      const double g = ArtisticVignetteGain(x, y, w, h, strength);
+      Rgb3& p = (*image)[static_cast<size_t>(y) * w + x];
+      p = {p.r * g, p.g * g, p.b * g};
+    }
+}
+// The film grain applied to a scene-linear image: the three channels of a pixel get the same grain (the noise of that pixel position). Strength 0 or less leaves the
+// image untouched.
+inline void ApplyFilmGrainToImage(std::vector<Rgb3>* image, int w, int h, double strength, uint32_t seed) {
+  if (!image || w < 1 || h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength > 0.0)) return;
+  for (int y = 0; y < h; ++y)
+    for (int x = 0; x < w; ++x) {
+      Rgb3& p = (*image)[static_cast<size_t>(y) * w + x];
+      p = {ApplyFilmGrain(p.r, strength, x, y, seed), ApplyFilmGrain(p.g, strength, x, y, seed), ApplyFilmGrain(p.b, strength, x, y, seed)};
+    }
+}
+// The chromatic aberration applied to a scene-linear image: red and blue of every pixel are read (bilinearly) from the positions ChromaticAberrationSource gives, green
+// stays. A strength of 0 returns the image as it is.
+inline std::vector<Rgb3> ApplyChromaticAberration(const std::vector<Rgb3>& image, int w, int h, double strength) {
+  std::vector<Rgb3> out = image;
+  const size_t n = image.size();
+  if (w < 1 || h < 1 || n != static_cast<size_t>(w) * static_cast<size_t>(h) || strength == 0.0) return out;
+  std::vector<double> rp(n), bp(n);
+  for (size_t i = 0; i < n; ++i) { rp[i] = image[i].r; bp[i] = image[i].b; }
+  for (int y = 0; y < h; ++y)
+    for (int x = 0; x < w; ++x) {
+      const ChromaSource s = ChromaticAberrationSource(x, y, w, h, strength);
+      Rgb3& p = out[static_cast<size_t>(y) * w + x];
+      p.r = SampleChannelBilinear(rp, w, h, s.rx, s.ry);
+      p.b = SampleChannelBilinear(bp, w, h, s.bx, s.by);
+    }
+  return out;
+}
+// Bloom on the three channels of a scene-linear image, the glow reaching radiusFractionOfHeight x h pixels (so its size follows the image height; a radius of 0 adds the
+// glow in place) and starting above `threshold`, scaled by `intensity` (0 or less: nothing).
+inline void ApplyBloomToImage(std::vector<Rgb3>* image, int w, int h, double threshold, double intensity, double radiusFractionOfHeight) {
+  if (!image || w < 1 || h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(intensity > 0.0)) return;
+  const size_t n = image->size();
+  std::vector<double> pl[3];
+  for (int c = 0; c < 3; ++c) pl[c].resize(n);
+  for (size_t i = 0; i < n; ++i) { pl[0][i] = (*image)[i].r; pl[1][i] = (*image)[i].g; pl[2][i] = (*image)[i].b; }
+  const double radius = radiusFractionOfHeight * h;
+  for (int c = 0; c < 3; ++c) {
+    if (!(radius > 0.0)) {
+      for (double& v : pl[c]) v += intensity * std::max(v - threshold, 0.0);
+    } else {
+      BloomAdd(pl[c], w, h, threshold, radius / 3.0, static_cast<int>(std::ceil(radius)), intensity);
+    }
+  }
+  for (size_t i = 0; i < n; ++i) (*image)[i] = {pl[0][i], pl[1][i], pl[2][i]};
+}
+
 // The lens effects of one frame. Every strength 0 (or intensity 0) means that effect is off.
 struct LensEffects {
   double bloomIntensity = 0.0, bloomThreshold = 1.0, bloomRadiusFractionOfHeight = 0.02;
@@ -163,53 +220,15 @@ struct LensEffects {
   double grain = 0.0;
   uint32_t grainSeed = 0u;
 };
-// The effects applied to a scene-linear image (row-major pixels, w x h) in this fixed order: bloom (per channel, the glow reaching
-// bloomRadiusFractionOfHeight x h pixels, so the size follows the image height), chromatic aberration, vignette, grain. An image with
-// every effect off is returned bit for bit as it is.
+// The effects applied to a scene-linear image (row-major pixels, w x h) in this fixed order: bloom, chromatic aberration, vignette, grain. An image with every effect
+// off is returned bit for bit as it is, and so is one whose size does not match its buffer.
 inline std::vector<Rgb3> ApplyLensEffects(const std::vector<Rgb3>& image, int w, int h, const LensEffects& fx) {
   std::vector<Rgb3> out = image;
   if (w < 1 || h < 1 || out.size() != static_cast<size_t>(w) * static_cast<size_t>(h)) return out;
-  const size_t n = out.size();
-  if (fx.bloomIntensity > 0.0) {
-    std::vector<double> pl[3];
-    for (int c = 0; c < 3; ++c) pl[c].resize(n);
-    for (size_t i = 0; i < n; ++i) { pl[0][i] = out[i].r; pl[1][i] = out[i].g; pl[2][i] = out[i].b; }
-    const double radius = fx.bloomRadiusFractionOfHeight * h;
-    for (int c = 0; c < 3; ++c) {
-      if (!(radius > 0.0)) {
-        for (double& v : pl[c]) v += fx.bloomIntensity * std::max(v - fx.bloomThreshold, 0.0);
-      } else {
-        BloomAdd(pl[c], w, h, fx.bloomThreshold, radius / 3.0, static_cast<int>(std::ceil(radius)), fx.bloomIntensity);
-      }
-    }
-    for (size_t i = 0; i < n; ++i) out[i] = {pl[0][i], pl[1][i], pl[2][i]};
-  }
-  if (fx.chromaticAberration != 0.0) {
-    std::vector<double> rp(n), bp(n);
-    for (size_t i = 0; i < n; ++i) { rp[i] = out[i].r; bp[i] = out[i].b; }
-    for (int y = 0; y < h; ++y)
-      for (int x = 0; x < w; ++x) {
-        const ChromaSource s = ChromaticAberrationSource(x, y, w, h, fx.chromaticAberration);
-        Rgb3& p = out[static_cast<size_t>(y) * w + x];
-        p.r = SampleChannelBilinear(rp, w, h, s.rx, s.ry);
-        p.b = SampleChannelBilinear(bp, w, h, s.bx, s.by);
-      }
-  }
-  if (fx.vignette > 0.0) {
-    for (int y = 0; y < h; ++y)
-      for (int x = 0; x < w; ++x) {
-        const double g = ArtisticVignetteGain(x, y, w, h, fx.vignette);
-        Rgb3& p = out[static_cast<size_t>(y) * w + x];
-        p = {p.r * g, p.g * g, p.b * g};
-      }
-  }
-  if (fx.grain > 0.0) {
-    for (int y = 0; y < h; ++y)
-      for (int x = 0; x < w; ++x) {
-        Rgb3& p = out[static_cast<size_t>(y) * w + x];
-        p = {ApplyFilmGrain(p.r, fx.grain, x, y, fx.grainSeed), ApplyFilmGrain(p.g, fx.grain, x, y, fx.grainSeed), ApplyFilmGrain(p.b, fx.grain, x, y, fx.grainSeed)};
-      }
-  }
+  if (fx.bloomIntensity > 0.0) ApplyBloomToImage(&out, w, h, fx.bloomThreshold, fx.bloomIntensity, fx.bloomRadiusFractionOfHeight);
+  if (fx.chromaticAberration != 0.0) out = ApplyChromaticAberration(out, w, h, fx.chromaticAberration);
+  if (fx.vignette > 0.0) ApplyArtisticVignette(&out, w, h, fx.vignette);
+  if (fx.grain > 0.0) ApplyFilmGrainToImage(&out, w, h, fx.grain, fx.grainSeed);
   return out;
 }
 

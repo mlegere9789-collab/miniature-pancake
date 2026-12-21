@@ -88,6 +88,49 @@ bool ParsePng(const std::vector<uint8_t>& png, std::vector<ParsedChunk>* out) {
 }
 uint32_t Be32(const std::vector<uint8_t>& d, size_t at) { return (uint32_t(d[at]) << 24) | (uint32_t(d[at + 1]) << 16) | (uint32_t(d[at + 2]) << 8) | d[at + 3]; }
 
+
+// The ways the PNG tagging refuses or walks a file; shared by the two PNG tests (the tagging code is the same). Uses no colour-space chunk of its own.
+void CheckPngRefusals(const std::vector<uint8_t>& in) {
+  os::PngMetadata meta;
+  meta.srgb = false;
+  meta.text = {{"Title", "x"}};
+  std::vector<uint8_t> again;
+  std::string err;
+  err.clear();
+  Chk(!os::PngAddMetadata(std::vector<uint8_t>{1, 2, 3}, meta, &again, &err) && err == "not a PNG file", "bytes that are not a PNG are refused with a message");
+  err.clear();
+  Chk(!os::PngAddMetadata(std::vector<uint8_t>(in.begin(), in.begin() + 20), meta, &again, &err) && err == "not a PNG file", "a truncated header is refused");
+  std::vector<uint8_t> wrongFirst(in);
+  wrongFirst[12] = 'X';
+  err.clear();
+  Chk(!os::PngAddMetadata(wrongFirst, meta, &again, &err) && err.find("IHDR") != std::string::npos, "a PNG whose first chunk is not IHDR is refused");
+  std::vector<uint8_t> wrongLen(in);
+  wrongLen[11] = 12;
+  err.clear();
+  Chk(!os::PngAddMetadata(wrongLen, meta, &again, &err) && err.find("IHDR") != std::string::npos, "an IHDR of the wrong length is refused");
+  // a zero-length sRGB chunk as the very last chunk (12 bytes) is found too
+  std::vector<uint8_t> tail(in.begin(), in.end() - 12);
+  Chunk(tail, "sRGB", {});
+  err.clear();
+  Chk(!os::PngAddMetadata(tail, meta, &again, &err) && err.find("sRGB") != std::string::npos, "a final empty sRGB chunk is found");
+  std::vector<uint8_t> tailP(in.begin(), in.end() - 12);
+  Chunk(tailP, "iCCP", {});
+  err.clear();
+  Chk(!os::PngAddMetadata(tailP, meta, &again, &err) && err.find("ICC") != std::string::npos, "a final empty iCCP chunk is found");
+  // other chunks, also with a name that ends like sRGB or iCCP, and long ones (length bytes beyond the lowest), are walked over and kept
+  std::vector<uint8_t> rich(in.begin(), in.begin() + 33);
+  Chunk(rich, "teXB", {1, 2, 3});
+  Chunk(rich, "teXP", {4});
+  Chunk(rich, "sRGX", {});
+  Chunk(rich, "iCCX", {});
+  Chunk(rich, "prvT", std::vector<uint8_t>(65797, 7));
+  Chunk(rich, "prvU", std::vector<uint8_t>(300, 9));
+  rich.insert(rich.end(), in.begin() + 33, in.end());
+  std::vector<uint8_t> richOut;
+  Chk(os::PngAddMetadata(rich, meta, &richOut, &err), "an image with other chunks of any length and similar names is accepted");
+  std::vector<ParsedChunk> rc;
+  Chk(ParsePng(richOut, &rc) && rc.size() == 10 && rc[1].type == "tEXt" && rc[2].type == "teXB" && rc[6].data.size() == 65797 && rc[7].data.size() == 300, "and they are kept in place after the new chunks");
+}
 }  // namespace
 
 // EXPORT-0003. Clauses: the name is the view name, an underscore, the time stamp YYYYMMDD-HHMMSS and the extension of the format: "Living Room" at
@@ -195,11 +238,7 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesTheSrgbTag) {
     withIccp = tmp;
   }
   Chk(!os::PngAddMetadata(withIccp, meta, &again, &err) && err.find("ICC") != std::string::npos, "an image with an ICC profile is refused");
-  Chk(!os::PngAddMetadata(std::vector<uint8_t>{1, 2, 3}, meta, &again, &err), "bytes that are not a PNG are refused");
-  Chk(!os::PngAddMetadata(std::vector<uint8_t>(in.begin(), in.begin() + 20), meta, &again, &err), "a truncated header is refused");
-  std::vector<uint8_t> wrongFirst(in);
-  wrongFirst[12] = 'X';
-  Chk(!os::PngAddMetadata(wrongFirst, meta, &again, &err), "a PNG whose first chunk is not IHDR is refused");
+  CheckPngRefusals(in);
 }
 
 // EXPORT-0015. Clauses: the text chunks are tEXt chunks (keyword, a zero byte, text) placed before the image data, with valid CRCs, in the order given, after the colour
@@ -226,6 +265,7 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesCameraAndTimeText) {
   Chk(os::ExportTextChunks(cam, os::ExportTime{2024, 2, 29, 23, 59, 59})[0].second == "Thu, 29 Feb 2024 23:59:59 +0000", "Creation Time on a leap day");
   const std::vector<uint8_t> in = TinyPng(1, 2, 3);
   os::PngMetadata meta;
+  meta.srgb = false;
   meta.text = text;
   std::vector<uint8_t> out;
   std::string err;
@@ -244,7 +284,7 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesCameraAndTimeText) {
     }
   }
   Chk(crc, "every chunk CRC is valid");
-  Chk(order == "IHDR sRGB gAMA cHRM tEXt tEXt tEXt tEXt tEXt IDAT IEND ", "order is the colour space chunks, the five text chunks, then the image data, got " + order);
+  Chk(order == "IHDR tEXt tEXt tEXt tEXt tEXt IDAT IEND ", "order is the header, the five text chunks in order, then the image data, got " + order);
   Chk(back == text, "the text read back equals the text written, in order");
   os::PngMetadata only;
   only.srgb = false;
@@ -254,6 +294,10 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesCameraAndTimeText) {
   std::vector<ParsedChunk> c2;
   ParsePng(o2, &c2);
   Chk(c2.size() == 4 && c2[1].type == "tEXt" && c2[2].type == "IDAT", "only the text chunk is added");
+  const std::vector<std::pair<std::string, std::string>> oddMonth = os::ExportTextChunks(cam, os::ExportTime{2026, 13, 5, 1, 2, 3});
+  const std::vector<std::pair<std::string, std::string>> zeroMonth = os::ExportTextChunks(cam, os::ExportTime{2026, 0, 5, 1, 2, 3});
+  Chk(oddMonth[0].second == "Mon, 05 Jan 2026 01:02:03 +0000" && zeroMonth[0].second == "Mon, 05 Jan 2026 01:02:03 +0000", "a month outside 1..12 is written as January");
+  CheckPngRefusals(in);
   os::PngMetadata none;
   none.srgb = false;
   Chk(os::PngAddMetadata(in, none, &o2, &err) && o2 == in, "with no text and no tag nothing is added");
@@ -351,6 +395,8 @@ D8_EXTRA_TEST(Sq15OutscapeTiledRenderStitchesWithoutSeams) {
       Chk(worst > 1e-3, "tiles of " + S(static_cast<double>(limit)) + " pixels with apron " + S(apron) + " show seams (worst " + S(worst) + ")");
     }
   }
+  const std::vector<double> neg = os::RenderTiled(W, H, 16, -3, RenderBlurred), zero = os::RenderTiled(W, H, 16, 0, RenderBlurred);
+  Chk(neg == zero, "a negative apron counts as 0");
   const std::vector<double> tiled = os::RenderTiled(W, H, 16, 2, RenderBlurred);
   Chk(Near(tiled[0], whole[0], 1e-12) && Near(tiled[W - 1], whole[W - 1], 1e-12) && Near(tiled[(H - 1) * W], whole[(H - 1) * W], 1e-12) && Near(tiled[H * W - 1], whole[H * W - 1], 1e-12), "the corners match the whole render");
   Chk(os::RenderTiled(0, 5, 16, 2, RenderBlurred).empty(), "an empty image renders nothing");
