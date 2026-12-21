@@ -118,6 +118,19 @@ D8_EXTRA_TEST(Sq16BlendTangentAndSmoothContinuity) {
   const double sp = std::sqrt(cd.d1[0] * cd.d1[0] + cd.d1[1] * cd.d1[1]);
   d8test::Check((cd.d2[0] * 1.0) / (sp * sp) > 0.3, "Smooth: the curvature vector at the circle points toward its centre (+X)");
   d8test::Check(Curvature(h1, h1.Domain().min) > 0 && !Near(Curvature(h1, h1.Domain().min), 1.0 / 3.0, 1e-3), "Tangent: no promise on the curvature, it differs from the circle's 1/3");
+  // The other way round: from the line (-8,10,0)-(-8,5,0) (leaving down from its end) to the circle at the angle pi (arriving at (-3,0,0) heading (0,-1,0) with curvature 1/3). The Smooth blend runs from (-8,5,0)
+  // to (-3,0,0), has curvature 0 at its start and 1/3 at its end, and the tangent (0,-1,0) at both ends.
+  {
+    const NurbsCurve d = Seg(P(-8, 10, 0), P(-8, 5, 0));
+    NurbsCurve k2;
+    d8test::Check(NurbsCurve::BlendCurves(d, d.Domain().max, false, ring, pi, false, 2, k2) == Result::Ok && k2.Degree() == 5, "a Smooth blend from a line to the circle");
+    double e0[3], e1[3];
+    UnitTangent(k2, k2.Domain().min, e0);
+    UnitTangent(k2, k2.Domain().max, e1);
+    d8test::Check(k2.PointAt(k2.Domain().min).DistanceTo(Point3d(-8, 5, 0)) < 1e-9 && k2.PointAt(k2.Domain().max).DistanceTo(Point3d(-3, 0, 0)) < 1e-9 && Near(e0[0], 0) && Near(e0[1], -1) && Near(e1[0], 0) && Near(e1[1], -1),
+                  "it runs from (-8,5,0) to (-3,0,0) heading (0,-1,0) at both ends");
+    d8test::Check(Curvature(k2, k2.Domain().min) < 1e-9 && Near(Curvature(k2, k2.Domain().max), 1.0 / 3.0, 1e-9), "curvature 0 at the line and 1/3 at the circle");
+  }
   NurbsCurve keep = Seg(P(1, 1, 0), P(2, 2, 0)), untouched = keep;
   d8test::Check(NurbsCurve::BlendCurves(a, a.Domain().max, false, Seg(P(10, 0, 0), P(10, 5, 0)), 0.0, false, 1, keep) == Result::Failed && keep.PointAt(keep.Domain().min).DistanceTo(untouched.PointAt(untouched.Domain().min)) < 1e-12 &&
                     keep.Degree() == untouched.Degree(),
