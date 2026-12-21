@@ -205,4 +205,56 @@ struct MassSchedule {
 };
 MassSchedule ScheduleMassByLevel(const std::vector<MassTier>& tiers, const std::vector<MassLevel>& levels);
 
+// ---------------------------------------------------------------------------------------------------------------------------
+// Walls: layered structure with a core, slanted walls and tapered walls.
+struct WallLayer {
+  std::string name;
+  std::string material;
+  double thickness = 0;        // metres; ignored for a core boundary marker
+  int priority = 0;            // function priority, 1 is the highest
+  bool core_boundary = false;  // a marker line, no thickness; two markers enclose the core
+};
+struct WallStructure {
+  bool ok = false;
+  std::string error;
+  double total = 0;                  // sum of the layer thicknesses
+  std::vector<double> layer_start;   // per input layer: distance from the exterior face to its exterior side (a marker: its position)
+  bool has_core = false;
+  double core_face_exterior = 0;     // distance from the exterior face to the exterior core boundary
+  double core_face_interior = 0;     // ... to the interior core boundary
+  double core_thickness = 0;
+  double core_centre = 0;
+};
+// Layers run from the exterior face to the interior face. Every real layer needs a positive thickness; there are either no core boundary markers (then the
+// whole wall is the core) or exactly two with at least one real layer between them.
+WallStructure AnalyseWallLayers(const std::vector<WallLayer>& layers);
+// Indices of the real layers sorted by priority (1 first); equal priorities keep their layer order. Markers are left out.
+std::vector<int> LayersByPriority(const std::vector<WallLayer>& layers);
+
+struct SlantedWallResult {
+  bool ok = false;
+  std::string error;
+  double top_offset = 0;    // plan shift of the top edge, height x tan(angle)
+  double slant_height = 0;  // height / cos(angle): the wall face measured up the slope
+  double face_area = 0;     // length x slant_height
+  double volume = 0;        // face_area x total thickness (thickness measured perpendicular to the wall face)
+  double plan_width = 0;    // horizontal width of the wall at one height: total thickness / cos(angle)
+  std::vector<double> layer_volumes;
+  std::vector<double> layer_plan_widths;
+};
+// A wall tilted from the vertical by angle_deg (0 <= angle < 90) with perpendicular layer thicknesses, exterior to interior; every layer follows the tilt.
+SlantedWallResult SlantedWall(double length, double height, const std::vector<double>& layer_thicknesses, double angle_deg);
+
+struct TaperedWallResult {
+  bool ok = false;
+  std::string error;
+  double thickness_bottom = 0, thickness_top = 0;  // total thickness at the foot and at the head
+  double volume = 0;                               // length x height x (fixed + (variable bottom + variable top) / 2)
+  double variable_layer_volume = 0;
+  double fixed_layers_volume = 0;
+  double ThicknessAt(double z, double height) const;  // total thickness at height z (0..height), linear
+};
+// Constant layers of total thickness `fixed` plus one variable-width layer that is `variable_bottom` thick at the foot and `variable_top` at the head.
+TaperedWallResult TaperedWall(double length, double height, double fixed, double variable_bottom, double variable_top);
+
 }  // namespace dino8::kernel::sq15

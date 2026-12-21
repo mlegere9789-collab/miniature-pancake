@@ -153,4 +153,90 @@ MassSchedule ScheduleMassByLevel(const std::vector<MassTier>& tiers, const std::
   return out;
 }
 
+WallStructure AnalyseWallLayers(const std::vector<WallLayer>& layers) {
+  WallStructure r;
+  int markers = 0;
+  for (const WallLayer& l : layers) {
+    if (l.core_boundary) { ++markers; continue; }
+    if (!(l.thickness > 0)) { r.error = "every layer needs a positive thickness"; return r; }
+  }
+  if (markers != 0 && markers != 2) { r.error = "a wall has no or exactly two core boundaries"; return r; }
+  double pos = 0;
+  double first = -1, second = -1;
+  int real_between = 0;
+  int seen = 0;
+  for (const WallLayer& l : layers) {
+    r.layer_start.push_back(pos);
+    if (l.core_boundary) {
+      (seen == 0 ? first : second) = pos;
+      ++seen;
+      continue;
+    }
+    if (seen == 1) ++real_between;
+    pos += l.thickness;
+  }
+  r.total = pos;
+  if (markers == 2) {
+    if (real_between == 0) { r.error = "the core must hold at least one layer"; return r; }
+    r.has_core = true;
+    r.core_face_exterior = first;
+    r.core_face_interior = second;
+  } else {
+    r.has_core = !layers.empty();
+    r.core_face_exterior = 0;
+    r.core_face_interior = pos;
+  }
+  r.core_thickness = r.core_face_interior - r.core_face_exterior;
+  r.core_centre = (r.core_face_exterior + r.core_face_interior) / 2.0;
+  r.ok = true;
+  return r;
+}
+
+std::vector<int> LayersByPriority(const std::vector<WallLayer>& layers) {
+  std::vector<int> idx;
+  for (size_t i = 0; i < layers.size(); ++i)
+    if (!layers[i].core_boundary) idx.push_back(static_cast<int>(i));
+  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return layers[a].priority < layers[b].priority; });
+  return idx;
+}
+
+SlantedWallResult SlantedWall(double length, double height, const std::vector<double>& t, double angle_deg) {
+  SlantedWallResult r;
+  if (!(length > 0) || !(height > 0)) { r.error = "length and height must be positive"; return r; }
+  if (!(angle_deg >= 0.0 && angle_deg < 90.0)) { r.error = "the angle must be from 0 up to, not including, 90 degrees"; return r; }
+  if (t.empty()) { r.error = "a wall needs at least one layer"; return r; }
+  for (double x : t)
+    if (!(x > 0)) { r.error = "every layer needs a positive thickness"; return r; }
+  const double a = angle_deg * kPi / 180.0;
+  r.top_offset = height * std::tan(a);
+  r.slant_height = height / std::cos(a);
+  r.face_area = length * r.slant_height;
+  for (double x : t) {
+    r.layer_volumes.push_back(r.face_area * x);
+    r.layer_plan_widths.push_back(x / std::cos(a));
+    r.volume += r.layer_volumes.back();
+    r.plan_width += r.layer_plan_widths.back();
+  }
+  r.ok = true;
+  return r;
+}
+
+double TaperedWallResult::ThicknessAt(double z, double height) const {
+  const double u = z / height;
+  return thickness_bottom + (thickness_top - thickness_bottom) * u;
+}
+
+TaperedWallResult TaperedWall(double length, double height, double fixed, double vb, double vt) {
+  TaperedWallResult r;
+  if (!(length > 0) || !(height > 0)) { r.error = "length and height must be positive"; return r; }
+  if (fixed < 0 || vb < 0 || vt < 0 || !(fixed + vb > 0) || !(fixed + vt > 0)) { r.error = "thicknesses must not be negative and the wall must have thickness at both ends"; return r; }
+  r.thickness_bottom = fixed + vb;
+  r.thickness_top = fixed + vt;
+  r.fixed_layers_volume = length * height * fixed;
+  r.variable_layer_volume = length * height * (vb + vt) / 2.0;
+  r.volume = r.fixed_layers_volume + r.variable_layer_volume;
+  r.ok = true;
+  return r;
+}
+
 }  // namespace dino8::kernel::sq15
