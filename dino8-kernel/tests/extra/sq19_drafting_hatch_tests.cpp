@@ -40,9 +40,14 @@ D8_EXTRA_TEST(Sq19CustomPatHatchFill) {
       "*DIAG, diagonal\n45,0,0,0,1\n"
       "*GRID, a grid\n0,0,0,0,1\n90,0,0,0,1\n"
       "*U, horizontals offset\n0,0,0.25,0,0.5\n"
-      "*BAD, zero spacing\n0,0,0,0,0\n";
+      "*BAD, zero spacing\n0,0,0,0,0\n"
+      "*VX, one vertical line\n90,1,0,0,100\n"
+      "*ZERO, only a zero dash\n0,0,0,0,0.5,0\n"
+      "*LONG, long dashes\n0,0,0,0,0.5,2,-1\n"
+      "*TWO, two dashes in a period\n0,0,0,0,0.5,0.5,-0.25,0.25,-0.5\n"
+      "*DOT, dash and dots\n0,0,0,0,1,0.5,-0.25,0,-0.25\n";
   const std::vector<sq12::HatchPattern> lib = sq12::ParsePat(pat);
-  d8test::Check(lib.size() == 6 && Load(lib, "horz") && Load(lib, "GRID") && !Load(lib, "BAD") && !Load(lib, "NOPE"), "six patterns load, any case; the zero spacing one does not; an unknown name has none");
+  d8test::Check(lib.size() == 11 && Load(lib, "horz") && Load(lib, "GRID") && !Load(lib, "BAD") && !Load(lib, "NOPE"), "eleven patterns load, any case; the zero spacing one does not; an unknown name has none");
   d8test::Check(Load(lib, "GRID")->lines.size() == 2, "GRID has two families");
   const std::vector<P2> r{{0.1, 0.1}, {2.1, 0.1}, {2.1, 1.3}, {0.1, 1.3}};
   std::vector<HatchSeg> s = HatchSegments(*Load(lib, "HORZ"), r);
@@ -75,6 +80,34 @@ D8_EXTRA_TEST(Sq19CustomPatHatchFill) {
   const std::vector<P2> edge{{0, 0.5}, {2, 0.5}, {2, 1.5}, {0, 1.5}};
   s = HatchSegments(*Load(lib, "HORZ"), edge);
   d8test::Check(s.size() == 1 && HasSeg(s, 0, 1.0, 2, 1.0), "lines along the edges are not drawn");
+  // Lines along each edge of a rectangle are left out whatever the edge: VERT on (0,0.5)-(2,1.5) has the lines x = 0 and 2 on the vertical edges (left out) and x 0.5, 1.0, 1.5 inside: three segments, 3 long.
+  s = HatchSegments(*Load(lib, "VERT"), edge);
+  d8test::Check(s.size() == 3 && HasSeg(s, 0.5, 0.5, 0.5, 1.5) && HasSeg(s, 1.0, 0.5, 1.0, 1.5) && HasSeg(s, 1.5, 0.5, 1.5, 1.5) && Near(HatchLength(s), 3), "lines along the vertical edges are left out too");
+  // A line that lies on the extension of an edge but not on the boundary is drawn: the U shape with the one vertical line x = 1 (VX) is cut by the bottom edge and the notch edge (1,1)-(2,1), so the segment
+  // (1,0)-(1,1) is drawn although its middle (1,0.5) is on the line through the notch edge (1,1)-(1,2).
+  s = HatchSegments(*Load(lib, "VX"), u);
+  d8test::Check(s.size() == 1 && HasSeg(s, 1, 0, 1, 1), "a line on the extension of an edge, off the boundary, is drawn: (1,0)-(1,1)");
+  // A triangle (0,0),(4,0),(0,4) with HORZ (y = 0.5k): y 0.5 to 3.5 give chords 4 - y (the bottom edge y = 0 is left out, the apex y = 4 has no length): seven segments, 28 - 14 = 14 long.
+  const std::vector<P2> tri{{0, 0}, {4, 0}, {0, 4}};
+  s = HatchSegments(*Load(lib, "HORZ"), tri);
+  d8test::Check(s.size() == 7 && Near(HatchLength(s), 14) && HasSeg(s, 0, 0.5, 3.5, 0.5) && HasSeg(s, 0, 3.5, 0.5, 3.5), "triangle: seven chords, 14 long");
+  // A house (0,0),(4,0),(4,2),(2,4),(0,2) with HORZ: y 0.5 to 2.0 are 4 wide, y 2.5, 3.0, 3.5 are 3, 2, 1 wide (width 2 (4 - y) above 2, between x = y - 2 and x = 6 - y): seven segments, 4 4 4 4 3 2 1 = 22 long.
+  const std::vector<P2> house{{0, 0}, {4, 0}, {4, 2}, {2, 4}, {0, 2}};
+  s = HatchSegments(*Load(lib, "HORZ"), house);
+  d8test::Check(s.size() == 7 && Near(HatchLength(s), 22) && HasSeg(s, 0, 2.0, 4, 2.0) && HasSeg(s, 0.5, 2.5, 3.5, 2.5) && HasSeg(s, 1.5, 3.5, 2.5, 3.5), "house: seven segments, 22 long");
+  // Dashes. A family whose only dash number is 0 has no period and is drawn solid: 2 segments, 4 long on R. LONG (2 on, 1 off, period 3) on (7.2,0.1)-(9.9,1.3), lines y 0.5 and 1.0: the dashes
+  // [6,8] and [9,11] cut to [7.2,8.0] and [9.0,9.9]: two per line, 1.7 per line, 3.4 in all. TWO (0.5 on, 0.25 off, 0.25 on, 0.5 off, period 1.5) on R: [0.1,0.5], [0.75,1.0], [1.5,2.0] per line (the
+  // next dash [2.25,2.5] is outside): six segments, 0.4 + 0.25 + 0.5 = 1.15 per line, 2.3 in all. DOT (0.5 on, 0.25 off, a dot, 0.25 off, period 1) on R, the one line y = 1.0: dashes [0.1,0.5], [1.0,1.5],
+  // [2.0,2.1] and dots at x 0.75 and 1.75: five segments, 1.0 long.
+  s = HatchSegments(*Load(lib, "ZERO"), r);
+  d8test::Check(s.size() == 2 && Near(HatchLength(s), 4), "a pattern of only a zero dash is solid");
+  const std::vector<P2> far{{7.2, 0.1}, {9.9, 0.1}, {9.9, 1.3}, {7.2, 1.3}};
+  s = HatchSegments(*Load(lib, "LONG"), far);
+  d8test::Check(s.size() == 4 && Near(HatchLength(s), 3.4) && HasSeg(s, 7.2, 0.5, 8.0, 0.5) && HasSeg(s, 9.0, 0.5, 9.9, 0.5) && HasSeg(s, 7.2, 1.0, 8.0, 1.0) && HasSeg(s, 9.0, 1.0, 9.9, 1.0), "LONG far from the origin: [7.2,8.0] and [9.0,9.9] on both lines");
+  s = HatchSegments(*Load(lib, "TWO"), r);
+  d8test::Check(s.size() == 6 && Near(HatchLength(s), 2.3) && HasSeg(s, 0.1, 1.0, 0.5, 1.0) && HasSeg(s, 0.75, 1.0, 1.0, 1.0) && HasSeg(s, 1.5, 1.0, 2.0, 1.0) && HasSeg(s, 0.75, 0.5, 1.0, 0.5), "TWO: three dashes per line");
+  s = HatchSegments(*Load(lib, "DOT"), r);
+  d8test::Check(s.size() == 5 && Near(HatchLength(s), 1.0) && HasSeg(s, 0.1, 1, 0.5, 1) && HasSeg(s, 0.75, 1, 0.75, 1) && HasSeg(s, 1.0, 1, 1.5, 1) && HasSeg(s, 1.75, 1, 1.75, 1) && HasSeg(s, 2.0, 1, 2.1, 1), "DOT: three dashes and two dots");
   d8test::Check(HatchSegments(*Load(lib, "HORZ"), {}).empty() && HatchSegments(*Load(lib, "HORZ"), r, 0).empty() && HatchSegments(*Load(lib, "HORZ"), {{0, 0}, {1, 1}}).empty(), "no boundary or no scale: nothing");
 }
 
