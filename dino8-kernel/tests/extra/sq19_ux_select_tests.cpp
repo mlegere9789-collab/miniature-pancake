@@ -198,9 +198,17 @@ D8_EXTRA_TEST(Sq19UxSelectByQueryOutlinerOrFilterReachesOffScreenObjects) {
       m.Add(o);
       ref.push_back(r);
     }
-    std::vector<int> hide;
+    std::vector<int> hide, hide_for_now;
     for (size_t i = 0; i < ref.size(); ++i) if (ref[i].hidden) hide.push_back(static_cast<int>(i) + 1);
     m.HidePermanently(hide);
+    // A few more objects are hidden temporarily; they are out of reach of the query and the outliner just the same.
+    for (size_t i = 0; i < ref.size(); ++i) {
+      if (!ref[i].hidden && g.Next(12) == 0) {
+        ref[i].hidden = true;
+        hide_for_now.push_back(static_cast<int>(i) + 1);
+      }
+    }
+    m.HideObjects(hide_for_now);
     // The filter: a kind mask (never empty), maybe a category.
     const unsigned mask = 1u + g.Next(kAllKinds);
     const int filter_cat = static_cast<int>(g.Next(5)) - 1;   // -1: none
@@ -269,6 +277,8 @@ D8_EXTRA_TEST(Sq19UxSelectByQueryOutlinerOrFilterReachesOffScreenObjects) {
   Chk(h.Pick({1, 2}) == 1 && h.Selected() == std::set<int>({2}), "a hidden object is out of reach until hidden objects are revealed");
   h.DeselectAll();
   h.SetRevealHidden(true);
+  Chk(h.Pick({1, 2, 99, 0, -5, 3}) == 2 && h.Selected() == std::set<int>({1, 2}), "unknown ids in the list are skipped, with hidden objects revealed too");
+  h.DeselectAll();
   Chk(h.Pick({1, 2}) == 2 && h.Selected() == std::set<int>({1, 2}), "revealed, the far off-screen hidden wall is picked too");
   h.DeselectAll();
   h.SetKindFilter(KindBit(ObjectKind::Mesh));
