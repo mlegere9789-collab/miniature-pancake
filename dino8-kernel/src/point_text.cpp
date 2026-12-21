@@ -59,8 +59,7 @@ bool IsStartComment(const std::string& line) {
 }
 
 // Cuts a line into fields (see PointTableOptions); false when a single-character delimiter leaves an empty field.
-bool SplitFields(const std::string& line, char delimiter, std::vector<std::string>& out) {
-  out.clear();
+bool SplitFields(const std::string& line, char delimiter, std::vector<std::string>& out) {  // `out` is empty on entry
   if (delimiter == 0) {
     std::string cur;
     for (char c : line) {
@@ -102,7 +101,7 @@ Result ParsePointTable(const std::string& text, const PointTableOptions& o, Poin
   if (any_color && (o.r < 0 || o.g < 0 || o.b < 0)) return fail("the colour columns must be all set or all unset");
   if (o.skip_lines < 0) return fail("skip_lines is negative");
   if (!(o.color_scale > 0) || !std::isfinite(o.color_scale)) return fail("color_scale must be positive");
-  for (int i = 0; i < 7; ++i)
+  for (int i = 0; i < 6; ++i)
     for (int j = i + 1; j < 7; ++j)
       if (cols[i] >= 0 && cols[j] == cols[i]) return fail("a column is used twice");
   const int highest = *std::max_element(cols, cols + 7);

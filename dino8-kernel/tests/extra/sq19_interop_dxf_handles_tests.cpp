@@ -172,7 +172,7 @@ D8_EXTRA_TEST(Sq19InteropDxfHandleForms) {
   Check(ParseHandle("1", v) && v == 1, "handle: 1");
   Check(ParseHandle("FFFFFFFFFFFFFFFF", v) && v == 0xFFFFFFFFFFFFFFFFULL, "handle: sixteen F is the largest");
   Check(ParseHandle("0000000000000001", v) && v == 1, "handle: sixteen digits with leading zeros");
-  const char* bad[] = {"", "0", "00", "10000000000000000", "g1", " 1", "1 ", "0x1F", "-1", "1.5", "ARROW"};
+  const char* bad[] = {"", "0", "00", "10000000000000000", "10000000000000001", "g1", " 1", "1 ", "0x1F", "-1", "1.5", "ARROW"};
   for (const char* b : bad) {
     unsigned long long keep = 77;
     Check(!ParseHandle(b, keep) && keep == 77, (std::string("handle: not a handle: '") + b + "'").c_str());
@@ -208,6 +208,8 @@ D8_EXTRA_TEST(Sq19InteropDxfHandleForms) {
     Check(n.has_seed && !n.seed_valid, "scan: a seed that is not hexadecimal is present but not valid");
     g.sections[0].groups = {{9, "$HANDSEED"}, {1, "2A"}};
     Check(!ScanHandles(g).has_seed, "scan: a $HANDSEED whose next group is not code 5 is no seed");
+    g.sections[0].groups = {{9, "$HANDSEED"}};
+    Check(!ScanHandles(g).has_seed, "scan: $HANDSEED as the last group, without a value, is no seed");
     g.sections[0].groups = {{9, "$OTHER"}, {5, "2A"}};
     Check(!ScanHandles(g).has_seed, "scan: another variable with a code 5 value is no seed");
     File h = Drawing("2A");

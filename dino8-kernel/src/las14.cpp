@@ -45,9 +45,13 @@ double GetF64(const std::vector<unsigned char>& b, size_t at) {
   return v;
 }
 
-bool Fail(std::string* error, const std::string& m) {
+void Fail(std::string* error, const std::string& m) {
   if (error) *error = m;
-  return false;
+}
+
+// Text in a fixed-width, zero-padded header field.
+void PutText(std::vector<unsigned char>& b, size_t at, const std::string& text, size_t width) {
+  for (size_t i = 0; i < text.size() && i < width; ++i) b[at + i] = static_cast<unsigned char>(text[i]);
 }
 
 size_t FormatLength(int fmt) {
@@ -95,12 +99,12 @@ Result SaveLas14(const PointCloud& cloud, const std::string& path, const Las14Wr
   const int fmt = colors ? 7 : 6;
   const size_t rec = FormatLength(fmt);
   std::vector<unsigned char> b(kHeader14 + count * rec, 0);
-  std::memcpy(&b[0], "LASF", 4);
+  PutText(b, 0, "LASF", 4);
   PutU16(b, 6, 0x0011);
   b[24] = 1;
   b[25] = 4;
-  std::memcpy(&b[26], "Dino 8 kernel", 13);
-  std::memcpy(&b[58], "Dino 8 LAS 1.4 writer", 21);
+  PutText(b, 26, "Dino 8 kernel", 32);
+  PutText(b, 58, "Dino 8 LAS 1.4 writer", 32);
   PutU16(b, 90, 1);
   PutU16(b, 92, 2026);
   PutU16(b, 94, static_cast<uint16_t>(kHeader14));

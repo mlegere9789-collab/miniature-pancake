@@ -16,6 +16,8 @@ namespace dino8::kernel {
 // formats 6 and above, scale factors at 131, 139, 147 and offsets at 155, 163, 171 (f64, X Y Z), maximum and minimum X, Y, Z at 179 .. 226 (f64: maxX minX maxY
 // minY maxZ minZ), the number of point records at 247 (u64) and the number of points by return (15 x u64) at 255. The global encoding (u16 at 6) has bit 0 set when
 // the GPS times are adjusted standard GPS time and bit 4 (well-known text) set, which the specification requires for formats 6 to 10.
+// The writer fills the system identifier (26, 32 bytes) with "Dino 8 kernel", the generating software (58, 32 bytes) with "Dino 8 LAS 1.4 writer", the file creation
+// day (u16 at 90) with 1 and the year (u16 at 92) with 2026, so that the same cloud always gives the same bytes; the rest of the header is 0.
 // Record formats (bytes): X Y Z (3 x i32) 0 .. 11, intensity (u16) 12, return number (low 4 bits) and number of returns (high 4 bits) 14, flags 15 (classification
 // flags 4 bits, scanner channel 2 bits, scan direction 1 bit, edge of flight line 1 bit), classification (u8) 16, user data 17, scan angle (i16) 18, point source id
 // (u16) 20, GPS time (f64) 22 -- 30 bytes (format 6); format 7 adds red, green, blue (3 x u16) at 30 (36 bytes); format 8 adds near infrared (u16) at 36 (38 bytes).

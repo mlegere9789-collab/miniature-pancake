@@ -9,7 +9,7 @@
 // of points by return 15 x u64 255. Record format 6 (30 bytes): X Y Z i32 0..11, intensity u16 12, return number (low nibble) and number of returns (high nibble)
 // 14, flags 15, classification 16, user data 17, scan angle i16 18, point source id u16 20, GPS time f64 22; format 7 adds R G B u16 at 30 (36 bytes), format 8
 // adds NIR u16 at 36 (38 bytes). X = integer * scale + offset. Everything below is decoded with these offsets by code in this test, or assembled byte by byte.
-// Worked values for the written file (scale 0.001, offsets the minima 100.125, 200.5, 9.75): the point (100.126, 201, 10.5) is the integers (1, 500, 750);
+// Worked values for the written file (scale 0.001, offsets the minima 100.125, 200.5, 9.75): the point (100.1257, 201, 10.5006) is the integers (0.7 -> 1, 500, 750.6 -> 751: rounded, not cut);
 // (102, 200.5, 9.75) is (1875, 0, 0); (101, 203, 12) is (875, 2500, 2250). GPS time 1.5 is the bytes 00 00 00 00 00 00 F8 3F. 16-bit colour v reads as the nearest
 // 8-bit value (v + 128) / 257: 65535 -> 255, 32896 -> 128, 257 -> 1, 129 -> 1, 128 -> 0.
 //
@@ -84,7 +84,7 @@ void SetF64(Bytes& b, size_t at, double d) {
 PointCloud Four(bool colors) {
   PointCloud c;
   c.AppendPoint(Point3d(100.125, 200.5, 10));
-  c.AppendPoint(Point3d(100.126, 201, 10.5));
+  c.AppendPoint(Point3d(100.1257, 201, 10.5006));
   c.AppendPoint(Point3d(102, 200.5, 9.75));
   c.AppendPoint(Point3d(101, 203, 12));
   if (colors) c.SetColors({ON_Color(255, 128, 0), ON_Color(0, 0, 0), ON_Color(1, 2, 3), ON_Color(255, 255, 255)});
@@ -172,12 +172,20 @@ D8_EXTRA_TEST(Sq19InteropLas14Write) {
   Check(Near(F64(b, 179), 102, 1e-9) && Near(F64(b, 187), 100.125, 1e-9) && Near(F64(b, 195), 203, 1e-9) && Near(F64(b, 203), 200.5, 1e-9) && Near(F64(b, 211), 12, 1e-9) && Near(F64(b, 219), 9.75, 1e-9),
         "write: max X 102, min X 100.125, max Y 203, min Y 200.5, max Z 12, min Z 9.75");
   Check(U(b, 6, 2) == 0x11, "write: global encoding 0x11 (adjusted GPS time, WKT)");
+  Check(std::memcmp(&b[26], "Dino 8 kernel", 13) == 0 && b[39] == 0 && b[57] == 0 && std::memcmp(&b[58], "Dino 8 LAS 1.4 writer", 21) == 0 && b[79] == 0 && b[89] == 0 && U(b, 90, 2) == 1 && U(b, 92, 2) == 2026 && U(b, 4, 2) == 0 && U(b, 8, 4) == 0,
+        "write: the system identifier and software texts are zero padded, day 1, year 2026, file source id 0, GUID 0");
+  bool rest_zero = true;
+  for (size_t i = 0; i < 375; ++i) {
+    const bool known = i < 4 || i == 6 || i == 24 || i == 25 || (i >= 26 && i < 39) || (i >= 58 && i < 79) || (i >= 90 && i < 100) || (i >= 104 && i < 107) || (i >= 131 && i < 227) || (i >= 247 && i < 375);
+    if (!known && b[i] != 0) rest_zero = false;
+  }
+  Check(rest_zero, "write: every header byte that is not named by the specification's fields used here is 0");
   // w2: record bytes
-  const int32_t ints[4][3] = {{0, 0, 250}, {1, 500, 750}, {1875, 0, 0}, {875, 2500, 2250}};
+  const int32_t ints[4][3] = {{0, 0, 250}, {1, 500, 751}, {1875, 0, 0}, {875, 2500, 2250}};
   bool ok = true;
   for (int i = 0; i < 4; ++i)
     for (int k = 0; k < 3; ++k) ok = ok && I32(b, 375 + 30 * static_cast<size_t>(i) + 4 * static_cast<size_t>(k)) == ints[i][k];
-  Check(ok, "write: the integers are (0,0,250) (1,500,750) (1875,0,0) (875,2500,2250)");
+  Check(ok, "write: the integers are (0,0,250) (1,500,751) (1875,0,0) (875,2500,2250); 0.7 and 750.6 are rounded up");
   const unsigned inten[4] = {100, 65535, 0, 1234}, cls[4] = {2, 6, 9, 255}, rn[4] = {1, 2, 1, 3}, nr[4] = {1, 2, 3, 3};
   const double gps[4] = {1000.5, 1000.75, 1.5, 1e9 + 0.25};
   bool chan = true, zero = true;
@@ -189,6 +197,17 @@ D8_EXTRA_TEST(Sq19InteropLas14Write) {
   Check(chan, "write: intensity, return nibbles, classification and GPS time of the four records");
   Check(zero, "write: flags, user data, scan angle and point source id are 0");
   Check(b[375 + 30 * 2 + 22 + 6] == 0xF8 && b[375 + 30 * 2 + 22 + 7] == 0x3F && b[375 + 30 * 2 + 22] == 0, "write: GPS time 1.5 is the bytes ... F8 3F");
+  // a far point: the integer needs its fourth byte (20000 m at 0.001 is 20000000 = 0x01312D00)
+  {
+    PointCloud far;
+    far.AppendPoint(Point3d(5, 5, 5));
+    far.AppendPoint(Point3d(20005, 5, 5));
+    Check(SaveLas14(far, p) == Result::Ok, "write: a cloud 20000 m wide");
+    const Bytes fb = ReadAll(p);
+    Check(I32(fb, 375 + 30) == 20000000 && fb[375 + 30 + 3] == 0x01 && F64(fb, 155) == 5.0, "write: the integer 20000000 has its fourth byte (0x01)");
+    PointCloud fback;
+    Check(LoadLas14(p, fback) == Result::Ok && Near(fback.PointAt(1).x, 20005, 1e-6), "write: and reads back");
+  }
   // colours: format 7
   Check(SaveLas14(Four(true), p, o) == Result::Ok, "write: four points with colours");
   b = ReadAll(p);
@@ -379,6 +398,18 @@ D8_EXTRA_TEST(Sq19InteropLas14Refusals) {
   { Bytes b = good; SetF64(b, 147, std::nan("")); run(b, "NaN z scale", false); }
   { Bytes b = good; SetF64(b, 147, std::numeric_limits<double>::infinity()); run(b, "infinite z scale", false); }
   { Bytes b = good; SetF64(b, 163, std::numeric_limits<double>::infinity()); run(b, "infinite y offset", false); }
+  {
+    // wide records (80 bytes) so that the point format is the only damage
+    Foreign wide = g;
+    wide.extra = 50;
+    const Bytes wb = wide.Build();
+    run(wb, "the wide format 6 file", true);
+    for (int fmt : {0, 1, 2, 3, 4, 5, 9, 10}) {
+      Bytes b = wb;
+      b[104] = static_cast<unsigned char>(fmt);
+      run(b, ("point format " + std::to_string(fmt) + " in a file whose records are long enough").c_str(), false);
+    }
+  }
   { Bytes b = good; SetU(b, 247, 3, 8); run(b, "a count of 3 for two records", false); }
   { Bytes b = good; SetU(b, 247, 2147483648ull, 8); run(b, "a count of 2^31", false); }
   { Bytes b = good; SetU(b, 247, 0xFFFFFFFFFFFFFFFFull, 8); run(b, "a count of 2^64 - 1", false); }
