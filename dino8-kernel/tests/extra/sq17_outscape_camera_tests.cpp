@@ -285,6 +285,11 @@ D8_EXTRA_TEST(Sq17OutscapeLensJitterSpreadsOutOfFocusPoints) {
   Chk(os::ApertureSamples(0, R).empty() && os::ApertureSamples(-3, R).empty(), "no samples for n below 1");
   Chk(os::ApertureSamples(8, 0.0).empty() && os::ApertureSamples(8, -1.0).empty() && os::ApertureSamples(8, kNaN).empty() && os::ApertureSamples(8, kInf).empty(),
       "no samples for a radius that is not positive and finite");
+  {
+    const std::vector<os::Pt2> tiny = os::ApertureSamples(4, 0.25);  // a small aperture (radius below 1) still gets its samples: radii 0.25 sqrt((i + 1/2) / 4)
+    Chk(tiny.size() == 4 && Near(std::hypot(tiny[0].x, tiny[0].y), 0.25 * std::sqrt(0.125), 1e-12) && Near(std::hypot(tiny[3].x, tiny[3].y), 0.25 * std::sqrt(0.875), 1e-12),
+        "a radius of 0.25 gives 4 samples at radii 0.25 sqrt(1/8) ... 0.25 sqrt(7/8)");
+  }
   Chk(os::ApertureSamples(1, R).size() == 1 && Near(std::hypot(os::ApertureSamples(1, R)[0].x, os::ApertureSamples(1, R)[0].y), R * std::sqrt(0.5), 1e-12),
       "a single sample is at radius R sqrt(1/2)");
 
