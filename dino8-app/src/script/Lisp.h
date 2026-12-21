@@ -16,6 +16,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -24,6 +25,13 @@ namespace dino8::lisp {
 
 struct Value;
 using List = std::vector<Value>;
+// A COM-style safearray (vlax-make-safearray): the element type code (the VARTYPE numbers), one (lower, upper) bound pair per dimension (at most 16) and the
+// elements in row-major order (the first dimension varies slowest). The array has reference semantics: copies of the value share it.
+struct SafeArray {
+  long long vt = 0;
+  std::vector<std::pair<long long, long long>> bounds;
+  std::vector<Value> data;
+};
 struct Func {
   std::vector<std::string> params;
   std::vector<std::string> locals;
@@ -38,6 +46,7 @@ struct Value {
   std::string s;                 // string text, symbol name (lowercase), subr name, error message (Error), VLA object kind (Vla: ent app doc ms)
   std::shared_ptr<List> l;       // list elements
   std::shared_ptr<Func> f;       // lambda
+  std::shared_ptr<SafeArray> sa; // a safearray (T::Vla with s == "safearray")
   bool dotted = false;           // a List of exactly two elements printed and taken apart as a dotted pair (a . b)
   bool pickset = false;          // a List that is a selection set: ssadd / ssdel change it in place
 };
@@ -98,6 +107,9 @@ struct LispHost {
   std::function<std::vector<std::string>()> support_dirs;
   // (textscr) / (textpage) call it with true, (graphscr) with false. Unset: the platform has no separate text screen and the calls have no effect.
   std::function<void(bool show_text)> text_screen;
+  // The current user coordinate system for (trans): its origin and the directions of its X and Y axes in world coordinates (unit, perpendicular; the Z axis is
+  // X cross Y). Unset: the user coordinate system is the world system.
+  std::function<bool(std::array<double, 3>& origin, std::array<double, 3>& x_axis, std::array<double, 3>& y_axis)> ucs;
 };
 
 struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp
@@ -142,6 +154,7 @@ class Interp {
   Value EvalList(const Value& form);
   Value HandleTopError(const LispError& e);
   Value CallUser(const Func& f, List args);
+  Value CallTraced(const std::string& name, const Func& f, List args);   // CallUser, printing the entry and the result when `name` is traced
   void Emit(const std::string& text);
 
   std::map<std::string, Value> globals_;
@@ -153,6 +166,10 @@ class Interp {
   std::map<std::string, std::map<std::string, std::string>> registry_;
   std::map<long long, std::shared_ptr<OpenFile>> files_;   // the open file descriptors (Value::T::File, i = the key)
   long long next_file_ = 1;
+  std::map<std::string, std::string> cfg_;   // (setcfg) / (getcfg): the configuration values, key = the upper-cased path
+  std::map<std::string, std::vector<std::pair<std::string, Value>>> ldata_;   // vlax-ldata-*: dictionary key -> (key, data) entries in storing order
+  std::set<std::string> traced_;          // (trace): the names of the functions being traced
+  int trace_depth_ = 0;
   std::vector<std::string> temp_names_;   // every name (vl-filename-mktemp) handed out, deleted when the interpreter ends
   long long temp_counter_ = 0;
   std::string ResolvePath(const std::string& name) const;   // a relative name is taken from host.drawing_dir
