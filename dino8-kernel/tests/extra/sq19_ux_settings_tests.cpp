@@ -117,6 +117,12 @@ D8_EXTRA_TEST(Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength) {
   Chk(CurveLengthReadout(three_m, UnitSystem::Meters, UnitSystem::Feet, 2) == "9.84 ft", "3 m shown in feet with 2 digits: 9.84 ft");
   Chk(CurveLengthReadout(three_m, UnitSystem::Meters, UnitSystem::Feet, 4) == "9.8425 ft", "with 4 digits: 9.8425 ft");
   Chk(CurveLengthReadout(three_m, UnitSystem::Meters, UnitSystem::Feet, 0) == "10 ft", "with 0 digits: 10 ft");
+  // A curved edge: a circle of radius 1 m (an exact rational NURBS) is 2 pi m = 2 pi / 0.3048 ft = 20.614125023555 ft long.
+  NurbsCurve circle;
+  ON_Arc(ON_Plane(Point3d(0, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 1, 0)), 1.0, 2.0 * 3.14159265358979323846).GetNurbForm(circle.raw());
+  Chk(CurveLengthReadout(circle, UnitSystem::Meters, UnitSystem::Feet, 3) == "20.614 ft", "a circle of radius 1 m shown in feet with 3 digits: 20.614 ft");
+  Chk(CurveLengthReadout(circle, UnitSystem::Meters, UnitSystem::Feet, 8) == "20.61412502 ft", "with 8 digits: 20.61412502 ft");
+  Chk(CurveLengthReadout(circle, UnitSystem::Meters, UnitSystem::Meters, 6) == "6.283185 m", "in metres with 6 digits: 6.283185 m (2 pi)");
   const NurbsCurve inch = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(25.4, 0, 0)}, 1);
   Chk(CurveLengthReadout(inch, UnitSystem::Millimeters, UnitSystem::Inches, 3) == "1.000 in", "25.4 mm shown in inches: 1.000 in");
   const NurbsCurve long_mm = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(0, 2500, 0)}, 1);
