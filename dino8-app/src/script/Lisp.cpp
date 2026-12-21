@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
+#include <regex>
 #include <set>
 #include <system_error>
 #ifndef _WIN32
@@ -906,12 +907,15 @@ Value VlaDispatch(Interp& in, const std::string& name, const List& args) {
 }
 
 // vlax-curve-*: the entity or object, an operation, numbers in and out.
+// The host refusing an operation (the object is not a curve, the value is out of range) is the answer nil, not an error: CurveOp throws this and the
+// vlax-curve-* functions turn it into nil. A wrong argument type or a missing host is still an error.
+struct CurveNoResult {};
 std::vector<double> CurveOp(Interp& in, const char* fn, const Value& e, const char* op, const std::vector<double>& arg) {
   const long long id = NeedEntId(fn, e);
   if (!in.host.curve_op) Fail("curve access is not available here");
   std::vector<double> out;
   const std::string why = in.host.curve_op(id, op, arg, out);
-  if (!why.empty()) Fail(std::string(fn) + ": " + why);
+  if (!why.empty()) throw CurveNoResult{};
   return out;
 }
 
@@ -2082,6 +2086,74 @@ struct Builtins {
     // (prompt msg): shows msg as a line of the command prompt area; nil.
     t["prompt"] = [](Interp& in, List& a) { NeedArgs("prompt", a, 1, 1); in.Emit(NeedStr("prompt", a[0]) + "\n"); return Nil(); };
     t["alert"] = [](Interp& in, List& a) { NeedArgs("alert", a, 1, 1); in.Emit(NeedStr("alert", a[0]) + "\n"); return Nil(); };
+    // (textscr) and (textpage): bring the text screen to the front; (graphscr): back to the drawing area. Each returns nil and takes no argument. The host
+    // is told through text_screen; a host without a separate text screen leaves it unset and the call has no effect. (grclear) is the obsolete viewport
+    // wipe: accepted, no effect, nil.
+    t["textscr"] = [](Interp& in, List& a) { NeedArgs("textscr", a, 0, 0); if (in.host.text_screen) in.host.text_screen(true); return Nil(); };
+    t["textpage"] = [](Interp& in, List& a) { NeedArgs("textpage", a, 0, 0); if (in.host.text_screen) in.host.text_screen(true); return Nil(); };
+    t["graphscr"] = [](Interp& in, List& a) { NeedArgs("graphscr", a, 0, 0); if (in.host.text_screen) in.host.text_screen(false); return Nil(); };
+    t["grclear"] = [](Interp&, List& a) { NeedArgs("grclear", a, 0, 0); return Nil(); };
+    // (ver): "<environment name> <major>.<minor> (<two-letter language code>)".
+    t["ver"] = [](Interp&, List& a) { NeedArgs("ver", a, 0, 0); return Str("Dino 8 AutoLISP 1.0 (en)"); };
+    // (acet-str-replace pattern replacement string [ignore-case [regex [count]]]): replaces the non-overlapping matches of the pattern, left to right,
+    // by the replacement. A non-nil ignore-case matches letters of either case (ASCII); a non-nil regex reads the pattern as an ECMAScript regular
+    // expression and $1..$9, $& in the replacement stand for the captured groups and the match; count is the number of matches to replace (nil, 0: all).
+    // An empty pattern (or an empty regex match) replaces nothing.
+    t["acet-str-replace"] = [](Interp&, List& a) {
+      NeedArgs("acet-str-replace", a, 3, 6);
+      const std::string pat = NeedStr("acet-str-replace", a[0]);
+      const std::string rep = NeedStr("acet-str-replace", a[1]);
+      const std::string src = NeedStr("acet-str-replace", a[2]);
+      const bool icase = a.size() > 3 && Truthy(a[3]);
+      const bool rx = a.size() > 4 && Truthy(a[4]);
+      long long limit = 0;
+      if (a.size() > 5 && !IsNil(a[5])) {
+        limit = NeedWhole("acet-str-replace", a[5]);
+        if (limit < 0) Fail("bad argument value: the count of acet-str-replace must not be negative");
+      }
+      if (pat.empty()) return Str(src);
+      std::string out;
+      long long done = 0;
+      size_t at = 0;
+      if (!rx) {
+        const std::string hay = icase ? Lower(src) : src;
+        const std::string nee = icase ? Lower(pat) : pat;
+        while (at < src.size() && (limit == 0 || done < limit)) {
+          const size_t f = hay.find(nee, at);
+          if (f == std::string::npos) break;
+          out.append(src, at, f - at);
+          out += rep;
+          at = f + nee.size();
+          ++done;
+        }
+        out.append(src, at, std::string::npos);
+        return Str(out);
+      }
+      std::regex re;
+      try {
+        re = std::regex(pat, icase ? std::regex::ECMAScript | std::regex::icase : std::regex::ECMAScript);
+      } catch (const std::regex_error&) {
+        Fail("bad argument value: the pattern of acet-str-replace is not a regular expression");
+      }
+      std::smatch m;
+      while (at <= src.size() && (limit == 0 || done < limit)) {
+        if (!std::regex_search(src.begin() + static_cast<long>(at), src.end(), m, re, at > 0 ? std::regex_constants::match_prev_avail : std::regex_constants::match_default)) break;
+        const size_t f = at + static_cast<size_t>(m.position(0));
+        const size_t len = static_cast<size_t>(m.length(0));
+        if (len == 0) {   // an empty match replaces nothing: copy one character and go on
+          if (f >= src.size()) break;
+          out.append(src, at, f - at + 1);
+          at = f + 1;
+          continue;
+        }
+        out.append(src, at, f - at);
+        out += m.format(rep);
+        at = f + len;
+        ++done;
+      }
+      if (at < src.size()) out.append(src, at, std::string::npos);
+      return Str(out);
+    };
     // evaluation
     t["eval"] = [](Interp& in, List& a) { NeedArgs("eval", a, 1, 1); return in.Eval(a[0]); };
     t["read"] = [](Interp&, List& a) {
@@ -2556,6 +2628,12 @@ struct Builtins {
       return Real(CurveOp(in, "vlax-curve-getDistAtPoint", a[0], "distatparam", {o[0]})[0]);
     };
     t["vlax-curve-isclosed"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-isClosed", a, 1, 1); return Bool(CurveOp(in, "vlax-curve-isClosed", a[0], "isclosed", {})[0] != 0); };
+    for (const char* nm : {"vlax-curve-getstartparam", "vlax-curve-getendparam", "vlax-curve-getstartpoint", "vlax-curve-getendpoint", "vlax-curve-getpointatparam",
+                           "vlax-curve-getdistatparam", "vlax-curve-getpointatdist", "vlax-curve-getparamatdist", "vlax-curve-getclosestpointto",
+                           "vlax-curve-getparamatpoint", "vlax-curve-getdistatpoint", "vlax-curve-isclosed"}) {
+      const BuiltinFn inner = t[nm];
+      t[nm] = [inner](Interp& in, List& a) { try { return inner(in, a); } catch (const CurveNoResult&) { return Nil(); } };
+    }
     // the vl-* subset
 
     // ---- files: open, close, write-line, read-char and the vl-file-* helpers ---------------------------------------------------
@@ -3465,7 +3543,9 @@ Value Interp::CallUser(const Func& f, List args) {
   if (args.size() > f.params.size()) Fail("too many arguments");
   struct Saved { std::string name; bool had; Value old; };
   std::vector<Saved> saved;
+  std::set<std::string> bound;   // a name listed twice (as a parameter, a local or both) is bound once: the first one wins
   auto bind = [&](const std::string& n, Value val) {
+    if (!bound.insert(n).second) return;
     auto it = globals_.find(n);
     saved.push_back({n, it != globals_.end(), it != globals_.end() ? it->second : Nil()});
     globals_[n] = std::move(val);

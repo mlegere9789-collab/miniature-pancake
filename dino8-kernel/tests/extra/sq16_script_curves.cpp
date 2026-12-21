@@ -1,0 +1,329 @@
+// SQ16 script squad: the vlax-curve-* functions of the AutoLISP-style runtime (dino8-app/src/script/Lisp.cpp, compiled into this binary), run against a
+// test host whose curves are written here in closed form. One test per Parity Register row.
+//
+// The host curves (the oracle, separate from the interpreter):
+//   entity 1, a line from (0,0,0) to (6,8,0): parameter t in [0,2], point (3t, 4t, 0); the length is 10, so the distance from the start is 5t;
+//   entity 2, a circle with centre (20,20,0) and radius 3: parameter phi in [0, 2 pi], point (20 + 3 cos phi, 20 + 3 sin phi, 0), distance 3 phi, closed;
+//   entity 3, not a curve (the host refuses every operation).
+// Parameters and distances differ on the line (distance = 2.5 * 2 * t / 2 ... = 5t), so a function that mixes the two up is caught.
+#ifdef DINO8_TEST_HAS_APP_DRAFTING
+
+#include "sq12_script_harness.h"
+
+#include <cmath>
+
+namespace {
+
+using namespace sq12;
+
+constexpr double kPi = 3.14159265358979323846;
+
+struct CurveHost {
+  // The operations of LispHost::curve_op: startparam, endparam, pointat t, paramatpoint pt (param and distance from the curve), distatparam t,
+  // pointatdist d, paramatdist d, closestpoint pt, isclosed. "" when done, else why not.
+  static std::string Op(long long id, const std::string& op, const std::vector<double>& in, std::vector<double>& out) {
+    out.clear();
+    if (id != 1 && id != 2) return "not a curve";
+    const bool line = id == 1;
+    const double t0 = 0.0, t1 = line ? 2.0 : 2.0 * kPi;
+    const double len = line ? 10.0 : 6.0 * kPi;
+    auto at = [&](double t) -> std::vector<double> {
+      return line ? std::vector<double>{3 * t, 4 * t, 0} : std::vector<double>{20 + 3 * std::cos(t), 20 + 3 * std::sin(t), 0};
+    };
+    auto dist = [&](double t) { return line ? 5 * t : 3 * t; };
+    auto param_at_point = [&](const std::vector<double>& p) {   // the parameter of the nearest point of the curve
+      if (line) return std::min(2.0, std::max(0.0, (3 * p[0] + 4 * p[1]) / 25.0));
+      double phi = std::atan2(p[1] - 20, p[0] - 20);
+      if (phi < 0) phi += 2 * kPi;
+      return phi;
+    };
+    if (op == "startparam") { out = {t0}; return ""; }
+    if (op == "endparam") { out = {t1}; return ""; }
+    if (op == "isclosed") { out = {line ? 0.0 : 1.0}; return ""; }
+    if (in.empty()) return "no value";
+    if (op == "pointat") {
+      if (in[0] < t0 - 1e-12 || in[0] > t1 + 1e-12) return "parameter out of range";
+      out = at(in[0]);
+      return "";
+    }
+    if (op == "distatparam") {
+      if (in[0] < t0 - 1e-12 || in[0] > t1 + 1e-12) return "parameter out of range";
+      out = {dist(in[0])};
+      return "";
+    }
+    if (op == "pointatdist" || op == "paramatdist") {
+      if (in[0] < -1e-12 || in[0] > len + 1e-12) return "distance out of range";
+      const double t = line ? in[0] / 5.0 : in[0] / 3.0;
+      if (op == "paramatdist") out = {t}; else out = at(t);
+      return "";
+    }
+    if (in.size() < 3) return "no point";
+    const double t = param_at_point(in);
+    const std::vector<double> q = at(t);
+    if (op == "closestpoint") { out = q; return ""; }
+    if (op == "paramatpoint") {
+      out = {t, std::sqrt((in[0] - q[0]) * (in[0] - q[0]) + (in[1] - q[1]) * (in[1] - q[1]) + (in[2] - q[2]) * (in[2] - q[2]))};
+      return "";
+    }
+    return "unknown operation";
+  }
+  void Attach(Interp& in) { in.host.curve_op = &CurveHost::Op; }
+};
+
+// A rig: the interpreter with the host and the names ln (line), ci (circle) and bad (not a curve).
+struct Rig {
+  Interp in;
+  CurveHost host;
+  Rig() {
+    host.Attach(in);
+    Run(in, "(setq ln 1 ci 2 bad 3)");
+  }
+};
+
+constexpr double kTol = 1e-12;
+
+// A point value: a list of three reals within tol of want.
+void ExpectP3(Interp& in, const char* row, const std::string& expr, double x, double y, double z) {
+  ExpectPoint(in, row, expr, {x, y, z}, kTol, true);
+}
+
+// The expression gives a real within tol of want.
+void ExpectR(Interp& in, const char* row, const std::string& expr, double want) { ExpectReal(in, row, expr, want, kTol); }
+
+// D8-AUTOCAD-LISP-0408: "(vlax-curve-getEndParam curve-obj) returning the curve's end parameter as a real, or nil."
+// Clauses: the end parameter, a real: 2.0 for the line, 2 pi for the circle; the value is not the start parameter and not the length; nil when the object
+// is not a curve; a non-object argument and a wrong argument count are refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0408GetEndParam) {
+  Rig r;
+  const char* row = "LISP-0408 vlax-curve-getEndParam";
+  ExpectR(r.in, row, "(vlax-curve-getEndParam ln)", 2.0);
+  ExpectR(r.in, row, "(vlax-curve-getendparam ci)", 2 * kPi);
+  ExpectNil(r.in, row, "(vlax-curve-getEndParam bad)");
+  ExpectError(r.in, row, "(vlax-curve-getEndParam \"ln\")");
+  ExpectError(r.in, row, "(vlax-curve-getEndParam nil)");
+  ExpectError(r.in, row, "(vlax-curve-getEndParam)");
+  ExpectError(r.in, row, "(vlax-curve-getEndParam ln ln)");
+  // Without a host curve service the call is refused rather than answered.
+  Interp bare;
+  ExpectError(bare, row, "(vlax-curve-getEndParam 1)");
+}
+
+// D8-AUTOCAD-LISP-0414: "(vlax-curve-getPointAtParam curve-obj param) returning the WCS point at a curve parameter, or nil."
+// Clauses: the 3D point of the curve at the parameter (also an integer parameter); the start and end parameters give the start and end points; a
+// parameter outside the curve gives nil; a non-curve gives nil; a non-number parameter, a non-object and a wrong argument count are refused.
+// Oracle (closed forms of the host curves): line (3t, 4t, 0): t = 1 gives (3,4,0), t = 0.5 gives (1.5,2,0); circle: phi = pi/2 gives (20,23,0), phi = pi
+// gives (17,20,0).
+D8_EXTRA_TEST(Sq16ScriptLisp0414GetPointAtParam) {
+  Rig r;
+  const char* row = "LISP-0414 vlax-curve-getPointAtParam";
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ln 1.0)", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ln 1)", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ln 0.5)", 1.5, 2, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ln 0.0)", 0, 0, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ln 2.0)", 6, 8, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ci (/ pi 2))", 20, 23, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtParam ci pi)", 17, 20, 0);
+  ExpectT(r.in, row, "(equal (vlax-curve-getPointAtParam ln (vlax-curve-getStartParam ln)) (vlax-curve-getStartPoint ln) 1e-12)");
+  ExpectT(r.in, row, "(equal (vlax-curve-getPointAtParam ln (vlax-curve-getEndParam ln)) (vlax-curve-getEndPoint ln) 1e-12)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtParam ln 2.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtParam ln -0.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtParam ci 7.0)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtParam bad 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtParam ln \"1\")");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtParam ln nil)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtParam \"ln\" 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtParam ln)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtParam ln 1.0 2.0)");
+}
+
+// D8-AUTOCAD-LISP-0416: "(vlax-curve-getStartPoint curve-obj) returning the curve's start point as a WCS 3D point list, or nil."
+// Clauses: the point at the start parameter, three reals; for the closed circle the start equals the end; for the open line it differs from the end; nil
+// for a non-curve; non-object and wrong argument count refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0416GetStartPoint) {
+  Rig r;
+  const char* row = "LISP-0416 vlax-curve-getStartPoint";
+  ExpectP3(r.in, row, "(vlax-curve-getStartPoint ln)", 0, 0, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getstartpoint ci)", 23, 20, 0);
+  ExpectInt(r.in, row, "(length (vlax-curve-getStartPoint ln))", 3);
+  ExpectT(r.in, row, "(equal (vlax-curve-getStartPoint ci) (vlax-curve-getEndPoint ci) 1e-12)");
+  ExpectNil(r.in, row, "(equal (vlax-curve-getStartPoint ln) (vlax-curve-getEndPoint ln) 1e-9)");
+  ExpectNil(r.in, row, "(vlax-curve-getStartPoint bad)");
+  ExpectError(r.in, row, "(vlax-curve-getStartPoint \"ln\")");
+  ExpectError(r.in, row, "(vlax-curve-getStartPoint)");
+  ExpectError(r.in, row, "(vlax-curve-getStartPoint ln ci)");
+}
+
+// D8-AUTOCAD-LISP-0409: "(vlax-curve-getEndPoint curve-obj) returning the curve's end point as a WCS 3D point list, or nil."
+// Clauses: the point at the end parameter, three reals ((6,8,0) for the line, (23,20,0) for the circle, which closes on its start); nil for a non-curve;
+// non-object and wrong argument count refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0409GetEndPoint) {
+  Rig r;
+  const char* row = "LISP-0409 vlax-curve-getEndPoint";
+  ExpectP3(r.in, row, "(vlax-curve-getEndPoint ln)", 6, 8, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getendpoint ci)", 23, 20, 0);
+  ExpectInt(r.in, row, "(length (vlax-curve-getEndPoint ci))", 3);
+  ExpectNil(r.in, row, "(equal (vlax-curve-getEndPoint ln) '(0.0 0.0 0.0) 1e-9)");
+  ExpectNil(r.in, row, "(vlax-curve-getEndPoint bad)");
+  ExpectError(r.in, row, "(vlax-curve-getEndPoint 'ln)");
+  ExpectError(r.in, row, "(vlax-curve-getEndPoint)");
+  ExpectError(r.in, row, "(vlax-curve-getEndPoint ln ci)");
+}
+
+// D8-AUTOCAD-LISP-0406: "(vlax-curve-getDistAtParam curve-obj param) returning the length along the curve from its start to the given parameter, or nil."
+// Clauses: 0 at the start parameter, the whole length at the end parameter (10 for the line, 6 pi for the circle of radius 3), proportional in between
+// (the line's parameter is not its distance: 5t); outside the parameter range nil; non-curve nil; wrong types and counts refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0406GetDistAtParam) {
+  Rig r;
+  const char* row = "LISP-0406 vlax-curve-getDistAtParam";
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ln 0.0)", 0.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ln 2.0)", 10.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ln 1.5)", 7.5);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ln 1)", 5.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ci pi)", 3 * kPi);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ci (vlax-curve-getEndParam ci))", 6 * kPi);
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtParam ln 2.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtParam ln -1.0)");
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtParam bad 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtParam ln \"1\")");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtParam 'ln 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtParam ln)");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtParam ln 1.0 1.0)");
+}
+
+// D8-AUTOCAD-LISP-0411: "(vlax-curve-getParamAtDist curve-obj dist) returning the curve parameter reached after travelling the given distance from the
+// start, or nil."
+// Clauses: 0 for distance 0; the end parameter for the full length; the parameter whose distance is the given one (line: t = d / 5; circle: phi = d / 3);
+// a distance beyond the length or below zero gives nil; non-curve nil; wrong types and counts refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0411GetParamAtDist) {
+  Rig r;
+  const char* row = "LISP-0411 vlax-curve-getParamAtDist";
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ln 0.0)", 0.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ln 10.0)", 2.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ln 5.0)", 1.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ln 1.25)", 0.25);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ln 5)", 1.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ci (* 3 (/ pi 2)))", kPi / 2);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtDist ci (* 6 pi))", 2 * kPi);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtParam ln (vlax-curve-getParamAtDist ln 3.0))", 3.0);   // the inverse of getDistAtParam
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtDist ln 10.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtDist ln -0.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtDist bad 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtDist ln \"5\")");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtDist \"ln\" 5.0)");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtDist ln)");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtDist ln 1.0 2.0)");
+}
+
+// D8-AUTOCAD-LISP-0413: "(vlax-curve-getPointAtDist curve-obj dist) returning the WCS point found at the given distance along the curve from its start, or
+// nil."
+// Clauses: distance 0 is the start point and the full length the end point; in between the point at that arc length (line: (0.6 d, 0.8 d, 0); circle of
+// radius 3: angle d / 3); beyond the length or below zero nil; non-curve nil; wrong types and counts refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0413GetPointAtDist) {
+  Rig r;
+  const char* row = "LISP-0413 vlax-curve-getPointAtDist";
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ln 0.0)", 0, 0, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ln 10.0)", 6, 8, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ln 5.0)", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ln 1.25)", 0.75, 1.0, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ln 5)", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ci (* 3 (/ pi 2)))", 20, 23, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getPointAtDist ci (* 3 pi))", 17, 20, 0);
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtDist ln 10.5)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtDist ln -1.0)");
+  ExpectNil(r.in, row, "(vlax-curve-getPointAtDist bad 1.0)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtDist ln \"5\")");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtDist \"ln\" 5.0)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtDist ln)");
+  ExpectError(r.in, row, "(vlax-curve-getPointAtDist ln 1.0 2.0)");
+}
+
+// D8-AUTOCAD-LISP-0412: "(vlax-curve-getParamAtPoint curve-obj point) returning the parameter at a WCS point on the curve, or nil."
+// Clauses: the parameter of a point on the curve (line: t with (3t, 4t, 0); circle: the angle, in [0, 2 pi)); the start point gives the start parameter; a
+// point off the curve gives nil, however near the nearest curve point is far enough (here 0.5 and 1); a non-curve gives nil; a point that is not a list of
+// numbers, a non-object and wrong counts are refused.
+// Oracle: (3,4,0) is t = 1; (1.5,2,0) is t = 0.5; (20,23,0) is pi/2; (20,17,0) is 3 pi / 2; (3,5,0) is 1 unit... off the line (distance 0.8).
+D8_EXTRA_TEST(Sq16ScriptLisp0412GetParamAtPoint) {
+  Rig r;
+  const char* row = "LISP-0412 vlax-curve-getParamAtPoint";
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ln '(3.0 4.0 0.0))", 1.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ln '(1.5 2.0 0.0))", 0.5);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ln (vlax-curve-getStartPoint ln))", 0.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ln (vlax-curve-getEndPoint ln))", 2.0);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ci '(20.0 23.0 0.0))", kPi / 2);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ci '(20.0 17.0 0.0))", 3 * kPi / 2);
+  ExpectR(r.in, row, "(vlax-curve-getParamAtPoint ci '(17.0 20.0 0.0))", kPi);
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtPoint ln '(3.0 5.0 0.0))");      // 0.8 off the line
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtPoint ln '(9.0 9.0 0.0))");
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtPoint ci '(20.0 24.0 0.0))");     // 1 outside the circle
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtPoint ci '(20.0 20.0 0.0))");     // the centre
+  ExpectNil(r.in, row, "(vlax-curve-getParamAtPoint bad '(3.0 4.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtPoint ln 5)");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtPoint ln '(\"a\" 1 2))");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtPoint \"ln\" '(3.0 4.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtPoint ln)");
+  ExpectError(r.in, row, "(vlax-curve-getParamAtPoint ln '(3.0 4.0 0.0) 1)");
+}
+
+// D8-AUTOCAD-LISP-0407: "(vlax-curve-getDistAtPoint curve-obj point) returning the length of the curve from its start to a WCS point lying on it, or nil."
+// Clauses: the length from the start to a point on the curve (line: 5 t; circle: 3 phi); the start gives 0 and the end the whole length; a point off the
+// curve gives nil; a non-curve gives nil; a non-list point, a non-object and wrong counts are refused.
+// Oracle: (4.2,5.6,0) is t = 1.4 on the line, 7.0 from the start; (3,4,0) is 5; (6,8,0) is 10; the circle point (17,20,0) is 3 pi from the start.
+D8_EXTRA_TEST(Sq16ScriptLisp0407GetDistAtPoint) {
+  Rig r;
+  const char* row = "LISP-0407 vlax-curve-getDistAtPoint";
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ln '(4.2 5.6 0.0))", 7.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ln '(3.0 4.0 0.0))", 5.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ln '(0.0 0.0 0.0))", 0.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ln '(6.0 8.0 0.0))", 10.0);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ci '(17.0 20.0 0.0))", 3 * kPi);
+  ExpectR(r.in, row, "(vlax-curve-getDistAtPoint ci '(20.0 23.0 0.0))", 1.5 * kPi);
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtPoint ln '(3.0 5.0 0.0))");
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtPoint ci '(20.0 24.0 0.0))");
+  ExpectNil(r.in, row, "(vlax-curve-getDistAtPoint bad '(3.0 4.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtPoint ln 5)");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtPoint \"ln\" '(3.0 4.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtPoint ln)");
+  ExpectError(r.in, row, "(vlax-curve-getDistAtPoint ln '(3.0 4.0 0.0) 1)");
+}
+
+// D8-AUTOCAD-LISP-0417: "(vlax-curve-isClosed curve-obj) returning T when the curve's start and end points coincide and nil otherwise."
+// Clauses: T for the circle, nil for the line; nil for a non-curve; the value follows the host's answer for each curve (both truth values occur); a
+// non-object and a wrong argument count are refused.
+D8_EXTRA_TEST(Sq16ScriptLisp0417IsClosed) {
+  Rig r;
+  const char* row = "LISP-0417 vlax-curve-isClosed";
+  ExpectT(r.in, row, "(vlax-curve-isClosed ci)");
+  ExpectNil(r.in, row, "(vlax-curve-isClosed ln)");
+  ExpectT(r.in, row, "(vlax-curve-isclosed ci)");
+  ExpectNil(r.in, row, "(vlax-curve-isClosed bad)");
+  ExpectError(r.in, row, "(vlax-curve-isClosed \"ci\")");
+  ExpectError(r.in, row, "(vlax-curve-isClosed)");
+  ExpectError(r.in, row, "(vlax-curve-isClosed ci ln)");
+}
+
+// D8-AUTOCAD-LISP-0404: "vlax-curve-getClosestPointTo, taking a curve object and a given point, that returns the point in WCS on the curve closest to the
+// given WCS point, or nil."
+// Clauses: the nearest point of the curve to the given point (inside the curve's range; beyond an end it is that end point); a point on the curve is
+// its own closest point; a non-curve gives nil; a non-list point, a non-object and wrong counts are refused.
+// Oracle (projection): line (3t, 4t): the closest point to (5,0,0) is t = (3*5)/25 = 0.6, i.e. (1.8, 2.4, 0); to (-5,0,0) the projection is behind the start,
+// so the start (0,0,0); to (9,12,0) beyond the end, (6,8,0). Circle: the nearest point to (30,20,0) is (23,20,0); to (20,10,0) it is (20,17,0).
+D8_EXTRA_TEST(Sq16ScriptLisp0404GetClosestPointTo) {
+  Rig r;
+  const char* row = "LISP-0404 vlax-curve-getClosestPointTo";
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(5.0 0.0 0.0))", 1.8, 2.4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(-5.0 0.0 0.0))", 0, 0, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(9.0 12.0 0.0))", 6, 8, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(3.0 4.0 0.0))", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ci '(30.0 20.0 0.0))", 23, 20, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ci '(20.0 10.0 0.0))", 20, 17, 0);
+  ExpectNil(r.in, row, "(vlax-curve-getClosestPointTo bad '(1.0 1.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getClosestPointTo ln 5)");
+  ExpectError(r.in, row, "(vlax-curve-getClosestPointTo ln '(\"a\" 1 2))");
+  ExpectError(r.in, row, "(vlax-curve-getClosestPointTo \"ln\" '(1.0 1.0 0.0))");
+  ExpectError(r.in, row, "(vlax-curve-getClosestPointTo ln)");
+  ExpectError(r.in, row, "(vlax-curve-getClosestPointTo ln '(1.0 1.0 0.0) T 1)");
+}
+
+}  // namespace
+
+#endif  // DINO8_TEST_HAS_APP_DRAFTING

@@ -96,6 +96,8 @@ struct LispHost {
   std::function<std::string()> drawing_dir;
   // The directories (findfile) searches, in order: the support library and the trusted paths. Unset means none.
   std::function<std::vector<std::string>()> support_dirs;
+  // (textscr) / (textpage) call it with true, (graphscr) with false. Unset: the platform has no separate text screen and the calls have no effect.
+  std::function<void(bool show_text)> text_screen;
 };
 
 struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp
