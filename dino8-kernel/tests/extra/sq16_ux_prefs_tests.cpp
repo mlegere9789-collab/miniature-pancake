@@ -169,6 +169,15 @@ D8_EXTRA_TEST(Sq16UxRecentListItemCount) {
   d8test::Check(RecentFileList::FromText("recent_capacity=50\nrecent=/a\nrecent=/b\nrecent=/a\nrecent=\n", fifty) && fifty.Capacity() == 50 && fifty.Entries() == std::vector<std::string>({"/a", "/b"}), "a count of 50 is accepted; a repeated path and an empty path in the saved text are left out");
   RecentFileList mid;
   d8test::Check(RecentFileList::FromText("recent_capacity=5\nxrecent=/z\n recent=/y\nrecent=/a\nrecent=/a\nrecent=\nrecent=/b\n", mid) && mid.Entries() == std::vector<std::string>({"/a", "/b"}), "saved lines that do not start with recent= are ignored, a repeated or empty path is skipped and the lines after it are still read");
+  // How the count is read: blanks around key and value are ignored, a plus sign is allowed, a sign alone, an empty value, letters after the digits or more than 9 digits are not.
+  RecentFileList cnt;
+  cnt.SetCapacity(6);
+  d8test::Check(RecentFileList::FromText("  recent_capacity  =  12  \n", cnt) && cnt.Capacity() == 12 && RecentFileList::FromText("recent_capacity=+5\n", cnt) && cnt.Capacity() == 5 && RecentFileList::FromText("recent_capacity=000000007\n", cnt) && cnt.Capacity() == 7,
+                "a count with blanks around it, with a plus sign and with 9 digits (000000007) is read");
+  cnt.SetCapacity(6);
+  d8test::Check(!RecentFileList::FromText("recent_capacity=\n", cnt) && !RecentFileList::FromText("recent_capacity=-\n", cnt) && !RecentFileList::FromText("recent_capacity=+\n", cnt) && !RecentFileList::FromText("recent_capacity=12x\n", cnt) &&
+                    !RecentFileList::FromText("recent_capacity=1 2\n", cnt) && !RecentFileList::FromText("recent_capacity=0000000007\n", cnt) && !RecentFileList::FromText("recent_capacity=x5\n", cnt) && cnt.Capacity() == 6,
+                "an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6");
   RecentFileList big;
   d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=/x\nrecent=/y\nrecent=/z\n", big) && big.Entries() == std::vector<std::string>({"/x", "/y"}), "saved text with more entries than the count keeps the first (newest) ones");
 }
