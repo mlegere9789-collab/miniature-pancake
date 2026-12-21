@@ -56,7 +56,7 @@ Plane PlaneOf(double ox, double oy, double oz, Vector3d x, Vector3d y) {
 // (1,2,3),(1,2,8),(3,2,3) -> X (0,0,1), Y (1,0,0), normal (0,1,0); a third point that is not above the X axis, (0,0,0),(2,0,0),(1,3,0) -> Y (0,1,0); a third point below, (0,0,0),(1,0,0),(0,-1,0) -> Y (0,-1,0), normal (0,0,-1);
 // a slanted case (0,0,0),(1,1,0),(0,1,1) -> X (1,1,0)/sqrt 2, Y (-1/2,1/2,1)/sqrt 1.5, normal (1,-1,1)/sqrt 3; (3) the axes are unit length and at right angles, also for triangles of side 1e-3 and 1e6 (scale does not matter);
 // swapping the second and third points swaps the axes and turns the normal around; (4) collinear points ((0,0,0),(1,1,1),(2,2,2)), a repeated point, three equal points, and a third point so close to the X axis that
-// sin(angle) is 5e-15 are flagged with no plane; a third point at sin(angle) 5e-10 still gives a plane; nothing wired is flagged; (5) a list of three triples gives three planes in order; (6) the same after .dflow save and load; within 1e-12.
+// sin(angle) is 5e-15 are flagged with no plane; a third point at sin(angle) exactly 1e-12 is flagged too (the limit is inclusive), and one at sin(angle) 5e-10 still gives a plane; nothing wired is flagged; (5) a list of three triples gives three planes in order; (6) the same after .dflow save and load; within 1e-12.
 D8_EXTRA_TEST(Sq17FlowPlane3PtOriginXAxisAndYSide) {
   Chk(InPalette("Plane 3Pt", "Vector", "Plane"), "Plane 3Pt is in the palette under Vector > Plane");
   Chk(Palette("Plane 3Pt") && PortSignature(Palette("Plane 3Pt")->inputs) == "Origin:Point:item, X Point:Point:item, Y Point:Point:item" && PortSignature(Palette("Plane 3Pt")->outputs) == "Plane:Plane:item", "Plane 3Pt: the ports, in order, with their kinds");
@@ -98,6 +98,7 @@ D8_EXTRA_TEST(Sq17FlowPlane3PtOriginXAxisAndYSide) {
       {"second equals third", {0, 0, 0}, {1, 0, 0}, {1, 0, 0}},
       {"three equal points", {5, 5, 5}, {5, 5, 5}, {5, 5, 5}},
       {"sin 5e-15", {0, 0, 0}, {1, 0, 0}, {2, 1e-14, 0}},
+      {"sin exactly 1e-12", {0, 0, 0}, {1, 0, 0}, {1, 1e-12, 0}},
       {"third point behind the first on the line", {0, 0, 0}, {1, 0, 0}, {-3, 0, 0}},
   };
   for (const Bad& w : bads) {
