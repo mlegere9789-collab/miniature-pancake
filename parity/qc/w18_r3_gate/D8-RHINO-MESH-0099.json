@@ -1,0 +1,823 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+  "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+  "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+  "extra::Sq18R3MergeRemovesAFacePinchedByNonAdjacentCorners",
+  "extra::Sq18R3DissolveFacesGroupsOnlyAdjacentFaces"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "commit": "2b0fbd956d28d9bcf1cba18e029ec0ea3dd5f539",
+ "seed": "2",
+ "executed_line_count": 201,
+ "candidate_mutants": 330,
+ "baseline": {
+  "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge": {
+   "seconds": 0.0,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+   ]
+  },
+  "extra::Sq18R3SharpEdgeAngleOfTwoTriangles": {
+   "seconds": 0.0,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+   ]
+  },
+  "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount": {
+   "seconds": 0.0,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+   ]
+  },
+  "extra::Sq18R3MergeRemovesAFacePinchedByNonAdjacentCorners": {
+   "seconds": 0.0,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3MergeRemovesAFacePinchedByNonAdjacentCorners"
+   ]
+  },
+  "extra::Sq18R3DissolveFacesGroupsOnlyAdjacentFaces": {
+   "seconds": 0.0,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3DissolveFacesGroupsOnlyAdjacentFaces"
+   ]
+  }
+ },
+ "mutants_tried": 22,
+ "killed": 19,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 1,
+ "crash_killed": 5,
+ "kill_rate": 0.9048,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 655,
+   "function": "dino8::kernel::(anonymous namespace)::DissolveGroups(dino8::kernel::(anonymous namespace)::Soup&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > const&)",
+   "original": "        if (it == next.end()) { simple = false; break; }",
+   "mutated": "        if (it == next.end()) { simple = false; continue; }",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 130,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Find(int)",
+   "original": "      p[static_cast<size_t>(x)] = p[static_cast<size_t>(p[static_cast<size_t>(x)])];",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 30,
+   "function": "dino8::kernel::(anonymous namespace)::ToSoup(dino8::kernel::Mesh const&)",
+   "original": "  for (int i = 0; i < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "mutated": "  for (int i = 0; i + 1 < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 33,
+   "function": "dino8::kernel::(anonymous namespace)::ToSoup(dino8::kernel::Mesh const&)",
+   "original": "    if (face.IsQuad()) {",
+   "mutated": "    if (!(face.IsQuad())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: the quad cube edge collapse gives 7 vertices, 2 triangles, 4 quads, 11 edges (7.000000)",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 47,
+   "function": "dino8::kernel::(anonymous namespace)::Newell(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    const Point3d& b = s.p[static_cast<size_t>(poly[(i + 1) % k])];",
+   "mutated": "    const Point3d& b = s.p[static_cast<size_t>(poly[(i + -1) % k])];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 58,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  f.vi[0] = b;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result is still closed (every edge used twice) with Euler characteristic 2",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 59,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  f.vi[3] = c;",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 88,
+   "function": "dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)::{lambda(int)#1}::operator()(int) const",
+   "original": "      m.m_V.Append(ON_3fPoint(static_cast<float>(q.x), static_cast<float>(q.y), static_cast<float>(q.z)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 101,
+   "function": "dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "original": "      AddFace(m, use(poly[0]), use(poly[1]), use(poly[2]), use(poly[2]));",
+   "mutated": "      AddFace(m, use(poly[0]), use(poly[0]), use(poly[2]), use(poly[2]));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the volume is 2/3 (-0.666667)",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 118,
+   "function": "dino8::kernel::(anonymous namespace)::EdgeFaces(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi > s.f.size(); ++fi) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 120,
+   "function": "dino8::kernel::(anonymous namespace)::EdgeFaces(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "mutated": "    for (size_t k = 1; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 127,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Dsu(unsigned long)",
+   "original": "  explicit Dsu(size_t n) : p(n) { std::iota(p.begin(), p.end(), 0); }",
+   "mutated": "  explicit Dsu(size_t n) : p(n) { std::iota(p.begin(), p.end(), 1); }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq18R3DissolveFacesGroupsOnlyAdjacentFaces"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 131,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Find(int)",
+   "original": "      x = p[static_cast<size_t>(x)];",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 139,
+   "function": "dino8::kernel::(anonymous namespace)::CheckFaceIndex(dino8::kernel::(anonymous namespace)::Soup const&, int, char const*)",
+   "original": "  if (fi < 0 || fi >= static_cast<int>(s.f.size())) throw std::invalid_argument(std::string(\"dino8::kernel::\") + who + \": face index out of range\");",
+   "mutated": "  if (fi < 0 || fi <= static_cast<int>(s.f.size())) throw std::invalid_argument(std::string(\"dino8::kernel::\") + who + \": face index out of range\");",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount threw an uncaught exception instead of completing (dino8::kernel::DissolveFaces: face index out of range)",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 156,
+   "function": "dino8::kernel::SharpMeshEdges(dino8::kernel::Mesh const&, double)",
+   "original": "    if (faces.size() != 2) continue;",
+   "mutated": "    if (!(faces.size() != 2)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MergeVerticesAt(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::MergeTarget, ON_3dPoint)",
+   "original": "  if (vertices.empty()) throw std::invalid_argument(\"dino8::kernel::MergeVerticesAt: no vertices\");",
+   "mutated": "  if (!(vertices.empty())) throw std::invalid_argument(\"dino8::kernel::MergeVerticesAt: no vertices\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge threw an uncaught exception instead of completing (dino8::kernel::MergeVerticesAt: no vertices)",
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 640,
+   "function": "dino8::kernel::(anonymous namespace)::DissolveGroups(dino8::kernel::(anonymous namespace)::Soup&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > const&)",
+   "original": "      for (size_t k = 0; k < poly.size(); ++k) directed.insert({poly[k], poly[(k + 1) % poly.size()]});",
+   "mutated": "      for (size_t k = 0; k < poly.size(); ++k) directed.insert({poly[k], poly[(k + 2) % poly.size()]});",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount threw an uncaught exception instead of completing (dino8::kernel: the outline of the dissolved faces is not one simple loop)",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::GroupsOf(dino8::kernel::(anonymous namespace)::Dsu&, std::set<int, std::less<int>, std::allocator<int> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 687,
+   "function": "dino8::kernel::DissolveFaces(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    sel.insert(fi);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 695,
+   "function": "dino8::kernel::DissolveFaces(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "      if (first < 0) first = fi; else dsu.Union(first, fi);",
+   "mutated": "      if (first < 1) first = fi; else dsu.Union(first, fi);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 995,
+   "function": "dino8::kernel::ShadeSmoothByAngle(dino8::kernel::Mesh const&, double, bool, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shade Smooth by Angle 120 on the triangle roof marks the shared edge only (the four boundary edges have one face)",
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 75,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "    pts.emplace_back(d / u, d * v);",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:75:26: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  }
+ ],
+ "by_operator": {
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::ToSoup(dino8::kernel::Mesh const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::Newell(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::TriangulatePolygon(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)::{lambda(int)#1}::operator()(int) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::EdgeFaces(dino8::kernel::(anonymous namespace)::Soup const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::Dsu::Dsu(unsigned long)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::Dsu::Find(int)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::CheckFaceIndex(dino8::kernel::(anonymous namespace)::Soup const&, int, char const*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::SharpMeshEdges(dino8::kernel::Mesh const&, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::MergeVerticesAt(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::MergeTarget, ON_3dPoint)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::DissolveGroups(dino8::kernel::(anonymous namespace)::Soup&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::GroupsOf(dino8::kernel::(anonymous namespace)::Dsu&, std::set<int, std::less<int>, std::allocator<int> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::DissolveFaces(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::ShadeSmoothByAngle(dino8::kernel::Mesh const&, double, bool, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 40.9,
+  "per_mutant_wall": 1.9,
+  "per_mutant_worker_mean": 1.9,
+  "build_mean": 0.9,
+  "test_mean": 1.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 21,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 30,
+   "function": "dino8::kernel::(anonymous namespace)::ToSoup(dino8::kernel::Mesh const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int i = 0; i < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "mutated": "  for (int i = 0; i + 1 < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "build_seconds": 0.83,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "test_seconds": 0.0,
+   "seconds": 0.84
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 33,
+   "function": "dino8::kernel::(anonymous namespace)::ToSoup(dino8::kernel::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (face.IsQuad()) {",
+   "mutated": "    if (!(face.IsQuad())) {",
+   "build_seconds": 0.84,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: the quad cube edge collapse gives 7 vertices, 2 triangles, 4 quads, 11 edges (7.000000)",
+   "test_seconds": 0.01,
+   "seconds": 0.86
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 47,
+   "function": "dino8::kernel::(anonymous namespace)::Newell(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    const Point3d& b = s.p[static_cast<size_t>(poly[(i + 1) % k])];",
+   "mutated": "    const Point3d& b = s.p[static_cast<size_t>(poly[(i + -1) % k])];",
+   "build_seconds": 0.84,
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "test_seconds": 0.01,
+   "seconds": 0.86
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 58,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  f.vi[0] = b;",
+   "build_seconds": 0.81,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result is still closed (every edge used twice) with Euler characteristic 2",
+   "test_seconds": 0.01,
+   "seconds": 0.82
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 59,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  f.vi[3] = c;",
+   "build_seconds": 0.81,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "test_seconds": 0.01,
+   "seconds": 0.83
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 75,
+   "function": "dino8::kernel::(anonymous namespace)::TriangulatePolygon(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    pts.emplace_back(d * u, d * v);",
+   "mutated": "    pts.emplace_back(d / u, d * v);",
+   "build_seconds": 1.31,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:75:26: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 1.32
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 88,
+   "function": "dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)::{lambda(int)#1}::operator()(int) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      m.m_V.Append(ON_3fPoint(static_cast<float>(q.x), static_cast<float>(q.y), static_cast<float>(q.z)));",
+   "mutated": "      ;",
+   "build_seconds": 0.84,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: after the collapse: 5 vertices, 6 faces, 9 edges",
+   "test_seconds": 0.0,
+   "seconds": 0.85
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 101,
+   "function": "dino8::kernel::(anonymous namespace)::FromSoup(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      AddFace(m, use(poly[0]), use(poly[1]), use(poly[2]), use(poly[2]));",
+   "mutated": "      AddFace(m, use(poly[0]), use(poly[0]), use(poly[2]), use(poly[2]));",
+   "build_seconds": 0.91,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the volume is 2/3 (-0.666667)",
+   "test_seconds": 0.01,
+   "seconds": 0.92
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 118,
+   "function": "dino8::kernel::(anonymous namespace)::EdgeFaces(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi > s.f.size(); ++fi) {",
+   "build_seconds": 0.9,
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "test_seconds": 0.01,
+   "seconds": 0.92
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 120,
+   "function": "dino8::kernel::(anonymous namespace)::EdgeFaces(dino8::kernel::(anonymous namespace)::Soup const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "mutated": "    for (size_t k = 1; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "build_seconds": 1.02,
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two triangles whose normals differ by 126.87 degrees: the shared edge is sharp at the angle 120",
+   "test_seconds": 0.01,
+   "seconds": 1.04
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 127,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Dsu(unsigned long)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  explicit Dsu(size_t n) : p(n) { std::iota(p.begin(), p.end(), 0); }",
+   "mutated": "  explicit Dsu(size_t n) : p(n) { std::iota(p.begin(), p.end(), 1); }",
+   "build_seconds": 1.01,
+   "killed_by": "extra::Sq18R3DissolveFacesGroupsOnlyAdjacentFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 1.05
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 131,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Find(int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      x = p[static_cast<size_t>(x)];",
+   "mutated": "      ;",
+   "build_seconds": 1.0,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.11,
+   "seconds": 21.12
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 139,
+   "function": "dino8::kernel::(anonymous namespace)::CheckFaceIndex(dino8::kernel::(anonymous namespace)::Soup const&, int, char const*)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (fi < 0 || fi >= static_cast<int>(s.f.size())) throw std::invalid_argument(std::string(\"dino8::kernel::\") + who + \": face index out of range\");",
+   "mutated": "  if (fi < 0 || fi <= static_cast<int>(s.f.size())) throw std::invalid_argument(std::string(\"dino8::kernel::\") + who + \": face index out of range\");",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount threw an uncaught exception instead of completing (dino8::kernel::DissolveFaces: face index out of range)",
+   "test_seconds": 0.01,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 156,
+   "function": "dino8::kernel::SharpMeshEdges(dino8::kernel::Mesh const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (faces.size() != 2) continue;",
+   "mutated": "    if (!(faces.size() != 2)) continue;",
+   "build_seconds": 0.94,
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 0.96
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MergeVerticesAt(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::MergeTarget, ON_3dPoint)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (vertices.empty()) throw std::invalid_argument(\"dino8::kernel::MergeVerticesAt: no vertices\");",
+   "mutated": "  if (!(vertices.empty())) throw std::invalid_argument(\"dino8::kernel::MergeVerticesAt: no vertices\");",
+   "build_seconds": 0.93,
+   "killed_by": "extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCollapseMeshEdgeMergesTheTwoEndsAtTheMidpointAndDropsTheFacesOnTheEdge threw an uncaught exception instead of completing (dino8::kernel::MergeVerticesAt: no vertices)",
+   "test_seconds": 0.01,
+   "seconds": 0.95
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 640,
+   "function": "dino8::kernel::(anonymous namespace)::DissolveGroups(dino8::kernel::(anonymous namespace)::Soup&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      for (size_t k = 0; k < poly.size(); ++k) directed.insert({poly[k], poly[(k + 1) % poly.size()]});",
+   "mutated": "      for (size_t k = 0; k < poly.size(); ++k) directed.insert({poly[k], poly[(k + 2) % poly.size()]});",
+   "build_seconds": 0.96,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount threw an uncaught exception instead of completing (dino8::kernel: the outline of the dissolved faces is not one simple loop)",
+   "test_seconds": 0.02,
+   "seconds": 0.98
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 655,
+   "function": "dino8::kernel::(anonymous namespace)::DissolveGroups(dino8::kernel::(anonymous namespace)::Soup&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        if (it == next.end()) { simple = false; break; }",
+   "mutated": "        if (it == next.end()) { simple = false; continue; }",
+   "build_seconds": 0.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 1.03
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::GroupsOf(dino8::kernel::(anonymous namespace)::Dsu&, std::set<int, std::less<int>, std::allocator<int> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.05,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "test_seconds": 0.02,
+   "seconds": 1.08
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 687,
+   "function": "dino8::kernel::DissolveFaces(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    sel.insert(fi);",
+   "mutated": "    ;",
+   "build_seconds": 0.89,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "test_seconds": 0.02,
+   "seconds": 0.91
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 695,
+   "function": "dino8::kernel::DissolveFaces(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (first < 0) first = fi; else dsu.Union(first, fi);",
+   "mutated": "      if (first < 1) first = fi; else dsu.Union(first, fi);",
+   "build_seconds": 0.84,
+   "killed_by": "extra::Sq18R3DissolveFacesRefusesAFaceIndexEqualToTheCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0 and 1 (valid indices) dissolve into the hexagon outline, which is stored as n - 2 = 4 triangles on 6 vertices",
+   "test_seconds": 0.01,
+   "seconds": 0.86
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 995,
+   "function": "dino8::kernel::ShadeSmoothByAngle(dino8::kernel::Mesh const&, double, bool, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 0.83,
+   "killed_by": "extra::Sq18R3SharpEdgeAngleOfTwoTriangles",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shade Smooth by Angle 120 on the triangle roof marks the shared edge only (the four boundary edges have one face)",
+   "test_seconds": 0.01,
+   "seconds": 0.86
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 130,
+   "function": "dino8::kernel::(anonymous namespace)::Dsu::Find(int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      p[static_cast<size_t>(x)] = p[static_cast<size_t>(p[static_cast<size_t>(x)])];",
+   "mutated": "      ;",
+   "build_seconds": 0.85,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 0.89
+  }
+ ]
+}

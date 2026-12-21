@@ -78,3 +78,29 @@ D8_EXTRA_TEST(Sq18R3MergeRemovesAFacePinchedByNonAdjacentCorners) {
   const Mesh diag = MergeVerticesAt(pair, {0, 2}, MergeTarget::Center);
   d8test::Check(diag.FaceCount() == 1 && diag.VertexCount() == 4, "merging the opposite corners 0 and 2 of the first quad removes it and keeps the second quad (4 vertices)");
 }
+
+// DissolveFaces groups the selected faces by adjacency: on a strip of four quads, faces 0 and 1 (adjacent) dissolve into one outline (stored as triangles) and face 3 (not adjacent to
+// 1: face 2 lies between) is a group of its own and stays a quad, like the unselected face 2: exactly two quads remain, no face is lost between them and all 10 vertices are kept.
+namespace {
+int Quads(const Mesh& m) {
+  int n = 0;
+  for (int i = 0; i < m.raw().m_F.Count(); ++i) n += m.raw().m_F[i].IsQuad() ? 1 : 0;
+  return n;
+}
+}  // namespace
+
+D8_EXTRA_TEST(Sq18R3DissolveFacesGroupsOnlyAdjacentFaces) {
+  std::vector<std::vector<double>> v;
+  for (int y = 0; y < 2; ++y)
+    for (int x = 0; x < 5; ++x) v.push_back({static_cast<double>(x), static_cast<double>(y), 0.0});
+  const Mesh strip = Build(v, {{0, 1, 6, 5}, {1, 2, 7, 6}, {2, 3, 8, 7}, {3, 4, 9, 8}});
+  d8test::Check(Quads(strip) == 4 && strip.VertexCount() == 10, "fixture: a strip of four quads on 10 vertices");
+  const Mesh out = DissolveFaces(strip, {0, 1, 3});
+  d8test::Check(Quads(out) == 2 && out.FaceCount() >= 2 && out.VertexCount() == 10, "faces 0, 1 and 3 selected: the pair 0-1 dissolves into triangles, face 3 stays a quad with the untouched quad 2: exactly two quads remain");
+  const Mesh all = DissolveFaces(strip, {0, 1, 2, 3});
+  d8test::Check(Quads(all) == 0 && all.VertexCount() == 10, "all four selected: one outline, no quad is left");
+  const Mesh none = DissolveFaces(strip, {});
+  d8test::Check(Quads(none) == 4 && none.FaceCount() == 4 && none.VertexCount() == 10, "no face selected: the strip is unchanged");
+  const Mesh single = DissolveFaces(strip, {2});
+  d8test::Check(Quads(single) == 4 && single.FaceCount() == 4 && single.VertexCount() == 10, "a single selected face has no neighbour to merge with: unchanged");
+}
