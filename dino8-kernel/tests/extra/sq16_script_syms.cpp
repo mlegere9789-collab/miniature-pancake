@@ -463,6 +463,15 @@ D8_EXTRA_TEST(Sq16ScriptLisp0145Defun) {
   // Redefinition replaces the earlier body.
   Run(in, "(defun addtwo (x y) (* x y))");
   ExpectInt(in, row, "(addtwo 2 3)", 6);
+  // The name must be a symbol, and the special forms and built-in functions cannot be redefined (nothing is defined by the refused call).
+  ExpectError(in, row, "(defun 5 (x) x)");
+  ExpectError(in, row, "(defun \"strname\" (x) x)");
+  ExpectError(in, row, "(defun nil (x) x)");
+  for (const char* nm : {"quote", "setq", "if", "progn", "and", "or", "cond", "while", "repeat", "foreach", "vlax-for", "lambda", "defun", "defun-q", "function", "car", "strcat"}) {
+    ExpectError(in, row, std::string("(defun ") + nm + " (x) x)");
+  }
+  ExpectInt(in, row, "(car '(7 8))", 7);                                // car is still the built-in
+  ExpectInt(in, row, "(if T 4 5)", 4);                                  // and so is the special form if
   // A name starting c: is a command definition: the host is told once about it, and never about an ordinary function.
   std::vector<std::string> cmds;
   in.host.on_define_command = [&](const std::string& n) { cmds.push_back(n); };
