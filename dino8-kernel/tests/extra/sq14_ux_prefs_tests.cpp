@@ -114,7 +114,9 @@ D8_EXTRA_TEST(Sq14UxRecentFilesCountModel) {
   RecentFileList u;
   u.Add("keep");
   d8test::Check(!RecentFileList::FromText("recent=a\n", u) && !RecentFileList::FromText("recent_capacity=51\nrecent=a\n", u) && !RecentFileList::FromText("recent_capacity=-1\n", u) && !RecentFileList::FromText("recent_capacity=abc\n", u) && u.Entries() == Strings({"keep"}) && u.Capacity() == 10, "saved text without a valid capacity (missing, 51, -1, not a number) is refused and leaves the list as it was");
+  d8test::Check(!RecentFileList::FromText("recent_capacity=\n", u) && !RecentFileList::FromText("recent_capacity=-\n", u) && !RecentFileList::FromText("recent_capacity=1x\n", u) && !RecentFileList::FromText("recent_capacity=x1\n", u) && !RecentFileList::FromText("recent_capacity=5 5\n", u) && u.Entries() == Strings({"keep"}) && u.Capacity() == 10, "an empty, sign-only, partly numeric or spaced number is refused and leaves the list as it was");
   RecentFileList v;
+  d8test::Check(RecentFileList::FromText("  # a comment line\n \n  recent_capacity =  3  \nrecent=a\n", v) && v.Capacity() == 3 && v.Entries() == Strings({"a"}), "lines without an equals sign and blanks around the key and the number are ignored: capacity 3 with file a");
   d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=a\nrecent=b\nrecent=a\nrecent=c\n", v) && v.Entries() == Strings({"a", "b"}) && v.Capacity() == 2 && RecentFileList::FromText("recent_capacity=3\nrecent=a\nrecent=b\nrecent=a\nrecent=c\nrecent=d\n", v) && v.Entries() == Strings({"a", "b", "c"}) && RecentFileList::FromText("recent_capacity=0\nrecent=a\n", v) && v.Entries().empty() && RecentFileList::FromText("recent_capacity=50\n", v) && v.Capacity() == 50, "reading text with more files than the capacity or a repeat keeps the first ones without repeats; capacities 0 and 50 are accepted");
   d8test::Check(r.SetCapacity(2) && r.Entries() == Strings({"f12", "f11"}) && !r.SetCapacity(51) && !r.SetCapacity(-1) && r.Capacity() == 2 && r.SetCapacity(0) && r.Entries().empty() && r.SetCapacity(50) && r.Capacity() == 50, "lowering to 2 drops the oldest at once, 51 and -1 are refused, 0 and 50 are allowed");
 }
@@ -231,6 +233,32 @@ D8_EXTRA_TEST(Sq14UxSaveKeepsPreviousVersion) {
   const Recovered rec = RecoverFile(path);
   d8test::Check(rec.found && rec.content == "good1" && rec.source == "v1", "with the file damaged, recovery finds the previous version .v1");
   clean();
+  // Recovery and damaged files: nothing there, a wrong length, a wrong CRC, a leftover temporary file, the oldest possible backup.
+  const Recovered none = RecoverFile(path);
+  d8test::Check(!none.found && none.content.empty() && none.source.empty(), "with no file and no backup recovery finds nothing");
+  const std::string crc_abc = Hex8(RefCrc("abc"));
+  WriteFile(path, "abc#dino8-save length=4 crc32=" + crc_abc + "\n");
+  d8test::Check(!RecoverFile(path).found, "a footer with the wrong length is not accepted, though the CRC is right");
+  WriteFile(path, "abc#dino8-save length=3 crc32=" + Hex8(RefCrc("abd")) + "\n");
+  d8test::Check(!RecoverFile(path).found, "a footer with the wrong CRC is not accepted, though the length is right");
+  WriteFile(path, "abc#dino8-save length=3 crc32=" + crc_abc + "\n");
+  const Recovered okfile = RecoverFile(path);
+  d8test::Check(okfile.found && okfile.content == "abc" && okfile.source == "file", "the same footer with the right length and CRC is accepted");
+  WriteFile(path + ".tmp", "half written");
+  RecoverFile(path);
+  d8test::Check(!fs::exists(path + ".tmp"), "recovery removes a leftover temporary file");
+  clean();
+  WriteFile(path + ".v20", Saved("oldest"));
+  const Recovered v20 = RecoverFile(path);
+  d8test::Check(v20.found && v20.content == "oldest" && v20.source == "v20", "the oldest possible backup, .v20, is found when nothing newer is there");
+  std::remove((path + ".v20").c_str());
+  WriteFile(path + ".v21", Saved("too old"));
+  d8test::Check(!RecoverFile(path).found, "a .v21 file is not a backup");
+  std::remove((path + ".v21").c_str());
+  // Saving where the file cannot be written fails.
+  const std::string nowhere = (fs::temp_directory_path() / "d8_sq14_no_such_dir" / "doc.d8").string();
+  d8test::Check(!SafeSave(nowhere, "x", 1) && !SafeSave(nowhere, "x", 0) && !fs::exists(nowhere), "saving into a folder that does not exist fails and leaves nothing");
+  clean();
 }
 
 // D8-REVIT-CENSUS-1163: recording actions in a journal file.
@@ -263,6 +291,17 @@ D8_EXTRA_TEST(Sq14UxJournalRecordsActions) {
   WriteFile(path, flipped);
   c = EditJournal(path).Read();
   d8test::Check(c.damaged_tail && c.entries == Strings({"move wall 3", ""}), "a changed byte in the third action stops the reading before it: the first two read, the rest is ignored");
+  // The header of the last record cut short (no line end), garbage lines, and a length that is not a number.
+  const size_t last_rec = text.rfind("E 16 ");
+  WriteFile(path, text.substr(0, last_rec + 6));
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a record whose first line is cut short is damaged: three actions read");
+  WriteFile(path, text.substr(0, last_rec) + "garbage line\n");
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a line that is not a record is damaged: three actions read");
+  WriteFile(path, text.substr(0, last_rec) + "E 1x " + Hex8(RefCrc("A")) + "\nA\n");
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a length that is not a number (1x) is damaged even when the CRC fits the next line: three actions read");
   WriteFile(path, "X 00000000\n");
   c = EditJournal(path).Read();
   d8test::Check(c.exists && !c.header_ok && c.entries.empty(), "a file without the header is not a journal");
@@ -281,7 +320,13 @@ D8_EXTRA_TEST(Sq14UxJournalRecordsActions) {
   k.Append("a1");
   k.Append("a2");
   SessionRecovery s = RecoverSession(docpath, path);
-  d8test::Check(s.found && s.base == doc && s.edits == Strings({"a1", "a2"}) && s.offer && !s.journal_stale, "at the next start the document and its two recorded actions are offered");
+  d8test::Check(s.found && s.base == doc && s.source == "file" && s.edits == Strings({"a1", "a2"}) && s.offer && !s.journal_stale, "at the next start the document and its two recorded actions are offered (source: the file)");
+  WriteFile(path, "not a journal\n");
+  s = RecoverSession(docpath, path);
+  d8test::Check(s.found && s.base == doc && s.source == "file" && s.edits.empty() && !s.offer && !s.journal_stale, "a file that is not a journal offers nothing, the saved document is still found");
+  k.Begin(doc);
+  k.Append("a1");
+  k.Append("a2");
   k.Begin(doc);
   s = RecoverSession(docpath, path);
   d8test::Check(s.found && s.base == doc && s.edits.empty() && !s.offer && !s.journal_stale, "a journal with no recorded action offers nothing and is not stale");
@@ -382,7 +427,7 @@ D8_EXTRA_TEST(Sq14UxLineWeightSetting) {
   d8test::Check(lw.ToText() == "line_weight_percent=175\n" && LineWeight::FromText(lw.ToText(), back) && back.Percent() == 175, "the weight is saved as line_weight_percent=175 and reads back");
   LineWeight keep;
   keep.SetPercent(120);
-  d8test::Check(!LineWeight::FromText("", keep) && !LineWeight::FromText("line_weight_percent=49\n", keep) && !LineWeight::FromText("line_weight_percent=401\n", keep) && !LineWeight::FromText("line_weight_percent=abc\n", keep) && !LineWeight::FromText("line_weight_percent=\n", keep) && !LineWeight::FromText("line_weight_percent=100\nline_weight_percent=100\n", keep) && !LineWeight::FromText("other=1\n", keep) && !LineWeight::FromText("line_weight_percent=-5\n", keep) && LineWeight::FromText(" line_weight_percent=50 \n", keep) && keep.Percent() == 50, "missing, repeated, unknown, non-numeric or out-of-range text is refused; blanks around the line are ignored; 50 reads");
+  d8test::Check(!LineWeight::FromText("", keep) && !LineWeight::FromText("line_weight_percent=49\n", keep) && !LineWeight::FromText("line_weight_percent=401\n", keep) && !LineWeight::FromText("line_weight_percent=abc\n", keep) && !LineWeight::FromText("line_weight_percent=\n", keep) && !LineWeight::FromText("line_weight_percent=100\nline_weight_percent=100\n", keep) && !LineWeight::FromText("other=1\n", keep) && !LineWeight::FromText("line_weight_percent=-5\n", keep) && LineWeight::FromText(" line_weight_percent=50 \n", keep) && keep.Percent() == 50 && LineWeight::FromText("\n  \nline_weight_percent=120\n\n", keep) && keep.Percent() == 120, "missing, repeated, unknown, non-numeric or out-of-range text is refused; blanks around the line and blank lines before and after it are ignored; 50 and 120 read");
 }
 
 }  // namespace

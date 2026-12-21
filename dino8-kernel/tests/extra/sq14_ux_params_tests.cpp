@@ -75,6 +75,14 @@ D8_EXTRA_TEST(Sq14UxParamsSortGroupPinOrder) {
   const Strings after_full = Names(p.Display());
   const Strings sub3 = Names(p.Display(false, &ask1));
   d8test::Check(sub3 == Strings({"Width", "Colour", "Finish"}) && IsSubsequence(sub3, after_full) && sub3 != sub1, "after pinning Colour both the full list and the dialog subset list Colour before Finish");
+  // A dialog that asks only for a parameter that comes after unrequested ones still gets it; the first parameter of the list can be pinned and moved.
+  const Strings only_depth = {"Depth"};
+  d8test::Check(Names(p.Display(false, &only_depth)) == Strings({"Depth"}), "a dialog asking only for Depth (after Width and Height in its group) gets Depth");
+  ParameterLayout f;
+  f.AddGroup("G");
+  f.AddParameter("p1", "Other");
+  f.AddParameter("p2", "Other");
+  d8test::Check(f.SetPinned("p1", true) && f.SetGroup("p1", "G") && Names(f.Display()) == Strings({"p2", "p1"}) && f.Display()[1].pinned && f.Display()[1].group == "G" && !f.SetPinned("nope", true) && !f.SetGroup("nope", "G"), "the first parameter of the layout can be pinned and moved to another group: p2 stays in Other, p1 (pinned) is in G");
   // Control: an unfiltered Display is not affected by an empty request list.
   const Strings none;
   d8test::Check(Names(p.Display(false, &none)).empty() && !Names(p.Display()).empty(), "a dialog that asks for no parameters lists none");
@@ -112,7 +120,7 @@ D8_EXTRA_TEST(Sq14UxParamsUserGroups) {
   d8test::Check(ParameterLayout::FromText(text, back) && back.Groups() == p.Groups() && Names(back.Display()) == Names(p.Display()) && back.ToText() == text, "the text reads back to the same groups, order and listing");
   d8test::Check(text.find("group=Finishes\ngroup=Other\ngroup=Empty\n") == 0, "the text lists the groups first, in their order");
   ParameterLayout keep = Sample();
-  d8test::Check(!ParameterLayout::FromText("group=A\ngroup=A\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Missing|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|2|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0|0|\nparam=p|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nbogus\n", keep) && !ParameterLayout::FromText("group=X\n", keep) && !ParameterLayout::FromText("group=Other\ngroup= A\n", keep) && !ParameterLayout::FromText("group=Other\nparam=|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam= P|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0|2|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0\n", keep) && keep.ParameterCount() == 6, "text with a repeated group or parameter, an unknown group, a bad flag, an unknown line, no default group, a name with blanks around it or too few fields is refused and leaves the layout alone");
+  d8test::Check(!ParameterLayout::FromText("group=Other\ngroup=Other\n", keep) && !ParameterLayout::FromText("group=A\ngroup=A\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Missing|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|2|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0|0|\nparam=p|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nbogus\n", keep) && !ParameterLayout::FromText("group=X\n", keep) && !ParameterLayout::FromText("group=Other\ngroup= A\n", keep) && !ParameterLayout::FromText("group=Other\nparam=|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam= P|Other|0|0|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0|2|\n", keep) && !ParameterLayout::FromText("group=Other\nparam=P|Other|0\n", keep) && keep.ParameterCount() == 6, "text with a repeated group or parameter, an unknown group, a bad flag, an unknown line, no default group, a name with blanks around it or too few fields is refused and leaves the layout alone");
   d8test::Check(ParameterLayout::FromText("group=Other\n\nparam=P|other|1|1|help\n", keep) && keep.ParameterCount() == 1 && keep.Display(true)[0].group == "Other" && keep.Display(true)[0].pinned && keep.Display(true)[0].help == "help" && keep.Display().empty(), "a good text loads (blank lines skipped, the group named in any letter case, hidden 1, pinned 1, help)");
 }
 
@@ -126,6 +134,11 @@ D8_EXTRA_TEST(Sq14UxParamsHideOrderAnnotate) {
   p.SetHidden("Colour", true);
   d8test::Check(Names(p.Display()) == Strings({"Notes", "Width", "Depth"}) && p.Display().size() == 3, "when every parameter of Materials is hidden the group adds no row");
   d8test::Check(p.SetHidden("height", false) && p.SetHidden("FINISH", false) && p.SetHidden("Colour", false) && Names(p.Display()) == Strings({"Notes", "Width", "Height", "Depth", "Finish", "Colour"}) && !p.SetHidden("Nope", true), "unhiding (any letter case) brings them back; an unknown parameter is refused");
+  // The first parameter of a layout can be hidden and given help like any other.
+  ParameterLayout one;
+  one.AddParameter("first", "Other");
+  one.AddParameter("second", "Other");
+  d8test::Check(one.SetHidden("first", true) && Names(one.Display()) == Strings({"second"}) && Names(one.Display(true)) == Strings({"first", "second"}) && one.SetHelp("first", "h") && one.Help("first") == "h", "the first parameter can be hidden, listed with show-hidden and given help");
   // Hidden and pinned: hidden wins.
   p.SetPinned("Depth", true);
   p.SetHidden("Depth", true);

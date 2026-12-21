@@ -113,7 +113,7 @@ D8_EXTRA_TEST(Sq14UxAreaJoin) {
   // Same id, unknown ids.
   AreaLayout u(800, 600);
   u.Split(1, SplitDirection::Horizontal, 200);
-  d8test::Check(!u.Join(1, 1) && !u.Join(1, 9) && !u.Join(9, 1) && !u.Join(0, 0) && u.Count() == 2, "joining an area with itself or with an unknown id is refused");
+  d8test::Check(!u.Join(1, 1) && !u.Join(1, 9) && !u.Join(9, 1) && !u.Join(0, 0) && !u.Join(9, 2) && !u.Join(2, 9) && !u.Join(0, 2) && !u.Join(1, 0) && u.Count() == 2 && Same(u.Rect(1), 0, 0, 800, 200) && Same(u.Rect(2), 0, 200, 800, 400), "joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing");
   // Ids of removed areas are not used again.
   AreaLayout v(800, 600);
   v.Split(1, SplitDirection::Horizontal, 200);   // 2
@@ -180,6 +180,18 @@ D8_EXTRA_TEST(Sq14UxPageSetupPaperAndOrientation) {
   edge.SetPaper(PaperSize::A5);
   edge.Normalise();
   d8test::Check(edge.GetMargins().left == 0 && edge.GetMargins().right == 0 && edge.PrintableArea().w == 148, "margins that add up to exactly the sheet width leave no printable area and are cleared too (74 + 74 on A5)");
+  PageSetup tall;
+  tall.SetPaper(PaperSize::A3);
+  tall.SetMargins({0, 100, 0, 100});   // 200 mm of 420: fine; on landscape A5 (148 high) it is too much
+  tall.SetPaper(PaperSize::A5);
+  tall.SetOrientation(Orientation::Landscape);
+  tall.Normalise();
+  d8test::Check(tall.GetMargins().top == 0 && tall.GetMargins().bottom == 0 && tall.PrintableArea().h == 148, "top and bottom margins that add up to more than the sheet height are cleared (100 + 100 on landscape A5, 148 high)");
+  PageSetup tall_edge;
+  tall_edge.SetMargins({0, 100, 0, 110});   // 210 of 297 on A4
+  tall_edge.SetPaper(PaperSize::A5);        // 210 high: exactly used up
+  tall_edge.Normalise();
+  d8test::Check(tall_edge.GetMargins().top == 0 && tall_edge.GetMargins().bottom == 0 && tall_edge.PrintableArea().h == 210, "vertical margins that add up to exactly the sheet height are cleared too (100 + 110 on A5)");
   PageSetup keep;
   keep.SetMargins({5, 5, 5, 5});
   keep.SetPaper(PaperSize::A3);
@@ -196,9 +208,11 @@ D8_EXTRA_TEST(Sq14UxPageSetupPaperAndOrientation) {
   d8test::Check(PageSetup::FromText(text, back) && back.Paper() == PaperSize::Tabloid && back.GetOrientation() == Orientation::Landscape && back.GetMargins().left == 6.35 && back.GetMargins().top == 12.7 && back.GetMargins().bottom == 0.1, "the text reads back to the same setup");
   PageSetup lc;
   d8test::Check(PageSetup::FromText("paper=a4\norientation=LANDSCAPE\nmargins= 1 , 2 ,3,4 \n", lc) && lc.Paper() == PaperSize::A4 && lc.GetOrientation() == Orientation::Landscape && lc.GetMargins().top == 2 && lc.GetMargins().bottom == 4, "the paper and orientation words are read in any letter case and blanks around the margin numbers are ignored");
+  PageSetup ws;
+  d8test::Check(PageSetup::FromText("  paper=A4 \n   \n\n orientation=portrait\nmargins=0,0,0,0 \n\n", ws) && ws.Paper() == PaperSize::A4 && ws.GetOrientation() == Orientation::Portrait, "blanks around lines and blank or blank-only lines between them are ignored");
   PageSetup keepme;
   keepme.SetPaper(PaperSize::A2);
-  d8test::Check(!PageSetup::FromText("paper=A4\norientation=portrait\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=1,2,3\n", keepme) && !PageSetup::FromText("paper=A4\npaper=A4\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A9\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=sideways\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=-1,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=0,0,0,0\nfoo=1\n", keepme) && !PageSetup::FromText("paper=A5\norientation=portrait\nmargins=100,0,100,0\n", keepme) && keepme.Paper() == PaperSize::A2, "text with a missing, repeated or invalid line, a bad margin list, an unknown key or margins that do not fit is refused and leaves the setup alone");
+  d8test::Check(!PageSetup::FromText("paper=A4\norientation=portrait\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=1,2,3\n", keepme) && !PageSetup::FromText("paper=A4\npaper=A4\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\nbogus\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=0,0,0,0\nmargins=1,1,1,1\n", keepme) && !PageSetup::FromText("paper=A9\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=sideways\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=-1,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=0,0,0,0\nfoo=1\n", keepme) && !PageSetup::FromText("paper=A5\norientation=portrait\nmargins=100,0,100,0\n", keepme) && keepme.Paper() == PaperSize::A2, "text with a missing, repeated or invalid line, a bad margin list, an unknown key or margins that do not fit is refused and leaves the setup alone");
 }
 
 // D8-AUTOCAD-PAIN-0006: a virtual list draws only the visible rows and redraws only the rows that changed.
