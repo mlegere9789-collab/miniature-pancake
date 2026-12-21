@@ -75,6 +75,10 @@ D8_EXTRA_TEST(Sq15CurtainGridFollowsTheTypeSettings) {
   d8test::Check(Bases(CurtainGridLines(12, 3, G(GridRule::FixedNumber, 4, GridJustify::End, 2.5)), {3, 6, 9}) && Bases(CurtainGridLines(12, 3, G(GridRule::MaxSpacing, 5, GridJustify::Center, 1)), {4, 8}), "curtain grid: justification and offset do not touch number and spacing grids");
   d8test::Check(!CurtainGridLines(0, 3, G(GridRule::FixedDistance, 3)).ok && !CurtainGridLines(-5, 3, G(GridRule::FixedDistance, 3)).ok && !CurtainGridLines(12, -1, G(GridRule::FixedDistance, 3)).ok && !CurtainGridLines(12, 3, G(GridRule::FixedDistance, 0)).ok && !CurtainGridLines(12, 3, G(GridRule::FixedDistance, -3)).ok && !CurtainGridLines(12, 3, G(GridRule::FixedDistance, 1e-9)).ok, "curtain grid: a non-positive length or distance, a negative height are refused");
   d8test::Check(CurtainGridLines(12, 0, G(GridRule::FixedNumber, 2, GridJustify::Beginning, 0, 45)).lines[0].top == 6.0, "curtain grid: a zero height is allowed and does not lean");
+  const GridResult small = CurtainGridLines(2.0, 3, G(GridRule::FixedDistance, 0.5));
+  const GridResult sc = CurtainGridLines(0.5, 3, G(GridRule::FixedNumber, 2));
+  d8test::Check(Bases(small, {0.5, 1.0, 1.5}) && Panels(small, {0.5, 0.5, 0.5, 0.5}) && Bases(CurtainGridLines(2.0, 3, G(GridRule::FixedDistance, 0.5, GridJustify::Center, 0.25)), {0.25, 0.75, 1.25, 1.75}) && sc.ok && Bases(sc, {0.25}) && CurtainGridLines(1.0, 3, G(GridRule::FixedNumber, 2)).ok, "curtain grid: distances and lengths below 1 work");
+  d8test::Check(Bases(CurtainGridLines(12.000000006, 3, G(GridRule::MaxSpacing, 4)), {4.000000002, 8.000000004}, 1e-12) && Bases(CurtainGridLines(12.0001, 3, G(GridRule::MaxSpacing, 4)), {3.000025, 6.00005, 9.000075}, 1e-12), "curtain grid: a quotient within 1e-9 of a whole number is that number, one beyond it adds a panel");
 }
 
 // D8-REVIT-CENSUS-0152: "Beam System: Layout Rule, i.e. spacing rule of beams (fixed distance, fixed number, maximum spacing, clear spacing)."
