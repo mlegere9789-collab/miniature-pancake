@@ -101,6 +101,7 @@ add_library(dino8_kernel STATIC
   src/mesh_edit_sq13b.cpp
   src/mesh_sq15.cpp
   src/mesh_sq15b.cpp
+  src/mesh_sq17.cpp
   src/vertex_weights.cpp
   src/threemf.cpp
   src/gltf.cpp
