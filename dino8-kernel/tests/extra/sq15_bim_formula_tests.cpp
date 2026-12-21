@@ -59,6 +59,9 @@ D8_EXTRA_TEST(Sq15FormulaArithmeticTrigRoundingConditional) {
   d8test::Check(B("1<2") == 1 && B("2<2") == 0 && B("2<=2") == 1 && B("3>=4") == 0 && B("4>=4") == 1 && B("3<>4") == 1 && B("3<>3") == 0 && B("3=3") == 1, "formula: comparison operators");
   d8test::Check(N("if(width>5, round(width/4), 0)", v) == 2.0 && N("if(width>7, round(width/4), 0)", v) == 0.0, "formula: nested rounding inside a conditional");
   d8test::Check(Refused("sin()") && Refused("sin(1, 2)") && Refused("nosuchfunction(1)") && Refused("round(1, 2, 3)"), "formula: wrong argument counts and unknown functions are refused");
+  d8test::Check(Evaluate("1/(2-2)", {}).error == "division by zero" && Evaluate("missing+1", v).error == "unknown name: missing" && Evaluate("nosuchfunction(1)", {}).error == "unknown function: nosuchfunction" && Evaluate("1 2", {}).error == "unexpected token: number" && Evaluate("sqrt(-1)", {}).error == "square root of a negative number" && Evaluate("sin(1, 2)", {}).error == "wrong number of arguments for sin", "formula: a refusal says why");
+  d8test::Check(Refused("\"a\" * 2") && Refused("2 * \"a\"") && Refused("\"a\" / 2") && Refused("2 / \"a\"") && Refused("\"a\" + 1") && Refused("1 - \"a\"") && Refused("-\"a\"") && Refused("\"a\" ^ 2") && Refused("2 ^ \"a\"") && Refused("1m * 1m2 * 1m") && Refused("1m + 1m2"), "formula: text and unmatched units in arithmetic are refused");
+  d8test::Check(DimOf("2 * 3m") == Dim::Length && N("2 * 3m") == 6.0 && DimOf("3m * 2") == Dim::Length && DimOf("6m / 2") == Dim::Length && N("6m / 2") == 3.0 && DimOf("6m / 2m") == Dim::Number && DimOf("2m * 3m") == Dim::Area && DimOf("-3m") == Dim::Length && N("-3m") == -3.0, "formula: a plain number scales a length, length x length is an area");
 }
 
 // D8-REVIT-CENSUS-1260: "rounddown ... rounds down a number in formulas."
@@ -84,7 +87,7 @@ D8_EXTRA_TEST(Sq15FormulaRounddownRoundsTowardsZero) {
 D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   auto F = [](const char* n, const char* f) { ParamDef d; d.name = n; d.is_formula = true; d.formula = f; return d; };
   auto C = [](const char* n, double x) { ParamDef d; d.name = n; d.value = Value::Num(x); return d; };
-  const std::vector<ParamDef> defs = {F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("g", "g + 1"), F("x", "y"), F("y", "x"), F("f", "a * 2"), F("k", "f + 1"),
+  const std::vector<ParamDef> defs = {F("x", "y"), F("y", "x"), F("g", "g + 1"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
                                       C("d", 5), F("e", "d + 1"), F("t", "contains(\"a\", \"a\")")};
   const ParamResult r = ResolveParameters(defs);
   d8test::Check(r.cycles.size() == 3 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"x", "y"}), "circular: the three groups are reported, sorted");
@@ -137,6 +140,7 @@ D8_EXTRA_TEST(Sq15FormulaCsvLookupByKeyColumnsWithFallback) {
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"B, heavy\")", {}, &tables) == 0.9 && N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"A\")", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 15, \"B, heavy\")", {}, &tables) == -1.0, "lookup: by two key columns");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 30)", {}, &tables) == -1.0 && N("size_lookup(\"pipes\", \"Weight\", 99.5, 30)", {}, &tables) == 99.5 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.0000000001)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.001)", {}, &tables) == -1.0, "lookup: fallback when no row matches, key tolerance 1e-9");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, \"20\")", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, \"20.0\")", {}, &tables) == -1.0 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.0)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 20, 7)", {}, &tables) == -1.0, "lookup: a text key matches the cell text exactly (\"20.0\" is not \"20\"), a number key matches numerically, a number never matches a text cell");
+  d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"b, HEAVY\")", {}, &tables) == -1.0 && !t.Lookup({}, "Weight").ok && t.Lookup({Value::Num(20)}, "Weight").found && !t.Lookup({Value::Bool(true)}, "Weight").found, "lookup: text keys are case sensitive, an empty key list is refused, a boolean key matches nothing");
   const LookupTable::Hit h = t.Lookup({Value::Num(25), Value::Txt("say \"hi\"")}, "Series");
   d8test::Check(h.ok && h.found && h.value.kind == Value::Kind::Text && h.value.text == "say \"hi\"", "lookup: a text cell comes back as text");
   d8test::Check(Refused("size_lookup(\"pipes\", \"Nope\", -1, 20)", {}, &tables) && Refused("size_lookup(\"other\", \"Weight\", -1, 20)", {}, &tables) && Refused("size_lookup(\"pipes\", \"Weight\", -1, 20)") && Refused("size_lookup(\"pipes\", \"Weight\", -1, 1, 2, 3, 4)", {}, &tables) && Refused("size_lookup(\"pipes\", \"Weight\", -1)", {}, &tables), "lookup: unknown column, unknown table, no tables, too many or no keys");
