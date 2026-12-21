@@ -255,9 +255,7 @@ std::optional<CrosshairArms> CrosshairSize::Arms(double cx, double cy, double w,
   a.hy = cy;
   a.vx = cx;
   if (percent_ == kMaxPercent) {
-    a.hx0 = 0;
-    a.hx1 = w;
-    a.vy0 = 0;
+    a.hx1 = w;   // hx0 and vy0 are 0 already: the lines run from the left edge and from the top edge
     a.vy1 = h;
   } else {
     const double hw = 0.5 * percent_ / 100.0 * w, hh = 0.5 * percent_ / 100.0 * h;
