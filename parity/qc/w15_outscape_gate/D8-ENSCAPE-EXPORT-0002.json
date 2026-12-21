@@ -10,13 +10,13 @@
  "files": [
   "dino8-app/src/render/ImageIO.cpp"
  ],
- "commit": "1552aaa8b7ae6386cc26f9ba63ad8263a7bbf34a",
+ "commit": "bf720558160f5e8fa50c4093b204da9d4e29d1da",
  "seed": "1",
  "executed_line_count": 299,
  "candidate_mutants": 1220,
  "baseline": {
   "extra::Sq17OutscapeExportLinearToSrgbCodes": {
-   "seconds": 0.02,
+   "seconds": 0.0,
    "checks_ok": 10,
    "status": "survived",
    "first_fail": null,
@@ -25,7 +25,7 @@
    ]
   },
   "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr": {
-   "seconds": 0.04,
+   "seconds": 0.01,
    "checks_ok": 42,
    "status": "survived",
    "first_fail": null,
@@ -34,7 +34,7 @@
    ]
   },
   "extra::Sq17OutscapeExportJpegQualityScalesTheTablesAndTheError": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 97,
    "status": "survived",
    "first_fail": null,
@@ -44,12 +44,12 @@
   }
  },
  "mutants_tried": 60,
- "killed": 55,
- "survived": 5,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 1,
  "crash_killed": 4,
- "kill_rate": 0.9167,
+ "kill_rate": 0.9333,
  "survivors": [
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -77,15 +77,6 @@
    "mutated": "  bits = static_cast<unsigned>(v <= 0 ? v - 1 : v) & ((1u << size) - 1u);",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-app/src/render/ImageIO.cpp",
-   "line": 1000,
-   "function": "dino8::app::EncodeJpeg(int, int, std::vector<unsigned char, std::allocator<unsigned char> > const&, int, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)::{lambda(int, int, unsigned char const*, unsigned char const*, int)#1}::operator()(int, int, unsigned char const*, unsigned char const*, int) const",
-   "original": "    out.push_back(static_cast<unsigned char>((tc << 4) | th));",
-   "mutated": "    out.push_back(static_cast<unsigned char>((tc << 5) | th));",
-   "operator": "literal-int",
-   "desc": "4 -> 5"
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -587,7 +578,7 @@
    "operator": "literal-int",
    "desc": "8 -> 7",
    "tag": "check",
-   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (marker expected)",
+   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (DHT class or destination out of range for baseline)",
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr"
   },
   {
@@ -612,6 +603,18 @@
    "desc": "insert unary minus before 67",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (segment runs past the end)",
+   "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr"
+  },
+  {
+   "file": "dino8-app/src/render/ImageIO.cpp",
+   "line": 1000,
+   "function": "dino8::app::EncodeJpeg(int, int, std::vector<unsigned char, std::allocator<unsigned char> > const&, int, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)::{lambda(int, int, unsigned char const*, unsigned char const*, int)#1}::operator()(int, int, unsigned char const*, unsigned char const*, int) const",
+   "original": "    out.push_back(static_cast<unsigned char>((tc << 4) | th));",
+   "mutated": "    out.push_back(static_cast<unsigned char>((tc << 5) | th));",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (DHT class or destination out of range for baseline)",
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr"
   },
   {
@@ -762,8 +765,8 @@
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 18,
-   "survived": 1,
+   "killed": 19,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -904,8 +907,8 @@
    "compile_failed": 0
   },
   "dino8-app/src/render/ImageIO.cpp :: dino8::app::EncodeJpeg(int, int, std::vector<unsigned char, std::allocator<unsigned char> > const&, int, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)::{lambda(int, int, unsigned char const*, unsigned char const*, int)#1}::operator()(int, int, unsigned char const*, unsigned char const*, int) const": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-app/src/render/ImageIO.cpp :: dino8::app::EncodeJpeg(int, int, std::vector<unsigned char, std::allocator<unsigned char> > const&, int, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)::Basis::Basis()": {
@@ -925,12 +928,12 @@
   }
  },
  "seconds": {
-  "wall_total": 233.3,
-  "per_mutant_wall": 3.9,
-  "per_mutant_worker_mean": 3.9,
-  "build_mean": 3.5,
+  "wall_total": 75.9,
+  "per_mutant_wall": 1.3,
+  "per_mutant_worker_mean": 1.3,
+  "build_mean": 0.9,
   "test_mean": 0.4,
-  "baseline_tests": 0.1,
+  "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
@@ -945,13 +948,13 @@
    "desc": "1 -> 2",
    "original": "  bool ok = n == 0 || std::fwrite(bytes, 1, n, f) == n;",
    "mutated": "  bool ok = n == 0 || std::fwrite(bytes, 2, n, f) == n;",
-   "build_seconds": 5.24,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: TGA: 300 x 2 is read back with its size and pixels (size)",
-   "test_seconds": 0.03,
-   "seconds": 5.29
+   "test_seconds": 0.02,
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -961,12 +964,12 @@
    "desc": "delete statement",
    "original": "  ok = std::fflush(f) == 0 && ok;",
    "mutated": "  ;",
-   "build_seconds": 5.52,
+   "build_seconds": 0.81,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.62
+   "test_seconds": 0.04,
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -976,12 +979,12 @@
    "desc": "&& -> ||",
    "original": "  ok = std::fclose(f) == 0 && ok;",
    "mutated": "  ok = std::fclose(f) == 0 || ok;",
-   "build_seconds": 5.32,
+   "build_seconds": 0.91,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 5.4
+   "test_seconds": 0.07,
+   "seconds": 0.99
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -991,13 +994,13 @@
    "desc": "remove !",
    "original": "  if (!ok) {",
    "mutated": "  if (ok) {",
-   "build_seconds": 5.15,
+   "build_seconds": 0.95,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: the file is saved",
-   "test_seconds": 0.07,
-   "seconds": 5.25
+   "test_seconds": 0.02,
+   "seconds": 0.97
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1007,13 +1010,13 @@
    "desc": "1 -> 0",
    "original": "  uint32_t a = 1, b = 0;",
    "mutated": "  uint32_t a = 0, b = 0;",
-   "build_seconds": 4.86,
+   "build_seconds": 0.89,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad Adler-32)",
-   "test_seconds": 0.06,
-   "seconds": 4.94
+   "test_seconds": 0.02,
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1023,13 +1026,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 1; i < n; ++i) {",
-   "build_seconds": 4.89,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad Adler-32)",
-   "test_seconds": 0.05,
-   "seconds": 4.96
+   "test_seconds": 0.01,
+   "seconds": 0.88
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1039,13 +1042,13 @@
    "desc": "+ -> -",
    "original": "    a = (a + data[i]) % MOD;",
    "mutated": "    a = (a - data[i]) % MOD;",
-   "build_seconds": 4.69,
+   "build_seconds": 0.88,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad Adler-32)",
-   "test_seconds": 0.05,
-   "seconds": 4.76
+   "test_seconds": 0.02,
+   "seconds": 0.9
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1055,13 +1058,13 @@
    "desc": "16 -> 17",
    "original": "  return (b << 16) | a;",
    "mutated": "  return (b << 17) | a;",
-   "build_seconds": 4.37,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad Adler-32)",
-   "test_seconds": 0.06,
-   "seconds": 4.45
+   "test_seconds": 0.02,
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1071,13 +1074,13 @@
    "desc": "delete statement",
    "original": "  out.push_back(0x01);  // FLG: FCHECK makes (CMF<<8|FLG) a multiple of 31; FLEVEL=0 (fastest, honest for stored blocks)",
    "mutated": "  ;  // FLG: FCHECK makes (CMF<<8|FLG) a multiple of 31; FLEVEL=0 (fastest, honest for stored blocks)",
-   "build_seconds": 4.83,
+   "build_seconds": 0.89,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (not a stored block)",
    "test_seconds": 0.02,
-   "seconds": 4.87
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1087,13 +1090,13 @@
    "desc": "delete statement",
    "original": "    out.push_back(static_cast<unsigned char>((len >> 8) & 0xFF));",
    "mutated": "    ;",
-   "build_seconds": 4.94,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (LEN and NLEN do not match)",
-   "test_seconds": 0.03,
-   "seconds": 5.0
+   "test_seconds": 0.01,
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1103,13 +1106,13 @@
    "desc": "delete statement",
    "original": "  out.push_back(static_cast<unsigned char>(adler & 0xFF));",
    "mutated": "  ;",
-   "build_seconds": 4.47,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (trailer is not 4 bytes)",
-   "test_seconds": 0.02,
-   "seconds": 4.52
+   "test_seconds": 0.03,
+   "seconds": 0.87
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1119,13 +1122,13 @@
    "desc": "insert unary minus before 24",
    "original": "  out.push_back(static_cast<unsigned char>((v >> 24) & 0xFF));",
    "mutated": "  out.push_back(static_cast<unsigned char>((v >> -24) & 0xFF));",
-   "build_seconds": 4.06,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad CRC in chunk IHDR)",
-   "test_seconds": 0.06,
-   "seconds": 4.15
+   "test_seconds": 0.02,
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1135,13 +1138,13 @@
    "desc": "delete statement",
    "original": "  out.push_back(static_cast<unsigned char>((v >> 8) & 0xFF));",
    "mutated": "  ;",
-   "build_seconds": 3.22,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (chunk runs past the end)",
-   "test_seconds": 0.01,
-   "seconds": 3.25
+   "test_seconds": 0.02,
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1151,13 +1154,13 @@
    "desc": "delete statement",
    "original": "  out.push_back(static_cast<unsigned char>(v & 0xFF));",
    "mutated": "  ;",
-   "build_seconds": 3.11,
+   "build_seconds": 0.82,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (chunk runs past the end)",
-   "test_seconds": 0.01,
-   "seconds": 3.13
+   "test_seconds": 0.02,
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1167,13 +1170,13 @@
    "desc": "1 -> 2",
    "original": "    unsigned char* dst = &raw[static_cast<size_t>(y) * (row_bytes + 1)];",
    "mutated": "    unsigned char* dst = &raw[static_cast<size_t>(y) * (row_bytes + 2)];",
-   "build_seconds": 3.28,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6: FAILED: PNG: every pixel is the sRGB code of its linear value",
    "test_seconds": 0.01,
-   "seconds": 3.3
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1183,13 +1186,13 @@
    "desc": "0 -> 1",
    "original": "    dst[0] = 0;  // filter type None",
    "mutated": "    dst[0] = 1;  // filter type None",
-   "build_seconds": 3.26,
+   "build_seconds": 0.91,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: every pixel is the sRGB code of its linear value",
-   "test_seconds": 0.01,
-   "seconds": 3.28
+   "test_seconds": 0.02,
+   "seconds": 0.93
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1199,13 +1202,13 @@
    "desc": "delete statement",
    "original": "    PutBe32(out, static_cast<uint32_t>(body.size()));",
    "mutated": "    ;",
-   "build_seconds": 3.21,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (chunk runs past the end)",
    "test_seconds": 0.01,
-   "seconds": 3.23
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1215,13 +1218,13 @@
    "desc": "4 -> 3",
    "original": "    out.insert(out.end(), crc_input.begin(), crc_input.begin() + 4);",
    "mutated": "    out.insert(out.end(), crc_input.begin(), crc_input.begin() + 3);",
-   "build_seconds": 3.18,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad CRC in chunk IHD",
    "test_seconds": 0.02,
-   "seconds": 3.21
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1231,13 +1234,13 @@
    "desc": "delete statement",
    "original": "    PutBe32(out, Crc32(crc_input.data(), crc_input.size()));",
    "mutated": "    ;",
-   "build_seconds": 3.15,
+   "build_seconds": 0.88,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad CRC in chunk IHDR)",
-   "test_seconds": 0.01,
-   "seconds": 3.17
+   "test_seconds": 0.02,
+   "seconds": 0.91
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1247,13 +1250,13 @@
    "desc": "insert unary minus before 2",
    "original": "  ihdr.push_back(2);  // colour type 2 = truecolor RGB",
    "mutated": "  ihdr.push_back(-2);  // colour type 2 = truecolor RGB",
-   "build_seconds": 3.61,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (not 8-bit RGB non-interlaced)",
-   "test_seconds": 0.02,
-   "seconds": 3.63
+   "test_seconds": 0.01,
+   "seconds": 0.87
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1263,13 +1266,13 @@
    "desc": "+ -> -",
    "original": "  auto w_bytes = [&](const void* p, size_t n) { const unsigned char* b = static_cast<const unsigned char*>(p); buf.insert(buf.end(), b, b + n); };",
    "mutated": "  auto w_bytes = [&](const void* p, size_t n) { const unsigned char* b = static_cast<const unsigned char*>(p); buf.insert(buf.end(), b, b - n); };",
-   "build_seconds": 3.61,
+   "build_seconds": 0.73,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq17OutscapeExportSavesPngJpegTgaAndExr threw an uncaught exception instead of completing (vector::_M_range_insert)",
    "test_seconds": 0.02,
-   "seconds": 3.63
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1279,13 +1282,13 @@
    "desc": "insert unary minus before 4",
    "original": "  auto w_i32 = [&](int32_t v) { unsigned char b[4]; for (int i = 0; i < 4; ++i) b[i] = static_cast<unsigned char>((static_cast<uint32_t>(v) >> (8 * i)) & 0xff); w_bytes(b, 4); };",
    "mutated": "  auto w_i32 = [&](int32_t v) { unsigned char b[4]; for (int i = 0; i < 4; ++i) b[i] = static_cast<unsigned char>((static_cast<uint32_t>(v) >> (8 * i)) & 0xff); w_bytes(b, -4); };",
-   "build_seconds": 3.23,
+   "build_seconds": 0.72,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq17OutscapeExportSavesPngJpegTgaAndExr threw an uncaught exception instead of completing (vector::_M_range_insert)",
-   "test_seconds": 0.01,
-   "seconds": 3.25
+   "test_seconds": 0.02,
+   "seconds": 0.74
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1295,13 +1298,13 @@
    "desc": "insert unary minus before 8",
    "original": "  auto w_i64 = [&](int64_t v) { unsigned char b[8]; const uint64_t u = static_cast<uint64_t>(v); for (int i = 0; i < 8; ++i) b[i] = static_cast<unsigned char>((u >> (8 * i)) & 0xff); w_bytes(b, 8); };",
    "mutated": "  auto w_i64 = [&](int64_t v) { unsigned char b[8]; const uint64_t u = static_cast<uint64_t>(v); for (int i = 0; i < 8; ++i) b[i] = static_cast<unsigned char>((u >> (8 * i)) & 0xff); w_bytes(b, -8); };",
-   "build_seconds": 3.03,
+   "build_seconds": 0.88,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq17OutscapeExportSavesPngJpegTgaAndExr threw an uncaught exception instead of completing (vector::_M_range_insert)",
-   "test_seconds": 0.01,
-   "seconds": 3.05
+   "test_seconds": 0.02,
+   "seconds": 0.9
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1311,13 +1314,13 @@
    "desc": "4 -> 5",
    "original": "  auto w_float = [&](float v) { unsigned char b[4]; std::memcpy(b, &v, 4); w_bytes(b, 4); };",
    "mutated": "  auto w_float = [&](float v) { unsigned char b[4]; std::memcpy(b, &v, 4); w_bytes(b, 5); };",
-   "build_seconds": 3.02,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 3.04
+   "test_seconds": 0.02,
+   "seconds": 0.89
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1327,13 +1330,13 @@
    "desc": "1 -> 2",
    "original": "  auto w_cstr = [&](const char* s) { w_bytes(s, std::strlen(s) + 1); };",
    "mutated": "  auto w_cstr = [&](const char* s) { w_bytes(s, std::strlen(s) + 2); };",
-   "build_seconds": 2.95,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: EXR: an independent decoder reads it (unexpected compression or channels)",
    "test_seconds": 0.01,
-   "seconds": 2.98
+   "seconds": 0.86
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1343,13 +1346,13 @@
    "desc": "delete statement",
    "original": "    w_cstr(n);",
    "mutated": "    ;",
-   "build_seconds": 2.96,
+   "build_seconds": 0.94,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: EXR: an independent decoder reads it (channel is not FLOAT)",
-   "test_seconds": 0.01,
-   "seconds": 2.98
+   "test_seconds": 0.02,
+   "seconds": 0.98
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1359,13 +1362,13 @@
    "desc": "0 -> 1",
    "original": "    w_u8(0); w_u8(0); w_u8(0);  // reserved",
    "mutated": "    w_u8(0); w_u8(1); w_u8(0);  // reserved",
-   "build_seconds": 2.98,
+   "build_seconds": 0.76,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: EXR: an independent decoder reads it (channel reserved bytes or sampling)",
-   "test_seconds": 0.01,
-   "seconds": 3.0
+   "test_seconds": 0.02,
+   "seconds": 0.79
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1375,13 +1378,13 @@
    "desc": "insert unary minus before 1",
    "original": "  w_attr(\"lineOrder\", \"lineOrder\", 1);",
    "mutated": "  w_attr(\"lineOrder\", \"lineOrder\", -1);",
-   "build_seconds": 2.96,
+   "build_seconds": 0.73,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.98
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1391,13 +1394,13 @@
    "desc": "< -> >",
    "original": "  for (int y = 0; y < h; ++y) {",
    "mutated": "  for (int y = 0; y > h; ++y) {",
-   "build_seconds": 2.98,
+   "build_seconds": 0.73,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: EXR: an independent decoder reads it (scanline header)",
    "test_seconds": 0.01,
-   "seconds": 3.0
+   "seconds": 0.75
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1407,13 +1410,13 @@
    "desc": "delete statement",
    "original": "  out.assign(18, 0);",
    "mutated": "  ;",
-   "build_seconds": 3.01,
+   "build_seconds": 0.73,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 3.03
+   "seconds": 0.75
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1423,13 +1426,13 @@
    "desc": "8 -> 7",
    "original": "  out[12] = static_cast<unsigned char>(w & 0xff); out[13] = static_cast<unsigned char>((w >> 8) & 0xff);",
    "mutated": "  out[12] = static_cast<unsigned char>(w & 0xff); out[13] = static_cast<unsigned char>((w >> 7) & 0xff);",
-   "build_seconds": 2.98,
+   "build_seconds": 0.75,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: TGA: 300 x 2 is read back with its size and pixels (size)",
    "test_seconds": 0.01,
-   "seconds": 2.99
+   "seconds": 0.77
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1439,13 +1442,13 @@
    "desc": "* -> /",
    "original": "  for (size_t i = 0; i < static_cast<size_t>(w) * h; ++i) {",
    "mutated": "  for (size_t i = 0; i < static_cast<size_t>(w) / h; ++i) {",
-   "build_seconds": 3.74,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: TGA: 300 x 2 is read back with its size and pixels (size)",
    "test_seconds": 0.02,
-   "seconds": 3.77
+   "seconds": 0.83
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1455,13 +1458,13 @@
    "desc": "0 -> 1",
    "original": "  unsigned code = 0;",
    "mutated": "  unsigned code = 1;",
-   "build_seconds": 3.6,
+   "build_seconds": 0.83,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.63
+   "test_seconds": 0.02,
+   "seconds": 0.85
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1471,13 +1474,13 @@
    "desc": "0 -> 1",
    "original": "  int k = 0;",
    "mutated": "  int k = 1;",
-   "build_seconds": 3.6,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
    "test_seconds": 0.02,
-   "seconds": 3.63
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1487,13 +1490,13 @@
    "desc": "delete statement",
    "original": "    code <<= 1;",
    "mutated": "    ;",
-   "build_seconds": 3.51,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.54
+   "test_seconds": 0.02,
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1503,13 +1506,13 @@
    "desc": "8 -> 9",
    "original": "    while (nbits >= 8) {",
    "mutated": "    while (nbits >= 9) {",
-   "build_seconds": 3.32,
+   "build_seconds": 0.89,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (bad AC symbol)",
-   "test_seconds": 0.01,
-   "seconds": 3.34
+   "test_seconds": 0.02,
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1519,13 +1522,13 @@
    "desc": "8 -> 7",
    "original": "      const unsigned char byte = static_cast<unsigned char>((acc >> (nbits - 8)) & 0xff);",
    "mutated": "      const unsigned char byte = static_cast<unsigned char>((acc >> (nbits - 7)) & 0xff);",
-   "build_seconds": 3.32,
+   "build_seconds": 0.94,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.34
+   "test_seconds": 0.02,
+   "seconds": 0.97
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1535,13 +1538,13 @@
    "desc": "delete statement",
    "original": "      out->push_back(byte);",
    "mutated": "      ;",
-   "build_seconds": 3.24,
+   "build_seconds": 0.79,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (bad AC symbol)",
-   "test_seconds": 0.01,
-   "seconds": 3.26
+   "test_seconds": 0.02,
+   "seconds": 0.81
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1551,13 +1554,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (byte == 0xff) out->push_back(0x00);  // byte stuffing",
    "mutated": "      if (!(byte == 0xff)) out->push_back(0x00);  // byte stuffing",
-   "build_seconds": 3.07,
+   "build_seconds": 0.78,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.09
+   "test_seconds": 0.02,
+   "seconds": 0.8
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1567,13 +1570,13 @@
    "desc": "8 -> 7",
    "original": "    if (nbits > 0) Put(0x7f, 8 - nbits);  // pad the last byte with 1 bits",
    "mutated": "    if (nbits > 0) Put(0x7f, 7 - nbits);  // pad the last byte with 1 bits",
-   "build_seconds": 3.02,
+   "build_seconds": 0.8,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (bad AC symbol)",
-   "test_seconds": 0.01,
-   "seconds": 3.04
+   "test_seconds": 0.02,
+   "seconds": 0.82
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1583,13 +1586,13 @@
    "desc": "remove unary minus",
    "original": "  int a = v < 0 ? -v : v;",
    "mutated": "  int a = v < 0 ? v : v;",
-   "build_seconds": 3.05,
+   "build_seconds": 0.81,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.1,
-   "seconds": 23.16
+   "seconds": 20.93
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1599,13 +1602,13 @@
    "desc": "insert unary minus before 1",
    "original": "  while (a) { ++size; a >>= 1; }",
    "mutated": "  while (a) { ++size; a >>= -1; }",
-   "build_seconds": 3.02,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.03
+   "test_seconds": 0.04,
+   "seconds": 1.14
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1615,12 +1618,12 @@
    "desc": "< -> <=",
    "original": "  bits = static_cast<unsigned>(v < 0 ? v - 1 : v) & ((1u << size) - 1u);",
    "mutated": "  bits = static_cast<unsigned>(v <= 0 ? v - 1 : v) & ((1u << size) - 1u);",
-   "build_seconds": 3.08,
+   "build_seconds": 1.06,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 3.12
+   "test_seconds": 0.06,
+   "seconds": 1.14
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1630,13 +1633,13 @@
    "desc": "8 -> 7",
    "original": "void JpegPutU16(std::vector<unsigned char>& o, int v) { o.push_back(static_cast<unsigned char>((v >> 8) & 0xff)); o.push_back(static_cast<unsigned char>(v & 0xff)); }",
    "mutated": "void JpegPutU16(std::vector<unsigned char>& o, int v) { o.push_back(static_cast<unsigned char>((v >> 7) & 0xff)); o.push_back(static_cast<unsigned char>(v & 0xff)); }",
-   "build_seconds": 3.06,
+   "build_seconds": 0.98,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (marker expected)",
-   "test_seconds": 0.01,
-   "seconds": 3.07
+   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (DHT class or destination out of range for baseline)",
+   "test_seconds": 0.07,
+   "seconds": 1.07
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1646,13 +1649,13 @@
    "desc": "< -> <=",
    "original": "  for (int i = 0; i < 64; ++i) {",
    "mutated": "  for (int i = 0; i <= 64; ++i) {",
-   "build_seconds": 3.08,
+   "build_seconds": 1.13,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: the saved file carries the tables of quality 25",
-   "test_seconds": 0.01,
-   "seconds": 3.1
+   "test_seconds": 0.07,
+   "seconds": 1.23
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1662,13 +1665,13 @@
    "desc": "insert unary minus before 67",
    "original": "    JpegPutU16(out, 67);",
    "mutated": "    JpegPutU16(out, -67);",
-   "build_seconds": 3.09,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (segment runs past the end)",
-   "test_seconds": 0.01,
-   "seconds": 3.11
+   "test_seconds": 0.04,
+   "seconds": 1.14
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1678,12 +1681,13 @@
    "desc": "4 -> 5",
    "original": "    out.push_back(static_cast<unsigned char>((tc << 4) | th));",
    "mutated": "    out.push_back(static_cast<unsigned char>((tc << 5) | th));",
-   "build_seconds": 3.02,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 3.06
+   "build_seconds": 1.2,
+   "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: JPEG: an independent decoder reads it (DHT class or destination out of range for baseline)",
+   "test_seconds": 0.04,
+   "seconds": 1.26
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1693,13 +1697,13 @@
    "desc": "delete statement",
    "original": "    out.insert(out.end(), bits, bits + 16);",
    "mutated": "    ;",
-   "build_seconds": 2.98,
+   "build_seconds": 1.03,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (marker expected)",
-   "test_seconds": 0.01,
-   "seconds": 3.0
+   "test_seconds": 0.02,
+   "seconds": 1.05
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1709,13 +1713,13 @@
    "desc": "+ -> -",
    "original": "    out.insert(out.end(), vals, vals + n);",
    "mutated": "    out.insert(out.end(), vals, vals - n);",
-   "build_seconds": 3.02,
+   "build_seconds": 0.84,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq17OutscapeExportSavesPngJpegTgaAndExr threw an uncaught exception instead of completing (vector::_M_range_insert)",
-   "test_seconds": 0.01,
-   "seconds": 3.04
+   "test_seconds": 0.06,
+   "seconds": 0.92
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1725,12 +1729,12 @@
    "desc": "insert unary minus before 16.0",
    "original": "      const double step = 3.14159265358979323846 / 16.0;  // the angle unit of the 8-point DCT",
    "mutated": "      const double step = 3.14159265358979323846 / -16.0;  // the angle unit of the 8-point DCT",
-   "build_seconds": 3.04,
+   "build_seconds": 0.94,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 3.08
+   "test_seconds": 0.08,
+   "seconds": 1.04
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1740,13 +1744,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (int u = 0; u < 8; ++u)",
    "mutated": "      for (int u = 0; u + 1 < 8; ++u)",
-   "build_seconds": 3.0,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.02
+   "test_seconds": 0.07,
+   "seconds": 1.09
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1756,13 +1760,13 @@
    "desc": "+ -> -",
    "original": "        for (int x = 0; x < 8; ++x) v[u][x] = std::cos((2.0 * x + 1.0) * u * step) * (u == 0 ? std::sqrt(0.125) : 0.5);",
    "mutated": "        for (int x = 0; x < 8; ++x) v[u][x] = std::cos((2.0 * x - 1.0) * u * step) * (u == 0 ? std::sqrt(0.125) : 0.5);",
-   "build_seconds": 3.08,
+   "build_seconds": 1.04,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.01,
-   "seconds": 3.11
+   "test_seconds": 0.05,
+   "seconds": 1.11
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1772,13 +1776,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (int c = 0; c < 3; ++c) {",
    "mutated": "      for (int c = 0; c + 1 < 3; ++c) {",
-   "build_seconds": 3.07,
+   "build_seconds": 0.97,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG: an independent decoder reads it (bad DC symbol)",
-   "test_seconds": 0.01,
-   "seconds": 3.09
+   "test_seconds": 0.02,
+   "seconds": 1.0
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1788,13 +1792,13 @@
    "desc": "8 -> 9",
    "original": "            coef[v * 8 + u] = s;",
    "mutated": "            coef[v * 9 + u] = s;",
-   "build_seconds": 3.02,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: JPEG at quality 100: every channel within 4 codes of the sRGB code",
-   "test_seconds": 0.02,
-   "seconds": 3.04
+   "test_seconds": 0.05,
+   "seconds": 0.97
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1804,13 +1808,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(v > 0.0)) return 0;  // negative and NaN",
    "mutated": "  if (!(v > 1.0)) return 0;  // negative and NaN",
-   "build_seconds": 3.54,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq17OutscapeExportLinearToSrgbCodes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 0 -> 0 and 1 -> 255",
    "test_seconds": 0.01,
-   "seconds": 3.55
+   "seconds": 1.07
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1820,13 +1824,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (v > 1.0) v = 1.0;",
    "mutated": "  if (!(v > 1.0)) v = 1.0;",
-   "build_seconds": 3.61,
+   "build_seconds": 0.98,
    "killed_by": "extra::Sq17OutscapeExportLinearToSrgbCodes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear 0.18 -> 118",
    "test_seconds": 0.01,
-   "seconds": 3.62
+   "seconds": 1.0
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1836,13 +1840,13 @@
    "desc": "- -> +",
    "original": "  const double s = v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) - 0.055;",
    "mutated": "  const double s = v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) + 0.055;",
-   "build_seconds": 3.12,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq17OutscapeExportLinearToSrgbCodes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 0 -> 0 and 1 -> 255",
    "test_seconds": 0.01,
-   "seconds": 3.13
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1852,13 +1856,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < rgb8.size(); ++i) rgb8[i] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i]));",
    "mutated": "  for (size_t i = 0; i > rgb8.size(); ++i) rgb8[i] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i]));",
-   "build_seconds": 3.2,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: every pixel is the sRGB code of its linear value",
    "test_seconds": 0.02,
-   "seconds": 3.23
+   "seconds": 1.13
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1868,13 +1872,13 @@
    "desc": "== -> !=",
    "original": "  if (format == ImageFileFormat::Png) {",
    "mutated": "  if (format != ImageFileFormat::Png) {",
-   "build_seconds": 3.64,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: PNG: an independent decoder reads it (bad signature)",
-   "test_seconds": 0.02,
-   "seconds": 3.66
+   "test_seconds": 0.03,
+   "seconds": 1.14
   },
   {
    "file": "dino8-app/src/render/ImageIO.cpp",
@@ -1884,13 +1888,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  } else if (format == ImageFileFormat::Jpeg) {",
    "mutated": "  } else if (!(format == ImageFileFormat::Jpeg)) {",
-   "build_seconds": 3.03,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17OutscapeExportSavesPngJpegTgaAndExr",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: TGA: 300 x 2 is read back with its size and pixels (not uncompressed 24-bit true colour without alpha)",
    "test_seconds": 0.03,
-   "seconds": 3.07
+   "seconds": 1.23
   }
  ]
 }
