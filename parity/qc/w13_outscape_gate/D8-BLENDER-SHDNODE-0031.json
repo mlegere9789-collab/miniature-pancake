@@ -1,21 +1,17 @@
 {
  "row": "D8-BLENDER-SHDNODE-0031",
  "groups": [
-  "g3_fresnel_mapping_ramp"
+  "g3r_fresnel_mapping_ramp"
  ],
- "attributed_killed": 9,
- "attributed_survived": 2,
+ "attributed_killed": 14,
+ "attributed_survived": 1,
  "survivors": [
-  [
-   "render_math.h:280:1e-5 -> 1e-2",
-   null
-  ],
   [
    "render_math.h:281:insert unary minus before 1.0",
    "only eta squared enters the formula, the sign of the back-face index is irrelevant"
   ]
  ],
  "group_json": [
-  "g3_fresnel_mapping_ramp"
+  "g3r_fresnel_mapping_ramp"
  ]
 }

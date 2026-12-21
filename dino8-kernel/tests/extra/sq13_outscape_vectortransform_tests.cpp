@@ -102,25 +102,26 @@ D8_EXTRA_TEST(Sq13OutscapeVectorTransformNormalsUseTheInverseTranspose) {
       "a singular target matrix also gives the zero normal, while the camera matrix still works");
 }
 
-// A dense object matrix (no zero off-diagonal structure), rows [1 2 0 | 0.5] [0 1 3 | -1] [4 0 1 | 2], det of the block 25. Exact
-// inverse of the block by fractions (python): [[1 -2 6] [12 1 -3] [-4 8 1]] / 25, so the world axes are, in object space, the columns
-// (0.04, 0.48, -0.16), (-0.08, 0.04, 0.32), (0.24, -0.12, 0.04). Point (1,1,1) -> (3.5, 3, 7); direction (1,-2,3) -> (-3, 7, 7);
-// object normal (1,2,-1) -> inverse transpose gives (29, -8, -1)/25, normalised (0.96346047, -0.26578220, -0.03322277);
-// the tangent (2,-1,0) (perpendicular to that normal) goes to (0,-1,8) and stays perpendicular.
+// A dense object matrix with no zero and no symmetry in its block, rows [2 1 3 | 0.5] [4 1 2 | -1] [3 5 1 | 2], block determinant 35. Exact
+// inverse of the block by fractions (python): [[-9 14 -1] [2 -7 8] [17 -7 -2]] / 35, so the world axes are, in object space, the columns
+// (-9, 2, 17)/35, (14, -7, -7)/35, (-1, 8, -2)/35. Point (1,1,1) -> (6.5, 6, 11); direction (1,-2,3) -> (9, 8, -4); object normal
+// (1,2,-1) -> inverse transpose gives (-22, 7, 17)/35, normalised (-0.76733812, 0.24415304, 0.59294309); the tangent (2,-1,0)
+// (perpendicular to that normal) goes to (3,7,1) and stays perpendicular.
 D8_EXTRA_TEST(Sq13OutscapeVectorTransformDenseMatrixUsesEveryInverseEntry) {
   rm::Mat4 o;
-  const double v[3][4] = {{1, 2, 0, 0.5}, {0, 1, 3, -1}, {4, 0, 1, 2}};
+  const double v[3][4] = {{2, 1, 3, 0.5}, {4, 1, 2, -1}, {3, 5, 1, 2}};
   for (int i = 0; i < 3; ++i)
     for (int j = 0; j < 4; ++j) o.m[i][j] = v[i][j];
   const rm::Mat4 c = CameraMatrix();
   auto tr = [&](T t, S a, S b, rm::Vec3 x) { return rm::VectorTransform(t, a, b, x, o, c); };
-  Chk(NearVec(tr(T::Point, S::Object, S::World, {1, 1, 1}), 3.5, 3, 7) && NearVec(tr(T::Point, S::World, S::Object, {3.5, 3, 7}), 1, 1, 1), "point (1,1,1) <-> (3.5, 3, 7)");
-  Chk(NearVec(tr(T::Vector, S::Object, S::World, {1, -2, 3}), -3, 7, 7), "direction (1,-2,3) -> (-3, 7, 7)");
-  Chk(NearVec(tr(T::Vector, S::World, S::Object, {1, 0, 0}), 0.04, 0.48, -0.16) && NearVec(tr(T::Vector, S::World, S::Object, {0, 1, 0}), -0.08, 0.04, 0.32) && NearVec(tr(T::Vector, S::World, S::Object, {0, 0, 1}), 0.24, -0.12, 0.04),
+  Chk(NearVec(tr(T::Point, S::Object, S::World, {1, 1, 1}), 6.5, 6, 11) && NearVec(tr(T::Point, S::World, S::Object, {6.5, 6, 11}), 1, 1, 1), "point (1,1,1) <-> (6.5, 6, 11)");
+  Chk(NearVec(tr(T::Vector, S::Object, S::World, {1, -2, 3}), 9, 8, -4), "direction (1,-2,3) -> (9, 8, -4)");
+  Chk(NearVec(tr(T::Vector, S::World, S::Object, {1, 0, 0}), -0.2571428571428571, 0.05714285714285714, 0.4857142857142857) && NearVec(tr(T::Vector, S::World, S::Object, {0, 1, 0}), 0.4, -0.2, -0.2) &&
+          NearVec(tr(T::Vector, S::World, S::Object, {0, 0, 1}), -0.02857142857142857, 0.22857142857142856, -0.05714285714285714),
       "the world axes in object space are the three columns of the exact inverse");
-  Chk(NearVec(tr(T::Normal, S::Object, S::World, {1, 2, -1}), 0.9634604665683884, -0.2657821976740382, -0.033222774709254776), "normal (1,2,-1) -> (29,-8,-1)/25 normalised");
+  Chk(NearVec(tr(T::Normal, S::Object, S::World, {1, 2, -1}), -0.7673381170566712, 0.24415303724530452, 0.5929430904528823), "normal (1,2,-1) -> (-22,7,17)/35 normalised");
   const rm::Vec3 nw = tr(T::Normal, S::Object, S::World, {1, 2, -1}), tw = tr(T::Vector, S::Object, S::World, {2, -1, 0});
-  Chk(NearVec(tw, 0, -1, 8) && Near(rm::Dot(nw, tw), 0.0, 1e-12), "the transformed tangent (0,-1,8) is perpendicular to the transformed normal");
+  Chk(NearVec(tw, 3, 7, 1) && Near(rm::Dot(nw, tw), 0.0, 1e-12), "the transformed tangent (3,7,1) is perpendicular to the transformed normal");
   const rm::Vec3 back = tr(T::Normal, S::World, S::Object, nw);
   const double k = 1.0 / std::sqrt(6.0);
   Chk(NearVec(back, 1 * k, 2 * k, -1 * k, 1e-12), "the normal returns to (1,2,-1) / sqrt 6");

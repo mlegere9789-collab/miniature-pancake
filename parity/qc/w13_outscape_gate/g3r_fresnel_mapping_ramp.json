@@ -1,0 +1,529 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::RenderRowShaderFresnel",
+  "extra::Sq13OutscapeFresnelIorFloorAndSecondIndices"
+ ],
+ "control": null,
+ "lines": [
+  "render_math.h:266-284"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_math.h"
+ ],
+ "commit": "95956a401ea25818c06417690de4a67d142a3eff",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 48,
+ "baseline": {
+  "extra::RenderRowShaderFresnel": {
+   "seconds": 0.0,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::RenderRowShaderFresnel"
+   ]
+  },
+  "extra::Sq13OutscapeFresnelIorFloorAndSecondIndices": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13OutscapeFresnelIorFloorAndSecondIndices"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 281,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "original": "  if (backFace) eta = 1.0 / eta;",
+   "mutated": "  if (backFace) eta = -1.0 / eta;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 271,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  double g = eta * eta - 1.0 + c * c;",
+   "mutated": "  double g = eta * eta - 0.0 + c * c;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 271,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  double g = eta * eta - 1.0 + c * c;",
+   "mutated": "  double g = eta * eta + 1.0 + c * c;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 272,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  if (g <= 0.0) return 1.0;  // total internal reflection",
+   "mutated": "  if (g <= 0.0) return 0.0;  // total internal reflection",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: back face beyond the critical angle: total reflection",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 272,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  if (g <= 0.0) return 1.0;  // total internal reflection",
+   "mutated": "  if (g >= 0.0) return 1.0;  // total internal reflection",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 273,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  g = std::sqrt(g);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 274,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  const double A = (g - c) / (g + c);",
+   "mutated": "  const double A = (g - c) * (g + c);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 274,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  const double A = (g - c) / (g + c);",
+   "mutated": "  const double A = (g - c) / (g - c);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 275,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "mutated": "  const double B = (c / (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 275,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "mutated": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 276,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  return 0.5 * A * A * (1.0 + B * B);",
+   "mutated": "  return 0.5 / A * A * (1.0 + B * B);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 276,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "original": "  return 0.5 * A * A * (1.0 + B * B);",
+   "mutated": "  return 0.5 * A * A * (2.0 + B * B);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 280,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "original": "  double eta = std::max(ior, 1e-5);",
+   "mutated": "  double eta = std::max(ior, 1e-2);",
+   "operator": "literal-tolerance",
+   "desc": "1e-5 -> 1e-2",
+   "tag": "check",
+   "first_failing_check": "FAILED: an IOR of 0 or below acts as 1e-5: reflectance 0.99996 at normal incidence (1e-9: g = eta^2 - 1 + c^2 cancels at this index)",
+   "killed_by": "extra::Sq13OutscapeFresnelIorFloorAndSecondIndices"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 281,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "original": "  if (backFace) eta = 1.0 / eta;",
+   "mutated": "  if (backFace) eta = 1.0 * eta;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: back face beyond the critical angle: total reflection",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 282,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "original": "  return FresnelDielectricCos(cosTheta, eta);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "killed_by": "extra::RenderRowShaderFresnel"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_math.h :: dino8::kernel::rendermath::FresnelDielectricCos(double, double)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/render_math.h :: dino8::kernel::rendermath::FresnelNode(double, double, bool)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 251.7,
+  "per_mutant_wall": 16.8,
+  "per_mutant_worker_mean": 32.2,
+  "build_mean": 32.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 30,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 271,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  double g = eta * eta - 1.0 + c * c;",
+   "mutated": "  double g = eta * eta - 0.0 + c * c;",
+   "build_seconds": 33.03,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 33.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 271,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  double g = eta * eta - 1.0 + c * c;",
+   "mutated": "  double g = eta * eta + 1.0 + c * c;",
+   "build_seconds": 34.85,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 34.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 272,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  if (g <= 0.0) return 1.0;  // total internal reflection",
+   "mutated": "  if (g <= 0.0) return 0.0;  // total internal reflection",
+   "build_seconds": 33.37,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: back face beyond the critical angle: total reflection",
+   "test_seconds": 0.02,
+   "seconds": 33.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 272,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (g <= 0.0) return 1.0;  // total internal reflection",
+   "mutated": "  if (g >= 0.0) return 1.0;  // total internal reflection",
+   "build_seconds": 32.67,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 32.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 273,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g = std::sqrt(g);",
+   "mutated": "  ;",
+   "build_seconds": 36.55,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.02,
+   "seconds": 36.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 274,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double A = (g - c) / (g + c);",
+   "mutated": "  const double A = (g - c) * (g + c);",
+   "build_seconds": 35.5,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.02,
+   "seconds": 35.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 274,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double A = (g - c) / (g + c);",
+   "mutated": "  const double A = (g - c) / (g - c);",
+   "build_seconds": 32.5,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.02,
+   "seconds": 32.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 275,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "mutated": "  const double B = (c / (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "build_seconds": 32.52,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 32.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 275,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);",
+   "mutated": "  const double B = (c * (g + c) - 1.0) / (c * (g - c) + 0.0);",
+   "build_seconds": 30.15,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 30.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 276,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return 0.5 * A * A * (1.0 + B * B);",
+   "mutated": "  return 0.5 / A * A * (1.0 + B * B);",
+   "build_seconds": 31.44,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 31.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 276,
+   "function": "dino8::kernel::rendermath::FresnelDielectricCos(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  return 0.5 * A * A * (1.0 + B * B);",
+   "mutated": "  return 0.5 * A * A * (2.0 + B * B);",
+   "build_seconds": 31.95,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.01,
+   "seconds": 31.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 280,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "operator": "literal-tolerance",
+   "desc": "1e-5 -> 1e-2",
+   "original": "  double eta = std::max(ior, 1e-5);",
+   "mutated": "  double eta = std::max(ior, 1e-2);",
+   "build_seconds": 32.21,
+   "killed_by": "extra::Sq13OutscapeFresnelIorFloorAndSecondIndices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an IOR of 0 or below acts as 1e-5: reflectance 0.99996 at normal incidence (1e-9: g = eta^2 - 1 + c^2 cancels at this index)",
+   "test_seconds": 0.02,
+   "seconds": 32.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 281,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  if (backFace) eta = 1.0 / eta;",
+   "mutated": "  if (backFace) eta = 1.0 * eta;",
+   "build_seconds": 32.6,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: back face beyond the critical angle: total reflection",
+   "test_seconds": 0.01,
+   "seconds": 32.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 281,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  if (backFace) eta = 1.0 / eta;",
+   "mutated": "  if (backFace) eta = -1.0 / eta;",
+   "build_seconds": 32.43,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 32.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "line": 282,
+   "function": "dino8::kernel::rendermath::FresnelNode(double, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return FresnelDielectricCos(cosTheta, eta);",
+   "mutated": "  return {};",
+   "build_seconds": 21.29,
+   "killed_by": "extra::RenderRowShaderFresnel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fresnel eta 1.33 at 0.0 degrees matches Snell + amplitude coefficients",
+   "test_seconds": 0.0,
+   "seconds": 21.3
+  }
+ ]
+}
