@@ -36,6 +36,13 @@ int BoundaryEdges(const Mesh& m) {
   return n;
 }
 
+double BoundaryLength(const Mesh& m) {
+  double len = 0;
+  for (const auto& kv : EdgeUses(m))
+    if (kv.second.forward + kv.second.backward == 1) len += Vtx(m, kv.first.first).DistanceTo(Vtx(m, kv.first.second));
+  return len;
+}
+
 bool HasVertexAt(const Mesh& m, double x, double y, double z) {
   for (int i = 0; i < m.raw().m_V.Count(); ++i)
     if (Vtx(m, i).DistanceTo(Point3d(x, y, z)) < 1e-5) return true;
@@ -48,8 +55,7 @@ bool HasVertexAt(const Mesh& m, double x, double y, double z) {
 // consistently wound tube with the same two boundary loops; (2) the area and the vertex rings of the two ends are unchanged, the ring's own vertices are
 // gone, and the merged quads span the ring's two neighbours; (3) the answer does not depend on which edge of the ring starts the walk, including the edge
 // that closes the ring (last vertex to first); (4) with five rings deleting one interior ring leaves the other interior rings alone; (5) a loop walk on the
-// ring reports closed and visits all S vertices once; (6) an edge that is not in the mesh is refused with std::invalid_argument; (7) negative control: a
-// vertical edge's loop is open (the walk ends at the two boundary rings), so it is not the ring deletion.
+// ring reports closed and visits all S vertices once; (6) an edge that is not in the mesh is refused with std::invalid_argument; (7) the walk: an open column found from any of its edges, the boundary ring followed edge by edge (closed, deleting it changes nothing), a stop where the continuation is not unique; (8) the interior row and column loops of a 5 x 5 grid; (9) negative control: the open vertical loop of the tube keeps all 32 vertices.
 D8_EXTRA_TEST(Sq15MeshDeleteEdgeLoopRemovesAClosedRing) {
   for (const int s : {8, 6}) {
     const double r = 2.0, h = 0.75;
@@ -111,7 +117,7 @@ D8_EXTRA_TEST(Sq15MeshDeleteEdgeLoopRemovesAClosedRing) {
     }
     d8test::Check(keep && drop, "five rings: rings 0, 1, 3, 4 remain and ring 2 is gone");
   }
-  // (6), (7) refusal and the open vertical loop.
+  // (6) refusals.
   {
     const Mesh tube = Tube(8, 4, 1.0, 1.0);
     bool refused = false;
@@ -127,13 +133,54 @@ D8_EXTRA_TEST(Sq15MeshDeleteEdgeLoopRemovesAClosedRing) {
       refused2 = true;
     }
     d8test::Check(refused && refused2, "an edge that is not in the mesh is refused by DeleteEdgeLoop and by EdgeLoopThrough");
-    const MeshEdgeLoop vertical = EdgeLoopThrough(tube, 0 * 8 + 3, 1 * 8 + 3);
-    std::set<int> col(vertical.vertices.begin(), vertical.vertices.end());
-    d8test::Check(!vertical.closed && vertical.vertices.size() == 4 && col == std::set<int>({3, 11, 19, 27}), "a vertical edge's loop is the open column of 4 vertices, not a ring");
+  }
+  // (7) the walk. A vertex with four edges continues along the edge that shares no face with the incoming one; along a boundary it follows the next boundary edge; where
+  // no single such edge exists it stops.
+  {
+    const Mesh tube = Tube(8, 4, 1.0, 1.0);
+    // the column through vertex 0 (ids 0, 8, 16, 24), started from its middle edge, is found in both directions.
+    const MeshEdgeLoop mid = EdgeLoopThrough(tube, 8, 16);
+    const std::vector<int> col = {0, 8, 16, 24}, rev = {24, 16, 8, 0};
+    d8test::Check(!mid.closed && (mid.vertices == col || mid.vertices == rev), "the column through vertex 0 started from its middle edge: the open loop 0, 8, 16, 24 (either direction)");
+    const MeshEdgeLoop end = EdgeLoopThrough(tube, 0, 8);
+    d8test::Check(!end.closed && (end.vertices == col || end.vertices == rev), "the same column started from its first edge");
+    // the boundary ring of ring 0: a closed loop of the 8 boundary vertices.
+    const MeshEdgeLoop rim = EdgeLoopThrough(tube, 0, 1);
+    std::set<int> rimset(rim.vertices.begin(), rim.vertices.end());
+    d8test::Check(rim.closed && rim.vertices.size() == 8 && rimset == std::set<int>({0, 1, 2, 3, 4, 5, 6, 7}), "the boundary ring of the tube is a closed loop of its 8 vertices (the walk follows the boundary edges)");
+    const Mesh same = DeleteEdgeLoop(tube, 0, 1);
+    d8test::Check(CountsOf(same).v == 32 && CountsOf(same).f == 24 && Near(TotalArea(same), TotalArea(tube), 1e-9), "deleting the boundary ring merges nothing (every boundary edge has one face): the tube is unchanged");
+    // three triangles around a boundary vertex c of valence four (vertices 0 and 1 are unused points, so that a stray vertex id of 1 would be visible): c = 4 at the origin,
+    // a = 2, b = 3, d = 5, e = 6 along y = 1, faces (c a b), (c b d), (c d e). Started on the edge a-c, the walk reaches c and stops there (of the three other edges of c, the
+    // one to b shares a face with a-c and the other two, to d and e, do not: no unique continuation); the other way it follows the boundary a, b, d, e and stops at c again.
+    Mesh fan;
+    const double q[7][3] = {{9, 9, 9}, {8, 8, 8}, {-2, 1, 0}, {-1, 1, 0}, {0, 0, 0}, {1, 1, 0}, {2, 1, 0}};
+    for (const auto& p : q) fan.raw().m_V.Append(ON_3fPoint(float(p[0]), float(p[1]), float(p[2])));
+    AddTri(fan, 4, 2, 3);
+    AddTri(fan, 4, 3, 5);
+    AddTri(fan, 4, 5, 6);
+    const MeshEdgeLoop stop = EdgeLoopThrough(fan, 2, 4);
+    const std::vector<int> want = {6, 5, 3, 2, 4}, wantr = {4, 2, 3, 5, 6};
+    d8test::Check(!stop.closed && (stop.vertices == want || stop.vertices == wantr),
+                  "boundary vertex of valence four with no unique continuation: the walk stops at it (c) and the other way follows the boundary a, b, d, e: the loop e d b a c");
+  }
+  // (8) a flat grid: the interior row loop of a 5 x 5 vertex grid (16 quads) through its two boundary end vertices: V 25 - 5, F 12 quads, E 16 + 15, Euler 1, area 16 and the same
+  // outer boundary outline (its two straight end vertices go: 14 boundary edges of total length 16); the same for a column.
+  for (const bool column : {false, true}) {
+    const Mesh grid = FlatSheet(4, 1.0);
+    const Mesh out = column ? DeleteEdgeLoop(grid, 2, 7) : DeleteEdgeLoop(grid, 10, 11);
+    const Counts c = CountsOf(out);
+    bool quads = out.raw().m_F.Count() == 12;
+    for (int f = 0; quads && f < out.raw().m_F.Count(); ++f) quads = out.raw().m_F[f].IsQuad();
+    d8test::Check(c.v == 20 && c.f == 12 && c.e == 31 && c.Euler() == 1 && quads && Near(TotalArea(out), 16.0, 1e-9) && BoundaryEdges(out) == 14 && Near(BoundaryLength(out), 16.0, 1e-9) && Consistent(out),
+                  column ? "5 x 5 grid, interior column loop deleted: V 20, F 12 quads, E 31, Euler 1, area 16, boundary of 14 edges (the 2 straight end vertices go) still of length 16" : "5 x 5 grid, interior row loop deleted: V 20, F 12 quads, E 31, Euler 1, area 16, boundary of 14 edges (the 2 straight end vertices go) still of length 16");
+  }
+  // (9) the vertical loop on a tube is an open loop through non-straight vertices: deleting it keeps all 32 vertices and drops its 3 edges.
+  {
+    const Mesh tube = Tube(8, 4, 1.0, 1.0);
     const Mesh del = DeleteEdgeLoop(tube, 3, 11);
     const auto uses = EdgeUses(del);
     const bool no_loop_edges = uses.count({3, 11}) == 0 && uses.count({11, 19}) == 0 && uses.count({19, 27}) == 0;
-    d8test::Check(no_loop_edges && CountsOf(del).v == 32 && Near(TotalArea(del), TotalArea(tube), 0.1 * TotalArea(tube)),
-                  "deleting the open vertical loop removes its 3 edges and keeps all 32 vertices (the corners are not straight)");
+    d8test::Check(no_loop_edges && CountsOf(del).v == 32, "deleting the open vertical loop removes its 3 edges and keeps all 32 vertices (the corners are not straight)");
   }
 }

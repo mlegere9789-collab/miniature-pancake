@@ -1,0 +1,121 @@
+// SQ15 mesh squad: press and pull (D8-AUTOCAD-SOLID3D-0013, narrowed to the geometry of the result: extruding a closed planar profile and pushing or pulling a planar face
+// of a solid, repeatedly). Oracles: a prism has volume (profile area) x (height); pushing a planar face of area A out by d adds the slab A d; pulling it in by d removes A d (as long
+// as d is less than the depth of the solid there); the volumes are summed from the faces' own polygons (divergence theorem written here), and the prism of an extruded profile from
+// the triple products of its tessellation.
+#include <cmath>
+#include <set>
+#include <stdexcept>
+#include <vector>
+
+#include "dino8/kernel/boolean.h"
+#include "dino8/kernel/brep.h"
+#include "dino8/kernel/convex_hull.h"
+#include "dino8/kernel/curve.h"
+#include "sq10_mesh_support.h"
+#include "test_registry.h"
+
+namespace {
+
+using dino8::kernel::Brep;
+using dino8::kernel::Point3d;
+using dino8::kernel::Vector3d;
+
+const char* W(const char* fmt, double a = 0, double b = 0, double c = 0, double d = 0) { return sq10::W(fmt, a, b, c, d); }
+
+double PolyVolume(const Brep& b) {
+  double v = 0;
+  for (const auto& f : b.PlanarFaces()) {
+    for (size_t i = 1; i + 1 < f.loop.size(); ++i) {
+      const Point3d &p = f.loop[0], &q = f.loop[i], &r = f.loop[i + 1];
+      v += (p.x * (q.y * r.z - q.z * r.y) - p.y * (q.x * r.z - q.z * r.x) + p.z * (q.x * r.y - q.y * r.x)) / 6.0;
+    }
+  }
+  return v;
+}
+
+int FaceWithNormal(const Brep& b, Vector3d n, double offset) {
+  const auto faces = b.PlanarFaces();
+  for (size_t i = 0; i < faces.size(); ++i) {
+    const Vector3d fn = faces[i].plane.zaxis;
+    if ((fn - n).Length() < 1e-9 && std::abs(n * (faces[i].loop[0] - Point3d::Origin) - offset) < 1e-9) return static_cast<int>(i);
+  }
+  return -1;
+}
+
+double MaxZ(const Brep& b) {
+  double z = -1e300;
+  for (const auto& f : b.PlanarFaces())
+    for (const Point3d& p : f.loop) z = std::max(z, p.z);
+  return z;
+}
+
+template <typename F>
+bool Throws(F&& f) {
+  try {
+    f();
+  } catch (const std::invalid_argument&) {
+    return true;
+  }
+  return false;
+}
+
+}  // namespace
+
+// Clause list: (1) a closed planar profile extruded by h is a closed solid of volume area x h (L shape of area 6 by 2.5: 15; square 2 by 3: 12) and a negative direction gives the same
+// volume below the profile plane; (2) pushing the top of a 4 x 3 x 2 box out by 5 gives 84, 10 faces and the new top at z = 7; (3) pulling it in by 1 gives 12, 6 faces and the top at z = 1;
+// (4) repeating: a push of 2 then of 3 on the new top equals one push of 5 (84); a push of 5 followed by a pull of 4 equals a push of 1 (volume 36); (5) on a non-box solid (a regular
+// triangular prism of inradius 1, height 4) a side face of area 2 sqrt 3 x 4 pushed by 0.5 adds 4 sqrt 3 = 6.928; (6) a zero or non-finite distance and a face index out of range are
+// refused, and so is a pull deeper than the solid.
+D8_EXTRA_TEST(Sq15PressPullExtrudesProfilesAndMovesPlanarFaces) {
+  using dino8::kernel::NurbsCurve;
+  {
+    ON_Polyline pl;
+    const double L[7][2] = {{0, 0}, {4, 0}, {4, 1}, {1, 1}, {1, 3}, {0, 3}, {0, 0}};
+    for (const auto& q : L) pl.Append(ON_3dPoint(q[0], q[1], 0));
+    ON_NurbsCurve nc;
+    ON_PolylineCurve(pl).GetNurbForm(nc);
+    NurbsCurve prof;
+    prof.raw() = nc;
+    const Brep up = Brep::Extrude(prof, Vector3d(0, 0, 2.5), true);
+    const auto m = up.TessellateToClosedMesh(24, 1);
+    d8test::Check(std::abs(sq10::SignedVolume(m) - 15.0) < 1e-4, W("L profile (area 6) extruded by 2.5: volume 15 (got %.6f)", sq10::SignedVolume(m)));
+    const Brep down = Brep::Extrude(prof, Vector3d(0, 0, -2.5), true);
+    const auto md = down.TessellateToClosedMesh(24, 1);
+    d8test::Check(std::abs(sq10::SignedVolume(md) - 15.0) < 1e-4, W("the same profile extruded downward by 2.5: volume 15 (got %.6f)", sq10::SignedVolume(md)));
+  }
+  const Brep box = Brep::BoxWelded(0, 0, 0, 4, 3, 2);
+  const int top = FaceWithNormal(box, Vector3d(0, 0, 1), 2.0);
+  d8test::Check(top >= 0 && std::abs(PolyVolume(box) - 24.0) < 1e-12, "fixture: box 4 x 3 x 2 with its top face found");
+  {
+    const Brep pushed = dino8::kernel::PushPullFace(box, top, 5.0);
+    d8test::Check(std::abs(PolyVolume(pushed) - 84.0) < 1e-9 && pushed.FaceCount() == 10 && std::abs(MaxZ(pushed) - 7.0) < 1e-9, W("push the top by 5: volume 84, 10 faces, top at z = 7 (got %.6f, %.0f faces)", PolyVolume(pushed), pushed.FaceCount()));
+    const Brep pulled = dino8::kernel::PushPullFace(box, top, -1.0);
+    d8test::Check(std::abs(PolyVolume(pulled) - 12.0) < 1e-9 && pulled.FaceCount() == 6 && std::abs(MaxZ(pulled) - 1.0) < 1e-9, W("pull the top by 1: volume 12, 6 faces, top at z = 1 (got %.6f, %.0f faces)", PolyVolume(pulled), pulled.FaceCount()));
+    const int top2 = FaceWithNormal(dino8::kernel::PushPullFace(box, top, 2.0), Vector3d(0, 0, 1), 4.0);
+    d8test::Check(top2 >= 0, "the first push of 2 leaves a top face at z = 4");
+    const Brep twice = dino8::kernel::PushPullFace(dino8::kernel::PushPullFace(box, top, 2.0), top2, 3.0);
+    d8test::Check(std::abs(PolyVolume(twice) - 84.0) < 1e-9 && std::abs(MaxZ(twice) - 7.0) < 1e-9, "push 2 then 3 on the new top equals one push of 5: volume 84, top at z = 7");
+    const int top5 = FaceWithNormal(pushed, Vector3d(0, 0, 1), 7.0);
+    const Brep back = dino8::kernel::PushPullFace(pushed, top5, -4.0);
+    d8test::Check(top5 >= 0 && std::abs(PolyVolume(back) - 36.0) < 1e-9 && std::abs(MaxZ(back) - 3.0) < 1e-9 && back.FaceCount() == 10, "push 5 then pull 4 on the new top equals a push of 1: volume 36, top z = 3");
+  }
+  {
+    const double R = 2.0, H = 4.0;
+    std::vector<Point3d> pts;
+    for (int k = 0; k < 3; ++k) {
+      const double a = 2.0 * 3.14159265358979323846 * k / 3.0 + 3.14159265358979323846 / 2.0;
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), 0.0));
+      pts.push_back(Point3d(R * std::cos(a), R * std::sin(a), H));
+    }
+    const Brep prism = dino8::kernel::ExactConvexHull(pts);
+    // the side face with outward normal (1, 0, 0)... the vertex at 90 degrees is (0, 2), the other two at 210 and 330: the face opposite the vertex (0, 2) has normal (0, -1, 0) at y = -1.
+    const int side = FaceWithNormal(prism, Vector3d(0, -1, 0), 1.0);
+    d8test::Check(side >= 0, "fixture: the triangular prism's side face with normal (0, -1, 0) at distance 1 is found");
+    const Brep pushed = dino8::kernel::PushPullFace(prism, side, 0.5);
+    const double area = 2.0 * std::sqrt(3.0) * H;
+    d8test::Check(std::abs(PolyVolume(pushed) - (3.0 * std::sqrt(3.0) * 1.0 * H + area * 0.5)) < 1e-9, W("triangular prism side face pushed by 0.5: volume + 4 sqrt 3 = %.6f (got %.6f)", 3.0 * std::sqrt(3.0) * H + area * 0.5, PolyVolume(pushed)));
+  }
+  d8test::Check(Throws([&] { dino8::kernel::PushPullFace(box, top, 0.0); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, std::nan("")); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, INFINITY); }) &&
+                    Throws([&] { dino8::kernel::PushPullFace(box, 99, 1.0); }) && Throws([&] { dino8::kernel::PushPullFace(box, top, -3.0); }),
+                "zero, NaN and infinite distances, a face index out of range and a pull deeper than the box are refused");
+}
