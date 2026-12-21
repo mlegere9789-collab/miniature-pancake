@@ -1,0 +1,273 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq15Flow.cpp:374-390"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "bc0491d12813c6664a5fabcf7a183096d8e5ab06",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance": {
+   "seconds": 0.02,
+   "checks_ok": 83,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Linear line [solved]: linear",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear line [solved]: linear",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(1, 1e-3);",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance that is not a number is the default 1e-6: a bump of 1e-4 is not linear, one of 1e-8 is",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(0, 1e-6);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear bump 1e-4, tolerance 2e-4 [solved]: linear",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(tol)) { c.Fail(\"The tolerance must be a number\"); return; }",
+   "mutated": "      if (!(std::isnan(tol))) { c.Fail(\"The tolerance must be a number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear line [solved]: linear",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 384,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-12))));",
+   "mutated": "      c.Out(0, Value::Boolean(c.In(1).curve->IsLinear(std::max(tol, 1e-12))));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 384,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-12))));",
+   "mutated": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-9))));",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear bump 1e-10, tolerance 0 (taken as 1e-12) [solved]: not linear",
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.9,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Linear line [solved]: linear",
+   "test_seconds": 0.01,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Is Linear needs a curve\"); return; }",
+   "build_seconds": 1.3,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear line [solved]: linear",
+   "test_seconds": 0.01,
+   "seconds": 1.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(1, 1e-3);",
+   "build_seconds": 1.19,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance that is not a number is the default 1e-6: a bump of 1e-4 is not linear, one of 1e-8 is",
+   "test_seconds": 0.01,
+   "seconds": 1.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(0, 1e-6);",
+   "build_seconds": 1.65,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear bump 1e-4, tolerance 2e-4 [solved]: linear",
+   "test_seconds": 0.02,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (std::isnan(tol)) { c.Fail(\"The tolerance must be a number\"); return; }",
+   "mutated": "      if (!(std::isnan(tol))) { c.Fail(\"The tolerance must be a number\"); return; }",
+   "build_seconds": 1.47,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear line [solved]: linear",
+   "test_seconds": 0.02,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 384,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-12))));",
+   "mutated": "      c.Out(0, Value::Boolean(c.In(1).curve->IsLinear(std::max(tol, 1e-12))));",
+   "build_seconds": 1.19,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 384,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#14}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-12))));",
+   "mutated": "      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-9))));",
+   "build_seconds": 1.31,
+   "killed_by": "extra::Sq15FlowIsLinearTestsAStraightCurveWithinATolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Linear bump 1e-10, tolerance 0 (taken as 1e-12) [solved]: not linear",
+   "test_seconds": 0.01,
+   "seconds": 1.36
+  }
+ ]
+}

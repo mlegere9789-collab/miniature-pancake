@@ -197,7 +197,7 @@ D8_EXTRA_TEST(Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace)
 // D8-GH-SPLIT-2002 Mesh Curvature of a tessellated sphere (the rest of D8-GH-MESH-0010): Gaussian near 1/R^2 and mean near 1/R within 5 percent.
 // Clauses: for icospheres (the icosahedron with its triangles subdivided three or four times, every new vertex pushed onto the sphere of radius R, all faces wound outward) of radius R = 0.5, 1 and 3 about the origin and about (10,-4,7):
 // (1) at EVERY vertex the Gaussian curvature is within 5 percent of 1/R^2 and the mean curvature within 5 percent of 1/R (positive: normals point out); (2) the three area shares add up to the surface area of the polyhedron, which is within 1 percent of 4 pi R^2 (the closed form);
-// (3) the same mesh wound inward has the same Gaussian and mean curvature of the opposite sign; (5) with one triangle removed the three vertices of the hole give 0 for both curvatures and the node warns (the closed sphere gives no warning) while the other vertices are still measured; (4) the average Gaussian curvature weighted by vertex area is exactly 4 pi / area (Gauss-Bonnet: the angle defects of a closed mesh add up to 4 pi), within 1e-6 relative.
+// (3) the same mesh wound inward has the same Gaussian and mean curvature of the opposite sign; (5) with one triangle removed the three vertices of the hole give 0 for both curvatures and the node warns (the closed sphere gives no warning) while the other vertices are still measured, and a vertex that belongs to no face gives 0 for both curvatures and for its area without a warning; (4) the average Gaussian curvature weighted by vertex area is exactly 4 pi / area (Gauss-Bonnet: the angle defects of a closed mesh add up to 4 pi), within 1e-6 relative.
 D8_EXTRA_TEST(Sq15FlowMeshCurvatureOfASphereIsOneOverRSquaredAndOneOverR) {
   Chk(InPalette("Mesh Curvature", "Mesh", "Analysis"), "Mesh Curvature is in the palette under Mesh > Analysis");
   struct V3 { double x, y, z; };
@@ -298,6 +298,20 @@ D8_EXTRA_TEST(Sq15FlowMeshCurvatureOfASphereIsOneOverRSquaredAndOneOverR) {
     for (size_t i = 0; i < g.size(); ++i) if (g[i] != 0.0) ++measured;
     Chk(r.node->error.empty() && hole_zero && !r.node->warning.empty(), "a sphere with one triangle removed: the three vertices of the hole give 0 and the node warns");
     Chk(measured == 639, "the other 639 vertices of the open sphere are still measured (" + std::to_string(measured) + " have a Gaussian value)");
+    // a vertex that belongs to no face is not measured: 0, 0, 0 and no warning
+    {
+      dino8::kernel::Mesh whole = make(1, {0, 0, 0}, 3, false);
+      const ON_Mesh& src = whole.raw();
+      dino8::flow::bl::MB mb;
+      for (int i = 0; i < src.VertexCount(); ++i) mb.V(src.m_V[i].x, src.m_V[i].y, src.m_V[i].z);
+      mb.V(7, 7, 7);
+      for (int i = 0; i < src.FaceCount(); ++i) mb.Tri(src.m_F[i].vi[0], src.m_F[i].vi[1], src.m_F[i].vi[2]);
+      Rig iso("Mesh Curvature");
+      iso.Feed(0, L({Value::MeshV(mb.Build())}));
+      iso.Solve();
+      const std::vector<double> gi = iso.Numbers(0), mi = iso.Numbers(1), ai = iso.Numbers(2);
+      Chk(iso.node->error.empty() && iso.node->warning.empty() && gi.size() == 643 && gi[642] == 0.0 && mi[642] == 0.0 && ai[642] == 0.0 && Near(gi[100], 1.0, 0.05) && Near(mi[100], 1.0, 0.05), "a sphere with one extra vertex that belongs to no face: that vertex gives 0, 0, 0 and the node does not warn");
+    }
     Rig closed("Mesh Curvature");
     closed.Feed(0, L({Value::MeshV(make(1, {0, 0, 0}, 3, false))}));
     closed.Solve();
