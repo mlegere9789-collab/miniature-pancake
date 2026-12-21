@@ -50,6 +50,7 @@ D8_EXTRA_TEST(Sq15PipeSizingCriteriaListQualifyingSizes) {
   double d = 0;
   d8test::Check(ApplyPipeSize(f, 4, d) && Near(d, 0.05) && ApplyPipeSize(f, 3, d) && Near(d, 0.04) && !ApplyPipeSize(f, 0, d) && !ApplyPipeSize(f, 9, d) && !ApplyPipeSize(f, -1, d) && Near(d, 0.04), "pipe sizing: only a qualifying size can be applied");
   d8test::Check(!ApplyPipeSize(QualifyingPipeSizes(-1.0, 140.0, sizes, C(false, 0, false, 0)), 0, d), "pipe sizing: nothing is applied from a refused list");
+  d8test::Check(QualifyingPipeSizes(-0.1, 140.0, sizes, C(true, 0.1, false, 0)).error == "flow, roughness coefficient and tolerance must not be negative or zero" && QualifyingPipeSizes(0.002, 140.0, {0.02, 0.0}, C(true, 0.1, false, 0)).error == "every size must be positive" && QualifyingPipeSizes(0.002, 140.0, sizes, C(true, 0.0, false, 0)).error == "an active limit must be positive" && QualifyingPipeSizes(0.002, 140.0, sizes, C(false, 0, true, 0.0)).error == "an active limit must be positive" && QualifyingPipeSizes(0.002, 140.0, sizes, C(false, 0, false, 0.0)).ok, "pipe sizing: a refusal says why, a limit that is not active may be 0");
   d8test::Check(!QualifyingPipeSizes(-0.1, 140.0, sizes, C(true, 0.1, false, 0)).ok && !QualifyingPipeSizes(0.002, 0.0, sizes, C(true, 0.1, false, 0)).ok && !QualifyingPipeSizes(0.002, 140.0, sizes, C(true, 0.1, false, 0, -0.1)).ok && !QualifyingPipeSizes(0.002, 140.0, {0.02, 0.0}, C(true, 0.1, false, 0)).ok && !QualifyingPipeSizes(0.002, 140.0, sizes, C(true, 0.0, false, 0)).ok && !QualifyingPipeSizes(0.002, 140.0, sizes, C(false, 0, true, -1.0)).ok && QualifyingPipeSizes(0.0, 140.0, sizes, C(true, 0.1, false, 0)).sizes.size() == 6 && QualifyingPipeSizes(0.002, 140.0, {}, C(true, 0.1, false, 0)).sizes.empty(), "pipe sizing: bad flow, coefficient, tolerance, sizes and limits are refused; zero flow fits every size");
 }
 
@@ -88,6 +89,7 @@ D8_EXTRA_TEST(Sq15FabricSheetsCoverTheRegionWithLaps) {
   zs.wire_spacing_along = 0.0;
   FabricSpec zw = sp;
   zw.sheet_width = 0.0;
+  d8test::Check(PlaceFabric(0, 14, sp).error == "the area must be positive" && PlaceFabric(7, 14, zw).error == "sheet size and wire spacing must be positive" && PlaceFabric(7, 14, zs).error == "sheet size and wire spacing must be positive" && PlaceFabric(7, 14, bad).error == "a lap must be at least 0 and smaller than the sheet" && PlaceFabric(7, 14, neg).error == "a lap must be at least 0 and smaller than the sheet", "fabric: a refusal says why");
   d8test::Check(!PlaceFabric(7, 14, bad).ok && !PlaceFabric(7, 14, neg).ok && !PlaceFabric(7, 14, zs).ok && !PlaceFabric(7, 14, zw).ok && !PlaceFabric(0, 14, sp).ok && !PlaceFabric(7, -1, sp).ok && PlaceFabric(7, 14, sp).ok, "fabric: a bad lap, spacing, sheet or area is refused");
 }
 
