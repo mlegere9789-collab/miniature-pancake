@@ -169,6 +169,24 @@ BarLayout ComputeBarLayout(const BarLayoutInput& in) {
       r.count = in.number;
       r.spacing = in.spacing;
       break;
+    case BarLayoutRule::CustomSpacing: {
+      if (in.groups.empty() || in.array_length < 0) return r;
+      double pos = 0;
+      r.positions.push_back(0.0);
+      for (const auto& g : in.groups) {
+        if (g.first < 1 || !(g.second > 0)) return BarLayout();
+        for (int i = 0; i < g.first; ++i) {
+          pos += g.second;
+          r.positions.push_back(pos);
+        }
+      }
+      if (pos > in.array_length + tol) return BarLayout();
+      r.count = static_cast<int>(r.positions.size());
+      r.span = pos;
+      r.spacing = pos / (r.count - 1);
+      r.ok = true;
+      return r;
+    }
     case BarLayoutRule::MinimumClearSpacing: {
       const double pitch = in.bar_diameter + in.min_clear;
       if (!(pitch > 0) || in.array_length < 0) return r;

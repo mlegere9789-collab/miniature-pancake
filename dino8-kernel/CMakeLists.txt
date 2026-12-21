@@ -146,6 +146,9 @@ add_library(dino8_kernel STATIC
   src/sq15_bim_formula.cpp
   src/sq15_bim_layout.cpp
   src/sq15_bim_mep.cpp
+  src/sq17_bim_mep.cpp
+  src/sq17_bim_arch.cpp
+  src/sq17_bim_site.cpp
   src/ifc_writer.cpp
   src/geom_ops.cpp
   src/units.cpp

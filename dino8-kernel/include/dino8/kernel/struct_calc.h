@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace dino8::kernel {
@@ -73,7 +74,7 @@ enum class RoundMethod { None, Nearest, Up, Down };
 // Rounds a calculated bar or segment length to a multiple of `increment`. increment <= 0 or None returns the value unchanged.
 double RoundLength(double value, RoundMethod method, double increment);
 
-enum class BarLayoutRule { Single, FixedNumber, MaximumSpacing, NumberWithSpacing, MinimumClearSpacing };
+enum class BarLayoutRule { Single, FixedNumber, MaximumSpacing, NumberWithSpacing, MinimumClearSpacing, CustomSpacing };
 struct BarLayoutInput {
   BarLayoutRule rule = BarLayoutRule::Single;
   double array_length = 0;  // distance from the first to the last bar centre (not used by NumberWithSpacing and Single)
@@ -81,12 +82,16 @@ struct BarLayoutInput {
   double spacing = 0;       // MaximumSpacing (centre-to-centre limit), NumberWithSpacing (exact)
   double min_clear = 0;     // MinimumClearSpacing: smallest gap between bar surfaces
   double bar_diameter = 0;
+  // CustomSpacing: groups of (number of gaps, gap size) laid out one after the other from the first bar; the bars stop after the last group, which must fit
+  // within array_length. Every group needs at least one gap and a positive size.
+  std::vector<std::pair<int, double>> groups;
 };
 struct BarLayout {
   bool ok = false;
   int count = 0;
   double spacing = 0;  // actual centre-to-centre spacing
   double span = 0;     // first to last bar centre = (count - 1) * spacing
+  std::vector<double> positions;  // CustomSpacing only: distance of every bar centre from the first one
 };
 BarLayout ComputeBarLayout(const BarLayoutInput& in);
 
