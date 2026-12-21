@@ -1,0 +1,17 @@
+{
+ "row": "D8-BLENDER-CMPNODE-0017",
+ "groups": [
+  "g3b_colourspace_exposure"
+ ],
+ "attributed_killed": 3,
+ "attributed_survived": 1,
+ "survivors": [
+  [
+   "render_math.h:29:<= -> <",
+   null
+  ]
+ ],
+ "group_json": [
+  "g3b_colourspace_exposure"
+ ]
+}

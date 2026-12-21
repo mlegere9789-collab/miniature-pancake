@@ -1,0 +1,49 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0098",
+ "groups": [
+  "g9_vector_transform"
+ ],
+ "attributed_killed": 36,
+ "attributed_survived": 9,
+ "survivors": [
+  [
+   "render_vector_transform.h:25:3 -> 4",
+   null
+  ],
+  [
+   "render_vector_transform.h:35:2 -> 3",
+   null
+  ],
+  [
+   "render_vector_transform.h:36:1 -> 0",
+   null
+  ],
+  [
+   "render_vector_transform.h:37:2 -> 3",
+   null
+  ],
+  [
+   "render_vector_transform.h:38:0 -> 1",
+   null
+  ],
+  [
+   "render_vector_transform.h:39:* -> /",
+   null
+  ],
+  [
+   "render_vector_transform.h:62:false -> true",
+   "the function returns {} (the zero vector) on that path, so the flag does not change the result"
+  ],
+  [
+   "render_vector_transform.h:72:false -> true",
+   "the function returns {} (the zero vector) on that path, so the flag does not change the result"
+  ],
+  [
+   "render_vector_transform.h:39:delete statement",
+   null
+  ]
+ ],
+ "group_json": [
+  "g9_vector_transform"
+ ]
+}

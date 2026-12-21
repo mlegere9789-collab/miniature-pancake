@@ -1,0 +1,17 @@
+{
+ "row": "D8-BLENDER-CENSUS-1014",
+ "groups": [
+  "g7b_fov"
+ ],
+ "attributed_killed": 16,
+ "attributed_survived": 1,
+ "survivors": [
+  [
+   "outscape_view.h:70:insert unary minus before 2.0",
+   null
+  ]
+ ],
+ "group_json": [
+  "g7b_fov"
+ ]
+}

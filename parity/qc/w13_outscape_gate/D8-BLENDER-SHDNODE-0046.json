@@ -1,0 +1,21 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0046",
+ "groups": [
+  "g2_math_nodes"
+ ],
+ "attributed_killed": 10,
+ "attributed_survived": 2,
+ "survivors": [
+  [
+   "render_math.h:132:delete statement",
+   null
+  ],
+  [
+   "render_math.h:143:1.0 -> 2.0",
+   null
+  ]
+ ],
+ "group_json": [
+  "g2_math_nodes"
+ ]
+}
