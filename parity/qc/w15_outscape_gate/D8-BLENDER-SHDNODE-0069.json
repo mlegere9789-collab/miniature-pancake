@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
  ],
- "commit": "19d473821ef8abffa95985e635648334aa3a9998",
+ "commit": "16fbd0322b70b06dd77db4929edee8cc81e750b8",
  "seed": "1",
  "executed_line_count": 16,
  "candidate_mutants": 58,
  "baseline": {
   "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl": {
-   "seconds": 0.0,
-   "checks_ok": 16,
+   "seconds": 0.02,
+   "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,41 +26,13 @@
   }
  },
  "mutants_tried": 49,
- "killed": 46,
- "survived": 3,
+ "killed": 49,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9388,
- "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 42,
-   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
-   "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
-   "mutated": "    if (mx == c.r) h = (c.g - c.b) * d;",
-   "operator": "arith",
-   "desc": "/ -> *"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 43,
-   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
-   "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
-   "mutated": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) * d;",
-   "operator": "arith",
-   "desc": "/ -> *"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
-   "line": 43,
-   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
-   "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
-   "mutated": "    else if (mx == c.g) h = 2.0 + (c.b + c.r) / d;",
-   "operator": "arith",
-   "desc": "- -> +"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -292,6 +264,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 42,
+   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
+   "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
+   "mutated": "    if (mx == c.r) h = (c.g - c.b) * d;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.75, 0.5, 0.25) is (1/12, 0.5, 0.5)",
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 43,
+   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
+   "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
+   "mutated": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) * d;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
    "line": 43,
    "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
@@ -323,7 +319,7 @@
    "operator": "literal-float",
    "desc": "2.0 -> 4.0",
    "tag": "check",
-   "first_failing_check": "FAILED: HSL of (0, 0.5, 0) is (1/3, 1, 0.25)",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl"
   },
   {
@@ -335,7 +331,19 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 2.0",
    "tag": "check",
-   "first_failing_check": "FAILED: HSL of (0, 0.5, 0) is (1/3, 1, 0.25)",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 43,
+   "function": "dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)",
+   "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
+   "mutated": "    else if (mx == c.g) h = 2.0 + (c.b + c.r) / d;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl"
   },
   {
@@ -618,8 +626,8 @@
  "compile_failures": [],
  "by_operator": {
   "arith": {
-   "killed": 11,
-   "survived": 3,
+   "killed": 14,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
@@ -655,8 +663,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::RgbToHsl(dino8::kernel::rendermath::Rgb const&)": {
-   "killed": 39,
-   "survived": 3,
+   "killed": 42,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::SeparateColor(dino8::kernel::rendermath::ColorModel, dino8::kernel::rendermath::Rgb const&)": {
@@ -666,10 +674,10 @@
   }
  },
  "seconds": {
-  "wall_total": 51.0,
-  "per_mutant_wall": 1.0,
-  "per_mutant_worker_mean": 1.0,
-  "build_mean": 1.0,
+  "wall_total": 90.1,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -686,13 +694,13 @@
    "desc": "- -> +",
    "original": "  const double mx = std::max({c.r, c.g, c.b}), mn = std::min({c.r, c.g, c.b}), d = mx - mn;",
    "mutated": "  const double mx = std::max({c.r, c.g, c.b}), mn = std::min({c.r, c.g, c.b}), d = mx + mn;",
-   "build_seconds": 0.85,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.87
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -702,13 +710,13 @@
    "desc": "2.0 -> 4.0",
    "original": "  const double l = (mx + mn) / 2.0;",
    "mutated": "  const double l = (mx + mn) / 4.0;",
-   "build_seconds": 0.83,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.85
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -718,13 +726,13 @@
    "desc": "+ -> -",
    "original": "  const double l = (mx + mn) / 2.0;",
    "mutated": "  const double l = (mx - mn) / 2.0;",
-   "build_seconds": 0.84,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.85
+   "test_seconds": 0.01,
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -734,13 +742,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  const double l = (mx + mn) / 2.0;",
    "mutated": "  const double l = (mx + mn) / -2.0;",
-   "build_seconds": 0.75,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.76
+   "test_seconds": 0.01,
+   "seconds": 1.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -750,13 +758,13 @@
    "desc": "/ -> *",
    "original": "  const double l = (mx + mn) / 2.0;",
    "mutated": "  const double l = (mx + mn) * 2.0;",
-   "build_seconds": 1.41,
+   "build_seconds": 1.58,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 1.42
+   "test_seconds": 0.01,
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -766,13 +774,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double h = 0.0, s = 0.0;",
    "mutated": "  double h = 0.0, s = 1.0;",
-   "build_seconds": 0.8,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of a grey is (0, 0, 0.4)",
-   "test_seconds": 0.0,
-   "seconds": 0.81
+   "test_seconds": 0.01,
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -782,13 +790,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double h = 0.0, s = 0.0;",
    "mutated": "  double h = 1.0, s = 0.0;",
-   "build_seconds": 0.7,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of a grey is (0, 0, 0.4)",
-   "test_seconds": 0.0,
-   "seconds": 0.71
+   "test_seconds": 0.01,
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -798,13 +806,13 @@
    "desc": "!= -> ==",
    "original": "  if (d != 0.0) {",
    "mutated": "  if (d == 0.0) {",
-   "build_seconds": 0.69,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.7
+   "test_seconds": 0.01,
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -814,13 +822,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (d != 0.0) {",
    "mutated": "  if (!(d != 0.0)) {",
-   "build_seconds": 0.75,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.76
+   "test_seconds": 0.01,
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -830,13 +838,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (d != 0.0) {",
    "mutated": "  if (d != 1.0) {",
-   "build_seconds": 1.47,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.48
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -846,13 +854,13 @@
    "desc": "/ -> *",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    s = d * (1.0 - std::fabs(2.0 * l - 1.0));",
-   "build_seconds": 0.84,
+   "build_seconds": 1.51,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.8, 0.6, 0.6) is (0, 1/3, 0.7)",
-   "test_seconds": 0.0,
-   "seconds": 0.85
+   "test_seconds": 0.01,
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -862,13 +870,13 @@
    "desc": "1.0 -> 0.0",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    s = d / (1.0 - std::fabs(2.0 * l - 0.0));",
-   "build_seconds": 0.84,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.86
+   "seconds": 1.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -878,13 +886,13 @@
    "desc": "delete statement",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    ;",
-   "build_seconds": 0.71,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.72
+   "test_seconds": 0.01,
+   "seconds": 1.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -894,13 +902,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    s = d / (1.0 - std::fabs(-2.0 * l - 1.0));",
-   "build_seconds": 1.43,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 1.44
+   "test_seconds": 0.01,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -910,13 +918,13 @@
    "desc": "* -> /",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    s = d / (1.0 - std::fabs(2.0 / l - 1.0));",
-   "build_seconds": 1.39,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.4
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -926,13 +934,13 @@
    "desc": "1.0 -> 2.0",
    "original": "    s = d / (1.0 - std::fabs(2.0 * l - 1.0));",
    "mutated": "    s = d / (2.0 - std::fabs(2.0 * l - 1.0));",
-   "build_seconds": 1.6,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 1.61
+   "test_seconds": 0.01,
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -942,13 +950,13 @@
    "desc": "== -> !=",
    "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
    "mutated": "    if (mx != c.r) h = (c.g - c.b) / d;",
-   "build_seconds": 0.72,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.73
+   "test_seconds": 0.01,
+   "seconds": 1.61
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -958,13 +966,13 @@
    "desc": "- -> +",
    "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
    "mutated": "    if (mx == c.r) h = (c.g + c.b) / d;",
-   "build_seconds": 0.77,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 1.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -974,13 +982,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
    "mutated": "    if (!(mx == c.r)) h = (c.g - c.b) / d;",
-   "build_seconds": 0.83,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -990,12 +998,13 @@
    "desc": "/ -> *",
    "original": "    if (mx == c.r) h = (c.g - c.b) / d;",
    "mutated": "    if (mx == c.r) h = (c.g - c.b) * d;",
-   "build_seconds": 1.47,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.75, 0.5, 0.25) is (1/12, 0.5, 0.5)",
    "test_seconds": 0.0,
-   "seconds": 1.49
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1005,12 +1014,13 @@
    "desc": "/ -> *",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) * d;",
-   "build_seconds": 0.71,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 0.72
+   "build_seconds": 1.98,
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
+   "test_seconds": 0.0,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1020,13 +1030,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (!(mx == c.g)) h = 2.0 + (c.b - c.r) / d;",
-   "build_seconds": 0.83,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.85
+   "test_seconds": 0.01,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1036,13 +1046,13 @@
    "desc": "== -> !=",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (mx != c.g) h = 2.0 + (c.b - c.r) / d;",
-   "build_seconds": 1.39,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.4
+   "seconds": 2.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1052,13 +1062,13 @@
    "desc": "2.0 -> 4.0",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (mx == c.g) h = 4.0 + (c.b - c.r) / d;",
-   "build_seconds": 1.42,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: HSL of (0, 0.5, 0) is (1/3, 1, 0.25)",
-   "test_seconds": 0.0,
-   "seconds": 1.43
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1068,13 +1078,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (mx == c.g) h = -2.0 + (c.b - c.r) / d;",
-   "build_seconds": 1.41,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: HSL of (0, 0.5, 0) is (1/3, 1, 0.25)",
-   "test_seconds": 0.0,
-   "seconds": 1.42
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1084,12 +1094,13 @@
    "desc": "- -> +",
    "original": "    else if (mx == c.g) h = 2.0 + (c.b - c.r) / d;",
    "mutated": "    else if (mx == c.g) h = 2.0 + (c.b + c.r) / d;",
-   "build_seconds": 1.64,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: HSL of (0.25, 0.75, 0.5) is (5/12, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.66
+   "seconds": 2.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1099,13 +1110,13 @@
    "desc": "+ -> -",
    "original": "    else h = 4.0 + (c.r - c.g) / d;",
    "mutated": "    else h = 4.0 - (c.r - c.g) / d;",
-   "build_seconds": 0.71,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.72
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1115,13 +1126,13 @@
    "desc": "insert unary minus before 4.0",
    "original": "    else h = 4.0 + (c.r - c.g) / d;",
    "mutated": "    else h = -4.0 + (c.r - c.g) / d;",
-   "build_seconds": 0.86,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.87
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1131,13 +1142,13 @@
    "desc": "4.0 -> 8.0",
    "original": "    else h = 4.0 + (c.r - c.g) / d;",
    "mutated": "    else h = 8.0 + (c.r - c.g) / d;",
-   "build_seconds": 0.77,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1147,13 +1158,13 @@
    "desc": "/ -> *",
    "original": "    else h = 4.0 + (c.r - c.g) / d;",
    "mutated": "    else h = 4.0 + (c.r - c.g) * d;",
-   "build_seconds": 1.64,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.66
+   "seconds": 1.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1163,13 +1174,13 @@
    "desc": "- -> +",
    "original": "    else h = 4.0 + (c.r - c.g) / d;",
    "mutated": "    else h = 4.0 + (c.r + c.g) / d;",
-   "build_seconds": 1.66,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 1.67
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1179,13 +1190,13 @@
    "desc": "delete statement",
    "original": "    h /= 6.0;",
    "mutated": "    ;",
-   "build_seconds": 0.75,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
-   "test_seconds": 0.0,
-   "seconds": 0.76
+   "test_seconds": 0.02,
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1195,13 +1206,13 @@
    "desc": "insert unary minus before 6.0",
    "original": "    h /= 6.0;",
    "mutated": "    h /= -6.0;",
-   "build_seconds": 0.82,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
    "test_seconds": 0.01,
-   "seconds": 0.83
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1211,13 +1222,13 @@
    "desc": "6.0 -> 12.0",
    "original": "    h /= 6.0;",
    "mutated": "    h /= 12.0;",
-   "build_seconds": 0.8,
+   "build_seconds": 2.1,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
-   "test_seconds": 0.01,
-   "seconds": 0.81
+   "test_seconds": 0.02,
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1227,13 +1238,13 @@
    "desc": "/= -> *=",
    "original": "    h /= 6.0;",
    "mutated": "    h *= 6.0;",
-   "build_seconds": 1.42,
+   "build_seconds": 1.77,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
    "test_seconds": 0.0,
-   "seconds": 1.43
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1243,13 +1254,13 @@
    "desc": "1.0 -> 2.0",
    "original": "    if (h < 0.0) h += 1.0;",
    "mutated": "    if (h < 0.0) h += 2.0;",
-   "build_seconds": 0.86,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
-   "test_seconds": 0.0,
-   "seconds": 0.87
+   "test_seconds": 0.01,
+   "seconds": 1.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1259,13 +1270,13 @@
    "desc": "< -> >",
    "original": "    if (h < 0.0) h += 1.0;",
    "mutated": "    if (h > 0.0) h += 1.0;",
-   "build_seconds": 0.73,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
    "test_seconds": 0.01,
-   "seconds": 0.74
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1275,13 +1286,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (h < 0.0) h += 1.0;",
    "mutated": "    if (!(h < 0.0)) h += 1.0;",
-   "build_seconds": 0.73,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.0,
-   "seconds": 0.74
+   "test_seconds": 0.01,
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1291,13 +1302,13 @@
    "desc": "+= -> -=",
    "original": "    if (h < 0.0) h += 1.0;",
    "mutated": "    if (h < 0.0) h -= 1.0;",
-   "build_seconds": 1.48,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
    "test_seconds": 0.01,
-   "seconds": 1.49
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1312,7 +1323,7 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of (1, 0, 0.5): the negative hue part wraps to 11/12",
-   "test_seconds": 0.0,
+   "test_seconds": 0.01,
    "seconds": 1.55
   },
   {
@@ -1323,13 +1334,13 @@
    "desc": "0.0 -> 1.0",
    "original": "    if (h < 0.0) h += 1.0;",
    "mutated": "    if (h < 1.0) h += 1.0;",
-   "build_seconds": 1.47,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.01,
-   "seconds": 1.48
+   "test_seconds": 0.0,
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1339,13 +1350,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {h, s, l};",
    "mutated": "  return {};",
-   "build_seconds": 0.88,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 0.89
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1355,13 +1366,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (model == ColorModel::Hsv) return RgbToHsv(c);",
    "mutated": "  if (model == ColorModel::Hsv) return {};",
-   "build_seconds": 0.87,
+   "build_seconds": 2.08,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSV of red is (0, 1, 1)",
    "test_seconds": 0.01,
-   "seconds": 0.88
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1371,13 +1382,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (model == ColorModel::Hsv) return RgbToHsv(c);",
    "mutated": "  if (!(model == ColorModel::Hsv)) return RgbToHsv(c);",
-   "build_seconds": 0.88,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB separates to itself",
-   "test_seconds": 0.0,
-   "seconds": 0.89
+   "test_seconds": 0.02,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1387,13 +1398,13 @@
    "desc": "== -> !=",
    "original": "  if (model == ColorModel::Hsv) return RgbToHsv(c);",
    "mutated": "  if (model != ColorModel::Hsv) return RgbToHsv(c);",
-   "build_seconds": 0.72,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB separates to itself",
-   "test_seconds": 0.0,
-   "seconds": 0.73
+   "test_seconds": 0.02,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1403,13 +1414,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (model == ColorModel::Hsl) return RgbToHsl(c);",
    "mutated": "  if (!(model == ColorModel::Hsl)) return RgbToHsl(c);",
-   "build_seconds": 0.72,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB separates to itself",
-   "test_seconds": 0.01,
-   "seconds": 0.74
+   "test_seconds": 0.02,
+   "seconds": 1.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1419,13 +1430,13 @@
    "desc": "== -> !=",
    "original": "  if (model == ColorModel::Hsl) return RgbToHsl(c);",
    "mutated": "  if (model != ColorModel::Hsl) return RgbToHsl(c);",
-   "build_seconds": 0.75,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB separates to itself",
-   "test_seconds": 0.0,
-   "seconds": 0.76
+   "test_seconds": 0.01,
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1435,13 +1446,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (model == ColorModel::Hsl) return RgbToHsl(c);",
    "mutated": "  if (model == ColorModel::Hsl) return {};",
-   "build_seconds": 0.85,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: HSL of red is (0, 1, 0.5)",
-   "test_seconds": 0.01,
-   "seconds": 0.86
+   "test_seconds": 0.0,
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
@@ -1451,13 +1462,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c;",
    "mutated": "  return {};",
-   "build_seconds": 1.46,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: RGB separates to itself",
    "test_seconds": 0.0,
-   "seconds": 1.47
+   "seconds": 1.65
   }
  ]
 }
