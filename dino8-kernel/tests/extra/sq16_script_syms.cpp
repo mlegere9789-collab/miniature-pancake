@@ -89,6 +89,15 @@ D8_EXTRA_TEST(Sq16ScriptLisp0125AtomsFamily) {
   ExpectT(in, row, "(= (length (vl-remove \"DEFUN\" (atoms-family 1))) (1- (length (atoms-family 1))))");
   ExpectT(in, row, "(= (length (vl-remove 'defun (atoms-family 0))) (1- (length (atoms-family 0))))");
   ExpectT(in, row, "(> (length (atoms-family 1)) 50)");                   // the built-in functions are listed
+  // A user value on the name of a special form (cond is a special form, not a function) must not list the name twice; nor one on the constant pi.
+  Run(in, "(setq cond 7)");
+  ExpectT(in, row, "(and (member \"COND\" (atoms-family 1)) T)");
+  ExpectT(in, row, "(= (length (vl-remove \"COND\" (atoms-family 1))) (1- (length (atoms-family 1))))");
+  ExpectT(in, row, "(= (length (vl-remove 'cond (atoms-family 0))) (1- (length (atoms-family 0))))");
+  Run(in, "(setq pi 3.0)");
+  ExpectT(in, row, "(and (member \"PI\" (atoms-family 1)) T)");
+  ExpectT(in, row, "(= (length (vl-remove \"PI\" (atoms-family 1))) (1- (length (atoms-family 1))))");
+  ExpectT(in, row, "(= (length (vl-remove 'pi (atoms-family 0))) (1- (length (atoms-family 0))))");
   Run(in, "(setq extra99 1)");
   ExpectT(in, row, "(= (length (atoms-family 1)) (1+ (length (vl-remove \"EXTRA99\" (atoms-family 1)))))");
   ExpectError(in, row, "(atoms-family 2)");

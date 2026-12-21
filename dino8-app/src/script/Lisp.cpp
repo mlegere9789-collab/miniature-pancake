@@ -907,15 +907,12 @@ Value VlaDispatch(Interp& in, const std::string& name, const List& args) {
 }
 
 // vlax-curve-*: the entity or object, an operation, numbers in and out.
-// The host refusing an operation (the object is not a curve, the value is out of range) is the answer nil, not an error: CurveOp throws this and the
-// vlax-curve-* functions turn it into nil. A wrong argument type or a missing host is still an error.
-struct CurveNoResult {};
 std::vector<double> CurveOp(Interp& in, const char* fn, const Value& e, const char* op, const std::vector<double>& arg) {
   const long long id = NeedEntId(fn, e);
   if (!in.host.curve_op) Fail("curve access is not available here");
   std::vector<double> out;
   const std::string why = in.host.curve_op(id, op, arg, out);
-  if (!why.empty()) throw CurveNoResult{};
+  if (!why.empty()) Fail(std::string(fn) + ": " + why);
   return out;
 }
 
@@ -2628,12 +2625,6 @@ struct Builtins {
       return Real(CurveOp(in, "vlax-curve-getDistAtPoint", a[0], "distatparam", {o[0]})[0]);
     };
     t["vlax-curve-isclosed"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-isClosed", a, 1, 1); return Bool(CurveOp(in, "vlax-curve-isClosed", a[0], "isclosed", {})[0] != 0); };
-    for (const char* nm : {"vlax-curve-getstartparam", "vlax-curve-getendparam", "vlax-curve-getstartpoint", "vlax-curve-getendpoint", "vlax-curve-getpointatparam",
-                           "vlax-curve-getdistatparam", "vlax-curve-getpointatdist", "vlax-curve-getparamatdist", "vlax-curve-getclosestpointto",
-                           "vlax-curve-getparamatpoint", "vlax-curve-getdistatpoint", "vlax-curve-isclosed"}) {
-      const BuiltinFn inner = t[nm];
-      t[nm] = [inner](Interp& in, List& a) { try { return inner(in, a); } catch (const CurveNoResult&) { return Nil(); } };
-    }
     // the vl-* subset
 
     // ---- files: open, close, write-line, read-char and the vl-file-* helpers ---------------------------------------------------

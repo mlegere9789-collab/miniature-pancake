@@ -221,6 +221,9 @@ D8_EXTRA_TEST(Sq16ScriptLisp0264Repeat) {
   ExpectInt(in, row, "n", 0);
   ExpectNil(in, row, "(repeat -2 (setq n 99))");
   ExpectInt(in, row, "n", 0);
+  // An empty body has no final form to yield, so the value is nil (as for (progn)); the count alone is a complete form.
+  ExpectNil(in, row, "(repeat 3)");
+  ExpectNil(in, row, "(repeat 1)");
   // Refusals.
   ExpectError(in, row, "(repeat 2.0 (setq n 1))");
   ExpectError(in, row, "(repeat \"2\" (setq n 1))");
