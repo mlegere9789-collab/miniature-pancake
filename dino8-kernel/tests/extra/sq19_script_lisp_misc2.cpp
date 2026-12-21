@@ -207,6 +207,9 @@ D8_EXTRA_TEST(Sq19ScriptLisp0347VlRegistryDescendents) {
   ExpectNil(in, row, "(vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Missing\")");
   ExpectNil(in, row, "(vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Missing\" T)");
   ExpectNil(in, row, "(vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Tes\")");                     // a prefix of a name is not a key
+  ExpectNil(in, row, "(vl-registry-descendents \"Software\\\\D8Test\")");                                      // a key needs its HKEY_ root (it is not taken below the current user)
+  ExpectNil(in, row, "(vl-registry-descendents \"Software\\\\D8Test\" T)");
+  ExpectNil(in, row, "(vl-registry-descendents \"\")");
   // A value added later and a key deleted later show in the listing.
   Run(in, "(vl-registry-write \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" \"Beta\" \"z\")");
   ExpectPrinted(in, row, "(vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" T)", "(\"ALPHA\" \"BETA\" \"V1\")");
