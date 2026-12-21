@@ -406,7 +406,7 @@ D8_EXTRA_TEST(Sq17FlowSortListOrdersByKeyAndKeepsTies) {
 // Clauses: (1) ports: A, B, Axis (vectors) in; Angle (radians), Degrees out, Vector > Vector; defaults A = X, B = Y, Axis = Z (result pi / 2); (2) about +Z: X to Y = +pi/2 (90), Y to X = -pi/2 (-90), X to -X = +pi (180, a half turn is
 // +pi, never -pi), X to X = 0; X to (cos 30, sin 30, 0) * 3 = pi/6 (30), to 150 degrees = 5 pi / 6, to 210 degrees = -5 pi / 6 (-150), to 270 degrees = -pi/2; (3) the axis may be any length and sets the sense: axis (0, 0, 2) as +Z, (0, 0, -1)
 // reverses the sign (X to Y = -pi/2); about +X, Y to Z = +pi/2; about the axis (1, 1, 1): X to Y = +2 pi / 3 (120 degrees: the rotation by 120 degrees about (1,1,1) takes X to Y); (4) components along the axis are ignored:
-// A = (1, 0, 5), B = (0, 1, -3) about Z gives pi/2; (5) lengths do not matter: X * 0.001 to Y * 1000 gives pi/2; (6) a zero axis, a vector along the axis and a zero vector are flagged with no output, and so are a vector whose projection is 1e-13 long and an axis 1e-13 long, while projections and axes 1e-11 long still work (the limit is 1e-12); (7) the same after .dflow save and load; exact to 1e-12.
+// A = (1, 0, 5), B = (0, 1, -3) about Z gives pi/2; (5) lengths do not matter: X * 0.001 to Y * 1000 gives pi/2; (6) a zero axis, a vector along the axis and a zero vector are flagged with no output, and so are a vector whose projection is 1e-13 long and an axis 1e-13 long, as are projections and an axis of exactly 1e-12 (no longer than 1e-12 is flagged), while projections and axes 1e-11 long still work; (7) the same after .dflow save and load; exact to 1e-12.
 D8_EXTRA_TEST(Sq17FlowAngleAboutAxisIsSignedAndRightHanded) {
   Chk(InPalette("Angle About Axis", "Vector", "Vector"), "Angle About Axis is in the palette under Vector > Vector");
   Chk(Palette("Angle About Axis") && PortSignature(Palette("Angle About Axis")->inputs) == "A:Vector:item, B:Vector:item, Axis:Vector:item" && PortSignature(Palette("Angle About Axis")->outputs) == "Angle:Number:item, Degrees:Number:item", "Angle About Axis: the ports, in order, with their kinds");
@@ -455,6 +455,9 @@ D8_EXTRA_TEST(Sq17FlowAngleAboutAxisIsSignedAndRightHanded) {
       {"A with a projection of 1e-13", 1e-13, 0, 5, 0, 1, 0, 0, 0, 1},
       {"B with a projection of 1e-13", 1, 0, 0, 0, 1e-13, -4, 0, 0, 1},
       {"axis of length 1e-13", 0, 1, 0, 0, 0, 1, 1e-13, 0, 0},
+      {"A with a projection of exactly 1e-12", 1e-12, 0, 5, 0, 1, 0, 0, 0, 1},
+      {"B with a projection of exactly 1e-12", 1, 0, 0, 1e-12, 0, -4, 0, 0, 1},
+      {"axis of length exactly 1e-12", 0, 1, 0, 0, 0, 1, 1e-12, 0, 0},
   };
   for (const Bad& w : bads) {
     Rig r("Angle About Axis");
