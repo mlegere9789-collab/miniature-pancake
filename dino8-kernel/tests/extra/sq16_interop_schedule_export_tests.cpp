@@ -29,6 +29,8 @@
 // Clauses (Sq16InteropTakeoffDelimitedExport):
 //  t1 a material takeoff schedule (Element, Material, Volume, Mass) exports its rows in the order of the elements and layers with the displayed volumes and
 //     masses, the row count equals the number of element layers (3) and the grand total row carries 2.20 and 3252;
+//  t4 the other takeoff columns (Category, Area, Thickness, Volume, Cost, Mass, EmbodiedCarbon, EmbodiedEnergy) carry the hand-worked numbers of every layer row, and a layer of
+//     a material that is not in the list keeps its geometry and shows the field's not-evaluated text in the cost, mass and indicator cells;
 //  t2 a different delimiter and no qualifier change only the separators, not the cells; the header line may be switched off;
 //  t3 an opening area larger than the face leaves no volume: the row stays with 0.00 and 0 (no negative numbers), the totals do not change.
 // ============================================================================================================================================
@@ -272,4 +274,30 @@ D8_EXTRA_TEST(Sq16InteropTakeoffDelimitedExport) {
   w3.openingArea = 4;
   const std::vector<Record> recs3 = TakeoffRecords({w1, w2, w3}, {brick, ins});
   Check(Export(d, recs3, semi) == "W1;Brick;0.80;1440\nW1;Insulation;0.40;12\nW2;Brick;1.00;1800\nW3;Brick;0.00;0\nGrand total;;2.20;3252\n", "t3: an opening beyond the face leaves a 0.00 / 0 row and the totals unchanged");
+  // t4: the other takeoff columns, worked by hand. Brick: 200 per m3, 0.2 kg CO2e and 3 MJ per kg; insulation: 100 per m3, 1.5 kg CO2e and 40 MJ per kg.
+  //   W1 brick: area 10 - 2 = 8, thickness 0.1, volume 0.8, cost 160, mass 1440, carbon 1440 * 0.2 = 288, energy 1440 * 3 = 4320
+  //   W1 insulation: area 8, thickness 0.05, volume 0.4, cost 40, mass 12, carbon 12 * 1.5 = 18, energy 12 * 40 = 480
+  //   W2 brick: area 5, thickness 0.2, volume 1.0, cost 200, mass 1800, carbon 360, energy 5400.
+  brick.costPerM3 = 200;
+  brick.hasCarbon = true;
+  brick.carbonPerKg = 0.2;
+  brick.hasEnergy = true;
+  brick.energyPerKg = 3;
+  ins.costPerM3 = 100;
+  ins.hasCarbon = true;
+  ins.carbonPerKg = 1.5;
+  ins.hasEnergy = true;
+  ins.energyPerKg = 40;
+  ScheduleDef d4;
+  d4.fields = {P("Element"), P("Category"), P("Area", 1), P("Thickness", 2), P("Volume", 1), P("Cost", 0), P("Mass", 0), P("EmbodiedCarbon", 0), P("EmbodiedEnergy", 0)};
+  const std::vector<Record> recs4 = TakeoffRecords({w1, w2}, {brick, ins});
+  Check(Export(d4, recs4, semi) == "W1;Wall;8.0;0.10;0.8;160;1440;288;4320\nW1;Wall;8.0;0.05;0.4;40;12;18;480\nW2;Wall;5.0;0.20;1.0;200;1800;360;5400\n",
+        "t4: area, thickness, volume, cost, mass, embodied carbon and energy of every layer row");
+  // A layer of a material that is not in the list has no cost, mass or indicators: those cells show the schedule's not-evaluated text, the geometry columns stay.
+  LayeredElement w4 = w2;
+  w4.id = "W4";
+  w4.layers = {{"Mystery", 0.3}};
+  for (Field& f : d4.fields) f.notEvaluated = "n/a";
+  Check(Export(d4, TakeoffRecords({w4}, {brick, ins}), semi) == "W4;Wall;5.0;0.30;1.5;n/a;n/a;n/a;n/a\n",
+        "t4: a layer of an unknown material keeps its geometry and shows the chosen not-evaluated text for cost, mass and indicators");
 }
