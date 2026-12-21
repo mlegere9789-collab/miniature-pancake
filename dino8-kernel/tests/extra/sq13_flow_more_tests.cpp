@@ -103,7 +103,7 @@ D8_EXTRA_TEST(Sq13FlowHashValueIsFnv1a32) {
 // The source plane is the world XY plane and the target has origin (5,6,7), X axis (0,1,0), Y axis (-1,0,0), so Z = X cross Y = (0,0,1): a point (x,y,z) goes to (5,6,7) + x (0,1,0) + y (-1,0,0) + z (0,0,1) = (5 - y, 6 + x, 7 + z)
 // (hand-worked; a rotation by 90 degrees about Z followed by a move). Clauses: (1) a vector (1,2,3) is only rotated: (-2,1,3); (2) a plane with origin (1,0,0) and axes X, Y goes to origin (5,7,7), axes (0,1,0) and (-1,0,0);
 // (3) a line curve from (0,0,0) to (1,2,3) goes to the line from (5,6,7) to (3,7,10), length kept; (4) a mesh box 1 x 2 x 3 at the origin keeps area 22 and volume 6 and its bounding box becomes x 3..5, y 6..7, z 7..10;
-// (5) a box brep of the same size has the same bounding box; (6) a plane surface 4 x 7 keeps its area 28; (7) planes with axes of other lengths act as their unit-axis frames: source origin (1,0,0), axes (0,2,0) and (-3,0,0), target XY at the origin with axes (5,0,0) and (0,5,0)
+// (5) a box brep of the same size has the same bounding box; (6) a plane surface 4 x 7 keeps its area 28 and its box goes to the image of the box; (7) planes with axes of other lengths act as their unit-axis frames: source origin (1,0,0), axes (0,2,0) and (-3,0,0), target XY at the origin with axes (5,0,0) and (0,5,0)
 // take the point (1,2,3) to (2,0,3) (hand: relative (0,2,3); along the unit X axis (0,1,0): 2; along (-1,0,0): 0; along Z = (0,0,1): 3), and the same as the plane with unit axes; (8) a point and the source origin as before; (9) .dflow save.
 // Negative control: treating the long axes as scaling would not give (2,0,3).
 D8_EXTRA_TEST(Sq13FlowOrientMovesEveryGeometryKindRigidly) {
@@ -204,6 +204,36 @@ D8_EXTRA_TEST(Sq13FlowOrientMovesEveryGeometryKindRigidly) {
     s.Solve();
     const Value sv = s.Item(0);
     Chk(sv.kind == Kind::Surface && sv.surface && Near(sv.surface->ApproximateArea(), 28, 1e-6), "a plane surface 4 x 7 keeps its area 28");
+    // and it moves: the corners of its box before the move go to (5 - y, 6 + x, 7 + z)
+    Value flat;
+    {
+      Graph g3;
+      Node* n3 = g3.Add("Plane Surface", 0, 0);
+      n3->inputs[1].user_value = N(4); n3->inputs[1].has_user_value = true;
+      n3->inputs[2].user_value = N(7); n3->inputs[2].has_user_value = true;
+      g3.MarkAllDirty();
+      g3.Solve(nullptr);
+      const Tree& out = n3->outputs[0].data;
+      if (!out.branches.empty() && !out.branches[0].items.empty()) flat = out.branches[0].items[0];
+    }
+    if (flat.surface && sv.surface) {
+      ON_BoundingBox b0, b1;
+      flat.surface->raw().GetTightBoundingBox(b0);
+      sv.surface->raw().GetTightBoundingBox(b1);
+      double lo[3] = {1e300, 1e300, 1e300}, hi[3] = {-1e300, -1e300, -1e300};
+      for (int cx = 0; cx < 2; ++cx)
+        for (int cy = 0; cy < 2; ++cy)
+          for (int cz = 0; cz < 2; ++cz) {
+            const double x = cx ? b0.m_max.x : b0.m_min.x, y = cy ? b0.m_max.y : b0.m_min.y, z = cz ? b0.m_max.z : b0.m_min.z;
+            const double q[3] = {5 - y, 6 + x, 7 + z};
+            for (int k = 0; k < 3; ++k) { lo[k] = std::min(lo[k], q[k]); hi[k] = std::max(hi[k], q[k]); }
+          }
+      Chk(Near(b1.m_min.x, lo[0], 1e-9) && Near(b1.m_max.x, hi[0], 1e-9) && Near(b1.m_min.y, lo[1], 1e-9) && Near(b1.m_max.y, hi[1], 1e-9) && Near(b1.m_min.z, lo[2], 1e-9) && Near(b1.m_max.z, hi[2], 1e-9),
+          "the plane surface moves: its box is the image of the original box");
+      Chk(!Near(b1.m_min.x, b0.m_min.x, 1e-6) || !Near(b1.m_min.y, b0.m_min.y, 1e-6), "negative control: the surface is not where it started");
+    } else {
+      Chk(false, "the plane surface and its image are available");
+    }
   }
   // non-unit axes
   {

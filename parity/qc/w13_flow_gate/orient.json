@@ -1,0 +1,550 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:224-236",
+  "FlowData.cpp:233-247"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp",
+  "dino8-app/src/flow/FlowData.cpp"
+ ],
+ "commit": "fe1692dff8865772484fbec661f2f11081497f04",
+ "seed": "1",
+ "executed_line_count": 17,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly": {
+   "seconds": 0.01,
+   "checks_ok": 33,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+   ]
+  }
+ },
+ "mutants_tried": 18,
+ "killed": 9,
+ "survived": 1,
+ "compile_failed": 8,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (!(surface)) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (!(curve)) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient line [solved]: the line runs from (5,6,7) to (3,7,10)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (!(brep)) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the brep box has bounding box x 3..5, y 6..7, z 7..10 (got [0, 1, 0, 2, 0, 3])",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (!(mesh)) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient mesh box [solved]: bounding box x 3..5, y 6..7, z 7..10",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 245,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(2);",
+   "mutated": "      Plane a = c.PlaneIn(0), b = c.PlaneIn(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(2);",
+   "mutated": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(-2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 230,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      x.Rotation(a.ToON(), b.ToON());",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, c.In(0).Transformed(x));",
+   "mutated": "      c.Out(1, c.In(0).Transformed(x));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, c.In(0).Transformed(x));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "    case Kind::Point: r.point = x / point; break;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:44: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 237,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Vector: { Vector3d v(point.x, point.y, point.z); v.Transform(x); r.point = Point3d(v.x, v.y, v.z); continue; }",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:237:115: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 238,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Plane: { ON_Plane p = plane.ToON(); p.Transform(x); r.plane = Plane::FromON(p); r.point = r.plane.origin; continue; }",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:238:122: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:239:153: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:240:165: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:241:97: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:242:97: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 7
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowData.cpp :: dino8::flow::Value::Transformed(ON_Xform const&) const": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 8
+  },
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 67.1,
+  "per_mutant_wall": 3.7,
+  "per_mutant_worker_mean": 3.7,
+  "build_mean": 3.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case Kind::Point: r.point = x * point; break;",
+   "mutated": "    case Kind::Point: r.point = x / point; break;",
+   "build_seconds": 1.91,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})",
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Point: r.point = x * point; break;",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "build_seconds": 2.02,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:44: error: continue statement not within a loop",
+   "seconds": 2.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 237,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Vector: { Vector3d v(point.x, point.y, point.z); v.Transform(x); r.point = Point3d(v.x, v.y, v.z); break; }",
+   "mutated": "    case Kind::Vector: { Vector3d v(point.x, point.y, point.z); v.Transform(x); r.point = Point3d(v.x, v.y, v.z); continue; }",
+   "build_seconds": 1.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:237:115: error: continue statement not within a loop",
+   "seconds": 1.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 238,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Plane: { ON_Plane p = plane.ToON(); p.Transform(x); r.plane = Plane::FromON(p); r.point = r.plane.origin; break; }",
+   "mutated": "    case Kind::Plane: { ON_Plane p = plane.ToON(); p.Transform(x); r.plane = Plane::FromON(p); r.point = r.plane.origin; continue; }",
+   "build_seconds": 1.54,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:238:122: error: continue statement not within a loop",
+   "seconds": 1.56
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } continue;",
+   "build_seconds": 1.46,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:239:153: error: continue statement not within a loop",
+   "seconds": 1.48
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (!(curve)) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "build_seconds": 4.32,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient line [solved]: the line runs from (5,6,7) to (3,7,10)",
+   "test_seconds": 0.01,
+   "seconds": 4.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } continue;",
+   "build_seconds": 1.64,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:240:165: error: continue statement not within a loop",
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (!(surface)) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "build_seconds": 5.34,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (!(brep)) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "build_seconds": 4.85,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the brep box has bounding box x 3..5, y 6..7, z 7..10 (got [0, 1, 0, 2, 0, 3])",
+   "test_seconds": 0.01,
+   "seconds": 4.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } continue;",
+   "build_seconds": 1.85,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:241:97: error: continue statement not within a loop",
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (!(mesh)) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "build_seconds": 4.63,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient mesh box [solved]: bounding box x 3..5, y 6..7, z 7..10",
+   "test_seconds": 0.01,
+   "seconds": 4.68
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } continue;",
+   "build_seconds": 1.92,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:242:97: error: continue statement not within a loop",
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 245,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 4.92,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.02,
+   "seconds": 4.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(2);",
+   "mutated": "      Plane a = c.PlaneIn(0), b = c.PlaneIn(2);",
+   "build_seconds": 5.1,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.01,
+   "seconds": 5.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 228,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(2);",
+   "mutated": "      Plane a = c.PlaneIn(1), b = c.PlaneIn(-2);",
+   "build_seconds": 5.32,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.01,
+   "seconds": 5.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 230,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      x.Rotation(a.ToON(), b.ToON());",
+   "mutated": "      ;",
+   "build_seconds": 4.94,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.01,
+   "seconds": 4.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, c.In(0).Transformed(x));",
+   "mutated": "      c.Out(1, c.In(0).Transformed(x));",
+   "build_seconds": 6.09,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.01,
+   "seconds": 6.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, c.In(0).Transformed(x));",
+   "mutated": "      ;",
+   "build_seconds": 6.97,
+   "killed_by": "extra::Sq13FlowOrientMovesEveryGeometryKindRigidly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Orient vector [solved]: the vector is only rotated: (-2,1,3)",
+   "test_seconds": 0.01,
+   "seconds": 7.0
+  }
+ ]
+}
