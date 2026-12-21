@@ -95,7 +95,7 @@ D8_EXTRA_TEST(Sq19AlignOneTwoThreePairs) {
 // goes to (0,2,5). In space, away from the origin: source (1,1,1),(3,1,1) (edge 2 along X), destination (4,5,6),(5,6,7) (edge (1,1,1), length sqrt 3): the factor is sqrt 3 / 2 = 0.8660, the second source point lands
 // on (5,6,7); the direction (0,-1,1), across both edges (it is the cross product of X and (1,1,1)), is the axis of the shortest turn and keeps its direction: (1,0,2) goes to (4,5,6) + 0.8660 (0,-1,1) =
 // (4,4.1340,6.8660); every distance is multiplied by the factor (|(1,1,1) to (2,3,0)| = sqrt 6 becomes 0.8660 sqrt 6) and handedness is kept (the triple product of the images of the axes is the factor cubed).
-// One pair moves (scaling refused); three pairs tilt and keep the size: the quarter turn about Z (2,3,4) to (2,7,9) of source (0,0,0),(1,0,0),(0,1,0) and destination (5,5,5),(5,6,5),(4,5,5); the tilt about X
+// No pair and four pairs are refused. One pair moves (scaling refused); three pairs tilt and keep the size: the quarter turn about Z (2,3,4) to (2,7,9) of source (0,0,0),(1,0,0),(0,1,0) and destination (5,5,5),(5,6,5),(4,5,5); the tilt about X
 // (0,2,3) to (0,-3,2); source (0,0,0),(2,0,0),(0,1,0) to (1,1,1),(1,1,6),(1,3,1) lands the second point on (1,1,3) and the third on (1,2,1); every distance of a general three-pair alignment is kept.
 D8_EXTRA_TEST(Sq19AlignScalingOnlyWithTwoPairs) {
   d8test::Check(AlignOffersScaling(2) && !AlignOffersScaling(0) && !AlignOffersScaling(1) && !AlignOffersScaling(3) && !AlignOffersScaling(4), "scaling is offered with two pairs only");
@@ -104,6 +104,8 @@ D8_EXTRA_TEST(Sq19AlignScalingOnlyWithTwoPairs) {
   d8test::Check(!AlignObjects({{0, 0, 0}}, {{1, 1, 1}}, true, x, &why) && !why.empty(), "scaling with one pair is refused with a reason");
   why.clear();
   d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, true, x, &why) && !why.empty(), "scaling with three pairs is refused with a reason");
+  why.clear();
+  d8test::Check(!AlignObjects({}, {}, false, x, &why) && !why.empty() && !AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, false, x), "no pair and four pairs are refused");
   d8test::Check(AlignObjects({{1, 2, 3}}, {{4, 6, 8}}, false, x) && Near(x.s, 1) && NearV(x.Apply({2, 2, 2}), 5, 6, 7), "one pair moves, no scale");
   d8test::Check(AlignObjects({{0, 0, 0}, {4, 0, 0}}, {{10, 10, 0}, {10, 18, 0}}, true, x) && Near(x.s, 2), "two pairs with scaling: the factor is 8 / 4 = 2");
   d8test::Check(NearV(x.Apply({0, 0, 0}), 10, 10, 0) && NearV(x.Apply({4, 0, 0}), 10, 18, 0) && NearV(x.Apply({4, 2, 0}), 6, 18, 0) && NearV(x.Apply({0, 2, 0}), 6, 10, 0), "the rectangle lands on (10,10), (10,18), (6,18), (6,10)");
