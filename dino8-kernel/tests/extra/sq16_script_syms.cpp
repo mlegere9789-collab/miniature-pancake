@@ -236,6 +236,17 @@ D8_EXTRA_TEST(Sq16ScriptLisp0277Snvalid) {
   ExpectT(in, row, "(snvalid \"$0$_x-Y_9\")");
   ExpectNil(in, row, "(snvalid \"\")");
   ExpectNil(in, row, "(snvalid \"Wall<1\")");
+  ExpectT(in, row, "(snvalid \"Wall 1\")");                                // a space is allowed
+  ExpectT(in, row, "(snvalid \"a~b!c(d)e[f]\")");
+  // At most 255 characters.
+  ExpectT(in, row, "(snvalid \"" + std::string(255, 'a') + "\")");
+  ExpectNil(in, row, "(snvalid \"" + std::string(256, 'a') + "\")");
+  // Control characters (below 32 and 127) are not allowed in a name; the characters next to them are.
+  ExpectNil(in, row, "(snvalid (strcat \"ab\" (chr 1) \"c\"))");
+  ExpectNil(in, row, "(snvalid (strcat \"ab\" (chr 31) \"c\"))");
+  ExpectNil(in, row, "(snvalid (strcat \"ab\" (chr 127) \"c\"))");
+  ExpectT(in, row, "(snvalid (strcat \"ab\" (chr 32) \"c\"))");
+  ExpectT(in, row, "(snvalid (strcat \"ab\" (chr 126) \"c\"))");
   const char* bad[] = {"<", ">", "/", "\\\\", "\\\"", ":", ";", "?", "*", ",", "=", "`"};
   for (const char* b : bad) {
     const std::string c = b;
@@ -279,6 +290,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0331FilenameDirectory) {
   ExpectStr(in, row, "(vl-filename-directory \"dir/file.tar.gz\")", Fc("dir"));
   ExpectStr(in, row, "(vl-filename-directory \"x\\\\y\\\\\")", Fc("x\\y"));         // a trailing separator
   ExpectStr(in, row, "(vl-filename-directory \"no/such/dir/at/all.zzz\")", Fc("no/such/dir/at"));   // no existence check
+  ExpectStr(in, row, "(vl-filename-directory \"/file.txt\")", Fc("/"));            // a name in the root: the root itself
   ExpectStr(in, row, "(vl-filename-directory \"template.txt\")", "");
   ExpectStr(in, row, "(vl-filename-directory \"\")", "");
   ExpectStr(in, row, "(vl-filename-directory \"noextension\")", "");
@@ -363,11 +375,12 @@ D8_EXTRA_TEST(Sq16ScriptLisp0143DefunQListSet) {
   ExpectPrinted(in, row, "(defun-q-list-set nm '((q) q))", "VIAVAR");
   ExpectInt(in, row, "(viavar 6)", 6);
   ExpectError(in, row, "(defun-q-list-set 'bad1 '())");
-  ExpectError(in, row, "(defun-q-list-set 'bad2 '(5 6))");
+  ExpectErrorHas(in, row, "(defun-q-list-set 'bad2 '(5 6))", "starts with the parameter list");
   ExpectError(in, row, "(defun-q-list-set 'bad3 5)");
   ExpectError(in, row, "(defun-q-list-set 5 '((x) x))");
   ExpectError(in, row, "(defun-q-list-set \"bad4\" '((x) x))");
   ExpectError(in, row, "(defun-q-list-set 'bad5)");
+  ExpectError(in, row, "(defun-q-list-set 'car '((x) x))");                    // a built-in function is not replaced
   ExpectError(in, row, "(defun-q-list-set 'bad6 '((x) x) 1)");
   ExpectNil(in, row, "(defun-q-list-ref 'bad1)");                       // the refusals defined nothing
   ExpectNil(in, row, "(defun-q-list-ref 'bad2)");
@@ -420,6 +433,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0145Defun) {
   ExpectInt(in, row, "(seven)", 7);
   ExpectError(in, row, "(seven 1)");
   ExpectError(in, row, "(defun noparens 5)");
+  ExpectErrorHas(in, row, "(defun noparens)", "name and a parameter list");
   ExpectError(in, row, "(noparens)");
   ExpectNil(in, row, "(progn (defun emptyfn ()) (emptyfn))");           // an empty body gives nil
   // Recursion and a body that calls other defuns.
