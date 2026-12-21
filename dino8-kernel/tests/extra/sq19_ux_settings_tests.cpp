@@ -225,6 +225,13 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   Chk(doc.RestoreToDepth(0) && doc.Contents() == states[0], "state 0 is the document as loaded");
   Chk(doc.RestoreToDepth(3) && doc.Contents() == with_z, "and state 3 is state 2 plus z");
 
+  // Undo and redo one step at a time say whether they did anything.
+  DeltaDocument u;
+  Chk(!u.Undo() && !u.Redo(), "nothing to undo or redo in a new document: both say no");
+  u.Apply("a", {{"x", std::string("1")}});
+  Chk(u.Undo() && u.Contents().empty() && !u.Undo(), "undo takes the edit back and says yes, then says no");
+  Chk(u.Redo() && u.Contents().at("x") == "1" && !u.Redo(), "redo puts it back and says yes, then says no");
+
   // What an edit records. A key named twice in one edit ends with its last value; an edit that leaves every key as it was is not recorded.
   DeltaDocument d2;
   d2.Load("k", "v");
@@ -241,6 +248,10 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   Chk(d2.Contents().count("m") == 0 && d2.Contents().count("n") == 0, "undoing pair removes m and n");
   d2.RestoreToDepth(1);
   Chk(d2.Contents().at("m") == "1" && d2.Contents().at("n") == "3", "redoing pair gives m = 1 and n = 3 again (the record holds the last value of n)");
+  d2.RestoreToDepth(0);
+  const std::uint64_t before_mixed = d2.HistoryBytes();
+  c = d2.Apply("mixed", {{"k", std::string("v")}, {"y", std::string("1")}});
+  Chk(c.entries == 1 && c.bytes == 2 && d2.UndoDepth() == 1 && d2.HistoryBytes() == before_mixed + 2 && d2.Contents().at("y") == "1", "k set to the value it has and y added in one edit: one entry of 2 bytes, only y is recorded");
   d2.RestoreToDepth(0);
   c = d2.Apply("gone", {{"q", std::string("1")}, {"q", std::nullopt}});
   Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0 && d2.Contents().count("q") == 0, "q added and removed again in one edit is no change");
