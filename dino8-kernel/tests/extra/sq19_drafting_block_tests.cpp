@@ -30,6 +30,7 @@ c2::Props P(const char* layer, int color, const char* lt, int lw) {
 //  f) layer DOORS, everything ByBlock, reference ByLayer on WALLS: on DOORS, with the reference's 1, DASHED, 50;
 //  g) layer 0 with an explicit colour 6, the rest ByLayer: layer WALLS, colour 6, linetype DASHED (WALLS'), weight 50;
 //  h) the same object in a reference on layer 0 (nothing to take): layer 0, colour 7 (layer 0's), CONTINUOUS, 25;
+//  j) not in any block, everything ByBlock: nothing to take, so layer 0, colour 7, CONTINUOUS, 25; a missing layer is named in the refusal;
 //  i) nested: an inner reference on layer 0, ByLayer, inside the WALLS reference, holding an object on layer 0 ByLayer: WALLS, 1, DASHED, 50; and an inner reference with explicit colour 4 holding a
 //     ByBlock object: layer WALLS (the inner reference is on 0), colour 4, linetype DASHED (inner reference ByLayer on WALLS), weight 50.
 // Exploding the reference gives the same layer, and the explicit and by-block values: (a) layer WALLS and colour still ByLayer; (b) layer WALLS, colour 5, PHANTOM, 100; (e) layer DOORS, colour 2.
@@ -63,6 +64,13 @@ D8_EXTRA_TEST(Sq19BlockObjectPropertiesFromTheInsertion) {
   const c2::XInsertLevel inner4{"C", P("0", 4, "BYLAYER", LwL)};
   d8test::Check(show({ins, inner4}, P("0", ByBlock, "BYBLOCK", LwB), layer, color, lt, lw) && layer == "WALLS" && color == 4 && lt == "DASHED" && lw == 50, "i) nested, ByBlock under an inner reference with colour 4: WALLS, 4, DASHED, 50");
   d8test::Check(!show({ins}, P("NOPE", ByLayer, "BYLAYER", LwL), layer, color, lt, lw), "an object on a layer the drawing does not have is refused");
+  {
+    const c2::XlistReport bad = c2::Xlist({ins}, "LINE", P("NOPE", ByLayer, "BYLAYER", LwL), layers);
+    const c2::XlistReport badins = c2::Xlist({c2::XInsertLevel{"B", P("GHOST", ByLayer, "BYLAYER", LwL)}}, "LINE", P("0", ByLayer, "BYLAYER", LwL), layers);
+    d8test::Check(!bad.ok && bad.error.find("NOPE") != std::string::npos && !badins.ok && badins.error.find("GHOST") != std::string::npos, "the refusals name the missing layer, of the object (NOPE) and of a reference (GHOST)");
+  }
+  // Outside any block there is nothing to take: by-block properties show colour 7, CONTINUOUS and 0.25 mm; layer 0 stays layer 0.
+  d8test::Check(show({}, P("0", ByBlock, "BYBLOCK", LwB), layer, color, lt, lw) && layer == "0" && color == 7 && lt == "CONTINUOUS" && lw == 25, "j) not in a block, everything ByBlock: layer 0, 7, CONTINUOUS, 25");
   // Exploding the reference.
   c2::BlockRef br;
   br.props = P("WALLS", ByLayer, "BYLAYER", LwL);
