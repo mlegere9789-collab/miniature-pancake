@@ -248,6 +248,7 @@ D8_EXTRA_TEST(Sq19InteropHdrRefusalMessages) {
       {"#?RADIANCE\nFORMAT=32-bit_rle_xyze\n\n-Y 1 +X 1\n", "unsupported pixel format", "an XYZE picture"},
       {Header("", "-Y 20000 +X 10001"), "too large", "200020000 pixels"},
       {Header("", "-Y 10000000000 +X 1"), "resolution", "a count of eleven digits"},
+      {Header("", "-Y 1234567890 +X 1"), "resolution", "a count of ten digits"},
       {Header("", "-Y 1 +X 2") + PixelBytes(1) + PixelBytes(2).substr(0, 3), "truncated", "flat data cut inside the last pixel"},
       {head9 + std::string("\x02\x02\x00", 3), "truncated", "only three bytes where a scanline starts"},
       {head9 + std::string("\x02\x02\x00\x09", 4), "truncated", "a scanline header and nothing else"},
@@ -267,6 +268,15 @@ D8_EXTRA_TEST(Sq19InteropHdrRefusalMessages) {
     rep.exposure = 77;
     const bool ok = DecodeRadianceHdrEx(b.text, keep, Any(), &rep, &err);
     Check(!ok && err.find(b.message) != std::string::npos && keep.width == 5 && rep.exposure == 77, (std::string("refused with its message and nothing delivered: ") + b.what).c_str());
+  }
+  // a flat scanline of 8 pixels whose first bytes are 2, 5, 1, 130 is not run-length coded (the second byte is not 2)
+  {
+    std::string flat = Header("", "-Y 1 +X 8") + std::string("\x02\x05\x01\x82", 4);
+    for (int i = 1; i < 8; ++i) flat += PixelBytes(i);
+    HdrImage fim;
+    Check(DecodeRadianceHdrEx(flat, fim, Any()) && fim.width == 8 && fim.height == 1 && fim.rgb[0] == 2.0f / 64.0f && fim.rgb[1] == 5.0f / 64.0f && fim.rgb[2] == 1.0f / 64.0f &&
+              fim.rgb[3 * 7] == 7.0f,
+          "flat scanline: first bytes 2 5 1 130 are the pixel (2/64, 5/64, 1/64), not a run-length header");
   }
   // control: the same damage-free picture reads
   HdrImage im;
