@@ -238,6 +238,10 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   c = d2.Apply("pair", {{"m", std::string("1")}, {"n", std::string("2")}, {"n", std::string("3")}});
   Chk(c.entries == 2 && c.bytes == 4 && d2.Contents().at("m") == "1" && d2.Contents().at("n") == "3" && d2.UndoDepth() == 1, "m, then n twice: m stays 1 and n ends 3, two entries of 2 bytes each");
   d2.RestoreToDepth(0);
+  Chk(d2.Contents().count("m") == 0 && d2.Contents().count("n") == 0, "undoing pair removes m and n");
+  d2.RestoreToDepth(1);
+  Chk(d2.Contents().at("m") == "1" && d2.Contents().at("n") == "3", "redoing pair gives m = 1 and n = 3 again (the record holds the last value of n)");
+  d2.RestoreToDepth(0);
   c = d2.Apply("gone", {{"q", std::string("1")}, {"q", std::nullopt}});
   Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0 && d2.Contents().count("q") == 0, "q added and removed again in one edit is no change");
   c = d2.Apply("swap", {{"k", std::nullopt}, {"k", std::string("w")}});
