@@ -46,4 +46,28 @@ D8_EXTRA_TEST(Sq18R1CompositeSkinZeroIsAddressable) {
   d8test::Check(d.Skins()[0].material == "Plaster" && d.Skins()[1].material == "Brick" && d.AddSkin(gap) && d.Skins()[2].material == "Air gap", "composite negative control: the default position appends at the end");
 }
 
+// D8-GH-CENSUS-0191 (the inverse for every minute of the hour, month lengths outside 1..12). 15 June of a common year is day 31 + 28 + 31 + 30 + 31 + 15 = 166 of the year, so 00:00 is hour (166 - 1) * 24 = 3960 and
+// h:mm is 3960 + h + mm / 60 (a leap year is 24 hours later, 3984). Converting back must give 6, 15, h, mm for every hour 0..23 and the minutes 1, 29, 30 and 59 (a minute count of 59 must not carry into the hour),
+// and 31 Dec 23:59 of a common year is 8759 + 59/60. The month lengths (30 days hath September, April, June and November; February 28 or 29): a month outside 1..12 has no days, so the length is 0 for 0, 13 and -1.
+// Negative control: 13:59 is not hour 14.
+D8_EXTRA_TEST(Sq18R1HourOfYearInverseKeepsEveryMinuteAndMonthLengthsAreExact) {
+  for (int pass = 0; pass < 2; ++pass) {
+    const bool leap = pass == 1;
+    const double base = leap ? 3984.0 : 3960.0;
+    int bad = 0;
+    for (int h = 0; h < 24; ++h)
+      for (int mm : {0, 1, 29, 30, 59}) {
+        DateTimeParts p;
+        if (!DateOfHourOfYear(base + h + mm / 60.0, leap, p) || p.month != 6 || p.day != 15 || p.hour != h || p.minute != mm) ++bad;
+      }
+    d8test::Check(bad == 0, leap ? "hour of year: every hour and minute of 15 June in a leap year converts back exactly" : "hour of year: every hour and minute of 15 June in a common year converts back exactly");
+  }
+  DateTimeParts last;
+  d8test::Check(DateOfHourOfYear(8759.0 + 59.0 / 60.0, false, last) && last.month == 12 && last.day == 31 && last.hour == 23 && last.minute == 59, "hour of year: the last minute of a common year is 31 Dec 23:59");
+  d8test::Check(DaysInMonth(0, false) == 0 && DaysInMonth(13, false) == 0 && DaysInMonth(-1, true) == 0 && DaysInMonth(100, true) == 0, "month length: a month outside 1..12 has no days");
+  d8test::Check(DaysInMonth(1, false) == 31 && DaysInMonth(4, false) == 30 && DaysInMonth(9, true) == 30 && DaysInMonth(11, false) == 30 && DaysInMonth(12, false) == 31 && DaysInMonth(2, false) == 28 && DaysInMonth(2, true) == 29, "month length: 31, 30, 30, 30, 31 days and February 28 or 29");
+  double h = 0.0;
+  d8test::Check(HourOfYear(6, 15, 13, 59, false, h) && Near18b(h, 3960.0 + 13.0 + 59.0 / 60.0, 1e-9) && !Near18b(h, 3960.0 + 14.0, 0.01), "hour of year negative control: 13:59 is not hour 14");
+}
+
 }  // namespace
