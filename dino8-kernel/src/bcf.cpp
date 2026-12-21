@@ -1,3 +1,4 @@
+#include "dino8/kernel/shortest_text.h"
 #include "dino8/kernel/bcf.h"
 
 #include <algorithm>
@@ -60,9 +61,7 @@ std::string Escape(const std::string& s) {
 }
 
 std::string Real(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof(buf), v);
-  return std::string(buf, r.ptr);
+  return dino8::kernel::ShortestDoubleText(v);
 }
 
 bool IsImage(const std::string& s, bool* png = nullptr) {

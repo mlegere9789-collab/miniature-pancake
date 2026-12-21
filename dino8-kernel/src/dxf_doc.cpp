@@ -1,3 +1,4 @@
+#include "dino8/kernel/shortest_text.h"
 #include "dino8/kernel/dxf_doc.h"
 
 #include <algorithm>
@@ -159,9 +160,7 @@ bool ValueFits(ValueKind kind, const std::string& value) {
 }
 
 std::string NumberText(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof(buf), v);
-  return std::string(buf, r.ptr);
+  return dino8::kernel::ShortestDoubleText(v);
 }
 
 // ---------------------------------------------------------------------------------------------------- writing

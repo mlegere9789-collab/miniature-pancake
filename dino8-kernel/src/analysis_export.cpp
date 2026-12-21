@@ -1,9 +1,11 @@
+#include "dino8/kernel/shortest_text.h"
 #include "dino8/kernel/analysis_export.h"
 
 #include <charconv>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <type_traits>
 #include <fstream>
 
 namespace dino8::kernel {
@@ -17,9 +19,13 @@ bool Fail(std::string* error, const std::string& message) {
 
 template <typename T>
 std::string Shortest(T v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof(buf), v);
-  return std::string(buf, r.ptr);
+  if constexpr (std::is_floating_point_v<T>) {
+    return dino8::kernel::ShortestFloatingText<T>(v);
+  } else {
+    char buf[64];
+    const auto r = std::to_chars(buf, buf + sizeof(buf), v);
+    return std::string(buf, r.ptr);
+  }
 }
 
 std::string CsvField(const std::string& f) {
