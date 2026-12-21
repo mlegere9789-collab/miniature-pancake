@@ -196,6 +196,10 @@ D8_EXTRA_TEST(Sq13FlowModifiersApplyInOrderAndAreSaved) {
     err.clear();
     Chk(!r.g.SetPortModifier(r.node->id, 5, "reverse", 1, err) && !err.empty(), "an input that does not exist is refused");
     err.clear();
+    Chk(!r.g.SetPortModifier(r.node->id, 1, "reverse", 1, err) && !err.empty(), "the input just past the last one is refused (the Text node has one input)");
+    err.clear();
+    Chk(!r.g.SetPortModifier(r.node->id, -1, "reverse", 1, err) && !err.empty(), "a negative input number is refused");
+    err.clear();
     Chk(!r.g.SetPortModifier(r.node->id + 999, 0, "reverse", 1, err) && !err.empty(), "a node that does not exist is refused");
     // a saved flag written as false stays off
     Rig f("Text");
@@ -228,8 +232,11 @@ D8_EXTRA_TEST(Sq13FlowModifiersApplyInOrderAndAreSaved) {
     Tree one1;
     one1.Add(T("a"), {4, 5});
     one1.Add(T("b"), {4, 5});
+    Tree sh;   // a path that is entirely shared (shorter than the shared prefix of the others) keeps its path
+    sh.Add(T("a"), {1, 2, 3});
+    sh.Add(T("b"), {1});
     struct Sc { const Tree* t; const char* want; };
-    const Sc sc[] = {{&t, "{3}[a];{4}[b,c]"}, {&u, "{0;1}[a];{0;2}[b];{3;0}[c]"}, {&one1, "{0}[a,b]"}};
+    const Sc sc[] = {{&t, "{3}[a];{4}[b,c]"}, {&u, "{0;1}[a];{0;2}[b];{3;0}[c]"}, {&one1, "{0}[a,b]"}, {&sh, "{2;3}[a];{1}[b]"}};
     for (const Sc& x : sc) {
       Rig r("Text");
       r.Feed(0, *x.t);
