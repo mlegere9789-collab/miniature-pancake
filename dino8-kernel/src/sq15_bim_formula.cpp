@@ -673,7 +673,7 @@ std::vector<std::string> FormulaIdentifiers(const std::string& expr) {
   try {
     CollectNames(*ParseText(expr), names);
   } catch (const EvalError&) {
-    names.clear();
+    return {};
   }
   return std::vector<std::string>(names.begin(), names.end());
 }

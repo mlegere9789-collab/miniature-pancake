@@ -81,21 +81,22 @@ D8_EXTRA_TEST(Sq15FormulaRounddownRoundsTowardsZero) {
   d8test::Check(Refused("rounddown(\"abc\")") && Refused("rounddown()") && Refused("rounddown(1, 2, 3)") && Refused("rounddown(1.5, 1.5)") && Refused("rounddown(1.5, 16)") && Refused("rounddown(1.5, \"x\")"), "rounddown: text, wrong argument counts, decimals not an integer or beyond 15 are refused");
   d8test::Check(Evaluate("rounddown(\"abc\")", {}).error == "a number is required" && Evaluate("rounddown(\"abc)", {}).error == "unterminated text" && Evaluate("rounddown()", {}).error == "wrong number of arguments for rounddown" && Evaluate("rounddown(1.5, 1.5)", {}).error == "decimals must be an integer from -15 to 15" && Evaluate("rounddown(2.9", {}).error == "missing closing parenthesis in call to rounddown", "rounddown: a refusal says why");
   d8test::Check(N("rounddown(1+2.9)") == 3.0 && N("rounddown(3.9-1)") == 2.0 && N("rounddown(7.9) * 2") == 14.0 && N("rounddown(7.9) / 2") == 3.5 && B("rounddown(2.9)=2") == 1 && B("rounddown(2.9)<>2") == 0 && B("rounddown(2.9)<3") == 1 && B("rounddown(2.9)>=2") == 1 && N("if(rounddown(2.9)=2, 10, 20)") == 10.0 && N("rounddown(rounddown(2.9) + 0.99)") == 2.0, "rounddown: inside sums, products, quotients, comparisons and conditions");
+  d8test::Check(Evaluate("rounddown(7.9) / \"a\"", {}).error == "a number is required" && Evaluate("rounddown(7.9) * \"a\"", {}).error == "a number is required" && N("rounddown(if(\"a\"=\"b\", 7.9, 2.9))") == 2.0 && N("rounddown(if(\"a\"=\"a\", 7.9, 2.9))") == 7.0, "rounddown: text operands are refused with a reason, text compares by content");
   d8test::Check(Refused("rounddown(7.9) * \"a\"") && Refused("rounddown(7.9) / \"a\"") && Refused("\"a\" * rounddown(7.9)") && DimOf("rounddown(7.9m) / 2") == Dim::Length && DimOf("2 * rounddown(7.9m)") == Dim::Length && Near(N("rounddown(2999mm)"), 2.0) && DimOf("rounddown(2999mm)") == Dim::Length && Near(N("rounddown(299cm)"), 2.0) && Near(N("rounddown(1.999km)"), 1999.0, 1e-9), "rounddown: units are read and kept, text is not a factor");
 }
 
 // D8-REVIT-PARAM-0033: "Detect circular references in parameter formulas."
-// Graph: a = b + 1, b = c * 2, c = a - 1 (a three-cycle); g = g + 1 (a self-reference); x = y, y = x (a two-cycle); f = a * 2 and k = f + 1 read the cycle (directly
+// Graph: a = b + 1, b = c * 2, c = a - 1 (a three-cycle); g = g + 1 (a self-reference); x = y + w, y = x, w = x (a three-member group entered twice at x); f = a * 2 and k = f + 1 read the cycle (directly
 // and through f); d = 5, e = d + 1 = 6 and t = contains("a", "a") (the text "a" is not a reference to the parameter a) are fine. The reported groups are
-// {a,b,c}, {g}, {x,y} sorted. A diamond p = 1, q = p + 1, r = p + 2, s = q + r = 5 has no cycle, whatever the order of the definitions.
+// {a,b,c}, {g}, {w,x,y} sorted. A diamond p = 1, q = p + 1, r = p + 2, s = q + r = 5 has no cycle, whatever the order of the definitions.
 D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   auto F = [](const char* n, const char* f) { ParamDef d; d.name = n; d.is_formula = true; d.formula = f; return d; };
   auto C = [](const char* n, double x) { ParamDef d; d.name = n; d.value = Value::Num(x); return d; };
-  const std::vector<ParamDef> defs = {F("x", "y"), F("y", "x"), F("g", "g + 1"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
+  const std::vector<ParamDef> defs = {F("x", "y + w"), F("y", "x"), F("w", "x"), F("g", "g + 1"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
                                       C("d", 5), F("e", "d + 1"), F("t", "contains(\"a\", \"a\")")};
   const ParamResult r = ResolveParameters(defs);
-  d8test::Check(r.cycles.size() == 3 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"x", "y"}), "circular: the three groups are reported, sorted");
-  d8test::Check(!r.results.at("a").ok && r.results.at("a").error == "circular reference" && !r.results.at("b").ok && !r.results.at("c").ok && r.results.at("g").error == "circular reference" && r.results.at("x").error == "circular reference" && r.results.at("y").error == "circular reference", "circular: every member of a cycle is an error");
+  d8test::Check(r.cycles.size() == 3 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"w", "x", "y"}), "circular: the three groups are reported, sorted");
+  d8test::Check(!r.results.at("a").ok && r.results.at("a").error == "circular reference" && !r.results.at("b").ok && !r.results.at("c").ok && r.results.at("g").error == "circular reference" && r.results.at("x").error == "circular reference" && r.results.at("y").error == "circular reference" && r.results.at("w").error == "circular reference", "circular: every member of a cycle is an error");
   d8test::Check(r.results.at("f").error == "depends on a circular reference" && r.results.at("k").error == "depends on a circular reference", "circular: parameters reading a cycle, directly or not, are marked");
   d8test::Check(r.results.at("d").ok && r.results.at("d").value.num == 5.0 && r.results.at("e").ok && r.results.at("e").value.num == 6.0 && r.results.at("t").ok && r.results.at("t").value.flag, "circular: unrelated parameters still evaluate, text is not a reference");
   const std::vector<ParamDef> diamond = {F("s", "q + r"), F("r", "p + 2"), F("q", "p + 1"), C("p", 1)};
