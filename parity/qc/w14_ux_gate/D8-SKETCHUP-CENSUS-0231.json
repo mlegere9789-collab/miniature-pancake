@@ -1,0 +1,64 @@
+{
+ "row": "D8-SKETCHUP-CENSUS-0231",
+ "tests": [
+  "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+ ],
+ "group_run": "gate_G3b.json",
+ "files": [
+  "dino8-kernel/src/ux_text.cpp"
+ ],
+ "commit": "be2b56bcb57c6ab24829c62dd9a51eedee8a93c2",
+ "seed": "1",
+ "gate_mutants": 18,
+ "gate_killed": 13,
+ "gate_survived": 5,
+ "kill_rate": 0.7222,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "if (decimals < 0) decimals = 0;",
+   "mutated": "if (decimals < 1) decimals = 0;",
+   "operator": "literal-int",
+   "justification": "0 digits taken as 0 changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "if (decimals < 0) decimals = 0;",
+   "mutated": "if (decimals <= 0) decimals = 0;",
+   "operator": "relational",
+   "justification": "0 digits taken as 0 changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "if (decimals > 12) decimals = 12;",
+   "mutated": "if (decimals > 11) decimals = 12;",
+   "operator": "literal-int",
+   "justification": "12 digits taken as 12 changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "if (decimals > 12) decimals = 12;",
+   "mutated": "if (decimals >= 12) decimals = 12;",
+   "operator": "relational",
+   "justification": "12 digits taken as 12 changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 21,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "const double length = curve.LengthToTolerance(1e-9);",
+   "mutated": "const double length = curve.LengthToTolerance(1e-6);",
+   "operator": "literal-tolerance",
+   "justification": "the length integral of a line or an exact circle does not depend on the tolerance asked for (checked down to 1e-1)"
+  }
+ ]
+}

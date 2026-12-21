@@ -1,0 +1,18 @@
+{
+ "row": "D8-RHINO-REQ-0010",
+ "tests": [
+  "extra::Sq19UxSelectByQueryOutlinerOrFilterReachesOffScreenObjects"
+ ],
+ "group_run": "gate_G6c.json",
+ "files": [
+  "dino8-kernel/src/ux_select.cpp"
+ ],
+ "commit": "f9373dc8d693506a5955199e535bada7859db741",
+ "seed": "1",
+ "gate_mutants": 89,
+ "gate_killed": 89,
+ "gate_survived": 0,
+ "kill_rate": 1.0,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": []
+}
