@@ -73,6 +73,25 @@ D8_EXTRA_TEST(Sq16BlendTangentAndSmoothContinuity) {
   d8test::Check(Near(Curvature(g1, lo1), 0.3, 1e-9) && Near(Curvature(g1, hi1), 0.3, 1e-9), "Tangent: the curvature at the ends is 0.3, not zero");
   d8test::Check(Curvature(g2, lo2) < 1e-9 && Curvature(g2, hi2) < 1e-9, "Smooth: the curvature at both ends is zero, as on the lines");
   d8test::Check(Near(a.Length(), la) && Near(b.Length(), lb) && Near(la, 10, 1e-9) && Near(lb, 10, 1e-9), "the source lengths are unchanged: 10 and 10");
+  // Which end of each line is meant: the blend from the START of A, leaving backwards (reverse), to the start of B2 (-20,5)-(-30,5) (not reversed) or to the END of B3 (-30,5)-(-20,5) (reversed) arrives and
+  // leaves along -X. By hand (Tangent): control polygon (0,0), (-10/3,0), (-20 + 10/3,5), (-20,5): at 1/2 (-10, 2.5), at 1/4 x = (0 - 10/3 x 27 - 50/3 x 9 - 20)/64 = -4.0625 and y = 5 x 10/64 = 0.78125; the start tangent is
+  // (-1,0,0). Smooth: control polygon (0,0), (-2,0), (-4,0), (-16,5), (-18,5), (-20,5): at 1/2 (-10,2.5).
+  {
+    const NurbsCurve b2 = Seg(P(-20, 5, 0), P(-30, 5, 0)), b3 = Seg(P(-30, 5, 0), P(-20, 5, 0));
+    NurbsCurve r1, r2, r3;
+    d8test::Check(NurbsCurve::BlendCurves(a, a.Domain().min, true, b2, b2.Domain().min, false, 1, r1) == Result::Ok && NurbsCurve::BlendCurves(a, a.Domain().min, true, b3, b3.Domain().max, true, 1, r2) == Result::Ok &&
+                      NurbsCurve::BlendCurves(a, a.Domain().min, true, b2, b2.Domain().min, false, 2, r3) == Result::Ok,
+                  "blends from the start of A, reversed, to the start of B2 and to the end of B3 (reversed)");
+    d8test::Check(at(r1, 0.5).DistanceTo(Point3d(-10, 2.5, 0)) < 1e-9 && at(r1, 0.25).DistanceTo(Point3d(-4.0625, 0.78125, 0)) < 1e-9 && at(r2, 0.5).DistanceTo(Point3d(-10, 2.5, 0)) < 1e-9 &&
+                      at(r2, 0.25).DistanceTo(Point3d(-4.0625, 0.78125, 0)) < 1e-9 && at(r3, 0.5).DistanceTo(Point3d(-10, 2.5, 0)) < 1e-9,
+                  "the reversed ends give the curve that leaves and arrives along -X");
+    double q0[3], q1[3];
+    UnitTangent(r1, r1.Domain().min, q0);
+    UnitTangent(r2, r2.Domain().max, q1);
+    d8test::Check(Near(q0[0], -1) && Near(q0[1], 0) && Near(q1[0], -1) && Near(q1[1], 0), "the tangents at the reversed ends are (-1,0,0)");
+    NurbsCurve w1;
+    d8test::Check(NurbsCurve::BlendCurves(a, a.Domain().min, false, b2, b2.Domain().min, false, 1, w1) == Result::Ok && at(w1, 0.5).DistanceTo(Point3d(-10, 2.5, 0)) > 1.0, "without the reversal the blend leaves the other way and is a different curve");
+  }
   // A curve that bends: the circle of radius 3 and a line below.
   const ON_Circle circle(ON_Plane(ON_3dPoint(0, 0, 0), ON_3dVector(0, 0, 1)), 3.0);
   ON_NurbsCurve nc;
