@@ -46,7 +46,7 @@ inline bool DateOfHourOfYear(double hoy, bool leap, DateTimeParts& out) {
   const long long year_min = (leap ? 366LL : 365LL) * 24 * 60;
   if (!(hoy >= 0.0) || total_min >= year_min) return false;
   long long day_index = total_min / (24 * 60);
-  const long long in_day = total_min % (24 * 60);
+  const long long in_day = total_min - day_index * (24 * 60);  // minutes since midnight (total_min is not negative)
   int month = 1;
   while (day_index >= DaysInMonth(month, leap)) {
     day_index -= DaysInMonth(month, leap);
@@ -55,7 +55,7 @@ inline bool DateOfHourOfYear(double hoy, bool leap, DateTimeParts& out) {
   out.month = month;
   out.day = static_cast<int>(day_index) + 1;
   out.hour = static_cast<int>(in_day / 60);
-  out.minute = static_cast<int>(in_day % 60);
+  out.minute = static_cast<int>(in_day - out.hour * 60LL);
   return true;
 }
 

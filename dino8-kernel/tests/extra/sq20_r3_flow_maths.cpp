@@ -5,6 +5,7 @@
 //
 // Closest Number, target 2, set [NaN, "a", 5, 1, NaN, 2.5]: the usable numbers are 5 (distance 3), 1 (distance 1), 2.5 (distance 0.5); the nearest is 2.5 at index 5, and the
 // items before it (NaN at 0, text at 1, NaN at 4) must not take part: a NaN that were taken as the first candidate would stay nearest (every comparison with NaN is false).
+// An unconnected Number port means the target 0: the set [-0.25, 1, 3] gives -0.25 (distance 0.25, against 1 and 3 away) at index 0; a default target of 1 would have chosen 1 at index 1.
 // Target 2 with set ["a", NaN, 7, 4.5]: 7 (5), 4.5 (2.5) -> 4.5 at index 3. A set with nothing usable ([NaN, "a"]) is flagged like an empty set.
 //
 // Bounds 2D of [text, (1,2,0), text, (5,-3,9), text, (-4,6,1)]: the points are (1,2), (5,-3), (-4,6): U [-4, 5], V [-3, 6]; the first item is not a point, so a scan that stops
@@ -35,6 +36,17 @@ D8_EXTRA_TEST(Sq20R3ClosestNumberSkipsNaNAndNonNumbers) {
     r.FeedList(1, {T("a"), N(nan), N(7), N(4.5)});
     r.Solve();
     Chk(SameNums(r.Numbers(0), {4.5}, 0.0) && SameNums(r.Numbers(1), {3}, 0.0), "text and NaN first, then 7 and 4.5: 4.5 at index 3 (got " + Join(r.Numbers(0)) + " at " + Join(r.Numbers(1)) + ")");
+  }
+  {
+    const NodeDef* def = Palette("Closest Number");
+    Chk(def && def->description.find("equally near") != std::string::npos && def->description.find("first one in the set wins") != std::string::npos,
+        "the description of Closest Number states the tie rule (the first of two equally near numbers wins)");
+  }
+  {
+    Rig r("Closest Number");
+    r.FeedList(1, {N(-0.25), N(1), N(3)});
+    r.Solve();
+    Chk(SameNums(r.Numbers(0), {-0.25}, 0.0) && SameNums(r.Numbers(1), {0}, 0.0), "with no target given the default target is 0: -0.25 at index 0 (got " + Join(r.Numbers(0)) + " at " + Join(r.Numbers(1)) + ")");
   }
   {
     Rig r("Closest Number");

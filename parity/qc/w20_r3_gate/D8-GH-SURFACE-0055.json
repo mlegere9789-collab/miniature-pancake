@@ -1,0 +1,579 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+  "extra::Sq20R3MergeFacesFallsBackToTheDefaultToleranceForANonNumber"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:1048-1064"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 15,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq6NodesMergeFacesJoinsCoplanarFaces": {
+   "seconds": 5.47,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+   ]
+  },
+  "extra::Sq20R3MergeFacesFallsBackToTheDefaultToleranceForANonNumber": {
+   "seconds": 1.81,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3MergeFacesFallsBackToTheDefaultToleranceForANonNumber"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 6,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1059,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      int merged = 0;",
+   "mutated": "      int merged = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1052,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "original": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-3))};",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "tag": "check",
+   "first_failing_check": "FAILED: a text for the tolerance and an untouched tolerance port act as 1e-6: the same faces and joins as an explicit 1e-6",
+   "killed_by": "extra::Sq20R3MergeFacesFallsBackToTheDefaultToleranceForANonNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1052,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "original": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1053,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "original": "    d.outputs = {Out(\"Brep\", Kind::Brep), Out(\"Merged\", Kind::Integer)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1055,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "mutated": "      if (!c.In(1).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1055,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "mutated": "      if (c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1056,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(2, 1e-6);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1056,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(-1, 1e-6);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1057,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(tol > 0) || !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "mutated": "      if (!(tol > 0) && !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1057,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(tol > 0) || !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "mutated": "      if (!(tol > 0) || std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1058,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      kernel::Brep copy = *c.In(0).brep;",
+   "mutated": "      kernel::Brep copy = *c.In(1).brep;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1061,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::BrepV(copy));",
+   "mutated": "      c.Out(1, Value::BrepV(copy));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1061,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::BrepV(copy));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1062,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Integer(merged));",
+   "mutated": "      c.Out(0, Value::Integer(merged));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1062,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Integer(merged));",
+   "mutated": "      c.Out(-1, Value::Integer(merged));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1064,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces is in the palette under Surface > Primitive",
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1060,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      try { merged = copy.MergeCoplanarFaces(tol); } catch (const std::exception& e) { c.Fail(std::string(\"Merge Faces failed: \") - e.what()); return; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq6.cpp:1060:131: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddBrepComponents()": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 188.5,
+  "per_mutant_wall": 11.1,
+  "per_mutant_worker_mean": 11.1,
+  "build_mean": 5.2,
+  "test_mean": 6.2,
+  "baseline_tests": 7.3,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1052,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "original": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-3))};",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq20R3MergeFacesFallsBackToTheDefaultToleranceForANonNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a text for the tolerance and an untouched tolerance port act as 1e-6: the same faces and joins as an explicit 1e-6",
+   "test_seconds": 9.23,
+   "seconds": 10.99
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1052,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Brep\", Kind::Brep), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    ;",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.49,
+   "seconds": 7.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1053,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Brep\", Kind::Brep), Out(\"Merged\", Kind::Integer)};",
+   "mutated": "    ;",
+   "build_seconds": 1.37,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 3.52,
+   "seconds": 4.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1055,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "mutated": "      if (!c.In(1).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "build_seconds": 1.22,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.61,
+   "seconds": 7.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1055,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "mutated": "      if (c.In(0).brep) { c.Fail(\"Merge Faces needs a Brep\"); return; }",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.8,
+   "seconds": 8.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1056,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(2, 1e-6);",
+   "build_seconds": 1.44,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "test_seconds": 6.54,
+   "seconds": 7.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1056,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double tol = c.Num(1, 1e-6);",
+   "mutated": "      const double tol = c.Num(-1, 1e-6);",
+   "build_seconds": 1.75,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "test_seconds": 6.95,
+   "seconds": 8.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1057,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!(tol > 0) || !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "mutated": "      if (!(tol > 0) && !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tolerance of 0 is flagged",
+   "test_seconds": 6.26,
+   "seconds": 7.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1057,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!(tol > 0) || !std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "mutated": "      if (!(tol > 0) || std::isfinite(tol)) { c.Fail(\"Merge Faces needs a tolerance above 0\"); return; }",
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.49,
+   "seconds": 7.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1058,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      kernel::Brep copy = *c.In(0).brep;",
+   "mutated": "      kernel::Brep copy = *c.In(1).brep;",
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 3.34,
+   "seconds": 4.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1059,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      int merged = 0;",
+   "mutated": "      int merged = 1;",
+   "build_seconds": 10.84,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 9.96,
+   "seconds": 20.81
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1060,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      try { merged = copy.MergeCoplanarFaces(tol); } catch (const std::exception& e) { c.Fail(std::string(\"Merge Faces failed: \") + e.what()); return; }",
+   "mutated": "      try { merged = copy.MergeCoplanarFaces(tol); } catch (const std::exception& e) { c.Fail(std::string(\"Merge Faces failed: \") - e.what()); return; }",
+   "build_seconds": 3.4,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq6.cpp:1060:131: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1061,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::BrepV(copy));",
+   "mutated": "      c.Out(1, Value::BrepV(copy));",
+   "build_seconds": 14.02,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 7.35,
+   "seconds": 21.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1061,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::BrepV(copy));",
+   "mutated": "      ;",
+   "build_seconds": 11.28,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.61,
+   "seconds": 17.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1062,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      c.Out(1, Value::Integer(merged));",
+   "mutated": "      c.Out(0, Value::Integer(merged));",
+   "build_seconds": 11.1,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Merge Faces two boxes [solved]: a Brep comes out",
+   "test_seconds": 6.35,
+   "seconds": 17.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1062,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Integer(merged));",
+   "mutated": "      c.Out(-1, Value::Integer(merged));",
+   "build_seconds": 11.08,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "test_seconds": 3.65,
+   "seconds": 14.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 1064,
+   "function": "dino8::flow::(anonymous namespace)::AddBrepComponents()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 12.18,
+   "killed_by": "extra::Sq6NodesMergeFacesJoinsCoplanarFaces",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Merge Faces is in the palette under Surface > Primitive",
+   "test_seconds": 3.74,
+   "seconds": 15.92
+  }
+ ]
+}

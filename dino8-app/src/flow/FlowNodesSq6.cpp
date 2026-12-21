@@ -87,7 +87,7 @@ void AddMaths() {
     d.eval = [](EvalContext& c) {
       const double target = c.Num(0);
       long long best = -1;
-      double best_dist = 0, best_val = 0;
+      double best_dist = std::nan(""), best_val = std::nan("");  // set by the first usable number
       const std::vector<Value>& set = c.List(1);
       for (size_t i = 0; i < set.size(); ++i) {
         double v;
@@ -144,7 +144,7 @@ void AddMaths() {
 
 // Splits a format string into literal text and {n} placeholders; false (with a message) for a malformed format.
 bool FormatText(const std::string& fmt, const std::vector<const Value*>& args, std::string& out, std::string& why) {
-  out.clear();
+  // `out` is empty on entry (its only caller passes a fresh string).
   for (size_t i = 0; i < fmt.size(); ++i) {
     const char ch = fmt[i];
     if (ch == '{') {
@@ -478,9 +478,8 @@ void AddVector() {
       if (!(pn > 1e-12 * std::max(dn, 1e-300)) || !(dn > 0)) { c.Fail("The direction is parallel to the plane normal, so it has no projection into the plane"); return; }
       const Vector3d nx(proj.x / pn, proj.y / pn, proj.z / pn);
       const Vector3d ny = Cross(n, nx);
-      Vector3d ox = pl.x;
-      const double ol = Len(ox);
-      if (ol > 0) ox = Vector3d(ox.x / ol, ox.y / ol, ox.z / ol);
+      // atan2 does not depend on the length of the old X axis (both arguments scale with it), and a plane with an X axis of length 0 was refused above.
+      const Vector3d ox = pl.x;
       const double angle = std::atan2(Dot(Cross(ox, nx), n), Dot(ox, nx));
       Plane out;
       out.origin = pl.origin; out.x = nx; out.y = ny;
