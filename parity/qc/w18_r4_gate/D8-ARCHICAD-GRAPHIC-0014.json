@@ -1,0 +1,550 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadPartialStructureDisplay"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_model.h"
+ ],
+ "commit": "3729152da29ca69f40a72af8a8961e8360f3e3b7",
+ "seed": "2",
+ "executed_line_count": 14,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq6CadPartialStructureDisplay": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadPartialStructureDisplay"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 321,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "    bool show = true;",
+   "mutated": "    bool show = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 318,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "  double pos = 0;",
+   "mutated": "  double pos = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 319,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "  for (size_t i = 0; i < skins.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > skins.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 319,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "  for (size_t i = 0; i < skins.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < skins.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::Entire: show = true; break;",
+   "mutated": "      case StructureDisplay::Entire: show = true; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::Entire: show = true; break;",
+   "mutated": "      case StructureDisplay::Entire: show = false; break;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 324,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::WithoutFinishes: show = !s.finish; break;",
+   "mutated": "      case StructureDisplay::WithoutFinishes: show = !s.finish; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: without finishes keeps the other skins in place (10-40, 40-240)",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 324,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::WithoutFinishes: show = !s.finish; break;",
+   "mutated": "      case StructureDisplay::WithoutFinishes: show = s.finish; break;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: without finishes keeps the other skins in place (10-40, 40-240)",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 325,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::CoreOnly: show = s.core; break;",
+   "mutated": "      case StructureDisplay::CoreOnly: show = s.core; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: core only shows 40-240",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 326,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; break;",
+   "mutated": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : false; break;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: a load-bearing wall is reduced to its core, one that is not load-bearing stays whole",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 326,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; break;",
+   "mutated": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: a load-bearing wall is reduced to its core, one that is not load-bearing stays whole",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 328,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "    if (show) out.push_back({i, pos, pos + s.thickness});",
+   "mutated": "    if (show) out.push_back({i, pos, pos - s.thickness});",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 328,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "    if (show) out.push_back({i, pos, pos + s.thickness});",
+   "mutated": "    if (!(show)) out.push_back({i, pos, pos + s.thickness});",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 329,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "    pos += s.thickness;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 329,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "    pos += s.thickness;",
+   "mutated": "    pos -= s.thickness;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 331,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "killed_by": "extra::Sq6CadPartialStructureDisplay"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_model.h :: dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)": {
+   "killed": 15,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 180.3,
+  "per_mutant_wall": 11.3,
+  "per_mutant_worker_mean": 11.3,
+  "build_mean": 11.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 318,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double pos = 0;",
+   "mutated": "  double pos = 1;",
+   "build_seconds": 11.46,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 12.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 319,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < skins.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > skins.size(); ++i) {",
+   "build_seconds": 12.66,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 12.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 319,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < skins.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < skins.size(); ++i) {",
+   "build_seconds": 13.34,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.02,
+   "seconds": 13.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 321,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    bool show = true;",
+   "mutated": "    bool show = false;",
+   "build_seconds": 12.27,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 12.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case StructureDisplay::Entire: show = true; break;",
+   "mutated": "      case StructureDisplay::Entire: show = true; continue;",
+   "build_seconds": 11.04,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 11.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      case StructureDisplay::Entire: show = true; break;",
+   "mutated": "      case StructureDisplay::Entire: show = false; break;",
+   "build_seconds": 11.83,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 11.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 324,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case StructureDisplay::WithoutFinishes: show = !s.finish; break;",
+   "mutated": "      case StructureDisplay::WithoutFinishes: show = !s.finish; continue;",
+   "build_seconds": 11.77,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: without finishes keeps the other skins in place (10-40, 40-240)",
+   "test_seconds": 0.01,
+   "seconds": 11.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 324,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      case StructureDisplay::WithoutFinishes: show = !s.finish; break;",
+   "mutated": "      case StructureDisplay::WithoutFinishes: show = s.finish; break;",
+   "build_seconds": 11.4,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: without finishes keeps the other skins in place (10-40, 40-240)",
+   "test_seconds": 0.01,
+   "seconds": 11.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 325,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case StructureDisplay::CoreOnly: show = s.core; break;",
+   "mutated": "      case StructureDisplay::CoreOnly: show = s.core; continue;",
+   "build_seconds": 10.22,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: core only shows 40-240",
+   "test_seconds": 0.01,
+   "seconds": 10.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 326,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; break;",
+   "mutated": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : false; break;",
+   "build_seconds": 10.1,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: a load-bearing wall is reduced to its core, one that is not load-bearing stays whole",
+   "test_seconds": 0.01,
+   "seconds": 10.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 326,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; break;",
+   "mutated": "      case StructureDisplay::LoadBearingCoreOnly: show = load_bearing ? s.core : true; continue;",
+   "build_seconds": 12.14,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: a load-bearing wall is reduced to its core, one that is not load-bearing stays whole",
+   "test_seconds": 0.02,
+   "seconds": 12.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 328,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (show) out.push_back({i, pos, pos + s.thickness});",
+   "mutated": "    if (show) out.push_back({i, pos, pos - s.thickness});",
+   "build_seconds": 8.59,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 8.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 328,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (show) out.push_back({i, pos, pos + s.thickness});",
+   "mutated": "    if (!(show)) out.push_back({i, pos, pos + s.thickness});",
+   "build_seconds": 9.7,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 9.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 329,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    pos += s.thickness;",
+   "mutated": "    ;",
+   "build_seconds": 9.42,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 9.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 329,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    pos += s.thickness;",
+   "mutated": "    pos -= s.thickness;",
+   "build_seconds": 12.02,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 12.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_model.h",
+   "line": 331,
+   "function": "dino8::kernel::cad2d::ShownSkins(std::vector<dino8::kernel::cad2d::Skin, std::allocator<dino8::kernel::cad2d::Skin> > const&, bool, dino8::kernel::cad2d::StructureDisplay)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 11.2,
+   "killed_by": "extra::Sq6CadPartialStructureDisplay",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: partial display: entire shows the four skins over 255",
+   "test_seconds": 0.01,
+   "seconds": 11.23
+  }
+ ]
+}
