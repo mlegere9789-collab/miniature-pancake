@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "7425dcdd40ef464a9ec3f2f7d8dfcf83d280449c",
+ "commit": "ef2cbf86d530f224cae37b5cc632cd2c1e19fcab",
  "seed": "1",
  "executed_line_count": 21,
  "candidate_mutants": 44,
  "baseline": {
   "extra::Sq19ScriptLisp0304Untrace": {
    "seconds": 0.01,
-   "checks_ok": 21,
+   "checks_ok": 26,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,50 +26,13 @@
   }
  },
  "mutants_tried": 25,
- "killed": 18,
- "survived": 4,
+ "killed": 22,
+ "survived": 0,
  "compile_failed": 3,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8182,
- "survivors": [
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 3915,
-   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
-   "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
-   "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) * 3, ' ');",
-   "operator": "literal-int",
-   "desc": "2 -> 3"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 3915,
-   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
-   "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
-   "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) / 2, ' ');",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 3917,
-   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
-   "original": "  for (const Value& v : args) call += \" \" + Format(v, true);",
-   "mutated": "  for (const Value& v : args) call += \" \" + Format(v, false);",
-   "operator": "bool-literal",
-   "desc": "true -> false"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 3922,
-   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
-   "original": "  Emit(indent + \"Result: \" + Format(r, true) + \"\\n\");",
-   "mutated": "  Emit(indent + \"Result: \" + Format(r, false) + \"\\n\");",
-   "operator": "bool-literal",
-   "desc": "true -> false"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -93,6 +56,42 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) -> integer 6   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3915,
+   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
+   "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
+   "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) * 3, ' ');",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3915,
+   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
+   "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
+   "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) / 2, ' ');",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3917,
+   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
+   "original": "  for (const Value& v : args) call += \" \" + Format(v, true);",
+   "mutated": "  for (const Value& v : args) call += \" \" + Format(v, false);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "killed_by": "extra::Sq19ScriptLisp0304Untrace"
   },
   {
@@ -129,6 +128,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: other function -> bar still prints   [got 1]",
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3922,
+   "function": "dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)",
+   "original": "  Emit(indent + \"Result: \" + Format(r, true) + \"\\n\");",
+   "mutated": "  Emit(indent + \"Result: \" + Format(r, false) + \"\\n\");",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "killed_by": "extra::Sq19ScriptLisp0304Untrace"
   },
   {
@@ -326,18 +337,18 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 3
   },
   "bool-literal": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -353,8 +364,8 @@
  },
  "by_function": {
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Interp::CallTraced(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::lisp::Func const&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >)": {
-   "killed": 6,
-   "survived": 4,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 3
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Interp::EvalList(dino8::lisp::Value const&)": {
@@ -364,10 +375,10 @@
   }
  },
  "seconds": {
-  "wall_total": 26.3,
-  "per_mutant_wall": 1.1,
-  "per_mutant_worker_mean": 1.0,
-  "build_mean": 1.0,
+  "wall_total": 29.4,
+  "per_mutant_wall": 1.2,
+  "per_mutant_worker_mean": 1.2,
+  "build_mean": 1.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -384,13 +395,13 @@
    "desc": "remove !",
    "original": "  if (!traced_.count(name)) return CallUser(f, std::move(args));",
    "mutated": "  if (traced_.count(name)) return CallUser(f, std::move(args));",
-   "build_seconds": 0.76,
+   "build_seconds": 0.94,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) after untrace -> no trace output   [got 2]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 0.96
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -400,13 +411,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!traced_.count(name)) return CallUser(f, std::move(args));",
    "mutated": "  if (!traced_.count(name)) return {};",
-   "build_seconds": 0.76,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) -> integer 6   [got nil (type 0)]",
-   "test_seconds": 0.0,
-   "seconds": 0.78
+   "test_seconds": 0.01,
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -416,12 +427,13 @@
    "desc": "2 -> 3",
    "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
    "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) * 3, ' ');",
-   "build_seconds": 0.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.9,
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 0.91
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -431,12 +443,13 @@
    "desc": "* -> /",
    "original": "  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');",
    "mutated": "  const std::string indent(static_cast<size_t>(trace_depth_) / 2, ' ');",
-   "build_seconds": 0.79,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.05,
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "test_seconds": 0.01,
-   "seconds": 0.8
+   "seconds": 1.07
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -446,10 +459,10 @@
    "desc": "+ -> -",
    "original": "  std::string call = \"(\" + Upper(name);",
    "mutated": "  std::string call = \"(\" - Upper(name);",
-   "build_seconds": 2.38,
+   "build_seconds": 2.43,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:3916:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [2]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.39
+   "seconds": 2.44
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -459,10 +472,10 @@
    "desc": "+= -> -=",
    "original": "  for (const Value& v : args) call += \" \" + Format(v, true);",
    "mutated": "  for (const Value& v : args) call -= \" \" + Format(v, true);",
-   "build_seconds": 2.9,
+   "build_seconds": 2.45,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:3917:36: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 2.91
+   "seconds": 2.45
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -472,12 +485,13 @@
    "desc": "true -> false",
    "original": "  for (const Value& v : args) call += \" \" + Format(v, true);",
    "mutated": "  for (const Value& v : args) call += \" \" + Format(v, false);",
-   "build_seconds": 0.96,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 0.92,
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "test_seconds": 0.01,
-   "seconds": 0.98
+   "seconds": 0.93
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -487,10 +501,10 @@
    "desc": "+ -> -",
    "original": "  Emit(indent + \"Entering \" + call + \")\\n\");",
    "mutated": "  Emit(indent - \"Entering \" + call + \")\\n\");",
-   "build_seconds": 2.94,
+   "build_seconds": 2.43,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:3918:15: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [10]\u2019)",
-   "seconds": 2.95
+   "seconds": 2.44
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -500,13 +514,13 @@
    "desc": "delete statement",
    "original": "  Emit(indent + \"Entering \" + call + \")\\n\");",
    "mutated": "  ;",
-   "build_seconds": 0.98,
+   "build_seconds": 0.95,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: other function -> bar still prints   [got 1]",
    "test_seconds": 0.01,
-   "seconds": 1.0
+   "seconds": 0.96
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -516,13 +530,13 @@
    "desc": "delete statement",
    "original": "  ++trace_depth_;",
    "mutated": "  ;",
-   "build_seconds": 0.77,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq19ScriptLisp0304Untrace threw an uncaught exception instead of completing (basic_string::_M_create)",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 0.91
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -532,13 +546,13 @@
    "desc": "delete statement",
    "original": "  Emit(indent + \"Result: \" + Format(r, true) + \"\\n\");",
    "mutated": "  ;",
-   "build_seconds": 0.76,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: other function -> bar still prints   [got 1]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -548,12 +562,13 @@
    "desc": "true -> false",
    "original": "  Emit(indent + \"Result: \" + Format(r, true) + \"\\n\");",
    "mutated": "  Emit(indent + \"Result: \" + Format(r, false) + \"\\n\");",
-   "build_seconds": 0.75,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.0,
+   "killed_by": "extra::Sq19ScriptLisp0304Untrace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0304 untrace: nested traced calls -> indent of two spaces, strings in quotes   [got 4]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -563,13 +578,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 0.76,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (bar 3) -> integer 4   [got nil (type 0)]",
-   "test_seconds": 0.0,
-   "seconds": 0.77
+   "test_seconds": 0.01,
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -579,13 +594,13 @@
    "desc": "== -> !=",
    "original": "  if (n == \"trace\" || n == \"untrace\") {",
    "mutated": "  if (n == \"trace\" || n != \"untrace\") {",
-   "build_seconds": 0.76,
+   "build_seconds": 1.03,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got error: no function definition: UNTRACE]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 1.05
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -595,13 +610,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n == \"trace\" || n == \"untrace\") {",
    "mutated": "  if (!(n == \"trace\" || n == \"untrace\")) {",
-   "build_seconds": 0.9,
+   "build_seconds": 1.01,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got error: no function definition: UNTRACE]",
    "test_seconds": 0.01,
-   "seconds": 0.93
+   "seconds": 1.03
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -611,13 +626,13 @@
    "desc": "1 -> 2",
    "original": "    for (size_t k = 1; k < items.size(); ++k) {",
    "mutated": "    for (size_t k = 2; k < items.size(); ++k) {",
-   "build_seconds": 0.91,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 0.93
+   "seconds": 1.0
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -627,13 +642,13 @@
    "desc": "< -> <=",
    "original": "    for (size_t k = 1; k < items.size(); ++k) {",
    "mutated": "    for (size_t k = 1; k <= items.size(); ++k) {",
-   "build_seconds": 0.87,
+   "build_seconds": 0.95,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got error: bad argument type: symbolp: ]",
    "test_seconds": 0.01,
-   "seconds": 0.88
+   "seconds": 0.97
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -643,13 +658,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (items[k].t != Value::T::Sym) Fail(\"bad argument type: symbolp: \" + Format(items[k], true));",
    "mutated": "      if (!(items[k].t != Value::T::Sym)) Fail(\"bad argument type: symbolp: \" + Format(items[k], true));",
-   "build_seconds": 0.74,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got error: bad argument type: symbolp: FOO]",
    "test_seconds": 0.01,
-   "seconds": 0.76
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -659,13 +674,13 @@
    "desc": "!= -> ==",
    "original": "      if (items[k].t != Value::T::Sym) Fail(\"bad argument type: symbolp: \" + Format(items[k], true));",
    "mutated": "      if (items[k].t == Value::T::Sym) Fail(\"bad argument type: symbolp: \" + Format(items[k], true));",
-   "build_seconds": 0.76,
+   "build_seconds": 1.01,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got error: bad argument type: symbolp: FOO]",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 1.02
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -675,13 +690,13 @@
    "desc": "== -> !=",
    "original": "      if (n == \"trace\") traced_.insert(items[k].s); else traced_.erase(items[k].s);",
    "mutated": "      if (n != \"trace\") traced_.insert(items[k].s); else traced_.erase(items[k].s);",
-   "build_seconds": 0.76,
+   "build_seconds": 0.99,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) after untrace -> no trace output   [got 2]",
    "test_seconds": 0.01,
-   "seconds": 0.77
+   "seconds": 1.0
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -691,13 +706,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (n == \"trace\") traced_.insert(items[k].s); else traced_.erase(items[k].s);",
    "mutated": "      if (!(n == \"trace\")) traced_.insert(items[k].s); else traced_.erase(items[k].s);",
-   "build_seconds": 0.78,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) after untrace -> no trace output   [got 2]",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 1.01
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -707,13 +722,13 @@
    "desc": "delete statement",
    "original": "      last = items[k];",
    "mutated": "      ;",
-   "build_seconds": 0.77,
+   "build_seconds": 0.98,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 0.78
+   "seconds": 1.0
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -723,13 +738,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return last;",
    "mutated": "    return {};",
-   "build_seconds": 0.77,
+   "build_seconds": 1.02,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (untrace foo) -> FOO   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 0.79
+   "seconds": 1.04
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -739,13 +754,13 @@
    "desc": "== -> !=",
    "original": "  if (g != globals_.end() && g->second.t == Value::T::Lambda) return CallTraced(n, *g->second.f, std::move(args));",
    "mutated": "  if (g != globals_.end() && g->second.t != Value::T::Lambda) return CallTraced(n, *g->second.f, std::move(args));",
-   "build_seconds": 0.79,
+   "build_seconds": 1.1,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) -> integer 6   [got error: no function definition: FOO]",
    "test_seconds": 0.01,
-   "seconds": 0.8
+   "seconds": 1.12
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -755,13 +770,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (g != globals_.end() && g->second.t == Value::T::Lambda) return CallTraced(n, *g->second.f, std::move(args));",
    "mutated": "  if (!(g != globals_.end() && g->second.t == Value::T::Lambda)) return CallTraced(n, *g->second.f, std::move(args));",
-   "build_seconds": 0.79,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq19ScriptLisp0304Untrace",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0304 untrace: (foo 3) -> integer 6   [got error: no function definition: FOO]",
    "test_seconds": 0.01,
-   "seconds": 0.8
+   "seconds": 1.07
   }
  ]
 }
