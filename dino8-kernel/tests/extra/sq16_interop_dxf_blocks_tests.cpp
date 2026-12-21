@@ -409,6 +409,9 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
       Check(Fails(d, "AC1009"), "x1: and upper case after lower case");
       d[1].name = "Door_2";
       Check(!Fails(d, "AC1009"), "x1: a different name is fine");
+      d[0].name = "A_door";
+      d[1].name = "B_door";
+      Check(!Fails(d, "AC1009"), "x1: names that differ only in the first character are different");
     }
     Check(with([](BlockDef& b) { b.flags = -1; }, "AC1009") && with([](BlockDef& b) { b.flags = 128; }, "AC1009"), "x1: flags -1 and 128 are refused");
     Check(!with([](BlockDef& b) { b.flags = 127 & ~12; }, "AC1009") && !with([](BlockDef& b) { b.flags = 0; }, "AC1009"), "x1: flags 115 and 0 are fine");

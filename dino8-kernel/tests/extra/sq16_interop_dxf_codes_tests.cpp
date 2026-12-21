@@ -27,7 +27,9 @@
 //     accepted with one; a CLASS record with an empty 2 does not count;
 //  o5 owner checks: an object whose 330 names a handle defined nowhere is refused; an entity handle or a table record handle is a fine owner; a root
 //     dictionary entry (350) must be an object owned by that dictionary;
-//  o6 a value of the wrong type for its code is refused in both encodings (40 text, 70 out of int16, 90 out of int32, 290 = 2, 310 odd hex digits).
+//  o6 a value of the wrong type for its code is refused in both encodings (40 text, 70 out of int16, 90 out of int32, 290 = 2, 310 odd hex digits);
+//  o7 objects given owned before owner are written owner first (root dictionary, group, xrecord); the HEADER written keeps $ACADVER first and the other variables;
+//     a file cut short (ASCII inside the ENTITIES section, binary three bytes before the end) is refused by Read with a message and the output untouched.
 //
 // Clauses of Sq16InteropDxfCommonEntityCodes:
 //  c1 a LINE, an ARC, a CIRCLE, an LWPOLYLINE and an INSERT, each with the whole set of common groups (5 330 100 8 6 48 60 62 284 347 370 390 420 430 440),
@@ -38,7 +40,7 @@
 //     strings are NUL terminated (checked from the file length of a one entity file);
 //  c4 the layer, linetype, colour name, material and plot style texts with non-ASCII characters are written as \U+XXXX escapes up to AC1018 and as UTF-8
 //     from AC1021 on, and read back as the same UTF-8 text;
-//  c5 refused: 62 = 40000 or text, 370 = 70000, 420 = 3000000000, 440 = text, 48 = text; nothing is written (the target file is not created).
+//  c5 (also the ends of the type table: 110 and 149 numbers, 160 and 169 64 bit integers) refused: 62 = 40000 or text, 370 = 70000, 420 = 3000000000, 440 = text, 48 = text; nothing is written (the target file is not created).
 // ============================================================================================================================================
 #include <cmath>
 #include <cstdlib>
@@ -195,6 +197,9 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
       }
       const std::vector<std::string> names = SectionNames(all);
       Check(names.size() == 4 && names[0] == "HEADER" && names[2] == "ENTITIES" && names[3] == "OBJECTS", (tag + ": OBJECTS follows ENTITIES (o2)").c_str());
+      bool hfound = false;
+      const std::vector<Pair> hdr = SectionPairs(all, "HEADER", hfound);
+      Check(hfound && SamePairs(hdr, {{9, "$ACADVER"}, {1, version}, {9, "$INSUNITS"}, {70, "6"}}), (tag + ": the HEADER starts with $ACADVER and keeps the other variable (o2)").c_str());
       // read back
       const std::string path = sq14d::TempPath("obj_back.dxf");
       sq14d::WriteBytes(path, bytes);
@@ -206,6 +211,39 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
       Check(bo && SamePairs(PairsOf(bo->groups), want), (tag + ": the read OBJECTS equal the written ones (o2)").c_str());
       const dxf::Section* be = back.Find("ENTITIES");
       Check(be && SamePairs(PairsOf(be->groups), EntitiesForObjects()), (tag + ": the entities the objects refer to are kept too").c_str());
+    }
+  }
+  // o7: objects given owned-before-owner are written owner first; a truncated file is refused by Read.
+  {
+    const std::vector<Pair> shuffled = {{0, "XRECORD"}, {5, "E"}, {330, "D"}, {0, "GROUP"}, {5, "D"}, {330, "C"}, {0, "DICTIONARY"}, {5, "C"}, {330, "0"}};
+    const std::vector<Pair> ordered = {{0, "DICTIONARY"}, {5, "C"}, {330, "0"}, {0, "GROUP"}, {5, "D"}, {330, "C"}, {0, "XRECORD"}, {5, "E"}, {330, "D"}};
+    for (bool binary : {false, true}) {
+      bool wrote = false;
+      const std::string bytes = Written(FileOf("AC1015", {{"OBJECTS", shuffled}}), binary, "obj_order.dxf", &wrote);
+      bool ok = false;
+      const std::vector<Pair> all = Decode(bytes, binary, false, ok);
+      bool found = false;
+      const std::vector<Pair> got = SectionPairs(all, "OBJECTS", found);
+      Check(wrote && ok && found && SamePairs(got, ordered), binary ? "binary: objects given owner-last are written root dictionary, group, xrecord (o7)" : "ascii: objects given owner-last are written root dictionary, group, xrecord (o7)");
+    }
+    // The text of an ASCII file and the bytes of a binary one cut short are refused when read, the output file stays as it was.
+    const dxf::File f = FileOf("AC1015", {{"ENTITIES", {{0, "LINE"}, {8, "0"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "1"}, {21, "0"}, {31, "0"}}}});
+    for (bool binary : {false, true}) {
+      bool wrote = false;
+      const std::string bytes = Written(f, binary, "obj_cut.dxf", &wrote);
+      std::string cut = bytes.substr(0, bytes.size() - 3);
+      if (!binary) {
+        const std::string mark = "  0\r\nLINE\r\n";
+        const size_t at = bytes.find(mark);
+        if (at != std::string::npos) cut = bytes.substr(0, at + mark.size());
+      }
+      const std::string path = sq14d::TempPath("obj_cut_read.dxf");
+      sq14d::WriteBytes(path, cut);
+      dxf::File back;
+      back.version = "keep";
+      std::string err;
+      Check(wrote && dxf::Read(path, back, &err) == Result::Failed && !err.empty() && back.version == "keep", binary ? "binary: a file cut short is refused with a message, the output is untouched (o7)" : "ascii: a file cut inside the ENTITIES section is refused with a message, the output is untouched (o7)");
+      std::remove(path.c_str());
     }
   }
   // o3: AC1009 drops OBJECTS (and CLASSES) and keeps the rest.
@@ -388,7 +426,7 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
   }
   // c4: non-ASCII texts.
   {
-    const std::string layer = "W\xC3\xA4nde";   // Waende with a-umlaut (U+00E4)
+    const std::string layer = "W\xC3\xA4nde\xDF\xBF\xE0\xA0\x80";   // Waende with a-umlaut (U+00E4), then U+07FF (the last two byte character) and U+0800 (the first three byte one)
     const std::string ltype = "\xE2\x82\xAC-line";  // euro sign (U+20AC)
     const std::vector<Pair> e = {{0, "LINE"}, {8, layer}, {6, ltype}, {430, "gr\xC3\xBCn\xF0\x9F\x98\x80"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "1"}, {21, "0"}, {31, "0"}};
     for (const char* version : {"AC1009", "AC1018", "AC1021", "AC1032"}) {
@@ -402,7 +440,7 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
       const std::vector<Pair> got = SectionPairs(all, "ENTITIES", found);
       std::vector<Pair> want = e;
       if (escapes) {
-        want[1].second = "W\\U+00E4nde";
+        want[1].second = "W\\U+00E4nde\\U+07FF\\U+0800";
         want[2].second = "\\U+20AC-line";
         want[3].second = "gr\\U+00FCn\\U+D83D\\U+DE00";  // U+1F600 is the surrogate pair D83D DE00
       }
@@ -450,5 +488,7 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
     Check(refused_with(48, "wide") && fine_with(48, "1e-7"), "c5: 48 is a number");
     Check(refused_with(60, "1.5") && fine_with(60, "1"), "c5: 60 is an int16");
     Check(refused_with(284, "99999") && fine_with(284, "3"), "c5: 284 is an int16");
+    Check(fine_with(110, "1") && fine_with(149, "1.5") && refused_with(149, "q") && refused_with(110, "q"), "c5: 110 to 149 are numbers (both ends)");
+    Check(fine_with(160, "5") && fine_with(169, "9000000000") && refused_with(169, "q") && refused_with(160, "q"), "c5: 160 to 169 are 64 bit integers (both ends)");
   }
 }
