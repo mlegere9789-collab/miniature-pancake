@@ -8,6 +8,7 @@
 // the corner triangle (0,3)(3,3)(0,6) has area 3 x 3 / 2 = 4.5, the rest 13.5.
 #include <algorithm>
 #include <cmath>
+#include <string>
 #include <vector>
 
 #include "dino8/kernel/sq17_bim_area.h"
@@ -76,6 +77,14 @@ D8_EXTRA_TEST(Sq17AreaBoundaryLinesPartitionTheOuterBoundary) {
   const std::vector<AreaPt> ell = {{0, 0}, {6, 0}, {6, 3}, {3, 3}, {3, 6}, {0, 6}};
   d8test::Check(Refused(PartitionByBoundaryLines(ell, {})) && !PartitionByBoundaryLines(ell, {}).error.empty(), "area lines: a concave outer boundary is refused");
   d8test::Check(Refused(PartitionByBoundaryLines({{0, 0}, {1, 1}}, {})) && Refused(PartitionByBoundaryLines({{0, 0}, {1, 1}, {2, 2}}, {})), "area lines: fewer than 3 vertices, or vertices on one line, are refused");
+  bool allRotations = true;
+  for (size_t r = 0; r < ell.size(); ++r) {
+    std::vector<AreaPt> rot;
+    for (size_t i = 0; i < ell.size(); ++i) rot.push_back(ell[(i + r) % ell.size()]);
+    allRotations = allRotations && Refused(PartitionByBoundaryLines(rot, {}));
+  }
+  d8test::Check(allRotations, "area lines: the concave L-shaped boundary is refused whichever vertex the list starts with");
+  d8test::Check(PartitionByBoundaryLines({{0, 0}, {1, 1}}, {}).error.find("3 vertices") != std::string::npos && PartitionByBoundaryLines({{0, 0}, {1, 1}, {2, 2}}, {}).error.find("no area") != std::string::npos && PartitionByBoundaryLines(rect, {L{{3, 3}, {3, 3}}}).error.find("length") != std::string::npos, "area lines: the refusal says what is wrong (too few vertices, no area, no length)");
   p = PartitionByBoundaryLines(rect, {L{{4, 0}, {4, 6}}, L{{4, 2}, {8, 2}}});
   d8test::Check(!p.ok, "area lines: a line that ends inside the area it divides (8,2) is refused");
   p = PartitionByBoundaryLines(rect, {L{{0, 3}, {10, 3}}, L{{5, 0}, {5, 3}}, L{{5, 3}, {5, 6}}, L{{2, 3}, {2, 6}}});
