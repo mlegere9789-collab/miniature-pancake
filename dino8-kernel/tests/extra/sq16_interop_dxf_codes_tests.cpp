@@ -514,5 +514,10 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
     Check(refused_with(284, "99999") && fine_with(284, "3"), "c5: 284 is an int16");
     Check(fine_with(110, "1") && fine_with(149, "1.5") && refused_with(149, "q") && refused_with(110, "q"), "c5: 110 to 149 are numbers (both ends)");
     Check(fine_with(160, "5") && fine_with(169, "9000000000") && refused_with(169, "q") && refused_with(160, "q"), "c5: 160 to 169 are 64 bit integers (both ends)");
+    {
+      const dxf::File g = FileOf("AC1015", {{"ENTITIES", {{0, "LINE"}, {8, "0"}, {500, "free text"}}}});
+      Check(!Refused(g, false) && Refused(g, true), "c5: an unassigned code (500) is free text in an ASCII file and is refused in a binary file, which has no width for it");
+    }
+    Check(fine_with(1060, "5") && fine_with(1070, "-5") && refused_with(1070, "q") && refused_with(1060, "q") && fine_with(1010, "1.5") && fine_with(1059, "1.5"), "c5: 1010 to 1059 are numbers and 1060 to 1070 are int16 (both ends)");
   }
 }
