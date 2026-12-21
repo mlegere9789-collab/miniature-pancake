@@ -1,0 +1,547 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesVectorMassAddition",
+  "extra::Sq18R2VectorMassAdditionLeavesOutNonVectors"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:430-447"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 16,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq6NodesVectorMassAddition": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesVectorMassAddition"
+   ]
+  },
+  "extra::Sq18R2VectorMassAdditionLeavesOutNonVectors": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R2VectorMassAdditionLeavesOutNonVectors"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 431,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "original": "    d.description = \"The sum of a list of vectors, and the running (partial) sums after each vector. An empty list sums to the zero vector.\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 432,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "original": "    d.inputs = {In(\"Vectors\", Kind::Vector, Access::List)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 433,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "original": "    d.outputs = {Out(\"Result\", Kind::Vector), Out(\"Partial Results\", Kind::Vector)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 435,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d sum(0, 0, 0);",
+   "mutated": "      Vector3d sum(0, 1, 0);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 435,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d sum(0, 0, 0);",
+   "mutated": "      Vector3d sum(0, 0, 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 437,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 439,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsVector(x)) continue;",
+   "mutated": "        if (v.AsVector(x)) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 439,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsVector(x)) continue;",
+   "mutated": "        if (!v.AsVector(x)) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition with junk [solved]: the total is (1,2,-3)",
+   "killed_by": "extra::Sq18R2VectorMassAdditionLeavesOutNonVectors"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 440,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        sum = Vector3d(sum.x + x.x, sum.y + x.y, sum.z + x.z);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 440,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        sum = Vector3d(sum.x + x.x, sum.y + x.y, sum.z + x.z);",
+   "mutated": "        sum = Vector3d(sum.x - x.x, sum.y + x.y, sum.z + x.z);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 441,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        partial.push_back(Value::Vector(sum));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: partial sums (1,2,3) (5,7,9) (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 443,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(sum));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 443,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(sum));",
+   "mutated": "      c.Out(1, Value::Vector(sum));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 444,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: partial sums (1,2,3) (5,7,9) (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 444,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      c.OutList(0, partial);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 446,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Vector Mass Addition is in the palette under Vector > Vector",
+   "killed_by": "extra::Sq6NodesVectorMassAddition"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddVector()": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 223.7,
+  "per_mutant_wall": 14.0,
+  "per_mutant_worker_mean": 14.0,
+  "build_mean": 13.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 431,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.description = \"The sum of a list of vectors, and the running (partial) sums after each vector. An empty list sums to the zero vector.\";",
+   "mutated": "    ;",
+   "build_seconds": 11.66,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 11.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 432,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Vectors\", Kind::Vector, Access::List)};",
+   "mutated": "    ;",
+   "build_seconds": 17.21,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.02,
+   "seconds": 17.25
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 433,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Result\", Kind::Vector), Out(\"Partial Results\", Kind::Vector)};",
+   "mutated": "    ;",
+   "build_seconds": 15.29,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 15.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 435,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      Vector3d sum(0, 0, 0);",
+   "mutated": "      Vector3d sum(0, 1, 0);",
+   "build_seconds": 14.27,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 14.32
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 435,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      Vector3d sum(0, 0, 0);",
+   "mutated": "      Vector3d sum(0, 0, 1);",
+   "build_seconds": 12.48,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 12.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 437,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "build_seconds": 13.05,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 13.09
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 439,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!v.AsVector(x)) continue;",
+   "mutated": "        if (v.AsVector(x)) continue;",
+   "build_seconds": 13.68,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 13.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 439,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "        if (!v.AsVector(x)) continue;",
+   "mutated": "        if (!v.AsVector(x)) break;",
+   "build_seconds": 13.75,
+   "killed_by": "extra::Sq18R2VectorMassAdditionLeavesOutNonVectors",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition with junk [solved]: the total is (1,2,-3)",
+   "test_seconds": 0.01,
+   "seconds": 13.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 440,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        sum = Vector3d(sum.x + x.x, sum.y + x.y, sum.z + x.z);",
+   "mutated": "        ;",
+   "build_seconds": 13.41,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 13.44
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 440,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        sum = Vector3d(sum.x + x.x, sum.y + x.y, sum.z + x.z);",
+   "mutated": "        sum = Vector3d(sum.x - x.x, sum.y + x.y, sum.z + x.z);",
+   "build_seconds": 14.54,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 14.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 441,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        partial.push_back(Value::Vector(sum));",
+   "mutated": "        ;",
+   "build_seconds": 15.17,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: partial sums (1,2,3) (5,7,9) (12,15,18)",
+   "test_seconds": 0.02,
+   "seconds": 15.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 443,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Vector(sum));",
+   "mutated": "      ;",
+   "build_seconds": 13.61,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 13.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 443,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Vector(sum));",
+   "mutated": "      c.Out(1, Value::Vector(sum));",
+   "build_seconds": 14.05,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.02,
+   "seconds": 14.09
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 444,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      ;",
+   "build_seconds": 14.11,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: partial sums (1,2,3) (5,7,9) (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 14.15
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 444,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      c.OutList(0, partial);",
+   "build_seconds": 13.27,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Mass Addition [solved]: total (12,15,18)",
+   "test_seconds": 0.01,
+   "seconds": 13.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 446,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 13.59,
+   "killed_by": "extra::Sq6NodesVectorMassAddition",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Vector Mass Addition is in the palette under Vector > Vector",
+   "test_seconds": 0.01,
+   "seconds": 13.63
+  }
+ ]
+}
