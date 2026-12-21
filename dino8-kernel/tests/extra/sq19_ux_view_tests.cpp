@@ -301,6 +301,10 @@ D8_EXTRA_TEST(Sq19UxViewOrbitTurnsTheEyeAboutTheTarget) {
   odd.fov_degrees = kNaN;
   Chk(!OrbitView(odd, 10, 10), "a field of view that is not a number is refused");
   odd = o;
+  odd.ortho_half_height = 0.5;
+  Chk(OrbitView(odd, 10, 10).has_value(), "an orthographic half height of 0.5 is valid");
+  odd.ortho_half_height = 0.0;
+  Chk(!OrbitView(odd, 10, 10), "an orthographic half height of 0 is refused");
   odd.ortho_half_height = kNaN;
   Chk(!OrbitView(odd, 10, 10), "an orthographic half height that is not a number is refused");
   odd.ortho_half_height = -1.0;
