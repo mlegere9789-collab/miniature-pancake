@@ -248,6 +248,9 @@ D8_EXTRA_TEST(Sq13PipeResizeToRanges) {
     pipeExact = pipeExact && Near(ResizeRound(qq, 0.3, dn, SizeLimits{0.0, 1.5, 0.0, 1.0}).diameter, d, 1e-12) && Near(ResizeRound(qq, 0.3, dn, SizeLimits{1.5, 1.5, 0.0, 1.0}).diameter, d, 1e-12);
   }
   d8test::Check(pipeExact, "resize pipe: a velocity exactly on the limit (1.5 m/s) passes for every nominal size");
+  // Sizes below the diameter minimum are skipped, the search goes on with the larger ones: minimum 30 mm turns the 25 mm answer for 0.5 L/s into 32 mm (0.62 m/s).
+  const Resized atLeast30 = ResizeRound(5e-4, 0.02, dn, SizeLimits{0.3, 1.5, 0.03, 0.1});
+  d8test::Check(atLeast30.feasible && Near(atLeast30.diameter, 0.032) && Near(atLeast30.velocity, 4.0 * 5e-4 / (kPi * 0.032 * 0.032), 1e-12) && Near(atLeast30.velocity, 0.6217, 1e-4), "resize pipe: with a 30 mm minimum 0.5 L/s takes 32 mm (0.62 m/s)");
   d8test::Check(!rr.anyChanged && rr.infeasible == 1 && rr.elements[0].feasible && rr.elements[1].feasible && !rr.elements[2].feasible, "resize pipe route: two pipes fit already, one finds no size, nothing changed");
   const RouteResize ch = ResizeRoute({3e-3, 5e-4}, {0.05, 0.025}, dn, lim);
   d8test::Check(ch.anyChanged && ch.elements[0].changed && !ch.elements[1].changed && ch.infeasible == 0, "resize pipe route: the first pipe changes, the second does not");
@@ -309,6 +312,7 @@ D8_EXTRA_TEST(Sq13ZoneVentilationCheck) {
   d8test::Check(!CheckZone(barelyShort).extractOk && !CheckZone(barelyShortSupply).supplyOk, "zone ventilation: a shortfall of 1e-7 L/s already fails");
   ZoneVentilation zeroFails = shortSupply;
   d8test::Check(FailingZones({zeroFails, okZone}) == std::vector<int>({0}), "zone ventilation: the first zone is listed when it fails");
+  d8test::Check(FailingZones({okZone, shortSupply}) == std::vector<int>({1}) && FailingZones({okZone, okZone, z}) == std::vector<int>({2}), "zone ventilation: a failing last zone is listed");
   d8test::Check(FailingZones({okZone, shortSupply, z, empty}) == std::vector<int>({1, 2}), "zone ventilation: zones 1 (short supply) and 2 (short extract) are listed");
   d8test::Check(FailingZones({okZone, empty}).empty(), "zone ventilation: no failing zone gives an empty list");
 }
@@ -374,6 +378,7 @@ D8_EXTRA_TEST(Sq13SizeMismatchRepair) {
   d8test::Check(tight.size() == 4 && tight[0].conn == 1 && tight[1].conn == 2 && tight[2].conn == 3 && tight[3].conn == 4, "size mismatch: with tolerance 0 the 0.5 mm difference also counts");
   d8test::Check(FindMismatches(cs, 0.1, 40.0).empty() && FindMismatches({}, 0.001, 40.0).empty(), "size mismatch: a wide tolerance and an empty list find nothing");
   d8test::Check(Near(FindMismatches(cs, 0.001, 0.5)[0].length, 0.05 / (2.0 * std::tan(0.25 * kPi / 180.0)), 1e-9) && FindMismatches(cs, 0.001, 0.5)[0].length > 5.0, "size mismatch: a 0.5 degree repair transition is about 5.7 m long");
+  d8test::Check(FindMismatches(cs, 0.001, 180.0)[0].length == -1.0 && FindMismatches(cs, 0.001, 179.0)[0].length > 0.0, "size mismatch: an included angle of exactly 180 degrees marks the repair length invalid");
   d8test::Check(FindMismatches(cs, 0.001, 0.0)[0].length == -1.0, "size mismatch: an unusable transition angle marks the repair length invalid");
 }
 
