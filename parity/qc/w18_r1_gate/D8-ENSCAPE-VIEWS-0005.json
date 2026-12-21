@@ -1,0 +1,331 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+  "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_view.h:108-132"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 15,
+ "baseline": {
+  "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+   ]
+  },
+  "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": {
+   "seconds": 0.0,
+   "checks_ok": 1,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 117,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.inFront = true;",
+   "mutated": "  out.inFront = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included",
+   "killed_by": "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 117,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.inFront = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included",
+   "killed_by": "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.x = x / (c.widthUnits * 0.5);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.x = x / (c.widthUnits * 0.5);",
+   "mutated": "  out.x = x / (c.widthUnits * 1.0);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.y = y / (c.widthUnits / c.aspect * 0.5);",
+   "mutated": "  out.y = y / (c.widthUnits / c.aspect * -0.5);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  out.y = y / (c.widthUnits / c.aspect * 0.5);",
+   "mutated": "  out.y = y / (c.widthUnits / c.aspect * 1.0);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 132,
+   "function": "dino8::kernel::outscape::OrthoPixelsPerUnit(dino8::kernel::outscape::OrthoCamera const&, int)",
+   "original": "inline double OrthoPixelsPerUnit(const OrthoCamera& c, int widthPx) { return widthPx / c.widthUnits; }",
+   "mutated": "inline double OrthoPixelsPerUnit(const OrthoCamera& c, int widthPx) { return widthPx * c.widthUnits; }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: 2000 px over 40 m is 50 px per metre",
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::OrthoPixelsPerUnit(dino8::kernel::outscape::OrthoCamera const&, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.4,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 117,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  out.inFront = true;",
+   "mutated": "  out.inFront = false;",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included",
+   "test_seconds": 0.02,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 117,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.inFront = true;",
+   "mutated": "  ;",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included",
+   "test_seconds": 0.02,
+   "seconds": 1.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.x = x / (c.widthUnits * 0.5);",
+   "mutated": "  ;",
+   "build_seconds": 1.15,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  out.x = x / (c.widthUnits * 0.5);",
+   "mutated": "  out.x = x / (c.widthUnits * 1.0);",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  out.y = y / (c.widthUnits / c.aspect * 0.5);",
+   "mutated": "  out.y = y / (c.widthUnits / c.aspect * -0.5);",
+   "build_seconds": 1.57,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  out.y = y / (c.widthUnits / c.aspect * 0.5);",
+   "mutated": "  out.y = y / (c.widthUnits / c.aspect * 1.0);",
+   "build_seconds": 1.23,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::ProjectOrtho(dino8::kernel::outscape::OrthoCamera const&, double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.3,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)",
+   "test_seconds": 0.02,
+   "seconds": 1.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 132,
+   "function": "dino8::kernel::outscape::OrthoPixelsPerUnit(dino8::kernel::outscape::OrthoCamera const&, int)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double OrthoPixelsPerUnit(const OrthoCamera& c, int widthPx) { return widthPx / c.widthUnits; }",
+   "mutated": "inline double OrthoPixelsPerUnit(const OrthoCamera& c, int widthPx) { return widthPx * c.widthUnits; }",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: plan: 2000 px over 40 m is 50 px per metre",
+   "test_seconds": 0.01,
+   "seconds": 1.48
+  }
+ ]
+}

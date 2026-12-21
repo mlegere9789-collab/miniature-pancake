@@ -1,0 +1,365 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeTangentSpaceNormalMap"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 55,
+ "baseline": {
+  "extra::Sq8OutscapeTangentSpaceNormalMap": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeTangentSpaceNormalMap"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 0.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g + 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x / n.x + n.y * n.y + n.z * n.z);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x * n.x - n.y * n.y + n.z * n.z);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a green tilt moves the normal along the bitangent",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len > 0.0)) return {0.0, 1.0, 1.0};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a degenerate (zero-length) texel falls back to the flat normal",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len < 0.0)) return {0.0, 0.0, 1.0};",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {n.x / len, n.y / len, n.z * len};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a green tilt moves the normal along the bitangent",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 211,
+   "function": "dino8::kernel::outscape::TangentToWorld(dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&)",
+   "original": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y * b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "mutated": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y / b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 211,
+   "function": "dino8::kernel::outscape::TangentToWorld(dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&)",
+   "original": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y * b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TangentToWorld(dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 439.0,
+  "per_mutant_wall": 43.9,
+  "per_mutant_worker_mean": 43.9,
+  "build_mean": 43.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 0.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "build_seconds": 45.59,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "test_seconds": 0.01,
+   "seconds": 45.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g + 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "build_seconds": 46.77,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "test_seconds": 0.02,
+   "seconds": 46.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x / n.x + n.y * n.y + n.z * n.z);",
+   "build_seconds": 45.45,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent",
+   "test_seconds": 0.02,
+   "seconds": 45.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x * n.x - n.y * n.y + n.z * n.z);",
+   "build_seconds": 44.13,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a green tilt moves the normal along the bitangent",
+   "test_seconds": 0.01,
+   "seconds": 44.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len > 0.0)) return {0.0, 1.0, 1.0};",
+   "build_seconds": 44.23,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a degenerate (zero-length) texel falls back to the flat normal",
+   "test_seconds": 0.01,
+   "seconds": 44.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len < 0.0)) return {0.0, 0.0, 1.0};",
+   "build_seconds": 41.59,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent",
+   "test_seconds": 0.01,
+   "seconds": 41.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {};",
+   "build_seconds": 44.12,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "test_seconds": 0.01,
+   "seconds": 44.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {n.x / len, n.y / len, n.z * len};",
+   "build_seconds": 45.7,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: a green tilt moves the normal along the bitangent",
+   "test_seconds": 0.01,
+   "seconds": 45.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 211,
+   "function": "dino8::kernel::outscape::TangentToWorld(dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y * b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "mutated": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y / b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "build_seconds": 42.42,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "test_seconds": 0.01,
+   "seconds": 42.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 211,
+   "function": "dino8::kernel::outscape::TangentToWorld(dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&, dino8::kernel::outscape::Vec3d const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {ts.x * t.x + ts.y * b.x + ts.z * n.x, ts.x * t.y + ts.y * b.y + ts.z * n.y, ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+   "mutated": "  return {};",
+   "build_seconds": 38.71,
+   "killed_by": "extra::Sq8OutscapeTangentSpaceNormalMap",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal map: the flat texel leaves the normal exactly unchanged",
+   "test_seconds": 0.01,
+   "seconds": 38.75
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeTintMultipliesTexturePerChannel"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 1,
+ "candidate_mutants": 3,
+ "baseline": {
+  "extra::Sq8OutscapeTintMultipliesTexturePerChannel": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeTintMultipliesTexturePerChannel"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::TintTexel(dino8::kernel::outscape::Texel const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "mutated": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r / tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7",
+   "killed_by": "extra::Sq8OutscapeTintMultipliesTexturePerChannel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::TintTexel(dino8::kernel::outscape::Texel const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "mutated": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b / tint.b, t.a}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7",
+   "killed_by": "extra::Sq8OutscapeTintMultipliesTexturePerChannel"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TintTexel(dino8::kernel::outscape::Texel const&, dino8::kernel::outscape::Rgb3 const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 72.0,
+  "per_mutant_wall": 36.0,
+  "per_mutant_worker_mean": 36.0,
+  "build_mean": 36.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::TintTexel(dino8::kernel::outscape::Texel const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "mutated": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r / tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "build_seconds": 36.51,
+   "killed_by": "extra::Sq8OutscapeTintMultipliesTexturePerChannel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7",
+   "test_seconds": 0.01,
+   "seconds": 36.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::TintTexel(dino8::kernel::outscape::Texel const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}; }",
+   "mutated": "inline Texel TintTexel(const Texel& t, const Rgb3& tint) { return {t.r * tint.r, t.g * tint.g, t.b / tint.b, t.a}; }",
+   "build_seconds": 35.43,
+   "killed_by": "extra::Sq8OutscapeTintMultipliesTexturePerChannel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7",
+   "test_seconds": 0.01,
+   "seconds": 35.46
+  }
+ ]
+}

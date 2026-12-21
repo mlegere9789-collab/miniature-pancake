@@ -1,0 +1,743 @@
+[
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#1",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "if (heightPx <= 0 || !(aspect > 0.0)",
+  "new": "if (heightPx < 0 || !(aspect > 0.0)",
+  "why": "zero height accepted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#2",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "|| !(aspect > 0.0) ||",
+  "new": "|| !(aspect >= 0.0) ||",
+  "why": "zero aspect accepted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#3",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "|| !std::isfinite(aspect)) return 0;",
+  "new": ") return 0;",
+  "why": "infinite aspect accepted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#4",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::floor(aspect * heightPx)",
+  "why": "truncation instead of rounding"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#5",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::floor(aspect * heightPx + 0.49)",
+  "why": "rounding threshold 0.51"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#6",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::ceil(aspect * heightPx)",
+  "why": "round up"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#7",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return w < 1.0 ? 1 : static_cast<int>(w);",
+  "new": "return w < 1.0 ? 0 : static_cast<int>(w);",
+  "why": "no minimum of one pixel"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#8",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k21x9: return 21.0 / 9.0;",
+  "new": "case AspectPreset::k21x9: return 21.0 / 10.0;",
+  "why": "21:9 as 21:10"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#9",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k5x4: return 5.0 / 4.0;",
+  "new": "case AspectPreset::k5x4: return 4.0 / 5.0;",
+  "why": "5:4 inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#10",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k16x9: return 16.0 / 9.0;",
+  "new": "case AspectPreset::k16x9: return 16.0 / 10.0;",
+  "why": "16:9 as 16:10"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#11",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k3x2: return 3.0 / 2.0;",
+  "new": "case AspectPreset::k3x2: return 2.0 / 3.0;",
+  "why": "3:2 inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#12",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k4x3: return 4.0 / 3.0;",
+  "new": "case AspectPreset::k4x3: return 3.0 / 4.0;",
+  "why": "4:3 inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#13",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "case AspectPreset::k1x1: return 1.0;",
+  "new": "case AspectPreset::k1x1: return 2.0;",
+  "why": "1:1 as 2:1"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#14",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0;",
+  "new": "return heightPx >= 0 ? static_cast<double>(widthPx) / heightPx : 0.0;",
+  "why": "zero height not refused"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0016#15",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "tests": [
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "static_cast<double>(widthPx) / heightPx : 0.0;",
+  "new": "static_cast<double>(heightPx) / widthPx : 0.0;",
+  "why": "aspect inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#1",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / c.widthUnits;",
+  "why": "ortho x scale"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#2",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * c.aspect * 0.5);",
+  "why": "ortho height multiplied by aspect"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#3",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * 0.5);",
+  "why": "aspect ignored"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#4",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.inFront = true;\n  out.x = x / (c.widthUnits",
+  "new": "out.inFront = z > 0.0;\n  out.x = x / (c.widthUnits",
+  "why": "behind the camera not projected"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#5",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / (c.widthUnits * 0.5) + z * 0.001;",
+  "why": "x depends on depth"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#6",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits / c.aspect * 0.5) + z * 0.001;",
+  "why": "y depends on depth"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#7",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return widthPx / c.widthUnits;",
+  "new": "return c.widthUnits / widthPx;",
+  "why": "pixels per unit inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#8",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*px = (n.x + 1.0) * 0.5 * widthPx;",
+  "new": "*px = (n.x + 1.0) * widthPx;",
+  "why": "pixel x without half"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#9",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*py = (1.0 - n.y) * 0.5 * heightPx;",
+  "new": "*py = (1.0 + n.y) * 0.5 * heightPx;",
+  "why": "pixel y not flipped"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#10",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = -x / (c.widthUnits * 0.5);",
+  "why": "x mirrored"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0006#11",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = -y / (c.widthUnits / c.aspect * 0.5);",
+  "why": "y mirrored"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#1",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / c.widthUnits;",
+  "why": "ortho x scale"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#2",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * c.aspect * 0.5);",
+  "why": "ortho height multiplied by aspect"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#3",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * 0.5);",
+  "why": "aspect ignored"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#4",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.inFront = true;\n  out.x = x / (c.widthUnits",
+  "new": "out.inFront = z > 0.0;\n  out.x = x / (c.widthUnits",
+  "why": "behind the camera not projected"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#5",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / (c.widthUnits * 0.5) + z * 0.001;",
+  "why": "x depends on depth"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#6",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits / c.aspect * 0.5) + z * 0.001;",
+  "why": "y depends on depth"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#7",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return widthPx / c.widthUnits;",
+  "new": "return c.widthUnits / widthPx;",
+  "why": "pixels per unit inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#8",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*px = (n.x + 1.0) * 0.5 * widthPx;",
+  "new": "*px = (n.x + 1.0) * widthPx;",
+  "why": "pixel x without half"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#9",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*py = (1.0 - n.y) * 0.5 * heightPx;",
+  "new": "*py = (1.0 + n.y) * 0.5 * heightPx;",
+  "why": "pixel y not flipped"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#10",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = -x / (c.widthUnits * 0.5);",
+  "why": "x mirrored"
+ },
+ {
+  "id": "D8-ENSCAPE-VIEWS-0005#11",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "tests": [
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize",
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = -y / (c.widthUnits / c.aspect * 0.5);",
+  "why": "y mirrored"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#1",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double lon = ((px + 0.5) / widthPx - 0.5) * 2.0 * kPi;",
+  "new": "const double lon = (px / (double)widthPx - 0.5) * 2.0 * kPi;",
+  "why": "pixel corner (longitude)"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#2",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return {std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "new": "return {-std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "why": "longitude to the left"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#3",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "- 0.5) * 2.0 * kPi;\n  const double lat",
+  "new": "- 0.5) * kPi;\n  const double lat",
+  "why": "half the longitude range"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#4",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double lon = std::atan2(d.x, d.z);",
+  "new": "const double lon = std::atan2(d.z, d.x);",
+  "why": "longitude from the wrong axes"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#5",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double lat = std::asin(d.y / len);",
+  "new": "const double lat = std::asin(d.y);",
+  "why": "direction not normalised"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#6",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*px = (lon / (2.0 * kPi) + 0.5) * widthPx;",
+  "new": "*px = (lon / kPi + 0.5) * widthPx;",
+  "why": "inverse spans 180 degrees"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#7",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*py = (0.5 - lat / kPi) * heightPx;",
+  "new": "*py = (0.5 + lat / kPi) * heightPx;",
+  "why": "inverse latitude flipped"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#8",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "*px = (lon / (2.0 * kPi) + 0.5) * widthPx;",
+  "new": "*px = (0.5 - lon / (2.0 * kPi)) * widthPx;",
+  "why": "inverse longitude mirrored"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#9",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double len = std::sqrt(d.x * d.x + d.y * d.y + d.z * d.z);",
+  "new": "const double len = std::sqrt(d.x * d.x + d.y * d.y);",
+  "why": "length without z"
+ },
+ {
+  "id": "D8-ENSCAPE-PANO-0003#10",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "tests": [
+   "extra::Sq8OutscapePanoramaSeamIsContinuous",
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double lon = ((px + 0.5) / widthPx - 0.5) * 2.0 * kPi;",
+  "new": "const double lon = ((px + 0.5) / (widthPx - 1) - 0.5) * 2.0 * kPi;",
+  "why": "W - 1 denominator (seam gap)"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0005#1",
+  "row": "D8-ENSCAPE-CAMERA-0005",
+  "tests": [
+   "extra::Sq8OutscapeVerticalFovFromAspect",
+   "extra::Sq18R1FrameEdgesCarryTheLensShiftOffsetAndKeepTheAngles"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0005#2",
+  "row": "D8-ENSCAPE-CAMERA-0005",
+  "tests": [
+   "extra::Sq8OutscapeVerticalFovFromAspect",
+   "extra::Sq18R1FrameEdgesCarryTheLensShiftOffsetAndKeepTheAngles"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) / tv + -2.0 * c.shiftY;",
+  "why": "shift y sign"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0007#1",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "tests": [
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical",
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0007#2",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "tests": [
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical",
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0007#3",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "tests": [
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical",
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.y = ry;",
+  "new": "",
+  "why": "y lost"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0007#4",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "tests": [
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical",
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0008#1",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "tests": [
+   "extra::Sq8OutscapeLensShiftMovesImageCentre",
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0008#2",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "tests": [
+   "extra::Sq8OutscapeLensShiftMovesImageCentre",
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0008#3",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "tests": [
+   "extra::Sq8OutscapeLensShiftMovesImageCentre",
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double tv = th / c.aspect;",
+  "new": "const double tv = th * c.aspect;",
+  "why": "vertical angle by multiplying the aspect"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0008#4",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "tests": [
+   "extra::Sq8OutscapeLensShiftMovesImageCentre",
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) * tv + 2.0 * c.shiftY;",
+  "why": "y scaled by tv"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#1",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#2",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#3",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign (rolled with the shift)"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#4",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) / tv + -2.0 * c.shiftY;",
+  "why": "shift y sign (rolled with the shift)"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#5",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double rx = px * cs - py * sn, ry = px * sn + py * cs;",
+  "new": "const double rx = px * cs + py * sn, ry = px * sn + py * cs;",
+  "why": "roll sign x"
+ },
+ {
+  "id": "D8-ENSCAPE-CAMERA-0013#6",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "tests": [
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre",
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "const double rx = px * cs - py * sn, ry = px * sn + py * cs;",
+  "new": "const double rx = px * cs - py * sn, ry = px * sn - py * cs;",
+  "why": "roll sign y"
+ }
+]

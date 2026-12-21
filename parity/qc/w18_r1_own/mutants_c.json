@@ -1,0 +1,507 @@
+[
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#1",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta >= outerAngle) return 0.0;",
+  "why": "edge of the outer angle (hard-cone edge)"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#2",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta < innerAngle) return 1.0;",
+  "why": "inner edge excluded"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#3",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;\n  const double t",
+  "new": "if (theta <= innerAngle) return 0.9;\n  const double t",
+  "why": "inside strength 0.9"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#4",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > outerAngle) return 0.1;",
+  "why": "outside strength 0.1"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#5",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+  "new": "const double t = (theta - innerAngle) / (outerAngle - innerAngle);",
+  "why": "reversed ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#6",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t;",
+  "why": "linear ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#7",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t;",
+  "why": "quadratic ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#8",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * (3.0 - 2.0 * t);",
+  "why": "missing t factor"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#9",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t * (2.0 - t);",
+  "why": "wrong smoothstep polynomial"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#10",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "/ (outerAngle - innerAngle);",
+  "new": "/ (outerAngle + innerAngle);",
+  "why": "ramp width is the sum"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0005#11",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > 2.0 * outerAngle) return 0.0;",
+  "why": "outer angle doubled"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#1",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta >= outerAngle) return 0.0;",
+  "why": "edge of the outer angle (hard-cone edge)"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#2",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta < innerAngle) return 1.0;",
+  "why": "inner edge excluded"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#3",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;\n  const double t",
+  "new": "if (theta <= innerAngle) return 0.9;\n  const double t",
+  "why": "inside strength 0.9"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#4",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > outerAngle) return 0.1;",
+  "why": "outside strength 0.1"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#5",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+  "new": "const double t = (theta - innerAngle) / (outerAngle - innerAngle);",
+  "why": "reversed ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#6",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t;",
+  "why": "linear ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#7",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t;",
+  "why": "quadratic ramp"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#8",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * (3.0 - 2.0 * t);",
+  "why": "missing t factor"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#9",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t * (2.0 - t);",
+  "why": "wrong smoothstep polynomial"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#10",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "/ (outerAngle - innerAngle);",
+  "new": "/ (outerAngle + innerAngle);",
+  "why": "ramp width is the sum"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0006#11",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > 2.0 * outerAngle) return 0.0;",
+  "why": "outer angle doubled"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#1",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0)",
+  "why": "strength ignored on x"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#2",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "(2.0 * texel.g - 1.0)",
+  "why": "strength ignored on y"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#3",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "2.0 * texel.b - 1.0};",
+  "new": "(2.0 * texel.b - 1.0) * strength};",
+  "why": "strength on z"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#4",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0) + strength",
+  "why": "strength added"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#5",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "(2.0 * texel.g - 1.0) / strength",
+  "why": "strength divides"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#6",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return {0.0, 0.0, 1.0};",
+  "new": "return {0.0, 0.0, 0.0};",
+  "why": "degenerate texel not flat"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#7",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (!(len > 0.0)) return",
+  "new": "if (len > 0.0) return",
+  "why": "degenerate guard inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#8",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "n.x * n.x + n.y * n.y + n.z * n.z",
+  "new": "n.x * n.x + n.y * n.y",
+  "why": "length without z"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#9",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x, n.y, n.z};",
+  "why": "not normalised"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#10",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x / len, n.y / len, n.z};",
+  "why": "z not normalised"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0010#11",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "tests": [
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(texel.r - 1.0) * strength",
+  "why": "x remap"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#1",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.04 * SafeClamp01(specular);",
+  "why": "dielectric constant 0.04"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#2",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08 * specular;",
+  "why": "specular not clamped"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#3",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08 * SafeClamp01(specular) + 0.01;",
+  "why": "offset"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#4",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d + baseColour.r * m,",
+  "why": "red dielectric not weighted"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#5",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d * (1.0 - m) - baseColour.b * m};",
+  "why": "blue metal sign"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#6",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) - baseColour.g * m,",
+  "why": "green metal sign"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#7",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d * (1.0 - m) - baseColour.r * m,",
+  "why": "red metal sign"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#8",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) + baseColour.g * (1.0 - m),",
+  "why": "green weight inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#9",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double m = SafeClamp01(metallic)",
+  "new": "const double m = 0.5 * SafeClamp01(metallic)",
+  "why": "metal halved"
+ },
+ {
+  "id": "D8-ENSCAPE-MATERIAL-0006#10",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "tests": [
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance",
+   "extra::Sq18R1MetalIgnoresTheSpecularControl"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d * (1.0 - m) + baseColour.r * m};",
+  "why": "blue from red"
+ }
+]
