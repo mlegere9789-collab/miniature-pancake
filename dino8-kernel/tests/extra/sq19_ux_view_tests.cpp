@@ -51,6 +51,22 @@ ViewCamera LookingAlongMinusX() {
   return c;
 }
 
+// Eye (0, -10, 0) looking along +y with the up direction +x (a camera rolled a quarter turn): right = forward x up = (0,1,0) x (1,0,0) = (0, 0, -1) and the
+// picture's up = right x forward = (0,0,-1) x (0,1,0) = (1, 0, 0).
+ViewCamera Rolled() {
+  ViewCamera c = Ortho();
+  c.up = Vector3d(1, 0, 0);
+  return c;
+}
+
+// Eye (0, 0, -10) looking along +z with up +y: right = (0,0,1) x (0,1,0) = (-1, 0, 0) and the picture's up = (-1,0,0) x (0,0,1) = (0, 1, 0).
+ViewCamera FromBelow() {
+  ViewCamera c = Ortho();
+  c.eye = Point3d(0, 0, -10);
+  c.up = Vector3d(0, 1, 0);
+  return c;
+}
+
 bool Same(const ViewCamera& a, const ViewCamera& b) {
   return a.eye == b.eye && a.target == b.target && a.up == b.up && a.orthographic == b.orthographic && a.fov_degrees == b.fov_degrees && a.ortho_half_height == b.ortho_half_height;
 }
@@ -99,6 +115,12 @@ D8_EXTRA_TEST(Sq19UxPanViewFollowsThePointer) {
   r = PanView(tilted, 100, 50, 400);
   Chk(r && NearP(r->eye, -1, -10, -0.5) && NearP(r->target, -1, 0, -0.5), "an up direction (0, 1, 1) gives the same pan as +z: (-1, 0, -0.5)");
   Chk(r && r->up == Vector3d(0, 1, 1) && ProjectionKept(o, *r), "the up direction and the projection are kept as they were");
+  // A camera rolled a quarter turn (up +x, right -z): a drag of 100 px right and 50 px up moves -1 x right - 0.5 x up = (0, 0, +1) + (-0.5, 0, 0).
+  r = PanView(Rolled(), 100, 50, 400);
+  Chk(r && NearP(r->eye, -0.5, -10, 1) && NearP(r->target, -0.5, 0, 1), "a camera with up +x: the drag (100, 50) moves them by (-0.5, 0, +1)");
+  // A camera looking up along +z (right -x, up +y): the drag (100, 50) moves them -1 x right - 0.5 x up = (+1, 0, 0) + (0, -0.5, 0).
+  r = PanView(FromBelow(), 100, 50, 400);
+  Chk(r && NearP(r->eye, 1, -0.5, -10) && NearP(r->target, 1, -0.5, 0), "a camera looking along +z with up +y: the drag (100, 50) moves them by (+1, -0.5, 0)");
   // No drag: the same camera. The input is never changed.
   r = PanView(o, 0, 0, 400);
   Chk(r && Same(*r, o), "no drag: the same camera");
@@ -153,6 +175,17 @@ D8_EXTRA_TEST(Sq19UxPanViewDirectionStepsTheView) {
   Chk(r && NearP(r->eye, 10, 0.4, 0) && NearP(r->target, 0, 0.4, 0), "looking along -x, Right moves +0.4 along y");
   r = PanViewDirection(LookingAlongMinusX(), PanDirection::Up, 0.1);
   Chk(r && NearP(r->eye, 10, 0, 0.4) && NearP(r->target, 0, 0, 0.4), "looking along -x, Up moves +0.4 along z");
+  // The rolled camera (right -z, up +x): Right by 0.1 moves 0.4 along -z, Up moves 0.4 along +x.
+  r = PanViewDirection(Rolled(), PanDirection::Right, 0.1);
+  Chk(r && NearP(r->eye, 0, -10, -0.4) && NearP(r->target, 0, 0, -0.4), "a camera with up +x: Right moves 0.4 along -z");
+  r = PanViewDirection(Rolled(), PanDirection::Up, 0.1);
+  Chk(r && NearP(r->eye, 0.4, -10, 0) && NearP(r->target, 0.4, 0, 0), "and Up moves 0.4 along +x");
+  r = PanViewDirection(Rolled(), PanDirection::Down, 0.1);
+  Chk(r && NearP(r->eye, -0.4, -10, 0), "and Down moves 0.4 along -x");
+  r = PanViewDirection(FromBelow(), PanDirection::Up, 0.1);
+  Chk(r && NearP(r->eye, 0, 0.4, -10) && NearP(r->target, 0, 0.4, 0), "a camera looking along +z with up +y: Up moves 0.4 along +y");
+  r = PanViewDirection(FromBelow(), PanDirection::Right, 0.1);
+  Chk(r && NearP(r->eye, -0.4, 0, -10), "and Right moves 0.4 along -x");
   // A step of 0 changes nothing; opposite steps cancel.
   r = PanViewDirection(o, PanDirection::Left, 0.0);
   Chk(r && Same(*r, o), "a fraction of 0: the same camera");
@@ -207,6 +240,13 @@ D8_EXTRA_TEST(Sq19UxViewOrbitTurnsTheEyeAboutTheTarget) {
   // From another side: looking along -x (right is +y), yaw 90 moves the eye towards the right: (10, 0, 0) -> (0, 10, 0).
   r = OrbitView(LookingAlongMinusX(), 90, 0);
   Chk(r && NearP(r->eye, 0, 10, 0), "looking along -x, yaw 90 moves the eye to (0, 10, 0), the right of that picture");
+  // The rolled camera (up +x, right -z): yaw 90 turns about +x: the eye offset (0, -10, 0) goes to (0, 0, -10), the right of that picture; pitch is checked below.
+  r = OrbitView(Rolled(), 90, 0);
+  Chk(r && NearP(r->eye, 0, 0, -10) && NearV(Vector3d(r->up), 1, 0, 0), "a camera with up +x: yaw 90 moves the eye to (0, 0, -10), the up stays +x");
+  // Pitch 90 about the right axis (0,0,-1) with the sense that raises the eye along the picture's up (+x): the eye offset (0, -10, 0) goes to (10, 0, 0) and the up
+  // direction to (0, 1, 0).
+  r = OrbitView(Rolled(), 0, 90);
+  Chk(r && NearP(r->eye, 10, 0, 0) && NearV(Vector3d(r->up), 0, 1, 0), "a camera with up +x: pitch 90 raises the eye to (10, 0, 0) and turns the up direction to +y");
   // A camera round a target that is not the origin turns about the target: eye (6, 2, 3) about (5, 2, 3) yawing 90: offset (1, 0, 0) -> (0, 1, 0).
   ViewCamera off = o;
   off.eye = Point3d(6, 2, 3);

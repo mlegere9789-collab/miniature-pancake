@@ -176,16 +176,15 @@ bool ViewUndoLog::Record(ChangeKind kind, const std::string& label) {
 }
 
 int ViewUndoLog::Undo() {
-  fresh_ = false;
   if (undo_.empty()) return 0;
+  fresh_ = false;
   redo_.push_back(undo_.back());
   undo_.pop_back();
   return redo_.back().count;
 }
 
 int ViewUndoLog::Redo() {
-  fresh_ = false;
-  if (redo_.empty()) return 0;
+  if (redo_.empty()) return 0;   // fresh_ is already false whenever there is something to redo: only an undo fills it and a record empties it
   undo_.push_back(redo_.back());
   redo_.pop_back();
   return undo_.back().count;

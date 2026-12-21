@@ -91,6 +91,19 @@ D8_EXTRA_TEST(Sq19UxMagnetPullsTheCursorOntoTheSnapPoint) {
   r = ApplyMagnet(magnet, ends, "line", curve, Point3d(4.2, 0.3, 0), 0.3);
   Chk(!r.pulled && NearP(r.cursor, 4.2, 0.3, 0), "the same pointer with radius 0.3 (below 0.36) is not pulled");
 
+  // A snap that needs a base point (tangent): circle of radius 1 about the origin, base point (5, 0, 0): the tangent points are (r^2 / d, +-r sqrt(1 - r^2 / d^2)) =
+  // (0.2, +-0.9797958971). A pointer at (0.2, 0.95, 0) is 0.0298 from the upper one.
+  SnapScene circle;
+  NurbsCurve ring;
+  ON_Arc(ON_Plane(Point3d(0, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 1, 0)), 1.0, 2.0 * 3.14159265358979323846).GetNurbForm(ring.raw());
+  circle.curves = {ring};
+  SnapSettings tan_only;
+  tan_only.SetToolKinds("t", {SnapKind::Tangent});
+  r = ApplyMagnet(magnet, tan_only, "t", circle, Point3d(0.2, 0.95, 0), 0.3, Point3d(5, 0, 0));
+  Chk(r.pulled && NearP(r.cursor, 0.2, 0.9797958971132712, 0, 1e-6) && r.hit && r.hit->kind == SnapKind::Tangent, "with a base point the tangent snap pulls the cursor onto (0.2, 0.9798)");
+  r = ApplyMagnet(magnet, tan_only, "t", circle, Point3d(0.2, 0.95, 0), 0.3);
+  Chk(!r.pulled && !r.hit && NearP(r.cursor, 0.2, 0.95, 0), "without a base point there is no tangent snap and no pull");
+
   // The setting is kept as text.
   Chk(magnet.ToText() == "snap_magnet=1\n", "the setting is written as snap_magnet=1");
   magnet.SetOn(false);
@@ -107,7 +120,7 @@ D8_EXTRA_TEST(Sq19UxMagnetPullsTheCursorOntoTheSnapPoint) {
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // D8-AUTOCAD-CENSUS-0937: typed coordinates against running snaps.
-D8_EXTRA_TEST(Sq19UxTypedCoordinatesOverrideSnaps) {
+D8_EXTRA_TEST(Sq19UxKeyboardEntryBeatsRunningSnaps) {
   const Point3d pointer(1, 1, 0), snap(5, 6, 0), typed(20, 30, 0);
   const TypedPoint by_user{typed, false}, by_script{typed, true};
 
@@ -142,7 +155,7 @@ D8_EXTRA_TEST(Sq19UxTypedCoordinatesOverrideSnaps) {
 }
 
 // D8-AUTOCAD-CENSUS-0938: keyboard entry except scripts.
-D8_EXTRA_TEST(Sq19UxTypedCoordinatesOverrideSnapsExceptInScripts) {
+D8_EXTRA_TEST(Sq19UxKeyboardEntryExceptScriptsYieldsToSnaps) {
   const Point3d pointer(1, 1, 0), snap(5, 6, 0), typed(20, 30, 0);
   const KeyboardEntryMode m = KeyboardEntryMode::KeyboardExceptScripts;
   Chk(NearP(ChooseInputPoint(m, TypedPoint{typed, false}, snap, pointer), 20, 30, 0), "typed by the user: the typed coordinates win over the snap");
@@ -204,6 +217,19 @@ D8_EXTRA_TEST(Sq19UxCombineZoomAndPanInUndo) {
   c.Redo();
   Chk(!c.Record(ChangeKind::Zoom, "z2") && c.UndoSteps().size() == 2, "after an undo and a redo a zoom does not join the restored step");
   Chk(c.Record(ChangeKind::Pan, "p"), "but the pan after it does");
+
+  ViewUndoLog d;
+  d.Record(ChangeKind::Zoom, "z1");
+  d.Record(ChangeKind::Edit, "e");
+  Chk(d.Undo() == 1 && d.UndoSteps().size() == 1, "undoing the edit leaves the zoom step");
+  Chk(!d.Record(ChangeKind::Zoom, "z2") && d.UndoSteps().size() == 2 && d.UndoSteps()[0].count == 1, "a zoom after that undo starts its own step instead of joining the older zoom");
+  ViewUndoLog n;
+  Chk(n.Undo() == 0 && n.Redo() == 0, "undo and redo with nothing there return 0");
+  n.Record(ChangeKind::Zoom, "z");
+  Chk(n.Redo() == 0 && n.Record(ChangeKind::Pan, "p") && n.UndoSteps().size() == 1, "a redo with nothing to redo does not stop the next pan from joining the zoom");
+  ViewUndoLog n2;
+  n2.Record(ChangeKind::Zoom, "z");
+  Chk(n2.Undo() == 1 && n2.Undo() == 0 && !n2.Record(ChangeKind::Pan, "p") && n2.RedoDepth() == 0, "an undo with nothing left to undo returns 0, and a later record ends the redo chain");
 
   // With combining off every change is a step; the setting is read when the change is made.
   ViewUndoLog off;
@@ -385,11 +411,21 @@ D8_EXTRA_TEST(Sq19UxViewDepthIsTheLowestVisibleLimit) {
       {3.0, 3.5, RangeClass::Above, "bottom exactly at the top limit: still in range, seen above"},
       {3.01, 4.0, RangeClass::Hidden, "wholly above the top"},
       {1.0, 0.2, RangeClass::Below, "the two elevations in the other order give the same answer as 0.2 to 1.0"},
+      {2.0, 0.5, RangeClass::Cut, "2.0 and 0.5 in the other order span the cut plane: cut"},
   };
   for (const Case& c : cases) {
     const auto got = r.Classify(c.lo, c.hi);
     Chk(got && *got == c.want, c.what);
   }
+  // Limits may coincide: top = cut is valid, and so is a range with all four equal.
+  ViewRange same_tc = r;
+  same_tc.top = 1.2;
+  Chk(same_tc.Valid() && same_tc.Classify(1.2, 1.2) == RangeClass::Cut && same_tc.Classify(1.21, 2.0) == RangeClass::Hidden && same_tc.Classify(0.5, 1.0) == RangeClass::Below,
+      "top = cut is valid: 1.2 is cut, wholly above 1.2 hidden, below it as usual");
+  ViewRange point_range;
+  point_range.top = point_range.cut = point_range.bottom = point_range.depth = 2.0;
+  Chk(point_range.Valid() && point_range.Classify(2.0, 2.0) == RangeClass::Cut && point_range.Classify(1.0, 1.99) == RangeClass::Hidden && point_range.Classify(2.01, 3.0) == RangeClass::Hidden,
+      "all four limits equal is valid: only what touches 2.0 is shown");
   // With the depth equal to the bottom there is no beyond zone: everything below the bottom is hidden.
   ViewRange flat;
   flat.top = 3.0;
