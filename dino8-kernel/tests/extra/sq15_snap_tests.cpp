@@ -1,6 +1,7 @@
 // SQ15 mesh squad: four snapping and cursor operations against closed forms. Snap to the nearest face point (D8-BLENDER-CENSUS-1790), snap to the world grid
 // (D8-BLENDER-CENSUS-1801), 3D cursor to the selection (D8-BLENDER-CENSUS-1856) and the Normal transform orientation (D8-BLENDER-CENSUS-1817).
 // Oracles are worked by hand in the comments of each test.
+#include <algorithm>
 #include <cmath>
 #include <optional>
 #include <stdexcept>
@@ -32,6 +33,31 @@ bool Hit(const std::optional<MeshFaceSnap>& h, double x, double y, double z, dou
 
 bool P(const Point3d& p, double x, double y, double z, double tol = 1e-12) { return p.DistanceTo(Point3d(x, y, z)) < tol; }
 
+// A separate way to the closest point of the triangle abc to p: the best of the three vertices, the three edge projections clamped to the edge, and, when the foot of the perpendicular on
+// the plane lies inside the triangle (barycentric coordinates all >= 0), that foot. (The code under test classifies the Voronoi regions instead.)
+Point3d ReferenceClosest(const Point3d& p, const Point3d& a, const Point3d& b, const Point3d& c) {
+  const Point3d v[3] = {a, b, c};
+  Point3d best = a;
+  double bd = p.DistanceTo(a);
+  for (int i = 0; i < 3; ++i) {
+    const Point3d s = v[i], e = v[(i + 1) % 3];
+    const Vector3d d = e - s;
+    double t = ((p - s) * d) / (d * d);
+    t = std::min(std::max(t, 0.0), 1.0);
+    const Point3d q = s + d * t;
+    if (p.DistanceTo(q) < bd) {
+      bd = p.DistanceTo(q);
+      best = q;
+    }
+  }
+  const Vector3d n = ON_CrossProduct(b - a, c - a);
+  const double nn = n * n;
+  const Point3d foot = p - n * (((p - a) * n) / nn);
+  const double wa = (ON_CrossProduct(b - foot, c - foot) * n) / nn, wb = (ON_CrossProduct(c - foot, a - foot) * n) / nn, wc = (ON_CrossProduct(a - foot, b - foot) * n) / nn;
+  if (wa >= 0 && wb >= 0 && wc >= 0 && p.DistanceTo(foot) < bd) best = foot;
+  return best;
+}
+
 }  // namespace
 
 // Snap to the nearest point of the faces. Fixture: triangle T0 (0,0,0) (2,0,0) (0,2,0) as face 0 and T1 (10,0,0) (12,0,0) (10,2,0) as face 1. Hand derivation:
@@ -56,6 +82,26 @@ D8_EXTRA_TEST(Sq15SnapToNearestFacePointIsTheClosestPointOfTheFaces) {
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(-1, 3, 0), 2.0), 0, 2, 0, std::sqrt(2.0), 0), "cursor beyond the corner (0,2,0): that vertex, distance sqrt 2");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, -1, 2), 3.0), 0.5, 0, 0, std::sqrt(5.0), 0), "cursor above and below the edge y = 0: foot (0.5, 0, 0), distance sqrt 5");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0, 3.5, 0), 2.0), 0, 2, 0, 1.5, 0) && Hit(SnapToNearestOnMeshFaces(m, Point3d(-0.5, 2.5, 1), 2.0), 0, 2, 0, std::sqrt(1.5), 0), "beyond the corner (0,2,0) along the edge x = 0: the corner at 1.5; off to the side and up: sqrt 1.5");
+  {
+    // two skewed triangles in space against the reference closest point over a lattice of 6 x 6 x 3 cursors each.
+    const Point3d tri[2][3] = {{Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(1, 3, 0)}, {Point3d(1, 0, 0), Point3d(0, 2, 1), Point3d(-1, -1, 2)}};
+    int checked = 0, wrong = 0;
+    for (const auto& t : tri) {
+      Mesh one;
+      for (const Point3d& q : t) one.raw().m_V.Append(ON_3fPoint(float(q.x), float(q.y), float(q.z)));
+      AddTri(one, 0, 1, 2);
+      for (int i = 0; i < 6; ++i)
+        for (int j = 0; j < 6; ++j)
+          for (int k = 0; k < 3; ++k) {
+            const Point3d cur(-2.0 + 1.1 * i, -2.0 + 1.0 * j, -1.0 + 1.3 * k);
+            const Point3d ref = ReferenceClosest(cur, t[0], t[1], t[2]);
+            const auto hit = SnapToNearestOnMeshFaces(one, cur, 1e9);
+            ++checked;
+            if (!hit || hit->point.DistanceTo(ref) > 1e-5 || std::abs(hit->distance - cur.DistanceTo(ref)) > 1e-5) ++wrong;
+          }
+    }
+    d8test::Check(checked == 216 && wrong == 0, W("216 cursors around two skewed triangles agree with the reference closest point (vertex, edge, interior regions): %.0f wrong", wrong));
+  }
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(9, 0.5, 1), 2.0), 10, 0.5, 0, std::sqrt(2.0), 1), "the nearer of two faces wins: face 1 at (10, 0.5, 0)");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 3.0), 0.5, 0.5, 0, 3.0, 0) && !SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 2.999), "the radius is inclusive: 3.0 hits at distance 3, 2.999 does not");
   d8test::Check(!SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), -1.0) && !SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), std::nan("")) && !SnapToNearestOnMeshFaces(Mesh(), Point3d(0, 0, 0), 5.0),
