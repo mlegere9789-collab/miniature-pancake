@@ -18,7 +18,8 @@
 //     counts finds what it counted: the test counts them in the decoded file;
 //  e4 the extreme values survive exactly: a bulge of -1, a knot of 1e-7 and 1e+10, a weight of 0.5, an angle of 359.99999999999994, doubles that need 17 digits (read back
 //     as the same double in the binary file), an int32 91 of -2147483648 and 2147483647, the flags 70 = 32767;
-//  e5 an entity with a value outside the type of one of its codes (a bulge of text, a vertex count of 3000000000) is refused and the target file is not created;
+//  e5 an entity with a value outside the type of one of its codes (a bulge of text, a vertex count of 3000000000, 40000 for an int16, nan, inf, a duplicate handle, group code 1072, a NUL
+//     inside a text in a binary file) is refused and the target file is not created; the ASCII file has the codes right-aligned in three columns and CR LF line ends;
 //  e6 the records of the file are in the order of the sample (13 kinds, SEQEND after its VERTEX records).
 // ============================================================================================================================================
 #include <cmath>
@@ -234,5 +235,21 @@ D8_EXTRA_TEST(Sq16InteropDxfEntityRecordsRoundTrip) {
     Check(refused({{0, "LINE"}, {10, "1,5"}}), "e5: a coordinate with a decimal comma is refused");
     Check(refused({{0, "SPLINE"}, {71, "70000"}}), "e5: a spline degree beyond int16 is refused");
     Check(!refused({{0, "LWPOLYLINE"}, {90, "2147483647"}, {70, "32767"}, {42, "-1"}}), "e5 control: the largest int32, int16 and a bulge of -1 are accepted");
+    Check(refused({{0, "SPLINE"}, {71, "40000"}}) && refused({{0, "SPLINE"}, {71, "-32769"}}), "e5: 40000 and -32769 are outside int16 too (the limit is 32767, not 65535)");
+    Check(refused({{0, "LINE"}, {10, "nan"}}) && refused({{0, "LINE"}, {10, "inf"}}) && refused({{0, "LINE"}, {10, ""}}), "e5: a coordinate that is nan, inf or empty is refused");
+    Check(refused({{0, "LINE"}, {5, "A1"}, {0, "LINE"}, {5, "A1"}}) && !refused({{0, "LINE"}, {5, "A1"}, {0, "LINE"}, {5, "A2"}}), "e5: two entities with one handle are refused, two handles are fine");
+    Check(!refused({{0, "LINE"}, {1001, "APP"}, {1071, "5"}}) && refused({{0, "LINE"}, {1072, "5"}}) && refused({{0, "LINE"}, {-1, "5"}}), "e5: group code 1071 is the last that exists; 1072 and -1 are refused");
+    {
+      const std::string path = sq14d::TempPath("ent_nul.dxf");
+      std::remove(path.c_str());
+      dxf::WriteOptions o;
+      o.binary = true;
+      Check(dxf::Write(path, FileOf("AC1015", {{0, "LINE"}, {8, std::string("a\0b", 3)}}), o) == Result::Failed, "e5: a text with a NUL inside cannot be written to a binary file (the NUL ends the text)");
+      std::remove(path.c_str());
+      Check(dxf::Write(path, FileOf("AC1015", {{0, "LINE"}, {8, "0"}, {62, "7"}})) == Result::Ok, "e5: the ASCII file is written");
+      const std::string bytes = sq14d::ReadBytes(path);
+      std::remove(path.c_str());
+      Check(bytes.find("  0\r\nLINE\r\n  8\r\n0\r\n 62\r\n7\r\n") != std::string::npos, "e5: ASCII codes are right-aligned in three columns, the value is on the next line, lines end in CR LF");
+    }
   }
 }
