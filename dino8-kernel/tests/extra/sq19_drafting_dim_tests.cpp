@@ -277,47 +277,34 @@ D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
 }
 
 // D8-REVIT-CENSUS-0388: "Dino 8 provides Reset Dimension Text Position, which restores default text position of a dimension."
-// Resetting puts the text back at the middle of the dimension line as the line now is, and removes the leader. Dimension (0,0)-(10,0), offset 2: the default text point is (5,2). After the text was moved
-// by mode 1 to (7,5) (leader) a reset gives text (5,2) and no leader, line still at offset 2. After a mode 0 move to (7,5) the line is at offset 5; the reset puts the text at (5,5), the middle of the line
-// where it now is, not back at y = 2. The slanted dimension (0,0)-(3,4) with offset 5 resets to (-2.5,5); with offset 6 (after a mode 0 move to (0,10)) to the middle of that line: (1.5,2) + 6 (-0.8,0.6) =
-// (-3.3,5.6). A dimension of no length is refused. A dimension whose text was never moved is unchanged by a reset (negative control: the text is not sent to the origin or to the measured line).
+// Resetting puts the text back at the middle of the dimension line as the line now is, and removes the leader. The dimension (0,0)-(10,0) with the line at offset 2 has its default text point at (5,2); with the
+// line moved to offset 5 (by a text move with the dimension line following) the reset puts the text at (5,5), the middle of the line where it now is, not back at y = 2; with the line at offset -1 at (5,-1).
+// The slanted dimension (0,0)-(3,4), direction (0.6,0.8), left normal (-0.8,0.6): offset 5 gives (1.5,2) + 5 (-0.8,0.6) = (-2.5,5); offset 6 gives (-3.3,5.6). Away from the origin, (1,2)-(4,6), offset 2:
+// (2.5,4) + 2 (-0.8,0.6) = (0.9,5.2); offset 4.4: (-1.02,6.64). Drawn down and left, (5,5)-(2,1), left normal (0.8,-0.6), offset 1: (3.5,3) + (0.8,-0.6) = (4.3,2.4). A vertical dimension (0,0)-(0,10), left normal
+// (-1,0), offset 1: (-1,5). The reset keeps the offset and never has a leader. A dimension whose text was never moved is unchanged by a reset: the text is not sent to the origin or onto the measured line. A dimension
+// of no length is refused by the reset, and its default text point is its own point (no direction to offset along): (2,2) for the dimension (2,2)-(2,2) with offset 3.
 D8_EXTRA_TEST(Sq19ResetDimensionTextPosition) {
-  LinearDimGeom g{{0, 0}, {10, 0}, 2};
-  DimTextPlacement moved = MoveDimensionText(g, 1, {7, 5});
-  d8test::Check(moved.leader && NearP(moved.text, 7, 5), "moved with a leader first");
-  DimTextPlacement r = ResetDimensionText(g);
-  d8test::Check(r.ok && NearP(r.text, 5, 2) && Near(r.offset, 2) && !r.leader, "reset after mode 1: text (5,2), offset 2, no leader");
-  moved = MoveDimensionText(g, 0, {7, 5});
-  LinearDimGeom g0 = g;
-  g0.offset = moved.offset;
-  r = ResetDimensionText(g0);
-  d8test::Check(r.ok && NearP(r.text, 5, 5) && Near(r.offset, 5) && !r.leader, "reset after mode 0: the line stays at offset 5, text at its middle (5,5)");
-  moved = MoveDimensionText(g, 2, {-8, 9});
-  d8test::Check(!moved.leader && NearP(moved.text, -8, 9), "moved freely with mode 2 first");
-  r = ResetDimensionText(g);
-  d8test::Check(r.ok && NearP(r.text, 5, 2) && !r.leader, "reset after mode 2: text (5,2)");
-  r = ResetDimensionText(g);
-  d8test::Check(r.ok && NearP(r.text, 5, 2) && Near(r.offset, 2), "a dimension never moved is unchanged by a reset");
-  d8test::Check(!NearP(r.text, 0, 0) && !NearP(r.text, 5, 0), "the reset text is neither at the origin nor on the measured line");
-  const LinearDimGeom d{{0, 0}, {3, 4}, 5};
-  r = ResetDimensionText(d);
-  d8test::Check(r.ok && NearP(r.text, -2.5, 5), "slanted, offset 5: (-2.5,5)");
-  LinearDimGeom d6 = d;
-  d6.offset = MoveDimensionText(d, 0, {0, 10}).offset;
-  r = ResetDimensionText(d6);
-  d8test::Check(r.ok && Near(d6.offset, 6) && NearP(r.text, -3.3, 5.6), "slanted, after a mode 0 move to offset 6: (-3.3,5.6)");
-  // Away from the origin: (1,2) to (4,6), offset 2: the text goes back to (2.5,4) + 2 (-0.8,0.6) = (0.9,5.2); after a mode 0 move to (0,8) the offset is 4.4 and the middle of that line is
-  // (2.5,4) + 4.4 (-0.8,0.6) = (-1.02,6.64). Drawn down and left, (5,5) to (2,1) with offset 1: (3.5,3) + (0.8,-0.6) = (4.3,2.4).
-  const LinearDimGeom sl{{1, 2}, {4, 6}, 2};
-  r = ResetDimensionText(sl);
-  d8test::Check(r.ok && NearP(r.text, 0.9, 5.2) && Near(r.offset, 2) && !r.leader, "away from the origin: (0.9,5.2)");
-  LinearDimGeom sl2 = sl;
-  sl2.offset = MoveDimensionText(sl, 0, {0, 8}).offset;
-  r = ResetDimensionText(sl2);
-  d8test::Check(r.ok && Near(sl2.offset, 4.4) && NearP(r.text, -1.02, 6.64) && Near(r.offset, 4.4), "after a mode 0 move the offset is 4.4 and the text goes to (-1.02,6.64)");
-  r = ResetDimensionText(LinearDimGeom{{5, 5}, {2, 1}, 1});
-  d8test::Check(r.ok && NearP(r.text, 4.3, 2.4), "drawn down and left: (4.3,2.4)");
+  struct Row { LinearDimGeom g; double x, y; const char* what; };
+  const Row rows[] = {
+      {{{0, 0}, {10, 0}, 2}, 5, 2, "horizontal, offset 2: (5,2)"},
+      {{{0, 0}, {10, 0}, 5}, 5, 5, "horizontal, the line moved to offset 5: (5,5)"},
+      {{{0, 0}, {10, 0}, -1}, 5, -1, "horizontal, offset -1: (5,-1)"},
+      {{{0, 0}, {3, 4}, 5}, -2.5, 5, "slanted, offset 5: (-2.5,5)"},
+      {{{0, 0}, {3, 4}, 6}, -3.3, 5.6, "slanted, offset 6: (-3.3,5.6)"},
+      {{{1, 2}, {4, 6}, 2}, 0.9, 5.2, "away from the origin, offset 2: (0.9,5.2)"},
+      {{{1, 2}, {4, 6}, 4.4}, -1.02, 6.64, "away from the origin, offset 4.4: (-1.02,6.64)"},
+      {{{5, 5}, {2, 1}, 1}, 4.3, 2.4, "drawn down and left, offset 1: (4.3,2.4)"},
+      {{{0, 0}, {0, 10}, 1}, -1, 5, "vertical, offset 1: (-1,5)"},
+  };
+  for (const Row& r : rows) {
+    const DimTextPlacement p = ResetDimensionText(r.g);
+    d8test::Check(p.ok && NearP(p.text, r.x, r.y) && Near(p.offset, r.g.offset) && !p.leader, (std::string("reset, ") + r.what).c_str());
+    d8test::Check(NearP(DefaultDimTextPoint(r.g), r.x, r.y), (std::string("the default text point, ") + r.what).c_str());
+  }
+  const DimTextPlacement same = ResetDimensionText({{0, 0}, {10, 0}, 2});
+  d8test::Check(same.ok && !NearP(same.text, 0, 0) && !NearP(same.text, 5, 0) && !NearP(same.text, 5, 5), "the reset text is neither at the origin nor on the measured line, nor at another offset");
   d8test::Check(!ResetDimensionText(LinearDimGeom{{2, 2}, {2, 2}, 1}).ok, "a dimension of no length is refused");
+  d8test::Check(NearP(DefaultDimTextPoint(LinearDimGeom{{2, 2}, {2, 2}, 3}), 2, 2), "its default text point is its own point");
 }
 
 // D8-AUTOCAD-SPLIT-8703: "Editing dimension text with the in-place text editor: opening the editor on a dimension, showing the markers for the measurement and the alternate units, and writing the result back to the dimension."

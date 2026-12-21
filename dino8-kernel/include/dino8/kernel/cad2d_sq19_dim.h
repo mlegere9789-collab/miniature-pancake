@@ -134,9 +134,10 @@ struct DimTextPlacement {
 };
 
 inline P2 DefaultDimTextPoint(const LinearDimGeom& g) {
+  const P2 mid{(g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2};
   const double len = Dist(g.a, g.b);
-  const double nx = len > 0 ? -(g.b.y - g.a.y) / len : 0, ny = len > 0 ? (g.b.x - g.a.x) / len : 0;
-  return {(g.a.x + g.b.x) / 2 + g.offset * nx, (g.a.y + g.b.y) / 2 + g.offset * ny};
+  if (!(len > 0)) return mid;
+  return {mid.x - g.offset * (g.b.y - g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};
 }
 
 // Moves the text to `to`. DIMTMOVE 0: the dimension line goes with the text, to the side of the measured line on which the text now is (the new offset is the
