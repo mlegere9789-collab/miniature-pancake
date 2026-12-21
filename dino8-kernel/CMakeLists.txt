@@ -186,6 +186,12 @@ add_library(dino8_kernel STATIC
   src/ux_search.cpp
   src/ux_sq16.cpp
   src/ux_overlay.cpp
+  src/link_paths.cpp
+  src/point_text.cpp
+  src/dxf_handles.cpp
+  src/property_sheet.cpp
+  src/dxf_layers.cpp
+  src/ifc_export_filter.cpp
 )
 
 # windows.h (pulled in by opennurbs.h) defines min/max macros that break
