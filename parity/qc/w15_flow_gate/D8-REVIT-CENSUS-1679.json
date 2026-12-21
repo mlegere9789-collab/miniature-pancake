@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq17Flow.cpp"
  ],
- "commit": "e1d28de7d8750dbb81ce8a6635dcd59d1cae9803",
+ "commit": "65fa1954ad48cac555c430b287b6504eebe435dd",
  "seed": "1",
  "executed_line_count": 12,
  "candidate_mutants": 57,
  "baseline": {
   "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded": {
-   "seconds": 0.01,
-   "checks_ok": 96,
+   "seconds": 0.02,
+   "checks_ok": 99,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 17,
- "killed": 14,
- "survived": 3,
+ "killed": 15,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8235,
+ "kill_rate": 0.8824,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -50,15 +50,6 @@
    "mutated": "      Vector3d a = c.Vec(0, Vector3d(1, 0, 0)), b = c.Vec(1, Vector3d(0, -1, 0)), n = c.Vec(2, Vector3d(0, 0, 1));",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
-   "line": 123,
-   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (!(a.Length() > 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
-   "mutated": "      if (!(a.Length() >= 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
-   "operator": "relational",
-   "desc": "> -> >="
   }
  ],
  "kills": [
@@ -160,6 +151,18 @@
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 123,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(a.Length() > 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
+   "mutated": "      if (!(a.Length() >= 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle About Axis A with a projection of exactly 1e-12 is flagged, no output",
+   "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
    "line": 125,
    "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (sine == 0) sine = 0.0;  // -0 would turn a half turn into -pi",
@@ -244,8 +247,8 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -271,16 +274,16 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq17Flow.cpp :: dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 14,
-   "survived": 3,
+   "killed": 15,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 75.8,
-  "per_mutant_wall": 4.5,
-  "per_mutant_worker_mean": 4.5,
-  "build_mean": 4.4,
+  "wall_total": 97.0,
+  "per_mutant_wall": 5.7,
+  "per_mutant_worker_mean": 5.7,
+  "build_mean": 5.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -297,12 +300,12 @@
    "desc": "1 -> 2",
    "original": "      Vector3d a = c.Vec(0, Vector3d(1, 0, 0)), b = c.Vec(1, Vector3d(0, 1, 0)), n = c.Vec(2, Vector3d(0, 0, 1));",
    "mutated": "      Vector3d a = c.Vec(0, Vector3d(1, 0, 0)), b = c.Vec(1, Vector3d(0, 2, 0)), n = c.Vec(2, Vector3d(0, 0, 1));",
-   "build_seconds": 5.61,
+   "build_seconds": 6.43,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.63
+   "seconds": 6.47
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -312,12 +315,12 @@
    "desc": "insert unary minus before 1",
    "original": "      Vector3d a = c.Vec(0, Vector3d(1, 0, 0)), b = c.Vec(1, Vector3d(0, 1, 0)), n = c.Vec(2, Vector3d(0, 0, 1));",
    "mutated": "      Vector3d a = c.Vec(0, Vector3d(1, 0, 0)), b = c.Vec(1, Vector3d(0, -1, 0)), n = c.Vec(2, Vector3d(0, 0, 1));",
-   "build_seconds": 4.55,
+   "build_seconds": 5.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 4.58
+   "test_seconds": 0.02,
+   "seconds": 5.83
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -327,13 +330,13 @@
    "desc": "> -> <",
    "original": "      if (!(n.Length() > 1e-12)) { c.Fail(\"The axis must not be the zero vector\"); return; }",
    "mutated": "      if (!(n.Length() < 1e-12)) { c.Fail(\"The axis must not be the zero vector\"); return; }",
-   "build_seconds": 4.45,
+   "build_seconds": 6.34,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
    "test_seconds": 0.01,
-   "seconds": 4.48
+   "seconds": 6.36
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -343,13 +346,13 @@
    "desc": "remove !",
    "original": "      if (!(n.Length() > 1e-12)) { c.Fail(\"The axis must not be the zero vector\"); return; }",
    "mutated": "      if ((n.Length() > 1e-12)) { c.Fail(\"The axis must not be the zero vector\"); return; }",
-   "build_seconds": 5.3,
+   "build_seconds": 6.39,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
-   "test_seconds": 0.01,
-   "seconds": 5.32
+   "test_seconds": 0.02,
+   "seconds": 6.44
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -359,13 +362,13 @@
    "desc": "delete statement",
    "original": "      n.Unitize();",
    "mutated": "      ;",
-   "build_seconds": 4.28,
+   "build_seconds": 6.39,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about (1,1,1) [solved]: 2.094395 rad (got 0.785398)",
-   "test_seconds": 0.02,
-   "seconds": 4.32
+   "test_seconds": 0.01,
+   "seconds": 6.42
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -375,13 +378,13 @@
    "desc": "* -> /",
    "original": "      a = a - n * ON_DotProduct(a, n);",
    "mutated": "      a = a - n / ON_DotProduct(a, n);",
-   "build_seconds": 4.45,
+   "build_seconds": 5.79,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
    "test_seconds": 0.01,
-   "seconds": 4.48
+   "seconds": 5.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -391,13 +394,13 @@
    "desc": "delete statement",
    "original": "      a = a - n * ON_DotProduct(a, n);",
    "mutated": "      ;",
-   "build_seconds": 3.71,
+   "build_seconds": 6.06,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis A along the axis is flagged, no output",
    "test_seconds": 0.01,
-   "seconds": 3.74
+   "seconds": 6.08
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -407,13 +410,13 @@
    "desc": "* -> /",
    "original": "      b = b - n * ON_DotProduct(b, n);",
    "mutated": "      b = b - n / ON_DotProduct(b, n);",
-   "build_seconds": 4.56,
+   "build_seconds": 5.39,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
    "test_seconds": 0.01,
-   "seconds": 4.58
+   "seconds": 5.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -423,13 +426,13 @@
    "desc": "delete statement",
    "original": "      b = b - n * ON_DotProduct(b, n);",
    "mutated": "      ;",
-   "build_seconds": 4.49,
+   "build_seconds": 5.53,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis B along the axis is flagged, no output",
-   "test_seconds": 0.01,
-   "seconds": 4.53
+   "test_seconds": 0.02,
+   "seconds": 5.57
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -439,13 +442,13 @@
    "desc": "remove !",
    "original": "      if (!(a.Length() > 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
    "mutated": "      if ((a.Length() > 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
-   "build_seconds": 4.06,
+   "build_seconds": 5.54,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
    "test_seconds": 0.01,
-   "seconds": 4.08
+   "seconds": 5.57
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -455,12 +458,13 @@
    "desc": "> -> >=",
    "original": "      if (!(a.Length() > 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
    "mutated": "      if (!(a.Length() >= 1e-12) || !(b.Length() > 1e-12)) { c.Fail(\"A vector along the axis has no direction in the plane perpendicular to it\"); return; }",
-   "build_seconds": 4.87,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 5.57,
+   "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle About Axis A with a projection of exactly 1e-12 is flagged, no output",
    "test_seconds": 0.01,
-   "seconds": 4.91
+   "seconds": 5.61
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -470,13 +474,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      if (sine == 0) sine = 0.0;  // -0 would turn a half turn into -pi",
    "mutated": "      if (sine == 0) sine = 1.0;  // -0 would turn a half turn into -pi",
-   "build_seconds": 4.1,
+   "build_seconds": 5.55,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to -X about Z (a half turn is +pi) [solved]: 3.141593 rad (got 2.356194)",
-   "test_seconds": 0.01,
-   "seconds": 4.14
+   "test_seconds": 0.02,
+   "seconds": 5.59
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -486,13 +490,13 @@
    "desc": "== -> !=",
    "original": "      if (sine == 0) sine = 0.0;  // -0 would turn a half turn into -pi",
    "mutated": "      if (sine != 0) sine = 0.0;  // -0 would turn a half turn into -pi",
-   "build_seconds": 4.24,
+   "build_seconds": 5.78,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got 0.000000)",
    "test_seconds": 0.01,
-   "seconds": 4.27
+   "seconds": 5.81
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -502,13 +506,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Number(ang));",
    "mutated": "      c.Out(1, Value::Number(ang));",
-   "build_seconds": 3.96,
+   "build_seconds": 4.62,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
-   "test_seconds": 0.01,
-   "seconds": 3.99
+   "test_seconds": 0.02,
+   "seconds": 4.66
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -518,13 +522,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Number(ang));",
    "mutated": "      ;",
-   "build_seconds": 4.3,
+   "build_seconds": 4.97,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 1.570796 rad (got nan)",
-   "test_seconds": 0.02,
-   "seconds": 4.34
+   "test_seconds": 0.01,
+   "seconds": 5.0
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -534,13 +538,13 @@
    "desc": "delete statement",
    "original": "      c.Out(1, Value::Number(ang * 180.0 / kPi));",
    "mutated": "      ;",
-   "build_seconds": 4.23,
+   "build_seconds": 5.18,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 90.000000 degrees (got nan)",
    "test_seconds": 0.01,
-   "seconds": 4.25
+   "seconds": 5.21
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -550,13 +554,13 @@
    "desc": "insert unary minus before 180.0",
    "original": "      c.Out(1, Value::Number(ang * 180.0 / kPi));",
    "mutated": "      c.Out(1, Value::Number(ang * -180.0 / kPi));",
-   "build_seconds": 4.17,
+   "build_seconds": 5.17,
    "killed_by": "extra::Sq17FlowAngleAboutAxisIsSignedAndRightHanded",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Angle About Axis X to Y about Z [solved]: 90.000000 degrees (got -90.000000)",
    "test_seconds": 0.01,
-   "seconds": 4.2
+   "seconds": 5.19
   }
  ]
 }
