@@ -130,6 +130,19 @@ D8_EXTRA_TEST(Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide) {
     const Brep far = Brep::BoxWelded(10, 20, 30, 14, 23, 32);
     const auto g = dino8::kernel::SplitBrepByPlane(far, Vector3d(1, 0, 0), 11.0);
     d8test::Check(std::abs(PolyVolume(g.first) - 18.0) < 1e-9 && std::abs(PolyVolume(g.second) - 6.0) < 1e-9 && Closed(g.first) && Closed(g.second), "box [10,14] x [20,23] x [30,32] cut by x = 11: 18 on the +x side and 6 on the other");
+    // a long solid: the cutting tool has to engulf all of it, however far it reaches from the plane: [0, 100] x [0, 1] x [0, 1] cut by z = 0.5 gives two halves of 50, and cut by x = 90 gives
+    // 90 and 10 (the plane is far from the origin and from one end).
+    const Brep rod = Brep::BoxWelded(0, 0, 0, 100, 1, 1);
+    const auto r1 = dino8::kernel::SplitBrepByPlane(rod, Vector3d(0, 0, 1), 0.5);
+    const auto r2 = dino8::kernel::SplitBrepByPlane(rod, Vector3d(1, 0, 0), 90.0);
+    d8test::Check(std::abs(PolyVolume(r1.first) - 50.0) < 1e-9 && std::abs(PolyVolume(r1.second) - 50.0) < 1e-9 && std::abs(PolyVolume(r2.first) - 10.0) < 1e-9 && std::abs(PolyVolume(r2.second) - 90.0) < 1e-9 && Closed(r1.first) && Closed(r2.second),
+                  "a rod [0,100] x [0,1] x [0,1]: z = 0.5 gives 50 and 50, x = 90 gives 10 (the +x side) and 90 (the tool must reach the far end)");
+    // the same along y and z: [0, 1] x [0, 100] x [0, 1] cut by y = 70 and [0, 1] x [0, 1] x [0, 100] cut by z = 10.
+    const Brep rod_y = Brep::BoxWelded(0, 0, 0, 1, 100, 1), rod_z = Brep::BoxWelded(0, 0, 0, 1, 1, 100);
+    const auto r3 = dino8::kernel::SplitBrepByPlane(rod_y, Vector3d(0, 1, 0), 70.0);
+    const auto r4 = dino8::kernel::SplitBrepByPlane(rod_z, Vector3d(0, 0, 1), 10.0);
+    d8test::Check(std::abs(PolyVolume(r3.first) - 30.0) < 1e-9 && std::abs(PolyVolume(r3.second) - 70.0) < 1e-9 && std::abs(PolyVolume(r4.first) - 90.0) < 1e-9 && std::abs(PolyVolume(r4.second) - 10.0) < 1e-9,
+                  "rods along y and z: y = 70 gives 30 and 70, z = 10 gives 90 and 10");
     // the planar route and the general route agree on the same cut of a box (the general engine is reached through a cylinder only; here the two halves of a box by two parallel planes add up).
     const auto top = dino8::kernel::SplitBrepByPlane(box, Vector3d(0, 0, 1), 1.5);
     const auto bottom = dino8::kernel::SplitBrepByPlane(top.second, Vector3d(0, 0, 1), 0.5);
