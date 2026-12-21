@@ -6,6 +6,7 @@
 //  * JournalsToDelete: the clean-up rules that pick old journal files for deletion;
 //  * PerpendicularGuide: the guide line through the cursor at right angles to an edge;
 //  * ZoomToBorder: the plan view that fills the window with a rectangle dragged on the screen;
+//  * LayoutColumns: how many columns of at least a given width fit a panel, and how wide each one is;
 //  * LineWeight: how thick the lines of the interface are drawn, as a percentage that works together with the interface scale.
 
 #include <optional>
@@ -85,6 +86,18 @@ struct ScreenRect { double x0, y0, x1, y1; };   // pixels, y downwards; the corn
 // limiting direction: both half sizes are divided by f. The window shows the view's width over window_w pixels across (x to the right, y up on screen
 // means world y up). Nullopt for a window or border of zero or negative size, a view with a half size not above 0, or non-finite input.
 std::optional<PlanView> ZoomToBorder(const PlanView& view, double window_w, double window_h, ScreenRect border);
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+struct ColumnLayoutResult {
+  std::vector<int> widths;   // pixels, left to right
+  bool too_narrow = false;   // the panel is narrower than one column of the minimum width: the single column is made as wide as the panel allows
+};
+// The columns of a panel `panel_width` pixels wide with `padding` pixels at its left and right and `gap` pixels between columns: n is the largest count of
+// columns of at least `min_column` pixels that fit (at least 1): n x min_column + (n - 1) x gap <= panel_width - 2 x padding. The columns fill the space
+// exactly: their widths and the gaps add up to panel_width - 2 x padding, the widths differ by at most 1 pixel and the wider ones come first. When even one
+// column of the minimum does not fit, there is one column as wide as the space (too_narrow). Empty widths for a panel width, minimum column width, gap or
+// padding that is not valid (panel width and minimum above 0, gap and padding 0 or more) or a panel with no room inside its padding.
+ColumnLayoutResult LayoutColumns(int panel_width, int min_column, int gap, int padding);
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 class LineWeight {

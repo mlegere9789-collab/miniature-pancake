@@ -147,6 +147,23 @@ std::optional<PlanView> ZoomToBorder(const PlanView& view, double window_w, doub
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
+ColumnLayoutResult LayoutColumns(int panel_width, int min_column, int gap, int padding) {
+  ColumnLayoutResult r;
+  if (panel_width <= 0 || min_column <= 0 || gap < 0 || padding < 0) return r;
+  const long long space = static_cast<long long>(panel_width) - 2LL * padding;
+  if (space <= 0) return r;
+  long long n = (space + gap) / (static_cast<long long>(min_column) + gap);
+  if (n < 1) {
+    r.too_narrow = true;
+    n = 1;
+  }
+  const long long total = space - static_cast<long long>(gap) * (n - 1);
+  const long long base = total / n, extra = total % n;
+  for (long long i = 0; i < n; ++i) r.widths.push_back(static_cast<int>(base + (i < extra ? 1 : 0)));
+  return r;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
 bool LineWeight::SetPercent(int p) {
   if (p < kMinPercent || p > kMaxPercent) return false;
   percent_ = p;

@@ -115,7 +115,7 @@ D8_EXTRA_TEST(Sq14UxRecentFilesCountModel) {
   u.Add("keep");
   d8test::Check(!RecentFileList::FromText("recent=a\n", u) && !RecentFileList::FromText("recent_capacity=51\nrecent=a\n", u) && !RecentFileList::FromText("recent_capacity=-1\n", u) && !RecentFileList::FromText("recent_capacity=abc\n", u) && u.Entries() == Strings({"keep"}) && u.Capacity() == 10, "saved text without a valid capacity (missing, 51, -1, not a number) is refused and leaves the list as it was");
   RecentFileList v;
-  d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=a\nrecent=b\nrecent=a\nrecent=c\n", v) && v.Entries() == Strings({"a", "b"}) && v.Capacity() == 2 && RecentFileList::FromText("recent_capacity=0\nrecent=a\n", v) && v.Entries().empty() && RecentFileList::FromText("recent_capacity=50\n", v) && v.Capacity() == 50, "reading text with more files than the capacity or a repeat keeps the first ones without repeats; capacities 0 and 50 are accepted");
+  d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=a\nrecent=b\nrecent=a\nrecent=c\n", v) && v.Entries() == Strings({"a", "b"}) && v.Capacity() == 2 && RecentFileList::FromText("recent_capacity=3\nrecent=a\nrecent=b\nrecent=a\nrecent=c\nrecent=d\n", v) && v.Entries() == Strings({"a", "b", "c"}) && RecentFileList::FromText("recent_capacity=0\nrecent=a\n", v) && v.Entries().empty() && RecentFileList::FromText("recent_capacity=50\n", v) && v.Capacity() == 50, "reading text with more files than the capacity or a repeat keeps the first ones without repeats; capacities 0 and 50 are accepted");
   d8test::Check(r.SetCapacity(2) && r.Entries() == Strings({"f12", "f11"}) && !r.SetCapacity(51) && !r.SetCapacity(-1) && r.Capacity() == 2 && r.SetCapacity(0) && r.Entries().empty() && r.SetCapacity(50) && r.Capacity() == 50, "lowering to 2 drops the oldest at once, 51 and -1 are refused, 0 and 50 are allowed");
 }
 
@@ -216,6 +216,8 @@ D8_EXTRA_TEST(Sq14UxSaveKeepsPreviousVersion) {
   SafeSave(path, "three", 2);
   SafeSave(path, "four", 2);
   d8test::Check(ReadFile(path) == Saved("four") && ReadFile(path + ".v1") == Saved("three") && ReadFile(path + ".v2") == Saved("two") && !fs::exists(path + ".v3"), "keeping 2 backups after four saves: file = four, .v1 = three, .v2 = two (one has gone)");
+  const Recovered good = RecoverFile(path);
+  d8test::Check(good.found && good.content == "four" && good.source == "file", "with the file intact, recovery returns the file itself (source file), not a backup");
   // A damaged current file is not kept as a backup.
   clean();
   SafeSave(path, "good1", 2);
@@ -252,6 +254,9 @@ D8_EXTRA_TEST(Sq14UxJournalRecordsActions) {
   WriteFile(path, text.substr(0, text.size() - 4));
   c = EditJournal(path).Read();
   d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "with the last record cut short the first three actions read and the damage is reported");
+  WriteFile(path, text.substr(0, text.size() - 1));
+  c = EditJournal(path).Read();
+  d8test::Check(c.header_ok && c.damaged_tail && c.entries == Strings({"move wall 3", "", "two\nlines"}), "a last record that is complete but lacks its line end is cut off too: three actions read, damage reported");
   std::string flipped = text;
   const size_t at = flipped.find("two\nlines");
   flipped[at] = 'T';
@@ -277,6 +282,10 @@ D8_EXTRA_TEST(Sq14UxJournalRecordsActions) {
   k.Append("a2");
   SessionRecovery s = RecoverSession(docpath, path);
   d8test::Check(s.found && s.base == doc && s.edits == Strings({"a1", "a2"}) && s.offer && !s.journal_stale, "at the next start the document and its two recorded actions are offered");
+  k.Begin(doc);
+  s = RecoverSession(docpath, path);
+  d8test::Check(s.found && s.base == doc && s.edits.empty() && !s.offer && !s.journal_stale, "a journal with no recorded action offers nothing and is not stale");
+  k.Append("a1");
   k.Begin("some other state");
   k.Append("b1");
   s = RecoverSession(docpath, path);
@@ -319,6 +328,17 @@ D8_EXTRA_TEST(Sq14UxHighContrastThemeLineWeightScale) {
   weak.SetColour(Surface::Menu, "background", {255, 255, 255});
   const auto sf = weak.ContrastShortfalls(7.0, 3.0);
   d8test::Check(sf.size() >= 1 && sf[0].surface == Surface::Menu && sf[0].role == "text", "control: a menu with grey text on white is reported as a text shortfall");
+  Theme exact = hc;
+  for (int i = 0; i < kSurfaceCount; ++i) {
+    exact.SetColour(static_cast<Surface>(i), "background", {255, 255, 255});
+    exact.SetColour(static_cast<Surface>(i), "text", {0, 0, 0});
+    exact.SetColour(static_cast<Surface>(i), "border", {0, 0, 0});
+  }
+  d8test::Check(exact.ContrastShortfalls(21.0, 21.0).empty() && exact.ContrastShortfalls(21.5, 3.0).size() == static_cast<size_t>(kSurfaceCount), "black on white is exactly 21:1: no shortfall at a target of 21, a shortfall on every surface at 21.5");
+  Theme faint = hc;
+  faint.SetColour(Surface::Dialog, "border", {0, 0, 0});   // the dialog background is black: border invisible
+  const auto fs = faint.ContrastShortfalls(7.0, 3.0);
+  d8test::Check(fs.size() == 1 && fs[0].surface == Surface::Dialog && fs[0].role == "border" && fs[0].required == 3.0 && std::fabs(fs[0].ratio - 1.0) < 1e-12, "control: an invisible dialog border (black on black, ratio 1) is the one reported shortfall, with its required 3");
   // The system asks for high contrast: follow-the-system picks it; an explicit choice does not.
   d8test::Check(ChoosePreset(ThemeChoice::FollowSystem, false, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, true, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, false, false) == ThemePreset::Light && ChoosePreset(ThemeChoice::Dark, false, true) == ThemePreset::Dark && ChoosePreset(ThemeChoice::Light, true, true) == ThemePreset::Light, "following the system gives high contrast when the system asks for it (also when it prefers dark); light and dark are taken as chosen");
   ThemePreset p = ThemePreset::Light;
