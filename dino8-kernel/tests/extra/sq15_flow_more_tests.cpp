@@ -197,7 +197,7 @@ D8_EXTRA_TEST(Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace)
 // D8-GH-SPLIT-2002 Mesh Curvature of a tessellated sphere (the rest of D8-GH-MESH-0010): Gaussian near 1/R^2 and mean near 1/R within 5 percent.
 // Clauses: for icospheres (the icosahedron with its triangles subdivided three or four times, every new vertex pushed onto the sphere of radius R, all faces wound outward) of radius R = 0.5, 1 and 3 about the origin and about (10,-4,7):
 // (1) at EVERY vertex the Gaussian curvature is within 5 percent of 1/R^2 and the mean curvature within 5 percent of 1/R (positive: normals point out); (2) the three area shares add up to the surface area of the polyhedron, which is within 1 percent of 4 pi R^2 (the closed form);
-// (3) the same mesh wound inward has the same Gaussian and mean curvature of the opposite sign; (4) the average Gaussian curvature weighted by vertex area is exactly 4 pi / area (Gauss-Bonnet: the angle defects of a closed mesh add up to 4 pi), within 1e-6 relative.
+// (3) the same mesh wound inward has the same Gaussian and mean curvature of the opposite sign; (5) with one triangle removed the three vertices of the hole give 0 for both curvatures and the node warns (the closed sphere gives no warning) while the other vertices are still measured; (4) the average Gaussian curvature weighted by vertex area is exactly 4 pi / area (Gauss-Bonnet: the angle defects of a closed mesh add up to 4 pi), within 1e-6 relative.
 D8_EXTRA_TEST(Sq15FlowMeshCurvatureOfASphereIsOneOverRSquaredAndOneOverR) {
   Chk(InPalette("Mesh Curvature", "Mesh", "Analysis"), "Mesh Curvature is in the palette under Mesh > Analysis");
   struct V3 { double x, y, z; };
@@ -275,6 +275,33 @@ D8_EXTRA_TEST(Sq15FlowMeshCurvatureOfASphereIsOneOverRSquaredAndOneOverR) {
     double worst_gi = 0, worst_mi = 0;
     for (size_t i = 0; i < gi.size() && i < mi.size(); ++i) if (valence[i] == 6) { worst_gi = std::max(worst_gi, std::fabs(gi[i] - kg) / kg); worst_mi = std::max(worst_mi, std::fabs(mi[i] + km) / km); }
     Chk(in.node->error.empty() && gi.size() == g.size() && worst_gi <= 0.05 && worst_mi <= 0.05, name + ": wound inward the Gaussian curvature is the same and the mean curvature is -1/R within 5 percent (six-neighbour vertices)");
+  }
+  // (5) a sphere with one triangle taken out: the three vertices of the hole are on a boundary edge, give 0 for both curvatures and the node warns; the closed spheres above give no warning
+  {
+    auto open_sphere = [&]() {
+      dino8::kernel::Mesh whole = make(1, {0, 0, 0}, 3, false);
+      const ON_Mesh& src = whole.raw();
+      dino8::flow::bl::MB mb;
+      for (int i = 0; i < src.VertexCount(); ++i) mb.V(src.m_V[i].x, src.m_V[i].y, src.m_V[i].z);
+      for (int i = 1; i < src.FaceCount(); ++i) mb.Tri(src.m_F[i].vi[0], src.m_F[i].vi[1], src.m_F[i].vi[2]);   // face 0 is left out
+      const ON_MeshFace& hole = src.m_F[0];
+      return std::make_pair(mb.Build(), std::array<int, 3>{hole.vi[0], hole.vi[1], hole.vi[2]});
+    };
+    const auto om = open_sphere();
+    Rig r("Mesh Curvature");
+    r.Feed(0, L({Value::MeshV(om.first)}));
+    r.Solve();
+    const std::vector<double> g = r.Numbers(0), m = r.Numbers(1);
+    bool hole_zero = g.size() == 642;
+    for (int v : om.second) hole_zero = hole_zero && v < static_cast<int>(g.size()) && g[static_cast<size_t>(v)] == 0.0 && m[static_cast<size_t>(v)] == 0.0;
+    int measured = 0;
+    for (size_t i = 0; i < g.size(); ++i) if (g[i] != 0.0) ++measured;
+    Chk(r.node->error.empty() && hole_zero && !r.node->warning.empty(), "a sphere with one triangle removed: the three vertices of the hole give 0 and the node warns");
+    Chk(measured == 639, "the other 639 vertices of the open sphere are still measured (" + std::to_string(measured) + " have a Gaussian value)");
+    Rig closed("Mesh Curvature");
+    closed.Feed(0, L({Value::MeshV(make(1, {0, 0, 0}, 3, false))}));
+    closed.Solve();
+    Chk(closed.node->warning.empty(), "the closed sphere gives no warning");
   }
   // a coarse mesh is NOT within 5 percent: level 0 (the icosahedron itself), so the tolerance is a real test
   {
