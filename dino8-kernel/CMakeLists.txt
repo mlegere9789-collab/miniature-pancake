@@ -185,6 +185,7 @@ add_library(dino8_kernel STATIC
   src/ux_tools.cpp
   src/ux_search.cpp
   src/ux_sq16.cpp
+  src/ux_sq19.cpp
   src/ux_overlay.cpp
 )
 

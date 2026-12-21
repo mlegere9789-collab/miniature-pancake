@@ -140,6 +140,13 @@ bool DeltaDocument::Redo() {
   return true;
 }
 
+bool DeltaDocument::RestoreToDepth(size_t depth) {
+  if (depth > undo_.size() + redo_.size()) return false;
+  while (undo_.size() > depth) Undo();
+  while (undo_.size() < depth) Redo();
+  return true;
+}
+
 std::uint64_t DeltaDocument::HistoryBytes() const {
   std::uint64_t total = 0;
   for (const std::vector<Record>* list : {&undo_, &redo_}) {

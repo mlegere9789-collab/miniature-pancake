@@ -58,6 +58,9 @@ class DeltaDocument {
   EditCost Apply(const std::string& label, const std::vector<Change>& changes);
   bool Undo();
   bool Redo();
+  // Restores the document, in this object, to the state after `depth` edits of the history list (0 = as loaded): undoes or redoes as many edits as needed in one call. The list itself
+  // is not changed (no entry is added, none is dropped), so every later state can still be restored afterwards. False (nothing changes) for a depth above UndoDepth() + RedoDepth().
+  bool RestoreToDepth(size_t depth);
   const std::map<std::string, std::string>& Contents() const { return contents_; }
   size_t UndoDepth() const { return undo_.size(); }
   size_t RedoDepth() const { return redo_.size(); }

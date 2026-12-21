@@ -15,6 +15,12 @@ const SceneObject* SelectionModel::Find(int id) const {
   return &objects_[static_cast<size_t>(id) - 1];
 }
 
+int SelectionModel::DeselectAll() {
+  const int n = static_cast<int>(selected_.size());
+  selected_.clear();
+  return n;
+}
+
 bool SelectionModel::PassesFilters(const SceneObject& o) const {
   if ((kind_mask_ & KindBit(o.kind)) == 0) return false;
   if (!category_filter_.empty() && o.category != category_filter_) return false;

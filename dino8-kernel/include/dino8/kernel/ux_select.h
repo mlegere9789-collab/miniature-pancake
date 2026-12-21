@@ -79,6 +79,9 @@ class SelectionModel {
   bool Connect(int a, int b);
   int QuickSelect(int id);
   void Clear() { selected_.clear(); }
+  // Deselect all: empties the selection and returns how many objects were selected. Objects, their visibility (permanent and temporary), the picking filters, the
+  // connections and the reveal setting stay as they were; a second call returns 0.
+  int DeselectAll();
   const std::set<int>& Selected() const { return selected_; }
 
   // Visibility. The permanent state survives ResetTemporary; the temporary state is what HideObjects / IsolateObjects add.
