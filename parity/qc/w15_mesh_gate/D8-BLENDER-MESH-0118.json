@@ -1,0 +1,281 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_sq17.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq17SelectAllActionsToggleSelectDeselectInvert": {
+   "seconds": 0.02,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 52,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "  const bool any = std::find(selection.begin(), selection.end(), true) != selection.end();",
+   "mutated": "  const bool any = std::find(selection.begin(), selection.end(), true) == selection.end();",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 52,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "  const bool any = std::find(selection.begin(), selection.end(), true) != selection.end();",
+   "mutated": "  const bool any = std::find(selection.begin(), selection.end(), false) != selection.end();",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 53,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "  for (size_t i = 0; i < selection.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > selection.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 53,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "  for (size_t i = 0; i < selection.size(); ++i)",
+   "mutated": "  for (size_t i = 1; i < selection.size(); ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 54,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "    out[i] = action == SelectAction::Toggle ? !any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "mutated": "    out[i] = action == SelectAction::Toggle ? !any : action != SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: select gives all selected from any state",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 54,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "    out[i] = action == SelectAction::Toggle ? !any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "mutated": "    out[i] = action == SelectAction::Toggle ? any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 55,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq17.cpp :: dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 10.6,
+  "per_mutant_wall": 1.5,
+  "per_mutant_worker_mean": 1.5,
+  "build_mean": 1.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 52,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  const bool any = std::find(selection.begin(), selection.end(), true) != selection.end();",
+   "mutated": "  const bool any = std::find(selection.begin(), selection.end(), true) == selection.end();",
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.26
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 52,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  const bool any = std::find(selection.begin(), selection.end(), true) != selection.end();",
+   "mutated": "  const bool any = std::find(selection.begin(), selection.end(), false) != selection.end();",
+   "build_seconds": 1.26,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.27
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 53,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < selection.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > selection.size(); ++i)",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.56
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 53,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i < selection.size(); ++i)",
+   "mutated": "  for (size_t i = 1; i < selection.size(); ++i)",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 54,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    out[i] = action == SelectAction::Toggle ? !any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "mutated": "    out[i] = action == SelectAction::Toggle ? !any : action != SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: select gives all selected from any state",
+   "test_seconds": 0.01,
+   "seconds": 1.44
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 54,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    out[i] = action == SelectAction::Toggle ? !any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "mutated": "    out[i] = action == SelectAction::Toggle ? any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 55,
+   "function": "dino8::kernel::SelectAllAction(std::vector<bool, std::allocator<bool> > const&, dino8::kernel::SelectAction)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq17SelectAllActionsToggleSelectDeselectInvert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: toggle with nothing selected selects all six",
+   "test_seconds": 0.01,
+   "seconds": 1.67
+  }
+ ]
+}

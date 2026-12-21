@@ -37,6 +37,15 @@ Mesh Dish(int n, double h, double k) {
   return m;
 }
 
+// triangle fan: vertex 0 at (0, 0, zc), vertices 1..6 on the unit circle at z = zr (60 degrees apart), faces k = (0, k + 1, k % 6 + 2) for k = 0..5
+Mesh Fan(double zc, double zr) {
+  Mesh m;
+  m.raw().m_V.Append(ON_3fPoint(0.0f, 0.0f, float(zc)));
+  for (int k = 0; k < 6; ++k) m.raw().m_V.Append(ON_3fPoint(float(std::cos(k * ON_PI / 3)), float(std::sin(k * ON_PI / 3)), float(zr)));
+  for (int k = 0; k < 6; ++k) AddTri(m, 0, k + 1, (k + 1) % 6 + 1);
+  return m;
+}
+
 bool Is(float got, double want) { return std::abs(double(got) - want) < 1e-6; }
 
 }  // namespace
@@ -116,9 +125,25 @@ D8_EXTRA_TEST(Sq17MaskFromBoundaryFallsOffByEdgeSteps) {
     const auto m = MaskFromBoundary(extra, BoundaryMode::Mesh, {}, 5);
     d8test::Check(m.size() == 5 && Is(m[0], 1.0) && Is(m[4], 0.0), "a vertex no face uses is in the mask and gets 0 (not connected to any boundary)");
   }
+  {
+    // a triangle fan: the six rim vertices are the boundary (rim edges are used once, spokes twice); the centre is one edge in
+    const Mesh fan = Fan(0, 0);
+    const auto a = MaskFromBoundary(fan, BoundaryMode::Mesh, {}, 0);
+    d8test::Check(a.size() == 7 && Is(a[0], 0.0) && Is(a[1], 1.0) && Is(a[2], 1.0) && Is(a[3], 1.0) && Is(a[4], 1.0) && Is(a[5], 1.0) && Is(a[6], 1.0), "triangle fan, steps 0: the six rim vertices are 1 and the centre 0");
+    const auto b = MaskFromBoundary(fan, BoundaryMode::Mesh, {}, 1);
+    const auto c = MaskFromBoundary(fan, BoundaryMode::Mesh, {}, 2);
+    d8test::Check(Is(b[0], 0.5) && Is(b[3], 1.0) && Is(c[0], 2.0 / 3) && Is(c[6], 1.0), "triangle fan: the centre is 0.5 with steps 1 and 2/3 with steps 2");
+    // face sets: faces 0..2 in set 1, faces 3..5 in set 2: the spokes 0-1 and 0-4 separate them, so vertices 0, 1 and 4 are the boundary
+    const std::vector<int> sets = {1, 1, 1, 2, 2, 2};
+    const auto d = MaskFromBoundary(fan, BoundaryMode::FaceSets, sets, 0);
+    d8test::Check(Is(d[0], 1.0) && Is(d[1], 1.0) && Is(d[4], 1.0) && Is(d[2], 0.0) && Is(d[3], 0.0) && Is(d[5], 0.0) && Is(d[6], 0.0), "triangle fan in two face sets: vertices 0, 1 and 4 (the ends of the two separating spokes) are 1, the others 0");
+    const auto e = MaskFromBoundary(fan, BoundaryMode::FaceSets, sets, 1);
+    d8test::Check(Is(e[2], 0.5) && Is(e[3], 0.5) && Is(e[5], 0.5) && Is(e[6], 0.5) && Is(e[0], 1.0), "with steps 1 the four other rim vertices are one edge away: 0.5");
+  }
   const std::vector<int> bad(3, 0);
-  d8test::Check(Throws([&] { MaskFromBoundary(sheet, BoundaryMode::Mesh, {}, -1); }) && Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, bad, 1); }) && Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, {}, 1); }),
-                "steps -1, and 3 or 0 face set ids for 16 faces in face set mode, are refused");
+  d8test::Check(Throws([&] { MaskFromBoundary(sheet, BoundaryMode::Mesh, {}, -1); }) && Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, bad, 1); }) && Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, {}, 1); }) &&
+                    Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, std::vector<int>(17, 0), 1); }) && !Throws([&] { MaskFromBoundary(sheet, BoundaryMode::FaceSets, std::vector<int>(16, 0), 1); }),
+                "steps -1, and 3, 0 or 17 face set ids for 16 faces in face set mode, are refused (16 is accepted)");
   d8test::Check(!Throws([&] { MaskFromBoundary(sheet, BoundaryMode::Mesh, bad, 1); }), "the face set list is ignored in mesh mode");
 }
 
@@ -189,6 +214,18 @@ D8_EXTRA_TEST(Sq17MaskFromCavityMarksDentsNotBumps) {
     extra.raw().m_V.Append(ON_3fPoint(9, 9, 9));
     const auto m = MaskFromCavity(extra, 4.0);
     d8test::Check(m.size() == 10 && Is(m[9], 0.0) && Is(m[4], 0.5), "a vertex no face uses gets 0; the 2 x 2 dish centre with gain 4 is 0.5");
+  }
+  {
+    // a dent made of triangles: centre at z = 0, the rim at z = 0.5: the six neighbours are 0.5 above the centre and the normal there is +z, so c = 0.5
+    const Mesh dent = Fan(0.0, 0.5), peak = Fan(0.5, 0.0);
+    d8test::Check(Is(MaskFromCavity(dent, 1.0)[0], 0.5) && Is(MaskFromCavity(dent, 4.0)[0], 1.0) && Is(MaskFromCavity(dent, 0.5)[0], 0.25), "a triangle fan dent: the centre has c = 0.5, so gain 1 gives 0.5, 0.5 gives 0.25 and 4 gives 1");
+    d8test::Check(Is(MaskFromCavity(peak, 1.0)[0], 0.0), "the same fan upside down (a peak): the centre is not masked");
+    // the dent with its centre as the last vertex (index 6) and the rim first: the last vertex is masked too
+    Mesh last;
+    for (int k = 0; k < 6; ++k) last.raw().m_V.Append(ON_3fPoint(float(std::cos(k * ON_PI / 3)), float(std::sin(k * ON_PI / 3)), 0.5f));
+    last.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+    for (int k = 0; k < 6; ++k) AddTri(last, 6, k, (k + 1) % 6);
+    d8test::Check(MaskFromCavity(last, 1.0).size() == 7 && Is(MaskFromCavity(last, 1.0)[6], 0.5), "the centre as the last vertex (index 6) is masked: 0.5");
   }
   d8test::Check(Throws([&] { MaskFromCavity(dish, 0.0); }) && Throws([&] { MaskFromCavity(dish, -1.0); }) && Throws([&] { MaskFromCavity(dish, std::nan("")); }) && Throws([&] { MaskFromCavity(dish, INFINITY); }),
                 "a gain of 0, -1, NaN or infinity is refused");

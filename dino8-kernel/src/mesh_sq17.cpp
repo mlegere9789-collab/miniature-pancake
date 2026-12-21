@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <numeric>
 #include <queue>
 #include <random>
 #include <set>
@@ -49,14 +50,8 @@ std::vector<int> SortedUnique(std::vector<int> v) {
 std::vector<bool> SelectAllAction(const std::vector<bool>& selection, SelectAction action) {
   std::vector<bool> out(selection.size());
   const bool any = std::find(selection.begin(), selection.end(), true) != selection.end();
-  for (size_t i = 0; i < selection.size(); ++i) {
-    switch (action) {
-      case SelectAction::Toggle: out[i] = !any; break;
-      case SelectAction::Select: out[i] = true; break;
-      case SelectAction::Deselect: out[i] = false; break;
-      case SelectAction::Invert: out[i] = !selection[i]; break;
-    }
-  }
+  for (size_t i = 0; i < selection.size(); ++i)
+    out[i] = action == SelectAction::Toggle ? !any : action == SelectAction::Select ? true : action == SelectAction::Deselect ? false : !selection[i];
   return out;
 }
 
@@ -98,7 +93,7 @@ std::vector<bool> SelectRandom(const std::vector<bool>& selection, double ratio,
   const size_t n = selection.size();
   const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + 0.5));
   std::vector<size_t> order(n);
-  for (size_t i = 0; i < n; ++i) order[i] = i;
+  std::iota(order.begin(), order.end(), size_t{0});
   std::mt19937 rng(seed);
   for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);
   std::vector<bool> out = selection;

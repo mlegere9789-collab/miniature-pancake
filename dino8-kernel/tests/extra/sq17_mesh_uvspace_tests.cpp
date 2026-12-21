@@ -88,6 +88,7 @@ D8_EXTRA_TEST(Sq17CylinderProjectionUnwrapsAboutTheAxis) {
     AddTri(cone, 0, 1, 2);
     AddTri(cone, 0, 3, 4);
     const auto uv = CylinderProjectCornerUVs(cone, Point3d(0, 0, 0), r);
+    d8test::Check(uv.size() == 2 && uv[0].size() == 3 && uv[1].size() == 3, "the two cone triangles have three UVs each");
     d8test::Check(UvIs(uv[0][0], 0.625, 1.5) && UvIs(uv[0][1], 0.5, 0.5) && UvIs(uv[0][2], 0.75, 0.5), "apex on the axis between u 0.5 and 0.75 gets 0.625");
     d8test::Check(UvIs(uv[1][0], 1.125, 1.5) && UvIs(uv[1][1], 1.0, 0.5) && UvIs(uv[1][2], 1.25, 0.5), "apex across the seam gets the mean of the unwrapped 1.0 and 1.25: 1.125");
     Mesh axis;
@@ -96,7 +97,47 @@ D8_EXTRA_TEST(Sq17CylinderProjectionUnwrapsAboutTheAxis) {
     AddVertex(axis, 0, 0, 2);
     AddTri(axis, 0, 1, 2);
     const auto a = CylinderProjectCornerUVs(axis, Point3d(0, 0, 0), r);
+    d8test::Check(a.size() == 1 && a[0].size() == 3, "a triangle on the axis has three UVs");
     d8test::Check(UvIs(a[0][0], 0.5, 0.5) && UvIs(a[0][1], 0.5, 1.0) && UvIs(a[0][2], 0.5, 1.5), "a face with all corners on the axis gets u = 0.5");
+    // a corner at -x whose y is negative zero (the direction of -x seen from the other side): still u = 1.0, not 0
+    Mesh nz;
+    AddVertex(nz, -2, -0.0, 0);
+    AddVertex(nz, -2, 1, 0);
+    AddVertex(nz, -1, 1, 1);
+    AddTri(nz, 0, 1, 2);
+    const auto z = CylinderProjectCornerUVs(nz, Point3d(0, 0, 0), r);
+    d8test::Check(UvIs(z[0][0], 1.0, 0.5) && UvIs(z[0][1], 0.5 + std::atan2(1.0, -2.0) / (2 * ON_PI), 0.5) && UvIs(z[0][2], 0.5 + std::atan2(1.0, -1.0) / (2 * ON_PI), 1.0), "a corner at -x with y = -0 gives u = 1.0 (like +0), and its neighbours stay at 0.926 and 0.875");
+    // the same corner on the other side of the seam: its neighbours are at 0.125 and 0.0738, so the face is unwrapped to 1.0, 1.125, 1.0738
+    Mesh nz2;
+    AddVertex(nz2, -2, -0.0, 0);
+    AddVertex(nz2, -1, -1, 0);
+    AddVertex(nz2, -2, -1, 1);
+    AddTri(nz2, 0, 1, 2);
+    const auto z2 = CylinderProjectCornerUVs(nz2, Point3d(0, 0, 0), r);
+    d8test::Check(UvIs(z2[0][0], 1.0, 0.5) && UvIs(z2[0][1], 1.125, 0.5) && UvIs(z2[0][2], 1.0 + 0.5 + std::atan2(-1.0, -2.0) / (2 * ON_PI), 1.0), "a -x corner with y = -0 and two corners below u = 0.5: the face unwraps to 1.0, 1.125, 1.0738");
+    // the first corner is the one below 0.5 that must be raised: (-2,-1) is at u = 0.0738, the others at 1.0 and 0.875
+    Mesh first;
+    AddVertex(first, -2, -1, 0);
+    AddVertex(first, -2, -0.0, 0);
+    AddVertex(first, -1, 1, 0);
+    AddTri(first, 0, 1, 2);
+    const auto f0 = CylinderProjectCornerUVs(first, Point3d(0, 0, 0), r);
+    d8test::Check(f0.size() == 1 && f0[0].size() == 3 && UvIs(f0[0][0], 1.0 + 0.5 + std::atan2(-1.0, -2.0) / (2 * ON_PI), 0.5) && UvIs(f0[0][1], 1.0, 0.5) && UvIs(f0[0][2], 0.875, 0.5), "the first corner is the one raised across the seam: 1.0738, 1.0, 0.875");
+    // two corners on the axis and one off it: both take that corner's u (0.25 for the -y direction); and a +x corner closer than 1 to the axis is still at 0.5
+    Mesh two;
+    AddVertex(two, 0, 0, 0);
+    AddVertex(two, 0, 0, 1);
+    AddVertex(two, 0, -1, 0);
+    AddTri(two, 0, 1, 2);
+    const auto t2 = CylinderProjectCornerUVs(two, Point3d(0, 0, 0), r);
+    d8test::Check(UvIs(t2[0][0], 0.25, 0.5) && UvIs(t2[0][1], 0.25, 1.0) && UvIs(t2[0][2], 0.25, 0.5), "two corners on the axis and one at -y: all three have u = 0.25");
+    Mesh near;
+    AddVertex(near, 0.5, 0, 0);
+    AddVertex(near, 0, 0.5, 0);
+    AddVertex(near, 0, 0, 1);
+    AddTri(near, 0, 1, 2);
+    const auto t3 = CylinderProjectCornerUVs(near, Point3d(0, 0, 0), r);
+    d8test::Check(UvIs(t3[0][0], 0.5, 0.5) && UvIs(t3[0][1], 0.75, 0.5) && UvIs(t3[0][2], 0.625, 1.0), "corners at (0.5, 0, 0) and (0, 0.5, 0) are at u = 0.5 and 0.75 (distance from the axis does not matter), the axis corner takes 0.625");
     // a triangle spanning 0, 120 and 240 degrees: u = 0.5, 0.8333, 0.1667 -> 1.1667 after unwrapping
     Mesh tri;
     AddVertex(tri, 1, 0, 0);
@@ -104,6 +145,7 @@ D8_EXTRA_TEST(Sq17CylinderProjectionUnwrapsAboutTheAxis) {
     AddVertex(tri, -0.5, -std::sqrt(3.0) / 2, 0);
     AddTri(tri, 0, 1, 2);
     const auto t = CylinderProjectCornerUVs(tri, Point3d(0, 0, 0), r);
+    d8test::Check(t.size() == 1 && t[0].size() == 3, "a triangle has three UVs");
     d8test::Check(UvIs(t[0][0], 0.5, 0.5) && UvIs(t[0][1], 0.5 + 1.0 / 3, 0.5) && UvIs(t[0][2], 0.5 + 2.0 / 3, 0.5), "corners at 0, 120, 240 degrees: u 0.5, 0.8333, 1.1667 (the corner at 240 degrees is raised by one turn)");
   }
   {
@@ -147,7 +189,9 @@ D8_EXTRA_TEST(Sq17CubeProjectionUsesTheDominantAxisSeenFromOutside) {
   d8test::Check(uv.size() == 6, "six faces");
   bool positive = true;
   for (const auto& f : uv) positive = positive && std::abs(UvArea(f) - 1.0) < 1e-9;
-  d8test::Check(positive, "every outward face gets a counter-clockwise UV quad of area 1 (a 2 x 2 face over size 2)");
+  bool four = true;
+  for (const auto& f : uv) four = four && f.size() == 4;
+  d8test::Check(positive && four, "every outward face gets four UVs forming a counter-clockwise quad of area 1 (a 2 x 2 face over size 2)");
   // face 0 = (0,2,3,1) is -z: corners (-1,-1,-1), (-1,1,-1), (1,1,-1), (1,-1,-1) -> (-x, y)/2 + 0.5 = (1, 0), (1, 1), (0, 1), (0, 0)
   d8test::Check(UvIs(uv[0][0], 1, 0) && UvIs(uv[0][1], 1, 1) && UvIs(uv[0][2], 0, 1) && UvIs(uv[0][3], 0, 0), "-z face: (-x, y): corners (1,0), (1,1), (0,1), (0,0)");
   // face 1 = (0,1,5,4) is -y: corners (-1,-1,-1), (1,-1,-1), (1,-1,1), (-1,-1,1) -> (x, z) -> (0,0), (1,0), (1,1), (0,1)
@@ -165,9 +209,14 @@ D8_EXTRA_TEST(Sq17CubeProjectionUsesTheDominantAxisSeenFromOutside) {
     const auto s = CubeProjectCornerUVs(box, Point3d(1, 2, 3), 4.0);
     d8test::Check(UvIs(s[4][0], -0.25, -0.5) && UvIs(s[4][2], 0.25, 0.0) && std::abs(UvArea(s[4]) - 0.25) < 1e-9, "centre (1,2,3) size 4: +x face corner (-1,-1) -> (-0.25,-0.5), corner (1,1) -> (0.25, 0), area 4/16");
   }
+  bool a_size_ok = true;
   {
     // ties go to the lowest axis, a zero normal to +z; one triangle per case, wound counter-clockwise seen along the stated normal
-    const auto first = [](const Mesh& m) { return CubeProjectCornerUVs(m, Point3d(0, 0, 0), 1.0)[0]; };
+    const auto first = [&](const Mesh& m) {
+      const auto r = CubeProjectCornerUVs(m, Point3d(0, 0, 0), 1.0)[0];
+      a_size_ok = a_size_ok && r.size() == 3;
+      return r;
+    };
     Mesh xy;  // normal (1, 1, 0): x and y tie -> x: u = y, v = z
     AddVertex(xy, 1, 0, 0);
     AddVertex(xy, 0, 1, 0);
@@ -225,6 +274,7 @@ D8_EXTRA_TEST(Sq17CubeProjectionUsesTheDominantAxisSeenFromOutside) {
     const auto h = first(majory);
     d8test::Check(UvIs(h[1], 1.5, 0.5) && UvIs(h[2], 0.5, 5.5), "normal (0,-5,1): -y wins, uv = (x, z)");
   }
+  d8test::Check(a_size_ok, "each triangle of the tie cases has three UVs");
   d8test::Check(Throws([&] { CubeProjectCornerUVs(box, Point3d(0, std::nan(""), 0), 1.0); }) && Throws([&] { CubeProjectCornerUVs(box, Point3d(0, 0, 0), 0.0); }) && Throws([&] { CubeProjectCornerUVs(box, Point3d(0, 0, 0), -2.0); }) &&
                     Throws([&] { CubeProjectCornerUVs(box, Point3d(0, 0, 0), INFINITY); }),
                 "a NaN centre and a size of 0, -2 or infinity are refused");
@@ -239,7 +289,7 @@ D8_EXTRA_TEST(Sq17CubeProjectionUsesTheDominantAxisSeenFromOutside) {
 // Closed loop (0,0), (1,0), (4,0), (4,2), (0,2): perimeter 4 + 2 + 4 + 2 = 12, spacing 2.4: (2.4, 0), (4, 0.8), (2.8, 2), (0.4, 2).
 D8_EXTRA_TEST(Sq17SpaceEdgeLoopEvenlyFollowsArcLength) {
   const auto at = [](const Mesh& m, int v) { return Point3d(m.raw().m_V[v]); };
-  const auto near = [&](const Mesh& m, int v, double x, double y, double z) { return (at(m, v) - Point3d(x, y, z)).Length() < 1e-5; };
+  const auto near = [&](const Mesh& m, int v, double x, double y, double z) { return std::abs(at(m, v).x - x) <= 1e-5 && std::abs(at(m, v).y - y) <= 1e-5 && std::abs(at(m, v).z - z) <= 1e-5; };
   // vertex ids deliberately not in loop order: loop = {7, 2, 5, 0}
   Mesh m;
   for (int i = 0; i < 9; ++i) AddVertex(m, 100 + i, 0, 5);  // fillers 0..8, then move the chain vertices into place
@@ -267,6 +317,16 @@ D8_EXTRA_TEST(Sq17SpaceEdgeLoopEvenlyFollowsArcLength) {
     d8test::Check(near(again, 2, 2, 0, 0) && near(again, 5, 4, 0, 0), "an already even chain stays");
     const Mesh rev = SpaceEdgeLoopEvenly(m, {0, 5, 2, 7}, false);
     d8test::Check(near(rev, 5, 4, 0, 0) && near(rev, 2, 2, 0, 0), "the reversed chain gives the same positions");
+  }
+  {
+    // a long first segment: (0,0), (5,0), (5,1), (5,2): total 7, spacing 7/3, so both interior targets (7/3 and 14/3) lie in the first segment, on the x axis
+    Mesh L;
+    AddVertex(L, 0, 0, 0);
+    AddVertex(L, 5, 0, 0);
+    AddVertex(L, 5, 1, 0);
+    AddVertex(L, 5, 2, 0);
+    const Mesh r = SpaceEdgeLoopEvenly(L, {0, 1, 2, 3}, false);
+    d8test::Check(near(r, 0, 0, 0, 0) && near(r, 1, 7.0 / 3, 0, 0) && near(r, 2, 14.0 / 3, 0, 0) && near(r, 3, 5, 2, 0), "chain (0,0), (5,0), (5,1), (5,2): the interior vertices go to (7/3, 0) and (14/3, 0), inside the long first segment");
   }
   {
     Mesh b;

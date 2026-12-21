@@ -35,7 +35,7 @@ Mesh TwoQuads() {
   return m;
 }
 
-bool At(const Point3d& p, double x, double y, double z) { return (p - Point3d(x, y, z)).Length() < 1e-9; }
+bool At(const Point3d& p, double x, double y, double z) { return std::abs(p.x - x) <= 1e-9 && std::abs(p.y - y) <= 1e-9 && std::abs(p.z - z) <= 1e-9; }
 
 }  // namespace
 
@@ -83,6 +83,16 @@ D8_EXTRA_TEST(Sq17SnapToMeshEdgeCentresHitsTheNearestMidpoint) {
     AddTri(t, 0, 1, 2);
     const auto h = SnapToMeshEdgeCentres(t, Point3d(2.1, 2.1, 0), 0.5);
     d8test::Check(h && At(h->point, 2, 2, 0) && h->edge == MeshEdgeKey(1, 2), "a triangle: the hypotenuse midpoint (2, 2) of edge 1-2");
+    // 3D edges: the midpoint of 0-2 is (0,0,2), of 1-2 (2,0,2) and of 0-1 (2,0,0)
+    Mesh u;
+    u.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+    u.raw().m_V.Append(ON_3fPoint(4, 0, 0));
+    u.raw().m_V.Append(ON_3fPoint(0, 0, 4));
+    AddTri(u, 0, 1, 2);
+    const auto kv = SnapToMeshEdgeCentres(u, Point3d(0.1, 0, 2.1), 0.3);
+    d8test::Check(kv && At(kv->point, 0, 0, 2) && kv->edge == MeshEdgeKey(0, 2), "a vertical edge: the midpoint (0, 0, 2) of edge 0-2");
+    const auto q = SnapToMeshEdgeCentres(u, Point3d(2.1, 0, 1.9), 0.3);
+    d8test::Check(q && At(q->point, 2, 0, 2) && q->edge == MeshEdgeKey(1, 2), "a slanted edge: the midpoint (2, 0, 2) of edge 1-2");
     d8test::Check(!SnapToMeshEdgeCentres(Mesh(), Point3d(0, 0, 0), 5.0), "a mesh without faces has no edges");
     Mesh d;
     d.raw().m_V.Append(ON_3fPoint(1, 1, 1));
@@ -137,6 +147,20 @@ D8_EXTRA_TEST(Sq17SnapToMeshEdgePerpendicularUsesTheFootOnTheEdge) {
     const auto g = SnapToMeshEdgePerpendicular(d, Point3d(0, 2, 0), Point3d(1, 2, 0), 0.1);
     d8test::Check(g && At(g->point, 1, 2, 0) && g->edge == MeshEdgeKey(0, 2), "edges 0-2 and 1-2 are the same segment: the foot (1, 2, 0) is found, and the lower edge 0-2 wins the tie (the zero length edge 0-1 has no foot)");
   }
+  {
+    // 3D edges of the triangle (0,0,0), (4,0,0), (0,0,4), seen from the start point (1, 0, 1): the feet are (1,0,0) on edge 0-1, (0,0,1) on edge 0-2 and (2,0,2) on edge 1-2
+    Mesh u;
+    u.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+    u.raw().m_V.Append(ON_3fPoint(4, 0, 0));
+    u.raw().m_V.Append(ON_3fPoint(0, 0, 4));
+    AddTri(u, 0, 1, 2);
+    const auto a = SnapToMeshEdgePerpendicular(u, Point3d(1, 0, 1), Point3d(0.1, 0, 1.1), 0.3);
+    d8test::Check(a && At(a->point, 0, 0, 1) && a->edge == MeshEdgeKey(0, 2), "a vertical edge: the foot (0, 0, 1) on edge 0-2");
+    const auto b = SnapToMeshEdgePerpendicular(u, Point3d(1, 0, 1), Point3d(2.1, 0, 1.9), 0.3);
+    d8test::Check(b && At(b->point, 2, 0, 2) && b->edge == MeshEdgeKey(1, 2), "a slanted edge: the foot (2, 0, 2) on edge 1-2 (z follows the edge)");
+    const auto c = SnapToMeshEdgePerpendicular(u, Point3d(1, 0, 1), Point3d(1.0, 0, 0.2), 0.3);
+    d8test::Check(c && At(c->point, 1, 0, 0) && c->edge == MeshEdgeKey(0, 1), "the foot (1, 0, 0) on the edge along x");
+  }
   d8test::Check(Throws([&] { SnapToMeshEdgePerpendicular(m, Point3d(std::nan(""), 0, 0), Point3d(0, 0, 0), 1.0); }) && Throws([&] { SnapToMeshEdgePerpendicular(m, Point3d(0, 0, 0), Point3d(0, 0, INFINITY), 1.0); }), "a start or cursor that is not finite is refused");
 }
 
@@ -145,7 +169,7 @@ D8_EXTRA_TEST(Sq17SnapToMeshEdgePerpendicularUsesTheFootOnTheEdge) {
 // or not finite and a point that is not finite are refused.
 // Hand values: start (1, 2, 3), increment 2: current (4.9, 2, 0) is offset (3.9, 0, -3) = (1.95, 0, -1.5) steps -> (2, 0, -1) steps -> (5, 2, 1).
 D8_EXTRA_TEST(Sq17SnapToIncrementRoundsTheMoveFromTheStart) {
-  const auto is = [](const Point3d& p, double x, double y, double z) { return (p - Point3d(x, y, z)).Length() < 1e-12; };
+  const auto is = [](const Point3d& p, double x, double y, double z) { return std::abs(p.x - x) <= 1e-12 && std::abs(p.y - y) <= 1e-12 && std::abs(p.z - z) <= 1e-12; };
   d8test::Check(is(SnapToIncrement(Point3d(1, 2, 3), Point3d(4.9, 2, 0), 2.0), 5, 2, 1), "start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)");
   d8test::Check(is(SnapToIncrement(Point3d(1, 2, 3), Point3d(4.9, 2, 0), 2.0), 5, 2, 1) && !is(SnapToIncrement(Point3d(1, 2, 3), Point3d(4.9, 2, 0), 2.0), 4, 2, 0), "relative to the start: not the world grid result (4, 2, 0)");
   d8test::Check(is(SnapToIncrement(Point3d(0, 0, 0), Point3d(0.74, -0.74, 0.76), 0.5), 0.5, -0.5, 1.0), "start at the origin, increment 0.5: (0.74, -0.74, 0.76) -> (0.5, -0.5, 1)");

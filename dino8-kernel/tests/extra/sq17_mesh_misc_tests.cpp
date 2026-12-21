@@ -90,6 +90,46 @@ D8_EXTRA_TEST(Sq17SoftenEdgesByAngleBetweenNormals) {
     d8test::Check(SoftEdgesByAngle(flipped, 179.99).empty() && SoftEdgesByAngle(flipped, 180.0).size() == 4, "two quads back to back (180 degrees): soft only at 180 degrees, all four edges");
   }
   {
+    // triangles: A = (0,0,0), (1,0,0), (0,1,0) has normal +z; B = (0,0,0), (0,1,0), (-1,0,1) has normal (1,0,1)/sqrt2: 45 degrees apart across the edge 0-2
+    Mesh tri;
+    AddVertex(tri, 0, 0, 0);
+    AddVertex(tri, 1, 0, 0);
+    AddVertex(tri, 0, 1, 0);
+    AddVertex(tri, -1, 0, 1);
+    AddTri(tri, 0, 1, 2);
+    AddTri(tri, 0, 2, 3);
+    d8test::Check(SoftEdgesByAngle(tri, 44.99).empty() && SoftEdgesByAngle(tri, 45.0) == std::vector<MeshEdgeKey>({{0, 2}}) && SoftEdgesByAngle(tri, 60.0) == std::vector<MeshEdgeKey>({{0, 2}}), "two triangles folded by 45 degrees: the shared edge 0-2 is hard at 44.99 and soft from 45");
+    // two coplanar triangles with exactly the same normal (-41, 7, 29): the unit normals may have a dot product a rounding step above 1, which must still read as 0 degrees
+    Mesh co;
+    AddVertex(co, -3, 6, -3);
+    AddVertex(co, -4, -4, -2);
+    AddVertex(co, -1, -3, 2);
+    AddVertex(co, -6, 5, -7);
+    AddTri(co, 0, 1, 2);
+    AddTri(co, 1, 0, 3);
+    d8test::Check(SoftEdgesByAngle(co, 0.0) == std::vector<MeshEdgeKey>({{0, 1}}), "two coplanar triangles of one parallelogram are 0 degrees apart: soft at threshold 0, whatever the rounding of the dot product");
+  }
+  {
+    // a zero area triangle (edge 1-2 of the first quad) must not hide later edges: vertices 5 to 10 are two coplanar quads sharing the edge 6-7
+    Mesh two;
+    AddVertex(two, 0, 0, 0);
+    AddVertex(two, 1, 0, 0);
+    AddVertex(two, 1, 1, 0);
+    AddVertex(two, 0, 1, 0);
+    AddVertex(two, 1, 2, 0);
+    AddVertex(two, 5, 0, 0);
+    AddVertex(two, 6, 0, 0);
+    AddVertex(two, 6, 1, 0);
+    AddVertex(two, 5, 1, 0);
+    AddVertex(two, 7, 0, 0);
+    AddVertex(two, 7, 1, 0);
+    AddQuad(two, 0, 1, 2, 3);
+    AddTri(two, 1, 2, 4);
+    AddQuad(two, 5, 6, 7, 8);
+    AddQuad(two, 6, 9, 10, 7);
+    d8test::Check(SoftEdgesByAngle(two, 180.0) == std::vector<MeshEdgeKey>({{6, 7}}), "a zero area triangle makes its own edge hard and does not stop the later flat pair: only edge 6-7 is soft");
+  }
+  {
     Mesh fin;  // three triangles around the edge 0-1
     AddVertex(fin, 0, 0, 0);
     AddVertex(fin, 1, 0, 0);
@@ -138,13 +178,13 @@ D8_EXTRA_TEST(Sq17SnapToMeshVerticesPicksTheNearestWithinRadius) {
   AddQuad(m, 0, 1, 2, 3);
   {
     const auto h = ux::SnapToMeshVertices(m, Point3d(2.7, 0.4, 0), 0.6);
-    d8test::Check(h && h->kind == ux::SnapKind::Vertex && h->detail == 1 && h->source == 0 && (h->point - Point3d(3, 0, 0)).Length() < 1e-9 && std::abs(h->distance - 0.5) < 1e-9, "cursor (2.7, 0.4): vertex 1 at (3,0,0), distance 0.5");
+    d8test::Check(h && h->kind == ux::SnapKind::Vertex && h->detail == 1 && h->source == 0 && std::abs(h->point.x - 3) <= 1e-9 && std::abs(h->point.y) <= 1e-9 && std::abs(h->point.z) <= 1e-9 && std::abs(h->distance - 0.5) < 1e-9, "cursor (2.7, 0.4): vertex 1 at (3,0,0), distance 0.5");
     d8test::Check(!ux::SnapToMeshVertices(m, Point3d(2.7, 0.4, 0), 0.4), "radius 0.4 is below 0.5: no hit");
     const auto z = ux::SnapToMeshVertices(m, Point3d(3, 4, 0.5), 0.5);
     d8test::Check(z && z->detail == 2 && std::abs(z->distance - 0.5) < 1e-12, "a vertex exactly at the radius is a hit: cursor (3, 4, 0.5), radius 0.5, vertex 2");
     d8test::Check(!ux::SnapToMeshVertices(m, Point3d(3, 4, 0.5), 0.4999), "radius 0.4999: no hit");
     const auto far = ux::SnapToMeshVertices(m, Point3d(9, 9, 9.5), 2.0);
-    d8test::Check(far && far->detail == 4 && (far->point - Point3d(10, 10, 10)).Length() < 1e-9, "the vertex no face uses (index 4) is snapped to as well");
+    d8test::Check(far && far->detail == 4 && std::abs(far->point.x - 10) <= 1e-9 && std::abs(far->point.y - 10) <= 1e-9 && std::abs(far->point.z - 10) <= 1e-9, "the vertex no face uses (index 4) is snapped to as well");
     const auto tie = ux::SnapToMeshVertices(m, Point3d(1.5, 2, 0), 5.0);
     d8test::Check(tie && tie->detail == 0 && std::abs(tie->distance - 2.5) < 1e-9, "(1.5, 2) is 2.5 from all four corners: the lowest index 0 wins");
     const auto near = ux::SnapToMeshVertices(m, Point3d(1.0, 3.0, 0), 5.0);
@@ -165,7 +205,7 @@ D8_EXTRA_TEST(Sq17ShapeKeyValueIsClampedToTheSliderRange) {
   const std::vector<Point3d> basis = {Point3d(0, 0, 0), Point3d(0, 5, 0)};
   const auto key = [](double value, double lo, double hi) {
     RelativeShapeKey k;
-    k.points = {Point3d(10, 0, 0), Point3d(0, 5, 0)};
+    k.points = {Point3d(10, 0, 0), Point3d(0, 5, 8)};
     k.value = value;
     k.slider_min = lo;
     k.slider_max = hi;
@@ -173,7 +213,9 @@ D8_EXTRA_TEST(Sq17ShapeKeyValueIsClampedToTheSliderRange) {
   };
   const auto x0 = [&](const std::vector<RelativeShapeKey>& keys) { return EvaluateRelativeShapeKeys(basis, keys)[0].x; };
   const auto near = [](double a, double b) { return std::abs(a - b) < 1e-9; };
-  d8test::Check(near(x0({key(0.5, 0, 1)}), 5.0), "range 0..1, value 0.5: x = 5");
+  const auto z1 = [&](const std::vector<RelativeShapeKey>& keys) { return EvaluateRelativeShapeKeys(basis, keys)[1].z; };
+  d8test::Check(near(x0({key(0.5, 0, 1)}), 5.0) && near(z1({key(0.5, 0, 1)}), 4.0), "range 0..1, value 0.5: x = 5 and the second vertex rises 4");
+  d8test::Check(near(z1({key(1.5, 0, 1)}), 8.0) && near(z1({key(5, -1, 2)}), 16.0) && near(z1({key(-3, -1, 2)}), -8.0) && near(z1({key(9, 0.25, 0.25)}), 2.0), "the last vertex follows the same clamp: 1.5 -> 8, range -1..2 gives 16 and -8, pinned 0.25 gives 2");
   d8test::Check(near(x0({key(1.5, 0, 1)}), 10.0) && near(x0({key(-0.5, 0, 1)}), 0.0), "range 0..1: value 1.5 acts as 1 (x = 10) and -0.5 as 0 (x = 0)");
   d8test::Check(near(x0({key(1.0, 0, 1)}), 10.0) && near(x0({key(0.0, 0, 1)}), 0.0), "values at the limits are used as they are");
   d8test::Check(near(x0({key(0.5, -1, 2)}), 5.0) && near(x0({key(5, -1, 2)}), 20.0) && near(x0({key(-3, -1, 2)}), -10.0), "range -1..2: 0.5 -> 5, 5 acts as 2 (20), -3 acts as -1 (-10)");
@@ -212,7 +254,8 @@ D8_EXTRA_TEST(Sq17MutedShapeKeyContributesNothing) {
   b.points = {Point3d(0, 0, 4), Point3d(0, 5, 0)};
   b.value = 1.0;
   const auto is = [](const std::vector<Point3d>& r, double x0, double y0, double z0, double x1, double y1, double z1) {
-    return r.size() == 2 && (r[0] - Point3d(x0, y0, z0)).Length() < 1e-9 && (r[1] - Point3d(x1, y1, z1)).Length() < 1e-9;
+    const auto close = [](const Point3d& p, double x, double y, double z) { return std::abs(p.x - x) <= 1e-9 && std::abs(p.y - y) <= 1e-9 && std::abs(p.z - z) <= 1e-9; };
+    return r.size() == 2 && close(r[0], x0, y0, z0) && close(r[1], x1, y1, z1);
   };
   d8test::Check(!a.mute && !b.mute, "a key is not muted by default");
   d8test::Check(is(EvaluateRelativeShapeKeys(basis, {a}), 5, 0, 0, 0, 6, 0), "key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)");

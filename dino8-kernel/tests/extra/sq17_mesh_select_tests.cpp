@@ -35,33 +35,33 @@ int CountTrue(const std::vector<bool>& s) { return int(std::count(s.begin(), s.e
 // its own, and a triangle that touches another face only at one corner); (3) a face that shares one edge is not loose, whatever the winding of the two
 // faces along that edge; (4) extend (the default) keeps the given selection and adds the loose elements; without extend the result is only the loose
 // elements; (5) the lists are sorted and free of duplicates, also when the given selection was unsorted or already held a loose element; (6) the mesh is
-// not modified; (7) a closed mesh and an empty mesh have nothing loose; (8) an index out of range in the given selection is refused.
-// Fixture: A = quad (0,1,2,3) and B = quad (1,4,5,2) share edge 1-2 (written 1-2 in A and 2-1 in B); E = triangle (0,3,13) shares edge 0-3 with A;
-// C = triangle (6,7,8) stands alone; D = triangle (5,9,10) touches B only at vertex 5; vertices 11 and 12 belong to no face.
+// not modified; (7) a closed mesh and an empty mesh have nothing loose; (8) an index out of range in the given selection is refused; (9) a first vertex that no face uses is found too.
+// Fixture: A = quad (0,1,2,3) and B = quad (1,4,5,2) share edge 1-2 (written 1-2 in A and 2-1 in B); E = triangle (0,3,11) shares edge 0-3 with A;
+// D = triangle (9,4,10) touches B only at vertex 4; C = triangle (6,7,8) stands alone; vertices 12 and 13 belong to no face.
 D8_EXTRA_TEST(Sq17SelectLooseGeometryFindsUnusedVerticesAndIsolatedFaces) {
   Mesh m;
-  const double p[14][3] = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {2, 0, 0}, {2, 1, 0}, {5, 0, 0}, {6, 0, 0}, {5, 1, 0}, {3, 2, 0}, {2, 2, 0}, {9, 9, 9}, {-3, 0, 0}, {-1, 0.5, 0}};
+  const double p[14][3] = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {2, 0, 0}, {2, 1, 0}, {5, 0, 0}, {6, 0, 0}, {5, 1, 0}, {3, 2, 0}, {2, 2, 0}, {-1, 0.5, 0}, {-3, 0, 0}, {9, 9, 9}};
   for (const auto& q : p) m.raw().m_V.Append(ON_3fPoint(float(q[0]), float(q[1]), float(q[2])));
   AddQuad(m, 0, 1, 2, 3);  // face 0 = A
   AddQuad(m, 1, 4, 5, 2);  // face 1 = B
-  AddTri(m, 6, 7, 8);      // face 2 = C
-  AddTri(m, 5, 9, 10);     // face 3 = D
-  AddTri(m, 0, 3, 13);     // face 4 = E
+  AddTri(m, 9, 4, 10);     // face 2 = D
+  AddTri(m, 6, 7, 8);      // face 3 = C
+  AddTri(m, 0, 3, 11);     // face 4 = E
   const ON_Mesh before = m.raw();
   {
     const LooseSelection s = SelectLoose(m, {}, {}, false);
-    d8test::Check(Same(s.vertices, {11, 12}), "loose vertices are exactly the two that no face uses (11, 12)");
-    d8test::Check(Same(s.faces, {2, 3}), "loose faces are the lone triangle C (2) and the corner-touching triangle D (3); A, B and E share an edge");
+    d8test::Check(Same(s.vertices, {12, 13}), "loose vertices are exactly the two that no face uses (12, 13)");
+    d8test::Check(Same(s.faces, {2, 3}), "loose faces are the corner-touching triangle D (2) and the lone triangle C (3); A, B and E share an edge");
   }
   {
     const LooseSelection s = SelectLoose(m, {0}, {0});
-    d8test::Check(Same(s.vertices, {0, 11, 12}) && Same(s.faces, {0, 2, 3}), "extend is the default: the given vertex 0 and face 0 stay and the loose ones are added");
+    d8test::Check(Same(s.vertices, {0, 12, 13}) && Same(s.faces, {0, 2, 3}), "extend is the default: the given vertex 0 and face 0 stay and the loose ones are added");
     const LooseSelection t = SelectLoose(m, {0}, {0}, false);
-    d8test::Check(Same(t.vertices, {11, 12}) && Same(t.faces, {2, 3}), "without extend the given selection is dropped");
+    d8test::Check(Same(t.vertices, {12, 13}) && Same(t.faces, {2, 3}), "without extend the given selection is dropped");
   }
   {
-    const LooseSelection s = SelectLoose(m, {12, 5, 11}, {3, 1, 3}, true);
-    d8test::Check(Same(s.vertices, {5, 11, 12}) && Same(s.faces, {1, 2, 3}), "an unsorted selection that repeats loose elements gives a sorted list without duplicates");
+    const LooseSelection s = SelectLoose(m, {13, 5, 12}, {3, 1, 3}, true);
+    d8test::Check(Same(s.vertices, {5, 12, 13}) && Same(s.faces, {1, 2, 3}), "an unsorted selection that repeats loose elements gives a sorted list without duplicates");
   }
   {
     const ON_Mesh& after = m.raw();
@@ -77,6 +77,11 @@ D8_EXTRA_TEST(Sq17SelectLooseGeometryFindsUnusedVerticesAndIsolatedFaces) {
     d8test::Check(c.vertices.empty() && c.faces.empty(), "a closed box has nothing loose");
     const LooseSelection e = SelectLoose(Mesh(), {}, {}, true);
     d8test::Check(e.vertices.empty() && e.faces.empty(), "an empty mesh has nothing loose");
+    Mesh first_unused;  // vertex 0 belongs to no face
+    for (int i = 0; i < 4; ++i) first_unused.raw().m_V.Append(ON_3fPoint(float(i), 0, 0));
+    AddTri(first_unused, 1, 2, 3);
+    const LooseSelection fu = SelectLoose(first_unused, {}, {}, false);
+    d8test::Check(Same(fu.vertices, {0}) && Same(fu.faces, {0}), "a mesh whose first vertex is unused: vertex 0 is loose (and the triangle)");
     Mesh one;
     one.raw().m_V.Append(ON_3fPoint(0, 0, 0));
     one.raw().m_V.Append(ON_3fPoint(1, 0, 0));

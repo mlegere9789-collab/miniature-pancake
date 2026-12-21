@@ -68,6 +68,11 @@ D8_EXTRA_TEST(Sq17SelectPatternMatchesNamesWithWildcards) {
   d8test::Check(sel("Empty", true) == Ids({6}) && sel("Em?ty", true) == Ids({6}) && sel("Emp", true).empty() && sel("mpty", true).empty(), "the whole name must match: Empty yes, Emp and mpty no");
   d8test::Check(sel("", true).empty() && NameMatchesPattern("", "", true) && !NameMatchesPattern("", "x", true) && NameMatchesPattern("*", "", true) && !NameMatchesPattern("?", "", true), "the empty pattern matches only the empty name; * matches it, ? does not");
   d8test::Check(NameMatchesPattern("a[1", "a[1", true) && !NameMatchesPattern("a[1", "a1", true) && NameMatchesPattern("a[", "a[", true), "a [ without its ] is an ordinary character");
+  d8test::Check(NameMatchesPattern("[a-c]", "a", true) && NameMatchesPattern("[a-c]", "b", true) && NameMatchesPattern("[a-c]", "c", true) && !NameMatchesPattern("[a-c]", "d", true) && !NameMatchesPattern("[a-c]", "-", true) && !NameMatchesPattern("[a-c]", "B", true) &&
+                    NameMatchesPattern("[a-c]", "B", false) && NameMatchesPattern("[X-Z]", "z", false) && NameMatchesPattern("z", "Z", false) && NameMatchesPattern("Z", "z", false) && !NameMatchesPattern("z", "Z", true),
+                "a range includes both ends and the letters between (a, b, c but not d or -); ignoring case B matches [a-c] and z matches Z in both directions, case sensitive it does not");
+  d8test::Check(NameMatchesPattern("[a-cx]", "x", true) && NameMatchesPattern("[a-cx]", "b", true) && !NameMatchesPattern("[a-cx]", "y", true) && !NameMatchesPattern("[a]", "]", true) && NameMatchesPattern("[a]b", "ab", true) && !NameMatchesPattern("[a]", "ab", true),
+                "a set can list a character after a range ([a-cx] takes x), its closing ] is not part of the set, and the text after the set must follow");
   d8test::Check(NameMatchesPattern("[a-]", "-", true) && NameMatchesPattern("[a-]", "a", true) && !NameMatchesPattern("[a-]", "b", true) && NameMatchesPattern("[]a]", "]", true), "a trailing - is a literal and a ] right after [ belongs to the set");
   d8test::Check(SelectObjectsByPattern(scene, "Lamp.L", true, true, {6}) == Ids({3, 6}) && SelectObjectsByPattern(scene, "Lamp.L", true, false, {6}) == Ids({3}), "extend keeps the old selection (3, 6), otherwise only the match (3)");
   d8test::Check(SelectObjectsByPattern(scene, "zzz", true, false, {6}).empty() && SelectObjectsByPattern(scene, "zzz", true, true, {6}) == Ids({6}), "no match: nothing, or with extend the old selection");
@@ -87,6 +92,12 @@ D8_EXTRA_TEST(Sq17SelectHierarchySelectsParentOrChildren) {
   d8test::Check(up(0, false, {5, 6}) == Ids({5, 6}) && up(6, true, {1}) == Ids({1}) && down(6, false, {5, 6}) == Ids({5, 6}) && down(5, false, {4}) == Ids({4}), "a root has no parent and a leaf no children: the selection stays as it was");
   d8test::Check(up(0, false, {}).empty(), "nothing found and nothing selected: still empty");
   d8test::Check(down(2, true, {4, 3}) == Ids({3, 4}), "found objects already selected are not doubled");
+  {
+    // an object added last (index 7, a child of 2): it is found as a child like the others
+    std::vector<SceneObj> more = Scene();
+    more.push_back({"Late", 1, 2, {1}});
+    d8test::Check(SelectObjectsInHierarchy(more, 2, HierarchyDirection::Child, false, {}) == Ids({3, 4, 7}) && SelectObjectsInHierarchy(more, 7, HierarchyDirection::Parent, false, {}) == Ids({2}), "an object added last (7, child of 2) is found among the children of 2, and its parent is 2");
+  }
   d8test::Check(Throws([&] { up(7, false, {}); }) && Throws([&] { down(-1, false, {}); }) && Throws([&] { up(0, false, {9}); }), "an active object 7 or -1 and a current index 9 are refused");
 }
 
@@ -101,14 +112,21 @@ D8_EXTRA_TEST(Sq17SelectSameCollectionSelectsTheSharedCollections) {
   d8test::Check(same(4, false, {}) == Ids({2, 3, 4}) && same(5, false, {}) == Ids({5}), "source 4 (collection 1): 2, 3, 4; source 5 (collection 2): only itself");
   d8test::Check(same(5, true, {6, 0}) == Ids({0, 5, 6}) && same(5, false, {6, 0}) == Ids({5}), "extend keeps the old selection (0, 6)");
   d8test::Check(same(6, false, {2}) == Ids({2}) && same(6, true, {0, 2}) == Ids({0, 2}), "an object in no collection finds nothing: the selection stays");
+  {
+    std::vector<SceneObj> more = Scene();
+    more.push_back({"Late", 1, 2, {1}});
+    d8test::Check(SelectObjectsInSameCollection(more, 4, false, {}) == Ids({2, 3, 4, 7}) && SelectObjectsInSameCollection(more, 7, false, {}) == Ids({2, 3, 4, 7}), "an object added last (7, collection 1) shares collection 1 with 2, 3, 4 and is found from them and as a source");
+  }
   d8test::Check(Throws([&] { same(7, false, {}); }) && Throws([&] { same(-1, true, {}); }) && Throws([&] { same(0, true, {8}); }), "a source 7 or -1 and a current index 8 are refused");
 }
 
 // Clause list for UndoSelection: (1) the history starts with the empty selection and nothing to undo; (2) a recorded change is one step: undo returns the selection before it
 // (a change of the objects, of the sub-objects and of the grips alike: kinds 0, 1, 2); (3) undo steps back through every change in reverse order and then answers nothing; (4) a
 // selection equal to the current one (also in another order, or with a repeated item) is not a change and makes no step; (5) the same id of another kind is another item;
-// (6) undo does not change what a step holds: the step before is returned exactly (sorted, no repeats); (7) the depths count the steps.
-// Trace: record {obj 1}, {obj 1, obj 2}, {obj 1, obj 2, sub 4}, {sub 4, grip 0}: 4 steps; undo gives {obj 1, obj 2, sub 4}, {obj 1, obj 2}, {obj 1}, {} and then nothing.
+// (6) undo does not change what a step holds: the step before is returned exactly (sorted, no repeats); (7) the depths count the steps; (8) a change after an undo is a new step on top of
+// the state undone to, and the undone steps are gone.
+// Trace: record {obj 1}, {obj 1, obj 2}, {obj 1, obj 2, sub 4}, {sub 4, grip 0}, {sub 4, grip 0, obj 4}, {sub 4, grip 0, obj 5}: 6 steps; two undos give {obj 4, sub 4, grip 0} and {sub 4, grip 0};
+// recording {obj 7} then makes 5 steps; undo gives {sub 4, grip 0}, {obj 1, obj 2, sub 4}, {obj 1, obj 2}, {obj 1}, {} and then nothing.
 D8_EXTRA_TEST(Sq17UndoSelectionRevertsTheMostRecentSelectionChange) {
   SelectionHistory h;
   d8test::Check(h.Current().empty() && !h.CanUndo() && !h.CanRedo() && h.UndoDepth() == 0 && h.RedoDepth() == 0 && !h.Undo().has_value(), "a new history: empty selection, nothing to undo or redo");
@@ -117,16 +135,22 @@ D8_EXTRA_TEST(Sq17UndoSelectionRevertsTheMostRecentSelectionChange) {
   d8test::Check(h.UndoDepth() == 4 && h.CanUndo() && !h.CanRedo(), "four steps to undo");
   d8test::Check(!h.Record(S({{1, 4}, {2, 0}})) && !h.Record(S({{2, 0}, {1, 4}, {1, 4}})) && h.UndoDepth() == 4, "the same selection in another order, or with a repeat, is no change");
   d8test::Check(h.Record(S({{2, 0}, {1, 4}, {0, 4}})) && h.UndoDepth() == 5, "the same ids of another kind make a different selection: a change (5 steps)");
+  d8test::Check(h.Record(S({{2, 0}, {1, 4}, {0, 5}})) && h.UndoDepth() == 6, "a selection of the same size with another id is a change too (6 steps)");
   auto u = h.Undo();
-  d8test::Check(u && *u == S({{1, 4}, {2, 0}}) && h.UndoDepth() == 4 && h.RedoDepth() == 1, "undo 1: back to {sub 4, grip 0}");
+  d8test::Check(u && *u == S({{0, 4}, {1, 4}, {2, 0}}) && h.UndoDepth() == 5 && h.RedoDepth() == 1, "undo 1: back to {obj 4, sub 4, grip 0}");
   u = h.Undo();
-  d8test::Check(u && *u == S({{0, 1}, {0, 2}, {1, 4}}) && h.Current() == *u, "undo 2: back to {obj 1, obj 2, sub 4} (and Current agrees)");
+  d8test::Check(u && *u == S({{1, 4}, {2, 0}}) && h.UndoDepth() == 4 && h.RedoDepth() == 2, "undo 2: back to {sub 4, grip 0}");
+  d8test::Check(h.Record(S({{0, 7}})) && h.UndoDepth() == 5 && h.RedoDepth() == 0, "a new change after two undos is one new step on top of the state undone to (the two undone steps are gone)");
   u = h.Undo();
-  d8test::Check(u && *u == S({{0, 1}, {0, 2}}), "undo 3: {obj 1, obj 2}");
+  d8test::Check(u && *u == S({{1, 4}, {2, 0}}) && h.UndoDepth() == 4, "undo of that change returns to {sub 4, grip 0}, not to a dropped step");
   u = h.Undo();
-  d8test::Check(u && *u == S({{0, 1}}), "undo 4: {obj 1}");
+  d8test::Check(u && *u == S({{0, 1}, {0, 2}, {1, 4}}) && h.Current() == *u, "undo: back to {obj 1, obj 2, sub 4} (and Current agrees)");
   u = h.Undo();
-  d8test::Check(u && u->empty() && !h.CanUndo() && h.UndoDepth() == 0 && h.RedoDepth() == 5, "undo 5: the empty selection, nothing more to undo");
+  d8test::Check(u && *u == S({{0, 1}, {0, 2}}), "undo: {obj 1, obj 2}");
+  u = h.Undo();
+  d8test::Check(u && *u == S({{0, 1}}), "undo: {obj 1}");
+  u = h.Undo();
+  d8test::Check(u && u->empty() && !h.CanUndo() && h.UndoDepth() == 0 && h.RedoDepth() == 5, "undo: the empty selection, nothing more to undo");
   d8test::Check(!h.Undo().has_value() && h.UndoDepth() == 0, "undo with nothing left answers nothing");
   SelectionHistory g;
   g.Record(S({{1, 3}, {1, 1}, {1, 1}}));
@@ -135,7 +159,7 @@ D8_EXTRA_TEST(Sq17UndoSelectionRevertsTheMostRecentSelectionChange) {
 
 // Clause list for RedoSelection: (1) redo reapplies, in order, the changes that were undone, and answers nothing at the end; (2) after redo the same steps can be undone again; (3) a new
 // change after an undo drops the undone steps (redo then has nothing); (4) a recording that is no change after an undo keeps the redo steps; (5) with nothing undone, redo answers
-// nothing. Trace: steps {1}, {1,2}, {1,2,3}; undo twice (at {1}); redo gives {1,2}, then {1,2,3}, then nothing; undo once (at {1,2}) and record {9}: redo has nothing, the steps are {}, {1}, {1,2}, {9}.
+// nothing; (6) a redone step is the selection as recorded, sorted by kind then id without repeats. Trace: steps {1}, {1,2}, {1,2,3}; undo twice (at {1}); redo gives {1,2}, then {1,2,3}, then nothing; undo once (at {1,2}) and record {9}: redo has nothing, the steps are {}, {1}, {1,2}, {9}.
 D8_EXTRA_TEST(Sq17RedoSelectionReappliesUndoneChanges) {
   SelectionHistory h;
   d8test::Check(!h.Redo().has_value(), "a new history has nothing to redo");
@@ -154,6 +178,15 @@ D8_EXTRA_TEST(Sq17RedoSelectionReappliesUndoneChanges) {
   d8test::Check(!h.Redo().has_value(), "redo past the end answers nothing");
   auto u = h.Undo();
   d8test::Check(u && *u == S({{0, 1}, {0, 2}}) && h.RedoDepth() == 1, "the redone steps can be undone again: back to {obj 1, obj 2}");
+  {
+    SelectionHistory n;
+    n.Record(S({{1, 2}, {0, 9}, {1, 2}, {0, 3}}));
+    n.Record(S({{0, 3}}));
+    n.Undo();
+    n.Undo();
+    const auto back = n.Redo();
+    d8test::Check(back && *back == S({{0, 3}, {0, 9}, {1, 2}}) && n.RedoDepth() == 1, "redo returns a step as recorded: sorted by kind then id, repeats dropped: {obj 3, obj 9, sub 2}");
+  }
   d8test::Check(h.Record(S({{0, 9}})) && h.RedoDepth() == 0 && !h.CanRedo() && !h.Redo().has_value(), "a new change drops the undone step: nothing to redo");
   u = h.Undo();
   d8test::Check(u && *u == S({{0, 1}, {0, 2}}), "undo after the new change goes to {obj 1, obj 2}, not to the dropped step");
@@ -165,7 +198,7 @@ D8_EXTRA_TEST(Sq17RedoSelectionReappliesUndoneChanges) {
 
 // Clause list for ClearUndoSelection: (1) after Clear no step can be undone or redone (depths 0 and 0), undo and redo answer nothing; (2) the current selection is kept (also when some steps
 // were undone: the selection at that point stays current); (3) later changes record afresh and undo goes back only as far as the cleared state; (4) clearing a new history changes nothing;
-// (5) clearing twice is the same as once. Trace: steps {1}, {1,2}, {3}; undo once (at {1,2}); Clear; Current {1,2}; undo none; record {5}; undo gives {1,2}; undo none.
+// (5) clearing twice is the same as once; (6) a change after Clear and an undo drops the undone step as usual, and the selection kept by Clear is sorted without repeats. Trace: steps {1}, {1,2}, {3}; undo once (at {1,2}); Clear; Current {1,2}; undo none; record {5}; undo gives {1,2}; undo none.
 D8_EXTRA_TEST(Sq17ClearUndoSelectionForgetsTheHistory) {
   SelectionHistory fresh;
   fresh.Clear();
@@ -187,4 +220,10 @@ D8_EXTRA_TEST(Sq17ClearUndoSelectionForgetsTheHistory) {
   auto u = h.Undo();
   d8test::Check(u && *u == S({{0, 1}, {0, 2}}) && !h.Undo().has_value(), "undo goes back to the cleared state and no further (not to {1} or {})");
   d8test::Check(h.Redo().has_value() && h.Current() == S({{0, 5}}), "and redo returns to {obj 5}");
+  h.Undo();
+  d8test::Check(h.Record(S({{0, 6}})) && h.RedoDepth() == 0 && h.UndoDepth() == 1, "a change after Clear and an undo drops the undone step as usual");
+  SelectionHistory dup;
+  dup.Record(S({{0, 4}, {0, 4}, {0, 2}}));
+  dup.Clear();
+  d8test::Check(dup.Current() == S({{0, 2}, {0, 4}}) && dup.UndoDepth() == 0, "the selection kept by Clear is the sorted one without repeats");
 }

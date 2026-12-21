@@ -1,0 +1,340 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+ ],
+ "control": null,
+ "lines": [
+  "tessellation_refine.cpp:150-152,409-409,417-417,422-422,433-433,725-725"
+ ],
+ "files": [
+  "dino8-kernel/src/tessellation_refine.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 7,
+ "survived": 1,
+ "compile_failed": 1,
+ "timeout_killed": 2,
+ "crash_killed": 0,
+ "kill_rate": 0.875,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 422,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "      sev = std::max(sev, t.dev * (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "mutated": "      sev = std::max(sev, t.dev * (1.0 + 0.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 150,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (!(o.chord_tolerance > 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "mutated": "  if (!(o.chord_tolerance < 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: chord_tolerance must be positive and finite)",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 150,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (!(o.chord_tolerance > 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "mutated": "  if (!(o.chord_tolerance > 0.0) || std::isfinite(o.chord_tolerance)) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: chord_tolerance must be positive and finite)",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 417,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          t.dev = std::max(t.dev, d);",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.100: the worst edge midpoint is 0.3594 from the surface",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 422,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "      sev = std::max(sev, t.dev * (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "mutated": "      sev = std::max(sev, t.dev / (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.025: the worst edge midpoint is 0.0256 from the surface",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 433,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "    t.severity = sev;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.100: the worst edge midpoint is 0.3594 from the surface",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (t.severity < 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (!(t.severity > 1.0 && t.level < o_.max_levels)) queue.push({t.severity, id});",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 151,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    throw std::invalid_argument(std::string(who) - \"chord_tolerance must be positive and finite\");",
+   "message": "../src/dino8-kernel/src/tessellation_refine.cpp:151:50: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [44]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 53.2,
+  "per_mutant_wall": 5.9,
+  "per_mutant_worker_mean": 5.9,
+  "build_mean": 1.4,
+  "test_mean": 5.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 150,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(o.chord_tolerance > 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "mutated": "  if (!(o.chord_tolerance < 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: chord_tolerance must be positive and finite)",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 150,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(o.chord_tolerance > 0.0) || !std::isfinite(o.chord_tolerance)) {",
+   "mutated": "  if (!(o.chord_tolerance > 0.0) || std::isfinite(o.chord_tolerance)) {",
+   "build_seconds": 1.63,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: chord_tolerance must be positive and finite)",
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 151,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    throw std::invalid_argument(std::string(who) + \"chord_tolerance must be positive and finite\");",
+   "mutated": "    throw std::invalid_argument(std::string(who) - \"chord_tolerance must be positive and finite\");",
+   "build_seconds": 1.67,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/tessellation_refine.cpp:151:50: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [44]\u2019)",
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 417,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          t.dev = std::max(t.dev, d);",
+   "mutated": "          ;",
+   "build_seconds": 1.32,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.100: the worst edge midpoint is 0.3594 from the surface",
+   "test_seconds": 0.01,
+   "seconds": 1.35
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 422,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      sev = std::max(sev, t.dev * (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "mutated": "      sev = std::max(sev, t.dev / (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "build_seconds": 1.11,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.025: the worst edge midpoint is 0.0256 from the surface",
+   "test_seconds": 0.04,
+   "seconds": 1.17
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 422,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "      sev = std::max(sev, t.dev * (1.0 + 1.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "mutated": "      sev = std::max(sev, t.dev * (1.0 + 0.0 / (static_cast<double>(k) * k)) / o_.chord_tolerance);",
+   "build_seconds": 1.58,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 433,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.severity = sev;",
+   "mutated": "    ;",
+   "build_seconds": 1.3,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere r = 2, tolerance 0.100: the worst edge midpoint is 0.3594 from the surface",
+   "test_seconds": 0.01,
+   "seconds": 1.33
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (t.severity < 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.05,
+   "seconds": 21.43
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (!(t.severity > 1.0 && t.level < o_.max_levels)) queue.push({t.severity, id});",
+   "build_seconds": 1.24,
+   "killed_by": "extra::Sq17MeshMaxDistanceEdgeToSurfaceBoundsTheSag",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.05,
+   "seconds": 21.31
+  }
+ ]
+}
