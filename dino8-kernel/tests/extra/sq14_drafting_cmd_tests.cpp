@@ -113,6 +113,12 @@ D8_EXTRA_TEST(Sq14PerpendicularConstraintStays) {
   d8test::Check(q.Apply({{0, 0}, {8, 6}}, {{10, -2}, {10, -6}}) && NearP(q.line(1).a, 8.8, -2.4, 1e-9) && NearP(q.line(1).b, 11.2, -5.6, 1e-9) && Near(q.AngleDeg(), 90, 1e-9), "b parallel to the Y axis made square to a at 36.87 degrees: ends (8.8,-2.4) and (11.2,-5.6)");
   d8test::Check(q.Stretch(1, 1, {11.2, -9.6}) && NearP(q.line(0).a, 4 - 5 * 0.94868330, 3 - 5 * 0.31622777, 1e-6) && NearP(q.line(0).b, 4 + 5 * 0.94868330, 3 + 5 * 0.31622777, 1e-6) && Near(q.AngleDeg(), 90, 1e-9),
                 "b's end stretched to (11.2,-9.6): a turns about its middle (4,3) to square to b");
+  // Short lines are lines too (length 0.5 and 0.2), and the side is decided by the old direction itself: a (0,0)-(10,0), b (0,-5)-(1,-3) points up and to the right (dot product 2 with the normal (0,1)): b turns about
+  // its middle (0.5,-4), length sqrt5 = 2.23607, to the ends (0.5,-5.11803) and (0.5,-2.88197) in that order.
+  PerpendicularPair sh;
+  d8test::Check(sh.Apply({{0, 0}, {0.5, 0}}, {{0.1, 0.2}, {0.3, 0.2}}) && Near(sh.AngleDeg(), 90, 1e-9) && NearP(sh.line(1).a, 0.2, 0.1, 1e-9) && NearP(sh.line(1).b, 0.2, 0.3, 1e-9), "lines of length 0.5 and 0.2 take the constraint: b turns to (0.2,0.1)-(0.2,0.3)");
+  PerpendicularPair sd;
+  d8test::Check(sd.Apply({{0, 0}, {10, 0}}, {{0, -5}, {1, -3}}) && NearP(sd.line(1).a, 0.5, -4 - std::sqrt(5.0) / 2, 1e-9) && NearP(sd.line(1).b, 0.5, -4 + std::sqrt(5.0) / 2, 1e-9), "b keeps the side it points to: (0.5,-5.11803) then (0.5,-2.88197)");
   // Many stretches keep the angle.
   bool ok = true;
   const double moves[7][2] = {{1, 7}, {-3, 2}, {12, -5}, {0.5, 9}, {-8, -8}, {6, 6.5}, {2, -1}};
