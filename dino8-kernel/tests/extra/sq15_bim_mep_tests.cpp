@@ -116,6 +116,7 @@ D8_EXTRA_TEST(Sq15SlopeListKeepsZeroAndWarnsWhenSteep) {
   d8test::Check(!l.Remove(0.0) && !l.Remove(-0.0) && !l.Remove(1e-13) && l.Values().size() == 4 && l.Values()[0] == 0.0, "slope list: zero cannot be removed");
   d8test::Check(l.Remove(0.01) && l.Values() == std::vector<double>({0.0, 0.005, 0.02}) && !l.Remove(0.01) && !l.Remove(0.5) && l.Values().size() == 3, "slope list: a value can be removed once");
   d8test::Check(l.Add(0.01) && l.Values()[2] == 0.01, "slope list: a removed value can be added again");
+  d8test::Check(l.Add(0.01 + 1e-10) && l.Values().size() == 5 && !l.Add(0.01 + 1e-10 + 5e-13) && l.Remove(0.02) && l.Values() == std::vector<double>({0.0, 0.005, 0.01, 0.01 + 1e-10}) && l.Remove(0.01 + 1e-10) && l.Remove(0.005) && l.Values() == std::vector<double>({0.0, 0.01}) && l.Remove(0.01 + 5e-13) && l.Values() == std::vector<double>({0.0}), "slope list: values closer than 1e-12 are the same value, the largest value can be removed, the list can shrink back to zero");
   d8test::Check(!SlopeList::IsSteep(1.0) && SlopeList::IsSteep(1.0001) && SlopeList::IsSteep(1.5) && SlopeList::IsSteep(-1.5) && !SlopeList::IsSteep(0.5) && !SlopeList::IsSteep(0.0), "slope list: steep above the default limit of 1");
   d8test::Check(!SlopeList::IsSteep(0.25, 0.25) && SlopeList::IsSteep(0.26, 0.25) && SlopeList::IsSteep(-0.26, 0.25) && !SlopeList::IsSteep(-0.25, 0.25), "slope list: a limit of one's own, strictly exceeded");
 }

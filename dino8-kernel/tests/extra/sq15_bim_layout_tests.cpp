@@ -129,6 +129,15 @@ D8_EXTRA_TEST(Sq15MassFloorsAtEachLevelGrossArea) {
   d8test::Check(Near(s.rows[0].floor_area, 200) && Near(s.rows[2].floor_area, 200) && Near(s.rows[3].floor_area, 75) && Near(s.rows[5].floor_area, 75) && s.rows[6].floor_area == 0.0 && s.rows[7].floor_area == 0.0 && Near(s.gross_floor_area, 825), "mass floors: floor areas 200 and 75, gross floor area 825");
   d8test::Check(s.rows[0].name == "L0" && s.rows[5].name == "L5" && Near(s.rows[4].elevation, 12), "mass floors: rows keep the level names and elevations");
   d8test::Check(Near(s.rows[0].perimeter, 60) && Near(s.rows[3].perimeter, 40) && s.rows[6].perimeter == 0.0 && Near(s.rows[0].volume, 600) && Near(s.rows[4].volume, 450) && Near(s.total_volume, 2700), "mass floors: the perimeter of each floor and the volume of each band come with it (60 and 40, 600 and 450, total 2700)");
+  MassTier off;
+  off.outline = {{5, 5}, {25, 5}, {25, 15}, {5, 15}};
+  off.z0 = 0;
+  off.z1 = 9;
+  MassTier over2 = off;
+  over2.z0 = 8;
+  over2.z1 = 12;
+  const MassSchedule mv = ScheduleMassByLevel({off}, {{"a", 0}});
+  d8test::Check(mv.ok && Near(mv.rows[0].floor_area, 200) && Near(mv.rows[0].perimeter, 60) && Near(mv.rows[0].volume, 1800) && !ScheduleMassByLevel({off, over2}, {{"a", 0}}).ok && ScheduleMassByLevel({over2, off}, {{"a", 0}}).error == "tiers overlap in elevation", "mass floors: an outline away from the origin has the same area, tiers that overlap in elevation are refused");
   const MassSchedule two = ScheduleMassByLevel(TwoTiers(), {{"a", 0}, {"b", 6}});
   d8test::Check(two.ok && two.rows[0].has_floor && two.rows[1].has_floor && Near(two.rows[0].floor_area, 200) && Near(two.rows[1].floor_area, 200) && Near(two.rows[0].volume, 1200) && Near(two.rows[1].volume, 1500) && Near(two.gross_floor_area, 400), "mass floors: two levels, the first band ends at the second level, the last at the top of the mass");
   MassTier tri;
