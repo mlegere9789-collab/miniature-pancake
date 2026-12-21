@@ -118,8 +118,21 @@ D8_EXTRA_TEST(Sq17OutscapeClipPlanesCutNearAndFar) {
   Chk(!os::ClipSegmentDepth(c, 120.0, 120.0, &t0, &t1), "a constant-depth segment beyond the far plane is dropped");
   // z(t) = 90 + 20 t: z = 100 at t = 0.5
   Chk(os::ClipSegmentDepth(c, 90.0, 110.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.5), "a segment leaving through the far plane keeps its first half");
+  // wholly inside, constant depths, and segments that only touch a plane at their end point
+  Chk(os::ClipSegmentDepth(c, 2.0, 30.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a segment wholly between the planes is unchanged");
+  Chk(os::ClipSegmentDepth(c, 50.0, 50.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a constant-depth segment between the planes is kept whole");
+  Chk(os::ClipSegmentDepth(c, 1.0, 1.0, &t0, &t1) && Near(t1, 1.0), "a constant-depth segment exactly on the near plane is kept");
+  Chk(os::ClipSegmentDepth(c, 100.0, 100.0, &t0, &t1) && Near(t1, 1.0), "a constant-depth segment exactly on the far plane is kept");
+  Chk(!os::ClipSegmentDepth(c, 0.5, 0.5, &t0, &t1), "a constant-depth segment just in front of the near plane is dropped");
+  // z(t) = 1 - 0.5 t: only t = 0 reaches the near plane
+  Chk(os::ClipSegmentDepth(c, 1.0, 0.5, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.0), "a segment leaving the range at the near plane keeps its first point");
+  // z(t) = 0.5 + 0.5 t: only t = 1 reaches the near plane
+  Chk(os::ClipSegmentDepth(c, 0.5, 1.0, &t0, &t1) && Near(t0, 1.0) && Near(t1, 1.0), "a segment arriving at the near plane keeps its last point");
+  Chk(os::ClipSegmentDepth(c, 100.0, 150.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.0), "a segment leaving at the far plane keeps its first point");
   Chk(!os::ClipRangeValid({100.0, 1.0}), "an inverted range (near beyond far) is invalid");
+  Chk(!os::ClipRangeValid({5.0, 5.0}), "a range whose near plane equals its far plane is invalid");
   Chk(!os::InsideClipRange({100.0, 1.0}, 50.0), "an inverted range draws nothing");
+  Chk(!os::ClipSegmentDepth({100.0, 1.0}, 10.0, 50.0, &t0, &t1), "an inverted range keeps no segment");
 }
 
 // ---- D8-BLENDER-CENSUS-0717 -----------------------------------------------------------------------------------------------
