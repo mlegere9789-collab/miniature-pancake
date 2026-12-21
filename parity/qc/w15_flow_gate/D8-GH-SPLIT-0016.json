@@ -1,0 +1,372 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:182-205"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "e86abe67dbff31695960dc97deeadb243e64790b",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 32,
+ "baseline": {
+  "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace": {
+   "seconds": 0.1,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 197,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(3), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(-3), 1, 10000);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 197,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = std::clamp(c.Int(3), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(3), 1, 9999);",
+   "operator": "literal-int",
+   "desc": "10000 -> 9999",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count 10000 gives 10000 copies (got 9999)",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 198,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d step = c.Vec(1);",
+   "mutated": "      Vector3d step = c.Vec(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 198,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d step = c.Vec(1);",
+   "mutated": "      Vector3d step = c.Vec(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(2); }",
+   "mutated": "      if (c.Has(2)) { if (!(step.Length() > 1e-12)) step.Unitize(); step = step * c.Num(2); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Direction (0,3,4) with Distance 2: steps of (0,1.2,1.6)",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(2); }",
+   "mutated": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(3); }",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Direction (0,3,4) with Distance 2: steps of (0,1.2,1.6)",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step / static_cast<double>(i))));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "mutated": "      for (int i = 0; i <= n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 92.3,
+  "per_mutant_wall": 9.2,
+  "per_mutant_worker_mean": 9.2,
+  "build_mean": 9.1,
+  "test_mean": 0.1,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 197,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      const int n = std::clamp(c.Int(3), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(-3), 1, 10000);",
+   "build_seconds": 8.67,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.02,
+   "seconds": 8.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 197,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "10000 -> 9999",
+   "original": "      const int n = std::clamp(c.Int(3), 1, 10000);",
+   "mutated": "      const int n = std::clamp(c.Int(3), 1, 9999);",
+   "build_seconds": 8.95,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Count 10000 gives 10000 copies (got 9999)",
+   "test_seconds": 0.06,
+   "seconds": 9.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 198,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      Vector3d step = c.Vec(1);",
+   "mutated": "      Vector3d step = c.Vec(0);",
+   "build_seconds": 9.0,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.1,
+   "seconds": 9.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 198,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      Vector3d step = c.Vec(1);",
+   "mutated": "      Vector3d step = c.Vec(-1);",
+   "build_seconds": 9.38,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.08,
+   "seconds": 9.48
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(2); }",
+   "mutated": "      if (c.Has(2)) { if (!(step.Length() > 1e-12)) step.Unitize(); step = step * c.Num(2); }",
+   "build_seconds": 8.41,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Direction (0,3,4) with Distance 2: steps of (0,1.2,1.6)",
+   "test_seconds": 0.09,
+   "seconds": 8.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(2); }",
+   "mutated": "      if (c.Has(2)) { if (step.Length() > 1e-12) step.Unitize(); step = step * c.Num(3); }",
+   "build_seconds": 8.52,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Direction (0,3,4) with Distance 2: steps of (0,1.2,1.6)",
+   "test_seconds": 0.1,
+   "seconds": 8.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "mutated": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step / static_cast<double>(i))));",
+   "build_seconds": 9.64,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.02,
+   "seconds": 9.68
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (int i = 0; i < n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "mutated": "      for (int i = 0; i <= n; ++i) out.push_back(c.In(0).Transformed(MoveXform(step * static_cast<double>(i))));",
+   "build_seconds": 11.21,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.14,
+   "seconds": 11.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      c.OutList(1, out);",
+   "build_seconds": 8.78,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.06,
+   "seconds": 8.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(0, out);",
+   "mutated": "      ;",
+   "build_seconds": 8.77,
+   "killed_by": "extra::Sq15FlowLinearArrayCopiesAnyGeometryAndKeepsZeroDirectionsInPlace",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line with Direction (0,0,2) and Count 4: four curves, control points at z = 0, 2, 4, 6, x and y unchanged",
+   "test_seconds": 0.04,
+   "seconds": 8.83
+  }
+ ]
+}

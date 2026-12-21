@@ -75,8 +75,11 @@ void AddMaths() {
            [](double x, std::string& why, double& o) {
              if (!(x > 0)) { why = "Natural logarithm needs a positive value"; return false; }
              o = std::log(x); return true; });
-  AddUnary("Exponent", "Exp", "Maths", "Operators", "Value", "Result", "e raised to a power, e^x.", Value::Number(1),
-           [](double x, std::string&, double& o) { o = std::exp(x); return true; });
+  AddUnary("Exponent", "Exp", "Maths", "Operators", "Value", "Result", "e raised to a power, e^x; a result too large for a number (x above about 709.78) or a not-a-number input is flagged.", Value::Number(1),
+           [](double x, std::string& why, double& o) {
+             o = std::exp(x);
+             if (std::isnan(x) || !std::isfinite(o)) { why = "e to this power does not fit a number"; return false; }
+             return true; });
   {
     NodeDef d; d.name = "Log N"; d.nick = "LogN"; d.category = "Maths"; d.subcategory = "Operators";
     d.description = "Logarithm of a value in an arbitrary base; value must be positive, base positive and not 1.";

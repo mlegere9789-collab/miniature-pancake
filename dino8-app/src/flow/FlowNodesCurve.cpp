@@ -179,14 +179,20 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Rectangle"; d.nick = "Rec"; d.category = "Curve"; d.subcategory = "Primitive";
-    d.description = "A rectangle in a plane, centred on the plane origin: X Size along the plane's X axis, Y Size along its Y axis. The corners run counter-clockwise from (-X/2, -Y/2).";
+    d.description = "A rectangle in a plane, centred on the plane origin: X Size (the width) along the plane's X axis, Y Size (the length) along its Y axis. The corners run counter-clockwise from (-X/2, -Y/2). "
+                    "The sizes are real lengths: the lengths of the plane's axes do not scale the rectangle, and the Y direction is taken perpendicular to X inside the plane. A zero axis or parallel axes are flagged.";
     d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("X Size", Kind::Number, Access::Item, Value::Number(10)), In("Y Size", Kind::Number, Access::Item, Value::Number(10))};
     d.outputs = {Out("Rectangle", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Plane pl = c.PlaneIn(0);
+      Vector3d ux = pl.x;
+      if (!ux.Unitize()) { c.Fail("The plane has a zero X axis"); return; }
+      Vector3d uy = pl.y - ux * ON_DotProduct(pl.y, ux);
+      if (!(uy.Length() > 1e-9 * pl.y.Length()) || !uy.Unitize()) { c.Fail("The plane has parallel axes"); return; }
       const double sx = c.Num(1, 10), sy = c.Num(2, 10);
       const double hx = 0.5 * sx, hy = 0.5 * sy;
-      std::vector<Point3d> pts = {pl.At(-hx, -hy), pl.At(hx, -hy), pl.At(hx, hy), pl.At(-hx, hy)};
+      auto at = [&](double u, double v) { return pl.origin + ux * u + uy * v; };
+      std::vector<Point3d> pts = {at(-hx, -hy), at(hx, -hy), at(hx, hy), at(-hx, hy)};
       c.Out(0, Value::Curve(PolylineCurveOf(pts, true)));
     };
     r.Add(d);
@@ -448,10 +454,22 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Is Closed"; d.nick = "Closed"; d.category = "Curve"; d.subcategory = "Analysis";
-    d.description = "True when the curve's end meets its start.";
+    d.description = "Closed is true when the curve's end meets its start; Periodic is true when it is closed and also smooth across the seam (the tangent at the end points the same way as the tangent at the start, to 1e-6 radians), as a circle or an ellipse is and a rectangle or a polygon is not.";
     d.inputs = {In("Curve", Kind::Curve)};
-    d.outputs = {Out("Closed", Kind::Boolean)};
-    d.eval = [](EvalContext& c) { if (c.In(0).curve) c.Out(0, Value::Boolean(c.In(0).curve->IsClosed())); };
+    d.outputs = {Out("Closed", Kind::Boolean), Out("Periodic", Kind::Boolean)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).curve) return;
+      const kernel::NurbsCurve& k = *c.In(0).curve;
+      const bool closed = k.IsClosed();
+      bool smooth = false;
+      if (closed) {
+        const kernel::Interval dm = k.Domain();
+        const Vector3d ta = k.TangentAt(dm.min), tb = k.TangentAt(dm.max);
+        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;
+      }
+      c.Out(0, Value::Boolean(closed));
+      c.Out(1, Value::Boolean(smooth));
+    };
     r.Add(d);
   }
   {

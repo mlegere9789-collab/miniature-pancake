@@ -1,0 +1,349 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowPowerOfTenIsTenToTheX"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq15Flow.cpp:175-188"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "1a2cce31e99999c48d4aa1e74e7cd4efee770613",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq15FlowPowerOfTenIsTenToTheX": {
+   "seconds": 0.01,
+   "checks_ok": 77,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowPowerOfTenIsTenToTheX"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 181,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double x = c.Num(0);",
+   "mutated": "      const double x = c.Num(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got 1.000000)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 182,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = std::pow(10.0, x);",
+   "mutated": "      const double v = std::pow(-10.0, x);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-19 (want 0.000000, got -0.000000)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 182,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = std::pow(10.0, x);",
+   "mutated": "      const double v = std::pow(20.0, x);",
+   "operator": "literal-float",
+   "desc": "10.0 -> 20.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got 0.000000)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 183,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(x) || !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "mutated": "      if (std::isnan(x) && !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^308.260000 is too large: flagged, no output",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 183,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(x) || !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "mutated": "      if (!(std::isnan(x) || !std::isfinite(v))) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 184,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (v == 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "mutated": "      if (v != 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-400.000000 underflows: 0 with a warning",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 184,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (v == 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "mutated": "      if (!(v == 0)) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-400.000000 underflows: 0 with a warning",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 185,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(v));",
+   "mutated": "      c.Out(1, Value::Number(v));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 185,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(v));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 54.9,
+  "per_mutant_wall": 6.1,
+  "per_mutant_worker_mean": 6.1,
+  "build_mean": 6.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 181,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const double x = c.Num(0);",
+   "mutated": "      const double x = c.Num(1);",
+   "build_seconds": 5.91,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got 1.000000)",
+   "test_seconds": 0.02,
+   "seconds": 5.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 182,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10.0",
+   "original": "      const double v = std::pow(10.0, x);",
+   "mutated": "      const double v = std::pow(-10.0, x);",
+   "build_seconds": 5.2,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-19 (want 0.000000, got -0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 182,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "10.0 -> 20.0",
+   "original": "      const double v = std::pow(10.0, x);",
+   "mutated": "      const double v = std::pow(20.0, x);",
+   "build_seconds": 6.79,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 6.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 183,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (std::isnan(x) || !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "mutated": "      if (std::isnan(x) && !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "build_seconds": 6.99,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^308.260000 is too large: flagged, no output",
+   "test_seconds": 0.01,
+   "seconds": 7.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 183,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (std::isnan(x) || !std::isfinite(v)) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "mutated": "      if (!(std::isnan(x) || !std::isfinite(v))) { c.Fail(\"10 to this power does not fit a number\"); return; }",
+   "build_seconds": 5.71,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "test_seconds": 0.01,
+   "seconds": 5.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 184,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (v == 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "mutated": "      if (v != 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "build_seconds": 6.01,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-400.000000 underflows: 0 with a warning",
+   "test_seconds": 0.02,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 184,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (v == 0) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "mutated": "      if (!(v == 0)) c.Warn(\"10 to this power is smaller than the smallest number and was rounded to 0\");",
+   "build_seconds": 6.18,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-400.000000 underflows: 0 with a warning",
+   "test_seconds": 0.01,
+   "seconds": 6.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 185,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(v));",
+   "mutated": "      c.Out(1, Value::Number(v));",
+   "build_seconds": 6.2,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "test_seconds": 0.02,
+   "seconds": 6.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 185,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(v));",
+   "mutated": "      ;",
+   "build_seconds": 5.7,
+   "killed_by": "extra::Sq15FlowPowerOfTenIsTenToTheX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10^-20 (want 0.000000, got nan)",
+   "test_seconds": 0.02,
+   "seconds": 5.73
+  }
+ ]
+}
