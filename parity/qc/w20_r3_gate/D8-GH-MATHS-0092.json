@@ -14,7 +14,7 @@
  "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
  "seed": "2",
  "executed_line_count": 18,
- "candidate_mutants": 40,
+ "candidate_mutants": 38,
  "baseline": {
   "extra::Sq6NodesClosestNumberNearestFirstTie": {
    "seconds": 0.01,
@@ -27,7 +27,7 @@
   },
   "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers": {
    "seconds": 0.01,
-   "checks_ok": 5,
+   "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -35,14 +35,15 @@
    ]
   }
  },
- "mutants_tried": 25,
- "killed": 21,
- "survived": 4,
+ "mutants_tried": 23,
+ "killed": 23,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 4,
- "kill_rate": 0.84,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
    "line": 84,
@@ -50,7 +51,10 @@
    "original": "    d.description = \"The number of a set that lies nearest to a target number, and its index in the set. When two numbers are equally near, the first one in the set wins.\";",
    "mutated": "    ;",
    "operator": "delete-statement",
-   "desc": "delete statement"
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the description of Closest Number states the tie rule (the first of two equally near numbers wins)",
+   "killed_by": "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers"
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -59,28 +63,11 @@
    "original": "    d.inputs = {In(\"Number\", Kind::Number, Access::Item, Value::Number(0)), In(\"Set\", Kind::Number, Access::List)};",
    "mutated": "    d.inputs = {In(\"Number\", Kind::Number, Access::Item, Value::Number(1)), In(\"Set\", Kind::Number, Access::List)};",
    "operator": "literal-int",
-   "desc": "0 -> 1"
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no target given the default target is 0: -0.25 at index 0 (got [1] at [1])",
+   "killed_by": "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers"
   },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 90,
-   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      double best_dist = 0, best_val = 0;",
-   "mutated": "      double best_dist = 1, best_val = 0;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 90,
-   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      double best_dist = 0, best_val = 0;",
-   "mutated": "      double best_dist = 0, best_val = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  }
- ],
- "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
    "line": 85,
@@ -126,7 +113,7 @@
    "operator": "literal-int",
    "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [0, 0, 0, 0]",
+   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [nan, nan, nan, nan]",
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie"
   },
   {
@@ -138,7 +125,7 @@
    "operator": "unary-minus",
    "desc": "remove unary minus",
    "tag": "check",
-   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [0, 0, 0, 0]",
+   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [nan, nan, nan, nan]",
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie"
   },
   {
@@ -337,13 +324,13 @@
  "compile_failures": [],
  "by_operator": {
   "delete-statement": {
-   "killed": 5,
-   "survived": 1,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 6,
-   "survived": 3,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -384,21 +371,21 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddMaths()": {
-   "killed": 3,
-   "survived": 2,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
    "killed": 18,
-   "survived": 2,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 268.4,
-  "per_mutant_wall": 10.7,
-  "per_mutant_worker_mean": 10.7,
-  "build_mean": 10.7,
+  "wall_total": 265.9,
+  "per_mutant_wall": 11.6,
+  "per_mutant_worker_mean": 11.6,
+  "build_mean": 11.5,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -415,12 +402,13 @@
    "desc": "delete statement",
    "original": "    d.description = \"The number of a set that lies nearest to a target number, and its index in the set. When two numbers are equally near, the first one in the set wins.\";",
    "mutated": "    ;",
-   "build_seconds": 12.65,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 12.66
+   "build_seconds": 12.4,
+   "killed_by": "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the description of Closest Number states the tie rule (the first of two equally near numbers wins)",
+   "test_seconds": 0.02,
+   "seconds": 12.42
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -430,12 +418,13 @@
    "desc": "0 -> 1",
    "original": "    d.inputs = {In(\"Number\", Kind::Number, Access::Item, Value::Number(0)), In(\"Set\", Kind::Number, Access::List)};",
    "mutated": "    d.inputs = {In(\"Number\", Kind::Number, Access::Item, Value::Number(1)), In(\"Set\", Kind::Number, Access::List)};",
-   "build_seconds": 11.8,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 11.29,
+   "killed_by": "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no target given the default target is 0: -0.25 at index 0 (got [1] at [1])",
    "test_seconds": 0.05,
-   "seconds": 11.85
+   "seconds": 11.34
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -445,13 +434,13 @@
    "desc": "delete statement",
    "original": "    d.inputs = {In(\"Number\", Kind::Number, Access::Item, Value::Number(0)), In(\"Set\", Kind::Number, Access::List)};",
    "mutated": "    ;",
-   "build_seconds": 14.03,
+   "build_seconds": 11.39,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Closest Number [solved]: closest numbers []",
-   "test_seconds": 0.01,
-   "seconds": 14.04
+   "test_seconds": 0.02,
+   "seconds": 11.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -461,13 +450,13 @@
    "desc": "delete statement",
    "original": "    d.outputs = {Out(\"Closest\", Kind::Number), Out(\"Index\", Kind::Integer)};",
    "mutated": "    ;",
-   "build_seconds": 13.31,
+   "build_seconds": 10.16,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 13.33
+   "seconds": 10.17
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -477,13 +466,13 @@
    "desc": "0 -> 1",
    "original": "      const double target = c.Num(0);",
    "mutated": "      const double target = c.Num(1);",
-   "build_seconds": 13.29,
+   "build_seconds": 10.67,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [-2, -2, -2, -2]",
    "test_seconds": 0.01,
-   "seconds": 13.31
+   "seconds": 10.68
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -493,13 +482,13 @@
    "desc": "1 -> 0",
    "original": "      long long best = -1;",
    "mutated": "      long long best = -0;",
-   "build_seconds": 10.22,
+   "build_seconds": 9.93,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [0, 0, 0, 0]",
+   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [nan, nan, nan, nan]",
    "test_seconds": 0.01,
-   "seconds": 10.24
+   "seconds": 9.95
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -509,43 +498,13 @@
    "desc": "remove unary minus",
    "original": "      long long best = -1;",
    "mutated": "      long long best = 1;",
-   "build_seconds": 11.33,
+   "build_seconds": 11.51,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [0, 0, 0, 0]",
+   "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [nan, nan, nan, nan]",
    "test_seconds": 0.01,
-   "seconds": 11.34
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 90,
-   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "      double best_dist = 0, best_val = 0;",
-   "mutated": "      double best_dist = 1, best_val = 0;",
-   "build_seconds": 11.41,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 11.44
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
-   "line": 90,
-   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "      double best_dist = 0, best_val = 0;",
-   "mutated": "      double best_dist = 0, best_val = 1;",
-   "build_seconds": 11.96,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 11.98
+   "seconds": 11.52
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -555,13 +514,13 @@
    "desc": "1 -> 2",
    "original": "      const std::vector<Value>& set = c.List(1);",
    "mutated": "      const std::vector<Value>& set = c.List(2);",
-   "build_seconds": 11.83,
+   "build_seconds": 10.35,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
    "test_seconds": 0.01,
-   "seconds": 11.84
+   "seconds": 10.36
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -571,13 +530,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const std::vector<Value>& set = c.List(1);",
    "mutated": "      const std::vector<Value>& set = c.List(-1);",
-   "build_seconds": 9.46,
+   "build_seconds": 10.89,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 9.48
+   "test_seconds": 0.02,
+   "seconds": 10.9
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -587,13 +546,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (size_t i = 0; i < set.size(); ++i) {",
    "mutated": "      for (size_t i = 0; i + 1 < set.size(); ++i) {",
-   "build_seconds": 9.44,
+   "build_seconds": 12.06,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the closest number can be the last one of the set: [1,2,3], target 3.2 -> 3 at index 2",
    "test_seconds": 0.01,
-   "seconds": 9.45
+   "seconds": 12.08
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -603,13 +562,13 @@
    "desc": "0 -> 1",
    "original": "      for (size_t i = 0; i < set.size(); ++i) {",
    "mutated": "      for (size_t i = 1; i < set.size(); ++i) {",
-   "build_seconds": 10.95,
+   "build_seconds": 13.98,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [3.5, 7, 7, -2]",
-   "test_seconds": 0.01,
-   "seconds": 10.96
+   "test_seconds": 0.02,
+   "seconds": 14.0
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -619,13 +578,13 @@
    "desc": "continue -> break",
    "original": "        if (!set[i].AsNumber(v) || std::isnan(v)) continue;",
    "mutated": "        if (!set[i].AsNumber(v) || std::isnan(v)) break;",
-   "build_seconds": 8.39,
+   "build_seconds": 14.03,
    "killed_by": "extra::Sq20R3ClosestNumberSkipsNaNAndNonNumbers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number with NaN and text in the set [solved]: 2.5 at index 5 (got [] at [])",
-   "test_seconds": 0.01,
-   "seconds": 8.41
+   "test_seconds": 0.03,
+   "seconds": 14.07
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -635,13 +594,13 @@
    "desc": "remove !",
    "original": "        if (!set[i].AsNumber(v) || std::isnan(v)) continue;",
    "mutated": "        if (set[i].AsNumber(v) || std::isnan(v)) continue;",
-   "build_seconds": 8.94,
+   "build_seconds": 12.43,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
-   "test_seconds": 0.01,
-   "seconds": 8.96
+   "test_seconds": 0.02,
+   "seconds": 12.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -651,13 +610,13 @@
    "desc": "- -> +",
    "original": "        const double dist = std::fabs(v - target);",
    "mutated": "        const double dist = std::fabs(v + target);",
-   "build_seconds": 9.46,
+   "build_seconds": 11.57,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [-2, -2, -2, 10]",
-   "test_seconds": 0.01,
-   "seconds": 9.48
+   "test_seconds": 0.02,
+   "seconds": 11.59
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -667,13 +626,13 @@
    "desc": "|| -> &&",
    "original": "        if (best < 0 || dist < best_dist) { best = static_cast<long long>(i); best_dist = dist; best_val = v; }",
    "mutated": "        if (best < 0 && dist < best_dist) { best = static_cast<long long>(i); best_dist = dist; best_val = v; }",
-   "build_seconds": 10.49,
+   "build_seconds": 12.37,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
    "test_seconds": 0.01,
-   "seconds": 10.51
+   "seconds": 12.39
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -683,13 +642,13 @@
    "desc": "< -> >",
    "original": "        if (best < 0 || dist < best_dist) { best = static_cast<long long>(i); best_dist = dist; best_val = v; }",
    "mutated": "        if (best > 0 || dist < best_dist) { best = static_cast<long long>(i); best_dist = dist; best_val = v; }",
-   "build_seconds": 10.37,
+   "build_seconds": 11.88,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
    "test_seconds": 0.01,
-   "seconds": 10.39
+   "seconds": 11.9
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -699,13 +658,13 @@
    "desc": "< -> <=",
    "original": "      if (best < 0) { c.Fail(\"Closest Number needs a set with at least one number\"); return; }",
    "mutated": "      if (best <= 0) { c.Fail(\"Closest Number needs a set with at least one number\"); return; }",
-   "build_seconds": 8.87,
+   "build_seconds": 10.84,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [3.5, -2]",
    "test_seconds": 0.01,
-   "seconds": 8.89
+   "seconds": 10.86
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -715,13 +674,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (best < 0) { c.Fail(\"Closest Number needs a set with at least one number\"); return; }",
    "mutated": "      if (!(best < 0)) { c.Fail(\"Closest Number needs a set with at least one number\"); return; }",
-   "build_seconds": 9.54,
+   "build_seconds": 10.75,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
    "test_seconds": 0.01,
-   "seconds": 9.55
+   "seconds": 10.76
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -731,13 +690,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Number(best_val));",
    "mutated": "      c.Out(1, Value::Number(best_val));",
-   "build_seconds": 9.44,
+   "build_seconds": 10.17,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
    "test_seconds": 0.01,
-   "seconds": 9.45
+   "seconds": 10.19
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -747,13 +706,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Number(best_val));",
    "mutated": "      ;",
-   "build_seconds": 9.16,
+   "build_seconds": 12.19,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers []",
-   "test_seconds": 0.01,
-   "seconds": 9.17
+   "test_seconds": 0.02,
+   "seconds": 12.22
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -763,13 +722,13 @@
    "desc": "1 -> 0",
    "original": "      c.Out(1, Value::Integer(best));",
    "mutated": "      c.Out(0, Value::Integer(best));",
-   "build_seconds": 9.94,
+   "build_seconds": 11.84,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: closest numbers [3.5, 1, 10, 0, 10, 0, -2, 2]",
    "test_seconds": 0.01,
-   "seconds": 9.95
+   "seconds": 11.85
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -779,13 +738,13 @@
    "desc": "delete statement",
    "original": "      c.Out(1, Value::Integer(best));",
    "mutated": "      ;",
-   "build_seconds": 10.65,
+   "build_seconds": 11.69,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Closest Number [solved]: indices []",
    "test_seconds": 0.01,
-   "seconds": 10.66
+   "seconds": 11.71
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
@@ -795,13 +754,13 @@
    "desc": "delete statement",
    "original": "    r.Add(d);",
    "mutated": "    ;",
-   "build_seconds": 11.07,
+   "build_seconds": 11.03,
    "killed_by": "extra::Sq6NodesClosestNumberNearestFirstTie",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Closest Number is in the palette under Maths > Util",
    "test_seconds": 0.01,
-   "seconds": 11.08
+   "seconds": 11.05
   }
  ]
 }

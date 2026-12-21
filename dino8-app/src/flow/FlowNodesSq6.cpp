@@ -126,7 +126,7 @@ void AddMaths() {
     d.outputs = {Out("U Min", Kind::Number), Out("U Max", Kind::Number), Out("V Min", Kind::Number), Out("V Max", Kind::Number)};
     d.eval = [](EvalContext& c) {
       bool any = false;
-      double u0 = 0, u1 = 0, v0 = 0, v1 = 0;
+      double u0 = std::nan(""), u1 = u0, v0 = u0, v1 = u0;  // set by the first point
       for (const Value& v : c.List(0)) {
         Point3d p;
         if (!v.AsPoint(p)) continue;
@@ -279,16 +279,18 @@ void AddSets() {
         Point3d p;
         if (!v.AsPoint(p)) continue;
         const Cell cc = cell_of(p);
+        // The point joins the FIRST kept point (lowest number) within the tolerance, whichever grid cell that one sits in, so mirroring the input does not change the grouping.
         int hit = -1;
-        for (long long dx = -1; dx <= 1 && hit < 0; ++dx)
-          for (long long dy = -1; dy <= 1 && hit < 0; ++dy)
-            for (long long dz = -1; dz <= 1 && hit < 0; ++dz) {
+        for (long long dx = -1; dx <= 1; ++dx)
+          for (long long dy = -1; dy <= 1; ++dy)
+            for (long long dz = -1; dz <= 1; ++dz) {
               auto it = grid.find(Cell{cc[0] + dx, cc[1] + dy, cc[2] + dz});
               if (it == grid.end()) continue;
               for (int k : it->second) {
+                if (hit >= 0 && k > hit) continue;
                 const Point3d& q = kept[static_cast<size_t>(k)];
                 const double dist = std::sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) + (p.z - q.z) * (p.z - q.z));
-                if (dist <= tol) { hit = k; break; }
+                if (dist <= tol) hit = k;
               }
             }
         if (hit < 0) {

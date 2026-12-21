@@ -57,6 +57,16 @@ Tree Br(const std::vector<std::pair<std::vector<int>, std::vector<std::string>>>
   return t;
 }
 
+// The input ports: one per merged tree, named A, B, C, ..., every one optional (an input may stay unconnected), each taking a whole tree.
+bool PortsAreOptionalTrees(const char* type, size_t n) {
+  const NodeDef* d = Palette(type);
+  if (!d || d->inputs.size() != n) return false;
+  static const char* names[] = {"A", "B", "C", "D", "E", "F", "G", "H"};
+  for (size_t i = 0; i < n; ++i)
+    if (!d->inputs[i].optional || d->inputs[i].access != Access::Tree || d->inputs[i].name != names[i]) return false;
+  return d->outputs.size() == 1;
+}
+
 }  // namespace
 
 D8_EXTRA_TEST(Sq20R3Merge3SkipsEmptyBranchesAndMissingInputsAndTakesOnlyThreeInputs) {
@@ -69,6 +79,7 @@ D8_EXTRA_TEST(Sq20R3Merge3SkipsEmptyBranchesAndMissingInputsAndTakesOnlyThreeInp
   Chk(RunMerge("Merge 3", {&p, &p, &q, &d}) == "{0}[a,a,c]", "Merge 3 has three inputs: a fourth tree is not merged: {0}[a,a,c] (got " + RunMerge("Merge 3", {&p, &p, &q, &d}) + ")");
   const Tree e = Br({{{0}, {}}, {{1}, {}}});
   Chk(RunMerge("Merge 3", {&e, &e, &e}).empty(), "Merge 3 of trees whose branches are all empty gives nothing");
+  Chk(PortsAreOptionalTrees("Merge 3", 3), "Merge 3 has three optional tree inputs A, B, C and one output");
 }
 
 D8_EXTRA_TEST(Sq20R3Merge8SkipsEmptyBranchesAndMissingInputsAndTakesOnlyEightInputs) {
@@ -86,6 +97,7 @@ D8_EXTRA_TEST(Sq20R3Merge8SkipsEmptyBranchesAndMissingInputsAndTakesOnlyEightInp
   const Tree ninth = Br({{{0}, {"9"}}});
   w.push_back(&ninth);
   Chk(RunMerge("Merge 8", w) == "{0}[1,2,3,4,5,6,7,8]", "Merge 8 has eight inputs: a ninth tree is not merged: {0}[1..8] (got " + RunMerge("Merge 8", w) + ")");
+  Chk(PortsAreOptionalTrees("Merge 8", 8), "Merge 8 has eight optional tree inputs A to H and one output");
 }
 
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE

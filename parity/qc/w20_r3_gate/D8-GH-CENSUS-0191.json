@@ -13,7 +13,7 @@
  "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
  "seed": "2",
  "executed_line_count": 24,
- "candidate_mutants": 152,
+ "candidate_mutants": 156,
  "baseline": {
   "extra::Sq8BimHourOfYear": {
    "seconds": 0.01,
@@ -34,7 +34,7 @@
    ]
   },
   "extra::Sq20R3DaysInMonthIsZeroOutsideTheTwelveMonths": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 3,
    "status": "survived",
    "first_fail": null,
@@ -44,22 +44,13 @@
   }
  },
  "mutants_tried": 36,
- "killed": 32,
- "survived": 4,
+ "killed": 34,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 3,
  "crash_killed": 3,
- "kill_rate": 0.8889,
+ "kill_rate": 0.9444,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
-   "line": 49,
-   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "original": "  const long long in_day = total_min % (24 * 60);",
-   "mutated": "  const long long in_day = total_min % (-24 * 60);",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 24"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
    "line": 50,
@@ -77,15 +68,6 @@
    "mutated": "  int month = -1;",
    "operator": "unary-minus",
    "desc": "insert unary minus before 1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
-   "line": 58,
-   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "original": "  out.minute = static_cast<int>(in_day % 60);",
-   "mutated": "  out.minute = static_cast<int>(in_day % -60);",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 60"
   }
  ],
  "kills": [
@@ -321,10 +303,22 @@
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
    "line": 49,
    "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "original": "  const long long in_day = total_min % (24 * 60);",
-   "mutated": "  const long long in_day = total_min % (24 * 61);",
+   "original": "  const long long in_day = total_min - day_index * (24 * 60);  // minutes since midnight (total_min is not negative)",
+   "mutated": "  const long long in_day = total_min - day_index * (24 * 59);  // minutes since midnight (total_min is not negative)",
    "operator": "literal-int",
-   "desc": "60 -> 61",
+   "desc": "60 -> 59",
+   "tag": "check",
+   "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
+   "killed_by": "extra::Sq8BimHourOfYear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
+   "line": 49,
+   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
+   "original": "  const long long in_day = total_min - day_index * (24 * 60);  // minutes since midnight (total_min is not negative)",
+   "mutated": "  const long long in_day = total_min - day_index * (-24 * 60);  // minutes since midnight (total_min is not negative)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 24",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "killed_by": "extra::Sq8BimHourOfYear"
@@ -453,12 +447,24 @@
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
    "line": 58,
    "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "original": "  out.minute = static_cast<int>(in_day % 60);",
+   "original": "  out.minute = static_cast<int>(in_day - out.hour * 60LL);",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: 37.25 is 2 Jan 13:15",
+   "killed_by": "extra::Sq8BimHourOfYear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
+   "line": 58,
+   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
+   "original": "  out.minute = static_cast<int>(in_day - out.hour * 60LL);",
+   "mutated": "  out.minute = static_cast<int>(in_day - out.hour / 60LL);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "killed_by": "extra::Sq8BimHourOfYear"
   },
   {
@@ -492,7 +498,7 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 9,
+   "killed": 10,
    "survived": 0,
    "compile_failed": 0
   },
@@ -512,8 +518,8 @@
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 2,
-   "survived": 3,
+   "killed": 3,
+   "survived": 1,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -534,16 +540,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/bim8_misc.h :: dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)": {
-   "killed": 21,
-   "survived": 4,
+   "killed": 23,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 159.9,
-  "per_mutant_wall": 4.4,
-  "per_mutant_worker_mean": 4.4,
-  "build_mean": 2.6,
+  "wall_total": 381.0,
+  "per_mutant_wall": 10.6,
+  "per_mutant_worker_mean": 10.6,
+  "build_mean": 8.8,
   "test_mean": 1.8,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -560,13 +566,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (month < 1 || month > 12) return 0;",
    "mutated": "  if (!(month < 1 || month > 12)) return 0;",
-   "build_seconds": 2.1,
+   "build_seconds": 9.9,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
-   "test_seconds": 0.0,
-   "seconds": 2.13
+   "test_seconds": 0.01,
+   "seconds": 9.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -576,13 +582,13 @@
    "desc": "< -> >",
    "original": "  if (month < 1 || month > 12) return 0;",
    "mutated": "  if (month > 1 || month > 12) return 0;",
-   "build_seconds": 2.48,
+   "build_seconds": 10.55,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.1,
-   "seconds": 22.59
+   "seconds": 30.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -592,13 +598,13 @@
    "desc": "&& -> ||",
    "original": "  return d[month - 1] + (month == 2 && leap ? 1 : 0);",
    "mutated": "  return d[month - 1] + (month == 2 || leap ? 1 : 0);",
-   "build_seconds": 3.05,
+   "build_seconds": 9.65,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
    "test_seconds": 0.01,
-   "seconds": 3.07
+   "seconds": 9.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -608,13 +614,13 @@
    "desc": "+ -> -",
    "original": "  return d[month - 1] + (month == 2 && leap ? 1 : 0);",
    "mutated": "  return d[month - 1] - (month == 2 && leap ? 1 : 0);",
-   "build_seconds": 2.6,
+   "build_seconds": 10.4,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.29,
-   "seconds": 3.91
+   "test_seconds": 2.12,
+   "seconds": 12.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -624,13 +630,13 @@
    "desc": "23 -> 22",
    "original": "  if (month < 1 || month > 12 || day < 1 || day > DaysInMonth(month, leap) || hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;",
    "mutated": "  if (month < 1 || month > 12 || day < 1 || day > DaysInMonth(month, leap) || hour < 0 || hour > 22 || minute < 0 || minute > 59) return false;",
-   "build_seconds": 2.86,
+   "build_seconds": 10.84,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 10.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -640,13 +646,13 @@
    "desc": "|| -> &&",
    "original": "  if (month < 1 || month > 12 || day < 1 || day > DaysInMonth(month, leap) || hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;",
    "mutated": "  if (month < 1 || month > 12 || day < 1 || day > DaysInMonth(month, leap) || hour < 0 || hour > 23 || minute < 0 && minute > 59) return false;",
-   "build_seconds": 2.76,
+   "build_seconds": 9.97,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: hour 24, hour -1, minute 60 and minute -1 are refused",
    "test_seconds": 0.01,
-   "seconds": 2.79
+   "seconds": 9.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -656,13 +662,13 @@
    "desc": "+= -> -=",
    "original": "  for (int m = 1; m < month; ++m) doy += DaysInMonth(m, leap);",
    "mutated": "  for (int m = 1; m < month; ++m) doy -= DaysInMonth(m, leap);",
-   "build_seconds": 3.25,
+   "build_seconds": 8.65,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
    "test_seconds": 0.01,
-   "seconds": 3.29
+   "seconds": 8.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -672,13 +678,13 @@
    "desc": "< -> >",
    "original": "  for (int m = 1; m < month; ++m) doy += DaysInMonth(m, leap);",
    "mutated": "  for (int m = 1; m > month; ++m) doy += DaysInMonth(m, leap);",
-   "build_seconds": 2.65,
+   "build_seconds": 8.51,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
    "test_seconds": 0.01,
-   "seconds": 2.68
+   "seconds": 8.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -688,13 +694,13 @@
    "desc": "60.0 -> 120.0",
    "original": "  hoy = (doy - 1) * 24.0 + hour + minute / 60.0;",
    "mutated": "  hoy = (doy - 1) * 24.0 + hour + minute / 120.0;",
-   "build_seconds": 2.89,
+   "build_seconds": 8.63,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: minutes are a fraction of an hour: 0.5, 37.25, 8759.9833",
    "test_seconds": 0.01,
-   "seconds": 2.92
+   "seconds": 8.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -704,13 +710,13 @@
    "desc": "/ -> *",
    "original": "  hoy = (doy - 1) * 24.0 + hour + minute / 60.0;",
    "mutated": "  hoy = (doy - 1) * 24.0 + hour + minute * 60.0;",
-   "build_seconds": 2.51,
+   "build_seconds": 10.07,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: minutes are a fraction of an hour: 0.5, 37.25, 8759.9833",
    "test_seconds": 0.01,
-   "seconds": 2.53
+   "seconds": 10.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -720,13 +726,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.38,
+   "build_seconds": 9.6,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: every hour of a common year matches the calendar reference (8760)",
    "test_seconds": 0.01,
-   "seconds": 2.41
+   "seconds": 9.61
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -736,13 +742,13 @@
    "desc": "* -> /",
    "original": "  const long long total_min = std::llround(hoy * 60.0);",
    "mutated": "  const long long total_min = std::llround(hoy / 60.0);",
-   "build_seconds": 2.51,
+   "build_seconds": 9.43,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.53
+   "seconds": 9.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -752,13 +758,13 @@
    "desc": "insert unary minus before 60.0",
    "original": "  const long long total_min = std::llround(hoy * 60.0);",
    "mutated": "  const long long total_min = std::llround(hoy * -60.0);",
-   "build_seconds": 2.42,
+   "build_seconds": 8.19,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.45
+   "seconds": 8.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -768,13 +774,13 @@
    "desc": "60 -> 59",
    "original": "  const long long year_min = (leap ? 366LL : 365LL) * 24 * 60;",
    "mutated": "  const long long year_min = (leap ? 366LL : 365LL) * 24 * 59;",
-   "build_seconds": 2.4,
+   "build_seconds": 8.12,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.02,
-   "seconds": 2.43
+   "test_seconds": 0.01,
+   "seconds": 8.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -784,13 +790,13 @@
    "desc": "* -> /",
    "original": "  const long long year_min = (leap ? 366LL : 365LL) * 24 * 60;",
    "mutated": "  const long long year_min = (leap ? 366LL : 365LL) * 24 / 60;",
-   "build_seconds": 2.5,
+   "build_seconds": 7.95,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.53
+   "seconds": 7.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -800,13 +806,13 @@
    "desc": ">= -> <=",
    "original": "  if (!(hoy >= 0.0) || total_min >= year_min) return false;",
    "mutated": "  if (!(hoy <= 0.0) || total_min >= year_min) return false;",
-   "build_seconds": 2.78,
+   "build_seconds": 8.48,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.8
+   "seconds": 8.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -816,13 +822,13 @@
    "desc": "remove !",
    "original": "  if (!(hoy >= 0.0) || total_min >= year_min) return false;",
    "mutated": "  if ((hoy >= 0.0) || total_min >= year_min) return false;",
-   "build_seconds": 2.67,
+   "build_seconds": 8.09,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.69
+   "seconds": 8.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -832,13 +838,13 @@
    "desc": "24 -> 25",
    "original": "  long long day_index = total_min / (24 * 60);",
    "mutated": "  long long day_index = total_min / (25 * 60);",
-   "build_seconds": 2.79,
+   "build_seconds": 8.37,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.82
+   "seconds": 8.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -848,13 +854,29 @@
    "desc": "* -> /",
    "original": "  long long day_index = total_min / (24 * 60);",
    "mutated": "  long long day_index = total_min / (24 / 60);",
-   "build_seconds": 2.26,
+   "build_seconds": 8.11,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 4",
    "test_seconds": 0.01,
-   "seconds": 2.29
+   "seconds": 8.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
+   "line": 49,
+   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
+   "operator": "literal-int",
+   "desc": "60 -> 59",
+   "original": "  const long long in_day = total_min - day_index * (24 * 60);  // minutes since midnight (total_min is not negative)",
+   "mutated": "  const long long in_day = total_min - day_index * (24 * 59);  // minutes since midnight (total_min is not negative)",
+   "build_seconds": 8.58,
+   "killed_by": "extra::Sq8BimHourOfYear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
+   "test_seconds": 0.01,
+   "seconds": 8.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -862,30 +884,15 @@
    "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
    "operator": "unary-minus",
    "desc": "insert unary minus before 24",
-   "original": "  const long long in_day = total_min % (24 * 60);",
-   "mutated": "  const long long in_day = total_min % (-24 * 60);",
-   "build_seconds": 2.21,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 2.26
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
-   "line": 49,
-   "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "operator": "literal-int",
-   "desc": "60 -> 61",
-   "original": "  const long long in_day = total_min % (24 * 60);",
-   "mutated": "  const long long in_day = total_min % (24 * 61);",
-   "build_seconds": 2.55,
+   "original": "  const long long in_day = total_min - day_index * (24 * 60);  // minutes since midnight (total_min is not negative)",
+   "mutated": "  const long long in_day = total_min - day_index * (-24 * 60);  // minutes since midnight (total_min is not negative)",
+   "build_seconds": 8.92,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.02,
-   "seconds": 2.58
+   "test_seconds": 0.01,
+   "seconds": 8.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -895,12 +902,12 @@
    "desc": "1 -> 0",
    "original": "  int month = 1;",
    "mutated": "  int month = 0;",
-   "build_seconds": 2.69,
+   "build_seconds": 10.29,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 2.75
+   "test_seconds": 0.02,
+   "seconds": 10.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -910,12 +917,12 @@
    "desc": "insert unary minus before 1",
    "original": "  int month = 1;",
    "mutated": "  int month = -1;",
-   "build_seconds": 2.53,
+   "build_seconds": 8.77,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 2.57
+   "test_seconds": 0.02,
+   "seconds": 8.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -925,13 +932,13 @@
    "desc": ">= -> >",
    "original": "  while (day_index >= DaysInMonth(month, leap)) {",
    "mutated": "  while (day_index > DaysInMonth(month, leap)) {",
-   "build_seconds": 2.38,
+   "build_seconds": 8.01,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.02,
-   "seconds": 2.42
+   "test_seconds": 0.01,
+   "seconds": 8.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -941,13 +948,13 @@
    "desc": ">= -> <=",
    "original": "  while (day_index >= DaysInMonth(month, leap)) {",
    "mutated": "  while (day_index <= DaysInMonth(month, leap)) {",
-   "build_seconds": 1.87,
+   "build_seconds": 7.89,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.96,
-   "seconds": 3.84
+   "test_seconds": 1.64,
+   "seconds": 9.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -957,13 +964,13 @@
    "desc": "-= -> +=",
    "original": "    day_index -= DaysInMonth(month, leap);",
    "mutated": "    day_index += DaysInMonth(month, leap);",
-   "build_seconds": 2.25,
+   "build_seconds": 7.41,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.1,
-   "seconds": 22.37
+   "seconds": 27.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -973,13 +980,13 @@
    "desc": "delete statement",
    "original": "    day_index -= DaysInMonth(month, leap);",
    "mutated": "    ;",
-   "build_seconds": 2.41,
+   "build_seconds": 9.01,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 22.54
+   "test_seconds": 20.1,
+   "seconds": 29.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -989,13 +996,13 @@
    "desc": "delete statement",
    "original": "    ++month;",
    "mutated": "    ;",
-   "build_seconds": 3.02,
+   "build_seconds": 7.52,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 3.06
+   "seconds": 7.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1005,13 +1012,13 @@
    "desc": "delete statement",
    "original": "  out.month = month;",
    "mutated": "  ;",
-   "build_seconds": 2.55,
+   "build_seconds": 7.47,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.02,
-   "seconds": 2.59
+   "test_seconds": 0.01,
+   "seconds": 7.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1021,13 +1028,13 @@
    "desc": "+ -> -",
    "original": "  out.day = static_cast<int>(day_index) + 1;",
    "mutated": "  out.day = static_cast<int>(day_index) - 1;",
-   "build_seconds": 2.94,
+   "build_seconds": 8.09,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.98
+   "seconds": 8.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1037,13 +1044,13 @@
    "desc": "1 -> 0",
    "original": "  out.day = static_cast<int>(day_index) + 1;",
    "mutated": "  out.day = static_cast<int>(day_index) + 0;",
-   "build_seconds": 3.3,
+   "build_seconds": 8.08,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 3.33
+   "seconds": 8.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1053,13 +1060,13 @@
    "desc": "insert unary minus before 60",
    "original": "  out.hour = static_cast<int>(in_day / 60);",
    "mutated": "  out.hour = static_cast<int>(in_day / -60);",
-   "build_seconds": 2.78,
+   "build_seconds": 8.42,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
    "test_seconds": 0.01,
-   "seconds": 2.8
+   "seconds": 8.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1069,13 +1076,13 @@
    "desc": "/ -> *",
    "original": "  out.hour = static_cast<int>(in_day / 60);",
    "mutated": "  out.hour = static_cast<int>(in_day * 60);",
-   "build_seconds": 3.14,
+   "build_seconds": 8.24,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.01,
-   "seconds": 3.17
+   "test_seconds": 0.02,
+   "seconds": 8.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1083,30 +1090,31 @@
    "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "  out.minute = static_cast<int>(in_day % 60);",
+   "original": "  out.minute = static_cast<int>(in_day - out.hour * 60LL);",
    "mutated": "  ;",
-   "build_seconds": 3.29,
+   "build_seconds": 8.22,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: 37.25 is 2 Jan 13:15",
    "test_seconds": 0.01,
-   "seconds": 3.31
+   "seconds": 8.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
    "line": 58,
    "function": "dino8::kernel::bim8::DateOfHourOfYear(double, bool, dino8::kernel::bim8::DateTimeParts&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 60",
-   "original": "  out.minute = static_cast<int>(in_day % 60);",
-   "mutated": "  out.minute = static_cast<int>(in_day % -60);",
-   "build_seconds": 3.01,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 3.05
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  out.minute = static_cast<int>(in_day - out.hour * 60LL);",
+   "mutated": "  out.minute = static_cast<int>(in_day - out.hour / 60LL);",
+   "build_seconds": 9.22,
+   "killed_by": "extra::Sq8BimHourOfYear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
+   "test_seconds": 0.01,
+   "seconds": 9.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
@@ -1116,13 +1124,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.46,
+   "build_seconds": 8.75,
    "killed_by": "extra::Sq8BimHourOfYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: hour of year: the inverse of every hour of a common year is the reference date",
-   "test_seconds": 0.02,
-   "seconds": 2.5
+   "test_seconds": 0.01,
+   "seconds": 8.76
   }
  ]
 }
