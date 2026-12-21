@@ -130,6 +130,18 @@ D8_EXTRA_TEST(Sq14InteropNamingBuildParse) {
 
 D8_EXTRA_TEST(Sq14InteropNamingStandardChecks) {
   std::string err;
+  {
+    // Lower-case letters are accepted from a to z inclusive when the field allows them, and a is rejected when it does not.
+    NamingStandard lo;
+    lo.fields = {NameField{"k", 2, 8, false, true, false, {}}};
+    std::string out, e2;
+    d8test::Check(BuildName(lo, {{"k", "azbyz"}}, ".x", out, &e2) && out == "azbyz.x" && BuildName(lo, {{"k", "zz"}}, "", out, &e2) && out == "zz" && !BuildName(lo, {{"k", "aZ"}}, "", out, &e2) && !BuildName(lo, {{"k", "a1"}}, "", out, &e2),
+                  "naming: a lower-case-only field accepts a through z including z and refuses upper-case letters and digits");
+    NamingStandard badStd;
+    std::map<std::string, std::string> vals;
+    std::string ext, e3;
+    d8test::Check(!ParseName(badStd, "PRJ-ABC-ZZ-01-DR-A-0001.dwg", vals, ext, &e3) && !e3.empty(), "naming: ParseName on an invalid standard fails with a message");
+  }
   NamingStandard s = Iso19650Standard();
   d8test::Check(ValidateStandard(s), "naming standard: the default is valid");
   struct Case { const char* what; std::function<void(NamingStandard&)> f; bool valid; };
@@ -304,6 +316,19 @@ D8_EXTRA_TEST(Sq14InteropNamingApplyToFolder) {
     }
   }
   d8test::Check(wrong == 0, wrongWhat.empty() ? "folder naming: a missing or invalid common value, a counter that is not a digit field, a negative first number and a folder that is not there fail with a message and no rename (checked in dry runs and on disk)" : wrongWhat.c_str());
+  // Directories are processed in the byte order of their paths: the report lists the folder itself, then sub/a, then sub/b, whatever order the file system lists them in.
+  const fs::path dro = fs::temp_directory_path() / ("d8_sq14nm_ord_" + std::to_string(getpid()));
+  fs::remove_all(dro);
+  fs::create_directories(dro / "b");
+  fs::create_directories(dro / "a");
+  Put(dro / "b" / "q.txt", "1");
+  Put(dro / "a" / "q.txt", "2");
+  Put(dro / "q.txt", "3");
+  FolderReport rord;
+  const bool okOrd = ApplyNamingToFolder(s, dro.string(), common, "number", 1, true, true, rord);
+  d8test::Check(okOrd && rord.renamed.size() == 3 && fs::path(rord.renamed[0].from) == dro / "q.txt" && fs::path(rord.renamed[1].from) == dro / "a" / "q.txt" && fs::path(rord.renamed[2].from) == dro / "b" / "q.txt",
+                "folder naming: the folder itself and its subfolders are reported in the byte order of their paths");
+  fs::remove_all(dro);
   // An invalid standard fails too.
   NamingStandard bad = s;
   bad.fields.clear();

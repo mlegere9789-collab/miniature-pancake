@@ -194,5 +194,55 @@
    "equivalent": true,
    "why": "nothing follows the switch in the loop body, so continue and break act the same"
   }
+ ],
+ "nm": [
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 18,
+   "original": "if (c >= 'a' && c <= 'z') return f.lower;",
+   "mutated": "if (c >= 'a' && c < 'z') return f.lower;",
+   "operator": "relational",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of a lower-case field with the letter z (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 25,
+   "original": "if (s.size() < width) s.insert(0, width - s.size(), '0');",
+   "mutated": "if (s.size() <= width) s.insert(0, width - s.size(), '0');",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "when the sizes are equal the insert adds zero characters"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 84,
+   "original": "if (!ValidateStandard(s, error)) return false;",
+   "mutated": "if (!ValidateStandard(s, error)) return true;",
+   "operator": "bool-literal",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of ParseName on an invalid standard (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 147,
+   "original": "std::sort(dirs.begin(), dirs.end());",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of the report order of folders (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 177,
+   "original": "present.insert(target);",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": true,
+   "why": "every target carries a distinct counter value and the field is injective, so a later target can never equal an earlier one"
+  }
  ]
 }
