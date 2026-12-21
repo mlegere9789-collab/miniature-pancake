@@ -1,0 +1,34 @@
+{
+ "row": "D8-AUTOCAD-LISP-0411",
+ "test": "extra::Sq16ScriptLisp0411GetParamAtDist",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2604,
+   "operator": "delete-statement",
+   "original": "      NeedArgs(\"vlax-curve-getParamAtDist\", a, 2, 2);",
+   "mutated": "      ;",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2605,
+   "operator": "literal-int",
+   "original": "      return Real(CurveOp(in, \"vlax-curve-getParamAtDist\", a[0], \"paramatdist\", {NeedNum(\"vlax-curve-getParamAtDist\", a[1])})[0]);",
+   "mutated": "      return Real(CurveOp(in, \"vlax-curve-getParamAtDist\", a[0], \"paramatdist\", {NeedNum(\"vlax-curve-getParamAtDist\", a[0])})[0]);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2604,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getParamAtDist\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getParamAtDist\", a, 1, 2);",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}
