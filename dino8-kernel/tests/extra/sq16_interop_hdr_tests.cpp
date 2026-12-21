@@ -319,11 +319,15 @@ D8_EXTRA_TEST(Sq16InteropHdrWriteDecoded) {
     std::string s = "keep";
     std::string err;
     Check(!EncodeRadianceHdr(Img(0, 1, {}), s, &err) && s == "keep" && !err.empty(), "w5: width 0 is refused, output untouched, message set");
-    Check(!EncodeRadianceHdr(Img(1, 0, {}), s) && !EncodeRadianceHdr(Img(-1, 1, {1, 1, 1}), s), "w5: height 0 and a negative width are refused");
-    Check(!EncodeRadianceHdr(Img(2, 1, {1, 1, 1}), s) && !EncodeRadianceHdr(Img(1, 1, {1, 1, 1, 1}), s) && s == "keep", "w5: a buffer of the wrong size is refused");
-    Check(!EncodeRadianceHdr(Img(1, 1, {NAN, 0, 0}), s) && !EncodeRadianceHdr(Img(1, 1, {0, INFINITY, 0}), s) && !EncodeRadianceHdr(Img(1, 1, {0, 0, -INFINITY}), s) && s == "keep",
-          "w5: NaN and infinity are refused");
-    Check(!EncodeRadianceHdr(Img(1, 1, {std::ldexp(1.0f, 127), 0, 0}), s) && s == "keep", "w5: 2^127 is refused");
+    auto refused = [&](const auto& im) {
+      std::string e;
+      const bool r = !EncodeRadianceHdr(im, s, &e);
+      return r && s == "keep" && !e.empty();
+    };
+    Check(refused(Img(1, 0, {})) && refused(Img(-1, 1, {1, 1, 1})), "w5: height 0 and a negative width are refused, output untouched, message set");
+    Check(refused(Img(2, 1, {1, 1, 1})) && refused(Img(1, 1, {1, 1, 1, 1})), "w5: a buffer of the wrong size is refused, output untouched, message set");
+    Check(refused(Img(1, 1, {NAN, 0, 0})) && refused(Img(1, 1, {0, INFINITY, 0})) && refused(Img(1, 1, {0, 0, -INFINITY})), "w5: NaN and infinity are refused, output untouched, message set");
+    Check(refused(Img(1, 1, {std::ldexp(1.0f, 127), 0, 0})), "w5: 2^127 is refused, output untouched, message set");
     std::string big;
     Check(EncodeRadianceHdr(Img(1, 1, {std::ldexp(1.0f, 126), 0, 0}), big), "w5: 2^126 is written");
     const size_t at = PixelStart(big, 1, 1);

@@ -29,9 +29,11 @@
 //  u6 erasing an entity alone leaves its definitions: with the TEXT erased and no purge ARIAL is still in the file, with the purge it goes (and only it of the styles in use).
 // Clauses (Sq16InteropDxfPurgeEdgeCases):
 //  e1 blocks that insert each other and are not reached are both purged; reached from ENTITIES both stay;
-//  e2 an OBJECTS record whose owner (330) is the handle of a layer entry, or of a block's BLOCK_RECORD, keeps that definition; without such a record they go;
+//  e2 an OBJECTS record whose owner (330) is the handle of a layer entry, or of a block's BLOCK_RECORD, keeps that definition, and so does a handle named by a 340, 350 or 360 group; without such a record they go;
 //  e3 a TABLES section that does not parse (wrong 70 count) or a BLOCKS section that does not parse makes PurgeUnreferenced return false with a message and change nothing;
-//  e4 a file without TABLES and BLOCKS purges nothing and returns true; empty report.
+//  e4 a file without TABLES and BLOCKS purges nothing and returns true; empty report;
+//  e7 names compare without regard to case through the whole alphabet (a and z included);
+//  e6 a DIMENSION record names a block by its group 2 (any case) and keeps it; an ATTDEF record's group 2 (a tag) names nothing.
 // ============================================================================================================================================
 #include <string>
 #include <vector>
@@ -327,6 +329,23 @@ D8_EXTRA_TEST(Sq16InteropDxfPurgeEdgeCases) {
     dxf::PurgeReport r2;
     Check(dxf::PurgeUnreferenced(g, r2, &err) && r2.blocks == V({"C"}) && BlockNames(g) == V({"A", "B"}), "e1: reached from ENTITIES (any case) A and B both stay, C goes");
   }
+  // e6: a DIMENSION names a block by its group 2 like an INSERT does; another record kind with a group 2 (an ATTDEF tag) does not.
+  {
+    std::vector<dxf::BlockDef> bl = {def("DIMB", {}, 200), def("OTHER", {}, 210)};
+    dxf::File f = file_of(bl, {{0, "DIMENSION"}, {8, "0"}, {2, "dimb"}, {0, "ATTDEF"}, {8, "0"}, {2, "OTHER"}});
+    dxf::PurgeReport r;
+    Check(dxf::PurgeUnreferenced(f, r, &err) && r.blocks == V({"OTHER"}) && BlockNames(f) == V({"DIMB"}), "e6: the block named by a DIMENSION stays (any case), the one named only by an ATTDEF tag goes");
+    dxf::File g = file_of(bl, {{0, "ATTDEF"}, {8, "0"}, {2, "DIMB"}});
+    dxf::PurgeReport r2;
+    Check(dxf::PurgeUnreferenced(g, r2, &err) && r2.blocks == V({"DIMB", "OTHER"}) && BlockNames(g).empty(), "e6: without the DIMENSION both blocks go");
+  }
+  // e7: names compare without regard to case over the whole alphabet (a and z included), in both directions.
+  {
+    std::vector<dxf::BlockDef> bl = {def("zone", {}, 300), def("AREA", {}, 310), def("Other", {}, 320)};
+    dxf::File f = file_of(bl, {{0, "INSERT"}, {8, "0"}, {2, "ZONE"}, {0, "INSERT"}, {8, "0"}, {2, "area"}});
+    dxf::PurgeReport r;
+    Check(dxf::PurgeUnreferenced(f, r, &err) && r.blocks == V({"Other"}) && BlockNames(f) == V({"zone", "AREA"}), "e7: zone (lower) named as ZONE and AREA (upper) named as area stay, Other goes");
+  }
   // e2: objects name definitions by handle.
   {
     Sample s;
@@ -336,7 +355,8 @@ D8_EXTRA_TEST(Sq16InteropDxfPurgeEdgeCases) {
     dxf::Table layers{"LAYER", G({{5, "2"}, {330, "0"}, {100, "AcDbSymbolTable"}}), {}};
     Record keep = LayerRec(s, "KEPT", "Continuous");
     Record gone = LayerRec(s, "GONE", "Continuous");
-    layers.entries = {keep, gone};
+    Record k340 = LayerRec(s, "K340", "Continuous"), k350 = LayerRec(s, "K350", "Continuous"), k360 = LayerRec(s, "K360", "Continuous");
+    layers.entries = {keep, gone, k340, k350, k360};
     dxf::Section ts;
     dxf::BuildTablesSection({layers}, ts);
     f.sections.push_back(ts);
@@ -346,15 +366,16 @@ D8_EXTRA_TEST(Sq16InteropDxfPurgeEdgeCases) {
     f.sections.push_back(bs);
     dxf::Section os;
     os.name = "OBJECTS";
-    os.groups = G({{0, "DICTIONARY"}, {5, "C"}, {330, "0"}, {0, "XRECORD"}, {5, "D"}, {330, keep[1].value}, {0, "XRECORD"}, {5, "E"}, {330, named.owner}});
+    os.groups = G({{0, "DICTIONARY"}, {5, "C"}, {330, "0"}, {0, "XRECORD"}, {5, "D"}, {330, keep[1].value}, {0, "XRECORD"}, {5, "E"}, {330, named.owner}, {0, "XRECORD"}, {5, "F"}, {330, "C"}, {340, k340[1].value}, {0, "XRECORD"}, {5, "G"}, {330, "C"}, {350, k350[1].value},
+                  {0, "XRECORD"}, {5, "H"}, {330, "C"}, {360, k360[1].value}});
     f.sections.push_back(os);
     dxf::File g = f;
     dxf::PurgeReport r;
-    Check(dxf::PurgeUnreferenced(f, r, &err) && r.layers == V({"GONE"}) && Names(f, "LAYER") == V({"KEPT"}) && r.blocks == V({"PLAIN"}) && BlockNames(f) == V({"NAMED"}),
-          "e2: the layer an object is owned by and the block whose record an object is owned by stay, the others go");
+    Check(dxf::PurgeUnreferenced(f, r, &err) && r.layers == V({"GONE"}) && Names(f, "LAYER") == V({"KEPT", "K340", "K350", "K360"}) && r.blocks == V({"PLAIN"}) && BlockNames(f) == V({"NAMED"}),
+          "e2: the layers an object is owned by (330) or names with 340, 350 and 360 and the block whose record an object is owned by stay, the others go");
     g.Find("OBJECTS")->groups.clear();
     dxf::PurgeReport r2;
-    Check(dxf::PurgeUnreferenced(g, r2, &err) && r2.layers == V({"KEPT", "GONE"}) && r2.blocks == V({"NAMED", "PLAIN"}), "e2: without objects naming them all four go");
+    Check(dxf::PurgeUnreferenced(g, r2, &err) && r2.layers == V({"KEPT", "GONE", "K340", "K350", "K360"}) && r2.blocks == V({"NAMED", "PLAIN"}), "e2: without objects naming them all seven go");
   }
   // e3: unparsable sections.
   {

@@ -401,6 +401,12 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
       std::vector<BlockDef> d = Defs(false);
       d[1].name = "DOOR_1";
       Check(Fails(d, "AC1009"), "x1: a name repeated in another case is refused");
+      d[0].name = "DOOR_1";
+      d[1].name = "door_1";
+      Check(Fails(d, "AC1009"), "x1: a name repeated in lower case after an upper case one is refused as well");
+      d[0].name = "door_1";
+      d[1].name = "DOOR_1";
+      Check(Fails(d, "AC1009"), "x1: and upper case after lower case");
       d[1].name = "Door_2";
       Check(!Fails(d, "AC1009"), "x1: a different name is fine");
     }
