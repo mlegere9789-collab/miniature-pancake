@@ -272,6 +272,10 @@ D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
   d8test::Check(r.ok && Near(r.offset, 2), "down and left, setting 0 to (6,3): offset 2");
   r = MoveDimensionText(dn, 1, {6, 3});
   d8test::Check(r.ok && r.leader && NearP(r.leader_from, 5.2, 3.6) && NearP(r.leader_to, 6, 3), "down and left, setting 1 to (6,3): the leader starts at (5.2,3.6)");
+  // A short dimension (0,0)-(0.5,0) with offset 2 starts its text at (0.25,2); with setting 1, text 1e-7 above the line is off it and gets a leader from (0.25,2) to (0.25,2.0000001).
+  d8test::Check(NearP(DefaultDimTextPoint(LinearDimGeom{{0, 0}, {0.5, 0}, 2}), 0.25, 2), "a short dimension: the text starts at (0.25,2)");
+  r = MoveDimensionText(LinearDimGeom{{0, 0}, {0.5, 0}, 2}, 1, {0.25, 2 + 1e-7});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 0.25, 2) && NearP(r.leader_to, 0.25, 2 + 1e-7), "setting 1, text 1e-7 off the line: a leader");
   d8test::Check(!MoveDimensionText(d, 5, {-3, 8}).ok && !MoveDimensionText(v, 3, {-4, 3}).ok && !MoveDimensionText(v, -1, {-4, 3}).ok, "a value that is not a setting (5, 3, -1) is refused");
   r = MoveDimensionText(v, 1, {-4, -3});
   d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1, 0) && NearP(r.leader_to, -4, -3), "over with a leader, text before the start of the line: the leader starts at the start (-1,0)");
