@@ -286,6 +286,14 @@ D8_EXTRA_TEST(Sq13SiteEnvelopeAndRules) {
   d8test::Check(Near(BuildingEnvelope(farCw, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(farCcw, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(farTri, tr).footprintArea, 216.0, 1e-9) && Near(BuildingEnvelope(farTriCw, tr).footprintArea, 216.0, 1e-9),
                 "envelope: a parcel far from the origin, wound either way, gives the same envelope");
   d8test::Check(Near(BuildingEnvelope(dup, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(tiny04, sr).footprintArea, 0.8 * 0.2, 1e-12), "envelope: a repeated vertex is ignored, a 1 x 0.4 m plate with setback 0.1 keeps 0.16 m2");
+  // Tolerances are tight: a footprint 1e-7 m into the setback, or a coverage 1e-10 above the limit, is already a violation.
+  Proposal hair = p;
+  hair.footprint = {{4.9999999, 5}, {34.9999999, 5}, {34.9999999, 25}, {4.9999999, 25}};
+  Proposal wide = p;
+  wide.footprint = {{5, 5}, {35.00000001, 5}, {35.00000001, 25}, {5, 25}};  // 600.0000020 m2 -> coverage 0.5 + 1.7e-9
+  Proposal wide2 = p;
+  wide2.footprint = {{5, 5}, {35.0000000001, 5}, {35.0000000001, 25}, {5, 25}};  // 600.000000002 m2 -> coverage 0.5 + 1.7e-12
+  d8test::Check(CheckProposal(rect, r, hair).setback && CheckProposal(rect, r, wide).coverage && CheckProposal(rect, r, wide2).coverage, "rules: 1e-7 m into the setback and a coverage 1.7e-12 above the limit are already violations");
   Proposal justOver = p;
   justOver.baseElevation = 35.0000001;
   d8test::Check(CheckProposal(rect, r, justOver).height && !CheckProposal(rect, r, p).height, "rules: a top 1e-7 m above the limit is already a height violation, exactly on it is not");
