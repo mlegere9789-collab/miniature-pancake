@@ -4,20 +4,18 @@
   "extra::Sq16UxRecentListItemCount"
  ],
  "control": null,
- "lines": [
-  "dino8-kernel/src/ux_settings.cpp:54-98"
- ],
+ "lines": [],
  "files": [
   "dino8-kernel/src/ux_settings.cpp"
  ],
- "commit": "9a940147eded3a93848f6f3f6a862bb513870be0",
+ "commit": "c70dc8c73ad3611eb7612c7b417c5a2845df32ff",
  "seed": "1",
- "executed_line_count": 36,
- "candidate_mutants": 59,
+ "executed_line_count": 59,
+ "candidate_mutants": 115,
  "baseline": {
   "extra::Sq16UxRecentListItemCount": {
-   "seconds": 0.02,
-   "checks_ok": 21,
+   "seconds": 0.01,
+   "checks_ok": 24,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,15 +23,313 @@
    ]
   }
  },
- "mutants_tried": 31,
- "killed": 27,
- "survived": 0,
+ "mutants_tried": 56,
+ "killed": 51,
+ "survived": 1,
  "compile_failed": 4,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 1.0,
- "survivors": [],
+ "kill_rate": 0.9808,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 37,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  }
+ ],
  "kills": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 17,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  size_t b = 0, e = s.size();",
+   "mutated": "  size_t b = 1, e = s.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "  while (b > e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "  while (b < e || std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 19,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "mutated": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 0]))) --e;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 19,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "mutated": "  while (e > b || std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 20,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(b, e - b);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 20,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(b, e - b);",
+   "mutated": "  return s.substr(b, e + b);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (eq == std::string::npos) continue;",
+   "mutated": "    if (!(eq == std::string::npos)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (eq == std::string::npos) continue;",
+   "mutated": "    if (eq == std::string::npos) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line without = before the count is skipped",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 35,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (Trim(line.substr(0, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "mutated": "    if (Trim(line.substr(1, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 35,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (Trim(line.substr(0, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "mutated": "    if (Trim(line.substr(0, eq)) != key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 41,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s.empty()) return false;",
+   "mutated": "  if (s.empty()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 41,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s.empty()) return false;",
+   "mutated": "  if (!(s.empty())) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 42,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  size_t i = 0;",
+   "mutated": "  size_t i = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 43,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s[0] == '-' || s[0] == '+') i = 1;",
+   "mutated": "  if (s[0] == '-' || s[0] == '+') i = 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 43,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s[0] == '-' || s[0] == '+') i = 1;",
+   "mutated": "  if (s[0] != '-' || s[0] == '+') i = 1;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 44,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (i >= s.size()) return false;",
+   "mutated": "  if (i <= s.size()) return false;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 45,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  for (size_t k = i; k < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "mutated": "  for (size_t k = i; k <= s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 44,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (i >= s.size()) return false;",
+   "mutated": "  if (i >= s.size()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 46,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s.size() - i > 9) return false;",
+   "mutated": "  if (s.size() - i > 10) return false;",
+   "operator": "literal-int",
+   "desc": "9 -> 10",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 45,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  for (size_t k = i; k < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "mutated": "  for (size_t k = i; k + 1 < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 46,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  if (s.size() - i > 9) return false;",
+   "mutated": "  if (!(s.size() - i > 9)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 47,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  out = std::atoi(s.c_str());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 48,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
    "line": 55,
@@ -243,9 +539,9 @@
    "line": 90,
    "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
    "original": "    if (line.compare(0, 7, \"recent=\") != 0) continue;",
-   "mutated": "    if (!(line.compare(0, 7, \"recent=\") != 0)) continue;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "    if (line.compare(0, 8, \"recent=\") != 0) continue;",
+   "operator": "literal-int",
+   "desc": "7 -> 8",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "killed_by": "extra::Sq16UxRecentListItemCount"
@@ -255,9 +551,9 @@
    "line": 90,
    "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
    "original": "    if (line.compare(0, 7, \"recent=\") != 0) continue;",
-   "mutated": "    if (line.compare(0, 8, \"recent=\") != 0) continue;",
-   "operator": "literal-int",
-   "desc": "7 -> 8",
+   "mutated": "    if (!(line.compare(0, 7, \"recent=\") != 0)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "killed_by": "extra::Sq16UxRecentListItemCount"
@@ -336,24 +632,24 @@
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
-   "line": 95,
-   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
-   "original": "  out = r;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "killed_by": "extra::Sq16UxRecentListItemCount"
-  },
-  {
-   "file": "dino8-kernel/src/ux_settings.cpp",
    "line": 96,
    "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
    "original": "  return true;",
    "mutated": "  return false;",
    "operator": "bool-literal",
    "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "killed_by": "extra::Sq16UxRecentListItemCount"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 95,
+   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
+   "original": "  out = r;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "killed_by": "extra::Sq16UxRecentListItemCount"
@@ -394,43 +690,53 @@
   }
  ],
  "by_operator": {
-  "relational": {
-   "killed": 5,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "logical": {
-   "killed": 2,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "delete-statement": {
+  "literal-int": {
    "killed": 8,
    "survived": 0,
    "compile_failed": 0
   },
-  "bool-literal": {
+  "relational": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
    "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
-  "negation": {
-   "killed": 3,
+  "return-default": {
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 0,
+   "killed": 1,
    "survived": 0,
    "compile_failed": 4
   },
-  "return-default": {
+  "negation": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-int": {
-   "killed": 2,
+  "delete-statement": {
+   "killed": 9,
    "survived": 0,
    "compile_failed": 0
   },
@@ -438,14 +744,24 @@
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
-  },
-  "break-continue": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
   }
  },
  "by_function": {
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::RecentFileList::SetCapacity(int)": {
    "killed": 5,
    "survived": 0,
@@ -473,10 +789,10 @@
   }
  },
  "seconds": {
-  "wall_total": 46.6,
-  "per_mutant_wall": 1.5,
-  "per_mutant_worker_mean": 3.0,
-  "build_mean": 2.9,
+  "wall_total": 49.5,
+  "per_mutant_wall": 0.9,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -487,19 +803,418 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 17,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t b = 0, e = s.size();",
+   "mutated": "  size_t b = 1, e = s.size();",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "  while (b > e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "test_seconds": 0.01,
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "  while (b < e || std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 19,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "mutated": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 0]))) --e;",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "test_seconds": 0.01,
+   "seconds": 2.0
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 19,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "mutated": "  while (e > b || std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.02,
+   "seconds": 1.75
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 20,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(b, e - b);",
+   "mutated": "  return {};",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 20,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return s.substr(b, e - b);",
+   "mutated": "  return s.substr(b, e + b);",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (eq == std::string::npos) continue;",
+   "mutated": "    if (!(eq == std::string::npos)) continue;",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (eq == std::string::npos) continue;",
+   "mutated": "    if (eq == std::string::npos) break;",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line without = before the count is skipped",
+   "test_seconds": 0.01,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 35,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (Trim(line.substr(0, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "mutated": "    if (Trim(line.substr(1, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 35,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (Trim(line.substr(0, eq)) == key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "mutated": "    if (Trim(line.substr(0, eq)) != key) { value = Trim(line.substr(eq + 1)); return true; }",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 37,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 1.3,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.32
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 41,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (s.empty()) return false;",
+   "mutated": "  if (s.empty()) return true;",
+   "build_seconds": 1.5,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "test_seconds": 0.01,
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 41,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s.empty()) return false;",
+   "mutated": "  if (!(s.empty())) return false;",
+   "build_seconds": 1.35,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.39
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 42,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t i = 0;",
+   "mutated": "  size_t i = 1;",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.53
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 43,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (s[0] == '-' || s[0] == '+') i = 1;",
+   "mutated": "  if (s[0] == '-' || s[0] == '+') i = 0;",
+   "build_seconds": 1.74,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a count with blanks around it, with a plus sign and with 9 digits (000000007) is read",
+   "test_seconds": 0.01,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 43,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (s[0] == '-' || s[0] == '+') i = 1;",
+   "mutated": "  if (s[0] != '-' || s[0] == '+') i = 1;",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.87
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 44,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (i >= s.size()) return false;",
+   "mutated": "  if (i <= s.size()) return false;",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 45,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (size_t k = i; k < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "mutated": "  for (size_t k = i; k <= s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "build_seconds": 1.57,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.61
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 44,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (i >= s.size()) return false;",
+   "mutated": "  if (i >= s.size()) return true;",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "test_seconds": 0.01,
+   "seconds": 1.99
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 46,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "literal-int",
+   "desc": "9 -> 10",
+   "original": "  if (s.size() - i > 9) return false;",
+   "mutated": "  if (s.size() - i > 10) return false;",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "test_seconds": 0.01,
+   "seconds": 1.46
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 45,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t k = i; k < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "mutated": "  for (size_t k = i; k + 1 < s.size(); ++k) if (!std::isdigit(static_cast<unsigned char>(s[k]))) return false;",
+   "build_seconds": 1.88,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty count, a sign alone, a count with letters or a blank inside, and one of 10 digits are refused; the target keeps 6",
+   "test_seconds": 0.01,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 46,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s.size() - i > 9) return false;",
+   "mutated": "  if (!(s.size() - i > 9)) return false;",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.02,
+   "seconds": 1.96
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 47,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = std::atoi(s.c_str());",
+   "mutated": "  ;",
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 48,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 1.65,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
    "line": 55,
    "function": "dino8::kernel::ux::RecentFileList::SetCapacity(int)",
    "operator": "relational",
    "desc": "> -> <",
    "original": "  if (n < 0 || n > kMaxCapacity) return false;",
    "mutated": "  if (n < 0 || n < kMaxCapacity) return false;",
-   "build_seconds": 2.84,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: -1, 51 and 1000 are refused and nothing changes",
-   "test_seconds": 0.02,
-   "seconds": 2.88
+   "test_seconds": 0.01,
+   "seconds": 1.78
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -509,13 +1224,13 @@
    "desc": "|| -> &&",
    "original": "  if (n < 0 || n > kMaxCapacity) return false;",
    "mutated": "  if (n < 0 && n > kMaxCapacity) return false;",
-   "build_seconds": 3.03,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: -1, 51 and 1000 are refused and nothing changes",
-   "test_seconds": 0.02,
-   "seconds": 3.07
+   "test_seconds": 0.01,
+   "seconds": 1.92
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -525,13 +1240,13 @@
    "desc": "delete statement",
    "original": "  capacity_ = n;",
    "mutated": "  ;",
-   "build_seconds": 3.07,
+   "build_seconds": 2.32,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 50 is the largest allowed count and keeps the list",
-   "test_seconds": 0.02,
-   "seconds": 3.11
+   "test_seconds": 0.01,
+   "seconds": 2.35
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -541,13 +1256,13 @@
    "desc": "delete statement",
    "original": "  entries_.resize(std::min(entries_.size(), static_cast<size_t>(capacity_)));",
    "mutated": "  ;",
-   "build_seconds": 3.47,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: lowering to 3 keeps the 3 newest immediately",
-   "test_seconds": 0.02,
-   "seconds": 3.52
+   "test_seconds": 0.01,
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -557,13 +1272,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.8,
+   "build_seconds": 2.09,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 50 is the largest allowed count and keeps the list",
-   "test_seconds": 0.02,
-   "seconds": 2.84
+   "test_seconds": 0.01,
+   "seconds": 2.12
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -573,13 +1288,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (path.empty()) return;",
    "mutated": "  if (!(path.empty())) return;",
-   "build_seconds": 2.79,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after 12 opens the list holds files 12 down to 3 (10 items), newest first",
-   "test_seconds": 0.02,
-   "seconds": 2.84
+   "test_seconds": 0.01,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -589,13 +1304,13 @@
    "desc": "delete statement",
    "original": "  entries_.erase(std::remove(entries_.begin(), entries_.end(), path), entries_.end());",
    "mutated": "  ;",
-   "build_seconds": 2.91,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: reopening file 7 moves it to the front and does not repeat it",
    "test_seconds": 0.02,
-   "seconds": 2.97
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -605,13 +1320,13 @@
    "desc": "delete statement",
    "original": "  entries_.insert(entries_.begin(), path);",
    "mutated": "  ;",
-   "build_seconds": 3.04,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after 12 opens the list holds files 12 down to 3 (10 items), newest first",
-   "test_seconds": 0.02,
-   "seconds": 3.09
+   "test_seconds": 0.01,
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -621,13 +1336,13 @@
    "desc": "delete statement",
    "original": "  entries_.resize(std::min(entries_.size(), static_cast<size_t>(capacity_)));",
    "mutated": "  ;",
-   "build_seconds": 3.06,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: after 12 opens the list holds files 12 down to 3 (10 items), newest first",
    "test_seconds": 0.01,
-   "seconds": 3.1
+   "seconds": 1.54
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -637,13 +1352,13 @@
    "desc": "== -> !=",
    "original": "  if (it == entries_.end()) return false;",
    "mutated": "  if (it != entries_.end()) return false;",
-   "build_seconds": 3.08,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: removing an item works once; a second try finds nothing",
-   "test_seconds": 0.02,
-   "seconds": 3.13
+   "test_seconds": 0.01,
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -653,13 +1368,13 @@
    "desc": "false -> true",
    "original": "  if (it == entries_.end()) return false;",
    "mutated": "  if (it == entries_.end()) return true;",
-   "build_seconds": 2.94,
+   "build_seconds": 1.48,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: removing an item works once; a second try finds nothing",
    "test_seconds": 0.01,
-   "seconds": 2.97
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -669,13 +1384,13 @@
    "desc": "delete statement",
    "original": "  entries_.erase(it);",
    "mutated": "  ;",
-   "build_seconds": 3.16,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: removing an item works once; a second try finds nothing",
-   "test_seconds": 0.02,
-   "seconds": 3.2
+   "test_seconds": 0.01,
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -685,13 +1400,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.9,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: removing an item works once; a second try finds nothing",
    "test_seconds": 0.01,
-   "seconds": 2.95
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -701,10 +1416,10 @@
    "desc": "+ -> -",
    "original": "  std::string s = \"recent_capacity=\" + std::to_string(capacity_) + \"\\n\";",
    "mutated": "  std::string s = \"recent_capacity=\" + std::to_string(capacity_) - \"\\n\";",
-   "build_seconds": 2.54,
+   "build_seconds": 1.29,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_settings.cpp:76:66: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 2.56
+   "seconds": 1.31
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -714,10 +1429,10 @@
    "desc": "+ -> -",
    "original": "  std::string s = \"recent_capacity=\" + std::to_string(capacity_) + \"\\n\";",
    "mutated": "  std::string s = \"recent_capacity=\" - std::to_string(capacity_) + \"\\n\";",
-   "build_seconds": 2.06,
+   "build_seconds": 1.42,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_settings.cpp:76:38: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [17]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.08
+   "seconds": 1.44
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -727,10 +1442,10 @@
    "desc": "+ -> -",
    "original": "  for (const std::string& e : entries_) s += \"recent=\" + e + \"\\n\";",
    "mutated": "  for (const std::string& e : entries_) s += \"recent=\" + e - \"\\n\";",
-   "build_seconds": 2.64,
+   "build_seconds": 1.26,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_settings.cpp:77:60: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 2.66
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -740,10 +1455,10 @@
    "desc": "+ -> -",
    "original": "  for (const std::string& e : entries_) s += \"recent=\" + e + \"\\n\";",
    "mutated": "  for (const std::string& e : entries_) s += \"recent=\" - e + \"\\n\";",
-   "build_seconds": 2.08,
+   "build_seconds": 1.46,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_settings.cpp:77:56: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [8]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.1
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -753,13 +1468,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 3.07,
+   "build_seconds": 1.68,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "test_seconds": 0.02,
-   "seconds": 3.12
+   "test_seconds": 0.01,
+   "seconds": 1.71
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -769,13 +1484,13 @@
    "desc": "> -> <",
    "original": "  if (!LineValue(text, \"recent_capacity\", v) || !ParseInt(v, cap) || cap < 0 || cap > kMaxCapacity) return false;",
    "mutated": "  if (!LineValue(text, \"recent_capacity\", v) || !ParseInt(v, cap) || cap < 0 || cap < kMaxCapacity) return false;",
-   "build_seconds": 3.18,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "test_seconds": 0.01,
-   "seconds": 3.22
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -785,13 +1500,13 @@
    "desc": "|| -> &&",
    "original": "  if (!LineValue(text, \"recent_capacity\", v) || !ParseInt(v, cap) || cap < 0 || cap > kMaxCapacity) return false;",
    "mutated": "  if (!LineValue(text, \"recent_capacity\", v) || !ParseInt(v, cap) || cap < 0 && cap > kMaxCapacity) return false;",
-   "build_seconds": 3.11,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: saved text with a count of 51 or -1, or without a count, is refused and the target is left alone",
-   "test_seconds": 0.02,
-   "seconds": 3.17
+   "test_seconds": 0.01,
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -801,29 +1516,13 @@
    "desc": "delete statement",
    "original": "  r.capacity_ = cap;",
    "mutated": "  ;",
-   "build_seconds": 3.03,
-   "killed_by": "extra::Sq16UxRecentListItemCount",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "test_seconds": 0.02,
-   "seconds": 3.08
-  },
-  {
-   "file": "dino8-kernel/src/ux_settings.cpp",
-   "line": 90,
-   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (line.compare(0, 7, \"recent=\") != 0) continue;",
-   "mutated": "    if (!(line.compare(0, 7, \"recent=\") != 0)) continue;",
-   "build_seconds": 2.76,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "test_seconds": 0.01,
-   "seconds": 2.77
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -833,13 +1532,29 @@
    "desc": "7 -> 8",
    "original": "    if (line.compare(0, 7, \"recent=\") != 0) continue;",
    "mutated": "    if (line.compare(0, 8, \"recent=\") != 0) continue;",
-   "build_seconds": 3.36,
+   "build_seconds": 1.47,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.02,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 90,
+   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (line.compare(0, 7, \"recent=\") != 0) continue;",
+   "mutated": "    if (!(line.compare(0, 7, \"recent=\") != 0)) continue;",
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "test_seconds": 0.01,
-   "seconds": 3.39
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -849,13 +1564,13 @@
    "desc": "7 -> 8",
    "original": "    const std::string path = line.substr(7);",
    "mutated": "    const std::string path = line.substr(8);",
-   "build_seconds": 2.55,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "test_seconds": 0.02,
-   "seconds": 2.59
+   "test_seconds": 0.01,
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -865,13 +1580,13 @@
    "desc": "insert unary minus before 7",
    "original": "    const std::string path = line.substr(7);",
    "mutated": "    const std::string path = line.substr(-7);",
-   "build_seconds": 2.79,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq16UxRecentListItemCount threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551609) > this->size() (which is 9))",
-   "test_seconds": 0.02,
-   "seconds": 2.82
+   "test_seconds": 0.01,
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -881,13 +1596,13 @@
    "desc": "continue -> break",
    "original": "    if (path.empty() || std::find(r.entries_.begin(), r.entries_.end(), path) != r.entries_.end()) continue;",
    "mutated": "    if (path.empty() || std::find(r.entries_.begin(), r.entries_.end(), path) != r.entries_.end()) break;",
-   "build_seconds": 3.29,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: saved lines that do not start with recent= are ignored, a repeated or empty path is skipped and the lines after it are still read",
    "test_seconds": 0.02,
-   "seconds": 3.33
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -897,13 +1612,13 @@
    "desc": "!= -> ==",
    "original": "    if (path.empty() || std::find(r.entries_.begin(), r.entries_.end(), path) != r.entries_.end()) continue;",
    "mutated": "    if (path.empty() || std::find(r.entries_.begin(), r.entries_.end(), path) == r.entries_.end()) continue;",
-   "build_seconds": 3.13,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "test_seconds": 0.02,
-   "seconds": 3.18
+   "test_seconds": 0.01,
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -913,13 +1628,13 @@
    "desc": "< -> <=",
    "original": "    if (static_cast<int>(r.entries_.size()) < cap) r.entries_.push_back(path);",
    "mutated": "    if (static_cast<int>(r.entries_.size()) <= cap) r.entries_.push_back(path);",
-   "build_seconds": 3.25,
+   "build_seconds": 2.06,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: saved text with a count of 0 is accepted and keeps nothing",
-   "test_seconds": 0.02,
-   "seconds": 3.29
+   "test_seconds": 0.01,
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -929,29 +1644,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (static_cast<int>(r.entries_.size()) < cap) r.entries_.push_back(path);",
    "mutated": "    if (!(static_cast<int>(r.entries_.size()) < cap)) r.entries_.push_back(path);",
-   "build_seconds": 3.0,
+   "build_seconds": 2.11,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "test_seconds": 0.01,
-   "seconds": 3.04
-  },
-  {
-   "file": "dino8-kernel/src/ux_settings.cpp",
-   "line": 95,
-   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  out = r;",
-   "mutated": "  ;",
-   "build_seconds": 2.63,
-   "killed_by": "extra::Sq16UxRecentListItemCount",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
-   "test_seconds": 0.02,
-   "seconds": 2.68
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/src/ux_settings.cpp",
@@ -961,13 +1660,29 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.84,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq16UxRecentListItemCount",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
    "test_seconds": 0.01,
-   "seconds": 2.87
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 95,
+   "function": "dino8::kernel::ux::RecentFileList::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::RecentFileList&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = r;",
+   "mutated": "  ;",
+   "build_seconds": 2.04,
+   "killed_by": "extra::Sq16UxRecentListItemCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the count 4 and the order /c /b /a read back",
+   "test_seconds": 0.01,
+   "seconds": 2.06
   }
  ]
 }
