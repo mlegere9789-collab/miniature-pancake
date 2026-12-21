@@ -92,7 +92,7 @@ BeamLayout BeamSystemLayout(double span, BeamRule rule, double value, double bea
       break;
     }
   }
-  if (r.centres.size() >= 2) r.pitch = r.centres[1] - r.centres[0];
+  if (r.centres.size() >= 2) r.pitch = r.centres.at(1) - r.centres.at(0);
   r.ok = true;
   return r;
 }
@@ -101,8 +101,8 @@ namespace {
 double PolyArea(const std::vector<MassPoint>& p) {
   double a = 0;
   for (size_t i = 0; i < p.size(); ++i) {
-    const MassPoint& u = p[i];
-    const MassPoint& v = p[(i + 1) % p.size()];
+    const MassPoint& u = p.at(i);
+    const MassPoint& v = p.at((i + 1) % p.size());
     a += u.x * v.y - v.x * u.y;
   }
   return std::fabs(a) / 2.0;
@@ -110,8 +110,8 @@ double PolyArea(const std::vector<MassPoint>& p) {
 double PolyPerimeter(const std::vector<MassPoint>& p) {
   double s = 0;
   for (size_t i = 0; i < p.size(); ++i) {
-    const MassPoint& u = p[i];
-    const MassPoint& v = p[(i + 1) % p.size()];
+    const MassPoint& u = p.at(i);
+    const MassPoint& v = p.at((i + 1) % p.size());
     s += std::hypot(v.x - u.x, v.y - u.y);
   }
   return s;
@@ -127,7 +127,7 @@ MassSchedule ScheduleMassByLevel(const std::vector<MassTier>& tiers, const std::
     if (t.outline.size() < 3 || !(t.z1 > t.z0)) { out.error = "a tier needs three or more outline points and z1 above z0"; return out; }
   for (size_t i = 0; i < tiers.size(); ++i)
     for (size_t j = i + 1; j < tiers.size(); ++j)
-      if (tiers[i].z0 < tiers[j].z1 - kEps && tiers[j].z0 < tiers[i].z1 - kEps) { out.error = "tiers overlap in elevation"; return out; }
+      if (tiers.at(i).z0 < tiers.at(j).z1 - kEps && tiers.at(j).z0 < tiers.at(i).z1 - kEps) { out.error = "tiers overlap in elevation"; return out; }
   double top = levels.back().elevation;
   for (const MassTier& t : tiers) top = std::max(top, t.z1);
   for (size_t i = 0; i < levels.size(); ++i) {

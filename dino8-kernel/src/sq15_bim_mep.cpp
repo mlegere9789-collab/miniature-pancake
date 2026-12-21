@@ -133,7 +133,7 @@ FixtureFlow FlowFromFixtureUnits(const std::vector<std::pair<std::string, int>>&
   }
   if (demand.empty()) { r.error = "the demand table is empty"; return r; }
   for (size_t i = 0; i < demand.size(); ++i)
-    if (!(demand[i].units > 0) || demand[i].flow < 0 || (i > 0 && !(demand[i].units > demand[i - 1].units))) { r.error = "the demand table must ascend in units"; return r; }
+    if (!(demand.at(i).units > 0) || demand.at(i).flow < 0 || (i > 0 && !(demand.at(i).units > demand.at(i - 1).units))) { r.error = "the demand table must ascend in units"; return r; }
   const double u = r.total_units;
   if (u <= 0) { r.ok = true; return r; }
   if (u <= demand[0].units) {
@@ -142,9 +142,9 @@ FixtureFlow FlowFromFixtureUnits(const std::vector<std::pair<std::string, int>>&
     return r;
   }
   for (size_t i = 1; i < demand.size(); ++i) {
-    if (u <= demand[i].units) {
-      const double t = (u - demand[i - 1].units) / (demand[i].units - demand[i - 1].units);
-      r.flow = demand[i - 1].flow + t * (demand[i].flow - demand[i - 1].flow);
+    if (u <= demand.at(i).units) {
+      const double t = (u - demand.at(i - 1).units) / (demand.at(i).units - demand.at(i - 1).units);
+      r.flow = demand.at(i - 1).flow + t * (demand.at(i).flow - demand.at(i - 1).flow);
       r.ok = true;
       return r;
     }
