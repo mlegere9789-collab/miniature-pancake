@@ -287,7 +287,9 @@ D8_EXTRA_TEST(Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMil
   Chk(def.separationMetres > 0.060 && def.separationMetres < 0.068, "about the human average");
   Chk(def.layout == os::StereoLayout::Stacked, "the default layout is stacked");
   const os::Dir3 rd = os::StereoEyeOrigin(0.0, true, def.separationMetres);
-  Chk(Near(rd.x, 0.032, 1e-15), "the default right eye is 32 mm from the centre");
+  Chk(Near(rd.x, 0.032, 1e-15) && rd.y == 0.0 && Near(rd.z, 0.0, 1e-15), "the default right eye is 32 mm from the centre, level with it");
+  const os::Dir3 rl = os::StereoEyeOrigin(0.7, true, def.separationMetres), ll = os::StereoEyeOrigin(0.7, false, def.separationMetres);
+  Chk(Near(rl.x, 0.032 * 0.76484218728, 1e-10) && Near(rl.z, -0.032 * 0.64421768723, 1e-10) && rl.y == 0.0 && Near(ll.x, -rl.x, 1e-15) && Near(ll.z, -rl.z, 1e-15) && ll.y == 0.0, "at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)");
   os::StereoPanoSettings s;
   s.separationMetres = 0.058;
   Chk(Near(os::StereoEyeOrigin(0.0, true, s.separationMetres).x, 0.029, 1e-15) && Near(os::StereoEyeOrigin(0.0, false, s.separationMetres).x, -0.029, 1e-15), "separation set to 58 mm");
