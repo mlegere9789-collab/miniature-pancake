@@ -176,7 +176,7 @@ D8_EXTRA_TEST(Sq14UxToolboxSearchFieldsAndLocation) {
   // Ties by name.
   d8test::Check(Names(t.Search("tube")) == Strings({"Cylinder", "Pipe"}), "two tools with the synonym tube are listed by name: Cylinder, Pipe (Pipe was added first)");
   // Limit, empty, nothing.
-  d8test::Check(Names(t.Search("curve", 2)) == Strings({"Curve Length", "Offset Curve"}) && t.Search("curve", 100).size() == 5 && t.Search("curve", 0).size() == 5, "a limit of 2 keeps the first two; 100 or 0 keep all five");
+  d8test::Check(Names(t.Search("curve", 2)) == Strings({"Curve Length", "Offset Curve"}) && Names(t.Search("curve", 1)) == Strings({"Curve Length"}) && t.Search("curve", 100).size() == 5 && t.Search("curve", 0).size() == 5, "a limit of 1 keeps the first, 2 keeps the first two; 100 or 0 keep all five");
   d8test::Check(t.Search("").empty() && t.Search("   ").empty() && t.Search("zzz").empty(), "an empty or blank query and an unknown word give no result");
   // Adding.
   ToolSearch u;
