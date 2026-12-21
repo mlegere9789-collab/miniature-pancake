@@ -479,7 +479,15 @@ std::pair<Brep, Brep> SplitByPlane(const Brep& brep, Vector3d plane_normal, doub
   // plane: the farthest the brep's own control-point bounding box reaches
   // from a point already ON the plane, doubled and padded, is always
   // enough no matter where along the plane that farthest corner sits.
-  const ON_BoundingBox bbox = brep.raw().BoundingBox();
+  // ON_Brep::BoundingBox() is only as good as the vertices and edges the B-rep carries: a Brep::Box() (six untrimmed bilinear faces, no vertices or edges) reports
+  // the degenerate box (0,0,0)-(2,0,0) for a rod 2 x 21 x 2, so a tool sized from it left the far end of a long rod uncut. The tight box of the faces themselves
+  // is exact for every B-rep; the openNURBS box stays as the fallback when no tight box can be made.
+  ON_BoundingBox bbox = brep.raw().BoundingBox();
+  try {
+    const BoundingBox tight = brep.GetTightBoundingBox();
+    bbox = ON_BoundingBox(ON_3dPoint(tight.min.x, tight.min.y, tight.min.z), ON_3dPoint(tight.max.x, tight.max.y, tight.max.z));
+  } catch (const std::runtime_error&) {
+  }
   double max_dist = 0.0;
   for (int xi = 0; xi < 2; ++xi) {
     for (int yi = 0; yi < 2; ++yi) {

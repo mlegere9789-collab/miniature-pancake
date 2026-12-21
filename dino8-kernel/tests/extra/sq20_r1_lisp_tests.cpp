@@ -30,6 +30,10 @@ D8_EXTRA_TEST(Sq20R1StringSearchTakesAtMostAStartAndRefusesNegativeStarts) {
   ExpectInt(in, row, "(vl-string-search \"a\" \"banana\" 0)", 1);
   ExpectInt(in, row, "(vl-string-search \"a\" \"banana\" 2)", 3);
   ExpectError(in, row, "(vl-string-search \"a\" \"banana\" -1)");
+  // the empty pattern is found at every offset from 0 to the length of the string, and nowhere beyond ("abc" has length 3)
+  ExpectInt(in, row, "(vl-string-search \"\" \"abc\" 3)", 3);
+  ExpectInt(in, row, "(vl-string-search \"\" \"abc\" 0)", 0);
+  ExpectNil(in, row, "(vl-string-search \"\" \"abc\" 4)");
 }
 
 // D8-AUTOCAD-LISP-0363 vl-string-subst: the arguments are the new text, the pattern, the string and one optional start; a fifth argument is refused, a start of 0 is the
