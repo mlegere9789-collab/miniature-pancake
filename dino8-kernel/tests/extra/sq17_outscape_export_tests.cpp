@@ -342,6 +342,7 @@ Jpeg DecodeJpeg(const Bytes& b) {
       size_t q = body;
       while (q < end) {
         const int tc = b[q] >> 4, th = b[q] & 15;
+        if (tc > 1 || th > 1) { j.why = "DHT class or destination out of range for baseline"; return j; }
         ++q;
         Huff& h = (tc == 0 ? dcT : acT)[th & 3];
         int counts[17] = {};
