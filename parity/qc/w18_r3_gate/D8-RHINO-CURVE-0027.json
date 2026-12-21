@@ -1,0 +1,433 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+  "extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/geom_ops.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 16,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+   ]
+  },
+  "extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove": {
+   "seconds": 0.0,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 561,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  if (along < 2) return out;",
+   "mutated": "  if (along < 2) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 561,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  if (along < 2) return out;",
+   "mutated": "  if (!(along < 2)) return out;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 563,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  opt.degree = std::max(1, std::min(degree, along - 1));",
+   "mutated": "  opt.degree = std::max(0, std::min(degree, along - 1));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "killed_by": "extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 563,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  opt.degree = std::max(1, std::min(degree, along - 1));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 564,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  for (int k = 0; k < across; ++k) {",
+   "mutated": "  for (int k = 0; k <= across; ++k) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::NurbsSurface::ControlPointAt: i or j out of range)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 564,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  for (int k = 0; k < across; ++k) {",
+   "mutated": "  for (int k = 1; k < across; ++k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: three rows along u and four columns along v",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 566,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "    for (int i = 0; i < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "mutated": "    for (int i = 0; i + 1 < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 566,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "    for (int i = 0; i < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "mutated": "    for (int i = 0; i <= along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::NurbsSurface::ControlPointAt: i or j out of range)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 568,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "    if (InterpolateCurve(pts, opt, c) != Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "mutated": "    if (!(InterpolateCurve(pts, opt, c) != Result::Ok)) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 568,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "    if (InterpolateCurve(pts, opt, c) != Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "mutated": "    if (InterpolateCurve(pts, opt, c) == Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 569,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "    out.push_back(c);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 571,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 99.5,
+  "per_mutant_wall": 8.3,
+  "per_mutant_worker_mean": 8.3,
+  "build_mean": 8.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 561,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (along < 2) return out;",
+   "mutated": "  if (!(along < 2)) return out;",
+   "build_seconds": 9.45,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "test_seconds": 0.01,
+   "seconds": 9.49
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 561,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (along < 2) return out;",
+   "mutated": "  if (along < 2) return {};",
+   "build_seconds": 8.86,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 8.89
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 563,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  opt.degree = std::max(1, std::min(degree, along - 1));",
+   "mutated": "  opt.degree = std::max(0, std::min(degree, along - 1));",
+   "build_seconds": 8.99,
+   "killed_by": "extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq18R3GuideCurveDegreeIsLimitedFromBelowAndAbove threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "test_seconds": 0.02,
+   "seconds": 9.02
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 563,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  opt.degree = std::max(1, std::min(degree, along - 1));",
+   "mutated": "  ;",
+   "build_seconds": 7.61,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "test_seconds": 0.01,
+   "seconds": 7.63
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 564,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (int k = 0; k < across; ++k) {",
+   "mutated": "  for (int k = 0; k <= across; ++k) {",
+   "build_seconds": 7.14,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::NurbsSurface::ControlPointAt: i or j out of range)",
+   "test_seconds": 0.01,
+   "seconds": 7.17
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 564,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int k = 0; k < across; ++k) {",
+   "mutated": "  for (int k = 1; k < across; ++k) {",
+   "build_seconds": 7.78,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: three rows along u and four columns along v",
+   "test_seconds": 0.02,
+   "seconds": 7.85
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 566,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (int i = 0; i < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "mutated": "    for (int i = 0; i + 1 < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "build_seconds": 8.64,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "test_seconds": 0.01,
+   "seconds": 8.66
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 566,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    for (int i = 0; i < along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "mutated": "    for (int i = 0; i <= along; ++i) pts.push_back(along_u ? surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i));",
+   "build_seconds": 8.15,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::NurbsSurface::ControlPointAt: i or j out of range)",
+   "test_seconds": 0.01,
+   "seconds": 8.18
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 568,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (InterpolateCurve(pts, opt, c) != Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "mutated": "    if (!(InterpolateCurve(pts, opt, c) != Result::Ok)) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "build_seconds": 7.65,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "test_seconds": 0.01,
+   "seconds": 7.68
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 568,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (InterpolateCurve(pts, opt, c) != Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "mutated": "    if (InterpolateCurve(pts, opt, c) == Result::Ok) Bad(\"CurvesThroughSurfaceControlPoints\", \"two consecutive control points coincide\");",
+   "build_seconds": 8.7,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn threw an uncaught exception instead of completing (dino8::kernel::CurvesThroughSurfaceControlPoints: two consecutive control points coincide)",
+   "test_seconds": 0.01,
+   "seconds": 8.73
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 569,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.push_back(c);",
+   "mutated": "    ;",
+   "build_seconds": 8.26,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "test_seconds": 0.01,
+   "seconds": 8.29
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 571,
+   "function": "dino8::kernel::CurvesThroughSurfaceControlPoints(dino8::kernel::NurbsSurface const&, bool, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 7.91,
+   "killed_by": "extra::Sq6GeoCurvesThroughSurfaceControlPointsInterpolateEachRowAndColumn",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: three rows along u and four columns along v",
+   "test_seconds": 0.01,
+   "seconds": 7.93
+  }
+ ]
+}

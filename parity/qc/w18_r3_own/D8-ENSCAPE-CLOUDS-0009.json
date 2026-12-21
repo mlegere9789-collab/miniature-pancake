@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 41,
+  "old": "!(elevationDeg > 0.0)",
+  "new": "!(elevationDeg >= 0.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 41,
+  "old": "return 0.0;",
+  "new": "return 1.0;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 42,
+  "old": "return 1.0;",
+  "new": "return 0.0;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "std::exp(-tauVertical",
+  "new": "std::exp(tauVertical",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "-tauVertical / std::sin",
+  "new": "-tauVertical * std::sin",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "std::min(elevationDeg, 90.0)",
+  "new": "std::min(elevationDeg, 45.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "std::min(elevationDeg, 90.0)",
+  "new": "std::max(elevationDeg, 90.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "* kDegToRad",
+  "new": "",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+  "line": 43,
+  "old": "std::sin(",
+  "new": "std::cos(",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "Value::Number(v.x)",
+  "new": "Value::Number(v.y)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "Value::Number(v.y)",
+  "new": "Value::Number(v.z)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "Value::Number(v.z)",
+  "new": "Value::Number(v.x)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "c.Out(0, Value::Number(v.x));",
+  "new": "c.Out(0, Value::Number(-v.x));",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "c.Out(1, Value::Number(v.y));",
+  "new": "c.Out(1, Value::Number(-v.y));",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "c.Out(2, Value::Number(v.z));",
+  "new": "c.Out(2, Value::Number(-v.z));",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "c.Out(0, Value::Number(v.x)); c.Out(1",
+  "new": "c.Out(1, Value::Number(v.x)); c.Out(0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 49,
+  "old": "c.Vec(0,",
+  "new": "c.Vec(1,",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 50,
+  "old": "c.Out(2, Value::Number(v.z));",
+  "new": "",
+  "result": "killed"
+ }
+]

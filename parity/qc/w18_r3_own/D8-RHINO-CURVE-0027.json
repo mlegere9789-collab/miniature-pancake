@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 561,
+  "old": "along < 2",
+  "new": "along < 3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 560,
+  "old": "along_u ? nu : nv, across = along_u ? nv : nu",
+  "new": "along_u ? nv : nu, across = along_u ? nu : nv",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 563,
+  "old": "std::max(1, std::min(degree, along - 1))",
+  "new": "std::min(degree, along - 1)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 563,
+  "old": "std::min(degree, along - 1)",
+  "new": "std::min(degree, along)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 563,
+  "old": "std::max(1,",
+  "new": "std::max(2,",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 564,
+  "old": "k < across",
+  "new": "k + 1 < across",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 566,
+  "old": "surface.ControlPointAt(i, k) : surface.ControlPointAt(k, i)",
+  "new": "surface.ControlPointAt(k, i) : surface.ControlPointAt(i, k)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 566,
+  "old": "i < along",
+  "new": "i + 1 < along",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 568,
+  "old": "!= Result::Ok",
+  "new": "== Result::Ok",
+  "result": "killed"
+ }
+]
