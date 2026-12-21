@@ -155,9 +155,9 @@ D8_EXTRA_TEST(Sq19UxRelativePolarInputFromTheLastPoint) {
   // Axes that are zero, equal or not at right angles give nothing.
   Chk(!PolarPoint("10<0", last, Vector3d(0, 0, 0), Vector3d(0, 1, 0)) && !PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(0, 0, 0)), "a zero axis gives nothing");
   Chk(!PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1, 0, 0)) && !PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1, 1, 0)), "equal axes, or axes at 45 degrees, give nothing");
-  // Right angles are checked to 1e-9 of the unit dot product: y = (1e-5, 1, 0) is too far off, y = (1e-12, 1, 0) is accepted.
-  Chk(!PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1e-5, 1, 0)), "axes 1e-5 off a right angle give nothing");
-  Chk(NearP(PolarPoint("10<90", last, Vector3d(1, 0, 0), Vector3d(1e-12, 1, 0)), 2, 13, 0, 1e-6), "axes 1e-12 off a right angle are accepted");
+  // Right angles are checked to 1e-9 of the unit dot product: y = (1e-7, 1, 0) is too far off, y = (1e-10, 1, 0) is accepted.
+  Chk(!PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1e-7, 1, 0)), "axes 1e-7 off a right angle give nothing");
+  Chk(NearP(PolarPoint("10<90", last, Vector3d(1, 0, 0), Vector3d(1e-10, 1, 0)), 2, 13, 0, 1e-6), "axes 1e-10 off a right angle are accepted");
   // Text that is not a distance and an angle gives nothing.
   for (const char* bad : {"10", "10<", "<90", "a<b", "10<90<5", "", "<", "10 90", "10<nan", "10<inf"}) {
     Chk(!PolarPoint(bad, last), std::string("no point from '") + bad + "'");
