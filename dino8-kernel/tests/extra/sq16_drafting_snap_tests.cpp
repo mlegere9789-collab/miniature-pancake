@@ -81,6 +81,17 @@ D8_EXTRA_TEST(Sq16OsnapKeywordNod) {
   d8test::Check(Misses("NOD", segs_only, {5, 0}, 1) && Misses("NOD", segs_only, {0.1, 0}, 1) && Hits("END", segs_only, {0.1, 0}, 1, 0, 0) && Hits("MID", segs_only, {5, 0}, 1, 5, 0),
                 "segments have no nodes: NOD finds nothing where END and MID find their points");
   d8test::Check(Misses("NOD", sc, {5, 0}, 1), "a pick on the segment away from every node finds nothing");
+  // Other objects have no nodes either. The middle of the sloped segment (0,0)-(4,6) is (2,3) (half of each coordinate); the circle of radius 5 about the origin has its centre (0,0) and no ends; the
+  // quarter arc from 0 to 90 degrees has the ends (5,0) and (0,5). A pick 0.5 beyond either end of the segment (0,0)-(10,0) is inside an aperture of 1, a pick 2 away is not.
+  SnapScene slope, circ, quarter;
+  slope.segs = {{{0, 0}, {4, 6}}};
+  circ.arcs = {{{0, 0}, 5, 0, 360}};
+  quarter.arcs = {{{0, 0}, 5, 0, 90}};
+  d8test::Check(Hits("MID", slope, {2.1, 3}, 0.5, 2, 3) && Misses("NOD", slope, {2.1, 3}, 0.5) && Hits("CEN", circ, {3, 4.1}, 0.5, 0, 0) && Misses("NOD", circ, {3, 4.1}, 0.5) && Misses("END", circ, {3, 4.1}, 0.5) &&
+                    Hits("END", quarter, {5.1, 0.1}, 0.5, 5, 0) && Misses("NOD", quarter, {5.1, 0.1}, 0.5),
+                "NOD finds nothing among segments, circles and arcs, where MID, CEN and END find (2,3), (0,0) and (5,0)");
+  d8test::Check(Hits("END", segs_only, {10.5, 0}, 1, 10, 0) && Hits("END", segs_only, {-0.5, 0}, 1, 0, 0) && Misses("END", segs_only, {12, 0}, 1) && Misses("END", segs_only, {-2, 0}, 1),
+                "a pick beyond the end of a segment counts its distance from the end, not from the line");
   d8test::Check(Hits("END,NOD", sc, {10.02, 0.02}, 0.5, 10, 0), "END,NOD: both modes count, the end of the segment and the node coincide at (10,0)");
   d8test::Check(Hits("NOD,MID", sc, {5, 0.2}, 0.5, 5, 0) && Hits("NOD,MID", sc, {3, 4.1}, 0.5, 3, 4), "NOD,MID: the middle of the segment under one pick and the node under another");
   SnapScene none;
@@ -117,6 +128,11 @@ D8_EXTRA_TEST(Sq16OsnapKeywordApp) {
   SnapScene ends;
   ends.segs3 = {{0, 0, 0, 4, 4, 0}, {4, 4, 9, 8, 0, 9}};
   d8test::Check(Hits("APP", ends, {4.1, 3.9}, 0.5, 4, 4), "meeting at their ends in the view: (4,4)");
+  // Meeting at (4,4) with the second segment running along y = 4 to (8,4): the pick (4.5,4) is 0.5 from the end of the first and on the second, aperture 1.5 -> (4,4); the pick (6,4) is on the
+  // second but 2 from the end of the first (the line y = x is only 1.414 away, beyond the end), so with aperture 1.5 nothing; the pick (2.5,4) is 1.5 before the start of the second -> nothing at 1.2.
+  SnapScene ends2;
+  ends2.segs3 = {{0, 0, 0, 4, 4, 0}, {4, 4, 9, 8, 4, 9}};
+  d8test::Check(Hits("APP", ends2, {4.5, 4}, 1.5, 4, 4) && Misses("APP", ends2, {6, 4}, 1.5) && Misses("APP", ends2, {2.5, 4}, 1.2), "the distance of the pick from a segment stops at its ends");
   SnapScene three;
   three.segs3 = {{0, 0, 0, 10, 10, 5}, {0, 10, 3, 10, 0, 3}, {0, 6, 0, 10, 6, 0}};
   d8test::Check(Hits("APP", three, {5.2, 5.1}, 1.5, 5, 5) && Hits("APP", three, {5.9, 6}, 1, 6, 6), "of several crossings the nearest to the pick; a segment not under the pick does not count");
