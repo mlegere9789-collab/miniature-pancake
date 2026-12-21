@@ -1,7 +1,8 @@
 {
  "tool": "mutgate 1.1",
  "tests": [
-  "extra::Sq11FlowFormatStringFillsTheFields"
+  "extra::Sq11FlowFormatStringFillsTheFields",
+  "extra::Sq20R2FormatStringFlagsEachDefectWithItsOwnReason"
  ],
  "control": "extra::Sq6NodesMeshAreaSumsFaces",
  "lines": [
@@ -10,10 +11,10 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq11Flow.cpp"
  ],
- "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "commit": "0a8ad1bdfec95b7a4cc4fc96a2ffdce512bb35e1",
  "seed": "2",
- "executed_line_count": 29,
- "candidate_mutants": 81,
+ "executed_line_count": 34,
+ "candidate_mutants": 85,
  "baseline": {
   "extra::Sq11FlowFormatStringFillsTheFields": {
    "seconds": 0.01,
@@ -23,24 +24,33 @@
    "matched_tests": [
     "extra::Sq11FlowFormatStringFillsTheFields"
    ]
+  },
+  "extra::Sq20R2FormatStringFlagsEachDefectWithItsOwnReason": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R2FormatStringFlagsEachDefectWithItsOwnReason"
+   ]
   }
  },
- "mutants_tried": 32,
- "killed": 28,
+ "mutants_tried": 36,
+ "killed": 32,
  "survived": 1,
  "compile_failed": 3,
  "timeout_killed": 2,
- "crash_killed": 2,
- "kill_rate": 0.9655,
+ "crash_killed": 4,
+ "kill_rate": 0.9697,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
-   "line": 159,
-   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
-   "original": "          const size_t close = f.find('}', i + 1);",
-   "mutated": "          const size_t close = f.find('}', i + 2);",
-   "operator": "literal-int",
-   "desc": "1 -> 2"
+   "line": 149,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "original": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), true)};",
+   "mutated": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), false)};",
+   "operator": "bool-literal",
+   "desc": "true -> false"
   }
  ],
  "kills": [
@@ -54,6 +64,30 @@
    "desc": "!= -> ==",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"x={0}\" [solved]: gives \"x=true\" (got \"x=false\")",
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "original": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), true)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "original": "    d.outputs = {Out(\"String\", Kind::Text)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
   },
   {
@@ -163,6 +197,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{{{0}}}\" [solved]: gives \"{7}\" (got \"<nothing>\")",
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 159,
+   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          const size_t close = f.find('}', i + 1);",
+   "mutated": "          const size_t close = f.find('}', i + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Format String: the empty field {} is flagged as not a value number",
+   "killed_by": "extra::Sq20R2FormatStringFlagsEachDefectWithItsOwnReason"
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -378,6 +424,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Format String is in the palette under Blender Geometry > Text",
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields"
   }
  ],
@@ -413,9 +471,19 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-int": {
-   "killed": 5,
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 0,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -442,11 +510,6 @@
    "killed": 3,
    "survived": 0,
    "compile_failed": 3
-  },
-  "delete-statement": {
-   "killed": 5,
-   "survived": 0,
-   "compile_failed": 0
   }
  },
  "by_function": {
@@ -455,18 +518,23 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 27,
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddText()": {
+   "killed": 3,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 28,
+   "survived": 0,
    "compile_failed": 3
   }
  },
  "seconds": {
-  "wall_total": 162.6,
-  "per_mutant_wall": 5.1,
-  "per_mutant_worker_mean": 5.1,
-  "build_mean": 3.8,
-  "test_mean": 1.4,
+  "wall_total": 129.5,
+  "per_mutant_wall": 3.6,
+  "per_mutant_worker_mean": 3.6,
+  "build_mean": 2.4,
+  "test_mean": 1.2,
   "baseline_tests": 0.0,
   "jobs": 1
  },
@@ -482,13 +550,60 @@
    "desc": "!= -> ==",
    "original": "    case Kind::Boolean: return v.num != 0 ? \"true\" : \"false\";",
    "mutated": "    case Kind::Boolean: return v.num == 0 ? \"true\" : \"false\";",
-   "build_seconds": 3.75,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"x={0}\" [solved]: gives \"x=true\" (got \"x=false\")",
    "test_seconds": 0.01,
-   "seconds": 3.77
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), true)};",
+   "mutated": "    ;",
+   "build_seconds": 6.5,
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.53
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), true)};",
+   "mutated": "    d.inputs = {In(\"Format\", Kind::Text, Access::Item, Value::Text(\"\")), In(\"Values\", Kind::Any, Access::List, Value::Null(), false)};",
+   "build_seconds": 6.35,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.39
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"String\", Kind::Text)};",
+   "mutated": "    ;",
+   "build_seconds": 6.12,
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.16
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -498,13 +613,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string f = c.Text(0);",
    "mutated": "      const std::string f = c.Text(1);",
-   "build_seconds": 4.49,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<null>\")",
-   "test_seconds": 0.02,
-   "seconds": 4.52
+   "test_seconds": 0.01,
+   "seconds": 1.62
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -514,13 +629,13 @@
    "desc": "1 -> 2",
    "original": "      const std::vector<Value>& vals = c.List(1);",
    "mutated": "      const std::vector<Value>& vals = c.List(2);",
-   "build_seconds": 3.68,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
-   "test_seconds": 0.01,
-   "seconds": 3.7
+   "test_seconds": 0.02,
+   "seconds": 1.63
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -530,13 +645,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const std::vector<Value>& vals = c.List(1);",
    "mutated": "      const std::vector<Value>& vals = c.List(-1);",
-   "build_seconds": 3.69,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<null>+<null>\")",
    "test_seconds": 0.01,
-   "seconds": 3.72
+   "seconds": 1.74
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -546,13 +661,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (size_t i = 0; i < f.size(); ++i) {",
    "mutated": "      for (size_t i = 0; i + 1 < f.size(); ++i) {",
-   "build_seconds": 3.97,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"no fields\" [solved]: gives \"no fields\" (got \"no field\")",
-   "test_seconds": 0.01,
-   "seconds": 4.0
+   "test_seconds": 0.02,
+   "seconds": 1.9
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -562,13 +677,13 @@
    "desc": "0 -> 1",
    "original": "      for (size_t i = 0; i < f.size(); ++i) {",
    "mutated": "      for (size_t i = 1; i < f.size(); ++i) {",
-   "build_seconds": 4.05,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.07
+   "seconds": 1.86
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -578,13 +693,13 @@
    "desc": "== -> !=",
    "original": "        if (ch == '{') {",
    "mutated": "        if (ch != '{') {",
-   "build_seconds": 3.83,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
-   "test_seconds": 0.01,
-   "seconds": 3.85
+   "test_seconds": 0.02,
+   "seconds": 1.92
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -594,13 +709,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (ch == '{') {",
    "mutated": "        if (!(ch == '{')) {",
-   "build_seconds": 3.79,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
-   "test_seconds": 0.01,
-   "seconds": 3.82
+   "test_seconds": 0.02,
+   "seconds": 1.96
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -610,13 +725,13 @@
    "desc": "&& -> ||",
    "original": "          if (i + 1 < f.size() && f[i + 1] == '{') { out += '{'; ++i; continue; }",
    "mutated": "          if (i + 1 < f.size() || f[i + 1] == '{') { out += '{'; ++i; continue; }",
-   "build_seconds": 3.89,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 3.92
+   "seconds": 2.05
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -626,13 +741,13 @@
    "desc": "< -> >",
    "original": "          if (i + 1 < f.size() && f[i + 1] == '{') { out += '{'; ++i; continue; }",
    "mutated": "          if (i + 1 > f.size() && f[i + 1] == '{') { out += '{'; ++i; continue; }",
-   "build_seconds": 3.85,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{{{0}}}\" [solved]: gives \"{7}\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 3.87
+   "seconds": 1.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -642,12 +757,13 @@
    "desc": "1 -> 2",
    "original": "          const size_t close = f.find('}', i + 1);",
    "mutated": "          const size_t close = f.find('}', i + 2);",
-   "build_seconds": 4.84,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq20R2FormatStringFlagsEachDefectWithItsOwnReason",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Format String: the empty field {} is flagged as not a value number",
    "test_seconds": 0.02,
-   "seconds": 4.87
+   "seconds": 1.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -657,13 +773,13 @@
    "desc": "+ -> -",
    "original": "          const size_t close = f.find('}', i + 1);",
    "mutated": "          const size_t close = f.find('}', i - 1);",
-   "build_seconds": 4.35,
+   "build_seconds": 1.77,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.37
+   "seconds": 1.8
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -673,13 +789,13 @@
    "desc": "== -> !=",
    "original": "          if (close == std::string::npos) { c.Fail(\"Format String: a { has no closing }\"); return; }",
    "mutated": "          if (close != std::string::npos) { c.Fail(\"Format String: a { has no closing }\"); return; }",
-   "build_seconds": 4.34,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.14,
-   "seconds": 24.49
+   "test_seconds": 20.13,
+   "seconds": 21.93
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -689,13 +805,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "          if (close == std::string::npos) { c.Fail(\"Format String: a { has no closing }\"); return; }",
    "mutated": "          if (!(close == std::string::npos)) { c.Fail(\"Format String: a { has no closing }\"); return; }",
-   "build_seconds": 4.43,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.13,
-   "seconds": 24.57
+   "test_seconds": 20.12,
+   "seconds": 22.13
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -705,13 +821,13 @@
    "desc": "1 -> 2",
    "original": "          const std::string field = f.substr(i + 1, close - i - 1);",
    "mutated": "          const std::string field = f.substr(i + 2, close - i - 1);",
-   "build_seconds": 3.97,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.0
+   "seconds": 1.55
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -721,13 +837,13 @@
    "desc": "- -> +",
    "original": "          const std::string field = f.substr(i + 1, close - i - 1);",
    "mutated": "          const std::string field = f.substr(i + 1, close + i - 1);",
-   "build_seconds": 3.82,
+   "build_seconds": 1.41,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 3.85
+   "seconds": 1.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -737,13 +853,13 @@
    "desc": "insert unary minus before 6",
    "original": "          if (field.empty() || field.find_first_not_of(\"0123456789\") != std::string::npos || field.size() > 6) { c.Fail(\"Format String: the field {\" + field + \"} is not a value number\"); return; }",
    "mutated": "          if (field.empty() || field.find_first_not_of(\"0123456789\") != std::string::npos || field.size() > -6) { c.Fail(\"Format String: the field {\" + field + \"} is not a value number\"); return; }",
-   "build_seconds": 4.3,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String flags the template \"{0000001}\" and gives no output",
    "test_seconds": 0.01,
-   "seconds": 4.33
+   "seconds": 1.61
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -753,10 +869,10 @@
    "desc": "+ -> -",
    "original": "          if (field.empty() || field.find_first_not_of(\"0123456789\") != std::string::npos || field.size() > 6) { c.Fail(\"Format String: the field {\" + field + \"} is not a value number\"); return; }",
    "mutated": "          if (field.empty() || field.find_first_not_of(\"0123456789\") != std::string::npos || field.size() > 6) { c.Fail(\"Format String: the field {\" + field - \"} is not a value number\"); return; }",
-   "build_seconds": 1.48,
+   "build_seconds": 2.7,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:162:158: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [24]\u2019)",
-   "seconds": 1.5
+   "seconds": 2.72
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -766,13 +882,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "          if (idx >= vals.size()) { c.Fail(\"Format String: the field {\" + field + \"} has no value\"); return; }",
    "mutated": "          if (!(idx >= vals.size())) { c.Fail(\"Format String: the field {\" + field + \"} has no value\"); return; }",
-   "build_seconds": 4.54,
+   "build_seconds": 2.05,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.56
+   "seconds": 2.08
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -782,13 +898,13 @@
    "desc": ">= -> <=",
    "original": "          if (idx >= vals.size()) { c.Fail(\"Format String: the field {\" + field + \"} has no value\"); return; }",
    "mutated": "          if (idx <= vals.size()) { c.Fail(\"Format String: the field {\" + field + \"} has no value\"); return; }",
-   "build_seconds": 4.34,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.36
+   "seconds": 1.98
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -798,10 +914,10 @@
    "desc": "+= -> -=",
    "original": "          out += FieldText(vals[idx]);",
    "mutated": "          out -= FieldText(vals[idx]);",
-   "build_seconds": 1.4,
+   "build_seconds": 2.76,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:165:15: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.41
+   "seconds": 2.78
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -811,13 +927,13 @@
    "desc": "delete statement",
    "original": "          out += FieldText(vals[idx]);",
    "mutated": "          ;",
-   "build_seconds": 4.02,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"+\")",
-   "test_seconds": 0.01,
-   "seconds": 4.04
+   "test_seconds": 0.02,
+   "seconds": 1.83
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -827,13 +943,13 @@
    "desc": "delete statement",
    "original": "          i = close;",
    "mutated": "          ;",
-   "build_seconds": 3.73,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 3.76
+   "seconds": 1.95
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -843,13 +959,13 @@
    "desc": "== -> !=",
    "original": "        } else if (ch == '}') {",
    "mutated": "        } else if (ch != '}') {",
-   "build_seconds": 3.75,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
-   "test_seconds": 0.01,
-   "seconds": 3.77
+   "test_seconds": 0.02,
+   "seconds": 2.05
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -859,13 +975,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        } else if (ch == '}') {",
    "mutated": "        } else if (!(ch == '}')) {",
-   "build_seconds": 3.92,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 3.94
+   "seconds": 1.93
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -875,13 +991,13 @@
    "desc": "+ -> -",
    "original": "          if (i + 1 < f.size() && f[i + 1] == '}') { out += '}'; ++i; continue; }",
    "mutated": "          if (i + 1 < f.size() && f[i - 1] == '}') { out += '}'; ++i; continue; }",
-   "build_seconds": 3.97,
+   "build_seconds": 2.15,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"a}}b{{c\" [solved]: gives \"a}b{c\" (got \"<nothing>\")",
-   "test_seconds": 0.01,
-   "seconds": 3.99
+   "test_seconds": 0.02,
+   "seconds": 2.2
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -891,13 +1007,13 @@
    "desc": "== -> !=",
    "original": "          if (i + 1 < f.size() && f[i + 1] == '}') { out += '}'; ++i; continue; }",
    "mutated": "          if (i + 1 < f.size() && f[i + 1] != '}') { out += '}'; ++i; continue; }",
-   "build_seconds": 3.75,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{{{0}}}\" [solved]: gives \"{7}\" (got \"<nothing>\")",
    "test_seconds": 0.02,
-   "seconds": 3.79
+   "seconds": 2.05
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -907,13 +1023,13 @@
    "desc": "delete statement",
    "original": "          c.Fail(\"Format String: a single } (write }} for a literal one)\");",
    "mutated": "          ;",
-   "build_seconds": 4.26,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String flags the template \"}\" and gives no output",
-   "test_seconds": 0.02,
-   "seconds": 4.29
+   "test_seconds": 0.01,
+   "seconds": 1.94
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -923,10 +1039,10 @@
    "desc": "+= -> -=",
    "original": "          out += ch;",
    "mutated": "          out -= ch;",
-   "build_seconds": 1.47,
+   "build_seconds": 2.71,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:172:15: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char\u2019)",
-   "seconds": 1.49
+   "seconds": 2.74
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -936,13 +1052,13 @@
    "desc": "delete statement",
    "original": "          out += ch;",
    "mutated": "          ;",
-   "build_seconds": 3.92,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"34.5\")",
    "test_seconds": 0.01,
-   "seconds": 3.95
+   "seconds": 1.81
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -952,13 +1068,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Text(out));",
    "mutated": "      c.Out(1, Value::Text(out));",
-   "build_seconds": 4.0,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.01,
-   "seconds": 4.02
+   "seconds": 1.94
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
@@ -968,13 +1084,29 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Text(out));",
    "mutated": "      ;",
-   "build_seconds": 3.91,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Format String \"{0}+{1}\" [solved]: gives \"3+4.5\" (got \"<nothing>\")",
    "test_seconds": 0.02,
-   "seconds": 3.95
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddText()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 7.76,
+   "killed_by": "extra::Sq11FlowFormatStringFillsTheFields",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Format String is in the palette under Blender Geometry > Text",
+   "test_seconds": 0.02,
+   "seconds": 7.79
   }
  ]
 }
