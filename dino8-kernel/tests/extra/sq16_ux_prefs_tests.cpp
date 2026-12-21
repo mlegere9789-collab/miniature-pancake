@@ -298,6 +298,13 @@ D8_EXTRA_TEST(Sq16UxDarkThemeColours) {
   const std::vector<Theme::Shortfall> both = dark.ContrastShortfalls(21.0, 21.0);
   d8test::Check(both.size() == 12 && both[0].role == "text" && both[1].role == "border" && both[1].surface == Surface::Panel && both[2].surface == Surface::Dialog && both[11].surface == Surface::StatusBar && both[11].role == "border", "both asked: 12 entries, per surface text then border");
   d8test::Check(dark.ContrastShortfalls(1.0, 1.0).empty() && dark.ContrastShortfalls(4.5, 3.0).empty() && high.ContrastShortfalls(21.5, 1.0).size() == 6 && high.ContrastShortfalls(20.5, 1.0).empty(), "ratios of 1 are always reached; the high-contrast theme (white on black, 21:1) fails 21.5 on all 6 surfaces and passes 20.5");
+  // The test is strict: a pair is listed only when its ratio is below the asked one, so asking for exactly its own ratio lists nothing for it, the next larger number does.
+  const double r_text = all_text[0].ratio, r_border = all_border[0].ratio;
+  bool strict = true;
+  for (const Theme::Shortfall& s : dark.ContrastShortfalls(r_text, 0.0)) strict = strict && !(s.surface == Surface::Panel);
+  for (const Theme::Shortfall& s : dark.ContrastShortfalls(0.0, r_border)) strict = strict && !(s.surface == Surface::Panel);
+  const std::vector<Theme::Shortfall> just_above_t = dark.ContrastShortfalls(std::nextafter(r_text, 100.0), 0.0), just_above_b = dark.ContrastShortfalls(0.0, std::nextafter(r_border, 100.0));
+  d8test::Check(strict && !just_above_t.empty() && just_above_t[0].surface == Surface::Panel && !just_above_b.empty() && just_above_b[0].surface == Surface::Panel, "a ratio exactly at the asked value is not a shortfall; just above it is");
   // The ratio follows the colour maths for dark channel values (15 is above the linear part of the transfer curve): panel text #E6E6E6 on #0F0F0F.
   std::string dim = dark.ToText();
   const size_t pb = dim.find("panel.background=");

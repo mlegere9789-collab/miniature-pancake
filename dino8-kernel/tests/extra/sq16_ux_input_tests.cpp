@@ -79,6 +79,17 @@ D8_EXTRA_TEST(Sq16UxResetAllShortcuts) {
   d8test::Check(u.Bind("F24", "a") == BR::Bound && u.Bind("f10", "b") == BR::Bound && u.Bind("q", "c") == BR::Bound && u.Bind("7", "d") == BR::Bound && u.Bind("esc", "e") == BR::Bound && u.CommandFor("F24") == "a" && u.CommandFor("F10") == "b" && u.CommandFor("Q") == "c" && u.CommandFor("7") == "d" && u.CommandFor("Esc") == "e",
                 "F24, f10, a letter, a digit and Esc are valid chords");
   d8test::Check(u.Unbind("F24") && !u.Unbind("F24") && !u.Unbind("F23") && u.CommandFor("F24").empty() && u.CommandFor("F11").empty() && u.Size() == 5, "a bound chord is removed once; an unbound one is not found");
+  // Alternative names of the same key and modifier give the same chord, so a map holds one binding for them: written out here.
+  const struct { const char* alias; const char* canonical; } names[] = {
+      {"escape", "Esc"}, {"esc", "Esc"}, {"return", "Enter"}, {"enter", "Enter"}, {"tab", "Tab"}, {"space", "Space"}, {"backspace", "Backspace"}, {"del", "Delete"}, {"delete", "Delete"}, {"ins", "Insert"}, {"insert", "Insert"},
+      {"home", "Home"}, {"end", "End"}, {"pgup", "PageUp"}, {"pageup", "PageUp"}, {"pgdn", "PageDown"}, {"pagedown", "PageDown"}, {"up", "Up"}, {"down", "Down"}, {"left", "Left"}, {"right", "Right"},
+      {"control+a", "Ctrl+A"}, {"option+a", "Alt+A"}, {"cmd+a", "Meta+A"}, {"command+a", "Meta+A"}, {"win+a", "Meta+A"}, {"super+a", "Meta+A"}, {"meta+a", "Meta+A"}, {"shift+ctrl+alt+meta+9", "Ctrl+Alt+Shift+Meta+9"}};
+  bool alias_ok = true;
+  for (const auto& n : names) {
+    ShortcutMap one;
+    alias_ok = alias_ok && one.Bind(n.alias, "cmd") == BR::Bound && one.CommandFor(n.canonical) == "cmd" && one.Bind(n.canonical, "cmd") == BR::Unchanged && one.Size() == 1;
+  }
+  d8test::Check(alias_ok, "every key name and modifier name has its alternative spelling (Esc/Escape, Enter/Return, Del/Delete, Ins/Insert, PgUp/PageUp, PgDn/PageDown, Ctrl/Control, Alt/Option, Meta/Cmd/Command/Win/Super) and the modifiers come in the order Ctrl, Alt, Shift, Meta");
   ShortcutMap order;
   order.Bind("B", "b");
   order.Bind("A", "a");
