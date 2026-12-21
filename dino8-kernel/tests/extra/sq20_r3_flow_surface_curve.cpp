@@ -132,6 +132,21 @@ D8_EXTRA_TEST(Sq20R3LineSdlWithANonVectorDirectionRunsAlongX) {
   if (v.kind != Kind::Curve || !v.curve) return;
   const dino8::kernel::Point3d e = v.curve->PointAt(v.curve->Domain().max);
   Chk(Near(e.x, 4, 1e-12) && Near(e.y, 2, 1e-12) && Near(e.z, 3, 1e-12), "the line runs along the default direction X: from (1,2,3) to (4,2,3)");
+  // A length that is not a number (a text) is the default 1: from (1,2,3) along (0,3,4) (unit (0,0.6,0.8)) it ends at (1,2.6,3.8).
+  Rig t("Line SDL");
+  t.Set(0, P(1, 2, 3));
+  t.Set(1, V(0, 3, 4));
+  t.Set(2, T("long"));
+  t.Solve();
+  const Value tv = t.Item(0);
+  Chk(t.node->error.empty() && tv.kind == Kind::Curve && tv.curve, "a text for the length still gives a line");
+  if (tv.kind == Kind::Curve && tv.curve) {
+    const dino8::kernel::Point3d te = tv.curve->PointAt(tv.curve->Domain().max);
+    Chk(Near(te.x, 1, 1e-12) && Near(te.y, 2.6, 1e-12) && Near(te.z, 3.8, 1e-12), "the line runs the default length 1: from (1,2,3) along (0,3,4) to (1,2.6,3.8)");
+  }
+  const NodeDef* def = Palette("Line SDL");
+  Chk(def && def->description.find("start + unit(direction) * length") != std::string::npos && def->description.find("negative length runs against the direction") != std::string::npos,
+      "the description of Line SDL states the end point rule and the negative length");
 }
 
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE

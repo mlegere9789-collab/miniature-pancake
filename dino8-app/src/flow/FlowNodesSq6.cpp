@@ -508,11 +508,12 @@ void AddVector() {
       double m[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
       for (const Point3d& p : pts) {
         const double q[3] = {p.x - cen.x, p.y - cen.y, p.z - cen.z};
-        for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) m[i][j] += q[i] * q[j];
+        for (size_t i = 0; i < std::size(q); ++i) for (size_t j = 0; j < std::size(q); ++j) m[i][j] += q[i] * q[j];
       }
       double w[3], e[3][3];
       Eigen3(m, w, e);
-      if (!(w[2] > 0) || !(w[1] > 1e-12 * w[2])) { c.Fail("The points are on one line (or coincide), so they do not fix a plane"); return; }
+      // w[2] is the largest eigenvalue: a middle eigenvalue above 1e-12 times it is above 0, so one test covers coincident points (w[2] = 0) as well as points on a line.
+      if (!(w[1] > 1e-12 * w[2])) { c.Fail("The points are on one line (or coincide), so they do not fix a plane"); return; }
       Vector3d n(e[0][0], e[1][0], e[2][0]), x(e[0][2], e[1][2], e[2][2]);
       const double eps = 1e-9;
       const double lead = std::fabs(n.z) > eps ? n.z : std::fabs(n.y) > eps ? n.y : n.x;
