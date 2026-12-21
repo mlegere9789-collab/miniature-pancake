@@ -13,13 +13,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h"
  ],
- "commit": "a31347e6cbd6350d7b04665dc7fd7837ae3d71e5",
+ "commit": "ac72caaa24ed5a93557da3184896675ea9cd8048",
  "seed": "1",
  "executed_line_count": 126,
  "candidate_mutants": 407,
  "baseline": {
   "extra::Sq14OsnapKeywordMid": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 38,
    "status": "survived",
    "first_fail": null,
@@ -28,8 +28,8 @@
    ]
   },
   "extra::Sq14OsnapKeywordCen": {
-   "seconds": 0.02,
-   "checks_ok": 73,
+   "seconds": 0.03,
+   "checks_ok": 74,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -38,7 +38,7 @@
   },
   "extra::Sq14OsnapKeywordQua": {
    "seconds": 0.02,
-   "checks_ok": 46,
+   "checks_ok": 47,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -47,7 +47,7 @@
   },
   "extra::Sq14OsnapKeywordPer": {
    "seconds": 0.01,
-   "checks_ok": 43,
+   "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -55,7 +55,7 @@
    ]
   },
   "extra::Sq14OsnapKeywordQuick": {
-   "seconds": 0.0,
+   "seconds": 0.02,
    "checks_ok": 26,
    "status": "survived",
    "first_fail": null,
@@ -64,7 +64,7 @@
    ]
   },
   "extra::Sq14ClosedShapeCentreSnap": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 43,
    "status": "survived",
    "first_fail": null,
@@ -74,12 +74,12 @@
   }
  },
  "mutants_tried": 120,
- "killed": 105,
- "survived": 15,
+ "killed": 106,
+ "survived": 14,
  "compile_failed": 0,
  "timeout_killed": 4,
  "crash_killed": 3,
- "kill_rate": 0.875,
+ "kill_rate": 0.8833,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -125,15 +125,6 @@
    "mutated": "  double d = std::fmod(ang_deg - a.a0_deg, -360.0);",
    "operator": "unary-minus",
    "desc": "insert unary minus before 360.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
-   "line": 110,
-   "function": "dino8::kernel::cad2d::sq14::detail::OnArc(dino8::kernel::cad2d::sq14::SnapArc const&, double)",
-   "original": "  double d = std::fmod(ang_deg - a.a0_deg, 360.0);",
-   "mutated": "  double d = std::fmod(ang_deg - a.a0_deg, 720.0);",
-   "operator": "literal-float",
-   "desc": "360.0 -> 720.0"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -263,7 +254,7 @@
    "operator": "break-continue",
    "desc": "break -> continue",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
+   "first_failing_check": "timeout after 20s",
    "killed_by": "extra::Sq14OsnapKeywordMid"
   },
   {
@@ -275,7 +266,7 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
+   "first_failing_check": "timeout after 21s",
    "killed_by": "extra::Sq14OsnapKeywordMid"
   },
   {
@@ -600,6 +591,18 @@
    "desc": "true -> false",
    "tag": "check",
    "first_failing_check": "FAILED: circle, pick at 90 degrees [CEN at (50,60), aperture 0.01]",
+   "killed_by": "extra::Sq14OsnapKeywordCen"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
+   "line": 110,
+   "function": "dino8::kernel::cad2d::sq14::detail::OnArc(dino8::kernel::cad2d::sq14::SnapArc const&, double)",
+   "original": "  double d = std::fmod(ang_deg - a.a0_deg, 360.0);",
+   "mutated": "  double d = std::fmod(ang_deg - a.a0_deg, 720.0);",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc W, pick at 250 degrees (also outside the sweep, and more than a turn from its start) [CEN at (-1.36808,-3.75877), aperture 0.5]",
    "killed_by": "extra::Sq14OsnapKeywordCen"
   },
   {
@@ -1522,8 +1525,8 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 0,
-   "survived": 4,
+   "killed": 1,
+   "survived": 3,
    "compile_failed": 0
   },
   "literal-tolerance": {
@@ -1554,8 +1557,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h :: dino8::kernel::cad2d::sq14::detail::OnArc(dino8::kernel::cad2d::sq14::SnapArc const&, double)": {
-   "killed": 4,
-   "survived": 4,
+   "killed": 5,
+   "survived": 3,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h :: dino8::kernel::cad2d::sq14::detail::OnCircle(dino8::kernel::cad2d::sq14::SnapArc const&, double)": {
@@ -1585,10 +1588,10 @@
   }
  },
  "seconds": {
-  "wall_total": 855.6,
-  "per_mutant_wall": 7.1,
-  "per_mutant_worker_mean": 7.1,
-  "build_mean": 6.4,
+  "wall_total": 1117.7,
+  "per_mutant_wall": 9.3,
+  "per_mutant_worker_mean": 9.3,
+  "build_mean": 8.6,
   "test_mean": 0.7,
   "baseline_tests": 0.1,
   "jobs": 1
@@ -1605,13 +1608,13 @@
    "desc": "0 -> 1",
    "original": "  size_t pos = 0;",
    "mutated": "  size_t pos = 1;",
-   "build_seconds": 9.48,
+   "build_seconds": 9.54,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 9.54
+   "seconds": 9.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1621,13 +1624,13 @@
    "desc": "delete statement",
    "original": "    items.push_back(sv::Up(sv::Trim(text.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos))));",
    "mutated": "    ;",
-   "build_seconds": 9.54,
+   "build_seconds": 10.24,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
-   "test_seconds": 0.01,
-   "seconds": 9.6
+   "test_seconds": 0.02,
+   "seconds": 10.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1637,13 +1640,13 @@
    "desc": "- -> +",
    "original": "    items.push_back(sv::Up(sv::Trim(text.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos))));",
    "mutated": "    items.push_back(sv::Up(sv::Trim(text.substr(pos, comma == std::string::npos ? std::string::npos : comma + pos))));",
-   "build_seconds": 7.81,
+   "build_seconds": 11.25,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: lists add the bits",
    "test_seconds": 0.01,
-   "seconds": 7.84
+   "seconds": 11.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1653,13 +1656,13 @@
    "desc": "break -> continue",
    "original": "    if (comma == std::string::npos) break;",
    "mutated": "    if (comma == std::string::npos) continue;",
-   "build_seconds": 7.4,
+   "build_seconds": 10.09,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.71,
-   "seconds": 28.14
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.44,
+   "seconds": 30.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1669,13 +1672,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (comma == std::string::npos) break;",
    "mutated": "    if (!(comma == std::string::npos)) break;",
-   "build_seconds": 7.89,
+   "build_seconds": 9.99,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.37,
-   "seconds": 28.28
+   "first_failing_check": "timeout after 21s",
+   "test_seconds": 20.58,
+   "seconds": 30.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1685,13 +1688,13 @@
    "desc": "insert unary minus before 1",
    "original": "    pos = comma + 1;",
    "mutated": "    pos = comma + -1;",
-   "build_seconds": 7.31,
+   "build_seconds": 12.39,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.63,
-   "seconds": 27.96
+   "test_seconds": 20.89,
+   "seconds": 33.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1701,13 +1704,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (w.size() < 3) return false;",
    "mutated": "    if (!(w.size() < 3)) return false;",
-   "build_seconds": 7.64,
+   "build_seconds": 8.7,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 7.66
+   "seconds": 8.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1717,13 +1720,13 @@
    "desc": "false -> true",
    "original": "    if (w.size() < 3) return false;",
    "mutated": "    if (w.size() < 3) return true;",
-   "build_seconds": 8.1,
+   "build_seconds": 11.61,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
-   "test_seconds": 0.01,
-   "seconds": 8.14
+   "test_seconds": 0.02,
+   "seconds": 11.69
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1733,13 +1736,13 @@
    "desc": "false -> true",
    "original": "    bool found = false;",
    "mutated": "    bool found = true;",
-   "build_seconds": 8.17,
+   "build_seconds": 11.93,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 8.21
+   "seconds": 11.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1749,13 +1752,13 @@
    "desc": "> -> <",
    "original": "      if (w.size() > full.size() || full.compare(0, w.size(), w) != 0) continue;",
    "mutated": "      if (w.size() < full.size() || full.compare(0, w.size(), w) != 0) continue;",
-   "build_seconds": 8.13,
+   "build_seconds": 11.58,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 8.17
+   "seconds": 11.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1765,13 +1768,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (w.size() > full.size() || full.compare(0, w.size(), w) != 0) continue;",
    "mutated": "      if (!(w.size() > full.size() || full.compare(0, w.size(), w) != 0)) continue;",
-   "build_seconds": 6.82,
+   "build_seconds": 12.56,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 6.86
+   "seconds": 12.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1781,13 +1784,13 @@
    "desc": "true -> false",
    "original": "      found = true;",
    "mutated": "      found = false;",
-   "build_seconds": 8.36,
+   "build_seconds": 13.0,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 8.4
+   "seconds": 13.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1797,13 +1800,13 @@
    "desc": "== -> !=",
    "original": "      if (k.bit == -1) r.none = true;",
    "mutated": "      if (k.bit != -1) r.none = true;",
-   "build_seconds": 8.68,
+   "build_seconds": 12.89,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
-   "test_seconds": 0.02,
-   "seconds": 8.72
+   "test_seconds": 0.01,
+   "seconds": 12.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1813,13 +1816,13 @@
    "desc": "0 -> 1",
    "original": "      else if (k.bit == 0) r.quick = true;",
    "mutated": "      else if (k.bit == 1) r.quick = true;",
-   "build_seconds": 9.2,
+   "build_seconds": 10.89,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
-   "test_seconds": 0.01,
-   "seconds": 9.25
+   "test_seconds": 0.02,
+   "seconds": 10.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1829,12 +1832,12 @@
    "desc": "break -> continue",
    "original": "      break;",
    "mutated": "      continue;",
-   "build_seconds": 5.16,
+   "build_seconds": 11.84,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 5.26
+   "test_seconds": 0.13,
+   "seconds": 11.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1844,13 +1847,13 @@
    "desc": "false -> true",
    "original": "    if (!found) return false;",
    "mutated": "    if (!found) return true;",
-   "build_seconds": 7.63,
+   "build_seconds": 12.15,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
-   "test_seconds": 0.01,
-   "seconds": 7.66
+   "test_seconds": 0.03,
+   "seconds": 12.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1860,13 +1863,13 @@
    "desc": "!= -> ==",
    "original": "  if (r.none && (r.mask != 0 || r.quick || items.size() != 1)) return false;",
    "mutated": "  if (r.none && (r.mask == 0 || r.quick || items.size() != 1)) return false;",
-   "build_seconds": 7.67,
+   "build_seconds": 10.89,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: NONE alone clears every mode",
-   "test_seconds": 0.02,
-   "seconds": 7.74
+   "test_seconds": 0.01,
+   "seconds": 10.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1876,13 +1879,13 @@
    "desc": "delete statement",
    "original": "  out = r;",
    "mutated": "  ;",
-   "build_seconds": 8.12,
+   "build_seconds": 10.31,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 8.14
+   "seconds": 10.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1892,13 +1895,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 9.22,
+   "build_seconds": 10.64,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused",
    "test_seconds": 0.01,
-   "seconds": 9.26
+   "seconds": 10.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1908,13 +1911,13 @@
    "desc": "remove !",
    "original": "  if (!poly.closed) return false;",
    "mutated": "  if (poly.closed) return false;",
-   "build_seconds": 8.38,
+   "build_seconds": 10.73,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 8.45
+   "test_seconds": 0.05,
+   "seconds": 10.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1924,13 +1927,13 @@
    "desc": "false -> true",
    "original": "  if (!poly.closed) return false;",
    "mutated": "  if (!poly.closed) return true;",
-   "build_seconds": 7.73,
+   "build_seconds": 10.66,
    "killed_by": "extra::Sq14ClosedShapeCentreSnap",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: open, two corners, and corners on one line have no centre",
-   "test_seconds": 0.11,
-   "seconds": 7.86
+   "test_seconds": 0.15,
+   "seconds": 10.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1940,13 +1943,13 @@
    "desc": "0 -> 1",
    "original": "  double a2 = 0, cx = 0, cy = 0;",
    "mutated": "  double a2 = 1, cx = 0, cy = 0;",
-   "build_seconds": 8.01,
+   "build_seconds": 9.96,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
    "test_seconds": 0.03,
-   "seconds": 8.06
+   "seconds": 10.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1956,12 +1959,12 @@
    "desc": "0 -> 1",
    "original": "  const P2 o = poly.v[0];",
    "mutated": "  const P2 o = poly.v[1];",
-   "build_seconds": 6.46,
+   "build_seconds": 9.36,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 6.59
+   "test_seconds": 0.15,
+   "seconds": 9.53
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1971,13 +1974,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i > n; ++i) {",
-   "build_seconds": 9.22,
+   "build_seconds": 8.91,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 9.28
+   "test_seconds": 0.04,
+   "seconds": 8.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -1987,13 +1990,13 @@
    "desc": "- -> +",
    "original": "    const P2 p{poly.v[i].x - o.x, poly.v[i].y - o.y}, q{poly.v[(i + 1) % n].x - o.x, poly.v[(i + 1) % n].y - o.y};",
    "mutated": "    const P2 p{poly.v[i].x - o.x, poly.v[i].y + o.y}, q{poly.v[(i + 1) % n].x - o.x, poly.v[(i + 1) % n].y - o.y};",
-   "build_seconds": 7.18,
+   "build_seconds": 9.53,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.04,
-   "seconds": 7.24
+   "test_seconds": 0.05,
+   "seconds": 9.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2003,13 +2006,13 @@
    "desc": "insert unary minus before 1",
    "original": "    const P2 p{poly.v[i].x - o.x, poly.v[i].y - o.y}, q{poly.v[(i + 1) % n].x - o.x, poly.v[(i + 1) % n].y - o.y};",
    "mutated": "    const P2 p{poly.v[i].x - o.x, poly.v[i].y - o.y}, q{poly.v[(i + 1) % n].x - o.x, poly.v[(i + -1) % n].y - o.y};",
-   "build_seconds": 7.42,
+   "build_seconds": 11.58,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 7.48
+   "test_seconds": 0.05,
+   "seconds": 11.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2019,13 +2022,13 @@
    "desc": "- -> +",
    "original": "    const double cr = p.x * q.y - q.x * p.y;",
    "mutated": "    const double cr = p.x * q.y + q.x * p.y;",
-   "build_seconds": 7.46,
+   "build_seconds": 8.31,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 7.51
+   "test_seconds": 0.04,
+   "seconds": 8.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2035,13 +2038,13 @@
    "desc": "+= -> -=",
    "original": "    a2 += cr;",
    "mutated": "    a2 -= cr;",
-   "build_seconds": 7.54,
+   "build_seconds": 9.29,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 7.6
+   "test_seconds": 0.06,
+   "seconds": 9.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2051,13 +2054,13 @@
    "desc": "delete statement",
    "original": "    cx += (p.x + q.x) * cr;",
    "mutated": "    ;",
-   "build_seconds": 7.53,
+   "build_seconds": 8.58,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 7.59
+   "test_seconds": 0.05,
+   "seconds": 8.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2067,13 +2070,13 @@
    "desc": "+ -> -",
    "original": "    cy += (p.y + q.y) * cr;",
    "mutated": "    cy += (p.y - q.y) * cr;",
-   "build_seconds": 8.57,
+   "build_seconds": 9.73,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 8.62
+   "test_seconds": 0.04,
+   "seconds": 9.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2083,13 +2086,13 @@
    "desc": "delete statement",
    "original": "    cy += (p.y + q.y) * cr;",
    "mutated": "    ;",
-   "build_seconds": 7.1,
+   "build_seconds": 10.85,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.03,
-   "seconds": 7.16
+   "test_seconds": 0.06,
+   "seconds": 10.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2099,12 +2102,12 @@
    "desc": "< -> <=",
    "original": "  if (std::fabs(a2) < 1e-300) return false;",
    "mutated": "  if (std::fabs(a2) <= 1e-300) return false;",
-   "build_seconds": 8.43,
+   "build_seconds": 9.4,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.49
+   "test_seconds": 0.09,
+   "seconds": 9.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2114,13 +2117,13 @@
    "desc": "/ -> *",
    "original": "  out = {o.x + cx / (3.0 * a2), o.y + cy / (3.0 * a2)};",
    "mutated": "  out = {o.x + cx / (3.0 * a2), o.y + cy * (3.0 * a2)};",
-   "build_seconds": 7.75,
+   "build_seconds": 10.28,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
    "test_seconds": 0.03,
-   "seconds": 7.82
+   "seconds": 10.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2130,13 +2133,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.2,
+   "build_seconds": 9.33,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
    "test_seconds": 0.03,
-   "seconds": 7.25
+   "seconds": 9.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2146,12 +2149,12 @@
    "desc": "360.0 -> 720.0",
    "original": "  if (a.sweep_deg >= 360.0) return true;",
    "mutated": "  if (a.sweep_deg >= 720.0) return true;",
-   "build_seconds": 7.2,
+   "build_seconds": 10.92,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 7.32
+   "test_seconds": 0.14,
+   "seconds": 11.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2161,13 +2164,13 @@
    "desc": "true -> false",
    "original": "  if (a.sweep_deg >= 360.0) return true;",
    "mutated": "  if (a.sweep_deg >= 360.0) return false;",
-   "build_seconds": 7.19,
+   "build_seconds": 10.24,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, pick at 90 degrees [CEN at (50,60), aperture 0.01]",
    "test_seconds": 0.03,
-   "seconds": 7.24
+   "seconds": 10.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2177,12 +2180,12 @@
    "desc": "insert unary minus before 360.0",
    "original": "  double d = std::fmod(ang_deg - a.a0_deg, 360.0);",
    "mutated": "  double d = std::fmod(ang_deg - a.a0_deg, -360.0);",
-   "build_seconds": 6.6,
+   "build_seconds": 9.78,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 6.7
+   "test_seconds": 0.17,
+   "seconds": 9.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2192,12 +2195,13 @@
    "desc": "360.0 -> 720.0",
    "original": "  double d = std::fmod(ang_deg - a.a0_deg, 360.0);",
    "mutated": "  double d = std::fmod(ang_deg - a.a0_deg, 720.0);",
-   "build_seconds": 7.13,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 7.23
+   "build_seconds": 9.29,
+   "killed_by": "extra::Sq14OsnapKeywordCen",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc W, pick at 250 degrees (also outside the sweep, and more than a turn from its start) [CEN at (-1.36808,-3.75877), aperture 0.5]",
+   "test_seconds": 0.04,
+   "seconds": 9.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2207,13 +2211,13 @@
    "desc": "< -> >",
    "original": "  if (d < -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start",
    "mutated": "  if (d > -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start",
-   "build_seconds": 7.32,
+   "build_seconds": 9.09,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 7.38
+   "test_seconds": 0.06,
+   "seconds": 9.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2223,12 +2227,12 @@
    "desc": "1e-9 -> 1e-6",
    "original": "  if (d < -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start",
    "mutated": "  if (d < -1e-6) d += 360.0;  // an angle a rounding error before the start still counts as the start",
-   "build_seconds": 6.77,
+   "build_seconds": 9.2,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.1,
-   "seconds": 6.89
+   "test_seconds": 0.07,
+   "seconds": 9.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2238,13 +2242,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return d <= a.sweep_deg + 1e-9;",
    "mutated": "  return {};",
-   "build_seconds": 7.43,
+   "build_seconds": 8.76,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
    "test_seconds": 0.04,
-   "seconds": 7.49
+   "seconds": 8.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2254,13 +2258,13 @@
    "desc": "<= -> >=",
    "original": "  return d <= a.sweep_deg + 1e-9;",
    "mutated": "  return d >= a.sweep_deg + 1e-9;",
-   "build_seconds": 6.36,
+   "build_seconds": 9.33,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 6.42
+   "test_seconds": 0.03,
+   "seconds": 9.38
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2270,13 +2274,13 @@
    "desc": "+ -> -",
    "original": "inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }",
    "mutated": "inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y - a.r * std::sin(ang_deg * kDeg)}; }",
-   "build_seconds": 6.27,
+   "build_seconds": 10.65,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
-   "test_seconds": 0.05,
-   "seconds": 6.34
+   "test_seconds": 0.04,
+   "seconds": 10.7
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2286,13 +2290,13 @@
    "desc": "* -> /",
    "original": "inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }",
    "mutated": "inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r / std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }",
-   "build_seconds": 5.98,
+   "build_seconds": 10.85,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 6.05
+   "test_seconds": 0.05,
+   "seconds": 10.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2302,13 +2306,13 @@
    "desc": "0 -> 1",
    "original": "  if (kind == 0) {",
    "mutated": "  if (kind == 1) {",
-   "build_seconds": 6.54,
+   "build_seconds": 10.47,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 6.58
+   "seconds": 10.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2318,13 +2322,13 @@
    "desc": "== -> !=",
    "original": "  if (kind == 0) {",
    "mutated": "  if (kind != 0) {",
-   "build_seconds": 7.4,
+   "build_seconds": 10.69,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 7.44
+   "seconds": 10.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2334,13 +2338,13 @@
    "desc": "== -> !=",
    "original": "    if (bit == sv::kSnapEndpoint) { out.push_back(s.a); out.push_back(s.b); }",
    "mutated": "    if (bit != sv::kSnapEndpoint) { out.push_back(s.a); out.push_back(s.b); }",
-   "build_seconds": 6.31,
+   "build_seconds": 9.79,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
-   "test_seconds": 0.02,
-   "seconds": 6.36
+   "test_seconds": 0.01,
+   "seconds": 9.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2350,13 +2354,13 @@
    "desc": "2 -> 3",
    "original": "    else if (bit == sv::kSnapMidpoint) out.push_back({(s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2});",
    "mutated": "    else if (bit == sv::kSnapMidpoint) out.push_back({(s.a.x + s.b.x) / 3, (s.a.y + s.b.y) / 2});",
-   "build_seconds": 6.2,
+   "build_seconds": 10.26,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 6.23
+   "seconds": 10.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2366,13 +2370,13 @@
    "desc": "== -> !=",
    "original": "    else if (bit == sv::kSnapPerpendicular) {",
    "mutated": "    else if (bit != sv::kSnapPerpendicular) {",
-   "build_seconds": 7.36,
+   "build_seconds": 8.91,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment has no centre [CEN at (5,0), aperture 0.5]",
-   "test_seconds": 0.02,
-   "seconds": 7.41
+   "test_seconds": 0.07,
+   "seconds": 9.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2382,13 +2386,13 @@
    "desc": "+ -> -",
    "original": "      const double dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, l2 = dx * dx + dy * dy;",
    "mutated": "      const double dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, l2 = dx * dx - dy * dy;",
-   "build_seconds": 7.59,
+   "build_seconds": 9.34,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted segment: the foot of (6,2) is (2.8,4.4) [PER at (2.5,4), aperture 0.01]",
-   "test_seconds": 0.05,
-   "seconds": 7.65
+   "test_seconds": 0.1,
+   "seconds": 9.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2398,13 +2402,13 @@
    "desc": "- -> +",
    "original": "      const double dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, l2 = dx * dx + dy * dy;",
    "mutated": "      const double dx = s.b.x - s.a.x, dy = s.b.y + s.a.y, l2 = dx * dx + dy * dy;",
-   "build_seconds": 7.38,
+   "build_seconds": 10.2,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted segment: the foot of (6,2) is (2.8,4.4) [PER at (2.5,4), aperture 0.01]",
-   "test_seconds": 0.09,
-   "seconds": 7.48
+   "test_seconds": 0.1,
+   "seconds": 10.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2414,13 +2418,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (l2 <= 0) return;",
    "mutated": "      if (!(l2 <= 0)) return;",
-   "build_seconds": 5.1,
+   "build_seconds": 8.74,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: base (3,5): the foot on S0 is (3,0), though the pick is at (6,0) [PER at (6,0), aperture 0.5]",
-   "test_seconds": 0.07,
-   "seconds": 5.18
+   "test_seconds": 0.05,
+   "seconds": 8.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2430,13 +2434,13 @@
    "desc": "- -> +",
    "original": "      const double t = ((base.x - s.a.x) * dx + (base.y - s.a.y) * dy) / l2;",
    "mutated": "      const double t = ((base.x - s.a.x) * dx + (base.y + s.a.y) * dy) / l2;",
-   "build_seconds": 5.49,
+   "build_seconds": 10.24,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slanted segment: the foot of (6,2) is (2.8,4.4) [PER at (2.5,4), aperture 0.01]",
-   "test_seconds": 0.03,
-   "seconds": 5.53
+   "test_seconds": 0.08,
+   "seconds": 10.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2446,13 +2450,13 @@
    "desc": "* -> /",
    "original": "      if (t >= 0 && t <= 1) out.push_back({s.a.x + t * dx, s.a.y + t * dy});",
    "mutated": "      if (t >= 0 && t <= 1) out.push_back({s.a.x + t * dx, s.a.y + t / dy});",
-   "build_seconds": 6.09,
+   "build_seconds": 9.04,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: base (3,5): the foot on S0 is (3,0), though the pick is at (6,0) [PER at (6,0), aperture 0.5]",
    "test_seconds": 0.06,
-   "seconds": 6.17
+   "seconds": 9.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2462,13 +2466,13 @@
    "desc": "== -> !=",
    "original": "  } else if (kind == 1) {",
    "mutated": "  } else if (kind != 1) {",
-   "build_seconds": 5.11,
+   "build_seconds": 9.18,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
    "test_seconds": 0.03,
-   "seconds": 5.16
+   "seconds": 9.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2478,13 +2482,13 @@
    "desc": "== -> !=",
    "original": "    if (bit == sv::kSnapEndpoint && a.sweep_deg < 360.0) { out.push_back(OnCircle(a, a.a0_deg)); out.push_back(OnCircle(a, a.a0_deg + a.sweep_deg)); }",
    "mutated": "    if (bit != sv::kSnapEndpoint && a.sweep_deg < 360.0) { out.push_back(OnCircle(a, a.a0_deg)); out.push_back(OnCircle(a, a.a0_deg + a.sweep_deg)); }",
-   "build_seconds": 5.05,
+   "build_seconds": 9.97,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 5.11
+   "test_seconds": 0.03,
+   "seconds": 10.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2494,13 +2498,13 @@
    "desc": "== -> !=",
    "original": "    else if (bit == sv::kSnapCenter) out.push_back(a.c);",
    "mutated": "    else if (bit != sv::kSnapCenter) out.push_back(a.c);",
-   "build_seconds": 5.28,
+   "build_seconds": 11.48,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, pick at 0 degrees [CEN at (60,50), aperture 0.01]",
-   "test_seconds": 0.02,
-   "seconds": 5.32
+   "test_seconds": 0.05,
+   "seconds": 11.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2510,13 +2514,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    else if (bit == sv::kSnapQuadrant) {",
    "mutated": "    else if (!(bit == sv::kSnapQuadrant)) {",
-   "build_seconds": 4.23,
+   "build_seconds": 10.74,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a full circle has no end point [END at (60,50), aperture 0.01]",
-   "test_seconds": 0.03,
-   "seconds": 4.28
+   "test_seconds": 0.06,
+   "seconds": 10.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2526,12 +2530,12 @@
    "desc": "4 -> 5",
    "original": "      for (int k = 0; k < 4; ++k)",
    "mutated": "      for (int k = 0; k < 5; ++k)",
-   "build_seconds": 5.53,
+   "build_seconds": 11.3,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.11,
-   "seconds": 5.66
+   "test_seconds": 0.15,
+   "seconds": 11.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2541,13 +2545,13 @@
    "desc": "* -> /",
    "original": "        if (OnArc(a, 90.0 * k)) out.push_back(OnCircle(a, 90.0 * k));",
    "mutated": "        if (OnArc(a, 90.0 / k)) out.push_back(OnCircle(a, 90.0 * k));",
-   "build_seconds": 6.72,
+   "build_seconds": 9.8,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: arc B, pick at 200 degrees [QUA at (-2.81908,-1.02606), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 6.78
+   "test_seconds": 0.05,
+   "seconds": 9.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2557,13 +2561,13 @@
    "desc": "== -> !=",
    "original": "    } else if (bit == sv::kSnapPerpendicular) {",
    "mutated": "    } else if (bit != sv::kSnapPerpendicular) {",
-   "build_seconds": 6.28,
+   "build_seconds": 9.89,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a full circle has no end point [END at (60,50), aperture 0.01]",
    "test_seconds": 0.04,
-   "seconds": 6.34
+   "seconds": 9.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2573,13 +2577,13 @@
    "desc": "- -> +",
    "original": "      const double d = std::hypot(base.x - a.c.x, base.y - a.c.y);",
    "mutated": "      const double d = std::hypot(base.x - a.c.x, base.y + a.c.y);",
-   "build_seconds": 5.24,
+   "build_seconds": 9.22,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a base at the circle's centre has no perpendicular [PER at (60,50), aperture 0.01]",
-   "test_seconds": 0.08,
-   "seconds": 5.34
+   "test_seconds": 0.06,
+   "seconds": 9.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2589,13 +2593,13 @@
    "desc": "<= -> >=",
    "original": "      if (d <= 0) return;",
    "mutated": "      if (d >= 0) return;",
-   "build_seconds": 5.82,
+   "build_seconds": 7.92,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, base (80,50), pick at 20 degrees [PER at (59.3969,53.4202), aperture 0.01]",
-   "test_seconds": 0.07,
-   "seconds": 5.9
+   "test_seconds": 0.1,
+   "seconds": 8.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2605,13 +2609,13 @@
    "desc": "- -> +",
    "original": "      const double ang = std::atan2(base.y - a.c.y, base.x - a.c.x) / kDeg;",
    "mutated": "      const double ang = std::atan2(base.y - a.c.y, base.x + a.c.x) / kDeg;",
-   "build_seconds": 5.72,
+   "build_seconds": 8.38,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, base (50,80), pick at 300 degrees [PER at (55,41.3397), aperture 0.01]",
-   "test_seconds": 0.07,
-   "seconds": 5.8
+   "test_seconds": 0.08,
+   "seconds": 8.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2621,13 +2625,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (int side = 0; side < 2; ++side) {",
    "mutated": "      for (int side = 0; side + 1 < 2; ++side) {",
-   "build_seconds": 5.4,
+   "build_seconds": 8.46,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, base (80,50), pick at 160 degrees: the other end of the diameter [PER at (40.6031,53.4202), aperture 0.01]",
-   "test_seconds": 0.06,
-   "seconds": 5.48
+   "test_seconds": 0.05,
+   "seconds": 8.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2637,12 +2641,12 @@
    "desc": "+ -> -",
    "original": "        const double q = ang + 180.0 * side;",
    "mutated": "        const double q = ang - 180.0 * side;",
-   "build_seconds": 5.93,
+   "build_seconds": 7.63,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 6.03
+   "test_seconds": 0.08,
+   "seconds": 7.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2652,13 +2656,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (OnArc(a, q)) out.push_back(OnCircle(a, q));",
    "mutated": "        if (!(OnArc(a, q))) out.push_back(OnCircle(a, q));",
-   "build_seconds": 5.73,
+   "build_seconds": 8.03,
    "killed_by": "extra::Sq14OsnapKeywordPer",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, base (80,50), pick at 20 degrees [PER at (59.3969,53.4202), aperture 0.01]",
-   "test_seconds": 0.05,
-   "seconds": 5.79
+   "test_seconds": 0.07,
+   "seconds": 8.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2668,13 +2672,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  } else if (kind == 2) {",
    "mutated": "  } else if (!(kind == 2)) {",
-   "build_seconds": 5.13,
+   "build_seconds": 8.61,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 0 (the top) [CEN at (100,6), aperture 0.01]",
    "test_seconds": 0.03,
-   "seconds": 5.18
+   "seconds": 8.67
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2684,13 +2688,13 @@
    "desc": "== -> !=",
    "original": "    if (bit == sv::kSnapCenter) out.push_back(e.c);",
    "mutated": "    if (bit != sv::kSnapCenter) out.push_back(e.c);",
-   "build_seconds": 4.52,
+   "build_seconds": 6.03,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 0 (the top) [CEN at (100,6), aperture 0.01]",
-   "test_seconds": 0.05,
-   "seconds": 4.58
+   "test_seconds": 0.03,
+   "seconds": 6.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2700,13 +2704,13 @@
    "desc": "== -> !=",
    "original": "    else if (bit == sv::kSnapQuadrant) {",
    "mutated": "    else if (bit != sv::kSnapQuadrant) {",
-   "build_seconds": 5.48,
+   "build_seconds": 8.23,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, t = 30: the end of the long axis (100,6) [QUA at (99,5.19615), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 5.54
+   "test_seconds": 0.05,
+   "seconds": 8.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2716,13 +2720,13 @@
    "desc": "* -> /",
    "original": "      const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg * kDeg);",
    "mutated": "      const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg / kDeg);",
-   "build_seconds": 5.55,
+   "build_seconds": 8.08,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, t = 30: the end of the long axis (100,6) [QUA at (99,5.19615), aperture 0.01]",
-   "test_seconds": 0.03,
-   "seconds": 5.58
+   "test_seconds": 0.07,
+   "seconds": 8.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2732,13 +2736,13 @@
    "desc": "* -> /",
    "original": "      out.push_back({e.c.x + e.rx * ca, e.c.y + e.rx * sa});",
    "mutated": "      out.push_back({e.c.x + e.rx / ca, e.c.y + e.rx * sa});",
-   "build_seconds": 4.76,
+   "build_seconds": 8.75,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, t = 30: the end of the long axis (100,6) [QUA at (99,5.19615), aperture 0.01]",
    "test_seconds": 0.05,
-   "seconds": 4.82
+   "seconds": 8.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2748,13 +2752,13 @@
    "desc": "+ -> -",
    "original": "      out.push_back({e.c.x - e.ry * sa, e.c.y + e.ry * ca});",
    "mutated": "      out.push_back({e.c.x - e.ry * sa, e.c.y - e.ry * ca});",
-   "build_seconds": 4.94,
+   "build_seconds": 7.41,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse F, t = 70: the end of its short axis (199,1.732) [QUA at (200.837,2.65366), aperture 0.01]",
    "test_seconds": 0.06,
-   "seconds": 5.03
+   "seconds": 7.5
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2764,13 +2768,13 @@
    "desc": "delete statement",
    "original": "      out.push_back({e.c.x - e.rx * ca, e.c.y - e.rx * sa});",
    "mutated": "      ;",
-   "build_seconds": 5.63,
+   "build_seconds": 6.49,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, t = 200: (100,-6) [QUA at (100.684,-5.63816), aperture 0.01]",
-   "test_seconds": 0.07,
-   "seconds": 5.72
+   "test_seconds": 0.06,
+   "seconds": 6.57
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2780,13 +2784,13 @@
    "desc": "* -> /",
    "original": "      out.push_back({e.c.x + e.ry * sa, e.c.y - e.ry * ca});",
    "mutated": "      out.push_back({e.c.x + e.ry / sa, e.c.y - e.ry * ca});",
-   "build_seconds": 5.44,
+   "build_seconds": 4.54,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse F, t = 250: (201,-1.732) [QUA at (199.163,-2.65366), aperture 0.01]",
    "test_seconds": 0.06,
-   "seconds": 5.52
+   "seconds": 4.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2796,13 +2800,13 @@
    "desc": "delete statement",
    "original": "      out.push_back({e.c.x + e.ry * sa, e.c.y - e.ry * ca});",
    "mutated": "      ;",
-   "build_seconds": 4.38,
+   "build_seconds": 5.0,
    "killed_by": "extra::Sq14OsnapKeywordQua",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, t = 250: (102,0) [QUA at (101.879,-2.05212), aperture 0.01]",
-   "test_seconds": 0.03,
-   "seconds": 4.42
+   "test_seconds": 0.06,
+   "seconds": 5.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2812,13 +2816,13 @@
    "desc": "3 -> 2",
    "original": "  } else if (kind == 3 && bit == sv::kSnapCenter) {",
    "mutated": "  } else if (kind == 2 && bit == sv::kSnapCenter) {",
-   "build_seconds": 4.59,
+   "build_seconds": 7.28,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
    "test_seconds": 0.03,
-   "seconds": 4.64
+   "seconds": 7.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2828,13 +2832,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (PolygonCentre(sc.polys[index], c)) out.push_back(c);",
    "mutated": "    if (!(PolygonCentre(sc.polys[index], c))) out.push_back(c);",
-   "build_seconds": 4.38,
+   "build_seconds": 7.18,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: polygon, bottom edge [CEN at (1002,2000), aperture 0.1]",
-   "test_seconds": 0.02,
-   "seconds": 4.41
+   "test_seconds": 0.04,
+   "seconds": 7.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2844,13 +2848,13 @@
    "desc": "- -> +",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;",
    "mutated": "  const double dx = b.x - a.x, dy = b.y + a.y, l2 = dx * dx + dy * dy;",
-   "build_seconds": 4.05,
+   "build_seconds": 7.03,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the middle of a slanted segment [MID at (21.5,4), aperture 0.01]",
-   "test_seconds": 0.0,
-   "seconds": 4.52
+   "test_seconds": 0.01,
+   "seconds": 7.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2860,13 +2864,13 @@
    "desc": "- -> +",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;",
    "mutated": "  const double dx = b.x + a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;",
-   "build_seconds": 3.57,
+   "build_seconds": 6.54,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the middle of a slanted segment [MID at (21.5,4), aperture 0.01]",
    "test_seconds": 0.01,
-   "seconds": 3.58
+   "seconds": 6.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2876,13 +2880,13 @@
    "desc": "/ -> *",
    "original": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0;",
    "mutated": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) * l2 : 0;",
-   "build_seconds": 4.17,
+   "build_seconds": 6.73,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: Quick takes the first found [QUI,MID at (5,7), aperture 7]",
-   "test_seconds": 0.0,
-   "seconds": 4.18
+   "test_seconds": 0.01,
+   "seconds": 6.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2892,12 +2896,12 @@
    "desc": "0 -> 1",
    "original": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0;",
    "mutated": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 1;",
-   "build_seconds": 4.71,
+   "build_seconds": 6.94,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 4.77
+   "test_seconds": 0.11,
+   "seconds": 7.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2907,13 +2911,13 @@
    "desc": "delete statement",
    "original": "  t = std::max(0.0, std::min(1.0, t));",
    "mutated": "  ;",
-   "build_seconds": 4.99,
+   "build_seconds": 5.92,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the same with aperture 0.99 [MID at (23.6,6.8), aperture 0.99]",
-   "test_seconds": 0.0,
-   "seconds": 5.02
+   "test_seconds": 0.01,
+   "seconds": 5.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2923,13 +2927,13 @@
    "desc": "- -> +",
    "original": "  return std::hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);",
    "mutated": "  return std::hypot(a.x + t * dx - p.x, a.y + t * dy + p.y);",
-   "build_seconds": 5.35,
+   "build_seconds": 6.59,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
-   "test_seconds": 0.01,
-   "seconds": 5.38
+   "test_seconds": 0.0,
+   "seconds": 6.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2939,13 +2943,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);",
    "mutated": "  return {};",
-   "build_seconds": 4.97,
+   "build_seconds": 6.62,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the same with aperture 0.99 [MID at (23.6,6.8), aperture 0.99]",
    "test_seconds": 0.01,
-   "seconds": 5.01
+   "seconds": 6.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2955,13 +2959,13 @@
    "desc": "== -> !=",
    "original": "  if (kind == 0) return SegDistance(p, sc.segs[index].a, sc.segs[index].b);",
    "mutated": "  if (kind != 0) return SegDistance(p, sc.segs[index].a, sc.segs[index].b);",
-   "build_seconds": 5.51,
+   "build_seconds": 6.6,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 5.52
+   "seconds": 6.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2971,13 +2975,13 @@
    "desc": "== -> !=",
    "original": "  if (kind == 1) {",
    "mutated": "  if (kind != 1) {",
-   "build_seconds": 4.75,
+   "build_seconds": 6.28,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.02,
-   "seconds": 4.8
+   "seconds": 6.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -2987,13 +2991,13 @@
    "desc": "/ -> *",
    "original": "    const double ang = std::atan2(p.y - a.c.y, p.x - a.c.x) / kDeg;",
    "mutated": "    const double ang = std::atan2(p.y - a.c.y, p.x - a.c.x) * kDeg;",
-   "build_seconds": 5.24,
+   "build_seconds": 6.66,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
    "test_seconds": 0.03,
-   "seconds": 5.29
+   "seconds": 6.73
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3003,13 +3007,13 @@
    "desc": "- -> +",
    "original": "    if (OnArc(a, ang)) return std::fabs(std::hypot(p.x - a.c.x, p.y - a.c.y) - a.r);",
    "mutated": "    if (OnArc(a, ang)) return std::fabs(std::hypot(p.x - a.c.x, p.y - a.c.y) + a.r);",
-   "build_seconds": 5.02,
+   "build_seconds": 6.92,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: CEN: END of a partial arc, pick at 40 degrees [END at (53.8302,33.2139), aperture 0.01]",
    "test_seconds": 0.03,
-   "seconds": 5.07
+   "seconds": 6.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3019,13 +3023,13 @@
    "desc": "+ -> -",
    "original": "    const P2 e0 = OnCircle(a, a.a0_deg), e1 = OnCircle(a, a.a0_deg + a.sweep_deg);",
    "mutated": "    const P2 e0 = OnCircle(a, a.a0_deg), e1 = OnCircle(a, a.a0_deg - a.sweep_deg);",
-   "build_seconds": 5.91,
+   "build_seconds": 6.24,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: arc A, pick on the far side of its circle (270 degrees) [CEN at (0,25), aperture 1]",
-   "test_seconds": 0.03,
-   "seconds": 5.97
+   "test_seconds": 0.04,
+   "seconds": 6.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3035,13 +3039,13 @@
    "desc": "- -> +",
    "original": "    return std::min(std::hypot(p.x - e0.x, p.y - e0.y), std::hypot(p.x - e1.x, p.y - e1.y));",
    "mutated": "    return std::min(std::hypot(p.x - e0.x, p.y + e0.y), std::hypot(p.x - e1.x, p.y - e1.y));",
-   "build_seconds": 5.39,
+   "build_seconds": 7.23,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: arc A, the same pick with aperture 0.1: near the end point [CEN at (4.3731,32.424), aperture 0.1]",
-   "test_seconds": 0.04,
-   "seconds": 5.44
+   "test_seconds": 0.02,
+   "seconds": 7.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3051,13 +3055,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return std::min(std::hypot(p.x - e0.x, p.y - e0.y), std::hypot(p.x - e1.x, p.y - e1.y));",
    "mutated": "    return {};",
-   "build_seconds": 4.05,
+   "build_seconds": 6.09,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, aperture 0.49 [CEN at (60.5,50), aperture 0.49]",
-   "test_seconds": 0.03,
-   "seconds": 4.1
+   "test_seconds": 0.04,
+   "seconds": 6.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3067,13 +3071,13 @@
    "desc": "2 -> 1",
    "original": "  if (kind == 2) {  // the outline sampled every tenth of a degree of the eccentric angle",
    "mutated": "  if (kind == 1) {  // the outline sampled every tenth of a degree of the eccentric angle",
-   "build_seconds": 6.07,
+   "build_seconds": 6.63,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.03,
-   "seconds": 6.12
+   "test_seconds": 0.02,
+   "seconds": 6.68
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3083,13 +3087,13 @@
    "desc": "* -> /",
    "original": "    const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg * kDeg);",
    "mutated": "    const double ca = std::cos(e.rot_deg / kDeg), sa = std::sin(e.rot_deg * kDeg);",
-   "build_seconds": 5.51,
+   "build_seconds": 4.89,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 0 (the top) [CEN at (100,6), aperture 0.01]",
-   "test_seconds": 0.05,
-   "seconds": 5.58
+   "test_seconds": 0.02,
+   "seconds": 4.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3099,13 +3103,13 @@
    "desc": "insert unary minus before 1e300",
    "original": "    double best = 1e300;",
    "mutated": "    double best = -1e300;",
-   "build_seconds": 5.36,
+   "build_seconds": 6.87,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, aperture 0.49 [CEN at (60.5,50), aperture 0.49]",
    "test_seconds": 0.02,
-   "seconds": 5.4
+   "seconds": 6.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3115,12 +3119,12 @@
    "desc": "< -> <=",
    "original": "    for (int k = 0; k < 3600; ++k) {",
    "mutated": "    for (int k = 0; k <= 3600; ++k) {",
-   "build_seconds": 5.57,
+   "build_seconds": 6.4,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.67
+   "test_seconds": 0.09,
+   "seconds": 6.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3130,12 +3134,12 @@
    "desc": "0.1 -> 0.2",
    "original": "      const double t = 0.1 * k * kDeg;",
    "mutated": "      const double t = 0.2 * k * kDeg;",
-   "build_seconds": 5.83,
+   "build_seconds": 6.23,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 5.94
+   "test_seconds": 0.07,
+   "seconds": 6.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3145,13 +3149,13 @@
    "desc": "* -> /",
    "original": "      const double t = 0.1 * k * kDeg;",
    "mutated": "      const double t = 0.1 / k * kDeg;",
-   "build_seconds": 5.2,
+   "build_seconds": 5.4,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 30 [CEN at (99,5.19615), aperture 0.01]",
-   "test_seconds": 0.02,
-   "seconds": 5.25
+   "test_seconds": 0.03,
+   "seconds": 5.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3161,13 +3165,13 @@
    "desc": "* -> /",
    "original": "      const double lx = e.rx * std::cos(t), ly = e.ry * std::sin(t);",
    "mutated": "      const double lx = e.rx / std::cos(t), ly = e.ry * std::sin(t);",
-   "build_seconds": 5.51,
+   "build_seconds": 6.25,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 30 [CEN at (99,5.19615), aperture 0.01]",
-   "test_seconds": 0.04,
-   "seconds": 5.58
+   "test_seconds": 0.05,
+   "seconds": 6.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3177,13 +3181,13 @@
    "desc": "* -> /",
    "original": "      const double lx = e.rx * std::cos(t), ly = e.ry * std::sin(t);",
    "mutated": "      const double lx = e.rx * std::cos(t), ly = e.ry / std::sin(t);",
-   "build_seconds": 5.65,
+   "build_seconds": 6.68,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 0 (the top) [CEN at (100,6), aperture 0.01]",
    "test_seconds": 0.04,
-   "seconds": 5.71
+   "seconds": 6.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3193,13 +3197,13 @@
    "desc": "delete statement",
    "original": "      best = std::min(best, std::hypot(e.c.x + lx * ca - ly * sa - p.x, e.c.y + lx * sa + ly * ca - p.y));",
    "mutated": "      ;",
-   "build_seconds": 5.37,
+   "build_seconds": 6.26,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: ellipse, pick at t = 0 (the top) [CEN at (100,6), aperture 0.01]",
-   "test_seconds": 0.02,
-   "seconds": 5.41
+   "test_seconds": 0.01,
+   "seconds": 6.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3209,13 +3213,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return best;",
    "mutated": "    return {};",
-   "build_seconds": 5.33,
+   "build_seconds": 6.17,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, aperture 0.49 [CEN at (60.5,50), aperture 0.49]",
-   "test_seconds": 0.03,
-   "seconds": 5.38
+   "test_seconds": 0.04,
+   "seconds": 6.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3225,13 +3229,13 @@
    "desc": "insert unary minus before 1e300",
    "original": "  double best = 1e300;",
    "mutated": "  double best = -1e300;",
-   "build_seconds": 4.55,
+   "build_seconds": 6.86,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, aperture 0.49 [CEN at (60.5,50), aperture 0.49]",
    "test_seconds": 0.04,
-   "seconds": 4.6
+   "seconds": 6.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3241,12 +3245,12 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));",
    "mutated": "  for (size_t i = 0; i <= poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));",
-   "build_seconds": 5.43,
+   "build_seconds": 6.94,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.53
+   "test_seconds": 0.11,
+   "seconds": 7.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3256,13 +3260,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return best;",
    "mutated": "  return {};",
-   "build_seconds": 5.03,
+   "build_seconds": 5.78,
    "killed_by": "extra::Sq14OsnapKeywordCen",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circle, aperture 0.49 [CEN at (60.5,50), aperture 0.49]",
    "test_seconds": 0.02,
-   "seconds": 5.06
+   "seconds": 5.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3272,13 +3276,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!ParseOsnapKeywords(keywords, k) || k.none) return false;",
    "mutated": "  if (!(!ParseOsnapKeywords(keywords, k) || k.none)) return false;",
-   "build_seconds": 5.71,
+   "build_seconds": 6.82,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 5.74
+   "seconds": 6.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3288,13 +3292,13 @@
    "desc": "false -> true",
    "original": "  bool have = false;",
    "mutated": "  bool have = true;",
-   "build_seconds": 6.49,
+   "build_seconds": 5.98,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the same with aperture 0.99 [MID at (23.6,6.8), aperture 0.99]",
    "test_seconds": 0.01,
-   "seconds": 6.52
+   "seconds": 6.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3304,12 +3308,12 @@
    "desc": "1e300 -> 2.0000000000000001e+300",
    "original": "  double best = 1e300;",
    "mutated": "  double best = 2.0000000000000001e+300;",
-   "build_seconds": 5.72,
+   "build_seconds": 6.9,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 5.83
+   "test_seconds": 0.07,
+   "seconds": 6.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3319,13 +3323,13 @@
    "desc": "< -> >",
    "original": "  for (int kind = 0; kind < 4; ++kind)",
    "mutated": "  for (int kind = 0; kind > 4; ++kind)",
-   "build_seconds": 4.75,
+   "build_seconds": 6.02,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 4.79
+   "seconds": 6.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3335,13 +3339,13 @@
    "desc": "< -> >",
    "original": "    for (size_t i = 0; i < counts[kind]; ++i) {",
    "mutated": "    for (size_t i = 0; i > counts[kind]; ++i) {",
-   "build_seconds": 5.01,
+   "build_seconds": 7.21,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
-   "test_seconds": 0.01,
-   "seconds": 5.04
+   "test_seconds": 0.0,
+   "seconds": 7.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3351,13 +3355,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (size_t i = 0; i < counts[kind]; ++i) {",
    "mutated": "    for (size_t i = 0; i + 1 < counts[kind]; ++i) {",
-   "build_seconds": 5.29,
+   "build_seconds": 6.19,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the middle of a slanted segment [MID at (21.5,4), aperture 0.01]",
    "test_seconds": 0.01,
-   "seconds": 5.32
+   "seconds": 6.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3367,13 +3371,13 @@
    "desc": "> -> >=",
    "original": "      if (ObjectDistance(sc, kind, i, pick) > aperture) continue;",
    "mutated": "      if (ObjectDistance(sc, kind, i, pick) >= aperture) continue;",
-   "build_seconds": 8.05,
+   "build_seconds": 6.0,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: Quick takes the first found [QUI,MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 8.09
+   "seconds": 6.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3383,12 +3387,12 @@
    "desc": "<= -> <",
    "original": "      for (int bit = 1; bit <= sv::kSnapParallel; bit <<= 1)",
    "mutated": "      for (int bit = 1; bit < sv::kSnapParallel; bit <<= 1)",
-   "build_seconds": 8.15,
+   "build_seconds": 6.24,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 8.24
+   "test_seconds": 0.09,
+   "seconds": 6.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3398,13 +3402,13 @@
    "desc": "1 -> 0",
    "original": "      for (int bit = 1; bit <= sv::kSnapParallel; bit <<= 1)",
    "mutated": "      for (int bit = 0; bit <= sv::kSnapParallel; bit <<= 1)",
-   "build_seconds": 6.84,
+   "build_seconds": 7.23,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.02,
-   "seconds": 26.88
+   "seconds": 27.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3414,13 +3418,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (k.mask & bit) ObjectPoints(sc, kind, i, bit, base, cand);",
    "mutated": "        if (!(k.mask & bit)) ObjectPoints(sc, kind, i, bit, base, cand);",
-   "build_seconds": 7.86,
+   "build_seconds": 6.49,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 7.88
+   "seconds": 6.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3430,13 +3434,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (k.quick) { out = c; return true; }",
    "mutated": "        if (!(k.quick)) { out = c; return true; }",
-   "build_seconds": 7.9,
+   "build_seconds": 7.64,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
-   "test_seconds": 0.01,
-   "seconds": 7.94
+   "test_seconds": 0.02,
+   "seconds": 7.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3446,13 +3450,13 @@
    "desc": "- -> +",
    "original": "        const double d = std::hypot(c.x - pick.x, c.y - pick.y);",
    "mutated": "        const double d = std::hypot(c.x + pick.x, c.y - pick.y);",
-   "build_seconds": 6.92,
+   "build_seconds": 6.49,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two segments under the aperture: the nearer middle (20,3) wins over (5,0) [MID at (15,0), aperture 5]",
    "test_seconds": 0.01,
-   "seconds": 6.95
+   "seconds": 6.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3462,13 +3466,13 @@
    "desc": "- -> +",
    "original": "        const double d = std::hypot(c.x - pick.x, c.y - pick.y);",
    "mutated": "        const double d = std::hypot(c.x - pick.x, c.y + pick.y);",
-   "build_seconds": 6.84,
+   "build_seconds": 7.77,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 6.87
+   "seconds": 7.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3478,13 +3482,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (d < best) { have = true; best = d; out = c; }",
    "mutated": "        if (!(d < best)) { have = true; best = d; out = c; }",
-   "build_seconds": 7.38,
+   "build_seconds": 6.63,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 7.41
+   "seconds": 6.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_snap.h",
@@ -3494,13 +3498,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return have;",
    "mutated": "  return {};",
-   "build_seconds": 6.87,
+   "build_seconds": 5.82,
    "killed_by": "extra::Sq14OsnapKeywordMid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: MID: the nearer middle by distance in both coordinates [MID at (5,7), aperture 7]",
    "test_seconds": 0.01,
-   "seconds": 6.89
+   "seconds": 5.85
   }
  ]
 }
