@@ -193,6 +193,7 @@ D8_EXTRA_TEST(Sq19InteropLinkBlendPrefix) {
   Check(FromBlendRelative("/proj/scene.blend", "/abs/x/../y.png") == "/abs/y.png", "blend: absolute text without the prefix is only normalised");
   Check(FromBlendRelative("/proj/scene.blend", "///x") == "/x", "blend: three slashes are an absolute path, not the prefix");
   Check(FromBlendRelative("/proj/scene.blend", "tex/a.png") == "tex/a.png", "blend: plain relative text without the prefix is only normalised");
+  Check(FromBlendRelative("/proj/scene.blend", "a/b.png") == "a/b.png" && FromBlendRelative("/proj/scene.blend", "x//y") == "x/y", "blend: a one-letter first folder followed by a slash is not the prefix");
   Check(FromBlendRelative("/proj/scene.blend", "//") == "/", "blend: the bare prefix is not a relative path");
   Check(FromBlendRelative("rel/s.blend", "//x", &err).empty() && !err.empty(), "blend: a relative host is refused for the prefix form");
   // round trip

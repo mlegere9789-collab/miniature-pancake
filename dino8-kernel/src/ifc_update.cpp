@@ -104,12 +104,13 @@ bool ParseStep(const std::string& text, std::map<int, Ent>& ents, std::string* e
     if (error) *error = m;
     return false;
   };
-  const size_t data = text.find("DATA;");
+  const std::string kData = "DATA;";
+  const size_t data = text.find(kData);
   if (text.compare(0, 13, "ISO-10303-21;") != 0 || data == std::string::npos) return fail("not an ISO 10303-21 file with a DATA section");
-  size_t pos = data + 5;
+  size_t pos = data + kData.size();
   std::string stmt;
   bool in_str = false, done = false;
-  for (; pos < text.size() && !done; ++pos) {
+  for (; pos < text.size(); ++pos) {
     const char c = text[pos];
     if (in_str) {
       stmt += c;
@@ -134,7 +135,7 @@ bool ParseStep(const std::string& text, std::map<int, Ent>& ents, std::string* e
     }
     const std::string t = Trim(stmt);
     stmt.clear();
-    if (t.compare(0, 6, "ENDSEC") == 0) {
+    if (t == "ENDSEC") {
       done = true;
       break;
     }
@@ -222,7 +223,6 @@ bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text
   std::map<int, Ent> ents;
   if (!ParseStep(ifc_text, ents, error)) return false;
   struct FileEl {
-    int id;
     std::string name;
     bool has_name;
     std::map<std::string, std::string> props;
@@ -237,7 +237,6 @@ bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text
     const std::string g = IfcDecodeStepString(e.args[0]);
     if (g.size() != 22) continue;
     FileEl f;
-    f.id = kv.first;
     f.has_name = e.args.size() > 2 && IsQuoted(e.args[2]);
     f.name = f.has_name ? IfcDecodeStepString(e.args[2]) : "";
     by_guid[g] = f;
@@ -245,7 +244,8 @@ bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text
   }
   for (const auto& kv : ents) {
     const Ent& e = kv.second;
-    if (e.name == "IFCRELDEFINESBYPROPERTIES" && e.args.size() >= 6) {
+    if ((e.name == "IFCRELDEFINESBYPROPERTIES" || e.name == "IFCRELASSOCIATESCLASSIFICATION") && e.args.size() < 6) return fail("a relationship has fewer than six attributes");
+    if (e.name == "IFCRELDEFINESBYPROPERTIES") {
       const auto def = ents.find(RefOf(e.args[5]));
       if (def == ents.end()) return fail("an IfcRelDefinesByProperties points at nothing");
       if (def->second.name != "IFCPROPERTYSET" || def->second.args.size() < 5) continue;
@@ -254,7 +254,8 @@ bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text
       for (int pid : RefList(def->second.args[4])) {
         const auto p = ents.find(pid);
         if (p == ents.end()) return fail("an IfcPropertySet lists a property that is not in the file");
-        if (p->second.name != "IFCPROPERTYSINGLEVALUE" || p->second.args.size() < 3) continue;
+        if (p->second.name != "IFCPROPERTYSINGLEVALUE") continue;
+        if (p->second.args.size() < 3) return fail("an IfcPropertySingleValue has fewer than three attributes");
         props[set_name + "/" + IfcDecodeStepString(p->second.args[0])] = ValueText(p->second.args[2]);
       }
       for (int oid : RefList(e.args[4])) {
@@ -262,7 +263,7 @@ bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text
         if (g == guid_of.end()) continue;
         for (const auto& pp : props) by_guid[g->second].props[pp.first] = pp.second;
       }
-    } else if (e.name == "IFCRELASSOCIATESCLASSIFICATION" && e.args.size() >= 6) {
+    } else if (e.name == "IFCRELASSOCIATESCLASSIFICATION") {
       const auto ref = ents.find(RefOf(e.args[5]));
       if (ref == ents.end()) return fail("an IfcRelAssociatesClassification points at nothing");
       if (ref->second.name != "IFCCLASSIFICATIONREFERENCE" || ref->second.args.size() < 4) continue;

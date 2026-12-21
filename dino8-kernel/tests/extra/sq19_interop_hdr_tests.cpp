@@ -81,6 +81,44 @@ std::string RleLine(const std::vector<int>& values) {
   return s;
 }
 
+// A run-length scanline with several packets per channel: runs of 4 or more equal bytes become run packets, everything between them literal packets.
+std::string RleLineMixed(const std::vector<int>& values) {
+  const int n = static_cast<int>(values.size());
+  std::string s;
+  s.push_back(2);
+  s.push_back(2);
+  s.push_back(static_cast<char>(n >> 8));
+  s.push_back(static_cast<char>(n & 255));
+  for (int c = 0; c < 4; ++c) {
+    std::string ch;
+    for (int v : values) ch.push_back(PixelBytes(v)[static_cast<size_t>(c)]);
+    size_t i = 0;
+    std::string lit;
+    auto flush = [&]() {
+      if (!lit.empty()) {
+        s.push_back(static_cast<char>(lit.size()));
+        s += lit;
+        lit.clear();
+      }
+    };
+    while (i < ch.size()) {
+      size_t j = i;
+      while (j < ch.size() && ch[j] == ch[i]) ++j;
+      if (j - i >= 4) {
+        flush();
+        s.push_back(static_cast<char>(128 + (j - i)));
+        s.push_back(ch[i]);
+        i = j;
+      } else {
+        lit += ch[i];
+        ++i;
+      }
+    }
+    flush();
+  }
+  return s;
+}
+
 bool Same(const HdrImage& im, int w, int h, const std::vector<float>& gray, double tol = 0.0) {
   if (im.width != w || im.height != h || im.rgb.size() != static_cast<size_t>(w) * h * 3 || gray.size() != static_cast<size_t>(w) * h) return false;
   for (size_t i = 0; i < gray.size(); ++i)
@@ -156,6 +194,13 @@ D8_EXTRA_TEST(Sq19InteropHdrOrientations) {
     for (int v : r1) rows.push_back(static_cast<float>(v));
     for (int v : r0) rows.push_back(static_cast<float>(v));
     Check(DecodeRadianceHdrEx(file, im, Any()) && Same(im, 9, 2, rows), "orientation: run-length rows with +Y: the second scanline is the top row");
+    // several packets per channel: a run of 8 then one literal, and a literal, a run of 5 and a literal
+    const std::vector<int> pk1 = {5, 5, 5, 5, 5, 5, 5, 5, 9}, pk2 = {1, 2, 3, 3, 3, 3, 3, 4, 4};
+    file = Header("", "-Y 2 +X 9") + RleLineMixed(pk1) + RleLineMixed(pk2);
+    std::vector<float> pk;
+    for (int v : pk1) pk.push_back(static_cast<float>(v));
+    for (int v : pk2) pk.push_back(static_cast<float>(v));
+    Check(DecodeRadianceHdrEx(file, im, Any()) && Same(im, 9, 2, pk), "orientation: scanlines with several run and literal packets per channel");
     // -X reverses each run-length row
     file = Header("", "-Y 2 -X 9") + RleLine(r0) + RleLine(r1);
     std::vector<float> mirrored;
@@ -245,6 +290,12 @@ D8_EXTRA_TEST(Sq19InteropHdrExposure) {
   Check(DecodeRadianceHdrEx(Flat("EXPOSURE=3\n", "-Y 1 +X 1", {1}), im, apply, &rep) && Same(im, 1, 1, {1.0f / 3.0f}, 1e-7), "exposure: 1 divided by 3 within 1e-7");
   Check(DecodeRadianceHdrEx(Flat("EXPOSURE=2 \nEXPOSURE=1e1\n", "-Y 1 +X 1", {8}), im, apply, &rep) && rep.exposure == 20.0 && Same(im, 1, 1, {0.4f}, 1e-7), "exposure: a trailing blank and an exponent form (2 x 10)");
   Check(DecodeRadianceHdrEx(Flat("", "-Y 1 +X 1", {8}), im, apply, &rep) && rep.exposure == 1.0 && rep.exposure_valid && Same(im, 1, 1, {8}), "exposure: no line, factor 1, values unchanged");
+  // a pixel whose channels differ: RGBE bytes 128 64 32 130 are (2, 1, 0.5); divided by 2 they are (1, 0.5, 0.25), each channel by itself
+  {
+    const std::string px("\x80\x40\x20\x82", 4);
+    Check(DecodeRadianceHdrEx(Header("EXPOSURE=2\n", "-Y 1 +X 1") + px, im, apply, &rep) && im.rgb.size() == 3 && im.rgb[0] == 1.0f && im.rgb[1] == 0.5f && im.rgb[2] == 0.25f, "exposure: a coloured pixel (2, 1, 0.5) divided by 2 is (1, 0.5, 0.25)");
+    Check(DecodeRadianceHdrEx(Header("EXPOSURE=2\n", "-Y 1 +X 1") + px, im, HdrReadOptions(), &rep) && im.rgb[0] == 2.0f && im.rgb[1] == 1.0f && im.rgb[2] == 0.5f, "exposure: the same pixel without the option is (2, 1, 0.5)");
+  }
   // e2: invalid values
   const char* bad[] = {"EXPOSURE=0\n", "EXPOSURE=-1\n", "EXPOSURE=abc\n", "EXPOSURE=\n", "EXPOSURE=2x\n", "EXPOSURE=nan\n", "EXPOSURE=inf\n", "EXPOSURE=2\nEXPOSURE=0\n"};
   for (const char* line : bad) {

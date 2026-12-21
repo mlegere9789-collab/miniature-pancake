@@ -1,8 +1,10 @@
 #include "dino8/kernel/point_text.h"
 
+#include <algorithm>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
+#include <limits>
 
 namespace dino8::kernel {
 namespace {
@@ -36,7 +38,6 @@ std::string Trim(const std::string& s) {
 }
 
 bool ParseNumber(const std::string& field, double& v) {
-  if (field.empty()) return false;
   const char* b = field.data();
   const char* e = field.data() + field.size();
   if (*b == '+') ++b;
@@ -44,7 +45,7 @@ bool ParseNumber(const std::string& field, double& v) {
   // from_chars (general format) accepts "inf" and "nan" spellings; a decimal number starts with a digit, a point or a minus sign followed by one of them.
   const char* d = (*b == '-') ? b + 1 : b;
   if (d == e || !((*d >= '0' && *d <= '9') || *d == '.')) return false;
-  double x = 0;
+  double x = std::numeric_limits<double>::quiet_NaN();
   const auto res = std::from_chars(b, e, x);
   if (res.ec != std::errc() || res.ptr != e) return false;
   if (!std::isfinite(x)) return false;
@@ -57,9 +58,9 @@ bool IsStartComment(const std::string& line) {
   return t.empty() || t[0] == '#' || (t.size() >= 2 && t[0] == '/' && t[1] == '/');
 }
 
-std::vector<std::string> Fields(const std::string& line, char delimiter, bool& ok) {
-  ok = true;
-  std::vector<std::string> out;
+// Cuts a line into fields (see PointTableOptions); false when a single-character delimiter leaves an empty field.
+bool SplitFields(const std::string& line, char delimiter, std::vector<std::string>& out) {
+  out.clear();
   if (delimiter == 0) {
     std::string cur;
     for (char c : line) {
@@ -71,7 +72,7 @@ std::vector<std::string> Fields(const std::string& line, char delimiter, bool& o
       }
     }
     if (!cur.empty()) out.push_back(cur);
-    return out;
+    return true;
   }
   std::string cur;
   for (char c : line) {
@@ -84,8 +85,8 @@ std::vector<std::string> Fields(const std::string& line, char delimiter, bool& o
   }
   out.push_back(Trim(cur));
   for (const std::string& f : out)
-    if (f.empty()) ok = false;
-  return out;
+    if (f.empty()) return false;
+  return true;
 }
 
 }  // namespace
@@ -101,13 +102,10 @@ Result ParsePointTable(const std::string& text, const PointTableOptions& o, Poin
   if (any_color && (o.r < 0 || o.g < 0 || o.b < 0)) return fail("the colour columns must be all set or all unset");
   if (o.skip_lines < 0) return fail("skip_lines is negative");
   if (!(o.color_scale > 0) || !std::isfinite(o.color_scale)) return fail("color_scale must be positive");
-  int highest = -1;
-  for (int i = 0; i < 7; ++i) {
-    if (cols[i] < 0) continue;
+  for (int i = 0; i < 7; ++i)
     for (int j = i + 1; j < 7; ++j)
-      if (cols[j] >= 0 && cols[j] == cols[i]) return fail("a column is used twice");
-    if (cols[i] > highest) highest = cols[i];
-  }
+      if (cols[i] >= 0 && cols[j] == cols[i]) return fail("a column is used twice");
+  const int highest = *std::max_element(cols, cols + 7);
   PointTable t;
   const std::vector<std::string> lines = CutLines(text);
   std::vector<ON_Color> colors;
@@ -115,11 +113,10 @@ Result ParsePointTable(const std::string& text, const PointTableOptions& o, Poin
     const std::string& line = lines[li];
     if (o.skip_comments && IsStartComment(line)) continue;
     const std::string where = "line " + std::to_string(li + 1) + ": ";
-    bool ok = true;
-    const std::vector<std::string> f = Fields(line, o.delimiter, ok);
-    if (!ok) return fail(where + "an empty field");
+    std::vector<std::string> f;
+    if (!SplitFields(line, o.delimiter, f)) return fail(where + "an empty field");
     if (static_cast<int>(f.size()) <= highest) return fail(where + "too few fields");
-    double v[7] = {0, 0, 0, 0, 0, 0, 0};
+    double v[7] = {};
     for (int i = 0; i < 7; ++i) {
       if (cols[i] < 0) continue;
       if (!ParseNumber(f[static_cast<size_t>(cols[i])], v[i])) return fail(where + "field " + std::to_string(cols[i] + 1) + " is not a finite number");
@@ -158,9 +155,9 @@ Result ParseLeicaPts(const std::string& text, PointTable& out, std::string* erro
   };
   while (next_nonblank()) {
     const std::string where = "line " + std::to_string(li + 1) + ": ";
-    bool ok = true;
-    const std::vector<std::string> head = Fields(lines[li], 0, ok);
-    double cnt = 0;
+    std::vector<std::string> head;
+    SplitFields(lines[li], 0, head);
+    double cnt = std::numeric_limits<double>::quiet_NaN();
     if (head.size() != 1 || !ParseNumber(head[0], cnt) || cnt != std::floor(cnt) || cnt < 1 || cnt > 2147483647.0) return fail(where + "expected a positive integer point count");
     ++li;
     ++t.scans;
@@ -168,19 +165,20 @@ Result ParseLeicaPts(const std::string& text, PointTable& out, std::string* erro
     for (long long k = 0; k < n; ++k) {
       if (!next_nonblank()) return fail("the file ends before the declared " + std::to_string(n) + " points of scan " + std::to_string(t.scans));
       const std::string at = "line " + std::to_string(li + 1) + ": ";
-      const std::vector<std::string> f = Fields(lines[li], 0, ok);
+      std::vector<std::string> f;
+      SplitFields(lines[li], 0, f);
       if (layout == 0) {
         if (f.size() != 3 && f.size() != 4 && f.size() != 6 && f.size() != 7) return fail(at + "a point line has 3, 4, 6 or 7 fields");
         layout = static_cast<int>(f.size());
       }
       if (static_cast<int>(f.size()) != layout) return fail(at + "a point line does not have the field count of the first point");
-      double v[7] = {0, 0, 0, 0, 0, 0, 0};
+      double v[7] = {};
       for (size_t i = 0; i < f.size(); ++i)
         if (!ParseNumber(f[i], v[i])) return fail(at + "field " + std::to_string(i + 1) + " is not a finite number");
       t.cloud.AppendPoint(Point3d(v[0], v[1], v[2]));
       size_t next = 3;
       if (layout == 4 || layout == 7) t.intensity.push_back(v[next++]);
-      if (layout >= 6) {
+      if (layout == 6 || layout == 7) {
         int c[3];
         for (int q = 0; q < 3; ++q) {
           const double w = v[next + static_cast<size_t>(q)];

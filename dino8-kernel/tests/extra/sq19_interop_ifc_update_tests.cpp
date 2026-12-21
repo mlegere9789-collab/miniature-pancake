@@ -217,6 +217,7 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   Check(IfcDecodeStepString("'plain'") == "plain" && IfcDecodeStepString("''") == "" && IfcDecodeStepString("'a''b'") == "a'b" && IfcDecodeStepString("'a\\\\b'") == "a\\b", "step string: plain, empty, doubled quote, doubled backslash");
   Check(IfcDecodeStepString("'\\X2\\00DC\\X0\\ber'") == "\xC3\x9C" "ber" && IfcDecodeStepString("'\\X2\\00DC00FC\\X0\\'") == "\xC3\x9C\xC3\xBC", "step string: \\X2\\ units, one and two");
   Check(IfcDecodeStepString("'\\X2\\D83DDE00\\X0\\!'") == "\xF0\x9F\x98\x80!" && IfcDecodeStepString("'\\X2\\20AC\\X0\\'") == "\xE2\x82\xAC", "step string: a surrogate pair is U+1F600, 20AC is the euro sign");
+  Check(IfcDecodeStepString("'a'''") == "a'" && IfcDecodeStepString("''''") == "'" && IfcDecodeStepString("'\\X2\\00DC123'") == "\xC3\x9C", "step string: a doubled quote at the end; an unterminated \\X2\\ run keeps its complete units only");
   Check(IfcDecodeStepString("noquotes") == "noquotes", "step string: text without quotes is returned as it is");
   Check(IfcShortestReal(2.0) == "2" && IfcShortestReal(0.25) == "0.25" && IfcShortestReal(0.1) == "0.1" && IfcShortestReal(-3.5) == "-3.5" && IfcShortestReal(123456.0) == "123456", "real text: 2, 0.25, 0.1, -3.5, 123456");
   // the shorter of the fixed and the scientific form wins (a tie is the fixed form): 100000 is 6 characters but 1e+05 is 5, 0.00001 is 7 but 1e-05 is 5
@@ -231,9 +232,9 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   // values in a hand-written file: every typed value kind
   const std::string file =
       "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('x'),'2;1');\nENDSEC;\nDATA;\n"
-      "#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,'Wall ''A''',$,$,$,$,$,$);\n"
+      "#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,'Wall ''A''; (B), C',$,$,$,$,$,$);\n"
       "#2=IFCPROPERTYSINGLEVALUE('L',$,IFCLABEL('lab'),$);\n"
-      "#3=IFCPROPERTYSINGLEVALUE('T',$,IFCTEXT('a, b (c)'),$);\n"
+      "#3=IFCPROPERTYSINGLEVALUE('T',$,IFCTEXT('a, b (c); d'),$);\n"
       "#4=IFCPROPERTYSINGLEVALUE('B1',$,IFCBOOLEAN(.T.),$);\n"
       "#5=IFCPROPERTYSINGLEVALUE('B2',$,IFCBOOLEAN(.F.),$);\n"
       "#6=IFCPROPERTYSINGLEVALUE('R1',$,IFCREAL(2.),$);\n"
@@ -253,14 +254,14 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   std::string err;
   Check(UpdateFromIfc(p, file, &rep, &err), "values: the hand-written file is read");
   const auto& pr = p[0].properties;
-  Check(p[0].name == "Wall 'A'" && rep.changed_names == 1, "values: the name with doubled quotes is Wall 'A'");
-  Check(pr.at("P/L") == "lab" && pr.at("P/T") == "a, b (c)" && pr.at("P/B1") == "true" && pr.at("P/B2") == "false", "values: label, text with comma and parentheses, true, false");
+  Check(p[0].name == "Wall 'A'; (B), C" && rep.changed_names == 1, "values: the name with doubled quotes, a semicolon, parentheses and a comma is Wall 'A'; (B), C");
+  Check(pr.at("P/L") == "lab" && pr.at("P/T") == "a, b (c); d" && pr.at("P/B1") == "true" && pr.at("P/B2") == "false", "values: label, text with comma, parentheses and semicolon, true, false");
   Check(pr.at("P/R1") == "2" && pr.at("P/R2") == "1e-05" && pr.at("P/I") == "-7" && pr.at("P/U") == "" && pr.at("P/M") == "0.5" && pr.at("P/ID") == "X-1" && pr.size() == 10 && rep.changed_properties == 10,
         "values: reals 2. and 1.E-05 as 2 and 1e-05, integer -7, unset as empty, a length measure 0.5, an identifier; ten properties");
   // a value that equals the project's text is not a change, a numerically equal but differently written text is
   UpdElement f;
   f.global_id = "1aaaaaaaaaaaaaaaaaaaa1";
-  f.name = "Wall 'A'";
+  f.name = "Wall 'A'; (B), C";
   f.properties = {{"P/R1", "2"}, {"P/R2", "0.00001"}, {"P/L", "lab"}};
   std::vector<UpdElement> p2 = {f};
   Check(UpdateFromIfc(p2, file, &rep) && rep.changed_properties == 8 && p2[0].properties.at("P/R2") == "1e-05" && rep.changed_names == 0, "values: equal texts (2, lab) are no change; 0.00001 and 1e-05 are different texts, so that one is rewritten");
@@ -274,6 +275,37 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateValues) {
   g.name = "keep";
   std::vector<UpdElement> p3 = {g};
   Check(UpdateFromIfc(p3, two, &rep) && p3[0].properties.at("S1/N") == "a" && p3[0].properties.at("S2/N") == "b" && p3[0].name == "keep" && rep.changed_names == 0, "values: the same property name in two sets gives two keys; an unset name ($) leaves the name alone");
+  // only a classification changes: the element counts as updated; the first of two project references of one system is the one replaced
+  {
+    const std::string one_cls =
+        "ISO-10303-21;\nDATA;\n#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,'W',$,$,$,$,$,$);\n#2=IFCCLASSIFICATION('src','1',$,'Other',$,$,$);\n#3=IFCCLASSIFICATIONREFERENCE($,'5','Five',#2,$,$);\n"
+        "#4=IFCRELASSOCIATESCLASSIFICATION('0aaaaaaaaaaaaaaaaaaaa2',$,$,$,(#1),#3);\nENDSEC;\nEND-ISO-10303-21;\n";
+    UpdElement k;
+    k.global_id = "1aaaaaaaaaaaaaaaaaaaa1";
+    k.name = "W";
+    k.classifications = {{"Other", "9", "x"}, {"Other", "10", "y"}, {"Third", "1", "z"}};
+    std::vector<UpdElement> pk = {k};
+    Check(UpdateFromIfc(pk, one_cls, &rep) && rep.updated == 1 && rep.changed_classifications == 1 && rep.changed_properties == 0 && rep.changed_names == 0 && pk[0].classifications.size() == 3 && pk[0].classifications[0].identification == "5" &&
+              pk[0].classifications[0].name == "Five" && pk[0].classifications[1].identification == "10" && pk[0].classifications[2].system == "Third",
+          "values: a classification alone makes the element updated; of two references of one system the first is replaced, the other and the third system stay");
+    pk[0].classifications[0] = {"Other", "5", "Five"};
+    Check(UpdateFromIfc(pk, one_cls, &rep) && rep.updated == 0 && rep.changed_classifications == 0, "values: the same reference again is no change");
+    pk[0].classifications[0] = {"Other", "5", "Other name"};
+    Check(UpdateFromIfc(pk, one_cls, &rep) && rep.changed_classifications == 1 && pk[0].classifications[0].name == "Five", "values: a reference that differs only in its name is replaced");
+  }
+  // an entity with exactly three attributes has a name; empty statements and blank lines in DATA are skipped
+  {
+    const std::string three =
+        "ISO-10303-21;\nDATA;\n\n#1=IFCZONE('1aaaaaaaaaaaaaaaaaaaa1',$,'Zone A');\n;\n   ;\n#2=IFCZONE('1bbbbbbbbbbbbbbbbbbbb2','x');\nENDSEC;\nEND-ISO-10303-21;\n";
+    UpdElement z;
+    z.global_id = "1aaaaaaaaaaaaaaaaaaaa1";
+    z.name = "old";
+    UpdElement z2;
+    z2.global_id = "1bbbbbbbbbbbbbbbbbbbb2";
+    z2.name = "keep";
+    std::vector<UpdElement> pz = {z, z2};
+    Check(UpdateFromIfc(pz, three, &rep) && pz[0].name == "Zone A" && pz[1].name == "keep" && rep.matched == 2 && rep.changed_names == 1, "values: three attributes carry the name; two attributes carry none; empty statements are skipped");
+  }
   // a classification reference without a classification has the system ""; entities over several lines
   const std::string cls =
       "ISO-10303-21;\nDATA;\n#1=IFCWALL('1aaaaaaaaaaaaaaaaaaaa1',$,'W',$,$,$,$,$,$);\n#2=IFCCLASSIFICATIONREFERENCE($,'10.1','Walls',$,$,$);\n"
@@ -312,7 +344,24 @@ D8_EXTRA_TEST(Sq19InteropIfcUpdateRefusals) {
   const size_t cr = no_ref.find("IFCRELASSOCIATESCLASSIFICATION(");
   const size_t ce = no_ref.find(");", cr);
   no_ref.replace(no_ref.rfind(",#", ce) + 1, ce - no_ref.rfind(",#", ce) - 1, "#99997");
+  std::string bad_ref = good;
+  const size_t rr = bad_ref.find("IFCRELDEFINESBYPROPERTIES(");
+  const size_t re = bad_ref.find(");", rr);
+  bad_ref.insert(re, "x");  // the last reference of the relation becomes "#NNx"
+  std::string no_hash = good;
+  no_hash.replace(no_hash.find("\n#1="), 5, "\n1=");
+  std::string short_rel = good;
+  short_rel.insert(short_rel.find("ENDSEC;\nEND-ISO"), "#999=IFCRELASSOCIATESCLASSIFICATION('0aaaaaaaaaaaaaaaaaaaa9',$,$,$,(#1));\n");
+  std::string short_rel2 = good;
+  short_rel2.insert(short_rel2.find("ENDSEC;\nEND-ISO"), "#999=IFCRELDEFINESBYPROPERTIES('0aaaaaaaaaaaaaaaaaaaa9',$,$,$,(#1));\n");
+  std::string short_prop = good;
+  short_prop.insert(short_prop.find("ENDSEC;\nEND-ISO"), "#998=IFCPROPERTYSINGLEVALUE('N',$);\n#999=IFCPROPERTYSET('0aaaaaaaaaaaaaaaaaaaa9',$,'S',$,(#998));\n#1000=IFCRELDEFINESBYPROPERTIES('0aaaaaaaaaaaaaaaaaaaa8',$,$,$,(#1),#999);\n");
   const Bad bad[] = {{"", "empty text"},
+                     {short_prop, "a property with two attributes"},
+                     {bad_ref, "a reference with a letter after the digits"},
+                     {no_hash, "an entity line without the hash"},
+                     {short_rel, "a classification relation with five attributes"},
+                     {short_rel2, "a property relation with five attributes"},
                      {"hello", "not STEP"},
                      {"ISO-10303-21;\nHEADER;\nENDSEC;\n", "no DATA"},
                      {no_end, "no ENDSEC"},

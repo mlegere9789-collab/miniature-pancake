@@ -42,7 +42,7 @@ struct IfcUpdateReport {
 
 // Applies the file to the project. A matched unlocked element: its name becomes the file's name when the file gives a name (not $) and it differs; each property
 // of the file is set (replaced or added) when its text differs, properties the file does not mention stay; each classification reference of the file replaces the
-// project's reference of the same system (same system name, compared exactly) or is added when there is none, references of other systems stay. Fails (project
+// project's reference of the same system (same system name, compared exactly) or is added when there is none (when the project has several references of that system the first one is replaced), references of other systems stay. Fails (project
 // untouched, message) when the text is not a STEP file with a DATA section, a line is not an entity, or a reference points at nothing.
 bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text, IfcUpdateReport* report = nullptr, std::string* error = nullptr);
 

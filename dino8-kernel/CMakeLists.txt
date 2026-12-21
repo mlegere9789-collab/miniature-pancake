@@ -194,6 +194,7 @@ add_library(dino8_kernel STATIC
   src/ifc_export_filter.cpp
   src/ifc_class_map.cpp
   src/ifc_update.cpp
+  src/las14.cpp
 )
 
 # windows.h (pulled in by opennurbs.h) defines min/max macros that break

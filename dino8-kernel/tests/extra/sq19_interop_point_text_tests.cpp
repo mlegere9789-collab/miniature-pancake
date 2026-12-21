@@ -136,12 +136,27 @@ D8_EXTRA_TEST(Sq19InteropPointTableLayouts) {
         "table: colour columns 4-6 and intensity column 7 together");
   o = PointTableOptions();
   Check(Parse("1 2 3 7\n", o, t) == Result::Ok && t.intensity.empty(), "table: no intensity column, no intensity (negative control)");
+  // colour and intensity columns in front of the position columns
+  o = PointTableOptions();
+  o.r = 0;
+  o.g = 1;
+  o.b = 2;
+  o.x = 3;
+  o.y = 4;
+  o.z = 5;
+  Check(Parse("255 128 0 1 2 3\n", o, t) == Result::Ok && Pt(t.cloud, 0, 1, 2, 3) && Col(t.cloud, 0, 255, 128, 0), "table: colour columns 1-3 in front of x y z in columns 4-6");
+  o = PointTableOptions();
+  o.intensity = 0;
+  o.x = 1;
+  o.y = 2;
+  o.z = 3;
+  Check(Parse("0.5 1 2 3\n", o, t) == Result::Ok && Pt(t.cloud, 0, 1, 2, 3) && t.intensity.size() == 1 && t.intensity[0] == 0.5, "table: the intensity in the first column");
 }
 
 D8_EXTRA_TEST(Sq19InteropPointTableRefusals) {
   using d8test::Check;
   PointTableOptions o;
-  const char* bad[] = {"1 2 x\n", "1 2 nan\n", "1 2 inf\n", "1 2 1e999\n", "0x10 2 3\n", "--1 2 3\n", "- 2 3\n", "1 2\n", "1 2 3\n4 5\n", "", "# only\n// comments\n\n", "1 2 3e\n", "1 2 +\n"};
+  const char* bad[] = {"1 2 3\n/ 4 5 6\n", "1 2 x\n", "1 2 nan\n", "1 2 inf\n", "1 2 1e999\n", "0x10 2 3\n", "--1 2 3\n", "- 2 3\n", "1 2\n", "1 2 3\n4 5\n", "", "# only\n// comments\n\n", "1 2 3e\n", "1 2 +\n"};
   for (const char* text : bad) {
     Sentinel s;
     std::string err;
@@ -245,6 +260,10 @@ D8_EXTRA_TEST(Sq19InteropLeicaPtsRefusals) {
       "1\n1 2 3 nan\n",                     // nan intensity
       "1\n1 2 3 inf\n",                     // infinite intensity
       "1\n1 2 x\n",                         // not a number
+      "1\n1 2 +\n",                         // a lone plus sign
+      "1\n1 2 3x\n",                        // text after the number
+      "1\n1 2 -\n",                         // a lone minus sign
+      "1\n1 2 1e999\n",                     // out of range
       "1\n1 2 3\n1\n4 5 6 7\n",             // second scan with another layout
       "1\n1 2 3 4\n1\n4 5 6\n",             // second scan with another layout (the other way)
       "1 2\n1 2 3\n",                       // two tokens on the count line
@@ -258,6 +277,8 @@ D8_EXTRA_TEST(Sq19InteropLeicaPtsRefusals) {
   std::string err;
   Check(ParseLeicaPts("2\n1 2 3\n4 5 6 7\n", s.t, &err) == Result::Failed && err.find("line 3") != std::string::npos, "leica: a changed field count names line 3");
   Check(ParseLeicaPts("2\n1 2 3\n", s.t, &err) == Result::Failed && err.find("2 points") != std::string::npos, "leica: a short scan names the declared count");
+  Check(ParseLeicaPts("\n\nabc\n1 2 3\n", s.t, &err) == Result::Failed && err.find("line 3") != std::string::npos, "leica: a bad count names line 3 (blank lines counted)");
+  Check(ParseLeicaPts("1\n1 2 3\n2.5\n1 2 3\n", s.t, &err) == Result::Failed && err.find("line 3") != std::string::npos, "leica: a bad count of a second scan names its line");
   PointTable ok;
   Check(ParseLeicaPts("1\n1 2 3\n", ok) == Result::Ok && ParseLeicaPts("1\n1 2 3 4\n", ok) == Result::Ok && ok.intensity.size() == 1, "leica: the well-formed twins of the refused files load (the damage is the reason)");
 }
