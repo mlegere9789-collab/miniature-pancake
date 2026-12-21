@@ -1,0 +1,476 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SplDflowStar"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesBlender.cpp:115-133"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesBlender.cpp"
+ ],
+ "commit": "1e1ab0f5e31241f310873a96203fb5dbae4d22fe",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 55,
+ "baseline": {
+  "extra::Sq17SplDflowStar": {
+   "seconds": 0.01,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SplDflowStar"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 13,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9286,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double ri = c.Num(1, 1), ro = c.Num(2, 2), tw = c.Num(3, 0);",
+   "mutated": "      const double ri = c.Num(1, 1), ro = c.Num(2, -2), tw = c.Num(3, 0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 121,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = ClampInt(c.Int(0, 8), 3, 10000);",
+   "mutated": "      const int n = ClampInt(c.Int(0, 8), 4, 10000);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: Points 3 gives 6 vertices in a closed star (got 8)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 121,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int n = ClampInt(c.Int(0, 8), 3, 10000);",
+   "mutated": "      const int n = ClampInt(c.Int(0, 8), 3, -10000);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10000",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 6, expected 10)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double ri = c.Num(1, 1), ro = c.Num(2, 2), tw = c.Num(3, 0);",
+   "mutated": "      const double ri = c.Num(1, 1), ro = c.Num(3, 2), tw = c.Num(3, 0);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (outer x is 0.3, expected 3)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 1; i < n; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 8, expected 10)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i > n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const double t = 2.0 * kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "mutated": "        const double t = 2.0 / kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (edge inner to outer is 2.41330532728, expected 2.07857757958)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const double t = 2.0 * kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "mutated": "        const double t = 2.0 * kPi * i / n, u = -2.0 * kPi * (i + 0.5) / n + tw;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (inner x is 0.946585874279, expected 0.599181035819)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 0));",
+   "mutated": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 1));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (outer z is 1, expected 0)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 0));",
+   "mutated": "        pts.push_back(Point3d(ro / std::cos(t), ro * std::sin(t), 0));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (edge inner to outer is 9.33741314199, expected 2.07857757958)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 127,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        pts.push_back(Point3d(ri * std::cos(u), ri * std::sin(u), 0));",
+   "mutated": "        pts.push_back(Point3d(ri * std::cos(u), ri / std::sin(u), 0));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (inner y is 1.2490420337, expected 0.800613568655)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 127,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        pts.push_back(Point3d(ri * std::cos(u), ri * std::sin(u), 0));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 5, expected 10)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(pts, true)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(pts, true)));",
+   "mutated": "      c.Out(1, Value::Curve(PolyCurve(pts, true)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowStar"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 13.8,
+  "per_mutant_wall": 1.0,
+  "per_mutant_worker_mean": 1.0,
+  "build_mean": 1.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 121,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      const int n = ClampInt(c.Int(0, 8), 3, 10000);",
+   "mutated": "      const int n = ClampInt(c.Int(0, 8), 4, 10000);",
+   "build_seconds": 0.87,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Points 3 gives 6 vertices in a closed star (got 8)",
+   "test_seconds": 0.01,
+   "seconds": 0.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 121,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10000",
+   "original": "      const int n = ClampInt(c.Int(0, 8), 3, 10000);",
+   "mutated": "      const int n = ClampInt(c.Int(0, 8), 3, -10000);",
+   "build_seconds": 1.01,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 6, expected 10)",
+   "test_seconds": 0.02,
+   "seconds": 1.04
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      const double ri = c.Num(1, 1), ro = c.Num(2, 2), tw = c.Num(3, 0);",
+   "mutated": "      const double ri = c.Num(1, 1), ro = c.Num(3, 2), tw = c.Num(3, 0);",
+   "build_seconds": 1.09,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (outer x is 0.3, expected 3)",
+   "test_seconds": 0.02,
+   "seconds": 1.14
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      const double ri = c.Num(1, 1), ro = c.Num(2, 2), tw = c.Num(3, 0);",
+   "mutated": "      const double ri = c.Num(1, 1), ro = c.Num(2, -2), tw = c.Num(3, 0);",
+   "build_seconds": 1.14,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 1; i < n; ++i) {",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 8, expected 10)",
+   "test_seconds": 0.01,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i > n; ++i) {",
+   "build_seconds": 0.91,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "test_seconds": 0.01,
+   "seconds": 0.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        const double t = 2.0 * kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "mutated": "        const double t = 2.0 / kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "build_seconds": 0.91,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (edge inner to outer is 2.41330532728, expected 2.07857757958)",
+   "test_seconds": 0.01,
+   "seconds": 0.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "        const double t = 2.0 * kPi * i / n, u = 2.0 * kPi * (i + 0.5) / n + tw;",
+   "mutated": "        const double t = 2.0 * kPi * i / n, u = -2.0 * kPi * (i + 0.5) / n + tw;",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (inner x is 0.946585874279, expected 0.599181035819)",
+   "test_seconds": 0.02,
+   "seconds": 0.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 0));",
+   "mutated": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 1));",
+   "build_seconds": 1.01,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (outer z is 1, expected 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        pts.push_back(Point3d(ro * std::cos(t), ro * std::sin(t), 0));",
+   "mutated": "        pts.push_back(Point3d(ro / std::cos(t), ro * std::sin(t), 0));",
+   "build_seconds": 0.94,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (edge inner to outer is 9.33741314199, expected 2.07857757958)",
+   "test_seconds": 0.01,
+   "seconds": 0.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 127,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        pts.push_back(Point3d(ri * std::cos(u), ri * std::sin(u), 0));",
+   "mutated": "        pts.push_back(Point3d(ri * std::cos(u), ri / std::sin(u), 0));",
+   "build_seconds": 0.93,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (inner y is 1.2490420337, expected 0.800613568655)",
+   "test_seconds": 0.01,
+   "seconds": 0.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 127,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        pts.push_back(Point3d(ri * std::cos(u), ri * std::sin(u), 0));",
+   "mutated": "        ;",
+   "build_seconds": 0.93,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (vertex count is 5, expected 10)",
+   "test_seconds": 0.01,
+   "seconds": 0.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(pts, true)));",
+   "mutated": "      ;",
+   "build_seconds": 0.91,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "test_seconds": 0.01,
+   "seconds": 0.92
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(pts, true)));",
+   "mutated": "      c.Out(1, Value::Curve(PolyCurve(pts, true)));",
+   "build_seconds": 0.91,
+   "killed_by": "extra::Sq17SplDflowStar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Star: closed form before saving (the node gave no poly spline)",
+   "test_seconds": 0.01,
+   "seconds": 0.93
+  }
+ ]
+}

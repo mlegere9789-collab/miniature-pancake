@@ -480,6 +480,40 @@ void RunSolverNode(Graph& g, Node& n, app::Document* doc) {
   n.dirty = false;
 }
 
+// The value a Number Slider gives. Float mode: the typed value rounded to slider_decimals digits (0 to 15, half away from zero; no rounding when negative). Whole-number mode (slider_integer, or an
+// even / odd setting): the nearest whole number of the wanted parity, a tie going up, within plus or minus 9e18. The limits slider_min and slider_max are stored and saved with the slider and
+// are applied by the editor control as the value is dragged; the solver passes a typed value outside them through (graphs and tests set values directly). A value that is not finite has no output.
+static bool SliderValue(const Node& n, Value& out, std::string& err) {
+  if (!std::isfinite(n.slider_value)) { err = "The slider value must be a finite number"; return false; }
+  const bool whole = n.slider_integer || n.slider_parity == 1 || n.slider_parity == 2;
+  if (!whole) {
+    double v = n.slider_value;
+    if (n.slider_decimals >= 0 && n.slider_decimals <= 15) {
+      double k = 1.0;  // 10 ^ digits, exact in a double up to 10 ^ 22
+      for (int i = 0; i < n.slider_decimals; ++i) k *= 10.0;
+      v = std::round(v * k) / k;
+    }
+    out = Value::Number(v);
+    return true;
+  }
+  const bool any_whole = n.slider_parity == 0;
+  const long long want = n.slider_parity == 2 ? 1 : 0;  // the remainder of an allowed number divided by 2
+  auto allowed = [&](long long q) { return any_whole || ((q % 2) + 2) % 2 == want; };
+  const double cap = 9e18;
+  const double v = std::clamp(n.slider_value, -cap, cap);
+  long long best;
+  if (any_whole) best = static_cast<long long>(std::llround(v));
+  else {
+    // the nearest allowed number: of the two neighbours (spaced 2 apart) the nearer one; a tie goes up
+    long long below = static_cast<long long>(std::floor(v));
+    while (!allowed(below)) --below;
+    const long long above = below + 2;
+    best = (v - static_cast<double>(below)) < (static_cast<double>(above) - v) ? below : above;
+  }
+  out = Value::Integer(best);
+  return true;
+}
+
 void Graph::Evaluate(Node& n, app::Document* doc) {
   if (!n.def) { n.dirty = false; return; }
   const auto t0 = std::chrono::steady_clock::now();
@@ -488,19 +522,11 @@ void Graph::Evaluate(Node& n, app::Document* doc) {
 
   // Special node kinds bypass the generic evaluator plumbing.
   if (n.def->special == NodeDef::Special::Slider) {
-    if (n.slider_integer) {
-      // Clamped to long long's range before llround: slider_value is set
-      // straight from a .dflow file's JSON "slider_value" number in
-      // FromJson with no range check, and std::llround() is undefined
-      // behavior once the rounded result falls outside the range of its
-      // return type (e.g. an untrusted-file value like 1e300 here).
-      const double v = std::isfinite(n.slider_value)
-          ? std::clamp(n.slider_value, static_cast<double>(std::numeric_limits<long long>::min()), static_cast<double>(std::numeric_limits<long long>::max()))
-          : 0.0;
-      n.outputs[0].data = Tree::Single(Value::Integer(static_cast<long long>(std::llround(v))));
-    } else {
-      n.outputs[0].data = Tree::Single(Value::Number(n.slider_value));
-    }
+    n.outputs[0].data.Clear();
+    Value out;
+    std::string err;
+    if (SliderValue(n, out, err)) n.outputs[0].data = Tree::Single(out);
+    else n.error = err;
     n.dirty = false;
     return;
   }
@@ -714,6 +740,7 @@ std::string Graph::ToJson(const std::vector<NodeId>* only) const {
        << ",\"enabled\":" << (n->enabled ? "true" : "false") << ",\"preview\":" << (n->preview ? "true" : "false")
        << ",\"slider_min\":" << JNum(n->slider_min) << ",\"slider_max\":" << JNum(n->slider_max) << ",\"slider_value\":" << JNum(n->slider_value)
        << ",\"slider_integer\":" << (n->slider_integer ? "true" : "false")
+       << ",\"slider_parity\":" << n->slider_parity << ",\"slider_decimals\":" << n->slider_decimals
        << ",\"toggle\":" << (n->toggle ? "true" : "false")
        << ",\"text\":\"" << JEsc(n->text) << "\""
        << ",\"colour\":[" << n->colour.r << "," << n->colour.g << "," << n->colour.b << "]"
@@ -763,6 +790,8 @@ bool Graph::FromJson(const std::string& text, std::string& error, bool merge, fl
     if (jn["slider_max"].type == json::Value::Type::Number) n->slider_max = jn["slider_max"].number;
     if (jn["slider_value"].type == json::Value::Type::Number) n->slider_value = jn["slider_value"].number;
     n->slider_integer = jn["slider_integer"].type == json::Value::Type::Bool && jn["slider_integer"].boolean;
+    if (jn["slider_parity"].type == json::Value::Type::Number) n->slider_parity = static_cast<int>(std::clamp(jn["slider_parity"].number, 0.0, 2.0));
+    if (jn["slider_decimals"].type == json::Value::Type::Number) n->slider_decimals = static_cast<int>(std::clamp(jn["slider_decimals"].number, -1.0, 15.0));
     n->toggle = jn["toggle"].type == json::Value::Type::Bool && jn["toggle"].boolean;
     n->text = jn["text"].AsString();
     const json::Value& jc = jn["colour"];

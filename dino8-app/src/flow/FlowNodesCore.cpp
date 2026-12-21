@@ -235,14 +235,21 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "Sort List"; d.nick = "Sort"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "Orders the Keys from the smallest to the largest and carries the optional Values along: Sorted Values holds, in the same order, the value that sat at each key's position (a Values list shorter than Keys "
+                    "gives a shorter list, a longer one has its extra items ignored). Keys that are equal keep their input order. A key that is not a number, or not-a-number, is flagged and gives no output.";
     d.inputs = {In("Keys", Kind::Number, Access::List), In("Values", Kind::Any, Access::List, Value::Null(), true)};
     d.outputs = {Out("Sorted Keys", Kind::Number), Out("Sorted Values", Kind::Any)};
     d.eval = [](EvalContext& c) {
       std::vector<Value> keys = c.List(0);
       std::vector<Value> vals = c.List(1);
+      std::vector<double> kd(keys.size(), 0.0);
+      for (size_t i = 0; i < keys.size(); ++i) {
+        if (!keys[i].AsNumber(kd[i]) || std::isnan(kd[i])) { c.Fail("Every key must be a number (not-a-number cannot be ordered)"); return; }
+      }
       std::vector<size_t> idx(keys.size());
       for (size_t i = 0; i < idx.size(); ++i) idx[i] = i;
-      std::sort(idx.begin(), idx.end(), [&](size_t a, size_t b) { double ka, kb; keys[a].AsNumber(ka); keys[b].AsNumber(kb); return ka < kb; });
+      // Stable: keys that are equal keep their input order, so the values that travel with them come out in input order too.
+      std::stable_sort(idx.begin(), idx.end(), [&](size_t a, size_t b) { return kd[a] < kd[b]; });
       std::vector<Value> sk, sv;
       for (size_t i : idx) { sk.push_back(keys[i]); if (i < vals.size()) sv.push_back(vals[i]); }
       c.OutList(0, sk);
