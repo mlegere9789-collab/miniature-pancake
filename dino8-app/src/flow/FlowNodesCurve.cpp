@@ -179,14 +179,20 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Rectangle"; d.nick = "Rec"; d.category = "Curve"; d.subcategory = "Primitive";
-    d.description = "A rectangle in a plane, centred on the plane origin: X Size along the plane's X axis, Y Size along its Y axis. The corners run counter-clockwise from (-X/2, -Y/2).";
+    d.description = "A rectangle in a plane, centred on the plane origin: X Size (the width) along the plane's X axis, Y Size (the length) along its Y axis. The corners run counter-clockwise from (-X/2, -Y/2). "
+                    "The sizes are real lengths: the lengths of the plane's axes do not scale the rectangle, and the Y direction is taken perpendicular to X inside the plane. A zero axis or parallel axes are flagged.";
     d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("X Size", Kind::Number, Access::Item, Value::Number(10)), In("Y Size", Kind::Number, Access::Item, Value::Number(10))};
     d.outputs = {Out("Rectangle", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Plane pl = c.PlaneIn(0);
+      Vector3d ux = pl.x;
+      if (!ux.Unitize()) { c.Fail("The plane has a zero X axis"); return; }
+      Vector3d uy = pl.y - ux * ON_DotProduct(pl.y, ux);
+      if (!(uy.Length() > 1e-9 * pl.y.Length()) || !uy.Unitize()) { c.Fail("The plane has parallel axes"); return; }
       const double sx = c.Num(1, 10), sy = c.Num(2, 10);
       const double hx = 0.5 * sx, hy = 0.5 * sy;
-      std::vector<Point3d> pts = {pl.At(-hx, -hy), pl.At(hx, -hy), pl.At(hx, hy), pl.At(-hx, hy)};
+      auto at = [&](double u, double v) { return pl.origin + ux * u + uy * v; };
+      std::vector<Point3d> pts = {at(-hx, -hy), at(hx, -hy), at(hx, hy), at(-hx, hy)};
       c.Out(0, Value::Curve(PolylineCurveOf(pts, true)));
     };
     r.Add(d);
