@@ -279,6 +279,12 @@ D8_EXTRA_TEST(Sq16UxViewFrameAll) {
   r = FrameAllBoxes(o, {Box3{10, 10, 10, 12, 12, 12}, Box3{-2, -2, -2, 0, 0, 0}});
   d8test::Check(r && r->orthographic && NearP(r->target, 5, 5, 5, 1e-12) && NearP(r->eye, 5, -5, 5, 1e-12) && Near(r->ortho_half_height, 7 * std::sqrt(3.0), 1e-12), "orthographic: target (5, 5, 5), eye still 10 away: (5, -5, 5), half height 7 sqrt 3");
 
+  // A small model: the unit cube (0..1) has radius sqrt 3 / 2 = 0.866, below 1, and is framed all the same: centre (0.5, 0.5, 0.5), perspective eye sqrt 3 / 2 / sin 45 = sqrt 6 / 2 = 1.2247 away along -y, orthographic half height 0.866.
+  r = FrameAllBoxes(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 90.0), {Box3{0, 0, 0, 1, 1, 1}});
+  d8test::Check(r && NearP(r->target, 0.5, 0.5, 0.5, 1e-12) && NearP(r->eye, 0.5, 0.5 - std::sqrt(6.0) / 2.0, 0.5, 1e-12), "a unit cube is framed: eye sqrt 6 / 2 from its centre");
+  r = FrameAllBoxes(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50.0, 5.0), {Box3{0, 0, 0, 1, 1, 1}});
+  d8test::Check(r && NearP(r->eye, 0.5, -9.5, 0.5, 1e-12) && Near(r->ortho_half_height, std::sqrt(3.0) / 2.0, 1e-12), "orthographic: half height sqrt 3 / 2 = 0.866 for a unit cube, eye still 10 away");
+
   // The boxes are only read.
   std::vector<Box3> boxes{Box3{10, 10, 10, 12, 12, 12}, Box3{-2, -2, -2, 0, 0, 0}};
   FrameAllBoxes(f, boxes);
