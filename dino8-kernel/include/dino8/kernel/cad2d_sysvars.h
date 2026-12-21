@@ -284,6 +284,20 @@ inline const std::vector<Def>& Table() {
       MkInt("OSOPTIONS", 1).Min(0).Max(7),
       // SQ16 drafting: the rules of text search, bit coded: 1 diacritics, 2 wildcards, 4 whole words, 8 match case, 16 half and full width.
       MkInt("FINDMATCH", 0).Min(0).Max(31),
+      // SQ19 drafting: decimal places of tolerance text, the colour of dimension text, where moved dimension text goes (0 with the dimension line, 1 with a leader, 2 free),
+      // the stacked-fraction height as a percent of the text height, the polar snap distance, the colours of unselected and selected grips, and the PEDIT conversion prompt.
+      MkInt("DIMTDEC", 4).Metric(2).Min(0).Max(8).Saved(),
+      MkInt("DIMCLRT", 0).Min(0).Max(256).Saved(),
+      MkInt("DIMTMOVE", 0).Min(0).Max(2).Saved(),
+      MkInt("TSTACKSIZE", 70).Min(25).Max(125),
+      MkReal("POLARDIST", 0).Min(0),
+      MkInt("GRIPCOLOR", 150).Min(1).Max(255),
+      MkInt("GRIPHOT", 12).Min(1).Max(255),
+      MkInt("PEDITACCEPT", 0).Min(0).Max(1),
+      // SQ19 drafting: the base folder that relative hyperlinks of objects are resolved against.
+      MkText("HYPERLINKBASE", "").Saved(),
+      // SQ19 drafting: polar and object snap tracking settings (bit 2: object snap tracking follows every polar angle, not only the horizontal and vertical paths).
+      MkInt("POLARMODE", 0).Min(0).Max(15),
   };
   return t;
 }

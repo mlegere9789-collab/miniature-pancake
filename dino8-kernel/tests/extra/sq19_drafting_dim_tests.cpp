@@ -1,0 +1,269 @@
+// SQ19 drafting: dimension text. DIMZIN for feet and inches, DIMTDEC, DIMCLRT, DIMTMOVE and the position of moved dimension text
+// (include/dino8/kernel/cad2d_sq19_dim.h, cad2d_sysvars.h). Every expected value is worked out on paper in the comment above its test (arithmetic of rounding,
+// 12 inches to the foot, plane geometry of a dimension line); none is read back from the code under test.
+#include <cmath>
+#include <string>
+#include <vector>
+
+#include "dino8/kernel/cad2d_sq11_text.h"
+#include "dino8/kernel/cad2d_sq19_dim.h"
+#include "test_registry.h"
+
+namespace {
+namespace c2 = dino8::kernel::cad2d;
+namespace sv = dino8::kernel::cad2d::sv;
+using c2::P2;
+using namespace dino8::kernel::cad2d::sq19;
+
+bool Near(double a, double b, double t = 1e-9) { return std::fabs(a - b) <= t; }
+bool NearP(P2 p, double x, double y) { return Near(p.x, x) && Near(p.y, y); }
+
+// D8-AUTOCAD-SPLIT-8701: "The zero suppression bits 1 to 3 of DIMZIN for feet-and-inches (engineering and architectural) units: zero feet and zero inches shown or left out."
+// The low two bits of DIMZIN (the value 0 to 3) decide: 0 leaves out zero feet and precisely zero inches, 1 shows both, 2 shows zero feet and leaves out zero inches, 3 shows zero inches and
+// leaves out zero feet. Lengths in inches, architectural with 4 places (sixteenths) unless said. By hand:
+//   36 in = 3 ft 0 in:  0 "3'",    1 "3'-0\"",   2 "3'",      3 "3'-0\""   (feet are not zero, so mode 3 cannot leave them out, but it shows the zero inches)
+//    5 in = 0 ft 5 in:  0 "5\"",   1 "0'-5\"",   2 "0'-5\"",  3 "5\""
+//    0 in:              0 "0",     1 "0'-0\"",   2 "0'",      3 "0\""
+//   41 in = 3 ft 5 in:  every mode "3'-5\""
+//   12 in = 1 ft 0 in:  0 "1'",    1 "1'-0\"",   2 "1'",      3 "1'-0\""
+// A fraction is not "precisely zero": 36.5 in with 1 place (halves) is 3 ft 0 1/2 in, "3'-0 1/2\"" in every mode; 41.5 is "3'-5 1/2\""; 0.5 in is "0 1/2\"" in mode 0 and "0'-0 1/2\"" in mode 1;
+// 6.25 in with 4 places is 6 4/16 = "6 1/4\"" (reduced). Rounding to the place can carry: 11.99 in with 2 places (quarters) is 47.96 quarters, 48, so 12 in, "1'" and in mode 1 "1'-0\"".
+// Negative: -41 in is "-3'-5\"", -36 in mode 0 is "-3'"; -0.0001 in rounds to zero and has no sign: "0". Places 0: 41.4 in is "3'-5\"".
+// Engineering, decimal inches: 41.5 in with 2 places is "3'-5.50\""; 36 in is "3'" (0) and "3'-0.00\"" (1); 5.123 in is "5.12\"" (0) and "0'-5.12\"" (1); 11.999 in rounds to 1200 hundredths, 12.00 in, "1'" and
+// "1'-0.00\"" in mode 1; 0.004 in is zero: "0" and "0'-0.00\"" in mode 1. With DIMDSEP "," 41.5 in is "3'-5,50\"". Through the dimension: 3 units times the length factor 12 is 36 in, and the
+// bits 4 and 8 (which belong to decimal units) do not change feet and inches: DIMZIN 8 acts as 0, 9 as 1, 15 as 3; decimal units are not changed by the low bits (0.5 with 4 places is "0.5000" for DIMZIN 3).
+D8_EXTRA_TEST(Sq19DimzinFeetInchZeroSuppression) {
+  struct Row { double inches; int places; const char* want[4]; };
+  const Row arch[] = {
+      {36, 4, {"3'", "3'-0\"", "3'", "3'-0\""}},
+      {5, 4, {"5\"", "0'-5\"", "0'-5\"", "5\""}},
+      {0, 4, {"0", "0'-0\"", "0'", "0\""}},
+      {41, 4, {"3'-5\"", "3'-5\"", "3'-5\"", "3'-5\""}},
+      {12, 4, {"1'", "1'-0\"", "1'", "1'-0\""}},
+      {36.5, 1, {"3'-0 1/2\"", "3'-0 1/2\"", "3'-0 1/2\"", "3'-0 1/2\""}},
+      {41.5, 1, {"3'-5 1/2\"", "3'-5 1/2\"", "3'-5 1/2\"", "3'-5 1/2\""}},
+      {0.5, 1, {"0 1/2\"", "0'-0 1/2\"", "0'-0 1/2\"", "0 1/2\""}},
+      {6.25, 4, {"6 1/4\"", "0'-6 1/4\"", "0'-6 1/4\"", "6 1/4\""}},
+      {11.99, 2, {"1'", "1'-0\"", "1'", "1'-0\""}},
+      {-41, 4, {"-3'-5\"", "-3'-5\"", "-3'-5\"", "-3'-5\""}},
+      {-36, 4, {"-3'", "-3'-0\"", "-3'", "-3'-0\""}},
+      {-0.0001, 2, {"0", "0'-0\"", "0'", "0\""}},
+      {41.4, 0, {"3'-5\"", "3'-5\"", "3'-5\"", "3'-5\""}},
+  };
+  for (const Row& r : arch)
+    for (int z = 0; z < 4; ++z)
+      d8test::Check(FeetInchText(r.inches, 4, r.places, z) == r.want[z], (std::string("architectural ") + std::to_string(r.inches) + " in, DIMZIN " + std::to_string(z) + " is " + r.want[z]).c_str());
+  const Row eng[] = {
+      {41.5, 2, {"3'-5.50\"", "3'-5.50\"", "3'-5.50\"", "3'-5.50\""}},
+      {36, 2, {"3'", "3'-0.00\"", "3'", "3'-0.00\""}},
+      {5.123, 2, {"5.12\"", "0'-5.12\"", "0'-5.12\"", "5.12\""}},
+      {11.999, 2, {"1'", "1'-0.00\"", "1'", "1'-0.00\""}},
+      {0.004, 2, {"0", "0'-0.00\"", "0'", "0.00\""}},
+  };
+  for (const Row& r : eng)
+    for (int z = 0; z < 4; ++z) {
+      const std::string want = r.want[z];
+      d8test::Check(FeetInchText(r.inches, 3, r.places, z) == want, (std::string("engineering ") + std::to_string(r.inches) + " in, DIMZIN " + std::to_string(z) + " is " + want).c_str());
+    }
+  d8test::Check(FeetInchText(41.5, 3, 2, 0, ",") == "3'-5,50\"", "engineering with DIMDSEP comma: 3'-5,50\"");
+  d8test::Check(FeetInchText(41.4, 3, 0, 0) == "3'-5\"", "engineering with no places: 3'-5\"");
+  // Through a drawing's variables.
+  sv::Store s(false);
+  d8test::Check(DimLengthText(s, 3, 12, 4, 4) == "3'", "3 units times 12 is 36 in: 3' with DIMZIN 0");
+  s.SetNumber("DIMZIN", 1);
+  d8test::Check(DimLengthText(s, 3, 12, 4, 4) == "3'-0\"" && DimLengthText(s, 36, 1, 3, 2) == "3'-0.00\"", "DIMZIN 1 shows the zero inches, architectural and engineering");
+  s.SetNumber("DIMZIN", 3);
+  d8test::Check(DimLengthText(s, 5, 1, 4, 4) == "5\"" && DimLengthText(s, 36, 1, 4, 4) == "3'-0\"", "DIMZIN 3: zero feet left out, zero inches shown");
+  d8test::Check(DimLengthText(s, 0.5, 1, 2, 4) == "0.5000", "decimal units are not changed by the low bits of DIMZIN");
+  struct ZRow { int zin; const char* five; const char* thirty_six; };
+  const ZRow zrows[] = {{8, "5\"", "3'"}, {9, "0'-5\"", "3'-0\""}, {10, "0'-5\"", "3'"}, {11, "5\"", "3'-0\""}, {12, "5\"", "3'"}, {15, "5\"", "3'-0\""}};
+  for (const ZRow& z : zrows) {
+    s.SetNumber("DIMZIN", z.zin);
+    d8test::Check(DimLengthText(s, 5, 1, 4, 4) == z.five && DimLengthText(s, 36, 1, 4, 4) == z.thirty_six, (std::string("DIMZIN ") + std::to_string(z.zin) + " acts on feet and inches by its low two bits").c_str());
+  }
+  s.SetNumber("DIMZIN", 0);
+  s.SetText("DIMDSEP", ",");
+  d8test::Check(DimLengthText(s, 41.5, 1, 3, 2) == "3'-5,50\"", "the separator of the drawing is used");
+}
+
+// D8-AUTOCAD-CENSUS-0314: "Dino 8 provides the DIMTDEC system variable, which holds or controls: decimals of tolerance values."
+// DIMTDEC is a whole number 0 to 8, 4 in an imperial and 2 in a metric drawing at the start; 9, -1 and 2.5 are refused. The tolerance text of a dimension shows its upper and lower values with
+// that many places. By hand, upper DIMTP 0.0126 and lower DIMTM 0.0074 (different): 4 places "+0.0126" over "-0.0074"; 3 places "+0.013" and "-0.007"; 2 places "+0.01" and "-0.01".
+// Equal values are one symmetrical tolerance: 0.0126 with 3 places "±0.013". 2.6 and 1.4: 0 places "+3" and "-1", 8 places "+2.60000000" and "-1.40000000". A negative DIMTM is a plus: DIMTP 0.02, DIMTM -0.01
+// with 4 places "+0.0200" and "+0.0100"; a negative DIMTP keeps its minus: -0.01 and 0.02 give "-0.0100" and "-0.0200"; a lower value of zero has no sign: 0.02 and 0 give "+0.0200" and "0.0000".
+// The stacked multiline code is \S<upper>^<lower>; and reads back as one stacked pair with the upper as numerator and the lower as denominator and no bar; the symmetrical text is the sign and the value.
+// With DIMDSEP "," the separator is a comma: "+0,0200". The value is written into the drawing and read back.
+D8_EXTRA_TEST(Sq19DimtdecToleranceDecimals) {
+  sv::Store s(false), m(true);
+  d8test::Check(s.Num("DIMTDEC") == 4 && m.Num("DIMTDEC") == 2, "DIMTDEC is 4 imperial and 2 metric at the start");
+  ToleranceText t = DimToleranceText(s, 0.0126, 0.0074);
+  d8test::Check(!t.symmetric && t.upper == "+0.0126" && t.lower == "-0.0074", "4 places: +0.0126 over -0.0074");
+  d8test::Check(DimToleranceText(m, 0.0126, 0.0074).upper == "+0.01" && DimToleranceText(m, 0.0126, 0.0074).lower == "-0.01", "the metric start gives 2 places");
+  struct Row { int places; const char* up; const char* lo; };
+  const Row rows[] = {{4, "+0.0126", "-0.0074"}, {3, "+0.013", "-0.007"}, {2, "+0.01", "-0.01"}};
+  for (const Row& r : rows) {
+    d8test::Check(s.SetNumber("DIMTDEC", r.places) == sv::Res::Ok, (std::string("DIMTDEC ") + std::to_string(r.places) + " accepted").c_str());
+    t = DimToleranceText(s, 0.0126, 0.0074);
+    d8test::Check(t.upper == r.up && t.lower == r.lo, (std::string("DIMTDEC ") + std::to_string(r.places) + ": " + r.up + " over " + r.lo).c_str());
+  }
+  s.SetNumber("DIMTDEC", 3);
+  t = DimToleranceText(s, 0.0126, 0.0126);
+  d8test::Check(t.symmetric && t.mtext == "\xC2\xB1" "0.013", "equal values: one symmetrical tolerance, 3 places");
+  s.SetNumber("DIMTDEC", 0);
+  t = DimToleranceText(s, 2.6, 1.4);
+  d8test::Check(t.upper == "+3" && t.lower == "-1", "0 places: +3 and -1");
+  s.SetNumber("DIMTDEC", 8);
+  t = DimToleranceText(s, 2.6, 1.4);
+  d8test::Check(t.upper == "+2.60000000" && t.lower == "-1.40000000", "8 places: +2.60000000 and -1.40000000");
+  s.SetNumber("DIMTDEC", 4);
+  d8test::Check(DimToleranceText(s, 0.02, -0.01).upper == "+0.0200" && DimToleranceText(s, 0.02, -0.01).lower == "+0.0100", "a negative DIMTM is a plus");
+  d8test::Check(DimToleranceText(s, -0.01, 0.02).upper == "-0.0100" && DimToleranceText(s, -0.01, 0.02).lower == "-0.0200", "a negative DIMTP keeps its minus");
+  d8test::Check(DimToleranceText(s, 0.02, 0).upper == "+0.0200" && DimToleranceText(s, 0.02, 0).lower == "0.0000", "a lower value of zero has no sign");
+  t = DimToleranceText(s, 0.02, 0.01);
+  d8test::Check(t.mtext == "\\S+0.0200^-0.0100;", "stacked code: \\S+0.0200^-0.0100;");
+  std::vector<c2::sq11::MRun> runs;
+  d8test::Check(c2::sq11::ParseMText(t.mtext, runs) && runs.size() == 1 && runs[0].stack && runs[0].stack_kind == '^' && runs[0].numerator == "+0.0200" && runs[0].denominator == "-0.0100",
+                "the multiline parser reads one stack with the upper over the lower and no bar");
+  d8test::Check(DimToleranceText(s, 0.0126, 0.0126).mtext == "\xC2\xB1" "0.0126", "symmetrical text at 4 places: ±0.0126");
+  s.SetText("DIMDSEP", ",");
+  d8test::Check(DimToleranceText(s, 0.02, 0.01).upper == "+0,0200" && DimToleranceText(s, 0.02, 0.01).lower == "-0,0100", "the separator of the drawing: +0,0200 and -0,0100");
+  d8test::Check(s.SetNumber("DIMTDEC", 9) == sv::Res::OutOfRange && s.SetNumber("DIMTDEC", -1) == sv::Res::OutOfRange && s.SetText("DIMTDEC", "2.5") == sv::Res::BadType && s.Num("DIMTDEC") == 4,
+                "9, -1 and 2.5 are refused and the value stays");
+  d8test::Check(s.SetNumber("DIMTDEC", 0) == sv::Res::Ok && s.SetNumber("DIMTDEC", 8) == sv::Res::Ok, "0 and 8 are the ends of the range");
+  s.SetNumber("DIMTDEC", 5);
+  const std::string saved = s.SaveDrawing();
+  sv::Store back(false);
+  d8test::Check(saved.find("DIMTDEC=5\n") != std::string::npos && back.LoadDrawing(saved) > 0 && back.Num("DIMTDEC") == 5, "written into the drawing and read back");
+}
+
+// D8-AUTOCAD-CENSUS-0291: "Dino 8 provides the DIMCLRT system variable, which holds or controls: colour of dimension text."
+// DIMCLRT is a whole number 0 to 256, 0 at the start; 257, -1 and 3.5 are refused. 0 takes the colour of the block (or object) that holds the dimension, 256 the colour of its layer and 1 to 255 are the
+// colour index itself. By hand with the block colour 5 and the layer colour 7: 0 gives 5, 256 gives 7, 1 gives 1, 3 gives 3, 255 gives 255, 7 gives 7 (a layer colour that is only the same number), 5 gives 5.
+// The value is written into the drawing and read back and then still decides the colour.
+D8_EXTRA_TEST(Sq19DimclrtTextColour) {
+  sv::Store s(false), m(true);
+  d8test::Check(s.Num("DIMCLRT") == 0 && m.Num("DIMCLRT") == 0, "DIMCLRT is 0 at the start, imperial and metric");
+  d8test::Check(DimTextColorIndex(s, 5, 7) == 5, "0: the colour of the block, 5");
+  const int vals[] = {256, 1, 3, 255, 7, 5};
+  const int want[] = {7, 1, 3, 255, 7, 5};
+  for (int i = 0; i < 6; ++i) {
+    d8test::Check(s.SetNumber("DIMCLRT", vals[i]) == sv::Res::Ok && s.Num("DIMCLRT") == vals[i], (std::string("DIMCLRT ") + std::to_string(vals[i]) + " accepted").c_str());
+    d8test::Check(DimTextColorIndex(s, 5, 7) == want[i], (std::string("DIMCLRT ") + std::to_string(vals[i]) + " gives colour " + std::to_string(want[i])).c_str());
+    d8test::Check(DimTextColorIndex(s, 9, 11) == (vals[i] == 256 ? 11 : vals[i]), (std::string("DIMCLRT ") + std::to_string(vals[i]) + " with other block and layer colours (9, 11)").c_str());
+  }
+  s.SetNumber("DIMCLRT", 0);
+  d8test::Check(DimTextColorIndex(s, 9, 11) == 9, "0 with the block colour 9 gives 9");
+  d8test::Check(s.SetNumber("DIMCLRT", 257) == sv::Res::OutOfRange && s.SetNumber("DIMCLRT", -1) == sv::Res::OutOfRange && s.SetText("DIMCLRT", "3.5") == sv::Res::BadType && s.Num("DIMCLRT") == 0,
+                "257, -1 and 3.5 are refused and the value stays");
+  s.SetNumber("DIMCLRT", 170);
+  const std::string saved = s.SaveDrawing();
+  sv::Store back(false);
+  d8test::Check(saved.find("DIMCLRT=170\n") != std::string::npos && back.LoadDrawing(saved) > 0 && DimTextColorIndex(back, 5, 7) == 170, "written into the drawing, read back and in force");
+}
+
+// D8-AUTOCAD-CENSUS-0317: "Dino 8 provides the DIMTMOVE system variable, which holds or controls: how dimension text moves from default position."
+// DIMTMOVE is 0, 1 or 2 (0 at the start); 3, -1 and 0.5 are refused. A linear dimension from (0,0) to (10,0) with its dimension line at offset 2 (the line y = 2 from x 0 to 10, to the left of the direction)
+// has its text at the middle, (5,2). Moving the text to (7,5): mode 0 takes the dimension line along, to y = 5 (offset 5), text at (7,5), no leader; mode 1 leaves the line at y = 2, text at (7,5), and a
+// leader from the nearest point of the line, (7,2), to (7,5); mode 2 text at (7,5), line at y = 2, no leader. To (12,5) beyond the end in mode 1: the nearest point of the segment is its end (10,2), leader
+// (10,2) to (12,5). To (7,2), on the line, in mode 1: no leader (the text did not leave the line); to (7,-1) in mode 0 the offset is -1. Any other mode is refused. A dimension of no length is refused.
+D8_EXTRA_TEST(Sq19DimtmoveMovedTextBehaviour) {
+  sv::Store s(false), m(true);
+  d8test::Check(s.Num("DIMTMOVE") == 0 && m.Num("DIMTMOVE") == 0, "DIMTMOVE is 0 at the start");
+  const LinearDimGeom g{{0, 0}, {10, 0}, 2};
+  d8test::Check(NearP(DefaultDimTextPoint(g), 5, 2), "the text starts at the middle of the dimension line, (5,2)");
+  DimTextPlacement r = MoveDimensionText(g, 0, {7, 5});
+  d8test::Check(r.ok && NearP(r.text, 7, 5) && Near(r.offset, 5) && !r.leader, "mode 0: text (7,5), the line goes to offset 5, no leader");
+  r = MoveDimensionText(g, 1, {7, 5});
+  d8test::Check(r.ok && NearP(r.text, 7, 5) && Near(r.offset, 2) && r.leader && NearP(r.leader_from, 7, 2) && NearP(r.leader_to, 7, 5), "mode 1: line stays at 2, leader (7,2) to (7,5)");
+  r = MoveDimensionText(g, 2, {7, 5});
+  d8test::Check(r.ok && NearP(r.text, 7, 5) && Near(r.offset, 2) && !r.leader, "mode 2: text (7,5), line stays at 2, no leader");
+  r = MoveDimensionText(g, 1, {12, 5});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 10, 2) && NearP(r.leader_to, 12, 5), "mode 1 beyond the end: the leader starts at the end of the line, (10,2)");
+  r = MoveDimensionText(g, 1, {-3, 6});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 0, 2) && NearP(r.leader_to, -3, 6), "mode 1 before the start: the leader starts at (0,2)");
+  r = MoveDimensionText(g, 1, {7, 2});
+  d8test::Check(r.ok && NearP(r.text, 7, 2) && !r.leader, "mode 1, text moved along the line: no leader");
+  r = MoveDimensionText(g, 0, {7, -1});
+  d8test::Check(r.ok && Near(r.offset, -1) && NearP(r.text, 7, -1), "mode 0 to the other side of the measured line: offset -1");
+  d8test::Check(!MoveDimensionText(g, 3, {7, 5}).ok && !MoveDimensionText(g, -1, {7, 5}).ok, "modes 3 and -1 are refused");
+  d8test::Check(!MoveDimensionText(LinearDimGeom{{1, 1}, {1, 1}, 2}, 0, {7, 5}).ok, "a dimension of no length is refused");
+  d8test::Check(s.SetNumber("DIMTMOVE", 1) == sv::Res::Ok && s.SetNumber("DIMTMOVE", 2) == sv::Res::Ok && s.SetNumber("DIMTMOVE", 0) == sv::Res::Ok, "0, 1 and 2 are accepted");
+  d8test::Check(s.SetNumber("DIMTMOVE", 3) == sv::Res::OutOfRange && s.SetNumber("DIMTMOVE", -1) == sv::Res::OutOfRange && s.SetText("DIMTMOVE", "0.5") == sv::Res::BadType && s.Num("DIMTMOVE") == 0,
+                "3, -1 and 0.5 are refused and the value stays");
+  s.SetNumber("DIMTMOVE", 2);
+  const std::string saved = s.SaveDrawing();
+  sv::Store back(false);
+  d8test::Check(saved.find("DIMTMOVE=2\n") != std::string::npos && back.LoadDrawing(saved) > 0 && back.Num("DIMTMOVE") == 2, "written into the drawing and read back");
+  // The variable chooses the mode.
+  s.SetNumber("DIMTMOVE", 1);
+  r = MoveDimensionText(g, static_cast<int>(s.Num("DIMTMOVE")), {7, 5});
+  d8test::Check(r.leader && Near(r.offset, 2), "the value of the variable picks the behaviour");
+}
+
+// D8-AUTOCAD-CENSUS-1012: "Dino 8 provides the Text placement when not in default position dimension style setting: beside dimension line or over with leader."
+// The setting is the value of DIMTMOVE: 0 "beside the dimension line" (the text keeps its place on the line, which moves with it), 1 "over the dimension line, with leader", 2 over it without a leader. The
+// setting is entered as text too ("1"). By hand on a vertical dimension (0,0) to (0,10) with offset 1 (left of up is -x, so the line is x = -1 and the text starts at (-1,5)): to (-4,3) mode 0 gives offset
+// 4 (the line x = -4), no leader; mode 1 leader from (-1,3) to (-4,3), line x = -1; mode 2 none. A slanted dimension (0,0)-(3,4), length 5, direction (0.6,0.8), left normal (-0.8,0.6), offset 5: the line runs
+// from (-4,3) to (-1,7) and the text starts at (-2.5,5). Moved to (0,10): mode 0 offset 0*(-0.8)+10*0.6 = 6; mode 1 the nearest point is the end (-1,7) (the foot would be 8 along, past the length 5), leader
+// (-1,7) to (0,10); moved to (-3,8): foot 4.6 along, (-4+2.76, 3+3.68) = (-1.24,6.68), leader to (-3,8), the offset in mode 0 is (-3)(-0.8)+8(0.6) = 7.2.
+D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
+  sv::Store s(false);
+  const LinearDimGeom v{{0, 0}, {0, 10}, 1};
+  d8test::Check(NearP(DefaultDimTextPoint(v), -1, 5), "vertical dimension: the text starts at (-1,5)");
+  s.SetText("DIMTMOVE", "0");
+  DimTextPlacement r = MoveDimensionText(v, static_cast<int>(s.Num("DIMTMOVE")), {-4, 3});
+  d8test::Check(r.ok && Near(r.offset, 4) && NearP(r.text, -4, 3) && !r.leader, "beside the line (0): the line moves to x = -4, no leader");
+  s.SetText("DIMTMOVE", "1");
+  d8test::Check(s.Num("DIMTMOVE") == 1, "the setting can be entered as text");
+  r = MoveDimensionText(v, static_cast<int>(s.Num("DIMTMOVE")), {-4, 3});
+  d8test::Check(r.ok && Near(r.offset, 1) && r.leader && NearP(r.leader_from, -1, 3) && NearP(r.leader_to, -4, 3), "over with a leader (1): line stays at x = -1, leader (-1,3) to (-4,3)");
+  s.SetText("DIMTMOVE", "2");
+  r = MoveDimensionText(v, static_cast<int>(s.Num("DIMTMOVE")), {-4, 3});
+  d8test::Check(r.ok && Near(r.offset, 1) && !r.leader && NearP(r.text, -4, 3), "over without a leader (2)");
+  const LinearDimGeom d{{0, 0}, {3, 4}, 5};
+  d8test::Check(NearP(DefaultDimTextPoint(d), -2.5, 5), "slanted dimension: the text starts at (-2.5,5)");
+  r = MoveDimensionText(d, 0, {0, 10});
+  d8test::Check(r.ok && Near(r.offset, 6) && !r.leader, "slanted, mode 0 to (0,10): offset 6");
+  r = MoveDimensionText(d, 1, {0, 10});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1, 7) && NearP(r.leader_to, 0, 10) && Near(r.offset, 5), "slanted, mode 1 to (0,10): leader from the end (-1,7)");
+  r = MoveDimensionText(d, 1, {-3, 8});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1.24, 6.68) && NearP(r.leader_to, -3, 8), "slanted, mode 1 to (-3,8): leader from (-1.24,6.68)");
+  r = MoveDimensionText(d, 0, {-3, 8});
+  d8test::Check(r.ok && Near(r.offset, 7.2), "slanted, mode 0 to (-3,8): offset 7.2");
+  d8test::Check(!MoveDimensionText(d, 5, {-3, 8}).ok, "a value that is not a setting is refused");
+}
+
+// D8-REVIT-CENSUS-0388: "Dino 8 provides Reset Dimension Text Position, which restores default text position of a dimension."
+// Resetting puts the text back at the middle of the dimension line as the line now is, and removes the leader. Dimension (0,0)-(10,0), offset 2: the default text point is (5,2). After the text was moved
+// by mode 1 to (7,5) (leader) a reset gives text (5,2) and no leader, line still at offset 2. After a mode 0 move to (7,5) the line is at offset 5; the reset puts the text at (5,5), the middle of the line
+// where it now is, not back at y = 2. The slanted dimension (0,0)-(3,4) with offset 5 resets to (-2.5,5); with offset 6 (after a mode 0 move to (0,10)) to the middle of that line: (1.5,2) + 6 (-0.8,0.6) =
+// (-3.3,5.6). A dimension of no length is refused. A dimension whose text was never moved is unchanged by a reset (negative control: the text is not sent to the origin or to the measured line).
+D8_EXTRA_TEST(Sq19ResetDimensionTextPosition) {
+  LinearDimGeom g{{0, 0}, {10, 0}, 2};
+  DimTextPlacement moved = MoveDimensionText(g, 1, {7, 5});
+  d8test::Check(moved.leader && NearP(moved.text, 7, 5), "moved with a leader first");
+  DimTextPlacement r = ResetDimensionText(g);
+  d8test::Check(r.ok && NearP(r.text, 5, 2) && Near(r.offset, 2) && !r.leader, "reset after mode 1: text (5,2), offset 2, no leader");
+  moved = MoveDimensionText(g, 0, {7, 5});
+  LinearDimGeom g0 = g;
+  g0.offset = moved.offset;
+  r = ResetDimensionText(g0);
+  d8test::Check(r.ok && NearP(r.text, 5, 5) && Near(r.offset, 5) && !r.leader, "reset after mode 0: the line stays at offset 5, text at its middle (5,5)");
+  moved = MoveDimensionText(g, 2, {-8, 9});
+  d8test::Check(!moved.leader && NearP(moved.text, -8, 9), "moved freely with mode 2 first");
+  r = ResetDimensionText(g);
+  d8test::Check(r.ok && NearP(r.text, 5, 2) && !r.leader, "reset after mode 2: text (5,2)");
+  r = ResetDimensionText(g);
+  d8test::Check(r.ok && NearP(r.text, 5, 2) && Near(r.offset, 2), "a dimension never moved is unchanged by a reset");
+  d8test::Check(!NearP(r.text, 0, 0) && !NearP(r.text, 5, 0), "the reset text is neither at the origin nor on the measured line");
+  const LinearDimGeom d{{0, 0}, {3, 4}, 5};
+  r = ResetDimensionText(d);
+  d8test::Check(r.ok && NearP(r.text, -2.5, 5), "slanted, offset 5: (-2.5,5)");
+  LinearDimGeom d6 = d;
+  d6.offset = MoveDimensionText(d, 0, {0, 10}).offset;
+  r = ResetDimensionText(d6);
+  d8test::Check(r.ok && Near(d6.offset, 6) && NearP(r.text, -3.3, 5.6), "slanted, after a mode 0 move to offset 6: (-3.3,5.6)");
+  d8test::Check(!ResetDimensionText(LinearDimGeom{{2, 2}, {2, 2}, 1}).ok, "a dimension of no length is refused");
+}
+
+}  // namespace
