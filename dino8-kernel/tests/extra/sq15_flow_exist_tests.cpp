@@ -399,7 +399,7 @@ D8_EXTRA_TEST(Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives) {
 // D8-REVIT-CENSUS-1581 Rectangle.ByWidthLength: a rectangle of given width and length, centred on a plane.
 // Clauses: (1) width runs along the plane's X axis, length along its Y axis: on the world XY plane, width 6 and length 4 give corners (-3,-2,0), (3,-2,0), (3,2,0), (-3,2,0) in this order (counter-clockwise from the lower left);
 // (2) the rectangle is closed, planar and has perimeter 2 (6 + 4) = 20 and area 24 (Curve Length and Curve Area); (3) it sits on the plane: on the plane with origin (1,2,3) and axes (0,1,0), (0,0,1) the corners are origin + x(0,1,0) + y(0,0,1) for x = +-3, y = +-2;
-// (4) the lengths of the plane's axes do not scale the rectangle and its Y axis is taken perpendicular to X inside the plane: X (2,0,0), Y (0,3,0), and X (0.5,0,0), Y (7,1,0), still give the corners (+-3,+-2) and perimeter 20; a zero axis or parallel axes are flagged with no output; (5) the defaults are the world plane and 10 by 10;
+// (4) the lengths of the plane's axes do not scale the rectangle and its Y axis is taken perpendicular to X inside the plane: X (2,0,0), Y (0,3,0), and X (0.5,0,0), Y (7,1,0), still give the corners (+-3,+-2) and perimeter 20; a zero axis or parallel axes (within 1e-9 of the length of the Y axis) are flagged with no output; a size that is not a number is 10; (5) the defaults are the world plane and 10 by 10;
 // (6) a square 5 by 5 has the corners (+-2.5, +-2.5); (7) tolerance 1e-12.
 D8_EXTRA_TEST(Sq15FlowRectangleIsCentredWithWidthAlongX) {
   Chk(InPalette("Rectangle", "Curve", "Primitive"), "Rectangle is in the palette under Curve > Primitive");
@@ -464,6 +464,23 @@ D8_EXTRA_TEST(Sq15FlowRectangleIsCentredWithWidthAlongX) {
     p.Set(0, Pl15(0, 0, 0, Vector3d(1, 0, 0), Vector3d(3, 0, 0)));
     p.Solve();
     Chk(Flagged15e(p), "a plane with parallel axes is flagged, no rectangle");
+    // parallel to within 1e-9 of the length of the Y axis (relative): flagged; 1e-8 away from parallel: fine
+    Rig near("Rectangle");
+    near.Set(0, Pl15(0, 0, 0, Vector3d(1, 0, 0), Vector3d(1000, 1e-7, 0)));
+    near.Solve();
+    Chk(Flagged15e(near), "axes parallel to within 1e-10 (relative) are flagged, no rectangle");
+    Rig apart("Rectangle");
+    apart.Set(0, Pl15(0, 0, 0, Vector3d(1, 0, 0), Vector3d(1000, 1e-5, 0)));
+    apart.Set(1, N(2)); apart.Set(2, N(4));
+    apart.Solve();
+    std::vector<Point3d> ca;
+    Chk(corners(apart.Item(0), ca) && ca.size() >= 4 && same(ca[0], -1, -2, 0) && same(ca[2], 1, 2, 0), "axes 1e-8 away from parallel (relative) still make a rectangle: 2 by 4 with corners (+-1, +-2)");
+    // a size that is not a number takes its default of 10
+    Rig tx("Rectangle");
+    tx.Set(1, T("x")); tx.Set(2, T("y"));
+    tx.Solve();
+    std::vector<Point3d> ct;
+    Chk(corners(tx.Item(0), ct) && ct.size() >= 4 && same(ct[0], -5, -5, 0) && same(ct[2], 5, 5, 0), "sizes that are not numbers take their default of 10");
   }
   {
     Rig r("Rectangle");
