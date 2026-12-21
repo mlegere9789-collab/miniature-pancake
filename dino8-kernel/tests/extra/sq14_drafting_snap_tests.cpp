@@ -198,6 +198,7 @@ D8_EXTRA_TEST(Sq14OsnapKeywordCen) {
   Hit("arc W, pick at its start (300 degrees)", "CEN", sc, Cx(0, 4, 300), Sy(0, 4, 300), 0.01, 0, 0);
   Hit("arc W, pick at its end (60 degrees)", "CEN", sc, Cx(0, 4, 60), Sy(0, 4, 60), 0.01, 0, 0);
   Miss("arc W, pick at 180 degrees", "CEN", sc, -4, 0, 0.5);
+  Miss("arc W, pick at 250 degrees (also outside the sweep, and more than a turn from its start)", "CEN", sc, Cx(0, 4, 250), Sy(0, 4, 250), 0.5);
   Hit("ellipse, pick at t = 0 (the top)", "CEN", sc, Ex(0), Ey(0), 0.01, 100, 0);
   Hit("ellipse, pick at t = 30", "CEN", sc, Ex(30), Ey(30), 0.01, 100, 0);
   Hit("ellipse, pick at t = 90", "CEN", sc, Ex(90), Ey(90), 0.01, 100, 0);
@@ -271,6 +272,7 @@ D8_EXTRA_TEST(Sq14OsnapKeywordQua) {
   Hit("arc B, pick at 80 degrees", "QUA", sc, Cx(0, 3, 80), Sy(0, 3, 80), 0.01, 0, 3);
   Hit("arc Q, pick at 80 degrees: the end quadrant (0,3) is in the sweep", "QUA", sc, Cx(0, 3, 80), Sy(0, 3, 80), 0.01, 0, 3);
   Hit("arc Q, pick at 10 degrees: (3,0)", "QUA", sc, Cx(0, 3, 10), Sy(0, 3, 10), 0.01, 3, 0);
+  Miss("arc W, pick at 250 degrees: outside the sweep", "QUA", sc, Cx(0, 4, 250), Sy(0, 4, 250), 0.5);
   Hit("arc W across the X axis has (4,0): pick at 20 degrees", "QUA", sc, Cx(0, 4, 20), Sy(0, 4, 20), 0.01, 4, 0);
   Hit("arc W, pick at 330 degrees", "QUA", sc, Cx(0, 4, 330), Sy(0, 4, 330), 0.01, 4, 0);
   Hit("ellipse, t = 30: the end of the long axis (100,6)", "QUA", sc, Ex(30), Ey(30), 0.01, 100, 6);
@@ -302,7 +304,7 @@ D8_EXTRA_TEST(Sq14OsnapKeywordPer) {
   PinSharedPaths("PER", true);
   d8test::Check(Parses("PER", 128) && Parses("per", 128) && Parses("PERP", 128) && Parses("perpendicular", 128) && Refused("PE") && Refused("PERPENDICULARS") && Parses("PAR", 8192), "PER, per, PERP, perpendicular are the perpendicular snap; PE refused; PAR is another snap");
   SnapScene sc = Segs();
-  sc.arcs = {Arc(50, 50, 10, 0, 360), Arc(0, 30, 5, 30, 120)};
+  sc.arcs = {Arc(50, 50, 10, 0, 360), Arc(0, 30, 5, 30, 120), Arc(0, 0, 4, 300, 120)};
   Hit("base (3,5): the foot on S0 is (3,0), though the pick is at (6,0)", "PER", sc, 6, 0, 0.5, 3, 0, 3, 5);
   Miss("base (-5,5): the foot lies beyond the segment end", "PER", sc, 6, 0, 0.5, -5, 5);
   Hit("the foot exactly at the start of the segment is accepted", "PER", sc, 6, 0, 0.5, 0, 0, 0, 5);
@@ -327,6 +329,8 @@ D8_EXTRA_TEST(Sq14OsnapKeywordPer) {
   Hit("arc: a pick at 151 degrees (0.0873 from the end) with aperture 0.1 and base above", "PER", sc, Cx(0, 5, 151), Sy(30, 5, 151), 0.1, 0, 35, 0, 60);
   Hit("arc: a pick at 29 degrees with aperture 0.1 and base above", "PER", sc, Cx(0, 5, 29), Sy(30, 5, 29), 0.1, 0, 35, 0, 60);
   Hit("arc: a pick half a degree after the start with base above", "PER", sc, Cx(0, 5, 30.5), Sy(30, 5, 30.5), 0.01, 0, 35, 0, 60);
+  Hit("arc W (300 to 60 degrees): base at 10 degrees gives the radial point at 10 degrees", "PER", sc, Cx(0, 4, 20), Sy(0, 4, 20), 0.01, Cx(0, 4, 10), Sy(0, 4, 10), Cx(0, 9, 10), Sy(0, 9, 10));
+  Miss("arc W: a base at 250 degrees has its radial points at 250 and 70 degrees, both outside the sweep", "PER", sc, Cx(0, 4, 20), Sy(0, 4, 20), 0.01, Cx(0, 9, 250), Sy(0, 9, 250));
   Miss("a base at the circle's centre has no perpendicular", "PER", sc, 60, 50, 0.01, 50, 50);
 }
 
