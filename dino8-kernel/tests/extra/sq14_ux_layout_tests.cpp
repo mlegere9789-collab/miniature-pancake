@@ -175,6 +175,11 @@ D8_EXTRA_TEST(Sq14UxPageSetupPaperAndOrientation) {
   n.SetPaper(PaperSize::A5);
   n.Normalise();
   d8test::Check(n.GetMargins().left == 0 && n.GetMargins().top == 0 && n.PrintableArea().w == 148, "margins of 200 on A3 do not fit A5 (148 wide): Normalise clears them to 0");
+  PageSetup edge;
+  edge.SetMargins({74, 0, 74, 0});   // 148 mm of margin: leaves a 62 mm strip on A4 (210 wide), none on A5 (148 wide)
+  edge.SetPaper(PaperSize::A5);
+  edge.Normalise();
+  d8test::Check(edge.GetMargins().left == 0 && edge.GetMargins().right == 0 && edge.PrintableArea().w == 148, "margins that add up to exactly the sheet width leave no printable area and are cleared too (74 + 74 on A5)");
   PageSetup keep;
   keep.SetMargins({5, 5, 5, 5});
   keep.SetPaper(PaperSize::A3);
@@ -189,6 +194,8 @@ D8_EXTRA_TEST(Sq14UxPageSetupPaperAndOrientation) {
   d8test::Check(text == "paper=Tabloid\norientation=landscape\nmargins=6.35,12.7,6.35,0.1\n", "the setup is written as three lines: paper, orientation, margins");
   PageSetup back;
   d8test::Check(PageSetup::FromText(text, back) && back.Paper() == PaperSize::Tabloid && back.GetOrientation() == Orientation::Landscape && back.GetMargins().left == 6.35 && back.GetMargins().top == 12.7 && back.GetMargins().bottom == 0.1, "the text reads back to the same setup");
+  PageSetup lc;
+  d8test::Check(PageSetup::FromText("paper=a4\norientation=LANDSCAPE\nmargins= 1 , 2 ,3,4 \n", lc) && lc.Paper() == PaperSize::A4 && lc.GetOrientation() == Orientation::Landscape && lc.GetMargins().top == 2 && lc.GetMargins().bottom == 4, "the paper and orientation words are read in any letter case and blanks around the margin numbers are ignored");
   PageSetup keepme;
   keepme.SetPaper(PaperSize::A2);
   d8test::Check(!PageSetup::FromText("paper=A4\norientation=portrait\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=1,2,3\n", keepme) && !PageSetup::FromText("paper=A4\npaper=A4\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A9\norientation=portrait\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=sideways\nmargins=0,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=-1,0,0,0\n", keepme) && !PageSetup::FromText("paper=A4\norientation=portrait\nmargins=0,0,0,0\nfoo=1\n", keepme) && !PageSetup::FromText("paper=A5\norientation=portrait\nmargins=100,0,100,0\n", keepme) && keepme.Paper() == PaperSize::A2, "text with a missing, repeated or invalid line, a bad margin list, an unknown key or margins that do not fit is refused and leaves the setup alone");
@@ -241,7 +248,7 @@ D8_EXTRA_TEST(Sq14UxVirtualLayerList) {
   const VirtualList wide(100, 20, 100, 1);
   d8test::Check(plain.RowsToRedraw(before, after, 940) == std::vector<int>({50}) && wide.RowsToRedraw(before, after, 940) == std::vector<int>({50, 52}), "row 52 lies one row below the window (rows 47 .. 51): redrawn with an overscan of 1, not with 0");
   S shorter(before.begin(), before.begin() + 96);
-  d8test::Check(plain.RowsToRedraw(before, shorter, 1820).empty() && plain.RowsToRedraw(before, before, 940).empty(), "rows that no longer exist are not redrawn, and an unchanged list redraws nothing");
+  d8test::Check(plain.RowsToRedraw(before, shorter, 1900).empty() && plain.RowsToRedraw(before, before, 940).empty(), "rows that no longer exist are not redrawn (the old scroll of 1900 px is held to the 96 row list: rows 91 .. 95 show), and an unchanged list redraws nothing");
 }
 
 }  // namespace

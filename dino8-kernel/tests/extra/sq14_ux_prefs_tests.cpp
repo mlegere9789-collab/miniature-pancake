@@ -111,6 +111,11 @@ D8_EXTRA_TEST(Sq14UxRecentFilesCountModel) {
   RecentFileList r;
   for (int i = 1; i <= 12; ++i) r.Add("f" + std::to_string(i));
   d8test::Check(r.Entries().size() == 10 && r.Entries().front() == "f12" && r.Entries().back() == "f3", "12 files opened keep the newest 10: f12 down to f3");
+  RecentFileList u;
+  u.Add("keep");
+  d8test::Check(!RecentFileList::FromText("recent=a\n", u) && !RecentFileList::FromText("recent_capacity=51\nrecent=a\n", u) && !RecentFileList::FromText("recent_capacity=-1\n", u) && !RecentFileList::FromText("recent_capacity=abc\n", u) && u.Entries() == Strings({"keep"}) && u.Capacity() == 10, "saved text without a valid capacity (missing, 51, -1, not a number) is refused and leaves the list as it was");
+  RecentFileList v;
+  d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=a\nrecent=b\nrecent=a\nrecent=c\n", v) && v.Entries() == Strings({"a", "b"}) && v.Capacity() == 2 && RecentFileList::FromText("recent_capacity=0\nrecent=a\n", v) && v.Entries().empty() && RecentFileList::FromText("recent_capacity=50\n", v) && v.Capacity() == 50, "reading text with more files than the capacity or a repeat keeps the first ones without repeats; capacities 0 and 50 are accepted");
   d8test::Check(r.SetCapacity(2) && r.Entries() == Strings({"f12", "f11"}) && !r.SetCapacity(51) && !r.SetCapacity(-1) && r.Capacity() == 2 && r.SetCapacity(0) && r.Entries().empty() && r.SetCapacity(50) && r.Capacity() == 50, "lowering to 2 drops the oldest at once, 51 and -1 are refused, 0 and 50 are allowed");
 }
 
