@@ -31,9 +31,9 @@ std::vector<std::string> Split(const std::string& s) {
 
 // Splits `s` (already with "/" separators) into its root and the remaining text. Root is "" for a relative path.
 void SplitRoot(const std::string& s, std::string& root, std::string& rest) {
-  root.clear();
   rest = s;
-  if (s.size() >= 3 && std::isalpha(static_cast<unsigned char>(s[0])) && s[1] == ':' && s[2] == '/') {
+  // (operator[] of a std::string reads '\0' at size(), so a short text simply does not match)
+  if (std::isalpha(static_cast<unsigned char>(s[0])) && s[1] == ':' && s[2] == '/') {
     root = std::string(1, static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])))) + ":";
     rest = s.substr(2);
     return;
@@ -159,8 +159,10 @@ LinkRepair RepairLinkPath(const std::string& host_file, const std::string& relat
   std::vector<std::string> wanted;  // the link's parts without "." and ".."
   for (const std::string& c : Parse(relative).parts)
     if (c != "..") wanted.push_back(c);
-  if (wanted.empty() || search_root.empty()) return r;
+  if (wanted.empty()) return r;
+  if (search_root.empty()) return r;
   const std::string leaf = wanted.back();
+  if (max_depth <= 0) return r;
   struct Hit {
     std::string path;
     int score;
@@ -170,24 +172,18 @@ LinkRepair RepairLinkPath(const std::string& host_file, const std::string& relat
   fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec), end;
   for (; !ec && it != end; it.increment(ec)) {
     if (it.depth() + 1 >= max_depth) it.disable_recursion_pending();
-    if (it.depth() + 1 > max_depth) continue;
     if (it->path().filename().string() != leaf) continue;
-    std::vector<std::string> have = Parse(it->path().generic_string()).parts;
-    int score = 0;
-    for (size_t k = 0; k < wanted.size() && k < have.size(); ++k) {
-      if (wanted[wanted.size() - 1 - k] != have[have.size() - 1 - k]) break;
-      ++score;
-    }
-    hits.push_back({NormalizeLinkPath(it->path().generic_string()), score});
+    const std::vector<std::string> have = Parse(it->path().generic_string()).parts;
+    const auto cut = std::mismatch(wanted.rbegin(), wanted.rend(), have.rbegin(), have.rend());
+    hits.push_back({NormalizeLinkPath(it->path().generic_string()), static_cast<int>(cut.first - wanted.rbegin())});
   }
-  int best = 0;
-  for (const Hit& h : hits) best = std::max(best, h.score);
+  if (hits.empty()) return r;
+  const int best = std::max_element(hits.begin(), hits.end(), [](const Hit& x, const Hit& y) { return x.score < y.score; })->score;
   std::vector<std::string> top;
   for (const Hit& h : hits)
     if (h.score == best) top.push_back(h.path);
   std::sort(top.begin(), top.end());
   r.candidates = top;
-  if (top.empty()) return r;
   if (top.size() > 1) {
     r.status = LinkStatus::Ambiguous;
     return r;

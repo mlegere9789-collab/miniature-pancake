@@ -183,6 +183,11 @@ D8_EXTRA_TEST(Sq19InteropSheetImport) {
   els = Walls();
   els[0].values.erase("Area");
   Check(ImportPropertySheet("Key,Area\nW1,3\nW2,\n", "Key", kEditable, kReadOnly, els, &rep) && rep.read_only_conflicts == 1 && !els[0].values.count("Area"), "import: a value for a read-only column that has none is a conflict and is not applied");
+  // an empty editable cell in front of a filled one: the filled one still counts (Comment is empty, FireRating is set)
+  els = Walls();
+  Check(ImportPropertySheet("Key,Comment,Name,FireRating\nW1,,,EI15\nW2,note,,\n", "Key", kEditable, kReadOnly, els, &rep) && els[0].values.at("FireRating") == "EI15" && !els[0].values.count("Comment") && els[1].values.at("Comment") == "note" &&
+            rep.changed_cells == 2 && rep.updated_elements == 2,
+        "import: empty editable cells do not stop the cells after them");
   // a sheet with only the key column
   els = Walls();
   Check(ImportPropertySheet("Key\r\nW1\r\n", "Key", kEditable, kReadOnly, els, &rep) && rep.matched_rows == 1 && rep.changed_cells == 0 && Equal(els, before), "import: a sheet with only the key column matches and changes nothing");

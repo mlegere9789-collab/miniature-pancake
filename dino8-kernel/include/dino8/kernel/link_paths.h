@@ -32,7 +32,8 @@ std::string FromBlendRelative(const std::string& host_file, const std::string& t
 // `search_root` is walked, at most `max_depth` levels deep (the root itself is level 0; symbolic links are not followed), for entries (files or
 // folders) with the same last path part as the link. Each candidate scores the number of trailing parts of the link (not counting "." and "..") that it
 // shares, counting from the end; the best score alone wins (status Moved, `relative` becomes the new relative path from the host file). Two best candidates of
-// equal score give status Ambiguous (sorted candidates, `relative` unchanged), none gives status Missing.
+// equal score give status Ambiguous (sorted candidates, `relative` unchanged), none gives status Missing. A single best candidate on another root than the host
+// file (so that no relative path to it exists) is listed in `candidates` and the status is Missing. A `max_depth` below 1 or an empty `search_root` finds nothing.
 enum class LinkStatus { Found, Moved, Ambiguous, Missing };
 struct LinkRepair {
   LinkStatus status = LinkStatus::Missing;

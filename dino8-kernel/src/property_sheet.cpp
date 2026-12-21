@@ -70,7 +70,6 @@ bool ParseCsvTable(const std::string& text, std::vector<std::vector<std::string>
       table.push_back(row);
     }
     row.clear();
-    cell.clear();
     in_quotes = after_quote = cell_started = any_char_in_row = false;
     ++row_no;
   };

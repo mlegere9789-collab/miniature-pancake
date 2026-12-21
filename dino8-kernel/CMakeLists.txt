@@ -192,6 +192,7 @@ add_library(dino8_kernel STATIC
   src/property_sheet.cpp
   src/dxf_layers.cpp
   src/ifc_export_filter.cpp
+  src/ifc_class_map.cpp
 )
 
 # windows.h (pulled in by opennurbs.h) defines min/max macros that break

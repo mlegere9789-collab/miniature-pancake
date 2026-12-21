@@ -99,6 +99,10 @@ D8_EXTRA_TEST(Sq19InteropLinkRelativeForms) {
   Check(Make("/p/a.rvt", "x/y") == "<fail>", "link: a relative target is refused");
   Check(Make("C:dir/a", "/x") == "<fail>", "link: a drive letter without a slash is not a root");
   std::string out = "keep", err;
+  Check(!MakeLinkRelative("p/a.rvt", "/p/x", out, &err) && out == "keep" && err.find("host") != std::string::npos, "link: a relative host says so");
+  err.clear();
+  Check(!MakeLinkRelative("/p/a.rvt", "x/y", out, &err) && out == "keep" && err.find("target") != std::string::npos, "link: a relative target says so");
+  err.clear();
   Check(!MakeLinkRelative("/p/a", "D:/x", out, &err) && out == "keep" && !err.empty(), "link: a refusal leaves the output alone and says why");
   err.clear();
   Check(!MakeLinkRelative("C:/p/a", "/x", out, &err) && out == "keep" && !err.empty(), "link: a refusal for the root mismatch also says why");
@@ -278,6 +282,10 @@ D8_EXTRA_TEST(Sq19InteropLinkRepairSearch) {
   Check(r.status == LinkStatus::Missing && r.candidates.empty() && r.relative == "gone/nothing.txt", "repair: no candidate is Missing and the text stays");
   r = RepairLinkPath(host, "", R, 8);
   Check(r.status == LinkStatus::Found, "repair: an empty text names the host folder, which exists");
+  r = RepairLinkPath(R + "/no_such_folder/main.d8", ".", R, 8);
+  Check(r.status == LinkStatus::Missing && r.candidates.empty() && r.relative == ".", "repair: a link with no name part whose folder does not exist is Missing");
+  r = RepairLinkPath(R + "/no_such_folder/main.d8", "../..", R, 8);
+  Check(r.status == LinkStatus::Found, "repair: a double-dot link that reaches an existing folder is Found");
   r = RepairLinkPath(host, "gone/nothing.txt", "", 8);
   Check(r.status == LinkStatus::Missing, "repair: an empty search root finds nothing");
   r = RepairLinkPath(host, "gone/nothing.txt", R + "/does_not_exist", 8);
@@ -293,6 +301,11 @@ D8_EXTRA_TEST(Sq19InteropLinkRepairSearch) {
   Check(r.status == LinkStatus::Missing, "repair: depth 0 looks at nothing below the root");
   // a list: each link on its own, in order
   const std::vector<LinkRepair> list = RepairLinkPaths(host, {"keep/inplace.txt", "a/libs/wood", "gone/nothing.txt", "wood"}, R, 8);
+  // a candidate on another root than the host has no relative path: listed, but Missing
+  r = RepairLinkPath("D:/work/main.d8", "libs/wood", R, 8);
+  Check(r.status == LinkStatus::Ambiguous && r.candidates.size() == 2, "repair: a drive-letter host with two candidates is ambiguous");
+  r = RepairLinkPath("D:/work/main.d8", "a/libs/wood", R, 8);
+  Check(r.status == LinkStatus::Missing && r.candidates.size() == 1 && r.candidates[0] == R + "/team/x/a/libs/wood" && r.relative == "a/libs/wood", "repair: one candidate on another root is listed but there is no relative path to it: Missing");
   Check(list.size() == 4 && list[0].status == LinkStatus::Found && list[1].status == LinkStatus::Moved && list[2].status == LinkStatus::Missing && list[3].status == LinkStatus::Ambiguous,
         "repair: a list of four library paths is repaired in order, each on its own");
   // an existing link to a file named like another candidate keeps its own place
