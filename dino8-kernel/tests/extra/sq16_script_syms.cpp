@@ -463,6 +463,16 @@ D8_EXTRA_TEST(Sq16ScriptLisp0145Defun) {
   // Redefinition replaces the earlier body.
   Run(in, "(defun addtwo (x y) (* x y))");
   ExpectInt(in, row, "(addtwo 2 3)", 6);
+  // A name starting c: is a command definition: the host is told once about it, and never about an ordinary function.
+  std::vector<std::string> cmds;
+  in.host.on_define_command = [&](const std::string& n) { cmds.push_back(n); };
+  Run(in, "(defun plainfn () 1)");
+  Report(cmds.empty(), row, "(defun plainfn () 1)", "no command registered", std::to_string(cmds.size()) + " registered");
+  ExpectPrinted(in, row, "(defun c:zed () 7)", "C:ZED");
+  Report(cmds.size() == 1 && cmds[0] == "c:zed", row, "(defun c:zed () 7)", "one registration of c:zed", std::to_string(cmds.size()) + " registered");
+  ExpectInt(in, row, "(c:zed)", 7);
+  Run(in, "(defun xc:zed () 7)");                                       // c: not at the start of the name: an ordinary function
+  Report(cmds.size() == 1, row, "(defun xc:zed () 7)", "still one registration", std::to_string(cmds.size()) + " registered");
 }
 
 }  // namespace

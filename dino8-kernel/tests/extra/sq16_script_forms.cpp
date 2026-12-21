@@ -221,6 +221,12 @@ D8_EXTRA_TEST(Sq16ScriptLisp0264Repeat) {
   ExpectInt(in, row, "n", 0);
   ExpectNil(in, row, "(repeat -2 (setq n 99))");
   ExpectInt(in, row, "n", 0);
+  // The count expression is evaluated once, not once per pass.
+  Run(in, "(setq z 0 n 0)");
+  ExpectInt(in, row, "(repeat (progn (setq z (1+ z)) 3) (setq n (1+ n)))", 3);
+  ExpectInt(in, row, "z", 1);
+  ExpectInt(in, row, "n", 3);
+  Run(in, "(setq n 0)");
   // An empty body has no final form to yield, so the value is nil (as for (progn)); the count alone is a complete form.
   ExpectNil(in, row, "(repeat 3)");
   ExpectNil(in, row, "(repeat 1)");
