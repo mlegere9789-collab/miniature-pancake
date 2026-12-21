@@ -1079,7 +1079,7 @@ void AddBrepComponents() {
       if (ud < 1 || vd < 1 || uc <= ud || vc <= vd) { c.Fail("Rebuild Surface needs degrees of 1 or more and more control points than the degree in each direction"); return; }
       if (uc > 200 || vc > 200 || ud > 11 || vd > 11) { c.Fail("Rebuild Surface is limited to 200 control points and degree 11 per direction"); return; }
       kernel::NurbsSurface out;
-      double dev = 0;
+      double dev = std::nan("");  // set by the refit
       try {
         if (c.In(0).surface->Rebuild(uc, vc, ud, vd, out, &dev, std::max(64, uc + 1), std::max(64, vc + 1)) == kernel::Result::Failed) { c.Fail("The refit failed (singular system)"); return; }
       } catch (const std::exception& e) { c.Fail(std::string("Rebuild Surface failed: ") + e.what()); return; }

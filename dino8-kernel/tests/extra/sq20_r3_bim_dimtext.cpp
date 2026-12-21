@@ -137,6 +137,9 @@ D8_EXTRA_TEST(Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppre
   d8test::Check(AlternateText(z, -0.02) == "-.5" && AlternateText(z, 0.04) == "1" && AlternateText(z, 0.02) == ".5", "alternate: both suppressions: -0.5 is -.5, 1.0 is 1, 0.5 is .5");
   z.dimaltz = 0;
   d8test::Check(AlternateText(z, -0.02) == "-0.5", "alternate: with no suppression -0.5 stays -0.5");
+  // A negative value that rounds to zero is written without the minus sign: -0.0001 x 25 = -0.0025, with 2 decimals "0.00" (not "-0.00"); +0.0025 reads "0.00" too; -1 x 25 = -25 keeps its sign.
+  z.dimaltd = 2;
+  d8test::Check(AlternateText(z, -0.0001) == "0.00" && AlternateText(z, 0.0001) == "0.00" && AlternateText(z, -1.0) == "-25.00", "alternate: -0.0025 reads 0.00 (no minus sign for zero), 0.0025 reads 0.00, -25 keeps its sign");
 }
 
 D8_EXTRA_TEST(Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions) {
