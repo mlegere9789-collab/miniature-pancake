@@ -1,0 +1,404 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_export.h"
+ ],
+ "commit": "2024f70da40b58a6eaaaccefe9dfd96cbc703bb3",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 13,
+ "baseline": {
+  "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet": {
+   "seconds": 0.0,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 50.0, 30.0, 60.0};",
+   "operator": "literal-float",
+   "desc": "25.0 -> 50.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, -25.0, 30.0, 60.0};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 25.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {48.0, 25.0, 30.0, 60.0};",
+   "operator": "literal-float",
+   "desc": "24.0 -> 48.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 25.0, 60.0, 60.0};",
+   "operator": "literal-float",
+   "desc": "30.0 -> 60.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 120.0};",
+   "operator": "literal-float",
+   "desc": "60.0 -> 120.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {-24.0, 25.0, 30.0, 60.0};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 24.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 157,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (fps == r) return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: 24 per second is offered",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (fps != r) return true;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (!(fps == r)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 162,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::OfferedFrameRates()": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::IsOfferedFrameRate(double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 55.4,
+  "per_mutant_wall": 5.0,
+  "per_mutant_worker_mean": 5.0,
+  "build_mean": 5.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "literal-float",
+   "desc": "25.0 -> 50.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 50.0, 30.0, 60.0};",
+   "build_seconds": 4.44,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 4.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 25.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, -25.0, 30.0, 60.0};",
+   "build_seconds": 4.73,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 4.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "literal-float",
+   "desc": "24.0 -> 48.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {48.0, 25.0, 30.0, 60.0};",
+   "build_seconds": 5.41,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 5.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "literal-float",
+   "desc": "30.0 -> 60.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 25.0, 60.0, 60.0};",
+   "build_seconds": 4.49,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 4.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "literal-float",
+   "desc": "60.0 -> 120.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 120.0};",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 5.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 24.0",
+   "original": "  static const std::vector<double> r = {24.0, 25.0, 30.0, 60.0};",
+   "mutated": "  static const std::vector<double> r = {-24.0, 25.0, 30.0, 60.0};",
+   "build_seconds": 5.47,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered rates are 24, 25, 30 and 60",
+   "test_seconds": 0.01,
+   "seconds": 5.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 157,
+   "function": "dino8::kernel::outscape::OfferedFrameRates()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 4.97,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 5.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (fps == r) return false;",
+   "build_seconds": 4.0,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 24 per second is offered",
+   "test_seconds": 0.01,
+   "seconds": 4.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (fps != r) return true;",
+   "build_seconds": 4.92,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "test_seconds": 0.01,
+   "seconds": 4.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 161,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (fps == r) return true;",
+   "mutated": "    if (!(fps == r)) return true;",
+   "build_seconds": 5.8,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "test_seconds": 0.01,
+   "seconds": 5.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 162,
+   "function": "dino8::kernel::outscape::IsOfferedFrameRate(double)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 5.82,
+   "killed_by": "extra::Sq15OutscapeVideoFrameRatesAreTheOfferedSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 23.976 per second is not offered",
+   "test_seconds": 0.01,
+   "seconds": 5.84
+  }
+ ],
+ "survivor_justifications": []
+}
