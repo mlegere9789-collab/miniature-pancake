@@ -385,4 +385,22 @@ D8_EXTRA_TEST(Sq18R2BezierSpanUnusableTangentsTakeTheDefault) {
   Chk(Near(mid.x, 5.0, 1e-12) && Near(mid.y, 0.0, 1e-12) && Near(mid.z, 0.0, 1e-12), "the middle of the span is (5,0,0)");
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// D8-GH-CURVE-0047 Arc SED: a Direction input that holds no vector is read as the default direction (1, 0, 0).
+// Oracle: the circle that leaves Start (0,0,0) along +x and passes through End (10,10,0) has its centre on the normal to the direction at Start, the y axis, at (0, c, 0):
+// equal distances to Start and End give c^2 = 100 + (10 - c)^2, so c = 10, radius 10, and End is a quarter turn round: Angle = pi/2. With the default Start and End and a
+// Direction that is the text "x" (no vector) the component gives exactly that arc: radius 10, angle pi/2, and the arc passes through (10,10,0) at its end.
+D8_EXTRA_TEST(Sq18R2ArcSedUnusableDirectionTakesTheDefault) {
+  Rig r("Arc SED");
+  r.Set(2, T("x"));
+  r.Solve();
+  Chk(r.node->error.empty() && r.Out(2).ItemCount() == 1 && Near(r.Num(2), 10.0, 1e-9) && Near(r.Num(3), 1.5707963267948966, 1e-9), "radius 10 and angle pi/2 for the default direction (1,0,0)");
+  const Value it = r.Item(0);
+  const ON_NurbsCurve* nc = it.kind == Kind::Curve && it.curve ? &it.curve->raw() : nullptr;
+  Chk(nc != nullptr, "an arc comes out");
+  if (!nc) return;
+  const ON_3dPoint a = nc->PointAt(nc->Domain().Min()), b = nc->PointAt(nc->Domain().Max());
+  Chk(Near(a.x, 0, 1e-9) && Near(a.y, 0, 1e-9) && Near(a.z, 0, 1e-9) && Near(b.x, 10, 1e-9) && Near(b.y, 10, 1e-9) && Near(b.z, 0, 1e-9), "the arc runs from (0,0,0) to (10,10,0)");
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
