@@ -253,6 +253,9 @@ D8_EXTRA_TEST(Sq15FormulaStatisticalAndMathFunctionsNeedMatchingUnits) {
   const EvalResult ab = Evaluate("ABS(-5m)", {});
   const EvalResult rr = Evaluate("ROUND(2.567m, 2)", {});
   d8test::Check(av.ok && av.value.dim == Dim::Length && Near(av.value.num, 2.0) && mn.ok && mn.value.dim == Dim::Area && Near(mn.value.num, 2.0) && mx.ok && mx.value.dim == Dim::Volume && Near(mx.value.num, 4.0) && ab.ok && ab.value.dim == Dim::Length && Near(ab.value.num, 5.0) && rr.ok && rr.value.dim == Dim::Length && Near(rr.value.num, 2.57), "props: AVG, MIN, MAX, ABS and ROUND keep the unit kind of their arguments");
+  const EvalResult cube = Evaluate("POWER(2m, 3)", {});
+  const EvalResult same = Evaluate("POWER(2m, 1)", {});
+  d8test::Check(cube.ok && cube.value.dim == Dim::Volume && Near(cube.value.num, 8.0) && same.ok && same.value.dim == Dim::Length && Near(same.value.num, 2.0) && Refused("POWER(2m2, 2)") && Refused("POWER(2m, 0.5)") && Near(N("POWER(4, 0.5)"), 2.0), "props: a length to the power 3 is a volume, to the power 1 a length, other powers of units are refused");
   d8test::Check(Refused("12kg") && Refused("1 m") && N("SUM(2e1, 5)") == 25.0 && Refused("SUM(1km, 1)") && Near(N("SUM(1km, 500m)"), 1500.0), "props: an unknown unit is refused and a number needs the unit directly after it");
 }
 
