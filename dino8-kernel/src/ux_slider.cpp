@@ -1,5 +1,6 @@
 #include "dino8/kernel/ux_slider.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 
@@ -61,9 +62,7 @@ std::optional<double> SnapSliderValue(double v, SliderKind kind, double min, dou
   const double top = L.offset + L.step * std::floor((max - L.offset) / L.step);
   const double bottom = L.offset + L.step * std::ceil((min - L.offset) / L.step);
   if (top < bottom) return std::nullopt;
-  if (r > top) r = top;
-  if (r < bottom) r = bottom;
-  return r;
+  return std::min(std::max(r, bottom), top);
 }
 
 std::optional<double> StepSliderValue(double current, SliderKind kind, int times, double float_step, double min, double max) {
