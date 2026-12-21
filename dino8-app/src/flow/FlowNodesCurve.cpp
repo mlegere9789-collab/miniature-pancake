@@ -245,6 +245,7 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Curve Length"; d.nick = "Len"; d.category = "Curve"; d.subcategory = "Analysis";
+    d.description = "The length of a curve, measured along the curve to a tolerance of 1e-10: a line is its chord, a circle 2 pi r, a polyline the sum of its segments. Nothing connected gives 0.";
     d.inputs = {In("Curve", Kind::Curve)};
     d.outputs = {Out("Length", Kind::Number)};
     d.eval = [](EvalContext& c) {

@@ -49,6 +49,7 @@ void AddVector() {
   }
   {
     NodeDef d; d.name = "Vector Length"; d.nick = "Len"; d.category = "Vector"; d.subcategory = "Vector";
+    d.description = "The length of a vector, sqrt(x^2 + y^2 + z^2), in the units of its components. A point is read as the vector from the origin; the zero vector has length 0.";
     d.inputs = {In("Vector", Kind::Vector)};
     d.outputs = {Out("Length", Kind::Number)};
     d.eval = [](EvalContext& c) { c.Out(0, Value::Number(c.Vec(0).Length())); };

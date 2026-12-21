@@ -20,6 +20,10 @@
 
 namespace dino8::flow {
 
+// Unicode case mapping of the Text Case node (FlowNodesSq13Flow.cpp); false when the culture is not known.
+bool UnicodeTextCase(const std::string& s, const std::string& culture, std::string& up, std::string& lo, std::string& title);
+
+
 namespace {
 
 PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {
@@ -323,12 +327,21 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "Text Case"; d.nick = "Case"; d.category = "Sets"; d.subcategory = "Text";
-    d.description = "The text in upper case, in lower case and in title case. Only the ASCII letters A-Z change; other characters are kept. "
-                    "In title case a letter is capital when it is the first character or follows a character that is not a letter, a digit or an apostrophe; every other letter is lower case.";
-    d.inputs = {In("Text", Kind::Text, Access::Item, Value::Text(""))};
+    d.description = "The text in upper case, in lower case and in title case. With the Culture left empty only the ASCII letters A-Z change; other characters are kept. "
+                    "In title case a letter is capital when it is the first character or follows a character that is not a letter, a digit or an apostrophe; every other letter is lower case. "
+                    "Culture \"invariant\" applies the simple one-to-one Unicode case mapping to the letters of Latin-1 (U+00C0-U+00FF), Latin Extended-A (U+0100-U+017F), Greek (U+0386-U+03CE) and Cyrillic (U+0400-U+045F) as well "
+                    "(sharp s, U+0138 and U+0149 have no simple capital and are kept; the final sigma capitalises to Sigma); \"tr\" and \"az\" do the same with the Turkish dotted and dotless i (i to capital I with dot, capital I to dotless i). "
+                    "Any other Culture is flagged. Letters outside the ranges above are kept.";
+    d.inputs = {In("Text", Kind::Text, Access::Item, Value::Text("")), In("Culture", Kind::Text, Access::Item, Value::Text(""))};
     d.outputs = {Out("Upper", Kind::Text), Out("Lower", Kind::Text), Out("Title", Kind::Text)};
     d.eval = [](EvalContext& c) {
       const std::string s = c.Text(0);
+      if (!c.Text(1).empty()) {
+        std::string u2, l2, t2;
+        if (!UnicodeTextCase(s, c.Text(1), u2, l2, t2)) { c.Fail("Culture must be empty, invariant, tr or az"); return; }
+        c.Out(0, Value::Text(u2)); c.Out(1, Value::Text(l2)); c.Out(2, Value::Text(t2));
+        return;
+      }
       std::string up = s, lo = s, ti = s;
       for (size_t i = 0; i < s.size(); ++i) {
         const char ch = s[i];

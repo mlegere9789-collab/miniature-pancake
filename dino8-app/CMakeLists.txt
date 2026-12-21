@@ -380,6 +380,8 @@ set(DINO8_SOURCES
   src/flow/FlowNodesOutput.cpp
   src/flow/FlowNodesSq6.cpp
   src/flow/FlowNodesSq11Flow.cpp
+  src/flow/FlowNodesSq13Flow.cpp
+  src/flow/FlowNodesSq13More.cpp
   src/flow/FlowEditor.cpp
   src/flow/FlowPreview.cpp
   src/plugins/PluginManager.cpp

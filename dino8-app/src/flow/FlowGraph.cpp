@@ -675,7 +675,7 @@ void WriteValue(std::ostream& os, const Value& v) {
          << ",\"xx\":" << JNum(v.plane.x.x) << ",\"xy\":" << JNum(v.plane.x.y) << ",\"xz\":" << JNum(v.plane.x.z)
          << ",\"yx\":" << JNum(v.plane.y.x) << ",\"yy\":" << JNum(v.plane.y.y) << ",\"yz\":" << JNum(v.plane.y.z);
       break;
-    case Kind::Colour: os << ",\"r\":" << v.colour.r << ",\"g\":" << v.colour.g << ",\"b\":" << v.colour.b; break;
+    case Kind::Colour: os << ",\"r\":" << JNum(v.colour.r) << ",\"g\":" << JNum(v.colour.g) << ",\"b\":" << JNum(v.colour.b) << ",\"a\":" << JNum(v.colour.a); break;
     default: break;  // geometry values are not persisted; they are re-solved on load
   }
   os << "}";
@@ -694,7 +694,8 @@ Value ReadValue(const json::Value& j) {
       v.plane.y = Vector3d(j["yx"].number, j["yy"].number, j["yz"].number);
       v.point = v.plane.origin;
       break;
-    case Kind::Colour: v.colour = Colour{static_cast<float>(j["r"].number), static_cast<float>(j["g"].number), static_cast<float>(j["b"].number), 1.f}; break;
+    case Kind::Colour: v.colour = Colour{static_cast<float>(j["r"].number), static_cast<float>(j["g"].number), static_cast<float>(j["b"].number),
+                                         j["a"].type == json::Value::Type::Number ? static_cast<float>(j["a"].number) : 1.f}; break;
     default: break;
   }
   return v;

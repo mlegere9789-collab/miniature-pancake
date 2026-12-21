@@ -61,13 +61,31 @@ void AddVectors3() {
   }
   {
     NodeDef d; d.name = "Angle"; d.nick = "Angle"; d.category = "Vector"; d.subcategory = "Vector";
-    d.description = "The angle between two vectors in radians, in [0, pi] (0 when parallel, pi when opposite), and the reflex angle 2 pi minus it. A zero-length vector has no direction and is flagged.";
-    d.inputs = {In("A", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))), In("B", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0)))};
+    d.description = "The angle between two vectors in radians, in [0, pi] (0 when parallel, pi when opposite), and the reflex angle 2 pi minus it. A vector no longer than 1e-12 has no direction and is flagged. "
+                    "With the optional Plane input both vectors are first projected onto the plane (their component along the plane normal, the cross product of its axes, is dropped) and the angle is signed: "
+                    "it runs from A to B counter-clockwise seen from the tip of the normal, in [0, 2 pi] (X to Y of the world XY plane is pi / 2, Y to X is 3 pi / 2), and Reflex is 2 pi minus it. "
+                    "A vector whose projection is no longer than 1e-12 (one along the normal) has no direction in the plane and is flagged, as is a plane whose axes have a cross product no longer than 1e-12 (parallel axes).";
+    d.inputs = {In("A", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))), In("B", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0))),
+                In("Plane", Kind::Plane, Access::Item, Value::Null(), true)};
     d.outputs = {Out("Angle", Kind::Number), Out("Reflex", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      const Vector3d a = c.Vec(0), b = c.Vec(1);
+      Vector3d a = c.Vec(0), b = c.Vec(1);
       const double la = a.Length(), lb = b.Length();
       if (!(la > kTiny) || !(lb > kTiny)) { c.Fail("A zero-length vector has no direction"); return; }
+      if (c.Has(2)) {
+        const Plane pl = c.PlaneIn(2);
+        Vector3d n = pl.Normal();
+        if (!(n.Length() > kTiny)) { c.Fail("The plane has parallel axes"); return; }
+        n.Unitize();
+        a = a - n * ON_DotProduct(a, n);
+        b = b - n * ON_DotProduct(b, n);
+        if (!(a.Length() > kTiny) || !(b.Length() > kTiny)) { c.Fail("A vector along the plane normal has no projection onto the plane"); return; }
+        double signed_angle = std::atan2(ON_DotProduct(n, ON_CrossProduct(a, b)), ON_DotProduct(a, b));
+        if (signed_angle < 0) signed_angle += 2.0 * kPi;
+        c.Out(0, Value::Number(signed_angle));
+        c.Out(1, Value::Number(2.0 * kPi - signed_angle));
+        return;
+      }
       // atan2(|a x b|, a . b) stays accurate near 0 and pi, where acos of a rounded cosine would lose digits.
       const double ang = std::atan2(ON_CrossProduct(a, b).Length(), ON_DotProduct(a, b));
       c.Out(0, Value::Number(ang));
@@ -133,30 +151,29 @@ void AddVectors3() {
 // "{0;1;3}" -> 0 1 3. Spaces are allowed around the braces, the separators and the numbers; every index is a non-negative
 // integer; at least one index is needed.
 bool ParsePathText(const std::string& text, std::vector<int>& out) {
-  out.clear();
-  size_t a = 0, b = text.size();
-  while (a < b && std::isspace(static_cast<unsigned char>(text[a]))) ++a;
-  while (b > a && std::isspace(static_cast<unsigned char>(text[b - 1]))) --b;
-  if (b - a < 3 || text[a] != '{' || text[b - 1] != '}') return false;
-  ++a; --b;
-  size_t i = a;
-  while (i <= b) {
-    size_t j = i;
-    while (j < b && text[j] != ';') ++j;
-    size_t s = i, e = j;
-    while (s < e && std::isspace(static_cast<unsigned char>(text[s]))) ++s;
-    while (e > s && std::isspace(static_cast<unsigned char>(text[e - 1]))) --e;
-    if (s == e) return false;
+  static const char* const kBlanks = " \t\n\r\v\f";
+  const size_t first = text.find_first_not_of(kBlanks), last = text.find_last_not_of(kBlanks);
+  if (first == std::string::npos || text[first] != '{' || text[last] != '}' || last - first < 2) return false;
+  const std::string body = text.substr(first + 1, last - first - 1);
+  std::vector<int> result;
+  size_t from = 0;
+  while (true) {
+    const size_t semi = body.find(';', from);
+    const std::string part = body.substr(from, semi == std::string::npos ? std::string::npos : semi - from);
+    const size_t s = part.find_first_not_of(kBlanks), e = part.find_last_not_of(kBlanks);
+    if (s == std::string::npos) return false;  // an empty element
     long long v = 0;
-    for (size_t k = s; k < e; ++k) {
-      if (!std::isdigit(static_cast<unsigned char>(text[k]))) return false;
-      v = v * 10 + (text[k] - '0');
+    for (size_t k = s; k <= e; ++k) {
+      if (part[k] < '0' || part[k] > '9') return false;
+      v = v * 10 + (part[k] - '0');
       if (v > 1000000000LL) return false;
     }
-    out.push_back(static_cast<int>(v));
-    i = j + 1;
+    result.push_back(static_cast<int>(v));
+    if (semi == std::string::npos) break;
+    from = semi + 1;
   }
-  return !out.empty();
+  out = std::move(result);
+  return true;
 }
 
 void AddSets3() {

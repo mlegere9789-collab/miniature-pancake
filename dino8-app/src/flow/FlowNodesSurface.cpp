@@ -169,6 +169,7 @@ void AddSurface() {
   }
   {
     NodeDef d; d.name = "Area"; d.nick = "Area"; d.category = "Surface"; d.subcategory = "Analysis";
+    d.description = "The area of a surface (a numerical approximation, within about 1e-6 relative for planar surfaces) or of a brep or mesh (the sum of its face areas, so a box is 2 (ab + bc + ca)). Nothing connected gives 0.";
     d.inputs = {In("Geometry", Kind::Any)};
     d.outputs = {Out("Area", Kind::Number)};
     d.eval = [](EvalContext& c) {
