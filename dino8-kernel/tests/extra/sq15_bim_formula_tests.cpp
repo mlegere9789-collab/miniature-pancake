@@ -111,16 +111,16 @@ std::vector<ParamDef> Ladder(int levels) {
 }
 
 // D8-REVIT-PARAM-0033: "Detect circular references in parameter formulas."
-// Graph: a = b + 1, b = c * 2, c = a - 1 (a three-cycle); g = g + 1 (a self-reference); x = y + w, y = x, w = x (a three-member group entered twice at x); f = a * 2 and k = f + 1 read the cycle (directly
+// Graph: a = b + 1, b = c * 2, c = a - 1 (a three-cycle); g = g + 1 and h = h * 2 (self-references); x = y + w, y = x, w = x (a three-member group entered twice at x); f = a * 2 and k = f + 1 read the cycle (directly
 // and through f); d = 5, e = d + 1 = 6 and t = contains("a", "a") (the text "a" is not a reference to the parameter a) are fine. The reported groups are
-// {a,b,c}, {g}, {w,x,y} sorted. A diamond p = 1, q = p + 1, r = p + 2, s = q + r = 5 has no cycle, whatever the order of the definitions.
+// {a,b,c}, {g}, {h}, {w,x,y} sorted (g is listed first and h last: a self-reference at either end of the list is found). A diamond p = 1, q = p + 1, r = p + 2, s = q + r = 5 has no cycle, whatever the order of the definitions.
 D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   auto F = [](const char* n, const char* f) { ParamDef d; d.name = n; d.is_formula = true; d.formula = f; return d; };
   auto C = [](const char* n, double x) { ParamDef d; d.name = n; d.value = Value::Num(x); return d; };
   const std::vector<ParamDef> defs = {F("g", "g + 1"), F("x", "y + w"), F("y", "x"), F("w", "x"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
-                                      C("d", 5), F("e", "d + 1"), F("t", "contains(\"a\", \"a\")")};
+                                      C("d", 5), F("e", "d + 1"), F("t", "contains(\"a\", \"a\")"), F("h", "h * 2")};
   const ParamResult r = ResolveParameters(defs);
-  d8test::Check(r.cycles.size() == 3 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"w", "x", "y"}), "circular: the three groups are reported, sorted");
+  d8test::Check(r.cycles.size() == 4 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"h"}) && r.cycles[3] == std::vector<std::string>({"w", "x", "y"}), "circular: the four groups are reported, sorted");
   d8test::Check(!r.results.at("a").ok && r.results.at("a").error == "circular reference" && !r.results.at("b").ok && !r.results.at("c").ok && r.results.at("g").error == "circular reference" && r.results.at("x").error == "circular reference" && r.results.at("y").error == "circular reference" && r.results.at("w").error == "circular reference", "circular: every member of a cycle is an error");
   d8test::Check(r.results.at("f").error == "depends on a circular reference" && r.results.at("k").error == "depends on a circular reference", "circular: parameters reading a cycle, directly or not, are marked");
   d8test::Check(r.results.at("d").ok && r.results.at("d").value.num == 5.0 && r.results.at("e").ok && r.results.at("e").value.num == 6.0 && r.results.at("t").ok && r.results.at("t").value.flag, "circular: unrelated parameters still evaluate, text is not a reference");
