@@ -692,7 +692,7 @@ ParamResult ResolveParameters(const std::vector<ParamDef>& defs, const Tables* t
     }
   }
   // Tarjan strongly connected components.
-  std::vector<int> idx(n, -1), low(n, 0), comp(n, -1);
+  std::vector<int> idx(n, -1), low(n, 0);
   std::vector<bool> on(n, false);
   std::vector<int> stack;
   std::vector<std::vector<int>> comps;
@@ -712,7 +712,6 @@ ParamResult ResolveParameters(const std::vector<ParamDef>& defs, const Tables* t
         w = stack.back();
         stack.pop_back();
         on[w] = false;
-        comp[w] = static_cast<int>(comps.size());
         c.push_back(w);
       } while (w != v);
       comps.push_back(c);

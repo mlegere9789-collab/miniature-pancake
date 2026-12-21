@@ -92,7 +92,7 @@ D8_EXTRA_TEST(Sq15FormulaRounddownRoundsTowardsZero) {
 D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   auto F = [](const char* n, const char* f) { ParamDef d; d.name = n; d.is_formula = true; d.formula = f; return d; };
   auto C = [](const char* n, double x) { ParamDef d; d.name = n; d.value = Value::Num(x); return d; };
-  const std::vector<ParamDef> defs = {F("x", "y + w"), F("y", "x"), F("w", "x"), F("g", "g + 1"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
+  const std::vector<ParamDef> defs = {F("g", "g + 1"), F("x", "y + w"), F("y", "x"), F("w", "x"), F("a", "b + 1"), F("b", "c * 2"), F("c", "a - 1"), F("f", "a * 2"), F("k", "f + 1"),
                                       C("d", 5), F("e", "d + 1"), F("t", "contains(\"a\", \"a\")")};
   const ParamResult r = ResolveParameters(defs);
   d8test::Check(r.cycles.size() == 3 && r.cycles[0] == std::vector<std::string>({"a", "b", "c"}) && r.cycles[1] == std::vector<std::string>({"g"}) && r.cycles[2] == std::vector<std::string>({"w", "x", "y"}), "circular: the three groups are reported, sorted");
@@ -104,7 +104,27 @@ D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   d8test::Check(dr.cycles.empty() && dr.results.at("s").ok && dr.results.at("s").value.num == 5.0 && dr.results.at("q").value.num == 2.0 && dr.results.at("r").value.num == 3.0, "circular: a diamond is not a cycle and evaluates whatever the definition order");
   const std::vector<ParamDef> bad = {F("m", "n + 1"), F("n", "1 +")};
   const ParamResult br = ResolveParameters(bad);
-  d8test::Check(br.cycles.empty() && !br.results.at("n").ok && br.results.at("m").error == "dependency failed: n", "circular: a malformed formula is an ordinary error, not a cycle");
+  d8test::Check(br.cycles.empty() && !br.results.at("n").ok && br.results.at("m").error == "dependency failed: n" && br.results.at("n").error == "unexpected end of formula", "circular: a malformed formula is an ordinary error, not a cycle");
+  // A ladder of 40 diamonds: s0 = 1, l_k = s_(k-1) + 1, r_k = s_(k-1) + 2, s_k = l_k + r_k, so s_k = 2 s_(k-1) + 3 and s_k = 4 x 2^k - 3: s_40 = 4398046511101. Each parameter is evaluated once.
+  std::vector<ParamDef> ladder = {C("s0", 1)};
+  for (int k = 1; k <= 40; ++k) {
+    const std::string p = "s" + std::to_string(k - 1), q = "s" + std::to_string(k);
+    ParamDef l, r, sq;
+    l.name = "l" + std::to_string(k);
+    l.is_formula = true;
+    l.formula = p + " + 1";
+    r.name = "r" + std::to_string(k);
+    r.is_formula = true;
+    r.formula = p + " + 2";
+    sq.name = q;
+    sq.is_formula = true;
+    sq.formula = l.name + " + " + r.name;
+    ladder.push_back(sq);
+    ladder.push_back(r);
+    ladder.push_back(l);
+  }
+  const ParamResult lr = ResolveParameters(ladder);
+  d8test::Check(lr.cycles.empty() && lr.results.at("s40").ok && lr.results.at("s40").value.num == 4398046511101.0 && lr.results.at("s1").value.num == 5.0 && lr.results.at("s2").value.num == 13.0 && lr.results.at("s10").value.num == 4.0 * 1024 - 3, "circular: a ladder of 40 diamonds resolves, each parameter once");
 }
 
 // D8-REVIT-PARAM-0010: "Compute a global parameter from other globals with a formula."
