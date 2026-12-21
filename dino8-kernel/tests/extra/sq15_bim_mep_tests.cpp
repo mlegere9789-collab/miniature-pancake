@@ -81,8 +81,7 @@ D8_EXTRA_TEST(Sq15PipeInsulationFromThicknessAndType) {
 // Default rules (a published model-code habit: 1/4 inch per foot = 2 % below 3 in, 1/8 = 1 % for 3 to 6 in, 1/16 = 0.5 % for 8 in and up): diameter 0.05 -> 2 %, 0.0635 (2.5 in) -> 2 %, 0.0762 (3 in)
 // -> 1 %, 0.1016 (4 in) -> 1 %, 0.1524 (6 in) -> 1 %, 0.2032 (8 in) -> 0.5 %, 0.3 -> 0.5 %. A rule table of one's own is honoured in order (below 0.1 -> 3 %, else 1 %), no rule gives -1.
 // Runs (plan length 10, falling from 1.0): 0.1016 diameter to 0.9 -> slope 0.01 equals the minimum: no warning; to 0.9001 -> 0.00999: warning; to 1.1 (rising) -> -0.01: warning; level -> warning.
-// 0.05 diameter over 6 m falling 0.12 -> 0.02: ok; falling 0.1194 -> 0.0199: warning. A shortfall of 5e-10 is inside the 1e-9 tolerance, one of 2e-9 is a violation. A route of five runs
-// flags exactly the violating ones, by index; a run with plan length 0 or diameter 0 is not usable and not flagged.
+// 0.05 diameter over 6 m falling 0.12 -> 0.02: ok; falling 0.1194 -> 0.0199: warning. A shortfall of 5e-10 is inside the 1e-9 tolerance, one of 2e-9 is a violation. A route of five runs (diameters 0.1016, 0.1016, 0.05, 0.05, 0.3; slopes 0.005, 0.01, 0.02, 0.01, 0.0005) flags exactly the violating ones, by index (0, 3 and 4: 0.005 < 0.01, 0.05/5 = 0.01 < 0.02, 0.01/20 = 0.0005 < 0.005); a run with plan length 0 or diameter 0 is not usable and not flagged.
 D8_EXTRA_TEST(Sq15DrainSlopeByPipeSizeWarnsWhenViolated) {
   const std::vector<DrainSlopeRule> def = DefaultDrainSlopeRules();
   d8test::Check(Near(MinimumDrainSlope(def, 0.05), 0.02) && Near(MinimumDrainSlope(def, 0.0635), 0.02) && Near(MinimumDrainSlope(def, 0.0762), 0.01) && Near(MinimumDrainSlope(def, 0.1016), 0.01) && Near(MinimumDrainSlope(def, 0.1524), 0.01), "drain slope: 2 % below 3 in, 1 % for 3 to 6 in");
@@ -98,8 +97,9 @@ D8_EXTRA_TEST(Sq15DrainSlopeByPipeSizeWarnsWhenViolated) {
   const DrainCheck smallShort = CheckDrainRun(def, {0.05, 6.0, 0.5, 0.5 - 0.1194});
   d8test::Check(small.ok && !small.violates && Near(small.minimum, 0.02) && smallShort.violates && Near(smallShort.slope, 0.0199, 1e-12), "drain slope: a 50 mm run needs 2 %");
   d8test::Check(!CheckDrainRun(def, {0.05, 10.0, 1.0, 1.0 - 10.0 * (0.02 - 5e-10)}).violates && CheckDrainRun(def, {0.05, 10.0, 1.0, 1.0 - 10.0 * (0.02 - 2e-9)}).violates, "drain slope: the check tolerates 1e-9 of slope");
-  const std::vector<DrainRun> route = {{0.1016, 10, 1.0, 0.9}, {0.1016, 10, 0.9, 0.8999}, {0.05, 5, 0.8999, 0.7999}, {0.05, 5, 0.7999, 0.75}, {0.3, 20, 0.75, 0.65}};
-  d8test::Check(DrainViolations(def, route) == std::vector<int>({1, 3}), "drain slope: the violating runs of a route are flagged by index");
+  const std::vector<DrainRun> route = {{0.1016, 10, 1.0, 0.95}, {0.1016, 10, 0.95, 0.85}, {0.05, 5, 0.85, 0.75}, {0.05, 5, 0.75, 0.70}, {0.3, 20, 0.70, 0.69}};
+  d8test::Check(DrainViolations(def, route) == std::vector<int>({0, 3, 4}), "drain slope: the violating runs of a route, first and last included, are flagged by index");
+  d8test::Check(DrainViolations(def, {{0.1016, 10, 1.0, 0.9}, {0.1016, 10, 0.9, 0.8}}).empty() && DrainViolations(def, {{0.1016, 10, 1.0, 1.0}}) == std::vector<int>({0}), "drain slope: a route of compliant runs has no warning, a single bad run is flagged");
   d8test::Check(CheckDrainRun(def, {0.1016, 0.0, 1.0, 0.9}).ok == false && CheckDrainRun(def, {0.0, 10.0, 1.0, 0.9}).ok == false && CheckDrainRun({}, {0.1016, 10.0, 1.0, 0.9}).ok == false && DrainViolations(def, {{0.1016, 0.0, 1.0, 0.9}, {0.0, 10.0, 1.0, 0.0}}).empty() && DrainViolations(def, {}).empty(), "drain slope: unusable runs are not flagged");
 }
 

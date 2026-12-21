@@ -128,6 +128,13 @@ D8_EXTRA_TEST(Sq15MassFloorsAtEachLevelGrossArea) {
   d8test::Check(s.ok && s.rows.size() == 8 && s.rows[0].has_floor && s.rows[1].has_floor && s.rows[2].has_floor && s.rows[3].has_floor && s.rows[4].has_floor && s.rows[5].has_floor && !s.rows[6].has_floor && !s.rows[7].has_floor, "mass floors: a floor at every level a tier covers, none at the top level or above");
   d8test::Check(Near(s.rows[0].floor_area, 200) && Near(s.rows[2].floor_area, 200) && Near(s.rows[3].floor_area, 75) && Near(s.rows[5].floor_area, 75) && s.rows[6].floor_area == 0.0 && s.rows[7].floor_area == 0.0 && Near(s.gross_floor_area, 825), "mass floors: floor areas 200 and 75, gross floor area 825");
   d8test::Check(s.rows[0].name == "L0" && s.rows[5].name == "L5" && Near(s.rows[4].elevation, 12), "mass floors: rows keep the level names and elevations");
+  d8test::Check(Near(s.rows[0].perimeter, 60) && Near(s.rows[3].perimeter, 40) && s.rows[6].perimeter == 0.0 && Near(s.rows[0].volume, 600) && Near(s.rows[4].volume, 450) && Near(s.total_volume, 2700), "mass floors: the perimeter of each floor and the volume of each band come with it (60 and 40, 600 and 450, total 2700)");
+  MassTier tri;
+  tri.outline = {{0, 0}, {4, 0}, {0, 3}};
+  tri.z0 = 0;
+  tri.z1 = 5;
+  const MassSchedule ts = ScheduleMassByLevel({tri}, {{"g", 0}, {"u", 5}});
+  d8test::Check(ts.ok && ts.rows[0].has_floor && Near(ts.rows[0].floor_area, 6.0) && !ts.rows[1].has_floor && Near(ts.gross_floor_area, 6.0), "mass floors: a triangular tier (3-4-5 right triangle) gives a floor of area 6");
   std::vector<MassLevel> low = {{"B", -3}, {"G", 0}};
   const MassSchedule lo = ScheduleMassByLevel(TwoTiers(), low);
   d8test::Check(lo.ok && !lo.rows[0].has_floor && lo.rows[0].floor_area == 0.0 && lo.rows[1].has_floor && Near(lo.gross_floor_area, 200), "mass floors: a level below the mass has no floor, a level at the bottom has one");
@@ -157,6 +164,13 @@ D8_EXTRA_TEST(Sq15MassScheduleAreaPerimeterVolumePerLevel) {
   d8test::Check(s.ok && Near(s.rows[0].perimeter, 60) && Near(s.rows[2].perimeter, 60) && Near(s.rows[3].perimeter, 40) && Near(s.rows[5].perimeter, 40) && s.rows[6].perimeter == 0.0 && s.rows[7].perimeter == 0.0, "mass schedule: perimeters 60 and 40 (the L has the perimeter of its square)");
   d8test::Check(Near(s.rows[0].volume, 600) && Near(s.rows[1].volume, 600) && Near(s.rows[2].volume, 600) && Near(s.rows[3].volume, 225) && Near(s.rows[4].volume, 450) && Near(s.rows[5].volume, 225) && s.rows[6].volume == 0.0 && s.rows[7].volume == 0.0, "mass schedule: band volumes per level");
   d8test::Check(Near(s.total_volume, 2700) && Near(s.total_volume, 200.0 * 9 + 75.0 * 12) && Near(s.gross_floor_area, 825), "mass schedule: the bands add up to the volume of the mass, the floors to the gross area");
+  d8test::Check(s.rows[0].name == "L0" && s.rows[3].name == "L3" && s.rows[7].name == "L7" && Near(s.rows[0].elevation, 0) && Near(s.rows[5].elevation, 18) && Near(s.rows[7].elevation, 24) && s.rows[2].has_floor && s.rows[3].has_floor && !s.rows[6].has_floor, "mass schedule: every row carries its level name, elevation and whether a floor exists");
+  MassTier tri;
+  tri.outline = {{0, 0}, {4, 0}, {0, 3}};
+  tri.z0 = 0;
+  tri.z1 = 5;
+  const MassSchedule ts = ScheduleMassByLevel({tri}, {{"g", 0}, {"u", 5}});
+  d8test::Check(ts.ok && Near(ts.rows[0].floor_area, 6.0) && Near(ts.rows[0].perimeter, 12.0) && Near(ts.rows[0].volume, 30.0) && !ts.rows[1].has_floor && Near(ts.total_volume, 30.0), "mass schedule: a triangular tier (3-4-5 right triangle) has area 6, perimeter 12, volume 30");
   const MassSchedule st = ScheduleMassByLevel(TwoTiers(), {{"a", 0}, {"b", 6}});
   d8test::Check(st.ok && Near(st.rows[0].volume, 1200) && Near(st.rows[1].volume, 1500) && Near(st.rows[1].floor_area, 200) && Near(st.total_volume, 2700), "mass schedule: a band that crosses a tier boundary is split there, the last level runs to the top of the mass");
   const MassSchedule lo = ScheduleMassByLevel(TwoTiers(), {{"b", -3}, {"g", 0}});
