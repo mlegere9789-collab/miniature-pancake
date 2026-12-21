@@ -1,0 +1,306 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesLogNArbitraryBase"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows2.cpp:82-98"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows2.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq6NodesLogNArbitraryBase": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesLogNArbitraryBase"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 89,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double x = c.Num(0), b = c.Num(1);",
+   "mutated": "      const double x = c.Num(0), b = c.Num(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [1, 1, 1, 1, 1, 1]",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 89,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double x = c.Num(0), b = c.Num(1);",
+   "mutated": "      const double x = c.Num(0), b = c.Num(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got []",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 90,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(x > 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "mutated": "      if (!(x >= 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N flags an error and emits nothing for value 0",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 90,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(x > 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "mutated": "      if (!(x > 1)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [3, 3, 4, -3, 1, 1]",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(b > 0) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "mutated": "      if (!(b > 1) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [3, 3, 4, 0, 1, 1]",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(b > 0) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "mutated": "      if (!(b > 0) || b == -1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N flags an error and emits nothing for base 1",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::log(x) / std::log(b)));",
+   "mutated": "      c.Out(1, Value::Number(std::log(x) / std::log(b)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got []",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::log(x) / std::log(b)));",
+   "mutated": "      c.Out(0, Value::Number(std::log(x) * std::log(b)));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [1.44135904175, 15.9056943314, 4.82779584325, -1.44135904175, 0, 1, 2.59029039398]",
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 32.2,
+  "per_mutant_wall": 4.0,
+  "per_mutant_worker_mean": 4.0,
+  "build_mean": 4.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 89,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const double x = c.Num(0), b = c.Num(1);",
+   "mutated": "      const double x = c.Num(0), b = c.Num(0);",
+   "build_seconds": 4.79,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [1, 1, 1, 1, 1, 1]",
+   "test_seconds": 0.01,
+   "seconds": 4.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 89,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double x = c.Num(0), b = c.Num(1);",
+   "mutated": "      const double x = c.Num(0), b = c.Num(-1);",
+   "build_seconds": 3.38,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got []",
+   "test_seconds": 0.01,
+   "seconds": 3.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 90,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(x > 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "mutated": "      if (!(x >= 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "build_seconds": 4.06,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N flags an error and emits nothing for value 0",
+   "test_seconds": 0.01,
+   "seconds": 4.08
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 90,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!(x > 0)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "mutated": "      if (!(x > 1)) { c.Fail(\"Log N needs a positive value\"); return; }",
+   "build_seconds": 3.39,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [3, 3, 4, -3, 1, 1]",
+   "test_seconds": 0.01,
+   "seconds": 3.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!(b > 0) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "mutated": "      if (!(b > 1) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "build_seconds": 3.54,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [3, 3, 4, 0, 1, 1]",
+   "test_seconds": 0.01,
+   "seconds": 3.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (!(b > 0) || b == 1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "mutated": "      if (!(b > 0) || b == -1) { c.Fail(\"Log N needs a positive base other than 1\"); return; }",
+   "build_seconds": 3.47,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N flags an error and emits nothing for base 1",
+   "test_seconds": 0.01,
+   "seconds": 3.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(std::log(x) / std::log(b)));",
+   "mutated": "      c.Out(1, Value::Number(std::log(x) / std::log(b)));",
+   "build_seconds": 4.25,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got []",
+   "test_seconds": 0.01,
+   "seconds": 4.29
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "      c.Out(0, Value::Number(std::log(x) / std::log(b)));",
+   "mutated": "      c.Out(0, Value::Number(std::log(x) * std::log(b)));",
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq6NodesLogNArbitraryBase",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Log N [solved]: logs [3, 3, 4, -3, 0, 1, 1] got [1.44135904175, 15.9056943314, 4.82779584325, -1.44135904175, 0, 1, 2.59029039398]",
+   "test_seconds": 0.01,
+   "seconds": 5.09
+  }
+ ]
+}

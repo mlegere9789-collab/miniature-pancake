@@ -1,0 +1,344 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesShiftPathsAddsOffset"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:374-393"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 12,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq6NodesShiftPathsAddsOffset": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesShiftPathsAddsOffset"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 380,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {2}[2]",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 381,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t) return;",
+   "mutated": "      if (t) return;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 382,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long off = c.Int(1);",
+   "mutated": "      const long long off = c.Int(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 382,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long off = c.Int(1);",
+   "mutated": "      const long long off = c.Int(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 386,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          const long long v = static_cast<long long>(idx) + off;",
+   "mutated": "          const long long v = static_cast<long long>(idx) - off;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 387,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          if (v < 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "mutated": "          if (v > 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 387,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          if (v < 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "mutated": "          if (v < 1 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Offset 0 leaves the tree as it was",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 388,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          idx = static_cast<int>(v);",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 390,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (const Value& v : b.items) EmitAt(c, 0, p, v);",
+   "mutated": "        for (const Value& v : b.items) EmitAt(c, 1, p, v);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 101.7,
+  "per_mutant_wall": 11.3,
+  "per_mutant_worker_mean": 11.3,
+  "build_mean": 11.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 380,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "build_seconds": 11.63,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {2}[2]",
+   "test_seconds": 0.01,
+   "seconds": 11.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 381,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!t) return;",
+   "mutated": "      if (t) return;",
+   "build_seconds": 10.88,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "test_seconds": 0.01,
+   "seconds": 10.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 382,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const long long off = c.Int(1);",
+   "mutated": "      const long long off = c.Int(2);",
+   "build_seconds": 10.37,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "test_seconds": 0.01,
+   "seconds": 10.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 382,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const long long off = c.Int(1);",
+   "mutated": "      const long long off = c.Int(-1);",
+   "build_seconds": 10.87,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "test_seconds": 0.01,
+   "seconds": 10.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 386,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "          const long long v = static_cast<long long>(idx) + off;",
+   "mutated": "          const long long v = static_cast<long long>(idx) - off;",
+   "build_seconds": 11.78,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "test_seconds": 0.01,
+   "seconds": 11.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 387,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "          if (v < 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "mutated": "          if (v > 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "build_seconds": 11.63,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "test_seconds": 0.02,
+   "seconds": 11.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 387,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "          if (v < 0 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "mutated": "          if (v < 1 || v > 2000000000LL) { c.Fail(\"The shift moves a path index below 0\"); return; }",
+   "build_seconds": 11.36,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Offset 0 leaves the tree as it was",
+   "test_seconds": 0.01,
+   "seconds": 11.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 388,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          idx = static_cast<int>(v);",
+   "mutated": "          ;",
+   "build_seconds": 10.44,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]: {0}[a];{0;1}[b,c];{2;0;5}[d]",
+   "test_seconds": 0.01,
+   "seconds": 10.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 390,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        for (const Value& v : b.items) EmitAt(c, 0, p, v);",
+   "mutated": "        for (const Value& v : b.items) EmitAt(c, 1, p, v);",
+   "build_seconds": 12.45,
+   "killed_by": "extra::Sq6NodesShiftPathsAddsOffset",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Shift Paths +2 [solved]:",
+   "test_seconds": 0.01,
+   "seconds": 12.48
+  }
+ ]
+}
