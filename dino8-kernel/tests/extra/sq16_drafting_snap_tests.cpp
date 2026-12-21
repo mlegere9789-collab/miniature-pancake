@@ -50,7 +50,7 @@ void CheckKeywordTable(const char* row) {
     all = all && Parses(full, e.bit) && Parses(three, e.bit) && Parses(Lower(full), e.bit) && Parses("  " + three + " ", e.bit) && Refused(full.substr(0, 2)) && Refused(full + "S") && Refused(three.substr(0, 2) + "Z");
   }
   d8test::Check(all, (std::string(row) + ": all thirteen snap keywords: full, three letters, any case, spaces; two letters, a longer word and a wrong word refused").c_str());
-  d8test::Check(Parses("QUI", 0, true) && Parses("NONE", 0, false, true) && Parses("non", 0, false, true) && Refused("NONE,MID") && Refused("MID,NONE") && Refused(""), (std::string(row) + ": QUI is Quick, NONE stands alone").c_str());
+  d8test::Check(Parses("QUI", 0, true) && Parses("NONE", 0, false, true) && Parses("non", 0, false, true) && Refused("NONE,MID") && Refused("MID,NONE") && Refused("NONE,NONE") && Refused("NONE,") && Refused(""), (std::string(row) + ": QUI is Quick, NONE stands alone").c_str());
 }
 
 // D8-AUTOCAD-CENSUS-1333: "Dino 8 provides the Object snap keyword NOD drafting aid: typed keyword for node."
@@ -103,15 +103,17 @@ D8_EXTRA_TEST(Sq16OsnapKeywordApp) {
   SnapScene s;
   s.segs3 = {{0, 0, 0, 10, 10, 5}, {0, 10, 3, 10, 0, 3}};
   d8test::Check(Hits("APP", s, {5.2, 4.9}, 1, 5, 5) && Misses("APP", s, {5.2, 4.9}, 0.2) && Hits("APP", s, {5.2, 4.9}, 0.22, 5, 5), "A and B cross in the view at (5,5): found with aperture 1 and 0.22, not with 0.2");
-  SnapScene ext;
+  SnapScene ext, ext2;
   ext.segs3 = {{0, 0, 0, 2, 2, 0}, {0, 10, 0, 10, 0, 0}};
-  d8test::Check(Misses("APP", ext, {4, 4}, 3), "the lines cross beyond the end of one segment: no apparent intersection");
+  ext2.segs3 = {{0, 10, 0, 10, 0, 0}, {0, 0, 0, 2, 2, 0}};
+  d8test::Check(Misses("APP", ext, {4, 4}, 3) && Misses("APP", ext2, {4, 4}, 3) && Misses("QUI,APP", ext, {4, 4}, 3) && Misses("QUI,APP", ext2, {4, 4}, 3),
+                "the lines cross beyond the end of one segment (either of the two): no apparent intersection, with Quick too");
   SnapScene par;
   par.segs3 = {{0, 0, 0, 10, 0, 0}, {0, 1, 5, 10, 1, 5}};
-  d8test::Check(Misses("APP", par, {5, 0.5}, 2), "parallel in the view: nothing");
+  d8test::Check(Misses("APP", par, {5, 0.5}, 2) && Misses("QUI,APP", par, {5, 0.5}, 2), "parallel in the view: nothing");
   SnapScene col;
   col.segs3 = {{0, 0, 0, 10, 0, 0}, {3, 0, 1, 8, 0, 2}};
-  d8test::Check(Misses("APP", col, {5, 0}, 2), "on one line in the view: nothing");
+  d8test::Check(Misses("APP", col, {5, 0}, 2) && Misses("QUI,APP", col, {5, 0}, 2), "on one line in the view: nothing");
   SnapScene ends;
   ends.segs3 = {{0, 0, 0, 4, 4, 0}, {4, 4, 9, 8, 0, 9}};
   d8test::Check(Hits("APP", ends, {4.1, 3.9}, 0.5, 4, 4), "meeting at their ends in the view: (4,4)");
