@@ -136,4 +136,20 @@ bool EncodeTiff(int width, int height, const std::vector<unsigned char>& rgb, st
 bool DecodeTiff(const std::vector<unsigned char>& data, Image& out, std::string& error);
 bool LoadImageTiff(const std::string& path, Image& out, std::string& error);
 
+// JPEG (ITU-T T.81 baseline sequential DCT, JFIF 1.01, 8 bit, three components Y Cb Cr without chroma subsampling). EncodeJpeg writes an RGB buffer (top-down rows, 3
+// bytes per pixel): colour conversion by the JFIF equations, a floating point 8 x 8 forward DCT, quantisation with the Annex K.1 and K.2 tables scaled by `quality` (1 =
+// smallest file, 100 = finest; a value outside 1..100 is clamped) by the usual rule: scale = 5000 / q below 50, 200 - 2 q from 50, entry = clamp((base * scale + 50) / 100,
+// 1, 255), and the Annex K.3 to K.6 Huffman tables. Sizes that are not a multiple of 8 repeat the last row and column into the last blocks. A width or height of 0 or above
+// 65535, or a buffer shorter than width * height * 3, is refused.
+bool EncodeJpeg(int width, int height, const std::vector<unsigned char>& rgb, int quality, std::vector<unsigned char>& out, std::string& error);
+
+// The image file formats of the render export.
+enum class ImageFileFormat { Png, Jpeg, Tga, Exr };
+// Saves a render as PNG, JPEG, TGA or OpenEXR. `linearRgb` holds width * height * 3 floats (top-down rows) of display-referred scene-linear Rec.709 RGB. The 8-bit
+// formats store the sRGB encoding (IEC 61966-2-1) of each channel clamped to [0, 1], rounded to the nearest of 255 codes (NaN counts as 0); EXR stores the linear
+// values as 32-bit floats, unclamped above (a value may exceed 1) and with a negative value stored as 0 (as SaveImageExr does). `jpegQuality` (1..100) is used by JPEG only. Written like SaveImageExr: a failure leaves an existing file intact.
+bool SaveImageAs(const std::string& path, ImageFileFormat format, int width, int height, const std::vector<float>& linearRgb, int jpegQuality, std::string& error);
+// The 8-bit sRGB code of a scene-linear channel value (the conversion SaveImageAs applies).
+int LinearToSrgbCode(float linear);
+
 }  // namespace dino8::app
