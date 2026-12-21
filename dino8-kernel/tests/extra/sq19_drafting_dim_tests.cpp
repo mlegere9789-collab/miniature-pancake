@@ -29,7 +29,7 @@ bool NearP(P2 p, double x, double y) { return Near(p.x, x) && Near(p.y, y); }
 //   12 in = 1 ft 0 in:  0 "1'",    1 "1'-0\"",   2 "1'",      3 "1'-0\""
 // A fraction is not "precisely zero": 36.5 in with 1 place (halves) is 3 ft 0 1/2 in, "3'-0 1/2\"" in every mode; 41.5 is "3'-5 1/2\""; 0.5 in is "0 1/2\"" in mode 0 and "0'-0 1/2\"" in mode 1;
 // 6.25 in with 4 places is 6 4/16 = "6 1/4\"" (reduced). Rounding to the place can carry: 11.99 in with 2 places (quarters) is 47.96 quarters, 48, so 12 in, "1'" and in mode 1 "1'-0\"".
-// Negative: -41 in is "-3'-5\"", -36 in mode 0 is "-3'"; -0.0001 in rounds to zero and has no sign: "0". Places 0: 41.4 in is "3'-5\""; places are cut to 0 to 8 (1/256 in is "0 1/256\"" with 9 or 12 places).
+// Negative: -41 in is "-3'-5\"", -36 in mode 0 is "-3'"; -0.0001 in rounds to zero and has no sign: "0". Fractions are reduced (41.375 in is 3'-5 3/8\", 5.1875 in is 5 3/16\"); engineering decimals keep the zeros in front of a small fraction (5.05 in with 2 places is 5.05\"). Places 0: 41.4 in is "3'-5\""; places are cut to 0 to 8 (1/256 in is "0 1/256\"" with 9 or 12 places).
 // Engineering, decimal inches: 41.5 in with 2 places is "3'-5.50\""; 36 in is "3'" (0) and "3'-0.00\"" (1); 5.123 in is "5.12\"" (0) and "0'-5.12\"" (1); 11.999 in rounds to 1200 hundredths, 12.00 in, "1'" and
 // "1'-0.00\"" in mode 1; 0.004 in is zero: "0" and "0'-0.00\"" in mode 1. With DIMDSEP "," 41.5 in is "3'-5,50\"". Through the dimension: 3 units times the length factor 12 is 36 in, and the
 // bits 4 and 8 (which belong to decimal units) do not change feet and inches: DIMZIN 8 acts as 0, 9 as 1, 15 as 3; decimal units are not changed by the low bits (0.5 with 4 places is "0.5000" for DIMZIN 3).
@@ -68,6 +68,11 @@ D8_EXTRA_TEST(Sq19DimzinFeetInchZeroSuppression) {
     }
   d8test::Check(FeetInchText(41.5, 3, 2, 0, ",") == "3'-5,50\"", "engineering with DIMDSEP comma: 3'-5,50\"");
   d8test::Check(FeetInchText(41.4, 3, 0, 0) == "3'-5\"", "engineering with no places: 3'-5\"");
+  // Fractions that need reducing: 41.375 in is 662 sixteenths, 3 ft 5 in and 6/16 = 3/8; 5.1875 in is 83 sixteenths, 5 in and 3/16 (3 and 16 have no common factor); with 3 places (eighths) 41.375 is 331 eighths, 3/8.
+  d8test::Check(FeetInchText(41.375, 4, 4, 0) == "3'-5 3/8\"" && FeetInchText(5.1875, 4, 4, 0) == "5 3/16\"" && FeetInchText(41.375, 4, 3, 0) == "3'-5 3/8\"" && FeetInchText(5.3125, 4, 4, 0) == "5 5/16\"",
+                "architectural fractions are reduced: 3/8, 3/16, 5/16");
+  // Engineering decimals: the places are all shown, with the zeros in front of a small fraction kept: 5.05 with 2 places, 41.001 with 3, 41.5 with 1.
+  d8test::Check(FeetInchText(5.05, 3, 2, 0) == "5.05\"" && FeetInchText(41.001, 3, 3, 0) == "3'-5.001\"" && FeetInchText(41.5, 3, 1, 0) == "3'-5.5\"" && FeetInchText(41.05, 3, 2, 0) == "3'-5.05\"", "engineering decimals keep their zeros: 5.05, 3'-5.001, 3'-5.5");
   // The places are cut to 0 to 8: 1/256 in with 9 or 12 places is 8 places (denominator 256); -3 places is 0; engineering 41.123456789 in with 12 places is 8 decimals: 5.12345679.
   d8test::Check(FeetInchText(0.00390625, 4, 9, 0) == "0 1/256\"" && FeetInchText(0.00390625, 4, 12, 0) == "0 1/256\"" && FeetInchText(41.4, 4, -3, 0) == "3'-5\"", "architectural places cut to 0 to 8");
   d8test::Check(FeetInchText(41.123456789, 3, 12, 0) == "3'-5.12345679\"" && FeetInchText(41.4, 3, -2, 0) == "3'-5\"", "engineering places cut to 0 to 8");
