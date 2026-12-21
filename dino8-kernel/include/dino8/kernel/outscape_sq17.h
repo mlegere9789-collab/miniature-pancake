@@ -152,8 +152,9 @@ inline Rgb3 ShadeLobesWithMultipliers(const BrdfLobes& lobes, const LightMultipl
 // An equirectangular environment of w x h luminance values (row-major, top row first; the pixel directions of EquirectPixelDirection). A
 // positive sun threshold caps every pixel at the threshold and moves the excess into one sun light: sunIrradiance is the sum over the pixels of
 // the excess times the solid angle of the pixel, sunDirection the unit direction of the excess-weighted sum of the pixel directions. A threshold
-// that is not positive (or not finite) switches the extraction off and leaves the map unchanged. A size that does not match the data gives an
-// empty result. The solid angle of a pixel row is the band 2 pi / w (sin(lat_top) - sin(lat_bottom)).
+// that is not positive (or not finite) switches the extraction off and leaves the map unchanged. Excesses that cancel in direction (the weighted
+// direction sum is below 1e-9 of the irradiance, as for two opposite pixels of equal excess) give the irradiance but no direction: hasSun stays false.
+// A size that does not match the data gives an empty result. The solid angle of a pixel row is the band 2 pi / w (sin(lat_top) - sin(lat_bottom)).
 struct SunExtraction {
   std::vector<double> clamped;
   double sunIrradiance = 0.0;
@@ -186,7 +187,7 @@ inline SunExtraction ExtractSunFromEnvironment(const std::vector<double>& lum, i
     }
   }
   const double n = std::sqrt(sx * sx + sy * sy + sz * sz);
-  if (out.sunIrradiance > 0.0 && n > 0.0) {
+  if (out.sunIrradiance > 0.0 && n > 1e-9 * out.sunIrradiance) {  // pixels that cancel in direction (opposite, equal excess) leave no direction to report
     out.hasSun = true;
     out.sunDirection = {sx / n, sy / n, sz / n};
   }
