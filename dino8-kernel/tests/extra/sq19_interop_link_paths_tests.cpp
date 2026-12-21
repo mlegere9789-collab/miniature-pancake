@@ -307,6 +307,20 @@ D8_EXTRA_TEST(Sq19InteropLinkRepairSearch) {
   Check(r.status == LinkStatus::Missing && r.relative == "old/team", "repair: a negative depth looks at nothing either");
   // a list: each link on its own, in order
   const std::vector<LinkRepair> list = RepairLinkPaths(host, {"keep/inplace.txt", "a/libs/wood", "gone/nothing.txt", "wood"}, R, 8);
+  // symbolic links to folders are not followed: a file that is only reachable through one is not found
+  {
+    const std::string outside = TempRoot("outside");
+    Touch(outside + "/real/hidden/only_here.bin");
+    std::error_code lec;
+    fs::create_directory_symlink(outside + "/real", R + "/via_link", lec);
+    Check(!lec && fs::exists(R + "/via_link/hidden/only_here.bin"), "repair: the symbolic link test folder is set up (the file exists through the link)");
+    r = RepairLinkPath(host, "old/only_here.bin", R, 8);
+    Check(r.status == LinkStatus::Missing && r.candidates.empty(), "repair: a file reachable only through a symbolic link is not found");
+    r = RepairLinkPath(host, "old/only_here.bin", outside, 8);
+    Check(r.status == LinkStatus::Moved && r.candidates.size() == 1, "repair: the same file is found when the real folder is the search root (negative control)");
+    fs::remove(R + "/via_link", lec);
+    fs::remove_all(outside, lec);
+  }
   // a candidate on another root than the host has no relative path: listed, but Missing
   r = RepairLinkPath("D:/work/main.d8", "libs/wood", R, 8);
   Check(r.status == LinkStatus::Ambiguous && r.candidates.size() == 2, "repair: a drive-letter host with two candidates is ambiguous");
