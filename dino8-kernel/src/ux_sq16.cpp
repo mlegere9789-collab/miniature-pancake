@@ -475,7 +475,7 @@ std::string ScreenCalibration::ToText() const {
 
 bool ScreenCalibration::FromText(const std::string& text, ScreenCalibration& out) {
   std::string v;
-  double d = 0;
+  double d{};
   if (!OneValue(text, "screen_pixels_per_inch", v) || !ReadNumber(v, d) || !(d > 0.0)) return false;
   out.ppi_ = d;
   return true;

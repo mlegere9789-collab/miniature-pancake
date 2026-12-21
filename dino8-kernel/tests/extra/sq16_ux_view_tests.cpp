@@ -280,6 +280,9 @@ D8_EXTRA_TEST(Sq16UxScreenCalibrationOneToOne) {
   d8test::Check(c && Near(c->PixelsPerInch(), 100.0, 1e-9), "800 x 600 pixels on a 10 inch diagonal is 100 pixels per inch");
   c = ScreenCalibration::FromDiagonal(1600, 1200, 40.0);
   d8test::Check(c && Near(c->PixelsPerInch(), 50.0, 1e-9), "1600 x 1200 pixels on a 40 inch diagonal is 50 pixels per inch");
+  c = ScreenCalibration::FromDiagonal(1, 1, 2.0);
+  d8test::Check(c && Near(c->PixelsPerInch(), std::sqrt(2.0) / 2.0, 1e-12), "a screen of 1 x 1 pixel on a 2 inch diagonal is allowed: sqrt 2 / 2 pixels per inch");
+  d8test::Check(!ScreenCalibration::FromDiagonal(1, 0, 2.0) && !ScreenCalibration::FromDiagonal(0, 1, 2.0), "a side of 0 pixels is refused even when the other side is 1");
   d8test::Check(!ScreenCalibration::FromMeasurement(0, 10) && !ScreenCalibration::FromMeasurement(10, 0) && !ScreenCalibration::FromMeasurement(-1, 10) && !ScreenCalibration::FromMeasurement(10, -1) &&
                     !ScreenCalibration::FromMeasurement(kNaN, 10) && !ScreenCalibration::FromMeasurement(10, kInf) && !ScreenCalibration::FromMeasurement(kInf, 10), "a length of 0 or less, or one that is not finite: refused");
   d8test::Check(!ScreenCalibration::FromDiagonal(0, 600, 10) && !ScreenCalibration::FromDiagonal(800, 0, 10) && !ScreenCalibration::FromDiagonal(-800, 600, 10) && !ScreenCalibration::FromDiagonal(800, 600, 0) &&
@@ -318,7 +321,7 @@ D8_EXTRA_TEST(Sq16UxScreenCalibrationOneToOne) {
   d8test::Check(ScreenCalibration::FromText(odd.ToText(), odd_back) && odd_back.PixelsPerInch() == odd.PixelsPerInch(), "a value that is not round reads back exactly");
   ScreenCalibration keep = *ScreenCalibration::FromDiagonal(800, 600, 10.0);
   d8test::Check(!ScreenCalibration::FromText("screen_pixels_per_inch=0\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=-96\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=abc\n", keep) &&
-                    !ScreenCalibration::FromText("", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=nan\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=96\nscreen_pixels_per_inch=97\n", keep) && keep.PixelsPerInch() == 100.0,
+                    !ScreenCalibration::FromText("", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=nan\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=0x60\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=inf\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=96\nscreen_pixels_per_inch=97\n", keep) && keep.PixelsPerInch() == 100.0,
                 "0, a negative number, text, nan, no line or a repeated line is refused and the target keeps 100");
 }
 
