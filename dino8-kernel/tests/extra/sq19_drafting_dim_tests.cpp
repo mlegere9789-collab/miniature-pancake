@@ -207,7 +207,7 @@ D8_EXTRA_TEST(Sq19DimtmoveMovedTextBehaviour) {
 // D8-AUTOCAD-CENSUS-1012: "Dino 8 provides the Text placement when not in default position dimension style setting: beside dimension line or over with leader."
 // The setting is the value of DIMTMOVE: 0 "beside the dimension line" (the text keeps its place on the line, which moves with it), 1 "over the dimension line, with leader", 2 over it without a leader. The
 // setting is entered as text too ("1"). By hand on a vertical dimension (0,0) to (0,10) with offset 1 (left of up is -x, so the line is x = -1 and the text starts at (-1,5)): to (-4,3) mode 0 gives offset
-// 4 (the line x = -4), no leader; mode 1 leader from (-1,3) to (-4,3), line x = -1; mode 2 none. A slanted dimension (0,0)-(3,4), length 5, direction (0.6,0.8), left normal (-0.8,0.6), offset 5: the line runs
+// 4 (the line x = -4), no leader; mode 1 leader from (-1,3) to (-4,3), line x = -1; mode 2 none; to (-4,-3), before the start of the line, mode 1 starts the leader at the start of the line (-1,0); to (-1,3) or the default point (-1,5), on the line, there is no leader; 5, 3 and -1 are not settings. A slanted dimension (0,0)-(3,4), length 5, direction (0.6,0.8), left normal (-0.8,0.6), offset 5: the line runs
 // from (-4,3) to (-1,7) and the text starts at (-2.5,5). Moved to (0,10): mode 0 offset 0*(-0.8)+10*0.6 = 6; mode 1 the nearest point is the end (-1,7) (the foot would be 8 along, past the length 5), leader
 // (-1,7) to (0,10); moved to (-3,8): foot 4.6 along, (-4+2.76, 3+3.68) = (-1.24,6.68), leader to (-3,8), the offset in mode 0 is (-3)(-0.8)+8(0.6) = 7.2.
 D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
@@ -234,7 +234,13 @@ D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
   d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1.24, 6.68) && NearP(r.leader_to, -3, 8), "slanted, mode 1 to (-3,8): leader from (-1.24,6.68)");
   r = MoveDimensionText(d, 0, {-3, 8});
   d8test::Check(r.ok && Near(r.offset, 7.2), "slanted, mode 0 to (-3,8): offset 7.2");
-  d8test::Check(!MoveDimensionText(d, 5, {-3, 8}).ok, "a value that is not a setting is refused");
+  d8test::Check(!MoveDimensionText(d, 5, {-3, 8}).ok && !MoveDimensionText(v, 3, {-4, 3}).ok && !MoveDimensionText(v, -1, {-4, 3}).ok, "a value that is not a setting (5, 3, -1) is refused");
+  r = MoveDimensionText(v, 1, {-4, -3});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1, 0) && NearP(r.leader_to, -4, -3), "over with a leader, text before the start of the line: the leader starts at the start (-1,0)");
+  r = MoveDimensionText(v, 1, {-1, 3});
+  d8test::Check(r.ok && !r.leader && NearP(r.text, -1, 3), "over with a leader, text moved along the line: no leader");
+  r = MoveDimensionText(v, 1, {-1, 5});
+  d8test::Check(r.ok && !r.leader, "text put back at the default point: no leader");
 }
 
 // D8-REVIT-CENSUS-0388: "Dino 8 provides Reset Dimension Text Position, which restores default text position of a dimension."

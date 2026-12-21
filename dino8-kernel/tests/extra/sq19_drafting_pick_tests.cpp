@@ -69,7 +69,7 @@ D8_EXTRA_TEST(Sq19ObjectTrackOrthogonalOnly) {
 // Objects: 1 the segment (0,0)-(10,0), 2 the segment (5,-5)-(5,5), 3 the circle of radius 3 about (5,0). Pick (5,0.2), aperture 0.5: object 1 is 0.2 away, object 2 is 0 away, the circle 2.8 away: hits 1 and 2.
 // Pick (8,0): object 1 is 0 away, object 2 is 3 away, the circle |3 - 3| = 0 away: hits 1 and 3. Pick (5,0.5) aperture 0.5: object 1 exactly 0.5 away is included (inclusive), object 2 included, the circle
 // 2.5 away is not: hits 1 and 2. Pick (5,0.6): object 1 is 0.6 away, outside: only object 2 is a hit and with a single hit no badge and no list are shown whatever SELECTIONCYCLING is. Pick (20,20): no hit.
-// A pick at the end of segment 1 beyond it, (11,0), aperture 0.5: 1 away from the segment's end: not a hit. The hits keep the order of the drawing's list: with the objects listed 3,2,1 the pick (5,0.2) hits
+// A pick at the end of segment 1 beyond it, (11,0), aperture 0.5: 1 away from the segment's end: not a hit; the same before its start, (-2,0.1): 2.0025 from the start, not a hit (the segment does not extend). The hits keep the order of the drawing's list: with the objects listed 3,2,1 the pick (5,0.2) hits
 // 2, 1 in that order. SELECTIONCYCLING 0: hits found, no badge, no list; 1: badge, no list; 2: badge and list.
 D8_EXTRA_TEST(Sq19SelectionCyclingListOfOverlappingObjects) {
   sv::Store s(false);
@@ -93,6 +93,8 @@ D8_EXTRA_TEST(Sq19SelectionCyclingListOfOverlappingObjects) {
   d8test::Check(r.hits.empty() && !r.list, "nothing under (20,20)");
   r = SelectionCycling(s, objs, {11, 0}, 0.5);
   d8test::Check(r.hits.empty(), "beyond the end of the segment, 1 away: not a hit");
+  r = SelectionCycling(s, objs, {-2, 0.1}, 0.5);
+  d8test::Check(r.hits.empty(), "before the start of segment 1, 2 away, 0.1 off its extended line: not a hit");
   const std::vector<PickObject> rev = {objs[2], objs[1], objs[0]};
   r = SelectionCycling(s, rev, {5, 0.2}, 0.5);
   d8test::Check(r.hits == std::vector<int>({2, 1}), "the hits keep the order of the drawing's list: 2, 1");

@@ -62,11 +62,12 @@ D8_EXTRA_TEST(Sq19PolardistPolarSnapDistance) {
   d8test::Check(!PolarSnapPoint(s, true, {0, 0}, {7.3, 3}, 5, out, ang), "outside the play of the polar direction: not tracked");
   d8test::Check(s.SetNumber("POLARDIST", -1) == sv::Res::OutOfRange && s.Num("POLARDIST") == 1, "-1 is refused and the value stays");
   d8test::Check(s.SetNumber("POLARDIST", 0.25) == sv::Res::Ok && s.SetText("POLARDIST", "abc") == sv::Res::BadType && s.Num("POLARDIST") == 0.25, "a fraction is accepted, text is not");
+  d8test::Check(s.SetNumber("POLARDIST", 0) == sv::Res::Ok && s.Num("POLARDIST") == 0 && PolarSnapPoint(s, true, {0, 0}, {7.3, 0}, 5, out, ang) && Near(out.x, 7.3), "0 is accepted again and means no step");
 }
 
 // D8-AUTOCAD-CENSUS-0377: "Dino 8 provides the GRIPCOLOR system variable, which holds or controls: colour of unselected grips."
 // GRIPCOLOR is a colour index 1 to 255, 150 at the start in both unit systems; 0, 256 and 7.5 are refused. A grip that is not selected is drawn in that colour whatever GRIPHOT says (GRIPHOT starts at 12);
-// a selected grip is not drawn in it. By hand: at the start unselected 150 and selected 12; GRIPCOLOR 7 gives unselected 7 and selected still 12; 1 and 255 are the ends of the range.
+// a selected grip is not drawn in it. Neither colour is part of the drawing text. By hand: at the start unselected 150 and selected 12; GRIPCOLOR 7 gives unselected 7 and selected still 12; 1 and 255 are the ends of the range.
 D8_EXTRA_TEST(Sq19GripcolorUnselectedGripColour) {
   sv::Store s(false), m(true);
   d8test::Check(s.Num("GRIPCOLOR") == 150 && m.Num("GRIPCOLOR") == 150, "GRIPCOLOR is 150 at the start, imperial and metric");
@@ -76,10 +77,11 @@ D8_EXTRA_TEST(Sq19GripcolorUnselectedGripColour) {
   d8test::Check(s.SetNumber("GRIPCOLOR", 0) == sv::Res::OutOfRange && s.SetNumber("GRIPCOLOR", 256) == sv::Res::OutOfRange && s.SetText("GRIPCOLOR", "7.5") == sv::Res::BadType && s.Num("GRIPCOLOR") == 255,
                 "0, 256 and 7.5 are refused and the value stays");
   d8test::Check(s.SetNumber("GRIPHOT", 40) == sv::Res::Ok && GripColorIndex(s, false) == 255, "GRIPHOT does not change the unselected colour");
+  d8test::Check(s.SaveDrawing().find("GRIPCOLOR") == std::string::npos, "the colour is not written into the drawing text");
 }
 
 // D8-AUTOCAD-CENSUS-0380: "Dino 8 provides the GRIPHOT system variable, which holds or controls: colour of selected grips."
-// GRIPHOT is a colour index 1 to 255, 12 at the start in both unit systems; 0, 256 and 12.5 are refused. A selected grip is drawn in that colour whatever GRIPCOLOR says (GRIPCOLOR starts at 150). By hand: at
+// GRIPHOT is a colour index 1 to 255, 12 at the start in both unit systems; 0, 256 and 12.5 are refused. A selected grip is drawn in that colour whatever GRIPCOLOR says (GRIPCOLOR starts at 150). Neither colour is part of the drawing text. By hand: at
 // the start selected 12, unselected 150; GRIPHOT 33 gives selected 33 and unselected still 150; 1 and 255 are the ends of the range; GRIPCOLOR 40 leaves the selected colour at 255 after GRIPHOT 255.
 D8_EXTRA_TEST(Sq19GriphotSelectedGripColour) {
   sv::Store s(false), m(true);
@@ -90,6 +92,7 @@ D8_EXTRA_TEST(Sq19GriphotSelectedGripColour) {
   d8test::Check(s.SetNumber("GRIPHOT", 0) == sv::Res::OutOfRange && s.SetNumber("GRIPHOT", 256) == sv::Res::OutOfRange && s.SetText("GRIPHOT", "12.5") == sv::Res::BadType && s.Num("GRIPHOT") == 255,
                 "0, 256 and 12.5 are refused and the value stays");
   d8test::Check(s.SetNumber("GRIPCOLOR", 40) == sv::Res::Ok && GripColorIndex(s, true) == 255 && GripColorIndex(s, false) == 40, "GRIPCOLOR does not change the selected colour");
+  d8test::Check(s.SaveDrawing().find("GRIPHOT") == std::string::npos, "the colour is not written into the drawing text");
 }
 
 // D8-AUTOCAD-CENSUS-0477: "Dino 8 provides the PEDITACCEPT system variable, which holds or controls: suppresses the prompt to convert objects into polylines."

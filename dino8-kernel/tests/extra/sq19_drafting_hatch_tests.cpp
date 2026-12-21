@@ -29,7 +29,7 @@ bool HasSeg(const std::vector<HatchSeg>& s, double ax, double ay, double bx, dou
 // segments, 1.25 long. DIAG "45,0,0,0,1" on the square (0,0)-(3,3) (lines through its corners): the line k is y - x = k sqrt 2 and its chord is (3 - |k| sqrt 2) sqrt 2 long for k = 0, +-1, +-2: the
 // length is sqrt 2 (3 + 2 (3 - sqrt 2) + 2 (3 - 2 sqrt 2)) = 15 sqrt 2 - 12 = 9.2132, five segments. GRID "0,0,0,0,1" and "90,0,0,0,1" (two families) on (0.5,0.5)-(2.5,2.5): horizontals y 1 and 2
 // and verticals x 1 and 2 (the lines x = -k, k = -1, -2), each 2 long: four segments, total 8. A U shape (0,0),(3,0),(3,2),(2,2),(2,1),(1,1),(1,2),(0,2) with "0,0,0.25,0,0.5" (lines y = 0.25 + 0.5k):
-// y 0.25 and 0.75 cross the full width (3 each, one segment each), y 1.25 and 1.75 cross the two arms [0,1] and [2,3] (two segments of 1 each): six segments, 10 long. Scale 2 on HORZ over R: the spacing 1,
+// y 0.25 and 0.75 cross the full width (3 each, one segment each), y 1.25 and 1.75 cross the two arms [0,1] and [2,3] (two segments of 1 each): six segments, 10 long. Scale 2 on HORZ over R: the spacing 1, (SHIFT and U at scale 2 are below)
 // the only line y = 1.0, one segment 2 long. A line along an edge is not drawn: the lines y = 0.5k on (0,0.5)-(2,1.5) are y = 0.5, 1.0 and 1.5; 0.5 and 1.5 lie on the edges, so only y = 1.0: one
 // segment. PAT text: a name is found in any case, an unknown name has no pattern, a pattern whose spacing is 0 is not loaded, and an empty boundary or a scale of 0 gives nothing.
 D8_EXTRA_TEST(Sq19CustomPatHatchFill) {
@@ -66,6 +66,12 @@ D8_EXTRA_TEST(Sq19CustomPatHatchFill) {
                 "U shape: six segments, the arms are two pieces, 10 long");
   s = HatchSegments(*Load(lib, "HORZ"), r, 2);
   d8test::Check(s.size() == 1 && HasSeg(s, 0.1, 1.0, 2.1, 1.0), "scale 2: spacing 1, the one line y = 1.0");
+  // Scale 2 scales origin, shift, spacing and dashes together: SHIFT has lines y = 1.0 k, k = 1 at y 1.0 starting its dashes (1.0 on, 0.5 off, period 1.5) at x = 0.5 + 0.2 = 0.7: [0.7,1.7] and the
+  // dash before it [-0.8,0.2] cut to [0.1,0.2] (the next one starts at 2.2, outside): two segments, 1.1 long. U has the origin y 0.25, scaled 0.5, spacing 1: the lines y = 0.5 + k, one line y = 0.5 crosses R.
+  s = HatchSegments(*Load(lib, "SHIFT"), r, 2);
+  d8test::Check(s.size() == 2 && HasSeg(s, 0.1, 1.0, 0.2, 1.0) && HasSeg(s, 0.7, 1.0, 1.7, 1.0) && Near(HatchLength(s), 1.1), "scale 2 on SHIFT: [0.1,0.2] and [0.7,1.7] on y = 1.0");
+  s = HatchSegments(*Load(lib, "U"), r, 2);
+  d8test::Check(s.size() == 1 && HasSeg(s, 0.1, 0.5, 2.1, 0.5), "scale 2 on U: the origin moves to y 0.5, one line");
   const std::vector<P2> edge{{0, 0.5}, {2, 0.5}, {2, 1.5}, {0, 1.5}};
   s = HatchSegments(*Load(lib, "HORZ"), edge);
   d8test::Check(s.size() == 1 && HasSeg(s, 0, 1.0, 2, 1.0), "lines along the edges are not drawn");
