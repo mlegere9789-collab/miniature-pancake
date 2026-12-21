@@ -6,6 +6,7 @@
 #include <cmath>
 #include <limits>
 #include <stdexcept>
+#include <string>
 
 #include "dino8/kernel/brep.h"
 #include "dino8/kernel/geom_ops.h"
@@ -25,6 +26,18 @@ bool Refused(Fn&& fn) {
   }
   return false;
 }
+
+// the message of the refusal ("" when the call is not refused)
+template <class Fn>
+std::string RefusalMessage(Fn&& fn) {
+  try {
+    fn();
+  } catch (const std::invalid_argument& e) {
+    return e.what();
+  }
+  return "";
+}
+bool Names(const std::string& message, const char* what) { return message.find(what) != std::string::npos; }
 }  // namespace
 
 D8_EXTRA_TEST(Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis) {
@@ -36,6 +49,14 @@ D8_EXTRA_TEST(Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis) 
   d8test::Check(Refused([&] { MakeParaboloid(focus, Vector3d(nan, 0, 1), 1.0, 1.0, true); }) && Refused([&] { MakeParaboloid(focus, Vector3d(inf, 0, 1), 1.0, 1.0, true); }), "a direction with a NaN or infinite component is refused");
   d8test::Check(Refused([&] { MakeParaboloid(focus, z, 0.0, 1.0, true); }) && Refused([&] { MakeParaboloid(focus, z, -1.0, 1.0, true); }) && Refused([&] { MakeParaboloid(focus, z, nan, 1.0, true); }) && Refused([&] { MakeParaboloid(focus, z, inf, 1.0, true); }), "a focal length of 0, below 0, NaN or infinite is refused");
   d8test::Check(Refused([&] { MakeParaboloid(focus, z, 1.0, 0.0, true); }) && Refused([&] { MakeParaboloid(focus, z, 1.0, -1.0, true); }) && Refused([&] { MakeParaboloid(focus, z, 1.0, nan, true); }) && Refused([&] { MakeParaboloid(focus, z, 1.0, inf, true); }), "a depth of 0, below 0, NaN or infinite is refused");
+  // the reason names what is wrong: "the direction must be a non-zero vector" for a zero or non-finite axis, the focal length and depth for a size that is not a positive finite number
+  d8test::Check(Names(RefusalMessage([&] { MakeParaboloid(focus, Vector3d(0, 0, 0), 1.0, 1.0, true); }), "a non-zero vector") && Names(RefusalMessage([&] { MakeParaboloid(focus, Vector3d(nan, 0, 1), 1.0, 1.0, true); }), "a non-zero vector") &&
+                    Names(RefusalMessage([&] { MakeParaboloid(focus, Vector3d(inf, 0, 1), 1.0, 1.0, true); }), "a non-zero vector"), "a zero, NaN or infinite axis is refused with the message that the direction must be a non-zero vector (not only the later complaint of the revolve about its axis)");
+  const char* sizes = "focal length and depth";
+  d8test::Check(Names(RefusalMessage([&] { MakeParaboloid(focus, z, 0.0, 1.0, true); }), sizes) && Names(RefusalMessage([&] { MakeParaboloid(focus, z, -1.0, 1.0, true); }), sizes) && Names(RefusalMessage([&] { MakeParaboloid(focus, z, nan, 1.0, true); }), sizes) &&
+                    Names(RefusalMessage([&] { MakeParaboloid(focus, z, inf, 1.0, true); }), sizes), "a focal length of 0, below 0, NaN or infinite is refused with a message that names the focal length and depth");
+  d8test::Check(Names(RefusalMessage([&] { MakeParaboloid(focus, z, 1.0, 0.0, true); }), sizes) && Names(RefusalMessage([&] { MakeParaboloid(focus, z, 1.0, -1.0, true); }), sizes) && Names(RefusalMessage([&] { MakeParaboloid(focus, z, 1.0, nan, true); }), sizes) &&
+                    Names(RefusalMessage([&] { MakeParaboloid(focus, z, 1.0, inf, true); }), sizes), "a depth of 0, below 0, NaN or infinite is refused with a message that names the focal length and depth");
   d8test::Check(Refused([&] { MakeParaboloid(focus, z, 1.0, 1.0, false); }) == false, "valid arguments are accepted");
   const double f = 0.75, h = 3.0, R = std::sqrt(4.0 * f * h), want = 0.5 * 3.14159265358979323846 * R * R * h;
   const Vector3d axes[] = {Vector3d(1, 0, 0), Vector3d(-1, 0, 0), Vector3d(0.8, 0.6, 0), Vector3d(0, 5, 0), Vector3d(0, 0, -2), Vector3d(0.3, -0.4, 0.5)};

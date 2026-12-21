@@ -39,6 +39,8 @@ D8_EXTRA_TEST(Sq20R2CubeLutRejectsEachDefectWithAReasonNamingIt) {
   d8test::Check(RejectedWith("TITLE unquoted\n" + head + Eight(), "TITLE"), "cube: an unquoted TITLE is rejected naming TITLE");
   d8test::Check(RejectedWith("LUT_1D_SIZE 4\n", "one-dimensional"), "cube: a LUT_1D_SIZE table is rejected as one-dimensional");
   d8test::Check(RejectedWith(head + "BLUE_SHIFT 1\n" + Eight(), "BLUE_SHIFT"), "cube: an unknown keyword is rejected and named");
+  d8test::Check(RejectedWith(head + "X 1 2 3\n" + Eight(), "unknown keyword X"), "cube: a one-letter unknown keyword is rejected and named (the first character decides that a line is a keyword)");
+  d8test::Check(RejectedWith(head + "1x 0 0\n" + Eight(), "three numbers") && !RejectedWith(head + "1x 0 0\n" + Eight(), "unknown keyword"), "cube: a line that starts with a digit is a data line, not an unknown keyword, whatever letters follow");
   d8test::Check(RejectedWith("0 0 0\n" + head + Eight(), "before LUT_3D_SIZE"), "cube: a data line before the size is rejected");
   d8test::Check(RejectedWith(head + "0 0\n" + Eight(), "three numbers"), "cube: a data line with two numbers is rejected");
   d8test::Check(RejectedWith(head + Eight() + "0 0 0\n", "8"), "cube: nine data lines for size 2 are rejected naming the expected count 8");
