@@ -414,18 +414,21 @@ D8_EXTRA_TEST(Sq19ScriptLisp0178Getcfg) {
   Run(in, "(setcfg \"AppData/ArchStuff/Sec/Param\" \"deep\")");
   ExpectStr(in, row, "(getcfg \"AppData/ArchStuff/Sec/Param\")", "deep");
   ExpectNil(in, row, "(getcfg \"AppData/ArchStuff/Sec\")");                          // the longer path does not define the shorter one
-  ExpectNil(in, row, "(getcfg \"ArchStuff/WallThk\")");
-  ExpectNil(in, row, "(getcfg \"AppData/ArchStuff\")");
-  ExpectNil(in, row, "(getcfg \"AppData\")");
-  ExpectNil(in, row, "(getcfg \"AppData//WallThk\")");
-  ExpectNil(in, row, "(getcfg \"AppData/ArchStuff/WallThk/\")");
-  ExpectNil(in, row, "(getcfg \"\")");
+  // A path that is not valid reads as nil even when a write to it was tried (setcfg refuses it): checked for each kind of invalid path.
+  const char* invalid[] = {"ArchStuff/WallThk", "AppData/ArchStuff", "AppData", "AppData//WallThk", "AppData/ArchStuff//", "AppData/ArchStuff/WallThk/", "/AppData/ArchStuff/WallThk",
+                           "AppDat/ArchStuff/WallThk", "Other/ArchStuff/WallThk", "", "AppData/"};
+  for (const char* bad : invalid) {
+    const std::string path = std::string("\"") + bad + "\"";
+    Run(in, "(setcfg " + path + " \"v\")");
+    ExpectNil(in, row, "(getcfg " + path + ")");
+  }
   ExpectNil(in, row, "(getcfg \"AppData/ArchStuff/WallThk/Extra\")");
   Run(in, "(setq p \"AppData/a/\")");
   Run(in, "(repeat 48 (setq p (strcat p \"0123456789\")))");                         // 490 characters
   Run(in, "(setcfg (strcat p \"abcdef\") \"v\")");                                  // 496 characters: valid
   ExpectStr(in, row, "(getcfg (strcat p \"abcdef\"))", "v");
-  ExpectNil(in, row, "(getcfg (strcat p \"abcdefg\"))");                           // 497 characters: not a valid path
+  Run(in, "(setcfg (strcat p \"abcdefg\") \"w\")");                                 // 497 characters: not valid, not stored
+  ExpectNil(in, row, "(getcfg (strcat p \"abcdefg\"))");
   ExpectNil(in, row, "(getcfg (strcat p \"abcde\"))");                             // 495: valid, never set
   ExpectError(in, row, "(getcfg 5)");
   ExpectError(in, row, "(getcfg nil)");
