@@ -207,15 +207,15 @@ D8_EXTRA_TEST(Sq16UxDarkThemeColours) {
   for (Surface s : all) {
     const SurfaceColours& d = dark.Colours(s);
     const SurfaceColours& l = light.Colours(s);
-    dark_bg = dark_bg && RefLum(d.background) < 0.05;                 // a dark surface: relative luminance below 0.05 (about #3F3F3F)
-    light_text = light_text && RefLum(d.text) > 0.5;                  // text clearly lighter than middle grey
+    dark_bg = dark_bg && RefLum(d.background) < 0.05 && RefLum(d.background) > 0.005;   // a dark surface: relative luminance below 0.05 (about #3F3F3F) but not black (the black surfaces are the high-contrast preset's)
+    light_text = light_text && RefLum(d.text) > 0.5 && RefLum(d.text) < 0.9;   // text clearly lighter than middle grey, not pure white
     text_ok = text_ok && RefContrast(d.text, d.background) >= 4.5;    // WCAG 2 level AA for text
     border_ok = border_ok && RefContrast(d.border, d.background) >= 3.0;
     differs = differs && (d.background != l.background);
     lighter_than_light = lighter_than_light && RefLum(l.background) > RefLum(d.background) + 0.3;
   }
-  d8test::Check(dark_bg, "every one of the 6 surfaces of the dark theme has a dark background (luminance below 0.05)");
-  d8test::Check(light_text, "and light text (luminance above 0.5)");
+  d8test::Check(dark_bg, "every one of the 6 surfaces of the dark theme has a dark but not black background (luminance between 0.005 and 0.05)");
+  d8test::Check(light_text, "and light, not pure white, text (luminance between 0.5 and 0.9)");
   d8test::Check(text_ok, "text reaches 4.5:1 on its background on every surface");
   d8test::Check(border_ok, "borders reach 3:1 on their background on every surface");
   const Theme high = Theme::FromPreset(ThemePreset::HighContrast);
