@@ -8,13 +8,13 @@
  "files": [
   "dino8-kernel/src/sq17_bim_marks.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 29,
  "candidate_mutants": 55,
  "baseline": {
   "extra::Sq17BarMarksByPartitionAndScheme": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 10,
    "status": "survived",
    "first_fail": null,
@@ -380,10 +380,10 @@
   }
  },
  "seconds": {
-  "wall_total": 58.8,
-  "per_mutant_wall": 2.4,
-  "per_mutant_worker_mean": 2.4,
-  "build_mean": 2.3,
+  "wall_total": 42.6,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 1.7,
+  "build_mean": 1.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -400,13 +400,13 @@
    "desc": "< -> <=",
    "original": "    if (s.second.start < 1) { r.error = \"a scheme must start at 1 or above\"; return r; }",
    "mutated": "    if (s.second.start <= 1) { r.error = \"a scheme must start at 1 or above\"; return r; }",
-   "build_seconds": 1.79,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
-   "test_seconds": 0.0,
-   "seconds": 1.87
+   "test_seconds": 0.01,
+   "seconds": 1.72
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -416,13 +416,13 @@
    "desc": "1 -> 0",
    "original": "    if (s.second.start < 1) { r.error = \"a scheme must start at 1 or above\"; return r; }",
    "mutated": "    if (s.second.start < 0) { r.error = \"a scheme must start at 1 or above\"; return r; }",
-   "build_seconds": 2.1,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: a scheme that starts below 1 is refused",
    "test_seconds": 0.01,
-   "seconds": 2.12
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -432,13 +432,13 @@
    "desc": "> -> >=",
    "original": "    if (!(b.diameter > 0.0) || !(b.length > 0.0)) { r.error = \"every bar needs a positive diameter and length\"; return r; }",
    "mutated": "    if (!(b.diameter >= 0.0) || !(b.length > 0.0)) { r.error = \"every bar needs a positive diameter and length\"; return r; }",
-   "build_seconds": 2.15,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: a bar with no diameter or no length is refused",
    "test_seconds": 0.01,
-   "seconds": 2.17
+   "seconds": 1.49
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -448,13 +448,13 @@
    "desc": "remove !",
    "original": "    if (!(b.diameter > 0.0) || !(b.length > 0.0)) { r.error = \"every bar needs a positive diameter and length\"; return r; }",
    "mutated": "    if (!(b.diameter > 0.0) || (b.length > 0.0)) { r.error = \"every bar needs a positive diameter and length\"; return r; }",
-   "build_seconds": 1.88,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -464,13 +464,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it != schemes.end()) sc = it->second;",
    "mutated": "    if (!(it != schemes.end())) sc = it->second;",
-   "build_seconds": 1.74,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 1.76
+   "seconds": 1.92
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -480,13 +480,13 @@
    "desc": "!= -> ==",
    "original": "    if (it != schemes.end()) sc = it->second;",
    "mutated": "    if (it == schemes.end()) sc = it->second;",
-   "build_seconds": 2.12,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.15
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -496,13 +496,13 @@
    "desc": "remove unary minus",
    "original": "    int number = -1;",
    "mutated": "    int number = 1;",
-   "build_seconds": 1.84,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 1.86
+   "seconds": 1.93
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -512,12 +512,12 @@
    "desc": "1 -> 2",
    "original": "    int number = -1;",
    "mutated": "    int number = -2;",
-   "build_seconds": 1.72,
+   "build_seconds": 1.63,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 1.75
+   "test_seconds": 0.01,
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -527,13 +527,13 @@
    "desc": "- -> +",
    "original": "      if (k.partition == b.partition && k.shape == b.shape && std::fabs(k.diameter - b.diameter) <= 1e-9 && std::fabs(k.length - b.length) <= 1e-6) {",
    "mutated": "      if (k.partition == b.partition && k.shape == b.shape && std::fabs(k.diameter - b.diameter) <= 1e-9 && std::fabs(k.length + b.length) <= 1e-6) {",
-   "build_seconds": 2.5,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.55
+   "seconds": 1.64
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -543,13 +543,13 @@
    "desc": "&& -> ||",
    "original": "      if (k.partition == b.partition && k.shape == b.shape && std::fabs(k.diameter - b.diameter) <= 1e-9 && std::fabs(k.length - b.length) <= 1e-6) {",
    "mutated": "      if (k.partition == b.partition || k.shape == b.shape && std::fabs(k.diameter - b.diameter) <= 1e-9 && std::fabs(k.length - b.length) <= 1e-6) {",
-   "build_seconds": 2.12,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.14
+   "seconds": 1.47
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -559,13 +559,13 @@
    "desc": "delete statement",
    "original": "        number = k.number;",
    "mutated": "        ;",
-   "build_seconds": 2.88,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -575,12 +575,12 @@
    "desc": "break -> continue",
    "original": "        break;",
    "mutated": "        continue;",
-   "build_seconds": 2.63,
+   "build_seconds": 1.61,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.66
+   "seconds": 1.64
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -590,12 +590,12 @@
    "desc": "< -> <=",
    "original": "    if (number < 0) {",
    "mutated": "    if (number <= 0) {",
-   "build_seconds": 2.64,
+   "build_seconds": 1.53,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 2.71
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -605,12 +605,12 @@
    "desc": "0 -> 1",
    "original": "    if (number < 0) {",
    "mutated": "    if (number < 1) {",
-   "build_seconds": 2.99,
+   "build_seconds": 1.62,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.02
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -620,13 +620,13 @@
    "desc": "+ -> -",
    "original": "      number = lu == last_used.end() ? sc.start : std::max(sc.start, lu->second + 1);",
    "mutated": "      number = lu == last_used.end() ? sc.start : std::max(sc.start, lu->second - 1);",
-   "build_seconds": 2.81,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.84
+   "seconds": 1.64
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -636,13 +636,13 @@
    "desc": "== -> !=",
    "original": "      number = lu == last_used.end() ? sc.start : std::max(sc.start, lu->second + 1);",
    "mutated": "      number = lu != last_used.end() ? sc.start : std::max(sc.start, lu->second + 1);",
-   "build_seconds": 2.94,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.96
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -652,13 +652,13 @@
    "desc": "delete statement",
    "original": "      last_used[sc.prefix] = number;",
    "mutated": "      ;",
-   "build_seconds": 2.93,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.95
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -668,13 +668,13 @@
    "desc": "delete statement",
    "original": "      kinds.push_back({b.partition, b.shape, b.diameter, b.length, number});",
    "mutated": "      ;",
-   "build_seconds": 2.33,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
-   "test_seconds": 0.01,
-   "seconds": 2.36
+   "test_seconds": 0.02,
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -684,13 +684,13 @@
    "desc": "delete statement",
    "original": "      ++r.distinct;",
    "mutated": "      ;",
-   "build_seconds": 2.6,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.62
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -700,13 +700,13 @@
    "desc": "delete statement",
    "original": "    r.numbers.push_back(number);",
    "mutated": "    ;",
-   "build_seconds": 2.55,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.58
+   "seconds": 1.44
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -716,10 +716,10 @@
    "desc": "+ -> -",
    "original": "    r.marks.push_back(sc.prefix + std::to_string(number));",
    "mutated": "    r.marks.push_back(sc.prefix - std::to_string(number));",
-   "build_seconds": 0.65,
+   "build_seconds": 0.7,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq17_bim_marks.cpp:42:33: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 0.69
+   "seconds": 0.71
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -729,13 +729,13 @@
    "desc": "delete statement",
    "original": "    r.marks.push_back(sc.prefix + std::to_string(number));",
    "mutated": "    ;",
-   "build_seconds": 2.64,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.67
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -745,13 +745,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 2.6,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
    "test_seconds": 0.01,
-   "seconds": 2.64
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -761,13 +761,13 @@
    "desc": "delete statement",
    "original": "  r.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 2.58,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
-   "test_seconds": 0.01,
-   "seconds": 2.61
+   "test_seconds": 0.02,
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/sq17_bim_marks.cpp",
@@ -777,13 +777,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 2.29,
+   "build_seconds": 2.37,
    "killed_by": "extra::Sq17BarMarksByPartitionAndScheme",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: bar marks: identical bars share a mark, each new kind takes the next number of its scheme (S1 S1 S2 S3 S4, F10 F10 F11, S1)",
-   "test_seconds": 0.01,
-   "seconds": 2.31
+   "test_seconds": 0.02,
+   "seconds": 2.43
   }
  ]
 }

@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/sq13_bim.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 26,
  "candidate_mutants": 59,
  "baseline": {
   "extra::Sq17RouteResizeReportsChanges": {
-   "seconds": 0.0,
-   "checks_ok": 11,
+   "seconds": 0.01,
+   "checks_ok": 14,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,22 +26,13 @@
   }
  },
  "mutants_tried": 23,
- "killed": 20,
- "survived": 3,
+ "killed": 22,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 3,
- "kill_rate": 0.8696,
+ "kill_rate": 0.9565,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/sq13_bim.cpp",
-   "line": 182,
-   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
-   "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
-   "mutated": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
    "line": 184,
@@ -50,15 +41,6 @@
    "mutated": "    if (v > lim.vMax * (1.0 + 1e-12) || v <= lim.vMin * (1.0 - 1e-12)) continue;",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/sq13_bim.cpp",
-   "line": 188,
-   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
-   "original": "    r.changed = std::fabs(d - current) > 1e-9;",
-   "mutated": "    r.changed = std::fabs(d - current) > 1e-6;",
-   "operator": "literal-tolerance",
-   "desc": "1e-9 -> 1e-6"
   }
  ],
  "kills": [
@@ -83,7 +65,19 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: route resize: a pipe route at 0.5 to 2 m/s takes 0.04 m and 0.016 m",
+   "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
+   "killed_by": "extra::Sq17RouteResizeReportsChanges"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 182,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
+   "mutated": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: route resize: a minimum diameter of 0.5 forces 0.5 m (2.5465 m/s)",
    "killed_by": "extra::Sq17RouteResizeReportsChanges"
   },
   {
@@ -192,6 +186,18 @@
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
+   "killed_by": "extra::Sq17RouteResizeReportsChanges"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 188,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.changed = std::fabs(d - current) > 1e-9;",
+   "mutated": "    r.changed = std::fabs(d - current) > 1e-6;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: route resize: a diameter 5e-7 off the chosen size is changed, 1e-12 off is rounding noise",
    "killed_by": "extra::Sq17RouteResizeReportsChanges"
   },
   {
@@ -311,8 +317,8 @@
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -346,8 +352,8 @@
    "compile_failed": 0
   },
   "literal-tolerance": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -363,8 +369,8 @@
  },
  "by_function": {
   "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)": {
-   "killed": 13,
-   "survived": 3,
+   "killed": 15,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)": {
@@ -374,10 +380,10 @@
   }
  },
  "seconds": {
-  "wall_total": 110.4,
-  "per_mutant_wall": 4.8,
-  "per_mutant_worker_mean": 4.8,
-  "build_mean": 4.8,
+  "wall_total": 37.0,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -394,13 +400,13 @@
    "desc": "delete statement",
    "original": "  r.diameter = current;",
    "mutated": "  ;",
-   "build_seconds": 4.26,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.3
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -410,13 +416,13 @@
    "desc": "delete statement",
    "original": "  std::sort(s.begin(), s.end());",
    "mutated": "  ;",
-   "build_seconds": 5.05,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: route resize: a pipe route at 0.5 to 2 m/s takes 0.04 m and 0.016 m",
+   "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 5.09
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -426,12 +432,13 @@
    "desc": "continue -> break",
    "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
    "mutated": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) break;",
-   "build_seconds": 5.62,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq17RouteResizeReportsChanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: route resize: a minimum diameter of 0.5 forces 0.5 m (2.5465 m/s)",
    "test_seconds": 0.01,
-   "seconds": 5.67
+   "seconds": 1.72
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -441,13 +448,13 @@
    "desc": "remove !",
    "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
    "mutated": "    if ((d > 0) || d < lim.dMin || d > lim.dMax) continue;",
-   "build_seconds": 5.41,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 5.43
+   "seconds": 1.45
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -457,13 +464,13 @@
    "desc": "4.0 -> 8.0",
    "original": "    const double v = 4.0 * q / (kPi * d * d);",
    "mutated": "    const double v = 8.0 * q / (kPi * d * d);",
-   "build_seconds": 5.56,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 5.59
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -473,13 +480,13 @@
    "desc": "* -> /",
    "original": "    const double v = 4.0 * q / (kPi * d * d);",
    "mutated": "    const double v = 4.0 / q / (kPi * d * d);",
-   "build_seconds": 4.88,
+   "build_seconds": 2.08,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
-   "test_seconds": 0.01,
-   "seconds": 4.9
+   "test_seconds": 0.02,
+   "seconds": 2.11
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -489,12 +496,12 @@
    "desc": "< -> <=",
    "original": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (1.0 - 1e-12)) continue;",
    "mutated": "    if (v > lim.vMax * (1.0 + 1e-12) || v <= lim.vMin * (1.0 - 1e-12)) continue;",
-   "build_seconds": 4.93,
+   "build_seconds": 1.79,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.95
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -504,13 +511,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (1.0 - 1e-12)) continue;",
    "mutated": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (-1.0 - 1e-12)) continue;",
-   "build_seconds": 4.78,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a flow whose velocity is below the minimum even in the smallest size, or no flow, is infeasible and keeps its diameter",
    "test_seconds": 0.01,
-   "seconds": 4.8
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -520,13 +527,13 @@
    "desc": "delete statement",
    "original": "    r.feasible = true;",
    "mutated": "    ;",
-   "build_seconds": 3.85,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 3.87
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -536,13 +543,13 @@
    "desc": "true -> false",
    "original": "    r.feasible = true;",
    "mutated": "    r.feasible = false;",
-   "build_seconds": 4.4,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.41
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -552,13 +559,13 @@
    "desc": "delete statement",
    "original": "    r.diameter = d;",
    "mutated": "    ;",
-   "build_seconds": 4.2,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.23
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -568,13 +575,13 @@
    "desc": "delete statement",
    "original": "    r.velocity = v;",
    "mutated": "    ;",
-   "build_seconds": 4.12,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.14
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -584,13 +591,13 @@
    "desc": "- -> +",
    "original": "    r.changed = std::fabs(d - current) > 1e-9;",
    "mutated": "    r.changed = std::fabs(d + current) > 1e-9;",
-   "build_seconds": 3.99,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.0
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -600,12 +607,13 @@
    "desc": "1e-9 -> 1e-6",
    "original": "    r.changed = std::fabs(d - current) > 1e-9;",
    "mutated": "    r.changed = std::fabs(d - current) > 1e-6;",
-   "build_seconds": 4.42,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 4.45
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq17RouteResizeReportsChanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: route resize: a diameter 5e-7 off the chosen size is changed, 1e-12 off is rounding noise",
+   "test_seconds": 0.01,
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -615,13 +623,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 4.54,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.56
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -631,13 +639,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 4.98,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 5.0
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -647,13 +655,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 1; i < n; ++i) {",
-   "build_seconds": 5.22,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
-   "test_seconds": 0.02,
-   "seconds": 5.25
+   "test_seconds": 0.01,
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -663,13 +671,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i <= n; ++i) {",
-   "build_seconds": 4.63,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 4.65
+   "seconds": 1.54
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -679,13 +687,13 @@
    "desc": "delete statement",
    "original": "    out.elements.push_back(r);",
    "mutated": "    ;",
-   "build_seconds": 5.0,
+   "build_seconds": 1.58,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
    "test_seconds": 0.01,
-   "seconds": 5.02
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -695,13 +703,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (r.changed) out.anyChanged = true;",
    "mutated": "    if (!(r.changed)) out.anyChanged = true;",
-   "build_seconds": 5.29,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: a route that already fits is not changed",
    "test_seconds": 0.01,
-   "seconds": 5.31
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -711,13 +719,13 @@
    "desc": "true -> false",
    "original": "    if (r.changed) out.anyChanged = true;",
    "mutated": "    if (r.changed) out.anyChanged = false;",
-   "build_seconds": 5.69,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: the route reports that something changed and that one element has no size",
    "test_seconds": 0.01,
-   "seconds": 5.72
+   "seconds": 1.64
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -727,13 +735,13 @@
    "desc": "remove !",
    "original": "    if (!r.feasible) ++out.infeasible;",
    "mutated": "    if (r.feasible) ++out.infeasible;",
-   "build_seconds": 4.39,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: route resize: the route reports that something changed and that one element has no size",
    "test_seconds": 0.01,
-   "seconds": 4.41
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/sq13_bim.cpp",
@@ -743,13 +751,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 4.66,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq17RouteResizeReportsChanges",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: route resize: a duct route takes 0.4, 0.16, 0.1, 0.8 and keeps 0.5 where no size fits; only the resized ones are marked changed",
-   "test_seconds": 0.01,
-   "seconds": 4.68
+   "test_seconds": 0.02,
+   "seconds": 1.38
   }
  ]
 }

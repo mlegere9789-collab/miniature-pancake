@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/src/sq17_bim_profile.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 43,
  "candidate_mutants": 90,
  "baseline": {
   "extra::Sq17OperationProfileHourlyYear": {
    "seconds": 0.01,
-   "checks_ok": 20,
+   "checks_ok": 21,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,12 +24,12 @@
   }
  },
  "mutants_tried": 44,
- "killed": 41,
- "survived": 3,
+ "killed": 42,
+ "survived": 2,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 15,
- "kill_rate": 0.9318,
+ "kill_rate": 0.9545,
  "survivors": [
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -39,15 +39,6 @@
    "mutated": "bool Weekend(int first_weekday, int d) { return (first_weekday + d) % -7 >= 5; }",
    "operator": "unary-minus",
    "desc": "insert unary minus before 7"
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
-   "line": 37,
-   "function": "dino8::kernel::sq17::SetScheduleHour(dino8::kernel::sq17::OperationProfile&, dino8::kernel::sq17::ProfileChannel, dino8::kernel::sq17::DayType, int, double)",
-   "original": "  if (hour < 0 || hour > 23) return false;",
-   "mutated": "  if (hour <= 0 || hour > 23) return false;",
-   "operator": "relational",
-   "desc": "< -> <="
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -341,6 +332,18 @@
    "line": 37,
    "function": "dino8::kernel::sq17::SetScheduleHour(dino8::kernel::sq17::OperationProfile&, dino8::kernel::sq17::ProfileChannel, dino8::kernel::sq17::DayType, int, double)",
    "original": "  if (hour < 0 || hour > 23) return false;",
+   "mutated": "  if (hour <= 0 || hour > 23) return false;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: operation profile: hour 0 can be edited",
+   "killed_by": "extra::Sq17OperationProfileHourlyYear"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
+   "line": 37,
+   "function": "dino8::kernel::sq17::SetScheduleHour(dino8::kernel::sq17::OperationProfile&, dino8::kernel::sq17::ProfileChannel, dino8::kernel::sq17::DayType, int, double)",
+   "original": "  if (hour < 0 || hour > 23) return false;",
    "mutated": "  if (hour < 0 || hour > 22) return false;",
    "operator": "literal-int",
    "desc": "23 -> 22",
@@ -566,8 +569,8 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 10,
-   "survived": 1,
+   "killed": 11,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -623,8 +626,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_profile.cpp :: dino8::kernel::sq17::SetScheduleHour(dino8::kernel::sq17::OperationProfile&, dino8::kernel::sq17::ProfileChannel, dino8::kernel::sq17::DayType, int, double)": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_profile.cpp :: dino8::kernel::sq17::ValidAnnualSeries(std::vector<double, std::allocator<double> > const&)": {
@@ -654,10 +657,10 @@
   }
  },
  "seconds": {
-  "wall_total": 84.0,
-  "per_mutant_wall": 1.9,
-  "per_mutant_worker_mean": 1.9,
-  "build_mean": 1.9,
+  "wall_total": 72.4,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.6,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -674,13 +677,13 @@
    "desc": "7 -> 8",
    "original": "bool Weekend(int first_weekday, int d) { return (first_weekday + d) % 7 >= 5; }",
    "mutated": "bool Weekend(int first_weekday, int d) { return (first_weekday + d) % 8 >= 5; }",
-   "build_seconds": 1.93,
+   "build_seconds": 1.56,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
    "test_seconds": 0.01,
-   "seconds": 1.95
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -690,12 +693,12 @@
    "desc": "insert unary minus before 7",
    "original": "bool Weekend(int first_weekday, int d) { return (first_weekday + d) % 7 >= 5; }",
    "mutated": "bool Weekend(int first_weekday, int d) { return (first_weekday + d) % -7 >= 5; }",
-   "build_seconds": 1.99,
+   "build_seconds": 1.92,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.01
+   "test_seconds": 0.02,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -705,13 +708,13 @@
    "desc": "< -> >",
    "original": "  if (first_weekday < 0 || first_weekday > 6) { a.error = \"the first weekday must be 0 (Monday) to 6 (Sunday)\"; return a; }",
    "mutated": "  if (first_weekday > 0 || first_weekday > 6) { a.error = \"the first weekday must be 0 (Monday) to 6 (Sunday)\"; return a; }",
-   "build_seconds": 1.97,
+   "build_seconds": 1.32,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: operation profile: a Saturday start gives 260 weekdays and 105 weekend days (26525), days 0 and 1 are weekend",
-   "test_seconds": 0.01,
-   "seconds": 1.99
+   "test_seconds": 0.02,
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -721,13 +724,13 @@
    "desc": "insert unary minus before 6",
    "original": "  if (first_weekday < 0 || first_weekday > 6) { a.error = \"the first weekday must be 0 (Monday) to 6 (Sunday)\"; return a; }",
    "mutated": "  if (first_weekday < 0 || first_weekday > -6) { a.error = \"the first weekday must be 0 (Monday) to 6 (Sunday)\"; return a; }",
-   "build_seconds": 1.61,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 1.64
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -737,13 +740,13 @@
    "desc": "< -> >",
    "original": "  for (int c = 0; c < 5; ++c) {",
    "mutated": "  for (int c = 0; c > 5; ++c) {",
-   "build_seconds": 1.75,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 1.77
+   "seconds": 1.57
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -753,13 +756,13 @@
    "desc": "5 -> 6",
    "original": "  for (int c = 0; c < 5; ++c) {",
    "mutated": "  for (int c = 0; c < 6; ++c) {",
-   "build_seconds": 1.95,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.97
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -769,13 +772,13 @@
    "desc": "0 -> 1",
    "original": "    for (int d = 0; d < 365; ++d) {",
    "mutated": "    for (int d = 1; d < 365; ++d) {",
-   "build_seconds": 2.19,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 2.22
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -785,13 +788,13 @@
    "desc": "< -> >",
    "original": "    for (int d = 0; d < 365; ++d) {",
    "mutated": "    for (int d = 0; d > 365; ++d) {",
-   "build_seconds": 1.9,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 1.92
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -801,13 +804,13 @@
    "desc": "0 -> 1",
    "original": "      const DaySchedule& s = p.day[c][Weekend(first_weekday, d) ? 1 : 0];",
    "mutated": "      const DaySchedule& s = p.day[c][Weekend(first_weekday, d) ? 1 : 1];",
-   "build_seconds": 2.17,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
    "test_seconds": 0.01,
-   "seconds": 2.19
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -817,13 +820,13 @@
    "desc": "insert unary minus before 1",
    "original": "      const DaySchedule& s = p.day[c][Weekend(first_weekday, d) ? 1 : 0];",
    "mutated": "      const DaySchedule& s = p.day[c][Weekend(first_weekday, d) ? -1 : 0];",
-   "build_seconds": 1.99,
+   "build_seconds": 1.26,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
    "test_seconds": 0.01,
-   "seconds": 2.01
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -833,13 +836,13 @@
    "desc": "0 -> 1",
    "original": "      for (int h = 0; h < 24; ++h) a.series[c].push_back(s.hour[h]);",
    "mutated": "      for (int h = 1; h < 24; ++h) a.series[c].push_back(s.hour[h]);",
-   "build_seconds": 2.43,
+   "build_seconds": 1.29,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
-   "test_seconds": 0.01,
-   "seconds": 2.47
+   "test_seconds": 0.02,
+   "seconds": 1.32
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -849,13 +852,13 @@
    "desc": "< -> >",
    "original": "      for (int h = 0; h < 24; ++h) a.series[c].push_back(s.hour[h]);",
    "mutated": "      for (int h = 0; h > 24; ++h) a.series[c].push_back(s.hour[h]);",
-   "build_seconds": 1.97,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 1.99
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -865,13 +868,13 @@
    "desc": "delete statement",
    "original": "  a.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 2.15,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 2.18
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -881,13 +884,13 @@
    "desc": "true -> false",
    "original": "  a.ok = true;",
    "mutated": "  a.ok = false;",
-   "build_seconds": 1.92,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 1.95
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -897,13 +900,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return a;",
    "mutated": "  return {};",
-   "build_seconds": 2.12,
+   "build_seconds": 1.56,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: operation profile: all five series have 8760 hourly values",
    "test_seconds": 0.01,
-   "seconds": 2.13
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -913,13 +916,13 @@
    "desc": "0 -> 1",
    "original": "  int n = 0;",
    "mutated": "  int n = 1;",
-   "build_seconds": 2.21,
+   "build_seconds": 1.36,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
-   "test_seconds": 0.02,
-   "seconds": 2.24
+   "test_seconds": 0.01,
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -929,13 +932,13 @@
    "desc": "0 -> 1",
    "original": "  for (int d = 0; d < 365; ++d)",
    "mutated": "  for (int d = 1; d < 365; ++d)",
-   "build_seconds": 2.21,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
    "test_seconds": 0.01,
-   "seconds": 2.23
+   "seconds": 1.78
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -945,13 +948,13 @@
    "desc": "< -> >",
    "original": "  for (int d = 0; d < 365; ++d)",
    "mutated": "  for (int d = 0; d > 365; ++d)",
-   "build_seconds": 1.79,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
    "test_seconds": 0.01,
-   "seconds": 1.81
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -961,13 +964,13 @@
    "desc": "== -> !=",
    "original": "    if (Weekend(first_weekday, d) == (t == DayType::Weekend)) ++n;",
    "mutated": "    if (Weekend(first_weekday, d) != (t == DayType::Weekend)) ++n;",
-   "build_seconds": 1.6,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
    "test_seconds": 0.01,
-   "seconds": 1.62
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -977,13 +980,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (Weekend(first_weekday, d) == (t == DayType::Weekend)) ++n;",
    "mutated": "    if (!(Weekend(first_weekday, d) == (t == DayType::Weekend))) ++n;",
-   "build_seconds": 1.91,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.37
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -993,13 +996,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return n;",
    "mutated": "  return {};",
-   "build_seconds": 1.94,
+   "build_seconds": 1.31,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: 104 weekend days for a start Monday to Friday, 105 for Saturday or Sunday",
-   "test_seconds": 0.02,
-   "seconds": 1.98
+   "test_seconds": 0.01,
+   "seconds": 1.34
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1009,13 +1012,13 @@
    "desc": "0 -> 1",
    "original": "  double s = 0;",
    "mutated": "  double s = 1;",
-   "build_seconds": 1.61,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
-   "test_seconds": 0.01,
-   "seconds": 1.63
+   "test_seconds": 0.02,
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1025,13 +1028,13 @@
    "desc": "+= -> -=",
    "original": "  for (double v : a.series[static_cast<int>(c)]) s += v;",
    "mutated": "  for (double v : a.series[static_cast<int>(c)]) s -= v;",
-   "build_seconds": 2.17,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
    "test_seconds": 0.01,
-   "seconds": 2.2
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1041,13 +1044,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 2.38,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: a Monday start gives occupant 26620, lower temperature 170208 and hot water 1095",
    "test_seconds": 0.01,
-   "seconds": 2.4
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1057,12 +1060,13 @@
    "desc": "< -> <=",
    "original": "  if (hour < 0 || hour > 23) return false;",
    "mutated": "  if (hour <= 0 || hour > 23) return false;",
-   "build_seconds": 1.92,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq17OperationProfileHourlyYear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: operation profile: hour 0 can be edited",
    "test_seconds": 0.01,
-   "seconds": 1.95
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1072,13 +1076,13 @@
    "desc": "23 -> 22",
    "original": "  if (hour < 0 || hour > 23) return false;",
    "mutated": "  if (hour < 0 || hour > 22) return false;",
-   "build_seconds": 1.69,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: hours outside 0..23 are refused and change nothing; hour 23 is valid",
    "test_seconds": 0.01,
-   "seconds": 1.71
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1088,13 +1092,13 @@
    "desc": "delete statement",
    "original": "  p.day[static_cast<int>(c)][static_cast<int>(t)].hour[hour] = value;",
    "mutated": "  ;",
-   "build_seconds": 1.88,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: raising the weekday 8:00 gain by 10 changes the year by +2610 (Monday start) or +2600 (Saturday start)",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1104,13 +1108,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.82,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: an hour can be edited",
-   "test_seconds": 0.01,
-   "seconds": 1.84
+   "test_seconds": 0.02,
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1120,13 +1124,13 @@
    "desc": "== -> !=",
    "original": "bool ValidAnnualSeries(const std::vector<double>& values) { return static_cast<int>(values.size()) == kHoursPerYear; }",
    "mutated": "bool ValidAnnualSeries(const std::vector<double>& values) { return static_cast<int>(values.size()) != kHoursPerYear; }",
-   "build_seconds": 1.84,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: operation profile: an explicit annual series needs exactly 8760 values",
    "test_seconds": 0.01,
-   "seconds": 1.87
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1136,13 +1140,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (p.name.empty()) return false;",
    "mutated": "  if (!(p.name.empty())) return false;",
-   "build_seconds": 1.73,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: profiles are added by name, an empty name is refused",
    "test_seconds": 0.01,
-   "seconds": 1.75
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1152,13 +1156,13 @@
    "desc": "false -> true",
    "original": "  if (p.name.empty()) return false;",
    "mutated": "  if (p.name.empty()) return true;",
-   "build_seconds": 1.67,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: profile library: profiles are added by name, an empty name is refused",
-   "test_seconds": 0.01,
-   "seconds": 1.69
+   "test_seconds": 0.02,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1168,13 +1172,13 @@
    "desc": "delete statement",
    "original": "  profiles_[p.name] = p;",
    "mutated": "  ;",
-   "build_seconds": 1.56,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: profiles are assigned to thermal blocks",
    "test_seconds": 0.01,
-   "seconds": 1.6
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1184,13 +1188,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.67,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: profiles are added by name, an empty name is refused",
    "test_seconds": 0.01,
-   "seconds": 1.71
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1200,13 +1204,13 @@
    "desc": "|| -> &&",
    "original": "  if (block.empty() || profiles_.find(profile) == profiles_.end()) return false;",
    "mutated": "  if (block.empty() && profiles_.find(profile) == profiles_.end()) return false;",
-   "build_seconds": 1.72,
+   "build_seconds": 1.23,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: a missing profile or an empty block name is refused and the assignment stays",
    "test_seconds": 0.01,
-   "seconds": 1.75
+   "seconds": 1.26
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1216,13 +1220,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (block.empty() || profiles_.find(profile) == profiles_.end()) return false;",
    "mutated": "  if (!(block.empty() || profiles_.find(profile) == profiles_.end())) return false;",
-   "build_seconds": 1.89,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: profiles are assigned to thermal blocks",
    "test_seconds": 0.02,
-   "seconds": 1.92
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1232,13 +1236,13 @@
    "desc": "delete statement",
    "original": "  assignment_[block] = profile;",
    "mutated": "  ;",
-   "build_seconds": 1.87,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: a block reads its profile, an unassigned block has none",
-   "test_seconds": 0.01,
-   "seconds": 1.89
+   "test_seconds": 0.02,
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1248,13 +1252,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.88,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: profile library: profiles are assigned to thermal blocks",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1264,53 +1268,6 @@
    "desc": "== -> !=",
    "original": "  if (a == assignment_.end()) return nullptr;",
    "mutated": "  if (a != assignment_.end()) return nullptr;",
-   "build_seconds": 1.59,
-   "killed_by": "extra::Sq17OperationProfileHourlyYear",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: profile library: a block reads its profile, an unassigned block has none",
-   "test_seconds": 0.01,
-   "seconds": 1.62
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
-   "line": 58,
-   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (a == assignment_.end()) return nullptr;",
-   "mutated": "  if (a == assignment_.end()) return {};",
-   "build_seconds": 1.81,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.82
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
-   "line": 60,
-   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  return p == profiles_.end() ? nullptr : &p->second;",
-   "mutated": "  return p != profiles_.end() ? nullptr : &p->second;",
-   "build_seconds": 1.67,
-   "killed_by": "extra::Sq17OperationProfileHourlyYear",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: profile library: a block reads its profile, an unassigned block has none",
-   "test_seconds": 0.02,
-   "seconds": 1.71
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
-   "line": 60,
-   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return p == profiles_.end() ? nullptr : &p->second;",
-   "mutated": "  return {};",
    "build_seconds": 1.54,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
@@ -1321,19 +1278,66 @@
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
+   "line": 58,
+   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (a == assignment_.end()) return nullptr;",
+   "mutated": "  if (a == assignment_.end()) return {};",
+   "build_seconds": 1.48,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
+   "line": 60,
+   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  return p == profiles_.end() ? nullptr : &p->second;",
+   "mutated": "  return p != profiles_.end() ? nullptr : &p->second;",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq17OperationProfileHourlyYear",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: profile library: a block reads its profile, an unassigned block has none",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
+   "line": 60,
+   "function": "dino8::kernel::sq17::ProfileLibrary::ProfileOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return p == profiles_.end() ? nullptr : &p->second;",
+   "mutated": "  return {};",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq17OperationProfileHourlyYear",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: profile library: a block reads its profile, an unassigned block has none",
+   "test_seconds": 0.01,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_profile.cpp",
    "line": 66,
    "function": "dino8::kernel::sq17::ProfileLibrary::BlocksUsing(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
    "operator": "relational",
    "desc": "== -> !=",
    "original": "    if (kv.second == profile) out.push_back(kv.first);",
    "mutated": "    if (kv.second != profile) out.push_back(kv.first);",
-   "build_seconds": 1.67,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: profile library: the blocks of a profile are listed alphabetically",
    "test_seconds": 0.01,
-   "seconds": 1.72
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1343,13 +1347,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (kv.second == profile) out.push_back(kv.first);",
    "mutated": "    if (!(kv.second == profile)) out.push_back(kv.first);",
-   "build_seconds": 1.77,
+   "build_seconds": 1.67,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: profile library: the blocks of a profile are listed alphabetically",
    "test_seconds": 0.01,
-   "seconds": 1.79
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/sq17_bim_profile.cpp",
@@ -1359,13 +1363,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 1.84,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17OperationProfileHourlyYear",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: profile library: the blocks of a profile are listed alphabetically",
    "test_seconds": 0.01,
-   "seconds": 1.86
+   "seconds": 1.78
   }
  ]
 }

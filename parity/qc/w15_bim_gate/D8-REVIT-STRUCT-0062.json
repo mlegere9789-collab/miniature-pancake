@@ -2,7 +2,8 @@
  "tool": "mutgate 1.1",
  "tests": [
   "extra::StructRebarLayoutRules",
-  "extra::Sq17RebarCustomSpacingLayout"
+  "extra::Sq17RebarCustomSpacingLayout",
+  "extra::Sq17RebarLayoutBoundaryCases"
  ],
  "control": null,
  "lines": [
@@ -11,7 +12,7 @@
  "files": [
   "dino8-kernel/src/struct_calc.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 46,
  "candidate_mutants": 151,
@@ -33,52 +34,25 @@
    "matched_tests": [
     "extra::Sq17RebarCustomSpacingLayout"
    ]
+  },
+  "extra::Sq17RebarLayoutBoundaryCases": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17RebarLayoutBoundaryCases"
+   ]
   }
  },
  "mutants_tried": 55,
- "killed": 43,
- "survived": 8,
+ "killed": 49,
+ "survived": 2,
  "compile_failed": 4,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8431,
+ "kill_rate": 0.9608,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 158,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      if (in.number < 1 || in.array_length < 0) return r;",
-   "mutated": "      if (in.number <= 1 || in.array_length < 0) return r;",
-   "operator": "relational",
-   "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 160,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      r.spacing = in.number > 1 ? in.array_length / (in.number - 1) : 0.0;",
-   "mutated": "      r.spacing = in.number > 2 ? in.array_length / (in.number - 1) : 0.0;",
-   "operator": "literal-int",
-   "desc": "1 -> 2"
-  },
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 168,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
-   "mutated": "      if (in.number <= 1 || !(in.spacing > 0)) return r;",
-   "operator": "relational",
-   "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 168,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
-   "mutated": "      if (in.number < 0 || !(in.spacing > 0)) return r;",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
-  },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
    "line": 173,
@@ -96,24 +70,6 @@
    "mutated": "        if (g.first < 1 || !(g.second > 0)) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 194,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
-   "mutated": "      r.spacing = r.count >= 1 ? in.array_length / (r.count - 1) : 0.0;",
-   "operator": "relational",
-   "desc": "> -> >="
-  },
-  {
-   "file": "dino8-kernel/src/struct_calc.cpp",
-   "line": 194,
-   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
-   "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
-   "mutated": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 1.0;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
   }
  ],
  "kills": [
@@ -167,6 +123,18 @@
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 158,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      if (in.number < 1 || in.array_length < 0) return r;",
+   "mutated": "      if (in.number <= 1 || in.array_length < 0) return r;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: a fixed number of 1 is one bar with no spacing",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
    "line": 159,
    "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
    "original": "      r.count = in.number;",
@@ -188,6 +156,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "killed_by": "extra::StructRebarLayoutRules"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 160,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      r.spacing = in.number > 1 ? in.array_length / (in.number - 1) : 0.0;",
+   "mutated": "      r.spacing = in.number > 2 ? in.array_length / (in.number - 1) : 0.0;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: a fixed number of 2 over 3.0 has one gap of 3.0",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -260,6 +240,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
    "killed_by": "extra::StructRebarLayoutRules"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
+   "mutated": "      if (in.number <= 1 || !(in.spacing > 0)) return r;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: one bar at a spacing of 0.15 has span 0",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
+   "mutated": "      if (in.number < 0 || !(in.spacing > 0)) return r;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: number with spacing needs at least one bar",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -572,6 +576,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
    "killed_by": "extra::StructRebarLayoutRules"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 194,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
+   "mutated": "      r.spacing = r.count >= 1 ? in.array_length / (r.count - 1) : 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: an array shorter than the bar pitch holds one bar",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 194,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
+   "mutated": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: an array shorter than the bar pitch holds one bar",
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases"
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -680,8 +708,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 8,
-   "survived": 2,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -690,8 +718,8 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 3,
-   "survived": 3,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -720,8 +748,8 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -737,16 +765,16 @@
  },
  "by_function": {
   "dino8-kernel/src/struct_calc.cpp :: dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)": {
-   "killed": 43,
-   "survived": 8,
+   "killed": 49,
+   "survived": 2,
    "compile_failed": 4
   }
  },
  "seconds": {
-  "wall_total": 137.3,
-  "per_mutant_wall": 2.5,
-  "per_mutant_worker_mean": 2.5,
-  "build_mean": 2.5,
+  "wall_total": 78.5,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -763,13 +791,13 @@
    "desc": "1e-9 -> 1e-6",
    "original": "  const double tol = 1e-9;",
    "mutated": "  const double tol = 1e-6;",
-   "build_seconds": 2.23,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: a pattern 1e-7 longer than the array length is refused",
    "test_seconds": 0.01,
-   "seconds": 2.26
+   "seconds": 1.19
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -779,13 +807,13 @@
    "desc": "insert unary minus before 1",
    "original": "      r.ok = true; r.count = 1; return r;",
    "mutated": "      r.ok = true; r.count = -1; return r;",
-   "build_seconds": 2.04,
+   "build_seconds": 1.16,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: single: one bar",
    "test_seconds": 0.01,
-   "seconds": 2.06
+   "seconds": 1.18
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -795,13 +823,13 @@
    "desc": "1 -> 0",
    "original": "      r.ok = true; r.count = 1; return r;",
    "mutated": "      r.ok = true; r.count = 0; return r;",
-   "build_seconds": 2.48,
+   "build_seconds": 1.2,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: single: one bar",
    "test_seconds": 0.01,
-   "seconds": 2.5
+   "seconds": 1.22
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -811,13 +839,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (in.number < 1 || in.array_length < 0) return r;",
    "mutated": "      if (!(in.number < 1 || in.array_length < 0)) return r;",
-   "build_seconds": 2.13,
+   "build_seconds": 1.13,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "test_seconds": 0.01,
-   "seconds": 2.15
+   "seconds": 1.15
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -827,12 +855,13 @@
    "desc": "< -> <=",
    "original": "      if (in.number < 1 || in.array_length < 0) return r;",
    "mutated": "      if (in.number <= 1 || in.array_length < 0) return r;",
-   "build_seconds": 2.34,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.36
+   "build_seconds": 1.16,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: a fixed number of 1 is one bar with no spacing",
+   "test_seconds": 0.02,
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -842,13 +871,13 @@
    "desc": "delete statement",
    "original": "      r.count = in.number;",
    "mutated": "      ;",
-   "build_seconds": 2.26,
+   "build_seconds": 1.44,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "test_seconds": 0.01,
-   "seconds": 2.27
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -858,13 +887,13 @@
    "desc": "delete statement",
    "original": "      r.spacing = in.number > 1 ? in.array_length / (in.number - 1) : 0.0;",
    "mutated": "      ;",
-   "build_seconds": 2.11,
+   "build_seconds": 1.55,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "test_seconds": 0.01,
-   "seconds": 2.12
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -874,12 +903,13 @@
    "desc": "1 -> 2",
    "original": "      r.spacing = in.number > 1 ? in.array_length / (in.number - 1) : 0.0;",
    "mutated": "      r.spacing = in.number > 2 ? in.array_length / (in.number - 1) : 0.0;",
-   "build_seconds": 2.06,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.08
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: a fixed number of 2 over 3.0 has one gap of 3.0",
+   "test_seconds": 0.02,
+   "seconds": 1.17
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -889,10 +919,10 @@
    "desc": "break -> continue",
    "original": "      break;",
    "mutated": "      continue;",
-   "build_seconds": 0.65,
+   "build_seconds": 0.55,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/struct_calc.cpp:161:7: error: continue statement not within a loop",
-   "seconds": 0.66
+   "seconds": 0.56
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -902,13 +932,13 @@
    "desc": "0 -> 1",
    "original": "      if (!(in.spacing > 0) || in.array_length < 0) return r;",
    "mutated": "      if (!(in.spacing > 1) || in.array_length < 0) return r;",
-   "build_seconds": 1.97,
+   "build_seconds": 1.36,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
    "test_seconds": 0.01,
-   "seconds": 1.99
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -918,13 +948,13 @@
    "desc": "|| -> &&",
    "original": "      if (!(in.spacing > 0) || in.array_length < 0) return r;",
    "mutated": "      if (!(in.spacing > 0) && in.array_length < 0) return r;",
-   "build_seconds": 2.18,
+   "build_seconds": 1.46,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a maximum spacing of zero is rejected",
    "test_seconds": 0.01,
-   "seconds": 2.2
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -934,13 +964,13 @@
    "desc": "delete statement",
    "original": "      r.count = static_cast<int>(std::ceil(in.array_length / in.spacing - tol)) + 1;",
    "mutated": "      ;",
-   "build_seconds": 2.08,
+   "build_seconds": 1.4,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
    "test_seconds": 0.01,
-   "seconds": 2.12
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -950,13 +980,13 @@
    "desc": "1 -> 0",
    "original": "      r.count = static_cast<int>(std::ceil(in.array_length / in.spacing - tol)) + 1;",
    "mutated": "      r.count = static_cast<int>(std::ceil(in.array_length / in.spacing - tol)) + 0;",
-   "build_seconds": 2.98,
+   "build_seconds": 1.36,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
-   "test_seconds": 0.01,
-   "seconds": 3.01
+   "test_seconds": 0.0,
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -966,13 +996,13 @@
    "desc": "delete statement",
    "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
    "mutated": "      ;",
-   "build_seconds": 3.01,
+   "build_seconds": 1.38,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
    "test_seconds": 0.01,
-   "seconds": 3.03
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -982,13 +1012,13 @@
    "desc": "- -> +",
    "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
    "mutated": "      r.spacing = r.count > 1 ? in.array_length / (r.count + 1) : 0.0;",
-   "build_seconds": 2.66,
+   "build_seconds": 1.35,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: maximum spacing 0.2 over 3.0: 16 bars at 0.2 (an exact multiple adds no bar)",
    "test_seconds": 0.01,
-   "seconds": 2.68
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -998,10 +1028,10 @@
    "desc": "break -> continue",
    "original": "      break;",
    "mutated": "      continue;",
-   "build_seconds": 0.76,
+   "build_seconds": 0.77,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/struct_calc.cpp:166:7: error: continue statement not within a loop",
-   "seconds": 0.78
+   "seconds": 0.79
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1011,12 +1041,13 @@
    "desc": "< -> <=",
    "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
    "mutated": "      if (in.number <= 1 || !(in.spacing > 0)) return r;",
-   "build_seconds": 3.07,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.11
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: one bar at a spacing of 0.15 has span 0",
+   "test_seconds": 0.02,
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1026,12 +1057,13 @@
    "desc": "1 -> 0",
    "original": "      if (in.number < 1 || !(in.spacing > 0)) return r;",
    "mutated": "      if (in.number < 0 || !(in.spacing > 0)) return r;",
-   "build_seconds": 2.81,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 2.85
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: number with spacing needs at least one bar",
+   "test_seconds": 0.04,
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1041,13 +1073,13 @@
    "desc": "delete statement",
    "original": "      r.count = in.number;",
    "mutated": "      ;",
-   "build_seconds": 2.33,
+   "build_seconds": 1.49,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: number with spacing: 10 bars at 0.15 span 1.35",
    "test_seconds": 0.01,
-   "seconds": 2.36
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1057,13 +1089,13 @@
    "desc": "delete statement",
    "original": "      r.spacing = in.spacing;",
    "mutated": "      ;",
-   "build_seconds": 2.88,
+   "build_seconds": 1.27,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: number with spacing: 10 bars at 0.15 span 1.35",
    "test_seconds": 0.01,
-   "seconds": 2.9
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1073,10 +1105,10 @@
    "desc": "break -> continue",
    "original": "      break;",
    "mutated": "      continue;",
-   "build_seconds": 0.86,
+   "build_seconds": 0.68,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/struct_calc.cpp:171:7: error: continue statement not within a loop",
-   "seconds": 0.89
+   "seconds": 0.69
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1086,13 +1118,13 @@
    "desc": "|| -> &&",
    "original": "      if (in.groups.empty() || in.array_length < 0) return r;",
    "mutated": "      if (in.groups.empty() && in.array_length < 0) return r;",
-   "build_seconds": 3.26,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: no groups is refused",
-   "test_seconds": 0.01,
-   "seconds": 3.3
+   "test_seconds": 0.04,
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1102,12 +1134,12 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (in.groups.empty() || in.array_length < 0) return r;",
    "mutated": "      if (in.groups.empty() || in.array_length < 0) return {};",
-   "build_seconds": 2.91,
+   "build_seconds": 1.38,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 2.96
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1117,13 +1149,13 @@
    "desc": "0 -> 1",
    "original": "      double pos = 0;",
    "mutated": "      double pos = 1;",
-   "build_seconds": 2.42,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.45
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1133,13 +1165,13 @@
    "desc": "delete statement",
    "original": "      r.positions.push_back(0.0);",
    "mutated": "      ;",
-   "build_seconds": 2.7,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.73
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1149,13 +1181,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      r.positions.push_back(0.0);",
    "mutated": "      r.positions.push_back(1.0);",
-   "build_seconds": 2.85,
+   "build_seconds": 1.3,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.87
+   "seconds": 1.33
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1165,13 +1197,13 @@
    "desc": "< -> <=",
    "original": "        if (g.first < 1 || !(g.second > 0)) return BarLayout();",
    "mutated": "        if (g.first <= 1 || !(g.second > 0)) return BarLayout();",
-   "build_seconds": 2.65,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: one gap makes two bars",
    "test_seconds": 0.01,
-   "seconds": 2.7
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1181,12 +1213,12 @@
    "desc": "return <expr> -> return {}",
    "original": "        if (g.first < 1 || !(g.second > 0)) return BarLayout();",
    "mutated": "        if (g.first < 1 || !(g.second > 0)) return {};",
-   "build_seconds": 2.82,
+   "build_seconds": 1.45,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.03,
-   "seconds": 2.87
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1196,13 +1228,13 @@
    "desc": "< -> >",
    "original": "        for (int i = 0; i < g.first; ++i) {",
    "mutated": "        for (int i = 0; i > g.first; ++i) {",
-   "build_seconds": 2.62,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.65
+   "test_seconds": 0.02,
+   "seconds": 1.57
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1212,13 +1244,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "        for (int i = 0; i < g.first; ++i) {",
    "mutated": "        for (int i = 0; i + 1 < g.first; ++i) {",
-   "build_seconds": 2.92,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.95
+   "test_seconds": 0.02,
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1228,13 +1260,13 @@
    "desc": "delete statement",
    "original": "          pos += g.second;",
    "mutated": "          ;",
-   "build_seconds": 2.3,
+   "build_seconds": 1.26,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.34
+   "test_seconds": 0.03,
+   "seconds": 1.31
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1244,13 +1276,13 @@
    "desc": "+= -> -=",
    "original": "          pos += g.second;",
    "mutated": "          pos -= g.second;",
-   "build_seconds": 2.62,
+   "build_seconds": 1.51,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.02,
-   "seconds": 2.65
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1260,13 +1292,13 @@
    "desc": "delete statement",
    "original": "          r.positions.push_back(pos);",
    "mutated": "          ;",
-   "build_seconds": 2.38,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.43
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1276,13 +1308,13 @@
    "desc": "+ -> -",
    "original": "      if (pos > in.array_length + tol) return BarLayout();",
    "mutated": "      if (pos > in.array_length - tol) return BarLayout();",
-   "build_seconds": 2.37,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: one group of 10 gaps of 0.15 is the same layout as 11 bars at 0.15 (span 1.5)",
-   "test_seconds": 0.01,
-   "seconds": 2.4
+   "test_seconds": 0.03,
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1292,13 +1324,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (pos > in.array_length + tol) return BarLayout();",
    "mutated": "      if (!(pos > in.array_length + tol)) return BarLayout();",
-   "build_seconds": 2.56,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.58
+   "test_seconds": 0.02,
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1308,13 +1340,13 @@
    "desc": "delete statement",
    "original": "      r.count = static_cast<int>(r.positions.size());",
    "mutated": "      ;",
-   "build_seconds": 2.52,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.55
+   "test_seconds": 0.02,
+   "seconds": 1.45
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1324,13 +1356,13 @@
    "desc": "delete statement",
    "original": "      r.span = pos;",
    "mutated": "      ;",
-   "build_seconds": 2.48,
+   "build_seconds": 1.41,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.51
+   "test_seconds": 0.03,
+   "seconds": 1.45
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1340,13 +1372,13 @@
    "desc": "/ -> *",
    "original": "      r.spacing = pos / (r.count - 1);",
    "mutated": "      r.spacing = pos * (r.count - 1);",
-   "build_seconds": 2.42,
+   "build_seconds": 1.3,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.45
+   "seconds": 1.33
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1356,13 +1388,13 @@
    "desc": "1 -> 2",
    "original": "      r.spacing = pos / (r.count - 1);",
    "mutated": "      r.spacing = pos / (r.count - 2);",
-   "build_seconds": 2.57,
+   "build_seconds": 1.51,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.02,
-   "seconds": 2.62
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1372,13 +1404,13 @@
    "desc": "delete statement",
    "original": "      r.ok = true;",
    "mutated": "      ;",
-   "build_seconds": 2.57,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.59
+   "test_seconds": 0.03,
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1388,13 +1420,13 @@
    "desc": "true -> false",
    "original": "      r.ok = true;",
    "mutated": "      r.ok = false;",
-   "build_seconds": 2.18,
+   "build_seconds": 1.4,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
    "test_seconds": 0.01,
-   "seconds": 2.2
+   "seconds": 1.44
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1404,13 +1436,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 2.2,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq17RebarCustomSpacingLayout",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: custom spacing: 3 gaps of 0.1 then 2 of 0.2 give 6 bars at 0, 0.1, 0.2, 0.3, 0.5, 0.7",
-   "test_seconds": 0.01,
-   "seconds": 2.24
+   "test_seconds": 0.02,
+   "seconds": 1.7
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1420,13 +1452,13 @@
    "desc": "+ -> -",
    "original": "      const double pitch = in.bar_diameter + in.min_clear;",
    "mutated": "      const double pitch = in.bar_diameter - in.min_clear;",
-   "build_seconds": 3.3,
+   "build_seconds": 1.83,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
-   "test_seconds": 0.01,
-   "seconds": 3.56
+   "test_seconds": 0.02,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1436,13 +1468,13 @@
    "desc": "0 -> 1",
    "original": "      if (!(pitch > 0) || in.array_length < 0) return r;",
    "mutated": "      if (!(pitch > 1) || in.array_length < 0) return r;",
-   "build_seconds": 3.9,
+   "build_seconds": 1.45,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
    "test_seconds": 0.01,
-   "seconds": 3.94
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1452,13 +1484,13 @@
    "desc": "< -> >",
    "original": "      if (!(pitch > 0) || in.array_length < 0) return r;",
    "mutated": "      if (!(pitch > 0) || in.array_length > 0) return r;",
-   "build_seconds": 2.79,
+   "build_seconds": 1.6,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
-   "test_seconds": 0.02,
-   "seconds": 2.81
+   "test_seconds": 0.01,
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1468,13 +1500,13 @@
    "desc": "1 -> 2",
    "original": "      r.count = static_cast<int>(std::floor(in.array_length / pitch + tol)) + 1;",
    "mutated": "      r.count = static_cast<int>(std::floor(in.array_length / pitch + tol)) + 2;",
-   "build_seconds": 3.47,
+   "build_seconds": 1.32,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
    "test_seconds": 0.01,
-   "seconds": 3.51
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1484,13 +1516,13 @@
    "desc": "insert unary minus before 1",
    "original": "      r.count = static_cast<int>(std::floor(in.array_length / pitch + tol)) + 1;",
    "mutated": "      r.count = static_cast<int>(std::floor(in.array_length / pitch + tol)) + -1;",
-   "build_seconds": 3.07,
+   "build_seconds": 1.72,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: minimum clear spacing 0.05 for d 0.016 over 3.0: 46 bars, clear gap 0.0507 >= 0.05",
-   "test_seconds": 0.01,
-   "seconds": 3.13
+   "test_seconds": 0.02,
+   "seconds": 1.76
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1500,12 +1532,13 @@
    "desc": "> -> >=",
    "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
    "mutated": "      r.spacing = r.count >= 1 ? in.array_length / (r.count - 1) : 0.0;",
-   "build_seconds": 3.74,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 3.77
+   "build_seconds": 1.42,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: an array shorter than the bar pitch holds one bar",
+   "test_seconds": 0.04,
+   "seconds": 1.49
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1515,12 +1548,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 0.0;",
    "mutated": "      r.spacing = r.count > 1 ? in.array_length / (r.count - 1) : 1.0;",
-   "build_seconds": 2.74,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq17RebarLayoutBoundaryCases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rebar layout: an array shorter than the bar pitch holds one bar",
    "test_seconds": 0.03,
-   "seconds": 2.79
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1530,10 +1564,10 @@
    "desc": "break -> continue",
    "original": "      break;",
    "mutated": "      continue;",
-   "build_seconds": 0.75,
+   "build_seconds": 0.79,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/struct_calc.cpp:195:7: error: continue statement not within a loop",
-   "seconds": 0.77
+   "seconds": 0.82
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1543,13 +1577,13 @@
    "desc": "1 -> 0",
    "original": "  r.span = (r.count - 1) * r.spacing;",
    "mutated": "  r.span = (r.count - 0) * r.spacing;",
-   "build_seconds": 2.25,
+   "build_seconds": 1.49,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
-   "test_seconds": 0.01,
-   "seconds": 2.27
+   "test_seconds": 0.02,
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1559,13 +1593,13 @@
    "desc": "delete statement",
    "original": "  r.span = (r.count - 1) * r.spacing;",
    "mutated": "  ;",
-   "build_seconds": 2.22,
+   "build_seconds": 1.5,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "test_seconds": 0.01,
-   "seconds": 2.24
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1575,13 +1609,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 2.1,
+   "build_seconds": 1.4,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
-   "test_seconds": 0.01,
-   "seconds": 2.12
+   "test_seconds": 0.02,
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1591,13 +1625,13 @@
    "desc": "delete statement",
    "original": "  r.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 2.62,
+   "build_seconds": 1.71,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
    "test_seconds": 0.01,
-   "seconds": 2.64
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/src/struct_calc.cpp",
@@ -1607,13 +1641,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 2.36,
+   "build_seconds": 1.47,
    "killed_by": "extra::StructRebarLayoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: fixed number 7 over 3.0: spacing 0.5",
-   "test_seconds": 0.01,
-   "seconds": 2.38
+   "test_seconds": 0.02,
+   "seconds": 1.5
   }
  ]
 }

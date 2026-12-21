@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/sq17_bim_arch.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 56,
  "candidate_mutants": 96,
  "baseline": {
   "extra::Sq17ExposedSurfaceAreaDiscountsCovers": {
    "seconds": 0.01,
-   "checks_ok": 10,
+   "checks_ok": 12,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,22 +26,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 54,
- "survived": 6,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
- "crash_killed": 5,
- "kill_rate": 0.9,
+ "crash_killed": 4,
+ "kill_rate": 0.9333,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 127,
-   "function": "dino8::kernel::sq17::(anonymous namespace)::Valid(dino8::kernel::sq17::Rect const&)",
-   "original": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 > r.y0; }",
-   "mutated": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 >= r.y0; }",
-   "operator": "relational",
-   "desc": "> -> >="
-  },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
    "line": 132,
@@ -77,18 +68,21 @@
    "mutated": "    bool open = true;",
    "operator": "bool-literal",
    "desc": "false -> true"
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 167,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
-   "mutated": "  r.gross = (f.face.x1 + f.face.x0) * (f.face.y1 - f.face.y0);",
-   "operator": "arith",
-   "desc": "- -> +"
   }
  ],
  "kills": [
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 127,
+   "function": "dino8::kernel::sq17::(anonymous namespace)::Valid(dino8::kernel::sq17::Rect const&)",
+   "original": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 > r.y0; }",
+   "mutated": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 >= r.y0; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a face or cover of zero height or zero width is refused",
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers"
+  },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
    "line": 127,
@@ -98,7 +92,7 @@
    "operator": "logical",
    "desc": "&& -> ||",
    "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a face or cover with no extent is refused",
+   "first_failing_check": "FAILED: exposed area: covers outside the face or only touching its edge remove nothing",
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers"
   },
   {
@@ -463,6 +457,18 @@
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 167,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
+   "mutated": "  r.gross = (f.face.x1 + f.face.x0) * (f.face.y1 - f.face.y0);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a face away from the origin, 4 x 3 at (10,20): covers 2 + 3 - 0.5 overlap + 0.5 clipped = 5, exposed 7",
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
    "line": 168,
    "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
    "original": "  r.covered = covered;",
@@ -673,8 +679,8 @@
    "mutated": "      it = out.end() + 1;",
    "operator": "arith",
    "desc": "- -> +",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers"
   },
   {
@@ -741,8 +747,8 @@
  "compile_failures": [],
  "by_operator": {
   "relational": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
@@ -771,8 +777,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 7,
-   "survived": 1,
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -793,13 +799,13 @@
  },
  "by_function": {
   "dino8-kernel/src/sq17_bim_arch.cpp :: dino8::kernel::sq17::(anonymous namespace)::Valid(dino8::kernel::sq17::Rect const&)": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_arch.cpp :: dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)": {
-   "killed": 36,
-   "survived": 5,
+   "killed": 37,
+   "survived": 4,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_arch.cpp :: dino8::kernel::sq17::ExposedByMaterial(std::vector<dino8::kernel::sq17::SurfaceFace, std::allocator<dino8::kernel::sq17::SurfaceFace> > const&, bool*)": {
@@ -814,10 +820,10 @@
   }
  },
  "seconds": {
-  "wall_total": 166.2,
-  "per_mutant_wall": 2.8,
-  "per_mutant_worker_mean": 2.8,
-  "build_mean": 2.7,
+  "wall_total": 113.9,
+  "per_mutant_wall": 1.9,
+  "per_mutant_worker_mean": 1.9,
+  "build_mean": 1.9,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -834,12 +840,13 @@
    "desc": "> -> >=",
    "original": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 > r.y0; }",
    "mutated": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 >= r.y0; }",
-   "build_seconds": 2.66,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.95,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a face or cover of zero height or zero width is refused",
    "test_seconds": 0.01,
-   "seconds": 2.69
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -849,13 +856,13 @@
    "desc": "&& -> ||",
    "original": "bool Valid(const Rect& r) { return r.x1 > r.x0 && r.y1 > r.y0; }",
    "mutated": "bool Valid(const Rect& r) { return r.x1 > r.x0 || r.y1 > r.y0; }",
-   "build_seconds": 2.8,
+   "build_seconds": 2.31,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a face or cover with no extent is refused",
+   "first_failing_check": "FAILED: exposed area: covers outside the face or only touching its edge remove nothing",
    "test_seconds": 0.01,
-   "seconds": 2.82
+   "seconds": 2.35
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -865,12 +872,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!Valid(f.face)) return r;",
    "mutated": "  if (!Valid(f.face)) return {};",
-   "build_seconds": 2.75,
+   "build_seconds": 2.41,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.78
+   "test_seconds": 0.02,
+   "seconds": 2.45
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -880,13 +887,13 @@
    "desc": "remove !",
    "original": "  if (!Valid(f.face)) return r;",
    "mutated": "  if (Valid(f.face)) return r;",
-   "build_seconds": 2.72,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.74
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -896,12 +903,12 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (!Valid(c)) return r;",
    "mutated": "    if (!Valid(c)) return {};",
-   "build_seconds": 3.06,
+   "build_seconds": 1.88,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.08
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -911,13 +918,13 @@
    "desc": "remove !",
    "original": "    if (!Valid(c)) return r;",
    "mutated": "    if (Valid(c)) return r;",
-   "build_seconds": 2.58,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.61
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -927,13 +934,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (Valid(q)) cl.push_back(q);",
    "mutated": "    if (!(Valid(q))) cl.push_back(q);",
-   "build_seconds": 2.82,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.84
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -943,13 +950,13 @@
    "desc": "delete statement",
    "original": "    xs.push_back(q.x0);",
    "mutated": "    ;",
-   "build_seconds": 3.04,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.08
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -959,13 +966,13 @@
    "desc": "delete statement",
    "original": "    xs.push_back(q.x1);",
    "mutated": "    ;",
-   "build_seconds": 3.1,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.13
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -975,13 +982,13 @@
    "desc": "delete statement",
    "original": "  std::sort(xs.begin(), xs.end());",
    "mutated": "  ;",
-   "build_seconds": 2.75,
+   "build_seconds": 2.08,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
    "test_seconds": 0.01,
-   "seconds": 2.77
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -991,13 +998,13 @@
    "desc": "0 -> 1",
    "original": "  double covered = 0;",
    "mutated": "  double covered = 1;",
-   "build_seconds": 3.12,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.15
+   "seconds": 2.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1007,13 +1014,13 @@
    "desc": "+ -> -",
    "original": "  for (size_t i = 0; i + 1 < xs.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i - 1 < xs.size(); ++i) {",
-   "build_seconds": 2.92,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.93
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1023,13 +1030,13 @@
    "desc": "insert unary minus before 1",
    "original": "  for (size_t i = 0; i + 1 < xs.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + -1 < xs.size(); ++i) {",
-   "build_seconds": 3.05,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.09
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1039,13 +1046,13 @@
    "desc": "1 -> 0",
    "original": "    const double w = xs[i + 1] - xs[i];",
    "mutated": "    const double w = xs[i + 0] - xs[i];",
-   "build_seconds": 3.49,
+   "build_seconds": 1.56,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.53
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1055,13 +1062,13 @@
    "desc": "0.0 -> 1.0",
    "original": "    if (!(w > 0.0)) continue;",
    "mutated": "    if (!(w > 1.0)) continue;",
-   "build_seconds": 2.94,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.96
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1071,13 +1078,13 @@
    "desc": "> -> <",
    "original": "    if (!(w > 0.0)) continue;",
    "mutated": "    if (!(w < 0.0)) continue;",
-   "build_seconds": 3.08,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.02,
-   "seconds": 3.12
+   "test_seconds": 0.01,
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1087,13 +1094,13 @@
    "desc": ">= -> >",
    "original": "      if (q.x0 <= xs[i] && q.x1 >= xs[i + 1]) iv.push_back({q.y0, q.y1});",
    "mutated": "      if (q.x0 <= xs[i] && q.x1 > xs[i + 1]) iv.push_back({q.y0, q.y1});",
-   "build_seconds": 3.91,
+   "build_seconds": 2.1,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.95
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1103,13 +1110,13 @@
    "desc": "1 -> 0",
    "original": "      if (q.x0 <= xs[i] && q.x1 >= xs[i + 1]) iv.push_back({q.y0, q.y1});",
    "mutated": "      if (q.x0 <= xs[i] && q.x1 >= xs[i + 0]) iv.push_back({q.y0, q.y1});",
-   "build_seconds": 2.76,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.78
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1119,13 +1126,13 @@
    "desc": "delete statement",
    "original": "    std::sort(iv.begin(), iv.end());",
    "mutated": "    ;",
-   "build_seconds": 3.16,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: the union of three overlapping rectangle sets equals the cell count of an independent grid",
    "test_seconds": 0.01,
-   "seconds": 3.17
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1135,13 +1142,13 @@
    "desc": "0 -> 1",
    "original": "    double len = 0, hi = 0;",
    "mutated": "    double len = 1, hi = 0;",
-   "build_seconds": 2.69,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.7
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1151,12 +1158,12 @@
    "desc": "0 -> 1",
    "original": "    double len = 0, hi = 0;",
    "mutated": "    double len = 0, hi = 1;",
-   "build_seconds": 3.43,
+   "build_seconds": 2.14,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 3.47
+   "seconds": 2.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1166,12 +1173,12 @@
    "desc": "false -> true",
    "original": "    bool open = false;",
    "mutated": "    bool open = true;",
-   "build_seconds": 3.72,
+   "build_seconds": 2.28,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 3.75
+   "seconds": 2.32
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1181,13 +1188,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (!open || s.first > hi) {",
    "mutated": "      if (!(!open || s.first > hi)) {",
-   "build_seconds": 3.6,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 3.62
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1197,13 +1204,13 @@
    "desc": "> -> <",
    "original": "      if (!open || s.first > hi) {",
    "mutated": "      if (!open || s.first < hi) {",
-   "build_seconds": 3.24,
+   "build_seconds": 2.49,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
    "test_seconds": 0.01,
-   "seconds": 3.27
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1213,278 +1220,7 @@
    "desc": "delete statement",
    "original": "        len += s.second - s.first;",
    "mutated": "        ;",
-   "build_seconds": 2.48,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.51
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 158,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        hi = s.second;",
-   "mutated": "        ;",
-   "build_seconds": 2.98,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.0
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 159,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "        open = true;",
-   "mutated": "        open = false;",
-   "build_seconds": 3.35,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.02,
-   "seconds": 3.4
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 159,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        open = true;",
-   "mutated": "        ;",
-   "build_seconds": 3.17,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.2
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 160,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      } else if (s.second > hi) {",
-   "mutated": "      } else if (!(s.second > hi)) {",
-   "build_seconds": 3.53,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.56
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 160,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "relational",
-   "desc": "> -> <",
-   "original": "      } else if (s.second > hi) {",
-   "mutated": "      } else if (s.second < hi) {",
-   "build_seconds": 3.19,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.23
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 161,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "        len += s.second - hi;",
-   "mutated": "        len += s.second + hi;",
-   "build_seconds": 2.99,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.01
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 161,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        len += s.second - hi;",
-   "mutated": "        ;",
-   "build_seconds": 3.0,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
-   "test_seconds": 0.01,
-   "seconds": 3.04
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 162,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        hi = s.second;",
-   "mutated": "        ;",
-   "build_seconds": 3.25,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: the union of three overlapping rectangle sets equals the cell count of an independent grid",
-   "test_seconds": 0.01,
-   "seconds": 3.28
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 165,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "    covered += w * len;",
-   "mutated": "    covered += w / len;",
-   "build_seconds": 2.76,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.78
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 165,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    covered += w * len;",
-   "mutated": "    ;",
-   "build_seconds": 2.9,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.94
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 167,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
-   "mutated": "  ;",
-   "build_seconds": 3.22,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 3.25
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 167,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
-   "mutated": "  r.gross = (f.face.x1 + f.face.x0) * (f.face.y1 - f.face.y0);",
-   "build_seconds": 2.8,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.82
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 168,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.covered = covered;",
-   "mutated": "  ;",
-   "build_seconds": 2.7,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.72
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 169,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  r.exposed = r.gross - covered;",
-   "mutated": "  r.exposed = r.gross + covered;",
-   "build_seconds": 2.19,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.22
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 169,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.exposed = r.gross - covered;",
-   "mutated": "  ;",
-   "build_seconds": 2.23,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.26
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 170,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  r.ok = true;",
-   "mutated": "  r.ok = false;",
-   "build_seconds": 2.12,
-   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.14
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 170,
-   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.ok = true;",
-   "mutated": "  ;",
-   "build_seconds": 2.21,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
@@ -1494,19 +1230,291 @@
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 158,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        hi = s.second;",
+   "mutated": "        ;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 159,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        open = true;",
+   "mutated": "        open = false;",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.02,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 159,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        open = true;",
+   "mutated": "        ;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 160,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      } else if (s.second > hi) {",
+   "mutated": "      } else if (!(s.second > hi)) {",
+   "build_seconds": 1.83,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 160,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      } else if (s.second > hi) {",
+   "mutated": "      } else if (s.second < hi) {",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 161,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        len += s.second - hi;",
+   "mutated": "        len += s.second + hi;",
+   "build_seconds": 2.07,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 2.1
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 161,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        len += s.second - hi;",
+   "mutated": "        ;",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a cover overlapping the door is counted once (covered 4.04, not 4.54)",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 162,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        hi = s.second;",
+   "mutated": "        ;",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: the union of three overlapping rectangle sets equals the cell count of an independent grid",
+   "test_seconds": 0.01,
+   "seconds": 1.87
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 165,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    covered += w * len;",
+   "mutated": "    covered += w / len;",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.02,
+   "seconds": 1.95
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 165,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    covered += w * len;",
+   "mutated": "    ;",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 167,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
+   "mutated": "  ;",
+   "build_seconds": 1.83,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.01,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 167,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  r.gross = (f.face.x1 - f.face.x0) * (f.face.y1 - f.face.y0);",
+   "mutated": "  r.gross = (f.face.x1 + f.face.x0) * (f.face.y1 - f.face.y0);",
+   "build_seconds": 2.37,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: a face away from the origin, 4 x 3 at (10,20): covers 2 + 3 - 0.5 overlap + 0.5 clipped = 5, exposed 7",
+   "test_seconds": 0.01,
+   "seconds": 2.41
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 168,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.covered = covered;",
+   "mutated": "  ;",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.0,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 169,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  r.exposed = r.gross - covered;",
+   "mutated": "  r.exposed = r.gross + covered;",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 169,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.exposed = r.gross - covered;",
+   "mutated": "  ;",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.02,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 170,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "build_seconds": 1.35,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.01,
+   "seconds": 1.36
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 170,
+   "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
+   "test_seconds": 0.01,
+   "seconds": 1.99
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
    "line": 171,
    "function": "dino8::kernel::sq17::ExposedArea(dino8::kernel::sq17::SurfaceFace const&)",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 2.19,
+   "build_seconds": 1.67,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area: wall 18 m2 minus door 2.1 and window 1.44 leaves 14.46 m2",
    "test_seconds": 0.01,
-   "seconds": 2.22
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1516,13 +1524,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (okOut) *okOut = true;",
    "mutated": "  if (!(okOut)) *okOut = true;",
-   "build_seconds": 2.27,
+   "build_seconds": 2.0,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.3
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1532,13 +1540,13 @@
    "desc": "true -> false",
    "original": "  if (okOut) *okOut = true;",
    "mutated": "  if (okOut) *okOut = false;",
-   "build_seconds": 2.62,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.65
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1548,13 +1556,13 @@
    "desc": "remove !",
    "original": "    if (!e.ok) {",
    "mutated": "    if (e.ok) {",
-   "build_seconds": 2.26,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.28
+   "seconds": 1.54
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1564,13 +1572,13 @@
    "desc": "false -> true",
    "original": "      if (okOut) *okOut = false;",
    "mutated": "      if (okOut) *okOut = true;",
-   "build_seconds": 1.97,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: one invalid face refuses the list",
    "test_seconds": 0.01,
-   "seconds": 1.99
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1580,13 +1588,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (okOut) *okOut = false;",
    "mutated": "      if (!(okOut)) *okOut = false;",
-   "build_seconds": 2.21,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: one invalid face refuses the list",
    "test_seconds": 0.01,
-   "seconds": 2.22
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1596,13 +1604,13 @@
    "desc": "== -> !=",
    "original": "    auto it = std::find_if(out.begin(), out.end(), [&](const MaterialArea& m) { return m.material == f.material; });",
    "mutated": "    auto it = std::find_if(out.begin(), out.end(), [&](const MaterialArea& m) { return m.material != f.material; });",
-   "build_seconds": 1.92,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1612,13 +1620,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it == out.end()) {",
    "mutated": "    if (!(it == out.end())) {",
-   "build_seconds": 2.28,
+   "build_seconds": 2.08,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.31
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1628,13 +1636,13 @@
    "desc": "== -> !=",
    "original": "    if (it == out.end()) {",
    "mutated": "    if (it != out.end()) {",
-   "build_seconds": 2.43,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.45
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1644,13 +1652,13 @@
    "desc": "delete statement",
    "original": "      out.push_back({f.material, 0, 0});",
    "mutated": "      ;",
-   "build_seconds": 2.26,
+   "build_seconds": 2.1,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.27
+   "seconds": 2.12
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1660,13 +1668,13 @@
    "desc": "0 -> 1",
    "original": "      out.push_back({f.material, 0, 0});",
    "mutated": "      out.push_back({f.material, 0, 1});",
-   "build_seconds": 2.31,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.33
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1676,13 +1684,13 @@
    "desc": "1 -> 2",
    "original": "      it = out.end() - 1;",
    "mutated": "      it = out.end() - 2;",
-   "build_seconds": 2.41,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
    "test_seconds": 0.01,
-   "seconds": 2.43
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1692,13 +1700,13 @@
    "desc": "- -> +",
    "original": "      it = out.end() - 1;",
    "mutated": "      it = out.end() + 1;",
-   "build_seconds": 2.14,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.16
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1708,13 +1716,13 @@
    "desc": "+= -> -=",
    "original": "    it->gross += e.gross;",
    "mutated": "    it->gross -= e.gross;",
-   "build_seconds": 2.3,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.31
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1724,13 +1732,13 @@
    "desc": "delete statement",
    "original": "    it->gross += e.gross;",
    "mutated": "    ;",
-   "build_seconds": 2.11,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.13
+   "seconds": 1.61
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1740,13 +1748,13 @@
    "desc": "+= -> -=",
    "original": "    it->exposed += e.exposed;",
    "mutated": "    it->exposed -= e.exposed;",
-   "build_seconds": 2.07,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.09
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1756,13 +1764,13 @@
    "desc": "delete statement",
    "original": "    it->exposed += e.exposed;",
    "mutated": "    ;",
-   "build_seconds": 2.25,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.27
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1772,13 +1780,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 2.24,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq17ExposedSurfaceAreaDiscountsCovers",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: exposed area per material: brick 28 / 21.96 m2 (two faces), plaster 18 / 18, in order of first appearance",
    "test_seconds": 0.01,
-   "seconds": 2.26
+   "seconds": 1.64
   }
  ]
 }

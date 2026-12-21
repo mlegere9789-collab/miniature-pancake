@@ -10,13 +10,13 @@
  "files": [
   "dino8-kernel/src/sq17_bim_arch.cpp"
  ],
- "commit": "f39598b0bbffda13e3fb1964132b92073ccaa508",
+ "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
  "seed": "1",
  "executed_line_count": 8,
  "candidate_mutants": 19,
  "baseline": {
   "extra::Sq17SpaceExtendsToUpperLimit": {
-   "seconds": 0.0,
+   "seconds": 0.02,
    "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
@@ -206,10 +206,10 @@
   }
  },
  "seconds": {
-  "wall_total": 19.8,
-  "per_mutant_wall": 1.8,
-  "per_mutant_worker_mean": 1.8,
-  "build_mean": 1.8,
+  "wall_total": 15.8,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -226,12 +226,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!(s.area >= 0.0)) return v;",
    "mutated": "  if (!(s.area >= 0.0)) return {};",
-   "build_seconds": 1.79,
+   "build_seconds": 1.44,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.81
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -241,13 +241,13 @@
    "desc": ">= -> <=",
    "original": "  if (!(s.area >= 0.0)) return v;",
    "mutated": "  if (!(s.area <= 0.0)) return v;",
-   "build_seconds": 1.75,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
    "test_seconds": 0.01,
-   "seconds": 1.76
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -257,13 +257,13 @@
    "desc": "delete statement",
    "original": "  v.height = (s.upper_level + s.upper_offset) - (s.base_level + s.base_offset);",
    "mutated": "  ;",
-   "build_seconds": 1.74,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
    "test_seconds": 0.01,
-   "seconds": 1.76
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -273,13 +273,13 @@
    "desc": "+ -> -",
    "original": "  v.height = (s.upper_level + s.upper_offset) - (s.base_level + s.base_offset);",
    "mutated": "  v.height = (s.upper_level - s.upper_offset) - (s.base_level + s.base_offset);",
-   "build_seconds": 1.92,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: an upper offset of -0.3 lowers the limit (2.7 m, 54 m3)",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.47
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -289,13 +289,13 @@
    "desc": "> -> >=",
    "original": "  if (!(v.height > 0.0)) return v;",
    "mutated": "  if (!(v.height >= 0.0)) return v;",
-   "build_seconds": 2.08,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: a zero or negative height is refused",
    "test_seconds": 0.01,
-   "seconds": 2.09
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -305,13 +305,13 @@
    "desc": "remove !",
    "original": "  if (!(v.height > 0.0)) return v;",
    "mutated": "  if ((v.height > 0.0)) return v;",
-   "build_seconds": 1.72,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.0,
-   "seconds": 1.74
+   "test_seconds": 0.01,
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -321,13 +321,13 @@
    "desc": "* -> /",
    "original": "  v.volume = s.area * v.height;",
    "mutated": "  v.volume = s.area / v.height;",
-   "build_seconds": 1.72,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.0,
-   "seconds": 1.73
+   "test_seconds": 0.01,
+   "seconds": 1.45
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -337,13 +337,13 @@
    "desc": "delete statement",
    "original": "  v.volume = s.area * v.height;",
    "mutated": "  ;",
-   "build_seconds": 1.7,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.01,
-   "seconds": 1.71
+   "test_seconds": 0.02,
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -353,13 +353,13 @@
    "desc": "delete statement",
    "original": "  v.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 1.74,
+   "build_seconds": 1.4,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.0,
-   "seconds": 1.75
+   "test_seconds": 0.01,
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -369,13 +369,13 @@
    "desc": "true -> false",
    "original": "  v.ok = true;",
    "mutated": "  v.ok = false;",
-   "build_seconds": 1.71,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.0,
-   "seconds": 1.72
+   "test_seconds": 0.01,
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -385,13 +385,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return v;",
    "mutated": "  return {};",
-   "build_seconds": 1.74,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq17SpaceExtendsToUpperLimit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: space: area 20 from level 0 to level 3.0 is 3 m high, 60 m3",
-   "test_seconds": 0.01,
-   "seconds": 1.76
+   "test_seconds": 0.02,
+   "seconds": 1.38
   }
  ]
 }
