@@ -20,6 +20,7 @@ using namespace sq6s;
 
 const double kPi = 3.14159265358979323846;
 
+bool Near3(const Point3d& p, double x, double y, double z) { return std::fabs(p.x - x) < 1e-12 && std::fabs(p.y - y) < 1e-12 && std::fabs(p.z - z) < 1e-12; }
 bool HasPoint(const dino8::kernel::Mesh& m, double x, double y, double z, double tol) {
   const ON_Mesh& r = m.raw();
   for (int i = 0; i < r.VertexCount(); ++i)
@@ -83,6 +84,47 @@ D8_EXTRA_TEST(Sq17SplDflowCurveLine) {
     return w.first;
   };
   SaveReloadRow("Curve Line", build, verify, {{"Value", 0, N(26)}, {"Curve Line", 0, I(1)}, {"Curve Line", 1, P(0.1234567891, 2, 3)}, {"Curve Line", 3, V(3, 4, 12)}}, {"Curve Line", 3, V(0, 0, 1)});
+  // Points mode (the default Mode 0): the line from Start (1,2,3), wired from a Construct Point node, to the typed End (4,6,15): its length is sqrt(3^2 + 4^2 + 12^2) = 13
+  auto build_pts = [](Graph& g, bool on) {
+    Node* s = g.Add("Construct Point", -300, 0);
+    Node* line = g.Add("Curve Line", 0, 0);
+    if (on) {
+      Type(s, 0, N(1)); Type(s, 1, N(2)); Type(s, 2, N(3));
+      Type(line, 2, P(4, 6, 15));
+    }
+    Link(g, s, 0, line, 1);
+    return line;
+  };
+  auto verify_pts = [](const Node& n) {
+    Why w;
+    const PolyPts c = ReadPoly(Item(n, 0));
+    w.Is("the node gave no poly spline", c.ok);
+    w.Num("point count", static_cast<double>(c.pts.size()), 2);
+    if (c.pts.size() == 2) {
+      w.Num("start x", c.pts[0].x, 1); w.Num("start y", c.pts[0].y, 2); w.Num("start z", c.pts[0].z, 3);
+      w.Num("end x", c.pts[1].x, 4); w.Num("end y", c.pts[1].y, 6); w.Num("end z", c.pts[1].z, 15);
+      w.Num("length", c.pts[0].DistanceTo(c.pts[1]), 13);
+    }
+    return w.first;
+  };
+  SaveReloadRow("Curve Line (Points mode)", build_pts, verify_pts, {{"Construct Point", 0, N(1)}, {"Construct Point", 1, N(2)}, {"Construct Point", 2, N(3)}, {"Curve Line", 2, P(4, 6, 15)}}, {"Curve Line", 2, P(4, 6, 16)});
+  // the zero-length limit: a line shorter than 1e-12 is flagged, one of exactly 1e-12 and one of 1e-10 are lines; the default line runs (0,0,0) to (0,0,1)
+  struct Len { double z; bool ok; };
+  for (const Len& w : {Len{0, false}, Len{5e-13, false}, Len{1e-12, true}, Len{1e-10, true}}) {
+    Graph g;
+    Node* line = g.Add("Curve Line", 0, 0);
+    Type(line, 1, P(0, 0, 0)); Type(line, 2, P(0, 0, w.z));
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*line, 0));
+    Chk(w.ok ? (c.ok && c.pts.size() == 2 && line->error.empty()) : (!c.ok && !line->error.empty()), "a line from (0,0,0) to (0,0," + Fmt(w.z) + ") is " + (w.ok ? "made" : "flagged, no line"));
+  }
+  {
+    Graph g;
+    Node* line = g.Add("Curve Line", 0, 0);
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*line, 0));
+    Chk(c.ok && c.pts.size() == 2 && Near3(c.pts[0], 0, 0, 0) && Near3(c.pts[1], 0, 0, 1), "the default line runs (0,0,0) to (0,0,1)");
+  }
 }
 
 // D8-BLENDER-GEONODE-0036 (Star). Points 5 (wired from an Integer node), Inner Radius 1, Outer Radius 3, Twist 0.3: ten vertices, outer vertex i at (3 cos(2 pi i / 5), 3 sin(2 pi i / 5)) and
@@ -123,6 +165,23 @@ D8_EXTRA_TEST(Sq17SplDflowStar) {
     return w.first;
   };
   SaveReloadRow("Star", build, verify, {{"Integer", 0, I(5)}, {"Star", 1, N(1)}, {"Star", 2, N(3)}, {"Star", 3, N(0.3)}}, {"Star", 3, N(0)});
+  // Points is limited to 3 .. 10000: 3 gives six vertices, 2 and 1 and -4 are read as 3, 10000 gives 20000 vertices, 12000 is read as 10000; the default (nothing typed) is 8 points
+  struct Cnt { long long typed; int vertices; };
+  for (const Cnt& w : {Cnt{3, 6}, Cnt{2, 6}, Cnt{1, 6}, Cnt{-4, 6}, Cnt{10000, 20000}, Cnt{12000, 20000}, Cnt{4, 8}}) {
+    Graph g;
+    Node* star = g.Add("Star", 0, 0);
+    Type(star, 0, I(w.typed));
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*star, 0));
+    Chk(c.ok && c.closed && static_cast<int>(c.pts.size()) == w.vertices, "Points " + std::to_string(w.typed) + " gives " + std::to_string(w.vertices) + " vertices in a closed star (got " + std::to_string(c.pts.size()) + ")");
+  }
+  {
+    Graph g;
+    Node* star = g.Add("Star", 0, 0);
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*star, 0));
+    Chk(c.ok && c.closed && c.pts.size() == 16 && Near3(c.pts[0], 2, 0, 0) && std::fabs(c.pts[1].x - std::cos(kPi / 8)) < 1e-12 && std::fabs(c.pts[1].y - std::sin(kPi / 8)) < 1e-12, "the default star: 8 points, outer radius 2 at (2,0,0), inner radius 1 half a step later: 16 vertices");
+  }
 }
 
 // D8-BLENDER-GEONODE-0034 (Spiral). Resolution 4, Rotations 2 (wired from a Value node), Start Radius 1, End Radius 3, Height 4, Reverse on: n = 4 x 2 = 8 edges, nine points; point i lies at angle -2 pi x 2 i / 8 = -pi i / 2
@@ -158,6 +217,33 @@ D8_EXTRA_TEST(Sq17SplDflowSpiral) {
     return w.first;
   };
   SaveReloadRow("Spiral", build, verify, {{"Value", 0, N(2)}, {"Spiral", 0, I(4)}, {"Spiral", 2, N(1)}, {"Spiral", 3, N(3)}, {"Spiral", 4, N(4)}, {"Spiral", 5, B(true)}}, {"Spiral", 5, B(false)});
+  // the edge count n = max(1, floor(Resolution x Rotations)) with Resolution 1 or more: Resolution 1, Rotations 3 -> n = 3, points (1 + 2 i/3, 0, 4 i/3) (every point at angle 2 pi i); Resolution 0 is read as 1 (same spiral);
+  // Resolution 1, Rotations 1/4 -> floor(1/4) = 0, so one edge: (1,0,0) and a quarter turn at the end radius (0, 3, 4); Rotations 1/2 -> (1,0,0) and (-3,0,4)
+  struct Sp { long long res; double rot; std::vector<std::vector<double>> pts; };
+  const Sp sps[] = {
+      {1, 3, {{1, 0, 0}, {1 + 2.0 / 3, 0, 4.0 / 3}, {1 + 4.0 / 3, 0, 8.0 / 3}, {3, 0, 4}}},
+      {0, 3, {{1, 0, 0}, {1 + 2.0 / 3, 0, 4.0 / 3}, {1 + 4.0 / 3, 0, 8.0 / 3}, {3, 0, 4}}},
+      {1, 0.25, {{1, 0, 0}, {0, 3, 4}}},
+      {1, 0.5, {{1, 0, 0}, {-3, 0, 4}}},
+  };
+  for (const Sp& w : sps) {
+    Graph g;
+    Node* sp = g.Add("Spiral", 0, 0);
+    Type(sp, 0, I(w.res)); Type(sp, 1, N(w.rot)); Type(sp, 2, N(1)); Type(sp, 3, N(3)); Type(sp, 4, N(4));
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*sp, 0));
+    bool ok = c.ok && c.pts.size() == w.pts.size();
+    for (size_t i = 0; ok && i < w.pts.size(); ++i) ok = std::fabs(c.pts[i].x - w.pts[i][0]) < 1e-9 && std::fabs(c.pts[i].y - w.pts[i][1]) < 1e-9 && std::fabs(c.pts[i].z - w.pts[i][2]) < 1e-9;
+    Chk(ok, "Resolution " + std::to_string(w.res) + ", Rotations " + Fmt(w.rot) + " gives " + std::to_string(w.pts.size()) + " points on the spiral formula");
+  }
+  {
+    // no length at all (both radii 0, height 0) is flagged
+    Graph g;
+    Node* sp = g.Add("Spiral", 0, 0);
+    Type(sp, 2, N(0)); Type(sp, 3, N(0)); Type(sp, 4, N(0));
+    Solve(g);
+    Chk(!sp->error.empty() && !ReadPoly(Item(*sp, 0)).ok, "a spiral of zero length (radii 0, height 0) is flagged, no curve");
+  }
 }
 
 // D8-BLENDER-GEONODE-0165 (Mesh Circle), triangle-fan fill. Vertices 6 (wired from an Integer node), Radius 3, Fill Type 2: 7 vertices (six on the circle at (3 cos(2 pi j / 6), 3 sin(2 pi j / 6), 0) and the centre), 6 triangles,
