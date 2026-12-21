@@ -237,6 +237,17 @@ D8_EXTRA_TEST(Sq19InteropDxfDeleteLayers) {
                  after[4][0].value == "LINE" && after[4][2].value == "10" && after[5][0].value == "BLOCK" && after[5][2].value == "Y";
     Check(shape, "layers: the stray LINE before the first block and the one between blocks stay, X keeps its Furn line, Y is left empty");
   }
+  // a polyline whose SEQEND is missing at the end of ENTITIES goes with all the records after it
+  {
+    File m = Drawing();
+    m.Find("ENTITIES")->groups = JoinRecords({Rec("LINE", "Furn", {{10, "1"}}), Rec("POLYLINE", "Walls", {{66, "1"}}), Rec("VERTEX", "Walls", {{10, "2"}}), Rec("VERTEX", "Furn", {{10, "3"}})});
+    Check(DeleteLayers(m, {"Walls"}, &rep) && rep.entities_removed == 1, "layers: an unterminated polyline on Walls is one removed entity");
+    const std::vector<Record> after = SplitRecords(m.Find("ENTITIES")->groups);
+    Check(after.size() == 1 && after[0][0].value == "LINE", "layers: only the Furn line is left, the polyline took both vertices with it");
+    File k = Drawing();
+    k.Find("ENTITIES")->groups = JoinRecords({Rec("POLYLINE", "Furn", {{66, "1"}}), Rec("VERTEX", "Walls", {{10, "2"}})});
+    Check(DeleteLayers(k, {"Walls"}, &rep) && rep.entities_removed == 0 && SplitRecords(k.Find("ENTITIES")->groups).size() == 2, "layers: an unterminated polyline on Furn keeps its Walls vertex");
+  }
   // the written file reads back as the same document
   const std::string path = TempPath("e.dxf");
   File back;
