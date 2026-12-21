@@ -175,12 +175,17 @@ D8_EXTRA_TEST(Sq19DimclrtTextColour) {
 // has its text at the middle, (5,2). Moving the text to (7,5): mode 0 takes the dimension line along, to y = 5 (offset 5), text at (7,5), no leader; mode 1 leaves the line at y = 2, text at (7,5), and a
 // leader from the nearest point of the line, (7,2), to (7,5); mode 2 text at (7,5), line at y = 2, no leader. To (12,5) beyond the end in mode 1: the nearest point of the segment is its end (10,2), leader
 // (10,2) to (12,5). To (7,2), on the line, in mode 1: no leader (the text did not leave the line); to (7,-1) in mode 0 the offset is -1. Any other mode is refused. A dimension of no length is refused.
+// A short dimension (0,0)-(0.5,0) with offset 2 starts its text at (0.25,2); text 1e-7 above the line in mode 1 is off it and gets a leader from (7,2) to (7,2.0000001).
 D8_EXTRA_TEST(Sq19DimtmoveMovedTextBehaviour) {
   sv::Store s(false), m(true);
   d8test::Check(s.Num("DIMTMOVE") == 0 && m.Num("DIMTMOVE") == 0, "DIMTMOVE is 0 at the start");
   const LinearDimGeom g{{0, 0}, {10, 0}, 2};
+  DimTextPlacement r;
   d8test::Check(NearP(DefaultDimTextPoint(g), 5, 2), "the text starts at the middle of the dimension line, (5,2)");
-  DimTextPlacement r = MoveDimensionText(g, 0, {7, 5});
+  d8test::Check(NearP(DefaultDimTextPoint(LinearDimGeom{{0, 0}, {0.5, 0}, 2}), 0.25, 2), "a short dimension (length 0.5, offset 2): the text starts at (0.25,2)");
+  r = MoveDimensionText(g, 1, {7, 2 + 1e-7});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 7, 2) && NearP(r.leader_to, 7, 2 + 1e-7), "mode 1, text 1e-7 off the line: still off it, so there is a leader");
+  r = MoveDimensionText(g, 0, {7, 5});
   d8test::Check(r.ok && NearP(r.text, 7, 5) && Near(r.offset, 5) && !r.leader, "mode 0: text (7,5), the line goes to offset 5, no leader");
   r = MoveDimensionText(g, 1, {7, 5});
   d8test::Check(r.ok && NearP(r.text, 7, 5) && Near(r.offset, 2) && r.leader && NearP(r.leader_from, 7, 2) && NearP(r.leader_to, 7, 5), "mode 1: line stays at 2, leader (7,2) to (7,5)");
@@ -281,7 +286,7 @@ D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
 // line moved to offset 5 (by a text move with the dimension line following) the reset puts the text at (5,5), the middle of the line where it now is, not back at y = 2; with the line at offset -1 at (5,-1).
 // The slanted dimension (0,0)-(3,4), direction (0.6,0.8), left normal (-0.8,0.6): offset 5 gives (1.5,2) + 5 (-0.8,0.6) = (-2.5,5); offset 6 gives (-3.3,5.6). Away from the origin, (1,2)-(4,6), offset 2:
 // (2.5,4) + 2 (-0.8,0.6) = (0.9,5.2); offset 4.4: (-1.02,6.64). Drawn down and left, (5,5)-(2,1), left normal (0.8,-0.6), offset 1: (3.5,3) + (0.8,-0.6) = (4.3,2.4). A vertical dimension (0,0)-(0,10), left normal
-// (-1,0), offset 1: (-1,5). The reset keeps the offset and never has a leader. A dimension whose text was never moved is unchanged by a reset: the text is not sent to the origin or onto the measured line. A dimension
+// (-1,0), offset 1: (-1,5); a short one, (0,0)-(0.5,0) with offset 2: (0.25,2). The reset keeps the offset and never has a leader. A dimension whose text was never moved is unchanged by a reset: the text is not sent to the origin or onto the measured line. A dimension
 // of no length is refused by the reset, and its default text point is its own point (no direction to offset along): (2,2) for the dimension (2,2)-(2,2) with offset 3.
 D8_EXTRA_TEST(Sq19ResetDimensionTextPosition) {
   struct Row { LinearDimGeom g; double x, y; const char* what; };
@@ -295,6 +300,7 @@ D8_EXTRA_TEST(Sq19ResetDimensionTextPosition) {
       {{{1, 2}, {4, 6}, 4.4}, -1.02, 6.64, "away from the origin, offset 4.4: (-1.02,6.64)"},
       {{{5, 5}, {2, 1}, 1}, 4.3, 2.4, "drawn down and left, offset 1: (4.3,2.4)"},
       {{{0, 0}, {0, 10}, 1}, -1, 5, "vertical, offset 1: (-1,5)"},
+      {{{0, 0}, {0.5, 0}, 2}, 0.25, 2, "a short dimension, length 0.5, offset 2: (0.25,2)"},
   };
   for (const Row& r : rows) {
     const DimTextPlacement p = ResetDimensionText(r.g);
