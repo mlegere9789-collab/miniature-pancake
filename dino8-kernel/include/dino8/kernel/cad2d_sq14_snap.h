@@ -77,11 +77,14 @@ struct SnapPoly {
   std::vector<P2> v;
   bool closed = true;
 };
+struct SnapSeg3 { double ax = 0, ay = 0, az = 0, bx = 0, by = 0, bz = 0; };  // a segment in space, seen from above (along the Z axis)
 struct SnapScene {
   std::vector<SnapSeg> segs;
   std::vector<SnapArc> arcs;
   std::vector<SnapEllipse> ellipses;
   std::vector<SnapPoly> polys;
+  std::vector<P2> nodes;         // point objects (NOD)
+  std::vector<SnapSeg3> segs3;   // segments in space, for the apparent intersection (APP)
 };
 
 // The centre of area of a closed polygon (any winding), computed about its first vertex so that far-away coordinates keep their digits.
@@ -156,6 +159,8 @@ inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P
   } else if (kind == 3 && bit == sv::kSnapCenter) {
     P2 c;
     if (PolygonCentre(sc.polys[index], c)) out.push_back(c);
+  } else if (kind == 4 && bit == sv::kSnapNode) {
+    out.push_back(sc.nodes[index]);
   }
 }
 
@@ -187,6 +192,7 @@ inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) 
     }
     return best;
   }
+  if (kind == 4) return std::hypot(p.x - sc.nodes[index].x, p.y - sc.nodes[index].y);
   const SnapPoly& poly = sc.polys[index];
   double best = 1e300;
   for (size_t i = 0; i < poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));
@@ -199,10 +205,10 @@ inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) 
 inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pick, P2 base, double aperture, P2& out) {
   OsnapKeywords k;
   if (!ParseOsnapKeywords(keywords, k) || k.none) return false;
-  const size_t counts[4] = {sc.segs.size(), sc.arcs.size(), sc.ellipses.size(), sc.polys.size()};
+  const size_t counts[5] = {sc.segs.size(), sc.arcs.size(), sc.ellipses.size(), sc.polys.size(), sc.nodes.size()};
   bool have = false;
   double best = 1e300;
-  for (int kind = 0; kind < 4; ++kind)
+  for (int kind = 0; kind < 5; ++kind)
     for (size_t i = 0; i < counts[kind]; ++i) {
       if (ObjectDistance(sc, kind, i, pick) > aperture) continue;
       std::vector<P2> cand;
@@ -214,7 +220,33 @@ inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pi
         if (d < best) { have = true; best = d; out = c; }
       }
     }
+  if (k.mask & sv::kSnapApparentIntersection) {
+    // The apparent intersection: two segments in space, both under the pick, whose views from above cross (ends included) in one point; the point is the crossing in the view.
+    for (size_t i = 0; i < sc.segs3.size(); ++i)
+      for (size_t j = i + 1; j < sc.segs3.size(); ++j) {
+        const SnapSeg3 &a = sc.segs3[i], &b = sc.segs3[j];
+        if (SegDistance(pick, {a.ax, a.ay}, {a.bx, a.by}) > aperture || SegDistance(pick, {b.ax, b.ay}, {b.bx, b.by}) > aperture) continue;
+        const double rx = a.bx - a.ax, ry = a.by - a.ay, sx = b.bx - b.ax, sy = b.by - b.ay;
+        const double den = rx * sy - ry * sx;
+        if (den == 0) continue;
+        const double t = ((b.ax - a.ax) * sy - (b.ay - a.ay) * sx) / den, u = ((b.ax - a.ax) * ry - (b.ay - a.ay) * rx) / den;
+        if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+        const P2 c{a.ax + t * rx, a.ay + t * ry};
+        if (k.quick) { out = c; return true; }
+        const double d = std::hypot(c.x - pick.x, c.y - pick.y);
+        if (d < best) { have = true; best = d; out = c; }
+      }
+  }
   return have;
+}
+
+// The snap modes in force for one pick: the running modes of OSMODE, unless a typed override list is given, which replaces them for that pick alone; the typed word NONE gives no mode at
+// all. -1 when the typed list is not valid.
+inline int PickSnapMask(const sv::Store& s, const std::string& typed) {
+  if (sv::Trim(typed).empty()) return sv::RunningSnapMask(s);
+  OsnapKeywords k;
+  if (!ParseOsnapKeywords(typed, k)) return -1;
+  return k.none ? 0 : k.mask;
 }
 
 }  // namespace dino8::kernel::cad2d::sq14

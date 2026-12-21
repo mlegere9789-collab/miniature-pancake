@@ -141,6 +141,15 @@ inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 &
 // Point display mode: a base form 0 to 4 plus 0, 32, 64 or 96 for the enclosing shape.
 inline bool ValidPointMode(double v) { return v >= 0 && v <= 100 && std::fmod(v, 32.0) <= 4; }
 
+// DIMDSEP: one character that is not a digit, a minus sign or a blank (a decimal point is the usual value; a comma the usual other).
+inline bool ValidDimDsep(const std::string& in, std::string& out) {
+  if (in.size() != 1) return false;
+  const unsigned char c = static_cast<unsigned char>(in[0]);
+  if (std::isdigit(c) || std::isspace(c) || c == '-' || c < 0x21 || c > 0x7e) return false;
+  out = in;
+  return true;
+}
+
 // ---------------------------------------------------------------------------------------------------------------------------
 inline const std::vector<Def>& Table() {
   static const std::vector<Def> t = {
@@ -258,6 +267,23 @@ inline const std::vector<Def>& Table() {
       MkText("LOCALE", "").Ro(),
       MkText("MENUNAME", "").Ro(),
       MkText("CPROFILE", "").Ro(),
+      // SQ16 drafting: the decimal separator, angular places, zero suppression and alternate-unit factor of dimension text, the number of boundary objects
+      // before a hatch warning, the default array type, the gradient angle, the universal creation time and the sheet-set polling time.
+      MkText("DIMDSEP", ".").TextRule(ValidDimDsep).Saved(),
+      MkInt("DIMADEC", -1).Min(-1).Max(8).Saved(),
+      MkInt("DIMZIN", 0).Metric(8).Min(0).Max(15).Saved(),
+      MkReal("DIMALTF", 25.4).Metric(0.03937).MinExcl(0).Saved(),
+      MkInt("HPOBJWARNING", 10000).Min(1).Max(2147483647.0),
+      MkInt("ARRAYTYPE", 0).Min(0).Max(2),
+      MkReal("GFANG", 0).Min(0).Max(360),
+      MkReal("TDUCREATE", 0).Ro(),
+      MkInt("SSMPOLLTIME", 60).Min(1).Max(600),
+      // SQ16 drafting: the polar tracking increment, whether the node snap finds multiline text, and the object-snap options (bit 1: hatches are ignored).
+      MkReal("POLARANG", 90).MinExcl(0).Max(360),
+      MkInt("OSNAPNODELEGACY", 0).Min(0).Max(1),
+      MkInt("OSOPTIONS", 1).Min(0).Max(7),
+      // SQ16 drafting: the rules of text search, bit coded: 1 diacritics, 2 wildcards, 4 whole words, 8 match case, 16 half and full width.
+      MkInt("FINDMATCH", 0).Min(0).Max(31),
   };
   return t;
 }

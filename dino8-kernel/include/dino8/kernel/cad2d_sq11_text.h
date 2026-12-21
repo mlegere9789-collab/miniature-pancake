@@ -136,6 +136,32 @@ inline const char* DraftingAliasPgpText() {
 }
 // Every alias Dino 8 ships: the core list followed by the drafting list.
 inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }
+// SQ16 drafting: the aliases for the everyday editing, view, block, plot-space and render commands. ShippedPgpText() keeps its earlier content (core six plus
+// the nineteen drafting aliases); FullShippedPgpText() adds these twenty to it.
+inline const char* EditingAliasPgpText() {
+  return "; editing, view and block command aliases of Dino 8\n"
+         "B,   *BLOCK\n"
+         "CHA, *CHAMFER\n"
+         "D,   *DIMSTYLE\n"
+         "DDI, *DIMDIAMETER\n"
+         "DS,  *DSETTINGS\n"
+         "ED,  *DDEDIT\n"
+         "F,   *FILLET\n"
+         "G,   *GROUP\n"
+         "LTS, *LTSCALE\n"
+         "MS,  *MSPACE\n"
+         "ORBIT, *3DORBIT\n"
+         "PS,  *PSPACE\n"
+         "REG, *REGION\n"
+         "RO,  *ROTATE\n"
+         "RR,  *RENDER\n"
+         "SU,  *SUBTRACT\n"
+         "TB,  *TABLE\n"
+         "W,   *WBLOCK\n"
+         "XR,  *XREF\n"
+         "Z,   *ZOOM\n";
+}
+inline std::string FullShippedPgpText() { return ShippedPgpText() + EditingAliasPgpText(); }
 
 // ===========================================================================================================================
 // Multiline text codes.
