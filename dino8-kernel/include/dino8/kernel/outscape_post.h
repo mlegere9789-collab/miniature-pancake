@@ -114,7 +114,8 @@ inline double ArtisticVignetteGain(int x, int y, int w, int h, double strength) 
 }
 
 // Film grain: a uniform noise in [-1, 1) (mean 0, variance 1/3) from an integer hash of the pixel position and a seed, the same for
-// the same pixel and seed every time.
+// the same pixel and seed every time. The hash: h = x * 0x9E3779B1 xor (y + 0x7F4A7C15) * 0x85EBCA77 xor seed * 0xC2B2AE3D (32 bits), then h ^= h >> 16, h *= 0x7feb352d,
+// h ^= h >> 15, h *= 0x846ca68b, h ^= h >> 16 (the "lowbias32" finaliser), and the noise is (h >> 8) / 2^23 - 1.
 inline double FilmGrainNoise(int x, int y, uint32_t seed = 0u) {
   uint32_t h = static_cast<uint32_t>(x) * 0x9E3779B1U ^ (static_cast<uint32_t>(y) + 0x7F4A7C15U) * 0x85EBCA77U ^ (seed * 0xC2B2AE3DU);
   h ^= h >> 16;
@@ -220,16 +221,26 @@ struct LensEffects {
   double grain = 0.0;
   uint32_t grainSeed = 0u;
 };
-// The effects applied to a scene-linear image (row-major pixels, w x h) in this fixed order: bloom, chromatic aberration, vignette, grain. An image with every effect
-// off is returned bit for bit as it is, and so is one whose size does not match its buffer.
-inline std::vector<Rgb3> ApplyLensEffects(const std::vector<Rgb3>& image, int w, int h, const LensEffects& fx) {
+// The four effects as stages the lens-effect stage calls (the real ones unless a test puts others in their place).
+struct LensStageOps {
+  void (*bloom)(std::vector<Rgb3>*, int, int, double, double, double) = &ApplyBloomToImage;
+  std::vector<Rgb3> (*aberration)(const std::vector<Rgb3>&, int, int, double) = &ApplyChromaticAberration;
+  void (*vignette)(std::vector<Rgb3>*, int, int, double) = &ApplyArtisticVignette;
+  void (*grain)(std::vector<Rgb3>*, int, int, double, uint32_t) = &ApplyFilmGrainToImage;
+};
+// The lens-effect stage on a scene-linear image (row-major pixels, w x h): it runs the effects in this fixed order, every time: bloom (when its intensity is above 0),
+// chromatic aberration (when its strength is not 0), vignette (strength above 0), grain (strength above 0); each stage gets the result of the one before and the
+// settings of its own effect. An effect that is off is not run at all, so an image with every effect off is returned bit for bit as it is, and so is one whose
+// size does not match its buffer or that has no pixels.
+inline std::vector<Rgb3> ApplyLensStage(const std::vector<Rgb3>& image, int w, int h, const LensEffects& fx, const LensStageOps& ops) {
   std::vector<Rgb3> out = image;
   if (w < 1 || h < 1 || out.size() != static_cast<size_t>(w) * static_cast<size_t>(h)) return out;
-  if (fx.bloomIntensity > 0.0) ApplyBloomToImage(&out, w, h, fx.bloomThreshold, fx.bloomIntensity, fx.bloomRadiusFractionOfHeight);
-  if (fx.chromaticAberration != 0.0) out = ApplyChromaticAberration(out, w, h, fx.chromaticAberration);
-  if (fx.vignette > 0.0) ApplyArtisticVignette(&out, w, h, fx.vignette);
-  if (fx.grain > 0.0) ApplyFilmGrainToImage(&out, w, h, fx.grain, fx.grainSeed);
+  if (fx.bloomIntensity > 0.0) ops.bloom(&out, w, h, fx.bloomThreshold, fx.bloomIntensity, fx.bloomRadiusFractionOfHeight);
+  if (fx.chromaticAberration != 0.0) out = ops.aberration(out, w, h, fx.chromaticAberration);
+  if (fx.vignette > 0.0) ops.vignette(&out, w, h, fx.vignette);
+  if (fx.grain > 0.0) ops.grain(&out, w, h, fx.grain, fx.grainSeed);
   return out;
 }
+inline std::vector<Rgb3> ApplyLensEffects(const std::vector<Rgb3>& image, int w, int h, const LensEffects& fx) { return ApplyLensStage(image, w, h, fx, LensStageOps{}); }
 
 }  // namespace dino8::kernel::outscape

@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -123,7 +124,7 @@ D8_EXTRA_TEST(Sq15OutscapeWavePhaseIsAPureFunctionOfTime) {
     }
   Chk(os::ClipFrameTimeSeconds(12, 24.0) == 0.5 && os::ClipFrameTimeSeconds(90, 30.0) == 3.0 && os::ClipFrameTimeSeconds(0, 60.0) == 0.0, "the frame time is frame / fps");
   Chk(os::ClipFrameTimeSeconds(10, 0.0) == 0.0 && os::ClipFrameTimeSeconds(10, -24.0) == 0.0, "a clip rate that is not positive gives time 0");
-  Chk(os::WaveAngularFrequency(0.0) == 0.0 && os::WaveAngularFrequency(-3.0) == 0.0 && os::WaveAngularFrequency(std::nan("")) == 0.0 && os::WaveAngularFrequency(1.0 / 0.0) == 0.0, "no wave without a positive finite wavelength");
+  Chk(os::WaveAngularFrequency(0.0) == 0.0 && os::WaveAngularFrequency(-3.0) == 0.0 && os::WaveAngularFrequency(std::nan("")) == 0.0 && os::WaveAngularFrequency(std::numeric_limits<double>::infinity()) == 0.0, "no wave without a positive finite wavelength");
   Chk(Near(os::WaveAngularFrequency(1.7), std::sqrt(9.80665 * 2.0 * kPi / 1.7), 1e-12), "the dispersion relation w = sqrt(g k)");
   os::WaveSettings bad = w;
   bad.wavelengthMetres = 0.0;
@@ -135,7 +136,7 @@ D8_EXTRA_TEST(Sq15OutscapeWavePhaseIsAPureFunctionOfTime) {
   bad.heightMetres = std::nan("");
   Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "unknown height: flat at any time");
   bad = w;
-  bad.wavelengthMetres = 1.0 / 0.0;
+  bad.wavelengthMetres = std::numeric_limits<double>::infinity();
   Chk(os::WaveHeightAt(bad, 0.4, 0.1, 2.0) == 0.0, "infinite wavelength: flat at any time");
   // a later frame rendered after an earlier one equals the same frame rendered first (no state is carried)
   const double late = os::WaveHeightAt(w, 0.4, 1.3, os::ClipFrameTimeSeconds(1000, 24.0));

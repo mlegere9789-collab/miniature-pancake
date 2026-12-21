@@ -102,6 +102,8 @@ D8_EXTRA_TEST(Sq15OutscapeSunBrightnessMultiplierScalesTheDirectSunAndNotTheSky)
   Chk(night.sunNormalLux == 0.0 && night.skyHorizontalLux == 0.0, "20 degrees down both are dark");
   const os::SunSkyLight unk = os::ComputeSunSkyLight(std::nan(""), big);
   Chk(unk.sunNormalLux == 0.0 && Rel(unk.skyHorizontalLux, 334.494395, 1e-6), "an unknown elevation gives no sun and the horizon sky");
+  const os::SunSkyLight beyond = os::ComputeSunSkyLight(120.0, big);
+  Chk(Rel(beyond.sunNormalLux, 5.0 * 100126.0278, 1e-9) && Rel(beyond.skyHorizontalLux, 16836.98612, 1e-9), "a sun beyond the zenith counts as at the zenith");
 }
 
 // SKY-0018. Clauses: the sky dome illuminance is the sky multiplier times the unscaled value, linearly, whatever the sun multiplier is (sky multipliers 0, 0.25, 1, 2, 3.7 against
@@ -140,6 +142,8 @@ D8_EXTRA_TEST(Sq15OutscapeSkyBrightnessMultiplierScalesTheDomeAndDoesNotMoveTheS
   big.skyBrightness = 7.0;
   Chk(os::ComputeSunSkyLight(-20.0, big).skyHorizontalLux == 0.0 && os::ComputeSunSkyLight(-18.0, big).skyHorizontalLux == 0.0, "the dome is dark from 18 degrees down at any multiplier");
   Chk(Rel(os::ComputeSunSkyLight(std::nan(""), tw).skyHorizontalLux, 2.0 * 334.494395, 1e-6), "an unknown elevation gives the horizon dome");
+  const os::SunSkyLight beyond = os::ComputeSunSkyLight(120.0, tw);
+  Chk(Rel(beyond.skyHorizontalLux, 2.0 * 16836.98612, 1e-9) && Rel(beyond.sunNormalLux, 100126.0278, 1e-9), "a sun beyond the zenith counts as at the zenith");
 }
 
 // SKY-0014. Clauses: the Rayleigh optical depth of the air is 0.0973 at 550 nm (within 1 %, the standard-atmosphere value) and follows the inverse

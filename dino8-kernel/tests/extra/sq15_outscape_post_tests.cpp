@@ -49,6 +49,13 @@ Rgb3 PlanckRgbOverGreen(double kelvin) {
   return {r / g, 1.0, b / g};
 }
 
+// The grain noise written out from the documented hash (32-bit arithmetic).
+double RefGrain(int x, int y, uint32_t seed) {
+  uint32_t h = (uint32_t(x) * 0x9E3779B1u) ^ ((uint32_t(y) + 0x7F4A7C15u) * 0x85EBCA77u) ^ (seed * 0xC2B2AE3Du);
+  h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
+  return static_cast<double>(h >> 8) / 8388608.0 - 1.0;
+}
+
 }  // namespace
 
 // EXPOSURE-0015. Clauses: at 6500 K and tint 0 every colour comes out bit for bit as it went in (HDR values above 1, black, greys, saturated and
@@ -237,6 +244,8 @@ D8_EXTRA_TEST(Sq15OutscapeShadowsAndHighlightsLeaveMiddleGreyAlone) {
   for (double x : {0.01, 0.05, 0.12, 0.18}) Chk(os::ShadowsHighlightsCurve(x, 0.0, 1.0) == x, "highlights leave " + S(x) + " (at or below middle grey) alone");
   Chk(os::ShadowsHighlightsCurve(0.09, 0.0, 0.0) == 0.09 && os::ShadowsHighlightsCurve(0.59, 0.0, 0.0) == 0.59, "both at zero is the identity");
   Chk(os::ShadowsHighlightsCurve(0.09, 9.0, 0.0) == os::ShadowsHighlightsCurve(0.09, 1.0, 0.0) && os::ShadowsHighlightsCurve(0.59, 0.0, -9.0) == os::ShadowsHighlightsCurve(0.59, 0.0, -1.0), "settings are limited to -1..1");
+  Chk(os::ShadowsHighlightsCurve(0.09, -9.0, 0.0) == os::ShadowsHighlightsCurve(0.09, -1.0, 0.0) && os::ShadowsHighlightsCurve(0.59, 0.0, 9.0) == os::ShadowsHighlightsCurve(0.59, 0.0, 1.0), "and from the other side");
+  Chk(os::ShadowsHighlightsCurve(1.7, 0.5, 0.5) == 1.0 && os::ShadowsHighlightsCurve(-0.5, 0.5, 0.5) == 0.0, "display values beyond 0..1 are limited");
   Chk(os::ShadowsHighlightsCurve(0.09, std::nan(""), std::nan("")) == 0.09 && os::ShadowsHighlightsCurve(0.59, std::nan(""), std::nan("")) == 0.59, "unknown settings count as 0 on both sides of middle grey");
   Chk(os::ShadowsHighlightsCurve(0.5, 0.0, 1.0, 0.4) != os::ShadowsHighlightsCurve(0.5, 0.0, 1.0, 0.18), "the middle grey is a parameter of the bumps");
 }
@@ -290,6 +299,8 @@ D8_EXTRA_TEST(Sq15OutscapeVignetteStrengthDarkensEdgesAndZeroDoesNothing) {
   }
   for (int y = 0; y < 7; ++y)
     for (int x = 0; x < 9; ++x) Chk(os::ArtisticVignetteGain(x, y, 9, 7, 0.0) == 1.0, "strength 0 changes nothing");
+  Chk(os::ArtisticVignetteGain(0, 0, 0, 5, 1.0) == 1.0 && os::ArtisticVignetteGain(0, 0, 5, 0, 1.0) == 1.0 && os::ArtisticVignetteGain(0, 0, -3, 5, 1.0) == 1.0 && os::ArtisticVignetteGain(0, 0, 5, -3, 1.0) == 1.0, "a frame with no width or height has no vignette");
+  Chk(Near(os::ArtisticVignetteGain(0, 0, 1, 5, 1.0), 1.0 - 0.5 * 0.64, 1e-12) && Near(os::ArtisticVignetteGain(4, 0, 5, 1, 1.0), 1.0 - 0.5 * 0.64, 1e-12) && os::ArtisticVignetteGain(0, 0, 1, 1, 1.0) == 1.0, "a one pixel wide or high frame still has its edge gain");
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, 2.0) == os::ArtisticVignetteGain(0, 0, 5, 5, 1.0), "strength above 1 counts as 1");
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, -1.0) == 1.0, "a negative strength counts as 0");
   Chk(os::ArtisticVignetteGain(0, 0, 5, 5, std::nan("")) == 1.0, "an unknown strength counts as 0");
@@ -306,9 +317,17 @@ D8_EXTRA_TEST(Sq15OutscapeVignetteStrengthDarkensEdgesAndZeroDoesNothing) {
   bool untouched = true;
   for (const Rgb3& p : same) untouched = untouched && p.r == 2.0 && p.g == 1.0 && p.b == 0.5;
   Chk(untouched, "strength 0 and below leaves the image untouched");
+  os::ApplyArtisticVignette(nullptr, 5, 5, 0.5);
   std::vector<Rgb3> wrong(7, Rgb3{1.0, 1.0, 1.0});
   os::ApplyArtisticVignette(&wrong, 5, 5, 0.5);
   Chk(wrong[0].r == 1.0, "a buffer that does not match the size is left alone");
+  std::vector<Rgb3> column(1 * 5, Rgb3{1.0, 1.0, 1.0}), row(5 * 1, Rgb3{1.0, 1.0, 1.0});
+  os::ApplyArtisticVignette(&column, 1, 5, 1.0);
+  os::ApplyArtisticVignette(&row, 5, 1, 1.0);
+  Chk(Near(column[0].g, 1.0 - 0.5 * 0.64, 1e-12) && column[2].g == 1.0 && Near(row[4].r, 1.0 - 0.5 * 0.64, 1e-12) && row[2].b == 1.0, "a one pixel wide or high image is darkened too");
+  std::vector<Rgb3> none;
+  os::ApplyArtisticVignette(&none, 0, 5, 1.0);
+  Chk(none.empty(), "an empty image is left alone");
   std::vector<Rgb3> wide(9 * 5, Rgb3{1.0, 1.0, 1.0});
   os::ApplyArtisticVignette(&wide, 9, 5, 1.0);
   Chk(Near(wide[2 * 9 + 0].r, 0.6049382716, 1e-9) && Near(wide[0 * 9 + 4].r, 0.68, 1e-12) && Near(wide[4 * 9 + 8].g, 1.0 - 0.715061728395, 1e-9), "a 9 x 5 image: edge middles and the far corner");
@@ -351,6 +370,13 @@ D8_EXTRA_TEST(Sq15OutscapeFilmGrainIsZeroMeanAndScalesWithStrength) {
   Chk(Near(sd2, 0.5 * 0.2 / std::sqrt(3.0), 0.03 * 0.5 * 0.2 / std::sqrt(3.0)), "the spread at grain 0.2 is v g / sqrt 3 (" + S(sd2) + ")");
   Chk(Near(sd8, 0.5 * 0.8 / std::sqrt(3.0), 0.03 * 0.5 * 0.8 / std::sqrt(3.0)), "the spread at grain 0.8 is v g / sqrt 3 (" + S(sd8) + ")");
   Chk(Near(sd8 / sd2, 4.0, 0.2), "the spread grows in proportion to the strength");
+  bool refOk = true;
+  for (uint32_t seed : {0u, 1u, 7u, 4000000000u})
+    for (int y = -3; y < 20; ++y)
+      for (int x = -3; x < 20; ++x) refOk = refOk && os::FilmGrainNoise(x, y, seed) == RefGrain(x, y, seed) && os::ApplyFilmGrain(0.7, 0.4, x, y, seed) == 0.7 * (1.0 + 0.4 * RefGrain(x, y, seed));
+  Chk(refOk, "the noise and the grained value follow the documented hash exactly");
+  Chk(os::FilmGrainNoise(5, 9) == RefGrain(5, 9, 0u) && os::ApplyFilmGrain(0.7, 0.4, 5, 9) == 0.7 * (1.0 + 0.4 * RefGrain(5, 9, 0u)), "the default seed is 0");
+  Chk(os::ApplyFilmGrain(0.7, 1.0, 5, 9) == 0.7 * (1.0 + RefGrain(5, 9, 0u)) && os::ApplyFilmGrain(0.7, 1.0, 5, 9) != 0.7, "full strength grains too");
   bool same = true, anyDiff = false, zeroSame = true, neg = false;
   for (int y = 0; y < 16; ++y)
     for (int x = 0; x < 16; ++x) {
@@ -386,6 +412,7 @@ D8_EXTRA_TEST(Sq15OutscapeFilmGrainIsZeroMeanAndScalesWithStrength) {
   bool untouched = true;
   for (const Rgb3& p : off) untouched = untouched && p.r == 1.0 && p.g == 2.0 && p.b == 4.0;
   Chk(untouched, "strength 0 and below leaves the image untouched");
+  os::ApplyFilmGrainToImage(nullptr, 16, 16, 0.5, 1u);
   std::vector<Rgb3> wrong(7, Rgb3{1.0, 1.0, 1.0});
   os::ApplyFilmGrainToImage(&wrong, 16, 16, 0.5, 1u);
   Chk(wrong[0].r == 1.0, "a buffer that does not match the size is left alone");
@@ -458,40 +485,176 @@ D8_EXTRA_TEST(Sq15OutscapeChromaticAberrationShiftsRedAndBlueOppositelyAndNotAtT
   Chk(Near(s1.rx, 4.5 + 4.0 / 1.1, 1e-12) && Near(s1.ry, 3.5 - 3.0 / 1.1, 1e-12) && Near(s1.bx, 4.5 + 4.0 / 0.9, 1e-12) && Near(s1.by, 3.5 - 3.0 / 0.9, 1e-12), "the sampling positions of a corner pixel");
 }
 
-// LENS-0011. Clauses: with every effect off the output equals the input bit for bit (a 16 x 12 HDR image of pseudo-random values up to 6), including
-// when the off effects still carry radius, threshold, seed and a negative vignette; a mismatched size returns the image unchanged; each effect on
-// by itself changes the image: bloom by exactly the documented amount (an impulse of 5 over threshold 1 at intensity 0.5 and radius 0 becomes
-// 5 + 0.5 (5 - 1) = 7 and nothing around it changes; with a radius the energy added is intensity * (5 - 1) = 2 spread symmetrically by the
-// Gaussian weights), the vignette by its gain, the grain within 1 +- g, the aberration on a ramp; the effects do not leak into each other.
+namespace {
+// Stand-ins for the four effects that do easy, order-dependent arithmetic on the red channel and write down how they were called.
+struct Call { std::string name; int w, h; double a, b, c; uint32_t seed; };
+std::vector<Call> g_calls;
+void MockBloom(std::vector<Rgb3>* im, int w, int h, double thr, double inten, double rad) { g_calls.push_back({"bloom", w, h, thr, inten, rad, 0u}); for (Rgb3& p : *im) p.r += 1.0; }
+std::vector<Rgb3> MockAberration(const std::vector<Rgb3>& im, int w, int h, double a) { g_calls.push_back({"aberration", w, h, a, 0, 0, 0u}); std::vector<Rgb3> o = im; for (Rgb3& p : o) p.r *= 2.0; return o; }
+void MockVignette(std::vector<Rgb3>* im, int w, int h, double s) { g_calls.push_back({"vignette", w, h, s, 0, 0, 0u}); for (Rgb3& p : *im) p.r += 10.0; }
+void MockGrain(std::vector<Rgb3>* im, int w, int h, double s, uint32_t seed) { g_calls.push_back({"grain", w, h, s, 0, 0, seed}); for (Rgb3& p : *im) p.r *= 3.0; }
+os::LensStageOps Mock() {
+  os::LensStageOps o;
+  o.bloom = &MockBloom; o.aberration = &MockAberration; o.vignette = &MockVignette; o.grain = &MockGrain;
+  return o;
+}
+std::vector<Rgb3> Source4x3() {
+  std::vector<Rgb3> v(12);
+  for (int i = 0; i < 12; ++i) v[i] = {0.5 * i, 2.0 + i, 7.0 - i};
+  return v;
+}
+bool SameImage(const std::vector<Rgb3>& a, const std::vector<Rgb3>& b) {
+  if (a.size() != b.size()) return false;
+  for (size_t i = 0; i < a.size(); ++i)
+    if (a[i].r != b[i].r || a[i].g != b[i].g || a[i].b != b[i].b) return false;
+  return true;
+}
+std::string Names() {
+  std::string n;
+  for (const Call& c : g_calls) n += c.name + " ";
+  return n;
+}
+}  // namespace
+
+// LENS-0011. Clauses (the stage is run with stand-in effects that add 1 (bloom), double (aberration), add 10 (vignette) and triple (grain) the red channel and record how they were called):
+// with every effect off no effect is run and the output equals the input bit for bit (also with the real effects, and when the off effects still carry a threshold, radius, seed, a zero
+// intensity, a negative vignette or a negative grain); an effect is run only when its setting says so (bloom intensity above 0, aberration not 0 and a negative one counts, vignette above 0,
+// grain above 0: a tiny positive value runs, zero and negative do not); each effect on by itself runs alone, gets the image size and exactly its own settings (bloom threshold 1, intensity 0.5, radius
+// fraction 0.25; aberration -0.1; vignette 0.4; grain 0.3 with seed 7) and changes only what its stand-in changes (red + 1, red x 2, red + 10, red x 3, green and blue as they were); an image whose
+// size does not match its buffer, or with a width or height below 1, is returned untouched with no effect run.
 D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
-  const int w = 16, h = 12;
-  std::vector<Rgb3> img(w * h);
-  uint32_t st = 12345u;
-  auto rnd = [&]() { st = st * 1664525u + 1013904223u; return (st >> 8) / 16777216.0 * 6.0; };
-  for (Rgb3& p : img) p = {rnd(), rnd(), rnd()};
-  auto equal = [&](const std::vector<Rgb3>& a, const std::vector<Rgb3>& b) {
-    if (a.size() != b.size()) return false;
-    for (size_t i = 0; i < a.size(); ++i)
-      if (a[i].r != b[i].r || a[i].g != b[i].g || a[i].b != b[i].b) return false;
-    return true;
-  };
+  const std::vector<Rgb3> src = Source4x3();
+  g_calls.clear();
   os::LensEffects off;
-  Chk(equal(os::ApplyLensEffects(img, w, h, off), img), "every effect off returns the plain image");
+  std::vector<Rgb3> o = os::ApplyLensStage(src, 4, 3, off, Mock());
+  Chk(g_calls.empty() && SameImage(o, src), "every effect off: nothing is run and the image is returned as it is");
+  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, off), src), "every effect off with the real effects: the plain image bit for bit");
   os::LensEffects off2;
-  off2.bloomIntensity = -0.5; off2.bloomThreshold = 0.1; off2.bloomRadiusFractionOfHeight = 0.3; off2.grainSeed = 99u; off2.vignette = -0.5; off2.grain = -1.0; off2.chromaticAberration = 0.0;
-  Chk(equal(os::ApplyLensEffects(img, w, h, off2), img), "off effects that carry other settings still change nothing");
-  Chk(equal(os::ApplyLensEffects(img, w + 1, h, os::LensEffects{0.5, 1.0, 0.1, 0.1, 0.5, 0.5, 1u}), img), "a size that does not match the buffer returns the image as it is");
-  // bloom
+  off2.bloomIntensity = 0.0; off2.bloomThreshold = 0.1; off2.bloomRadiusFractionOfHeight = 0.3; off2.grainSeed = 99u; off2.vignette = -0.5; off2.grain = -1.0; off2.chromaticAberration = 0.0;
+  o = os::ApplyLensStage(src, 4, 3, off2, Mock());
+  Chk(g_calls.empty() && SameImage(o, src), "off effects that carry other settings still run nothing");
+  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, off2), src), "and the real stage returns the plain image for them too");
+  os::LensEffects negBloom;
+  negBloom.bloomIntensity = -0.5;
+  o = os::ApplyLensStage(src, 4, 3, negBloom, Mock());
+  Chk(g_calls.empty() && SameImage(o, src), "a negative bloom intensity runs no bloom");
+  os::LensEffects tiny;
+  tiny.bloomIntensity = 1e-9; tiny.vignette = 1e-9; tiny.grain = 1e-9;
+  g_calls.clear();
+  o = os::ApplyLensStage(src, 4, 3, tiny, Mock());
+  Chk(Names() == "bloom vignette grain ", "a tiny positive intensity or strength still runs, got " + Names());
+  os::LensEffects ab;
+  ab.chromaticAberration = 1e-9;
+  g_calls.clear();
+  os::ApplyLensStage(src, 4, 3, ab, Mock());
+  Chk(Names() == "aberration ", "a tiny aberration runs");
+  // each alone
+  os::LensEffects one;
+  one.bloomIntensity = 0.5; one.bloomThreshold = 1.0; one.bloomRadiusFractionOfHeight = 0.25;
+  g_calls.clear();
+  o = os::ApplyLensStage(src, 4, 3, one, Mock());
+  Chk(Names() == "bloom " && g_calls[0].w == 4 && g_calls[0].h == 3 && g_calls[0].a == 1.0 && g_calls[0].b == 0.5 && g_calls[0].c == 0.25, "bloom alone gets the size and its own settings");
+  bool ok = true;
+  for (size_t i = 0; i < src.size(); ++i) ok = ok && o[i].r == src[i].r + 1.0 && o[i].g == src[i].g && o[i].b == src[i].b;
+  Chk(ok, "bloom alone changes what its stand-in changes");
+  os::LensEffects two;
+  two.chromaticAberration = -0.1;
+  g_calls.clear();
+  o = os::ApplyLensStage(src, 4, 3, two, Mock());
+  Chk(Names() == "aberration " && g_calls[0].w == 4 && g_calls[0].h == 3 && g_calls[0].a == -0.1, "a negative aberration runs alone with its own strength");
+  ok = true;
+  for (size_t i = 0; i < src.size(); ++i) ok = ok && o[i].r == src[i].r * 2.0 && o[i].g == src[i].g && o[i].b == src[i].b;
+  Chk(ok, "aberration alone changes what its stand-in changes");
+  os::LensEffects three;
+  three.vignette = 0.4;
+  g_calls.clear();
+  o = os::ApplyLensStage(src, 4, 3, three, Mock());
+  Chk(Names() == "vignette " && g_calls[0].w == 4 && g_calls[0].h == 3 && g_calls[0].a == 0.4, "vignette alone gets the size and its strength");
+  ok = true;
+  for (size_t i = 0; i < src.size(); ++i) ok = ok && o[i].r == src[i].r + 10.0 && o[i].g == src[i].g && o[i].b == src[i].b;
+  Chk(ok, "vignette alone changes what its stand-in changes");
+  os::LensEffects four;
+  four.grain = 0.3; four.grainSeed = 7u;
+  g_calls.clear();
+  o = os::ApplyLensStage(src, 4, 3, four, Mock());
+  Chk(Names() == "grain " && g_calls[0].w == 4 && g_calls[0].h == 3 && g_calls[0].a == 0.3 && g_calls[0].seed == 7u, "grain alone gets the size, its strength and the seed");
+  ok = true;
+  for (size_t i = 0; i < src.size(); ++i) ok = ok && o[i].r == src[i].r * 3.0 && o[i].g == src[i].g && o[i].b == src[i].b;
+  Chk(ok, "grain alone changes what its stand-in changes");
+  // sizes
+  g_calls.clear();
+  std::vector<Rgb3> few(src.begin(), src.begin() + 11);
+  os::LensEffects all;
+  all.bloomIntensity = 0.5; all.chromaticAberration = 0.1; all.vignette = 0.4; all.grain = 0.3;
+  Chk(SameImage(os::ApplyLensStage(few, 4, 3, all, Mock()), few) && g_calls.empty(), "a buffer that does not match the size is returned untouched");
+  Chk(SameImage(os::ApplyLensStage(src, 5, 3, all, Mock()), src) && SameImage(os::ApplyLensStage(src, 4, 4, all, Mock()), src) && g_calls.empty(), "so is one that is too small or too large for the size");
+  Chk(os::ApplyLensStage(std::vector<Rgb3>(), 0, 3, all, Mock()).empty() && os::ApplyLensStage(std::vector<Rgb3>(), 4, 0, all, Mock()).empty() && g_calls.empty(), "and an empty one");
+  std::vector<Rgb3> neg(0);
+  Chk(os::ApplyLensStage(neg, -2, -3, all, Mock()).empty() && g_calls.empty(), "a negative size runs nothing");
+}
+
+// LENS-0012. Clauses (same stand-ins: bloom adds 1, aberration doubles, vignette adds 10, grain triples the red channel): with all four effects on the stage runs bloom, aberration, vignette,
+// grain in this order (the call record reads "bloom aberration vignette grain"), each given the image the one before it returned, so a red value r ends as ((r + 1) 2 + 10) 3 = 6 r + 36
+// (r = 0 gives 36, r = 2 gives 48); of the 24 possible orders of the four only this one gives 36 for r = 0, so no other order can give the same image; subsets keep the order (bloom and vignette
+// give r + 11, aberration and grain give 6 r, bloom and grain 3 r + 3, vignette and grain 3 r + 30); the result does not depend on how often the stage has been run (twice in a row gives the same
+// call record and the same image, also with a different run in between), so results are repeatable.
+D8_EXTRA_TEST(Sq15OutscapeLensEffectsRunInTheFixedOrderAndRepeat) {
+  const std::vector<Rgb3> src = Source4x3();
+  os::LensEffects all;
+  all.bloomIntensity = 0.5; all.chromaticAberration = 0.1; all.vignette = 0.4; all.grain = 0.3; all.grainSeed = 3u;
+  g_calls.clear();
+  const std::vector<Rgb3> o = os::ApplyLensStage(src, 4, 3, all, Mock());
+  Chk(Names() == "bloom aberration vignette grain ", "the order is bloom, aberration, vignette, grain, got " + Names());
+  bool ok = true;
+  for (size_t i = 0; i < src.size(); ++i) ok = ok && Near(o[i].r, 6.0 * src[i].r + 36.0, 1e-12) && o[i].g == src[i].g && o[i].b == src[i].b;
+  Chk(ok, "each effect gets the image the one before returned: red ends as 6 r + 36");
+  // no other order of the four gives the same result (counted over the 24 orders, for a red value of 0)
+  int ops[4] = {0, 1, 2, 3};
+  int same36 = 0;
+  do {
+    double r = 0.0;
+    for (int k : ops) r = k == 0 ? r + 1.0 : (k == 1 ? r * 2.0 : (k == 2 ? r + 10.0 : r * 3.0));
+    if (r == 36.0) ++same36;
+  } while (std::next_permutation(ops, ops + 4));
+  Chk(same36 == 1, "only the order bloom, aberration, vignette, grain gives 36 for the stand-ins");
+  Chk(Near(o[0].r, 36.0, 1e-12) && Near(o[4].r, 48.0, 1e-12), "the stand-in result for r = 0 is 36 and for r = 2 is 48");
+  // subsets
+  struct Sub { double bloom, ab, vig, grain; double a, b; const char* names; };
+  const Sub subs[] = {{0.5, 0, 0.4, 0, 1, 11, "bloom vignette "}, {0, 0.1, 0, 0.3, 6, 0, "aberration grain "}, {0.5, 0, 0, 0.3, 3, 3, "bloom grain "}, {0, 0, 0.4, 0.3, 3, 30, "vignette grain "}};
+  for (const Sub& sb : subs) {
+    os::LensEffects f;
+    f.bloomIntensity = sb.bloom; f.chromaticAberration = sb.ab; f.vignette = sb.vig; f.grain = sb.grain;
+    g_calls.clear();
+    const std::vector<Rgb3> r = os::ApplyLensStage(src, 4, 3, f, Mock());
+    bool sOk = true;
+    for (size_t i = 0; i < src.size(); ++i) sOk = sOk && Near(r[i].r, sb.a * src[i].r + sb.b, 1e-12);
+    Chk(Names() == sb.names && sOk, std::string("the subset ") + sb.names + "keeps the order and the arithmetic");
+  }
+  // repeatable
+  g_calls.clear();
+  const std::vector<Rgb3> first = os::ApplyLensStage(src, 4, 3, all, Mock());
+  const std::string namesFirst = Names();
+  os::LensEffects other;
+  other.vignette = 0.9;
+  (void)os::ApplyLensStage(src, 4, 3, other, Mock());
+  g_calls.clear();
+  const std::vector<Rgb3> second = os::ApplyLensStage(src, 4, 3, all, Mock());
+  Chk(Names() == namesFirst && SameImage(first, second) && SameImage(first, o), "running the stage again, also after another run, gives the same calls and image");
+  Chk(SameImage(os::ApplyLensEffects(src, 4, 3, all), os::ApplyLensEffects(src, 4, 3, all)), "the real stage is repeatable too");
+}
+
+// Not a Register row: the bloom on a colour image reaches fraction x height pixels and adds exactly intensity x excess over the threshold (an impulse of 5 over threshold 1 at intensity 0.5 and
+// radius 0 becomes 7 and nothing around it changes; with a radius 4 the Gaussian weights of sigma 4/3 spread 0.5 x (5 - 1) = 2 symmetrically; the blue channel below the threshold glows nowhere;
+// on an image twice as tall the same fraction reaches farther; an off bloom, a missing image and a mismatched buffer change nothing).
+D8_EXTRA_TEST(Sq15OutscapeBloomOnAColourImageSpreadsByTheGaussianAndFollowsTheImageHeight) {
   std::vector<Rgb3> dark(16 * 16, Rgb3{0.5, 0.5, 0.5});
   dark[8 * 16 + 8] = {5.0, 5.0, 0.2};
-  os::LensEffects b0;
-  b0.bloomIntensity = 0.5; b0.bloomThreshold = 1.0; b0.bloomRadiusFractionOfHeight = 0.0;
-  const std::vector<Rgb3> o0 = os::ApplyLensEffects(dark, 16, 16, b0);
+  std::vector<Rgb3> o0 = dark;
+  os::ApplyBloomToImage(&o0, 16, 16, 1.0, 0.5, 0.0);
   Chk(Near(o0[8 * 16 + 8].r, 7.0, 1e-12) && Near(o0[8 * 16 + 8].g, 7.0, 1e-12) && o0[8 * 16 + 8].b == 0.2, "bloom at radius 0 adds intensity * (v - threshold) in place, only above the threshold");
   Chk(o0[8 * 16 + 9].r == 0.5 && o0[0].g == 0.5, "bloom at radius 0 leaves the neighbours alone");
-  os::LensEffects b1 = b0;
-  b1.bloomRadiusFractionOfHeight = 0.25;  // radius 4 px on a 16 px high image, sigma 4/3
-  const std::vector<Rgb3> o1 = os::ApplyLensEffects(dark, 16, 16, b1);
+  std::vector<Rgb3> o1 = dark;
+  os::ApplyBloomToImage(&o1, 16, 16, 1.0, 0.5, 0.25);  // radius 4 px on a 16 px high image, sigma 4/3
   double kw[9], ks = 0;
   for (int i = -4; i <= 4; ++i) { kw[i + 4] = std::exp(-0.5 * i * i / (16.0 / 9.0)); ks += kw[i + 4]; }
   for (int i = 0; i < 9; ++i) kw[i] /= ks;
@@ -507,63 +670,21 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
   Chk(shape, "bloom with a radius spreads the excess by the separable Gaussian weights sigma 4/3 cut at 4 pixels");
   Chk(Near(added, 0.5 * 4.0, 1e-9), "the energy added is intensity * (v - threshold)");
   Chk(Near(o1[8 * 16 + 8].b, 0.2, 1e-12) && Near(o1[8 * 16 + 9].b, 0.5, 1e-12), "the blue channel (below the threshold) glows nowhere");
-  // the radius follows the image height: the same fraction on a taller image reaches farther
+  std::vector<Rgb3> o3 = dark;
+  os::ApplyBloomToImage(&o3, 16, 16, 1.0, 0.5, 0.0625);  // radius 1 px, sigma 1/3
+  Chk(o3[8 * 16 + 9].g > 0.5 + 1e-3 && o3[8 * 16 + 10].g == 0.5, "a radius of one pixel reaches one pixel out");
   std::vector<Rgb3> tall(16 * 32, Rgb3{0.5, 0.5, 0.5});
   tall[16 * 16 + 8] = {5.0, 5.0, 5.0};
-  const std::vector<Rgb3> o2 = os::ApplyLensEffects(tall, 16, 32, b1);  // radius 8 px, sigma 8/3
-  Chk(o2[16 * 21 + 8].g > 0.5 + 1e-4, "on a taller image the same fraction of the height reaches five pixels out");
+  os::ApplyBloomToImage(&tall, 16, 32, 1.0, 0.5, 0.25);  // radius 8 px, sigma 8/3
+  Chk(tall[16 * 21 + 8].g > 0.5 + 1e-4, "on a taller image the same fraction of the height reaches five pixels out");
   Chk(o1[13 * 16 + 8].g == 0.5, "while on the shorter image five pixels out is untouched");
-  // vignette / grain each change the plain image
-  os::LensEffects v;
-  v.vignette = 0.4;
-  const std::vector<Rgb3> ov = os::ApplyLensEffects(img, w, h, v);
-  Chk(!equal(ov, img) && Near(ov[0].r, img[0].r * os::ArtisticVignetteGain(0, 0, w, h, 0.4), 1e-12), "the vignette on its own darkens by its gain");
-  os::LensEffects g;
-  g.grain = 0.3;
-  const std::vector<Rgb3> og = os::ApplyLensEffects(img, w, h, g);
-  bool within = true;
-  for (size_t i = 0; i < img.size(); ++i) within = within && og[i].r >= img[i].r * 0.7 && og[i].r < img[i].r * 1.3 && og[i].r == os::ApplyFilmGrain(img[i].r, 0.3, static_cast<int>(i % w), static_cast<int>(i / w), 0u);
-  Chk(!equal(og, img) && within, "the grain on its own multiplies by 1 +- strength");
-  os::LensEffects c;
-  c.chromaticAberration = 0.1;
-  const std::vector<Rgb3> oc = os::ApplyLensEffects(img, w, h, c);
-  bool greenSame = true;
-  for (size_t i = 0; i < img.size(); ++i) greenSame = greenSame && oc[i].g == img[i].g;
-  Chk(!equal(oc, img) && greenSame, "the aberration on its own changes red and blue and not green");
-  // a negative aberration is an effect too (red and blue trade places)
-  os::LensEffects negCa;
-  negCa.chromaticAberration = -0.1;
-  const std::vector<Rgb3> onegCa = os::ApplyLensEffects(img, w, h, negCa);
-  Chk(!equal(onegCa, img) && equal(onegCa, os::ApplyChromaticAberration(img, w, h, -0.1)), "a negative aberration changes the image like the single-effect function");
-  // all four on: the fixed order bloom, aberration, vignette, grain (written out here from the single-effect functions), and not another order
-  os::LensEffects all;
-  all.bloomIntensity = 0.5; all.bloomThreshold = 1.0; all.bloomRadiusFractionOfHeight = 0.25; all.chromaticAberration = 0.1; all.vignette = 0.4; all.grain = 0.3; all.grainSeed = 5u;
-  const int W2 = 16, H2 = 16;
-  std::vector<Rgb3> src(W2 * H2);
-  for (int y = 0; y < H2; ++y)
-    for (int x = 0; x < W2; ++x) src[y * W2 + x] = {0.5 + 0.1 * x, 0.4 + 0.05 * y, 0.3 + 0.02 * (x + y)};
-  src[3 * W2 + 12] = {6.0, 5.0, 4.0};
-  const std::vector<Rgb3> both = os::ApplyLensEffects(src, W2, H2, all);
-  std::vector<Rgb3> ref = src;
-  os::ApplyBloomToImage(&ref, W2, H2, 1.0, 0.5, 0.25);
-  ref = os::ApplyChromaticAberration(ref, W2, H2, 0.1);
-  os::ApplyArtisticVignette(&ref, W2, H2, 0.4);
-  os::ApplyFilmGrainToImage(&ref, W2, H2, 0.3, 5u);
-  Chk(equal(both, ref), "with all four effects on the stack equals bloom, aberration, vignette, grain in that order");
-  std::vector<Rgb3> other = src;
-  os::ApplyArtisticVignette(&other, W2, H2, 0.4);
-  os::ApplyBloomToImage(&other, W2, H2, 1.0, 0.5, 0.25);
-  other = os::ApplyChromaticAberration(other, W2, H2, 0.1);
-  os::ApplyFilmGrainToImage(&other, W2, H2, 0.3, 5u);
-  double worst = 0;
-  for (size_t i = 0; i < ref.size(); ++i) worst = std::max(worst, std::fabs(ref[i].r - other[i].r));
-  Chk(worst > 1e-3, "a different order gives a different image (vignette before bloom differs by " + S(worst) + ")");
-  std::vector<Rgb3> other2 = src;
-  os::ApplyBloomToImage(&other2, W2, H2, 1.0, 0.5, 0.25);
-  os::ApplyFilmGrainToImage(&other2, W2, H2, 0.3, 5u);
-  other2 = os::ApplyChromaticAberration(other2, W2, H2, 0.1);
-  os::ApplyArtisticVignette(&other2, W2, H2, 0.4);
-  double worst2 = 0;
-  for (size_t i = 0; i < ref.size(); ++i) worst2 = std::max(worst2, std::fabs(ref[i].r - other2[i].r));
-  Chk(worst2 > 1e-3, "grain before the aberration differs from grain last (" + S(worst2) + ")");
+  std::vector<Rgb3> offB = dark;
+  os::ApplyBloomToImage(&offB, 16, 16, 1.0, 0.0, 0.25);
+  os::ApplyBloomToImage(&offB, 16, 16, 1.0, -1.0, 0.25);
+  os::ApplyBloomToImage(nullptr, 16, 16, 1.0, 0.5, 0.25);
+  std::vector<Rgb3> wrong(7, Rgb3{9.0, 9.0, 9.0});
+  os::ApplyBloomToImage(&wrong, 16, 16, 1.0, 0.5, 0.25);
+  bool same = true;
+  for (size_t i = 0; i < dark.size(); ++i) same = same && offB[i].r == dark[i].r && offB[i].g == dark[i].g;
+  Chk(same && wrong[0].r == 9.0, "an off bloom, a missing image and a mismatched buffer change nothing");
 }
