@@ -23,7 +23,7 @@ const double kPi = 3.14159265358979323846;
 // nearest path within the tolerance (5 degrees), at its own distance from the acquired point. By hand, from (0,0) with POLARANG 30 and the bit clear: a cursor (7,0.3), 2.45 degrees up, goes to the 0 degree
 // path at distance sqrt(49 + 0.09) = 7.0064, point (7.0064,0); (10 cos 30, 10 sin 30) = (8.6603,5) is 30 degrees, 30 from any orthogonal path, so it is not tracked. With the bit set it is tracked at 30
 // degrees, to itself (8.6603,5). From (2,3) a cursor (2.4,9), 86.19 degrees, goes to the 90 degree path: (2, 3 + sqrt(0.16 + 36)) = (2,9.0133). A cursor at 359 degrees (distance 1) goes to the 0 degree path
-// (the path 360 is the path 0). A cursor 6 degrees off a path is outside the 5 degrees. A cursor on the acquired point has no direction. POLARANG 45 and the bit set: the cursor (3,3.1), 45.9 degrees, is
+// (the path 360 is the path 0). A cursor 6 degrees off a path is outside the 5 degrees; one 0.5 degrees above the X axis is tracked with a tolerance of 0.6 and not with 0.4. A cursor on the acquired point has no direction. POLARANG 45 and the bit set: the cursor (3,3.1), 45.9 degrees, is
 // tracked at 45 degrees, at distance sqrt(9 + 9.61) = 4.3139, point (3.0505,3.0505); with the bit clear it is not tracked (44.1 degrees from 0 and from 90).
 D8_EXTRA_TEST(Sq19ObjectTrackOrthogonalOnly) {
   sv::Store s(false), m(true);
@@ -49,6 +49,9 @@ D8_EXTRA_TEST(Sq19ObjectTrackOrthogonalOnly) {
   d8test::Check(ObjectTrack(s, {0, 0}, {std::cos(4 * kPi / 180), std::sin(4 * kPi / 180)}, 5, out, ang) && !ObjectTrack(s, {0, 0}, {std::cos(6 * kPi / 180), std::sin(6 * kPi / 180)}, 5, out, ang),
                 "4 degrees off a path is tracked, 6 degrees is not");
   d8test::Check(!ObjectTrack(s, {1, 1}, {1, 1}, 5, out, ang), "a cursor on the acquired point has no direction");
+  // A cursor 0.5 degrees above the X axis is 0.5 degrees from the 0 degree path: tracked with a tolerance of 0.6, not with 0.4.
+  const P2 half{std::cos(0.5 * kPi / 180), std::sin(0.5 * kPi / 180)};
+  d8test::Check(ObjectTrack(s, {0, 0}, half, 0.6, out, ang) && Near(ang, 0) && !ObjectTrack(s, {0, 0}, half, 0.4, out, ang), "0.5 degrees off the path: tracked within 0.6, not within 0.4");
   s.SetNumber("POLARMODE", 2);
   a = ObjectTrackAngles(s);
   d8test::Check(a.size() == 12 && a[0] == 0 && a[1] == 30 && a[11] == 330, "bit set, POLARANG 30: twelve paths 0 to 330");
