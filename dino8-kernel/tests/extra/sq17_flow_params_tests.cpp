@@ -130,7 +130,7 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
     Setup(r, w.lo, w.hi, w.v, w.integer, w.parity, w.dec);
     BothWays(r, std::string("Number Slider ") + w.name, [&](Rig& x, const std::string& what) {
       const Value v = x.Item(0);
-      Chk(x.node->error.empty() && v.kind == (w.is_int ? Kind::Integer : Kind::Number) && Near(v.num, w.want, 1e-12), what + ": " + Join({w.want}) + (w.is_int ? " (whole)" : "") + " (got " + Join({v.num}) + ")");
+      Chk(x.node->error.empty() && v.kind == (w.is_int ? Kind::Integer : Kind::Number) && v.num == w.want, what + ": " + Join({w.want}) + (w.is_int ? " (whole)" : "") + " (got " + Join({v.num}) + ")");
     });
   }
   struct Bad { const char* name; double lo, hi, v; bool integer; int parity; };
@@ -160,7 +160,7 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       const Node& n = *again->node;
       Chk(n.slider_min == -1.0 / 3.0 && n.slider_max == 0.1234567891 + 20 && n.slider_value == 0.1234567891 && !n.slider_integer && n.slider_parity == 0 && n.slider_decimals == 7, "the limits, value and digits come back exactly as typed (1/3, 0.1234567891)");
       again->Solve();
-      Chk(Near(again->Num(0), 0.1234568, 1e-12), "the reloaded slider gives the value rounded to 7 digits, 0.1234568");
+      Chk(again->Num(0) == 0.1234568, "the reloaded slider gives the value rounded to 7 digits, 0.1234568");
     }
     Rig e("Number Slider");
     Setup(e, 0, 100, 41.5, false, 1, -1);

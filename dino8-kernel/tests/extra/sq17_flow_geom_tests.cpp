@@ -82,7 +82,7 @@ D8_EXTRA_TEST(Sq17FlowPlane3PtOriginXAxisAndYSide) {
       const Value v = x.Item(0);
       Chk(x.node->error.empty() && v.kind == Kind::Plane, what + ": a plane comes out");
       if (v.kind != Kind::Plane) return;
-      const double tol = std::string(w.name) == "sin 5e-10" ? 1e-8 : 1e-12;
+      const double tol = 1e-12;
       Chk(Near3(v.plane.origin, w.ox, w.oy, w.oz, 1e-12), what + ": the origin is the first point");
       Chk(Vec3(v.plane.x, w.x[0], w.x[1], w.x[2], tol), what + ": X axis");
       Chk(Vec3(v.plane.y, w.y[0], w.y[1], w.y[2], tol), what + ": Y axis");
