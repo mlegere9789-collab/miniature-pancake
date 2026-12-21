@@ -1,0 +1,425 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:128-147"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "0a8a42514bdda429f264945c2d980601de7ae5f7",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 32,
+ "baseline": {
+  "extra::Sq17FlowPlane3PtOriginXAxisAndYSide": {
+   "seconds": 0.01,
+   "checks_ok": 142,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 138,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "mutated": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() >= 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 135,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(2);",
+   "mutated": "      const Point3d a = c.Pt(0), b = c.Pt(2), q = c.Pt(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 135,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(2);",
+   "mutated": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(-2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d u = b - a, w = q - a;",
+   "mutated": "      Vector3d u = b + a, w = q - a;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: X axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d u = b - a, w = q - a;",
+   "mutated": "      Vector3d u = b - a, w = q + a;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: Y axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 138,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "mutated": "      if (!(lu > 0) || !(lw > 0) && !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt collinear: flagged, no plane",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 139,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      u.Unitize();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: X axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 140,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d y = w - u * ON_DotProduct(w, u);",
+   "mutated": "      Vector3d y = w + u * ON_DotProduct(w, u);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt third point not above the axis [solved]: Y axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 140,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d y = w - u * ON_DotProduct(w, u);",
+   "mutated": "      Vector3d y = w - u / ON_DotProduct(w, u);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: Y axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 141,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      y.Unitize();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: Y axis",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      c.Out(1, Value::PlaneV(pl));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 52.0,
+  "per_mutant_wall": 4.3,
+  "per_mutant_worker_mean": 4.3,
+  "build_mean": 4.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 135,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(2);",
+   "mutated": "      const Point3d a = c.Pt(0), b = c.Pt(2), q = c.Pt(2);",
+   "build_seconds": 3.91,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "test_seconds": 0.01,
+   "seconds": 3.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 135,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(2);",
+   "mutated": "      const Point3d a = c.Pt(0), b = c.Pt(1), q = c.Pt(-2);",
+   "build_seconds": 3.99,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "test_seconds": 0.01,
+   "seconds": 4.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      Vector3d u = b - a, w = q - a;",
+   "mutated": "      Vector3d u = b + a, w = q - a;",
+   "build_seconds": 4.21,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: X axis",
+   "test_seconds": 0.01,
+   "seconds": 4.23
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      Vector3d u = b - a, w = q - a;",
+   "mutated": "      Vector3d u = b - a, w = q + a;",
+   "build_seconds": 4.26,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: Y axis",
+   "test_seconds": 0.01,
+   "seconds": 4.28
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 138,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "mutated": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() >= 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "build_seconds": 4.47,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 138,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!(lu > 0) || !(lw > 0) || !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "mutated": "      if (!(lu > 0) || !(lw > 0) && !(ON_CrossProduct(u, w).Length() > 1e-12 * lu * lw)) { c.Fail(\"The three points are on one line (or coincide): no plane\"); return; }",
+   "build_seconds": 4.63,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt collinear: flagged, no plane",
+   "test_seconds": 0.02,
+   "seconds": 4.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 139,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      u.Unitize();",
+   "mutated": "      ;",
+   "build_seconds": 3.89,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: X axis",
+   "test_seconds": 0.01,
+   "seconds": 3.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 140,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      Vector3d y = w - u * ON_DotProduct(w, u);",
+   "mutated": "      Vector3d y = w + u * ON_DotProduct(w, u);",
+   "build_seconds": 4.61,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt third point not above the axis [solved]: Y axis",
+   "test_seconds": 0.01,
+   "seconds": 4.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 140,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      Vector3d y = w - u * ON_DotProduct(w, u);",
+   "mutated": "      Vector3d y = w - u / ON_DotProduct(w, u);",
+   "build_seconds": 4.32,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: Y axis",
+   "test_seconds": 0.02,
+   "seconds": 4.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 141,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      y.Unitize();",
+   "mutated": "      ;",
+   "build_seconds": 4.34,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt shifted XY [solved]: Y axis",
+   "test_seconds": 0.02,
+   "seconds": 4.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      ;",
+   "build_seconds": 4.43,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "test_seconds": 0.02,
+   "seconds": 4.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 143,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      c.Out(1, Value::PlaneV(pl));",
+   "build_seconds": 4.62,
+   "killed_by": "extra::Sq17FlowPlane3PtOriginXAxisAndYSide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane 3Pt unit XY [solved]: a plane comes out",
+   "test_seconds": 0.01,
+   "seconds": 4.64
+  }
+ ]
+}

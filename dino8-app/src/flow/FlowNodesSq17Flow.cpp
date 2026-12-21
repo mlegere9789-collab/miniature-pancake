@@ -93,7 +93,7 @@ void RegisterSq17FlowNodes() {
       double h = 0, s = 0;
       if (dl > 0) {
         s = dl / (1.0 - std::fabs(2.0 * l - 1.0));
-        if (mx == rr) h = std::fmod((gg - bb) / dl, 6.0);
+        if (mx == rr) h = (gg - bb) / dl;  // in -1..1, a negative hue is brought back by the +1 below
         else if (mx == gg) h = (bb - rr) / dl + 2.0;
         else h = (rr - gg) / dl + 4.0;
         h /= 6.0;
