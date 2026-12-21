@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 311,
+  "old": "vertices.size() != positive_rail.size()",
+  "new": "vertices.size() == positive_rail.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 311,
+  "old": "vertices.size() != negative_rail.size()",
+  "new": "vertices.size() == negative_rail.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 311,
+  "old": "|| !std::isfinite(factor)",
+  "new": "|| std::isfinite(factor)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 313,
+  "old": "if (clamp)",
+  "new": "if (!clamp)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 313,
+  "old": "std::max(-1.0, std::min(1.0, factor))",
+  "new": "std::max(-1.0, std::min(2.0, factor))",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 313,
+  "old": "std::max(-1.0, std::min(1.0, factor))",
+  "new": "std::max(-2.0, std::min(1.0, factor))",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 316,
+  "old": "positive_rail[i] : negative_rail[i]",
+  "new": "negative_rail[i] : positive_rail[i]",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 317,
+  "old": "std::fabs(factor)",
+  "new": "factor",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 317,
+  "old": "vertices[i], target",
+  "new": "vertices[i], vertices[i]",
+  "result": "killed"
+ }
+]

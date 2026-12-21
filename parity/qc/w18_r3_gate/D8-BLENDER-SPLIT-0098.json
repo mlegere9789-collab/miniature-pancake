@@ -1,0 +1,509 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesBlender.cpp:135-222"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesBlender.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 12,
+ "candidate_mutants": 38,
+ "baseline": {
+  "extra::Sq6SplFlowSubdivideCurveEvenSpacing": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int cuts = ClampInt(c.Int(1, 1), 0, 1000);",
+   "mutated": "      const int cuts = ClampInt(c.Int(1, -1), 0, 1000);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "mutated": "      if (!CurvePoly(c.In(1), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "mutated": "      if (CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int cuts = ClampInt(c.Int(1, 1), 0, 1000);",
+   "mutated": "      const int cuts = ClampInt(c.Int(0, 1), 0, 1000);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 3, expected 6]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 1;",
+   "mutated": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 11, expected 6]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 1;",
+   "mutated": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() + 1;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 16, expected 6]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 178,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < segs; ++i) {",
+   "mutated": "      for (size_t i = 1; i < segs; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 178,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < segs; ++i) {",
+   "mutated": "      for (size_t i = 0; i > segs; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 179,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const Point3d a = p.pts[i], b = p.pts[(i + 1) % p.pts.size()];",
+   "mutated": "        const Point3d a = p.pts[i], b = p.pts[(i - 1) % p.pts.size()];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 2 on the cyclic 6 x 4 rectangle: 12 points, each edge in thirds, the closing edge too [rectangle x is 3, expected 1]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 179,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const Point3d a = p.pts[i], b = p.pts[(i + 1) % p.pts.size()];",
+   "mutated": "        const Point3d a = p.pts[i], b = p.pts[(i + -1) % p.pts.size()];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 2 on the cyclic 6 x 4 rectangle: 12 points, each edge in thirds, the closing edge too [rectangle x is 3, expected 1]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + 1); out.push_back(a + (b - a) * t); }",
+   "mutated": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts - 1); out.push_back(a + (b - a) * t); }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [z is 3.33333333333, expected 2]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + 1); out.push_back(a + (b - a) * t); }",
+   "mutated": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + -1); out.push_back(a + (b - a) * t); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [z is 3.33333333333, expected 2]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 182,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!p.closed) out.push_back(p.pts.back());",
+   "mutated": "      if (p.closed) out.push_back(p.pts.back());",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 5, expected 6]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 183,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(out, p.closed)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 183,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(out, p.closed)));",
+   "mutated": "      c.Out(1, Value::Curve(PolyCurve(out, p.closed)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 14,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 114.7,
+  "per_mutant_wall": 7.6,
+  "per_mutant_worker_mean": 7.6,
+  "build_mean": 7.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "mutated": "      if (!CurvePoly(c.In(1), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "build_seconds": 7.48,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 7.51
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "mutated": "      if (CurvePoly(c.In(0), p)) { c.Fail(\"Subdivide Curve needs a curve\"); return; }",
+   "build_seconds": 7.49,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 7.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const int cuts = ClampInt(c.Int(1, 1), 0, 1000);",
+   "mutated": "      const int cuts = ClampInt(c.Int(1, -1), 0, 1000);",
+   "build_seconds": 7.89,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 7.92
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const int cuts = ClampInt(c.Int(1, 1), 0, 1000);",
+   "mutated": "      const int cuts = ClampInt(c.Int(0, 1), 0, 1000);",
+   "build_seconds": 9.61,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 3, expected 6]",
+   "test_seconds": 0.01,
+   "seconds": 9.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 1;",
+   "mutated": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 0;",
+   "build_seconds": 7.36,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 11, expected 6]",
+   "test_seconds": 0.02,
+   "seconds": 7.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 177,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() - 1;",
+   "mutated": "      const size_t segs = p.closed ? p.pts.size() : p.pts.size() + 1;",
+   "build_seconds": 6.56,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 16, expected 6]",
+   "test_seconds": 0.01,
+   "seconds": 6.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 178,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (size_t i = 0; i < segs; ++i) {",
+   "mutated": "      for (size_t i = 1; i < segs; ++i) {",
+   "build_seconds": 7.54,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 7.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 178,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (size_t i = 0; i < segs; ++i) {",
+   "mutated": "      for (size_t i = 0; i > segs; ++i) {",
+   "build_seconds": 8.24,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 8.29
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 179,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        const Point3d a = p.pts[i], b = p.pts[(i + 1) % p.pts.size()];",
+   "mutated": "        const Point3d a = p.pts[i], b = p.pts[(i - 1) % p.pts.size()];",
+   "build_seconds": 7.91,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 2 on the cyclic 6 x 4 rectangle: 12 points, each edge in thirds, the closing edge too [rectangle x is 3, expected 1]",
+   "test_seconds": 0.01,
+   "seconds": 7.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 179,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        const Point3d a = p.pts[i], b = p.pts[(i + 1) % p.pts.size()];",
+   "mutated": "        const Point3d a = p.pts[i], b = p.pts[(i + -1) % p.pts.size()];",
+   "build_seconds": 6.98,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 2 on the cyclic 6 x 4 rectangle: 12 points, each edge in thirds, the closing edge too [rectangle x is 3, expected 1]",
+   "test_seconds": 0.01,
+   "seconds": 7.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + 1); out.push_back(a + (b - a) * t); }",
+   "mutated": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts - 1); out.push_back(a + (b - a) * t); }",
+   "build_seconds": 6.99,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [z is 3.33333333333, expected 2]",
+   "test_seconds": 0.01,
+   "seconds": 7.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + 1); out.push_back(a + (b - a) * t); }",
+   "mutated": "        for (int k = 0; k <= cuts; ++k) { const double t = static_cast<double>(k) / (cuts + -1); out.push_back(a + (b - a) * t); }",
+   "build_seconds": 7.61,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [z is 3.33333333333, expected 2]",
+   "test_seconds": 0.01,
+   "seconds": 7.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 182,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!p.closed) out.push_back(p.pts.back());",
+   "mutated": "      if (p.closed) out.push_back(p.pts.back());",
+   "build_seconds": 6.96,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [point count is 5, expected 6]",
+   "test_seconds": 0.01,
+   "seconds": 6.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 183,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(out, p.closed)));",
+   "mutated": "      ;",
+   "build_seconds": 8.01,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 8.08
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 183,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Curve(PolyCurve(out, p.closed)));",
+   "mutated": "      c.Out(1, Value::Curve(PolyCurve(out, p.closed)));",
+   "build_seconds": 7.62,
+   "killed_by": "extra::Sq6SplFlowSubdivideCurveEvenSpacing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Subdivide Curve, Cuts 4 on a 10 line: points at z = 0, 2, 4, 6, 8, 10, every spacing 2 [no poly spline]",
+   "test_seconds": 0.01,
+   "seconds": 7.64
+  }
+ ]
+}

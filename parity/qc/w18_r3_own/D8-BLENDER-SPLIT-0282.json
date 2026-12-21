@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 290,
+  "old": "!mouse_direction.Unitize()",
+  "new": "mouse_direction.Unitize()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 291,
+  "old": "int best = -1;",
+  "new": "int best = 0;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 295,
+  "old": "if (!d.Unitize()) continue;",
+  "new": "if (d.Unitize()) continue;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 296,
+  "old": "ON_DotProduct(d, mouse_direction)",
+  "new": "-ON_DotProduct(d, mouse_direction)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 297,
+  "old": "c > best_cos + 1e-12",
+  "new": "c < best_cos + 1e-12",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 297,
+  "old": "c > best_cos + 1e-12",
+  "new": "c > best_cos - 1e-3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 298,
+  "old": "best_cos = c;",
+  "new": "best_cos = best_cos;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 299,
+  "old": "static_cast<int>(i)",
+  "new": "static_cast<int>(i) + 1",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 292,
+  "old": "-2.0",
+  "new": "-0.5",
+  "result": "killed"
+ }
+]

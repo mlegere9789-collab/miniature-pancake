@@ -1,0 +1,507 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/geom_ops.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 13,
+ "candidate_mutants": 44,
+ "baseline": {
+  "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn": {
+   "seconds": 0.02,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 575,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (samples.size() < 2) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "mutated": "  if (samples.size() < 3) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: at least two samples are required)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 575,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (samples.size() < 2) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "mutated": "  if (!(samples.size() < 2)) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: at least two samples are required)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 576,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  for (size_t i = 0; i + 1 < samples.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i - 1 < samples.size(); ++i)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 576,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  for (size_t i = 0; i + 1 < samples.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 2 < samples.size(); ++i)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 577,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "    if (samples[i].DistanceTo(samples[i + 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "mutated": "    if (samples[i].DistanceTo(samples[i + 2]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 577,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "    if (samples[i].DistanceTo(samples[i + 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "mutated": "    if (samples[i].DistanceTo(samples[i - 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 578,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (!smooth || samples.size() == 2) return NurbsCurve::FromControlPoints(samples, 1);",
+   "mutated": "  if (!(!smooth || samples.size() == 2)) return NurbsCurve::FromControlPoints(samples, 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: smooth off: degree 1 with one control point per sample",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 578,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (!smooth || samples.size() == 2) return NurbsCurve::FromControlPoints(samples, 1);",
+   "mutated": "  if (!smooth || samples.size() == 3) return NurbsCurve::FromControlPoints(samples, 1);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: three smooth samples give a quadratic through them",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 580,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  opt.degree = std::min<int>(3, static_cast<int>(samples.size()) - 1);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 580,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  opt.degree = std::min<int>(3, static_cast<int>(samples.size()) - 1);",
+   "mutated": "  opt.degree = std::min<int>(-3, static_cast<int>(samples.size()) - 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 582,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (InterpolateCurve(samples, opt, c) != Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "mutated": "  if (InterpolateCurve(samples, opt, c) == Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 582,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  if (InterpolateCurve(samples, opt, c) != Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "mutated": "  if (!(InterpolateCurve(samples, opt, c) != Result::Ok)) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 583,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "original": "  return c;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: smooth on: a cubic",
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 145.1,
+  "per_mutant_wall": 9.7,
+  "per_mutant_worker_mean": 9.7,
+  "build_mean": 9.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "build_seconds": 3.09,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.12
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "build_seconds": 2.57,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.59
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 575,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  if (samples.size() < 2) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "mutated": "  if (samples.size() < 3) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "build_seconds": 10.46,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: at least two samples are required)",
+   "test_seconds": 0.02,
+   "seconds": 10.5
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 575,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (samples.size() < 2) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "mutated": "  if (!(samples.size() < 2)) Bad(\"SketchToCurve\", \"at least two samples are required\");",
+   "build_seconds": 12.65,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: at least two samples are required)",
+   "test_seconds": 0.01,
+   "seconds": 12.69
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 576,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  for (size_t i = 0; i + 1 < samples.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i - 1 < samples.size(); ++i)",
+   "build_seconds": 11.06,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "test_seconds": 0.02,
+   "seconds": 11.11
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 576,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  for (size_t i = 0; i + 1 < samples.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 2 < samples.size(); ++i)",
+   "build_seconds": 12.61,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "test_seconds": 0.02,
+   "seconds": 12.64
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 577,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    if (samples[i].DistanceTo(samples[i + 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "mutated": "    if (samples[i].DistanceTo(samples[i + 2]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "build_seconds": 10.93,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "test_seconds": 0.02,
+   "seconds": 10.95
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 577,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (samples[i].DistanceTo(samples[i + 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "mutated": "    if (samples[i].DistanceTo(samples[i - 1]) <= 0.0) Bad(\"SketchToCurve\", \"two consecutive samples are equal\");",
+   "build_seconds": 8.98,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: consecutive equal samples are rejected in both modes, first pair, last pair and a two-sample stroke",
+   "test_seconds": 0.02,
+   "seconds": 9.03
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 578,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!smooth || samples.size() == 2) return NurbsCurve::FromControlPoints(samples, 1);",
+   "mutated": "  if (!(!smooth || samples.size() == 2)) return NurbsCurve::FromControlPoints(samples, 1);",
+   "build_seconds": 10.64,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: smooth off: degree 1 with one control point per sample",
+   "test_seconds": 0.02,
+   "seconds": 10.7
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 578,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  if (!smooth || samples.size() == 2) return NurbsCurve::FromControlPoints(samples, 1);",
+   "mutated": "  if (!smooth || samples.size() == 3) return NurbsCurve::FromControlPoints(samples, 1);",
+   "build_seconds": 9.45,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: three smooth samples give a quadratic through them",
+   "test_seconds": 0.02,
+   "seconds": 9.5
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 580,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  opt.degree = std::min<int>(3, static_cast<int>(samples.size()) - 1);",
+   "mutated": "  ;",
+   "build_seconds": 10.25,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "test_seconds": 0.02,
+   "seconds": 10.28
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 580,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "  opt.degree = std::min<int>(3, static_cast<int>(samples.size()) - 1);",
+   "mutated": "  opt.degree = std::min<int>(-3, static_cast<int>(samples.size()) - 1);",
+   "build_seconds": 11.0,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "test_seconds": 0.01,
+   "seconds": 11.04
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 582,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (InterpolateCurve(samples, opt, c) != Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "mutated": "  if (InterpolateCurve(samples, opt, c) == Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "build_seconds": 10.45,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "test_seconds": 0.02,
+   "seconds": 10.48
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 582,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (InterpolateCurve(samples, opt, c) != Result::Ok) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "mutated": "  if (!(InterpolateCurve(samples, opt, c) != Result::Ok)) Bad(\"SketchToCurve\", \"the samples cannot be interpolated\");",
+   "build_seconds": 10.09,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn threw an uncaught exception instead of completing (dino8::kernel::SketchToCurve: the samples cannot be interpolated)",
+   "test_seconds": 0.01,
+   "seconds": 10.12
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 583,
+   "function": "dino8::kernel::SketchToCurve(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return c;",
+   "mutated": "  return {};",
+   "build_seconds": 10.3,
+   "killed_by": "extra::Sq6GeoSketchGivesAPolylineWhenSmoothIsOffAndAThroughPointCubicWhenOn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: smooth on: a cubic",
+   "test_seconds": 0.02,
+   "seconds": 10.33
+  }
+ ]
+}

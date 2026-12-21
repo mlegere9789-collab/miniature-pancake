@@ -1,0 +1,441 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/object_transform.h"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 11,
+ "candidate_mutants": 32,
+ "baseline": {
+  "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z + p.z));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: rails in three dimensions: each coordinate follows its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 311,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  if (vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor))",
+   "mutated": "  if (vertices.size() != positive_rail.size() || vertices.size() == negative_rail.size() || !std::isfinite(factor))",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformEdgeSlideLoopFactorAndClamp threw an uncaught exception instead of completing (dino8::kernel::SlideEdgeLoop: one rail end per side and vertex and a finite factor are needed)",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 311,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  if (vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor))",
+   "mutated": "  if (!(vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor)))",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformEdgeSlideLoopFactorAndClamp threw an uncaught exception instead of completing (dino8::kernel::SlideEdgeLoop: one rail end per side and vertex and a finite factor are needed)",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 313,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  if (clamp) factor = std::max(-1.0, std::min(1.0, factor));",
+   "mutated": "  if (clamp) factor = std::max(1.0, std::min(1.0, factor));",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 313,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  if (clamp) factor = std::max(-1.0, std::min(1.0, factor));",
+   "mutated": "  if (clamp) factor = std::max(-0.0, std::min(1.0, factor));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor -0.5: half of the negative rails",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 315,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  for (size_t i = 0; i < vertices.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < vertices.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 315,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  for (size_t i = 0; i < vertices.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > vertices.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 316,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "    const Point3d& target = factor >= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "mutated": "    const Point3d& target = factor <= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 316,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "    const Point3d& target = factor >= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "mutated": "    const Point3d& target = factor >= 1.0 ? positive_rail[i] : negative_rail[i];",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 317,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "    out.push_back(SlideAlongEdge(vertices[i], target, std::fabs(factor)));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 319,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/object_transform.h :: dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/object_transform.h :: dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 30.2,
+  "per_mutant_wall": 2.5,
+  "per_mutant_worker_mean": 2.5,
+  "build_mean": 2.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z + p.z));",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rails in three dimensions: each coordinate follows its own rail",
+   "test_seconds": 0.01,
+   "seconds": 1.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return {};",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 311,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor))",
+   "mutated": "  if (vertices.size() != positive_rail.size() || vertices.size() == negative_rail.size() || !std::isfinite(factor))",
+   "build_seconds": 2.49,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformEdgeSlideLoopFactorAndClamp threw an uncaught exception instead of completing (dino8::kernel::SlideEdgeLoop: one rail end per side and vertex and a finite factor are needed)",
+   "test_seconds": 0.01,
+   "seconds": 2.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 311,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor))",
+   "mutated": "  if (!(vertices.size() != positive_rail.size() || vertices.size() != negative_rail.size() || !std::isfinite(factor)))",
+   "build_seconds": 2.56,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformEdgeSlideLoopFactorAndClamp threw an uncaught exception instead of completing (dino8::kernel::SlideEdgeLoop: one rail end per side and vertex and a finite factor are needed)",
+   "test_seconds": 0.01,
+   "seconds": 2.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 313,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  if (clamp) factor = std::max(-1.0, std::min(1.0, factor));",
+   "mutated": "  if (clamp) factor = std::max(1.0, std::min(1.0, factor));",
+   "build_seconds": 2.41,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 313,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  if (clamp) factor = std::max(-1.0, std::min(1.0, factor));",
+   "mutated": "  if (clamp) factor = std::max(-0.0, std::min(1.0, factor));",
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor -0.5: half of the negative rails",
+   "test_seconds": 0.01,
+   "seconds": 2.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 315,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < vertices.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < vertices.size(); ++i) {",
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 315,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < vertices.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > vertices.size(); ++i) {",
+   "build_seconds": 2.74,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 316,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    const Point3d& target = factor >= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "mutated": "    const Point3d& target = factor <= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "build_seconds": 2.7,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 316,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "    const Point3d& target = factor >= 0.0 ? positive_rail[i] : negative_rail[i];",
+   "mutated": "    const Point3d& target = factor >= 1.0 ? positive_rail[i] : negative_rail[i];",
+   "build_seconds": 2.75,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 317,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.push_back(SlideAlongEdge(vertices[i], target, std::fabs(factor)));",
+   "mutated": "    ;",
+   "build_seconds": 2.86,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 319,
+   "function": "dino8::kernel::SlideEdgeLoop(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 2.48,
+   "killed_by": "extra::Sq6SplXformEdgeSlideLoopFactorAndClamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.5: each vertex moves half of its own rail",
+   "test_seconds": 0.01,
+   "seconds": 2.53
+  }
+ ]
+}

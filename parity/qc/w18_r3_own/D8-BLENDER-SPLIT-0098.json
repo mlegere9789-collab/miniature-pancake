@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 175,
+  "old": "ClampInt(c.Int(1, 1), 0, 1000)",
+  "new": "ClampInt(c.Int(1, 1), 1, 1000)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 177,
+  "old": ": p.pts.size() - 1",
+  "new": ": p.pts.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 177,
+  "old": "p.closed ?",
+  "new": "!p.closed ?",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 179,
+  "old": "(i + 1) % p.pts.size()",
+  "new": "(i + 2) % p.pts.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 180,
+  "old": "k <= cuts",
+  "new": "k < cuts",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 180,
+  "old": "/ (cuts + 1)",
+  "new": "/ (cuts + 2)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 180,
+  "old": "(b - a) * t",
+  "new": "(b - a) * (1.0 - t)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 182,
+  "old": "if (!p.closed)",
+  "new": "if (p.closed)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+  "line": 183,
+  "old": "PolyCurve(out, p.closed)",
+  "new": "PolyCurve(out, false)",
+  "result": "killed"
+ }
+]

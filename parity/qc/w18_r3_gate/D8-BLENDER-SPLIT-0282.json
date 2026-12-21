@@ -1,0 +1,594 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+  "extra::Sq18R3VertexSlideSmallerAngleWinsEvenWhenTheDifferenceIsTiny"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/object_transform.h"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 14,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge": {
+   "seconds": 0.01,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+   ]
+  },
+  "extra::Sq18R3VertexSlideSmallerAngleWinsEvenWhenTheDifferenceIsTiny": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3VertexSlideSmallerAngleWinsEvenWhenTheDifferenceIsTiny"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 15,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8824,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 292,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  double best_cos = -2.0;",
+   "mutated": "  double best_cos = -4.0;",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 297,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "    if (c > best_cos + 1e-12) {",
+   "mutated": "    if (c >= best_cos + 1e-12) {",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z + p.z));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the slide along an edge in three dimensions: fractions 0.25, -0.5, 1 and 0",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: sliding the chosen edge by 0.5 reaches its middle (1,2,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 290,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  if (!mouse_direction.Unitize()) throw std::invalid_argument(\"dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length\");",
+   "mutated": "  if (mouse_direction.Unitize()) throw std::invalid_argument(\"dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge threw an uncaught exception instead of completing (dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 291,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  int best = -1;",
+   "mutated": "  int best = 1;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 291,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  int best = -1;",
+   "mutated": "  int best = -2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 292,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  double best_cos = -2.0;",
+   "mutated": "  double best_cos = 2.0;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 293,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  for (size_t i = 0; i < neighbours.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > neighbours.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 293,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  for (size_t i = 0; i < neighbours.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < neighbours.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tie between two edges goes to the lower index",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 294,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "    Vector3d d = neighbours[i] - p;",
+   "mutated": "    Vector3d d = neighbours[i] + p;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards (-0.2, -0.9): the diagonal edge to (0,0,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 295,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "    if (!d.Unitize()) continue;",
+   "mutated": "    if (d.Unitize()) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 295,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "    if (!d.Unitize()) continue;",
+   "mutated": "    if (!d.Unitize()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 297,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "    if (c > best_cos + 1e-12) {",
+   "mutated": "    if (c > best_cos + 1e-9) {",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: B listed first, A second: A again (index 1), the smaller angle wins although it comes later",
+   "killed_by": "extra::Sq18R3VertexSlideSmallerAngleWinsEvenWhenTheDifferenceIsTiny"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 298,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "      best_cos = c;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 299,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "      best = static_cast<int>(i);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 302,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "original": "  return best;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/object_transform.h :: dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/object_transform.h :: dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)": {
+   "killed": 13,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 46.7,
+  "per_mutant_wall": 2.7,
+  "per_mutant_worker_mean": 2.7,
+  "build_mean": 2.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z + p.z));",
+   "build_seconds": 2.86,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the slide along an edge in three dimensions: fractions 0.25, -0.5, 1 and 0",
+   "test_seconds": 0.01,
+   "seconds": 2.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 226,
+   "function": "dino8::kernel::SlideAlongEdge(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Point3d(p.x + t * (neighbor.x - p.x), p.y + t * (neighbor.y - p.y), p.z + t * (neighbor.z - p.z));",
+   "mutated": "  return {};",
+   "build_seconds": 2.81,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sliding the chosen edge by 0.5 reaches its middle (1,2,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 290,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!mouse_direction.Unitize()) throw std::invalid_argument(\"dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length\");",
+   "mutated": "  if (mouse_direction.Unitize()) throw std::invalid_argument(\"dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length\");",
+   "build_seconds": 2.75,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge threw an uncaught exception instead of completing (dino8::kernel::ChooseSlideNeighbour: the mouse direction has no length)",
+   "test_seconds": 0.01,
+   "seconds": 2.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 291,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  int best = -1;",
+   "mutated": "  int best = 1;",
+   "build_seconds": 2.49,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "test_seconds": 0.01,
+   "seconds": 2.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 291,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  int best = -1;",
+   "mutated": "  int best = -2;",
+   "build_seconds": 2.45,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "test_seconds": 0.02,
+   "seconds": 2.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 292,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  double best_cos = -2.0;",
+   "mutated": "  double best_cos = -4.0;",
+   "build_seconds": 3.03,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 292,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  double best_cos = -2.0;",
+   "mutated": "  double best_cos = 2.0;",
+   "build_seconds": 2.8,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 293,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < neighbours.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > neighbours.size(); ++i) {",
+   "build_seconds": 2.74,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 293,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i < neighbours.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < neighbours.size(); ++i) {",
+   "build_seconds": 3.21,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tie between two edges goes to the lower index",
+   "test_seconds": 0.01,
+   "seconds": 3.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 294,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    Vector3d d = neighbours[i] - p;",
+   "mutated": "    Vector3d d = neighbours[i] + p;",
+   "build_seconds": 3.02,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards (-0.2, -0.9): the diagonal edge to (0,0,0)",
+   "test_seconds": 0.01,
+   "seconds": 3.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 295,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!d.Unitize()) continue;",
+   "mutated": "    if (d.Unitize()) continue;",
+   "build_seconds": 2.65,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 295,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (!d.Unitize()) continue;",
+   "mutated": "    if (!d.Unitize()) break;",
+   "build_seconds": 2.59,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a neighbour at p itself has no direction and is skipped",
+   "test_seconds": 0.01,
+   "seconds": 2.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 297,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "    if (c > best_cos + 1e-12) {",
+   "mutated": "    if (c > best_cos + 1e-9) {",
+   "build_seconds": 2.66,
+   "killed_by": "extra::Sq18R3VertexSlideSmallerAngleWinsEvenWhenTheDifferenceIsTiny",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: B listed first, A second: A again (index 1), the smaller angle wins although it comes later",
+   "test_seconds": 0.01,
+   "seconds": 2.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 297,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "    if (c > best_cos + 1e-12) {",
+   "mutated": "    if (c >= best_cos + 1e-12) {",
+   "build_seconds": 2.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 2.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 298,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      best_cos = c;",
+   "mutated": "      ;",
+   "build_seconds": 2.83,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 299,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      best = static_cast<int>(i);",
+   "mutated": "      ;",
+   "build_seconds": 2.22,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 302,
+   "function": "dino8::kernel::ChooseSlideNeighbour(ON_3dPoint const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, ON_3dVector)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return best;",
+   "mutated": "  return {};",
+   "build_seconds": 2.45,
+   "killed_by": "extra::Sq6SplXformVertexSlideChoosesTheNeighbourEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mouse towards +y (0.3, 0.9): the edge to (1,3,0)",
+   "test_seconds": 0.02,
+   "seconds": 2.48
+  }
+ ]
+}

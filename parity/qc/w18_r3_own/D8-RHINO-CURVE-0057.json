@@ -1,0 +1,72 @@
+[
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 521,
+  "old": "n < 2",
+  "new": "n < 3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 522,
+  "old": "3 * (n - 1) + 1",
+  "new": "3 * n + 1",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 525,
+  "old": "c.Create(3, false, 4, cvs)",
+  "new": "c.Create(3, true, 4, cvs)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 525,
+  "old": "c.Create(3, false, 4, cvs)",
+  "new": "c.Create(3, false, 3, cvs)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 528,
+  "old": "c.SetCV(3 * a, an.point)",
+  "new": "c.SetCV(3 * a, an.point + an.out_handle)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 529,
+  "old": "an.point + an.in_handle",
+  "new": "an.point - an.in_handle",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 529,
+  "old": "if (a > 0)",
+  "new": "if (a > 1)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 530,
+  "old": "an.point + an.out_handle",
+  "new": "an.point + an.in_handle",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 530,
+  "old": "if (a + 1 < n)",
+  "new": "if (a + 2 < n)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 533,
+  "old": "static_cast<double>(g)",
+  "new": "static_cast<double>(g + 1)",
+  "result": "killed"
+ }
+]
