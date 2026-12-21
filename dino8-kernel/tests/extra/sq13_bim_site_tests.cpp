@@ -274,6 +274,19 @@ D8_EXTRA_TEST(Sq13SiteEnvelopeAndRules) {
   d8test::Check(CheckProposal(unitSq, sr, hug).setback && !CheckProposal(unitSq, sr, okIn).setback, "rules: a footprint 0.05 m from an edge of exactly 1 m breaks the 0.1 m setback, 0.1 m does not");
   const std::vector<Pt> twoPoints = {{0, 0}, {1, 0}};
   d8test::Check(!CheckProposal(twoPoints, sr, hug).setback && !CheckProposal({}, sr, hug).setback, "rules: a parcel of fewer than three points has no setback to check");
+  // The parcel far from the origin, wound either way, with a repeated vertex, and a plate of 0.4 m2: the same areas (the signed area must not depend on where the parcel lies).
+  const std::vector<Pt> farCw = {{100, 130}, {140, 130}, {140, 100}, {100, 100}};
+  const std::vector<Pt> farCcw = {{100, 100}, {140, 100}, {140, 130}, {100, 130}};
+  const std::vector<Pt> farTri = {{200, 300}, {240, 300}, {200, 330}};
+  const std::vector<Pt> farTriCw = {{200, 300}, {200, 330}, {240, 300}};
+  const std::vector<Pt> dup = {{0, 0}, {40, 0}, {40, 0}, {40, 30}, {0, 30}};
+  const std::vector<Pt> tiny04 = {{0, 0}, {1, 0}, {1, 0.4}, {0, 0.4}};
+  d8test::Check(Near(BuildingEnvelope(farCw, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(farCcw, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(farTri, tr).footprintArea, 216.0, 1e-9) && Near(BuildingEnvelope(farTriCw, tr).footprintArea, 216.0, 1e-9),
+                "envelope: a parcel far from the origin, wound either way, gives the same envelope");
+  d8test::Check(Near(BuildingEnvelope(dup, r).footprintArea, 600.0, 1e-9) && Near(BuildingEnvelope(tiny04, sr).footprintArea, 0.8 * 0.2, 1e-12), "envelope: a repeated vertex is ignored, a 1 x 0.4 m plate with setback 0.1 keeps 0.16 m2");
+  Proposal justOver = p;
+  justOver.baseElevation = 35.0000001;
+  d8test::Check(CheckProposal(rect, r, justOver).height && !CheckProposal(rect, r, p).height, "rules: a top 1e-7 m above the limit is already a height violation, exactly on it is not");
   Proposal tall = p;
   tall.floorHeight = 3.01;
   v = CheckProposal(rect, r, tall);
@@ -332,7 +345,8 @@ D8_EXTRA_TEST(Sq13FloorAreaReport) {
   FloorPlan small;
   small.outline = box(0, 0, 1, 0.5);
   small.units = {box(0, 0, 0.5, 0.5)};
-  d8test::Check(Near(ReportFloor(small, {0, 1}).efficiency, 50.0, 1e-9) && Near(ReportFloor(small, {0, 1}).net, 0.25, 1e-12), "floor areas: a plate under 1 m2 still has its efficiency (50 %)");
+  d8test::Check(Near(ReportFloor(small, {0, 1}).efficiency, 50.0, 1e-9) && Near(ReportFloor(small, {0, 1}).net, 0.25, 1e-12) && ReportFloor(small, {0, 1}).distribution[0].count == 1 && Near(ReportFloor(small, {0, 1}).distribution[0].share, 100.0, 1e-9),
+                "floor areas: a plate under 1 m2 still has its efficiency (50 %) and a single unit is 100 % of its class");
   FloorPlan none;
   d8test::Check(Near(ReportFloor(none, {}).efficiency, 0.0) && ReportFloor(none, {5.0}).distribution.empty() && ReportFloor(none, {}).distribution.empty(), "floor areas: an empty plate has efficiency 0 and fewer than two edges give no classes");
   const FloorAreas two = ReportFloor(f, {0, 100});
@@ -380,6 +394,16 @@ D8_EXTRA_TEST(Sq13AnalyticalModelChecks) {
   d8test::Check(CheckAnalyticalModel(shifted, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}, {2, 3}}), "analytical model: overlaps of 2 m and 2 m away from the origin, a 3-4-5 member offset from another is none");
   const std::vector<Member> unit = {{{0, 0}, {1, 0}}, {{0.5, 0}, {1.5, 0}}};
   d8test::Check(CheckAnalyticalModel(unit, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{0, 1}}), "analytical model: two unit-length members overlapping by 0.5 are found");
+  // Members away from the origin: an end on the interior of a 3-4-5 member at (10,10)-(14,13) (the point (12, 11.5) lies on it) connects; a short member far from the origin is short; a
+  // member shorter than the tolerance is no close-node pair with itself; a zero-length member listed first does not stop the overlap search.
+  const std::vector<Member> farTee = {{{10, 10}, {14, 13}}, {{12, 11.5}, {12, 20}}};
+  d8test::Check(CheckAnalyticalModel(farTee, 0.01, 0.05).unconnected.empty() && CheckAnalyticalModel(farTee, 0.01, 0.05).closeNodes.empty(), "analytical model: an end on the interior of a diagonal member away from the origin connects");
+  const std::vector<Member> farShort = {{{10, 10}, {10.02, 10}}, {{10, 10}, {10, 15}}};
+  d8test::Check(CheckAnalyticalModel(farShort, 0.01, 0.05).shortMembers == std::vector<int>({0}), "analytical model: a 0.02 m member at (10,10) is short");
+  const std::vector<Member> tinyOne = {{{0, 0}, {0.005, 0}}, {{30, 30}, {35, 30}}};
+  d8test::Check(CheckAnalyticalModel(tinyOne, 0.01, 0.05).closeNodes.empty() && CheckAnalyticalModel(tinyOne, 0.01, 0.05).shortMembers == std::vector<int>({0}), "analytical model: the two ends of one short member are not a pair of close nodes");
+  const std::vector<Member> zeroFirst = {{{50, 50}, {50, 50}}, {{0, 0}, {4, 0}}, {{1, 0}, {3, 0}}};
+  d8test::Check(CheckAnalyticalModel(zeroFirst, 0.01, 0.05).overlaps == std::vector<std::pair<int, int>>({{1, 2}}), "analytical model: a zero-length member listed first does not hide the overlap of the others");
   const std::vector<Member> zeroLen = {{{0, 0}, {0, 0}}, {{0, 0}, {4, 0}}};
   const ModelIssues zi = CheckAnalyticalModel(zeroLen, 0.01, 0.05);
   d8test::Check(zi.unconnected.empty() && zi.shortMembers == std::vector<int>({0}) && zi.overlaps.empty(), "analytical model: a zero-length member is short and touches the member through its point");

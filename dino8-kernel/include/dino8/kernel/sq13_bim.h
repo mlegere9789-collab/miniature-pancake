@@ -302,7 +302,7 @@ struct Member {
   Pt a, b;
 };
 struct ModelIssues {
-  std::vector<int> unconnected;                 // members whose two ends both touch no other member (within the tolerance)
+  std::vector<int> unconnected;                 // members joined to no other (no end of it touches another member and no end of another touches it, within the tolerance)
   std::vector<std::pair<int, int>> closeNodes;  // end nodes of different members closer than the tolerance but not coincident
   std::vector<int> shortMembers;                // length below the minimum
   std::vector<std::pair<int, int>> overlaps;    // collinear members sharing a stretch longer than the tolerance

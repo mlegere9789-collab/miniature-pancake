@@ -121,6 +121,12 @@ D8_EXTRA_TEST(Sq13EpwWeatherImportAndCharts) {
   const std::vector<std::vector<double>> lm = DryBulbDayHourMatrix(leap);
   d8test::Check(leap.ok && leap.records.size() == 8784 && lm.size() == 366 && Near(lm[58][0], 2.0) && Near(lm[59][0], 2.0) && Near(lm[60][0], 3.0) && Near(lm[365][0], 12.0), "epw: a leap-year file has 8784 records and 366 table rows, 29 February at row 59");
   d8test::Check(MonthlyDryBulb(leap)[1].count == 29 * 24 && Near(MonthlyGlobalHorizontal(leap)[1], 7.8 * 29, 1e-9), "epw: February of a leap year has 29 days of values");
+  WeatherFile hand;
+  hand.records.push_back({2001, 1, 1, 0, 5.0, 50, 0, 0, 0, 0, 0});
+  hand.records.push_back({2001, 1, 1, 25, 6.0, 50, 0, 0, 0, 0, 0});
+  hand.records.push_back({2001, 1, 2, 24, 7.0, 50, 0, 0, 0, 0, 0});
+  const std::vector<std::vector<double>> hm = DryBulbDayHourMatrix(hand);
+  d8test::Check(hm.size() == 2 && Near(hm[1][23], 7.0) && std::isnan(hm[0][0]) && std::isnan(hm[0][23]) && std::isnan(hm[1][0]), "epw: records with an hour outside 1 to 24 are left out of the table");
   const WeatherFile empty;
   d8test::Check(Near(AnnualMeanDryBulb(empty), 0.0) && MonthlyDryBulb(empty).size() == 12 && MonthlyDryBulb(empty)[0].count == 0 && Near(MonthlyDryBulb(empty)[0].mean, 0.0) && DryBulbDayHourMatrix(empty).empty(), "epw: an empty file gives zero statistics and no table");
 }

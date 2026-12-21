@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <limits>
+#include <numeric>
 #include <string>
 
 #include "dino8/kernel/forma_solar.h"
@@ -558,7 +559,7 @@ WeatherFile ParseEpw(const std::string& text) {
   while (pos <= text.size()) {
     const size_t nl = text.find('\n', pos);
     const std::string l = text.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos);
-    if (!(nl == std::string::npos && l.empty())) lines.push_back(l);
+    lines.push_back(l);
     if (nl == std::string::npos) break;
     pos = nl + 1;
   }
@@ -667,7 +668,7 @@ double AnnualMeanDryBulb(const WeatherFile& w) {
 
 std::vector<std::vector<double>> DryBulbDayHourMatrix(const WeatherFile& w) {
   std::vector<std::vector<double>> m;
-  static const int dim[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  static const int dim[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30};  // the days before December
   for (const EpwRecord& r : w.records) {
     int doy = r.day - 1;
     for (int k = 0; k < r.month - 1; ++k) doy += dim[k];
@@ -726,7 +727,7 @@ CostEstimate EstimateCost(const std::vector<CostLine>& lines, double budget) {
 
 std::vector<int> RankByCost(const std::vector<double>& totals) {
   std::vector<int> idx(totals.size());
-  for (size_t i = 0; i < idx.size(); ++i) idx[i] = static_cast<int>(i);
+  std::iota(idx.begin(), idx.end(), 0);
   std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] < totals[b]; });
   return idx;
 }
@@ -762,15 +763,9 @@ EnergyTotals EvaluateEnergy(const std::vector<EnergyUse>& uses) {
 // ------------------------------------------------------------------------------------------------------------------------------
 namespace {
 double FlowFactor(FlowUnit u) {
-  switch (u) {
-    case FlowUnit::LitresPerSecond: return 1e-3;
-    case FlowUnit::CubicMetresPerHour: return 1.0 / 3600.0;
-    case FlowUnit::CubicMetresPerSecond: return 1.0;
-    case FlowUnit::LitresPerMinute: return 1e-3 / 60.0;
-    case FlowUnit::CubicFeetPerMinute: return 0.3048 * 0.3048 * 0.3048 / 60.0;
-    case FlowUnit::UsGallonsPerMinute: return 0.003785411784 / 60.0;
-  }
-  return 1.0;
+  // m3/s per unit, in the order of the enum
+  static const double factor[] = {1e-3, 1.0 / 3600.0, 1.0, 1e-3 / 60.0, 0.3048 * 0.3048 * 0.3048 / 60.0, 0.003785411784 / 60.0};
+  return factor[static_cast<int>(u)];
 }
 }  // namespace
 
@@ -856,15 +851,20 @@ ModelIssues CheckAnalyticalModel(const std::vector<Member>& m, double tol, doubl
   const int n = static_cast<int>(m.size());
   for (int i = 0; i < n; ++i)
     if (std::hypot(m[i].b.x - m[i].a.x, m[i].b.y - m[i].a.y) < minLength) out.shortMembers.push_back(i);
-  for (int i = 0; i < n; ++i) {
-    bool touched = false;  // a member is unconnected when neither end touches another member
-    for (int j = 0; j < n && !touched; ++j) {
-      if (j == i) continue;
+  // A member is unconnected when it is joined to no other: no end of it touches another member and no end of another member touches it (a branch ending on the
+  // side of a continuous member joins both).
+  std::vector<char> joined(n, 0);
+  for (int i = 0; i < n; ++i)
+    for (int j = i + 1; j < n; ++j) {
+      bool touch = false;
       for (const Pt& e : {m[i].a, m[i].b})
-        if (DistToSegment(e, m[j].a, m[j].b) <= tol) touched = true;
+        if (DistToSegment(e, m[j].a, m[j].b) <= tol) touch = true;
+      for (const Pt& e : {m[j].a, m[j].b})
+        if (DistToSegment(e, m[i].a, m[i].b) <= tol) touch = true;
+      if (touch) joined[i] = joined[j] = 1;
     }
-    if (!touched) out.unconnected.push_back(i);
-  }
+  for (int i = 0; i < n; ++i)
+    if (!joined[i]) out.unconnected.push_back(i);
   for (int i = 0; i < n; ++i)
     for (int j = i + 1; j < n; ++j) {
       bool close = false;
