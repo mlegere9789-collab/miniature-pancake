@@ -101,3 +101,27 @@ D8_EXTRA_TEST(Sq13OutscapeVectorTransformNormalsUseTheInverseTranspose) {
   Chk(NearVec(rm::VectorTransform(T::Normal, S::World, S::Object, {1, 0, 0}, flat, c), 0, 0, 0) && NearVec(rm::VectorTransform(T::Normal, S::World, S::Camera, {0, 1, 0}, flat, c), 0, 0, -1),
       "a singular target matrix also gives the zero normal, while the camera matrix still works");
 }
+
+// A dense object matrix (no zero off-diagonal structure), rows [1 2 0 | 0.5] [0 1 3 | -1] [4 0 1 | 2], det of the block 25. Exact
+// inverse of the block by fractions (python): [[1 -2 6] [12 1 -3] [-4 8 1]] / 25, so the world axes are, in object space, the columns
+// (0.04, 0.48, -0.16), (-0.08, 0.04, 0.32), (0.24, -0.12, 0.04). Point (1,1,1) -> (3.5, 3, 7); direction (1,-2,3) -> (-3, 7, 7);
+// object normal (1,2,-1) -> inverse transpose gives (29, -8, -1)/25, normalised (0.96346047, -0.26578220, -0.03322277);
+// the tangent (2,-1,0) (perpendicular to that normal) goes to (0,-1,8) and stays perpendicular.
+D8_EXTRA_TEST(Sq13OutscapeVectorTransformDenseMatrixUsesEveryInverseEntry) {
+  rm::Mat4 o;
+  const double v[3][4] = {{1, 2, 0, 0.5}, {0, 1, 3, -1}, {4, 0, 1, 2}};
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 4; ++j) o.m[i][j] = v[i][j];
+  const rm::Mat4 c = CameraMatrix();
+  auto tr = [&](T t, S a, S b, rm::Vec3 x) { return rm::VectorTransform(t, a, b, x, o, c); };
+  Chk(NearVec(tr(T::Point, S::Object, S::World, {1, 1, 1}), 3.5, 3, 7) && NearVec(tr(T::Point, S::World, S::Object, {3.5, 3, 7}), 1, 1, 1), "point (1,1,1) <-> (3.5, 3, 7)");
+  Chk(NearVec(tr(T::Vector, S::Object, S::World, {1, -2, 3}), -3, 7, 7), "direction (1,-2,3) -> (-3, 7, 7)");
+  Chk(NearVec(tr(T::Vector, S::World, S::Object, {1, 0, 0}), 0.04, 0.48, -0.16) && NearVec(tr(T::Vector, S::World, S::Object, {0, 1, 0}), -0.08, 0.04, 0.32) && NearVec(tr(T::Vector, S::World, S::Object, {0, 0, 1}), 0.24, -0.12, 0.04),
+      "the world axes in object space are the three columns of the exact inverse");
+  Chk(NearVec(tr(T::Normal, S::Object, S::World, {1, 2, -1}), 0.9634604665683884, -0.2657821976740382, -0.033222774709254776), "normal (1,2,-1) -> (29,-8,-1)/25 normalised");
+  const rm::Vec3 nw = tr(T::Normal, S::Object, S::World, {1, 2, -1}), tw = tr(T::Vector, S::Object, S::World, {2, -1, 0});
+  Chk(NearVec(tw, 0, -1, 8) && Near(rm::Dot(nw, tw), 0.0, 1e-12), "the transformed tangent (0,-1,8) is perpendicular to the transformed normal");
+  const rm::Vec3 back = tr(T::Normal, S::World, S::Object, nw);
+  const double k = 1.0 / std::sqrt(6.0);
+  Chk(NearVec(back, 1 * k, 2 * k, -1 * k, 1e-12), "the normal returns to (1,2,-1) / sqrt 6");
+}

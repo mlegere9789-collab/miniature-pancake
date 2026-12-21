@@ -64,6 +64,10 @@ D8_EXTRA_TEST(Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFoca
   Chk(Near(edge.x, 1.0, 1e-12) && Near(inside.x, 0.9, 1e-12) && Near(outside.x, 1.1, 1e-12),
       "the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1");
   Chk(Near(os::HorizontalFov(cam), fov, 1e-12), "the camera's horizontal field of view is the same angle");
+  // A lens shift of a fraction s of the frame width moves the whole image by 2 s in ndc: the centre lands at 0.2 and the edge ray at 1.2 for s = 0.1.
+  os::PinholeCamera shifted = cam;
+  shifted.shiftX = 0.1;
+  Chk(Near(os::ProjectPinhole(shifted, 0.0, 0.0, 1.0).x, 0.2, 1e-12) && Near(os::ProjectPinhole(shifted, half, 0.0, 1.0).x, 1.2, 1e-12), "a lens shift of 0.1 of the width moves the image by 0.2 in ndc");
   // The vertical edge ray (tan(v / 2) = tan(h / 2) * 9 / 16) lands on the top frame edge; depth does not matter; a point behind
   // the camera (or in its plane) is not in front.
   const double vhalf = std::tan(os::VerticalFov(cam) / 2.0);

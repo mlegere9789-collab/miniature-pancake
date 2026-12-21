@@ -72,6 +72,10 @@ D8_EXTRA_TEST(Sq13OutscapeHsvConversionAllSectors) {
   for (const S& s : sectors) Chk(NearRgb(rm::HsvToRgb({s.h, 0.6, 0.8}), s.r, s.g, s.b, 1e-9), "hsv to rgb at s 0.6, v 0.8 in each of the six hue sectors");
   // a hue outside 0..1 wraps by whole turns: 1.05 is 0.05
   Chk(NearRgb(rm::HsvToRgb({1.05, 0.6, 0.8}), 0.8, 0.464, 0.32, 1e-9) && NearRgb(rm::HsvToRgb({-0.1, 0.6, 0.8}), 0.8, 0.32, 0.608, 1e-9), "a hue outside 0..1 wraps by whole turns");
+  // A negative hue of -0.3 is 0.7 (colorsys: (0.416, 0.32, 0.8)); a hair below 0 is red (0.8, 0.32, 0.32), not the magenta of hue 5/6 + a sector.
+  Chk(NearRgb(rm::HsvToRgb({-0.3, 0.6, 0.8}), 0.416, 0.32, 0.8, 1e-9), "a hue of -0.3 wraps to 0.7");
+  Chk(NearRgb(rm::HsvToRgb({-1e-17, 0.6, 0.8}), 0.8, 0.32, 0.32, 1e-9), "a hue a hair below zero wraps to red, the start of sector 0");
+  Chk(NearRgb(rm::HsvToRgb({1.0, 0.6, 0.8}), 0.8, 0.32, 0.32, 1e-9) && NearRgb(rm::HsvToRgb({6.0 / 6.0 + 1.0 / 3.0, 0.6, 0.8}), 0.32, 0.8, 0.32, 1e-9), "hue 1 is red again and hue 1 + 1/3 is green");
 }
 
 D8_EXTRA_TEST(Sq13OutscapeHueSaturationValueSaturationValueAndFactor) {
@@ -102,6 +106,13 @@ D8_EXTRA_TEST(Sq13OutscapeMapRangeSteppedAndSmootherSteps) {
   Chk(Near(rm::MapRange(7, 5, 9, -1, 1, M::Linear, 4, false), 0.0) && Near(rm::MapRange(8, 5, 9, -1, 1, M::Linear, 4, false), 0.5), "linear onto an offset range");
   Chk(Near(rm::MapRange(8, 9, 5, -1, 1, M::Linear, 4, false), -0.5), "a reversed source range reverses the result");
   Chk(Near(rm::MapRange(12, 5, 9, -1, 1, M::Linear, 4, true), 1.0) && Near(rm::MapRange(12, 5, 9, -1, 1, M::Linear, 4, false), 2.5), "clamp limits to the target range; unclamped extrapolates to 2.5");
+  Chk(Near(rm::MapRange(1.5, 0, 1, 5, 7, M::SmootherStep, 4, false), 7.0) && Near(rm::MapRange(3.0, 0, 1, 5, 7, M::SmootherStep, 4, false), 7.0) && Near(rm::MapRange(1.5, 0, 1, 5, 7, M::SmoothStep, 4, false), 7.0),
+      "smooth and smoother step limit f to 1 above the source range (1.5 and 3 of [0,1] onto [5,7] give 7)");
+  // an empty source range gives 0 whatever an earlier call left behind
+  for (int i = 0; i < 4; ++i) {
+    Chk(Near(rm::MapRange(5.0 + i, 0, 10, 100, 200, M::Linear, 4, false), 150.0 + 10.0 * i), "linear value just before the empty-range call");
+    Chk(Near(rm::MapRange(5.0, 3, 3, 100, 200, M::Linear, 4, false), 0.0) && Near(rm::MapRange(9.0, 2, 2, -5, 5, M::Stepped, 3, false), 0.0), "an empty source range gives 0 unclamped, for linear and stepped");
+  }
   Chk(Near(rm::MapRange(4, 3, 3, 7, 9, M::Linear, 4, true), 7.0), "an empty source range gives 0 on the target side (here the clamped 7 of [7, 9])");
   Chk(Near(rm::MapRange(2, 3, 3, -4, -2, M::SmoothStep, 4, true), -2.0), "an empty source range, clamped into [-4, -2], gives 0 limited to -2");
 }
@@ -127,6 +138,8 @@ D8_EXTRA_TEST(Sq13OutscapeMathNodeSecondOperandsAndEdges) {
   Chk(Near(m(O::Snap, -5.3, 2), -6) && Near(m(O::Snap, 6, 2), 6) && Near(m(O::Snap, 5.3, 2), 4), "snap rounds down to a multiple");
   Chk(Near(m(O::PingPong, 4.5, 3), 1.5) && Near(m(O::PingPong, -1.5, 3), 1.5) && Near(m(O::PingPong, 6, 3), 0) && Near(m(O::PingPong, 3, 3), 3) && Near(m(O::PingPong, 4, 0), 0), "ping-pong of scale 3: 4.5 -> 1.5, -1.5 -> 1.5, 6 -> 0, 3 -> 3; scale 0 gives 0");
   Chk(Near(m(O::Sine, 0), 0) && Near(m(O::Cosine, 0), 1) && Near(m(O::Tangent, 0), 0) && Near(m(O::Sine, kPi / 6), 0.5, 1e-12) && Near(m(O::Cosine, kPi / 3), 0.5, 1e-12), "trigonometry at 0, 30 and 60 degrees");
+  Chk(Near(rm::MathNode(O::MultiplyAdd, 2, 3), 6) && Near(rm::MathNode(O::Divide, 5), 0) && Near(rm::MathNode(O::Add, 5), 5) && Near(rm::MathNode(O::Compare, 1.0, 1.5), 0) && Near(rm::MathNode(O::Compare, 1.0, 1.000001), 1),
+      "omitted operands are 0: multiply-add 2 x 3 + 0, divide by an omitted 0 gives 0, add keeps a, compare uses the 1e-5 floor");
   Chk(Near(m(O::Arctan2, 1, 0), kPi / 2) && Near(m(O::Arctan2, 0, -1), kPi) && Near(m(O::Arctan2, 0, 1), 0), "arctan2(y, x): the first argument is y");
   Chk(Near(m(O::ToRadians, 90), kPi / 2) && Near(m(O::ToDegrees, kPi / 2), 90), "90 degrees and half pi");
 }
@@ -135,6 +148,7 @@ D8_EXTRA_TEST(Sq13OutscapeVectorMathSecondOperands) {
   using O = rm::VecOp;
   Chk(NearVec(rm::VectorMath(O::Add, {1, -2, 3}, {-4, 5, -6}), -3, 3, -3) && NearVec(rm::VectorMath(O::Subtract, {4, 5, 6}, {1, 2, 3}), 3, 3, 3) && NearVec(rm::VectorMath(O::Subtract, {1, 2, 3}, {4, 5, 6}), -3, -3, -3), "add and subtract keep the operand order");
   Chk(NearVec(rm::VectorMath(O::Divide, {6, -8, 9}, {3, 2, -3}), 2, -4, -3), "component divide with negative components");
+  Chk(NearVec(rm::VectorMath(O::Scale, {1, 2, 3}), 1, 2, 3), "the scale defaults to 1");
   Chk(NearVec(rm::VectorMath(O::Scale, {1, 2, 3}, {}, -2.0), -2, -4, -6) && NearVec(rm::VectorMath(O::Scale, {1, 2, 3}, {}, 0.0), 0, 0, 0), "scale by -2 and by 0");
   const double r = 1.0 / std::sqrt(2.0);
   Chk(NearVec(rm::VectorMath(O::Reflect, {1, 0, 0}, {1, 1, 0}), 0, -1, 0, 1e-12), "reflect (1,0,0) about the diagonal normal (1,1,0): (0,-1,0)");
@@ -187,4 +201,41 @@ D8_EXTRA_TEST(Sq13OutscapeColorRampSeveralStopsAndGradientEdges) {
   Chk(Near(rm::GradientTexture(G::Quadratic, {2, 0, 0}), 1) && Near(rm::GradientTexture(G::Diagonal, {-1, 0, 0}), 0) && Near(rm::GradientTexture(G::Diagonal, {2, 2, 0}), 1), "quadratic and diagonal clamp to 1 and 0");
   Chk(Near(rm::GradientTexture(G::Spherical, {0, 0, 0}), 1) && Near(rm::GradientTexture(G::QuadraticSphere, {0, 0, 0}), 1) && Near(rm::GradientTexture(G::QuadraticSphere, {0, 0, 0.5}), 0.25), "spherical gradients are 1 at the centre; quadratic sphere at radius 0.5 is 0.25");
   Chk(Near(rm::GradientTexture(G::Radial, {0, 0.5, 3}), 0.75) && Near(rm::GradientTexture(G::Linear, {0.25, 9, 9}), 0.25), "radial ignores the radius and z");
+}
+
+// Fresnel node: an IOR at or below 1e-5 acts as 1e-5. At normal incidence R = ((eta - 1) / (eta + 1))^2: eta = 1e-5 gives
+// 0.999960000799988 (python), and the floor 1e-2 would give 0.96079.
+D8_EXTRA_TEST(Sq13OutscapeFresnelIorFloorAndSecondIndices) {
+  Chk(Near(rm::FresnelNode(0.0, 1.0, false), 0.999960000799988, 1e-9) && Near(rm::FresnelNode(-3.0, 1.0, false), 0.999960000799988, 1e-9), "an IOR of 0 or below acts as 1e-5: reflectance 0.99996 at normal incidence (1e-9: g = eta^2 - 1 + c^2 cancels at this index)");
+  Chk(Near(rm::FresnelNode(1e-5, 1.0, false), 0.999960000799988, 1e-9), "an IOR of exactly 1e-5 is taken as it is");
+  // normal incidence is ((n - 1) / (n + 1))^2 for any index: 1.33 -> 0.0200593122, 2.4 -> 0.17 (= (1.4/3.4)^2 = 0.16955)
+  Chk(Near(rm::FresnelNode(1.33, 1.0, false), 0.020059312199524768, 1e-12) && Near(rm::FresnelNode(2.4, 1.0, false), (1.4 / 3.4) * (1.4 / 3.4), 1e-12), "normal incidence on 1.33 and 2.4");
+  Chk(Near(rm::FresnelNode(1.33, 1.0, true), 0.020059312199524768, 1e-12) && Near(rm::FresnelNode(0.5, 1.0, true), (0.5 / 1.5) * (0.5 / 1.5), 1e-12), "the back face turns IOR 0.5 into eta 2: normal incidence (1/3)^2 = 0.1111");
+}
+
+// sRGB transfer function at its knees (IEC 61966-2-1): the linear toe belongs to c <= 0.0031308 (linear to sRGB) and to
+// c <= 0.04045 (sRGB to linear). The toe and the power segment differ by 2.85e-8 at 0.0031308, so the value pins the side:
+// toe 12.92 * 0.0031308 = 0.040449936; just above the knee the power segment gives 0.04045117777859802 at 0.0031309 (python);
+// sRGB 0.04046 gives linear 0.003131594552688991 (python); the toe at 0.04045 is 0.04045 / 12.92 = 0.0031308049535603713.
+D8_EXTRA_TEST(Sq13OutscapeSrgbTransferKneesBelongToTheToe) {
+  Chk(Near(rm::LinearToSrgb(0.0031308), 0.040449936, 1e-13), "linear 0.0031308 is on the toe: 12.92 x 0.0031308");
+  Chk(Near(rm::LinearToSrgb(0.0031309), 0.04045117777859802, 1e-13), "linear 0.0031309 is on the power segment: 0.0404512");
+  Chk(Near(rm::SrgbToLinear(0.04045), 0.0031308049535603713, 1e-15), "sRGB 0.04045 is on the toe: 0.04045 / 12.92");
+  Chk(Near(rm::SrgbToLinear(0.04046), 0.003131594552688991, 1e-13), "sRGB 0.04046 is on the power segment: 0.0031316");
+  // The colour versions apply the transfer to every channel: python 0.18 -> 0.46135612950044164, 0.0031308 -> 0.040449936, 1 -> 1;
+  // sRGB (0.5, 0.2, 0.9) -> linear (0.21404114048223255, 0.033104766570885055, 0.7874122893956174).
+  const rm::Rgb lin = rm::LinearToSrgb(rm::Rgb{0.18, 0.0031308, 1.0}), srg = rm::SrgbToLinear(rm::Rgb{0.5, 0.2, 0.9});
+  Chk(Near(lin.r, 0.46135612950044164, 1e-12) && Near(lin.g, 0.040449936, 1e-13) && Near(lin.b, 1.0, 1e-12), "linear to sRGB on a colour acts on every channel");
+  Chk(Near(srg.r, 0.21404114048223255, 1e-12) && Near(srg.g, 0.033104766570885055, 1e-12) && Near(srg.b, 0.7874122893956174, 1e-12), "sRGB to linear on a colour acts on every channel");
+  Chk(Near(rm::SrgbToLinear(1.0), 1.0, 1e-12) && Near(rm::LinearToSrgb(1.0), 1.0, 1e-12) && Near(rm::LinearToSrgb(0.0), 0.0) && Near(rm::SrgbToLinear(0.0), 0.0), "the ends are fixed points");
+}
+
+// Invert with factor 1 on (0.3, 0.6, 0.9) -> (0.7, 0.4, 0.1) (a green of 0.5 would hide an uninverted channel); gamma above 1 is not clamped:
+// (2, 3, 0.5)^2 = (4, 9, 0.25); gamma 3 of (1.5, 0.5, 2) = (3.375, 0.125, 8).
+D8_EXTRA_TEST(Sq13OutscapeInvertAndGammaPerChannelValues) {
+  Chk(NearRgb(rm::InvertColor({0.3, 0.6, 0.9}, 1.0), 0.7, 0.4, 0.1), "invert (0.3, 0.6, 0.9) -> (0.7, 0.4, 0.1)");
+  Chk(NearRgb(rm::InvertColor({0.3, 0.6, 0.9}, 0.5), 0.5, 0.5, 0.5), "invert at factor 0.5 gives mid grey for 0.3 / 0.6 / 0.9 (the mean of c and 1 - c)");
+  Chk(NearRgb(rm::InvertColor({1.5, -0.5, 0.0}, 1.0), -0.5, 1.5, 1.0), "values outside 0..1 invert without clamping: (-0.5, 1.5, 1)");
+  Chk(NearRgb(rm::Gamma({2.0, 3.0, 0.5}, 2.0), 4.0, 9.0, 0.25), "gamma 2 of (2, 3, 0.5) = (4, 9, 0.25): values above 1 are not clamped");
+  Chk(NearRgb(rm::Gamma({1.5, 0.5, 2.0}, 3.0), 3.375, 0.125, 8.0), "gamma 3 of (1.5, 0.5, 2) = (3.375, 0.125, 8)");
 }
