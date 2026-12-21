@@ -1,0 +1,223 @@
+#pragma once
+
+// Object-snap overrides typed at a point prompt, and the centre of a closed shape (header only, namespace dino8::kernel::cad2d::sq14).
+//  * ParseOsnapKeywords: a comma-separated list of keywords such as "MID,CEN" (any case, each written in full or cut to at least its first
+//    three letters) gives the snap bits of cad2d_sysvars.h and the Quick modifier; NONE alone clears every mode.
+//  * OverrideSnap: the point a typed override gives for a pick, from segments, arcs, ellipses and closed polygons, by closed forms:
+//    END the ends of segments and arcs, MID the middles of segments, CEN the centres of arcs, ellipses and closed polygons (the centre of
+//    area for a polygon), QUA the four quadrant points of arcs and ellipses, PER the foot of the perpendicular from a base point.
+//    Objects whose outline passes within the aperture of the pick are searched; the nearest candidate wins, with Quick the first one found.
+// Written from the geometry of each point (no look-up of any other program).
+
+#include <algorithm>
+#include <cmath>
+#include <string>
+#include <vector>
+
+#include "dino8/kernel/cad2d_sysvars.h"
+#include "dino8/kernel/cad2d_units_calc.h"
+
+namespace dino8::kernel::cad2d::sq14 {
+
+// ===========================================================================================================================
+// Keywords.
+struct OsnapKeywords {
+  int mask = 0;        // sv::SnapBit values
+  bool quick = false;  // the Quick modifier
+  bool none = false;   // NONE: no mode at all
+};
+
+inline bool ParseOsnapKeywords(const std::string& text, OsnapKeywords& out) {
+  struct Kw { const char* name; int bit; };
+  static const Kw kws[] = {{"ENDPOINT", sv::kSnapEndpoint},        {"MIDPOINT", sv::kSnapMidpoint},       {"CENTER", sv::kSnapCenter},
+                           {"NODE", sv::kSnapNode},                {"QUADRANT", sv::kSnapQuadrant},       {"INTERSECTION", sv::kSnapIntersection},
+                           {"INSERTION", sv::kSnapInsertion},      {"PERPENDICULAR", sv::kSnapPerpendicular}, {"TANGENT", sv::kSnapTangent},
+                           {"NEAREST", sv::kSnapNearest},          {"APPARENT", sv::kSnapApparentIntersection}, {"EXTENSION", sv::kSnapExtension},
+                           {"PARALLEL", sv::kSnapParallel},        {"QUICK", 0},                          {"NONE", -1}};
+  std::vector<std::string> items;
+  size_t pos = 0;
+  while (true) {
+    const size_t comma = text.find(',', pos);
+    items.push_back(sv::Up(sv::Trim(text.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos))));
+    if (comma == std::string::npos) break;
+    pos = comma + 1;
+  }
+  OsnapKeywords r;
+  for (const std::string& w : items) {
+    if (w.size() < 3) return false;
+    bool found = false;
+    for (const Kw& k : kws) {
+      const std::string full = k.name;
+      if (w.size() > full.size() || full.compare(0, w.size(), w) != 0) continue;
+      found = true;
+      if (k.bit == -1) r.none = true;
+      else if (k.bit == 0) r.quick = true;
+      else r.mask |= k.bit;
+      break;
+    }
+    if (!found) return false;
+  }
+  if (r.none && (r.mask != 0 || r.quick || items.size() != 1)) return false;
+  out = r;
+  return true;
+}
+
+// ===========================================================================================================================
+// Closed shapes.
+struct SnapSeg { P2 a, b; };
+struct SnapArc {  // a circle (sweep 360) or the arc that runs counter-clockwise from a0 over `sweep` degrees
+  P2 c;
+  double r = 1, a0_deg = 0, sweep_deg = 360;
+};
+struct SnapEllipse {
+  P2 c;
+  double rx = 1, ry = 1, rot_deg = 0;  // semi-axes and the direction of the first axis
+};
+struct SnapPoly {
+  std::vector<P2> v;
+  bool closed = true;
+};
+struct SnapScene {
+  std::vector<SnapSeg> segs;
+  std::vector<SnapArc> arcs;
+  std::vector<SnapEllipse> ellipses;
+  std::vector<SnapPoly> polys;
+};
+
+// The centre of area of a closed polygon (any winding), computed about its first vertex so that far-away coordinates keep their digits.
+// False for an open polygon, fewer than three vertices or a polygon of zero area.
+inline bool PolygonCentre(const SnapPoly& poly, P2& out) {
+  const size_t n = poly.v.size();
+  if (!poly.closed || n < 3) return false;
+  double a2 = 0, cx = 0, cy = 0;
+  const P2 o = poly.v[0];
+  for (size_t i = 0; i < n; ++i) {
+    const P2 p{poly.v[i].x - o.x, poly.v[i].y - o.y}, q{poly.v[(i + 1) % n].x - o.x, poly.v[(i + 1) % n].y - o.y};
+    const double cr = p.x * q.y - q.x * p.y;
+    a2 += cr;
+    cx += (p.x + q.x) * cr;
+    cy += (p.y + q.y) * cr;
+  }
+  if (std::fabs(a2) < 1e-300) return false;
+  out = {o.x + cx / (3.0 * a2), o.y + cy / (3.0 * a2)};
+  return true;
+}
+
+namespace detail {
+constexpr double kDeg = 3.14159265358979323846 / 180.0;
+inline bool OnArc(const SnapArc& a, double ang_deg) {
+  if (a.sweep_deg >= 360.0) return true;
+  double d = std::fmod(ang_deg - a.a0_deg, 360.0);
+  if (d < 0) d += 360.0;
+  return d <= a.sweep_deg + 1e-9;
+}
+inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }
+}  // namespace detail
+
+// The points one object gives for a snap bit (`base` is the point the perpendicular is dropped from).
+inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P2 base, std::vector<P2>& out) {
+  using namespace detail;
+  if (kind == 0) {
+    const SnapSeg& s = sc.segs[index];
+    if (bit == sv::kSnapEndpoint) { out.push_back(s.a); out.push_back(s.b); }
+    else if (bit == sv::kSnapMidpoint) out.push_back({(s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2});
+    else if (bit == sv::kSnapPerpendicular) {
+      const double dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, l2 = dx * dx + dy * dy;
+      if (l2 <= 0) return;
+      const double t = ((base.x - s.a.x) * dx + (base.y - s.a.y) * dy) / l2;
+      if (t >= 0 && t <= 1) out.push_back({s.a.x + t * dx, s.a.y + t * dy});
+    }
+  } else if (kind == 1) {
+    const SnapArc& a = sc.arcs[index];
+    if (bit == sv::kSnapEndpoint && a.sweep_deg < 360.0) { out.push_back(OnCircle(a, a.a0_deg)); out.push_back(OnCircle(a, a.a0_deg + a.sweep_deg)); }
+    else if (bit == sv::kSnapCenter) out.push_back(a.c);
+    else if (bit == sv::kSnapQuadrant) {
+      for (int k = 0; k < 4; ++k)
+        if (OnArc(a, 90.0 * k)) out.push_back(OnCircle(a, 90.0 * k));
+    } else if (bit == sv::kSnapPerpendicular) {
+      const double d = std::hypot(base.x - a.c.x, base.y - a.c.y);
+      if (d <= 0) return;
+      const double ang = std::atan2(base.y - a.c.y, base.x - a.c.x) / kDeg;
+      for (int side = 0; side < 2; ++side) {
+        const double q = ang + 180.0 * side;
+        if (OnArc(a, q)) out.push_back(OnCircle(a, q));
+      }
+    }
+  } else if (kind == 2) {
+    const SnapEllipse& e = sc.ellipses[index];
+    if (bit == sv::kSnapCenter) out.push_back(e.c);
+    else if (bit == sv::kSnapQuadrant) {
+      const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg * kDeg);
+      out.push_back({e.c.x + e.rx * ca, e.c.y + e.rx * sa});
+      out.push_back({e.c.x - e.ry * sa, e.c.y + e.ry * ca});
+      out.push_back({e.c.x - e.rx * ca, e.c.y - e.rx * sa});
+      out.push_back({e.c.x + e.ry * sa, e.c.y - e.ry * ca});
+    }
+  } else if (kind == 3 && bit == sv::kSnapCenter) {
+    P2 c;
+    if (PolygonCentre(sc.polys[index], c)) out.push_back(c);
+  }
+}
+
+// How far a pick is from an object's outline.
+inline double SegDistance(P2 p, P2 a, P2 b) {
+  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0;
+  t = std::max(0.0, std::min(1.0, t));
+  return std::hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
+}
+inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) {
+  using namespace detail;
+  if (kind == 0) return SegDistance(p, sc.segs[index].a, sc.segs[index].b);
+  if (kind == 1) {
+    const SnapArc& a = sc.arcs[index];
+    const double ang = std::atan2(p.y - a.c.y, p.x - a.c.x) / kDeg;
+    if (OnArc(a, ang)) return std::fabs(std::hypot(p.x - a.c.x, p.y - a.c.y) - a.r);
+    const P2 e0 = OnCircle(a, a.a0_deg), e1 = OnCircle(a, a.a0_deg + a.sweep_deg);
+    return std::min(std::hypot(p.x - e0.x, p.y - e0.y), std::hypot(p.x - e1.x, p.y - e1.y));
+  }
+  if (kind == 2) {  // the outline sampled every tenth of a degree of the eccentric angle
+    const SnapEllipse& e = sc.ellipses[index];
+    const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg * kDeg);
+    double best = 1e300;
+    for (int k = 0; k < 3600; ++k) {
+      const double t = 0.1 * k * kDeg;
+      const double lx = e.rx * std::cos(t), ly = e.ry * std::sin(t);
+      best = std::min(best, std::hypot(e.c.x + lx * ca - ly * sa - p.x, e.c.y + lx * sa + ly * ca - p.y));
+    }
+    return best;
+  }
+  const SnapPoly& poly = sc.polys[index];
+  double best = 1e300;
+  for (size_t i = 0; i < poly.v.size(); ++i) {
+    if (i + 1 == poly.v.size() && !poly.closed) break;
+    best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));
+  }
+  return best;
+}
+
+// The point a typed override list gives for a pick. An object is under the pick when its outline is within `aperture` of the pick (the edge included).
+// The points of the modes of the list for every such object (objects in the order segments, arcs, ellipses, polygons; modes in the order of the
+// snap bits) are the candidates: the nearest to the pick wins (the first of equals), with Quick the first one found.
+inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pick, P2 base, double aperture, P2& out) {
+  OsnapKeywords k;
+  if (!ParseOsnapKeywords(keywords, k) || k.none) return false;
+  const size_t counts[4] = {sc.segs.size(), sc.arcs.size(), sc.ellipses.size(), sc.polys.size()};
+  bool have = false;
+  double best = 0;
+  for (int kind = 0; kind < 4; ++kind)
+    for (size_t i = 0; i < counts[kind]; ++i) {
+      if (ObjectDistance(sc, kind, i, pick) > aperture) continue;
+      std::vector<P2> cand;
+      for (int bit = 1; bit <= sv::kSnapParallel; bit <<= 1)
+        if (k.mask & bit) ObjectPoints(sc, kind, i, bit, base, cand);
+      for (const P2& c : cand) {
+        if (k.quick) { out = c; return true; }
+        const double d = std::hypot(c.x - pick.x, c.y - pick.y);
+        if (!have || d < best) { have = true; best = d; out = c; }
+      }
+    }
+  return have;
+}
+
+}  // namespace dino8::kernel::cad2d::sq14
