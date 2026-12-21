@@ -241,6 +241,10 @@ D8_EXTRA_TEST(Sq17OutscapeApertureFStopSetsExposureAndBlur) {
   const double b28 = os::ThinLensBlurDiameter(f, 2.8, sf, so), b56 = os::ThinLensBlurDiameter(f, 5.6, sf, so);
   Chk(Near(b28 / b56, 2.0, 1e-12), "doubling the f-number halves the blur circle");
   Chk(Near(os::ThinLensBlurDiameter(f, 2.8, sf, sf), 0.0, 1e-12), "a point in the focus plane has no blur");
+  // an object nearer than the focus plane (1000 mm): v = 50 * 1000 / 950 = 52.631578947..., the blur is A (v - v_f) / v and positive
+  const double vNear = f * 1000.0 / (1000.0 - f);
+  Chk(Near(os::ThinLensBlurDiameter(f, 2.8, sf, 1000.0), os::ApertureDiameter(f, 2.8) * (vNear - vf) / vNear, 1e-12) && os::ThinLensBlurDiameter(f, 2.8, sf, 1000.0) > 0.0,
+      "an object nearer than the focus plane has the positive blur A (v - v_f) / v");
 }
 
 // ---- D8-BLENDER-CENSUS-0793 -----------------------------------------------------------------------------------------------
