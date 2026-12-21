@@ -87,7 +87,7 @@ void AddMaths() {
     d.eval = [](EvalContext& c) {
       const double target = c.Num(0);
       long long best = -1;
-      double best_dist = 0, best_val = 0;
+      double best_dist = std::nan(""), best_val = std::nan("");  // set by the first usable number
       const std::vector<Value>& set = c.List(1);
       for (size_t i = 0; i < set.size(); ++i) {
         double v;
@@ -126,7 +126,7 @@ void AddMaths() {
     d.outputs = {Out("U Min", Kind::Number), Out("U Max", Kind::Number), Out("V Min", Kind::Number), Out("V Max", Kind::Number)};
     d.eval = [](EvalContext& c) {
       bool any = false;
-      double u0 = 0, u1 = 0, v0 = 0, v1 = 0;
+      double u0 = std::nan(""), u1 = u0, v0 = u0, v1 = u0;  // set by the first point
       for (const Value& v : c.List(0)) {
         Point3d p;
         if (!v.AsPoint(p)) continue;
@@ -144,7 +144,7 @@ void AddMaths() {
 
 // Splits a format string into literal text and {n} placeholders; false (with a message) for a malformed format.
 bool FormatText(const std::string& fmt, const std::vector<const Value*>& args, std::string& out, std::string& why) {
-  out.clear();
+  // `out` is empty on entry (its only caller passes a fresh string).
   for (size_t i = 0; i < fmt.size(); ++i) {
     const char ch = fmt[i];
     if (ch == '{') {
@@ -210,15 +210,13 @@ void AddSets() {
       for (int p : pattern) if (p < 0 || p > 2) { c.Fail("The pattern names stream " + std::to_string(p) + "; only streams 0, 1 and 2 exist"); return; }
       const std::vector<Value>* streams[3] = {&c.List(1), &c.List(2), &c.List(3)};
       size_t used[3] = {0, 0, 0};
-      size_t remaining = 0;
-      std::set<int> named(pattern.begin(), pattern.end());
-      for (int s : named) remaining += streams[s]->size();
       std::vector<Value> out;
+      // Weaving ends after one whole turn of the pattern in which every stream the pattern names was already used up (idle counts the entries of the turn that took nothing).
       size_t idle = 0, k = 0;
-      while (remaining > 0 && idle < pattern.size()) {
+      while (idle < pattern.size()) {
         const int s = pattern[k % pattern.size()];
         ++k;
-        if (used[s] < streams[s]->size()) { out.push_back((*streams[s])[used[s]++]); --remaining; idle = 0; }
+        if (used[s] < streams[s]->size()) { out.push_back((*streams[s])[used[s]++]); idle = 0; }
         else ++idle;
       }
       c.OutList(0, out);
@@ -281,16 +279,18 @@ void AddSets() {
         Point3d p;
         if (!v.AsPoint(p)) continue;
         const Cell cc = cell_of(p);
+        // The point joins the FIRST kept point (lowest number) within the tolerance, whichever grid cell that one sits in, so mirroring the input does not change the grouping.
         int hit = -1;
-        for (long long dx = -1; dx <= 1 && hit < 0; ++dx)
-          for (long long dy = -1; dy <= 1 && hit < 0; ++dy)
-            for (long long dz = -1; dz <= 1 && hit < 0; ++dz) {
+        for (long long dx = -1; dx <= 1; ++dx)
+          for (long long dy = -1; dy <= 1; ++dy)
+            for (long long dz = -1; dz <= 1; ++dz) {
               auto it = grid.find(Cell{cc[0] + dx, cc[1] + dy, cc[2] + dz});
               if (it == grid.end()) continue;
               for (int k : it->second) {
+                if (hit >= 0 && k > hit) continue;
                 const Point3d& q = kept[static_cast<size_t>(k)];
                 const double dist = std::sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) + (p.z - q.z) * (p.z - q.z));
-                if (dist <= tol) { hit = k; break; }
+                if (dist <= tol) hit = k;
               }
             }
         if (hit < 0) {
@@ -480,9 +480,8 @@ void AddVector() {
       if (!(pn > 1e-12 * std::max(dn, 1e-300)) || !(dn > 0)) { c.Fail("The direction is parallel to the plane normal, so it has no projection into the plane"); return; }
       const Vector3d nx(proj.x / pn, proj.y / pn, proj.z / pn);
       const Vector3d ny = Cross(n, nx);
-      Vector3d ox = pl.x;
-      const double ol = Len(ox);
-      if (ol > 0) ox = Vector3d(ox.x / ol, ox.y / ol, ox.z / ol);
+      // atan2 does not depend on the length of the old X axis (both arguments scale with it), and a plane with an X axis of length 0 was refused above.
+      const Vector3d ox = pl.x;
       const double angle = std::atan2(Dot(Cross(ox, nx), n), Dot(ox, nx));
       Plane out;
       out.origin = pl.origin; out.x = nx; out.y = ny;
@@ -509,11 +508,12 @@ void AddVector() {
       double m[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
       for (const Point3d& p : pts) {
         const double q[3] = {p.x - cen.x, p.y - cen.y, p.z - cen.z};
-        for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) m[i][j] += q[i] * q[j];
+        for (size_t i = 0; i < std::size(q); ++i) for (size_t j = 0; j < std::size(q); ++j) m[i][j] += q[i] * q[j];
       }
       double w[3], e[3][3];
       Eigen3(m, w, e);
-      if (!(w[2] > 0) || !(w[1] > 1e-12 * w[2])) { c.Fail("The points are on one line (or coincide), so they do not fix a plane"); return; }
+      // w[2] is the largest eigenvalue: a middle eigenvalue above 1e-12 times it is above 0, so one test covers coincident points (w[2] = 0) as well as points on a line.
+      if (!(w[1] > 1e-12 * w[2])) { c.Fail("The points are on one line (or coincide), so they do not fix a plane"); return; }
       Vector3d n(e[0][0], e[1][0], e[2][0]), x(e[0][2], e[1][2], e[2][2]);
       const double eps = 1e-9;
       const double lead = std::fabs(n.z) > eps ? n.z : std::fabs(n.y) > eps ? n.y : n.x;
@@ -1079,7 +1079,7 @@ void AddBrepComponents() {
       if (ud < 1 || vd < 1 || uc <= ud || vc <= vd) { c.Fail("Rebuild Surface needs degrees of 1 or more and more control points than the degree in each direction"); return; }
       if (uc > 200 || vc > 200 || ud > 11 || vd > 11) { c.Fail("Rebuild Surface is limited to 200 control points and degree 11 per direction"); return; }
       kernel::NurbsSurface out;
-      double dev = 0;
+      double dev = std::nan("");  // set by the refit
       try {
         if (c.In(0).surface->Rebuild(uc, vc, ud, vd, out, &dev, std::max(64, uc + 1), std::max(64, vc + 1)) == kernel::Result::Failed) { c.Fail("The refit failed (singular system)"); return; }
       } catch (const std::exception& e) { c.Fail(std::string("Rebuild Surface failed: ") + e.what()); return; }

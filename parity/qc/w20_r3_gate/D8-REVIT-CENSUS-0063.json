@@ -1,0 +1,354 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq10BimEdgeThatDefinesSlope",
+  "extra::Sq20R3DefiningLineSideIsReadBySignAndZeroIsTheLeft"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h:67-73"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq10BimEdgeThatDefinesSlope": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10BimEdgeThatDefinesSlope"
+   ]
+  },
+  "extra::Sq20R3DefiningLineSideIsReadBySignAndZeroIsTheLeft": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3DefiningLineSideIsReadBySignAndZeroIsTheLeft"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 68,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  const double ax = a1.x - a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "mutated": "  const double ax = a1.x - a0.x, ay = a1.y + a0.y, la = std::hypot(ax, ay);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line refused: a line of no length",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 68,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  const double ax = a1.x - a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "mutated": "  const double ax = a1.x + a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: reversing the line direction swaps left and right",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 69,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  if (la < 1e-12) return false;",
+   "mutated": "  if (!(la < 1e-12)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 69,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  if (la < 1e-12) return false;",
+   "mutated": "  if (la < 1e-12) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line refused: a line of no length",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 70,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  const double s = side >= 0 ? 1.0 : -1.0;",
+   "mutated": "  const double s = side >= 0 ? 2.0 : -1.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 70,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  const double s = side >= 0 ? 1.0 : -1.0;",
+   "mutated": "  const double s = side >= 1 ? 1.0 : -1.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: side 0 puts 4.000000 m 2 m to the left and 2.000000 m 2 m to the right",
+   "killed_by": "extra::Sq20R3DefiningLineSideIsReadBySignAndZeroIsTheLeft"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax / la * s, slope};",
+   "mutated": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax * la * s, slope};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax / la * s, slope};",
+   "mutated": "  out = SlopePlane{a0.x, a0.y, z_line, ay / la * s, ax / la * s, slope};",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: along a 3-4-5 line the point (-4, 3) at 5 m left has height 5.5, (4, -3) has 0.5",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 72,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h :: dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 26.9,
+  "per_mutant_wall": 3.0,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 3.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 68,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double ax = a1.x - a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "mutated": "  const double ax = a1.x - a0.x, ay = a1.y + a0.y, la = std::hypot(ax, ay);",
+   "build_seconds": 2.64,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line refused: a line of no length",
+   "test_seconds": 0.01,
+   "seconds": 2.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 68,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double ax = a1.x - a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "mutated": "  const double ax = a1.x + a0.x, ay = a1.y - a0.y, la = std::hypot(ax, ay);",
+   "build_seconds": 2.51,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: reversing the line direction swaps left and right",
+   "test_seconds": 0.01,
+   "seconds": 2.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 69,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (la < 1e-12) return false;",
+   "mutated": "  if (!(la < 1e-12)) return false;",
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "test_seconds": 0.01,
+   "seconds": 3.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 69,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (la < 1e-12) return false;",
+   "mutated": "  if (la < 1e-12) return true;",
+   "build_seconds": 2.66,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line refused: a line of no length",
+   "test_seconds": 0.01,
+   "seconds": 2.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 70,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double s = side >= 0 ? 1.0 : -1.0;",
+   "mutated": "  const double s = side >= 0 ? 2.0 : -1.0;",
+   "build_seconds": 3.03,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "test_seconds": 0.01,
+   "seconds": 3.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 70,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const double s = side >= 0 ? 1.0 : -1.0;",
+   "mutated": "  const double s = side >= 1 ? 1.0 : -1.0;",
+   "build_seconds": 3.07,
+   "killed_by": "extra::Sq20R3DefiningLineSideIsReadBySignAndZeroIsTheLeft",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: side 0 puts 4.000000 m 2 m to the left and 2.000000 m 2 m to the right",
+   "test_seconds": 0.01,
+   "seconds": 3.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax / la * s, slope};",
+   "mutated": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax * la * s, slope};",
+   "build_seconds": 3.72,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "test_seconds": 0.01,
+   "seconds": 3.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax / la * s, slope};",
+   "mutated": "  out = SlopePlane{a0.x, a0.y, z_line, ay / la * s, ax / la * s, slope};",
+   "build_seconds": 2.91,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: along a 3-4-5 line the point (-4, 3) at 5 m left has height 5.5, (4, -3) has 0.5",
+   "test_seconds": 0.01,
+   "seconds": 2.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 72,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 2.92,
+   "killed_by": "extra::Sq10BimEdgeThatDefinesSlope",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: defining line: slope 0.5 off a line at 3 m: 4.0 at 2 m left, 2.0 at 2 m right, 3.0 on the line",
+   "test_seconds": 0.01,
+   "seconds": 2.94
+  }
+ ]
+}

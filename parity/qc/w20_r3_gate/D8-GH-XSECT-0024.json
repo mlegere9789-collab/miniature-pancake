@@ -1,0 +1,438 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesSolidUnionVolume",
+  "extra::Sq20R3SolidUnionIgnoresItemsThatAreNotSolids"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSurface.cpp:121-136"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSurface.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 14,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq6NodesSolidUnionVolume": {
+   "seconds": 0.02,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesSolidUnionVolume"
+   ]
+  },
+  "extra::Sq20R3SolidUnionIgnoresItemsThatAreNotSolids": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3SolidUnionIgnoresItemsThatAreNotSolids"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 5,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "original": "    d.inputs = {In(\"Breps\", Kind::Brep, Access::List)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "original": "    d.outputs = {Out(\"Result\", Kind::Mesh)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() > 0) meshes.push_back(m); }",
+   "mutated": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() >= 0) meshes.push_back(m); }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: text and a number alone hold no solid: no output and no error",
+   "killed_by": "extra::Sq20R3SolidUnionIgnoresItemsThatAreNotSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() > 0) meshes.push_back(m); }",
+   "mutated": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (!(m.FaceCount() > 0)) meshes.push_back(m); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (meshes.empty()) return;",
+   "mutated": "      if (!(meshes.empty())) return;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 131,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        kernel::Mesh out = meshes[0];",
+   "mutated": "        kernel::Mesh out = meshes[1];",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 got 8.000000",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (size_t i = 1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "mutated": "        for (size_t i = 1; i <= meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (size_t i = 1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "mutated": "        for (size_t i = -1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 got 8.000000",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Out(0, Value::MeshV(out));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Out(0, Value::MeshV(out));",
+   "mutated": "        c.Out(1, Value::MeshV(out));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union is in the palette under Intersect > Shape",
+   "killed_by": "extra::Sq6NodesSolidUnionVolume"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSurface.cpp :: dino8::flow::(anonymous namespace)::AddSurface()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSurface.cpp :: dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 65.4,
+  "per_mutant_wall": 5.4,
+  "per_mutant_worker_mean": 5.4,
+  "build_mean": 5.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Breps\", Kind::Brep, Access::List)};",
+   "mutated": "    ;",
+   "build_seconds": 6.28,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.01,
+   "seconds": 6.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Result\", Kind::Mesh)};",
+   "mutated": "    ;",
+   "build_seconds": 5.68,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 5.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "build_seconds": 5.84,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.01,
+   "seconds": 5.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() > 0) meshes.push_back(m); }",
+   "mutated": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() >= 0) meshes.push_back(m); }",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq20R3SolidUnionIgnoresItemsThatAreNotSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: text and a number alone hold no solid: no output and no error",
+   "test_seconds": 0.06,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (m.FaceCount() > 0) meshes.push_back(m); }",
+   "mutated": "      for (const Value& v : l) { kernel::Mesh m = MeshOfValue(v); if (!(m.FaceCount() > 0)) meshes.push_back(m); }",
+   "build_seconds": 6.72,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.05,
+   "seconds": 6.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 129,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (meshes.empty()) return;",
+   "mutated": "      if (!(meshes.empty())) return;",
+   "build_seconds": 5.74,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.03,
+   "seconds": 5.79
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 131,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        kernel::Mesh out = meshes[0];",
+   "mutated": "        kernel::Mesh out = meshes[1];",
+   "build_seconds": 5.12,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 got 8.000000",
+   "test_seconds": 0.03,
+   "seconds": 5.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "        for (size_t i = 1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "mutated": "        for (size_t i = 1; i <= meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "build_seconds": 5.36,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 5.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        for (size_t i = 1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "mutated": "        for (size_t i = -1; i < meshes.size(); ++i) out = kernel::BooleanCombine(out, meshes[i], kernel::BooleanOp::Union);",
+   "build_seconds": 6.32,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 got 8.000000",
+   "test_seconds": 0.02,
+   "seconds": 6.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        c.Out(0, Value::MeshV(out));",
+   "mutated": "        ;",
+   "build_seconds": 5.5,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.04,
+   "seconds": 5.56
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        c.Out(0, Value::MeshV(out));",
+   "mutated": "        c.Out(1, Value::MeshV(out));",
+   "build_seconds": 5.47,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid Union overlapping boxes [solved]: volume 13.750000 (no mesh)",
+   "test_seconds": 0.03,
+   "seconds": 5.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 5.34,
+   "killed_by": "extra::Sq6NodesSolidUnionVolume",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid Union is in the palette under Intersect > Shape",
+   "test_seconds": 0.01,
+   "seconds": 5.38
+  }
+ ]
+}

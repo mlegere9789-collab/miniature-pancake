@@ -1,0 +1,443 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesBounds2DEnclosesPoints",
+  "extra::Sq20R3Bounds2DSkipsItemsThatAreNotPoints"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:121-139"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 15,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq6NodesBounds2DEnclosesPoints": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesBounds2DEnclosesPoints"
+   ]
+  },
+  "extra::Sq20R3Bounds2DSkipsItemsThatAreNotPoints": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3Bounds2DSkipsItemsThatAreNotPoints"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "original": "    d.inputs = {In(\"Points\", Kind::Point, Access::List)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "original": "    d.outputs = {Out(\"U Min\", Kind::Number), Out(\"U Max\", Kind::Number), Out(\"V Min\", Kind::Number), Out(\"V Max\", Kind::Number)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      bool any = false;",
+   "mutated": "      bool any = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 130,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsPoint(p)) continue;",
+   "mutated": "        if (v.AsPoint(p)) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsPoint(p)) continue;",
+   "mutated": "        if (!v.AsPoint(p)) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D with text among the points [solved]: U domain [-4, 5] (got [], [])",
+   "killed_by": "extra::Sq20R3Bounds2DSkipsItemsThatAreNotPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "mutated": "        if (any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "mutated": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = false; continue; }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!any) { c.Fail(\"Bounds 2D needs at least one point\"); return; }",
+   "mutated": "      if (any) { c.Fail(\"Bounds 2D needs at least one point\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 137,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(3, Value::Number(v1));",
+   "mutated": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(-3, Value::Number(v1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: V domain is [-1, 5]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 137,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(3, Value::Number(v1));",
+   "mutated": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(2, Value::Number(v1));",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: V domain is [-1, 5]",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 139,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Bounds 2D is in the palette under Maths > Domain",
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddMaths()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 167.9,
+  "per_mutant_wall": 14.0,
+  "per_mutant_worker_mean": 14.0,
+  "build_mean": 14.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Points\", Kind::Point, Access::List)};",
+   "mutated": "    ;",
+   "build_seconds": 14.55,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.02,
+   "seconds": 14.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"U Min\", Kind::Number), Out(\"U Max\", Kind::Number), Out(\"V Min\", Kind::Number), Out(\"V Max\", Kind::Number)};",
+   "mutated": "    ;",
+   "build_seconds": 15.24,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 15.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      bool any = false;",
+   "mutated": "      bool any = true;",
+   "build_seconds": 13.36,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.01,
+   "seconds": 13.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 130,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "build_seconds": 14.25,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.01,
+   "seconds": 14.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!v.AsPoint(p)) continue;",
+   "mutated": "        if (v.AsPoint(p)) continue;",
+   "build_seconds": 14.14,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.03,
+   "seconds": 14.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 132,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "        if (!v.AsPoint(p)) continue;",
+   "mutated": "        if (!v.AsPoint(p)) break;",
+   "build_seconds": 13.1,
+   "killed_by": "extra::Sq20R3Bounds2DSkipsItemsThatAreNotPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D with text among the points [solved]: U domain [-4, 5] (got [], [])",
+   "test_seconds": 0.03,
+   "seconds": 13.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "mutated": "        if (any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "build_seconds": 11.79,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.01,
+   "seconds": 11.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 133,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = true; continue; }",
+   "mutated": "        if (!any) { u0 = u1 = p.x; v0 = v1 = p.y; any = false; continue; }",
+   "build_seconds": 14.39,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.01,
+   "seconds": 14.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 136,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!any) { c.Fail(\"Bounds 2D needs at least one point\"); return; }",
+   "mutated": "      if (any) { c.Fail(\"Bounds 2D needs at least one point\"); return; }",
+   "build_seconds": 14.91,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: U domain is [-2, 4]",
+   "test_seconds": 0.02,
+   "seconds": 14.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 137,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(3, Value::Number(v1));",
+   "mutated": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(-3, Value::Number(v1));",
+   "build_seconds": 13.8,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: V domain is [-1, 5]",
+   "test_seconds": 0.01,
+   "seconds": 13.81
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 137,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(3, Value::Number(v1));",
+   "mutated": "      c.Out(0, Value::Number(u0)); c.Out(1, Value::Number(u1)); c.Out(2, Value::Number(v0)); c.Out(2, Value::Number(v1));",
+   "build_seconds": 15.08,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Bounds 2D [solved]: V domain is [-1, 5]",
+   "test_seconds": 0.01,
+   "seconds": 15.1
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 139,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 13.01,
+   "killed_by": "extra::Sq6NodesBounds2DEnclosesPoints",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Bounds 2D is in the palette under Maths > Domain",
+   "test_seconds": 0.01,
+   "seconds": 13.02
+  }
+ ]
+}

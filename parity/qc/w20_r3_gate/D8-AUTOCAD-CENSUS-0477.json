@@ -1,0 +1,248 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::Sq19PeditacceptSuppressesTheConvertPrompt": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "  if (!is_polyline) {",
+   "mutated": "  if (is_polyline) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "    r.ask = s.Num(\"PEDITACCEPT\") == 0;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "    r.ask = s.Num(\"PEDITACCEPT\") == 0;",
+   "mutated": "    r.ask = s.Num(\"PEDITACCEPT\") != 0;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "    r.converts_silently = !r.ask;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1 and a line: no question, converted at once",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "    r.converts_silently = !r.ask;",
+   "mutated": "    r.converts_silently = r.ask;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h :: dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 32.0,
+  "per_mutant_wall": 5.3,
+  "per_mutant_worker_mean": 5.3,
+  "build_mean": 5.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!is_polyline) {",
+   "mutated": "  if (is_polyline) {",
+   "build_seconds": 5.79,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "test_seconds": 0.01,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.ask = s.Num(\"PEDITACCEPT\") == 0;",
+   "mutated": "    ;",
+   "build_seconds": 5.2,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "test_seconds": 0.01,
+   "seconds": 5.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    r.ask = s.Num(\"PEDITACCEPT\") == 0;",
+   "mutated": "    r.ask = s.Num(\"PEDITACCEPT\") != 0;",
+   "build_seconds": 5.37,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "test_seconds": 0.01,
+   "seconds": 5.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.converts_silently = !r.ask;",
+   "mutated": "    ;",
+   "build_seconds": 4.61,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1 and a line: no question, converted at once",
+   "test_seconds": 0.01,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    r.converts_silently = !r.ask;",
+   "mutated": "    r.converts_silently = r.ask;",
+   "build_seconds": 5.69,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "test_seconds": 0.01,
+   "seconds": 5.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq19::PeditConvertPrompt(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 5.27,
+   "killed_by": "extra::Sq19PeditacceptSuppressesTheConvertPrompt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 and a line: the question is asked, nothing is converted unasked",
+   "test_seconds": 0.01,
+   "seconds": 5.29
+  }
+ ]
+}
