@@ -67,6 +67,23 @@ D8_EXTRA_TEST(Sq16UxResetAllShortcuts) {
   d8test::Check(IsExactlyDefaults(m), "afterwards the map holds exactly the 8 default chords and commands, nothing else");
   d8test::Check(m.CommandFor("Ctrl+Shift+Z").empty() && m.CommandFor("Ctrl+G").empty() && m.ChordsFor("grid.toggle") == std::vector<std::string>({"F7"}), "the user chords are gone, grid.toggle is on F7 only");
 
+  // The map operations the scenarios above rely on: chords are read in any letter case and with blanks, equal chords are one chord, a second command needs a replace.
+  using BR = ShortcutMap::BindResult;
+  ShortcutMap u;
+  d8test::Check(u.Bind("ctrl+k", "x") == BR::Bound && u.Bind("Ctrl+K", "x") == BR::Unchanged && u.Bind("CTRL + k", "y") == BR::Conflict && u.CommandFor("Ctrl+K") == "x" && u.Bind("ctrl+k", "y", true) == BR::Replaced && u.CommandFor("Ctrl+K") == "y" && u.Size() == 1,
+                "binding the same chord again is unchanged, another command a conflict, with replace a replacement");
+  const char* bad_chords[] = {"", "  ", "Ctrl+", "Ctrl", "A+B", "F0", "F25", "F01", "12", "F1+F2", "Ctrl+Ctrl+A", "Ctrl+A+"};
+  bool refused = true;
+  for (const char* c : bad_chords) refused = refused && u.Bind(c, "z") == BR::Invalid && u.CommandFor(c).empty() && !u.Unbind(c);
+  d8test::Check(refused && u.Bind("F1", "") == BR::Invalid && u.Bind("F1", "  ") == BR::Invalid && u.Size() == 1, "an empty chord, a chord without a key or with two keys, F0, F25, F01 and an empty command are invalid and bind nothing");
+  d8test::Check(u.Bind("F24", "a") == BR::Bound && u.Bind("f10", "b") == BR::Bound && u.Bind("q", "c") == BR::Bound && u.Bind("7", "d") == BR::Bound && u.Bind("esc", "e") == BR::Bound && u.CommandFor("F24") == "a" && u.CommandFor("F10") == "b" && u.CommandFor("Q") == "c" && u.CommandFor("7") == "d" && u.CommandFor("Esc") == "e",
+                "F24, f10, a letter, a digit and Esc are valid chords");
+  d8test::Check(u.Unbind("F24") && !u.Unbind("F24") && !u.Unbind("F23") && u.CommandFor("F24").empty() && u.CommandFor("F11").empty() && u.Size() == 5, "a bound chord is removed once; an unbound one is not found");
+  ShortcutMap order;
+  order.Bind("B", "b");
+  order.Bind("A", "a");
+  d8test::Check(order.ToText() == "A=a\nB=b\n", "the text lists the chords sorted");
+
   // The window follows the map.
   DrawingWindow w(m);
   d8test::Check(w.Press("F8") == "ortho.toggle" && w.OrthoOn() && w.Press("F1") == "help.open" && w.HelpOpen(), "a window built on the reset map runs F8 as ortho and F1 as help again");
@@ -226,6 +243,7 @@ D8_EXTRA_TEST(Sq16UxPromptHistoryLines) {
   d8test::Check(!PromptHistory::FromText("prompt_history_lines=99999999999\n", keep) && !PromptHistory::FromText("prompt_history_lines=+5\n", keep) && !PromptHistory::FromText("prompt_history_lines=5 6\n", keep) && keep.Capacity() == 77 &&
                     PromptHistory::FromText("prompt_history_lines=99\n", keep) && keep.Capacity() == 99 && PromptHistory::FromText("prompt_history_lines=0099\n", keep) && keep.Capacity() == 99, "a number too long for an int, a plus sign or a blank inside is refused; 99 and 0099 are read");
   d8test::Check(PromptHistory::FromText("prompt_history_lines=0\n", keep) && keep.Capacity() == 0 && PromptHistory::FromText(" prompt_history_lines = 2048 \n", keep) && keep.Capacity() == 2048, "0 and 2048 are accepted, blanks around key and value ignored");
+  d8test::Check(PromptHistory::FromText("other=3\nnote only\nprompt_history_lines=31\nlater=4\n", keep) && keep.Capacity() == 31, "lines of other keys and a line without = around the key are ignored");
   PromptHistory shrink;
   shrink.Add("one");
   shrink.Add("two");
@@ -278,6 +296,7 @@ D8_EXTRA_TEST(Sq16UxCrosshairSizePercent) {
                     !CrosshairSize::FromText("crosshair_percent=1\ncrosshair_percent=2\n", keep) && keep.Percent() == 9,
                 "saved text with 0, 101, 4.5, no line or a repeated line is refused and the target keeps 9");
   d8test::Check(CrosshairSize::FromText("crosshair_percent=1\n", keep) && keep.Percent() == 1 && CrosshairSize::FromText("crosshair_percent=100\n", keep) && keep.Percent() == 100, "1 and 100 are accepted");
+  d8test::Check(CrosshairSize::FromText("other=3\nnote only\ncrosshair_percent=42\nlater=4\n", keep) && keep.Percent() == 42, "lines of other keys and a line without = around the key are ignored");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

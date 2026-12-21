@@ -72,6 +72,11 @@ bool CameraLimitsHold(Op op) {
     v.up = Vector3d(c[6], c[7], c[8]);
     ok = ok && !op(v);
   }
+  // The up direction: a zero up vector is refused; a tiny up vector is valid when it is not along the view (only its direction counts: here 1e-9 across the view and
+  // 1e-3 along it, which is a tilt of 1e-6 of its own length).
+  Vector3d zero_up(0, 0, 0);
+  ok = ok && !op(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), zero_up));
+  ok = ok && op(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(1e-9, -1e-3, 0))).has_value();
   return ok;
 }
 
@@ -194,7 +199,7 @@ D8_EXTRA_TEST(Sq16UxViewDolly) {
   d8test::Check(r && Near(r->ortho_half_height, 0.5), "orthographic, dolly 7.5: half height 2 x 2.5 / 10 = 0.5");
   d8test::Check(!DollyView(ortho, 10), "orthographic, dolly 10: refused");
 
-  d8test::Check(CameraLimitsHold([](const ViewCamera& c) { return DollyView(c, 1.0); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
+  d8test::Check(CameraLimitsHold([](const ViewCamera& c) { return DollyView(c, -1.0); }), "angle of view 0.5 to 179.5 and any positive half height are valid; 0, 180, nan, inf, a half height of 0 or less and any coordinate that is not finite are refused");
   // Invalid cameras.
   d8test::Check(!DollyView(Cam(Point3d(1, 1, 1), Point3d(1, 1, 1), Vector3d(0, 0, 1)), 0.5) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 0)), 1) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 1, 0)), 1), "eye on target, zero up, up along the view: refused");
   d8test::Check(!DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 190), 1) && !DollyView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), true, 50, 0.0), 1), "a field of view of 190 degrees, an orthographic half height of 0: refused");
@@ -354,6 +359,7 @@ D8_EXTRA_TEST(Sq16UxScreenCalibrationOneToOne) {
   d8test::Check(!ScreenCalibration::FromText("screen_pixels_per_inch=0\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=-96\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=abc\n", keep) &&
                     !ScreenCalibration::FromText("", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=nan\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=0x60\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=inf\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=\n", keep) && !ScreenCalibration::FromText("screen_pixels_per_inch=96\nscreen_pixels_per_inch=97\n", keep) && keep.PixelsPerInch() == 100.0,
                 "0, a negative number, text, nan, no line or a repeated line is refused and the target keeps 100");
+  d8test::Check(ScreenCalibration::FromText("other=3\nnote only\nscreen_pixels_per_inch=96\nlater=4\n", keep) && keep.PixelsPerInch() == 96.0, "lines of other keys and a line without = around the key are ignored");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

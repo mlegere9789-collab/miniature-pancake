@@ -20,6 +20,8 @@ namespace {
 
 using namespace dino8::kernel::ux;
 
+bool Near(double a, double b, double tol) { return std::fabs(a - b) <= tol; }
+
 std::string P(int i) { return "/models/file" + std::to_string(i) + ".d8"; }
 
 double RefLin(int v) {
@@ -97,6 +99,12 @@ D8_EXTRA_TEST(Sq16UxGridThickEveryNLines) {
     d8test::Check(!DisplayColours::FromText(too_big, c) && !DisplayColours::FromText(zero, c) && c.ThickEvery() == 9, "saved text with 101 or 0 is refused and the target is left alone");
     d8test::Check(DisplayColours::FromText(hundred, c) && c.ThickEvery() == 100, "saved text with 100 is accepted");
   }
+  // The other saved display settings do not disturb the spacing: with the translucent selection on, the text still reads back with the default spacing 5.
+  DisplayColours tr_on;
+  tr_on.SetSelectionTranslucent(true);
+  DisplayColours tr_back;
+  tr_back.SetThickEvery(33);
+  d8test::Check(DisplayColours::FromText(tr_on.ToText(), tr_back) && tr_back.SelectionTranslucent() && tr_back.ThickEvery() == 5, "a saved text with the translucent selection on reads back, with the default spacing 5");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -259,6 +267,47 @@ D8_EXTRA_TEST(Sq16UxDarkThemeColours) {
   }
   Theme back;
   d8test::Check(Theme::FromText(dark.ToText(), back) && back.Colours(Surface::Viewport).background == dark.Colours(Surface::Viewport).background && back.Name() == "dark", "the dark theme reads back from its text");
+  bool same_all = true;
+  for (Surface s : all) same_all = same_all && back.Colours(s).background == dark.Colours(s).background && back.Colours(s).text == dark.Colours(s).text && back.Colours(s).border == dark.Colours(s).border;
+  d8test::Check(same_all, "all 18 colours (background, text and border of 6 surfaces) read back unchanged");
+  // Hexadecimal digits a to f are read in lower case too: #e6e6e6 is 230 in each channel.
+  std::string lower = dark.ToText();
+  const size_t tx = lower.find("panel.text=");
+  if (tx != std::string::npos) {
+    lower.replace(tx + 11, 7, "#e6e6e6");
+    Theme lo;
+    d8test::Check(Theme::FromText(lower, lo) && lo.Colours(Surface::Panel).text == dark.Colours(Surface::Panel).text && lo.Colours(Surface::Panel).text.r == 230, "a colour written in lower-case hexadecimal reads as the same colour");
+  }
+  d8test::Check(ParsePreset("High-Contrast", pr) && pr == ThemePreset::HighContrast && std::string(PresetName(ThemePreset::HighContrast)) == "high-contrast" && std::string(PresetName(ThemePreset::Light)) == "light", "the other presets are named light and high-contrast");
+
+  // The contrast checker reports every pair below the asked ratio, surfaces in order, text before border; the ratios are the WCAG 2 ones worked out in the test.
+  const std::vector<Theme::Shortfall> all_text = dark.ContrastShortfalls(21.0, 0.0);
+  bool text_list = all_text.size() == 6;
+  for (size_t i = 0; text_list && i < 6; ++i) {
+    const SurfaceColours& c = dark.Colours(all[i]);
+    text_list = all_text[i].surface == all[i] && all_text[i].role == "text" && Near(all_text[i].ratio, RefContrast(c.text, c.background), 1e-9) && all_text[i].required == 21.0;
+  }
+  d8test::Check(text_list, "asking for 21:1 on text lists all 6 dark surfaces with their ratios and the asked 21");
+  const std::vector<Theme::Shortfall> all_border = dark.ContrastShortfalls(0.0, 21.0);
+  bool border_list = all_border.size() == 6;
+  for (size_t i = 0; border_list && i < 6; ++i) {
+    const SurfaceColours& c = dark.Colours(all[i]);
+    border_list = all_border[i].surface == all[i] && all_border[i].role == "border" && Near(all_border[i].ratio, RefContrast(c.border, c.background), 1e-9);
+  }
+  d8test::Check(border_list, "asking for 21:1 on borders lists all 6 with their ratios");
+  const std::vector<Theme::Shortfall> both = dark.ContrastShortfalls(21.0, 21.0);
+  d8test::Check(both.size() == 12 && both[0].role == "text" && both[1].role == "border" && both[1].surface == Surface::Panel && both[2].surface == Surface::Dialog && both[11].surface == Surface::StatusBar && both[11].role == "border", "both asked: 12 entries, per surface text then border");
+  d8test::Check(dark.ContrastShortfalls(1.0, 1.0).empty() && dark.ContrastShortfalls(4.5, 3.0).empty() && high.ContrastShortfalls(21.5, 1.0).size() == 6 && high.ContrastShortfalls(20.5, 1.0).empty(), "ratios of 1 are always reached; the high-contrast theme (white on black, 21:1) fails 21.5 on all 6 surfaces and passes 20.5");
+  // The ratio follows the colour maths for dark channel values (15 is above the linear part of the transfer curve): panel text #E6E6E6 on #0F0F0F.
+  std::string dim = dark.ToText();
+  const size_t pb = dim.find("panel.background=");
+  if (pb != std::string::npos) {
+    dim.replace(pb + 17, 7, "#0F0F0F");
+    Theme dm;
+    const bool read = Theme::FromText(dim, dm);
+    const std::vector<Theme::Shortfall> sf = read ? dm.ContrastShortfalls(21.0, 0.0) : std::vector<Theme::Shortfall>();
+    d8test::Check(read && !sf.empty() && sf[0].surface == Surface::Panel && Near(sf[0].ratio, RefContrast(Rgb{230, 230, 230}, Rgb{15, 15, 15}), 1e-9), "text #E6E6E6 on #0F0F0F has the contrast the WCAG formula gives");
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -298,6 +347,8 @@ D8_EXTRA_TEST(Sq16UxSliderLowerAndUpperBounds) {
   // The start value is held to the range.
   NumberSlider hi(0, 10, 1, 0, 99), lo(5, 10, 1, 0, -3);
   d8test::Check(hi.ValueUnits() == 10 && lo.ValueUnits() == 5, "a start value above the upper bound becomes the upper bound, one below the lower bound becomes the lower bound");
+  d8test::Check(hi.Text() == "10" && lo.Text() == "5" && hi.SetFromText("7") && hi.ValueUnits() == 7 && !hi.SetFromText("11") && !hi.SetFromText("7.5"), "with no decimals the value is written and read as a whole number: 10, 5, 7; 11 is above the bound and 7.5 needs a decimal");
+  d8test::Check(!s.SetFromText("1234567890123456") && !s.SetFromText("-1234567890123456") && !s.SetFromText("99999999999999999999") && s.ValueUnits() == -100, "a number with 16 or more digits is refused and the value stays");
 
   // Widening the bounds: only to a range that contains the old one.
   NumberSlider w(0, 100, 10, 1, 50);   // 0.0 .. 10.0

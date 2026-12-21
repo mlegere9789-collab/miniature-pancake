@@ -377,8 +377,8 @@ bool ValidCamera(const ViewCamera& v, Vector3d& back, double& dist) {
 }  // namespace
 
 std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
-  Vector3d back;
-  double dist;
+  Vector3d back(0.0, 0.0, 0.0);
+  double dist = 0.0;
   if (!ValidCamera(v, back, dist) || !std::isfinite(degrees)) return {};
   const Vector3d level = v.up - back * (v.up * back);
   const Vector3d up = level / level.Length();
@@ -390,8 +390,8 @@ std::optional<ViewCamera> RollView(const ViewCamera& v, double degrees) {
 }
 
 std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
-  Vector3d back;
-  double dist;
+  Vector3d back(0.0, 0.0, 0.0);
+  double dist = 0.0;
   if (!ValidCamera(v, back, dist) || !std::isfinite(distance)) return {};
   const double nd = dist - distance;
   if (!(nd > 0.0)) return {};
@@ -402,8 +402,8 @@ std::optional<ViewCamera> DollyView(const ViewCamera& v, double distance) {
 }
 
 std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
-  Vector3d back;
-  double dist;
+  Vector3d back(0.0, 0.0, 0.0);
+  double dist = 0.0;
   if (!ValidCamera(v, back, dist)) return {};
   const double half_tan = std::tan(0.5 * v.fov_degrees * kPi / 180.0);
   ViewCamera r = v;
@@ -418,8 +418,8 @@ std::optional<ViewCamera> ToggleProjection(const ViewCamera& v) {
 }
 
 std::optional<ViewCamera> FrameAllBoxes(const ViewCamera& v, const std::vector<Box3>& boxes) {
-  Vector3d back;
-  double dist;
+  Vector3d back(0.0, 0.0, 0.0);
+  double dist = 0.0;
   if (!ValidCamera(v, back, dist) || boxes.empty()) return {};
   Box3 u = boxes[0];
   for (const Box3& b : boxes) {

@@ -45,6 +45,34 @@ OverlayMesh Hinge(double t_degrees, bool second_wound_the_same_way = false) {
   return m;
 }
 
+const double kInf = std::numeric_limits<double>::infinity();
+
+// What every overlay refuses: a mesh with a coordinate (x, y or z) that is not finite, a face of fewer than 3 points, a negative point index, an index equal to or
+// past the number of points (also in a second face). A good triangle and an empty mesh are accepted.
+template <class Op>
+bool InvalidMeshesRefused(Op op) {
+  OverlayMesh good;
+  good.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
+  good.faces = {{0, 1, 2}};
+  bool ok = op(good).has_value() && op(OverlayMesh{}).has_value();
+  for (int axis = 0; axis < 3; ++axis) {
+    for (double bad : {kNaN, kInf, -kInf}) {
+      double c[3] = {0, 0, 0};
+      c[axis] = bad;
+      OverlayMesh m = good;
+      m.vertices[2] = Point3d(c[0], c[1], c[2]);
+      ok = ok && !op(m);
+    }
+  }
+  const std::vector<std::vector<std::vector<int>>> bad_faces = {{{0, 1}}, {{0}}, {{}}, {{0, 1, 3}}, {{0, 1, -1}}, {{3, 1, 2}}, {{0, 1, 2}, {0, 1, 4}}, {{0, 1, 2}, {1, 2}}};
+  for (const auto& faces : bad_faces) {
+    OverlayMesh m = good;
+    m.faces = faces;
+    ok = ok && !op(m);
+  }
+  return ok;
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -183,6 +211,14 @@ D8_EXTRA_TEST(Sq16UxOverlayNormals) {
   OverlayMesh bad = c;
   bad.faces[0] = {0, 1};
   d8test::Check(!NormalLines(bad, NormalKind::Face, 1.0) && !NormalLines(bad, NormalKind::Vertex, 1.0), "an invalid mesh is refused for both kinds");
+  d8test::Check(InvalidMeshesRefused([](const OverlayMesh& m) { return NormalLines(m, NormalKind::Face, 1.0); }) && InvalidMeshesRefused([](const OverlayMesh& m) { return NormalLines(m, NormalKind::Vertex, 1.0); }),
+                "a point that is not finite in x, y or z, a face of fewer than 3 points and an index below 0 or at the number of points are refused for both kinds; a good triangle and an empty mesh are not");
+  // A point no face uses gets no line, and the points after it still do: point 0 is unused, the triangle is on points 1, 2, 3.
+  OverlayMesh unused;
+  unused.vertices = {Point3d(9, 9, 9), Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
+  unused.faces = {{1, 2, 3}};
+  const auto un = NormalLines(unused, NormalKind::Vertex, 2.0);
+  d8test::Check(un && un->size() == 3 && (*un)[0].source == 1 && (*un)[1].source == 2 && (*un)[2].source == 3 && NearP((*un)[2].to, 0, 1, 2), "an unused first point has no line; points 1, 2 and 3 each have one along +z of length 2");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -255,6 +291,7 @@ D8_EXTRA_TEST(Sq16UxOverlayFaceAngles) {
   OverlayMesh bad2 = t;
   bad2.faces = {{0, 1}};
   d8test::Check(!FaceAngles(bad) && !FaceAngles(bad2), "an index past the points, or a face of 2 points: refused");
+  d8test::Check(InvalidMeshesRefused([](const OverlayMesh& m) { return FaceAngles(m); }), "a point that is not finite in x, y or z, a face of fewer than 3 points and an index below 0 or at the number of points are refused; a good triangle and an empty mesh are not");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -325,6 +362,19 @@ D8_EXTRA_TEST(Sq16UxOverlaySharpEdges) {
   OverlayMesh bad = c;
   bad.faces[2] = {0, 1, 9};
   d8test::Check(!SharpEdges(bad, 30.0), "an invalid mesh is refused");
+  d8test::Check(InvalidMeshesRefused([](const OverlayMesh& m) { return SharpEdges(m, 30.0); }), "a point that is not finite in x, y or z, a face of fewer than 3 points and an index below 0 or at the number of points are refused; a good triangle and an empty mesh are not");
+  // Faces of different size: the angle does not depend on the area. Point 3 of the hinge at 40 and 135 degrees pushed out to three times the distance from the hinge edge.
+  for (double deg : {40.0, 135.0}) {
+    OverlayMesh big = Hinge(deg);
+    big.vertices[3] = Point3d(0, 3.0 * big.vertices[3].y, 3.0 * big.vertices[3].z);
+    const auto eb = SharpEdges(big, deg - 0.5);
+    d8test::Check(eb && eb->size() == 1 && Near((*eb)[0].angle, deg, 1e-9), "a second face three times as large gives the same angle");
+  }
+  // A point repeated in a face's list is skipped and the other edges of that face still count: face 0 written 0, 0, 1, 2.
+  OverlayMesh rep = Hinge(40.0);
+  rep.faces[0] = {0, 0, 1, 2};
+  const auto er = SharpEdges(rep, 39.9);
+  d8test::Check(er && er->size() == 1 && (*er)[0].a == 0 && (*er)[0].b == 1 && Near((*er)[0].angle, 40.0, 1e-9), "a repeated point in a face is skipped; edge 0-1 is still found at 40 degrees");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -402,4 +452,5 @@ D8_EXTRA_TEST(Sq16UxOverlayFaceDistortion) {
   OverlayMesh bad = pent;
   bad.faces = {{0, 1, 7}};
   d8test::Check(!FaceDistortion(bad, 5.0), "an invalid mesh is refused");
+  d8test::Check(InvalidMeshesRefused([](const OverlayMesh& m) { return FaceDistortion(m, 5.0); }), "a point that is not finite in x, y or z, a face of fewer than 3 points and an index below 0 or at the number of points are refused; a good triangle and an empty mesh are not");
 }
