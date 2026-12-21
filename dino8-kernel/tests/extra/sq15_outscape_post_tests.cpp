@@ -522,6 +522,11 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsAllOffLeaveThePlainImageAlone) {
   bool greenSame = true;
   for (size_t i = 0; i < img.size(); ++i) greenSame = greenSame && oc[i].g == img[i].g;
   Chk(!equal(oc, img) && greenSame, "the aberration on its own changes red and blue and not green");
+  // a negative aberration is an effect too (red and blue trade places)
+  os::LensEffects negCa;
+  negCa.chromaticAberration = -0.1;
+  const std::vector<Rgb3> onegCa = os::ApplyLensEffects(img, w, h, negCa);
+  Chk(!equal(onegCa, img) && equal(onegCa, os::ApplyChromaticAberration(img, w, h, -0.1)), "a negative aberration changes the image like the single-effect function");
   // all four on: the fixed order bloom, aberration, vignette, grain (written out here from the single-effect functions), and not another order
   os::LensEffects all;
   all.bloomIntensity = 0.5; all.bloomThreshold = 1.0; all.bloomRadiusFractionOfHeight = 0.25; all.chromaticAberration = 0.1; all.vignette = 0.4; all.grain = 0.3; all.grainSeed = 5u;
