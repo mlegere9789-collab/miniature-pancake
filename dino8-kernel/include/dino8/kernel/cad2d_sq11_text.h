@@ -111,6 +111,31 @@ inline const char* DefaultPgpText() {
          "L,   *LINE\n"
          "UN,  *UNITS\n";
 }
+// The further aliases Dino 8 ships for dimensioning, editing, view and utility commands; DefaultPgpText() stays the short core list.
+inline const char* DraftingAliasPgpText() {
+  return "; more command aliases of Dino 8\n"
+         "AL,  *ALIGN\n"
+         "AP,  *APPLOAD\n"
+         "DCE, *DIMCENTER\n"
+         "DED, *DIMEDIT\n"
+         "DLI, *DIMLINEAR\n"
+         "DOV, *DIMOVERRIDE\n"
+         "EX,  *EXTEND\n"
+         "FI,  *FILTER\n"
+         "IAD, *IMAGEADJUST\n"
+         "LEN, *LENGTHEN\n"
+         "LS,  *LIST\n"
+         "OS,  *OSNAP\n"
+         "PL,  *PLINE\n"
+         "REA, *REGENALL\n"
+         "T,   *MTEXT\n"
+         "TI,  *TILEMODE\n"
+         "TOR, *TORUS\n"
+         "WE,  *WEDGE\n"
+         "XB,  *XBIND\n";
+}
+// Every alias Dino 8 ships: the core list followed by the drafting list.
+inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }
 
 // ===========================================================================================================================
 // Multiline text codes.

@@ -1,0 +1,1074 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq14TifoutSelectedAndAll",
+  "extra::Sq14PageSetupsNamedAndApplied"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h"
+ ],
+ "commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "seed": "1",
+ "executed_line_count": 146,
+ "candidate_mutants": 407,
+ "baseline": {
+  "extra::Sq14TifoutSelectedAndAll": {
+   "seconds": 0.01,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14TifoutSelectedAndAll"
+   ]
+  },
+  "extra::Sq14PageSetupsNamedAndApplied": {
+   "seconds": 0.01,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14PageSetupsNamedAndApplied"
+   ]
+  }
+ },
+ "mutants_tried": 31,
+ "killed": 29,
+ "survived": 1,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 7,
+ "kill_rate": 0.9667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq14::ParsePlotScale(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  double p = 0, d = 0;",
+   "mutated": "  double p = 0, d = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq14::tf::P16(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned short)",
+   "original": "inline void P16(std::string& s, uint16_t v) { s.push_back(static_cast<char>(v & 0xFF)); s.push_back(static_cast<char>(v >> 8)); }",
+   "mutated": "inline void P16(std::string& s, uint16_t v) { s.push_back(static_cast<char>(v & 0xFF)); s.push_back(static_cast<char>(v >> -8)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: the entries are in ascending tag order and are the twelve of an RGB image",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq14::tf::P32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "inline void P32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "mutated": "inline void P32(std::string& s, uint32_t v) { for (int i = 0; i > 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14TifoutSelectedAndAll threw an uncaught exception instead of completing (basic_string::at: __n (which is 4294967295) >= this->size() (which is 348))",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq14::EncodeTiffRgb[abi:cxx11](dino8::kernel::cad2d::sq11::Raster const&, double)",
+   "original": "  for (int y = 0; y < r.h; ++y)",
+   "mutated": "  for (int y = 1; y < r.h; ++y)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: a TIFF header, a directory of twelve entries, no second directory",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq14::EncodeTiffRgb[abi:cxx11](dino8::kernel::cad2d::sq11::Raster const&, double)",
+   "original": "  Entry(s, 277, 3, 1, 3);",
+   "mutated": "  Entry(s, 277, 4, 1, 3);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: the field types are SHORT, LONG or RATIONAL as the specification gives them",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq14::Tifout[abi:cxx11](std::vector<dino8::kernel::cad2d::sq11::Seg, std::allocator<dino8::kernel::cad2d::sq11::Seg> > const&, dino8::kernel::cad2d::sq11::Display const&, dino8::kernel::cad2d::sq11::Rgb, double, bool)",
+   "original": "  if (all_objects)",
+   "mutated": "  if (!(all_objects))",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: all 96 pixels equal the picture worked out on paper",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 77,
+   "function": "dino8::kernel::cad2d::sq14::Tifout[abi:cxx11](std::vector<dino8::kernel::cad2d::sq11::Seg, std::allocator<dino8::kernel::cad2d::sq11::Seg> > const&, dino8::kernel::cad2d::sq11::Display const&, dino8::kernel::cad2d::sq11::Rgb, double, bool)",
+   "original": "  return EncodeTiffRgb(RenderSelected(use, d, background), dpi);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: a TIFF header, a directory of twelve entries, no second directory",
+   "killed_by": "extra::Sq14TifoutSelectedAndAll"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sq14::PaperSizeMm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "original": "    if (p == e.n) { w = e.w; h = e.h; return true; }",
+   "mutated": "    if (!(p == e.n)) { w = e.w; h = e.h; return true; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sheet sizes A0 to A4 and Letter",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::sq14::ParsePlotScale(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  drawing_per_paper = d / p;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: scales 1:50, 2:1, 1:1, 1 : 100, 0.5:3 and Fit",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq14::PlotAreaValid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return a == \"DISPLAY\" || a == \"EXTENTS\" || a == \"LAYOUT\" || a == \"LIMITS\" || a == \"VIEW\" || a == \"WINDOW\";",
+   "mutated": "  return a == \"DISPLAY\" || a == \"EXTENTS\" || a == \"LAYOUT\" || a == \"LIMITS\" || a == \"VIEW\" || a != \"WINDOW\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the plot areas",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq14::SheetOf(dino8::kernel::cad2d::sq14::PageSetup const&, dino8::kernel::cad2d::sq14::PlotSheet&)",
+   "original": "  out = {w, h, w * f, h * f};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: A3 landscape at 1:50 covers 21000 x 14850 mm of drawing",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sq14::SheetOf(dino8::kernel::cad2d::sq14::PageSetup const&, dino8::kernel::cad2d::sq14::PlotSheet&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: A3 landscape at 1:50 covers 21000 x 14850 mm of drawing",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Create(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "original": "    if (!Valid(s) || Index(s.name) >= 0) return false;",
+   "mutated": "    if (!(!Valid(s) || Index(s.name) >= 0)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Create(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "original": "    list_.push_back(Clean(s));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Delete(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    list_.erase(list_.begin() + i);",
+   "mutated": "    list_.erase(list_.begin() - i);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Delete(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: delete removes once",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Rename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    t.name = to;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: rename to a taken, empty or bar-bearing name, or of an unknown setup, is refused",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 145,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Rename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    list_[static_cast<size_t>(i)].name = sv::Trim(to);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: rename to a free name",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 150,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return i < 0 ? nullptr : &list_[static_cast<size_t>(i)];",
+   "mutated": "    return i <= 0 ? nullptr : &list_[static_cast<size_t>(i)];",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 155,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Names[abi:cxx11]() const",
+   "original": "    std::sort(n.begin(), n.end());",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: created in the order Zed, Bee, Aye the names come sorted, and the padded name is stored trimmed",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Names[abi:cxx11]() const",
+   "original": "    return n;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a second setup; the names come sorted",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 162,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::sq14::PageSetup*, std::allocator<dino8::kernel::cad2d::sq14::PageSetup*> >&) const",
+   "original": "    if (!s) return false;",
+   "mutated": "    if (s) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: applied to two layouts: both take every value; a third is untouched",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::sq14::PageSetup*, std::allocator<dino8::kernel::cad2d::sq14::PageSetup*> >&) const",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: applied to two layouts: both take every value; a third is untouched",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 174,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    list_.clear();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Load keeps only the valid line and replaces everything else",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 196,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "        if (!overwrite) continue;",
+   "mutated": "        if (!overwrite) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: import skips a name that is here and takes the new valid setup",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 210,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Valid(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "original": "    if (n.empty() || n.find_first_of(\"|\\r\\n\") != std::string::npos || sv::Trim(s.device).empty() || s.device.find_first_of(\"|\\r\\n\") != std::string::npos) return false;",
+   "mutated": "    if (n.empty() || n.find_first_of(\"|\\r\\n\") != std::string::npos || sv::Trim(s.device).empty() || s.device.find_first_of(\"|\\r\\n\") == std::string::npos) return false;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 215,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Clean(dino8::kernel::cad2d::sq14::PageSetup)",
+   "original": "    s.paper = sv::Up(sv::Trim(s.paper));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the padded paper, area and scale are stored trimmed and in capitals; the file keeps the creation order",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Index(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    for (size_t i = 0; i < list_.size(); ++i)",
+   "mutated": "    for (size_t i = 0; i + 1 < list_.size(); ++i)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Index(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "      if (sv::Up(list_[i].name) == u) return static_cast<int>(i);",
+   "mutated": "      if (sv::Up(list_[i].name) != u) return static_cast<int>(i);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return Import(text, false);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: read back equal",
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 169,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    for (const PageSetup& s : list_) out -= \"PAGESETUP|\" + s.name + \"|\" + s.device + \"|\" + s.paper + \"|\" + s.area + \"|\" + s.scale + \"|\" + (s.landscape ? \"L\" : \"P\") + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h:169:42: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::tf::P16(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned short)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::tf::P32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::EncodeTiffRgb[abi:cxx11](dino8::kernel::cad2d::sq11::Raster const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::Tifout[abi:cxx11](std::vector<dino8::kernel::cad2d::sq11::Seg, std::allocator<dino8::kernel::cad2d::sq11::Seg> > const&, dino8::kernel::cad2d::sq11::Display const&, dino8::kernel::cad2d::sq11::Rgb, double, bool)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PaperSizeMm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::ParsePlotScale(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PlotAreaValid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::SheetOf(dino8::kernel::cad2d::sq14::PageSetup const&, dino8::kernel::cad2d::sq14::PlotSheet&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Create(dino8::kernel::cad2d::sq14::PageSetup const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Delete(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Rename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Names[abi:cxx11]() const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::sq14::PageSetup*, std::allocator<dino8::kernel::cad2d::sq14::PageSetup*> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Save[abi:cxx11]() const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Valid(dino8::kernel::cad2d::sq14::PageSetup const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Clean(dino8::kernel::cad2d::sq14::PageSetup)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h :: dino8::kernel::cad2d::sq14::PageSetupManager::Index(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 196.6,
+  "per_mutant_wall": 6.3,
+  "per_mutant_worker_mean": 6.3,
+  "build_mean": 6.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq14::tf::P16(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned short)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "original": "inline void P16(std::string& s, uint16_t v) { s.push_back(static_cast<char>(v & 0xFF)); s.push_back(static_cast<char>(v >> 8)); }",
+   "mutated": "inline void P16(std::string& s, uint16_t v) { s.push_back(static_cast<char>(v & 0xFF)); s.push_back(static_cast<char>(v >> -8)); }",
+   "build_seconds": 6.92,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: the entries are in ascending tag order and are the twelve of an RGB image",
+   "test_seconds": 0.01,
+   "seconds": 6.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq14::tf::P32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "inline void P32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "mutated": "inline void P32(std::string& s, uint32_t v) { for (int i = 0; i > 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "build_seconds": 7.59,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14TifoutSelectedAndAll threw an uncaught exception instead of completing (basic_string::at: __n (which is 4294967295) >= this->size() (which is 348))",
+   "test_seconds": 0.01,
+   "seconds": 7.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq14::EncodeTiffRgb[abi:cxx11](dino8::kernel::cad2d::sq11::Raster const&, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int y = 0; y < r.h; ++y)",
+   "mutated": "  for (int y = 1; y < r.h; ++y)",
+   "build_seconds": 7.9,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: a TIFF header, a directory of twelve entries, no second directory",
+   "test_seconds": 0.01,
+   "seconds": 7.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq14::EncodeTiffRgb[abi:cxx11](dino8::kernel::cad2d::sq11::Raster const&, double)",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "  Entry(s, 277, 3, 1, 3);",
+   "mutated": "  Entry(s, 277, 4, 1, 3);",
+   "build_seconds": 6.14,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: the field types are SHORT, LONG or RATIONAL as the specification gives them",
+   "test_seconds": 0.01,
+   "seconds": 6.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq14::Tifout[abi:cxx11](std::vector<dino8::kernel::cad2d::sq11::Seg, std::allocator<dino8::kernel::cad2d::sq11::Seg> > const&, dino8::kernel::cad2d::sq11::Display const&, dino8::kernel::cad2d::sq11::Rgb, double, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (all_objects)",
+   "mutated": "  if (!(all_objects))",
+   "build_seconds": 7.83,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: all 96 pixels equal the picture worked out on paper",
+   "test_seconds": 0.01,
+   "seconds": 7.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 77,
+   "function": "dino8::kernel::cad2d::sq14::Tifout[abi:cxx11](std::vector<dino8::kernel::cad2d::sq11::Seg, std::allocator<dino8::kernel::cad2d::sq11::Seg> > const&, dino8::kernel::cad2d::sq11::Display const&, dino8::kernel::cad2d::sq11::Rgb, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return EncodeTiffRgb(RenderSelected(use, d, background), dpi);",
+   "mutated": "  return {};",
+   "build_seconds": 7.24,
+   "killed_by": "extra::Sq14TifoutSelectedAndAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selected objects: a TIFF header, a directory of twelve entries, no second directory",
+   "test_seconds": 0.01,
+   "seconds": 7.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sq14::PaperSizeMm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (p == e.n) { w = e.w; h = e.h; return true; }",
+   "mutated": "    if (!(p == e.n)) { w = e.w; h = e.h; return true; }",
+   "build_seconds": 5.91,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sheet sizes A0 to A4 and Letter",
+   "test_seconds": 0.01,
+   "seconds": 5.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq14::ParsePlotScale(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double p = 0, d = 0;",
+   "mutated": "  double p = 0, d = 1;",
+   "build_seconds": 4.39,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::sq14::ParsePlotScale(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  drawing_per_paper = d / p;",
+   "mutated": "  ;",
+   "build_seconds": 5.58,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scales 1:50, 2:1, 1:1, 1 : 100, 0.5:3 and Fit",
+   "test_seconds": 0.01,
+   "seconds": 5.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq14::PlotAreaValid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  return a == \"DISPLAY\" || a == \"EXTENTS\" || a == \"LAYOUT\" || a == \"LIMITS\" || a == \"VIEW\" || a == \"WINDOW\";",
+   "mutated": "  return a == \"DISPLAY\" || a == \"EXTENTS\" || a == \"LAYOUT\" || a == \"LIMITS\" || a == \"VIEW\" || a != \"WINDOW\";",
+   "build_seconds": 7.07,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the plot areas",
+   "test_seconds": 0.02,
+   "seconds": 7.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq14::SheetOf(dino8::kernel::cad2d::sq14::PageSetup const&, dino8::kernel::cad2d::sq14::PlotSheet&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = {w, h, w * f, h * f};",
+   "mutated": "  ;",
+   "build_seconds": 7.14,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A3 landscape at 1:50 covers 21000 x 14850 mm of drawing",
+   "test_seconds": 0.02,
+   "seconds": 7.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sq14::SheetOf(dino8::kernel::cad2d::sq14::PageSetup const&, dino8::kernel::cad2d::sq14::PlotSheet&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 7.37,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A3 landscape at 1:50 covers 21000 x 14850 mm of drawing",
+   "test_seconds": 0.01,
+   "seconds": 7.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Create(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!Valid(s) || Index(s.name) >= 0) return false;",
+   "mutated": "    if (!(!Valid(s) || Index(s.name) >= 0)) return false;",
+   "build_seconds": 6.36,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.02,
+   "seconds": 6.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Create(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    list_.push_back(Clean(s));",
+   "mutated": "    ;",
+   "build_seconds": 5.61,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.02,
+   "seconds": 5.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Delete(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    list_.erase(list_.begin() + i);",
+   "mutated": "    list_.erase(list_.begin() - i);",
+   "build_seconds": 6.25,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 6.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Delete(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 6.52,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: delete removes once",
+   "test_seconds": 0.02,
+   "seconds": 6.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 141,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Rename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.name = to;",
+   "mutated": "    ;",
+   "build_seconds": 6.79,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rename to a taken, empty or bar-bearing name, or of an unknown setup, is refused",
+   "test_seconds": 0.03,
+   "seconds": 6.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 145,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Rename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    list_[static_cast<size_t>(i)].name = sv::Trim(to);",
+   "mutated": "    ;",
+   "build_seconds": 5.98,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rename to a free name",
+   "test_seconds": 0.03,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 150,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    return i < 0 ? nullptr : &list_[static_cast<size_t>(i)];",
+   "mutated": "    return i <= 0 ? nullptr : &list_[static_cast<size_t>(i)];",
+   "build_seconds": 6.5,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.02,
+   "seconds": 6.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 155,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Names[abi:cxx11]() const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    std::sort(n.begin(), n.end());",
+   "mutated": "    ;",
+   "build_seconds": 7.19,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: created in the order Zed, Bee, Aye the names come sorted, and the padded name is stored trimmed",
+   "test_seconds": 0.03,
+   "seconds": 7.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Names[abi:cxx11]() const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return n;",
+   "mutated": "    return {};",
+   "build_seconds": 6.08,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a second setup; the names come sorted",
+   "test_seconds": 0.02,
+   "seconds": 6.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 162,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::sq14::PageSetup*, std::allocator<dino8::kernel::cad2d::sq14::PageSetup*> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!s) return false;",
+   "mutated": "    if (s) return false;",
+   "build_seconds": 5.99,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: applied to two layouts: both take every value; a third is untouched",
+   "test_seconds": 0.02,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::sq14::PageSetup*, std::allocator<dino8::kernel::cad2d::sq14::PageSetup*> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 5.87,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: applied to two layouts: both take every value; a third is untouched",
+   "test_seconds": 0.01,
+   "seconds": 5.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 169,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Save[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    for (const PageSetup& s : list_) out += \"PAGESETUP|\" + s.name + \"|\" + s.device + \"|\" + s.paper + \"|\" + s.area + \"|\" + s.scale + \"|\" + (s.landscape ? \"L\" : \"P\") + \"\\n\";",
+   "mutated": "    for (const PageSetup& s : list_) out -= \"PAGESETUP|\" + s.name + \"|\" + s.device + \"|\" + s.paper + \"|\" + s.area + \"|\" + s.scale + \"|\" + (s.landscape ? \"L\" : \"P\") + \"\\n\";",
+   "build_seconds": 1.88,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h:169:42: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 174,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    list_.clear();",
+   "mutated": "    ;",
+   "build_seconds": 6.66,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Load keeps only the valid line and replaces everything else",
+   "test_seconds": 0.01,
+   "seconds": 6.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 196,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "        if (!overwrite) continue;",
+   "mutated": "        if (!overwrite) break;",
+   "build_seconds": 6.13,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import skips a name that is here and takes the new valid setup",
+   "test_seconds": 0.02,
+   "seconds": 6.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 210,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Valid(dino8::kernel::cad2d::sq14::PageSetup const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (n.empty() || n.find_first_of(\"|\\r\\n\") != std::string::npos || sv::Trim(s.device).empty() || s.device.find_first_of(\"|\\r\\n\") != std::string::npos) return false;",
+   "mutated": "    if (n.empty() || n.find_first_of(\"|\\r\\n\") != std::string::npos || sv::Trim(s.device).empty() || s.device.find_first_of(\"|\\r\\n\") == std::string::npos) return false;",
+   "build_seconds": 5.76,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.02,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 215,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Clean(dino8::kernel::cad2d::sq14::PageSetup)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    s.paper = sv::Up(sv::Trim(s.paper));",
+   "mutated": "    ;",
+   "build_seconds": 5.98,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the padded paper, area and scale are stored trimmed and in capitals; the file keeps the creation order",
+   "test_seconds": 0.02,
+   "seconds": 6.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Index(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t i = 0; i < list_.size(); ++i)",
+   "mutated": "    for (size_t i = 0; i + 1 < list_.size(); ++i)",
+   "build_seconds": 5.73,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.02,
+   "seconds": 5.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Index(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (sv::Up(list_[i].name) == u) return static_cast<int>(i);",
+   "mutated": "      if (sv::Up(list_[i].name) != u) return static_cast<int>(i);",
+   "build_seconds": 6.42,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the setup is stored once and found in any case",
+   "test_seconds": 0.04,
+   "seconds": 6.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq14::PageSetupManager::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Import(text, false);",
+   "mutated": "    return {};",
+   "build_seconds": 6.52,
+   "killed_by": "extra::Sq14PageSetupsNamedAndApplied",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: read back equal",
+   "test_seconds": 0.02,
+   "seconds": 6.57
+  }
+ ]
+}

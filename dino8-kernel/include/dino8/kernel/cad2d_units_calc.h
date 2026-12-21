@@ -285,10 +285,17 @@ inline const std::vector<DimVarDef>& DimVarTable() {
       {"DIMTOFL", true, 0, 1, 0, 1}};
   return t;
 }
+// Dimension variables of later work (SQ14 drafting): the scale of tolerance text (DIMTFAC), and fixed length extension lines (DIMFXLON, DIMFXL). They are found by name like the
+// others; a style or drawing that does not hold them is read as the usual 1 (tolerance text), off, and a length of 0, so the defaults of the thirteen above are untouched.
+inline const std::vector<DimVarDef>& ExtraDimVarTable() {
+  static const std::vector<DimVarDef> t = {{"DIMTFAC", false, 1, 1, 1e-9, 1e9}, {"DIMFXLON", true, 0, 0, 0, 1}, {"DIMFXL", false, 1, 1, 0, 1e9}};
+  return t;
+}
 inline std::string Upper(std::string s) { for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c))); return s; }
 inline const DimVarDef* FindDimVar(const std::string& name) {
   const std::string u = Upper(name);
   for (const DimVarDef& d : DimVarTable()) if (u == d.name) return &d;
+  for (const DimVarDef& d : ExtraDimVarTable()) if (u == d.name) return &d;
   return nullptr;
 }
 // A value the variable accepts (range, integer variables take whole numbers; DIMLFAC may not be zero).
