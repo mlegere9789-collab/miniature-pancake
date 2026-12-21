@@ -227,6 +227,9 @@ D8_EXTRA_TEST(Sq20R4SectionAreaOfOutlinesAwayFromTheOrigin) {
   std::string csv, err;
   d8test::Check(c2::SectionInfoCsv({sec}, csv, err) && csv == "Section,X,Y,Z,Area\r\nT,1.250,-2.500,0.000,24.000\r\n", "csv: location and area with three decimals");
   d8test::Check(c2::SectionArea({}) < 0 && !c2::SectionInfoCsv({c2::SectionRecord{"E", {0, 0, 0}, {}}}, csv, err), "no outline: negative area, the listing is refused");
+  // A location of negative zero (the coordinates -0.0) prints without a sign: "0.000" on every axis (a printed "-0.000" would be a different text for the same place).
+  c2::SectionRecord neg{"N", {-0.0, -0.0, -0.0}, {tri}};
+  d8test::Check(c2::SectionInfoCsv({neg}, csv, err) && csv == "Section,X,Y,Z,Area\r\nN,0.000,0.000,0.000,24.000\r\n", "csv: a location of -0.0 on each axis prints as 0.000");
 }
 
 // Sheet set lock (D8-AUTOCAD-SHEETSET-0012). A lock file that cannot be created (its directory does not exist) is no lock: TryLock reports false, held() stays false, and a change handed to WithLock
@@ -272,9 +275,11 @@ D8_EXTRA_TEST(Sq20R4OptionSetXmlEdgesAndOutputReset) {
   at["old"] = "stale";
   d8test::Check(io::Attrs(" k=\"v\"", at) && at.size() == 1 && at.at("k") == "v", "attributes replace the old content: exactly k = v");
   d8test::Check(!io::Attrs("k=\"v\"x", at) && !io::Attrs("k=\"v\" x", at) && io::Attrs("k=\"v\" ", at), "a stray character after the last attribute is refused, trailing blanks are fine");
+  d8test::Check(io::Attrs(" k =\"v\"", at) && at.size() == 1 && at.at("k") == "v" && io::Attrs("a\t=\"1\"\n b = \"2\"", at) == false, "blanks between a name and its = are not part of the name: k, not k + blank (a blank after = is no value quote: refused)");
   std::vector<dino8::kernel::cad2d::ModelViewOptionSet> sets;
   std::string err;
   d8test::Check(!dino8::kernel::cad2d::ImportOptionSets("<ModelViewOptionSets><OptionSet name=\"a&b\"/></ModelViewOptionSets>", sets, err), "an option set name with a bare ampersand is refused");
   d8test::Check(!dino8::kernel::cad2d::ImportOptionSets("<ModelViewOptionSets><OptionSet name=\"n\"><Option key=\"a\" value=\"b\"x/></OptionSet></ModelViewOptionSets>", sets, err), "a stray character in an Option tag is refused");
+  d8test::Check(!dino8::kernel::cad2d::ImportOptionSets("<ModelViewOptionSets><Option key=\"a\" value=\"b\"/></ModelViewOptionSets>", sets, err), "an Option outside any OptionSet is refused");
   d8test::Check(dino8::kernel::cad2d::ImportOptionSets("<ModelViewOptionSets><OptionSet name=\"n\"><Option key=\"a\" value=\"b\"/></OptionSet></ModelViewOptionSets>", sets, err) && sets.size() == 1 && sets[0].options.size() == 1 && sets[0].options[0].second == "b", "the same tag without the stray character is accepted");
 }

@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -247,4 +248,77 @@ D8_EXTRA_TEST(Sq20R4StlImportReadsAnEmptyBinaryFileWhoseHeaderLooksLikeText) {
     const ON_3fPoint& c = t.raw().m_V[2];
     d8test::Check(b.x == 1.f && b.y == 0.f && c.x == 0.f && c.y == 1.f && c.z == 0.f, "its vertices are (0,0,0) (1,0,0) (0,1,0)");
   }
+}
+
+// D8-RHINO-CENSUS-0344 (LAS), the written header and wide coordinates. From the public LAS 1.2 layout: the number of point records is the unsigned 32-bit value at byte 107, the number of
+// points by return (first return) at 111, the scale factors are doubles at 131, 139, 147, the offsets doubles at 155, 163, 171, and the extents at 179 (max X), 187 (min X), 195 (max Y), 203 (min Y),
+// 211 (max Z), 219 (min Z). The writer offsets each axis by its minimum and the integer is round((c - min) / 0.001). Cloud: P0 (20005.001, 3, 7.25) and P1 (5, 0.5, 0.1): min (5, 0.5, 0.1);
+// P0 is (20005.001 - 5) / 0.001 = 20000001 = 0x01312D01, (3 - 0.5) / 0.001 = 2500 and (7.25 - 0.1) / 0.001 = 7150; that integer needs all FOUR bytes (a three byte write would read back 0x00312D01 = 3223809) and its low byte 1 differs from the zero bytes around it;
+// P1 is the minimum on every axis: (0, 0, 0). The records start at byte 227 and are 20 bytes each. A signature that differs from LASF only in its fourth byte is no LAS file.
+D8_EXTRA_TEST(Sq20R4LasWritesWideCoordinatesReturnCountsAndExtents) {
+  dino8::kernel::PointCloud cloud;
+  cloud.AppendPoint(dino8::kernel::Point3d(20005.001, 3, 7.25));
+  cloud.AppendPoint(dino8::kernel::Point3d(5, 0.5, 0.1));
+  const std::string p = TempPath("sq20r4_wide.las");
+  d8test::Check(dino8::kernel::SaveLas(cloud, p) == Result::Ok, "wide cloud: SaveLas succeeds");
+  const std::string b = sq8i::ReadFileBytes(p);
+  d8test::Check(b.size() == 227 + 2 * 20, "wide cloud: a 227 byte header and two 20 byte records");
+  if (b.size() == 227 + 2 * 20) {
+    const auto u32 = [&](size_t at) {
+      uint32_t v = 0;
+      for (int i = 3; i >= 0; --i) v = (v << 8) | static_cast<unsigned char>(b[at + static_cast<size_t>(i)]);
+      return v;
+    };
+    const auto f64 = [&](size_t at) {
+      uint64_t u = 0;
+      for (int i = 7; i >= 0; --i) u = (u << 8) | static_cast<unsigned char>(b[at + static_cast<size_t>(i)]);
+      double v;
+      std::memcpy(&v, &u, 8);
+      return v;
+    };
+    d8test::Check(u32(107) == 2 && u32(111) == 2 && u32(115) == 0 && u32(119) == 0, "number of point records 2; number by first return 2, by the second and third 0");
+    d8test::Check(f64(131) == 0.001 && f64(139) == 0.001 && f64(147) == 0.001 && f64(155) == 5.0 && f64(163) == 0.5 && f64(171) == 0.1, "scale 0.001 on each axis; offsets are the minima 5, 0.5, 0.1");
+    d8test::Check(u32(227) == 20000001u && u32(231) == 2500u && u32(235) == 7150u && u32(247) == 0u && u32(251) == 0u && u32(255) == 0u, "P0 is (20000001, 2500, 7150) in four full bytes, P1 is (0, 0, 0)");
+    d8test::Check(NearD(f64(179), 20005.001, 1e-9) && NearD(f64(187), 5.0, 1e-9) && NearD(f64(195), 3.0, 1e-9) && NearD(f64(203), 0.5, 1e-9) && NearD(f64(211), 7.25, 1e-9) && NearD(f64(219), 0.1, 1e-9),
+                  "extents: max X 20005.001, min X 5, max Y 3, min Y 0.5, max Z 7.25, min Z 0.1");
+  }
+  std::string bytes = b;
+  const std::string good = TempPath("sq20r4_sig_ok.las"), bad = TempPath("sq20r4_sig_bad.las");
+  sq8i::WriteFileBytes(good, bytes);
+  if (bytes.size() > 3) bytes[3] = 'X';
+  sq8i::WriteFileBytes(bad, bytes);
+  dino8::kernel::PointCloud a, c;
+  const bool good_ok = dino8::kernel::LoadLas(good, a) == Result::Ok && a.PointCount() == 2;
+  const bool bad_refused = dino8::kernel::LoadLas(bad, c) == Result::Failed && c.PointCount() == 0;
+  std::remove(p.c_str());
+  std::remove(good.c_str());
+  std::remove(bad.c_str());
+  d8test::Check(good_ok && bad_refused, "the written file loads; the same bytes with the signature LASX are refused");
+}
+
+// D8-BLENDER-CENSUS-0213 (STL export), nine digits and the first vertex. (1) A single-precision float needs up to nine significant digits: the floats near 0.1084 are 2^-27 = 7.45e-9 apart, finer than
+// the 1e-8 step of an eight digit decimal in that range, so for such a value only the nine digit decimal reads back as the same float. A decimal-to-float conversion done outside the writer shows
+// that 0.108362705, 0.106679775 and 0.110155836 each need all nine digits; the writer must print them in full: "vertex 0.108362705 0.106679775 0.110155836". (2) A non-finite coordinate in the
+// FIRST vertex (index 0) is refused like any other: nothing is written.
+D8_EXTRA_TEST(Sq20R4StlAsciiKeepsNineDigitsAndRefusesANonFiniteFirstVertex) {
+  const Mesh m = MakeMesh({{0.108362705, 0.106679775, 0.110155836}, {1, 0, 0}, {0, 1, 0}}, {{0, 1, 2}});
+  const std::string p = TempPath("sq20r4_nine.stl");
+  d8test::Check(m.SaveStl(p) == Result::Ok, "nine digit floats: SaveStl succeeds");
+  const std::string text = sq8i::ReadFileBytes(p);
+  std::remove(p.c_str());
+  d8test::Check(text.find("vertex 0.108362705 0.106679775 0.110155836\n") != std::string::npos, "the vertex is written with all nine significant digits");
+  const double nan = std::nan("");
+  const double inf = std::numeric_limits<double>::infinity();
+  const double firsts[3][3] = {{nan, 0, 0}, {0, inf, 0}, {0, 0, -inf}};
+  bool refused = true;
+  for (const auto& f : firsts) {
+    const Mesh bad = MakeMesh({{f[0], f[1], f[2]}, {1, 0, 0}, {0, 1, 0}}, {{0, 1, 2}});
+    const std::string pa = TempPath("sq20r4_nonfinite_a.stl"), pb = TempPath("sq20r4_nonfinite_b.stl");
+    std::remove(pa.c_str());
+    std::remove(pb.c_str());
+    refused = refused && bad.SaveStl(pa) == Result::Failed && bad.SaveStlBinary(pb) == Result::Failed && !std::filesystem::exists(pa) && !std::filesystem::exists(pb);
+    std::remove(pa.c_str());
+    std::remove(pb.c_str());
+  }
+  d8test::Check(refused, "a NaN or infinite coordinate in vertex 0 is refused by both STL writers and no file appears");
 }
