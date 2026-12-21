@@ -83,6 +83,11 @@ D8_EXTRA_TEST(Sq16ScriptLisp0125AtomsFamily) {
   ExpectNil(in, row, "(member \"myvar99\" (atoms-family 1))");           // the strings are upper case
   ExpectNil(in, row, "(member \"MYVAR99\" (atoms-family 0))");           // format 0 gives symbols, not strings
   ExpectT(in, row, "(= (length (atoms-family 0)) (length (atoms-family 1)))");
+  // Every symbol is listed once (PI is both a built-in and a variable; a function name once, a name that is also a special form once).
+  ExpectT(in, row, "(= (length (vl-remove \"PI\" (atoms-family 1))) (1- (length (atoms-family 1))))");
+  ExpectT(in, row, "(= (length (vl-remove \"MYFN99\" (atoms-family 1))) (1- (length (atoms-family 1))))");
+  ExpectT(in, row, "(= (length (vl-remove \"DEFUN\" (atoms-family 1))) (1- (length (atoms-family 1))))");
+  ExpectT(in, row, "(= (length (vl-remove 'defun (atoms-family 0))) (1- (length (atoms-family 0))))");
   ExpectT(in, row, "(> (length (atoms-family 1)) 50)");                   // the built-in functions are listed
   Run(in, "(setq extra99 1)");
   ExpectT(in, row, "(= (length (atoms-family 1)) (1+ (length (vl-remove \"EXTRA99\" (atoms-family 1)))))");
@@ -91,7 +96,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0125AtomsFamily) {
   ExpectError(in, row, "(atoms-family \"1\")");
   ExpectError(in, row, "(atoms-family 1 \"CAR\")");
   ExpectError(in, row, "(atoms-family 1 '(5))");
-  ExpectError(in, row, "(atoms-family)");
+  ExpectErrorHas(in, row, "(atoms-family)", "too few");
   ExpectError(in, row, "(atoms-family 1 '(\"CAR\") 3)");
 }
 
@@ -121,7 +126,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0368Vlsymbolp) {
   ExpectNil(in, row, "(vl-symbolp n)");
   ExpectNil(in, row, "(vl-symbolp (lambda (x) x))");
   ExpectNil(in, row, "(vl-symbolp (cdr lst))");
-  ExpectError(in, row, "(vl-symbolp)");
+  ExpectErrorHas(in, row, "(vl-symbolp)", "too few");
   ExpectError(in, row, "(vl-symbolp 'a 'b)");
 }
 
@@ -157,7 +162,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0367VlSymbolValue) {
   ExpectError(in, row, "(vl-symbol-value 5)");
   ExpectError(in, row, "(vl-symbol-value \"q\")");
   ExpectError(in, row, "(vl-symbol-value '(q))");
-  ExpectError(in, row, "(vl-symbol-value)");
+  ExpectErrorHas(in, row, "(vl-symbol-value)", "too few");
   ExpectError(in, row, "(vl-symbol-value 'q 'r)");
 }
 
@@ -219,7 +224,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0309Vlbbref) {
   ExpectStr(in, row, "(vl-bb-ref nm)", "y");                             // the name argument is evaluated
   ExpectError(in, row, "(vl-bb-ref 5)");
   ExpectError(in, row, "(vl-bb-ref \"sq16bc1\")");
-  ExpectError(in, row, "(vl-bb-ref)");
+  ExpectErrorHas(in, row, "(vl-bb-ref)", "too few");
   ExpectError(in, row, "(vl-bb-ref 'sq16bc1 'x)");
 }
 
@@ -273,7 +278,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0277Snvalid) {
   ExpectError(in, row, "(snvalid 5)");
   ExpectError(in, row, "(snvalid nil)");
   ExpectError(in, row, "(snvalid 'abc)");
-  ExpectError(in, row, "(snvalid)");
+  ExpectErrorHas(in, row, "(snvalid)", "too few");
   ExpectError(in, row, "(snvalid \"a\" 1 2)");
 }
 
@@ -301,7 +306,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0331FilenameDirectory) {
   ExpectStr(in, row, "(vl-filename-directory \"a.b.c\")", "");
   ExpectError(in, row, "(vl-filename-directory 5)");
   ExpectError(in, row, "(vl-filename-directory nil)");
-  ExpectError(in, row, "(vl-filename-directory)");
+  ExpectErrorHas(in, row, "(vl-filename-directory)", "too few");
   ExpectError(in, row, "(vl-filename-directory \"a\" \"b\")");
 }
 
@@ -335,7 +340,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0142DefunQListRef) {
   ExpectPrinted(in, row, "(defun-q-list-ref nm)", "((X) (PRINT (LIST X)))");   // the argument is evaluated
   ExpectError(in, row, "(defun-q-list-ref 5)");
   ExpectError(in, row, "(defun-q-list-ref \"my-startup\")");
-  ExpectError(in, row, "(defun-q-list-ref)");
+  ExpectErrorHas(in, row, "(defun-q-list-ref)", "too few");
   ExpectError(in, row, "(defun-q-list-ref 'a 'b)");
 }
 

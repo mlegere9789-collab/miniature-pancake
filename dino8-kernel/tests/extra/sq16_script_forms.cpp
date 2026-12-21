@@ -37,7 +37,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0093OnePlus) {
   ExpectError(in, row, "(1+ nil)");
   ExpectError(in, row, "(1+ 'a)");
   ExpectError(in, row, "(1+ '(1))");
-  ExpectError(in, row, "(1+)");
+  ExpectErrorHas(in, row, "(1+)", "too few");
   ExpectError(in, row, "(1+ 1 2)");
 }
 
@@ -69,7 +69,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0094Abs) {
   ExpectError(in, row, "(abs nil)");
   ExpectError(in, row, "(abs 'x)");
   ExpectError(in, row, "(abs '(1))");
-  ExpectError(in, row, "(abs)");
+  ExpectErrorHas(in, row, "(abs)", "too few");
   ExpectError(in, row, "(abs 1 2)");
 }
 

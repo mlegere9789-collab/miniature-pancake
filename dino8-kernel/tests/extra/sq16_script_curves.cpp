@@ -109,7 +109,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0408GetEndParam) {
   ExpectNil(r.in, row, "(vlax-curve-getEndParam bad)");
   ExpectError(r.in, row, "(vlax-curve-getEndParam \"ln\")");
   ExpectError(r.in, row, "(vlax-curve-getEndParam nil)");
-  ExpectError(r.in, row, "(vlax-curve-getEndParam)");
+  ExpectErrorHas(r.in, row, "(vlax-curve-getEndParam)", "too few");
   ExpectError(r.in, row, "(vlax-curve-getEndParam ln ln)");
   // Without a host curve service the call is refused rather than answered.
   Interp bare;
@@ -161,7 +161,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0416GetStartPoint) {
   ExpectNil(r.in, row, "(equal (vlax-curve-getStartPoint ln) (vlax-curve-getEndPoint ln) 1e-9)");
   ExpectNil(r.in, row, "(vlax-curve-getStartPoint bad)");
   ExpectError(r.in, row, "(vlax-curve-getStartPoint \"ln\")");
-  ExpectError(r.in, row, "(vlax-curve-getStartPoint)");
+  ExpectErrorHas(r.in, row, "(vlax-curve-getStartPoint)", "too few");
   ExpectError(r.in, row, "(vlax-curve-getStartPoint ln ci)");
 }
 
@@ -178,7 +178,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0409GetEndPoint) {
   ExpectNil(r.in, row, "(equal (vlax-curve-getEndPoint ln) '(0.0 0.0 0.0) 1e-9)");
   ExpectNil(r.in, row, "(vlax-curve-getEndPoint bad)");
   ExpectError(r.in, row, "(vlax-curve-getEndPoint 'ln)");
-  ExpectError(r.in, row, "(vlax-curve-getEndPoint)");
+  ExpectErrorHas(r.in, row, "(vlax-curve-getEndPoint)", "too few");
   ExpectError(r.in, row, "(vlax-curve-getEndPoint ln ci)");
 }
 
@@ -325,7 +325,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0417IsClosed) {
   ExpectT(r.in, row, "(vlax-curve-isclosed ci)");
   ExpectNil(r.in, row, "(vlax-curve-isClosed bad)");
   ExpectError(r.in, row, "(vlax-curve-isClosed \"ci\")");
-  ExpectError(r.in, row, "(vlax-curve-isClosed)");
+  ExpectErrorHas(r.in, row, "(vlax-curve-isClosed)", "too few");
   ExpectError(r.in, row, "(vlax-curve-isClosed ci ln)");
 }
 

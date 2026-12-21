@@ -199,9 +199,10 @@ D8_EXTRA_TEST(Sq16ScriptLisp0541AcetStrReplace) {
   ExpectError(in, row, "(acet-str-replace \"a\" 1 \"banana\")");
   ExpectError(in, row, "(acet-str-replace \"a\" \"b\" 1)");
   ExpectError(in, row, "(acet-str-replace \"a\" \"b\" nil)");
-  ExpectError(in, row, "(acet-str-replace \"a\" \"b\")");
+  ExpectErrorHas(in, row, "(acet-str-replace \"a\" \"b\")", "too few");
+  ExpectErrorHas(in, row, "(acet-str-replace)", "too few");
   ExpectError(in, row, "(acet-str-replace)");
-  ExpectError(in, row, "(acet-str-replace \"a\" \"b\" \"banana\" nil nil 1 2)");
+  ExpectErrorHas(in, row, "(acet-str-replace \"a\" \"b\" \"banana\" nil nil 1 2)", "too many");
 }
 
 }  // namespace

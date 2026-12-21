@@ -116,7 +116,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0266Rtos) {
   ExpectError(in, row, "(rtos 17.5 2.0 2)");
   ExpectError(in, row, "(rtos 17.5 2 2.0)");
   ExpectError(in, row, "(rtos 17.5 \"2\" 2)");
-  ExpectError(in, row, "(rtos)");
+  ExpectErrorHas(in, row, "(rtos)", "too few");
   ExpectError(in, row, "(rtos 17.5 2 2 1)");
 }
 
