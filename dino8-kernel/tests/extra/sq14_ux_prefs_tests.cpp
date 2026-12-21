@@ -318,6 +318,16 @@ D8_EXTRA_TEST(Sq14UxHighContrastThemeLineWeightScale) {
   d8test::Check(ChoosePreset(ThemeChoice::FollowSystem, false, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, true, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, false, false) == ThemePreset::Light && ChoosePreset(ThemeChoice::Dark, false, true) == ThemePreset::Dark && ChoosePreset(ThemeChoice::Light, true, true) == ThemePreset::Light, "following the system gives high contrast when the system asks for it (also when it prefers dark); light and dark are taken as chosen");
   ThemePreset p = ThemePreset::Light;
   d8test::Check(ParsePreset("High-Contrast", p) && p == ThemePreset::HighContrast && std::string(PresetName(ThemePreset::HighContrast)) == "high-contrast", "the preset is named high-contrast");
+  // The line weight and the interface scale together set the thickness of the lines (the setting itself is pinned by Sq14UxLineWeightSetting).
+  LineWeight lw;
+  UiScale scale;
+  lw.SetPercent(200);
+  scale.SetPercent(150);
+  d8test::Check(lw.Pixels(1, scale) == 3 && lw.Pixels(2, scale) == 6, "a high-contrast setup of weight 200 % and scale 150 %: a 1 px line is 3 px thick, a 2 px line 6 px");
+}
+
+// D8-BLENDER-CENSUS-1064: the interface line width setting.
+D8_EXTRA_TEST(Sq14UxLineWeightSetting) {
   // Line weight: 50 to 400, default 100.
   LineWeight w;
   d8test::Check(w.Percent() == 100 && LineWeight::kMinPercent == 50 && LineWeight::kMaxPercent == 400, "the line weight is 100 percent, within 50 to 400");
