@@ -192,6 +192,8 @@ FloatPic DecodeExrFile(const Bytes& b) {
         while (b[q]) c += static_cast<char>(b[q++]);
         ++q;
         if (Le32(b, q) != 2) { d.why = "channel is not FLOAT"; return d; }
+        // pixelType (4), pLinear (1), three reserved bytes that must be zero, xSampling and ySampling (both 1: no subsampling)
+        if (b[q + 4] != 0 || b[q + 5] != 0 || b[q + 6] != 0 || b[q + 7] != 0 || Le32(b, q + 8) != 1 || Le32(b, q + 12) != 1) { d.why = "channel reserved bytes or sampling"; return d; }
         q += 16;
         names.push_back(c);
       }
@@ -511,6 +513,20 @@ D8_EXTRA_TEST(Sq17OutscapeExportSavesPngJpegTgaAndExr) {
     for (size_t i = 0; same && i < big.size(); ++i) same = p.rgb[i] == codeOf[static_cast<size_t>(std::lround(big[i] * 4.0f))];
     Chk(same, "PNG: all 72000 values survive the stored blocks");
     Chk(got.size() > 72000, "PNG: more than one stored block is used");
+  }
+  // TGA sides above 255 need the high byte of the 16-bit width and height
+  {
+    static const unsigned char codeOf[5] = {0, 137, 188, 225, 255};
+    for (const auto& sz : {std::make_pair(300, 2), std::make_pair(2, 300), std::make_pair(257, 3)}) {
+      std::vector<float> pic(static_cast<size_t>(sz.first) * sz.second * 3);
+      for (size_t i = 0; i < pic.size(); ++i) pic[i] = static_cast<float>((i * 7 + i / 5) % 5) * 0.25f;
+      const std::string path = (dir / "wide.tga").string();
+      Chk(app::SaveImageAs(path, app::ImageFileFormat::Tga, sz.first, sz.second, pic, 90, err) && ReadAll(path, &got), "TGA: a " + std::to_string(sz.first) + " x " + std::to_string(sz.second) + " picture is saved");
+      const Pic p = DecodeTgaFile(got);
+      bool same = p.why.empty() && p.w == sz.first && p.h == sz.second && p.rgb.size() == pic.size();
+      for (size_t i = 0; same && i < pic.size(); ++i) same = p.rgb[i] == codeOf[static_cast<size_t>(std::lround(pic[i] * 4.0f))];
+      Chk(same, "TGA: " + std::to_string(sz.first) + " x " + std::to_string(sz.second) + " is read back with its size and pixels (" + p.why + ")");
+    }
   }
   // ---- TGA
   {

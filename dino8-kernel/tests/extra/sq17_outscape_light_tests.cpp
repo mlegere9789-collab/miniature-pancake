@@ -108,6 +108,28 @@ D8_EXTRA_TEST(Sq17OutscapeSunIsOneParallelLightFromTheSunModel) {
   Chk(Near(std::hypot(first.x, first.y), h / std::tan((90.0 - 40.0 + 23.44) * kDeg), 0.03), "the noon shadow of a 3 m pole is 0.895 m long (73.44 degree sun)");
   Chk(first.y > 0.0, "the noon shadow of a pole falls toward the north (+y)");
 
+  // shadows of the morning and afternoon sun: offset = -(h / tan E) * the horizontal unit vector toward the sun, in both horizontal components
+  for (const os::Pt3& sun : {dm, da}) {
+    const double hz = std::hypot(sun.x, sun.y), E = std::asin(sun.z);
+    for (int i = 0; i < 5; ++i) {
+      os::Pt3 sh2;
+      const bool ok2 = os::ShadowOnGroundPlane(poles[i], sun, &sh2);
+      const double len = h / std::tan(E);
+      Chk(ok2 && Near(sh2.x - poles[i].x, -len * sun.x / hz, 1e-9) && Near(sh2.y - poles[i].y, -len * sun.y / hz, 1e-9),
+          "pole " + std::to_string(i) + ": the shadow lies opposite the sun in both horizontal components");
+    }
+  }
+  // daylight saving: with the clock one hour ahead the same instant is read an hour later, so 13:02 with daylight saving is the sun of 12:02 without
+  {
+    os::SunSetting dst = noon;
+    dst.clockHours = 13.03;
+    dst.daylightSaving = true;
+    const os::Pt3 dd = os::SunDirection(dst);
+    Chk(Near(dd.x, d.x, 1e-12) && Near(dd.y, d.y, 1e-12) && Near(dd.z, d.z, 1e-12), "13:02 on daylight saving time is the sun of 12:02 on standard time");
+    dst.daylightSaving = false;
+    Chk(std::fabs(os::SunDirection(dst).z - d.z) > 0.001 || std::fabs(os::SunDirection(dst).x - d.x) > 0.05, "without daylight saving the clock 13:02 is a different sun");
+  }
+
   // night: midnight at 40 N in June has the sun at about -26.6 degrees
   os::SunSetting night = noon;
   night.clockHours = 0.0;
