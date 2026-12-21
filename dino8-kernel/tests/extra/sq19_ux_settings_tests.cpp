@@ -181,19 +181,26 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   doc.Load("keep", "same");
   std::vector<Contents> states;   // states[k] is the document after k edits, copied by hand
   states.push_back(doc.Contents());
+  std::vector<DeltaDocument::EditCost> costs;
   auto edit = [&](const std::string& label, const std::vector<DeltaDocument::Change>& changes) {
-    doc.Apply(label, changes);
+    costs.push_back(doc.Apply(label, changes));
     states.push_back(doc.Contents());
   };
   edit("e1", {{"a", std::string("1")}, {"b", std::string("2")}});
   edit("e2", {{"a", std::string("5")}, {"c", std::string("3")}});
   edit("e3", {{"b", std::nullopt}, {"base", std::string("changed")}});
   edit("e4", {{"a", std::string("7")}, {"d", std::string("4")}, {"c", std::nullopt}});
+  // The cost of an edit is the number of keys that really changed and, for each, key size + old value size + new value size (0 for an entry that did not exist or is
+  // removed): e1 = (1 + 0 + 1) + (1 + 0 + 1) = 4; e2 = (1 + 1 + 1) + (1 + 0 + 1) = 5; e3 = (1 + 1 + 0) + (4 + 6 + 7) = 19; e4 = (1 + 1 + 1) + (1 + 0 + 1) + (1 + 1 + 0) = 7.
+  Chk(costs[0].entries == 2 && costs[0].bytes == 4 && costs[1].entries == 2 && costs[1].bytes == 5 && costs[2].entries == 2 && costs[2].bytes == 19 && costs[3].entries == 3 && costs[3].bytes == 7,
+      "the four edits cost 2/4, 2/5, 2/19 and 3/7 entries and bytes");
+  Chk(doc.HistoryBytes() == 35, "the history holds 4 + 5 + 19 + 7 = 35 bytes");
   // By hand: after e4 the document is a=7, base=changed, d=4, keep=same (b and c are gone).
   Chk(states[4] == Contents({{"a", "7"}, {"base", "changed"}, {"d", "4"}, {"keep", "same"}}), "the document after four edits is as worked out by hand");
   Chk(states[0] == Contents({{"base", "loaded"}, {"keep", "same"}}) && states[1].size() == 4 && states[2].size() == 5 && states[3].size() == 4, "the other states have 2, 4, 5 and 4 entries");
   Chk(doc.UndoDepth() == 4 && doc.RedoDepth() == 0, "four edits in the list");
   const std::uint64_t bytes = doc.HistoryBytes();
+  Chk(bytes == 35 && doc.LastUndoLabel() == "e4", "the newest edit is e4");
 
   // Jump about the list: every state comes back exactly, in one call, with the list unchanged.
   for (size_t k : {1, 3, 0, 4, 2, 2, 4, 0, 1}) {
@@ -217,4 +224,22 @@ D8_EXTRA_TEST(Sq19UxRestoreAnyStateFromTheHistoryList) {
   with_z["z"] = "9";
   Chk(doc.RestoreToDepth(0) && doc.Contents() == states[0], "state 0 is the document as loaded");
   Chk(doc.RestoreToDepth(3) && doc.Contents() == with_z, "and state 3 is state 2 plus z");
+
+  // What an edit records. A key named twice in one edit ends with its last value; an edit that leaves every key as it was is not recorded.
+  DeltaDocument d2;
+  d2.Load("k", "v");
+  DeltaDocument::EditCost c = d2.Apply("dup", {{"z", std::string("1")}, {"z", std::string("2")}});
+  Chk(c.entries == 1 && c.bytes == 2 && d2.Contents().at("z") == "2" && d2.UndoDepth() == 1 && d2.LastUndoLabel() == "dup", "z named twice ends as 2: one entry of 1 + 0 + 1 = 2 bytes, recorded as dup");
+  Chk(d2.RestoreToDepth(0) && d2.Contents().count("z") == 0 && d2.Contents().at("k") == "v", "restoring state 0 removes z again and keeps the loaded k");
+  c = d2.Apply("back", {{"k", std::string("x")}, {"k", std::string("v")}});
+  Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0 && d2.RedoDepth() == 1, "k changed and changed back is no change: cost 0, no entry, the redo entry stays");
+  c = d2.Apply("same", {{"k", std::string("v")}});
+  Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0, "setting k to the value it has is no change");
+  c = d2.Apply("pair", {{"m", std::string("1")}, {"n", std::string("2")}, {"n", std::string("3")}});
+  Chk(c.entries == 2 && c.bytes == 4 && d2.Contents().at("m") == "1" && d2.Contents().at("n") == "3" && d2.UndoDepth() == 1, "m, then n twice: m stays 1 and n ends 3, two entries of 2 bytes each");
+  d2.RestoreToDepth(0);
+  c = d2.Apply("gone", {{"q", std::string("1")}, {"q", std::nullopt}});
+  Chk(c.entries == 0 && c.bytes == 0 && d2.UndoDepth() == 0 && d2.Contents().count("q") == 0, "q added and removed again in one edit is no change");
+  c = d2.Apply("swap", {{"k", std::nullopt}, {"k", std::string("w")}});
+  Chk(c.entries == 1 && c.bytes == 3 && d2.Contents().at("k") == "w" && d2.UndoDepth() == 1 && d2.RedoDepth() == 0, "k removed and set to w in one edit: one entry of 1 + 1 + 1 = 3 bytes, and a recorded edit ends the redo chain");
 }
