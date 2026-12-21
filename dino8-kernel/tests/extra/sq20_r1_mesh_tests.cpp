@@ -104,14 +104,14 @@ D8_EXTRA_TEST(Sq20R1ShortestPathChecksBothVertexIndices) {
 // D8-BLENDER-SPLIT-0133 (Recalculate Normals): a closed piece is judged as one piece even when the face numbering makes the walk over the shared edges go from a
 // higher-numbered face to a lower-numbered neighbour that has not been met yet, and a piece that does not contain the origin is judged by its true signed volume
 // (a lone face of such a piece would be judged by the pyramid it makes with the origin, which has the wrong sign for the faces that look at the origin).
-// Box [20,30]^3 (volume 1000, centre (25,25,25)), faces listed bottom, top, front, right, back, left (numbers 0..5): the bottom touches only the four sides, so the
-// top (1) is reached from a side (2..5) that has a larger number. Outward windings (seen from outside): bottom z = 20 (0,3,2,1), top z = 30 (4,5,6,7), front y = 20
+// Box [20,30]^3 (volume 1000, centre (25,25,25)), faces listed top, bottom, front, right, back, left (numbers 0..5): the top touches only the four sides, so the
+// bottom (1), whose outward normal (0,0,-1) looks toward the origin, is reached from a side (2..5) that has a larger number. Outward windings (seen from outside): bottom z = 20 (0,3,2,1), top z = 30 (4,5,6,7), front y = 20
 // (0,1,5,4), right x = 30 (1,2,6,5), back y = 30 (2,3,7,6), left x = 20 (3,0,4,7); each normal is checked by hand: front (1,0,0) x (0,0,1) = (0,-1,0), top (1,0,0) x (0,1,0) =
 // (0,0,1). The expectations below are computed here by the divergence theorem: volume = 1/3 sum (point on face . area vector), area vector of a quad = 1/2 (v2 - v0) x (v3 - v1),
-// and a face looks outward when its area vector has a positive dot product with (face centre - box centre). Top, front and left are listed reversed.
+// and a face looks outward when its area vector has a positive dot product with (face centre - box centre). Bottom, front and left are listed reversed.
 D8_EXTRA_TEST(Sq20R1RecalculateNormalsJudgesAFarAwayBoxWithShuffledFacesAsOnePiece) {
   const std::vector<std::vector<double>> v = {{20, 20, 20}, {30, 20, 20}, {30, 30, 20}, {20, 30, 20}, {20, 20, 30}, {30, 20, 30}, {30, 30, 30}, {20, 30, 30}};
-  const std::vector<std::vector<int>> good = {{0, 3, 2, 1}, {4, 5, 6, 7}, {0, 1, 5, 4}, {1, 2, 6, 5}, {2, 3, 7, 6}, {3, 0, 4, 7}};
+  const std::vector<std::vector<int>> good = {{4, 5, 6, 7}, {0, 3, 2, 1}, {0, 1, 5, 4}, {1, 2, 6, 5}, {2, 3, 7, 6}, {3, 0, 4, 7}};
   std::vector<std::vector<int>> bad = good;
   for (int f : {1, 2, 5}) std::reverse(bad[static_cast<size_t>(f)].begin(), bad[static_cast<size_t>(f)].end());
   struct Result { double volume; bool all_out; bool all_in; };
@@ -138,7 +138,7 @@ D8_EXTRA_TEST(Sq20R1RecalculateNormalsJudgesAFarAwayBoxWithShuffledFacesAsOnePie
   };
   const Result in0 = measure(Build20(v, good)), in1 = measure(Build20(v, bad));
   d8test::Check(std::abs(in0.volume - 1000.0) < 1e-6 && in0.all_out, "fixture: the outward box has volume +1000 and every face looks out");
-  d8test::Check(!in1.all_out && !in1.all_in, "fixture: with top, front and left reversed some faces look out and some look in");
+  d8test::Check(!in1.all_out && !in1.all_in, "fixture: with bottom, front and left reversed some faces look out and some look in");
   const Result o = measure(RecalculateNormals(Build20(v, bad), false));
   d8test::Check(o.all_out && std::abs(o.volume - 1000.0) < 1e-6, "outside: all six faces of the far away box look out and the volume is +1000");
   const Result i = measure(RecalculateNormals(Build20(v, bad), true));
