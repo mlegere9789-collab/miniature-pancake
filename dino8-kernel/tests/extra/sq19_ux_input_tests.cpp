@@ -310,6 +310,12 @@ D8_EXTRA_TEST(Sq19UxParallelGuideThroughTheCursor) {
   // The direction is a unit vector for a long edge too: (0,0)-(300,400) gives (0.6, 0.8).
   g = ParallelGuide(0, 0, 300, 400, 0, 0);
   Chk(g && Near(g->dir_x, 0.6) && Near(g->dir_y, 0.8) && g->on_line && Near(g->t, 0.0), "a long edge still gives the unit direction (0.6, 0.8)");
+  // A very short edge still gives a guide: (0,0)-(1e-6,0), cursor (0.5e-6, 2): direction (1, 0), offset (1e-6 x 2 - 0) / 1e-6 = 2, t = 0.5. So does one of length 1:
+  // (0,0)-(0.6,0.8), cursor (0,1): offset (0.6 x 1 - 0.8 x 0) / 1 = 0.6, t = (0 x 0.6 + 1 x 0.8) / 1 = 0.8.
+  g = ParallelGuide(0, 0, 1e-6, 0, 0.5e-6, 2);
+  Chk(g && Near(g->dir_x, 1) && Near(g->dir_y, 0) && Near(g->offset, 2) && Near(g->t, 0.5) && !g->on_line, "an edge 1e-6 long still gives a guide: direction (1, 0), offset 2, t 0.5");
+  g = ParallelGuide(0, 0, 0.6, 0.8, 0, 1);
+  Chk(g && Near(g->dir_x, 0.6) && Near(g->dir_y, 0.8) && Near(g->offset, 0.6) && Near(g->t, 0.8), "an edge of length 1: offset 0.6, t 0.8");
   // Refusals.
   Chk(!ParallelGuide(1, 1, 1, 1, 5, 5), "an edge of zero length gives no guide");
   Chk(!ParallelGuide(kNaN, 0, 4, 0, 1, 1) && !ParallelGuide(0, kNaN, 4, 0, 1, 1) && !ParallelGuide(0, 0, kNaN, 0, 1, 1) && !ParallelGuide(0, 0, 4, kNaN, 1, 1) &&
