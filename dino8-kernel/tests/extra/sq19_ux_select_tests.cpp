@@ -63,6 +63,7 @@ D8_EXTRA_TEST(Sq19UxDeselectAllClearsOnlyTheSelection) {
   m.HidePermanently({5});
   m.HideObjects({6});
   m.SetCategoryFilter("Walls");
+  m.SetKindFilter(kAllKinds & ~KindBit(ObjectKind::Light));
   m.SetRevealHidden(true);
   SelectionSets sets;
   sets.StoreCurrent("keep", m);
@@ -73,6 +74,7 @@ D8_EXTRA_TEST(Sq19UxDeselectAllClearsOnlyTheSelection) {
   Chk(!m.IsVisible(5) && !m.IsVisible(6) && m.IsVisible(1) && m.IsVisible(3), "visibility is as it was: 5 hidden for good, 6 hidden for now");
   Chk(m.Indicator().active && m.Indicator().label == "Temporary Hide" && m.Indicator().hidden_count == 1, "the temporary hide indicator is still on, with 1 object");
   Chk(m.RevealHidden(), "the reveal setting is as it was");
+  Chk(m.KindFilter() == (kAllKinds & ~KindBit(ObjectKind::Light)), "the kind filter is as it was (every kind but lights)");
   Chk(sets.Members("keep") == std::vector<int>({1, 2, 3, 4}), "a stored selection set is not touched");
   m.SetRevealHidden(false);
   Chk(m.Pick({1, 3, 5}) == 1 && m.Selected() == std::set<int>({1}), "the Walls filter still holds: of 1, 3 and 5 only the wall is picked");
