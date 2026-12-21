@@ -146,6 +146,7 @@ D8_EXTRA_TEST(Sq19UxKeyboardEntryBeatsRunningSnaps) {
   Chk(KeyboardEntryFromText("keyboard_entry=keyboard\n", m) && m == KeyboardEntryMode::Keyboard, "keyboard reads back");
   Chk(KeyboardEntryFromText("keyboard_entry=snaps", m) && m == KeyboardEntryMode::Snaps, "snaps reads back");
   Chk(ParseKeyboardEntry("  KeyBoard ", m) && m == KeyboardEntryMode::Keyboard, "a name is read in any letter case with blanks around it");
+  Chk(ParseKeyboardEntry("SNAPS", m) && m == KeyboardEntryMode::Snaps && ParseKeyboardEntry("KEYBOARD", m) && m == KeyboardEntryMode::Keyboard, "SNAPS and KEYBOARD in capitals are read (the letters A and Z of the alphabet included)");
   for (const char* bad : {"", "keyboard_entry=\n", "keyboard_entry=mouse\n", "keyboard_entry=keyboard\nkeyboard_entry=snaps\n", "entry=keyboard\n", "keyboard_entry=keyboard\nx=1\n"}) {
     KeyboardEntryMode keep = KeyboardEntryMode::Snaps;
     Chk(!KeyboardEntryFromText(bad, keep) && keep == KeyboardEntryMode::Snaps, std::string("refused and unchanged: ") + (*bad ? bad : "empty text"));
@@ -194,6 +195,8 @@ D8_EXTRA_TEST(Sq19UxCombineZoomAndPanInUndo) {
   Chk(log.Record(ChangeKind::Pan, "pan"), "a pan after that zoom joins it");
   Chk(!log.Record(ChangeKind::Edit, "rotate") && !log.Record(ChangeKind::Edit, "scale"), "edits never join each other");
   Chk(log.UndoSteps().size() == 5, "steps: view(3), move, view(2), rotate, scale");
+  Chk(log.UndoSteps()[1].label == "move" && log.UndoSteps()[1].kind == ChangeKind::Edit && log.UndoSteps()[2].label == "pan" && log.UndoSteps()[2].kind == ChangeKind::Zoom &&
+          log.UndoSteps()[3].label == "rotate" && log.UndoSteps()[4].label == "scale", "the steps carry the labels move, pan (the newest of the joined zoom and pan), rotate and scale");
   Chk(log.UndoSteps()[1].count == 1 && log.UndoSteps()[2].count == 2 && log.UndoSteps()[3].count == 1 && log.UndoSteps()[4].count == 1, "counts 1, 2, 1, 1 after the first step");
   Chk(log.Undo() == 1 && log.Undo() == 1, "undo takes back the last two edits one at a time");
   Chk(log.Undo() == 2, "the next undo takes back the combined zoom and pan (2 changes) in one step");
@@ -297,6 +300,8 @@ D8_EXTRA_TEST(Sq19UxParallelGuideThroughTheCursor) {
   Chk(g && g->on_line && !g->alongside_edge && Near(g->t, 1.75), "cursor on the line beyond the end: on the line, t 1.75, not alongside");
   g = ParallelGuide(0, 0, 4, 0, 2, 1e-13);
   Chk(g && g->on_line, "1e-13 from the line still counts as on it");
+  g = ParallelGuide(0, 0, 4, 0, 2, 1e-12);
+  Chk(g && g->on_line, "exactly 1e-12 from the line still counts as on it (the limit is included)");
   g = ParallelGuide(0, 0, 4, 0, 2, 1e-11);
   Chk(g && !g->on_line && Near(g->distance, 1e-11, 1e-20), "1e-11 from the line does not");
   // Far from the origin the 3-4-5 case still gives -1.4 (the numbers are taken relative to the edge start).
@@ -459,6 +464,8 @@ D8_EXTRA_TEST(Sq19UxViewDepthIsTheLowestVisibleLimit) {
   const ViewRange odd = [] { ViewRange v; v.top = 0.1; v.cut = 0.07; v.bottom = 1e-7; v.depth = -1.5; return v; }();
   const auto back = ViewRange::FromText(odd.ToText());
   Chk(back && back->top == 0.1 && back->cut == 0.07 && back->bottom == 1e-7 && back->depth == -1.5, "the saved text reads back to exactly the same four numbers");
+  const auto spaced = ViewRange::FromText("view_range= 3 , 1.2 ,0, -1.5 \n");
+  Chk(spaced && spaced->top == 3.0 && spaced->cut == 1.2 && spaced->bottom == 0.0 && spaced->depth == -1.5, "blanks around the four numbers are ignored");
   const auto lit = ViewRange::FromText("view_range=3,1.2,0,-1.5\n");
   Chk(lit && lit->top == 3.0 && lit->cut == 1.2 && lit->bottom == 0.0 && lit->depth == -1.5, "a literal text reads as top 3, cut 1.2, bottom 0, depth -1.5");
   Chk(odd.ToText().rfind("view_range=", 0) == 0 && odd.ToText().back() == '\n', "the saved line starts with view_range= and ends with a line break");
