@@ -332,7 +332,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0417IsClosed) {
 // D8-AUTOCAD-LISP-0404: "vlax-curve-getClosestPointTo, taking a curve object and a given point, that returns the point in WCS on the curve closest to the
 // given WCS point, or nil."
 // Clauses: the nearest point of the curve to the given point (inside the curve's range; beyond an end it is that end point); a point on the curve is
-// its own closest point; a non-curve gives nil; a non-list point, a non-object and wrong counts are refused.
+// its own closest point; the optional extend flag is accepted (extending the curve itself is the open row D8-AUTOCAD-SPLIT-8601); a non-curve gives nil; a non-list point, a non-object and wrong counts are refused.
 // Oracle (projection): line (3t, 4t): the closest point to (5,0,0) is t = (3*5)/25 = 0.6, i.e. (1.8, 2.4, 0); to (-5,0,0) the projection is behind the start,
 // so the start (0,0,0); to (9,12,0) beyond the end, (6,8,0). Circle: the nearest point to (30,20,0) is (23,20,0); to (20,10,0) it is (20,17,0).
 D8_EXTRA_TEST(Sq16ScriptLisp0404GetClosestPointTo) {
@@ -342,6 +342,8 @@ D8_EXTRA_TEST(Sq16ScriptLisp0404GetClosestPointTo) {
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(-5.0 0.0 0.0))", 0, 0, 0);
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(9.0 12.0 0.0))", 6, 8, 0);
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(3.0 4.0 0.0))", 3, 4, 0);
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(5.0 0.0 0.0) nil)", 1.8, 2.4, 0);   // the optional extend flag is accepted
+  ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ln '(5.0 0.0 0.0) T)", 1.8, 2.4, 0);    // (a projection inside the curve does not need the extension)
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ci '(30.0 20.0 0.0))", 23, 20, 0);
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo ci '(20.0 10.0 0.0))", 20, 17, 0);
   ExpectP3(r.in, row, "(vlax-curve-getClosestPointTo l2 '(4.0 3.0 0.0))", 2, 4, 0);
