@@ -71,6 +71,10 @@ D8_EXTRA_TEST(Sq16ScriptLisp0125AtomsFamily) {
   ExpectPrinted(in, row, "(atoms-family 1 '())", "nil");
   ExpectPrinted(in, row, "(atoms-family 1 nil)", "nil");
   ExpectPrinted(in, row, "(atoms-family 1 '(\"PI\"))", "(\"PI\")");
+  // The special forms are defined symbols too.
+  ExpectPrinted(in, row, "(atoms-family 1 '(\"QUOTE\" \"FUNCTION\" \"SETQ\" \"IF\" \"PROGN\" \"AND\" \"OR\" \"COND\" \"WHILE\" \"REPEAT\" \"FOREACH\" \"VLAX-FOR\" \"LAMBDA\" \"DEFUN\"))",
+                "(\"QUOTE\" \"FUNCTION\" \"SETQ\" \"IF\" \"PROGN\" \"AND\" \"OR\" \"COND\" \"WHILE\" \"REPEAT\" \"FOREACH\" \"VLAX-FOR\" \"LAMBDA\" \"DEFUN\")");
+  ExpectT(in, row, "(and (member \"SETQ\" (atoms-family 1)) (member 'cond (atoms-family 0)) (member \"VLAX-FOR\" (atoms-family 1)) T)");
   // Without a name list: every defined symbol; strings in upper case for format 1, symbols for format 0.
   ExpectT(in, row, "(and (member \"MYVAR99\" (atoms-family 1)) (member \"MYFN99\" (atoms-family 1)) (member \"CAR\" (atoms-family 1)) T)");
   ExpectT(in, row, "(and (member 'myvar99 (atoms-family 0)) (member 'car (atoms-family 0)) T)");

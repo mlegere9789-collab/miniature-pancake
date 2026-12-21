@@ -112,6 +112,8 @@ D8_EXTRA_TEST(Sq16ScriptLisp0138Cond) {
   ExpectInt(in, row, "(cond ((setq n (1+ n))))", 1);
   ExpectInt(in, row, "n", 1);
   ExpectError(in, row, "(cond ((car 3) 1))");                      // an error in a test is not swallowed
+  ExpectError(in, row, "(cond 5)");                                // a clause must be a list
+  ExpectError(in, row, "(cond \"a\")");
 }
 
 // D8-AUTOCAD-LISP-0254: "progn, which evaluates its expressions sequentially and yields the last one's value, so that multiple expressions can occupy a
@@ -173,6 +175,8 @@ D8_EXTRA_TEST(Sq16ScriptLisp0257Quote) {
   ExpectPrinted(in, row, "(car (quote (x y z)))", "X");
   ExpectNil(in, row, "'nil");
   ExpectNil(in, row, "'()");
+  ExpectError(in, row, "(quote)");                     // exactly one argument
+  ExpectError(in, row, "(quote a b)");
   ExpectT(in, row, "(equal '(a b) (quote (a b)))");
   ExpectT(in, row, "(equal 'a (quote a))");
   ExpectNil(in, row, "(equal 'a 'b)");
@@ -266,6 +270,7 @@ D8_EXTRA_TEST(Sq16ScriptLisp0375While) {
   Run(in, "(setq c 3)");
   ExpectNil(in, row, "(while (> (setq c (1- c)) 0))");
   ExpectInt(in, row, "c", 0);
+  ExpectError(in, row, "(while)");                                  // a test is required
   // An error stops the loop where it happens.
   Run(in, "(setq x 0)");
   ExpectError(in, row, "(while (< x 5) (setq x (1+ x)) (if (= x 3) (car 9)))");
