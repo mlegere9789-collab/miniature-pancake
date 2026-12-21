@@ -134,7 +134,7 @@ std::vector<Pair> Objects() {
   o = Cat(o, {{0, "TABLESTYLE"}, {5, "1D"}, {330, "C"}, {100, "AcDbTableStyle"}, {3, "Standard"}, {40, "0.06"}, {41, "0.06"}, {70, "0"}, {71, "0"}, {280, "0"}});
   o = Cat(o, {{0, "VISUALSTYLE"}, {5, "1E"}, {330, "C"}, {100, "AcDbVisualStyle"}, {2, "Realistic"}, {70, "0"}, {90, "1"}, {40, "1"}, {71, "1"}});
   o = Cat(o, {{0, "XRECORD"}, {5, "1F"}, {330, "C"}, {100, "AcDbXrecord"}, {280, "1"}, {1, "note one"}, {1, "note two"}, {40, "3.75"}, {40, "-0.125"}, {70, "7"},
-              {90, "123456"}, {160, "5000000000"}, {290, "1"}, {290, "0"}, {310, "00FF7F"}, {330, "2F"}, {1071, "-5"}});
+              {90, "123456"}, {160, "5000000000"}, {160, "-1"}, {160, "9223372036854775807"}, {290, "1"}, {290, "0"}, {310, "00FF7F"}, {330, "2F"}, {1071, "-5"}});
   return o;
 }
 
@@ -220,6 +220,28 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
       Check(wrote && ok && names == std::vector<std::string>({"HEADER", "ENTITIES"}), binary ? "AC1009 binary: no OBJECTS section (o3)" : "AC1009 ascii: no OBJECTS section (o3)");
     }
   }
+  // o3b: the sections that only later releases have (CLASSES and OBJECTS from AC1012, THUMBNAILIMAGE from AC1015, ACDSDATA from AC1027).
+  {
+    const std::vector<Pair> acds = {{0, "ACDSSCHEMA"}, {90, "0"}};
+    const std::vector<Pair> classes = ClassPairs();
+    for (const char* version : {"AC1009", "AC1012", "AC1014", "AC1015", "AC1018", "AC1021", "AC1024", "AC1027", "AC1032"}) {
+      dxf::File f = FileOf(version, {{"CLASSES", classes}, {"ENTITIES", EntitiesForObjects()}, {"ACDSDATA", acds}});
+      f.sections.push_back(dxf::MakeThumbnailSection("abc"));
+      bool wrote = false;
+      const std::string bytes = Written(f, false, "rel_sections.dxf", &wrote);
+      bool ok = false;
+      const std::vector<Pair> all = Decode(bytes, false, false, ok);
+      std::vector<std::string> want = {"HEADER"};
+      const std::string v = version;
+      if (v >= "AC1012") want.push_back("CLASSES");
+      want.push_back("ENTITIES");
+      if (v >= "AC1027") want.push_back("ACDSDATA");
+      if (v >= "AC1015") want.push_back("THUMBNAILIMAGE");
+      Check(wrote && ok && SectionNames(all) == want, (v + ": the file keeps exactly the sections the release has (o3)").c_str());
+    }
+    Check(Refused(FileOf("AC9999", {{"ENTITIES", EntitiesForObjects()}}), false) && Refused(FileOf("", {{"ENTITIES", EntitiesForObjects()}}), false) && Refused(FileOf("ac1015", {{"ENTITIES", EntitiesForObjects()}}), true),
+          "an unknown release (AC9999, empty, lower case) is refused (o3)");
+  }
   // o4: standard types need no CLASS, application types do.
   {
     for (const char* type : {"DICTIONARY", "GROUP", "LAYOUT", "MATERIAL", "PLOTSETTINGS", "XRECORD", "VISUALSTYLE", "TABLESTYLE"}) {
@@ -249,6 +271,17 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
           "a dictionary entry owned by another object is refused (o5)");
     Check(Refused(FileOf("AC1015", {{"OBJECTS", {{0, "DICTIONARY"}, {5, "C"}, {330, "0"}, {0, "XRECORD"}, {5, "D"}}}}), false), "an object without owner is refused (o5)");
   }
+  // o5b: the container checks around the objects.
+  {
+    const std::vector<Pair> root = {{0, "DICTIONARY"}, {5, "C"}, {330, "0"}};
+    Check(Refused(FileOf("AC1015", {{"TABLES", {{0, "TABLE"}, {2, "BOGUS"}, {70, "0"}, {0, "ENDTAB"}}}, {"OBJECTS", root}}), false), "an unknown table name is refused (o5)");
+    Check(Refused(FileOf("AC1015", {{"TABLES", {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}}}, {"OBJECTS", root}}), false), "a table without ENDTAB is refused (o5)");
+    Check(!Refused(FileOf("AC1015", {{"TABLES", {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}, {0, "ENDTAB"}}}, {"OBJECTS", root}}), false), "the same table with ENDTAB is fine (o5)");
+    Check(Refused(FileOf("AC1015", {{"ENTITIES", {{0, "LINE"}, {5, "C"}, {8, "0"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "1"}, {21, "0"}, {31, "0"}}}, {"OBJECTS", root}}), false),
+          "a handle used by an entity and by an object is refused (o5)");
+    Check(!Refused(FileOf("AC1015", {{"ENTITIES", {{0, "LINE"}, {5, "2F"}, {8, "0"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "1"}, {21, "0"}, {31, "0"}}}, {"OBJECTS", root}}), false),
+          "a different handle is fine (o5)");
+  }
   // o6: wrong value types in both encodings.
   {
     auto bad = [&](int code, const char* value) {
@@ -267,6 +300,15 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
     Check(bad(290, "2") && good(290, "1") && good(290, "0"), "290 is a boolean (o6)");
     Check(bad(310, "ABC") && bad(310, "ZZ") && good(310, "ABCD"), "310 is hex pairs (o6)");
     Check(bad(160, "1.5") && good(160, "9223372036854775807"), "160 is an int64 (o6)");
+    {
+      auto chunk_file = [&](int bytes) {
+        std::string hex;
+        for (int i = 0; i < bytes; ++i) hex += "AB";
+        std::vector<Pair> o = {{0, "DICTIONARY"}, {5, "C"}, {330, "0"}, {0, "XRECORD"}, {5, "D"}, {330, "C"}, {310, hex}};
+        return FileOf("AC1015", {{"OBJECTS", o}});
+      };
+      Check(!Refused(chunk_file(255), true) && Refused(chunk_file(256), true) && !Refused(chunk_file(256), false), "a binary chunk holds at most 255 bytes, a 256 byte chunk is fine in ASCII (o6)");
+    }
   }
 }
 
@@ -374,6 +416,20 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
       const dxf::Section* bs = back.Find("ENTITIES");
       Check(bs && SamePairs(PairsOf(bs->groups), e), (std::string(version) + ": the read texts are the UTF-8 originals (c4)").c_str());
     }
+  }
+  // c6: a foreign ASCII file: LF line ends, padded codes, numbers padded with spaces, tabs and a stray CR; text values are kept as they are.
+  {
+    const std::string text = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n  0\nCIRCLE\n  8\n  L \n 40\n  2.5 \n 62\n\t7\t\n 70\n\r7\n"
+                             " 90\n 12 \n  0\nENDSEC\n  0\nEOF\n";
+    const std::string path = sq14d::TempPath("com_foreign.dxf");
+    sq14d::WriteBytes(path, text);
+    dxf::File back;
+    std::string err;
+    Check(dxf::Read(path, back, &err) == Result::Ok && back.version == "AC1015", "c6: the foreign file reads");
+    std::remove(path.c_str());
+    const dxf::Section* es = back.Find("ENTITIES");
+    const std::vector<Pair> want = {{0, "CIRCLE"}, {8, "  L "}, {40, "2.5"}, {62, "7"}, {70, "7"}, {90, "12"}};
+    Check(es && PairsOf(es->groups) == want, "c6: numbers lose their padding (spaces, tabs, a stray CR), the text keeps its spaces");
   }
   // c5: wrong values refused, nothing created.
   {
