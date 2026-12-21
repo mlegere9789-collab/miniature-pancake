@@ -179,21 +179,26 @@ D8_EXTRA_TEST(Sq15FormulaGlobalParametersFromGlobals) {
 // D8-REVIT-PARAM-0015 (CSV text and file, key columns, fallback; the family categories and the instance-parameter intent are split off): "Lookup tables keep type data in
 // external CSV files that a size-lookup function reads by key columns with a fallback value."
 // RFC 4180: the first line names the columns; a field in double quotes may hold a comma, a doubled quote is one quote, lines end with LF or CRLF, the last line may lack a
-// line end. Table pipes: Size,Series,Weight with rows 15,A,0.5 / 20,A,0.75 / 20,"B, heavy",0.9 / 25,A,1.0. Looking up Weight by Size 20 gives 0.75 (the first row), by Size
-// 20 and Series "B, heavy" gives 0.9, by 25 gives 1.0; Size 30 is not found and the fallback -1 is returned; 20.0000000001 matches (1e-9 relative), 20.001 does not; a
+// line end. Table pipes: Size,Series,Weight with rows 15,A,0.5 / 20,A,0.75 / 20,"B, heavy",0.9 / 25,"say ""hi""",1.25. Looking up Weight by Size 20 gives 0.75 (the first row), by Size
+// 20 and Series "B, heavy" gives 0.9, by 25 gives 1.25; Size 30 is not found and the fallback -1 is returned; 20.0000000001 matches (1e-9 relative), 20.001 does not; a
 // key of the wrong type does not match; unknown column or table, four keys on three columns, a row with the wrong field count and an unterminated quote are refused.
 D8_EXTRA_TEST(Sq15FormulaCsvLookupByKeyColumnsWithFallback) {
-  const std::string csv = "Size,Series,Weight\n15,A,0.5\r\n20,A,0.75\n20,\"B, heavy\",0.9\n25,\"say \"\"hi\"\"\",1.0";
+  const std::string csv = "Size,Series,Weight\n15,A,0.5\r\n20,A,0.75\n20,\"B, heavy\",0.9\n25,\"say \"\"hi\"\"\",1.25";
   LookupTable t;
   std::string err;
-  d8test::Check(LookupTable::ParseCsv(csv, t, err) && t.columns.size() == 3 && t.columns[2] == "Weight" && t.rows.size() == 4, "csv: header and four rows");
+  d8test::Check(LookupTable::ParseCsv(csv, t, err) && t.columns.size() == 3 && t.columns[0] == "Size" && t.columns[1] == "Series" && t.columns[2] == "Weight" && t.rows.size() == 4 && t.rows[3][2] == "1.25" && t.rows[0][0] == "15", "csv: header and four rows, the last cell of the text included");
+  LookupTable again = t;
+  d8test::Check(LookupTable::ParseCsv("p,q\n1,2\n", again, err) && again.columns.size() == 2 && again.rows.size() == 1 && again.rows[0][1] == "2", "csv: parsing into a used table replaces its content");
   d8test::Check(t.rows[2][1] == "B, heavy" && t.rows[3][1] == "say \"hi\"" && t.rows[1][2] == "0.75", "csv: quoted comma, doubled quote, CRLF line end");
   Tables tables;
   tables["pipes"] = t;
-  d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 15)", {}, &tables) == 0.5 && N("size_lookup(\"pipes\", \"Weight\", -1, 25)", {}, &tables) == 1.0, "lookup: by one key column, the first matching row");
+  d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 15)", {}, &tables) == 0.5 && N("size_lookup(\"pipes\", \"Weight\", -1, 25)", {}, &tables) == 1.25, "lookup: by one key column, the first matching row");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"B, heavy\")", {}, &tables) == 0.9 && N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"A\")", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 15, \"B, heavy\")", {}, &tables) == -1.0, "lookup: by two key columns");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 30)", {}, &tables) == -1.0 && N("size_lookup(\"pipes\", \"Weight\", 99.5, 30)", {}, &tables) == 99.5 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.0000000001)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.001)", {}, &tables) == -1.0, "lookup: fallback when no row matches, key tolerance 1e-9");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, \"20\")", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, \"20.0\")", {}, &tables) == -1.0 && N("size_lookup(\"pipes\", \"Weight\", -1, 20.0)", {}, &tables) == 0.75 && N("size_lookup(\"pipes\", \"Weight\", -1, 20, 7)", {}, &tables) == -1.0, "lookup: a text key matches the cell text exactly (\"20.0\" is not \"20\"), a number key matches numerically, a number never matches a text cell");
+  d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20.00001)", {}, &tables) == -1.0 && N("size_lookup(\"pipes\", \"Size\", -1, 20)", {}, &tables) == 20.0 && t.Lookup({Value::Num(15), Value::Txt("A"), Value::Num(0.5)}, "Weight").found && Evaluate("size_lookup(\"pipes\", \"Weight\", -1, 20)", {}, nullptr).error == "unknown table: pipes" && Evaluate("size_lookup(\"other\", \"Weight\", -1, 20)", {}, &tables).error == "unknown table: other" && Refused("size_lookup(\"pipes\", 5, -1, 20)", {}, &tables) && Refused("size_lookup(5, \"Weight\", -1, 20)", {}, &tables), "lookup: keys within 1e-9 relative only, the key column can be read back, as many keys as columns, messages, names must be texts");
+  LookupTable blank2;
+  d8test::Check(LookupTable::ParseCsv("k,v\n,empty\n0,zero\n1,\n", blank2, err) && !blank2.Lookup({Value::Num(0)}, "v").value.text.empty() && blank2.Lookup({Value::Num(0)}, "v").value.text == "zero" && blank2.Lookup({Value::Num(1)}, "v").value.kind == Value::Kind::Text && blank2.Lookup({Value::Num(1)}, "v").value.text.empty(), "lookup: an empty cell is text, never the number 0");
   d8test::Check(N("size_lookup(\"pipes\", \"Weight\", -1, 20, \"b, HEAVY\")", {}, &tables) == -1.0 && !t.Lookup({}, "Weight").ok && t.Lookup({Value::Num(20)}, "Weight").found && !t.Lookup({Value::Bool(true)}, "Weight").found, "lookup: text keys are case sensitive, an empty key list is refused, a boolean key matches nothing");
   const LookupTable::Hit h = t.Lookup({Value::Num(25), Value::Txt("say \"hi\"")}, "Series");
   d8test::Check(h.ok && h.found && h.value.kind == Value::Kind::Text && h.value.text == "say \"hi\"", "lookup: a text cell comes back as text");
