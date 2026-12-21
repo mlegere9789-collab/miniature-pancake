@@ -1,7 +1,8 @@
 {
  "tool": "mutgate 1.1",
  "tests": [
-  "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch"
+  "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
+  "extra::Sq17SlabEdgeSideFarAndNear"
  ],
  "control": null,
  "lines": [
@@ -10,7 +11,7 @@
  "files": [
   "dino8-kernel/src/sq17_bim_arch.cpp"
  ],
- "commit": "fe0f2643cff36b54e39c4670e9e9bfb020bd863c",
+ "commit": "0cc8e99e8d31d43f469aa17687de6cfa44f5f888",
  "seed": "1",
  "executed_line_count": 31,
  "candidate_mutants": 72,
@@ -23,34 +24,25 @@
    "matched_tests": [
     "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch"
    ]
+  },
+  "extra::Sq17SlabEdgeSideFarAndNear": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SlabEdgeSideFarAndNear"
+   ]
   }
  },
  "mutants_tried": 41,
- "killed": 38,
- "survived": 3,
+ "killed": 40,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9268,
+ "kill_rate": 0.9756,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 103,
-   "function": "dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)",
-   "original": "  const double dx = eb.x - ea.x, dy = eb.y - ea.y;",
-   "mutated": "  const double dx = eb.x - ea.x, dy = eb.y + ea.y;",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-   "line": 104,
-   "function": "dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)",
-   "original": "  const double side = dx * (inside.y - ea.y) - dy * (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
-   "mutated": "  const double side = dx * (inside.y - ea.y) - dy / (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
    "line": 117,
@@ -319,12 +311,36 @@
    "line": 103,
    "function": "dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)",
    "original": "  const double dx = eb.x - ea.x, dy = eb.y - ea.y;",
+   "mutated": "  const double dx = eb.x - ea.x, dy = eb.y + ea.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: slab edge side: an interior point (12,9) far along the inclined edge is on its left, the slab rises there to 3.4595",
+   "killed_by": "extra::Sq17SlabEdgeSideFarAndNear"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 103,
+   "function": "dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)",
+   "original": "  const double dx = eb.x - ea.x, dy = eb.y - ea.y;",
    "mutated": "  const double dx = eb.x + ea.x, dy = eb.y - ea.y;",
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the slab rises towards the interior whichever way the edge runs",
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+   "line": 104,
+   "function": "dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)",
+   "original": "  const double side = dx * (inside.y - ea.y) - dy * (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
+   "mutated": "  const double side = dx * (inside.y - ea.y) - dy / (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: slab edge side: an interior point (6,2) near the start of the edge but on its right, the slab rises there to 3.3217",
+   "killed_by": "extra::Sq17SlabEdgeSideFarAndNear"
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -532,8 +548,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 11,
-   "survived": 2,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -584,8 +600,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_arch.cpp :: dino8::kernel::sq17::SlopeFromEdgeAngle(dino8::kernel::sq17::P2, dino8::kernel::sq17::P2, double, double, dino8::kernel::sq17::P2)": {
-   "killed": 8,
-   "survived": 2,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_arch.cpp :: dino8::kernel::sq17::PolygonPlanArea(std::vector<dino8::kernel::sq17::P2, std::allocator<dino8::kernel::sq17::P2> > const&)": {
@@ -600,10 +616,10 @@
   }
  },
  "seconds": {
-  "wall_total": 78.7,
-  "per_mutant_wall": 1.9,
-  "per_mutant_worker_mean": 1.9,
-  "build_mean": 1.9,
+  "wall_total": 57.0,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -620,13 +636,13 @@
    "desc": "180.0 -> 360.0",
    "original": "double SlopePlane::AngleDeg() const { return std::atan(Gradient()) * 180.0 / kPi; }",
    "mutated": "double SlopePlane::AngleDeg() const { return std::atan(Gradient()) * 360.0 / kPi; }",
-   "build_seconds": 2.08,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 2.11
+   "seconds": 1.19
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -636,13 +652,13 @@
    "desc": "insert unary minus before 180.0",
    "original": "double SlopePlane::AngleDeg() const { return std::atan(Gradient()) * 180.0 / kPi; }",
    "mutated": "double SlopePlane::AngleDeg() const { return std::atan(Gradient()) * -180.0 / kPi; }",
-   "build_seconds": 1.86,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 1.16
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -652,13 +668,13 @@
    "desc": "1.0 -> 0.0",
    "original": "double SlopePlane::AreaFactor() const { return std::sqrt(1.0 + a * a + b * b); }",
    "mutated": "double SlopePlane::AreaFactor() const { return std::sqrt(0.0 + a * a + b * b); }",
-   "build_seconds": 1.75,
+   "build_seconds": 1.21,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
-   "test_seconds": 0.02,
-   "seconds": 1.78
+   "test_seconds": 0.01,
+   "seconds": 1.22
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -668,13 +684,13 @@
    "desc": "+ -> -",
    "original": "double SlopePlane::AreaFactor() const { return std::sqrt(1.0 + a * a + b * b); }",
    "mutated": "double SlopePlane::AreaFactor() const { return std::sqrt(1.0 - a * a + b * b); }",
-   "build_seconds": 1.96,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab pitch: a 30 degree plane inclined in both directions has area factor 1/cos30 = 1.1547 whichever way the outline winds",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -684,13 +700,13 @@
    "desc": "- -> +",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, len = std::hypot(dx, dy);",
    "mutated": "  const double dx = b.x + a.x, dy = b.y - a.y, len = std::hypot(dx, dy);",
-   "build_seconds": 1.8,
+   "build_seconds": 1.22,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: from the top edge the slab rises towards the bottom",
    "test_seconds": 0.01,
-   "seconds": 1.82
+   "seconds": 1.24
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -700,13 +716,13 @@
    "desc": "- -> +",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, len = std::hypot(dx, dy);",
    "mutated": "  const double dx = b.x - a.x, dy = b.y + a.y, len = std::hypot(dx, dy);",
-   "build_seconds": 1.6,
+   "build_seconds": 1.29,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: from the top edge the slab rises towards the bottom",
-   "test_seconds": 0.01,
-   "seconds": 1.62
+   "test_seconds": 0.02,
+   "seconds": 1.47
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -716,13 +732,13 @@
    "desc": "> -> <",
    "original": "  if (!(len > 0.0)) { p.error = \"the axis has no length\"; return p; }",
    "mutated": "  if (!(len < 0.0)) { p.error = \"the axis has no length\"; return p; }",
-   "build_seconds": 1.83,
+   "build_seconds": 1.68,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.85
+   "seconds": 1.7
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -732,13 +748,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(len > 0.0)) { p.error = \"the axis has no length\"; return p; }",
    "mutated": "  if (!(len > 1.0)) { p.error = \"the axis has no length\"; return p; }",
-   "build_seconds": 1.88,
+   "build_seconds": 1.55,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: an interior point very close to the edge (0.25 m) still decides the side",
    "test_seconds": 0.01,
-   "seconds": 1.91
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -748,13 +764,13 @@
    "desc": "< -> <=",
    "original": "  if (!(std::fabs(pitch_deg) < 90.0)) { p.error = \"the pitch must be below 90 degrees\"; return p; }",
    "mutated": "  if (!(std::fabs(pitch_deg) <= 90.0)) { p.error = \"the pitch must be below 90 degrees\"; return p; }",
-   "build_seconds": 1.95,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab slope: a zero-length axis, a pitch of 90 degrees or more, or an interior point on the edge line is refused",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -764,13 +780,13 @@
    "desc": "90.0 -> 180.0",
    "original": "  if (!(std::fabs(pitch_deg) < 90.0)) { p.error = \"the pitch must be below 90 degrees\"; return p; }",
    "mutated": "  if (!(std::fabs(pitch_deg) < 180.0)) { p.error = \"the pitch must be below 90 degrees\"; return p; }",
-   "build_seconds": 1.92,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab slope: every refusal carries a message",
-   "test_seconds": 0.02,
-   "seconds": 1.95
+   "test_seconds": 0.01,
+   "seconds": 1.57
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -780,13 +796,13 @@
    "desc": "/ -> *",
    "original": "  const double nx = -dy / len, ny = dx / len, t = std::tan(Rad(pitch_deg));",
    "mutated": "  const double nx = -dy * len, ny = dx / len, t = std::tan(Rad(pitch_deg));",
-   "build_seconds": 2.2,
+   "build_seconds": 1.48,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 45 degrees along a vertical edge rises 1 m per metre of run",
    "test_seconds": 0.01,
-   "seconds": 2.25
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -796,13 +812,13 @@
    "desc": "remove unary minus",
    "original": "  const double nx = -dy / len, ny = dx / len, t = std::tan(Rad(pitch_deg));",
    "mutated": "  const double nx = dy / len, ny = dx / len, t = std::tan(Rad(pitch_deg));",
-   "build_seconds": 2.27,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 45 degrees along a vertical edge rises 1 m per metre of run",
-   "test_seconds": 0.02,
-   "seconds": 2.3
+   "test_seconds": 0.01,
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -812,13 +828,13 @@
    "desc": "* -> /",
    "original": "  p.a = t * nx;",
    "mutated": "  p.a = t / nx;",
-   "build_seconds": 1.83,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
-   "test_seconds": 0.01,
-   "seconds": 1.85
+   "test_seconds": 0.0,
+   "seconds": 1.44
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -828,13 +844,13 @@
    "desc": "delete statement",
    "original": "  p.a = t * nx;",
    "mutated": "  ;",
-   "build_seconds": 2.09,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 45 degrees along a vertical edge rises 1 m per metre of run",
    "test_seconds": 0.01,
-   "seconds": 2.12
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -844,13 +860,13 @@
    "desc": "delete statement",
    "original": "  p.b = t * ny;",
    "mutated": "  ;",
-   "build_seconds": 1.91,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -860,13 +876,13 @@
    "desc": "* -> /",
    "original": "  p.b = t * ny;",
    "mutated": "  p.b = t / ny;",
-   "build_seconds": 1.75,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 45 degrees along a vertical edge rises 1 m per metre of run",
-   "test_seconds": 0.01,
-   "seconds": 1.8
+   "test_seconds": 0.02,
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -876,13 +892,13 @@
    "desc": "- -> +",
    "original": "  p.c = z0 - p.a * a.x - p.b * a.y;",
    "mutated": "  p.c = z0 + p.a * a.x - p.b * a.y;",
-   "build_seconds": 1.89,
+   "build_seconds": 1.4,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab axis pitch: an inclined axis (3,4,5) rises tan 30 per metre at right angles to it",
    "test_seconds": 0.01,
-   "seconds": 1.91
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -892,13 +908,13 @@
    "desc": "delete statement",
    "original": "  p.c = z0 - p.a * a.x - p.b * a.y;",
    "mutated": "  ;",
-   "build_seconds": 2.28,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 2.3
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -908,13 +924,13 @@
    "desc": "true -> false",
    "original": "  p.ok = true;",
    "mutated": "  p.ok = false;",
-   "build_seconds": 1.87,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 1.37
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -924,13 +940,13 @@
    "desc": "delete statement",
    "original": "  p.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 1.69,
+   "build_seconds": 1.33,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.72
+   "seconds": 1.36
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -940,13 +956,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return p;",
    "mutated": "  return {};",
-   "build_seconds": 1.88,
+   "build_seconds": 1.3,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.9
+   "seconds": 1.34
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -956,12 +972,13 @@
    "desc": "- -> +",
    "original": "  const double dx = eb.x - ea.x, dy = eb.y - ea.y;",
    "mutated": "  const double dx = eb.x - ea.x, dy = eb.y + ea.y;",
-   "build_seconds": 2.01,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.02
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq17SlabEdgeSideFarAndNear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: slab edge side: an interior point (12,9) far along the inclined edge is on its left, the slab rises there to 3.4595",
+   "test_seconds": 0.03,
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -971,13 +988,13 @@
    "desc": "- -> +",
    "original": "  const double dx = eb.x - ea.x, dy = eb.y - ea.y;",
    "mutated": "  const double dx = eb.x + ea.x, dy = eb.y - ea.y;",
-   "build_seconds": 1.81,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the slab rises towards the interior whichever way the edge runs",
    "test_seconds": 0.01,
-   "seconds": 1.84
+   "seconds": 1.48
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -987,12 +1004,13 @@
    "desc": "* -> /",
    "original": "  const double side = dx * (inside.y - ea.y) - dy * (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
    "mutated": "  const double side = dx * (inside.y - ea.y) - dy / (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
-   "build_seconds": 1.7,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq17SlabEdgeSideFarAndNear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: slab edge side: an interior point (6,2) near the start of the edge but on its right, the slab rises there to 3.3217",
    "test_seconds": 0.01,
-   "seconds": 1.72
+   "seconds": 1.18
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1002,13 +1020,13 @@
    "desc": "- -> +",
    "original": "  const double side = dx * (inside.y - ea.y) - dy * (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
    "mutated": "  const double side = dx * (inside.y - ea.y) + dy * (inside.x - ea.x);  // > 0: the interior is on the left of a -> b",
-   "build_seconds": 1.78,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 45 degrees along a vertical edge rises 1 m per metre of run",
    "test_seconds": 0.01,
-   "seconds": 1.8
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1018,13 +1036,13 @@
    "desc": "> -> <",
    "original": "  if (!(std::fabs(side) > 0.0)) {",
    "mutated": "  if (!(std::fabs(side) < 0.0)) {",
-   "build_seconds": 1.71,
+   "build_seconds": 1.46,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
-   "test_seconds": 0.02,
-   "seconds": 1.76
+   "test_seconds": 0.01,
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1034,13 +1052,13 @@
    "desc": "remove !",
    "original": "  if (!(std::fabs(side) > 0.0)) {",
    "mutated": "  if ((std::fabs(side) > 0.0)) {",
-   "build_seconds": 1.92,
+   "build_seconds": 1.29,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.95
+   "seconds": 1.31
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1050,13 +1068,13 @@
    "desc": "delete statement",
    "original": "    p.error = \"the interior point lies on the edge line\";",
    "mutated": "    ;",
-   "build_seconds": 1.71,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab slope: every refusal carries a message",
    "test_seconds": 0.01,
-   "seconds": 1.74
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1066,13 +1084,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return p;",
    "mutated": "    return {};",
-   "build_seconds": 1.9,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab slope: every refusal carries a message",
    "test_seconds": 0.01,
-   "seconds": 1.92
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1082,13 +1100,13 @@
    "desc": "> -> <",
    "original": "  return side > 0 ? SlopeFromAxisPitch(ea, eb, edge_height, angle_deg) : SlopeFromAxisPitch(eb, ea, edge_height, angle_deg);",
    "mutated": "  return side < 0 ? SlopeFromAxisPitch(ea, eb, edge_height, angle_deg) : SlopeFromAxisPitch(eb, ea, edge_height, angle_deg);",
-   "build_seconds": 1.79,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: 10 degrees over a 4 m run raises the far edge 0.7053 m, the edge itself stays at 3.0",
    "test_seconds": 0.01,
-   "seconds": 1.82
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1098,13 +1116,13 @@
    "desc": "0 -> 1",
    "original": "  return side > 0 ? SlopeFromAxisPitch(ea, eb, edge_height, angle_deg) : SlopeFromAxisPitch(eb, ea, edge_height, angle_deg);",
    "mutated": "  return side > 1 ? SlopeFromAxisPitch(ea, eb, edge_height, angle_deg) : SlopeFromAxisPitch(eb, ea, edge_height, angle_deg);",
-   "build_seconds": 1.87,
+   "build_seconds": 1.28,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: an interior point very close to the edge (0.25 m) still decides the side",
    "test_seconds": 0.01,
-   "seconds": 1.89
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1114,13 +1132,13 @@
    "desc": "0 -> 1",
    "original": "  double s = 0;",
    "mutated": "  double s = 1;",
-   "build_seconds": 1.82,
+   "build_seconds": 1.22,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 1.84
+   "seconds": 1.24
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1130,13 +1148,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < poly.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < poly.size(); ++i) {",
-   "build_seconds": 2.11,
+   "build_seconds": 1.31,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab pitch: a 30 degree plane inclined in both directions has area factor 1/cos30 = 1.1547 whichever way the outline winds",
    "test_seconds": 0.01,
-   "seconds": 2.14
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1146,13 +1164,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < poly.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i > poly.size(); ++i) {",
-   "build_seconds": 2.04,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
-   "test_seconds": 0.01,
-   "seconds": 2.08
+   "test_seconds": 0.02,
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1162,13 +1180,13 @@
    "desc": "1 -> 2",
    "original": "    const P2& b = poly[(i + 1) % poly.size()];",
    "mutated": "    const P2& b = poly[(i + 2) % poly.size()];",
-   "build_seconds": 1.66,
+   "build_seconds": 1.02,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 1.7
+   "seconds": 1.05
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1178,12 +1196,12 @@
    "desc": "insert unary minus before 1",
    "original": "    const P2& b = poly[(i + 1) % poly.size()];",
    "mutated": "    const P2& b = poly[(i + -1) % poly.size()];",
-   "build_seconds": 1.66,
+   "build_seconds": 1.14,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.68
+   "seconds": 1.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1193,13 +1211,13 @@
    "desc": "* -> /",
    "original": "    s += a.x * b.y - b.x * a.y;",
    "mutated": "    s += a.x / b.y - b.x * a.y;",
-   "build_seconds": 2.07,
+   "build_seconds": 1.33,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 2.09
+   "seconds": 1.36
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1209,13 +1227,13 @@
    "desc": "delete statement",
    "original": "    s += a.x * b.y - b.x * a.y;",
    "mutated": "    ;",
-   "build_seconds": 1.91,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1225,13 +1243,13 @@
    "desc": "2.0 -> 4.0",
    "original": "  return std::fabs(s) / 2.0;",
    "mutated": "  return std::fabs(s) / 4.0;",
-   "build_seconds": 1.73,
+   "build_seconds": 1.48,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 1.76
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1241,13 +1259,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  return std::fabs(s) / 2.0;",
    "mutated": "  return std::fabs(s) / -2.0;",
-   "build_seconds": 2.02,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 2.05
+   "seconds": 1.19
   },
   {
    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
@@ -1257,13 +1275,13 @@
    "desc": "* -> /",
    "original": "double PolygonSurfaceArea(const std::vector<P2>& poly, const SlopePlane& plane) { return PolygonPlanArea(poly) * plane.AreaFactor(); }",
    "mutated": "double PolygonSurfaceArea(const std::vector<P2>& poly, const SlopePlane& plane) { return PolygonPlanArea(poly) / plane.AreaFactor(); }",
-   "build_seconds": 2.04,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17SlabSlopeEdgeAngleAndAxisPitch",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: slab edge angle: the sloped slab surface is 24 / cos 10 = 24.3702 m2",
    "test_seconds": 0.01,
-   "seconds": 2.07
+   "seconds": 1.11
   }
  ]
 }

@@ -62,6 +62,19 @@ std::vector<std::pair<std::string, std::vector<std::string>>> PsetsOf(const std:
   }
   return out;
 }
+// True when no GlobalId (the first attribute of a rooted entity, 22 characters) occurs twice in the file.
+bool GlobalIdsUnique(const std::map<int, std::string>& ent) {
+  std::map<std::string, int> seen;
+  for (const auto& kv : ent) {
+    if (kv.second.rfind("IFC", 0) != 0) continue;
+    const size_t a = kv.second.find("('");
+    if (a == std::string::npos) continue;
+    const size_t b = kv.second.find('\'', a + 2);
+    if (b == std::string::npos || b - (a + 2) != 22) continue;
+    if (++seen[kv.second.substr(a + 2, 22)] > 1) return false;
+  }
+  return !seen.empty();
+}
 int CountPsets(const std::map<int, std::string>& ent) {
   int n = 0;
   for (const auto& kv : ent)
@@ -83,11 +96,11 @@ std::string Bool(const char* n, bool v) { return std::string("IFCPROPERTYSINGLEV
 // name the element already has and replace a property of the same name; (5) a class override gets none and a note; none are written when property sets are off; (6) the
 // search finds the elements with the asked values, an unclassified element never matches, filters combine with AND.
 // Worked file: W1 exterior load-bearing; W2 interior non-load-bearing; S1 load-bearing only; C1 exterior only; B1 nothing; W3 exterior with an own Pset_WallCommon holding FireRating;
-// W4 exterior false with an own IsExternal label; W5 exterior with class override IfcCovering (classification not written). Property sets in the file: W1, W2, S1, C1, W3, W4 = 6.
-// Search: load-bearing true {W1, S1}; exterior true {W1, C1, W3, W5}; both {W1}; exterior false {W2, W4}; load-bearing false {W2}; no filter all 8.
+// W4 exterior false with an own IsExternal label; W5 exterior with class override IfcCovering (classification not written); W6 exterior, not load-bearing, with an own Pset_Custom (so it has two sets). Property sets in the file: W1, W2, S1, C1, W3, W4 and two of W6 = 8.
+// Search: load-bearing true {W1, S1}; exterior true {W1, C1, W3, W5, W6}; both {W1}; exterior false {W2, W4}; load-bearing false {W2, W6}; non-load-bearing and exterior {W6}; no filter all 9.
 D8_EXTRA_TEST(Sq17ClassificationDrivesSearchAndIfcBooleans) {
   IfcElementSpec w1 = El(IfcElementKind::Wall, "W1"), w2 = El(IfcElementKind::Wall, "W2"), s1 = El(IfcElementKind::Slab, "S1"), c1 = El(IfcElementKind::Column, "C1"), b1 = El(IfcElementKind::Beam, "B1");
-  IfcElementSpec w3 = El(IfcElementKind::Wall, "W3"), w4 = El(IfcElementKind::Wall, "W4"), w5 = El(IfcElementKind::Wall, "W5");
+  IfcElementSpec w3 = El(IfcElementKind::Wall, "W3"), w4 = El(IfcElementKind::Wall, "W4"), w5 = El(IfcElementKind::Wall, "W5"), w6 = El(IfcElementKind::Wall, "W6");
   w1.exterior = true;
   w1.load_bearing = true;
   w2.exterior = false;
@@ -100,10 +113,13 @@ D8_EXTRA_TEST(Sq17ClassificationDrivesSearchAndIfcBooleans) {
   w4.property_sets = {{"Pset_WallCommon", {{"IsExternal", "yes", false, 0}, {"Reference", "R1", false, 0}}}};
   w5.exterior = true;
   w5.ifc_class = "IfcCovering";
+  w6.exterior = true;
+  w6.load_bearing = false;
+  w6.property_sets = {{"Pset_Custom", {{"Tag", "T6", false, 0}}}};
   IfcModelSpec m;
   IfcStoreySpec st;
   st.name = "L1";
-  st.elements = {w1, w2, s1, c1, b1, w3, w4, w5};
+  st.elements = {w1, w2, s1, c1, b1, w3, w4, w5, w6};
   m.storeys = {st};
   std::vector<std::string> report;
   const std::string ifc = WriteIfc4(m, &report);
@@ -116,10 +132,12 @@ D8_EXTRA_TEST(Sq17ClassificationDrivesSearchAndIfcBooleans) {
   d8test::Check(PsetsOf(ent, "B1").empty(), "classification IFC: an unclassified beam gets no property set");
   d8test::Check(PsetsOf(ent, "W3") == PS{{"Pset_WallCommon", {"IFCPROPERTYSINGLEVALUE('FireRating',$,IFCLABEL('REI60'),$)", Bool("IsExternal", true)}}}, "classification IFC: the properties join the element's own Pset_WallCommon after its FireRating");
   d8test::Check(PsetsOf(ent, "W4") == PS{{"Pset_WallCommon", {Bool("IsExternal", false), "IFCPROPERTYSINGLEVALUE('Reference',$,IFCLABEL('R1'),$)"}}}, "classification IFC: an own IsExternal property is replaced by the classification value, other properties stay");
+  d8test::Check(PsetsOf(ent, "W6") == PS{{"Pset_Custom", {"IFCPROPERTYSINGLEVALUE('Tag',$,IFCLABEL('T6'),$)"}}, {"Pset_WallCommon", {Bool("IsExternal", true), Bool("LoadBearing", false)}}}, "classification IFC: with an own property set of another name the classification set follows it as a second set");
+  d8test::Check(GlobalIdsUnique(ent), "classification IFC: every property set and relation keeps its own GlobalId (no duplicates in the file)");
   d8test::Check(PsetsOf(ent, "W5").empty(), "classification IFC: an element with a class override gets no classification properties");
   bool noted = false;
   for (const std::string& r : report) noted = noted || (r.find("W5") != std::string::npos && r.find("class override") != std::string::npos);
-  d8test::Check(noted && CountPsets(ent) == 6, "classification IFC: the class override is reported and the file holds exactly 6 property sets");
+  d8test::Check(noted && CountPsets(ent) == 8, "classification IFC: the class override is reported and the file holds exactly 8 property sets");
   IfcModelSpec off = m;
   off.write_property_sets = false;
   d8test::Check(CountPsets(Entities(WriteIfc4(off))) == 0, "classification IFC: no property set is written when property sets are switched off");
@@ -129,8 +147,8 @@ D8_EXTRA_TEST(Sq17ClassificationDrivesSearchAndIfcBooleans) {
   const std::vector<IfcElementSpec>& all = st.elements;
   typedef std::vector<int> V;
   d8test::Check(FindByClassification(all, true, std::nullopt) == V({0, 2}), "classification search: load-bearing finds W1 and S1");
-  d8test::Check(FindByClassification(all, std::nullopt, true) == V({0, 3, 5, 7}), "classification search: exterior finds W1, C1, W3 and W5");
+  d8test::Check(FindByClassification(all, std::nullopt, true) == V({0, 3, 5, 7, 8}), "classification search: exterior finds W1, C1, W3, W5 and W6");
   d8test::Check(FindByClassification(all, true, true) == V({0}), "classification search: load-bearing and exterior finds W1 only");
-  d8test::Check(FindByClassification(all, std::nullopt, false) == V({1, 6}) && FindByClassification(all, false, std::nullopt) == V({1}), "classification search: interior finds W2 and W4, non-load-bearing finds W2 (unclassified elements never match false)");
-  d8test::Check(FindByClassification(all, std::nullopt, std::nullopt).size() == 8 && FindByClassification(all, false, true).empty() && FindByClassification({}, true, true).empty(), "classification search: no filter returns every element, an impossible combination none");
+  d8test::Check(FindByClassification(all, std::nullopt, false) == V({1, 6}) && FindByClassification(all, false, std::nullopt) == V({1, 8}), "classification search: interior finds W2 and W4, non-load-bearing finds W2 and W6 (unclassified elements never match false)");
+  d8test::Check(FindByClassification(all, std::nullopt, std::nullopt).size() == 9 && FindByClassification(all, false, true) == V({8}) && FindByClassification({}, true, true).empty(), "classification search: no filter returns every element, non-load-bearing and exterior finds W6");
 }
