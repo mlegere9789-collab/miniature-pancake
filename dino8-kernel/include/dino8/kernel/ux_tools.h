@@ -23,7 +23,7 @@ namespace dino8::kernel::ux {
 // 0 with a fraction give 0'-1/2"; a negative length gets a minus sign in front of everything (none if it rounds to zero). With `suppress_zero_feet` the
 // feet part and its hyphen are left out when the feet are 0 (3 1/2" instead of 0'-3 1/2"); with `suppress_zero_inches` the hyphen and the inches part are left
 // out when the inches and fraction are both 0 (5' instead of 5'-0"). A length of exactly zero after rounding with both options on is written 0".
-// `denominator` must be a power of two from 1 to 256; any other gives the empty text. A length that is not finite gives the empty text.
+// `denominator` must be a power of two from 1 to 256; any other gives the empty text. A length that is not finite, or above 1e12 inches in size, gives the empty text.
 std::string FormatArchitectural(double inches, int denominator, bool suppress_zero_feet, bool suppress_zero_inches);
 
 // ---------------------------------------------------------------------------------------------------------------------------------

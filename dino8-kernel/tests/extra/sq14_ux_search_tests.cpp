@@ -211,6 +211,7 @@ D8_EXTRA_TEST(Sq14UxPanelColumnsFitNarrowPanels) {
     if (!narrow) for (int x : r.widths) if (x < 280) ok = false;
   }
   d8test::Check(ok, "for every panel width from 100 to 2400 px the column count is the largest that fits, the columns and gaps fill the space exactly, widths differ by at most 1 px (wider first), no column is below 280 unless the panel is too narrow");
+  d8test::Check(LayoutColumns(1, 280, 8, 0).widths == Ints({1}) && LayoutColumns(1, 280, 8, 0).too_narrow && LayoutColumns(2, 1, 0, 0).widths == Ints({1, 1}), "a 1 px panel with no padding gets one column of 1 px (too narrow); 2 px with minimum 1 and no gap gets two columns of 1 px");
   // Invalid input.
   d8test::Check(LayoutColumns(0, 280, 8, 8).widths.empty() && LayoutColumns(-5, 280, 8, 8).widths.empty() && LayoutColumns(320, 0, 8, 8).widths.empty() && LayoutColumns(320, -1, 8, 8).widths.empty() && LayoutColumns(320, 280, -1, 8).widths.empty() && LayoutColumns(320, 280, 8, -1).widths.empty() && LayoutColumns(16, 280, 8, 8).widths.empty() && LayoutColumns(10, 280, 8, 8).widths.empty() && !LayoutColumns(17, 280, 8, 8).widths.empty(), "a panel width or minimum of 0 or less, a negative gap or padding, or a panel with no room inside its padding (16 px with padding 8) gives no columns; 17 px gives one");
 }

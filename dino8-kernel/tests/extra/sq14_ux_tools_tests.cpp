@@ -36,6 +36,10 @@ D8_EXTRA_TEST(Sq14UxArchitecturalSuppressZeros) {
   d8test::Check(FormatArchitectural(0.01, 16, true, true) == "0\"" && FormatArchitectural(0.01, 16, false, false) == "0'-0\"" && FormatArchitectural(59.99, 16, false, true) == "5'", "0.01 in rounds to 0 at 1/16: both suppressed gives 0\"; 59.99 in rounds to 5 ft exactly: 5'");
   // Negative lengths: a minus sign in front, none when the result is zero.
   d8test::Check(FormatArchitectural(-63.5, 2, false, false) == "-5'-3 1/2\"" && FormatArchitectural(-3.5, 16, true, false) == "-3 1/2\"" && FormatArchitectural(-60, 16, false, true) == "-5'" && FormatArchitectural(-0.04, 16, false, false) == "-0'-1/16\"" && FormatArchitectural(-0.01, 16, false, false) == "0'-0\"" && FormatArchitectural(-0.01, 16, true, true) == "0\"", "negative lengths: -5'-3 1/2\", -3 1/2\", -5'; -0.04 in is -0'-1/16\"; -0.01 in rounds to zero and has no sign");
+  // One whole inch with a fraction keeps its blank: 1.5 in = 0'-1 1/2"; 17.25 in = 1'-5 1/4" (12 + 5.25).
+  d8test::Check(FormatArchitectural(1.5, 16, false, false) == "0'-1 1/2\"" && FormatArchitectural(1.5, 16, true, false) == "1 1/2\"" && FormatArchitectural(17.25, 4, false, false) == "1'-5 1/4\"" && FormatArchitectural(10.75, 4, true, true) == "10 3/4\"", "1.5 in is 0'-1 1/2\" (one whole inch and a fraction), 17.25 in is 1'-5 1/4\", 10.75 in without zero feet is 10 3/4\"");
+  // Huge lengths: up to 1e12 inches are written (1e12 in = 83333333333 ft 4 in), above that the text is empty.
+  d8test::Check(FormatArchitectural(1e12, 16, false, false) == "83333333333'-4\"" && FormatArchitectural(-1e12, 16, false, false) == "-83333333333'-4\"" && FormatArchitectural(1.5e12, 16, false, false).empty() && FormatArchitectural(-2e12, 16, false, false).empty() && FormatArchitectural(1e12 + 1e5, 16, false, false).empty(), "1e12 in is 83333333333'-4\" and -1e12 in is -83333333333'-4\"; 1e12 + 1e5, 1.5e12 and -2e12 give empty text (beyond what is written)");
   // Refusals: denominator not a power of two in 1..256, or a length that is not finite.
   d8test::Check(FormatArchitectural(5, 3, false, false).empty() && FormatArchitectural(5, 0, false, false).empty() && FormatArchitectural(5, -2, false, false).empty() && FormatArchitectural(5, 512, false, false).empty() && FormatArchitectural(5, 12, false, false).empty() && FormatArchitectural(std::nan(""), 16, false, false).empty() && FormatArchitectural(INFINITY, 16, false, false).empty() && !FormatArchitectural(5, 256, false, false).empty() && !FormatArchitectural(5, 1, false, false).empty(), "denominators 3, 0, -2, 12 and 512, and NaN or infinite lengths give empty text; 1 and 256 are allowed");
 }
@@ -59,6 +63,9 @@ D8_EXTRA_TEST(Sq14UxStatisticsNestedComponents) {
   one.DefineComponent("Frame", 8, 3, {"Sash", "Sash"});
   one.SetModel(0, 0, {"Frame"});
   d8test::Check(one.Count(false) == EntityCounts{0, 0, 1} && one.Count(true) == EntityCounts{16, 5, 3}, "one Frame holding two Sashes: not nested 0 edges, 0 faces, 1 component; nested 16 edges, 5 faces, 3 components");
+  // Components with no faces or no edges at all are components too: Wire = 5 edges, Void = nothing, Panel = 2 faces: nested 5 edges, 2 faces, 3 components.
+  ModelStatistics zero;
+  d8test::Check(zero.DefineComponent("Wire", 5, 0, {}) && zero.DefineComponent("Void", 0, 0, {}) && zero.DefineComponent("Panel", 0, 2, {}) && zero.SetModel(0, 0, {"Wire", "Void", "Panel"}) && zero.Count(true) == EntityCounts{5, 2, 3} && zero.Count(false) == EntityCounts{0, 0, 3}, "components with 0 faces, 0 edges and 0 faces, or 0 edges are accepted: nested 5 edges, 2 faces, 3 components; not nested 0, 0, 3");
   // Empty model.
   ModelStatistics empty;
   d8test::Check(empty.Count(false) == EntityCounts{0, 0, 0} && empty.Count(true) == EntityCounts{0, 0, 0}, "an empty model has no entities either way");
@@ -88,6 +95,7 @@ D8_EXTRA_TEST(Sq14UxJournalCleanupRules) {
   // Cap on the count, whatever the age and keep setting.
   const std::vector<JournalFile> five = {file("a", 50), file("b", 40), file("c", 35), file("d", 5), file("e", 1)};
   d8test::Check(del(five, {1000, 0, 2}) == Strings({"a", "b", "c"}) && del(five, {1000, 0, 5}).empty() && del(five, {1000, 0, 4}) == Strings({"a"}) && del(five, {1000, 0, 0}).empty(), "a cap of 2 keeps the two newest (e, d); a cap of 5 or 0 (no cap) deletes none by count; a cap of 4 deletes a");
+  d8test::Check(del(five, {1000, 0, 1}) == Strings({"a", "b", "c", "d"}), "a cap of 1 keeps only the newest journal (e): a, b, c, d go");
   d8test::Check(del(five, {30, 4, 2}) == Strings({"a", "b", "c"}) && del(five, {36, 0, 4}) == Strings({"a", "b"}), "the cap overrides the keep setting (keep 4, cap 2: a goes by age, b and c by the cap); the age rule still applies below the cap (36 days, cap 4: a by both, b (40 days) by age, c (35) stays)");
   // Input order and ties: the order of the answer is the order of the input.
   const std::vector<JournalFile> shuffled = {file("d", 5), file("a", 50), file("c", 35), file("b", 40)};
@@ -139,6 +147,11 @@ D8_EXTRA_TEST(Sq14UxPerpendicularGuide) {
   d8test::Check(g && Near(g->distance, 0) && Near(g->dir_x, 0) && Near(g->dir_y, 1), "a cursor on the line: distance 0, direction (0,1) (the edge direction turned a quarter turn anticlockwise)");
   g = PerpendicularGuide(0, 0, 0, 10, 0, 4);
   d8test::Check(g && Near(g->dir_x, -1) && Near(g->dir_y, 0), "an upward edge with the cursor on it: the quarter turn gives (-1,0)");
+  // Short edges work too: (0,0)-(0.5,0) with the cursor at (0.25,1): foot (0.25,0), t 0.5, direction (0,1), distance 1; (1,1)-(1,1.000001) is a valid, tiny edge.
+  g = PerpendicularGuide(0, 0, 0.5, 0, 0.25, 1);
+  d8test::Check(g && Near(g->foot_x, 0.25) && Near(g->t, 0.5) && Near(g->dir_y, 1) && Near(g->distance, 1) && g->on_edge, "a half-unit edge gives a guide: foot (0.25,0), t 0.5, direction (0,1), distance 1");
+  g = PerpendicularGuide(1, 1, 1, 1.000001, 2, 1.0000005);
+  d8test::Check(g && Near(g->t, 0.5, 1e-6) && Near(g->dir_x, 1, 1e-9) && Near(g->dir_y, 0, 1e-9) && Near(g->distance, 1, 1e-9), "an edge of length 1e-6 is still an edge: cursor to its right, direction (1,0), distance 1");
   // Refusals.
   d8test::Check(!PerpendicularGuide(1, 1, 1, 1, 3, 3) && !PerpendicularGuide(0, 0, std::nan(""), 0, 1, 1) && !PerpendicularGuide(0, 0, 1, 0, INFINITY, 1), "an edge of zero length and non-finite numbers give no guide");
 }
@@ -160,6 +173,15 @@ D8_EXTRA_TEST(Sq14UxZoomToBorder) {
   // A view that is not at the origin: centre (10,20), half 4 x 3, window 400 x 300 (0.02 per pixel), border (0,0)-(100,75): f = 4; middle (50, 37.5): x = 10 + (50 - 200) x 0.02 = 7; y = 20 - (37.5 - 150) x 0.02 = 22.25.
   z = ZoomToBorder(PlanView{10, 20, 4, 3}, 400, 300, {0, 0, 100, 75});
   d8test::Check(z && Near(z->centre_x, 7) && Near(z->centre_y, 22.25) && Near(z->half_width, 1) && Near(z->half_height, 0.75), "view centre (10,20) half 4 x 3 in 400 x 300 px: border (0,0)-(100,75) gives centre (7, 22.25), half sizes 1 and 0.75");
+  // A tall border is limited by its height: (0,0)-(100,600): f = min(800/100, 600/600) = 1; middle (50,300): x = (50 - 400) x 0.02 = -7, y = 0.
+  z = ZoomToBorder(v, 800, 600, {0, 0, 100, 600});
+  d8test::Check(z && Near(z->centre_x, -7) && Near(z->centre_y, 0) && Near(z->half_width, 8) && Near(z->half_height, 6), "a border 100 x 600 px is limited by its height: zoom 1, centre (-7, 0)");
+  // Small views and borders under one pixel: view half 0.5 x 0.25 in 100 x 50 px (0.01 per pixel), border (0,0)-(10,5): f = 10, middle (5,2.5): x = -0.45, y = 0.225, half 0.05 x 0.025.
+  z = ZoomToBorder(PlanView{0, 0, 0.5, 0.25}, 100, 50, {0, 0, 10, 5});
+  d8test::Check(z && Near(z->centre_x, -0.45) && Near(z->centre_y, 0.225) && Near(z->half_width, 0.05) && Near(z->half_height, 0.025), "a view with half sizes 0.5 and 0.25 (below 1) zooms by 10: centre (-0.45, 0.225), half 0.05 x 0.025");
+  // A border of half a pixel: (0,0)-(0.5,0.25) in 800 x 600: f = min(1600, 2400) = 1600; middle (0.25, 0.125): x = -7.995, y = 5.9975; half 8/1600 = 0.005 and 6/1600 = 0.00375.
+  z = ZoomToBorder(v, 800, 600, {0, 0, 0.5, 0.25});
+  d8test::Check(z && Near(z->centre_x, -7.995) && Near(z->centre_y, 5.9975) && Near(z->half_width, 0.005) && Near(z->half_height, 0.00375), "a border smaller than a pixel still zooms: factor 1600, centre (-7.995, 5.9975)");
   // Zooming out: a border larger than the window (1600 x 1200 px around the window): f = 0.5, half sizes double.
   z = ZoomToBorder(v, 800, 600, {-400, -300, 1200, 900});
   d8test::Check(z && Near(z->centre_x, 0) && Near(z->centre_y, 0) && Near(z->half_width, 16) && Near(z->half_height, 12), "a border twice the window around it zooms out: half sizes 16 and 12");

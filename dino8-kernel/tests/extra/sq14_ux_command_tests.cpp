@@ -122,6 +122,10 @@ D8_EXTRA_TEST(Sq14UxCommandAliasFile) {
   d8test::Check(d.Define("  cp ", " Copy ") && d.Resolve("CP") == "Copy" && d.Size() == 1 && d.Define("CP", "CopyClip") && d.Size() == 1 && d.Resolve("cp") == "CopyClip", "Define trims blanks; defining the same alias again changes its command");
   d8test::Check(!d.Define("", "Copy") && !d.Define("cp", "") && !d.Define("a b", "Copy") && !d.Define("cp", "Co py") && !d.Define("a=b", "Copy") && !d.Define("a;b", "Copy") && !d.Define("a#b", "Copy") && d.Size() == 1 && d.Resolve("cp") == "CopyClip", "an empty alias or command, a blank inside either, = ; # in the alias are refused and change nothing");
   d8test::Check(d.Remove("CP") && !d.Remove("cp") && d.Size() == 0 && d.ToText().empty() && d.Resolve("cp") == "cp", "Remove takes an alias away (any letter case), once");
+  // Remove among several aliases: the first, a middle one, the last; names between and beyond are not there.
+  AliasTable many;
+  for (const char* a : {"m", "a", "k", "c", "x"}) many.Define(a, std::string("Cmd_") + a);
+  d8test::Check(many.ToText() == "a = Cmd_a\nc = Cmd_c\nk = Cmd_k\nm = Cmd_m\nx = Cmd_x\n" && !many.Remove("b") && !many.Remove("zz") && !many.Remove("") && many.Remove("K") && many.Remove("a") && many.Remove("x") && many.ToText() == "c = Cmd_c\nm = Cmd_m\n" && many.Size() == 2 && many.Resolve("m") == "Cmd_m" && many.Resolve("k") == "k" && many.Define("b", "Cmd_b") && many.ToText() == "b = Cmd_b\nc = Cmd_c\nm = Cmd_m\n", "with five aliases defined out of order the text is sorted; Remove finds the first, a middle and the last one (any letter case), says no for b, zz and the empty alias, and a new alias goes to its sorted place");
   // Files.
   const std::string path = TempPath("aliases.txt");
   std::remove(path.c_str());

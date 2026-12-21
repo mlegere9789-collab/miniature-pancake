@@ -130,6 +130,9 @@ D8_EXTRA_TEST(Sq14UxSliderAnimation) {
     if (std::fmod(odd->ValueAt(t), 2.0) != 1.0) odd_ok = false;
   }
   d8test::Check(whole_ok && odd_ok, "integer animation gives the rounded ramp, odd animation only odd numbers, at 161 times");
+  // A duration below one second is fine: 0..10 over 0.5 s is 5 at 0.25 s; at 10 fps that is round(5) + 1 = 6 frames.
+  const auto brisk = SliderAnimation::Make(0, 10, 0.5, AnimationMode::Once, SliderKind::Float);
+  d8test::Check(brisk && brisk->ValueAt(0.25) == 5 && brisk->ValueAt(0.5) == 10 && brisk->FrameCount(10) == 6, "a duration of 0.5 s is allowed: 5 at 0.25 s, 10 at 0.5 s, 6 frames at 10 fps");
   // Frame counts.
   d8test::Check(once->FrameCount(25) == 101 && loop->FrameCount(25) == 100 && ping->FrameCount(25) == 100 && once->FrameCount(0) == 0 && once->FrameCount(-5) == 0 && once->FrameCount(0.3) == 2, "frames at 25 fps over 4 s: 101 once, 100 loop and ping-pong; 0 frames for fps 0 or below; 0.3 fps gives round(1.2) + 1 = 2");
   // Refusals.
