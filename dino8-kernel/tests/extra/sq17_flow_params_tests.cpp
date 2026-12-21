@@ -45,7 +45,7 @@ void Setup(Rig& r, double lo, double hi, double v, bool integer, int parity, int
 // limits with no whole number inside (0.2..0.8) are flagged with no output; (5) even mode gives the nearest even whole number, a tie going up: on 0..10: 5 -> 6, 4.9 -> 4, 5.1 -> 6, 3 -> 4, 2 -> 2, 2.5 -> 2, 3.5 -> 4, 7.9 -> 8; below zero (on -10..10): -3 -> -2, -3.5 -> -4,
 // -2 -> -2, -5 -> -4; kept inside the limits: 11 -> 10, 100 -> 10, -1 on 0..10 -> 0; limits 1..9 allow 2, 4, 6, 8: 0 -> 2, 9 -> 8, 1 -> 2; limits 3..3.5 hold no even number: flagged;
 // (6) odd mode gives the nearest odd whole number, a tie going up: on 0..10: 4 -> 5, 4.5 -> 5, 3.2 -> 3, 0 -> 1, 3 -> 3, 6 -> 7, 8.9 -> 9; -2 on -10..10 -> -1; kept inside the limits: -2 on 0..10 -> 1, 10 -> 9, 99 -> 9; limits 3..3.5 hold the odd 3: any value -> 3; limits 4..4.5 hold no odd number: flagged;
-// (7) a value or a limit that is not finite is flagged with no output; (8) the limits, value, mode and digits survive the .dflow save and load exactly (0.1234567891 and 1/3 as typed) and the reloaded slider gives the same output.
+// (6b) whole-number results stop at plus or minus 9e18 (value 1e300 on limits -1e300..1e300 gives 9e18 in whole-number, even and -9e18 in odd mode for -1e300); (7) a value or a limit that is not finite is flagged with no output; (8) the limits, value, mode and digits survive the .dflow save and load exactly (0.1234567891 and 1/3 as typed) and the reloaded slider gives the same output.
 D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
   Chk(InPalette("Number Slider", "Params", "Input"), "Number Slider is in the palette under Params > Input");
   Chk(Palette("Number Slider") && Palette("Number Slider")->inputs.empty() && PortSignature(Palette("Number Slider")->outputs) == "N:Number:item", "Number Slider: no inputs, one output N (a number)");
@@ -119,6 +119,11 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
       {"odd 99", 0, 10, 99, false, 2, -1, 9, true},
       {"odd limits 3..3.5", 3, 3.5, 0, false, 2, -1, 3, true},
       {"odd limits 3..3.5 high", 3, 3.5, 77, false, 2, -1, 3, true},
+      // huge limits: whole numbers stop at 9e18
+      {"int huge", -1e300, 1e300, 1e300, true, 0, -1, 9e18, true},
+      {"int huge negative", -1e300, 1e300, -1e300, true, 0, -1, -9e18, true},
+      {"even huge", -1e300, 1e300, 1e300, false, 1, -1, 9e18, true},
+      {"odd huge negative", -1e300, 1e300, -1e300, false, 2, -1, -9e18, true},
   };
   for (const Row& w : rows) {
     Rig r("Number Slider");

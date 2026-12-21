@@ -129,6 +129,18 @@ void RegisterSq17FlowNodes() {
     };
     r.Add(d);
   }
+  {
+    NodeDef d; d.name = "String"; d.nick = "String"; d.category = "Blender Geometry"; d.subcategory = "Input";
+    d.description = "A constant text: the text typed into the node (or wired in) comes out exactly as it is, byte for byte, including spaces at either end, quotes, backslashes, tabs, line breaks and non-ASCII characters, "
+                    "and stays text (\"12\" is not turned into a number). Nothing typed gives the empty text. A value that is not text (a number, a point, ...) is flagged and gives no output.";
+    d.inputs = {In("String", Kind::Text, Access::Item, Value::Text(""))};
+    d.outputs = {Out("String", Kind::Text)};
+    d.eval = [](EvalContext& c) {
+      if (c.In(0).kind != Kind::Text) { c.Fail("String needs text"); return; }
+      c.Out(0, Value::Text(c.In(0).text));
+    };
+    r.Add(d);
+  }
 }
 
 }  // namespace dino8::flow

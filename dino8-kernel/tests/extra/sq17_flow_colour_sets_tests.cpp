@@ -378,7 +378,7 @@ D8_EXTRA_TEST(Sq17FlowSortListOrdersByKeyAndKeepsTies) {
 // Clauses: (1) ports: A, B, Axis (vectors) in; Angle (radians), Degrees out, Vector > Vector; defaults A = X, B = Y, Axis = Z (result pi / 2); (2) about +Z: X to Y = +pi/2 (90), Y to X = -pi/2 (-90), X to -X = +pi (180, a half turn is
 // +pi, never -pi), X to X = 0; X to (cos 30, sin 30, 0) * 3 = pi/6 (30), to 150 degrees = 5 pi / 6, to 210 degrees = -5 pi / 6 (-150), to 270 degrees = -pi/2; (3) the axis may be any length and sets the sense: axis (0, 0, 2) as +Z, (0, 0, -1)
 // reverses the sign (X to Y = -pi/2); about +X, Y to Z = +pi/2; about the axis (1, 1, 1): X to Y = +2 pi / 3 (120 degrees: the rotation by 120 degrees about (1,1,1) takes X to Y); (4) components along the axis are ignored:
-// A = (1, 0, 5), B = (0, 1, -3) about Z gives pi/2; (5) lengths do not matter: X * 0.001 to Y * 1000 gives pi/2; (6) a zero axis, a vector along the axis and a zero vector are flagged with no output; (7) the same after .dflow save and load; exact to 1e-12.
+// A = (1, 0, 5), B = (0, 1, -3) about Z gives pi/2; (5) lengths do not matter: X * 0.001 to Y * 1000 gives pi/2; (6) a zero axis, a vector along the axis and a zero vector are flagged with no output, and so are a vector whose projection is 1e-13 long and an axis 1e-13 long, while projections and axes 1e-11 long still work (the limit is 1e-12); (7) the same after .dflow save and load; exact to 1e-12.
 D8_EXTRA_TEST(Sq17FlowAngleAboutAxisIsSignedAndRightHanded) {
   Chk(InPalette("Angle About Axis", "Vector", "Vector"), "Angle About Axis is in the palette under Vector > Vector");
   Chk(Palette("Angle About Axis") && PortSignature(Palette("Angle About Axis")->inputs) == "A:Vector:item, B:Vector:item, Axis:Vector:item" && PortSignature(Palette("Angle About Axis")->outputs) == "Angle:Number:item, Degrees:Number:item", "Angle About Axis: the ports, in order, with their kinds");
@@ -400,6 +400,8 @@ D8_EXTRA_TEST(Sq17FlowAngleAboutAxisIsSignedAndRightHanded) {
       {"X to Y about (1,1,1)", 1, 0, 0, 0, 1, 0, 1, 1, 1, 2 * kPi / 3},
       {"along-axis parts are ignored", 1, 0, 5, 0, 1, -3, 0, 0, 1, kPi / 2},
       {"lengths do not matter", 0.001, 0, 0, 0, 1000, 0, 0, 0, 1, kPi / 2},
+      {"a projection of 1e-11 is still a direction", 1e-11, 0, 5, 0, 1, 0, 0, 0, 1, kPi / 2},
+      {"an axis of length 1e-11 is still an axis (Y to Z about X)", 0, 1, 0, 0, 0, 1, 1e-11, 0, 0, kPi / 2},
   };
   for (const Row& w : rows) {
     Rig r("Angle About Axis");
@@ -422,12 +424,51 @@ D8_EXTRA_TEST(Sq17FlowAngleAboutAxisIsSignedAndRightHanded) {
       {"B along the axis", 1, 0, 0, 0, 0, -2, 0, 0, 1},
       {"zero A", 0, 0, 0, 0, 1, 0, 0, 0, 1},
       {"zero B", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+      {"A with a projection of 1e-13", 1e-13, 0, 5, 0, 1, 0, 0, 0, 1},
+      {"B with a projection of 1e-13", 1, 0, 0, 0, 1e-13, -4, 0, 0, 1},
+      {"axis of length 1e-13", 0, 1, 0, 0, 0, 1, 1e-13, 0, 0},
   };
   for (const Bad& w : bads) {
     Rig r("Angle About Axis");
     r.Set(0, V(w.ax, w.ay, w.az)); r.Set(1, V(w.bx, w.by, w.bz)); r.Set(2, V(w.nx, w.ny, w.nz));
     r.Solve();
     Chk(Flagged(r) && r.Items(1).empty(), std::string("Angle About Axis ") + w.name + " is flagged, no output");
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// D8-BLENDER-CENSUS-0387 String (Blender Geometry > Input): a constant text.
+// Clauses: (1) ports: String (text, default empty) in, String (text) out, Blender Geometry > Input; (2) the typed text comes out exactly, byte for byte, before and after the .dflow save and load: the empty text, "hello", "  padded  " (spaces kept),
+// a tab and a line break, a quote and a backslash, a carriage return, a control character (code 1), UTF-8 text (a-umlaut, a check mark, Japanese), braces and brackets, a 20000 character text, and numbers written as text ("12", "0x10", "1e5", "nan")
+// stay text and are not converted; (3) nothing typed gives the empty text with no error; (4) a list of texts gives a list in the same order; (5) a number, a point and a boolean put on the port are flagged with no output.
+D8_EXTRA_TEST(Sq17FlowStringNodeKeepsTheTypedTextExactly) {
+  Chk(InPalette("String", "Blender Geometry", "Input"), "String is in the palette under Blender Geometry > Input");
+  Chk(Palette("String") && PortSignature(Palette("String")->inputs) == "String:Text:item" && PortSignature(Palette("String")->outputs) == "String:Text:item", "String: the ports, in order, with their kinds");
+  const std::vector<std::string> texts = {"", "hello", "  padded  ", "tab\tand\nnewline", "quote \" and backslash \\", "cr\r\nlf", std::string("ctrl\x01end"), "\xC3\xA4 \xE2\x9C\x93 \xE6\x97\xA5\xE6\x9C\xAC\xE8\xAA\x9E", "{0}[x]{{}}",
+                                           std::string(20000, 'q'), "12", "0x10", "1e5", "nan", " 2.5 "};
+  for (const std::string& t : texts) {
+    Rig r("String");
+    if (!r.node) { Chk(false, "String can be added to a graph"); return; }
+    r.Set(0, T(t));
+    BothWays(r, "String of " + std::to_string(t.size()) + " bytes starting " + (t.empty() ? std::string("(empty)") : std::to_string(static_cast<int>(static_cast<unsigned char>(t[0])))), [&](Rig& x, const std::string& what) {
+      const Value v = x.Item(0);
+      Chk(x.node->error.empty() && v.kind == Kind::Text && v.text == t, what + ": the text comes out exactly");
+    });
+  }
+  {
+    Rig d("String");
+    d.Solve();
+    Chk(d.node->error.empty() && d.Item(0).kind == Kind::Text && d.Item(0).text.empty(), "nothing typed: the empty text, no error");
+    Rig l("String");
+    l.FeedList(0, {T("b"), T("a"), T("a b"), T("")});
+    l.Solve();
+    Chk(l.Texts(0) == std::vector<std::string>({"b", "a", "a b", ""}), "a list of four texts comes out in the same order");
+  }
+  for (const Value& bad : {N(5), P(1, 2, 3), B(true)}) {
+    Rig r("String");
+    r.Set(0, bad);
+    r.Solve();
+    Chk(Flagged(r), "a value that is not text is flagged, no output");
   }
 }
 
