@@ -88,6 +88,13 @@ Record Line(const char* layer, const char* x2) {
   return {{0, "LINE"}, {8, layer}, {10, "0"}, {20, "0"}, {30, "0"}, {11, x2}, {21, "0"}, {31, "0"}};
 }
 
+// An entity record with a group of every value type of the reference (double, int16, int32, int64, boolean, string, handle, chunk), so that the types of the
+// groups inside a block survive in both encodings.
+Record AttRecord() {
+  return {{0, "ATTDEF"}, {8, "0"}, {1, "TAG"}, {70, "0"}, {40, "2.5"}, {90, "123456"}, {160, "5000000000"}, {290, "1"}, {300, "note"}, {310, "00FF7F"}, {330, "1F"}, {370, "-3"}, {420, "16777215"},
+          {1071, "-5"}};
+}
+
 std::vector<BlockDef> Defs(bool handles) {
   BlockDef door;
   door.name = "Door_1";
@@ -100,12 +107,12 @@ std::vector<BlockDef> Defs(bool handles) {
   BlockDef xr;
   xr.name = "XR_Site";
   xr.flags = 4;
-  xr.xref_path = "C:\\proj\\site.dwg";
+  xr.xref_path = "C:\\proj\\U+site.dwg";  // a backslash before U+ is written as \U+005C so that it reads back as typed
   BlockDef sp;
   sp.name = "plan symbol";
   sp.layer = "0";
   sp.flags = 2;
-  sp.entities = {{{0, "ATTDEF"}, {8, "0"}, {1, "TAG"}, {70, "0"}}};
+  sp.entities = {AttRecord()};
   std::vector<BlockDef> v = {door, ms, xr, sp};
   if (handles) {
     const char* hs[4][3] = {{"1F", "1E", "20"}, {"22", "21", "23"}, {"25", "24", "26"}, {"28", "27", "29"}};
@@ -141,12 +148,12 @@ std::vector<Pair> R13Pairs(const std::string& name, const std::string& layer, co
 
 std::vector<Pair> LineEnt() { return {{0, "LINE"}, {8, "A-DOOR"}, {10, "0"}, {20, "0"}, {30, "0"}, {11, "0.9"}, {21, "0"}, {31, "0"}}; }
 std::vector<Pair> ArcEnt() { return {{0, "ARC"}, {8, "A-DOOR"}, {10, "0"}, {20, "0"}, {30, "0"}, {40, "0.9"}, {50, "0"}, {51, "90"}}; }
-std::vector<Pair> AttEnt() { return {{0, "ATTDEF"}, {8, "0"}, {1, "TAG"}, {70, "0"}}; }
+std::vector<Pair> AttEnt() { return PairsOf(AttRecord()); }
 
 std::vector<Pair> ExpectedR12() {
   std::vector<Pair> e;
   for (const auto& p : {R12Pairs("Door_1", "A-DOOR", "0", "1.5", "-2.25", "", [] { auto l = LineEnt(); auto a = ArcEnt(); l.insert(l.end(), a.begin(), a.end()); return l; }()),
-                        R12Pairs("*Model_Space", "0", "0", "0", "0", "", {}), R12Pairs("XR_Site", "0", "4", "0", "0", "C:\\proj\\site.dwg", {}),
+                        R12Pairs("*Model_Space", "0", "0", "0", "0", "", {}), R12Pairs("XR_Site", "0", "4", "0", "0", "C:\\proj\\U+005CU+site.dwg", {}),
                         R12Pairs("plan symbol", "0", "2", "0", "0", "", AttEnt())}) {
     e.insert(e.end(), p.begin(), p.end());
   }
@@ -159,7 +166,7 @@ std::vector<Pair> ExpectedR13() {
   auto a = ArcEnt();
   la.insert(la.end(), a.begin(), a.end());
   for (const auto& p : {R13Pairs("Door_1", "A-DOOR", "0", "1.5", "-2.25", "", la, "1F", "1E", "20"), R13Pairs("*Model_Space", "0", "0", "0", "0", "", {}, "22", "21", "23"),
-                        R13Pairs("XR_Site", "0", "4", "0", "0", "C:\\proj\\site.dwg", {}, "25", "24", "26"),
+                        R13Pairs("XR_Site", "0", "4", "0", "0", "C:\\proj\\U+005CU+site.dwg", {}, "25", "24", "26"),
                         R13Pairs("plan symbol", "0", "2", "0", "0", "", AttEnt(), "28", "27", "29")}) {
     e.insert(e.end(), p.begin(), p.end());
   }
@@ -251,7 +258,12 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksWritten) {
     std::string err;
     Check(dxf::BuildBlocksSection(defs, version, blocks, &err) && blocks.name == "BLOCKS", (std::string(version) + ": the builder accepts the four definitions").c_str());
     const std::vector<Pair> want = r12 ? ExpectedR12() : ExpectedR13();
-    Check(SamePairs(PairsOf(blocks.groups), want), (std::string(version) + ": built groups equal the hand-written BLOCK ... ENDBLK pair lists (w2, w3, w4)").c_str());
+    // in memory the path is as typed (the \U+005C escape is the file's)
+    std::vector<Pair> want_mem = want;
+    for (Pair& p : want_mem) {
+      if (p.first == 1 && p.second == "C:\\proj\\U+005CU+site.dwg") p.second = "C:\\proj\\U+site.dwg";
+    }
+    Check(SamePairs(PairsOf(blocks.groups), want_mem), (std::string(version) + ": built groups equal the hand-written BLOCK ... ENDBLK pair lists (w2, w3, w4)").c_str());
     for (bool binary : {false, true}) {
       const std::string tag = std::string(version) + (binary ? " binary" : " ascii");
       const std::string path = sq14d::TempPath(std::string("blk_") + version + (binary ? "b" : "a") + ".dxf");
@@ -279,7 +291,7 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksWritten) {
       Check(names == std::vector<std::string>({"Door_1", "*Model_Space", "XR_Site", "plan symbol"}), (tag + ": definitions in the order given").c_str());
       // The xref path occurs once, with the xref block.
       int ones = 0;
-      for (const Pair& p : got) ones += (p.first == 1 && p.second == "C:\\proj\\site.dwg");
+      for (const Pair& p : got) ones += (p.first == 1 && p.second == "C:\\proj\\U+005CU+site.dwg");
       Check(ones == 1, (tag + ": the xref path is written once (w4)").c_str());
       // w6: read back.
       dxf::File back;
@@ -332,7 +344,7 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
     const std::string text =
         "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  0\nENDSEC\n"
         "  0\nSECTION\n  2\nBLOCKS\n"
-        "  0\nBLOCK\n  2\nStair\n  8\nA-STAIR\n330\n3A\n  5\n3B\n 70\n     2\n 30\n0.0\n 20\n-7.5\n 10\n3\n100\nAcDbBlockBegin\n"
+        "  0\nBLOCK\n  2\nStair\n  8\nA-STAIR\n330\n3A\n  5\n3B\n 70\n  2  \n 30\n0.0\n 20\n-7.5\n 10\n3\n100\nAcDbBlockBegin\n"
         "  0\nLINE\n  8\nA-STAIR\n 10\n0\n 20\n0\n 30\n0\n 11\n1\n 21\n1\n 31\n0\n"
         "  0\nENDBLK\n  5\n3C\n330\n3A\n"
         "  0\nBLOCK\n  8\n0\n  2\nSecond\n 70\n0\n 10\n0\n 20\n0\n 30\n0\n  3\nSecond\n  0\nENDBLK\n  8\n0\n"
@@ -345,6 +357,11 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
     const dxf::Section* s = f.Find("BLOCKS");
     std::vector<BlockDef> defs;
     Check(s && dxf::ParseBlocksSection(*s, defs, &err) && defs.size() == 2, "it holds two definitions");
+    bool trimmed = false;
+    if (s) {
+      for (const Group& g : s->groups) trimmed = trimmed || (g.code == 70 && g.value == "2");
+    }
+    Check(trimmed, "the padded flags value '  2  ' is read as 2 (r1)");
     if (defs.size() == 2) {
       Check(defs[0].name == "Stair" && defs[0].layer == "A-STAIR" && defs[0].flags == 2 && defs[0].base_x == 3 && defs[0].base_y == -7.5 && defs[0].base_z == 0, "the first definition's fields, whatever the order of the groups");
       Check(defs[0].handle == "3B" && defs[0].owner == "3A" && defs[0].end_handle == "3C" && defs[0].xref_path.empty(), "its handles and owner");
@@ -374,6 +391,8 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
     Check(!with([](BlockDef& b) { b.name = std::string(255, 'a'); }, "AC1009") && with([](BlockDef& b) { b.name = std::string(256, 'a'); }, "AC1009"), "x1: 255 characters are fine, 256 are not");
     for (char c : std::string("<>/\\\":;?*|,=`")) {
       Check(with([c](BlockDef& b) { b.name = std::string("a") + c + "b"; }, "AC1009"), (std::string("x1: the character ") + c + " in a name is refused").c_str());
+      Check(with([c](BlockDef& b) { b.name = std::string("ab") + c; }, "AC1009"), (std::string("x1: the character ") + c + " at the end of a name is refused").c_str());
+      if (c != '*') Check(with([c](BlockDef& b) { b.name = std::string(1, c) + "ab"; }, "AC1009"), (std::string("x1: the character ") + c + " at the start of a name is refused").c_str());
     }
     Check(!with([](BlockDef& b) { b.name = "*U12"; }, "AC1009"), "x1: a leading * is fine");
     Check(with([](BlockDef& b) { b.name = "**U12"; }, "AC1009"), "x1: a second * is not");
@@ -449,6 +468,20 @@ D8_EXTRA_TEST(Sq16InteropDxfBlocksReadAndRefusals) {
     s.groups.push_back({0, "ENDBLK"});
     s.groups.push_back({8, "0"});
     Check(dxf::Write(path, FileWith("AC1009", s)) == dino8::kernel::Result::Ok, "x3: the same section closed is written");
+    std::remove(path.c_str());
+    // x3: an entity group of the wrong type inside a block, and two blocks with the same handle, are refused by Write.
+    BlockDef bad;
+    bad.name = "Bad";
+    bad.entities = {{{0, "LINE"}, {8, "0"}, {10, "abc"}}};
+    dxf::Section bs;
+    Check(dxf::BuildBlocksSection({bad}, "AC1009", bs) && dxf::Write(path, FileWith("AC1009", bs)) == dino8::kernel::Result::Failed, "x3: a coordinate that is text inside a block is refused by Write");
+    std::vector<BlockDef> twins = Defs(true);
+    twins[1].handle = twins[0].handle;
+    dxf::Section ts;
+    Check(dxf::BuildBlocksSection(twins, "AC1015", ts) && dxf::Write(path, FileWith("AC1015", ts)) == dino8::kernel::Result::Failed, "x3: two blocks with the same handle are refused by Write");
+    twins[1].handle = "99";
+    dxf::Section ts2;
+    Check(dxf::BuildBlocksSection(twins, "AC1015", ts2) && dxf::Write(path, FileWith("AC1015", ts2)) == dino8::kernel::Result::Ok, "x3: with different handles the same blocks are written");
     std::remove(path.c_str());
   }
 }
