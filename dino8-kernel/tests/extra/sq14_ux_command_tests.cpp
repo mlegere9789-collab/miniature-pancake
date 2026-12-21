@@ -29,7 +29,7 @@ D8_EXTRA_TEST(Sq14UxEnterRepeatsLastCommand) {
   CommandLine cl;
   // Nothing has run yet: Enter on an empty line returns nothing.
   d8test::Check(cl.Enter("").empty() && cl.Enter("   ").empty() && cl.LastCommand().empty(), "before any command, Enter on an empty or blank line runs nothing");
-  d8test::Check(cl.Enter("Line") == "Line" && cl.LastCommand() == "Line", "typing Line and Enter runs Line, which becomes the last command");
+  d8test::Check(cl.Enter("Line") == "Line" && cl.LastCommand() == "Line" && cl.LastPrompt() == "Command: Line", "typing Line and Enter runs Line, which becomes the last command (and the line echoes Command: Line)");
   d8test::Check(cl.Enter("") == "Line" && cl.Enter("") == "Line" && cl.Enter("  \t ") == "Line" && cl.LastCommand() == "Line", "Enter on an empty line, again, and on a blank line each repeat Line, which stays the last command");
   d8test::Check(cl.Enter("Circle") == "Circle" && cl.Enter("") == "Circle" && cl.LastCommand() == "Circle", "a new command replaces it: Circle, then Enter repeats Circle");
   d8test::Check(cl.Enter("  Move 1 2 ") == "Move" && cl.LastCommand() == "Move" && cl.Enter("") == "Move", "blanks around the text are ignored and only the first word is the command: Move 1 2 runs Move");
