@@ -321,6 +321,14 @@ D8_EXTRA_TEST(Sq13FlowColourLabMatchesCie) {
     Rig d("Colour LAB");
     d.Solve();
     Chk(ColIs(Col(d), 0, 0, 0, 1, 1e-6), "all defaults give opaque black");
+    // L above 100 acts as exactly 100: with a strong blue shift the red and green still depend on L, so L 130 must equal L 100 and differ from L 90
+    Rig l100("Colour LAB"), l130("Colour LAB"), l90("Colour LAB");
+    l100.Set(0, N(100)); l100.Set(2, N(-30));
+    l130.Set(0, N(130)); l130.Set(2, N(-30));
+    l90.Set(0, N(90)); l90.Set(2, N(-30));
+    l100.Solve(); l130.Solve(); l90.Solve();
+    Chk(ColIs(Col(l130), Col(l100).r, Col(l100).g, Col(l100).b, 1, 1e-7) && Col(l100).r < 0.99 && Col(l100).r > 0.5, "L 130 gives the same colour as L 100 (red " + std::to_string(Col(l100).r) + " vs " + std::to_string(Col(l130).r) + ")");
+    Chk(!ColIs(Col(l90), Col(l100).r, Col(l100).g, Col(l100).b, 1, 0.01), "negative control: L 90 is a different colour from L 100");
     Rig hi("Colour LAB"), lo("Colour LAB");
     hi.Set(0, N(250)); lo.Set(0, N(-30));
     hi.Solve(); lo.Solve();
