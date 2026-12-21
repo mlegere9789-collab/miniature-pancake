@@ -337,6 +337,31 @@ D8_EXTRA_TEST(Sq17OutscapeWorldSunThresholdMovesTheExcessIntoOneSun) {
     (void)ux;
   }
 
+  // a narrow map of one column and two rows (w = 1): the bands are the two hemispheres, solid angle 2 pi each; the excess 2 in the top pixel gives the
+  // irradiance 4 pi and the direction of the pixel centre (longitude 0, latitude 45 degrees): (0, sin 45, cos 45)
+  {
+    const os::SunExtraction one = os::ExtractSunFromEnvironment({3.0, 1.0}, 1, 2, 1.0);
+    Chk(one.hasSun && Near(one.sunIrradiance, 4.0 * kPiT, 1e-12) && Near(one.sunDirection.x, 0.0, 1e-12) && Near(one.sunDirection.y, std::sqrt(0.5), 1e-12) &&
+            Near(one.sunDirection.z, std::sqrt(0.5), 1e-12),
+        "a one-column map: irradiance 4 pi towards (0, sqrt(1/2), sqrt(1/2))");
+  }
+  // a small excess still makes a sun (irradiance below 1): excess 0.5 in column 2 of row 1
+  {
+    std::vector<double> faint(static_cast<size_t>(w) * h, 1.0);
+    faint[static_cast<size_t>(1) * w + 2] = 1.5;
+    const os::SunExtraction f = os::ExtractSunFromEnvironment(faint, w, h, 1.0);
+    Chk(f.hasSun && Near(f.sunIrradiance, 0.5 * rowOmega[1], 1e-12) && f.sunIrradiance < 1.0, "an excess of 0.5 makes a sun of irradiance 0.5 times the pixel solid angle");
+  }
+  // two opposite pixels with the same excess cancel in direction: column 0 row 1 (longitude -157.5, latitude 22.5) and column 4 row 2 (22.5, -22.5) are antipodal;
+  // the irradiance is the sum but there is no direction to give, so no sun is reported and the default direction stays
+  {
+    std::vector<double> anti(static_cast<size_t>(w) * h, 1.0);
+    anti[static_cast<size_t>(1) * w + 0] = 5.0;
+    anti[static_cast<size_t>(2) * w + 4] = 5.0;
+    const os::SunExtraction a = os::ExtractSunFromEnvironment(anti, w, h, 1.0);
+    Chk(!a.hasSun && Near(a.sunIrradiance, 8.0 * rowOmega[1], 1e-12) && a.clamped[static_cast<size_t>(1) * w + 0] == 1.0, "antipodal pixels of equal excess cancel: no direction, no sun, capped map as usual");
+  }
+
   // energy conservation on a pseudo-random map
   std::vector<double> rnd(static_cast<size_t>(w) * h);
   uint32_t st = 12345u;
@@ -414,6 +439,7 @@ D8_EXTRA_TEST(Sq17OutscapeWaveformCountsEachColumnsValuesIntoBins) {
   Chk(os::WaveformScope(img, w, h, 0).empty(), "zero bins are refused");
   Chk(os::WaveformScope(img, w, 2, bins).empty(), "a data size that does not match is refused");
   Chk(os::WaveformScope(img, 0, h, bins).empty() && os::WaveformScope(img, w, 0, bins).empty(), "a zero width or height is refused");
+  Chk(os::WaveformScope({}, w, 0, bins).empty() && os::WaveformScope({}, 0, 0, bins).empty(), "an empty picture with a zero height or width gives an empty scope, not columns of zeros");
   Chk(os::WaveformScope(img, w, h, 1) == std::vector<int>({3, 3, 3, 3}), "one bin holds the whole column");
 }
 
@@ -434,6 +460,10 @@ D8_EXTRA_TEST(Sq17OutscapeTextureTileSizeSetsTheRepeat) {
   Chk(Near(t.u, 0.25) && Near(t.v, 2.0), "the two axes use their own tile sides: (1, 1) on a 4 x 0.5 tile is (0.25, 2)");
   const os::TextureUv a = os::TileTextureCoordinates(6.0, 6.0, 3.0, 3.0), b = os::TileTextureCoordinates(6.0, 6.0, 6.0, 6.0);
   Chk(Near(a.u, 2.0) && Near(b.u, 1.0) && Near(a.u / b.u, 2.0) && Near(a.v / b.v, 2.0), "doubling the tile size halves the coordinates (halves the repeats)");
+  t = os::TileTextureCoordinates(1.0, 1.0, 0.5, 2.0);
+  Chk(Near(t.u, 2.0) && Near(t.v, 0.5), "a tile narrower than 1 unit works: (1, 1) on a 0.5 x 2 tile is (2, 0.5)");
+  t = os::TileTextureCoordinates(1.0, 1.0, 2.0, 0.25);
+  Chk(Near(t.u, 0.5) && Near(t.v, 4.0), "a tile lower than 1 unit works: (1, 1) on a 2 x 0.25 tile is (0.5, 4)");
   const double bad[4] = {0.0, -1.0, kNaN, kInf};
   for (double s : bad) {
     const os::TextureUv u1 = os::TileTextureCoordinates(1.0, 1.0, s, 1.0), u2 = os::TileTextureCoordinates(1.0, 1.0, 1.0, s);
