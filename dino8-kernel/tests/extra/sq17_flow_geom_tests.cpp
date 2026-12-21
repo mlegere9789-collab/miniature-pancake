@@ -234,7 +234,7 @@ D8_EXTRA_TEST(Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection) {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-REVIT-CENSUS-1584 Curve.PointAtSegmentLength: the point at a given arc length along a curve.
-// Clauses: (1) ports: Curve, Length (number), Normalized (boolean, default false) in; Point, Tangent, Parameter out; (2) the point lies on the curve at the stated distance measured along it from its start (to 1e-9):
+// Clauses: (1) ports: Curve, Length (number), Normalized (boolean, default false) in; Point, Tangent, Parameter out; (2) the point lies on the curve at the stated distance measured along it from its start (to 1e-9), and the Parameter output is a parameter inside the curve's domain that evaluates to that point (to 1e-9), 0 distance giving the domain start and the whole length its end:
 // polyline (0,0,0) (3,0,0) (3,4,0) of length 7: Length 3 -> (3,0,0); 5 -> (3,2,0); 1 -> (1,0,0); 7 -> (3,4,0); 0 -> (0,0,0); the tangent is the unit direction of the leg: (1,0,0) at 1, (0,1,0) at 5;
 // (3) Normalized reads Length as a fraction of the whole length: 3/7 -> (3,0,0), 5/7 -> (3,2,0), 1 -> the end, 0 -> the start; (4) a circle of radius 2 about (1,1,0) (counter-clockwise from (3,1,0)): arc length pi -> a quarter turn
 // -> (1,3,0), tangent (-1,0,0); 2 pi -> (-1,1,0); 3 pi -> (1,-1,0); the whole 4 pi -> back at (3,1,0); Normalized 1/8 -> an eighth turn -> (1 + sqrt 2, 1 + sqrt 2, 0); (5) arc length, not the parameter: a cubic whose control points
@@ -281,6 +281,12 @@ D8_EXTRA_TEST(Sq17FlowEvaluateLengthGivesThePointAtAnArcLength) {
     r.Set(1, N(w.len)); r.Set(2, B(w.norm));
     BothWays(r, std::string("Evaluate Length ") + w.name, [&](Rig& x, const std::string& what) {
       Chk(x.node->error.empty() && PointIs(x.Item(0), w.p[0], w.p[1], w.p[2], 1e-9), what + ": the point (" + Join({w.p[0], w.p[1], w.p[2]}) + ")");
+      // the parameter is a parameter of the curve that evaluates to that point, inside the curve's domain
+      const double par = x.Num(2);
+      const dino8::kernel::Interval dm = w.c->curve->Domain();
+      Chk(par >= dm.min - 1e-12 && par <= dm.max + 1e-12 && Near3(w.c->curve->PointAt(par), w.p[0], w.p[1], w.p[2], 1e-9), what + ": the parameter lies in the domain and evaluates to the point");
+      if (w.len == 0 && !w.norm) Chk(Near(par, dm.min, 1e-12), what + ": a distance of 0 gives the start of the domain");
+      if (w.len >= 100 && !w.norm) Chk(Near(par, dm.max, 1e-12), what + ": a distance beyond the curve gives the end of the domain");
       if (w.has_t) { const Value t = x.Item(1); Chk(t.kind == Kind::Vector && Near(t.point.x, w.t[0], 1e-9) && Near(t.point.y, w.t[1], 1e-9) && Near(t.point.z, w.t[2], 1e-9), what + ": the unit tangent"); }
     });
   }
