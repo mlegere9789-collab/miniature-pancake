@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h"
  ],
- "commit": "56da20795fe1be1adac3f8d38c495a89ad7f5083",
+ "commit": "41890621b6ce09b1f93fb903632f0daa16c42b6c",
  "seed": "1",
  "executed_line_count": 7,
  "candidate_mutants": 19,
  "baseline": {
   "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat": {
-   "seconds": 0.01,
-   "checks_ok": 11,
+   "seconds": 0.0,
+   "checks_ok": 13,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,63 +24,17 @@
   }
  },
  "mutants_tried": 10,
- "killed": 9,
- "survived": 1,
+ "killed": 10,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9,
- "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 1.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || (tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) && !std::isfinite(tileHeight)) return {nan, nan};",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "tag": "check",
-   "first_failing_check": "FAILED: a tile side of inf is refused with NaN coordinates",
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight >= 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "tag": "check",
-   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
+   "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
    "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 1.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
@@ -92,7 +46,43 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
+   "line": 226,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || (tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 226,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth >= 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 226,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) && !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
    "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {};",
@@ -106,17 +96,17 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "original": "  return {x / tileWidth, y / tileHeight};",
-   "mutated": "  return {x * tileWidth, y / tileHeight};",
-   "operator": "arith",
-   "desc": "/ -> *",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 226,
+   "line": 227,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "original": "  return {x / tileWidth, y / tileHeight};",
    "mutated": "  return {};",
@@ -128,7 +118,7 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 226,
+   "line": 227,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "original": "  return {x / tileWidth, y / tileHeight};",
    "mutated": "  return {x / tileWidth, y * tileHeight};",
@@ -140,7 +130,19 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 230,
+   "line": 227,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "original": "  return {x / tileWidth, y / tileHeight};",
+   "mutated": "  return {x * tileWidth, y / tileHeight};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 231,
    "function": "dino8::kernel::outscape::TileTextureWrapped(double, double, double, double)",
    "original": "  return {WrapRepeat(t.u), WrapRepeat(t.v)};",
    "mutated": "  return {};",
@@ -153,13 +155,13 @@
  ],
  "compile_failures": [],
  "by_operator": {
-  "negation": {
+  "literal-float": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
-  "logical": {
-   "killed": 1,
+  "negation": {
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
@@ -168,9 +170,9 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-float": {
+  "logical": {
    "killed": 1,
-   "survived": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
@@ -186,8 +188,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)": {
-   "killed": 8,
-   "survived": 1,
+   "killed": 9,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::TileTextureWrapped(double, double, double, double)": {
@@ -197,10 +199,10 @@
   }
  },
  "seconds": {
-  "wall_total": 30.0,
-  "per_mutant_wall": 3.0,
-  "per_mutant_worker_mean": 3.0,
-  "build_mean": 3.0,
+  "wall_total": 23.4,
+  "per_mutant_wall": 2.3,
+  "per_mutant_worker_mean": 2.3,
+  "build_mean": 2.3,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -211,114 +213,67 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || (tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "build_seconds": 3.14,
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
-   "test_seconds": 0.01,
-   "seconds": 3.16
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) && !std::isfinite(tileHeight)) return {nan, nan};",
-   "build_seconds": 2.72,
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a tile side of inf is refused with NaN coordinates",
-   "test_seconds": 0.0,
-   "seconds": 2.75
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight >= 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "build_seconds": 2.92,
-   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
-   "test_seconds": 0.01,
-   "seconds": 2.94
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
+   "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "operator": "literal-float",
    "desc": "0.0 -> 1.0",
    "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
    "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 1.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "build_seconds": 3.1,
+   "build_seconds": 2.27,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 3.11
+   "seconds": 2.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
+   "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
+   "operator": "negation",
+   "desc": "remove !",
    "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {};",
-   "build_seconds": 3.06,
+   "mutated": "  if (!(tileWidth > 0.0) || (tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "build_seconds": 2.62,
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 2.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 226,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth >= 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "build_seconds": 2.15,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
    "test_seconds": 0.01,
-   "seconds": 3.09
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 225,
-   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "mutated": "  if (!(tileWidth > 1.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
-   "build_seconds": 2.94,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.97
+   "seconds": 2.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 226,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  return {x / tileWidth, y / tileHeight};",
-   "mutated": "  return {x * tileWidth, y / tileHeight};",
-   "build_seconds": 3.1,
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) && !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "build_seconds": 2.18,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
-   "test_seconds": 0.01,
-   "seconds": 3.12
+   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
+   "test_seconds": 0.0,
+   "seconds": 2.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -326,47 +281,95 @@
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
-   "original": "  return {x / tileWidth, y / tileHeight};",
-   "mutated": "  return {};",
-   "build_seconds": 2.89,
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {};",
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tile side of 0.000000 is refused with NaN coordinates",
+   "test_seconds": 0.0,
+   "seconds": 2.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 226,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || !std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "mutated": "  if (!(tileWidth > 0.0) || !(tileHeight > 0.0) || std::isfinite(tileWidth) || !std::isfinite(tileHeight)) return {nan, nan};",
+   "build_seconds": 2.42,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 2.92
+   "seconds": 2.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 226,
+   "line": 227,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {x / tileWidth, y / tileHeight};",
+   "mutated": "  return {};",
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
+   "test_seconds": 0.0,
+   "seconds": 2.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 227,
    "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
    "operator": "arith",
    "desc": "/ -> *",
    "original": "  return {x / tileWidth, y / tileHeight};",
    "mutated": "  return {x / tileWidth, y * tileHeight};",
-   "build_seconds": 3.12,
+   "build_seconds": 2.28,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the two axes use their own tile sides: (1, 1) on a 4 x 0.5 tile is (0.25, 2)",
-   "test_seconds": 0.01,
-   "seconds": 3.14
+   "test_seconds": 0.0,
+   "seconds": 2.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 230,
+   "line": 227,
+   "function": "dino8::kernel::outscape::TileTextureCoordinates(double, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return {x / tileWidth, y / tileHeight};",
+   "mutated": "  return {x * tileWidth, y / tileHeight};",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tile 2 x 1: the point (3, 0.5) has coordinates (1.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 2.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 231,
    "function": "dino8::kernel::outscape::TileTextureWrapped(double, double, double, double)",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "original": "  return {WrapRepeat(t.u), WrapRepeat(t.v)};",
    "mutated": "  return {};",
-   "build_seconds": 2.74,
+   "build_seconds": 2.45,
    "killed_by": "extra::Sq17OutscapeTextureTileSizeSetsTheRepeat",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: and wraps to (0.5, 0.5)",
-   "test_seconds": 0.01,
-   "seconds": 2.77
+   "test_seconds": 0.0,
+   "seconds": 2.46
   }
  ]
 }
