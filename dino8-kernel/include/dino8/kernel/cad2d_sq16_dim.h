@@ -33,7 +33,6 @@ inline std::string DimNumber(double value, int decimals, const std::string& dsep
   if ((zin & 8) != 0 && s.find('.') != std::string::npos) {
     while (!s.empty() && s.back() == '0') s.pop_back();
     if (!s.empty() && s.back() == '.') s.pop_back();
-    if (s.empty()) s = "0";
   }
   if ((zin & 4) != 0 && s.size() > 1 && s[0] == '0' && s[1] == '.') s.erase(0, 1);
   const size_t dot = s.find('.');
