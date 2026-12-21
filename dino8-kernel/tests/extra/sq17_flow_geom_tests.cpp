@@ -397,7 +397,7 @@ D8_EXTRA_TEST(Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps) {
 // smaller Angle is a partial arc whose spacing is Angle / Count (a choice of this program: the last copy stops one step short of the end of the arc); (2) a curve (1,0,0)-(2,0,0), Count 4, Angle pi: copies at 0, 45, 90, 135 degrees: the far ends
 // (2,0,0), (sqrt 2, sqrt 2, 0), (0,2,0), (-sqrt 2, sqrt 2, 0); with Angle pi/2 and Count 3: 0, 30, 60 degrees; Angle -pi, Count 2: 0 and -90 degrees; about the plane at (1,1,0) the curve (2,1,0)-(3,1,0), Count 2, full circle: the second copy (half a turn)
 // is (0,1,0)-(-1,1,0); (3) a unit cube mesh, Count 3, full circle: copy 1 (120 degrees) has vertex box x in [-(1/2 + sqrt3/2), 0], y in [-1/2, sqrt3/2], copy 2 (240 degrees) x in [-1/2, sqrt3/2], y in [-(1/2 + sqrt3/2), 0]; each copy has volume 1; (3b) about a plane that is not the XY plane (X (0,1,0), Y (0,0,1), normal (1,0,0)) the curve (0,1,0)-(0,2,0) in four copies over a full circle ends at (0,2,0), (0,0,2), (0,-2,0), (0,0,-2); (4) a plane copy: origin (1,0,0), X (1,0,0), Count 4, Angle 2 pi:
-// the origins (1,0,0), (0,1,0), (-1,0,0), (0,-1,0) and the X axes (1,0,0), (0,1,0), (-1,0,0), (0,-1,0); (5) a Count of 1 gives the original alone; (6) the same after .dflow save and load; within 1e-12 (1e-6 for mesh vertices).
+// the origins (1,0,0), (0,1,0), (-1,0,0), (0,-1,0) and the X axes (1,0,0), (0,1,0), (-1,0,0), (0,-1,0); (5) a Count of 1, and a Count below 1 (0, -3), gives the original alone; (6) the same after .dflow save and load; within 1e-12 (1e-6 for mesh vertices).
 D8_EXTRA_TEST(Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc) {
   Chk(InPalette("Polar Array", "Transform", "Array"), "Polar Array is in the palette under Transform > Array");
   Chk(Palette("Polar Array") && PortSignature(Palette("Polar Array")->inputs) == "Geometry:Any:item, Plane:Plane:item, Count:Integer:item, Angle:Number:item" && PortSignature(Palette("Polar Array")->outputs) == "Geometry:Any:item", "Polar Array: the ports, in order, with their kinds");
@@ -431,6 +431,16 @@ D8_EXTRA_TEST(Sq17FlowPolarArrayCopiesAnyGeometryOverAPartialArc) {
     const std::vector<Value> v = r.Items(0);
     // about (1,1,0): copy 1 is turned half a turn: (2,1,0)-(3,1,0) -> (0,1,0)-(-1,1,0)
     Chk(v.size() == 2 && v[1].curve && Near3(StartOf(v[1]), 0, 1, 0, 1e-12) && Near3(EndOf(v[1]), -1, 1, 0, 1e-12) && Near3(EndOf(v[0]), 3, 1, 0, 1e-12), "about the plane at (1,1,0), two copies: the second is turned half a turn, (0,1,0)-(-1,1,0)");
+  }
+  {
+    // a Count below 1 is read as 1: the original alone
+    for (int cnt : {0, -3}) {
+      Rig r("Polar Array");
+      r.Feed(0, L({seg})); r.Set(1, Value::PlaneV(xy)); r.Set(2, I(cnt)); r.Set(3, N(kPi));
+      r.Solve();
+      const std::vector<Value> v = r.Items(0);
+      Chk(v.size() == 1 && v[0].curve && Near3(StartOf(v[0]), 1, 0, 0, 1e-12) && Near3(EndOf(v[0]), 2, 0, 0, 1e-12), "a Count of " + std::to_string(cnt) + " gives the original curve alone");
+    }
   }
   {
     // about the normal of a plane that is not the XY plane: X (0,1,0), Y (0,0,1) has the normal (1,0,0); the curve (0,1,0)-(0,2,0) in four copies over a full circle turns about +X: y to z

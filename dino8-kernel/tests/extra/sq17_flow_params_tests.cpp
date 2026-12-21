@@ -185,7 +185,7 @@ D8_EXTRA_TEST(Sq17FlowNumberSliderModesLimitsAndRounding) {
 // Clauses: (1) a list of two points (0,0,0) and (10,0,0) with Count X 2, Count Y 2, Count Z 1 and units (1,0,0), (0,1,0) gives ONE lattice per input item, one after the other in the output branch {0}: (0,0,0), (1,0,0), (0,1,0), (1,1,0), then (10,0,0), (11,0,0),
 // (10,1,0), (11,1,0) (i fastest); (2) a tree with the branches {0}[P (0,0,0)] and {1}[Q (0,5,0), R (0,7,0)], Count X 2, Count Y 1, unit X (3,0,0): the output keeps the paths: {0} holds P and P + (3,0,0), {1} holds Q, Q + (3,0,0), R, R + (3,0,0) in that order;
 // (3) other kinds: a text keeps its text in every copy (3 copies of "hi"), a number 4.5 and a colour are repeated unchanged, a vector (1,2,3) is not moved by the lattice (3 copies of (1,2,3)), a plane with origin (0,0,1) moves its origin to (0,0,1), (5,0,1), (10,0,1)
-// with its axes kept, a circle of radius 1 about the origin starts at (1,0,0), (6,0,0), (11,0,0) with unit X (5,0,0) and Count X 3, a cube mesh has vertex box [0,1] x [0,1] x [0,1], [5,6] x ..., [10,11] x ... for the same lattice; (4) a count of 0 in any direction gives no items;
+// with its axes kept, a circle of radius 1 about the origin starts at (1,0,0), (6,0,0), (11,0,0) with unit X (5,0,0) and Count X 3, a cube mesh has vertex box [0,1] x [0,1] x [0,1], [5,6] x ..., [10,11] x ... for the same lattice; (3b) a 2 x 2 x 2 lattice with slanted units (1,0,1/2), (0,2,1/4), (1/8,1/4,4) puts the copies at i UnitX + j UnitY + k UnitZ (i fastest), Count X 1 with Count Y 2 gives two copies, 100 x 100 x 1 gives 10000 copies while 100 x 100 x 2 and 101 in one direction are flagged with no output; (4) a count of 0 in any direction gives no items;
 // (5) the same after .dflow save and load; exact for points, 1e-9 for the circle, 1e-6 for the mesh.
 D8_EXTRA_TEST(Sq17FlowRectangularArrayCopiesEveryInputAndKind) {
   Chk(InPalette("Rectangular Array", "Transform", "Array"), "Rectangular Array is in the palette under Transform > Array");
@@ -268,6 +268,41 @@ D8_EXTRA_TEST(Sq17FlowRectangularArrayCopiesEveryInputAndKind) {
       ok = Near(x0, 5.0 * static_cast<double>(i), 1e-6) && Near(x1, 5.0 * static_cast<double>(i) + 1, 1e-6) && Near(y0, 0, 1e-6) && Near(y1, 1, 1e-6);
     }
     Chk(ok, "a cube mesh: three copies with vertex boxes x in [0,1], [5,6], [10,11] and y in [0,1]");
+  }
+  {
+    // a full 3D lattice with slanted units: copy (i, j, k) is moved by i UnitX + j UnitY + k UnitZ, i running fastest
+    Rig r("Rectangular Array");
+    r.FeedList(0, {P(0, 0, 0)});
+    r.Set(1, V(1, 0, 0.5)); r.Set(2, V(0, 2, 0.25)); r.Set(3, V(0.125, 0.25, 4)); r.Set(4, I(2)); r.Set(5, I(2)); r.Set(6, I(2));
+    BothWays(r, "Rectangular Array 2 x 2 x 2", [&](Rig& x, const std::string& what) {
+      const double w[8][3] = {{0, 0, 0}, {1, 0, 0.5}, {0, 2, 0.25}, {1, 2, 0.75}, {0.125, 0.25, 4}, {1.125, 0.25, 4.5}, {0.125, 2.25, 4.25}, {1.125, 2.25, 4.75}};
+      const std::vector<Value> v = x.Items(0);
+      Chk(v.size() == 8, what + ": eight copies");
+      for (size_t i = 0; i < v.size() && i < 8; ++i) Chk(PointIs(v[i], w[i][0], w[i][1], w[i][2], 0), what + ": copy " + std::to_string(i) + " is at (" + Join({w[i][0], w[i][1], w[i][2]}) + ")");
+    });
+    // a single column: Count X 1 still gives its copies
+    Rig c("Rectangular Array");
+    c.FeedList(0, {P(5, 5, 5)});
+    c.Set(1, V(1, 0, 0)); c.Set(2, V(0, 3, 0)); c.Set(4, I(1)); c.Set(5, I(2)); c.Set(6, I(1));
+    c.Solve();
+    const std::vector<Value> cv = c.Items(0);
+    Chk(cv.size() == 2 && PointIs(cv[0], 5, 5, 5, 0) && PointIs(cv[1], 5, 8, 5, 0), "Count X 1, Count Y 2: two copies, at (5,5,5) and (5,8,5)");
+    // the limits: 100 per direction and 10000 in all
+    Rig big("Rectangular Array");
+    big.FeedList(0, {P(0, 0, 0)});
+    big.Set(4, I(100)); big.Set(5, I(100)); big.Set(6, I(1));
+    big.Solve();
+    Chk(big.node->error.empty() && big.Items(0).size() == 10000, "100 x 100 x 1 is allowed: 10000 copies");
+    Rig tm("Rectangular Array");
+    tm.FeedList(0, {P(0, 0, 0)});
+    tm.Set(4, I(100)); tm.Set(5, I(100)); tm.Set(6, I(2));
+    tm.Solve();
+    Chk(Flagged(tm), "100 x 100 x 2 (20000 copies) is flagged, no output");
+    Rig tx("Rectangular Array");
+    tx.FeedList(0, {P(0, 0, 0)});
+    tx.Set(4, I(101)); tx.Set(5, I(1)); tx.Set(6, I(1));
+    tx.Solve();
+    Chk(Flagged(tx), "101 in one direction is flagged, no output");
   }
   {
     Rig z("Rectangular Array");

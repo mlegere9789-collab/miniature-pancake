@@ -1,0 +1,490 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SplDflowCurveLine"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesBlender.cpp:36-55"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesBlender.cpp"
+ ],
+ "commit": "30dc6c536e952994176dd73fbfcd04e58cac71c9",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 42,
+ "baseline": {
+  "extra::Sq17SplDflowCurveLine": {
+   "seconds": 0.01,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SplDflowCurveLine"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 8,
+ "survived": 7,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.5333,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 44,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
+   "mutated": "      Point3d b = c.Pt(2, Point3d(0, 0, 0));",
+   "operator": "literal-int",
+   "desc": "1 -> 0"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 44,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
+   "mutated": "      Point3d b = c.Pt(-2, Point3d(0, 0, 1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 46,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
+   "mutated": "        Vector3d dir = c.Vec(3, Vector3d(1, 0, 1));",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 48,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        b = a + dir * c.Num(4, 1);",
+   "mutated": "        b = a + dir * c.Num(4, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 48,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        b = a + dir * c.Num(4, 1);",
+   "mutated": "        b = a + dir * c.Num(4, -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) < 1e-9) { c.Fail(\"The line has zero length\"); return; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) <= 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 43,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d a = c.Pt(1);",
+   "mutated": "      const Point3d a = c.Pt(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 1, expected 0.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 43,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d a = c.Pt(1);",
+   "mutated": "      const Point3d a = c.Pt(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 0, expected 0.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 45,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Int(0) == 1) {",
+   "mutated": "      if (c.Int(0) != 1) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 45,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Int(0) == 1) {",
+   "mutated": "      if (!(c.Int(0) == 1)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 46,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
+   "mutated": "        Vector3d dir = c.Vec(-3, Vector3d(0, 0, 1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0.1234567891, expected 6.1234567891)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 47,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
+   "mutated": "        if (dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 51,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
+   "mutated": "      c.Out(0, Value::Curve(PolyCurve({a, b}, true)));",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the line is open)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 51,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
+   "killed_by": "extra::Sq17SplDflowCurveLine"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesBlender.cpp :: dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 7,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 110.8,
+  "per_mutant_wall": 7.4,
+  "per_mutant_worker_mean": 7.4,
+  "build_mean": 7.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 43,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const Point3d a = c.Pt(1);",
+   "mutated": "      const Point3d a = c.Pt(0);",
+   "build_seconds": 10.08,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 1, expected 0.1234567891)",
+   "test_seconds": 0.01,
+   "seconds": 10.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 43,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const Point3d a = c.Pt(1);",
+   "mutated": "      const Point3d a = c.Pt(-1);",
+   "build_seconds": 8.87,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (start x is 0, expected 0.1234567891)",
+   "test_seconds": 0.02,
+   "seconds": 8.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 44,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
+   "mutated": "      Point3d b = c.Pt(2, Point3d(0, 0, 0));",
+   "build_seconds": 9.9,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 9.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 44,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      Point3d b = c.Pt(2, Point3d(0, 0, 1));",
+   "mutated": "      Point3d b = c.Pt(-2, Point3d(0, 0, 1));",
+   "build_seconds": 8.5,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 8.53
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 45,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (c.Int(0) == 1) {",
+   "mutated": "      if (c.Int(0) != 1) {",
+   "build_seconds": 7.71,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
+   "test_seconds": 0.02,
+   "seconds": 7.75
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 45,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c.Int(0) == 1) {",
+   "mutated": "      if (!(c.Int(0) == 1)) {",
+   "build_seconds": 7.28,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0, expected 6.1234567891)",
+   "test_seconds": 0.02,
+   "seconds": 7.32
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 46,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
+   "mutated": "        Vector3d dir = c.Vec(3, Vector3d(1, 0, 1));",
+   "build_seconds": 5.83,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 46,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "        Vector3d dir = c.Vec(3, Vector3d(0, 0, 1));",
+   "mutated": "        Vector3d dir = c.Vec(-3, Vector3d(0, 0, 1));",
+   "build_seconds": 7.4,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (end x is 0.1234567891, expected 6.1234567891)",
+   "test_seconds": 0.01,
+   "seconds": 7.43
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 47,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
+   "mutated": "        if (dir.Unitize()) { c.Fail(\"Direction has zero length\"); return; }",
+   "build_seconds": 6.31,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
+   "test_seconds": 0.01,
+   "seconds": 6.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 48,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "        b = a + dir * c.Num(4, 1);",
+   "mutated": "        b = a + dir * c.Num(4, 0);",
+   "build_seconds": 6.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 48,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        b = a + dir * c.Num(4, 1);",
+   "mutated": "        b = a + dir * c.Num(4, -1);",
+   "build_seconds": 5.3,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.31
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) < 1e-9) { c.Fail(\"The line has zero length\"); return; }",
+   "build_seconds": 5.58,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.62
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (a.DistanceTo(b) < 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "mutated": "      if (a.DistanceTo(b) <= 1e-12) { c.Fail(\"The line has zero length\"); return; }",
+   "build_seconds": 6.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.1
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 51,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
+   "mutated": "      c.Out(0, Value::Curve(PolyCurve({a, b}, true)));",
+   "build_seconds": 7.83,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the line is open)",
+   "test_seconds": 0.01,
+   "seconds": 7.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesBlender.cpp",
+   "line": 51,
+   "function": "dino8::flow::(anonymous namespace)::AddCurvePrimitives()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Curve(PolyCurve({a, b}, false)));",
+   "mutated": "      ;",
+   "build_seconds": 6.81,
+   "killed_by": "extra::Sq17SplDflowCurveLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Curve Line: closed form before saving (the node gave no poly spline)",
+   "test_seconds": 0.02,
+   "seconds": 6.84
+  }
+ ]
+}
