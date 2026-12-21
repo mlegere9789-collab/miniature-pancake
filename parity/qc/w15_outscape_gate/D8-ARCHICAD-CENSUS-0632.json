@@ -9,14 +9,14 @@
   "dino8-kernel/include/dino8/kernel/outscape_view.h",
   "dino8-kernel/include/dino8/kernel/outscape_output.h"
  ],
- "commit": "80e3fe7d1a7d7810299c2b2f6b5da252eb758377",
+ "commit": "a97e71f351062a2db7fdb6e73b575926c8eba04f",
  "seed": "1",
  "executed_line_count": 22,
  "candidate_mutants": 85,
  "baseline": {
   "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect": {
-   "seconds": 0.01,
-   "checks_ok": 28,
+   "seconds": 0.0,
+   "checks_ok": 30,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,22 +25,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 54,
- "survived": 6,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9,
+ "kill_rate": 0.9333,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
-   "line": 28,
-   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
-   "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "mutated": "  if (outW <= 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "operator": "relational",
-   "desc": "< -> <="
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
    "line": 28,
@@ -76,18 +67,21 @@
    "mutated": "  return w <= 1.0 ? 1 : static_cast<int>(w);",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
-   "line": 39,
-   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
-   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
-   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 1 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   }
  ],
  "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::PlanResolutionScale(int, int, double)",
+   "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
+   "mutated": "  if (outW <= 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a one pixel output renders one pixel",
+   "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect"
+  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
    "line": 28,
@@ -277,7 +271,7 @@
    "operator": "literal-int",
    "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
+   "first_failing_check": "FAILED: a one pixel output renders one pixel",
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect"
   },
   {
@@ -698,6 +692,18 @@
    "desc": "0.0 -> 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: a zero height has aspect 0",
+   "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
+   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 1 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a one pixel high frame: aspect 5 gives 5 pixels",
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect"
   },
   {
@@ -740,13 +746,13 @@
  "compile_failures": [],
  "by_operator": {
   "relational": {
-   "killed": 7,
-   "survived": 2,
+   "killed": 8,
+   "survived": 1,
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
@@ -787,8 +793,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_output.h :: dino8::kernel::outscape::PlanResolutionScale(int, int, double)": {
-   "killed": 32,
-   "survived": 2,
+   "killed": 33,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)": {
@@ -802,16 +808,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::AspectOfSize(int, int)": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 426.9,
-  "per_mutant_wall": 7.1,
-  "per_mutant_worker_mean": 7.1,
-  "build_mean": 7.1,
+  "wall_total": 122.3,
+  "per_mutant_wall": 2.0,
+  "per_mutant_worker_mean": 2.0,
+  "build_mean": 2.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -828,12 +834,13 @@
    "desc": "< -> <=",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW <= 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "build_seconds": 6.14,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 6.18
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a one pixel output renders one pixel",
+   "test_seconds": 0.01,
+   "seconds": 2.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -843,13 +850,13 @@
    "desc": "1 -> 0",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW < 1 || outH < 0 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
-   "build_seconds": 6.39,
+   "build_seconds": 2.14,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero output height is refused",
-   "test_seconds": 0.02,
-   "seconds": 6.43
+   "test_seconds": 0.01,
+   "seconds": 2.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -859,13 +866,13 @@
    "desc": "|| -> &&",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) && !(scale > 0.0)) return p;",
-   "build_seconds": 6.22,
+   "build_seconds": 2.12,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero scale is refused",
    "test_seconds": 0.01,
-   "seconds": 6.24
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -875,13 +882,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (!(outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0))) return p;",
-   "build_seconds": 6.42,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 6.45
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -891,13 +898,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 1.0)) return p;",
-   "build_seconds": 5.77,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 0.5 renders 960 x 540",
-   "test_seconds": 0.02,
-   "seconds": 5.8
+   "test_seconds": 0.01,
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -907,12 +914,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return p;",
    "mutated": "  if (outW < 1 || outH < 1 || !std::isfinite(scale) || !(scale > 0.0)) return {};",
-   "build_seconds": 6.51,
+   "build_seconds": 1.99,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 6.53
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -922,13 +929,13 @@
    "desc": "* -> /",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW / scale + 0.5)));",
-   "build_seconds": 6.29,
+   "build_seconds": 2.07,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 6.33
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -938,13 +945,13 @@
    "desc": "1 -> 0",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(0, static_cast<int>(std::floor(outW * scale + 0.5)));",
-   "build_seconds": 6.43,
+   "build_seconds": 2.18,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
-   "test_seconds": 0.01,
-   "seconds": 6.46
+   "test_seconds": 0.0,
+   "seconds": 2.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -954,13 +961,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + -0.5)));",
-   "build_seconds": 6.37,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 6.4
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -970,13 +977,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 1.0)));",
-   "build_seconds": 6.94,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 6.98
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -986,13 +993,13 @@
    "desc": "delete statement",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  ;",
-   "build_seconds": 7.06,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 7.09
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1002,13 +1009,13 @@
    "desc": "insert unary minus before 1",
    "original": "  p.renderWidth = std::max(1, static_cast<int>(std::floor(outW * scale + 0.5)));",
    "mutated": "  p.renderWidth = std::max(-1, static_cast<int>(std::floor(outW * scale + 0.5)));",
-   "build_seconds": 6.94,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
    "test_seconds": 0.01,
-   "seconds": 6.98
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1018,13 +1025,13 @@
    "desc": "1 -> 0",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  p.renderHeight = std::max(0, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "build_seconds": 6.83,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
    "test_seconds": 0.01,
-   "seconds": 6.87
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1034,13 +1041,13 @@
    "desc": "insert unary minus before 1",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  p.renderHeight = std::max(-1, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "build_seconds": 7.05,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
    "test_seconds": 0.01,
-   "seconds": 7.08
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1050,13 +1057,13 @@
    "desc": "delete statement",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  ;",
-   "build_seconds": 7.49,
+   "build_seconds": 2.12,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 7.53
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1066,13 +1073,13 @@
    "desc": "+ -> -",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale - 0.5)));",
-   "build_seconds": 7.22,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
-   "test_seconds": 0.02,
-   "seconds": 7.26
+   "test_seconds": 0.01,
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1082,13 +1089,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 1.0)));",
-   "build_seconds": 7.21,
+   "build_seconds": 2.21,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 7.25
+   "seconds": 2.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1098,13 +1105,13 @@
    "desc": "1 -> 2",
    "original": "  p.renderHeight = std::max(1, static_cast<int>(std::floor(outH * scale + 0.5)));",
    "mutated": "  p.renderHeight = std::max(2, static_cast<int>(std::floor(outH * scale + 0.5)));",
-   "build_seconds": 5.84,
+   "build_seconds": 2.13,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)",
+   "first_failing_check": "FAILED: a one pixel output renders one pixel",
    "test_seconds": 0.01,
-   "seconds": 5.87
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1114,13 +1121,13 @@
    "desc": "/ -> *",
    "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
    "mutated": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight * (static_cast<double>(outW) * outH);",
-   "build_seconds": 6.1,
+   "build_seconds": 2.18,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
-   "test_seconds": 0.02,
-   "seconds": 6.13
+   "test_seconds": 0.01,
+   "seconds": 2.19
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1130,13 +1137,13 @@
    "desc": "delete statement",
    "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
    "mutated": "  ;",
-   "build_seconds": 6.78,
+   "build_seconds": 2.08,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
    "test_seconds": 0.01,
-   "seconds": 6.79
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1146,13 +1153,13 @@
    "desc": "* -> /",
    "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
    "mutated": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) / outH);",
-   "build_seconds": 5.96,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
    "test_seconds": 0.01,
-   "seconds": 5.98
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1162,13 +1169,13 @@
    "desc": "* -> /",
    "original": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) * p.renderHeight / (static_cast<double>(outW) * outH);",
    "mutated": "  p.samplesPerOutputPixel = static_cast<double>(p.renderWidth) / p.renderHeight / (static_cast<double>(outW) * outH);",
-   "build_seconds": 6.25,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
    "test_seconds": 0.01,
-   "seconds": 6.27
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1178,13 +1185,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale > 2.0;",
-   "build_seconds": 5.94,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
-   "test_seconds": 0.01,
-   "seconds": 5.97
+   "test_seconds": 0.0,
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1194,13 +1201,13 @@
    "desc": "> -> <",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale < 1.0;",
-   "build_seconds": 7.04,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
    "test_seconds": 0.01,
-   "seconds": 7.08
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1210,13 +1217,13 @@
    "desc": "delete statement",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  ;",
-   "build_seconds": 5.45,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
-   "test_seconds": 0.01,
-   "seconds": 5.47
+   "test_seconds": 0.0,
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1226,13 +1233,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale > -1.0;",
-   "build_seconds": 6.12,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 1 renders at the output size",
    "test_seconds": 0.01,
-   "seconds": 6.15
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1242,13 +1249,13 @@
    "desc": "> -> >=",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale >= 1.0;",
-   "build_seconds": 5.38,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 1 renders at the output size",
    "test_seconds": 0.01,
-   "seconds": 5.43
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1258,13 +1265,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  p.downsample = scale > 1.0;",
    "mutated": "  p.downsample = scale > 0.0;",
-   "build_seconds": 5.62,
+   "build_seconds": 2.09,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 1 renders at the output size",
-   "test_seconds": 0.02,
-   "seconds": 5.66
+   "test_seconds": 0.01,
+   "seconds": 2.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1274,13 +1281,13 @@
    "desc": "delete statement",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  ;",
-   "build_seconds": 5.81,
+   "build_seconds": 2.2,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 0.5 renders a quarter of the pixels and resamples up",
    "test_seconds": 0.01,
-   "seconds": 5.86
+   "seconds": 2.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1290,13 +1297,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  p.upsample = scale < 2.0;",
-   "build_seconds": 5.44,
+   "build_seconds": 1.91,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 1 renders at the output size",
    "test_seconds": 0.01,
-   "seconds": 5.46
+   "seconds": 1.92
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1306,13 +1313,13 @@
    "desc": "< -> >",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  p.upsample = scale > 1.0;",
-   "build_seconds": 5.73,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 puts 4 rendered pixels into each output pixel and averages down",
    "test_seconds": 0.01,
-   "seconds": 5.75
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1322,13 +1329,13 @@
    "desc": "< -> <=",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  p.upsample = scale <= 1.0;",
-   "build_seconds": 6.99,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 1 renders at the output size",
-   "test_seconds": 0.01,
-   "seconds": 7.02
+   "test_seconds": 0.0,
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1338,13 +1345,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  p.upsample = scale < 1.0;",
    "mutated": "  p.upsample = scale < 0.0;",
-   "build_seconds": 6.96,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 0.5 renders a quarter of the pixels and resamples up",
    "test_seconds": 0.01,
-   "seconds": 6.98
+   "seconds": 2.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_output.h",
@@ -1354,13 +1361,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return p;",
    "mutated": "  return {};",
-   "build_seconds": 6.58,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: scale 2 renders 3840 x 2160",
    "test_seconds": 0.01,
-   "seconds": 6.63
+   "seconds": 1.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1370,13 +1377,13 @@
    "desc": "/ -> *",
    "original": "    case AspectPreset::k16x9: return 16.0 / 9.0;",
    "mutated": "    case AspectPreset::k16x9: return 16.0 * 9.0;",
-   "build_seconds": 10.79,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.01,
-   "seconds": 10.83
+   "test_seconds": 0.0,
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1386,13 +1393,13 @@
    "desc": "/ -> *",
    "original": "    case AspectPreset::k3x2: return 3.0 / 2.0;",
    "mutated": "    case AspectPreset::k3x2: return 3.0 * 2.0;",
-   "build_seconds": 9.76,
+   "build_seconds": 2.17,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 3:2 is 1620 wide",
    "test_seconds": 0.01,
-   "seconds": 9.8
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1402,13 +1409,13 @@
    "desc": "/ -> *",
    "original": "    case AspectPreset::k4x3: return 4.0 / 3.0;",
    "mutated": "    case AspectPreset::k4x3: return 4.0 * 3.0;",
-   "build_seconds": 10.54,
+   "build_seconds": 1.89,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 4:3 is 1440 wide",
-   "test_seconds": 0.02,
-   "seconds": 10.58
+   "test_seconds": 0.0,
+   "seconds": 1.9
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1418,13 +1425,13 @@
    "desc": "/ -> *",
    "original": "    case AspectPreset::k5x4: return 5.0 / 4.0;",
    "mutated": "    case AspectPreset::k5x4: return 5.0 * 4.0;",
-   "build_seconds": 10.18,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 5:4 is 1350 wide",
-   "test_seconds": 0.02,
-   "seconds": 10.21
+   "test_seconds": 0.0,
+   "seconds": 2.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1434,13 +1441,13 @@
    "desc": "/ -> *",
    "original": "    case AspectPreset::k21x9: return 21.0 / 9.0;",
    "mutated": "    case AspectPreset::k21x9: return 21.0 * 9.0;",
-   "build_seconds": 9.13,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 21:9 is 2520 wide",
-   "test_seconds": 0.01,
-   "seconds": 9.15
+   "test_seconds": 0.0,
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1450,13 +1457,13 @@
    "desc": "|| -> &&",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (heightPx <= 0 && !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
-   "build_seconds": 8.8,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero or negative height is refused",
-   "test_seconds": 0.01,
-   "seconds": 8.82
+   "test_seconds": 0.0,
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1466,13 +1473,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (!(heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect))) return 0;",
-   "build_seconds": 8.85,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
    "test_seconds": 0.01,
-   "seconds": 8.87
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1482,13 +1489,13 @@
    "desc": "<= -> >=",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (heightPx >= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
-   "build_seconds": 7.91,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
    "test_seconds": 0.01,
-   "seconds": 7.93
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1498,12 +1505,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return {};",
-   "build_seconds": 9.26,
+   "build_seconds": 1.83,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 9.27
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1513,13 +1520,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (heightPx <= 0 || !(aspect > 1.0) || !std::isfinite(aspect)) return 0;",
-   "build_seconds": 8.65,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 1:1 is 1080 wide",
    "test_seconds": 0.01,
-   "seconds": 8.69
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1529,13 +1536,13 @@
    "desc": "0 -> 1",
    "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
    "mutated": "  if (heightPx <= 1 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
-   "build_seconds": 7.56,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a width below one pixel is raised to 1",
-   "test_seconds": 0.01,
-   "seconds": 7.59
+   "test_seconds": 0.0,
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1545,13 +1552,13 @@
    "desc": "+ -> -",
    "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
    "mutated": "  const double w = std::floor(aspect * heightPx - 0.5);",
-   "build_seconds": 6.74,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.01,
-   "seconds": 6.77
+   "test_seconds": 0.0,
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1561,13 +1568,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
    "mutated": "  const double w = std::floor(aspect * heightPx + -0.5);",
-   "build_seconds": 7.1,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.01,
-   "seconds": 7.12
+   "test_seconds": 0.0,
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1577,13 +1584,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
    "mutated": "  const double w = std::floor(aspect * heightPx + 1.0);",
-   "build_seconds": 7.54,
+   "build_seconds": 1.9,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.02,
-   "seconds": 7.57
+   "test_seconds": 0.0,
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1593,13 +1600,13 @@
    "desc": "* -> /",
    "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
    "mutated": "  const double w = std::floor(aspect / heightPx + 0.5);",
-   "build_seconds": 7.97,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.01,
-   "seconds": 8.0
+   "test_seconds": 0.0,
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1609,13 +1616,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return {};",
-   "build_seconds": 6.46,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 1080 high at 16:9 is 1920 wide",
-   "test_seconds": 0.02,
-   "seconds": 6.49
+   "test_seconds": 0.01,
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1625,12 +1632,12 @@
    "desc": "1.0 -> 2.0",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return w < 2.0 ? 1 : static_cast<int>(w);",
-   "build_seconds": 8.88,
+   "build_seconds": 1.98,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 8.91
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1640,13 +1647,13 @@
    "desc": "1 -> 2",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return w < 1.0 ? 2 : static_cast<int>(w);",
-   "build_seconds": 8.39,
+   "build_seconds": 2.13,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a width below one pixel is raised to 1",
    "test_seconds": 0.01,
-   "seconds": 8.42
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1656,12 +1663,12 @@
    "desc": "< -> <=",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return w <= 1.0 ? 1 : static_cast<int>(w);",
-   "build_seconds": 7.5,
+   "build_seconds": 2.16,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 7.53
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1671,13 +1678,13 @@
    "desc": "insert unary minus before 1",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return w < 1.0 ? -1 : static_cast<int>(w);",
-   "build_seconds": 7.47,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a width below one pixel is raised to 1",
    "test_seconds": 0.01,
-   "seconds": 7.51
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1687,13 +1694,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
    "mutated": "  return w < 0.0 ? 1 : static_cast<int>(w);",
-   "build_seconds": 6.41,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a width below one pixel is raised to 1",
    "test_seconds": 0.01,
-   "seconds": 6.44
+   "seconds": 2.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1703,13 +1710,13 @@
    "desc": "0.0 -> 1.0",
    "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
    "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 1.0; }",
-   "build_seconds": 6.06,
+   "build_seconds": 2.15,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero height has aspect 0",
    "test_seconds": 0.01,
-   "seconds": 6.09
+   "seconds": 2.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1719,12 +1726,13 @@
    "desc": "0 -> 1",
    "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
    "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 1 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
-   "build_seconds": 5.64,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a one pixel high frame: aspect 5 gives 5 pixels",
    "test_seconds": 0.01,
-   "seconds": 5.66
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1734,13 +1742,13 @@
    "desc": "> -> <",
    "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
    "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx < 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
-   "build_seconds": 6.31,
+   "build_seconds": 2.24,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a size reads back as its aspect",
    "test_seconds": 0.01,
-   "seconds": 6.32
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1750,13 +1758,13 @@
    "desc": "/ -> *",
    "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
    "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) * heightPx : 0.0; }",
-   "build_seconds": 7.27,
+   "build_seconds": 2.56,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a size reads back as its aspect",
    "test_seconds": 0.01,
-   "seconds": 7.3
+   "seconds": 2.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
@@ -1766,13 +1774,13 @@
    "desc": "> -> >=",
    "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
    "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx >= 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
-   "build_seconds": 6.68,
+   "build_seconds": 2.77,
    "killed_by": "extra::Sq17OutscapeImageOutputSizeFollowsHeightAndAspect",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero height has aspect 0",
    "test_seconds": 0.01,
-   "seconds": 6.71
+   "seconds": 2.8
   }
  ]
 }
