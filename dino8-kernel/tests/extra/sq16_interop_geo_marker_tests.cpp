@@ -80,6 +80,8 @@ D8_EXTRA_TEST(Sq16InteropGeoAngleEntry) {
   Check(Reads("12d30'30\"S", LAT, -d1) && Reads("12d30'30\"N", LAT, d1) && Reads("12d30'30\"W", LON, -d1) && Reads("12d30'30\"E", LON, d1) && Reads("12dS", LAT, -12.0) &&
             Reads("12d30'S", LAT, -12.5),
         "a3: letters after DMS entries");
+  Check(Reads("12d30'30\" S", LAT, -d1) && Reads("33d52'7.5\" W", LON, -33.86875) && Reads("45N  ", LAT, 45) && Reads("  45 S  ", LAT, -45) && Reads("100 E ", LON, 100), "a3: spaces before a letter and after it are fine");
+  Check(Refused("12\x01\xB0", LAT) && Refused("12\xC2", LAT) && Refused("12\xC2x", LAT) && Refused("12\xB0", LAT) && Refused("12\xC2\xB1", LAT), "a5: a byte that is not the degree sign (also half of it) is refused");
   Check(Refused("45E", LAT) && Refused("45W", LAT) && Refused("45N", LON) && Refused("45S", LON), "a3: a letter of the other axis is refused");
   Check(Refused("-45N", LAT) && Refused("+45N", LAT) && Refused("-45S", LAT) && Refused("-100W", LON) && Refused("+100E", LON), "a3: a sign together with a letter is refused");
   Check(Refused("45NN", LAT) && Refused("45NS", LAT) && Refused("N45", LAT) && Refused("45N 1", LAT) && Refused("45 N S", LAT) && Refused("100WW", LON), "a3: a second letter, a leading letter and text after it");
