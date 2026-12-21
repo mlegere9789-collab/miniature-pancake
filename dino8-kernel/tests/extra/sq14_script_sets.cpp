@@ -84,6 +84,15 @@ D8_EXTRA_TEST(Sq14ScriptLisp0279Ssadd) {
   Interp bare;
   ExpectInt(bare, row, "(sslength (ssadd 7))", 1);
   ExpectInt(bare, row, "(sslength (ssadd 7 (ssadd 8)))", 2);
+  ExpectInt(bare, row, "(sslength (ssadd 0))", 1);   // 0 is a usable name, only negative numbers are symbol-table records
+  ExpectNil(bare, row, "(ssadd -1)");
+  ExpectNil(bare, row, "(ssadd -1 (ssadd 8))");
+  // the set returned by ssadd is the set itself, not a copy
+  Run(in, "(setq t2 (ssadd 10))");
+  Run(in, "(setq r2 (ssadd 11 t2))");
+  Run(in, "(ssdel 10 r2)");
+  ExpectInt(in, row, "(sslength t2)", 1);
+  ExpectInt(in, row, "(ssname t2 0)", 11);
 }
 
 // D8-AUTOCAD-LISP-0280: "ssdel, which removes an entity from a selection set in place and returns the set, or nil if the entity was not a member."
@@ -119,6 +128,13 @@ D8_EXTRA_TEST(Sq14ScriptLisp0280Ssdel) {
   ExpectNil(in, row, "(ssdel 11 ss)");   // nothing left to remove
   ExpectInt(in, row, "(sslength (ssadd 12 ss))", 1);   // and the emptied set can be filled again
   ExpectInt(in, row, "(ssname ss 0)", 12);
+  // the set returned by ssdel is the set itself, not a copy
+  Run(in, "(setq t1 (ssadd 10 (ssadd 11)))");   // members 11 10
+  Run(in, "(setq r (ssdel 11 t1))");
+  Run(in, "(ssadd 12 r)");
+  ExpectInt(in, row, "(sslength t1)", 2);
+  ExpectInt(in, row, "(ssname t1 0)", 10);
+  ExpectInt(in, row, "(ssname t1 1)", 12);
   // the other set is untouched
   Run(in, "(setq other (ssadd 12))");
   Run(in, "(ssdel 12 ss)");

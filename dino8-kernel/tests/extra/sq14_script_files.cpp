@@ -259,8 +259,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0098PushDbmod) {
   Interp other;
   other.host.getvar = [](const std::string&, dino8::lisp::DxfItem&) { return false; };
   ExpectT(other, row, "(acad-push-dbmod)");
-  // the call that was refused for its argument did not stack an entry: two pushes on `bare` give exactly two entries, but no host restores them
-  ExpectNil(bare, row, "(acad-pop-dbmod)");   // no setvar in the host: nothing can be restored
+  // the stack of `bare` holds two entries (the refused call stacked none), but without a host variable nothing can be restored: the pop answers nil
+  ExpectNil(bare, row, "(acad-pop-dbmod)");
 }
 
 // D8-AUTOCAD-LISP-0097 (narrowed to the interpreter given a host that reports and accepts DBMOD): "acad-pop-dbmod restores the DBMOD value saved by the latest

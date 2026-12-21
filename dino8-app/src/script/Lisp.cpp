@@ -2372,12 +2372,12 @@ struct Builtins {
     t["getvar"] = [](Interp& in, List& a) {
       NeedArgs("getvar", a, 1, 1);
       DxfItem d;
-      if (!in.host.getvar || !in.host.getvar(Upper(NeedStr("getvar", a[0])), d)) return Nil();
+      if (!in.host.getvar || !in.host.getvar(Upper(a[0].t == Value::T::Sym ? a[0].s : NeedStr("getvar", a[0])), d)) return Nil();
       return ItemValue(d);
     };
     t["setvar"] = [](Interp& in, List& a) {
       NeedArgs("setvar", a, 2, 2);
-      const std::string name = Upper(NeedStr("setvar", a[0]));
+      const std::string name = Upper(a[0].t == Value::T::Sym ? a[0].s : NeedStr("setvar", a[0]));
       const DxfItem d = ValueItem("setvar", a[1]);
       if (!in.host.setvar) Fail("system variables are not available here");
       const std::string why = in.host.setvar(name, d);

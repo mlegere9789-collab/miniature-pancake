@@ -172,6 +172,7 @@ D8_EXTRA_TEST(Sq14ScriptLisp0346RegistryDelete) {
   // a key with subkeys
   Run(in, "(vl-registry-write " + k + " \"V\" \"parent value\")");
   Run(in, "(vl-registry-write " + K("D\\\\Kid") + " \"V\" \"kid value\")");
+  Run(in, "(vl-registry-write " + K("D-x") + " \"V\" \"dash\")");   // sorts between D and D\\Kid in a plain text order
   ExpectNil(in, row, "(vl-registry-delete " + k + ")");
   ExpectStr(in, row, "(vl-registry-read " + k + " \"V\")", "parent value");
   ExpectStr(in, row, "(vl-registry-read " + K("D\\\\Kid") + " \"V\")", "kid value");
