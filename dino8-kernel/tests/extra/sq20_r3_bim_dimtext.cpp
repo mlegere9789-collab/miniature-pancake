@@ -10,10 +10,19 @@
 // DIMALTU 1 to 5, DIMALTD 0 to 8, DIMALTZ 0 to 15, DIMRND and DIMALTRND zero or more (finite), DIMLFAC and DIMALTF finite, DIMLFAC not 0, DIMALTF above 0. Both ends of every
 // range are accepted and the values just outside refused; a refused style leaves the old style as it was.
 //
+// Feet-and-inches text (DIMLUNIT 3 engineering, 4 architectural; the measurement is in inches). The two low bits of DIMZIN say which zero parts are written: 0 neither a zero feet
+// part nor a zero inches part, 1 both, 2 the zero feet part only, 3 the zero inches part only; when nothing is left the text is "0". 24 in = 2 ft 0 in: parts 2' and 0 (engineering
+// with one decimal 0.0, architectural with whole inches 0): modes 0 and 2 give 2', modes 1 and 3 give 2'-0.0" (2'-0" architectural). 6.5 in = 0 ft 6.5 in: modes 0 and 3 give
+// 6.5", modes 1 and 2 give 0'-6.5" (architectural 6 in: 6" and 0'-6"). 0 in: mode 0 gives 0, mode 1 gives 0'-0.0", mode 2 gives 0', mode 3 gives 0.0" (architectural 0'-0", 0', 0").
+// A minus sign stays in front: -24 in is -2' in mode 0, -6.5 in is -6.5" in mode 0.
+// The fraction of architectural and fractional text is written as a stacked-fraction code by DIMFRAC: 30.5 in to the half inch is 2'-6 1/2": DIMFRAC 0 gives 2'-6 \S1/2;" and
+// DIMFRAC 1 gives 2'-6 \S1#2;" (DIMFRAC 2 leaves 1/2); fractional text 2.75 to the sixteenth is 2 3/4: "2 \S3/4;" and "2 \S3#4;".
+//
 // Alternate text: the measurement times DIMALTF rounded to the nearest multiple of DIMALTRND. 1 x 25.4 = 25.4: to 0.25 it is 25.5 (101.6 quarters round to 102), to 1 it is 25,
 // to 5 it is 25 (5.08 fives round to 5), none leaves 25.4. Leading-zero suppression (DIMALTZ bit 4) on a negative number keeps the sign: -0.02 x 25 = -0.5 -> "-.5",
 // and trailing-zero suppression (bit 8) gives "-.5" for -0.50 too.
 #include <cmath>
+#include <cstdio>
 #include <functional>
 #include <limits>
 #include <string>
@@ -128,4 +137,45 @@ D8_EXTRA_TEST(Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppre
   d8test::Check(AlternateText(z, -0.02) == "-.5" && AlternateText(z, 0.04) == "1" && AlternateText(z, 0.02) == ".5", "alternate: both suppressions: -0.5 is -.5, 1.0 is 1, 0.5 is .5");
   z.dimaltz = 0;
   d8test::Check(AlternateText(z, -0.02) == "-0.5", "alternate: with no suppression -0.5 stays -0.5");
+}
+
+D8_EXTRA_TEST(Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions) {
+  struct Case {
+    int unit, dec;
+    double value;
+    const char* want[4];  // for DIMZIN 0, 1, 2, 3
+  };
+  const Case cases[] = {
+      {3, 1, 24.0, {"2'", "2'-0.0\"", "2'", "2'-0.0\""}},   {3, 1, 6.5, {"6.5\"", "0'-6.5\"", "0'-6.5\"", "6.5\""}},   {3, 1, 0.0, {"0", "0'-0.0\"", "0'", "0.0\""}},
+      {3, 1, -24.0, {"-2'", "-2'-0.0\"", "-2'", "-2'-0.0\""}}, {3, 1, -6.5, {"-6.5\"", "-0'-6.5\"", "-0'-6.5\"", "-6.5\""}},
+      {4, 0, 24.0, {"2'", "2'-0\"", "2'", "2'-0\""}},       {4, 0, 6.0, {"6\"", "0'-6\"", "0'-6\"", "6\""}},       {4, 0, 0.0, {"0", "0'-0\"", "0'", "0\""}},
+  };
+  for (const Case& c : cases)
+    for (int z = 0; z < 4; ++z) {
+      DimTextStyle s;
+      s.dimlunit = c.unit;
+      s.dimdec = c.dec;
+      s.dimzin = z;
+      const std::string got = LinearText(s, c.value);
+      d8test::Check(got == c.want[z], ("feet and inches: unit " + std::to_string(c.unit) + " value " + std::to_string(c.value) + " DIMZIN " + std::to_string(z) + " is '" + c.want[z] + "' (got '" + got + "')").c_str());
+    }
+  DimTextStyle hi;
+  hi.dimlunit = 3;
+  hi.dimdec = 1;
+  hi.dimzin = 4 + 1;  // higher bits do not change the feet-and-inches choice
+  d8test::Check(LinearText(hi, 6.5) == "0'-6.5\"", "feet and inches: DIMZIN 5 reads like 1 for engineering text");
+  struct Frac {
+    int unit, dec, frac;
+    double value;
+    const char* want;
+  };
+  const Frac fracs[] = {{4, 1, 0, 30.5, "2'-6 \\S1/2;\""}, {4, 1, 1, 30.5, "2'-6 \\S1#2;\""}, {4, 1, 2, 30.5, "2'-6 1/2\""}, {5, 4, 0, 2.75, "2 \\S3/4;"}, {5, 4, 1, 2.75, "2 \\S3#4;"}, {5, 4, 2, 2.75, "2 3/4"}};
+  for (const Frac& f : fracs) {
+    DimTextStyle s;
+    s.dimlunit = f.unit;
+    s.dimdec = f.dec;
+    s.dimfrac = f.frac;
+    const std::string got = LinearText(s, f.value);
+    d8test::Check(got == f.want, ("stacked fraction: unit " + std::to_string(f.unit) + " DIMFRAC " + std::to_string(f.frac) + " of " + std::to_string(f.value) + " is '" + f.want + "' (got '" + got + "')").c_str());
+  }
 }

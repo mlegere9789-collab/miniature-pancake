@@ -6,6 +6,7 @@
 //    rebuild below reports a deviation of 0 up to rounding (1e-9) and passes through (u, v, u + v).
 //  * Counts 6 x 5 and degrees 2 x 2 are the numbers asked for; replacing exactly one of the four by text gives that one the stand-in: U Count text -> 4 x 5 degree 2 x 2,
 //    V Count text -> 6 x 4, U Degree text -> degree 3 x 2 (6 > 3, 5 > 2), V Degree text -> degree 2 x 3 (5 > 3, 6 > 2). All four texts together -> 4 x 4 of degree 3 x 3.
+//  * Nothing wired but the surface: the port defaults 4 x 4 points of degree 3 x 3. Degree 1 is a degree (2 points suffice for it): 3 x 3 of degree 1 x 1, 4 x 5 of degree 1 x 2, 2 x 4 of degree 1 x 3.
 //  * Limits: 201 control points in U or V, degree 12 in U or V, are refused with the message naming the limit of 200 control points and degree 11; 100 control points (with degree
 //    3) and degree 11 (with 12 control points) are not (the cap of 200 is the largest count the node accepts; the least-squares fit itself reports a singular system from about 130 points on,
 //    so the acceptance side is probed at 100).
@@ -58,7 +59,10 @@ D8_EXTRA_TEST(Sq20R3RebuildSurfaceReadsTheStandInsAndKeepsItsLimits) {
                         {I(6), I(5), T("cubic"), I(2), 6, 5, 3, 2, "U Degree text"},
                         {I(6), I(5), I(2), T("cubic"), 6, 5, 2, 3, "V Degree text"},
                         {T("a"), T("b"), T("c"), T("d"), 4, 4, 3, 3, "all four texts"},
-                        {I(6), I(5), I(2), I(2), 6, 5, 2, 2, "all four numbers"}};
+                        {I(6), I(5), I(2), I(2), 6, 5, 2, 2, "all four numbers"},
+                        {I(3), I(3), I(1), I(1), 3, 3, 1, 1, "degree 1 in both directions"},
+                        {I(4), I(5), I(1), I(2), 4, 5, 1, 2, "degree 1 in U and 2 in V"},
+                        {I(2), I(4), I(1), I(3), 2, 4, 1, 3, "the smallest count for degree 1 (2 points)"}};
   for (const Case& cs : cases) {
     auto r = build(cs.uc, cs.vc, cs.ud, cs.vd);
     const std::vector<Value> s = r->Items(0);
@@ -76,6 +80,18 @@ D8_EXTRA_TEST(Sq20R3RebuildSurfaceReadsTheStandInsAndKeepsItsLimits) {
         if (!(Near(p.x, u, 1e-9) && Near(p.y, v, 1e-9) && Near(p.z, u + v, 1e-9))) on_plane = false;
       }
     Chk(on_plane && r->Num(1) < 1e-9, std::string(cs.what) + ": the rebuilt patch is still z = x + y and the deviation is about 0 (reported " + std::to_string(r->Num(1)) + ")");
+  }
+  {
+    // Nothing wired but the surface: every number is its port default, 4 x 4 control points of degree 3 x 3.
+    Rig r("Rebuild Surface");
+    r.Feed(0, L({Value::Surface(Plane01())}));
+    r.Solve();
+    const std::vector<Value> s = r.Items(0);
+    Chk(r.node->error.empty() && s.size() == 1 && s[0].surface && s[0].surface->CVCountU() == 4 && s[0].surface->CVCountV() == 4 && s[0].surface->DegreeU() == 3 && s[0].surface->DegreeV() == 3,
+        "Rebuild Surface with the four numbers left alone gives 4 x 4 control points of degree 3 x 3 (error '" + r.node->error + "')");
+    const NodeDef* def = Palette("Rebuild Surface");
+    Chk(def && def->inputs.size() == 5 && def->inputs[1].def.num == 4 && def->inputs[2].def.num == 4 && def->inputs[3].def.num == 3 && def->inputs[4].def.num == 3,
+        "the port defaults are U Count 4, V Count 4, U Degree 3, V Degree 3");
   }
   struct Limit {
     int uc, vc, ud, vd;

@@ -7,7 +7,7 @@
 //    123456789012345678 is 1.23456789012345678 rounded to 15 digits: "1.23456789012346e+17".
 //  * Doubled braces are literal wherever they stand: "}}" is "}", "{{" is "{", "a}}" is "a}", "{{{0}}}" with A = 5 is "{" + "5" + "}" = "{5}".
 //  * A placeholder is the digits between the braces read as a decimal number: {12} names input 12, which does not exist (there are A, B and C), and the message says "{12}";
-//    {1000} is read in full (four digits) and so is named; with five digits or more the number is no longer read, so {10000} and {99999999999} are "not a placeholder" (the digit
+//    {999}, {1000} and {9999} are read in full (up to four digits) and so are named; with five digits or more the number is no longer read, so {10000} and {99999999999} are "not a placeholder" (the digit
 //    count is capped so that a huge number cannot overflow).
 //  * {0x} has text between the number and the closing brace: not a placeholder; "x}" has a closing brace with no opening one; "{0" and "{" never close.
 #ifdef DINO8_TEST_HAS_FLOW_ENGINE
@@ -49,12 +49,18 @@ D8_EXTRA_TEST(Sq20R3ConcatenatePrintsBigNumbersEndBracesAndNamesWhatIsWrong) {
     const std::string got = text_of(o.fmt, N(5), err);
     Chk(err.empty() && got == o.want, std::string("the format '") + o.fmt + "' gives '" + o.want + "' (got '" + got + "', error '" + err + "')");
   }
+  const NodeDef* def = Palette("Concatenate");
+  Chk(def && def->inputs.size() == 4 && def->inputs[0].name == "Format" && !def->inputs[0].optional && def->inputs[1].name == "A" && def->inputs[1].optional && def->inputs[2].name == "B" &&
+          def->inputs[2].optional && def->inputs[3].name == "C" && def->inputs[3].optional,
+      "Concatenate: the Format input is required, A, B and C are optional");
   struct Bad {
     const char* fmt;
     const char* message;
   };
   const Bad bads[] = {{"{12}", "The format uses {12} but that input has no value"},
                       {"{1000}", "The format uses {1000} but that input has no value"},
+                      {"{999}", "The format uses {999} but that input has no value"},
+                      {"{9999}", "The format uses {9999} but that input has no value"},
                       {"{10000}", "The format has a '{' that is not a placeholder like {0}"},
                       {"{99999999999}", "The format has a '{' that is not a placeholder like {0}"},
                       {"{0x}", "The format has a '{' that is not a placeholder like {0}"},

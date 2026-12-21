@@ -16,6 +16,10 @@
 //   directions, the sizes are lengths) and the extent about the centre along world axis k is hx |u_k| + hy |v_k| + hz |n_k|: x: 1.5 (2/3) + 2 (2/3) + 2.5 (1/3) = 19/6, y: 1.5 (1/3) +
 //   2 (2/3) + 2.5 (2/3) = 7/2, z: 1.5 (2/3) + 2 (1/3) + 2.5 (2/3) = 1 + 2/3 + 5/3 = 10/3, so the bounding box is [1 - 19/6, 1 + 19/6] x [-2 - 7/2, -2 + 7/2]
 //   x [3 - 10/3, 3 + 10/3].
+//   Sizes left alone are 10 each: the world XY plane gives a cube of side 10 about the origin: volume 1000, area 600, every half extent 5. Sizes below 1 are sizes like any other:
+//   0.5 x 0.25 x 0.75 has volume 0.09375, area 2 (0.125 + 0.375 + 0.1875) = 1.375, half extents 0.25, 0.125, 0.375.
+//   A skewed plane (X (1,0,0), Y (1,1,0): 45 degrees between the axes) gives a parallelepiped with edges along the unit axes and the unit normal (0,0,1): sizes 2, 2, 4 have the base
+//   2 x 2 x sin 45 = 2 sqrt 2 and the volume 8 sqrt 2 = 11.3137085; its half extents are x: 1 + 1/sqrt 2 = 1.7071068, y: 1/sqrt 2 = 0.7071068, z: 2.
 //   A size that is not a number is read as 10: at the origin in the XY plane, sizes (text, 4, 5) give the box x +-5, y +-2, z +-2.5, (3, text, 5) give x +-1.5, y +-5, z +-2.5,
 //   (3, 4, text) give x +-1.5, y +-2, z +-5; the volume is 10 * 4 * 5 = 200, 3 * 10 * 5 = 150 and 3 * 4 * 10 = 120.
 #ifdef DINO8_TEST_HAS_FLOW_ENGINE
@@ -77,6 +81,17 @@ D8_EXTRA_TEST(Sq20R3AlignPlaneOnAScaledTurnedFrameAndFallbackDirection) {
     r.Solve();
     Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "on a plane whose normal is +x the stand-in direction (1,0,0) is along the normal: flagged, no plane");
   }
+  {
+    // A plane whose two axes lie on one line has no normal: flagged as a degenerate plane (not as a direction problem).
+    Plane flat;
+    flat.x = dino8::flow::Vector3d(1, 0, 0);
+    flat.y = dino8::flow::Vector3d(2, 0, 0);
+    Rig r("Align Plane");
+    r.Set(0, Value::PlaneV(flat));
+    r.Set(1, V(0, 1, 0));
+    r.Solve();
+    Chk(r.node->error.find("plane is degenerate") != std::string::npos && r.Out(0).ItemCount() == 0, "a plane with parallel axes is flagged as degenerate: " + r.node->error);
+  }
 }
 
 D8_EXTRA_TEST(Sq20R3CenterBoxOnATurnedPlaneAndSizesThatAreNotNumbers) {
@@ -103,6 +118,47 @@ D8_EXTRA_TEST(Sq20R3CenterBoxOnATurnedPlaneAndSizesThatAreNotNumbers) {
           w + ": bounding box [1 +- 19/6] x [-2 +- 7/2] x [3 +- 10/3] (got " + std::to_string(bb.min.x) + " " + std::to_string(bb.max.x) + ", " + std::to_string(bb.min.y) + " " + std::to_string(bb.max.y) + ", " +
               std::to_string(bb.min.z) + " " + std::to_string(bb.max.z) + ")");
     });
+  }
+  {
+    Rig r("Center Box");
+    r.Solve();
+    const std::vector<Value> b = r.Items(0);
+    Chk(r.node->error.empty() && b.size() == 1 && b[0].brep && Near(b[0].brep->Volume(), 1000.0, 1e-8) && Near(b[0].brep->Area(), 600.0, 1e-8), "Center Box with every input left alone is a cube of side 10: volume 1000, area 600");
+    if (b.size() == 1 && b[0].brep) {
+      const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
+      Chk(Near(bb.min.x, -5, 1e-8) && Near(bb.max.x, 5, 1e-8) && Near(bb.min.y, -5, 1e-8) && Near(bb.max.y, 5, 1e-8) && Near(bb.min.z, -5, 1e-8) && Near(bb.max.z, 5, 1e-8), "the default cube is centred on the origin");
+    }
+  }
+  {
+    Rig r("Center Box");
+    r.Set(1, N(0.5));
+    r.Set(2, N(0.25));
+    r.Set(3, N(0.75));
+    r.Solve();
+    const std::vector<Value> b = r.Items(0);
+    Chk(r.node->error.empty() && b.size() == 1 && b[0].brep && Near(b[0].brep->Volume(), 0.09375, 1e-9) && Near(b[0].brep->Area(), 1.375, 1e-9), "Center Box with sizes below 1: 0.5 x 0.25 x 0.75 has volume 0.09375 and area 1.375");
+    if (b.size() == 1 && b[0].brep) {
+      const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
+      Chk(Near(bb.max.x, 0.25, 1e-9) && Near(bb.max.y, 0.125, 1e-9) && Near(bb.max.z, 0.375, 1e-9) && Near(bb.min.x, -0.25, 1e-9) && Near(bb.min.y, -0.125, 1e-9) && Near(bb.min.z, -0.375, 1e-9), "the small box has half extents 0.25, 0.125, 0.375");
+    }
+  }
+  {
+    Plane skew;
+    skew.x = dino8::flow::Vector3d(1, 0, 0);
+    skew.y = dino8::flow::Vector3d(1, 1, 0);
+    Rig r("Center Box");
+    r.Set(0, Value::PlaneV(skew));
+    r.Set(1, N(2));
+    r.Set(2, N(2));
+    r.Set(3, N(4));
+    r.Solve();
+    const std::vector<Value> b = r.Items(0);
+    Chk(r.node->error.empty() && b.size() == 1 && b[0].brep && Near(b[0].brep->Volume(), 8 * std::sqrt(2.0), 1e-8), "Center Box on a skewed plane: the volume is 2 x 2 x 4 x sin 45 = 11.3137085");
+    if (b.size() == 1 && b[0].brep) {
+      const dino8::kernel::BoundingBox bb = b[0].brep->GetTightBoundingBox();
+      Chk(Near(bb.max.x, 1 + std::sqrt(0.5), 1e-8) && Near(bb.min.x, -1 - std::sqrt(0.5), 1e-8) && Near(bb.max.y, std::sqrt(0.5), 1e-8) && Near(bb.min.y, -std::sqrt(0.5), 1e-8) && Near(bb.max.z, 2, 1e-8) && Near(bb.min.z, -2, 1e-8),
+          "the skewed box has half extents 1.7071068, 0.7071068 and 2");
+    }
   }
   struct Case {
     int bad;
