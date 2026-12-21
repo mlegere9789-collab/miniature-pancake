@@ -194,6 +194,21 @@ D8_EXTRA_TEST(Sq19DimtmoveMovedTextBehaviour) {
   d8test::Check(r.ok && NearP(r.text, 7, 2) && !r.leader, "mode 1, text moved along the line: no leader");
   r = MoveDimensionText(g, 0, {7, -1});
   d8test::Check(r.ok && Near(r.offset, -1) && NearP(r.text, 7, -1), "mode 0 to the other side of the measured line: offset -1");
+  // A dimension away from the origin and not along an axis: from (1,2) to (4,6), length 5, direction (0.6,0.8), left normal (-0.8,0.6), offset 2: the dimension line runs from (-0.6,3.2) to (2.4,7.2) and
+  // the text starts at (2.5,4) + 2 (-0.8,0.6) = (0.9,5.2). To (0,8): mode 0 offset (-1,6).(-0.8,0.6) = 4.4; mode 1 parameter 4.2 along the line, the nearest point (-0.6,3.2) + 4.2 (0.6,0.8) = (1.92,6.56).
+  // To (-3,2): parameter -2.4, so the start (-0.6,3.2). To (5,9): parameter 8.0, so the end (2.4,7.2).
+  const LinearDimGeom sl{{1, 2}, {4, 6}, 2};
+  d8test::Check(NearP(DefaultDimTextPoint(sl), 0.9, 5.2), "slanted away from the origin: the text starts at (0.9,5.2)");
+  r = MoveDimensionText(sl, 0, {0, 8});
+  d8test::Check(r.ok && Near(r.offset, 4.4) && NearP(r.text, 0, 8) && !r.leader, "mode 0 to (0,8): offset 4.4");
+  r = MoveDimensionText(sl, 1, {0, 8});
+  d8test::Check(r.ok && Near(r.offset, 2) && r.leader && NearP(r.leader_from, 1.92, 6.56) && NearP(r.leader_to, 0, 8), "mode 1 to (0,8): the leader starts at (1.92,6.56)");
+  r = MoveDimensionText(sl, 1, {-3, 2});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, -0.6, 3.2) && NearP(r.leader_to, -3, 2), "mode 1 to (-3,2): the leader starts at the start (-0.6,3.2)");
+  r = MoveDimensionText(sl, 1, {5, 9});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 2.4, 7.2) && NearP(r.leader_to, 5, 9), "mode 1 to (5,9): the leader starts at the end (2.4,7.2)");
+  r = MoveDimensionText(sl, 2, {5, 9});
+  d8test::Check(r.ok && !r.leader && Near(r.offset, 2) && NearP(r.text, 5, 9), "mode 2 to (5,9): no leader, offset 2");
   d8test::Check(!MoveDimensionText(g, 3, {7, 5}).ok && !MoveDimensionText(g, -1, {7, 5}).ok, "modes 3 and -1 are refused");
   d8test::Check(!MoveDimensionText(LinearDimGeom{{1, 1}, {1, 1}, 2}, 0, {7, 5}).ok, "a dimension of no length is refused");
   d8test::Check(s.SetNumber("DIMTMOVE", 1) == sv::Res::Ok && s.SetNumber("DIMTMOVE", 2) == sv::Res::Ok && s.SetNumber("DIMTMOVE", 0) == sv::Res::Ok, "0, 1 and 2 are accepted");
@@ -239,6 +254,19 @@ D8_EXTRA_TEST(Sq19TextPlacementWhenNotInDefaultPosition) {
   d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1.24, 6.68) && NearP(r.leader_to, -3, 8), "slanted, mode 1 to (-3,8): leader from (-1.24,6.68)");
   r = MoveDimensionText(d, 0, {-3, 8});
   d8test::Check(r.ok && Near(r.offset, 7.2), "slanted, mode 0 to (-3,8): offset 7.2");
+  // A dimension drawn downwards and to the left, (5,5) to (2,1): length 5, direction (-0.6,-0.8), left normal (0.8,-0.6); offset 1 puts the dimension line from (5.8,4.4) to (2.8,0.4) and the text at
+  // (3.5,3) + (0.8,-0.6) = (4.3,2.4). To (0,0): mode 0 offset (-5,-5).(0.8,-0.6) = -1 (the line goes to the other side of the measured points); mode 1 parameter 7.0, past the end, the leader starts at the end
+  // (2.8,0.4). To (6,3): mode 0 offset (1,-2).(0.8,-0.6) = 2.0; mode 1 parameter 1.0, the leader starts at (5.2,3.6).
+  const LinearDimGeom dn{{5, 5}, {2, 1}, 1};
+  d8test::Check(NearP(DefaultDimTextPoint(dn), 4.3, 2.4), "a dimension drawn down and left: the text starts at (4.3,2.4)");
+  r = MoveDimensionText(dn, 0, {0, 0});
+  d8test::Check(r.ok && Near(r.offset, -1) && !r.leader, "down and left, setting 0 to (0,0): offset -1");
+  r = MoveDimensionText(dn, 1, {0, 0});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 2.8, 0.4) && NearP(r.leader_to, 0, 0) && Near(r.offset, 1), "down and left, setting 1 to (0,0): the leader starts at the end (2.8,0.4)");
+  r = MoveDimensionText(dn, 0, {6, 3});
+  d8test::Check(r.ok && Near(r.offset, 2), "down and left, setting 0 to (6,3): offset 2");
+  r = MoveDimensionText(dn, 1, {6, 3});
+  d8test::Check(r.ok && r.leader && NearP(r.leader_from, 5.2, 3.6) && NearP(r.leader_to, 6, 3), "down and left, setting 1 to (6,3): the leader starts at (5.2,3.6)");
   d8test::Check(!MoveDimensionText(d, 5, {-3, 8}).ok && !MoveDimensionText(v, 3, {-4, 3}).ok && !MoveDimensionText(v, -1, {-4, 3}).ok, "a value that is not a setting (5, 3, -1) is refused");
   r = MoveDimensionText(v, 1, {-4, -3});
   d8test::Check(r.ok && r.leader && NearP(r.leader_from, -1, 0) && NearP(r.leader_to, -4, -3), "over with a leader, text before the start of the line: the leader starts at the start (-1,0)");
@@ -278,6 +306,17 @@ D8_EXTRA_TEST(Sq19ResetDimensionTextPosition) {
   d6.offset = MoveDimensionText(d, 0, {0, 10}).offset;
   r = ResetDimensionText(d6);
   d8test::Check(r.ok && Near(d6.offset, 6) && NearP(r.text, -3.3, 5.6), "slanted, after a mode 0 move to offset 6: (-3.3,5.6)");
+  // Away from the origin: (1,2) to (4,6), offset 2: the text goes back to (2.5,4) + 2 (-0.8,0.6) = (0.9,5.2); after a mode 0 move to (0,8) the offset is 4.4 and the middle of that line is
+  // (2.5,4) + 4.4 (-0.8,0.6) = (-1.02,6.64). Drawn down and left, (5,5) to (2,1) with offset 1: (3.5,3) + (0.8,-0.6) = (4.3,2.4).
+  const LinearDimGeom sl{{1, 2}, {4, 6}, 2};
+  r = ResetDimensionText(sl);
+  d8test::Check(r.ok && NearP(r.text, 0.9, 5.2) && Near(r.offset, 2) && !r.leader, "away from the origin: (0.9,5.2)");
+  LinearDimGeom sl2 = sl;
+  sl2.offset = MoveDimensionText(sl, 0, {0, 8}).offset;
+  r = ResetDimensionText(sl2);
+  d8test::Check(r.ok && Near(sl2.offset, 4.4) && NearP(r.text, -1.02, 6.64) && Near(r.offset, 4.4), "after a mode 0 move the offset is 4.4 and the text goes to (-1.02,6.64)");
+  r = ResetDimensionText(LinearDimGeom{{5, 5}, {2, 1}, 1});
+  d8test::Check(r.ok && NearP(r.text, 4.3, 2.4), "drawn down and left: (4.3,2.4)");
   d8test::Check(!ResetDimensionText(LinearDimGeom{{2, 2}, {2, 2}, 1}).ok, "a dimension of no length is refused");
 }
 
