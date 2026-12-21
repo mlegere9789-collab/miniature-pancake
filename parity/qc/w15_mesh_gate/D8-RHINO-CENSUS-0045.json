@@ -10,7 +10,7 @@
  "files": [
   "dino8-kernel/src/tessellation_refine.cpp"
  ],
- "commit": "4fde7342c6571171148b8dcb4b7f09f9eecf61d6",
+ "commit": "746948d942f6be13776dd2d898c7d3211d3cbeab",
  "seed": "1",
  "executed_line_count": 51,
  "candidate_mutants": 140,
@@ -368,7 +368,7 @@
    "operator": "relational",
    "desc": "< -> <=",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
+   "first_failing_check": "timeout after 20s",
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide"
   },
   {
@@ -781,10 +781,10 @@
   }
  },
  "seconds": {
-  "wall_total": 198.2,
-  "per_mutant_wall": 3.4,
-  "per_mutant_worker_mean": 3.4,
-  "build_mean": 2.3,
+  "wall_total": 155.0,
+  "per_mutant_wall": 2.7,
+  "per_mutant_worker_mean": 2.7,
+  "build_mean": 1.6,
   "test_mean": 1.1,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -801,13 +801,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  if (!(o.max_aspect_ratio >= 1.0) || !std::isfinite(o.max_aspect_ratio)) {",
    "mutated": "  if (!(o.max_aspect_ratio >= 0.0) || !std::isfinite(o.max_aspect_ratio)) {",
-   "build_seconds": 1.8,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.11,
-   "seconds": 21.95
+   "seconds": 21.31
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -817,13 +817,13 @@
    "desc": ">= -> <=",
    "original": "  if (!(o.max_aspect_ratio >= 1.0) || !std::isfinite(o.max_aspect_ratio)) {",
    "mutated": "  if (!(o.max_aspect_ratio <= 1.0) || !std::isfinite(o.max_aspect_ratio)) {",
-   "build_seconds": 1.62,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: max_aspect_ratio must be >= 1)",
-   "test_seconds": 0.02,
-   "seconds": 1.65
+   "test_seconds": 0.01,
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -833,10 +833,10 @@
    "desc": "+ -> -",
    "original": "    throw std::invalid_argument(std::string(who) + \"max_aspect_ratio must be >= 1\");",
    "mutated": "    throw std::invalid_argument(std::string(who) - \"max_aspect_ratio must be >= 1\");",
-   "build_seconds": 1.83,
+   "build_seconds": 2.28,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/tessellation_refine.cpp:160:50: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [30]\u2019)",
-   "seconds": 1.85
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -846,13 +846,13 @@
    "desc": "delete statement",
    "original": "  plan.bounds.push_back(domain.Min());",
    "mutated": "  ;",
-   "build_seconds": 1.4,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got -1 x -1)",
-   "test_seconds": 0.02,
-   "seconds": 1.44
+   "test_seconds": 0.01,
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -862,13 +862,13 @@
    "desc": "delete statement",
    "original": "  plan.bounds.push_back(domain.Max());",
    "mutated": "  ;",
-   "build_seconds": 1.68,
+   "build_seconds": 1.59,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got -1 x -1)",
    "test_seconds": 0.01,
-   "seconds": 1.72
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -878,12 +878,12 @@
    "desc": "delete statement",
    "original": "  std::sort(plan.bounds.begin(), plan.bounds.end());",
    "mutated": "  ;",
-   "build_seconds": 1.44,
+   "build_seconds": 1.51,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.47
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -893,12 +893,12 @@
    "desc": "- -> +",
    "original": "  const int spans = static_cast<int>(plan.bounds.size()) - 1;",
    "mutated": "  const int spans = static_cast<int>(plan.bounds.size()) + 1;",
-   "build_seconds": 1.65,
+   "build_seconds": 1.4,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 1.7
+   "test_seconds": 0.01,
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -908,13 +908,13 @@
    "desc": "1 -> 2",
    "original": "  const int spans = static_cast<int>(plan.bounds.size()) - 1;",
    "mutated": "  const int spans = static_cast<int>(plan.bounds.size()) - 2;",
-   "build_seconds": 1.45,
+   "build_seconds": 1.58,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.48
+   "seconds": 1.61
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -924,13 +924,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < spans; ++i) {",
    "mutated": "  for (int i = 1; i < spans; ++i) {",
-   "build_seconds": 1.32,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.34
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -940,13 +940,13 @@
    "desc": "< -> >",
    "original": "  for (int i = 0; i < spans; ++i) {",
    "mutated": "  for (int i = 0; i > spans; ++i) {",
-   "build_seconds": 1.46,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.49
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -956,13 +956,13 @@
    "desc": "+ -> -",
    "original": "    plan.lengths.push_back(SpanLength(surface, direction, plan.bounds[static_cast<size_t>(i)], plan.bounds[static_cast<size_t>(i + 1)]));",
    "mutated": "    plan.lengths.push_back(SpanLength(surface, direction, plan.bounds[static_cast<size_t>(i)], plan.bounds[static_cast<size_t>(i - 1)]));",
-   "build_seconds": 1.67,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1, 2 starting divisions, R = 2: 10 x 2 cells = 40 triangles (got 11 x 2)",
-   "test_seconds": 0.12,
-   "seconds": 1.8
+   "test_seconds": 0.14,
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -972,13 +972,13 @@
    "desc": "delete statement",
    "original": "    plan.lengths.push_back(SpanLength(surface, direction, plan.bounds[static_cast<size_t>(i)], plan.bounds[static_cast<size_t>(i + 1)]));",
    "mutated": "    ;",
-   "build_seconds": 1.32,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.36
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -988,13 +988,13 @@
    "desc": "delete statement",
    "original": "    plan.counts.push_back(min_divisions);",
    "mutated": "    ;",
-   "build_seconds": 1.94,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1004,13 +1004,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (closed) {",
    "mutated": "  if (!(closed)) {",
-   "build_seconds": 1.58,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 15 x 3)",
    "test_seconds": 0.03,
-   "seconds": 1.64
+   "seconds": 1.7
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1020,13 +1020,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return plan;",
    "mutated": "  return {};",
-   "build_seconds": 2.28,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.33
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1036,13 +1036,13 @@
    "desc": "remove unary minus",
    "original": "  double best = -1.0;",
    "mutated": "  double best = 1.0;",
-   "build_seconds": 2.02,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1, 2 starting divisions, R = 2: 10 x 2 cells = 40 triangles (got 5 x 2)",
-   "test_seconds": 0.01,
-   "seconds": 2.07
+   "test_seconds": 0.02,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1052,12 +1052,12 @@
    "desc": "1.0 -> 0.0",
    "original": "  double best = -1.0;",
    "mutated": "  double best = -0.0;",
-   "build_seconds": 2.21,
+   "build_seconds": 1.55,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 2.26
+   "test_seconds": 0.03,
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1067,13 +1067,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < p.counts.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 < p.counts.size(); ++i) {",
-   "build_seconds": 1.95,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1083,13 +1083,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < p.counts.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < p.counts.size(); ++i) {",
-   "build_seconds": 2.33,
+   "build_seconds": 1.64,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
-   "test_seconds": 0.02,
-   "seconds": 2.36
+   "test_seconds": 0.01,
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1099,13 +1099,13 @@
    "desc": "/ -> *",
    "original": "    const double c = p.lengths[i] / p.counts[i];",
    "mutated": "    const double c = p.lengths[i] * p.counts[i];",
-   "build_seconds": 2.27,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 4097 x 1)",
-   "test_seconds": 1.89,
-   "seconds": 4.18
+   "test_seconds": 1.32,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1115,13 +1115,13 @@
    "desc": "> -> <",
    "original": "    if (c > best) {",
    "mutated": "    if (c < best) {",
-   "build_seconds": 2.12,
+   "build_seconds": 1.22,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
-   "test_seconds": 0.02,
-   "seconds": 2.17
+   "test_seconds": 0.01,
+   "seconds": 1.24
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1131,13 +1131,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (c > best) {",
    "mutated": "    if (!(c > best)) {",
-   "build_seconds": 2.17,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 2.23
+   "seconds": 1.69
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1147,13 +1147,13 @@
    "desc": "delete statement",
    "original": "      best = c;",
    "mutated": "      ;",
-   "build_seconds": 2.22,
+   "build_seconds": 1.56,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
-   "test_seconds": 0.02,
-   "seconds": 2.28
+   "test_seconds": 0.01,
+   "seconds": 1.58
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1163,13 +1163,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return best;",
    "mutated": "  return {};",
-   "build_seconds": 2.2,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 2.23
+   "seconds": 1.6
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1179,13 +1179,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i + 1 < p.bounds.size(); ++i) {",
-   "build_seconds": 1.96,
+   "build_seconds": 1.31,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got -1 x -1)",
    "test_seconds": 0.01,
-   "seconds": 2.0
+   "seconds": 1.34
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1195,13 +1195,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 <= p.bounds.size(); ++i) {",
-   "build_seconds": 2.4,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.62,
-   "seconds": 23.11
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.42,
+   "seconds": 22.17
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1211,13 +1211,13 @@
    "desc": "1 -> 2",
    "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
    "mutated": "    const double a = p.bounds[i], b = p.bounds[i + 2];",
-   "build_seconds": 2.04,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.02,
-   "seconds": 2.09
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1227,13 +1227,13 @@
    "desc": "+ -> -",
    "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
    "mutated": "    const double a = p.bounds[i], b = p.bounds[i - 1];",
-   "build_seconds": 1.89,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 1.93
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1243,13 +1243,13 @@
    "desc": "/ -> *",
    "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
    "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) * n);",
-   "build_seconds": 2.06,
+   "build_seconds": 1.32,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: cell ratio 50.0000 <= 2",
-   "test_seconds": 0.02,
-   "seconds": 2.11
+   "test_seconds": 0.01,
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1259,13 +1259,13 @@
    "desc": "0 -> 1",
    "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
    "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 1 ? a : a + (b - a) * static_cast<double>(k) / n);",
-   "build_seconds": 2.28,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 4 x 1)",
-   "test_seconds": 0.02,
-   "seconds": 2.34
+   "test_seconds": 0.01,
+   "seconds": 1.16
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1275,13 +1275,13 @@
    "desc": "delete statement",
    "original": "  out.push_back(p.bounds.back());",
    "mutated": "  ;",
-   "build_seconds": 2.26,
+   "build_seconds": 1.61,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got -1 x -1)",
    "test_seconds": 0.02,
-   "seconds": 2.33
+   "seconds": 1.65
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1291,13 +1291,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 1.9,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got -1 x -1)",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1307,13 +1307,13 @@
    "desc": "0 -> 1",
    "original": "  SpanPlan pu = PlanSpans(s_, 0, o_.min_divisions, closed_u_);",
    "mutated": "  SpanPlan pu = PlanSpans(s_, 1, o_.min_divisions, closed_u_);",
-   "build_seconds": 2.15,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 2.2
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1323,12 +1323,12 @@
    "desc": "1 -> 2",
    "original": "  SpanPlan pv = PlanSpans(s_, 1, o_.min_divisions, closed_v_);",
    "mutated": "  SpanPlan pv = PlanSpans(s_, 2, o_.min_divisions, closed_v_);",
-   "build_seconds": 2.23,
+   "build_seconds": 1.49,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 2.3
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1338,12 +1338,12 @@
    "desc": "insert unary minus before 1",
    "original": "  SpanPlan pv = PlanSpans(s_, 1, o_.min_divisions, closed_v_);",
    "mutated": "  SpanPlan pv = PlanSpans(s_, -1, o_.min_divisions, closed_v_);",
-   "build_seconds": 8.33,
+   "build_seconds": 1.69,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 8.36
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1353,13 +1353,13 @@
    "desc": "remove !",
    "original": "    if (!(hu > 0.0) || !(hv > 0.0)) break;",
    "mutated": "    if ((hu > 0.0) || !(hv > 0.0)) break;",
-   "build_seconds": 1.95,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
    "test_seconds": 0.01,
-   "seconds": 1.99
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1369,12 +1369,12 @@
    "desc": "> -> >=",
    "original": "    if (!(hu > 0.0) || !(hv > 0.0)) break;",
    "mutated": "    if (!(hu > 0.0) || !(hv >= 0.0)) break;",
-   "build_seconds": 6.88,
+   "build_seconds": 1.68,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 6.92
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1384,13 +1384,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (hu > o_.max_aspect_ratio * hv) {",
    "mutated": "    if (!(hu > o_.max_aspect_ratio * hv)) {",
-   "build_seconds": 1.84,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
-   "test_seconds": 0.36,
-   "seconds": 2.24
+   "test_seconds": 0.37,
+   "seconds": 2.2
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1400,13 +1400,13 @@
    "desc": "> -> <",
    "original": "    if (hu > o_.max_aspect_ratio * hv) {",
    "mutated": "    if (hu < o_.max_aspect_ratio * hv) {",
-   "build_seconds": 1.68,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 1 x 1)",
-   "test_seconds": 0.24,
-   "seconds": 1.95
+   "test_seconds": 0.14,
+   "seconds": 1.31
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1416,13 +1416,13 @@
    "desc": "> -> >=",
    "original": "    } else if (hv > o_.max_aspect_ratio * hu) {",
    "mutated": "    } else if (hv >= o_.max_aspect_ratio * hu) {",
-   "build_seconds": 2.15,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.09,
-   "seconds": 22.28
+   "seconds": 21.86
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1432,13 +1432,13 @@
    "desc": "* -> /",
    "original": "    } else if (hv > o_.max_aspect_ratio * hu) {",
    "mutated": "    } else if (hv > o_.max_aspect_ratio / hu) {",
-   "build_seconds": 7.65,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 4 x 3 at R = 1.5: ratio 4/3 already fine, one cell of 2 triangles",
    "test_seconds": 0.02,
-   "seconds": 7.68
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1448,13 +1448,13 @@
    "desc": "* -> /",
    "original": "  std::vector<int> grid(static_cast<size_t>(nu) * static_cast<size_t>(nv));",
    "mutated": "  std::vector<int> grid(static_cast<size_t>(nu) / static_cast<size_t>(nv));",
-   "build_seconds": 1.92,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.97
+   "seconds": 1.68
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1464,13 +1464,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < nu; ++i) {",
    "mutated": "  for (int i = 1; i < nu; ++i) {",
-   "build_seconds": 1.93,
+   "build_seconds": 1.37,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 4 x 1)",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1480,13 +1480,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < nu; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < nu; ++i) {",
-   "build_seconds": 6.91,
+   "build_seconds": 1.68,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 4 x 1)",
-   "test_seconds": 0.02,
-   "seconds": 6.94
+   "test_seconds": 0.01,
+   "seconds": 1.71
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1496,13 +1496,13 @@
    "desc": "* -> /",
    "original": "    for (int j = 0; j < nv; ++j) grid[static_cast<size_t>(i * nv + j)] = AddNode(uv[static_cast<size_t>(i)], vv[static_cast<size_t>(j)]);",
    "mutated": "    for (int j = 0; j < nv; ++j) grid[static_cast<size_t>(i / nv + j)] = AddNode(uv[static_cast<size_t>(i)], vv[static_cast<size_t>(j)]);",
-   "build_seconds": 1.56,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 columns of width 2 and one row (got 3 x 1)",
-   "test_seconds": 0.01,
-   "seconds": 1.6
+   "test_seconds": 0.02,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1512,13 +1512,13 @@
    "desc": "< -> >",
    "original": "    for (int j = 0; j < nv; ++j) grid[static_cast<size_t>(i * nv + j)] = AddNode(uv[static_cast<size_t>(i)], vv[static_cast<size_t>(j)]);",
    "mutated": "    for (int j = 0; j > nv; ++j) grid[static_cast<size_t>(i * nv + j)] = AddNode(uv[static_cast<size_t>(i)], vv[static_cast<size_t>(j)]);",
-   "build_seconds": 1.67,
+   "build_seconds": 1.23,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.7
+   "seconds": 1.24
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1528,13 +1528,13 @@
    "desc": "1 -> 0",
    "original": "  for (int i = 0; i + 1 < nu; ++i) {",
    "mutated": "  for (int i = 0; i + 0 < nu; ++i) {",
-   "build_seconds": 1.56,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 1.58
+   "test_seconds": 0.02,
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1544,13 +1544,13 @@
    "desc": "insert unary minus before 1",
    "original": "  for (int i = 0; i + 1 < nu; ++i) {",
    "mutated": "  for (int i = 0; i + -1 < nu; ++i) {",
-   "build_seconds": 1.94,
+   "build_seconds": 1.51,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 1.97
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1560,13 +1560,13 @@
    "desc": "insert unary minus before 1",
    "original": "    for (int j = 0; j + 1 < nv; ++j) {",
    "mutated": "    for (int j = 0; j + -1 < nv; ++j) {",
-   "build_seconds": 1.97,
+   "build_seconds": 1.77,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.02
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1576,13 +1576,13 @@
    "desc": "+ -> -",
    "original": "    for (int j = 0; j + 1 < nv; ++j) {",
    "mutated": "    for (int j = 0; j - 1 < nv; ++j) {",
-   "build_seconds": 1.98,
+   "build_seconds": 1.53,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.05
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1592,13 +1592,13 @@
    "desc": "* -> /",
    "original": "      const int v00 = grid[static_cast<size_t>(i * nv + j)], v10 = grid[static_cast<size_t>((i + 1) * nv + j)];",
    "mutated": "      const int v00 = grid[static_cast<size_t>(i * nv + j)], v10 = grid[static_cast<size_t>((i + 1) / nv + j)];",
-   "build_seconds": 2.17,
+   "build_seconds": 1.72,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 cells = 10 triangles (got 9 faces, base 10)",
-   "test_seconds": 0.02,
-   "seconds": 2.24
+   "test_seconds": 0.01,
+   "seconds": 1.76
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1608,13 +1608,13 @@
    "desc": "1 -> 0",
    "original": "      const int v00 = grid[static_cast<size_t>(i * nv + j)], v10 = grid[static_cast<size_t>((i + 1) * nv + j)];",
    "mutated": "      const int v00 = grid[static_cast<size_t>(i * nv + j)], v10 = grid[static_cast<size_t>((i + 0) * nv + j)];",
-   "build_seconds": 2.1,
+   "build_seconds": 1.33,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 cells = 10 triangles (got 5 faces, base 10)",
-   "test_seconds": 0.01,
-   "seconds": 2.12
+   "test_seconds": 0.02,
+   "seconds": 1.36
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1624,13 +1624,13 @@
    "desc": "1 -> 2",
    "original": "      const int v11 = grid[static_cast<size_t>((i + 1) * nv + j + 1)], v01 = grid[static_cast<size_t>(i * nv + j + 1)];",
    "mutated": "      const int v11 = grid[static_cast<size_t>((i + 1) * nv + j + 2)], v01 = grid[static_cast<size_t>(i * nv + j + 1)];",
-   "build_seconds": 2.11,
+   "build_seconds": 1.37,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 2.15
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1640,13 +1640,13 @@
    "desc": "* -> /",
    "original": "      const int v11 = grid[static_cast<size_t>((i + 1) * nv + j + 1)], v01 = grid[static_cast<size_t>(i * nv + j + 1)];",
    "mutated": "      const int v11 = grid[static_cast<size_t>((i + 1) * nv + j + 1)], v01 = grid[static_cast<size_t>(i / nv + j + 1)];",
-   "build_seconds": 1.79,
+   "build_seconds": 1.68,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: the 10 triangles tile the rectangle once (area 10, all facing +z, 2 (5 + 1) boundary edges)",
    "test_seconds": 0.01,
-   "seconds": 1.83
+   "seconds": 1.71
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1656,12 +1656,12 @@
    "desc": "delete statement",
    "original": "      AddTri(v10, v11, v00, 0);  // (v00, v10, v11) counter-clockwise, hypotenuse v11-v00",
    "mutated": "      ;  // (v00, v10, v11) counter-clockwise, hypotenuse v11-v00",
-   "build_seconds": 1.66,
+   "build_seconds": 1.7,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 cells = 10 triangles (got 5 faces, base 5)",
-   "test_seconds": 0.02,
+   "test_seconds": 0.01,
    "seconds": 1.74
   },
   {
@@ -1672,12 +1672,12 @@
    "desc": "0 -> 1",
    "original": "      AddTri(v10, v11, v00, 0);  // (v00, v10, v11) counter-clockwise, hypotenuse v11-v00",
    "mutated": "      AddTri(v10, v11, v00, 1);  // (v00, v10, v11) counter-clockwise, hypotenuse v11-v00",
-   "build_seconds": 1.52,
+   "build_seconds": 1.81,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.55
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1687,12 +1687,12 @@
    "desc": "0 -> 1",
    "original": "      AddTri(v01, v00, v11, 0);  // (v00, v11, v01)",
    "mutated": "      AddTri(v01, v00, v11, 1);  // (v00, v11, v01)",
-   "build_seconds": 1.92,
+   "build_seconds": 1.3,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 1.96
+   "test_seconds": 0.01,
+   "seconds": 1.34
   },
   {
    "file": "dino8-kernel/src/tessellation_refine.cpp",
@@ -1702,13 +1702,13 @@
    "desc": "delete statement",
    "original": "      AddTri(v01, v00, v11, 0);  // (v00, v11, v01)",
    "mutated": "      ;  // (v00, v11, v01)",
-   "build_seconds": 1.97,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq15MeshMaxAspectRatioSubdividesTheLongSide",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 1 at R = 2: 5 cells = 10 triangles (got 5 faces, base 5)",
-   "test_seconds": 0.02,
-   "seconds": 2.02
+   "test_seconds": 0.01,
+   "seconds": 1.46
   }
  ]
 }
