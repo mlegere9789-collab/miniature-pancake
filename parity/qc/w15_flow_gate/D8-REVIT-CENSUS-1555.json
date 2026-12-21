@@ -1,0 +1,356 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesCurve.cpp:558-572"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCurve.cpp"
+ ],
+ "commit": "0a8a42514bdda429f264945c2d980601de7ae5f7",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 34,
+ "baseline": {
+  "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection": {
+   "seconds": 0.01,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 7,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.7,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 563,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));",
+   "mutated": "      Vector3d dir = c.Vec(1, Vector3d(2, 0, 0));",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 563,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));",
+   "mutated": "      Vector3d dir = c.Vec(1, Vector3d(-1, 0, 0));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 564,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "mutated": "      if (!(dir.Length() >= 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 564,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "mutated": "      if ((dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: a curve comes out",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 565,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(c.Num(2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "mutated": "      if (!std::isfinite(c.Num(1, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number length is flagged, no line",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 565,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(c.Num(2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "mutated": "      if (!std::isfinite(c.Num(-2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number length is flagged, no line",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 566,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      dir.Unitize();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: it ends at Start + unit(Direction) * Length",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 567,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d a = c.Pt(0);",
+   "mutated": "      const Point3d a = c.Pt(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: it starts at Start",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 568,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, 1)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: a curve comes out",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 568,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, 1)));",
+   "mutated": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, -1)));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection threw an uncaught exception instead of completing (dino8::kernel::NurbsCurve::FromControlPoints: degree must be at least 1)",
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCurve.cpp :: dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 7,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 64.2,
+  "per_mutant_wall": 6.4,
+  "per_mutant_worker_mean": 6.4,
+  "build_mean": 6.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 563,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));",
+   "mutated": "      Vector3d dir = c.Vec(1, Vector3d(2, 0, 0));",
+   "build_seconds": 5.43,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 563,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      Vector3d dir = c.Vec(1, Vector3d(1, 0, 0));",
+   "mutated": "      Vector3d dir = c.Vec(1, Vector3d(-1, 0, 0));",
+   "build_seconds": 5.22,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.25
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 564,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "mutated": "      if (!(dir.Length() >= 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "build_seconds": 6.15,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 564,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!(dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "mutated": "      if ((dir.Length() > 1e-12)) { c.Fail(\"Direction must not be the zero vector\"); return; }",
+   "build_seconds": 6.31,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: a curve comes out",
+   "test_seconds": 0.01,
+   "seconds": 6.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 565,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      if (!std::isfinite(c.Num(2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "mutated": "      if (!std::isfinite(c.Num(1, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "build_seconds": 6.24,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number length is flagged, no line",
+   "test_seconds": 0.01,
+   "seconds": 6.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 565,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      if (!std::isfinite(c.Num(2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "mutated": "      if (!std::isfinite(c.Num(-2, 1))) { c.Fail(\"Length must be a finite number\"); return; }",
+   "build_seconds": 6.81,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number length is flagged, no line",
+   "test_seconds": 0.02,
+   "seconds": 6.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 566,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      dir.Unitize();",
+   "mutated": "      ;",
+   "build_seconds": 7.58,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: it ends at Start + unit(Direction) * Length",
+   "test_seconds": 0.03,
+   "seconds": 7.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 567,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Point3d a = c.Pt(0);",
+   "mutated": "      const Point3d a = c.Pt(1);",
+   "build_seconds": 6.81,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: it starts at Start",
+   "test_seconds": 0.01,
+   "seconds": 6.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 568,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, 1)));",
+   "mutated": "      ;",
+   "build_seconds": 6.67,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Line SDL along Z from (1,2,3) [solved]: a curve comes out",
+   "test_seconds": 0.01,
+   "seconds": 6.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 568,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#25}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, 1)));",
+   "mutated": "      c.Out(0, Value::Curve(kernel::NurbsCurve::FromControlPoints({a, a + dir * c.Num(2, 1)}, -1)));",
+   "build_seconds": 6.65,
+   "killed_by": "extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17FlowLineSdlRunsFromStartAlongTheUnitDirection threw an uncaught exception instead of completing (dino8::kernel::NurbsCurve::FromControlPoints: degree must be at least 1)",
+   "test_seconds": 0.01,
+   "seconds": 6.69
+  }
+ ]
+}
