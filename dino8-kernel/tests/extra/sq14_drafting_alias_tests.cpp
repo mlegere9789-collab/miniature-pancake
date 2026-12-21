@@ -73,6 +73,9 @@ void CheckPair(const Pair& p) {
   d8test::Check(!g.Set("", cmd) && !g.Set(al, "") && !g.Set(al + ",", cmd) && !g.Set(al + ";", cmd) && !g.Set(al + " x", cmd) && !g.Set(al, "A B") && !g.Set(al, "*" + cmd) && !g.Set(al, cmd + ";") && g.Resolve(al) == "FROMFILE" && g.Size() == n,
                 (who + ": the editor refuses an empty, spaced, comma, semicolon or star name and changes nothing").c_str());
   d8test::Check(!g.Remove("NOSUCHALIAS") && g.Size() == n, (who + ": removing an alias that is not there changes nothing").c_str());
+  AliasTable e;
+  e.Load(ShippedPgpText());
+  d8test::Check(e.Load("; no line break at the end\n" + al + ", *LASTLINE") == 0 && e.Resolve(al) == "LASTLINE", (who + ": a last line without a line break is read").c_str());
   AliasTable r;
   r.Load(ShippedPgpText());
   d8test::Check(r.Remove(al) && !r.Has(al) && r.Resolve(al) == al && r.Resolve(cmd) == cmd && !r.Remove(al), (who + ": removed, the word is itself again").c_str());
