@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/src/sq17_bim_area.cpp"
  ],
- "commit": "36c143bc496a21580797675baa016051b42dca54",
+ "commit": "045a25cf041c03f5ddc253042ddd391d6b1c52b1",
  "seed": "1",
  "executed_line_count": 74,
  "candidate_mutants": 200,
  "baseline": {
   "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary": {
-   "seconds": 0.01,
-   "checks_ok": 24,
+   "seconds": 0.02,
+   "checks_ok": 25,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,12 +24,12 @@
   }
  },
  "mutants_tried": 60,
- "killed": 52,
- "survived": 8,
+ "killed": 53,
+ "survived": 7,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.8667,
+ "kill_rate": 0.8833,
  "survivors": [
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -48,15 +48,6 @@
    "mutated": "  double d = 2.0000000000000001e+300;",
    "operator": "literal-float",
    "desc": "1e300 -> 2.0000000000000001e+300"
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_area.cpp",
-   "line": 34,
-   "function": "dino8::kernel::sq17::(anonymous namespace)::StrictlyInside(dino8::kernel::sq17::AreaPt, std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)",
-   "original": "  for (size_t i = 0; i < poly.size(); ++i) {",
-   "mutated": "  for (size_t i = 1; i < poly.size(); ++i) {",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -295,6 +286,18 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
+   "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_area.cpp",
+   "line": 34,
+   "function": "dino8::kernel::sq17::(anonymous namespace)::StrictlyInside(dino8::kernel::sq17::AreaPt, std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)",
+   "original": "  for (size_t i = 0; i < poly.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < poly.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: area lines: a line along the outer boundary is not inside any area, a line that stops short does not end on the boundary",
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary"
   },
   {
@@ -738,8 +741,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -805,8 +808,8 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_area.cpp :: dino8::kernel::sq17::(anonymous namespace)::StrictlyInside(dino8::kernel::sq17::AreaPt, std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq17_bim_area.cpp :: dino8::kernel::sq17::(anonymous namespace)::Convex(std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)": {
@@ -831,10 +834,10 @@
   }
  },
  "seconds": {
-  "wall_total": 55.1,
-  "per_mutant_wall": 0.9,
-  "per_mutant_worker_mean": 0.9,
-  "build_mean": 0.9,
+  "wall_total": 73.8,
+  "per_mutant_wall": 1.2,
+  "per_mutant_worker_mean": 1.2,
+  "build_mean": 1.2,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -851,13 +854,13 @@
    "desc": "- -> +",
    "original": "double Cross(AreaPt a, AreaPt b, AreaPt c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }",
    "mutated": "double Cross(AreaPt a, AreaPt b, AreaPt c) { return (b.x - a.x) * (c.y + a.y) - (b.y - a.y) * (c.x - a.x); }",
-   "build_seconds": 0.84,
+   "build_seconds": 1.26,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 0.85
+   "seconds": 1.29
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -867,13 +870,13 @@
    "desc": "* -> /",
    "original": "double Cross(AreaPt a, AreaPt b, AreaPt c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }",
    "mutated": "double Cross(AreaPt a, AreaPt b, AreaPt c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) / (c.x - a.x); }",
-   "build_seconds": 0.82,
+   "build_seconds": 1.25,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a second line at y = 2 inside the left area gives 8, 16 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -883,13 +886,13 @@
    "desc": "0 -> 1",
    "original": "  double s = 0;",
    "mutated": "  double s = 1;",
-   "build_seconds": 0.83,
+   "build_seconds": 0.96,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 0.85
+   "seconds": 0.98
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -899,23 +902,7 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < p.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i > p.size(); ++i) {",
-   "build_seconds": 0.84,
-   "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.01,
-   "seconds": 0.85
-  },
-  {
-   "file": "dino8-kernel/src/sq17_bim_area.cpp",
-   "line": 16,
-   "function": "dino8::kernel::sq17::(anonymous namespace)::SignedArea(std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "    const AreaPt& b = p[(i + 1) % p.size()];",
-   "mutated": "    const AreaPt& b = p[(i + -1) % p.size()];",
-   "build_seconds": 0.91,
+   "build_seconds": 0.9,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
@@ -925,19 +912,35 @@
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
+   "line": 16,
+   "function": "dino8::kernel::sq17::(anonymous namespace)::SignedArea(std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    const AreaPt& b = p[(i + 1) % p.size()];",
+   "mutated": "    const AreaPt& b = p[(i + -1) % p.size()];",
+   "build_seconds": 1.24,
+   "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
+   "test_seconds": 0.01,
+   "seconds": 1.27
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_area.cpp",
    "line": 17,
    "function": "dino8::kernel::sq17::(anonymous namespace)::SignedArea(std::vector<dino8::kernel::sq17::AreaPt, std::allocator<dino8::kernel::sq17::AreaPt> > const&)",
    "operator": "arith",
    "desc": "* -> /",
    "original": "    s += a.x * b.y - b.x * a.y;",
    "mutated": "    s += a.x / b.y - b.x * a.y;",
-   "build_seconds": 0.88,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 0.9
+   "seconds": 1.47
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -947,13 +950,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  return s / 2.0;",
    "mutated": "  return s / -2.0;",
-   "build_seconds": 1.0,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.01,
-   "seconds": 1.02
+   "test_seconds": 0.02,
+   "seconds": 1.19
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -963,13 +966,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s / 2.0;",
    "mutated": "  return {};",
-   "build_seconds": 1.0,
+   "build_seconds": 1.19,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.01,
-   "seconds": 1.02
+   "test_seconds": 0.0,
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -979,13 +982,13 @@
    "desc": "+ -> -",
    "original": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;",
    "mutated": "  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx - dy * dy;",
-   "build_seconds": 1.04,
+   "build_seconds": 1.25,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a second line at y = 2 inside the left area gives 8, 16 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.05
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -995,12 +998,12 @@
    "desc": "0.0 -> 1.0",
    "original": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0.0;",
    "mutated": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 1.0;",
-   "build_seconds": 1.02,
+   "build_seconds": 1.17,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 1.04
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1010,13 +1013,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  t = std::max(0.0, std::min(1.0, t));",
    "mutated": "  t = std::max(0.0, std::min(-1.0, t));",
-   "build_seconds": 1.05,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.06
+   "seconds": 1.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1026,13 +1029,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
    "mutated": "  return {};",
-   "build_seconds": 1.04,
+   "build_seconds": 1.36,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
    "test_seconds": 0.01,
-   "seconds": 1.05
+   "seconds": 1.4
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1042,13 +1045,13 @@
    "desc": "+ -> -",
    "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
    "mutated": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y - t * dy));",
-   "build_seconds": 1.07,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a second line at y = 2 inside the left area gives 8, 16 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.08
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1058,12 +1061,12 @@
    "desc": "1e300 -> 2.0000000000000001e+300",
    "original": "  double d = 1e300;",
    "mutated": "  double d = 2.0000000000000001e+300;",
-   "build_seconds": 1.03,
+   "build_seconds": 1.39,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 1.05
+   "test_seconds": 0.02,
+   "seconds": 1.42
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1073,13 +1076,13 @@
    "desc": "insert unary minus before 1e300",
    "original": "  double d = 1e300;",
    "mutated": "  double d = -1e300;",
-   "build_seconds": 1.0,
+   "build_seconds": 1.3,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
    "test_seconds": 0.01,
-   "seconds": 1.01
+   "seconds": 1.33
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1089,13 +1092,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < poly.size(); ++i) d = std::min(d, DistToSegment(p, poly[i], poly[(i + 1) % poly.size()]));",
    "mutated": "  for (size_t i = 1; i < poly.size(); ++i) d = std::min(d, DistToSegment(p, poly[i], poly[(i + 1) % poly.size()]));",
-   "build_seconds": 0.99,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.0
+   "seconds": 1.35
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1105,13 +1108,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < poly.size(); ++i) d = std::min(d, DistToSegment(p, poly[i], poly[(i + 1) % poly.size()]));",
    "mutated": "  for (size_t i = 0; i + 1 < poly.size(); ++i) d = std::min(d, DistToSegment(p, poly[i], poly[(i + 1) % poly.size()]));",
-   "build_seconds": 1.0,
+   "build_seconds": 1.25,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a second line at y = 2 inside the left area gives 8, 16 and 36 m2",
-   "test_seconds": 0.01,
-   "seconds": 1.02
+   "test_seconds": 0.02,
+   "seconds": 1.29
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1121,13 +1124,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return d;",
    "mutated": "  return {};",
-   "build_seconds": 0.99,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
    "test_seconds": 0.01,
-   "seconds": 1.0
+   "seconds": 1.16
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1137,12 +1140,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < poly.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < poly.size(); ++i) {",
-   "build_seconds": 0.8,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: area lines: a line along the outer boundary is not inside any area, a line that stops short does not end on the boundary",
    "test_seconds": 0.01,
-   "seconds": 0.82
+   "seconds": 1.16
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1152,13 +1156,13 @@
    "desc": "1 -> 0",
    "original": "    const AreaPt& b = poly[(i + 1) % poly.size()];",
    "mutated": "    const AreaPt& b = poly[(i + 0) % poly.size()];",
-   "build_seconds": 1.04,
+   "build_seconds": 0.95,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.06
+   "seconds": 0.98
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1168,13 +1172,13 @@
    "desc": "false -> true",
    "original": "    if (Cross(a, b, p) <= kEps * std::hypot(b.x - a.x, b.y - a.y)) return false;",
    "mutated": "    if (Cross(a, b, p) <= kEps * std::hypot(b.x - a.x, b.y - a.y)) return true;",
-   "build_seconds": 0.89,
+   "build_seconds": 1.15,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a third line ending on the first one splits the right area into 12 and 24 m2",
    "test_seconds": 0.01,
-   "seconds": 0.9
+   "seconds": 1.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1184,13 +1188,13 @@
    "desc": "<= -> >=",
    "original": "    if (Cross(a, b, p) <= kEps * std::hypot(b.x - a.x, b.y - a.y)) return false;",
    "mutated": "    if (Cross(a, b, p) >= kEps * std::hypot(b.x - a.x, b.y - a.y)) return false;",
-   "build_seconds": 0.81,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.82
+   "test_seconds": 0.02,
+   "seconds": 1.1
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1200,13 +1204,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 0.86,
+   "build_seconds": 1.37,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.87
+   "test_seconds": 0.01,
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1216,13 +1220,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < p.size(); ++i)",
    "mutated": "  for (size_t i = 1; i < p.size(); ++i)",
-   "build_seconds": 0.8,
+   "build_seconds": 1.15,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: the concave L-shaped boundary is refused whichever vertex the list starts with",
    "test_seconds": 0.01,
-   "seconds": 0.82
+   "seconds": 1.18
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1232,12 +1236,12 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < p.size(); ++i)",
    "mutated": "  for (size_t i = 0; i <= p.size(); ++i)",
-   "build_seconds": 0.83,
+   "build_seconds": 1.65,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.0,
-   "seconds": 0.84
+   "seconds": 1.67
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1247,13 +1251,13 @@
    "desc": "+ -> -",
    "original": "    if (Cross(p[i], p[(i + 1) % p.size()], p[(i + 2) % p.size()]) < -kEps) return false;",
    "mutated": "    if (Cross(p[i], p[(i + 1) % p.size()], p[(i - 2) % p.size()]) < -kEps) return false;",
-   "build_seconds": 0.82,
+   "build_seconds": 1.14,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: the concave L-shaped boundary is refused whichever vertex the list starts with",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.16
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1263,13 +1267,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 0.8,
+   "build_seconds": 1.44,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.01,
-   "seconds": 0.81
+   "test_seconds": 0.0,
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1279,12 +1283,12 @@
    "desc": "- -> +",
    "original": "  const double len = std::hypot(q.x - p.x, q.y - p.y);",
    "mutated": "  const double len = std::hypot(q.x + p.x, q.y - p.y);",
-   "build_seconds": 0.81,
+   "build_seconds": 1.25,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 0.82
+   "test_seconds": 0.01,
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1294,13 +1298,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i > n; ++i) {",
-   "build_seconds": 0.78,
+   "build_seconds": 1.26,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.8
+   "test_seconds": 0.01,
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1310,13 +1314,13 @@
    "desc": "insert unary minus before 1",
    "original": "    const AreaPt a = poly[i], b = poly[(i + 1) % n];",
    "mutated": "    const AreaPt a = poly[i], b = poly[(i + -1) % n];",
-   "build_seconds": 0.79,
+   "build_seconds": 1.17,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.01,
-   "seconds": 0.8
+   "test_seconds": 0.02,
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1326,13 +1330,13 @@
    "desc": "/ -> *",
    "original": "    const double sa = Cross(p, q, a) / len, sb = Cross(p, q, b) / len;",
    "mutated": "    const double sa = Cross(p, q, a) / len, sb = Cross(p, q, b) * len;",
-   "build_seconds": 0.82,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.83
+   "seconds": 1.17
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1342,12 +1346,12 @@
    "desc": ">= -> >",
    "original": "    if (sa >= -kEps) left.push_back(a);",
    "mutated": "    if (sa > -kEps) left.push_back(a);",
-   "build_seconds": 0.81,
+   "build_seconds": 0.98,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 0.83
+   "test_seconds": 0.02,
+   "seconds": 1.02
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1357,13 +1361,13 @@
    "desc": "<= -> >=",
    "original": "    if (sa <= kEps) right.push_back(a);",
    "mutated": "    if (sa >= kEps) right.push_back(a);",
-   "build_seconds": 0.82,
+   "build_seconds": 1.29,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.83
+   "seconds": 1.3
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1373,13 +1377,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (sa <= kEps) right.push_back(a);",
    "mutated": "    if (!(sa <= kEps)) right.push_back(a);",
-   "build_seconds": 0.83,
+   "build_seconds": 1.0,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.84
+   "seconds": 1.02
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1389,12 +1393,12 @@
    "desc": "> -> >=",
    "original": "    if ((sa > kEps && sb < -kEps) || (sa < -kEps && sb > kEps)) {",
    "mutated": "    if ((sa >= kEps && sb < -kEps) || (sa < -kEps && sb > kEps)) {",
-   "build_seconds": 0.84,
+   "build_seconds": 1.05,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 0.86
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1404,13 +1408,13 @@
    "desc": "/ -> *",
    "original": "      const double t = sa / (sa - sb);",
    "mutated": "      const double t = sa * (sa - sb);",
-   "build_seconds": 0.86,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.88
+   "seconds": 1.09
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1420,13 +1424,13 @@
    "desc": "* -> /",
    "original": "      const AreaPt m{a.x + t * (b.x - a.x), a.y + t * (b.y - a.y)};",
    "mutated": "      const AreaPt m{a.x + t / (b.x - a.x), a.y + t * (b.y - a.y)};",
-   "build_seconds": 0.87,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.88
+   "test_seconds": 0.01,
+   "seconds": 1.07
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1436,13 +1440,13 @@
    "desc": "delete statement",
    "original": "      left.push_back(m);",
    "mutated": "      ;",
-   "build_seconds": 0.83,
+   "build_seconds": 1.07,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1452,13 +1456,13 @@
    "desc": "delete statement",
    "original": "      right.push_back(m);",
    "mutated": "      ;",
-   "build_seconds": 0.83,
+   "build_seconds": 1.21,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.84
+   "seconds": 1.25
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1468,13 +1472,13 @@
    "desc": "delete statement",
    "original": "  e.error = why;",
    "mutated": "  ;",
-   "build_seconds": 0.88,
+   "build_seconds": 1.12,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
    "test_seconds": 0.01,
-   "seconds": 0.89
+   "seconds": 1.14
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1484,13 +1488,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return e;",
    "mutated": "  return {};",
-   "build_seconds": 0.82,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line inside the area that touches no boundary dangles and is refused",
    "test_seconds": 0.01,
-   "seconds": 0.84
+   "seconds": 1.11
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1500,13 +1504,13 @@
    "desc": "3 -> 2",
    "original": "  if (poly.size() < 3) { r.error = \"the outer boundary needs at least 3 vertices\"; return r; }",
    "mutated": "  if (poly.size() < 2) { r.error = \"the outer boundary needs at least 3 vertices\"; return r; }",
-   "build_seconds": 0.83,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: the refusal says what is wrong (too few vertices, no area, no length)",
    "test_seconds": 0.01,
-   "seconds": 0.84
+   "seconds": 1.07
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1516,12 +1520,12 @@
    "desc": "> -> >=",
    "original": "  if (!(std::fabs(a0) > kEps)) { r.error = \"the outer boundary encloses no area\"; return r; }",
    "mutated": "  if (!(std::fabs(a0) >= kEps)) { r.error = \"the outer boundary encloses no area\"; return r; }",
-   "build_seconds": 0.84,
+   "build_seconds": 1.11,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.0,
-   "seconds": 0.85
+   "test_seconds": 0.01,
+   "seconds": 1.13
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1531,13 +1535,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (a0 < 0) std::reverse(poly.begin(), poly.end());",
    "mutated": "  if (!(a0 < 0)) std::reverse(poly.begin(), poly.end());",
-   "build_seconds": 0.84,
+   "build_seconds": 1.05,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.0,
-   "seconds": 0.86
+   "test_seconds": 0.01,
+   "seconds": 1.07
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1547,13 +1551,13 @@
    "desc": "remove !",
    "original": "  if (!Convex(poly)) { r.error = \"the outer boundary must be convex\"; return r; }",
    "mutated": "  if (Convex(poly)) { r.error = \"the outer boundary must be convex\"; return r; }",
-   "build_seconds": 0.83,
+   "build_seconds": 1.09,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.11
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1563,13 +1567,13 @@
    "desc": "delete statement",
    "original": "  r.faces.push_back(poly);",
    "mutated": "  ;",
-   "build_seconds": 0.86,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.0,
-   "seconds": 0.87
+   "test_seconds": 0.01,
+   "seconds": 1.21
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1579,13 +1583,13 @@
    "desc": "delete statement",
    "original": "  r.total = std::fabs(a0);",
    "mutated": "  ;",
-   "build_seconds": 0.83,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 0.85
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1595,13 +1599,13 @@
    "desc": "remove !",
    "original": "    if (!(std::hypot(q.x - p.x, q.y - p.y) > kEps)) { return Fail(\"a boundary line has no length\"); }",
    "mutated": "    if ((std::hypot(q.x - p.x, q.y - p.y) > kEps)) { return Fail(\"a boundary line has no length\"); }",
-   "build_seconds": 0.83,
+   "build_seconds": 1.36,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.84
+   "test_seconds": 0.01,
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1611,13 +1615,13 @@
    "desc": "/ -> *",
    "original": "    const AreaPt mid{(p.x + q.x) / 2.0, (p.y + q.y) / 2.0};",
    "mutated": "    const AreaPt mid{(p.x + q.x) / 2.0, (p.y + q.y) * 2.0};",
-   "build_seconds": 0.85,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.86
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1627,13 +1631,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (size_t i = 0; i < r.faces.size(); ++i)",
    "mutated": "    for (size_t i = 0; i + 1 < r.faces.size(); ++i)",
-   "build_seconds": 0.85,
+   "build_seconds": 1.27,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.87
+   "seconds": 1.29
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1643,13 +1647,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (StrictlyInside(mid, r.faces[i])) { f = i; break; }",
    "mutated": "      if (!(StrictlyInside(mid, r.faces[i]))) { f = i; break; }",
-   "build_seconds": 0.88,
+   "build_seconds": 1.36,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.89
+   "test_seconds": 0.01,
+   "seconds": 1.39
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1659,13 +1663,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (f == r.faces.size()) { return Fail(\"a boundary line does not run through the inside of an area\"); }",
    "mutated": "    if (!(f == r.faces.size())) { return Fail(\"a boundary line does not run through the inside of an area\"); }",
-   "build_seconds": 0.87,
+   "build_seconds": 1.26,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.88
+   "test_seconds": 0.01,
+   "seconds": 1.28
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1675,13 +1679,13 @@
    "desc": "> -> <",
    "original": "    if (DistToBoundary(p, r.faces[f]) > kEps || DistToBoundary(q, r.faces[f]) > kEps) { return Fail(\"a boundary line does not end on the boundary of the area it divides\"); }",
    "mutated": "    if (DistToBoundary(p, r.faces[f]) > kEps || DistToBoundary(q, r.faces[f]) < kEps) { return Fail(\"a boundary line does not end on the boundary of the area it divides\"); }",
-   "build_seconds": 0.88,
+   "build_seconds": 1.24,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.89
+   "seconds": 1.26
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1691,13 +1695,13 @@
    "desc": "delete statement",
    "original": "    Split(r.faces[f], p, q, left, right);",
    "mutated": "    ;",
-   "build_seconds": 0.87,
+   "build_seconds": 1.08,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 0.88
+   "seconds": 1.1
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1707,13 +1711,13 @@
    "desc": "3 -> 4",
    "original": "    if (left.size() < 3 || right.size() < 3) { return Fail(\"a boundary line does not divide the area\"); }",
    "mutated": "    if (left.size() < 3 || right.size() < 4) { return Fail(\"a boundary line does not divide the area\"); }",
-   "build_seconds": 1.01,
+   "build_seconds": 1.43,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: the diagonal of a 4 x 4 square gives two 8 m2 triangles",
    "test_seconds": 0.01,
-   "seconds": 1.02
+   "seconds": 1.46
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1723,13 +1727,13 @@
    "desc": "delete statement",
    "original": "    r.faces[f] = left;",
    "mutated": "    ;",
-   "build_seconds": 0.87,
+   "build_seconds": 1.18,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
-   "test_seconds": 0.0,
-   "seconds": 0.89
+   "test_seconds": 0.01,
+   "seconds": 1.2
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1739,13 +1743,13 @@
    "desc": "delete statement",
    "original": "    r.faces.push_back(right);",
    "mutated": "    ;",
-   "build_seconds": 1.12,
+   "build_seconds": 1.25,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: a line at x = 4 gives 24 m2 and 36 m2",
    "test_seconds": 0.01,
-   "seconds": 1.15
+   "seconds": 1.27
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1755,13 +1759,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 1.16,
+   "build_seconds": 1.12,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
-   "test_seconds": 0.0,
-   "seconds": 1.18
+   "test_seconds": 0.01,
+   "seconds": 1.14
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1771,13 +1775,13 @@
    "desc": "delete statement",
    "original": "  r.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 1.36,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 1.37
+   "seconds": 1.08
   },
   {
    "file": "dino8-kernel/src/sq17_bim_area.cpp",
@@ -1787,13 +1791,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 1.11,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq17AreaBoundaryLinesPartitionTheOuterBoundary",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: area lines: without a line the area is the whole 60 m2 boundary",
    "test_seconds": 0.01,
-   "seconds": 1.12
+   "seconds": 1.44
   }
  ]
 }
