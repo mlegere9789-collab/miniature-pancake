@@ -74,6 +74,7 @@ D8_EXTRA_TEST(Sq15FabricSheetsCoverTheRegionWithLaps) {
   d8test::Check(l.origins.size() == 12 && Near(l.origins[0].first, 0) && Near(l.origins[0].second, 0) && Near(l.origins[1].first, 2.2) && Near(l.origins[3].first, 6.6) && Near(l.origins[4].first, 0) && Near(l.origins[4].second, 5.7) && Near(l.origins[11].first, 6.6) && Near(l.origins[11].second, 11.4), "fabric: sheet origins step by size minus lap, across first");
   d8test::Check(l.wires_across_per_sheet == 17 && l.wires_along_per_sheet == 31 && Near(l.wire_length_per_sheet, 176.4, 1e-10), "fabric: 17 and 31 wires per sheet, 176.4 m of wire");
   d8test::Check(PlaceFabric(6.8, 14.0, sp).sheets_across == 3 && PlaceFabric(6.9, 14.0, sp).sheets_across == 4 && PlaceFabric(2.4, 6.0, sp).total == 1 && PlaceFabric(2.5, 6.0, sp).sheets_across == 2 && PlaceFabric(2.4, 6.1, sp).sheets_along == 2 && PlaceFabric(7.0, 11.7, sp).sheets_along == 2 && PlaceFabric(7.0, 11.8, sp).sheets_along == 3, "fabric: exact fits add no sheet, a little more adds one");
+  d8test::Check(PlaceFabric(6.80000000264, 14.0, sp).sheets_across == 3 && PlaceFabric(6.80000011, 14.0, sp).sheets_across == 4 && PlaceFabric(6.8, 14.0, sp).sheets_across == 3, "fabric: a coverage within 1e-9 (relative) of a whole number of sheets is that number, one beyond it needs another sheet");
   FabricSpec nolap = sp;
   nolap.lap_across = 0;
   nolap.lap_along = 0;
