@@ -43,6 +43,12 @@ void CheckArrayGeometry(const sv::Store& s, const std::string& tag) {
   sq.closed = true;
   ArrayObject c = ArrayObject::MakePath(s, src, {0, 0}, sq, 4, false);
   ok(c.items().size() == 4 && NearP(c.items()[0].pos, 0, 0) && NearP(c.items()[1].pos, 10, 0) && NearP(c.items()[2].pos, 10, 10) && NearP(c.items()[3].pos, 0, 10), "closed square, 4 items: the corners, none repeated at the start");
+  PathCurve sq2;
+  sq2.pts = {{5, 5}, {15, 5}, {15, 15}, {5, 15}};
+  sq2.closed = true;
+  ArrayObject c5 = ArrayObject::MakePath(s, src, {5, 5}, sq2, 5, false);
+  ok(c5.items().size() == 5 && NearP(c5.items()[0].pos, 5, 5) && NearP(c5.items()[1].pos, 13, 5) && NearP(c5.items()[2].pos, 15, 11) && NearP(c5.items()[3].pos, 11, 15) && NearP(c5.items()[4].pos, 5, 13),
+     "closed square (5,5)-(15,15) of length 40, 5 items 8 apart: (5,5) (13,5) (15,11) (11,15) (5,13): the closing side counts");
   PathCurve tri;
   tri.pts = {{0, 0}, {6, 0}, {0, 8}};
   tri.closed = true;
