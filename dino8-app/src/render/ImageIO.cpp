@@ -394,7 +394,7 @@ bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std
   static const unsigned char kSig[8] = {0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'};
   out.insert(out.end(), kSig, kSig + 8);
 
-  auto emit_chunk = [&](const char type[4], const std::vector<unsigned char>& body) {
+  auto emit_chunk = [&](const char* type, const std::vector<unsigned char>& body) {
     PutBe32(out, static_cast<uint32_t>(body.size()));
     std::vector<unsigned char> crc_input(type, type + 4);
     crc_input.insert(crc_input.end(), body.begin(), body.end());
@@ -994,7 +994,7 @@ bool EncodeJpeg(int w, int h, const std::vector<unsigned char>& rgb, int quality
   JpegPutU16(out, h); JpegPutU16(out, w);
   out.push_back(3);
   for (int c = 0; c < 3; ++c) { out.push_back(static_cast<unsigned char>(c + 1)); out.push_back(0x11); out.push_back(c == 0 ? 0 : 1); }
-  auto dht = [&](int tc, int th, const unsigned char bits[16], const unsigned char* vals, int n) {
+  auto dht = [&](int tc, int th, const unsigned char* bits, const unsigned char* vals, int n) {
     marker(0xc4);
     JpegPutU16(out, 2 + 1 + 16 + n);
     out.push_back(static_cast<unsigned char>((tc << 4) | th));
@@ -1015,8 +1015,9 @@ bool EncodeJpeg(int w, int h, const std::vector<unsigned char>& rgb, int quality
   struct Basis {
     double v[8][8];
     Basis() {
+      const double step = 3.14159265358979323846 / 16.0;  // the angle unit of the 8-point DCT
       for (int u = 0; u < 8; ++u)
-        for (int x = 0; x < 8; ++x) v[u][x] = std::cos((2.0 * x + 1.0) * u * 3.14159265358979323846 / 16.0) * (u == 0 ? std::sqrt(0.125) : 0.5);
+        for (int x = 0; x < 8; ++x) v[u][x] = std::cos((2.0 * x + 1.0) * u * step) * (u == 0 ? std::sqrt(0.125) : 0.5);
     }
   };
   static const Basis basisTable;
@@ -1094,14 +1095,13 @@ bool SaveImageAs(const std::string& path, ImageFileFormat format, int w, int h, 
   std::vector<unsigned char> rgb8(static_cast<size_t>(w) * h * 3);
   for (size_t i = 0; i < rgb8.size(); ++i) rgb8[i] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i]));
   std::vector<unsigned char> bytes;
-  bool ok = false;
-  switch (format) {
-    case ImageFileFormat::Png: ok = EncodePng(w, h, rgb8, bytes, error); break;
-    case ImageFileFormat::Jpeg: ok = EncodeJpeg(w, h, rgb8, jpegQuality, bytes, error); break;
-    case ImageFileFormat::Tga: ok = EncodeTga(w, h, rgb8, bytes, error); break;
-    case ImageFileFormat::Exr: break;
+  if (format == ImageFileFormat::Png) {
+    if (!EncodePng(w, h, rgb8, bytes, error)) return false;
+  } else if (format == ImageFileFormat::Jpeg) {
+    if (!EncodeJpeg(w, h, rgb8, jpegQuality, bytes, error)) return false;
+  } else {
+    if (!EncodeTga(w, h, rgb8, bytes, error)) return false;
   }
-  if (!ok) return false;
   return WriteFileAtomic(path, bytes.data(), bytes.size(), error);
 }
 
