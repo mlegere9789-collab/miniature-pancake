@@ -2202,7 +2202,7 @@ struct Builtins {
         case Value::T::Str: return Sym("str");
         case Value::T::List: return Sym(a[0].pickset ? "pickset" : "list");
         case Value::T::Error: return Sym("vl-catch-all-apply-error");
-        case Value::T::Vla: return Sym(a[0].sa ? "safearray" : "vla-object");
+        case Value::T::Vla: return Sym(a[0].s == "safearray" ? "safearray" : "vla-object");
         case Value::T::File: return Sym("file");
         case Value::T::Lambda: return Sym("usubr");   // a function the program defined (defun / lambda)
         default: return Sym("subr");                  // a built-in function
@@ -4132,7 +4132,7 @@ std::string Interp::Format(const Value& v, bool quote_strings) {
     case Value::T::Error: return "#<%catch-all-apply-error%>";
     case Value::T::File: return "#<file \"" + v.s + "\">";
     case Value::T::Vla: {
-      if (v.sa) return "#<safearray...>";
+      if (v.s == "safearray") return "#<safearray...>";
       if (v.s == "app") return "#<VLA-OBJECT IAcadApplication 0000000000000001>";
       if (v.s == "doc") return "#<VLA-OBJECT IAcadDocument 0000000000000002>";
       if (v.s == "ms") return "#<VLA-OBJECT IAcadModelSpace 0000000000000003>";
