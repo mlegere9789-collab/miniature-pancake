@@ -26,6 +26,7 @@ namespace dino8::kernel::cad2d {
 struct LayerDef {
   int color = 7;
   std::string linetype = "CONTINUOUS";
+  int lineweight = 25;  // hundredths of a millimetre
 };
 struct XInsertLevel {
   std::string block;  // the block this insert refers to
@@ -35,11 +36,13 @@ struct XlistReport {
   bool ok = false;
   std::string error, type, block, layer, linetype;
   int color = 0;
+  int lineweight = 0;  // hundredths of a millimetre
 };
 namespace xlist_detail {
 struct Eff {
   std::string layer, linetype;
   int color = 7;
+  int lineweight = 25;
 };
 inline bool Resolve(const Props& own, const Eff* parent, const std::map<std::string, LayerDef>& layers, Eff& out, std::string& error) {
   out.layer = (own.layer == "0" && parent) ? parent->layer : own.layer;
@@ -47,6 +50,8 @@ inline bool Resolve(const Props& own, const Eff* parent, const std::map<std::str
   if (it == layers.end()) { error = "unknown layer " + out.layer; return false; }
   out.color = own.color == kColorByLayer ? it->second.color : own.color == kColorByBlock ? (parent ? parent->color : 7) : own.color;
   out.linetype = own.linetype == "BYLAYER" ? it->second.linetype : own.linetype == "BYBLOCK" ? (parent ? parent->linetype : "CONTINUOUS") : own.linetype;
+  // By block outside any block, and the default weight, are 0.25 mm.
+  out.lineweight = own.lineweight == kLwByLayer ? it->second.lineweight : own.lineweight == kLwByBlock ? (parent ? parent->lineweight : 25) : own.lineweight == kLwDefault ? 25 : own.lineweight;
   return true;
 }
 }  // namespace xlist_detail
@@ -69,6 +74,7 @@ inline XlistReport Xlist(const std::vector<XInsertLevel>& chain, const std::stri
   r.layer = obj.layer;
   r.linetype = obj.linetype;
   r.color = obj.color;
+  r.lineweight = obj.lineweight;
   return r;
 }
 // The command-line counterpart prints the same facts on one line.

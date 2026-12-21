@@ -1,0 +1,215 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19DimclrtTextColour"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
+ ],
+ "commit": "7cec9bbe6720274ed4d9eb0b15a30dfd99bbbab6",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq19DimclrtTextColour": {
+   "seconds": 0.02,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19DimclrtTextColour"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "original": "  if (c == 0) return block_color;",
+   "mutated": "  if (c == 0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: the colour of the block, 5",
+   "killed_by": "extra::Sq19DimclrtTextColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "original": "  if (c == 0) return block_color;",
+   "mutated": "  if (!(c == 0)) return block_color;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: the colour of the block, 5",
+   "killed_by": "extra::Sq19DimclrtTextColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "original": "  if (c == 256) return layer_color;",
+   "mutated": "  if (c == 255) return layer_color;",
+   "operator": "literal-int",
+   "desc": "256 -> 255",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 256 gives colour 7",
+   "killed_by": "extra::Sq19DimclrtTextColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "original": "  if (c == 256) return layer_color;",
+   "mutated": "  if (c == 256) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 256 gives colour 7",
+   "killed_by": "extra::Sq19DimclrtTextColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "original": "  return c;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 1 gives colour 1",
+   "killed_by": "extra::Sq19DimclrtTextColour"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 48.4,
+  "per_mutant_wall": 9.7,
+  "per_mutant_worker_mean": 9.7,
+  "build_mean": 9.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (c == 0) return block_color;",
+   "mutated": "  if (c == 0) return {};",
+   "build_seconds": 9.31,
+   "killed_by": "extra::Sq19DimclrtTextColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: the colour of the block, 5",
+   "test_seconds": 0.02,
+   "seconds": 9.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (c == 0) return block_color;",
+   "mutated": "  if (!(c == 0)) return block_color;",
+   "build_seconds": 9.83,
+   "killed_by": "extra::Sq19DimclrtTextColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: the colour of the block, 5",
+   "test_seconds": 0.01,
+   "seconds": 9.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "operator": "literal-int",
+   "desc": "256 -> 255",
+   "original": "  if (c == 256) return layer_color;",
+   "mutated": "  if (c == 255) return layer_color;",
+   "build_seconds": 10.17,
+   "killed_by": "extra::Sq19DimclrtTextColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 256 gives colour 7",
+   "test_seconds": 0.02,
+   "seconds": 10.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (c == 256) return layer_color;",
+   "mutated": "  if (c == 256) return {};",
+   "build_seconds": 10.49,
+   "killed_by": "extra::Sq19DimclrtTextColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 256 gives colour 7",
+   "test_seconds": 0.02,
+   "seconds": 10.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sq19::DimTextColorIndex(dino8::kernel::cad2d::sv::Store const&, int, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return c;",
+   "mutated": "  return {};",
+   "build_seconds": 8.38,
+   "killed_by": "extra::Sq19DimclrtTextColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DIMCLRT 1 gives colour 1",
+   "test_seconds": 0.01,
+   "seconds": 8.43
+  }
+ ]
+}
