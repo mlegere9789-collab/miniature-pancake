@@ -14,6 +14,11 @@ namespace {
 
 using namespace sq12;
 
+// A host that knows the entities 11 to 19 (so that vlax-ename->vla-object gives objects for them).
+void AttachEntities(Interp& in) {
+  in.host.ent_get = [](long long id, std::vector<dino8::lisp::DxfItem>&) { return id >= 11 && id <= 19; };
+}
+
 // D8-AUTOCAD-LISP-0433 (narrowed): "vlax-ldata-put, taking a dictionary (a name or an entity), a key (a string), data and an optional private flag, stores LISP data
 // under the key and returns the stored data; data that cannot be saved with a drawing is refused; the private flag is accepted and has no effect."
 // Clauses: the return value is the data (a string, an integer, a real, a list, a nested list, a dotted pair, a symbol, nil, T); a second put with the same key replaces
@@ -56,6 +61,14 @@ D8_EXTRA_TEST(Sq19ScriptLisp0433LdataPut) {
   ExpectInt(in, row, "(vlax-ldata-get 7 \"i\")", 7);
   ExpectInt(in, row, "(vlax-ldata-get 8 \"i\")", 8);
   ExpectNil(in, row, "(vlax-ldata-get \"7\" \"i\")");                             // the name "7" is not the object 7
+  // An entity object is the dictionary of its entity name.
+  AttachEntities(in);
+  ExpectInt(in, row, "(vlax-ldata-put 12 \"own\" 1)", 1);
+  ExpectInt(in, row, "(vlax-ldata-get (vlax-ename->vla-object 12) \"own\")", 1);
+  ExpectInt(in, row, "(vlax-ldata-put (vlax-ename->vla-object 13) \"own\" 2)", 2);
+  ExpectInt(in, row, "(vlax-ldata-get 13 \"own\")", 2);
+  ExpectInt(in, row, "(vlax-ldata-get 12 \"own\")", 1);                              // the entity 12 is not the entity 13
+  ExpectError(in, row, "(vlax-ldata-put (vlax-get-acad-object) \"own\" 3)");        // the application object is no entity
   // The private flag is accepted and changes nothing.
   ExpectInt(in, row, "(vlax-ldata-put \"MYDICT\" \"p\" 5 T)", 5);
   ExpectInt(in, row, "(vlax-ldata-get \"MYDICT\" \"p\")", 5);
@@ -110,6 +123,12 @@ D8_EXTRA_TEST(Sq19ScriptLisp0431LdataGet) {
   Run(in, "(vlax-ldata-put 12 \"key\" \"obj\")");
   ExpectStr(in, row, "(vlax-ldata-get 12 \"key\")", "obj");
   ExpectNil(in, row, "(vlax-ldata-get 13 \"key\")");
+  AttachEntities(in);
+  Run(in, "(vlax-ldata-put 14 \"key\" \"ent14\")");
+  ExpectStr(in, row, "(vlax-ldata-get (vlax-ename->vla-object 14) \"key\")", "ent14");   // an entity object is the dictionary of its entity name
+  ExpectNil(in, row, "(vlax-ldata-get (vlax-ename->vla-object 15) \"key\")");
+  ExpectInt(in, row, "(vlax-ldata-get (vlax-ename->vla-object 15) \"key\" 6)", 6);
+  ExpectError(in, row, "(vlax-ldata-get (vlax-get-acad-object) \"key\")");
   ExpectStr(in, row, "(vlax-ldata-get \"D1\" \"key\" nil T)", "x");                 // the private flag
   ExpectInt(in, row, "(vlax-ldata-get \"D1\" \"missing\" 5 T)", 5);
   ExpectError(in, row, "(vlax-ldata-get \"D1\" 5)");
@@ -157,6 +176,11 @@ D8_EXTRA_TEST(Sq19ScriptLisp0432LdataList) {
   ExpectPrinted(in, row, "(vlax-ldata-list 5)", "((\"o\" . 1))");
   ExpectNil(in, row, "(vlax-ldata-list 6)");
   ExpectPrinted(in, row, "(vlax-ldata-list 5 T)", "((\"o\" . 1))");                  // the private flag
+  AttachEntities(in);
+  Run(in, "(vlax-ldata-put 16 \"e\" 7)");
+  ExpectPrinted(in, row, "(vlax-ldata-list (vlax-ename->vla-object 16))", "((\"e\" . 7))");   // an entity object is the dictionary of its entity name
+  ExpectNil(in, row, "(vlax-ldata-list (vlax-ename->vla-object 17))");
+  ExpectError(in, row, "(vlax-ldata-list (vlax-get-acad-object))");
   // The pair of a key and nil data is the list (key), of a key and list data the list (key data...), as cons makes them.
   Run(in, "(vlax-ldata-put \"D4\" \"n\" nil)");
   Run(in, "(vlax-ldata-put \"D4\" \"l\" '((1 2) 3))");
@@ -201,6 +225,12 @@ D8_EXTRA_TEST(Sq19ScriptLisp0430LdataDelete) {
   Run(in, "(vlax-ldata-put 31 \"k\" 1)");
   ExpectNil(in, row, "(vlax-ldata-delete 32 \"k\")");
   ExpectT(in, row, "(vlax-ldata-delete 31 \"k\" T)");                                // the private flag
+  AttachEntities(in);
+  Run(in, "(vlax-ldata-put 18 \"k\" 1)");
+  ExpectNil(in, row, "(vlax-ldata-delete (vlax-ename->vla-object 19) \"k\")");
+  ExpectT(in, row, "(vlax-ldata-delete (vlax-ename->vla-object 18) \"k\")");          // an entity object is the dictionary of its entity name
+  ExpectNil(in, row, "(vlax-ldata-get 18 \"k\")");
+  ExpectError(in, row, "(vlax-ldata-delete (vlax-get-acad-object) \"k\")");
   ExpectNil(in, row, "(vlax-ldata-get 31 \"k\")");
   ExpectError(in, row, "(vlax-ldata-delete \"D1\" 5)");
   ExpectError(in, row, "(vlax-ldata-delete \"D1\" 'a)");
