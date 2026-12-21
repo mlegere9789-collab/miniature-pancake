@@ -1,0 +1,41 @@
+{
+ "row": "D8-AUTOCAD-LISP-0310",
+ "test": "extra::Sq16ScriptLisp0310Vlbbset",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1581,
+   "operator": "literal-int",
+   "original": "    NeedArgs(\"vl-bb-set\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"vl-bb-set\", a, 3, 2);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1582,
+   "operator": "literal-int",
+   "original": "    const std::string& n = NeedSymName(\"vl-bb-set\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"vl-bb-set\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1583,
+   "operator": "literal-int",
+   "original": "    if (a[1].t == Value::T::Lambda || a[1].t == Value::T::Subr) Fail(\"bad argument type: a function cannot be stored on the blackboard\");",
+   "mutated": "    if (a[1].t == Value::T::Lambda || a[2].t == Value::T::Subr) Fail(\"bad argument type: a function cannot be stored on the blackboard\");",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1584,
+   "operator": "literal-int",
+   "original": "    Blackboard()[n] = a[1];",
+   "mutated": "    Blackboard()[n] = a[0];",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

@@ -1,0 +1,191 @@
+{
+ "row": "D8-AUTOCAD-LISP-0266",
+ "test": "extra::Sq16ScriptLisp0266Rtos",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 25,
+ "killed": 23,
+ "survived": 2,
+ "survivors_justified": 2,
+ "kills": [
+  {
+   "line": 960,
+   "operator": "negation",
+   "original": "  if (mode == 1) { std::snprintf(buf, sizeof buf, \"%.*E\", prec, x); return buf; }",
+   "mutated": "  if (!(mode == 1)) { std::snprintf(buf, sizeof buf, \"%.*E\", prec, x); return buf; }",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 961,
+   "operator": "literal-int",
+   "original": "  if (mode == 2) { std::snprintf(buf, sizeof buf, \"%.*f\", prec, x); return buf; }",
+   "mutated": "  if (mode == 3) { std::snprintf(buf, sizeof buf, \"%.*f\", prec, x); return buf; }",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 962,
+   "operator": "relational",
+   "original": "  const bool neg = x < 0;",
+   "mutated": "  const bool neg = x > 0;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 964,
+   "operator": "literal-int",
+   "original": "  if (mode == 3) {",
+   "mutated": "  if (mode == 4) {",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 965,
+   "operator": "literal-int",
+   "original": "    double scale = 1;",
+   "mutated": "    double scale = 2;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 966,
+   "operator": "arith",
+   "original": "    for (int k = 0; k < prec; ++k) scale *= 10;",
+   "mutated": "    for (int k = 0; k < prec; ++k) scale /= 10;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 968,
+   "operator": "arith",
+   "original": "    const long long units = std::llround(ax * scale);",
+   "mutated": "    const long long units = std::llround(ax / scale);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 967,
+   "operator": "negation",
+   "original": "    if (ax * scale > 9e15) Fail(\"bad argument value: the number is too large for engineering units at this precision\");",
+   "mutated": "    if (!(ax * scale > 9e15)) Fail(\"bad argument value: the number is too large for engineering units at this precision\");",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 970,
+   "operator": "arith",
+   "original": "    const long long feet = units / per_foot, rem = units % per_foot;",
+   "mutated": "    const long long feet = units * per_foot, rem = units % per_foot;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 971,
+   "operator": "arith",
+   "original": "    const long long whole = rem / static_cast<long long>(scale), frac = rem % static_cast<long long>(scale);",
+   "mutated": "    const long long whole = rem * static_cast<long long>(scale), frac = rem % static_cast<long long>(scale);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 976,
+   "operator": "unary-minus",
+   "original": "  if (prec > 8) Fail(\"bad argument value: precision of at most 8 for fractional units\");",
+   "mutated": "  if (prec > -8) Fail(\"bad argument value: precision of at most 8 for fractional units\");",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 980,
+   "operator": "arith",
+   "original": "  long long whole = units / den, num = units % den, d = den;",
+   "mutated": "  long long whole = units * den, num = units % den, d = den;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 979,
+   "operator": "arith",
+   "original": "  const long long units = std::llround(ax * static_cast<double>(den));",
+   "mutated": "  const long long units = std::llround(ax / static_cast<double>(den));",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 982,
+   "operator": "relational",
+   "original": "  const std::string sign = neg && units != 0 ? \"-\" : \"\";",
+   "mutated": "  const std::string sign = neg && units == 0 ? \"-\" : \"\";",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 981,
+   "operator": "arith",
+   "original": "  if (num) { const long long g = Gcd64(num, d); num /= g; d /= g; }",
+   "mutated": "  if (num) { const long long g = Gcd64(num, d); num /= g; d *= g; }",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1449,
+   "operator": "unary-minus",
+   "original": "    NeedArgs(\"rtos\", a, 1, 3);",
+   "mutated": "    NeedArgs(\"rtos\", a, -1, 3);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1450,
+   "operator": "literal-int",
+   "original": "    const double x = NeedNum(\"rtos\", a[0]);",
+   "mutated": "    const double x = NeedNum(\"rtos\", a[1]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1451,
+   "operator": "unary-minus",
+   "original": "    const long long mode = a.size() >= 2 && !IsNil(a[1]) ? NeedWhole(\"rtos\", a[1]) : static_cast<long long>(HostNum(in, \"LUNITS\", 2));",
+   "mutated": "    const long long mode = a.size() >= -2 && !IsNil(a[1]) ? NeedWhole(\"rtos\", a[1]) : static_cast<long long>(HostNum(in, \"LUNITS\", 2));",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1452,
+   "operator": "logical",
+   "original": "    const long long prec = a.size() == 3 && !IsNil(a[2]) ? NeedWhole(\"rtos\", a[2]) : static_cast<long long>(HostNum(in, \"LUPREC\", 4));",
+   "mutated": "    const long long prec = a.size() == 3 || !IsNil(a[2]) ? NeedWhole(\"rtos\", a[2]) : static_cast<long long>(HostNum(in, \"LUPREC\", 4));",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 984,
+   "operator": "relational",
+   "original": "  if (mode == 5) {",
+   "mutated": "  if (mode != 5) {",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1453,
+   "operator": "unary-minus",
+   "original": "    if (mode < 1 || mode > 5) Fail(\"bad argument value: rtos mode must be 1 to 5\");",
+   "mutated": "    if (mode < 1 || mode > -5) Fail(\"bad argument value: rtos mode must be 1 to 5\");",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 1454,
+   "operator": "unary-minus",
+   "original": "    if (prec < 0 || prec > 16) Fail(\"bad argument value: precision in rtos must be 0 to 16\");",
+   "mutated": "    if (prec < 0 || prec > -16) Fail(\"bad argument value: precision in rtos must be 0 to 16\");",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 969,
+   "operator": "literal-int",
+   "original": "    const long long per_foot = 12 * static_cast<long long>(scale);",
+   "mutated": "    const long long per_foot = 11 * static_cast<long long>(scale);",
+   "gate": "sq16_g6.json"
+  }
+ ],
+ "survivors": [
+  {
+   "line": 978,
+   "operator": "relational",
+   "original": "  if (ax * static_cast<double>(den) > 9e15) Fail(\"bad argument value: the number is too large for these units\");",
+   "mutated": "  if (ax * static_cast<double>(den) >= 9e15) Fail(\"bad argument value: the number is too large for these units\");",
+   "gate": "sq16_g6.json",
+   "justification": "the overflow guard compared at exactly 9e15, far below the 64-bit limit; the row states no such bound"
+  },
+  {
+   "line": 977,
+   "operator": "unary-minus",
+   "original": "  const long long den = 1LL << prec;",
+   "mutated": "  const long long den = -1LL << prec;",
+   "gate": "sq16_g6.json",
+   "justification": "the negated denominator cancels in the gcd division and in the quotient and remainder: the text is identical"
+  }
+ ]
+}

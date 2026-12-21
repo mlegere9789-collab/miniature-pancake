@@ -1,0 +1,27 @@
+{
+ "row": "D8-AUTOCAD-LISP-0408",
+ "test": "extra::Sq16ScriptLisp0408GetEndParam",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2576,
+   "operator": "literal-int",
+   "original": "    t[\"vlax-curve-getendparam\"] = [](Interp& in, List& a) { NeedArgs(\"vlax-curve-getEndParam\", a, 1, 1); return Real(CurveOp(in, \"vlax-curve-getEndParam\", a[0], \"endparam\", {})[0]); };",
+   "mutated": "    t[\"vlax-curve-getendparam\"] = [](Interp& in, List& a) { NeedArgs(\"vlax-curve-getEndParam\", a, 0, 1); return Real(CurveOp(in, \"vlax-curve-getEndParam\", a[0], \"endparam\", {})[0]); };",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2576,
+   "operator": "unary-minus",
+   "original": "    t[\"vlax-curve-getendparam\"] = [](Interp& in, List& a) { NeedArgs(\"vlax-curve-getEndParam\", a, 1, 1); return Real(CurveOp(in, \"vlax-curve-getEndParam\", a[0], \"endparam\", {})[0]); };",
+   "mutated": "    t[\"vlax-curve-getendparam\"] = [](Interp& in, List& a) { NeedArgs(\"vlax-curve-getEndParam\", a, 1, -1); return Real(CurveOp(in, \"vlax-curve-getEndParam\", a[0], \"endparam\", {})[0]); };",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

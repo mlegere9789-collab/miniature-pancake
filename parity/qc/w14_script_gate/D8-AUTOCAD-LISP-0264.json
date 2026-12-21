@@ -1,0 +1,55 @@
+{
+ "row": "D8-AUTOCAD-LISP-0264",
+ "test": "extra::Sq16ScriptLisp0264Repeat",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 3628,
+   "operator": "negation",
+   "original": "  if (n == \"repeat\") {",
+   "mutated": "  if (!(n == \"repeat\")) {",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 3629,
+   "operator": "relational",
+   "original": "    if (items.size() < 2) Fail(\"repeat needs a count\");",
+   "mutated": "    if (items.size() > 2) Fail(\"repeat needs a count\");",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 3630,
+   "operator": "literal-int",
+   "original": "    Value c = Eval(items[1]);",
+   "mutated": "    Value c = Eval(items[2]);",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 3631,
+   "operator": "relational",
+   "original": "    if (c.t != Value::T::Int) Fail(\"bad argument type: fixnump: \" + Format(c, true));",
+   "mutated": "    if (c.t == Value::T::Int) Fail(\"bad argument type: fixnump: \" + Format(c, true));",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 3633,
+   "operator": "literal-int",
+   "original": "    for (long long k = 0; k < c.i; ++k) for (size_t j = 2; j < items.size(); ++j) r = Eval(items[j]);",
+   "mutated": "    for (long long k = 0; k < c.i; ++k) for (size_t j = 3; j < items.size(); ++j) r = Eval(items[j]);",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 3634,
+   "operator": "return-default",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "gate": "sq16_g4.json"
+  }
+ ],
+ "survivors": []
+}

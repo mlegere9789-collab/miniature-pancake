@@ -1,0 +1,139 @@
+{
+ "row": "D8-AUTOCAD-LISP-0125",
+ "test": "extra::Sq16ScriptLisp0125AtomsFamily",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 18,
+ "killed": 18,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1513,
+   "operator": "unary-minus",
+   "original": "    NeedArgs(\"atoms-family\", a, 1, 2);",
+   "mutated": "    NeedArgs(\"atoms-family\", a, -1, 2);",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1514,
+   "operator": "literal-int",
+   "original": "    const long long fmt = NeedWhole(\"atoms-family\", a[0]);",
+   "mutated": "    const long long fmt = NeedWhole(\"atoms-family\", a[1]);",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1515,
+   "operator": "unary-minus",
+   "original": "    if (fmt != 0 && fmt != 1) Fail(\"bad argument value: atoms-family format must be 0 or 1\");",
+   "mutated": "    if (fmt != 0 && fmt != -1) Fail(\"bad argument value: atoms-family format must be 0 or 1\");",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1518,
+   "operator": "negation",
+   "original": "      if (IsBuiltinName(n) || in.Globals().count(n)) return true;",
+   "mutated": "      if (!(IsBuiltinName(n) || in.Globals().count(n))) return true;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1518,
+   "operator": "bool-literal",
+   "original": "      if (IsBuiltinName(n) || in.Globals().count(n)) return true;",
+   "mutated": "      if (IsBuiltinName(n) || in.Globals().count(n)) return false;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1519,
+   "operator": "bool-literal",
+   "original": "      for (const char* f : kForms) if (n == f) return true;",
+   "mutated": "      for (const char* f : kForms) if (n == f) return false;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1519,
+   "operator": "relational",
+   "original": "      for (const char* f : kForms) if (n == f) return true;",
+   "mutated": "      for (const char* f : kForms) if (n != f) return true;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1520,
+   "operator": "bool-literal",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1522,
+   "operator": "unary-minus",
+   "original": "    auto make = [&](const std::string& n) { return fmt == 1 ? Str(Upper(n)) : Sym(n); };",
+   "mutated": "    auto make = [&](const std::string& n) { return fmt == -1 ? Str(Upper(n)) : Sym(n); };",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1522,
+   "operator": "relational",
+   "original": "    auto make = [&](const std::string& n) { return fmt == 1 ? Str(Upper(n)) : Sym(n); };",
+   "mutated": "    auto make = [&](const std::string& n) { return fmt != 1 ? Str(Upper(n)) : Sym(n); };",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1524,
+   "operator": "negation",
+   "original": "    if (a.size() == 2) {",
+   "mutated": "    if (!(a.size() == 2)) {",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1524,
+   "operator": "unary-minus",
+   "original": "    if (a.size() == 2) {",
+   "mutated": "    if (a.size() == -2) {",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1525,
+   "operator": "literal-int",
+   "original": "      for (const Value& v : NeedList(\"atoms-family\", a[1])) {",
+   "mutated": "      for (const Value& v : NeedList(\"atoms-family\", a[2])) {",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1525,
+   "operator": "literal-int",
+   "original": "      for (const Value& v : NeedList(\"atoms-family\", a[1])) {",
+   "mutated": "      for (const Value& v : NeedList(\"atoms-family\", a[0])) {",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1527,
+   "operator": "delete-statement",
+   "original": "        out.push_back(defined(n) ? make(n) : Nil());",
+   "mutated": "        ;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1534,
+   "operator": "delete-statement",
+   "original": "    std::sort(names.begin(), names.end());",
+   "mutated": "    ;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1535,
+   "operator": "delete-statement",
+   "original": "    names.erase(std::unique(names.begin(), names.end()), names.end());",
+   "mutated": "    ;",
+   "gate": "sq16_g4.json"
+  },
+  {
+   "line": 1513,
+   "operator": "delete-statement",
+   "original": "    NeedArgs(\"atoms-family\", a, 1, 2);",
+   "mutated": "    ;",
+   "gate": "sq16_g4.json"
+  }
+ ],
+ "survivors": []
+}
