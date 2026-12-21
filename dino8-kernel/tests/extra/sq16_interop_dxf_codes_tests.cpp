@@ -28,6 +28,7 @@
 //  o5 owner checks: an object whose 330 names a handle defined nowhere is refused; an entity handle or a table record handle is a fine owner; a root
 //     dictionary entry (350) must be an object owned by that dictionary;
 //  o6 a value of the wrong type for its code is refused in both encodings (40 text, 70 out of int16, 90 out of int32, 290 = 2, 310 odd hex digits);
+//  o3c the thumbnail section is the byte count and the bytes as upper case hex pairs in chunks of at most 127 bytes;
 //  o7 objects given owned before owner are written owner first (root dictionary, group, xrecord); the HEADER written keeps $ACADVER first and the other variables;
 //     a file cut short (ASCII inside the ENTITIES section, binary three bytes before the end) is refused by Read with a message and the output untouched.
 //
@@ -40,6 +41,7 @@
 //     strings are NUL terminated (checked from the file length of a one entity file);
 //  c4 the layer, linetype, colour name, material and plot style texts with non-ASCII characters are written as \U+XXXX escapes up to AC1018 and as UTF-8
 //     from AC1021 on, and read back as the same UTF-8 text;
+//  c7 (reading) escapes in a foreign file: a lone low or high surrogate gives U+FFFD, a surrogate pair its character, U+0000 a NUL;
 //  c5 (also the ends of the type table: 110 and 149 numbers, 160 and 169 64 bit integers) refused: 62 = 40000 or text, 370 = 70000, 420 = 3000000000, 440 = text, 48 = text; nothing is written (the target file is not created).
 // ============================================================================================================================================
 #include <cmath>
@@ -280,6 +282,15 @@ D8_EXTRA_TEST(Sq16InteropDxfObjectsSectionRoundTrip) {
     Check(Refused(FileOf("AC9999", {{"ENTITIES", EntitiesForObjects()}}), false) && Refused(FileOf("", {{"ENTITIES", EntitiesForObjects()}}), false) && Refused(FileOf("ac1015", {{"ENTITIES", EntitiesForObjects()}}), true),
           "an unknown release (AC9999, empty, lower case) is refused (o3)");
   }
+  // o3c: the thumbnail section: the byte count, then the bytes as upper case hex pairs in chunks of at most 127 bytes.
+  {
+    const dxf::Section t = dxf::MakeThumbnailSection(std::string("\xAB\xCD\x0F\x10", 4));
+    Check(t.name == "THUMBNAILIMAGE" && PairsOf(t.groups) == std::vector<Pair>({{90, "4"}, {310, "ABCD0F10"}}), "the thumbnail section holds the byte count and the bytes as upper case hex pairs (o3)");
+    const dxf::Section t2 = dxf::MakeThumbnailSection(std::string(128, '\x01'));
+    std::string h127;
+    for (int i = 0; i < 127; ++i) h127 += "01";
+    Check(PairsOf(t2.groups) == std::vector<Pair>({{90, "128"}, {310, h127}, {310, "01"}}), "128 bytes are one chunk of 127 bytes (254 hex digits) and one of 1 byte (o3)");
+  }
   // o4: standard types need no CLASS, application types do.
   {
     for (const char* type : {"DICTIONARY", "GROUP", "LAYOUT", "MATERIAL", "PLOTSETTINGS", "XRECORD", "VISUALSTYLE", "TABLESTYLE"}) {
@@ -468,6 +479,19 @@ D8_EXTRA_TEST(Sq16InteropDxfCommonEntityCodes) {
     const dxf::Section* es = back.Find("ENTITIES");
     const std::vector<Pair> want = {{0, "CIRCLE"}, {8, "  L "}, {40, "2.5"}, {62, "7"}, {70, "7"}, {90, "12"}};
     Check(es && PairsOf(es->groups) == want, "c6: numbers lose their padding (spaces, tabs, a stray CR), the text keeps its spaces");
+  }
+  // c7: a foreign file with escapes of lone surrogates, a surrogate pair and U+0000 in text values.
+  {
+    const std::string text = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n  0\nCIRCLE\n  8\na\\U+DC00b\n  6\n\\U+D800x\n  1\n\\U+D83D\\U+DE00\n  3\np\\U+0000q\n  0\nENDSEC\n  0\nEOF\n";
+    const std::string path = sq14d::TempPath("com_surrogates.dxf");
+    sq14d::WriteBytes(path, text);
+    dxf::File back;
+    std::string err;
+    Check(dxf::Read(path, back, &err) == Result::Ok, "c7: the file with escapes reads");
+    std::remove(path.c_str());
+    const dxf::Section* es = back.Find("ENTITIES");
+    const std::vector<Pair> want = {{0, "CIRCLE"}, {8, std::string("a\xEF\xBF\xBD") + "b"}, {6, std::string("\xEF\xBF\xBD") + "x"}, {1, "\xF0\x9F\x98\x80"}, {3, std::string("p\0q", 3)}};
+    Check(es && PairsOf(es->groups) == want, "c7: a lone low surrogate and a lone high surrogate become U+FFFD, a surrogate pair is U+1F600, U+0000 is a NUL character");
   }
   // c5: wrong values refused, nothing created.
   {
