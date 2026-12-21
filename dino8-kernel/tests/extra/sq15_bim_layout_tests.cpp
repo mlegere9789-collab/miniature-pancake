@@ -149,7 +149,7 @@ D8_EXTRA_TEST(Sq15MassFloorsAtEachLevelGrossArea) {
   d8test::Check(g.ok && g.rows[0].has_floor && !g.rows[1].has_floor && g.rows[2].has_floor && Near(g.gross_floor_area, 32), "mass floors: a level in a gap between tiers has no floor");
   const MassSchedule none = ScheduleMassByLevel({}, {{"a", 0}});
   d8test::Check(none.ok && !none.rows[0].has_floor && none.gross_floor_area == 0.0, "mass floors: no tiers, no floors");
-  d8test::Check(!ScheduleMassByLevel(TwoTiers(), {}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 3}}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 1}}).ok && ScheduleMassByLevel(TwoTiers(), {{"a", 1}, {"b", 3}}).ok, "mass floors: no levels, equal and descending levels are refused");
+  d8test::Check(!ScheduleMassByLevel(TwoTiers(), {}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 3}}).ok && !ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 1}}).ok && ScheduleMassByLevel(TwoTiers(), {{"a", 1}, {"b", 3}}).ok && ScheduleMassByLevel(TwoTiers(), {}).error == "at least one level is needed" && ScheduleMassByLevel(TwoTiers(), {{"a", 3}, {"b", 3}}).error == "levels must ascend strictly", "mass floors: no levels, equal and descending levels are refused");
 }
 
 // D8-REVIT-MASS-0005: "Schedule mass floor area, perimeter and volume per level for programme tracking."
@@ -184,6 +184,7 @@ D8_EXTRA_TEST(Sq15MassScheduleAreaPerimeterVolumePerLevel) {
   MassTier over = TwoTiers()[0];
   over.z0 = 8;
   over.z1 = 12;
+  d8test::Check(ScheduleMassByLevel({thin}, {{"a", 0}}).error == "a tier needs three or more outline points and z1 above z0" && ScheduleMassByLevel({flat}, {{"a", 0}}).error == "a tier needs three or more outline points and z1 above z0" && ScheduleMassByLevel({TwoTiers()[0], over}, {{"a", 0}}).error == "tiers overlap in elevation", "mass schedule: a refusal says why");
   d8test::Check(!ScheduleMassByLevel({thin}, {{"a", 0}}).ok && !ScheduleMassByLevel({flat}, {{"a", 0}}).ok && !ScheduleMassByLevel({TwoTiers()[0], over}, {{"a", 0}}).ok && ScheduleMassByLevel(TwoTiers(), {{"a", 0}}).ok, "mass schedule: a two-point tier, a flat tier and tiers overlapping in elevation are refused, touching tiers are fine");
   MassTier cw = TwoTiers()[0];
   cw.outline = {{0, 10}, {20, 10}, {20, 0}, {0, 0}};
