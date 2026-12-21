@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/script/Lisp.cpp"
  ],
- "commit": "297f6af505ae9593001e7f608a7fd957e2495d90",
+ "commit": "eb50bea3d72caa4f6c7dab30a79ce0b1c84ffa98",
  "seed": "1",
  "executed_line_count": 16,
  "candidate_mutants": 44,
  "baseline": {
   "extra::Sq19ScriptLisp0178Getcfg": {
-   "seconds": 0.01,
-   "checks_ok": 25,
+   "seconds": 0.02,
+   "checks_ok": 30,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,13 +26,14 @@
   }
  },
  "mutants_tried": 20,
- "killed": 15,
- "survived": 4,
+ "killed": 19,
+ "survived": 0,
  "compile_failed": 1,
  "timeout_killed": 3,
  "crash_killed": 1,
- "kill_rate": 0.7895,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 1962,
@@ -40,37 +41,11 @@
    "original": "    if (path.empty() || path.size() > 496) return std::string();",
    "mutated": "    if (path.empty() || path.size() > 497) return std::string();",
    "operator": "literal-int",
-   "desc": "496 -> 497"
+   "desc": "496 -> 497",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg (strcat p \"abcdefg\")) -> nil   [got \"w\" (type 4)]",
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
   },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1963,
-   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    size_t parts = 0, start = 0;",
-   "mutated": "    size_t parts = 1, start = 0;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1966,
-   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);",
-   "mutated": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end + start);",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1972,
-   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    return parts >= 3 ? Upper(path) : std::string();",
-   "mutated": "    return parts >= 2 ? Upper(path) : std::string();",
-   "operator": "literal-int",
-   "desc": "3 -> 2"
-  }
- ],
- "kills": [
   {
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 1962,
@@ -97,6 +72,18 @@
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1963,
+   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    size_t parts = 0, start = 0;",
+   "mutated": "    size_t parts = 1, start = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"ArchStuff/WallThk\") -> nil   [got \"v\" (type 4)]",
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
    "line": 1966,
    "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);",
@@ -105,6 +92,18 @@
    "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1966,
+   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);",
+   "mutated": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end + start);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData//WallThk\") -> nil   [got \"v\" (type 4)]",
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
   },
   {
@@ -189,6 +188,18 @@
    "desc": "1 -> 0",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1972,
+   "function": "dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return parts >= 3 ? Upper(path) : std::string();",
+   "mutated": "    return parts >= 2 ? Upper(path) : std::string();",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff\") -> nil   [got \"v\" (type 4)]",
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg"
   },
   {
@@ -264,8 +275,8 @@
  ],
  "by_operator": {
   "literal-int": {
-   "killed": 4,
-   "survived": 3,
+   "killed": 7,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -274,8 +285,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -301,8 +312,8 @@
  },
  "by_function": {
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::CfgKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
-   "killed": 11,
-   "survived": 4,
+   "killed": 15,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#218}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
@@ -312,10 +323,10 @@
   }
  },
  "seconds": {
-  "wall_total": 226.2,
-  "per_mutant_wall": 11.3,
-  "per_mutant_worker_mean": 11.3,
-  "build_mean": 8.3,
+  "wall_total": 99.4,
+  "per_mutant_wall": 5.0,
+  "per_mutant_worker_mean": 5.0,
+  "build_mean": 1.9,
   "test_mean": 3.2,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -332,12 +343,13 @@
    "desc": "496 -> 497",
    "original": "    if (path.empty() || path.size() > 496) return std::string();",
    "mutated": "    if (path.empty() || path.size() > 497) return std::string();",
-   "build_seconds": 1.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg (strcat p \"abcdefg\")) -> nil   [got \"w\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 1.81
+   "seconds": 1.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -347,13 +359,13 @@
    "desc": "> -> <",
    "original": "    if (path.empty() || path.size() > 496) return std::string();",
    "mutated": "    if (path.empty() || path.size() < 496) return std::string();",
-   "build_seconds": 1.9,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.93
+   "seconds": 1.86
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -363,13 +375,13 @@
    "desc": "0 -> 1",
    "original": "    size_t parts = 0, start = 0;",
    "mutated": "    size_t parts = 0, start = 1;",
-   "build_seconds": 1.69,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.72
+   "seconds": 1.6
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -379,12 +391,13 @@
    "desc": "0 -> 1",
    "original": "    size_t parts = 0, start = 0;",
    "mutated": "    size_t parts = 1, start = 0;",
-   "build_seconds": 1.47,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"ArchStuff/WallThk\") -> nil   [got \"v\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 1.49
+   "seconds": 1.64
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -394,13 +407,13 @@
    "desc": "== -> !=",
    "original": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);",
    "mutated": "      const std::string part = path.substr(start, end != std::string::npos ? std::string::npos : end - start);",
-   "build_seconds": 1.49,
+   "build_seconds": 1.51,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.52
+   "seconds": 1.56
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -410,12 +423,13 @@
    "desc": "- -> +",
    "original": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);",
    "mutated": "      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end + start);",
-   "build_seconds": 1.6,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.21,
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData//WallThk\") -> nil   [got \"v\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 1.63
+   "seconds": 2.24
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -425,13 +439,13 @@
    "desc": "!= -> ==",
    "original": "      if (part.empty() || (parts == 0 && Upper(part) != \"APPDATA\")) return std::string();",
    "mutated": "      if (part.empty() || (parts == 0 && Upper(part) == \"APPDATA\")) return std::string();",
-   "build_seconds": 1.84,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.89
+   "seconds": 1.56
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -441,13 +455,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (part.empty() || (parts == 0 && Upper(part) != \"APPDATA\")) return std::string();",
    "mutated": "      if (!(part.empty() || (parts == 0 && Upper(part) != \"APPDATA\"))) return std::string();",
-   "build_seconds": 1.77,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.8
+   "seconds": 1.53
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -457,13 +471,13 @@
    "desc": "delete statement",
    "original": "      ++parts;",
    "mutated": "      ;",
-   "build_seconds": 1.74,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.79
+   "seconds": 1.84
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -473,13 +487,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (end == std::string::npos) break;",
    "mutated": "      if (!(end == std::string::npos)) break;",
-   "build_seconds": 1.9,
+   "build_seconds": 1.68,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.11,
-   "seconds": 22.04
+   "seconds": 21.81
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -489,13 +503,13 @@
    "desc": "== -> !=",
    "original": "      if (end == std::string::npos) break;",
    "mutated": "      if (end != std::string::npos) break;",
-   "build_seconds": 1.7,
+   "build_seconds": 1.93,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.1,
-   "seconds": 21.82
+   "seconds": 22.06
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -505,13 +519,13 @@
    "desc": "delete statement",
    "original": "      start = end + 1;",
    "mutated": "      ;",
-   "build_seconds": 1.6,
+   "build_seconds": 1.5,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "test_seconds": 20.11,
-   "seconds": 21.72
+   "seconds": 21.63
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -521,13 +535,13 @@
    "desc": "1 -> 0",
    "original": "      start = end + 1;",
    "mutated": "      start = end + 0;",
-   "build_seconds": 1.91,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> string \"8\"   [got nil (type 0)]",
    "test_seconds": 0.01,
-   "seconds": 1.94
+   "seconds": 1.74
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -537,12 +551,13 @@
    "desc": "3 -> 2",
    "original": "    return parts >= 3 ? Upper(path) : std::string();",
    "mutated": "    return parts >= 2 ? Upper(path) : std::string();",
-   "build_seconds": 1.94,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.63,
+   "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff\") -> nil   [got \"v\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 1.98
+   "seconds": 1.67
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -552,13 +567,13 @@
    "desc": ">= -> <=",
    "original": "    return parts >= 3 ? Upper(path) : std::string();",
    "mutated": "    return parts <= 3 ? Upper(path) : std::string();",
-   "build_seconds": 1.97,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/Sec/Param\") -> string \"deep\"   [got nil (type 0)]",
-   "test_seconds": 0.02,
-   "seconds": 2.01
+   "test_seconds": 0.01,
+   "seconds": 1.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -568,13 +583,13 @@
    "desc": "1 -> 0",
    "original": "      NeedArgs(\"getcfg\", a, 1, 1);",
    "mutated": "      NeedArgs(\"getcfg\", a, 0, 1);",
-   "build_seconds": 31.6,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 31.64
+   "seconds": 1.87
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -584,13 +599,13 @@
    "desc": "insert unary minus before 1",
    "original": "      NeedArgs(\"getcfg\", a, 1, 1);",
    "mutated": "      NeedArgs(\"getcfg\", a, 1, -1);",
-   "build_seconds": 35.57,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\" 1) -> an error   [got \"12.5\" (type 4)]",
    "test_seconds": 0.01,
-   "seconds": 35.62
+   "seconds": 1.87
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -600,13 +615,13 @@
    "desc": "0 -> 1",
    "original": "      const std::string key = CfgKey(NeedStr(\"getcfg\", a[0]));",
    "mutated": "      const std::string key = CfgKey(NeedStr(\"getcfg\", a[1]));",
-   "build_seconds": 33.64,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: LISP-0178 getcfg: (getcfg \"AppData/ArchStuff/WallThk\") -> nil   [got error: bad argument type: stringp: nil in getcfg]",
    "test_seconds": 0.01,
-   "seconds": 33.66
+   "seconds": 1.89
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -616,13 +631,13 @@
    "desc": "== -> !=",
    "original": "      return it == in.cfg_.end() ? Nil() : Str(it->second);",
    "mutated": "      return it != in.cfg_.end() ? Nil() : Str(it->second);",
-   "build_seconds": 31.65,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq19ScriptLisp0178Getcfg",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq19ScriptLisp0178Getcfg threw an uncaught exception instead of completing (std::bad_alloc)",
    "test_seconds": 0.01,
-   "seconds": 31.69
+   "seconds": 1.91
   },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
@@ -632,10 +647,10 @@
    "desc": "return <expr> -> return {}",
    "original": "      return it == in.cfg_.end() ? Nil() : Str(it->second);",
    "mutated": "      return {};",
-   "build_seconds": 6.44,
+   "build_seconds": 5.49,
    "status": "compile_failed",
    "message": "../src/dino8-app/src/script/Lisp.cpp:3717:15: error: returning initializer list",
-   "seconds": 6.46
+   "seconds": 5.52
   }
  ]
 }
