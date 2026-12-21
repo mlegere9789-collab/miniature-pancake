@@ -100,7 +100,21 @@ D8_EXTRA_TEST(Sq15SnapToNearestFacePointIsTheClosestPointOfTheFaces) {
             if (!hit || hit->point.DistanceTo(ref) > 1e-5 || std::abs(hit->distance - cur.DistanceTo(ref)) > 1e-5) ++wrong;
           }
     }
-    d8test::Check(checked == 216 && wrong == 0, W("216 cursors around two skewed triangles agree with the reference closest point (vertex, edge, interior regions): %.0f wrong", wrong));
+    // a triangle with a very acute corner at A (ab . ac = 10 > |ac|^2 = 2) and cursors just beyond C where the nearest point is on C's other edge: the regions are not the naive ones there.
+    {
+      const Point3d a(0, 0, 0), b(10, 0, 0), c(1, 1, 0);
+      Mesh acute;
+      for (const Point3d& q : {a, b, c}) acute.raw().m_V.Append(ON_3fPoint(float(q.x), float(q.y), float(q.z)));
+      AddTri(acute, 0, 1, 2);
+      const Point3d cursors[] = {Point3d(1.05, 1.2, 0), Point3d(1.1, 1.3, 0.4), Point3d(0.95, 1.2, 0), Point3d(1.2, 1.05, 0), Point3d(5, 3, 1), Point3d(-1, 0.5, 0), Point3d(11, -1, 0), Point3d(2, 0.2, -1)};
+      for (const Point3d& cur : cursors) {
+        const Point3d ref = ReferenceClosest(cur, a, b, c);
+        const auto hit = SnapToNearestOnMeshFaces(acute, cur, 1e9);
+        ++checked;
+        if (!hit || hit->point.DistanceTo(ref) > 1e-5 || std::abs(hit->distance - cur.DistanceTo(ref)) > 1e-5) ++wrong;
+      }
+    }
+    d8test::Check(checked == 224 && wrong == 0, W("224 cursors around three skewed triangles agree with the reference closest point (vertex, edge, interior regions): %.0f wrong", wrong));
   }
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(9, 0.5, 1), 2.0), 10, 0.5, 0, std::sqrt(2.0), 1), "the nearer of two faces wins: face 1 at (10, 0.5, 0)");
   d8test::Check(Hit(SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 3.0), 0.5, 0.5, 0, 3.0, 0) && !SnapToNearestOnMeshFaces(m, Point3d(0.5, 0.5, 3), 2.999), "the radius is inclusive: 3.0 hits at distance 3, 2.999 does not");

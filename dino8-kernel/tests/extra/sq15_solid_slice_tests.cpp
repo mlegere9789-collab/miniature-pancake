@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include "dino8/kernel/boolean.h"
@@ -56,6 +57,16 @@ bool OnSide(const Brep& b, Vector3d n, double off, bool plus, double tol) {
     if (plus ? d < -tol : d > tol) return false;
   }
   return true;
+}
+
+template <typename F>
+bool ThrowsWith(F&& f, const char* what) {
+  try {
+    f();
+  } catch (const std::exception& e) {
+    return std::string(e.what()).find(what) != std::string::npos;
+  }
+  return false;
 }
 
 template <typename F>
@@ -131,7 +142,7 @@ D8_EXTRA_TEST(Sq15SliceCutsASolidIntoTwoClosedHalvesOnEitherSide) {
     d8test::Check(Closed(h.first) && Closed(h.second) && std::abs(PolyVolume(h.first) - 18.0) < 1e-9 && std::abs(PolyVolume(h.second) - 6.0) < 1e-9, "SplitByPlane with the normal (0, 0, 2) and offset 0.5: the plane z = 0.5, halves 18 and 6");
     const auto g = dino8::kernel::SplitByPlane(box, Vector3d(0, 0, -3), -1.5);
     d8test::Check(std::abs(PolyVolume(g.first) - 18.0) < 1e-9 && std::abs(PolyVolume(g.second) - 6.0) < 1e-9, "SplitByPlane with the normal (0, 0, -3) and offset -1.5: the plane z = 1.5, the first half is the one below it (the side the normal points to): 18, then 6");
-    d8test::Check(Throws([&] { dino8::kernel::SplitByPlane(box, Vector3d(0, 0, 0), 0.0); }) && Throws([&] { dino8::kernel::SplitByPlane(Brep(), Vector3d(0, 0, 1), 0.5); }), "SplitByPlane refuses a zero normal and an empty solid");
+    d8test::Check(ThrowsWith([&] { dino8::kernel::SplitByPlane(box, Vector3d(0, 0, 0), 0.0); }, "nonzero") && ThrowsWith([&] { dino8::kernel::SplitByPlane(Brep(), Vector3d(0, 0, 1), 0.5); }, "no faces"), "SplitByPlane refuses a zero normal and an empty solid, naming the reason");
   }
   {
     // sheet z = 0.5 over [-1, 5] x [-1, 4]; control grid index u * 2 + v, normal Su x Sv = +z.
