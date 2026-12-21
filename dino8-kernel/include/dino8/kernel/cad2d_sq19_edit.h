@@ -97,7 +97,9 @@ inline bool AlignObjects(const std::vector<V3>& src, const std::vector<V3>& dst,
   return true;
 }
 // Whether the scaling question is part of ALIGN for this many pairs of points.
-inline bool AlignOffersScaling(size_t pairs) { return pairs == 2; }
+inline bool AlignOffersScaling(size_t pairs) {
+  return pairs == 2;
+}
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------
 // AREA.
@@ -155,9 +157,15 @@ inline bool RegionMeasure(const std::vector<P2>& outer, const std::vector<std::v
 // The running total of the AREA command: each figure is added or subtracted in turn; the total can go negative.
 class AreaTotal {
  public:
-  void Add(double area) { total_ += area; }
-  void Subtract(double area) { total_ -= area; }
-  double Total() const { return total_; }
+  void Add(double area) {
+    total_ += area;
+  }
+  void Subtract(double area) {
+    total_ -= area;
+  }
+  double Total() const {
+    return total_;
+  }
  private:
   double total_ = 0;
 };

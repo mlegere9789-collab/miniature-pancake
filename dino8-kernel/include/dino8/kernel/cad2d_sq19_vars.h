@@ -15,7 +15,10 @@
 namespace dino8::kernel::cad2d::sq19 {
 
 // The height of the numerator and denominator of a stacked fraction in text of height `text_height`: TSTACKSIZE percent of it.
-inline double StackedFractionHeight(const sv::Store& s, double text_height) { return text_height * s.Num("TSTACKSIZE") / 100.0; }
+inline double StackedFractionHeight(const sv::Store& s, double text_height) {
+  const double percent = s.Num("TSTACKSIZE");
+  return text_height * percent / 100.0;
+}
 
 // Polar snap about `base`: the cursor is tracked as PolarTrack does (the increment POLARANG, `tolerance_deg` of play); when the snap is polar and POLARDIST is above
 // zero the tracked distance from the base is then rounded to the nearest multiple of POLARDIST (a half goes up). With POLARDIST 0, or with the snap not polar, the
@@ -32,7 +35,10 @@ inline bool PolarSnapPoint(const sv::Store& s, bool polar_snap_on, P2 base, P2 c
 }
 
 // The colour index a grip is drawn in: GRIPHOT when it is selected, GRIPCOLOR when it is not.
-inline int GripColorIndex(const sv::Store& s, bool selected) { return static_cast<int>(s.Num(selected ? "GRIPHOT" : "GRIPCOLOR")); }
+inline int GripColorIndex(const sv::Store& s, bool selected) {
+  if (selected) return static_cast<int>(s.Num("GRIPHOT"));
+  return static_cast<int>(s.Num("GRIPCOLOR"));
+}
 
 // Whether PEDIT asks "convert to polyline?" for the picked object: only for an object that is not already a polyline, and only while PEDITACCEPT is 0.
 // With PEDITACCEPT 1 such an object is converted at once, without the question (`converts_silently`).
