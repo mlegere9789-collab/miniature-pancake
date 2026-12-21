@@ -499,6 +499,11 @@ D8_EXTRA_TEST(Sq13FlowCombineColorModes) {
     n.Set(0, T("x")); n.Set(1, N(0.25)); n.Set(2, N(0.5)); n.Set(3, N(0.75)); n.Set(4, T("q"));
     n.Solve();
     Chk(ColIs(Col(n), 0.25, 0.5, 0.75, 1, 1e-6), "a mode and an alpha that are not numbers count as RGB and 1 (got " + ColText(Col(n)) + ")");
+    // a hue a hair below 0 wraps to 1.0 in floating point and must still be red
+    Rig hair("Combine Color");
+    hair.Set(0, I(1)); hair.Set(1, N(-1e-20)); hair.Set(2, N(1)); hair.Set(3, N(1));
+    hair.Solve();
+    Chk(ColIs(Col(hair), 1, 0, 0, 1, 1e-6), "a hue of -1e-20 is red, not magenta (got " + ColText(Col(hair)) + ")");
     Rig inf("Combine Color");
     inf.Set(0, I(1)); inf.Set(1, N(HUGE_VAL)); inf.Set(2, N(1)); inf.Set(3, N(1));
     inf.Solve();
