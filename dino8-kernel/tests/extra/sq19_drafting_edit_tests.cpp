@@ -53,6 +53,22 @@ D8_EXTRA_TEST(Sq19AlignOneTwoThreePairs) {
   d8test::Check(AlignObjects({{0, 0, 0}, {2, 0, 0}, {0, 1, 0}}, {{1, 1, 1}, {1, 1, 6}, {1, -1, 1}}, false, x) && NearV(x.Apply({0, 1, 0}), 1, 0, 1) && NearV(x.Apply({0, 0, 1}), 2, 1, 1),
                 "the third destination point on the other side flips the plane");
   d8test::Check(AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 0, 1}}, false, x) && NearV(x.Apply({0, 2, 3}), 0, -3, 2) && NearV(x.Apply({0, 1, 0}), 0, 0, 1), "a tilt about X");
+  // Opposite edges along Y: source (0,0,0),(0,2,0), destination (1,1,1),(1,-3,1): the half turn takes the second source point to (1,-1,1) on the ray towards -Y. Any axis across Y gives a half turn: the
+  // map keeps handedness (the images of e1, e2, e3 have the triple product +1, as a proper rotation must) and turns Y to -Y exactly: (0,1,0) goes to (1,0,1).
+  d8test::Check(AlignObjects({{0, 0, 0}, {0, 2, 0}}, {{1, 1, 1}, {1, -3, 1}}, false, x) && NearV(x.Apply({0, 2, 0}), 1, -1, 1) && NearV(x.Apply({0, 1, 0}), 1, 0, 1), "opposite edges along Y: the second point lands on the ray towards -Y");
+  {
+    const V3 o = x.Apply({0, 0, 0}), a = x.Apply({1, 0, 0}) - o, b = x.Apply({0, 1, 0}) - o, c = x.Apply({0, 0, 1}) - o;
+    d8test::Check(Near(c2::Dot(a, c2::Cross(b, c)), 1) && Near(c2::Len(a), 1) && Near(c2::Len(b), 1) && Near(c2::Len(c), 1), "the half turn is a proper rotation (triple product +1)");
+  }
+  {
+    AlignObjects({{0, 0, 0}, {2, 1, 0}, {0, 3, 1}}, {{3, 3, 3}, {3, 6, 9}, {-5, 2, 4}}, false, x);
+    const V3 o = x.Apply({0, 0, 0}), a = x.Apply({1, 0, 0}) - o, b = x.Apply({0, 1, 0}) - o, c = x.Apply({0, 0, 1}) - o;
+    d8test::Check(Near(c2::Dot(a, c2::Cross(b, c)), 1), "a general three-pair alignment is a proper rotation too");
+  }
+  // Scaling is not part of this alignment: with two pairs and no scaling the size stays; asked for with one or three pairs it is refused with a reason.
+  d8test::Check(AlignObjects({{0, 0, 0}, {2, 0, 0}}, {{0, 0, 0}, {0, 8, 0}}, false, x) && Near(x.s, 1) && NearV(x.Apply({2, 0, 0}), 0, 2, 0), "two pairs without scaling keep the size");
+  d8test::Check(AlignObjects({{0, 0, 0}, {2, 0, 0}}, {{0, 0, 0}, {0, 8, 0}}, true, x) && Near(x.s, 4) && NearV(x.Apply({2, 0, 0}), 0, 8, 0), "two pairs with scaling: factor 4, the second point lands on the second destination point");
+  d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, true, x, &why) && !why.empty(), "scaling with three pairs is refused with a reason");
   // Rigid: all distances are kept.
   const V3 pts[] = {{1, 2, 3}, {-4, 0.5, 2}, {7, -3, -1}, {0, 0, 0}};
   AlignObjects({{0, 0, 0}, {2, 1, 0}, {0, 3, 1}}, {{3, 3, 3}, {3, 6, 9}, {-5, 2, 4}}, false, x);
@@ -61,33 +77,62 @@ D8_EXTRA_TEST(Sq19AlignOneTwoThreePairs) {
     for (int j = i + 1; j < 4; ++j) rigid = rigid && Near(D3(x.Apply(pts[i]), x.Apply(pts[j])), D3(pts[i], pts[j]), 1e-9);
   d8test::Check(rigid, "a general three-pair alignment keeps every distance");
   d8test::Check(NearV(x.Apply({0, 0, 0}), 3, 3, 3), "and the first source point lands on the first destination point");
-  d8test::Check(!AlignObjects({}, {}, false, x) && !AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, false, x), "no pair and four pairs are refused");
+  d8test::Check(!AlignObjects({}, {}, false, x, &why) && !why.empty() && !AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, false, x), "no pair and four pairs are refused");
   d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}}, {{0, 0, 0}}, false, x), "different numbers of points are refused");
-  d8test::Check(!AlignObjects({{1, 1, 1}, {1, 1, 1}}, {{0, 0, 0}, {1, 0, 0}}, false, x) && !AlignObjects({{0, 0, 0}, {1, 0, 0}}, {{2, 2, 2}, {2, 2, 2}}, false, x), "coinciding points of an edge are refused");
+  why.clear();
+  d8test::Check(!AlignObjects({{1, 1, 1}, {1, 1, 1}}, {{0, 0, 0}, {1, 0, 0}}, false, x, &why) && !why.empty() && !AlignObjects({{0, 0, 0}, {1, 0, 0}}, {{2, 2, 2}, {2, 2, 2}}, false, x), "coinciding points of an edge are refused");
   d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {2, 0, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, false, x, &why) && !why.empty(), "three source points on a line are refused with a reason");
   d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {3, 0, 0}}, false, x), "three destination points on a line are refused");
 }
 
 // D8-AUTOCAD-WEB-0002: "The AutoCAD web app must provide ALIGN to move, rotate, scale or tilt objects in 2D and 3D using between one and three pairs of source and destination points, with scaling offered only when two pairs are given."
-// Scaling is a question with two pairs only (AlignOffersScaling is true for 2, false for 0, 1, 3 and 4), and asking for it with one or three pairs is refused. With two pairs the scale factor is the
-// destination edge length over the source edge length. A rectangle (0,0),(4,0),(4,2),(0,2) with source (0,0),(4,0) and destination (10,10),(10,18): edge 4 to 8 so the factor 2, the X axis turns onto Y
-// (a quarter turn), (x,y) goes to (10 - 2y, 10 + 2x): the corners land on (10,10), (10,18) (exactly the second destination point), (6,18), (6,10), and the area is 4 times 8 = 32, four times the 8 of
-// the rectangle. Without scaling the second point lands on (10,14) and the corner (4,2) on (10 - 2, 10 + 4) = (8,14). Shrinking: source (0,0,0),(10,0,0), destination (0,0,0),(0,0,5) is a factor 0.5
-// and the turn of X onto Z: (10,4,0) goes to (0,2,5). The same in 3D with the plane tilted: three pairs and no scale keep the size.
+// Scaling is a question with two pairs only (AlignOffersScaling is true for 2, false for 0, 1, 3 and 4), and asking for it with one or three pairs is refused with a reason. With two pairs the scale factor is the
+// destination edge length over the source edge length and the second source point lands exactly on the second destination point. A rectangle (0,0),(4,0),(4,2),(0,2) with source (0,0),(4,0) and destination
+// (10,10),(10,18): edge 4 to 8 so the factor 2, the X axis turns onto Y (a quarter turn), (x,y) goes to (10 - 2y, 10 + 2x): the corners land on (10,10), (10,18) (exactly the second destination point), (6,18), (6,10),
+// and the area is 4 times 8 = 32 by the shoelace sum 1/2 |sum (x_i y_(i+1) - x_(i+1) y_i)|: (10*18-10*10) + (10*18-6*18) + (6*10-6*18) + (6*10-10*10) = 80 + 72 - 48 - 40 = 64, half is 32. Without scaling
+// the second point lands on (10,14) and the corner (4,2) on (10 - 2, 10 + 4) = (8,14). Shrinking: source (0,0,0),(10,0,0), destination (0,0,0),(0,0,5) is a factor 0.5 and the turn of X onto Z: (10,4,0)
+// goes to (0,2,5). In space, away from the origin: source (1,1,1),(3,1,1) (edge 2 along X), destination (4,5,6),(5,6,7) (edge (1,1,1), length sqrt 3): the factor is sqrt 3 / 2 = 0.8660, the second source point lands
+// on (5,6,7); the direction (0,-1,1), across both edges (it is the cross product of X and (1,1,1)), is the axis of the shortest turn and keeps its direction: (1,0,2) goes to (4,5,6) + 0.8660 (0,-1,1) =
+// (4,4.1340,6.8660); every distance is multiplied by the factor (|(1,1,1) to (2,3,0)| = sqrt 6 becomes 0.8660 sqrt 6) and handedness is kept (the triple product of the images of the axes is the factor cubed).
+// One pair moves (scaling refused); three pairs tilt and keep the size: the quarter turn about Z (2,3,4) to (2,7,9) of source (0,0,0),(1,0,0),(0,1,0) and destination (5,5,5),(5,6,5),(4,5,5); the tilt about X
+// (0,2,3) to (0,-3,2); source (0,0,0),(2,0,0),(0,1,0) to (1,1,1),(1,1,6),(1,3,1) lands the second point on (1,1,3) and the third on (1,2,1); every distance of a general three-pair alignment is kept.
 D8_EXTRA_TEST(Sq19AlignScalingOnlyWithTwoPairs) {
   d8test::Check(AlignOffersScaling(2) && !AlignOffersScaling(0) && !AlignOffersScaling(1) && !AlignOffersScaling(3) && !AlignOffersScaling(4), "scaling is offered with two pairs only");
   Xform3 x;
   std::string why;
   d8test::Check(!AlignObjects({{0, 0, 0}}, {{1, 1, 1}}, true, x, &why) && !why.empty(), "scaling with one pair is refused with a reason");
-  d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, true, x), "scaling with three pairs is refused");
+  why.clear();
+  d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, true, x, &why) && !why.empty(), "scaling with three pairs is refused with a reason");
+  d8test::Check(AlignObjects({{1, 2, 3}}, {{4, 6, 8}}, false, x) && Near(x.s, 1) && NearV(x.Apply({2, 2, 2}), 5, 6, 7), "one pair moves, no scale");
   d8test::Check(AlignObjects({{0, 0, 0}, {4, 0, 0}}, {{10, 10, 0}, {10, 18, 0}}, true, x) && Near(x.s, 2), "two pairs with scaling: the factor is 8 / 4 = 2");
   d8test::Check(NearV(x.Apply({0, 0, 0}), 10, 10, 0) && NearV(x.Apply({4, 0, 0}), 10, 18, 0) && NearV(x.Apply({4, 2, 0}), 6, 18, 0) && NearV(x.Apply({0, 2, 0}), 6, 10, 0), "the rectangle lands on (10,10), (10,18), (6,18), (6,10)");
-  const std::vector<P2> after{{10, 10}, {10, 18}, {6, 18}, {6, 10}};
-  AreaFigure f;
-  d8test::Check(PolygonMeasure(after, f) && Near(f.area, 32), "its area is 32, four times the 8 before");
+  const V3 after[4] = {x.Apply({0, 0, 0}), x.Apply({4, 0, 0}), x.Apply({4, 2, 0}), x.Apply({0, 2, 0})};
+  double a2 = 0;
+  for (int i = 0; i < 4; ++i) a2 += after[i].x * after[(i + 1) % 4].y - after[(i + 1) % 4].x * after[i].y;
+  d8test::Check(Near(std::fabs(a2) / 2, 32), "its area is 32, four times the 8 before");
   d8test::Check(AlignObjects({{0, 0, 0}, {4, 0, 0}}, {{10, 10, 0}, {10, 18, 0}}, false, x) && Near(x.s, 1) && NearV(x.Apply({4, 0, 0}), 10, 14, 0) && NearV(x.Apply({4, 2, 0}), 8, 14, 0), "without scaling: the second point lands on (10,14), the corner on (8,14)");
   d8test::Check(AlignObjects({{0, 0, 0}, {10, 0, 0}}, {{0, 0, 0}, {0, 0, 5}}, true, x) && Near(x.s, 0.5) && NearV(x.Apply({10, 4, 0}), 0, 2, 5), "shrinking by 0.5 and turning X onto Z: (10,4,0) to (0,2,5)");
-  d8test::Check(AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 0, 1}}, false, x) && Near(x.s, 1) && NearV(x.Apply({0, 2, 3}), 0, -3, 2), "a tilt with three pairs keeps the size");
+  // In space, away from the origin.
+  const double f = std::sqrt(3.0) / 2;
+  d8test::Check(AlignObjects({{1, 1, 1}, {3, 1, 1}}, {{4, 5, 6}, {5, 6, 7}}, true, x) && Near(x.s, f), "space: the factor is sqrt 3 / 2");
+  d8test::Check(NearV(x.Apply({3, 1, 1}), 5, 6, 7) && NearV(x.Apply({1, 1, 1}), 4, 5, 6), "space: the source points land on the destination points");
+  d8test::Check(NearV(x.Apply({1, 0, 2}), 4, 5 - f, 6 + f), "space: the axis direction (0,-1,1) keeps its direction and is scaled");
+  const V3 p{1, 1, 1}, q{2, 3, 0};
+  d8test::Check(Near(D3(x.Apply(p), x.Apply(q)), f * std::sqrt(6.0)), "space: distances are multiplied by the factor");
+  {
+    const V3 o = x.Apply({0, 0, 0}), a = x.Apply({1, 0, 0}) - o, b = x.Apply({0, 1, 0}) - o, c = x.Apply({0, 0, 1}) - o;
+    d8test::Check(Near(c2::Dot(a, c2::Cross(b, c)), f * f * f) && Near(c2::Len(a), f), "space: handedness kept, the triple product is the factor cubed");
+  }
+  // Three pairs tilt and keep the size.
+  d8test::Check(AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{5, 5, 5}, {5, 6, 5}, {4, 5, 5}}, false, x) && Near(x.s, 1) && NearV(x.Apply({2, 3, 4}), 2, 7, 9), "three pairs: a quarter turn about Z, (2,3,4) to (2,7,9)");
+  d8test::Check(AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}}, {{0, 0, 0}, {1, 0, 0}, {0, 0, 1}}, false, x) && Near(x.s, 1) && NearV(x.Apply({0, 2, 3}), 0, -3, 2), "a tilt about X");
+  d8test::Check(AlignObjects({{0, 0, 0}, {2, 0, 0}, {0, 1, 0}}, {{1, 1, 1}, {1, 1, 6}, {1, 3, 1}}, false, x) && NearV(x.Apply({2, 0, 0}), 1, 1, 3) && NearV(x.Apply({0, 1, 0}), 1, 2, 1), "three pairs: (1,1,3) and (1,2,1)");
+  const V3 pts[] = {{1, 2, 3}, {-4, 0.5, 2}, {7, -3, -1}, {0, 0, 0}};
+  AlignObjects({{0, 0, 0}, {2, 1, 0}, {0, 3, 1}}, {{3, 3, 3}, {3, 6, 9}, {-5, 2, 4}}, false, x);
+  bool rigid = true;
+  for (int i = 0; i < 4; ++i)
+    for (int j = i + 1; j < 4; ++j) rigid = rigid && Near(D3(x.Apply(pts[i]), x.Apply(pts[j])), D3(pts[i], pts[j]), 1e-9);
+  d8test::Check(rigid && NearV(x.Apply({0, 0, 0}), 3, 3, 3), "a general three-pair alignment keeps every distance");
   d8test::Check(AlignObjects({{0, 0, 0}, {3, 0, 0}}, {{1, 1, 1}, {1, 1, 1}}, true, x) == false, "a destination edge of no length is refused with scaling too");
 }
 
@@ -97,7 +142,7 @@ D8_EXTRA_TEST(Sq19AlignScalingOnlyWithTwoPairs) {
 // perimeter 4+3+5 = 12, centroid (4/3,1). An L of the rectangles (0,0)-(2,1) and (0,1)-(1,2): points (0,0),(2,0),(2,1),(1,1),(1,2),(0,2), area 3, perimeter 2+1+1+1+1+2 = 8, centroid ((2*1+1*0.5)/3,
 // (2*0.5+1*1.5)/3) = (5/6,5/6). A circle of radius 3 at (1,1): area 9 pi, perimeter 6 pi, centroid (1,1). Fewer than 3 points or points on a line have no area. The 10 x 5 rectangle with a 2 x 2 island
 // (1,1)-(3,3): area 46, perimeter 30 + 8 = 38, centroid x (50*5 - 4*2)/46 = 242/46, y (50*2.5 - 4*2)/46 = 117/46; with a second island (6,1)-(8,2) (area 2, centroid (7,1.5), perimeter 6): area 44,
-// perimeter 44, centroid x (250 - 8 - 14)/44 = 228/44, y (125 - 8 - 3)/44 = 114/44. An island larger than the outer loop is refused. The total: add 50, subtract 4, gives 46; subtract 100 gives -54;
+// perimeter 44, centroid x (250 - 8 - 14)/44 = 228/44, y (125 - 8 - 3)/44 = 114/44. An island larger than the outer loop, or as big as it, is refused, and so is an outer loop or an island that is not a polygon (two points, three points on a line). The total: add 50, subtract 4, gives 46; subtract 100 gives -54;
 // adding the circle 9 pi to a fresh total gives 9 pi.
 D8_EXTRA_TEST(Sq19AreaPerimeterIslandsAndTotals) {
   AreaFigure f;
@@ -119,6 +164,9 @@ D8_EXTRA_TEST(Sq19AreaPerimeterIslandsAndTotals) {
   d8test::Check(RegionMeasure(rect, {isl1, isl2}, f) && Near(f.area, 44) && Near(f.perimeter, 44) && Near(f.centroid.x, 228.0 / 44) && Near(f.centroid.y, 114.0 / 44), "two islands: area 44, perimeter 44, centroid (228/44,114/44)");
   d8test::Check(RegionMeasure(rect, {}, f) && Near(f.area, 50) && Near(f.perimeter, 30), "no island: the plain figure");
   d8test::Check(!RegionMeasure(isl1, {rect}, f), "an island bigger than the outer loop is refused");
+  d8test::Check(!RegionMeasure(rect, {rect}, f), "an island as big as the outer loop leaves no area and is refused");
+  d8test::Check(!RegionMeasure({{0, 0}, {1, 1}}, {}, f) && !RegionMeasure({{0, 0}, {1, 1}, {2, 2}}, {}, f), "an outer loop that is not a polygon is refused");
+  d8test::Check(!RegionMeasure(rect, {{{1, 1}, {2, 2}, {3, 3}}}, f) && !RegionMeasure(rect, {isl1, {{6, 1}, {7, 1}}}, f), "an island that is not a polygon is refused, whatever the others are");
   AreaTotal t;
   t.Add(50);
   t.Subtract(4);
