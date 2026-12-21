@@ -68,6 +68,8 @@ D8_EXTRA_TEST(Sq17OutscapeClipStartCutsNearerGeometry) {
   Chk(!os::ClipSegmentDepth(c, 0.2, 0.2, &t0, &t1), "a constant-depth segment nearer than the start is dropped");
   Chk(os::ClipSegmentDepth(c, 0.7, 0.7, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a constant-depth segment inside is kept whole");
   Chk(os::ClipSegmentDepth(c, 2.0, 30.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a segment wholly inside is unchanged");
+  // z(t) = 50 + 100 t: z = 100 at t = 0.5, the clip end cuts the far part away
+  Chk(os::ClipSegmentDepth(c, 50.0, 150.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.5), "a segment running past the clip end is cut there too");
   // z(t) = 0.5 - 0.3 t: only t = 0 is at or beyond the start
   Chk(os::ClipSegmentDepth(c, 0.5, 0.2, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.0), "a segment touching the clip start only at its end keeps that point");
 
