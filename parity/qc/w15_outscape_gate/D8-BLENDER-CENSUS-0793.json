@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h"
  ],
- "commit": "2718154cd19696d1c460434a223e985028bcdfdc",
+ "commit": "7bdb153668199253e49ec06943c29a44e3b17afd",
  "seed": "1",
  "executed_line_count": 14,
  "candidate_mutants": 50,
  "baseline": {
   "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints": {
    "seconds": 0.01,
-   "checks_ok": 27,
+   "checks_ok": 28,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,22 +24,13 @@
   }
  },
  "mutants_tried": 41,
- "killed": 39,
- "survived": 2,
+ "killed": 40,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 2,
- "kill_rate": 0.9512,
+ "kill_rate": 0.9756,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 96,
-   "function": "dino8::kernel::outscape::ApertureSamples(int, double)",
-   "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
-   "mutated": "  if (n < 1 || !std::isfinite(radius) || !(radius > 1.0)) return out;",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0"
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 96,
@@ -85,6 +76,18 @@
    "desc": "remove !",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: 64 samples are made",
+   "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::ApertureSamples(int, double)",
+   "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
+   "mutated": "  if (n < 1 || !std::isfinite(radius) || !(radius > 1.0)) return out;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a radius of 0.25 gives 4 samples at radii 0.25 sqrt(1/8) ... 0.25 sqrt(7/8)",
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints"
   },
   {
@@ -538,8 +541,8 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
@@ -575,8 +578,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ApertureSamples(int, double)": {
-   "killed": 25,
-   "survived": 2,
+   "killed": 26,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::LensSensorPosition(double, double, double, double, double)": {
@@ -586,10 +589,10 @@
   }
  },
  "seconds": {
-  "wall_total": 235.2,
-  "per_mutant_wall": 5.7,
-  "per_mutant_worker_mean": 5.7,
-  "build_mean": 5.7,
+  "wall_total": 87.0,
+  "per_mutant_wall": 2.1,
+  "per_mutant_worker_mean": 2.1,
+  "build_mean": 2.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -606,13 +609,13 @@
    "desc": "< -> <=",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n <= 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
-   "build_seconds": 4.26,
+   "build_seconds": 3.0,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a single sample is at radius R sqrt(1/2)",
    "test_seconds": 0.01,
-   "seconds": 4.28
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -622,13 +625,13 @@
    "desc": "|| -> &&",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n < 1 || !std::isfinite(radius) && !(radius > 0.0)) return out;",
-   "build_seconds": 4.6,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no samples for a radius that is not positive and finite",
    "test_seconds": 0.01,
-   "seconds": 4.63
+   "seconds": 1.98
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -638,13 +641,13 @@
    "desc": "remove !",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n < 1 || !std::isfinite(radius) || (radius > 0.0)) return out;",
-   "build_seconds": 4.68,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 4.7
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -654,12 +657,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n < 1 || !std::isfinite(radius) || !(radius > 1.0)) return out;",
-   "build_seconds": 6.34,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a radius of 0.25 gives 4 samples at radii 0.25 sqrt(1/8) ... 0.25 sqrt(7/8)",
    "test_seconds": 0.01,
-   "seconds": 6.38
+   "seconds": 1.83
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -669,13 +673,13 @@
    "desc": "1 -> 2",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n < 2 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
-   "build_seconds": 4.52,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a single sample is at radius R sqrt(1/2)",
    "test_seconds": 0.01,
-   "seconds": 4.55
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -685,12 +689,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return out;",
    "mutated": "  if (n < 1 || !std::isfinite(radius) || !(radius > 0.0)) return {};",
-   "build_seconds": 5.53,
+   "build_seconds": 2.02,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.55
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -700,13 +704,13 @@
    "desc": "insert unary minus before 5.0",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(-5.0));",
-   "build_seconds": 4.32,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 4.35
+   "seconds": 1.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -716,13 +720,13 @@
    "desc": "3.0 -> 6.0",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = 3.14159265358979323846 * (6.0 - std::sqrt(5.0));",
-   "build_seconds": 4.42,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sample i sits at i golden angles",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -732,13 +736,13 @@
    "desc": "- -> +",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = 3.14159265358979323846 * (3.0 + std::sqrt(5.0));",
-   "build_seconds": 4.7,
+   "build_seconds": 2.09,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sample i sits at i golden angles",
    "test_seconds": 0.01,
-   "seconds": 4.73
+   "seconds": 2.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -748,13 +752,13 @@
    "desc": "3.14159265358979323846 -> 6.283185307179586",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = 6.283185307179586 * (3.0 - std::sqrt(5.0));",
-   "build_seconds": 4.83,
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sample i sits at i golden angles",
    "test_seconds": 0.01,
-   "seconds": 4.84
+   "seconds": 2.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -764,13 +768,13 @@
    "desc": "insert unary minus before 3.14159265358979323846",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = -3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
-   "build_seconds": 4.99,
+   "build_seconds": 2.34,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sample i sits at i golden angles",
    "test_seconds": 0.01,
-   "seconds": 5.02
+   "seconds": 2.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -780,13 +784,13 @@
    "desc": "* -> /",
    "original": "  const double golden = 3.14159265358979323846 * (3.0 - std::sqrt(5.0));",
    "mutated": "  const double golden = 3.14159265358979323846 / (3.0 - std::sqrt(5.0));",
-   "build_seconds": 4.69,
+   "build_seconds": 2.99,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sample i sits at i golden angles",
    "test_seconds": 0.01,
-   "seconds": 4.72
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -796,13 +800,13 @@
    "desc": "< -> <=",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 0; i <= n; ++i) {",
-   "build_seconds": 4.33,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 4.36
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -812,13 +816,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 1; i < n; ++i) {",
-   "build_seconds": 4.52,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 4.55
+   "seconds": 2.81
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -828,13 +832,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < n; ++i) {",
-   "build_seconds": 4.34,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 4.36
+   "seconds": 2.49
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -844,13 +848,13 @@
    "desc": "< -> >",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 0; i > n; ++i) {",
-   "build_seconds": 4.16,
+   "build_seconds": 2.16,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 4.19
+   "seconds": 2.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -860,13 +864,13 @@
    "desc": "* -> /",
    "original": "    const double rr = radius * std::sqrt((i + 0.5) / n);",
    "mutated": "    const double rr = radius / std::sqrt((i + 0.5) / n);",
-   "build_seconds": 4.57,
+   "build_seconds": 1.94,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 4.59
+   "seconds": 1.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -876,13 +880,13 @@
    "desc": "0.5 -> 1.0",
    "original": "    const double rr = radius * std::sqrt((i + 0.5) / n);",
    "mutated": "    const double rr = radius * std::sqrt((i + 1.0) / n);",
-   "build_seconds": 4.72,
+   "build_seconds": 1.92,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 4.76
+   "seconds": 1.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -892,13 +896,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "    const double rr = radius * std::sqrt((i + 0.5) / n);",
    "mutated": "    const double rr = radius * std::sqrt((i + -0.5) / n);",
-   "build_seconds": 5.76,
+   "build_seconds": 2.22,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
-   "test_seconds": 0.02,
-   "seconds": 5.79
+   "test_seconds": 0.01,
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -908,13 +912,13 @@
    "desc": "+ -> -",
    "original": "    const double rr = radius * std::sqrt((i + 0.5) / n);",
    "mutated": "    const double rr = radius * std::sqrt((i - 0.5) / n);",
-   "build_seconds": 7.03,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 7.06
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -924,13 +928,13 @@
    "desc": "/ -> *",
    "original": "    const double rr = radius * std::sqrt((i + 0.5) / n);",
    "mutated": "    const double rr = radius * std::sqrt((i + 0.5) * n);",
-   "build_seconds": 6.93,
+   "build_seconds": 2.28,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 6.96
+   "seconds": 2.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -940,13 +944,13 @@
    "desc": "delete statement",
    "original": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i * golden)});",
    "mutated": "    ;",
-   "build_seconds": 7.36,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 64 samples are made",
    "test_seconds": 0.01,
-   "seconds": 7.39
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -956,13 +960,13 @@
    "desc": "* -> /",
    "original": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i * golden)});",
    "mutated": "    out.push_back({rr * std::cos(i * golden), rr / std::sin(i * golden)});",
-   "build_seconds": 6.7,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 6.74
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -972,13 +976,13 @@
    "desc": "* -> /",
    "original": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i * golden)});",
    "mutated": "    out.push_back({rr * std::cos(i / golden), rr * std::sin(i * golden)});",
-   "build_seconds": 6.49,
+   "build_seconds": 1.98,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
-   "test_seconds": 0.02,
-   "seconds": 6.52
+   "test_seconds": 0.01,
+   "seconds": 2.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -988,13 +992,13 @@
    "desc": "* -> /",
    "original": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i * golden)});",
    "mutated": "    out.push_back({rr / std::cos(i * golden), rr * std::sin(i * golden)});",
-   "build_seconds": 6.32,
+   "build_seconds": 2.22,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
    "test_seconds": 0.01,
-   "seconds": 6.36
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1004,13 +1008,13 @@
    "desc": "* -> /",
    "original": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i * golden)});",
    "mutated": "    out.push_back({rr * std::cos(i * golden), rr * std::sin(i / golden)});",
-   "build_seconds": 7.28,
+   "build_seconds": 1.87,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every sample lies inside the aperture disc",
-   "test_seconds": 0.01,
-   "seconds": 7.31
+   "test_seconds": 0.0,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1020,13 +1024,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 7.21,
+   "build_seconds": 1.96,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: 64 samples are made",
-   "test_seconds": 0.01,
-   "seconds": 7.24
+   "test_seconds": 0.0,
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1036,13 +1040,13 @@
    "desc": "* -> /",
    "original": "  const double v = focal * objectDistance / (objectDistance - focal);",
    "mutated": "  const double v = focal / objectDistance / (objectDistance - focal);",
-   "build_seconds": 6.26,
+   "build_seconds": 2.0,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.29
+   "seconds": 2.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1052,13 +1056,13 @@
    "desc": "- -> +",
    "original": "  const double v = focal * objectDistance / (objectDistance - focal);",
    "mutated": "  const double v = focal * objectDistance / (objectDistance + focal);",
-   "build_seconds": 6.18,
+   "build_seconds": 2.12,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.22
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1068,13 +1072,13 @@
    "desc": "/ -> *",
    "original": "  const double v = focal * objectDistance / (objectDistance - focal);",
    "mutated": "  const double v = focal * objectDistance * (objectDistance - focal);",
-   "build_seconds": 6.45,
+   "build_seconds": 1.79,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.48
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1084,13 +1088,13 @@
    "desc": "- -> +",
    "original": "  const double vf = focal * focusDistance / (focusDistance - focal);",
    "mutated": "  const double vf = focal * focusDistance / (focusDistance + focal);",
-   "build_seconds": 6.89,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.93
+   "seconds": 1.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1100,13 +1104,13 @@
    "desc": "* -> /",
    "original": "  const double vf = focal * focusDistance / (focusDistance - focal);",
    "mutated": "  const double vf = focal / focusDistance / (focusDistance - focal);",
-   "build_seconds": 6.8,
+   "build_seconds": 1.83,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.82
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1116,13 +1120,13 @@
    "desc": "/ -> *",
    "original": "  const double vf = focal * focusDistance / (focusDistance - focal);",
    "mutated": "  const double vf = focal * focusDistance * (focusDistance - focal);",
-   "build_seconds": 6.46,
+   "build_seconds": 2.06,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.49
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1132,13 +1136,13 @@
    "desc": "* -> /",
    "original": "  const double xImg = -objectLateral * v / objectDistance;",
    "mutated": "  const double xImg = -objectLateral / v / objectDistance;",
-   "build_seconds": 6.88,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
-   "test_seconds": 0.01,
-   "seconds": 6.91
+   "test_seconds": 0.0,
+   "seconds": 1.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1148,13 +1152,13 @@
    "desc": "remove unary minus",
    "original": "  const double xImg = -objectLateral * v / objectDistance;",
    "mutated": "  const double xImg = objectLateral * v / objectDistance;",
-   "build_seconds": 6.5,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
-   "test_seconds": 0.01,
-   "seconds": 6.53
+   "test_seconds": 0.0,
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1164,13 +1168,13 @@
    "desc": "/ -> *",
    "original": "  const double xImg = -objectLateral * v / objectDistance;",
    "mutated": "  const double xImg = -objectLateral * v * objectDistance;",
-   "build_seconds": 5.66,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 5.68
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1180,13 +1184,13 @@
    "desc": "- -> +",
    "original": "  return lensOffset + (xImg - lensOffset) * vf / v;",
    "mutated": "  return lensOffset + (xImg + lensOffset) * vf / v;",
-   "build_seconds": 5.67,
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 5.69
+   "seconds": 2.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1196,13 +1200,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return lensOffset + (xImg - lensOffset) * vf / v;",
    "mutated": "  return {};",
-   "build_seconds": 5.22,
+   "build_seconds": 2.05,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 5.25
+   "seconds": 2.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1212,13 +1216,13 @@
    "desc": "+ -> -",
    "original": "  return lensOffset + (xImg - lensOffset) * vf / v;",
    "mutated": "  return lensOffset - (xImg - lensOffset) * vf / v;",
-   "build_seconds": 6.28,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.31
+   "seconds": 2.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1228,13 +1232,13 @@
    "desc": "* -> /",
    "original": "  return lensOffset + (xImg - lensOffset) * vf / v;",
    "mutated": "  return lensOffset + (xImg - lensOffset) / vf / v;",
-   "build_seconds": 6.56,
+   "build_seconds": 2.06,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.58
+   "seconds": 2.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1244,13 +1248,13 @@
    "desc": "/ -> *",
    "original": "  return lensOffset + (xImg - lensOffset) * vf / v;",
    "mutated": "  return lensOffset + (xImg - lensOffset) * vf * v;",
-   "build_seconds": 6.6,
+   "build_seconds": 2.11,
    "killed_by": "extra::Sq17OutscapeLensJitterSpreadsOutOfFocusPoints",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: focus plane point through lens offset -8.928571 matches the ray transfer",
    "test_seconds": 0.01,
-   "seconds": 6.64
+   "seconds": 2.12
   }
  ]
 }
