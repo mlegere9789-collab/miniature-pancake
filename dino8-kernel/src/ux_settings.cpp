@@ -54,7 +54,7 @@ bool ParseInt(const std::string& s, int& out) {
 bool RecentFileList::SetCapacity(int n) {
   if (n < 0 || n > kMaxCapacity) return false;
   capacity_ = n;
-  if (static_cast<int>(entries_.size()) > capacity_) entries_.resize(static_cast<size_t>(capacity_));
+  entries_.resize(std::min(entries_.size(), static_cast<size_t>(capacity_)));
   return true;
 }
 
@@ -62,7 +62,7 @@ void RecentFileList::Add(const std::string& path) {
   if (path.empty()) return;
   entries_.erase(std::remove(entries_.begin(), entries_.end(), path), entries_.end());
   entries_.insert(entries_.begin(), path);
-  if (static_cast<int>(entries_.size()) > capacity_) entries_.resize(static_cast<size_t>(capacity_));
+  entries_.resize(std::min(entries_.size(), static_cast<size_t>(capacity_)));
 }
 
 bool RecentFileList::Remove(const std::string& path) {
@@ -80,14 +80,14 @@ std::string RecentFileList::ToText() const {
 
 bool RecentFileList::FromText(const std::string& text, RecentFileList& out) {
   std::string v;
-  int cap = 0;
+  int cap{};
   if (!LineValue(text, "recent_capacity", v) || !ParseInt(v, cap) || cap < 0 || cap > kMaxCapacity) return false;
   RecentFileList r;
   r.capacity_ = cap;
   std::istringstream in(text);
   std::string line;
   while (std::getline(in, line)) {
-    if (line.rfind("recent=", 0) != 0) continue;
+    if (line.compare(0, 7, "recent=") != 0) continue;
     const std::string path = line.substr(7);
     if (path.empty() || std::find(r.entries_.begin(), r.entries_.end(), path) != r.entries_.end()) continue;
     if (static_cast<int>(r.entries_.size()) < cap) r.entries_.push_back(path);

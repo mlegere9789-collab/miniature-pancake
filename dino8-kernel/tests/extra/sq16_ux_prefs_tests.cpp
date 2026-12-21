@@ -159,6 +159,8 @@ D8_EXTRA_TEST(Sq16UxRecentListItemCount) {
   d8test::Check(RecentFileList::FromText("recent_capacity=0\nrecent=/a\n", zero) && zero.Capacity() == 0 && zero.Entries().empty(), "saved text with a count of 0 is accepted and keeps nothing");
   RecentFileList fifty;
   d8test::Check(RecentFileList::FromText("recent_capacity=50\nrecent=/a\nrecent=/b\nrecent=/a\nrecent=\n", fifty) && fifty.Capacity() == 50 && fifty.Entries() == std::vector<std::string>({"/a", "/b"}), "a count of 50 is accepted; a repeated path and an empty path in the saved text are left out");
+  RecentFileList mid;
+  d8test::Check(RecentFileList::FromText("recent_capacity=5\nxrecent=/z\n recent=/y\nrecent=/a\nrecent=/a\nrecent=\nrecent=/b\n", mid) && mid.Entries() == std::vector<std::string>({"/a", "/b"}), "saved lines that do not start with recent= are ignored, a repeated or empty path is skipped and the lines after it are still read");
   RecentFileList big;
   d8test::Check(RecentFileList::FromText("recent_capacity=2\nrecent=/x\nrecent=/y\nrecent=/z\n", big) && big.Entries() == std::vector<std::string>({"/x", "/y"}), "saved text with more entries than the count keeps the first (newest) ones");
 }
