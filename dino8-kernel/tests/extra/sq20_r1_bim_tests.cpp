@@ -43,6 +43,20 @@ D8_EXTRA_TEST(Sq20R1AreaLinesEndsMustTouchTheBoundaryAndNotchesAreConcave) {
   d8test::Check(PartitionByBoundaryLines(house, {}).ok, "area lines: a convex pentagon (a house outline) is accepted");
 }
 
+// D8-REVIT-ARCH-0069: a boundary line whose ends are mirror images through the origin (x1 = -x2 and y1 = y2, a horizontal line across a square centred on the origin)
+// divides the area exactly like any other line: square (-5,-5) (5,-5) (5,5) (-5,5), area 100; the line (-5,2)-(5,2) leaves 10 x 3 = 30 above it and 10 x 7 = 70 below it
+// (the pieces are the counter-clockwise polygons left and right of the line); the line (-5,0)-(5,0) gives 50 and 50; a second line (0,-5)-(0,2) then splits the lower part
+// 5 x 7 = 35 and 35 (T-junction).
+D8_EXTRA_TEST(Sq20R1AreaLinesMirroredThroughTheOriginDivideTheSquare) {
+  const std::vector<AreaPt> sq = {{-5, -5}, {5, -5}, {5, 5}, {-5, 5}};
+  AreaPartition a = PartitionByBoundaryLines(sq, {Ln{{-5, 2}, {5, 2}}});
+  d8test::Check(a.ok && a.areas.size() == 2 && std::abs(a.areas[0] - 30) < 1e-9 && std::abs(a.areas[1] - 70) < 1e-9 && std::abs(a.total - 100) < 1e-9, "area lines: the line (-5,2)-(5,2) leaves 30 above and 70 below");
+  AreaPartition b = PartitionByBoundaryLines(sq, {Ln{{-5, 0}, {5, 0}}});
+  d8test::Check(b.ok && b.areas.size() == 2 && std::abs(b.areas[0] - 50) < 1e-9 && std::abs(b.areas[1] - 50) < 1e-9, "area lines: the line (-5,0)-(5,0) halves the square");
+  AreaPartition c = PartitionByBoundaryLines(sq, {Ln{{-5, 2}, {5, 2}}, Ln{{0, -5}, {0, 2}}});
+  d8test::Check(c.ok && c.areas.size() == 3 && std::abs(c.areas[0] - 30) < 1e-9 && std::abs(c.areas[1] + c.areas[2] - 70) < 1e-9 && std::abs(c.areas[1] - 35) < 1e-9 && std::abs(c.areas[2] - 35) < 1e-9, "area lines: a second line (0,-5)-(0,2) halves the lower 70 into 35 and 35");
+}
+
 // D8-REVIT-STRUCT-0072: a bar that is identical (diameter within 1e-9 m, cut length within 1e-6 m) to two kinds of the list takes the mark of the earlier kind, the
 // one that appeared first: kinds 3.0 m and 3.0000015 m differ by more than 1e-6 m so they are two kinds; a bar of 3.00000075 m is within 1e-6 m of both and is
 // numbered like the first (M1, M2, M1), as the kinds are numbered in order of first appearance.
