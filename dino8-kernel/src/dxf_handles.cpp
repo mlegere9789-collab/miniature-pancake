@@ -13,14 +13,12 @@ bool Fail(std::string* error, const std::string& message) {
 
 int HandleCodeOf(const std::string& type) { return type == "DIMSTYLE" ? 105 : 5; }
 
-const Group* FindSeedValue(const Section& header, size_t* index = nullptr) {
+// Index of the value group of "9 $HANDSEED" in HEADER, or npos.
+size_t FindSeedIndex(const Section& header) {
   for (size_t i = 0; i + 1 < header.groups.size(); ++i) {
-    if (header.groups[i].code == 9 && header.groups[i].value == "$HANDSEED" && header.groups[i + 1].code == 5) {
-      if (index) *index = i + 1;
-      return &header.groups[i + 1];
-    }
+    if (header.groups[i].code == 9 && header.groups[i].value == "$HANDSEED" && header.groups[i + 1].code == 5) return i + 1;
   }
-  return nullptr;
+  return std::string::npos;
 }
 
 }  // namespace
@@ -61,21 +59,25 @@ HandleScan ScanHandles(const File& file) {
       const int code = HandleCodeOf(r[0].value);
       for (const Group& g : r) {
         if (g.code != code) continue;
-        unsigned long long v = 0;
-        if (!ParseHandle(g.value, v)) {
+        HandleScan::Entry entry;
+        if (!ParseHandle(g.value, entry.value)) {
           scan.invalid.push_back(g.value);
           continue;
         }
-        scan.handles.push_back({name, r[0].value, g.value, v});
-        if (!seen.insert(v).second) scan.duplicates.push_back(g.value);
-        if (v > scan.max_handle) scan.max_handle = v;
+        entry.section = name;
+        entry.record_type = r[0].value;
+        entry.text = g.value;
+        scan.handles.push_back(entry);
+        if (!seen.insert(entry.value).second) scan.duplicates.push_back(g.value);
+        if (entry.value > scan.max_handle) scan.max_handle = entry.value;
       }
     }
   }
   if (const Section* h = file.Find("HEADER")) {
-    if (const Group* g = FindSeedValue(*h)) {
+    const size_t at = FindSeedIndex(*h);
+    if (at != std::string::npos) {
       scan.has_seed = true;
-      scan.seed_valid = ParseHandle(g->value, scan.seed);
+      scan.seed_valid = ParseHandle(h->groups[at].value, scan.seed);
     }
   }
   return scan;
@@ -125,8 +127,8 @@ bool AssignMissingHandles(File& file, int* assigned, std::string* error) {
     work.sections.insert(work.sections.begin(), h);
     header = &work.sections.front();
   }
-  size_t at = 0;
-  if (FindSeedValue(*header, &at)) {
+  const size_t at = FindSeedIndex(*header);
+  if (at != std::string::npos) {
     header->groups[at].value = FormatHandle(next);
   } else {
     header->groups.push_back(Group{9, "$HANDSEED"});

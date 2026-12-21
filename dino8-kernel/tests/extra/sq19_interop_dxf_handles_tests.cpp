@@ -191,6 +191,15 @@ D8_EXTRA_TEST(Sq19InteropDxfHandleForms) {
   Check(s.handles[3].value == 0x11 && s.handles[7].value == 0x3A && s.handles[0].section == "TABLES" && s.handles[4].section == "BLOCKS" && s.handles[6].section == "ENTITIES" && s.handles[8].section == "OBJECTS",
         "scan: values and sections");
   {
+    // two code 5 groups in one record: the invalid one does not hide the valid one after it
+    File two = Drawing("2A");
+    Record twice = Line("zz");
+    twice.push_back({5, "40"});
+    two.Find("ENTITIES")->groups = JoinRecords({twice});
+    const HandleScan tw = ScanHandles(two);
+    bool has40 = false;
+    for (const auto& h : tw.handles) has40 = has40 || (h.section == "ENTITIES" && h.text == "40");
+    Check(tw.invalid.size() == 1 && tw.invalid[0] == "zz" && tw.max_handle == 0x40 && has40, "scan: an invalid code 5 group does not hide a later valid one in the same record");
     File g = Drawing("");
     HandleScan n = ScanHandles(g);
     Check(!n.has_seed && !n.seed_valid, "scan: no $HANDSEED");
@@ -227,6 +236,15 @@ D8_EXTRA_TEST(Sq19InteropDxfHandlesAcrossSave) {
   Check(Write(p2, back) == Result::Ok, "save again: the file read is written");
   const Decoded d2 = DecodeRaw(p2);
   Check(d2.ok && d2.handles == want && d2.seed == "2A", "save again: the raw handles and the seed are unchanged after open and save");
+  // the binary form of the same drawing keeps the handles too
+  WriteOptions bin;
+  bin.binary = true;
+  File from_bin;
+  Check(Write(p2, f, bin) == Result::Ok && Read(p2, from_bin) == Result::Ok, "binary: the drawing is written as binary DXF and read back");
+  const HandleScan sb = ScanHandles(from_bin);
+  bool same_bin = sb.handles.size() == want.size();
+  for (size_t i = 0; same_bin && i < want.size(); ++i) same_bin = sb.handles[i].record_type == want[i].first && sb.handles[i].text == want[i].second;
+  Check(same_bin && sb.seed == 0x2A, "binary: the nine handles and the seed are the same after a binary save and open");
   // a changed handle in the source is a changed handle in the output (negative control for the decoder)
   File changed = f;
   changed.Find("ENTITIES")->groups = JoinRecords({Line("31"), Line("3a"), Line("")});
@@ -256,7 +274,7 @@ D8_EXTRA_TEST(Sq19InteropDxfHandleSeedAssignment) {
   Check(CheckHandles(Drawing("3B")), "check: seed 3B, one above the greatest handle, is accepted");
   Check(CheckHandles(Drawing("00100")) && CheckHandles(Drawing("ffff")), "check: a large seed with leading zeros or lower case is accepted");
   Check(!CheckHandles(Drawing(""), &err) && err.find("missing") != std::string::npos, "check: a missing seed is refused");
-  Check(!CheckHandles(Drawing("ZZ"), &err), "check: a seed that is not a handle is refused");
+  Check(!CheckHandles(Drawing("ZZ"), &err) && err.find("$HANDSEED") != std::string::npos && err.find("handle") != std::string::npos, "check: a seed that is not a handle is refused and the message says so");
   {
     File g = Drawing("100");
     g.Find("ENTITIES")->groups = JoinRecords({Line("zz")});

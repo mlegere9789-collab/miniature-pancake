@@ -89,6 +89,9 @@ D8_EXTRA_TEST(Sq19InteropLinkRelativeForms) {
   Check(Make("C:/proj/a.rvt", "C:/other/x.png") == "../other/x.png", "link: another folder on the same drive");
   Check(Make("//srv/share/proj/a.rvt", "//srv/share/lib/b") == "../lib/b", "link: inside one network share");
   Check(Make("//srv/share/a", "//srv/share/b") == "b", "link: a host at the root of a share");
+  Check(Make("//srv/share/a", "//srv/share") == "." && NormalizeLinkPath("//srv/share") == "//srv/share" && NormalizeLinkPath("//srv/share/") == "//srv/share" && IsAbsoluteLinkPath("//srv/share"),
+        "link: a share alone is a root; the share folder from a file in it is a dot");
+  Check(NormalizeLinkPath("//srv") == "/srv" && NormalizeLinkPath("//srv/share/x/../y") == "//srv/share/y", "link: a server name without a share is read as /srv; dots inside a share are resolved");
 
   // l2: refusals and the output left alone.
   Check(Make("C:/proj/a.rvt", "D:/proj/x.png") == "<fail>", "link: a different drive has no relative path");
@@ -298,7 +301,9 @@ D8_EXTRA_TEST(Sq19InteropLinkRepairSearch) {
   r = RepairLinkPath(host, "old/team", R, 1);
   Check(r.status == LinkStatus::Moved && r.relative == "../team", "repair: an entry directly in the search root is level 1");
   r = RepairLinkPath(host, "old/team", R, 0);
-  Check(r.status == LinkStatus::Missing, "repair: depth 0 looks at nothing below the root");
+  Check(r.status == LinkStatus::Missing && r.relative == "old/team" && r.candidates.empty(), "repair: depth 0 looks at nothing below the root and leaves the text");
+  r = RepairLinkPath(host, "old/team", R, -3);
+  Check(r.status == LinkStatus::Missing && r.relative == "old/team", "repair: a negative depth looks at nothing either");
   // a list: each link on its own, in order
   const std::vector<LinkRepair> list = RepairLinkPaths(host, {"keep/inplace.txt", "a/libs/wood", "gone/nothing.txt", "wood"}, R, 8);
   // a candidate on another root than the host has no relative path: listed, but Missing

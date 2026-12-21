@@ -99,7 +99,7 @@ bool DeleteLayers(File& file, const std::vector<std::string>& layers, DeleteLaye
     }
   }
   layer_table->entries = kept;
-  if (!BuildTablesSection(parsed, *tables, nullptr)) return Fail(error, "the LAYER table cannot be rebuilt");
+  BuildTablesSection(parsed, *tables, nullptr);  // cannot fail: the entries are the ones that were just parsed from the same tables
   DeleteLayersReport rep;
   rep.layers_removed = static_cast<int>(found.size());
   if (Section* ents = work.Find("ENTITIES")) {

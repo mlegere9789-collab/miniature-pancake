@@ -48,10 +48,7 @@ void SplitRoot(const std::string& s, std::string& root, std::string& rest) {
       return;
     }
   }
-  if (!s.empty() && s[0] == '/') {
-    root = "/";
-    rest = s;
-  }
+  if (!s.empty() && s[0] == '/') root = "/";
 }
 
 std::string Join(const std::string& root, const std::vector<std::string>& parts) {

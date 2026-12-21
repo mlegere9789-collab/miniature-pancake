@@ -187,6 +187,47 @@ D8_EXTRA_TEST(Sq19InteropHdrOrientations) {
   }
 }
 
+D8_EXTRA_TEST(Sq19InteropHdrRefusalMessages) {
+  using d8test::Check;
+  // The refusals that the new reader shares with the old one, each with the message that names the damage, under the new options.
+  const std::string head9 = Header("", "-Y 2 +X 9");
+  struct Bad {
+    std::string text;
+    const char* message;
+    const char* what;
+  };
+  const Bad bad[] = {
+      {"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n", "empty line", "a header without the empty line"},
+      {"#?RADIANCE\n\n", "no resolution", "no resolution line"},
+      {"hello\n\n-Y 1 +X 1\n", "not a Radiance", "no program line"},
+      {"#?RADIANCE\nFORMAT=32-bit_rle_xyze\n\n-Y 1 +X 1\n", "unsupported pixel format", "an XYZE picture"},
+      {Header("", "-Y 20000 +X 10001"), "too large", "200020000 pixels"},
+      {Header("", "-Y 10000000000 +X 1"), "resolution", "a count of eleven digits"},
+      {Header("", "-Y 1 +X 2") + PixelBytes(1) + PixelBytes(2).substr(0, 3), "truncated", "flat data cut inside the last pixel"},
+      {head9 + std::string("\x02\x02\x00", 3), "truncated", "only three bytes where a scanline starts"},
+      {head9 + std::string("\x02\x02\x00\x09", 4), "truncated", "a scanline header and nothing else"},
+      {head9 + std::string("\x02\x02\x00\x09\x89", 5), "truncated", "a run packet without its value"},
+      {head9 + std::string("\x02\x02\x00\x09\x8A\x05", 6), "beyond", "a run of 10 in a scanline of 9"},
+      {head9 + std::string("\x02\x02\x00\x09\x00", 5), "literal packet", "an empty literal packet"},
+      {head9 + std::string("\x02\x02\x00\x09\x0A", 5) + std::string(10, 'x'), "literal packet", "a literal packet of 10 in a scanline of 9"},
+      {head9 + std::string("\x02\x02\x00\x09\x09\x01\x02", 7), "truncated", "a literal packet whose bytes are cut"},
+      {head9 + std::string("\x01\x01\x01\x02", 4), "old run-length", "the old run-length form"},
+      {head9 + std::string("\x02\x02\x00\x08", 4), "differs", "a scanline header that names 8 instead of 9"},
+  };
+  for (const Bad& b : bad) {
+    HdrImage keep;
+    keep.width = 5;
+    std::string err;
+    HdrReadReport rep;
+    rep.exposure = 77;
+    const bool ok = DecodeRadianceHdrEx(b.text, keep, Any(), &rep, &err);
+    Check(!ok && err.find(b.message) != std::string::npos && keep.width == 5 && rep.exposure == 77, (std::string("refused with its message and nothing delivered: ") + b.what).c_str());
+  }
+  // control: the same damage-free picture reads
+  HdrImage im;
+  Check(DecodeRadianceHdrEx(head9 + RleLine({1, 2, 3, 4, 5, 6, 7, 8, 9}) + RleLine({9, 8, 7, 6, 5, 4, 3, 2, 1}), im, Any()) && im.width == 9 && im.height == 2, "refusals: the undamaged twin reads");
+}
+
 D8_EXTRA_TEST(Sq19InteropHdrExposure) {
   using d8test::Check;
   const std::vector<int> v = {4, 8, 12, 16};

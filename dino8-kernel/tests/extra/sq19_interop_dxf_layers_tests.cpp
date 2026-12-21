@@ -226,6 +226,17 @@ D8_EXTRA_TEST(Sq19InteropDxfDeleteLayers) {
   const Raw d = Roundtrip(k, "d.dxf");
   Check(d.ok && d.blocks == Pairs({{"BLOCK", "Walls"}, {"LINE", "Walls"}, {"POLYLINE", "Walls"}, {"VERTEX", "Walls"}, {"SEQEND", "Walls"}, {"ENDBLK", "Walls"}, {"BLOCK", "0"}, {"LINE", "Doors"}, {"ENDBLK", "0"}}),
         "layers: removing Furn leaves the Walls block B whole, with its own layer unchanged");
+  // records of BLOCKS that lie outside a block definition are not entities of a block: they stay; an unterminated last block is still filtered
+  {
+    File m = Drawing();
+    m.Find("BLOCKS")->groups = JoinRecords({Rec("LINE", "Walls", {{10, "7"}}), Rec("BLOCK", "0", {{2, "X"}}), Rec("LINE", "Walls", {{10, "8"}}), Rec("LINE", "Furn", {{10, "9"}}), Rec("ENDBLK", "0"),
+                                            Rec("LINE", "Walls", {{10, "10"}}), Rec("BLOCK", "0", {{2, "Y"}}), Rec("LINE", "Walls", {{10, "11"}})});
+    Check(DeleteLayers(m, {"Walls"}, &rep) && rep.block_entities_removed == 2 && rep.entities_removed == 4, "layers: two block entities removed (X and the unterminated Y), the entity count of ENTITIES is unaffected");
+    const std::vector<Record> after = SplitRecords(m.Find("BLOCKS")->groups);
+    bool shape = after.size() == 6 && after[0][0].value == "LINE" && after[0][2].value == "7" && after[1][0].value == "BLOCK" && after[2][0].value == "LINE" && after[2][2].value == "9" && after[3][0].value == "ENDBLK" &&
+                 after[4][0].value == "LINE" && after[4][2].value == "10" && after[5][0].value == "BLOCK" && after[5][2].value == "Y";
+    Check(shape, "layers: the stray LINE before the first block and the one between blocks stay, X keeps its Furn line, Y is left empty");
+  }
   // the written file reads back as the same document
   const std::string path = TempPath("e.dxf");
   File back;
