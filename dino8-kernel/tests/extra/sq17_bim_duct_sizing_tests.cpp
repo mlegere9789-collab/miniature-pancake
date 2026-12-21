@@ -68,7 +68,7 @@ D8_EXTRA_TEST(Sq17DuctSizingCriteriaList) {
   bool values = all.sizes.size() == 8;
   for (size_t i = 0; values && i < 8; ++i) {
     const DuctCandidate& c = all.sizes[i];
-    values = Rel(c.velocity, v_ref[i], 1e-12) && Rel(c.friction, f_ref[i], 1e-9) && Rel(c.aspect, a_ref[i], 1e-12) && Rel(c.friction, RefFriction(q, sz[i].width, sz[i].height, sz[i].round, air), 1e-9);
+    values = Rel(c.velocity, v_ref[i], 1e-12) && Rel(c.friction, f_ref[i], 1e-9) && Rel(c.aspect, a_ref[i], 1e-12) && Rel(c.friction, RefFriction(q, sz[i].width, sz[i].height, sz[i].round, air), 1e-12);
   }
   d8test::Check(values, "duct sizing: velocity Q/A, aspect ratio and the friction rate match the closed forms and the Colebrook bisection for all eight sizes");
 
@@ -86,6 +86,8 @@ D8_EXTRA_TEST(Sq17DuctSizingCriteriaList) {
   cf.use_friction = true;
   cf.max_friction = 0.4;
   d8test::Check(Idx(QualifyingDuctSizes(q, sz, cf)) == std::vector<int>({2, 4, 7}), "duct sizing: friction at most 0.4 Pa/m keeps sizes 2, 4 and 7");
+  cf.max_friction = all.sizes[2].friction;
+  d8test::Check(Idx(QualifyingDuctSizes(q, sz, cf)) == std::vector<int>({2, 7}), "duct sizing: a friction limit exactly equal to a size's friction rate keeps that size");
   cf.max_friction = f_ref[2] * 1.0001;
   d8test::Check(Idx(QualifyingDuctSizes(q, sz, cf)) == std::vector<int>({2, 7}), "duct sizing: a friction limit 0.01 % above size 2 keeps it (size 4, 0.38175, is above)");
   cf.max_friction = f_ref[2] * 0.9999;
@@ -189,6 +191,7 @@ D8_EXTRA_TEST(Sq17DuctSizingCriteriaList) {
   b4.use_friction = true;
   b4.max_friction = -1.0;
   d8test::Check(!QualifyingDuctSizes(q, sz, b2).ok && !QualifyingDuctSizes(q, sz, b3).ok && !QualifyingDuctSizes(q, sz, b4).ok, "duct sizing: an active limit of zero, an aspect limit below 1 or a negative friction limit is refused");
+  d8test::Check(!QualifyingDuctSizes(q, sz, b2).error.empty() && QualifyingDuctSizes(q, sz, b3).sizes.empty() && !QualifyingDuctSizes(q, sz, b4).error.empty() && QualifyingDuctSizes(q, sz, b2).sizes.empty() && !QualifyingDuctSizes(0.0, sz, none).error.empty() && QualifyingDuctSizes(0.0, sz, none).sizes.empty() && !QualifyingDuctSizes(q, {{0.0, 0, true}}, none).error.empty(), "duct sizing: every refusal carries a message and an empty list");
   d8test::Check(!QualifyingDuctSizes(q, {{0.0, 0, true}}, none).ok && !QualifyingDuctSizes(q, {{0.4, 0.0, false}}, none).ok && QualifyingDuctSizes(q, {{0.4, 0.0, true}}, none).ok, "duct sizing: a zero width, or a zero height on a rectangle, is refused; a round duct needs no height");
   d8test::Check(QualifyingDuctSizes(q, {}, none).ok && QualifyingDuctSizes(q, {}, none).sizes.empty(), "duct sizing: an empty list of sizes gives an empty result");
   AirProps badAir{0.0, 1.8e-5, 1e-4};
