@@ -74,6 +74,7 @@ D8_EXTRA_TEST(Sq17OutscapeNodeSeparateColorGivesRgbHsvAndHsl) {
   Chk(NearRgb(rm::SeparateColor(CM::Hsv, {0, 0, 0}), 0.0, 0.0, 0.0), "HSV of black is all 0");
   Chk(NearRgb(rm::SeparateColor(CM::Hsv, {1.0, 0.0, 0.5}), 11.0 / 12.0, 1.0, 1.0), "HSV of (1, 0, 0.5): negative hue part wraps to 11/12");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1, 0, 0}), 0.0, 1.0, 0.5), "HSL of red is (0, 1, 0.5)");
+  Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1.0, 0.0, 0.5}), 11.0 / 12.0, 1.0, 0.5), "HSL of (1, 0, 0.5): the negative hue part wraps to 11/12");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.5, 0.25, 0.75}), 0.75, 0.5, 0.5), "HSL of (0.5, 0.25, 0.75) is (0.75, 0.5, 0.5)");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {0.4, 0.4, 0.4}), 0.0, 0.0, 0.4), "HSL of a grey is (0, 0, 0.4)");
   Chk(NearRgb(rm::SeparateColor(CM::Hsl, {1, 1, 1}), 0.0, 0.0, 1.0), "HSL of white is (0, 0, 1)");
@@ -101,6 +102,7 @@ D8_EXTRA_TEST(Sq17OutscapeNodeCombineColorBuildsRgbHsvAndHsl) {
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.7, 0.9, 1.0), 1.0, 1.0, 1.0), "HSL lightness 1 is white");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 0.2, 0.0, 0.3), 0.3, 0.3, 0.3), "HSL saturation 0 is a grey of the lightness");
   Chk(NearRgb(rm::CombineColor(CM::Hsl, 1.75, 0.5, 0.5), 0.5, 0.25, 0.75), "HSL hue 1.75 wraps to 0.75: (0.5, 0.25, 0.75)");
+  Chk(NearRgb(rm::CombineColor(CM::Hsl, -0.25, 0.5, 0.5), 0.5, 0.25, 0.75), "HSL hue -0.25 wraps to 0.75: (0.5, 0.25, 0.75)");
   // round trips of six colours in both models
   const rm::Rgb cols[6] = {{1, 0, 0}, {0.2, 0.9, 0.4}, {0.5, 0.25, 0.75}, {0.9, 0.9, 0.1}, {0.3, 0.3, 0.3}, {0.1, 0.6, 0.95}};
   for (const rm::Rgb& c : cols)

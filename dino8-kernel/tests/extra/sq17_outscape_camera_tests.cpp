@@ -51,6 +51,7 @@ D8_EXTRA_TEST(Sq17OutscapeClipStartCutsNearerGeometry) {
   Chk(!os::InsideClipRange(c, 0.0), "a point at the eye is not drawn");
   Chk(!os::InsideClipRange(c, -3.0), "a point behind the eye is not drawn");
   Chk(os::InsideClipRange(c, 7.0), "a point at depth 7 is drawn");
+  Chk(os::InsideClipRange(c, 100.0) && !os::InsideClipRange(c, 100.0001), "the clip end itself is drawn, a hair beyond it is not");
 
   // depth value: 0 at the start; at z = 1 it is (1/0.5 - 1/1) / (1/0.5 - 1/100) = 1 / 1.99 (reciprocal-depth interpolation)
   Chk(Near(os::ClipDepth01(c, 0.5), 0.0, 1e-12), "the depth value at the clip start is 0");
@@ -67,6 +68,7 @@ D8_EXTRA_TEST(Sq17OutscapeClipStartCutsNearerGeometry) {
   Chk(!os::ClipSegmentDepth(c, 0.1, 0.4, &t0, &t1), "a segment wholly nearer than the clip start is dropped");
   Chk(!os::ClipSegmentDepth(c, 0.2, 0.2, &t0, &t1), "a constant-depth segment nearer than the start is dropped");
   Chk(os::ClipSegmentDepth(c, 0.7, 0.7, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a constant-depth segment inside is kept whole");
+  Chk(os::ClipSegmentDepth(c, 0.5, 0.5, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a constant-depth segment exactly at the clip start is kept whole");
   Chk(os::ClipSegmentDepth(c, 2.0, 30.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 1.0), "a segment wholly inside is unchanged");
   // z(t) = 50 + 100 t: z = 100 at t = 0.5, the clip end cuts the far part away
   Chk(os::ClipSegmentDepth(c, 50.0, 150.0, &t0, &t1) && Near(t0, 0.0) && Near(t1, 0.5), "a segment running past the clip end is cut there too");
@@ -79,6 +81,7 @@ D8_EXTRA_TEST(Sq17OutscapeClipStartCutsNearerGeometry) {
   Chk(!os::ClipRangeValid({kNaN, 100.0}), "a NaN clip start is invalid");
   Chk(!os::ClipRangeValid({kInf, kInf}), "an infinite clip start is invalid");
   Chk(!os::ClipRangeValid({5.0, 5.0}), "a clip start equal to the clip end is invalid");
+  Chk(!os::ClipRangeValid({0.5, kInf}) && !os::ClipRangeValid({0.5, kNaN}), "an infinite or NaN clip end is invalid");
   Chk(!os::ClipRangeValid({6.0, 5.0}), "a clip start beyond the clip end is invalid");
   Chk(!os::InsideClipRange({0.0, 100.0}, 1.0), "nothing is drawn with an invalid range");
   Chk(!os::ClipSegmentDepth({6.0, 5.0}, 1.0, 9.0, &t0, &t1), "no segment survives an invalid range");
@@ -132,6 +135,7 @@ D8_EXTRA_TEST(Sq17OutscapeClipPlanesCutNearAndFar) {
   Chk(!os::ClipRangeValid({100.0, 1.0}), "an inverted range (near beyond far) is invalid");
   Chk(!os::ClipRangeValid({5.0, 5.0}), "a range whose near plane equals its far plane is invalid");
   Chk(!os::InsideClipRange({100.0, 1.0}, 50.0), "an inverted range draws nothing");
+  Chk(!os::InsideClipRange({5.0, 5.0}, 5.0), "a range with near equal to far draws nothing, not even the point on both planes");
   Chk(!os::ClipSegmentDepth({100.0, 1.0}, 10.0, 50.0, &t0, &t1), "an inverted range keeps no segment");
 }
 

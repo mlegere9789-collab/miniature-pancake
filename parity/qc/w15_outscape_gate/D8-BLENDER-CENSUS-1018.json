@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h"
  ],
- "commit": "0d9f6542cc7109528d7cadd2fa8c38cf6df9c7a0",
+ "commit": "59a338f84d69c8428980ed6d621e12bac432f3f1",
  "seed": "1",
  "executed_line_count": 19,
  "candidate_mutants": 54,
  "baseline": {
   "extra::Sq17OutscapeClipStartCutsNearerGeometry": {
-   "seconds": 0.01,
-   "checks_ok": 31,
+   "seconds": 0.0,
+   "checks_ok": 32,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -23,22 +23,40 @@
    ]
   }
  },
- "mutants_tried": 25,
- "killed": 24,
- "survived": 1,
+ "mutants_tried": 50,
+ "killed": 47,
+ "survived": 3,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.96,
+ "kill_rate": 0.94,
  "survivors": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 51,
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z < c.farDist; }",
+   "operator": "relational",
+   "desc": "<= -> <"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
    "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist + z0) / (z1 - z0);",
-   "operator": "arith",
-   "desc": "- -> +"
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 > c.nearDist && z0 <= c.farDist)) return false;",
+   "operator": "relational",
+   "desc": ">= -> >"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (ta > tb) std::swap(ta, tb);",
+   "mutated": "    if (ta >= tb) std::swap(ta, tb);",
+   "operator": "relational",
+   "desc": "> -> >="
   }
  ],
  "kills": [
@@ -68,6 +86,54 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist < 0.0 && c.farDist > c.nearDist;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 1.0 && c.farDist > c.nearDist;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist >= c.nearDist;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip start equal to the clip end is invalid",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist < c.nearDist;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 36,
    "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
@@ -84,6 +150,42 @@
    "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) || z >= c.nearDist && z <= c.farDist; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point just nearer than the clip start is not drawn",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z <= c.nearDist && z <= c.farDist; }",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point just beyond the clip start is drawn",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z >= c.farDist; }",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point exactly at the clip start is drawn",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist || z <= c.farDist; }",
    "operator": "logical",
    "desc": "&& -> ||",
    "tag": "check",
@@ -140,6 +242,54 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) / (z / (c.farDist - c.nearDist));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist + c.nearDist));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z + c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at the clip start is 0",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) * (z * (c.farDist - c.nearDist));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 46,
    "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
    "original": "  if (!ClipRangeValid(c)) return false;",
@@ -182,6 +332,30 @@
    "mutated": "  double lo = 0.0, hi = 2.0;",
    "operator": "literal-float",
    "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  double lo = 0.0, hi = 1.0;",
+   "mutated": "  double lo = 0.0, hi = 0.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  double lo = 0.0, hi = 1.0;",
+   "mutated": "  double lo = 1.0, hi = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
@@ -236,6 +410,54 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 >= c.nearDist || z0 <= c.farDist)) return false;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 <= c.nearDist && z0 <= c.farDist)) return false;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist + z0) / (z1 - z0);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment running past the clip end is cut there too",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 51,
    "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
@@ -244,6 +466,54 @@
    "desc": "/ -> *",
    "tag": "check",
    "first_failing_check": "FAILED: a segment wholly nearer than the clip start is dropped",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist + z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) * (z1 - z0);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment running past the clip end is cut there too",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 + z0);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the reversed segment keeps t in [0, 0.6]",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 + z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
   },
   {
@@ -316,6 +586,30 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  if (lo > hi) return false;",
+   "mutated": "  if (lo > hi) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment wholly nearer than the clip start is dropped",
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  if (lo > hi) return false;",
+   "mutated": "  if (lo >= hi) return false;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment touching the clip start only at its end keeps that point",
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry"
   },
   {
@@ -334,7 +628,7 @@
  "compile_failures": [],
  "by_operator": {
   "logical": {
-   "killed": 2,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -344,7 +638,12 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 5,
+   "killed": 12,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -354,21 +653,16 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 11,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
-   "killed": 2,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "literal-float": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
@@ -381,31 +675,31 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)": {
-   "killed": 2,
+   "killed": 6,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)": {
-   "killed": 2,
-   "survived": 0,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)": {
-   "killed": 4,
+   "killed": 8,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)": {
-   "killed": 16,
-   "survived": 1,
+   "killed": 28,
+   "survived": 2,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 120.5,
-  "per_mutant_wall": 4.8,
-  "per_mutant_worker_mean": 4.8,
-  "build_mean": 4.8,
+  "wall_total": 158.5,
+  "per_mutant_wall": 3.2,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.1,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -422,13 +716,13 @@
    "desc": "&& -> ||",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) || std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
-   "build_seconds": 4.45,
+   "build_seconds": 0.85,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a clip start of 0 is invalid",
    "test_seconds": 0.01,
-   "seconds": 4.58
+   "seconds": 0.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -438,13 +732,77 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return {};",
-   "build_seconds": 4.23,
+   "build_seconds": 0.86,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
    "test_seconds": 0.01,
-   "seconds": 4.25
+   "seconds": 0.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist < 0.0 && c.farDist > c.nearDist;",
+   "build_seconds": 0.96,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "test_seconds": 0.01,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 1.0 && c.farDist > c.nearDist;",
+   "build_seconds": 0.9,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "test_seconds": 0.01,
+   "seconds": 0.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist >= c.nearDist;",
+   "build_seconds": 0.9,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip start equal to the clip end is invalid",
+   "test_seconds": 0.01,
+   "seconds": 0.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist < c.nearDist;",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: clip start 0.5, end 100 is a valid range",
+   "test_seconds": 0.01,
+   "seconds": 0.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -454,13 +812,13 @@
    "desc": ">= -> >",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z > c.nearDist && z <= c.farDist; }",
-   "build_seconds": 4.41,
+   "build_seconds": 2.0,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a point exactly at the clip start is drawn",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 2.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -470,13 +828,76 @@
    "desc": "&& -> ||",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) || z >= c.nearDist && z <= c.farDist; }",
-   "build_seconds": 4.27,
+   "build_seconds": 2.07,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a point just nearer than the clip start is not drawn",
+   "test_seconds": 0.01,
+   "seconds": 2.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z <= c.nearDist && z <= c.farDist; }",
+   "build_seconds": 2.77,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point just beyond the clip start is drawn",
    "test_seconds": 0.02,
-   "seconds": 4.31
+   "seconds": 2.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z < c.farDist; }",
+   "build_seconds": 2.77,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z >= c.farDist; }",
+   "build_seconds": 2.76,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point exactly at the clip start is drawn",
+   "test_seconds": 0.02,
+   "seconds": 2.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
+   "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist || z <= c.farDist; }",
+   "build_seconds": 2.69,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point just nearer than the clip start is not drawn",
+   "test_seconds": 0.01,
+   "seconds": 2.71
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -486,13 +907,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
    "mutated": "  if (!InsideClipRange(c, z)) return {};",
-   "build_seconds": 4.38,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a point nearer than the clip start has no depth value",
-   "test_seconds": 0.02,
-   "seconds": 4.42
+   "test_seconds": 0.01,
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -502,13 +923,13 @@
    "desc": "remove !",
    "original": "  if (!InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
    "mutated": "  if (InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
-   "build_seconds": 3.57,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value at the clip start is 0",
    "test_seconds": 0.01,
-   "seconds": 3.59
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -518,13 +939,13 @@
    "desc": "* -> /",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist / (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
-   "build_seconds": 3.95,
+   "build_seconds": 1.97,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value at the clip start is 0",
    "test_seconds": 0.01,
-   "seconds": 3.97
+   "seconds": 1.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -534,13 +955,77 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return {};",
+   "build_seconds": 2.38,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "test_seconds": 0.01,
+   "seconds": 2.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) / (z / (c.farDist - c.nearDist));",
    "build_seconds": 3.72,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
    "test_seconds": 0.01,
-   "seconds": 3.76
+   "seconds": 3.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist + c.nearDist));",
+   "build_seconds": 3.68,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "test_seconds": 0.01,
+   "seconds": 3.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z + c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "build_seconds": 3.15,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at the clip start is 0",
+   "test_seconds": 0.01,
+   "seconds": 3.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ClipDepth01(dino8::kernel::outscape::ClipRange const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
+   "mutated": "  return c.farDist * (z - c.nearDist) * (z * (c.farDist - c.nearDist));",
+   "build_seconds": 3.41,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the depth value at z = 0.600000 follows 1/z linearly",
+   "test_seconds": 0.01,
+   "seconds": 3.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -550,13 +1035,13 @@
    "desc": "remove !",
    "original": "  if (!ClipRangeValid(c)) return false;",
    "mutated": "  if (ClipRangeValid(c)) return false;",
-   "build_seconds": 4.55,
+   "build_seconds": 3.41,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.57
+   "seconds": 3.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -566,13 +1051,13 @@
    "desc": "false -> true",
    "original": "  if (!ClipRangeValid(c)) return false;",
    "mutated": "  if (!ClipRangeValid(c)) return true;",
-   "build_seconds": 5.46,
+   "build_seconds": 3.52,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no segment survives an invalid range",
    "test_seconds": 0.01,
-   "seconds": 5.48
+   "seconds": 3.54
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -582,13 +1067,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 0.0, hi = -1.0;",
-   "build_seconds": 5.44,
+   "build_seconds": 2.53,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 5.47
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -598,13 +1083,45 @@
    "desc": "1.0 -> 2.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 0.0, hi = 2.0;",
-   "build_seconds": 6.53,
+   "build_seconds": 2.45,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 6.57
+   "seconds": 2.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  double lo = 0.0, hi = 1.0;",
+   "mutated": "  double lo = 0.0, hi = 0.0;",
+   "build_seconds": 2.72,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "test_seconds": 0.01,
+   "seconds": 2.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double lo = 0.0, hi = 1.0;",
+   "mutated": "  double lo = 1.0, hi = 1.0;",
+   "build_seconds": 2.37,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "test_seconds": 0.01,
+   "seconds": 2.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -614,13 +1131,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (z0 == z1) {",
    "mutated": "  if (!(z0 == z1)) {",
-   "build_seconds": 6.11,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 6.14
+   "seconds": 2.63
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -630,13 +1147,13 @@
    "desc": "== -> !=",
    "original": "  if (z0 == z1) {",
    "mutated": "  if (z0 != z1) {",
-   "build_seconds": 4.92,
+   "build_seconds": 3.33,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.95
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -646,13 +1163,13 @@
    "desc": "<= -> >=",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 >= c.nearDist && z0 >= c.farDist)) return false;",
-   "build_seconds": 4.87,
+   "build_seconds": 3.83,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment inside is kept whole",
-   "test_seconds": 0.02,
-   "seconds": 4.9
+   "test_seconds": 0.01,
+   "seconds": 3.85
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -662,13 +1179,76 @@
    "desc": "remove !",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if ((z0 >= c.nearDist && z0 <= c.farDist)) return false;",
-   "build_seconds": 5.26,
+   "build_seconds": 3.72,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
    "test_seconds": 0.01,
-   "seconds": 5.27
+   "seconds": 3.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 >= c.nearDist || z0 <= c.farDist)) return false;",
+   "build_seconds": 3.98,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "test_seconds": 0.01,
+   "seconds": 4.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return true;",
+   "build_seconds": 3.89,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "test_seconds": 0.01,
+   "seconds": 3.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 > c.nearDist && z0 <= c.farDist)) return false;",
+   "build_seconds": 4.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 4.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 <= c.nearDist && z0 <= c.farDist)) return false;",
+   "build_seconds": 4.93,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment nearer than the start is dropped",
+   "test_seconds": 0.02,
+   "seconds": 4.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -678,12 +1258,13 @@
    "desc": "- -> +",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist + z0) / (z1 - z0);",
-   "build_seconds": 5.29,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 4.68,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment running past the clip end is cut there too",
    "test_seconds": 0.01,
-   "seconds": 5.32
+   "seconds": 4.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -693,13 +1274,77 @@
    "desc": "/ -> *",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "mutated": "    double ta = (c.nearDist - z0) * (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "build_seconds": 4.83,
+   "build_seconds": 4.51,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment wholly nearer than the clip start is dropped",
+   "test_seconds": 0.02,
+   "seconds": 4.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist + z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "build_seconds": 4.35,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.86
+   "seconds": 4.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) * (z1 - z0);",
+   "build_seconds": 4.71,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment running past the clip end is cut there too",
+   "test_seconds": 0.01,
+   "seconds": 4.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 + z0);",
+   "build_seconds": 3.79,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the reversed segment keeps t in [0, 0.6]",
+   "test_seconds": 0.01,
+   "seconds": 3.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 + z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "build_seconds": 3.49,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
+   "test_seconds": 0.02,
+   "seconds": 3.53
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -709,13 +1354,13 @@
    "desc": "> -> <",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (ta < tb) std::swap(ta, tb);",
-   "build_seconds": 4.9,
+   "build_seconds": 4.27,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.92
+   "seconds": 4.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -725,13 +1370,28 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (!(ta > tb)) std::swap(ta, tb);",
-   "build_seconds": 4.91,
+   "build_seconds": 4.39,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.93
+   "seconds": 4.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "    if (ta > tb) std::swap(ta, tb);",
+   "mutated": "    if (ta >= tb) std::swap(ta, tb);",
+   "build_seconds": 4.34,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.37
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -741,13 +1401,13 @@
    "desc": "delete statement",
    "original": "    lo = std::max(lo, ta);",
    "mutated": "    ;",
-   "build_seconds": 4.95,
+   "build_seconds": 4.1,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.97
+   "seconds": 4.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -757,13 +1417,13 @@
    "desc": "delete statement",
    "original": "    hi = std::min(hi, tb);",
    "mutated": "    ;",
-   "build_seconds": 4.76,
+   "build_seconds": 4.14,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the reversed segment keeps t in [0, 0.6]",
    "test_seconds": 0.01,
-   "seconds": 4.78
+   "seconds": 4.17
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -773,13 +1433,13 @@
    "desc": "> -> <",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (lo < hi) return false;",
-   "build_seconds": 4.84,
+   "build_seconds": 4.03,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.85
+   "seconds": 4.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -789,13 +1449,45 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (!(lo > hi)) return false;",
-   "build_seconds": 4.39,
+   "build_seconds": 3.76,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.41
+   "seconds": 3.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (lo > hi) return false;",
+   "mutated": "  if (lo > hi) return true;",
+   "build_seconds": 3.74,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment wholly nearer than the clip start is dropped",
+   "test_seconds": 0.01,
+   "seconds": 3.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (lo > hi) return false;",
+   "mutated": "  if (lo >= hi) return false;",
+   "build_seconds": 3.95,
+   "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment touching the clip start only at its end keeps that point",
+   "test_seconds": 0.01,
+   "seconds": 3.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -805,13 +1497,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 4.75,
+   "build_seconds": 4.16,
    "killed_by": "extra::Sq17OutscapeClipStartCutsNearerGeometry",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: segment from depth 0.1 to 1.1 is cut at t = 0.4",
    "test_seconds": 0.01,
-   "seconds": 4.77
+   "seconds": 4.19
   }
  ]
 }

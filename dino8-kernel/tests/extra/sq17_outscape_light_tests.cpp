@@ -129,6 +129,7 @@ D8_EXTRA_TEST(Sq17OutscapeSpotBlendSetsTheEdgeSoftness) {
   Chk(Near(os::SpotInnerAngleForBlend(outer, 0.5), 30.0 * kDeg), "blend 0.5 puts the inner angle at 30 degrees");
   Chk(Near(os::SpotInnerAngleForBlend(outer, 0.0), 60.0 * kDeg) && Near(os::SpotInnerAngleForBlend(outer, 1.0), 0.0), "blend 0 puts it at the outer angle, blend 1 at 0");
   Chk(Near(os::SpotInnerAngleForBlend(outer, 0.25), 45.0 * kDeg), "blend 0.25 puts the inner angle at 45 degrees");
+  Chk(Near(os::SpotInnerAngleForBlend(outer, -0.3), 60.0 * kDeg) && Near(os::SpotInnerAngleForBlend(outer, 1.5), 0.0), "a blend outside 0..1 is clamped before the inner angle is formed");
   // blend 0.5: inner 30. theta 45 -> t = 0.5 -> 0.5; 37.5 -> t = 0.75 -> 0.5625 * 1.5 = 0.84375; 52.5 -> t = 0.25 -> 0.0625 * 2.5 = 0.15625
   Chk(Near(S(45.0, 0.5), 0.5), "blend 0.5, 45 degrees: half strength");
   Chk(Near(S(37.5, 0.5), 0.84375), "blend 0.5, 37.5 degrees: 0.84375");
@@ -286,6 +287,33 @@ D8_EXTRA_TEST(Sq17OutscapeWorldSunThresholdMovesTheExcessIntoOneSun) {
   env[static_cast<size_t>(3) * w + 0] = 3.0;  // column 0, row 3: lon = (0.5/8 - 0.5) 2 pi = -157.5, lat = -67.5 degrees, excess 2
   e = os::ExtractSunFromEnvironment(env, w, h, 1.0);
   Chk(Near(e.sunIrradiance, 20.0 * rowOmega[1] + 2.0 * rowOmega[3], 1e-12), "three pixels: 10 + 10 over row 1 and 2 over row 3");
+
+  // two bright pixels in different latitude bands (column 3: longitude -22.5 degrees; row 1: latitude 22.5, row 0: latitude 67.5), equal excess 10: the
+  // direction is weighted by excess times solid angle, and the bands have different solid angles (0.555 and 0.230), so the sum is
+  // 10 wA dA + 10 wB dB with dA = (sin(-22.5) cos 22.5, sin 22.5, cos(-22.5) cos 22.5), dB = (sin(-22.5) cos 67.5, sin 67.5, cos(-22.5) cos 67.5)
+  {
+    std::vector<double> two(static_cast<size_t>(w) * h, 1.0);
+    two[static_cast<size_t>(1) * w + 3] = 11.0;
+    two[static_cast<size_t>(0) * w + 3] = 11.0;
+    const double wA = rowOmega[1], wB = rowOmega[0];
+    const double lon = -22.5 * kDeg, la = 22.5 * kDeg, lb = 67.5 * kDeg;
+    const double ax = std::sin(lon) * std::cos(la), ay = std::sin(la), az = std::cos(lon) * std::cos(la);
+    const double bx = std::sin(lon) * std::cos(lb), by = std::sin(lb), bz = std::cos(lon) * std::cos(lb);
+    const double vx = wA * ax + wB * bx, vy = wA * ay + wB * by, vz = wA * az + wB * bz, vn = std::sqrt(vx * vx + vy * vy + vz * vz);
+    e = os::ExtractSunFromEnvironment(two, w, h, 1.0);
+    Chk(Near(e.sunIrradiance, 10.0 * (wA + wB), 1e-12) && Near(e.sunIrradiance, 10.0 * kPiT / 4.0, 1e-12), "two bands: irradiance 10 (wA + wB) = 10 pi / 4");
+    Chk(Near(e.sunDirection.x, vx / vn, 1e-9) && Near(e.sunDirection.y, vy / vn, 1e-9) && Near(e.sunDirection.z, vz / vn, 1e-9),
+        "two bands: the direction is weighted by the solid angle of each pixel");
+    // the unweighted mean direction would lie elsewhere: its y / z ratio differs
+    const double ux = ax + bx, uy = ay + by, uz = az + bz;
+    Chk(std::fabs(uy / uz - vy / vz) > 0.05, "the weighted and the unweighted directions differ (negative control)");
+    // and the excess weights as well: excess 10 in the lower band, 2 in the upper
+    two[static_cast<size_t>(0) * w + 3] = 3.0;
+    e = os::ExtractSunFromEnvironment(two, w, h, 1.0);
+    const double px = 10.0 * wA * ax + 2.0 * wB * bx, py = 10.0 * wA * ay + 2.0 * wB * by, pz = 10.0 * wA * az + 2.0 * wB * bz, pn = std::sqrt(px * px + py * py + pz * pz);
+    Chk(Near(e.sunDirection.x, px / pn, 1e-9) && Near(e.sunDirection.y, py / pn, 1e-9) && Near(e.sunDirection.z, pz / pn, 1e-9), "unequal excess: weights excess times solid angle");
+    (void)ux;
+  }
 
   // energy conservation on a pseudo-random map
   std::vector<double> rnd(static_cast<size_t>(w) * h);
