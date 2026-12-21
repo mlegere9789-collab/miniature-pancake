@@ -77,6 +77,7 @@ D8_EXTRA_TEST(Sq19AlignOneTwoThreePairs) {
     for (int j = i + 1; j < 4; ++j) rigid = rigid && Near(D3(x.Apply(pts[i]), x.Apply(pts[j])), D3(pts[i], pts[j]), 1e-9);
   d8test::Check(rigid, "a general three-pair alignment keeps every distance");
   d8test::Check(NearV(x.Apply({0, 0, 0}), 3, 3, 3), "and the first source point lands on the first destination point");
+  why.clear();
   d8test::Check(!AlignObjects({}, {}, false, x, &why) && !why.empty() && !AlignObjects({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, false, x), "no pair and four pairs are refused");
   d8test::Check(!AlignObjects({{0, 0, 0}, {1, 0, 0}}, {{0, 0, 0}}, false, x), "different numbers of points are refused");
   why.clear();
