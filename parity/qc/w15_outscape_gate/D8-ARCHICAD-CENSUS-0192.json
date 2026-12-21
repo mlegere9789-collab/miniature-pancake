@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h"
  ],
- "commit": "6dd514cddbdd5d5a9132c98f8b0520c857b1bfb1",
+ "commit": "91f980b51b6b0356d93c31fc9f7f70f8dafc65d6",
  "seed": "1",
  "executed_line_count": 19,
  "candidate_mutants": 54,
  "baseline": {
   "extra::Sq17OutscapeClipPlanesCutNearAndFar": {
    "seconds": 0.01,
-   "checks_ok": 16,
+   "checks_ok": 26,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,73 +24,19 @@
   }
  },
  "mutants_tried": 50,
- "killed": 43,
- "survived": 7,
+ "killed": 49,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.86,
+ "kill_rate": 0.98,
  "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 32,
-   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
-   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
-   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist >= c.nearDist;",
-   "operator": "relational",
-   "desc": "> -> >="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 46,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "  if (!ClipRangeValid(c)) return false;",
-   "mutated": "  if (!ClipRangeValid(c)) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 47,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "  double lo = 0.0, hi = 1.0;",
-   "mutated": "  double lo = 0.0, hi = 2.0;",
-   "operator": "literal-float",
-   "desc": "1.0 -> 2.0"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 49,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
-   "mutated": "    if (!(z0 > c.nearDist && z0 <= c.farDist)) return false;",
-   "operator": "relational",
-   "desc": ">= -> >"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 49,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
-   "mutated": "    if (!(z0 <= c.nearDist && z0 <= c.farDist)) return false;",
-   "operator": "relational",
-   "desc": ">= -> <="
-  },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 52,
    "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (ta >= tb) std::swap(ta, tb);",
-   "operator": "relational",
-   "desc": "> -> >="
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 56,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "original": "  if (lo > hi) return false;",
-   "mutated": "  if (lo >= hi) return false;",
    "operator": "relational",
    "desc": "> -> >="
   }
@@ -149,6 +95,18 @@
    "line": 32,
    "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
+   "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist >= c.nearDist;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a range whose near plane equals its far plane is invalid",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)",
+   "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist < c.nearDist;",
    "operator": "relational",
    "desc": "> -> <",
@@ -338,6 +296,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  if (!ClipRangeValid(c)) return false;",
+   "mutated": "  if (!ClipRangeValid(c)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an inverted range keeps no segment",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
    "line": 47,
    "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
    "original": "  double lo = 0.0, hi = 1.0;",
@@ -346,6 +316,18 @@
    "desc": "insert unary minus before 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  double lo = 0.0, hi = 1.0;",
+   "mutated": "  double lo = 0.0, hi = 2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment wholly between the planes is unchanged",
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
   },
   {
@@ -442,6 +424,30 @@
    "desc": "false -> true",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment beyond the far plane is dropped",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 > c.nearDist && z0 <= c.farDist)) return false;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment exactly on the near plane is kept",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
+   "mutated": "    if (!(z0 <= c.nearDist && z0 <= c.farDist)) return false;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment between the planes is kept whole",
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
   },
   {
@@ -598,6 +604,18 @@
    "desc": "false -> true",
    "tag": "check",
    "first_failing_check": "FAILED: a segment wholly beyond the far plane is dropped",
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "original": "  if (lo > hi) return false;",
+   "mutated": "  if (lo >= hi) return false;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment leaving the range at the near plane keeps its first point",
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar"
   },
   {
@@ -626,13 +644,13 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 10,
-   "survived": 5,
+   "killed": 14,
+   "survived": 1,
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -646,8 +664,8 @@
    "compile_failed": 0
   },
   "bool-literal": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -663,8 +681,8 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ClipRangeValid(dino8::kernel::outscape::ClipRange const&)": {
-   "killed": 5,
-   "survived": 1,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::InsideClipRange(dino8::kernel::outscape::ClipRange const&, double)": {
@@ -678,16 +696,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)": {
-   "killed": 24,
-   "survived": 6,
+   "killed": 29,
+   "survived": 1,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 192.4,
-  "per_mutant_wall": 3.8,
-  "per_mutant_worker_mean": 3.8,
-  "build_mean": 3.8,
+  "wall_total": 167.9,
+  "per_mutant_wall": 3.4,
+  "per_mutant_worker_mean": 3.4,
+  "build_mean": 3.3,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -704,13 +722,13 @@
    "desc": "&& -> ||",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) || std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
-   "build_seconds": 3.19,
+   "build_seconds": 3.45,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an inverted range (near beyond far) is invalid",
    "test_seconds": 0.01,
-   "seconds": 3.23
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -720,13 +738,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return {};",
-   "build_seconds": 2.84,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
-   "test_seconds": 0.02,
-   "seconds": 2.89
+   "test_seconds": 0.01,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -736,13 +754,13 @@
    "desc": "> -> <",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist < 0.0 && c.farDist > c.nearDist;",
-   "build_seconds": 4.86,
+   "build_seconds": 3.72,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.88
+   "seconds": 3.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -752,13 +770,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 1.0 && c.farDist > c.nearDist;",
-   "build_seconds": 4.5,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.53
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -768,12 +786,13 @@
    "desc": "> -> >=",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist >= c.nearDist;",
-   "build_seconds": 4.2,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.44,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a range whose near plane equals its far plane is invalid",
    "test_seconds": 0.01,
-   "seconds": 4.24
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -783,13 +802,13 @@
    "desc": "> -> <",
    "original": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist > c.nearDist;",
    "mutated": "  return std::isfinite(c.nearDist) && std::isfinite(c.farDist) && c.nearDist > 0.0 && c.farDist < c.nearDist;",
-   "build_seconds": 4.61,
+   "build_seconds": 3.31,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.63
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -799,13 +818,13 @@
    "desc": ">= -> >",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z > c.nearDist && z <= c.farDist; }",
-   "build_seconds": 2.44,
+   "build_seconds": 3.74,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 2.47
+   "seconds": 3.77
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -815,13 +834,13 @@
    "desc": "&& -> ||",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) || z >= c.nearDist && z <= c.farDist; }",
-   "build_seconds": 2.4,
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a hair outside either limit is not drawn",
    "test_seconds": 0.01,
-   "seconds": 2.42
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -831,13 +850,13 @@
    "desc": ">= -> <=",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z <= c.nearDist && z <= c.farDist; }",
-   "build_seconds": 4.44,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.45
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -847,13 +866,13 @@
    "desc": "<= -> <",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z < c.farDist; }",
-   "build_seconds": 4.4,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.42
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -863,13 +882,13 @@
    "desc": "<= -> >=",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z >= c.farDist; }",
-   "build_seconds": 4.74,
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: both limits belong to the range",
    "test_seconds": 0.01,
-   "seconds": 4.76
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -879,13 +898,13 @@
    "desc": "&& -> ||",
    "original": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist && z <= c.farDist; }",
    "mutated": "inline bool InsideClipRange(const ClipRange& c, double z) { return ClipRangeValid(c) && z >= c.nearDist || z <= c.farDist; }",
-   "build_seconds": 4.94,
+   "build_seconds": 3.25,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a hair outside either limit is not drawn",
    "test_seconds": 0.01,
-   "seconds": 4.96
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -895,13 +914,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
    "mutated": "  if (!InsideClipRange(c, z)) return {};",
-   "build_seconds": 2.75,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a point beyond the far plane has no depth value",
    "test_seconds": 0.01,
-   "seconds": 2.77
+   "seconds": 3.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -911,13 +930,13 @@
    "desc": "remove !",
    "original": "  if (!InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
    "mutated": "  if (InsideClipRange(c, z)) return std::numeric_limits<double>::quiet_NaN();",
-   "build_seconds": 2.24,
+   "build_seconds": 3.34,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
-   "test_seconds": 0.01,
-   "seconds": 2.26
+   "test_seconds": 0.02,
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -927,13 +946,13 @@
    "desc": "* -> /",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist / (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
-   "build_seconds": 2.6,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
    "test_seconds": 0.01,
-   "seconds": 2.62
+   "seconds": 3.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -943,13 +962,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return {};",
-   "build_seconds": 2.37,
+   "build_seconds": 3.33,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
-   "test_seconds": 0.02,
-   "seconds": 2.42
+   "test_seconds": 0.01,
+   "seconds": 3.37
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -959,13 +978,13 @@
    "desc": "* -> /",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist * (z - c.nearDist) / (z / (c.farDist - c.nearDist));",
-   "build_seconds": 4.46,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
    "test_seconds": 0.01,
-   "seconds": 4.48
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -975,13 +994,13 @@
    "desc": "- -> +",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist + c.nearDist));",
-   "build_seconds": 4.54,
+   "build_seconds": 3.39,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
    "test_seconds": 0.01,
-   "seconds": 4.56
+   "seconds": 3.42
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -991,13 +1010,13 @@
    "desc": "- -> +",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist * (z + c.nearDist) / (z * (c.farDist - c.nearDist));",
-   "build_seconds": 3.97,
+   "build_seconds": 3.63,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
    "test_seconds": 0.01,
-   "seconds": 3.99
+   "seconds": 3.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1007,13 +1026,13 @@
    "desc": "/ -> *",
    "original": "  return c.farDist * (z - c.nearDist) / (z * (c.farDist - c.nearDist));",
    "mutated": "  return c.farDist * (z - c.nearDist) * (z * (c.farDist - c.nearDist));",
-   "build_seconds": 5.18,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the depth value is 0 at the near plane and 1 at the far plane",
-   "test_seconds": 0.01,
-   "seconds": 5.2
+   "test_seconds": 0.02,
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1023,13 +1042,13 @@
    "desc": "remove !",
    "original": "  if (!ClipRangeValid(c)) return false;",
    "mutated": "  if (ClipRangeValid(c)) return false;",
-   "build_seconds": 3.52,
+   "build_seconds": 3.43,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 3.55
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1040,11 +1059,12 @@
    "original": "  if (!ClipRangeValid(c)) return false;",
    "mutated": "  if (!ClipRangeValid(c)) return true;",
    "build_seconds": 3.56,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an inverted range keeps no segment",
    "test_seconds": 0.01,
-   "seconds": 3.58
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1054,13 +1074,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 0.0, hi = -1.0;",
-   "build_seconds": 2.36,
+   "build_seconds": 3.39,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.38
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1070,12 +1090,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 0.0, hi = 2.0;",
-   "build_seconds": 2.58,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.45,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment wholly between the planes is unchanged",
    "test_seconds": 0.01,
-   "seconds": 2.6
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1085,13 +1106,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 0.0, hi = 0.0;",
-   "build_seconds": 4.02,
+   "build_seconds": 3.47,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 4.04
+   "seconds": 3.49
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1101,13 +1122,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double lo = 0.0, hi = 1.0;",
    "mutated": "  double lo = 1.0, hi = 1.0;",
-   "build_seconds": 4.86,
+   "build_seconds": 3.2,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 4.9
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1117,13 +1138,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (z0 == z1) {",
    "mutated": "  if (!(z0 == z1)) {",
-   "build_seconds": 3.21,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 3.24
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1133,13 +1154,13 @@
    "desc": "== -> !=",
    "original": "  if (z0 == z1) {",
    "mutated": "  if (z0 != z1) {",
-   "build_seconds": 2.63,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
-   "test_seconds": 0.01,
-   "seconds": 2.65
+   "test_seconds": 0.02,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1149,13 +1170,13 @@
    "desc": "<= -> >=",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 >= c.nearDist && z0 >= c.farDist)) return false;",
-   "build_seconds": 3.03,
+   "build_seconds": 3.57,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment beyond the far plane is dropped",
-   "test_seconds": 0.02,
-   "seconds": 3.06
+   "test_seconds": 0.01,
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1165,13 +1186,13 @@
    "desc": "remove !",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if ((z0 >= c.nearDist && z0 <= c.farDist)) return false;",
-   "build_seconds": 3.32,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment beyond the far plane is dropped",
    "test_seconds": 0.01,
-   "seconds": 3.34
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1181,13 +1202,13 @@
    "desc": "&& -> ||",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 >= c.nearDist || z0 <= c.farDist)) return false;",
-   "build_seconds": 5.2,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment beyond the far plane is dropped",
    "test_seconds": 0.01,
-   "seconds": 5.24
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1197,13 +1218,13 @@
    "desc": "false -> true",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return true;",
-   "build_seconds": 5.64,
+   "build_seconds": 2.81,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a constant-depth segment beyond the far plane is dropped",
    "test_seconds": 0.01,
-   "seconds": 5.67
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1213,12 +1234,13 @@
    "desc": ">= -> >",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 > c.nearDist && z0 <= c.farDist)) return false;",
-   "build_seconds": 4.74,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.36,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a constant-depth segment exactly on the near plane is kept",
    "test_seconds": 0.01,
-   "seconds": 4.76
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1228,42 +1250,11 @@
    "desc": ">= -> <=",
    "original": "    if (!(z0 >= c.nearDist && z0 <= c.farDist)) return false;",
    "mutated": "    if (!(z0 <= c.nearDist && z0 <= c.farDist)) return false;",
-   "build_seconds": 5.29,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 5.32
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist + z0) / (z1 - z0);",
-   "build_seconds": 3.02,
-   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
-   "test_seconds": 0.01,
-   "seconds": 3.04
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
-   "line": 51,
-   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "mutated": "    double ta = (c.nearDist - z0) * (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "build_seconds": 3.32,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
+   "first_failing_check": "FAILED: a constant-depth segment between the planes is kept whole",
    "test_seconds": 0.01,
    "seconds": 3.35
   },
@@ -1274,14 +1265,46 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "mutated": "    double ta = (c.nearDist + z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "build_seconds": 5.43,
+   "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist + z0) / (z1 - z0);",
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 5.46
+   "seconds": 3.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist - z0) * (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "build_seconds": 2.8,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
+   "test_seconds": 0.01,
+   "seconds": 2.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::ClipSegmentDepth(dino8::kernel::outscape::ClipRange const&, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "mutated": "    double ta = (c.nearDist + z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
+   "build_seconds": 3.19,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
+   "test_seconds": 0.01,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1291,13 +1314,13 @@
    "desc": "/ -> *",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) * (z1 - z0);",
-   "build_seconds": 4.88,
+   "build_seconds": 3.37,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 4.9
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1307,13 +1330,13 @@
    "desc": "- -> +",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "mutated": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 + z0);",
-   "build_seconds": 5.21,
+   "build_seconds": 3.89,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 5.24
+   "seconds": 3.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1323,13 +1346,13 @@
    "desc": "- -> +",
    "original": "    double ta = (c.nearDist - z0) / (z1 - z0), tb = (c.farDist - z0) / (z1 - z0);",
    "mutated": "    double ta = (c.nearDist - z0) / (z1 + z0), tb = (c.farDist - z0) / (z1 - z0);",
-   "build_seconds": 5.15,
+   "build_seconds": 3.51,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
-   "test_seconds": 0.01,
-   "seconds": 5.19
+   "test_seconds": 0.02,
+   "seconds": 3.55
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1339,13 +1362,13 @@
    "desc": "> -> <",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (ta < tb) std::swap(ta, tb);",
-   "build_seconds": 2.65,
+   "build_seconds": 3.44,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.68
+   "seconds": 3.47
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1355,13 +1378,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (!(ta > tb)) std::swap(ta, tb);",
-   "build_seconds": 2.78,
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.81
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1371,12 +1394,12 @@
    "desc": "> -> >=",
    "original": "    if (ta > tb) std::swap(ta, tb);",
    "mutated": "    if (ta >= tb) std::swap(ta, tb);",
-   "build_seconds": 4.93,
+   "build_seconds": 3.28,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 4.94
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1386,13 +1409,13 @@
    "desc": "delete statement",
    "original": "    lo = std::max(lo, ta);",
    "mutated": "    ;",
-   "build_seconds": 3.06,
+   "build_seconds": 3.21,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 3.09
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1402,13 +1425,13 @@
    "desc": "delete statement",
    "original": "    hi = std::min(hi, tb);",
    "mutated": "    ;",
-   "build_seconds": 3.29,
+   "build_seconds": 3.94,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 3.34
+   "seconds": 3.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1418,13 +1441,13 @@
    "desc": "> -> <",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (lo < hi) return false;",
-   "build_seconds": 2.93,
+   "build_seconds": 3.59,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.95
+   "seconds": 3.62
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1434,13 +1457,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (!(lo > hi)) return false;",
-   "build_seconds": 2.95,
+   "build_seconds": 3.72,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.98
+   "seconds": 3.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1450,13 +1473,13 @@
    "desc": "false -> true",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (lo > hi) return true;",
-   "build_seconds": 5.03,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment wholly beyond the far plane is dropped",
    "test_seconds": 0.01,
-   "seconds": 5.05
+   "seconds": 3.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1466,12 +1489,13 @@
    "desc": "> -> >=",
    "original": "  if (lo > hi) return false;",
    "mutated": "  if (lo >= hi) return false;",
-   "build_seconds": 4.23,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.77,
+   "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a segment leaving the range at the near plane keeps its first point",
    "test_seconds": 0.01,
-   "seconds": 4.25
+   "seconds": 3.8
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
@@ -1481,13 +1505,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.61,
+   "build_seconds": 3.53,
    "killed_by": "extra::Sq17OutscapeClipPlanesCutNearAndFar",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a segment crossing both planes is cut at both",
    "test_seconds": 0.01,
-   "seconds": 2.63
+   "seconds": 3.56
   }
  ]
 }

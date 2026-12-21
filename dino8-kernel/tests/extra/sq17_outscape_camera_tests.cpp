@@ -181,6 +181,13 @@ D8_EXTRA_TEST(Sq17OutscapeCullingSkipsObjectsOutsideTheView) {
   rolled.rollRad = 0.3;
   Chk(kept(rolled, 100, 0, 1, 1) && !kept(cam, 100, 0, 1, 1), "with a roll the side planes do not cull");
   Chk(!kept(rolled, 0, 0, -10, 1), "with a roll the clip range still culls");
+  // the margin defaults to 0 (no widening): right plane tangent at 6, so 6.001 is culled and 5.999 kept without any margin argument
+  Chk(!os::SphereIntersectsView(cam, clip, 6.001, 0, 4, r2) && os::SphereIntersectsView(cam, clip, 5.999, 0, 4, r2), "without a margin argument the planes are not widened");
+  // a sphere that just touches a clip plane is kept (integers, exact arithmetic): clip 1..100, reach exactly 1 at the near plane and 100 at the far plane
+  const os::ClipRange tight{1.0, 100.0};
+  Chk(os::SphereIntersectsView(cam, tight, 0, 0, -0.5, 1.5) && !os::SphereIntersectsView(cam, tight, 0, 0, -0.75, 1.5), "a sphere reaching exactly the near plane is kept, one short of it is culled");
+  Chk(os::SphereIntersectsView(cam, tight, 0, 0, 103, 3) && !os::SphereIntersectsView(cam, tight, 0, 0, 104, 3), "a sphere reaching back exactly to the far plane is kept, one beyond it is culled");
+  Chk(!os::SphereIntersectsView(cam, {5.0, 5.0}, 0, 0, 5, 1), "a range whose near plane equals its far plane keeps nothing");
   // a point (radius 0) is allowed
   Chk(kept(cam, 0, 0, 10, 0.0) && !kept(cam, 100, 0, 10, 0.0), "a radius of 0 is a point: inside kept, outside culled");
   // refusals
@@ -208,7 +215,8 @@ D8_EXTRA_TEST(Sq17OutscapeApertureFStopSetsExposureAndBlur) {
   Chk(Near(a2 / a4, 2.0), "doubling the f-number halves the aperture diameter");
   Chk(Near((a2 * a2) / (a4 * a4), 4.0), "doubling the f-number quarters the aperture area");
   Chk(os::ApertureDiameter(0.0, 2.0) == -1.0 && os::ApertureDiameter(-50.0, 2.0) == -1.0 && os::ApertureDiameter(50.0, 0.0) == -1.0 &&
-          os::ApertureDiameter(50.0, -2.0) == -1.0 && os::ApertureDiameter(kNaN, 2.0) == -1.0 && os::ApertureDiameter(50.0, kInf) == -1.0,
+          os::ApertureDiameter(50.0, -2.0) == -1.0 && os::ApertureDiameter(kNaN, 2.0) == -1.0 && os::ApertureDiameter(50.0, kInf) == -1.0 &&
+          os::ApertureDiameter(kInf, 2.0) == -1.0 && os::ApertureDiameter(50.0, kNaN) == -1.0,
       "a zero, negative, NaN or infinite focal length or f-number is refused with -1");
 
   const double s2 = std::sqrt(2.0);
@@ -267,7 +275,8 @@ D8_EXTRA_TEST(Sq17OutscapeLensJitterSpreadsOutOfFocusPoints) {
   Chk(Near(std::hypot(s[0].x, s[0].y), R * std::sqrt(0.5 / 64.0), 1e-12), "the first sample has radius R sqrt(1/128)");
   Chk(Near(std::hypot(s[63].x, s[63].y), R * std::sqrt(63.5 / 64.0), 1e-12), "the last sample has radius R sqrt(63.5/64)");
   Chk(os::ApertureSamples(0, R).empty() && os::ApertureSamples(-3, R).empty(), "no samples for n below 1");
-  Chk(os::ApertureSamples(8, 0.0).empty() && os::ApertureSamples(8, -1.0).empty() && os::ApertureSamples(8, kNaN).empty(), "no samples for a radius that is not positive");
+  Chk(os::ApertureSamples(8, 0.0).empty() && os::ApertureSamples(8, -1.0).empty() && os::ApertureSamples(8, kNaN).empty() && os::ApertureSamples(8, kInf).empty(),
+      "no samples for a radius that is not positive and finite");
   Chk(os::ApertureSamples(1, R).size() == 1 && Near(std::hypot(os::ApertureSamples(1, R)[0].x, os::ApertureSamples(1, R)[0].y), R * std::sqrt(0.5), 1e-12),
       "a single sample is at radius R sqrt(1/2)");
 
@@ -330,6 +339,24 @@ D8_EXTRA_TEST(Sq17OutscapeImageOutputSizeFollowsHeightAndAspect) {
   Chk(p.renderWidth == 51 && p.renderHeight == 26, "50.5 and 25.5 round half up to 51 and 26");
   p = os::PlanResolutionScale(1920, 1080, 0.0);
   Chk(p.renderWidth == 0 && p.renderHeight == 0, "a zero scale is refused");
+  p = os::PlanResolutionScale(1920, 1080, -2.0);
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "a negative scale is refused");
+  p = os::PlanResolutionScale(1920, 1080, kNaN);
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "a NaN scale is refused");
+  p = os::PlanResolutionScale(1920, 1080, kInf);
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "an infinite scale is refused");
   p = os::PlanResolutionScale(0, 1080, 1.0);
-  Chk(p.renderWidth == 0, "a zero output width is refused");
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "a zero output width is refused");
+  p = os::PlanResolutionScale(1920, 0, 1.0);
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "a zero output height is refused");
+  p = os::PlanResolutionScale(1920, -5, 1.0);
+  Chk(p.renderWidth == 0 && p.renderHeight == 0, "a negative output height is refused");
+  p = os::PlanResolutionScale(10, 10, 0.01);
+  Chk(p.renderWidth == 1 && p.renderHeight == 1, "a render is never smaller than one pixel (0.1 rounds to 0, raised to 1)");
+  p = os::PlanResolutionScale(1920, 1080, 2.0);
+  Chk(Near(p.samplesPerOutputPixel, 4.0) && p.downsample && !p.upsample, "scale 2 puts 4 rendered pixels into each output pixel and averages down");
+  p = os::PlanResolutionScale(1920, 1080, 0.5);
+  Chk(Near(p.samplesPerOutputPixel, 0.25) && !p.downsample && p.upsample, "scale 0.5 renders a quarter of the pixels and resamples up");
+  p = os::PlanResolutionScale(1920, 1080, 1.0);
+  Chk(Near(p.samplesPerOutputPixel, 1.0), "scale 1 renders one pixel per output pixel");
 }
