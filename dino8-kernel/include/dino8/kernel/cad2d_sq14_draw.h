@@ -102,6 +102,55 @@ inline bool XLineOffsetThrough(const CLine& ref, P2 through, XLine& out) {
 }
 
 // ===========================================================================================================================
+// A perpendicular constraint between two lines that stays when either line is stretched. The lines need not meet. The line that is edited keeps the shape it was given; the other turns about its
+// own midpoint (its length and midpoint are kept) until it is square to the first, on the side it already points to.
+class PerpendicularPair {
+ public:
+  // The second line is turned square to the first when the constraint is applied. False (nothing applied) when either line has no length.
+  bool Apply(const CLine& first, const CLine& second) {
+    if (Len(first) <= 0 || Len(second) <= 0) return false;
+    lines_[0] = first;
+    lines_[1] = second;
+    Resolve(1);
+    applied_ = true;
+    return true;
+  }
+  bool applied() const { return applied_; }
+  const CLine& line(int i) const { return lines_[i]; }
+  // Moves one end (0 start, 1 end) of line `which` to `to`; the other line follows. Refused (nothing changes) when the edit would leave the line without length or the constraint is not applied.
+  bool Stretch(int which, int end, P2 to) {
+    if (!applied_ || (which != 0 && which != 1) || (end != 0 && end != 1)) return false;
+    CLine moved = lines_[which];
+    (end == 0 ? moved.a : moved.b) = to;
+    if (Len(moved) <= 0) return false;
+    lines_[which] = moved;
+    Resolve(1 - which);
+    return true;
+  }
+  // The angle between the two lines in degrees, from 0 to 90.
+  double AngleDeg() const {
+    const double ax = lines_[0].b.x - lines_[0].a.x, ay = lines_[0].b.y - lines_[0].a.y, bx = lines_[1].b.x - lines_[1].a.x, by = lines_[1].b.y - lines_[1].a.y;
+    const double c = std::fabs(ax * bx + ay * by) / (std::hypot(ax, ay) * std::hypot(bx, by));
+    return std::acos(std::min(1.0, c)) / dr::kDeg;
+  }
+
+ private:
+  static double Len(const CLine& l) { return std::hypot(l.b.x - l.a.x, l.b.y - l.a.y); }
+  void Resolve(int i) {
+    const CLine& ref = lines_[1 - i];
+    CLine& t = lines_[i];
+    const double rl = Len(ref), len = Len(t);
+    const P2 n{-(ref.b.y - ref.a.y) / rl, (ref.b.x - ref.a.x) / rl};
+    const double s = ((t.b.x - t.a.x) * n.x + (t.b.y - t.a.y) * n.y) >= 0 ? 1.0 : -1.0;
+    const P2 mid{(t.a.x + t.b.x) / 2, (t.a.y + t.b.y) / 2};
+    t.a = {mid.x - s * n.x * len / 2, mid.y - s * n.y * len / 2};
+    t.b = {mid.x + s * n.x * len / 2, mid.y + s * n.y * len / 2};
+  }
+  CLine lines_[2];
+  bool applied_ = false;
+};
+
+// ===========================================================================================================================
 // SOLID.
 struct Solid2D {
   std::vector<P2> outline;  // the corners in drawing order round the shape

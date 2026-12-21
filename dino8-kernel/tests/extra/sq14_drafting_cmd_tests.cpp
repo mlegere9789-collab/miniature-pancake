@@ -67,6 +67,61 @@ D8_EXTRA_TEST(Sq14XlineOptions) {
   P2 x;
   d8test::Check(XLineIntersect(XLineHorizontal({0, 5}, w), XLineVertical({3, 0}, w), x) && NearP(x, 3, 5) && !XLineIntersect(XLineHorizontal({0, 5}, w), XLineHorizontal({0, 9}, w), x),
                 "two lines cross at (3,5); parallel lines do not cross");
+  d8test::Check(XLineIntersect(XLineAtAngle({0, 2}, 45, w), XLineAtAngle({10, 3}, 135, w), x) && NearP(x, 5.5, 7.5), "y = x + 2 and y = -x + 13 cross at (5.5,7.5)");
+  d8test::Check(XLineIntersect(XLineAtAngle({-4, -3}, 20, w), XLineAtAngle({6, -1}, 110, w), x) && Near(XLineDistance(XLineAtAngle({-4, -3}, 20, w), x), 0) && Near(XLineDistance(XLineAtAngle({6, -1}, 110, w), x), 0),
+                "lines at 20 and 110 degrees away from the origin cross on both");
+  d8test::Check(!XLineIntersect(XLineAtAngle({0, 0}, 30, w), XLineAtAngle({5, 9}, 210, w), x), "lines at 30 and 210 degrees are parallel");
+  // Away from the origin. Reference (7,-4)-(10,0) (direction (0.6,0.8), length 5): offset 5 towards (20,-8) (the right side, normal (0.8,-0.6)): the line through (7 + 4, -4 - 3) = (11,-7); towards (0,0) (left, normal
+  // (-0.8,0.6)): through (3,-1). Through a point: the same direction through (-2,-9).
+  const CLine far{{7, -4}, {10, 0}};
+  d8test::Check(XLineOffsetDistance(far, 5, {20, -8}, l) && IsLine(l, 11, -7, std::atan2(4.0, 3.0) / kDegRad) && Near(XLineDistance(l, {7, -4}), 5) && Near(XLineDistance(l, {10, 0}), 5), "offset 5 to the right of a line away from the origin: through (11,-7)");
+  d8test::Check(XLineOffsetDistance(far, 5, {0, 0}, l) && IsLine(l, 3, -1, std::atan2(4.0, 3.0) / kDegRad), "to the left: through (3,-1)");
+  d8test::Check(XLineOffsetDistance({{-6, 5}, {-6, -5}}, 2, {0, 0}, l) && IsLine(l, -4, 0, 270) && XLineOffsetDistance({{-6, 5}, {-6, -5}}, 2, {-20, 0}, l) && IsLine(l, -8, 0, 270), "offset of a vertical line drawn downwards, both sides: x = -4 and x = -8");
+  d8test::Check(XLineOffsetDistance(far, 5, {7, -3}, l) && IsLine(l, 3, -1, std::atan2(4.0, 3.0) / kDegRad) && XLineOffsetDistance(far, 5, {7, -5}, l) && IsLine(l, 11, -7, std::atan2(4.0, 3.0) / kDegRad),
+                "the side is decided from the reference point: (7,-3) is to the left of the line through (7,-4), (7,-5) to the right");
+  d8test::Check(XLineIntersect(XLineAtAngle({0, 1}, 0, w), XLineAtAngle({2, -3}, 60, w), x) && NearP(x, 2 + 4 / std::sqrt(3.0), 1), "a horizontal line y = 1 and the line at 60 degrees through (2,-3) cross at (2 + 4/sqrt3, 1)");
+  d8test::Check(XLineOffsetThrough(far, {-2, -9}, l) && IsLine(l, -2, -9, std::atan2(4.0, 3.0) / kDegRad) && !IsLine(l, 0, 0, std::atan2(4.0, 3.0) / kDegRad), "offset through a point away from the origin");
+  // Reference not at the origin for the angle option: reference (3,4)-(3,9) points up (90 degrees): 30 from it is 120 degrees.
+  d8test::Check(XLineFromReference({1, 1}, {{3, 4}, {3, 9}}, 30, l) && IsLine(l, 1, 1, 120) && XLineFromReference({1, 1}, {{3, 9}, {3, 4}}, 30, l) && IsLine(l, 1, 1, 300), "a reference away from the origin: 90 + 30 = 120 degrees; reversed: 270 + 30 = 300");
+  // Bisector with the vertex away from the origin and rays not on the axes: rays at 30 and 210 degrees are opposite: the line square to them, 120 degrees. Rays at 100 and 160: 130.
+  d8test::Check(XLineBisect({5, 5}, {5 + 2 * std::cos(30 * kDegRad), 5 + 2 * std::sin(30 * kDegRad)}, {5 + 7 * std::cos(210 * kDegRad), 5 + 7 * std::sin(210 * kDegRad)}, l) && IsLine(l, 5, 5, 120), "opposite rays at 30 and 210 degrees: the line at 120");
+  d8test::Check(XLineBisect({-3, 8}, {-3 + std::cos(100 * kDegRad), 8 + std::sin(100 * kDegRad)}, {-3 + 4 * std::cos(160 * kDegRad), 8 + 4 * std::sin(160 * kDegRad)}, l) && IsLine(l, -3, 8, 130), "rays at 100 and 160 degrees away from the origin: 130");
+  d8test::Check(XLineBisect({0, 0}, {std::cos(1 * kDegRad), std::sin(1 * kDegRad)}, {std::cos(181 * kDegRad), std::sin(181 * kDegRad)}, l) && IsLine(l, 0, 0, 91, 1e-9), "rays at 1 and 181 degrees: the line at 91");
+}
+
+// D8-AUTOCAD-CONSTR-0006: "Provide a perpendicular constraint that holds selected lines at 90 degrees to each other, even when they do not intersect."
+// First line a (0,0)-(10,0), second line b (3,2)-(3,8) (already square; the lines do not meet, b lies above a). Stretch the end of a from (10,0) to (10,10): a runs at 45 degrees, so b turns about its middle (3,5)
+// (length 6) to the direction (-0.70711, 0.70711) (the side it already pointed to: dot product with its old direction (0,1) is +0.707): ends (3 + 3 x 0.70711, 5 - 3 x 0.70711) = (5.12132,2.87868) and (0.87868,7.12132).
+// Then a's start moves to (-4,3): a runs along (14,7)/15.65248 = (0.89443,0.44721), its left normal is (-0.44721,0.89443); b keeps the side it points to: ends (3 + 1.34164, 5 - 2.68328) = (4.34164,2.31672) and
+// (1.65836,7.68328). Another pair: a (0,0)-(8,6) and b (10,-2)-(10,-6) (b parallel to the Y axis, pointing down): the normal of a is (-0.6,0.8), against b's direction (0,-1) the dot is -0.8, so the side is (0.6,-0.8):
+// b turns about its middle (10,-4) to the ends (10 - 1.2, -4 + 1.6) = (8.8,-2.4) and (11.2,-5.6) (length 4). Stretching b's end to (11.2,-9.6) makes b run from (8.8,-2.4) to (11.2,-9.6), direction (0.31623,-0.94868):
+// a turns about its middle (4,3) (length 10) to the ends (4 - 5 x 0.94868, 3 - 5 x 0.31623) and (4 + 5 x 0.94868, 3 + 5 x 0.31623). Every stretch leaves the angle 90 degrees to 1e-9; stretches that would leave a line
+// without length, bad line or end numbers, and lines of no length at the start are refused and change nothing.
+D8_EXTRA_TEST(Sq14PerpendicularConstraintStays) {
+  PerpendicularPair pc;
+  d8test::Check(!pc.applied() && !pc.Stretch(0, 1, {1, 1}), "before the constraint is applied nothing can be stretched");
+  d8test::Check(!pc.Apply({{0, 0}, {0, 0}}, {{3, 2}, {3, 8}}) && !pc.Apply({{0, 0}, {10, 0}}, {{3, 2}, {3, 2}}) && !pc.applied(), "a line of no length cannot take the constraint");
+  d8test::Check(pc.Apply({{0, 0}, {10, 0}}, {{3, 2}, {3, 8}}) && pc.applied() && Near(pc.AngleDeg(), 90, 1e-9) && NearP(pc.line(1).a, 3, 2) && NearP(pc.line(1).b, 3, 8), "already square: the second line stays put");
+  d8test::Check(pc.Stretch(0, 1, {10, 10}) && NearP(pc.line(0).b, 10, 10) && NearP(pc.line(1).a, 5.12132034, 2.87867966, 1e-6) && NearP(pc.line(1).b, 0.87867966, 7.12132034, 1e-6) && Near(pc.AngleDeg(), 90, 1e-9),
+                "a stretched to (10,10): b turns about its middle (3,5) to the ends (5.12132,2.87868) and (0.87868,7.12132)");
+  d8test::Check(Near(std::hypot(pc.line(1).b.x - pc.line(1).a.x, pc.line(1).b.y - pc.line(1).a.y), 6, 1e-9) && NearP(P2{(pc.line(1).a.x + pc.line(1).b.x) / 2, (pc.line(1).a.y + pc.line(1).b.y) / 2}, 3, 5, 1e-9), "b keeps its length 6 and its middle (3,5)");
+  d8test::Check(pc.Stretch(0, 0, {-4, 3}) && NearP(pc.line(1).a, 4.34164079, 2.31671843, 1e-6) && NearP(pc.line(1).b, 1.65835921, 7.68328157, 1e-6) && Near(pc.AngleDeg(), 90, 1e-9), "a's start moved to (-4,3): b turns to the ends (4.34164,2.31672) and (1.65836,7.68328)");
+  const CLine before0 = pc.line(0), before1 = pc.line(1);
+  d8test::Check(!pc.Stretch(0, 0, {10, 10}) && !pc.Stretch(2, 0, {1, 1}) && !pc.Stretch(0, 2, {1, 1}) && NearP(pc.line(0).a, before0.a.x, before0.a.y) && NearP(pc.line(1).b, before1.b.x, before1.b.y),
+                "a stretch that leaves a line without length, or with a bad line or end number, is refused and changes nothing");
+  PerpendicularPair q;
+  d8test::Check(q.Apply({{0, 0}, {8, 6}}, {{10, -2}, {10, -6}}) && NearP(q.line(1).a, 8.8, -2.4, 1e-9) && NearP(q.line(1).b, 11.2, -5.6, 1e-9) && Near(q.AngleDeg(), 90, 1e-9), "b parallel to the Y axis made square to a at 36.87 degrees: ends (8.8,-2.4) and (11.2,-5.6)");
+  d8test::Check(q.Stretch(1, 1, {11.2, -9.6}) && NearP(q.line(0).a, 4 - 5 * 0.94868330, 3 - 5 * 0.31622777, 1e-6) && NearP(q.line(0).b, 4 + 5 * 0.94868330, 3 + 5 * 0.31622777, 1e-6) && Near(q.AngleDeg(), 90, 1e-9),
+                "b's end stretched to (11.2,-9.6): a turns about its middle (4,3) to square to b");
+  // Many stretches keep the angle.
+  bool ok = true;
+  const double moves[7][2] = {{1, 7}, {-3, 2}, {12, -5}, {0.5, 9}, {-8, -8}, {6, 6.5}, {2, -1}};
+  PerpendicularPair r;
+  r.Apply({{0, 0}, {10, 0}}, {{20, 5}, {20, 9}});
+  for (int k = 0; k < 7; ++k) {
+    ok = ok && r.Stretch(k % 2, (k / 2) % 2, {moves[k][0], moves[k][1]}) && Near(r.AngleDeg(), 90, 1e-9);
+  }
+  d8test::Check(ok, "seven stretches of either line keep the lines at 90 degrees to 1e-9");
 }
 
 // D8-AUTOCAD-DRAW-0025: "Create 2D solid-filled triangles and quadrilaterals from three or four points entered in zigzag order (third point opposite the second), filled
@@ -87,6 +142,12 @@ D8_EXTRA_TEST(Sq14SolidZigzagAndFill) {
   d8test::Check(s.size() == 1 && s[0].bowtie && Near(s[0].area, 0), "the same corners typed round the perimeter make a bow tie");
   s = SolidStrip(pts({{0, 0}, {4, 0}, {0, 3}}), false);
   d8test::Check(s.size() == 1 && s[0].outline.size() == 3 && Near(s[0].area, 6) && !s[0].bowtie && !s[0].filled, "triangle: area 6, not filled when the flag is off");
+  s = SolidStrip(pts({{10, 20}, {14, 20}, {10, 23}, {14, 23}}), true);
+  d8test::Check(s.size() == 1 && Near(s[0].area, 12) && !s[0].bowtie && NearP(s[0].outline[2], 14, 23) && NearP(s[0].outline[3], 10, 23), "the same rectangle away from the origin: area 12");
+  s = SolidStrip(pts({{0, 0}, {4, 3}, {0, 3}, {4, 0}}), true);
+  d8test::Check(s.size() == 1 && s[0].bowtie && Near(s[0].area, 0), "points typed (0,0), (4,3), (0,3), (4,0): the outline (0,0),(4,3),(4,0),(0,3) crosses itself (the diagonals)");
+  s = SolidStrip(pts({{0, 0}, {4, 0}, {2, 5}, {2, 0}}), true);
+  d8test::Check(s.size() == 1 && !s[0].bowtie && Near(s[0].area, 5), "an outline whose corner only touches the opposite edge is no bow tie (area 5)");
   s = SolidStrip(pts({{0, 0}, {6, 0}, {1, 2}, {5, 2}}), true);
   d8test::Check(s.size() == 1 && NearP(s[0].outline[2], 5, 2) && NearP(s[0].outline[3], 1, 2) && Near(s[0].area, 10), "trapezoid: the fourth point is diagonally opposite the first, area 10");
   s = SolidStrip(pts({{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 3}, {2, 3}}), true);
@@ -100,6 +161,9 @@ D8_EXTRA_TEST(Sq14SolidZigzagAndFill) {
   const double v2[3] = {2, 0, 2}, n2[3] = {1, 0, 1};
   d8test::Check(SolidIsFilled(true, v2, n2), "a tilted plane seen along its normal: filled");
   d8test::Check(!SolidIsFilled(true, oblique1, nz) && !SolidIsFilled(true, oblique2, nz) && !SolidIsFilled(true, zero, nz) && !SolidIsFilled(true, down, zero), "an oblique view, a zero view direction, a zero normal: not filled");
+  const double vy[3] = {0, 5, 0}, ny[3] = {0, 1, 0}, vx[3] = {1, 0, 0}, vxy[3] = {1, 1, 0}, nxy[3] = {2, 2, 0}, va[3] = {2, 3, 5}, na[3] = {4, 6, 10}, nb[3] = {4, 6, 11};
+  d8test::Check(SolidIsFilled(true, vy, ny) && SolidIsFilled(true, vxy, nxy) && SolidIsFilled(true, va, na), "view along the Y axis, along (1,1,0), along (2,3,5) of a plane with the same normal: filled");
+  d8test::Check(!SolidIsFilled(true, vx, ny) && !SolidIsFilled(true, vx, nz) && !SolidIsFilled(true, vy, nz) && !SolidIsFilled(true, va, nb) && !SolidIsFilled(true, vxy, ny), "views not along the normal: not filled");
   d8test::Check(!SolidIsFilled(false, down, nz) && !SolidIsFilled(false, v2, n2), "FILLMODE off: never filled");
   const double v3[3] = {1e-6, 0, 1};
   d8test::Check(!SolidIsFilled(true, v3, nz), "a view tilted by a millionth is not straight along the normal");
@@ -156,6 +220,30 @@ D8_EXTRA_TEST(Sq14DimeditOptions) {
   d8test::Check(DimOblique(both, 60) && Near(d.oblique_deg, 60) && Near(other.oblique_deg, 60), "an angle is stored from 0 up to 360 for every selected dimension");
   DimOblique(both, -45);
   d8test::Check(Near(d.oblique_deg, 315), "Oblique -45 is stored as 315");
+
+  // A dimension measured along 30 degrees (u = (cos30, sin30) = (0.8660254, 0.5), the normal n = (-0.5, 0.8660254)): (1,1) to (5,4), dimension line through (0,10). The measurement is the
+  // projection of (4,3) on u: 4 x 0.8660254 + 3 x 0.5 = 4.9641016 ("4.964"). Square extension lines end on the dimension line at its foot of each origin: (p - line_pt) . u gives the place along the line:
+  // for (1,1): (1,-9).u = -3.6340 -> (0,10) + that x u = (-3.14727, 8.18300); for (5,4): (5,-6).u = 1.33013 -> (1.15192, 10.66506); the length between the feet is the measurement. Oblique 75: each
+  // extension line runs from its origin at 75 degrees to the dimension line; the feet lie on the dimension line, each origin-to-foot segment runs at 75, and the distance between the feet is
+  // (p1 - p0).u - (e.u / e.n) (p1 - p0).n = 4.9641016 - 1 x 0.5980762 = 4.3660254 (e = (cos75, sin75) and e.u = e.n = 0.7071068), while the measurement stays 4.964.
+  // Oblique 30, 210 and 390 run along this dimension line: refused; 150 does not.
+  LinearDim g;
+  g.p0 = {1, 1};
+  g.p1 = {5, 4};
+  g.line_pt = {0, 10};
+  g.dir_deg = 30;
+  std::vector<LinearDim*> gs{&g};
+  d8test::Check(DimText(g, 3) == "4.964" && DimText(g, 6) == "4.964102", "dimension along 30 degrees: the measurement is the projection, 4.964");
+  DimFeet gf = DimExtensionFeet(g);
+  d8test::Check(NearP(gf.foot0, -3.14711, 8.18301, 1e-4) && NearP(gf.foot1, 1.15192, 10.66506, 1e-4) && Near(gf.length, 4.9641016, 1e-6), "square extension lines of the 30-degree dimension: feet (-3.14711,8.18301) and (1.15192,10.66506)");
+  d8test::Check(DimOblique(gs, 75), "Oblique 75 on the 30-degree dimension");
+  gf = DimExtensionFeet(g);
+  const double c30 = std::cos(30 * kDegRad), s30 = std::sin(30 * kDegRad), c75 = std::cos(75 * kDegRad), s75 = std::sin(75 * kDegRad);
+  const P2 on = gf.foot0, o1 = gf.foot1;
+  d8test::Check(Near((on.x - g.line_pt.x) * s30 - (on.y - g.line_pt.y) * c30, 0, 1e-9) && Near((o1.x - g.line_pt.x) * s30 - (o1.y - g.line_pt.y) * c30, 0, 1e-9), "both feet lie on the dimension line");
+  d8test::Check(Near((on.x - g.p0.x) * s75 - (on.y - g.p0.y) * c75, 0, 1e-9) && Near((o1.x - g.p1.x) * s75 - (o1.y - g.p1.y) * c75, 0, 1e-9), "each extension line runs at 75 degrees from its origin");
+  d8test::Check(Near(gf.length, 4.9641016 - 0.5980762, 1e-6) && DimText(g, 3) == "4.964", "the feet are 4.36603 apart; the measurement is unchanged");
+  d8test::Check(!DimOblique(gs, 30) && !DimOblique(gs, 210) && !DimOblique(gs, 390) && Near(g.oblique_deg, 75) && DimOblique(gs, 150) && Near(g.oblique_deg, 150), "Oblique 30, 210, 390 are refused for a dimension along 30; 150 is not");
 }
 
 // D8-AUTOCAD-CMDLINE-0058: "The program must reverse the effects of several preceding undo operations at once, supporting a count, All and Last."

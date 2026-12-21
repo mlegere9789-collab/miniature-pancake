@@ -282,7 +282,8 @@ inline const std::vector<DimVarDef>& DimVarTable() {
       {"DIMEXO", false, 0.0625, 0.625, 0, 1e9}, {"DIMEXE", false, 0.18, 1.25, 0, 1e9},   {"DIMGAP", false, 0.09, 0.625, -1e9, 1e9},
       {"DIMDLI", false, 0.38, 3.75, 0, 1e9},    {"DIMDEC", true, 4, 2, 0, 8},            {"DIMLFAC", false, 1, 1, -1e9, 1e9},
       {"DIMTAD", true, 0, 1, 0, 4},             {"DIMTIH", true, 1, 0, 0, 1},            {"DIMTOH", true, 1, 0, 0, 1},
-      {"DIMTOFL", true, 0, 1, 0, 1}};
+      {"DIMTOFL", true, 0, 1, 0, 1},
+      {"DIMTFAC", false, 1, 1, 1e-9, 1e9},      {"DIMFXLON", true, 0, 0, 0, 1},          {"DIMFXL", false, 1, 1, 0, 1e9}};
   return t;
 }
 inline std::string Upper(std::string s) { for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c))); return s; }

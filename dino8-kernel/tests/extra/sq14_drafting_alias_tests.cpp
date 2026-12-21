@@ -63,6 +63,16 @@ void CheckPair(const Pair& p) {
   AliasTable f;
   f.Load(ShippedPgpText());
   d8test::Check(f.Load(al + ", *FROMFILE\n") == 0 && f.Resolve(al) == "FROMFILE", (who + ": a later line of a user file wins").c_str());
+  // A user file may space and comment its lines; lines that are not valid are counted and define nothing.
+  AliasTable g;
+  g.Load(ShippedPgpText());
+  const size_t n = g.Size();
+  d8test::Check(g.Load("  " + Lower(al) + " ,  * fromfile  ; a comment, with *stars\n\n   \n; only a comment\n") == 0 && g.Resolve(al) == "FROMFILE" && g.Size() == n, (who + ": spaces and comments in a user line are read").c_str());
+  d8test::Check(g.Load("junk without comma\nXX, NOSTAR\n, *EMPTYALIAS\nYY, *\nA B, *SPACED\nZZ, *TWO WORDS\n") == 6 && g.Size() == n && g.Resolve(al) == "FROMFILE" && !g.Has("XX") && !g.Has("YY") && !g.Has("ZZ"),
+                (who + ": six invalid lines are counted and define nothing").c_str());
+  d8test::Check(!g.Set("", cmd) && !g.Set(al, "") && !g.Set(al + ",", cmd) && !g.Set(al + ";", cmd) && !g.Set(al + " x", cmd) && !g.Set(al, "A B") && !g.Set(al, "*" + cmd) && !g.Set(al, cmd + ";") && g.Resolve(al) == "FROMFILE" && g.Size() == n,
+                (who + ": the editor refuses an empty, spaced, comma, semicolon or star name and changes nothing").c_str());
+  d8test::Check(!g.Remove("NOSUCHALIAS") && g.Size() == n, (who + ": removing an alias that is not there changes nothing").c_str());
   AliasTable r;
   r.Load(ShippedPgpText());
   d8test::Check(r.Remove(al) && !r.Has(al) && r.Resolve(al) == al && r.Resolve(cmd) == cmd && !r.Remove(al), (who + ": removed, the word is itself again").c_str());

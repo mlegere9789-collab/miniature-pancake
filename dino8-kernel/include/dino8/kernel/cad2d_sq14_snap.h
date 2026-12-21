@@ -85,10 +85,10 @@ struct SnapScene {
 };
 
 // The centre of area of a closed polygon (any winding), computed about its first vertex so that far-away coordinates keep their digits.
-// False for an open polygon, fewer than three vertices or a polygon of zero area.
+// False for an open polygon or a polygon of zero area (fewer than three vertices, or all on one line).
 inline bool PolygonCentre(const SnapPoly& poly, P2& out) {
   const size_t n = poly.v.size();
-  if (!poly.closed || n < 3) return false;
+  if (!poly.closed) return false;
   double a2 = 0, cx = 0, cy = 0;
   const P2 o = poly.v[0];
   for (size_t i = 0; i < n; ++i) {
@@ -108,7 +108,7 @@ constexpr double kDeg = 3.14159265358979323846 / 180.0;
 inline bool OnArc(const SnapArc& a, double ang_deg) {
   if (a.sweep_deg >= 360.0) return true;
   double d = std::fmod(ang_deg - a.a0_deg, 360.0);
-  if (d < 0) d += 360.0;
+  if (d < -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start
   return d <= a.sweep_deg + 1e-9;
 }
 inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }
@@ -189,10 +189,7 @@ inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) 
   }
   const SnapPoly& poly = sc.polys[index];
   double best = 1e300;
-  for (size_t i = 0; i < poly.v.size(); ++i) {
-    if (i + 1 == poly.v.size() && !poly.closed) break;
-    best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));
-  }
+  for (size_t i = 0; i < poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));
   return best;
 }
 
@@ -204,7 +201,7 @@ inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pi
   if (!ParseOsnapKeywords(keywords, k) || k.none) return false;
   const size_t counts[4] = {sc.segs.size(), sc.arcs.size(), sc.ellipses.size(), sc.polys.size()};
   bool have = false;
-  double best = 0;
+  double best = 1e300;
   for (int kind = 0; kind < 4; ++kind)
     for (size_t i = 0; i < counts[kind]; ++i) {
       if (ObjectDistance(sc, kind, i, pick) > aperture) continue;
@@ -214,7 +211,7 @@ inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pi
       for (const P2& c : cand) {
         if (k.quick) { out = c; return true; }
         const double d = std::hypot(c.x - pick.x, c.y - pick.y);
-        if (!have || d < best) { have = true; best = d; out = c; }
+        if (d < best) { have = true; best = d; out = c; }
       }
     }
   return have;

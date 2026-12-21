@@ -250,6 +250,14 @@ inline const std::vector<Def>& Table() {
       MkReal("UCSAXISANG", 90),
       // Layer overrides of reference drawings (D8-AUTOCAD-LAYER-0025).
       MkInt("VISRETAIN", 1).Min(0).Max(1).Saved(),
+      // SQ14 drafting: new arrays (D8-AUTOCAD-CENSUS-0204), solid fill (D8-AUTOCAD-HATCH-0023), the snap and grid origin (D8-AUTOCAD-CENSUS-0536), the
+      // environment information that cannot be set (D8-AUTOCAD-SYSVAR-0037).
+      MkInt("ARRAYASSOCIATIVITY", 1).Min(0).Max(1),
+      MkInt("FILLMODE", 1).Min(0).Max(1).Saved(),
+      MkPt("SNAPBASE", 0, 0).PerVp().Saved(),
+      MkText("LOCALE", "").Ro(),
+      MkText("MENUNAME", "").Ro(),
+      MkText("CPROFILE", "").Ro(),
   };
   return t;
 }
