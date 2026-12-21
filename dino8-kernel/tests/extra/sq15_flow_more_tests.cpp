@@ -359,7 +359,7 @@ D8_EXTRA_TEST(Sq15FlowNumberParameterKeepsDoublePrecision) {
 // Clauses: (1) Count points with z = 0, point k = (x0 + fx (x1 - x0), y0 + fy (y1 - y0), 0) where fx and fy are the top 53 bits of draws 2k and 2k+1 of std::mt19937_64(Seed) divided by 2^53 (reference in the test, exact to 1e-12), for the seeds 1, 42, 5489 and a region 2..10 x -3..-1;
 // (2) all points lie inside the region, in [x0, x1) and [y0, y1); (3) the same Seed gives the same points, other seeds other points; the first 10 points of a Count of 100 are the points of a Count of 10; (4) the spread is uniform: for 5000 points the mean x is within 0.16 of 6 and
 // the mean y within 0.04 of -2 (five standard errors), the variance within 10 percent of width^2/12 on both axes, and each of the four quadrants of the region holds 1250 +- 5 sqrt(5000 3/16) = +-153 points; (5) a reversed range runs from the other end: x 10..2 gives x0 + f (2 - 10);
-// (6) Count 0 gives no points and no error; (7) Count -1, 100001, 2.5 and a Seed of -1 or 2.5, and a non-finite bound, are flagged with no output; (8) the defaults are the 10 x 10 square, 100 points, seed 1.
+// (6) Count 0 gives no points and no error; (7) Count -1, 100001, 2.5 and a Seed of -1 or 2.5, and a non-finite bound, are flagged with no output; (8) the defaults are the 10 x 10 square, 100 points, seed 1, also taken by a Count or Seed that is not a number.
 D8_EXTRA_TEST(Sq15FlowPopulate2DIsSeededUniformAndInsideTheRegion) {
   Chk(InPalette("Populate 2D", "Vector", "Grid"), "Populate 2D is in the palette under Vector > Grid");
   Chk(Palette("Populate 2D") && PortSignature(Palette("Populate 2D")->inputs) == "X Min:Number:item, X Max:Number:item, Y Min:Number:item, Y Max:Number:item, Count:Integer:item, Seed:Integer:item" && PortSignature(Palette("Populate 2D")->outputs) == "Points:Point:item", "Populate 2D: the ports, in order, with their kinds");
@@ -444,6 +444,18 @@ D8_EXTRA_TEST(Sq15FlowPopulate2DIsSeededUniformAndInsideTheRegion) {
     Chk(Flagged15m(*inf), "an infinite bound is flagged");
     auto yinf = points(0, 10, -HUGE_VAL, 10, 5, 1);
     Chk(Flagged15m(*yinf), "an infinite lower y bound is flagged");
+  }
+  {
+    // a Count or Seed that is not a number takes its default (100 points, seed 1)
+    Rig t("Populate 2D");
+    t.Set(4, T("x")); t.Set(5, T("y"));
+    t.Solve();
+    Rig d("Populate 2D");
+    d.Solve();
+    const std::vector<Value> pt = t.Items(0), pd = d.Items(0);
+    bool same = pt.size() == 100 && pd.size() == 100 && t.node->error.empty();
+    for (size_t i = 0; same && i < 100; ++i) same = PointIs(pt[i], pd[i].point.x, pd[i].point.y, 0, 0.0);
+    Chk(same, "a Count and a Seed that are not numbers take their defaults: the same 100 points as nothing typed");
   }
   {
     Rig r("Populate 2D");

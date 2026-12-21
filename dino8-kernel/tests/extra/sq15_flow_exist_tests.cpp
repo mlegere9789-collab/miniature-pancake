@@ -27,7 +27,7 @@ bool Flagged15e(Rig& r) { return !r.node->error.empty() && r.Out(0).ItemCount() 
 // D8-REVIT-CENSUS-1688 Plane.Offset: a plane moved along its own normal.
 // Clauses: (1) the origin moves by Distance along the UNIT normal (cross product of the axes, normalized): world XY at (1,2,3) by 5 -> (1,2,8); by -5 -> (1,2,-2); by 0 -> unchanged; the default is the world XY plane moved by 1 -> (0,0,1);
 // (2) the axes do not change (not even their lengths); (3) the length of the axes does not scale the move: X (3,0,0), Y (0,5,0) by 2 -> origin (0,0,2); (4) a plane whose axes are X and -Y has normal -Z: by 3 -> z = -3;
-// (5) a tilted plane X (1,0,0), Y (0,s,s), s = 1/sqrt 2, has normal (0,-s,s): by 2 from (1,1,1) -> (1, 1 - 2s, 1 + 2s); (6) a plane with parallel axes has no normal: flagged, no output;
+// (5) a tilted plane X (1,0,0), Y (0,s,s), s = 1/sqrt 2, has normal (0,-s,s): by 2 from (1,1,1) -> (1, 1 - 2s, 1 + 2s); (6) a plane with parallel axes has no normal: flagged, no output, and so is one whose axes have a cross product of 1e-12 or less (2e-12 still works);
 // (7) a list of distances gives a list of planes in order; (8) .dflow save. Tolerance 1e-12.
 D8_EXTRA_TEST(Sq15FlowPlaneOffsetMovesAlongTheUnitNormal) {
   Chk(InPalette("Plane Offset", "Vector", "Plane"), "Plane Offset is in the palette under Vector > Plane");
@@ -66,6 +66,17 @@ D8_EXTRA_TEST(Sq15FlowPlaneOffsetMovesAlongTheUnitNormal) {
     r.Solve();
     const Value v = r.Item(0);
     Chk(v.kind == Kind::Plane && Near(v.plane.origin.x, 0, 1e-12) && Near(v.plane.origin.y, 0, 1e-12) && Near(v.plane.origin.z, 1, 1e-12), "nothing typed: the world XY plane moved by 1 is at (0,0,1)");
+  }
+  {
+    // the normal is too short to have a direction when the cross product of the axes is no longer than 1e-12
+    Rig edge("Plane Offset");
+    edge.Set(0, Pl15(0, 0, 0, Vector3d(1e-12, 0, 0), Vector3d(0, 1, 0)));
+    edge.Solve();
+    Chk(Flagged15e(edge), "axes whose cross product is exactly 1e-12 long have no normal: flagged, no plane");
+    Rig above("Plane Offset");
+    above.Set(0, Pl15(0, 0, 0, Vector3d(2e-12, 0, 0), Vector3d(0, 1, 0)));
+    above.Solve();
+    Chk(above.node->error.empty() && above.Item(0).kind == Kind::Plane && Near(above.Item(0).plane.origin.z, 1, 1e-12), "axes whose cross product is 2e-12 long still have a normal: the origin moves by 1 along +z");
   }
   {
     Rig r("Plane Offset");
@@ -157,7 +168,7 @@ D8_EXTRA_TEST(Sq15FlowAngleBetweenTwoVectorsIsUnsigned) {
 // Clauses: (1) on a straight line of length 5 whose domain is 10..20 the parameter at length 2 is 14 (10 + 2/5 x 10), at 0 it is 10, at 5 it is 20; (2) on the three-segment polyline of lengths 3, 4, 12 on knots 0..3 the parameter at length 5 is 1 + 2/4 = 1.5,
 // at 3 it is 1, at 7 it is 2, at 13 it is 2 + 6/12 = 2.5; (3) on the parabola x = t, y = t^2 (t in 0..1) the parameter t satisfies F(t) = L for F(t) = t sqrt(1+4t^2)/2 + asinh(2t)/4 (checked forward, within 1e-9) for L = 0.3, 0.7, 1.1;
 // (4) on the radius 2 quarter circle (symmetric) the length pi/2 is 45 degrees so the parameter is 1/2, and the whole length pi gives 1; (5) Normalized reads Length as a fraction of the total: 0.5 on the polyline (total 19) is length 9.5 -> parameter 2 + 2.5/12;
-// (6) a Length beyond the end gives the end parameter and a negative Length the start; (7) the Point output is the point at that parameter (line: (3,4,0) x 2/5); (8) tolerance 1e-9.
+// (6) a Length beyond the end gives the end parameter and a negative Length the start; (7) the Point output is the point at that parameter (line: (3,4,0) x 2/5); (8) the tangent output is the unit tangent at that point: line (0.6,0.8,0), polyline segments (1,0,0), (0,1,0), (0,0,1), the parabola (1,2t)/sqrt(1+4t^2), the 45 degree point of the quarter circle (-s,s,0); (9) a curve no longer than 1e-12 gives its start parameter, one of 1e-10 still divides by length (0.25 of its length is parameter 0.25); (10) tolerance 1e-9.
 D8_EXTRA_TEST(Sq15FlowEvaluateLengthGivesTheParameterAtArcLength) {
   using dino8::kernel::NurbsCurve;
   Chk(InPalette("Evaluate Length", "Curve", "Analysis"), "Evaluate Length is in the palette under Curve > Analysis");
@@ -230,6 +241,47 @@ D8_EXTRA_TEST(Sq15FlowEvaluateLengthGivesTheParameterAtArcLength) {
     r.Solve();
     const Value p = r.Item(0);
     Chk(p.kind == Kind::Point && Near(p.point.x, 1.2, 1e-9) && Near(p.point.y, 1.6, 1e-9) && Near(p.point.z, 0, 1e-9), "line: the point at length 2 is (3,4,0) x 2/5 = (1.2, 1.6, 0)");
+  }
+  // the unit tangent output
+  {
+    struct Tg { const char* name; Value curve; double len; double tx, ty, tz; };
+    const double h = std::sqrt(2.0) / 2;
+    const Tg tgs[] = {{"line", line(10, 20), 2, 0.6, 0.8, 0}, {"polyline first segment", poly(), 1, 1, 0, 0}, {"polyline second segment", poly(), 5, 0, 1, 0}, {"polyline third segment", poly(), 13, 0, 0, 1},
+                      {"quarter circle at 45 degrees", quarter(), kPi15e / 2, -h, h, 0}};
+    for (const Tg& t : tgs) {
+      Rig r("Evaluate Length");
+      r.Feed(0, L({t.curve}));
+      r.Set(1, N(t.len));
+      r.Solve();
+      const Value v = r.Item(1);
+      Chk(v.kind == Kind::Vector && Near(v.point.x, t.tx, 1e-9) && Near(v.point.y, t.ty, 1e-9) && Near(v.point.z, t.tz, 1e-9), std::string("the unit tangent on the ") + t.name + " is (" + std::to_string(t.tx) + ", " + std::to_string(t.ty) + ", " + std::to_string(t.tz) + ")");
+    }
+    Rig r("Evaluate Length");
+    r.Feed(0, L({parabola()}));
+    r.Set(1, N(0.7));
+    r.Solve();
+    const double tt = r.Num(2), nl = std::sqrt(1 + 4 * tt * tt);
+    const Value v = r.Item(1);
+    Chk(v.kind == Kind::Vector && Near(v.point.x, 1 / nl, 1e-9) && Near(v.point.y, 2 * tt / nl, 1e-9), "the unit tangent on the parabola at that parameter is (1, 2t) / sqrt(1 + 4 t^2)");
+  }
+  // curves no longer than 1e-12 have no length to walk along: the start parameter
+  {
+    auto tiny = [](double len) {
+      ON_NurbsCurve nc(3, false, 2, 2);
+      nc.SetCV(0, ON_3dPoint(0, 0, 0)); nc.SetCV(1, ON_3dPoint(len, 0, 0));
+      nc.SetKnot(0, 0.0); nc.SetKnot(1, 1.0);
+      NurbsCurve c; c.raw() = nc; return Value::Curve(c);
+    };
+    Rig a("Evaluate Length");
+    a.Feed(0, L({tiny(1e-12)}));
+    a.Set(1, N(5e-13));
+    a.Solve();
+    Chk(a.node->error.empty() && Near(a.Num(2), 0, 1e-9), "a curve exactly 1e-12 long: the parameter at any length is its start");
+    Rig b("Evaluate Length");
+    b.Feed(0, L({tiny(1e-10)}));
+    b.Set(1, N(2.5e-11));
+    b.Solve();
+    Chk(b.node->error.empty() && Near(b.Num(2), 0.25, 1e-6), "a curve 1e-10 long: a quarter of its length is parameter 0.25");
   }
   {
     // lengths of a list, in order

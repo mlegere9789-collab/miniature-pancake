@@ -454,10 +454,10 @@ void AddCurve() {
   }
   {
     NodeDef d; d.name = "Is Closed"; d.nick = "Closed"; d.category = "Curve"; d.subcategory = "Analysis";
-    d.description = "True when the curve's end meets its start.";
+    d.description = "Closed is true when the curve's end meets its start; Periodic is true when it is closed and also smooth across the seam (the tangent at the end points the same way as the tangent at the start, to 1e-6 radians), as a circle or an ellipse is and a rectangle or a polygon is not.";
     d.inputs = {In("Curve", Kind::Curve)};
-    d.outputs = {Out("Closed", Kind::Boolean)};
-    d.eval = [](EvalContext& c) { if (c.In(0).curve) c.Out(0, Value::Boolean(c.In(0).curve->IsClosed())); };
+    d.outputs = {Out("Closed", Kind::Boolean), Out("Periodic", Kind::Boolean)};
+    d.eval = [](EvalContext& c) { if (!c.In(0).curve) return; const kernel::NurbsCurve& k = *c.In(0).curve; const bool closed = k.IsClosed(); bool smooth = false; if (closed) { const kernel::Interval dm = k.Domain(); const Vector3d ta = k.TangentAt(dm.min), tb = k.TangentAt(dm.max); smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6; } c.Out(0, Value::Boolean(closed)); c.Out(1, Value::Boolean(smooth)); };
     r.Add(d);
   }
   {

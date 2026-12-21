@@ -385,6 +385,25 @@ void RegisterSq15FlowNodes() {
     };
     r.Add(d);
   }
+  {
+    NodeDef d; d.name = "Is Periodic"; d.nick = "IsPer"; d.category = "Curve"; d.subcategory = "Analysis";
+    d.description = "True when the curve is periodic: closed (its end meets its start) and smooth across the seam, that is the tangent at the end points the same way as the tangent at the start, to 1e-6 radians. "
+                    "A circle, an ellipse and a smooth closed spline are periodic; a rectangle, a polygon and a closed curve with a corner at its seam are closed but not periodic; an open curve is not periodic. A missing curve is flagged.";
+    d.inputs = {In("Curve", Kind::Curve)};
+    d.outputs = {Out("Periodic", Kind::Boolean)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).curve) { c.Fail("Is Periodic needs a curve"); return; }
+      const kernel::NurbsCurve& k = *c.In(0).curve;
+      bool smooth = false;
+      if (k.IsClosed()) {
+        const kernel::Interval dm = k.Domain();
+        const Vector3d ta = k.TangentAt(dm.min), tb = k.TangentAt(dm.max);
+        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;
+      }
+      c.Out(0, Value::Boolean(smooth));
+    };
+    r.Add(d);
+  }
 }
 
 }  // namespace dino8::flow
