@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq17Flow.cpp"
  ],
- "commit": "e1d28de7d8750dbb81ce8a6635dcd59d1cae9803",
+ "commit": "65fa1954ad48cac555c430b287b6504eebe435dd",
  "seed": "1",
  "executed_line_count": 17,
  "candidate_mutants": 26,
  "baseline": {
   "extra::Sq17FlowMerge3JoinsListsAndTreesByPath": {
    "seconds": 0.01,
-   "checks_ok": 14,
+   "checks_ok": 15,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -277,10 +277,10 @@
   }
  },
  "seconds": {
-  "wall_total": 81.9,
-  "per_mutant_wall": 4.8,
-  "per_mutant_worker_mean": 4.8,
-  "build_mean": 4.8,
+  "wall_total": 101.7,
+  "per_mutant_wall": 6.0,
+  "per_mutant_worker_mean": 6.0,
+  "build_mean": 5.9,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -297,13 +297,13 @@
    "desc": "insert unary minus before 1",
    "original": "  c.outputs.resize(1);",
    "mutated": "  c.outputs.resize(-1);",
-   "build_seconds": 4.49,
+   "build_seconds": 5.85,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq17FlowMerge3JoinsListsAndTreesByPath threw an uncaught exception instead of completing (vector::_M_default_append)",
    "test_seconds": 0.01,
-   "seconds": 4.53
+   "seconds": 5.88
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -313,13 +313,13 @@
    "desc": "1 -> 0",
    "original": "  c.outputs.resize(1);",
    "mutated": "  c.outputs.resize(0);",
-   "build_seconds": 4.72,
+   "build_seconds": 6.35,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 4.75
+   "seconds": 6.38
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -329,13 +329,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < n_inputs; ++i) {",
    "mutated": "  for (int i = 1; i < n_inputs; ++i) {",
-   "build_seconds": 4.95,
+   "build_seconds": 5.84,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got {0}[b1,c1,c2,c3])",
    "test_seconds": 0.01,
-   "seconds": 4.98
+   "seconds": 5.86
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -345,12 +345,12 @@
    "desc": "< -> <=",
    "original": "  for (int i = 0; i < n_inputs; ++i) {",
    "mutated": "  for (int i = 0; i <= n_inputs; ++i) {",
-   "build_seconds": 5.56,
+   "build_seconds": 5.44,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.01,
-   "seconds": 5.6
+   "seconds": 5.48
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -360,12 +360,12 @@
    "desc": "continue -> break",
    "original": "    if (!t) continue;",
    "mutated": "    if (!t) break;",
-   "build_seconds": 4.57,
+   "build_seconds": 6.79,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 4.59
+   "test_seconds": 0.02,
+   "seconds": 6.83
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -375,13 +375,13 @@
    "desc": "remove !",
    "original": "    if (!t) continue;",
    "mutated": "    if (t) continue;",
-   "build_seconds": 4.33,
+   "build_seconds": 6.82,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got )",
    "test_seconds": 0.01,
-   "seconds": 4.35
+   "seconds": 6.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -391,12 +391,12 @@
    "desc": "continue -> break",
    "original": "      if (b.items.empty()) continue;",
    "mutated": "      if (b.items.empty()) break;",
-   "build_seconds": 4.87,
+   "build_seconds": 6.99,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 4.9
+   "test_seconds": 0.01,
+   "seconds": 7.03
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -406,13 +406,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (b.items.empty()) continue;",
    "mutated": "      if (!(b.items.empty())) continue;",
-   "build_seconds": 4.96,
+   "build_seconds": 6.74,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got )",
    "test_seconds": 0.01,
-   "seconds": 5.0
+   "seconds": 6.77
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -422,13 +422,13 @@
    "desc": "0 -> 1",
    "original": "      size_t at = 0;",
    "mutated": "      size_t at = 1;",
-   "build_seconds": 5.06,
+   "build_seconds": 5.66,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 5.09
+   "test_seconds": 0.02,
+   "seconds": 5.7
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -438,13 +438,13 @@
    "desc": "< -> <=",
    "original": "      while (at < order.size() && order[at] != b.path) ++at;",
    "mutated": "      while (at <= order.size() && order[at] != b.path) ++at;",
-   "build_seconds": 5.04,
+   "build_seconds": 5.57,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 5.06
+   "test_seconds": 0.02,
+   "seconds": 5.61
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -454,13 +454,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      while (at < order.size() && order[at] != b.path) ++at;",
    "mutated": "      while (at + 1 < order.size() && order[at] != b.path) ++at;",
-   "build_seconds": 4.42,
+   "build_seconds": 5.66,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three trees [solved]: {0}[a,e];{1}[b,c];{2}[d] (got {0}[a,b,c,d,e])",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 5.68
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -470,13 +470,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (at == order.size()) { order.push_back(b.path); items.emplace_back(); }",
    "mutated": "      if (!(at == order.size())) { order.push_back(b.path); items.emplace_back(); }",
-   "build_seconds": 5.19,
+   "build_seconds": 4.84,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 5.21
+   "seconds": 4.89
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -486,13 +486,13 @@
    "desc": "== -> !=",
    "original": "      if (at == order.size()) { order.push_back(b.path); items.emplace_back(); }",
    "mutated": "      if (at != order.size()) { order.push_back(b.path); items.emplace_back(); }",
-   "build_seconds": 4.39,
+   "build_seconds": 5.6,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 4.41
+   "seconds": 5.63
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -502,13 +502,13 @@
    "desc": "delete statement",
    "original": "      items[at].insert(items[at].end(), b.items.begin(), b.items.end());",
    "mutated": "      ;",
-   "build_seconds": 4.47,
+   "build_seconds": 5.55,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got )",
    "test_seconds": 0.01,
-   "seconds": 4.49
+   "seconds": 5.58
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -518,13 +518,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t k = 0; k < order.size(); ++k)",
    "mutated": "  for (size_t k = 0; k + 1 < order.size(); ++k)",
-   "build_seconds": 4.41,
+   "build_seconds": 5.55,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got )",
    "test_seconds": 0.01,
-   "seconds": 4.44
+   "seconds": 5.59
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -534,13 +534,13 @@
    "desc": "< -> >",
    "original": "  for (size_t k = 0; k < order.size(); ++k)",
    "mutated": "  for (size_t k = 0; k > order.size(); ++k)",
-   "build_seconds": 5.34,
+   "build_seconds": 5.63,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Merge 3 of three lists [solved]: {0}[a1,a2,b1,c1,c2,c3] (got )",
    "test_seconds": 0.01,
-   "seconds": 5.38
+   "seconds": 5.66
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
@@ -550,13 +550,13 @@
    "desc": "0 -> 1",
    "original": "    for (const Value& v : items[k]) c.outputs[0].push_back({order[k], v});",
    "mutated": "    for (const Value& v : items[k]) c.outputs[1].push_back({order[k], v});",
-   "build_seconds": 4.64,
+   "build_seconds": 6.22,
    "killed_by": "extra::Sq17FlowMerge3JoinsListsAndTreesByPath",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 4.67
+   "seconds": 6.25
   }
  ]
 }
