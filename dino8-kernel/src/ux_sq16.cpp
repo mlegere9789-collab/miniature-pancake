@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -41,10 +42,13 @@ bool OneValue(const std::string& text, const std::string& key, std::string& valu
   return found == 1;
 }
 
+// Digits only (no sign, no blanks), and a value that fits an int; the empty text has no digits and is refused by from_chars.
 bool WholeNumber(const std::string& s, int& out) {
-  if (s.empty() || s.size() > 9) return false;
-  for (char c : s) if (c < '0' || c > '9') return false;
-  out = std::atoi(s.c_str());
+  if (s.find_first_not_of("0123456789") != std::string::npos) return false;
+  int n{};
+  const auto r = std::from_chars(s.data(), s.data() + s.size(), n);
+  if (r.ec != std::errc()) return false;
+  out = n;
   return true;
 }
 
@@ -205,7 +209,8 @@ bool PromptHistory::SetCapacity(int n) {
 }
 
 void PromptHistory::Trim() {
-  if (static_cast<int>(lines_.size()) > capacity_) lines_.erase(lines_.begin(), lines_.end() - capacity_);
+  const size_t keep = std::min(lines_.size(), static_cast<size_t>(capacity_));
+  lines_.erase(lines_.begin(), lines_.end() - static_cast<std::ptrdiff_t>(keep));
 }
 
 void PromptHistory::Add(const std::string& text) {
@@ -230,7 +235,7 @@ std::string PromptHistory::ToText() const { return "prompt_history_lines=" + std
 
 bool PromptHistory::FromText(const std::string& text, PromptHistory& out) {
   std::string v;
-  int n = 0;
+  int n{};
   if (!OneValue(text, "prompt_history_lines", v) || !WholeNumber(v, n) || n > kMaxLines) return false;
   out.capacity_ = n;
   out.Trim();
@@ -268,7 +273,7 @@ std::string CrosshairSize::ToText() const { return "crosshair_percent=" + std::t
 
 bool CrosshairSize::FromText(const std::string& text, CrosshairSize& out) {
   std::string v;
-  int n = 0;
+  int n{};
   if (!OneValue(text, "crosshair_percent", v) || !WholeNumber(v, n) || n < kMinPercent || n > kMaxPercent) return false;
   out.percent_ = n;
   return true;

@@ -223,6 +223,8 @@ D8_EXTRA_TEST(Sq16UxPromptHistoryLines) {
                     !PromptHistory::FromText("prompt_history_lines=\n", keep) && !PromptHistory::FromText("prompt_history_lines=12x\n", keep) &&
                     !PromptHistory::FromText("prompt_history_lines=5\nprompt_history_lines=6\n", keep) && keep.Capacity() == 77,
                 "2049, -1, no line, an empty value, a value with letters and a repeated line are refused, and the target keeps 77");
+  d8test::Check(!PromptHistory::FromText("prompt_history_lines=99999999999\n", keep) && !PromptHistory::FromText("prompt_history_lines=+5\n", keep) && !PromptHistory::FromText("prompt_history_lines=5 6\n", keep) && keep.Capacity() == 77 &&
+                    PromptHistory::FromText("prompt_history_lines=99\n", keep) && keep.Capacity() == 99 && PromptHistory::FromText("prompt_history_lines=0099\n", keep) && keep.Capacity() == 99, "a number too long for an int, a plus sign or a blank inside is refused; 99 and 0099 are read");
   d8test::Check(PromptHistory::FromText("prompt_history_lines=0\n", keep) && keep.Capacity() == 0 && PromptHistory::FromText(" prompt_history_lines = 2048 \n", keep) && keep.Capacity() == 2048, "0 and 2048 are accepted, blanks around key and value ignored");
   PromptHistory shrink;
   shrink.Add("one");
