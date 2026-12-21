@@ -87,6 +87,8 @@ D8_EXTRA_TEST(Sq15TaperedWallOneVariableLayer) {
   const TaperedWallResult wide = TaperedWall(10.0, 3.0, 0.10, 0.50, 0.00);
   d8test::Check(wide.ok && Near(wide.fixed_layers_volume, 3.0) && Near(wide.variable_layer_volume, 7.5) && Near(wide.thickness_top, 0.10), "tapered wall: the constant layers do not change with the taper, the variable layer may vanish at the head");
   d8test::Check(TaperedWall(0, 3, 0.1, 0.3, 0.1).error == "length and height must be positive" && TaperedWall(10, 3, -0.1, 0.3, 0.1).error == "thicknesses must not be negative and the wall must have thickness at both ends" && TaperedWall(10, 3, 0.0, 0.3, 0.0).error == "thicknesses must not be negative and the wall must have thickness at both ends" && TaperedWall(10, 3, 0.0, 0.0, 0.3).error == "thicknesses must not be negative and the wall must have thickness at both ends", "tapered wall: a refusal says why");
+  const TaperedWallResult low = TaperedWall(0.5, 0.5, 0.1, 0.3, 0.1);
+  d8test::Check(low.ok && Near(low.volume, 0.5 * 0.5 * (0.1 + 0.2)) && Near(low.ThicknessAt(0.25, 0.5), 0.3) && TaperedWall(1.0, 1.0, 0.1, 0.3, 0.1).ok, "tapered wall: walls of 1 m and less work");
   d8test::Check(!TaperedWall(0, 3, 0.1, 0.3, 0.1).ok && !TaperedWall(10, 0, 0.1, 0.3, 0.1).ok && !TaperedWall(10, 3, -0.1, 0.3, 0.1).ok && !TaperedWall(10, 3, 0.1, -0.3, 0.1).ok && !TaperedWall(10, 3, 0.1, 0.3, -0.1).ok && !TaperedWall(10, 3, 0.0, 0.3, 0.0).ok && !TaperedWall(10, 3, 0.0, 0.0, 0.3).ok && TaperedWall(10, 3, 0.0, 0.3, 0.1).ok, "tapered wall: bad sizes and a wall without thickness at an end are refused");
 }
 
