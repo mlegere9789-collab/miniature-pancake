@@ -114,6 +114,8 @@ D8_EXTRA_TEST(Sq13ProjectLocationStoreAndSun) {
   d8test::Check(!LocationFromXml(noTz, back) && !LocationFromXml(badLat, back) && !LocationFromXml(notNum, back) && !LocationFromXml("<place/>", back) && !LocationFromXml("", back),
                 "location xml: a missing attribute, latitude 91, a non-number and foreign text are refused");
   d8test::Check(!LocationFromXml("<location latitude=\"47.3 longitude=\"8.5", back) && !LocationFromXml("<location latitude=\"47.3", back), "location xml: an attribute without its closing quote is refused");
+  d8test::Check(!LocationFromXml("<location latitude=\"47.3\" longitude=\"8.5\" timezone=\"1\" altitude=\"400\" projectNorth=\"30", back) && LocationFromXml("<location latitude=\"47.3\" longitude=\"8.5\" timezone=\"1\" altitude=\"400\" projectNorth=\"30\"/>", back),
+                "location xml: a last attribute without its closing quote is refused, the same text with it is read");
   ProjectLocation keep = z;
   d8test::Check(!LocationFromXml(badLat, keep) && keep.latDeg == z.latDeg, "location xml: a refused read leaves the target alone");
 
