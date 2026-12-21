@@ -1932,7 +1932,8 @@ struct Builtins {
   // Every argument is checked before the host sees any of them, so a bad argument starts nothing.
   static void RunCommandPieces(Interp& in, const char* fn, const List& a) {
     if (!in.host.command) Fail(std::string(fn) + " is not available here");
-    if (a[0].t != Value::T::Str || a[0].s.empty()) Fail(std::string("the first argument of ") + fn + " must be a command name (a non-empty string)");
+    if (a[0].t != Value::T::Str) Fail("command failed: " + Interp::Format(a[0], true));  // not a command name: nothing is started (the long-standing text)
+    if (a[0].s.empty()) Fail(std::string("the first argument of ") + fn + " must be a command name (a non-empty string)");
     std::vector<std::string> parts;
     for (const Value& v : a) {
       if (v.t == Value::T::Str) parts.push_back(v.s);
