@@ -87,7 +87,7 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceAtReferenceAndZeroTintIsIdentity) {
 }
 
 // EXPOSURE-0013. Clauses: a neutral surface lit by a source of the chosen temperature comes out as it does under the 6500 K reference source
-// (both worked by Planck integration against the Wyman colour matching fit, relative to green, within 3 % per channel) for 2500 to 12000 K;
+// (both worked by Planck integration against the Wyman colour matching fit, relative to green, within 2 % per channel from 3000 to 12000 K and 3 % at 2500 K);
 // warm sources (below 6500 K) are corrected toward blue (red gain below 1, blue gain above 1), cool ones toward red; the correction grows the
 // farther the source is from the reference; the control is limited to 2000 to 12000 K (a value beyond counts as the limit).
 D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceTemperatureNeutralisesTheSource) {
@@ -95,7 +95,8 @@ D8_EXTRA_TEST(Sq15OutscapeWhiteBalanceTemperatureNeutralisesTheSource) {
   for (double k : {2500.0, 3000.0, 4000.0, 5000.0, 5600.0, 6000.0, 7500.0, 9000.0, 12000.0}) {
     const Rgb3 lit = PlanckRgbOverGreen(k);  // what a neutral white surface looks like under that source
     const Rgb3 o = os::ApplyWhiteBalance(lit, k, 0.0);
-    Chk(Near(o.r / ref.r, 1.0, 0.03) && Near(o.g / ref.g, 1.0, 1e-12) && Near(o.b / ref.b, 1.0, 0.03), "a neutral surface lit by " + S(k) + " K renders as under the reference source");
+    const double tol = k >= 3000.0 ? 0.02 : 0.03;
+    Chk(Near(o.r / ref.r, 1.0, tol) && Near(o.g / ref.g, 1.0, 1e-12) && Near(o.b / ref.b, 1.0, tol), "a neutral surface lit by " + S(k) + " K renders as under the reference source");
     // negative control: the same surface without the correction is off by far more than the tolerance (for sources well away from 6500 K)
     if (std::fabs(k - 6500.0) >= 1500.0) Chk(!Near(lit.r / ref.r, 1.0, 0.06) || !Near(lit.b / ref.b, 1.0, 0.06), "without the correction the surface lit by " + S(k) + " K is visibly tinted");
   }
@@ -215,8 +216,8 @@ D8_EXTRA_TEST(Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite) {
 }
 
 // EXPOSURE-0020. Clauses (m = 0.18): shadows lift or deepen x < m by s m u (1 - u), u = x / m: hand values 0.135 for x = 0.09 at s = 1,
-// 0.045 at s = -1, 0.1125 at s = 0.5, 0.07875 for x = 0.045; highlights darken or brighten x > m by h (1 - m) w (1 - w), w = (x - m) / (1 - m):
-// 0.385 for x = 0.59 at h = 1, 0.795 at h = -1, 0.4875 at h = 0.5, 0.812195 for x = 0.9 (0.9 - 0.072/0.82); middle grey, black and white do not move at any
+// 0.045 at s = -1, 0.1125 at s = 0.5, 0.07875 for x = 0.045; highlights brighten (h > 0) or darken (h < 0) x > m by h (1 - m) w (1 - w), w = (x - m) / (1 - m):
+// 0.385 for x = 0.59 at h = -1, 0.795 at h = 1, 0.4875 at h = -0.5, 0.812195 for x = 0.9 at h = -1 (0.9 - 0.072/0.82); middle grey, black and white do not move at any
 // setting; the shadows control leaves x >= m alone and the highlights control x <= m; both zero is the identity; the curve stays increasing
 // at the extremes; settings are limited to -1..1.
 D8_EXTRA_TEST(Sq15OutscapeShadowsAndHighlightsLeaveMiddleGreyAlone) {
@@ -224,10 +225,10 @@ D8_EXTRA_TEST(Sq15OutscapeShadowsAndHighlightsLeaveMiddleGreyAlone) {
   Chk(Near(os::ShadowsHighlightsCurve(0.09, -1.0, 0.0), 0.045, 1e-12), "x 0.09 at shadows -1");
   Chk(Near(os::ShadowsHighlightsCurve(0.09, 0.5, 0.0), 0.1125, 1e-12), "x 0.09 at shadows +0.5");
   Chk(Near(os::ShadowsHighlightsCurve(0.045, 1.0, 0.0), 0.07875, 1e-12), "x 0.045 at shadows +1");
-  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, 1.0), 0.385, 1e-12), "x 0.59 at highlights +1");
-  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, -1.0), 0.795, 1e-12), "x 0.59 at highlights -1");
-  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, 0.5), 0.4875, 1e-12), "x 0.59 at highlights +0.5");
-  Chk(Near(os::ShadowsHighlightsCurve(0.9, 0.0, 1.0), 0.9 - 0.072 / 0.82, 1e-12), "x 0.9 at highlights +1");
+  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, -1.0), 0.385, 1e-12), "x 0.59 at highlights -1 (darkened)");
+  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, 1.0), 0.795, 1e-12), "x 0.59 at highlights +1 (brightened)");
+  Chk(Near(os::ShadowsHighlightsCurve(0.59, 0.0, -0.5), 0.59 - 0.1025, 1e-12), "x 0.59 at highlights -0.5");
+  Chk(Near(os::ShadowsHighlightsCurve(0.9, 0.0, -1.0), 0.9 - 0.072 / 0.82, 1e-12), "x 0.9 at highlights -1 (darkened)");
   for (double s : {-1.0, -0.3, 0.0, 0.7, 1.0})
     for (double h : {-1.0, -0.3, 0.0, 0.7, 1.0}) {
       Chk(os::ShadowsHighlightsCurve(0.18, s, h) == 0.18, "middle grey does not move at shadows " + S(s) + " highlights " + S(h));
@@ -630,6 +631,17 @@ D8_EXTRA_TEST(Sq15OutscapeLensEffectsRunInTheFixedOrderAndRepeat) {
     for (size_t i = 0; i < src.size(); ++i) sOk = sOk && Near(r[i].r, sb.a * src[i].r + sb.b, 1e-12);
     Chk(Names() == sb.names && sOk, std::string("the subset ") + sb.names + "keeps the order and the arithmetic");
   }
+  // sizes: a buffer that does not match, or a width or height below 1, runs nothing; one pixel wide or high images run all four
+  g_calls.clear();
+  std::vector<Rgb3> few(src.begin(), src.begin() + 11);
+  Chk(SameImage(os::ApplyLensStage(few, 4, 3, all, Mock()), few) && SameImage(os::ApplyLensStage(src, 5, 3, all, Mock()), src) && g_calls.empty(), "a buffer that does not match the size runs no effect");
+  Chk(os::ApplyLensStage(std::vector<Rgb3>(), 0, 3, all, Mock()).empty() && os::ApplyLensStage(std::vector<Rgb3>(), 4, 0, all, Mock()).empty() && os::ApplyLensStage(std::vector<Rgb3>(), -2, -3, all, Mock()).empty() && g_calls.empty(), "an empty image or a size below 1 runs no effect");
+  const std::vector<Rgb3> col(src.begin(), src.begin() + 3), row1(src.begin(), src.begin() + 4);
+  const std::vector<Rgb3> oc = os::ApplyLensStage(col, 1, 3, all, Mock());
+  Chk(Names() == "bloom aberration vignette grain " && oc.size() == 3 && Near(oc[1].r, 6.0 * col[1].r + 36.0, 1e-12), "a one pixel wide image runs all four");
+  g_calls.clear();
+  const std::vector<Rgb3> orow = os::ApplyLensStage(row1, 4, 1, all, Mock());
+  Chk(Names() == "bloom aberration vignette grain " && orow.size() == 4 && Near(orow[2].r, 6.0 * row1[2].r + 36.0, 1e-12), "a one pixel high image runs all four");
   // repeatable
   g_calls.clear();
   const std::vector<Rgb3> first = os::ApplyLensStage(src, 4, 3, all, Mock());

@@ -74,7 +74,7 @@ inline double BrightnessCurve(double x, double brightness) {
 constexpr double kMiddleGreyDisplay = 0.18;
 // Shadows s and highlights h (each limited to -1..1) reshape a display value x in 0..1 around the middle grey m = 0.18:
 //   x < m:  x + s m u (1 - u),  u = x / m             (positive s lifts the dark regions, negative s deepens them)
-//   x > m:  x - h (1 - m) w (1 - w), w = (x - m) / (1 - m)   (positive h darkens the bright regions, negative h brightens them)
+//   x > m:  x + h (1 - m) w (1 - w), w = (x - m) / (1 - m)   (negative h darkens the bright regions, positive h brightens them)
 // The bumps vanish at 0, at m and at 1, so black, middle grey and white do not move, the shadows control leaves everything from m
 // up alone and the highlights control everything from m down; for |s|, |h| <= 1 the curve stays increasing.
 inline double ShadowsHighlightsCurve(double x, double shadows, double highlights, double mid = kMiddleGreyDisplay) {
@@ -86,7 +86,7 @@ inline double ShadowsHighlightsCurve(double x, double shadows, double highlights
     return v + s * mid * u * (1.0 - u);
   }
   const double w = (v - mid) / (1.0 - mid);
-  return v - h * (1.0 - mid) * w * (1.0 - w);
+  return v + h * (1.0 - mid) * w * (1.0 - w);
 }
 
 // ---- Exposure bias --------------------------------------------------------------------------------------------------
@@ -94,8 +94,7 @@ inline double ShadowsHighlightsCurve(double x, double shadows, double highlights
 // unknown value as 0.
 constexpr double kExposureBiasLimitStops = 5.0;
 inline double ClampExposureBias(double stops) {
-  if (!std::isfinite(stops)) return 0.0;
-  return std::min(std::max(stops, -kExposureBiasLimitStops), kExposureBiasLimitStops);
+  return std::isfinite(stops) ? std::min(std::max(stops, -kExposureBiasLimitStops), kExposureBiasLimitStops) : 0.0;
 }
 // The exposure scale applied to the scene-linear image: the automatic scale times 2^bias, so the bias stacks on top of automatic
 // exposure (each stop doubles the brightness of the metered result) instead of replacing it.
