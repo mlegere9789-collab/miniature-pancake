@@ -85,6 +85,31 @@ D8_EXTRA_TEST(Sq15FormulaRounddownRoundsTowardsZero) {
   d8test::Check(Refused("rounddown(7.9) * \"a\"") && Refused("rounddown(7.9) / \"a\"") && Refused("\"a\" * rounddown(7.9)") && DimOf("rounddown(7.9m) / 2") == Dim::Length && DimOf("2 * rounddown(7.9m)") == Dim::Length && Near(N("rounddown(2999mm)"), 2.0) && DimOf("rounddown(2999mm)") == Dim::Length && Near(N("rounddown(299cm)"), 2.0) && Near(N("rounddown(1.999km)"), 1999.0, 1e-9), "rounddown: units are read and kept, text is not a factor");
 }
 
+// A ladder of diamonds: s0 = 1, l_k = s_(k-1) + 1, r_k = s_(k-1) + 2, s_k = l_k + r_k (listed dependants first), so s_k = 2 s_(k-1) + 3 and s_k = 4 x 2^k - 3.
+std::vector<ParamDef> Ladder(int levels) {
+  ParamDef first;
+  first.name = "s0";
+  first.value = Value::Num(1);
+  std::vector<ParamDef> out = {first};
+  for (int k = 1; k <= levels; ++k) {
+    const std::string p = "s" + std::to_string(k - 1), q = "s" + std::to_string(k);
+    ParamDef l, r, sq;
+    l.name = "l" + std::to_string(k);
+    l.is_formula = true;
+    l.formula = p + " + 1";
+    r.name = "r" + std::to_string(k);
+    r.is_formula = true;
+    r.formula = p + " + 2";
+    sq.name = q;
+    sq.is_formula = true;
+    sq.formula = l.name + " + " + r.name;
+    out.push_back(sq);
+    out.push_back(r);
+    out.push_back(l);
+  }
+  return out;
+}
+
 // D8-REVIT-PARAM-0033: "Detect circular references in parameter formulas."
 // Graph: a = b + 1, b = c * 2, c = a - 1 (a three-cycle); g = g + 1 (a self-reference); x = y + w, y = x, w = x (a three-member group entered twice at x); f = a * 2 and k = f + 1 read the cycle (directly
 // and through f); d = 5, e = d + 1 = 6 and t = contains("a", "a") (the text "a" is not a reference to the parameter a) are fine. The reported groups are
@@ -105,25 +130,8 @@ D8_EXTRA_TEST(Sq15FormulaCircularReferencesDetected) {
   const std::vector<ParamDef> bad = {F("m", "n + 1"), F("n", "1 +")};
   const ParamResult br = ResolveParameters(bad);
   d8test::Check(br.cycles.empty() && !br.results.at("n").ok && br.results.at("m").error == "dependency failed: n" && br.results.at("n").error == "unexpected end of formula", "circular: a malformed formula is an ordinary error, not a cycle");
-  // A ladder of 40 diamonds: s0 = 1, l_k = s_(k-1) + 1, r_k = s_(k-1) + 2, s_k = l_k + r_k, so s_k = 2 s_(k-1) + 3 and s_k = 4 x 2^k - 3: s_40 = 4398046511101. Each parameter is evaluated once.
-  std::vector<ParamDef> ladder = {C("s0", 1)};
-  for (int k = 1; k <= 40; ++k) {
-    const std::string p = "s" + std::to_string(k - 1), q = "s" + std::to_string(k);
-    ParamDef l, r, sq;
-    l.name = "l" + std::to_string(k);
-    l.is_formula = true;
-    l.formula = p + " + 1";
-    r.name = "r" + std::to_string(k);
-    r.is_formula = true;
-    r.formula = p + " + 2";
-    sq.name = q;
-    sq.is_formula = true;
-    sq.formula = l.name + " + " + r.name;
-    ladder.push_back(sq);
-    ladder.push_back(r);
-    ladder.push_back(l);
-  }
-  const ParamResult lr = ResolveParameters(ladder);
+  // A ladder of 40 diamonds (s_k = 4 x 2^k - 3, s_40 = 4398046511101): each parameter is evaluated once, so the work is linear and not 2^40.
+  const ParamResult lr = ResolveParameters(Ladder(40));
   d8test::Check(lr.cycles.empty() && lr.results.at("s40").ok && lr.results.at("s40").value.num == 4398046511101.0 && lr.results.at("s1").value.num == 5.0 && lr.results.at("s2").value.num == 13.0 && lr.results.at("s10").value.num == 4.0 * 1024 - 3, "circular: a ladder of 40 diamonds resolves, each parameter once");
 }
 
@@ -156,6 +164,15 @@ D8_EXTRA_TEST(Sq15FormulaGlobalParametersFromGlobals) {
   r = ResolveParameters(defs);
   d8test::Check(!r.results.at("bad").ok && !r.results.at("lost").ok && r.results.at("lost").error == "unknown name: nothing" && r.results.at("area").ok && r.results.at("bad").error == "cannot add or subtract different dimensions", "globals: a length plus an area and an unknown global are errors of their own parameter only");
   d8test::Check(r.results.at("vol2").ok && Near(r.results.at("vol2").value.num, 60.0) && r.results.at("vol2").value.dim == Dim::Volume && r.results.at("up").ok && Near(r.results.at("up").value.num, 24.0 / 2.5) && r.results.at("up").value.dim == Dim::Length && Near(r.results.at("diff").value.num, 5.0) && r.results.at("diff").value.dim == Dim::Length, "globals: length x area and area / length, a difference of two lengths");
+  defs.push_back(F("vl", "vol / g_t"));
+  defs.push_back(F("va", "vol / area"));
+  defs.push_back(F("aa", "area * area"));
+  defs.push_back(F("lv", "g_w * vol"));
+  defs.push_back(F("textdiv2", "label / g_w"));
+  r = ResolveParameters(defs);
+  d8test::Check(r.results.at("vl").ok && Near(r.results.at("vl").value.num, 60.0 / 2.5) && r.results.at("vl").value.dim == Dim::Area && r.results.at("va").ok && Near(r.results.at("va").value.num, 2.5) && r.results.at("va").value.dim == Dim::Length && !r.results.at("aa").ok && !r.results.at("lv").ok && r.results.at("aa").error == "these dimensions cannot be multiplied" && r.results.at("textdiv2").error == "a number is required", "globals: volume / length is an area, volume / area a length, area x area has no dimension, text is not a dividend");
+  const ParamResult lad = ResolveParameters(Ladder(40));
+  d8test::Check(lad.results.at("s40").ok && lad.results.at("s40").value.num == 4398046511101.0, "globals: a chain of 40 diamonds of globals resolves without repeating work");
   d8test::Check(r.results.at("textmul").error == "a number is required" && r.results.at("textdiv").error == "a number is required" && r.results.at("textmul2").error == "a number is required" && r.results.at("label").ok && r.results.at("label").value.text == "x", "globals: a text global is not a factor");
 }
 
