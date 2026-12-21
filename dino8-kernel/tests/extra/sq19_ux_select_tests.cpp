@@ -115,6 +115,7 @@ D8_EXTRA_TEST(Sq19UxPickAddSwitchesAdditiveSelection) {
   Chk(!m.Click(99, false, true) && !m.Click(0, false, true) && !m.Click(-1, true, true) && m.Selected() == std::set<int>({1, 3}), "ids 99, 0 and -1 do not exist");
   m.SetRevealHidden(true);
   Chk(m.Click(4, false, true) && m.Selected() == std::set<int>({4}), "with hidden objects revealed the hidden object 4 is picked and replaces");
+  Chk(!m.Click(99, false, true) && !m.Click(0, false, false) && m.Selected() == std::set<int>({4}), "with hidden objects revealed an id that does not exist is still not picked");
   m.SetRevealHidden(false);
 
   // Additive mode (shift_adds = false: the setting is on): a plain pick adds, a pick with Shift removes.
