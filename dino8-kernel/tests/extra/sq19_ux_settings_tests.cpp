@@ -74,6 +74,10 @@ D8_EXTRA_TEST(Sq19UxSliderDigitsFixTheDisplayedPrecision) {
   Chk(s.Step(3) == 325 && s.Text() == "3.25", "3 steps of 0.25 from 2.50 reach 3.25");
   Chk(s.Step(-100) == 0 && s.Text() == "0.00", "stepping far down stops at the bottom, 0.00");
   Chk(s.Step(1000) == 1000 && s.Text() == "10.00", "stepping far up stops at the top, 10.00");
+  // A whole part of more than 15 digits is refused even when the range is wide enough for it.
+  NumberSlider wide(-9000000000000000000LL, 9000000000000000000LL, 1, 0, 0);
+  Chk(wide.SetFromText("999999999999999") && wide.ValueUnits() == 999999999999999LL, "15 whole digits are read");
+  Chk(!wide.SetFromText("1234567890123456") && wide.ValueUnits() == 999999999999999LL, "16 whole digits are refused, the value stays");
   // A start value outside the range is held to it.
   const NumberSlider hi(0, 100, 1, 1, 500);
   const NumberSlider lo(-100, 100, 1, 1, -500);
@@ -145,6 +149,12 @@ D8_EXTRA_TEST(Sq19UxRelativePolarInputFromTheLastPoint) {
   // A drawing plane turned a quarter turn: x axis along +y, y axis along -x: 10<0 goes along world +y and 10<90 along world -x.
   Chk(NearP(PolarPoint("10<0", last, Vector3d(0, 1, 0), Vector3d(-1, 0, 0)), 2, 13, 0), "in a plane with x along +y: 10<0 gives (2, 13)");
   Chk(NearP(PolarPoint("10<90", last, Vector3d(0, 1, 0), Vector3d(-1, 0, 0)), -8, 3, 0), "and 10<90 gives (-8, 3)");
+  // The axes are read as directions only (any length above 0) and a plane may stand upright: x +x, y +z: 10<90 goes straight up from the last point (2, 3, 0).
+  Chk(NearP(PolarPoint("10<0", last, Vector3d(2, 0, 0), Vector3d(0, 3, 0)), 12, 3, 0) && NearP(PolarPoint("10<90", last, Vector3d(2, 0, 0), Vector3d(0, 3, 0)), 2, 13, 0), "axes of length 2 and 3 are read as directions: (12, 3) and (2, 13)");
+  Chk(NearP(PolarPoint("10<90", last, Vector3d(1, 0, 0), Vector3d(0, 0, 1)), 2, 3, 10), "an upright plane (y along +z): 10<90 gives (2, 3, 10)");
+  // Axes that are zero, equal or not at right angles give nothing.
+  Chk(!PolarPoint("10<0", last, Vector3d(0, 0, 0), Vector3d(0, 1, 0)) && !PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(0, 0, 0)), "a zero axis gives nothing");
+  Chk(!PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1, 0, 0)) && !PolarPoint("10<0", last, Vector3d(1, 0, 0), Vector3d(1, 1, 0)), "equal axes, or axes at 45 degrees, give nothing");
   // Text that is not a distance and an angle gives nothing.
   for (const char* bad : {"10", "10<", "<90", "a<b", "10<90<5", "", "<", "10 90", "10<nan", "10<inf"}) {
     Chk(!PolarPoint(bad, last), std::string("no point from '") + bad + "'");
