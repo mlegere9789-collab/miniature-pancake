@@ -1,0 +1,351 @@
+{
+ "link": {
+  "commit": "8a68840eccb9bf1cc456b02550b319d36fbe7f39",
+  "tests": [
+   "extra::Sq19InteropLinkRelativeForms",
+   "extra::Sq19InteropLinkResolveAndMove",
+   "extra::Sq19InteropLinkBlendPrefix",
+   "extra::Sq19InteropLinkMoveOnDisk",
+   "extra::Sq19InteropLinkRepairSearch"
+  ],
+  "killed": 59,
+  "survived": 1,
+  "compile_failed": 5,
+  "kill_rate": 0.9833,
+  "executed_lines": 151,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/link_paths.cpp",
+    "line": 123,
+    "original": "return \"\";",
+    "mutated": "return {};",
+    "equivalent": true,
+    "why": "an error path returns an empty string either way"
+   }
+  ]
+ },
+ "point_table": {
+  "commit": "8d735838b19a5d5486e832e5f548d2d83617e13b",
+  "tests": [
+   "extra::Sq19InteropPointTableLayouts",
+   "extra::Sq19InteropPointTableRefusals"
+  ],
+  "killed": 57,
+  "survived": 3,
+  "compile_failed": 4,
+  "kill_rate": 0.95,
+  "executed_lines": 102,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 104,
+    "original": "for (int i = 0; i < 6; ++i)",
+    "mutated": "for (int i = 0; i <= 6; ++i)",
+    "equivalent": true,
+    "why": "the extra iteration has an empty inner loop"
+   },
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 105,
+    "original": "for (int j = i + 1; j < 7; ++j)",
+    "mutated": "for (int j = i + 1; j <= 7; ++j)",
+    "equivalent": true,
+    "why": "reads cols[7], one past the end of the array (undefined behaviour, no observable result)"
+   },
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 138,
+    "original": "return Result::Ok;",
+    "mutated": "return {};",
+    "equivalent": true,
+    "why": "Result{} is Result::Ok"
+   }
+  ]
+ },
+ "point_leica": {
+  "commit": "8d735838b19a5d5486e832e5f548d2d83617e13b",
+  "tests": [
+   "extra::Sq19InteropLeicaPtsLayouts",
+   "extra::Sq19InteropLeicaPtsRefusals"
+  ],
+  "killed": 57,
+  "survived": 3,
+  "compile_failed": 6,
+  "kill_rate": 0.95,
+  "executed_lines": 96,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 37,
+    "original": "return s.substr(a, b - a + 1);",
+    "mutated": "return s.substr(a, b - a - 1);",
+    "equivalent": true,
+    "why": "in the Leica reader Trim is only asked whether a line is blank; the trimmed text itself is used by the table reader, where the mutant is killed"
+   },
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 74,
+    "original": "return true;",
+    "mutated": "return false;",
+    "equivalent": true,
+    "why": "the Leica reader splits at blanks, for which the success flag of SplitFields is never false and is not read"
+   },
+   {
+    "file": "dino8-kernel/src/point_text.cpp",
+    "line": 195,
+    "original": "return Result::Ok;",
+    "mutated": "return {};",
+    "equivalent": true,
+    "why": "Result{} is Result::Ok"
+   }
+  ]
+ },
+ "hdr": {
+  "commit": "8d735838b19a5d5486e832e5f548d2d83617e13b",
+  "tests": [
+   "extra::Sq19InteropHdrOrientations",
+   "extra::Sq19InteropHdrRefusalMessages",
+   "extra::Sq19InteropHdrExposure"
+  ],
+  "killed": 57,
+  "survived": 3,
+  "compile_failed": 2,
+  "kill_rate": 0.95,
+  "executed_lines": 119,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/radiance_hdr.cpp",
+    "line": 147,
+    "original": "int h = 0, w = 0;",
+    "mutated": "int h = 0, w = 1;",
+    "equivalent": true,
+    "why": "w is assigned on both branches before it is read"
+   },
+   {
+    "file": "dino8-kernel/src/radiance_hdr.cpp",
+    "line": 173,
+    "original": "int n1 = 0, n2 = 0;",
+    "mutated": "int n1 = 0, n2 = 1;",
+    "equivalent": true,
+    "why": "both are assigned by count_of before they are read"
+   },
+   {
+    "file": "dino8-kernel/src/radiance_hdr.cpp",
+    "line": 209,
+    "original": "if (!avail(1)) return Fail(error, \"the pixel data is truncated\");",
+    "mutated": "if (!avail(0)) return Fail(error, \"the pixel data is truncated\");",
+    "equivalent": true,
+    "why": "the missing run value reads as 0 (std::string index at size) and the next packet read refuses the same truncated data with the same message"
+   }
+  ]
+ },
+ "handles": {
+  "commit": "8a68840eccb9bf1cc456b02550b319d36fbe7f39",
+  "tests": [
+   "extra::Sq19InteropDxfHandleForms",
+   "extra::Sq19InteropDxfHandlesAcrossSave",
+   "extra::Sq19InteropDxfHandleSeedAssignment",
+   "extra::Sq19InteropDxfHandleRefusals"
+  ],
+  "killed": 58,
+  "survived": 2,
+  "compile_failed": 5,
+  "kill_rate": 0.9667,
+  "executed_lines": 108,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/dxf_handles.cpp",
+    "line": 18,
+    "original": "for (size_t i = 0; i + 1 < header.groups.size(); ++i) {",
+    "mutated": "for (size_t i = 0; i + 0 < header.groups.size(); ++i) {",
+    "equivalent": true,
+    "why": "reads one element past the end of the vector (undefined behaviour with no observable result); the case of $HANDSEED as the last group is asserted"
+   },
+   {
+    "file": "dino8-kernel/src/dxf_handles.cpp",
+    "line": 72,
+    "original": "if (entry.value > scan.max_handle) scan.max_handle = entry.value;",
+    "mutated": "if (entry.value >= scan.max_handle) scan.max_handle = entry.value;",
+    "equivalent": true,
+    "why": "assigns the same value when equal"
+   }
+  ]
+ },
+ "sheet": {
+  "commit": "b44373bc924c893caaee34912febe88762395c74",
+  "tests": [
+   "extra::Sq19InteropSheetWrite",
+   "extra::Sq19InteropSheetParse",
+   "extra::Sq19InteropSheetImport",
+   "extra::Sq19InteropSheetImportRefusals"
+  ],
+  "killed": 59,
+  "survived": 1,
+  "compile_failed": 10,
+  "kill_rate": 0.9833,
+  "executed_lines": 141,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/property_sheet.cpp",
+    "line": 106,
+    "original": "cell_started = true;",
+    "mutated": ";",
+    "equivalent": true,
+    "why": "redundant after the opening quote: in_quotes and after_quote already refuse any further quote or text in that cell"
+   }
+  ]
+ },
+ "layers": {
+  "commit": "8a68840eccb9bf1cc456b02550b319d36fbe7f39",
+  "tests": [
+   "extra::Sq19InteropDxfDeleteLayers",
+   "extra::Sq19InteropDxfDeleteLayersRefusals"
+  ],
+  "killed": 59,
+  "survived": 1,
+  "compile_failed": 5,
+  "kill_rate": 0.9833,
+  "executed_lines": 104,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/dxf_layers.cpp",
+    "line": 24,
+    "original": "return \"0\";",
+    "mutated": "return {};",
+    "equivalent": true,
+    "why": "the layer 0 can never be removed, so the default layer name never matches a removed layer either way"
+   }
+  ]
+ },
+ "ifcfilter": {
+  "commit": "b44373bc924c893caaee34912febe88762395c74",
+  "tests": [
+   "extra::Sq19InteropIfcExportScope",
+   "extra::Sq19InteropIfcExportFilters",
+   "extra::Sq19InteropIfcExportClassNames"
+  ],
+  "killed": 31,
+  "survived": 0,
+  "compile_failed": 0,
+  "kill_rate": 1.0,
+  "executed_lines": 40,
+  "survivors": []
+ },
+ "classmap": {
+  "commit": "b44373bc924c893caaee34912febe88762395c74",
+  "tests": [
+   "extra::Sq19InteropIfcClassMapParse",
+   "extra::Sq19InteropIfcClassMapLookup"
+  ],
+  "killed": 57,
+  "survived": 3,
+  "compile_failed": 4,
+  "kill_rate": 0.95,
+  "executed_lines": 72,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/ifc_class_map.cpp",
+    "line": 41,
+    "original": "return \"\";",
+    "mutated": "return {};",
+    "equivalent": true,
+    "why": "an empty std::string either way"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_class_map.cpp",
+    "line": 53,
+    "original": "while (pos <= text.size()) {",
+    "mutated": "while (pos < text.size()) {",
+    "equivalent": true,
+    "why": "the extra pass only sees the empty text after the last line end"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_class_map.cpp",
+    "line": 64,
+    "original": "const std::string cat = Trim(raw.substr(tab + 1));",
+    "mutated": "const std::string cat = Trim(raw.substr(tab + 0));",
+    "equivalent": true,
+    "why": "Trim removes the tab that the shift leaves in front"
+   }
+  ]
+ },
+ "update": {
+  "commit": "8d735838b19a5d5486e832e5f548d2d83617e13b",
+  "tests": [
+   "extra::Sq19InteropIfcUpdateByGlobalId",
+   "extra::Sq19InteropIfcUpdateCounts",
+   "extra::Sq19InteropIfcUpdateValues",
+   "extra::Sq19InteropIfcUpdateRefusals"
+  ],
+  "killed": 55,
+  "survived": 5,
+  "compile_failed": 6,
+  "kill_rate": 0.9167,
+  "executed_lines": 270,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/ifc_update.cpp",
+    "line": 84,
+    "original": "bool IsQuoted(const std::string& a) { return a.size() >= 2 && a.front() == '\\'' && a.back() == '\\''; }",
+    "mutated": "bool IsQuoted(const std::string& a) { return a.size() >= 2 && a.front() == '\\'' || a.back() == '\\''; }",
+    "equivalent": true,
+    "why": "an attribute that ends with a quote but does not start with one is then dropped by the 22-character GlobalId check, so the result is the same"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_update.cpp",
+    "line": 88,
+    "original": "if (t.size() < 2 || t[0] != '#') return -1;",
+    "mutated": "if (t.size() < 1 || t[0] != '#') return -1;",
+    "equivalent": true,
+    "why": "the text \"#\" alone gives entity 0, which is not in the file either, so the reference still points at nothing"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_update.cpp",
+    "line": 97,
+    "original": "if (t.size() < 2 || t.front() != '(' || t.back() != ')') return out;",
+    "mutated": "if (t.size() <= 2 || t.front() != '(' || t.back() != ')') return out;",
+    "equivalent": true,
+    "why": "the empty list \"()\" gives the empty list in both forms (an empty inner text returns it)"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_update.cpp",
+    "line": 99,
+    "original": "if (inner.empty()) return out;",
+    "mutated": "if (inner.empty()) return {};",
+    "equivalent": true,
+    "why": "an empty vector either way"
+   },
+   {
+    "file": "dino8-kernel/src/ifc_update.cpp",
+    "line": 120,
+    "original": "if (pos + 1 < text.size() && text[pos + 1] == '\\'') {",
+    "mutated": "if (pos - 1 < text.size() && text[pos + 1] == '\\'') {",
+    "equivalent": true,
+    "why": "std::string index at size() reads 0, so the doubled-quote test gives the same answer at the end of the text"
+   }
+  ]
+ },
+ "las14": {
+  "commit": "8d735838b19a5d5486e832e5f548d2d83617e13b",
+  "tests": [
+   "extra::Sq19InteropLas14Write",
+   "extra::Sq19InteropLas14ReadForeign",
+   "extra::Sq19InteropLas14Refusals"
+  ],
+  "killed": 59,
+  "survived": 1,
+  "compile_failed": 2,
+  "kill_rate": 0.9833,
+  "executed_lines": 190,
+  "survivors": [
+   {
+    "file": "dino8-kernel/src/las14.cpp",
+    "line": 205,
+    "original": "for (int k = 0; k < 3; ++k) {",
+    "mutated": "for (int k = 0; k < 4; ++k) {",
+    "equivalent": true,
+    "why": "writes scale[3] and offset[3], one past the end of the local arrays (undefined behaviour with no observable result in the file read)"
+   }
+  ]
+ }
+}
