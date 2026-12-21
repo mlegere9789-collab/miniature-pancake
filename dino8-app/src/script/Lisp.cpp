@@ -6,10 +6,13 @@
 #include <cstdio>
 #include <cstdint>
 #include <cstdlib>
+#include <ctime>
 #include <filesystem>
 #include <regex>
 #include <set>
 #include <system_error>
+#include <sys/stat.h>
+#include <sys/types.h>
 #ifndef _WIN32
 #include <sys/wait.h>
 #endif
@@ -141,7 +144,7 @@ bool Equal(const Value& a, const Value& b, double fuzz = 0) {
       return true;
     }
     case Value::T::Lambda: return a.f == b.f;
-    case Value::T::Vla: return a.s == b.s && a.i == b.i;
+    case Value::T::Vla: return a.s == b.s && a.i == b.i && a.sa == b.sa;
     case Value::T::File: return a.i == b.i;
     default: return false;
   }
@@ -1589,6 +1592,216 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
   };
 }
 
+
+// ---- safearrays (vlax-make-safearray and the vlax-safearray-* family) --------------------------------------------------
+// The element type codes are the COM VARTYPE numbers (the vlax-vb... constants of the language).
+struct VbConst { const char* name; long long code; };
+constexpr VbConst kVbConsts[] = {
+    {"vlax-vbempty", 0}, {"vlax-vbnull", 1}, {"vlax-vbinteger", 2}, {"vlax-vblong", 3}, {"vlax-vbsingle", 4}, {"vlax-vbdouble", 5},
+    {"vlax-vbcurrency", 6}, {"vlax-vbdate", 7}, {"vlax-vbstring", 8}, {"vlax-vbobject", 9}, {"vlax-vberror", 10}, {"vlax-vbboolean", 11},
+    {"vlax-vbvariant", 12}, {"vlax-vbdataobject", 13}, {"vlax-vbdecimal", 14}, {"vlax-vbbyte", 17}, {"vlax-vbarray", 8192}};
+constexpr size_t kMaxSafeElements = 1u << 18;
+constexpr size_t kMaxSafeDims = 16;
+
+bool SafeTypeKnown(long long vt) { return vt == 2 || vt == 3 || vt == 4 || vt == 5 || vt == 8 || vt == 9 || vt == 11 || vt == 12; }
+Value VlaFalse() { return Sym(":vlax-false"); }
+Value VlaTrue() { return Sym(":vlax-true"); }
+// The value a new element has: zero, 0.0, the empty string, :vlax-false, nil (an object, or an empty variant) by type.
+Value SafeInitial(long long vt) {
+  switch (vt) {
+    case 2: case 3: return Int(0);
+    case 4: case 5: return Real(0.0);
+    case 8: return Str("");
+    case 11: return VlaFalse();
+    default: return Nil();
+  }
+}
+// The element value a safearray of type vt stores for v; refuses a value of the wrong kind (or out of range for the integer types).
+Value SafeCoerce(const char* fn, long long vt, const Value& v) {
+  auto bad = [&]() { Fail(std::string("bad argument type for a safearray of type ") + std::to_string(vt) + ": " + Interp::Format(v, true) + " in " + fn); };
+  switch (vt) {
+    case 2: if (v.t != Value::T::Int || v.i < -32768 || v.i > 32767) bad(); return v;
+    case 3: if (v.t != Value::T::Int || v.i < -2147483648LL || v.i > 2147483647LL) bad(); return v;
+    case 4: if (!IsNum(v)) bad(); return Real(static_cast<double>(static_cast<float>(D(v))));
+    case 5: if (!IsNum(v)) bad(); return Real(D(v));
+    case 8: if (v.t != Value::T::Str) bad(); return v;
+    case 9: if (v.t != Value::T::Vla && v.t != Value::T::Nil) bad(); return v;
+    case 11: if (v.t != Value::T::Sym || (v.s != ":vlax-true" && v.s != ":vlax-false")) bad(); return v;
+    default: return v;   // a variant holds anything
+  }
+}
+SafeArray& NeedSafe(const char* fn, const Value& v) {
+  if (v.t != Value::T::Vla || !v.sa) Fail(std::string("bad argument type: safearray: ") + Interp::Format(v, true) + " in " + fn);
+  return *v.sa;
+}
+// The flat position of the element at idx (one index per dimension, each within its bounds).
+size_t SafeOffset(const char* fn, const SafeArray& s, const List& a, size_t first) {
+  if (a.size() - first != s.bounds.size()) Fail(std::string("wrong number of indexes for the safearray in ") + fn);
+  size_t off = 0;
+  for (size_t d = 0; d < s.bounds.size(); ++d) {
+    const long long ix = NeedInt(fn, a[first + d]);
+    if (ix < s.bounds[d].first || ix > s.bounds[d].second) Fail(std::string("safearray index out of bounds in ") + fn + ": " + std::to_string(ix));
+    off = off * static_cast<size_t>(s.bounds[d].second - s.bounds[d].first + 1) + static_cast<size_t>(ix - s.bounds[d].first);
+  }
+  return off;
+}
+Value SafeToList(const SafeArray& s, size_t dim, size_t off) {
+  const size_t n = static_cast<size_t>(s.bounds[dim].second - s.bounds[dim].first + 1);
+  size_t stride = 1;
+  for (size_t d = dim + 1; d < s.bounds.size(); ++d) stride *= static_cast<size_t>(s.bounds[d].second - s.bounds[d].first + 1);
+  List out;
+  for (size_t k = 0; k < n; ++k) out.push_back(dim + 1 == s.bounds.size() ? s.data[off + k] : SafeToList(s, dim + 1, off + k * stride));
+  return MakeList(out);
+}
+void SafeFill(const char* fn, SafeArray& s, size_t dim, size_t off, const Value& values) {
+  const size_t n = static_cast<size_t>(s.bounds[dim].second - s.bounds[dim].first + 1);
+  size_t stride = 1;
+  for (size_t d = dim + 1; d < s.bounds.size(); ++d) stride *= static_cast<size_t>(s.bounds[d].second - s.bounds[d].first + 1);
+  const List& items = NeedList(fn, values);
+  if (items.size() > n) Fail(std::string("too many values for a dimension of the safearray in ") + fn);
+  for (size_t k = 0; k < items.size(); ++k) {
+    if (dim + 1 == s.bounds.size()) s.data[off + k] = SafeCoerce(fn, s.vt, items[k]);
+    else SafeFill(fn, s, dim + 1, off + k * stride, items[k]);
+  }
+}
+
+void AddSafeArrays(std::map<std::string, BuiltinFn>& t) {
+  // (vlax-make-safearray type '(lbound . ubound) ...): an array of up to 16 dimensions, every element at its type's initial value.
+  t["vlax-make-safearray"] = [](Interp&, List& a) {
+    if (a.size() < 2) Fail("too few arguments to vlax-make-safearray");
+    const long long vt = NeedInt("vlax-make-safearray", a[0]);
+    if (!SafeTypeKnown(vt)) Fail("bad argument value: safearray element type " + std::to_string(vt) + " in vlax-make-safearray");
+    if (a.size() - 1 > kMaxSafeDims) Fail("too many dimensions for a safearray (at most 16) in vlax-make-safearray");
+    auto sa = std::make_shared<SafeArray>();
+    sa->vt = vt;
+    size_t total = 1;
+    for (size_t k = 1; k < a.size(); ++k) {
+      const Value& b = a[k];
+      if (!IsList(b) || !b.dotted || (*b.l)[0].t != Value::T::Int || (*b.l)[1].t != Value::T::Int)
+        Fail("bad argument type: (lower . upper) pair of integers: " + Interp::Format(b, true) + " in vlax-make-safearray");
+      const long long lo = (*b.l)[0].i, hi = (*b.l)[1].i;
+      if (hi < lo) Fail("bad argument value: the upper bound is below the lower bound in vlax-make-safearray");
+      const size_t n = static_cast<size_t>(hi - lo) + 1;
+      if (n > kMaxSafeElements || total * n > kMaxSafeElements) Fail("the safearray would be too large in vlax-make-safearray");
+      total *= n;
+      sa->bounds.emplace_back(lo, hi);
+    }
+    sa->data.assign(total, SafeInitial(vt));
+    Value v;
+    v.t = Value::T::Vla;
+    v.s = "safearray";
+    v.sa = sa;
+    return v;
+  };
+  // (vlax-safearray->list sa): the elements as a list, nested for several dimensions (the first dimension is the outer list).
+  t["vlax-safearray->list"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray->list", a, 1, 1);
+    return SafeToList(NeedSafe("vlax-safearray->list", a[0]), 0, 0);
+  };
+  // (vlax-safearray-fill sa values): stores the values (a list of lists for several dimensions) from the first element on; elements without a value keep theirs.
+  t["vlax-safearray-fill"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray-fill", a, 2, 2);
+    SafeFill("vlax-safearray-fill", NeedSafe("vlax-safearray-fill", a[0]), 0, 0, a[1]);
+    return a[0];
+  };
+  t["vlax-safearray-get-dim"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray-get-dim", a, 1, 1);
+    return Int(static_cast<long long>(NeedSafe("vlax-safearray-get-dim", a[0]).bounds.size()));
+  };
+  t["vlax-safearray-get-element"] = [](Interp&, List& a) {
+    if (a.size() < 2) Fail("too few arguments to vlax-safearray-get-element");
+    const SafeArray& s = NeedSafe("vlax-safearray-get-element", a[0]);
+    return s.data[SafeOffset("vlax-safearray-get-element", s, a, 1)];
+  };
+  t["vlax-safearray-put-element"] = [](Interp&, List& a) {
+    if (a.size() < 3) Fail("too few arguments to vlax-safearray-put-element");
+    SafeArray& s = NeedSafe("vlax-safearray-put-element", a[0]);
+    List idx(a.begin(), a.end() - 1);
+    const size_t off = SafeOffset("vlax-safearray-put-element", s, idx, 1);
+    s.data[off] = SafeCoerce("vlax-safearray-put-element", s.vt, a.back());
+    return s.data[off];
+  };
+  // (vlax-safearray-get-l-bound sa dim) / (... get-u-bound sa dim): the bound of dimension dim (numbered from 1).
+  t["vlax-safearray-get-l-bound"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray-get-l-bound", a, 2, 2);
+    const SafeArray& s = NeedSafe("vlax-safearray-get-l-bound", a[0]);
+    const long long d = NeedInt("vlax-safearray-get-l-bound", a[1]);
+    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail("bad argument value: no such dimension in vlax-safearray-get-l-bound");
+    return Int(s.bounds[static_cast<size_t>(d - 1)].first);
+  };
+  t["vlax-safearray-get-u-bound"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray-get-u-bound", a, 2, 2);
+    const SafeArray& s = NeedSafe("vlax-safearray-get-u-bound", a[0]);
+    const long long d = NeedInt("vlax-safearray-get-u-bound", a[1]);
+    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail("bad argument value: no such dimension in vlax-safearray-get-u-bound");
+    return Int(s.bounds[static_cast<size_t>(d - 1)].second);
+  };
+  t["vlax-safearray-type"] = [](Interp&, List& a) {
+    NeedArgs("vlax-safearray-type", a, 1, 1);
+    return Int(NeedSafe("vlax-safearray-type", a[0]).vt);
+  };
+}
+
+
+// ---- trans ------------------------------------------------------------------------------------------------------------
+// A coordinate frame: its origin and three orthonormal axes (the columns of the rotation), all in world coordinates.
+struct Frame { P3 o{0, 0, 0}; P3 x{1, 0, 0}, y{0, 1, 0}, z{0, 0, 1}; };
+P3 Cross3(const P3& a, const P3& b) { return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
+double Dot3(const P3& a, const P3& b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+P3 Unit3(const char* fn, const P3& a) {
+  const double n = std::sqrt(Dot3(a, a));
+  if (!(n > 0)) Fail(std::string("bad argument value: a zero extrusion vector in ") + fn);
+  return {a[0] / n, a[1] / n, a[2] / n};
+}
+// The object coordinate system of an extrusion direction n, by the arbitrary axis algorithm of the DXF reference: the X axis is Wy x n when n is close to the
+// world Z axis (both |nx| and |ny| below 1/64), else Wz x n; Y is n x X.
+Frame ArbitraryAxisFrame(const char* fn, const P3& extrusion) {
+  const P3 n = Unit3(fn, extrusion);
+  Frame f;
+  f.z = n;
+  const P3 ax = (std::fabs(n[0]) < 1.0 / 64 && std::fabs(n[1]) < 1.0 / 64) ? Cross3({0, 1, 0}, n) : Cross3({0, 0, 1}, n);
+  f.x = Unit3(fn, ax);
+  f.y = Cross3(n, f.x);
+  return f;
+}
+Frame FrameOf(Interp& in, const char* fn, const Value& code) {
+  if (code.t == Value::T::Int) {
+    if (code.i == 0) return Frame();
+    if (code.i == 1) {
+      Frame f;
+      if (in.host.ucs && in.host.ucs(f.o, f.x, f.y)) f.z = Cross3(f.x, f.y);
+      else f = Frame();
+      return f;
+    }
+    Fail(std::string("bad argument value: coordinate system ") + std::to_string(code.i) + " is not supported by " + fn + " (0 world, 1 user, or an extrusion vector)");
+  }
+  if (IsList(code) && code.l->size() == 3) return ArbitraryAxisFrame(fn, NeedP3(fn, code));
+  Fail(std::string("bad argument type: a coordinate system code (0, 1) or an extrusion vector in ") + fn + ": " + Interp::Format(code, true));
+}
+P3 ToWorld(const Frame& f, const P3& p, bool disp) {
+  P3 r{f.x[0] * p[0] + f.y[0] * p[1] + f.z[0] * p[2], f.x[1] * p[0] + f.y[1] * p[1] + f.z[1] * p[2], f.x[2] * p[0] + f.y[2] * p[1] + f.z[2] * p[2]};
+  if (!disp) for (int k = 0; k < 3; ++k) r[static_cast<size_t>(k)] += f.o[static_cast<size_t>(k)];
+  return r;
+}
+P3 FromWorld(const Frame& f, const P3& p, bool disp) {
+  P3 q = p;
+  if (!disp) for (size_t k = 0; k < 3; ++k) q[k] -= f.o[k];
+  return {Dot3(f.x, q), Dot3(f.y, q), Dot3(f.z, q)};
+}
+
+void AddTrans(std::map<std::string, BuiltinFn>& t) {
+  // (trans pt from to [disp]): the point (or, when disp is not nil, the displacement vector) pt given in system `from` expressed in system `to`; 0 is the world
+  // system, 1 the user system (the world system unless the host gives one), a list of three numbers the object system of that extrusion direction.
+  t["trans"] = [](Interp& in, List& a) {
+    NeedArgs("trans", a, 3, 4);
+    const P3 p = NeedP3("trans", a[0]);
+    const Frame from = FrameOf(in, "trans", a[1]);
+    const Frame to = FrameOf(in, "trans", a[2]);
+    const bool disp = a.size() == 4 && !IsNil(a[3]);
+    return Pt3Value(FromWorld(to, ToWorld(from, p, disp), disp));
+  };
+}
+
 }  // namespace
 
 // ---- builtins ---------------------------------------------------------------
@@ -1715,6 +1928,69 @@ struct Builtins {
     return Bool(std::filesystem::create_directory(p, ec) && !ec);
   }
 
+  // The pieces of a command line from the arguments of command / vl-cmdf: strings as they are, numbers as text, a point as "x,y[,z]", nil as "" (Enter).
+  // Every argument is checked before the host sees any of them, so a bad argument starts nothing.
+  static void RunCommandPieces(Interp& in, const char* fn, const List& a) {
+    if (!in.host.command) Fail(std::string(fn) + " is not available here");
+    if (a[0].t != Value::T::Str || a[0].s.empty()) Fail(std::string("the first argument of ") + fn + " must be a command name (a non-empty string)");
+    std::vector<std::string> parts;
+    for (const Value& v : a) {
+      if (v.t == Value::T::Str) parts.push_back(v.s);
+      else if (v.t == Value::T::Int) parts.push_back(std::to_string(v.i));
+      else if (v.t == Value::T::Real) { char b[64]; std::snprintf(b, sizeof b, "%.12g", v.r); parts.push_back(b); }
+      else if (IsList(v)) {
+        if (v.l->size() != 2 && v.l->size() != 3) Fail(std::string("invalid point list in ") + fn + ": a point has two or three coordinates");
+        std::string p;
+        for (size_t k = 0; k < v.l->size(); ++k) {
+          const Value& c = (*v.l)[k];
+          if (!IsNum(c)) Fail(std::string("bad argument type: point coordinates in ") + fn);
+          char b[64]; std::snprintf(b, sizeof b, "%.12g", D(c)); p += (k ? "," : "") + std::string(b);
+        }
+        parts.push_back(p);
+      } else if (IsNil(v)) {
+        parts.push_back("");
+      } else {
+        Fail(std::string("bad argument type in ") + fn + ": " + Interp::Format(v, true));
+      }
+    }
+    in.FlushOutput();
+    if (!in.host.command(parts)) Fail("command failed: " + parts[0]);
+  }
+
+  // The store key of a configuration path (see setcfg), "" for a path that is not valid.
+  static std::string CfgKey(const std::string& path) {
+    if (path.empty() || path.size() > 496) return std::string();
+    size_t parts = 0, start = 0;
+    for (;;) {
+      const size_t end = path.find('/', start);
+      const std::string part = path.substr(start, end == std::string::npos ? std::string::npos : end - start);
+      if (part.empty() || (parts == 0 && Upper(part) != "APPDATA")) return std::string();
+      ++parts;
+      if (end == std::string::npos) break;
+      start = end + 1;
+    }
+    return parts >= 3 ? Upper(path) : std::string();
+  }
+
+  // vlax-ldata-*: the dictionary a (dict) argument names, as a store key: a string is a named dictionary (names compare without regard to letter case), an entity
+  // name (an integer or an entity VLA object) is that object's own data.
+  static std::string LdataDict(const char* fn, const Value& v) {
+    if (v.t == Value::T::Str && !v.s.empty()) return "D:" + Upper(v.s);
+    if (v.t == Value::T::Int) return "E:" + std::to_string(v.i);
+    if (v.t == Value::T::Vla && v.s == "ent") return "E:" + std::to_string(v.i);
+    Fail(std::string("bad argument type: a dictionary name or an entity in ") + fn + ": " + Interp::Format(v, true));
+  }
+  // Data that can be saved with a drawing: numbers, strings, symbols and lists of them (dotted pairs too). Functions, objects, files and selection sets cannot.
+  static bool LdataStorable(const Value& v) {
+    switch (v.t) {
+      case Value::T::Nil: case Value::T::True: case Value::T::Int: case Value::T::Real: case Value::T::Str: case Value::T::Sym: return true;
+      case Value::T::List:
+        if (v.pickset) return false;
+        for (const Value& e : *v.l) if (!LdataStorable(e)) return false;
+        return true;
+      default: return false;
+    }
+  }
   // The key store (Interp::registry_): upper-cased paths with single backslashes. needs_root: the path must start with a HKEY_ root (vl-registry-*);
   // otherwise a path without one is taken below HKEY_CURRENT_USER (acet-reg-*). "" is returned for an empty path.
   static std::string RegKey(const std::string& raw, bool needs_root) {
@@ -1926,7 +2202,7 @@ struct Builtins {
         case Value::T::Str: return Sym("str");
         case Value::T::List: return Sym(a[0].pickset ? "pickset" : "list");
         case Value::T::Error: return Sym("vl-catch-all-apply-error");
-        case Value::T::Vla: return Sym("vla-object");
+        case Value::T::Vla: return Sym(a[0].sa ? "safearray" : "vla-object");
         case Value::T::File: return Sym("file");
         case Value::T::Lambda: return Sym("usubr");   // a function the program defined (defun / lambda)
         default: return Sym("subr");                  // a built-in function
@@ -2180,30 +2456,15 @@ struct Builtins {
     // the drawing
     t["command"] = [](Interp& in, List& a) {
       if (a.empty()) Fail("too few arguments to command");
-      if (!in.host.command) Fail("command is not available here");
-      std::vector<std::string> parts;
-      for (const Value& v : a) {
-        if (v.t == Value::T::Str) parts.push_back(v.s);
-        else if (v.t == Value::T::Int) parts.push_back(std::to_string(v.i));
-        else if (v.t == Value::T::Real) { char b[64]; std::snprintf(b, sizeof b, "%.12g", v.r); parts.push_back(b); }
-        else if (IsList(v)) {
-          std::string p;
-          for (size_t k = 0; k < v.l->size(); ++k) {
-            const Value& c = (*v.l)[k];
-            if (!IsNum(c)) Fail("bad argument type: point coordinates in command");
-            char b[64]; std::snprintf(b, sizeof b, "%.12g", D(c)); p += (k ? "," : "") + std::string(b);
-          }
-          parts.push_back(p);
-        } else if (IsNil(v)) {
-          parts.push_back("");
-        } else {
-          Fail("bad argument type in command: " + Interp::Format(v, true));
-        }
-      }
-      if (parts[0].empty()) Fail("the first argument of command must be a command name");
-      in.FlushOutput();
-      if (!in.host.command(parts)) Fail("command failed: " + parts[0]);
+      RunCommandPieces(in, "command", a);
       return Nil();
+    };
+    // (vl-cmdf arg ...): the arguments are all evaluated and checked before anything runs (a bad one means the command is not started at all); runs the
+    // command like (command ...) and returns T.
+    t["vl-cmdf"] = [](Interp& in, List& a) {
+      if (a.empty()) Fail("too few arguments to vl-cmdf");
+      RunCommandPieces(in, "vl-cmdf", a);
+      return True();
     };
     t["entlast"] = [](Interp& in, List&) {
       if (!in.host.last_entity) return Nil();
@@ -2570,7 +2831,6 @@ struct Builtins {
     };
     t["vlax-make-variant"] = [](Interp&, List& a) { NeedArgs("vlax-make-variant", a, 1, 2); return a[0]; };
     t["vlax-variant-value"] = [](Interp&, List& a) { NeedArgs("vlax-variant-value", a, 1, 1); return a[0]; };
-    t["vlax-safearray->list"] = [](Interp&, List& a) { NeedArgs("vlax-safearray->list", a, 1, 1); NeedList("vlax-safearray->list", a[0]); return a[0]; };
     // vlax-curve-*: the parameter is the NURBS parameter of the stored curve (a circle's is not the angle)
     t["vlax-curve-getstartparam"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-getStartParam", a, 1, 1); return Real(CurveOp(in, "vlax-curve-getStartParam", a[0], "startparam", {})[0]); };
     t["vlax-curve-getendparam"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-getEndParam", a, 1, 1); return Real(CurveOp(in, "vlax-curve-getEndParam", a[0], "endparam", {})[0]); };
@@ -3381,7 +3641,125 @@ struct Builtins {
       }
       return Nil();
     };
+    // (vlax-ldata-put dict key data [private]): stores the data under the key (a string, compared without regard to letter case) of the dictionary and returns the
+    // data; data that cannot be saved is refused. The private flag is accepted and changes nothing (there are no separate namespaces here).
+    t["vlax-ldata-put"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-ldata-put", a, 3, 4);
+      const std::string dict = LdataDict("vlax-ldata-put", a[0]);
+      const std::string& key = NeedStr("vlax-ldata-put", a[1]);
+      if (!LdataStorable(a[2])) Fail("bad argument type: data that can be saved with a drawing in vlax-ldata-put: " + Interp::Format(a[2], true));
+      auto& entries = in.ldata_[dict];
+      for (auto& e : entries) if (Upper(e.first) == Upper(key)) { e.second = a[2]; return a[2]; }
+      entries.emplace_back(key, a[2]);
+      return a[2];
+    };
+    // (vlax-ldata-get dict key [default [private]]): the data under the key, or the default (nil when omitted) when the dictionary or the key is not there.
+    t["vlax-ldata-get"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-ldata-get", a, 2, 4);
+      const std::string dict = LdataDict("vlax-ldata-get", a[0]);
+      const std::string& key = NeedStr("vlax-ldata-get", a[1]);
+      const auto it = in.ldata_.find(dict);
+      if (it != in.ldata_.end()) for (const auto& e : it->second) if (Upper(e.first) == Upper(key)) return e.second;
+      return a.size() >= 3 ? a[2] : Nil();
+    };
+    // (vlax-ldata-list dict [private]): the entries as a list of (key . data) pairs in the order they were first stored; nil when there are none.
+    t["vlax-ldata-list"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-ldata-list", a, 1, 2);
+      const std::string dict = LdataDict("vlax-ldata-list", a[0]);
+      List out;
+      const auto it = in.ldata_.find(dict);
+      if (it != in.ldata_.end()) {
+        for (const auto& e : it->second) {
+          const Value& d = e.second;
+          if ((IsList(d) && !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it
+            List l{Str(e.first)};
+            for (const Value& v : Items(d)) l.push_back(v);
+            out.push_back(MakeList(l));
+          } else {
+            out.push_back(Pair(Str(e.first), d));
+          }
+        }
+      }
+      return MakeList(out);
+    };
+    // (vlax-ldata-delete dict key [private]): removes the entry; T when there was one, nil when not.
+    t["vlax-ldata-delete"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-ldata-delete", a, 2, 3);
+      const std::string dict = LdataDict("vlax-ldata-delete", a[0]);
+      const std::string& key = NeedStr("vlax-ldata-delete", a[1]);
+      const auto it = in.ldata_.find(dict);
+      if (it == in.ldata_.end()) return Nil();
+      for (auto e = it->second.begin(); e != it->second.end(); ++e)
+        if (Upper(e->first) == Upper(key)) { it->second.erase(e); return True(); }
+      return Nil();
+    };
+    // (vlax-ldata-test data): T when the data can be saved with a drawing (see vlax-ldata-put).
+    t["vlax-ldata-test"] = [](Interp&, List& a) { NeedArgs("vlax-ldata-test", a, 1, 1); return Bool(LdataStorable(a[0])); };
+    // (exit) / (quit): abort the running program with the error "quit / exit abort" (an *error* function gets that text, vl-catch-all-apply catches it, at the
+    // top level the host reports it and the command prompt returns); the forms after the call never run.
+    t["exit"] = [](Interp&, List& a) -> Value { NeedArgs("exit", a, 0, 0); Fail("quit / exit abort"); };
+    t["quit"] = [](Interp&, List& a) -> Value { NeedArgs("quit", a, 0, 0); Fail("quit / exit abort"); };
+    // (setcfg path value) / (getcfg path): the configuration store of the interpreter. A path is AppData/application/section[/parameter...], 496 characters at most,
+    // no empty part, the first part AppData in any case; the value is a string. Paths compare without regard to case. setcfg returns the value, nil for a bad path;
+    // getcfg returns the string, nil for a bad path or one never set.
+    t["setcfg"] = [](Interp& in, List& a) {
+      NeedArgs("setcfg", a, 2, 2);
+      const std::string key = CfgKey(NeedStr("setcfg", a[0]));
+      const std::string& value = NeedStr("setcfg", a[1]);
+      if (key.empty()) return Nil();
+      in.cfg_[key] = value;
+      return a[1];
+    };
+    t["getcfg"] = [](Interp& in, List& a) {
+      NeedArgs("getcfg", a, 1, 1);
+      const std::string key = CfgKey(NeedStr("getcfg", a[0]));
+      const auto it = key.empty() ? in.cfg_.end() : in.cfg_.find(key);
+      return it == in.cfg_.end() ? Nil() : Str(it->second);
+    };
+    // (vl-registry-descendents key [val-names]): the names of the subkeys of key, or with val-names not nil the names of its named values (the default value has no
+    // name); both are the upper-case names this store keeps, sorted. nil when the key does not exist or has none.
+    t["vl-registry-descendents"] = [](Interp& in, List& a) {
+      NeedArgs("vl-registry-descendents", a, 1, 2);
+      const std::string key = RegKey(NeedStr("vl-registry-descendents", a[0]), true);
+      const auto self = in.registry_.find(key);
+      if (self == in.registry_.end()) return Nil();
+      List out;
+      if (a.size() == 2 && !IsNil(a[1])) {
+        for (const auto& kv : self->second) if (!kv.first.empty()) out.push_back(Str(kv.first));
+        return MakeList(out);
+      }
+      const std::string prefix = key + "\\";
+      std::set<std::string> subs;
+      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it)
+        subs.insert(it->first.substr(prefix.size(), it->first.find('\\', prefix.size()) - prefix.size()));
+      for (const std::string& n : subs) out.push_back(Str(n));
+      return MakeList(out);
+    };
+    // (vl-file-systime name): the local time of the last modification of the file as (year month weekday day hour minute second), the weekday counted from
+    // Monday = 1 to Sunday = 7; nil when the file does not exist.
+    t["vl-file-systime"] = [](Interp& in, List& a) {
+      NeedArgs("vl-file-systime", a, 1, 1);
+      const std::string path = in.ResolvePath(NeedStr("vl-file-systime", a[0]));
+#ifdef _WIN32
+      struct _stat64 st;
+      if (_stat64(path.c_str(), &st) != 0) return Nil();
+#else
+      struct stat st;
+      if (::stat(path.c_str(), &st) != 0) return Nil();
+#endif
+      const std::time_t when = static_cast<std::time_t>(st.st_mtime);
+      std::tm tmv{};
+#ifdef _WIN32
+      if (localtime_s(&tmv, &when) != 0) return Nil();
+#else
+      tzset();
+      if (!localtime_r(&when, &tmv)) return Nil();
+#endif
+      return MakeList({Int(tmv.tm_year + 1900), Int(tmv.tm_mon + 1), Int((tmv.tm_wday + 6) % 7 + 1), Int(tmv.tm_mday), Int(tmv.tm_hour), Int(tmv.tm_min), Int(tmv.tm_sec)});
+    };
     AddRw2(t);
+    AddSafeArrays(t);
+    AddTrans(t);
     return t;
   }
 };
@@ -3523,11 +3901,26 @@ Value Interp::Eval(const Value& v) {
       auto it = globals_.find(v.s);
       if (it != globals_.end()) return it->second;
       if (IsBuiltinName(v.s)) { Value f; f.t = Value::T::Subr; f.s = v.s; return f; }   // a built-in function evaluates to itself: (type +) is SUBR
+      for (const VbConst& c : kVbConsts) if (v.s == c.name) return Int(c.code);   // vlax-vbDouble and the other element type codes
+      if (v.s == ":vlax-true" || v.s == ":vlax-false") return v;                  // the two boolean constants evaluate to themselves
       return Nil();
     }
     case Value::T::List: return EvalList(v);
     default: return v;
   }
+}
+
+Value Interp::CallTraced(const std::string& name, const Func& f, List args) {
+  if (!traced_.count(name)) return CallUser(f, std::move(args));
+  const std::string indent(static_cast<size_t>(trace_depth_) * 2, ' ');
+  std::string call = "(" + Upper(name);
+  for (const Value& v : args) call += " " + Format(v, true);
+  Emit(indent + "Entering " + call + ")\n");
+  ++trace_depth_;
+  struct Depth { int& d; ~Depth() { --d; } } dd{trace_depth_};
+  const Value r = CallUser(f, std::move(args));
+  Emit(indent + "Result: " + Format(r, true) + "\n");
+  return r;
 }
 
 Value Interp::CallUser(const Func& f, List args) {
@@ -3564,7 +3957,7 @@ Value Interp::Apply(const Value& fn, List args) {
   if (IsList(fn) && !fn.l->empty() && (*fn.l)[0].t == Value::T::Sym && (*fn.l)[0].s == "lambda") return Apply(Eval(fn), std::move(args));
   if (fn.t == Value::T::Sym || fn.t == Value::T::Subr) {
     auto it = globals_.find(fn.s);
-    if (it != globals_.end() && it->second.t == Value::T::Lambda) return CallUser(*it->second.f, std::move(args));
+    if (it != globals_.end() && it->second.t == Value::T::Lambda) return CallTraced(fn.s, *it->second.f, std::move(args));
     auto b = Builtins::Table().find(fn.s);
     if (b != Builtins::Table().end()) return b->second(*this, args);
     if (fn.s.rfind("vla-", 0) == 0) return VlaDispatch(*this, fn.s, args);
@@ -3677,13 +4070,25 @@ Value Interp::EvalList(const Value& form) {
     if (items.size() < 3 || items[1].t != Value::T::Sym) Fail("defun needs a name and a parameter list");
     const std::string name = items[1].s;
     if (Builtins::Table().count(name) || name == "quote" || name == "setq" || name == "if" || name == "progn" || name == "and" || name == "or" ||
-        name == "cond" || name == "while" || name == "repeat" || name == "foreach" || name == "vlax-for" || name == "lambda" || name == "defun" || name == "defun-q" || name == "function")
+        name == "cond" || name == "while" || name == "repeat" || name == "foreach" || name == "vlax-for" || name == "lambda" || name == "defun" || name == "defun-q" || name == "function" ||
+        name == "trace" || name == "untrace")
       Fail("cannot redefine the built-in function " + Upper(name));
     Value lam = EvalList(MakeList([&] { List l{Sym("lambda")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));
     // The host may refuse a c: name (it would replace a built-in command): then nothing is defined.
     if (name.rfind("c:", 0) == 0 && host.on_define_command) host.on_define_command(name);
     globals_[name] = lam;
     return Sym(name);
+  }
+  // (trace name ...) / (untrace name ...): set / clear the trace flag of the named user functions (the names are not evaluated); the value is the last name, nil
+  // without a name. A traced function prints "Entering (NAME arg ...)" before and "Result: value" after each call, both indented two spaces per nested traced call.
+  if (n == "trace" || n == "untrace") {
+    Value last = Nil();
+    for (size_t k = 1; k < items.size(); ++k) {
+      if (items[k].t != Value::T::Sym) Fail("bad argument type: symbolp: " + Format(items[k], true));
+      if (n == "trace") traced_.insert(items[k].s); else traced_.erase(items[k].s);
+      last = items[k];
+    }
+    return last;
   }
   // ordinary call: a user function wins over nothing else (built-ins cannot be redefined)
   List args;
@@ -3692,7 +4097,7 @@ Value Interp::EvalList(const Value& form) {
   auto b = Builtins::Table().find(n);
   if (b != Builtins::Table().end()) return b->second(*this, args);
   auto g = globals_.find(n);
-  if (g != globals_.end() && g->second.t == Value::T::Lambda) return CallUser(*g->second.f, std::move(args));
+  if (g != globals_.end() && g->second.t == Value::T::Lambda) return CallTraced(n, *g->second.f, std::move(args));
   if (n.rfind("vla-", 0) == 0) return VlaDispatch(*this, n, args);
   Fail("no function definition: " + Upper(n));
 }
@@ -3727,6 +4132,7 @@ std::string Interp::Format(const Value& v, bool quote_strings) {
     case Value::T::Error: return "#<%catch-all-apply-error%>";
     case Value::T::File: return "#<file \"" + v.s + "\">";
     case Value::T::Vla: {
+      if (v.sa) return "#<safearray...>";
       if (v.s == "app") return "#<VLA-OBJECT IAcadApplication 0000000000000001>";
       if (v.s == "doc") return "#<VLA-OBJECT IAcadDocument 0000000000000002>";
       if (v.s == "ms") return "#<VLA-OBJECT IAcadModelSpace 0000000000000003>";
