@@ -1,0 +1,492 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq17Flow.cpp"
+ ],
+ "commit": "768bd67bdddb394f61df09577cf63ab02c1997d9",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 27,
+ "baseline": {
+  "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels": {
+   "seconds": 0.02,
+   "checks_ok": 100,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "mutated": "      if (c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "mutated": "      if (!c.In(1).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "mutated": "      if (std::isnan(col.r) || std::isnan(col.g) && std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number in channel 1 is flagged, no output",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "mutated": "      if (!(std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a))) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(float)#1}::operator()(float) const",
+   "original": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) * 255.0)); };",
+   "mutated": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) / 255.0)); };",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(float)#1}::operator()(float) const",
+   "original": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) * 255.0)); };",
+   "mutated": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 2.0) * 255.0)); };",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB above range [solved]: Alpha 255.000000 (got 510.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 72,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(ch(col.a)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 72,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(ch(col.a)));",
+   "mutated": "      c.Out(1, Value::Number(ch(col.a)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(ch(col.r)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Red 255.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(ch(col.r)));",
+   "mutated": "      c.Out(-1, Value::Number(ch(col.r)));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(2, Value::Number(ch(col.g)));",
+   "mutated": "      c.Out(1, Value::Number(ch(col.g)));",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Green 0.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(2, Value::Number(ch(col.g)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Green 0.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 75,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(3, Value::Number(ch(col.b)));",
+   "mutated": "      c.Out(4, Value::Number(ch(col.b)));",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Blue 0.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 75,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(3, Value::Number(ch(col.b)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Blue 0.000000 (got 0.000000)",
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq17Flow.cpp :: dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq17Flow.cpp :: dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(float)#1}::operator()(float) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 65.6,
+  "per_mutant_wall": 4.7,
+  "per_mutant_worker_mean": 4.7,
+  "build_mean": 4.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "mutated": "      if (c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "build_seconds": 4.01,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.04
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "mutated": "      if (!c.In(1).AsColour(col)) { c.Fail(\"The input is not a colour\"); return; }",
+   "build_seconds": 4.09,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "mutated": "      if (std::isnan(col.r) || std::isnan(col.g) && std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "build_seconds": 4.1,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a not-a-number in channel 1 is flagged, no output",
+   "test_seconds": 0.01,
+   "seconds": 4.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a)) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "mutated": "      if (!(std::isnan(col.r) || std::isnan(col.g) || std::isnan(col.b) || std::isnan(col.a))) { c.Fail(\"A channel of the colour is not a number\"); return; }",
+   "build_seconds": 5.03,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 5.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(float)#1}::operator()(float) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) * 255.0)); };",
+   "mutated": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) / 255.0)); };",
+   "build_seconds": 5.93,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 5.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const::{lambda(float)#1}::operator()(float) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 1.0) * 255.0)); };",
+   "mutated": "      auto ch = [](float f) { return static_cast<double>(std::lround(std::clamp(static_cast<double>(f), 0.0, 2.0) * 255.0)); };",
+   "build_seconds": 5.66,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB above range [solved]: Alpha 255.000000 (got 510.000000)",
+   "test_seconds": 0.03,
+   "seconds": 5.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 72,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(ch(col.a)));",
+   "mutated": "      ;",
+   "build_seconds": 5.15,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 72,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(ch(col.a)));",
+   "mutated": "      c.Out(1, Value::Number(ch(col.a)));",
+   "build_seconds": 4.93,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Alpha 255.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(1, Value::Number(ch(col.r)));",
+   "mutated": "      ;",
+   "build_seconds": 4.83,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Red 255.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Number(ch(col.r)));",
+   "mutated": "      c.Out(-1, Value::Number(ch(col.r)));",
+   "build_seconds": 4.88,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 4.92
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      c.Out(2, Value::Number(ch(col.g)));",
+   "mutated": "      c.Out(1, Value::Number(ch(col.g)));",
+   "build_seconds": 4.73,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Green 0.000000 (got 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 4.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(2, Value::Number(ch(col.g)));",
+   "mutated": "      ;",
+   "build_seconds": 4.04,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Green 0.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 75,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      c.Out(3, Value::Number(ch(col.b)));",
+   "mutated": "      c.Out(4, Value::Number(ch(col.b)));",
+   "build_seconds": 4.09,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Blue 0.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 75,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(3, Value::Number(ch(col.b)));",
+   "mutated": "      ;",
+   "build_seconds": 3.76,
+   "killed_by": "extra::Sq17FlowSplitArgbGivesTheWholeNumberChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Split ARGB red [solved]: Blue 0.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 3.78
+  }
+ ]
+}

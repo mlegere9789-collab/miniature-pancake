@@ -265,6 +265,39 @@ D8_EXTRA_TEST(Sq17SplDflowIcoSphere) {
     return w.first;
   };
   SaveReloadRow("Ico Sphere", build, verify, {{"Value", 0, N(2)}, {"Ico Sphere", 1, I(1)}}, {"Ico Sphere", 1, I(2)});
+  // Subdivisions 2 (typed): every triangle split in four and the new points pushed onto the sphere: V = 10 x 4 + 2 = 42, F = 20 x 4 = 80, E = 3F/2 = 120 (Euler 42 - 120 + 80 = 2), all 42 vertices
+  // at distance 2, the 12 icosahedron vertices (0,0,+-2) and so on are still vertices, and the volume lies between the icosahedron's and the sphere's 4/3 pi 8.
+  auto build2 = [](Graph& g, bool on) {
+    Node* rad = g.Add("Value", -300, 0);
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    if (on) {
+      Type(rad, 0, N(2));
+      Type(ico, 1, I(2));
+    }
+    Link(g, rad, 0, ico, 0);
+    return ico;
+  };
+  auto verify2 = [](const Node& n) {
+    Why w;
+    const Value m = Item(n, 0);
+    w.Is("the node gave no mesh", m.kind == Kind::Mesh && m.mesh);
+    if (m.kind == Kind::Mesh && m.mesh) {
+      w.Num("vertex count", m.mesh->VertexCount(), 42);
+      w.Num("face count", m.mesh->FaceCount(), 80);
+      w.Num("edge count", EdgeCount(*m.mesh), 120);
+      const ON_Mesh& r = m.mesh->raw();
+      double worst = 0;
+      for (int i = 0; i < r.VertexCount(); ++i) worst = std::max(worst, std::fabs(std::sqrt(static_cast<double>(r.m_V[i].x) * r.m_V[i].x + static_cast<double>(r.m_V[i].y) * r.m_V[i].y + static_cast<double>(r.m_V[i].z) * r.m_V[i].z) - 2.0));
+      w.Num("worst distance of a vertex from the radius 2", worst, 0, 1e-6);
+      w.Is("the pole (0,0,2) is a vertex", HasPoint(*m.mesh, 0, 0, 2, 1e-5));
+      w.Is("the pole (0,0,-2) is a vertex", HasPoint(*m.mesh, 0, 0, -2, 1e-5));
+      const double a = 4.0 * 2.0 / std::sqrt(10.0 + 2.0 * std::sqrt(5.0)), vol = MeshVolume(*m.mesh);
+      w.Is("the volume is above the icosahedron's", vol > 5.0 * (3.0 + std::sqrt(5.0)) * a * a * a / 12.0 + 1e-3);
+      w.Is("the volume is below the sphere's", vol < 4.0 / 3.0 * kPi * 8.0 - 1e-3);
+    }
+    return w.first;
+  };
+  SaveReloadRow("Ico Sphere (2 subdivisions)", build2, verify2, {{"Value", 0, N(2)}, {"Ico Sphere", 1, I(2)}}, {"Ico Sphere", 1, I(1)});
 }
 
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
