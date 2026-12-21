@@ -52,6 +52,21 @@ D8_EXTRA_TEST(Sq16FindMatchRules) {
   const std::string t4 = "caf\xC3\xA9 CAF\xC3\x89 cafe";
   d8test::Check(Is(t4, "cafe", 0, {{0, 5}, {6, 5}, {12, 4}}) && Is(t4, "cafe", 1, {{12, 4}}) && Is(t4, "cafe", 9, {{12, 4}}), "diacritics: cafe finds all three when ignored, only the plain one when they matter");
   d8test::Check(Is(t4, "caf\xC3\xA9", 0, {{0, 5}, {6, 5}, {12, 4}}) && Is(t4, "caf\xC3\xA9", 1, {{0, 5}, {6, 5}}) && Is(t4, "caf\xC3\xA9", 9, {{0, 5}}), "café finds all three when ignored, the two with accent, and with case only the lower one");
+  // Every letter of the Latin-1 supplement (U+00C0 to U+00FF), against the base letter of its canonical decomposition, written from the chart one row of 16 at a time ('-' for a character with no decomposition).
+  const char* base_of[4] = {"AAAAAA-CEEEEIIII", "-NOOOOO--UUUUY--", "aaaaaa-ceeeeiiii", "-nooooo--uuuuy-y"};
+  bool table_ok = true;
+  for (int cp = 0xC0; cp <= 0xFF; ++cp) {
+    const std::string ch = {static_cast<char>(0xC3), static_cast<char>(0x80 + (cp - 0xC0))};
+    const char b = base_of[(cp - 0xC0) / 16][(cp - 0xC0) % 16];
+    if (b != '-') {
+      table_ok = table_ok && Is(ch, std::string(1, b), 0, {{0, 2}}) && Is(ch, std::string(1, b), 1, {}) && Is("x" + ch, std::string(1, b), 0, {{1, 2}});
+    } else {
+      for (char l = 'a'; l <= 'z'; ++l) table_ok = table_ok && Is(ch, std::string(1, l), 0, {});
+    }
+  }
+  d8test::Check(table_ok, "all 64 Latin-1 supplement characters: an accented letter equals its base letter unless accents matter; the others (AE, ETH, multiply, O with stroke, THORN, sharp s and the rest) equal no letter");
+  d8test::Check(Is("fa\xC3\xA7" "ade FA\xC3\x87" "ADE", "facade", 0, {{0, 7}, {8, 7}}) && Is("fa\xC3\xA7" "ade", "facade", 1, {}) && Is("\xC3\x89", "\xC3\xA9", 1, {{0, 2}}) && Is("\xC3\x89", "\xC3\xA9", 9, {}) && Is("\xC3\x97", "\xC3\xB7", 0, {}),
+                "a cedilla, capital and small accented letters with the case rule, multiply is not divide");
   const std::string t5 = "cafe\xCC\x81";
   d8test::Check(Is(t5, "cafe", 0, {{0, 6}}) && Is(t5, "cafe", 1, {{0, 4}}), "a combining accent belongs to its letter when accents are ignored");
   const std::string t6 = "\xEF\xBC\xA6\xEF\xBD\x92\xEF\xBD\x8F\xEF\xBD\x8E\xEF\xBD\x94 front";
