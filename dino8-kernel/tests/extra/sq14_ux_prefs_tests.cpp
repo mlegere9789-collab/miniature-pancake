@@ -384,10 +384,21 @@ D8_EXTRA_TEST(Sq14UxHighContrastThemeLineWeightScale) {
   faint.SetColour(Surface::Dialog, "border", {0, 0, 0});   // the dialog background is black: border invisible
   const auto fs = faint.ContrastShortfalls(7.0, 3.0);
   d8test::Check(fs.size() == 1 && fs[0].surface == Surface::Dialog && fs[0].role == "border" && fs[0].required == 3.0 && std::fabs(fs[0].ratio - 1.0) < 1e-12, "control: an invisible dialog border (black on black, ratio 1) is the one reported shortfall, with its required 3");
+  // The theme's own luminance and contrast ratio agree with the formula written in this file, over a spread of colours (tolerance 1e-9).
+  const Rgb samples[] = {{0, 0, 0}, {255, 255, 255}, {10, 10, 10}, {10, 20, 10}, {255, 255, 0}, {0, 255, 255}, {128, 128, 128}, {118, 118, 118}, {200, 30, 90}, {5, 90, 250}, {250, 250, 250}, {10, 11, 12}};
+  bool agree = true;
+  for (const Rgb& a : samples) {
+    if (std::fabs(RelativeLuminance(a) - Lum(a)) > 1e-9) agree = false;
+    for (const Rgb& b : samples) if (std::fabs(ContrastRatio(a, b) - Ratio(a, b)) > 1e-9) agree = false;
+  }
+  d8test::Check(agree, "the theme's relative luminance and contrast ratio equal the WCAG 2 formula written in this file for 12 colours and all their pairs");
+  d8test::Check(hc.Name() == "high-contrast" && Theme::FromPreset(ThemePreset::Light).Name() == "light" && Theme::FromPreset(ThemePreset::Dark).Name() == "dark", "the presets are named high-contrast, light and dark");
+  Theme edit = hc;
+  d8test::Check(edit.SetColour(Surface::Panel, "text", {1, 2, 3}) && edit.Colours(Surface::Panel).text == Rgb{1, 2, 3} && !edit.SetColour(Surface::Panel, "shadow", {9, 9, 9}) && edit.Colours(Surface::Panel).text == Rgb{1, 2, 3}, "a colour of a surface can be set (the setting is reported) and a role that does not exist is refused");
   // The system asks for high contrast: follow-the-system picks it; an explicit choice does not.
-  d8test::Check(ChoosePreset(ThemeChoice::FollowSystem, false, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, true, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, false, false) == ThemePreset::Light && ChoosePreset(ThemeChoice::Dark, false, true) == ThemePreset::Dark && ChoosePreset(ThemeChoice::Light, true, true) == ThemePreset::Light, "following the system gives high contrast when the system asks for it (also when it prefers dark); light and dark are taken as chosen");
+  d8test::Check(ChoosePreset(ThemeChoice::FollowSystem, false, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, true, true) == ThemePreset::HighContrast && ChoosePreset(ThemeChoice::FollowSystem, false, false) == ThemePreset::Light && ChoosePreset(ThemeChoice::FollowSystem, true, false) == ThemePreset::Dark && ChoosePreset(ThemeChoice::Dark, false, true) == ThemePreset::Dark && ChoosePreset(ThemeChoice::Light, true, true) == ThemePreset::Light, "following the system gives high contrast when the system asks for it (also when it prefers dark); light and dark are taken as chosen");
   ThemePreset p = ThemePreset::Light;
-  d8test::Check(ParsePreset("High-Contrast", p) && p == ThemePreset::HighContrast && std::string(PresetName(ThemePreset::HighContrast)) == "high-contrast", "the preset is named high-contrast");
+  d8test::Check(ParsePreset("High-Contrast", p) && p == ThemePreset::HighContrast && ParsePreset(" LIGHT", p) && p == ThemePreset::Light && ParsePreset("Dark ", p) && p == ThemePreset::Dark && !ParsePreset("contrast", p) && p == ThemePreset::Dark && std::string(PresetName(ThemePreset::HighContrast)) == "high-contrast", "the preset is named high-contrast");
   // The line weight and the interface scale together set the thickness of the lines (the setting itself is pinned by Sq14UxLineWeightSetting).
   LineWeight lw;
   UiScale scale;

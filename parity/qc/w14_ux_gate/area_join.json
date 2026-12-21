@@ -10,13 +10,13 @@
  "files": [
   "dino8-kernel/src/ux_layout.cpp"
  ],
- "commit": "0418ca2d013c8714b3cef2abe1d4b7644c2c1ead",
+ "commit": "67fa4919f02cccb3c14b872d921bf3a1ac37a77c",
  "seed": "1",
  "executed_line_count": 17,
  "candidate_mutants": 55,
  "baseline": {
   "extra::Sq14UxAreaJoin": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 14,
    "status": "survived",
    "first_fail": null,
@@ -26,22 +26,13 @@
   }
  },
  "mutants_tried": 44,
- "killed": 38,
- "survived": 6,
+ "killed": 40,
+ "survived": 4,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.8636,
+ "kill_rate": 0.9091,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "  int ki = -1, ri = -1;",
-   "mutated": "  int ki = -0, ri = -1;",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
-  },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
    "line": 89,
@@ -59,15 +50,6 @@
    "mutated": "  int ki = -2, ri = -1;",
    "operator": "literal-int",
    "desc": "1 -> 2"
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "  int ki = -1, ri = -1;",
-   "mutated": "  int ki = -1, ri = -0;",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -98,7 +80,7 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -130,11 +112,47 @@
    "line": 89,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
    "original": "  int ki = -1, ri = -1;",
+   "mutated": "  int ki = -0, ri = -1;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "killed_by": "extra::Sq14UxAreaJoin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "original": "  int ki = -1, ri = -1;",
    "mutated": "  int ki = -1, ri = 1;",
    "operator": "unary-minus",
    "desc": "remove unary minus",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "killed_by": "extra::Sq14UxAreaJoin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "original": "  int ki = -1, ri = -1;",
+   "mutated": "  int ki = -1, ri = -0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "killed_by": "extra::Sq14UxAreaJoin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "original": "  int ki = -1, ri = -1;",
+   "mutated": "  int ki = 1, ri = -1;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -147,18 +165,6 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "killed_by": "extra::Sq14UxAreaJoin"
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "  int ki = -1, ri = -1;",
-   "mutated": "  int ki = 1, ri = -1;",
-   "operator": "unary-minus",
-   "desc": "remove unary minus",
-   "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -199,24 +205,24 @@
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 91,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "    if (areas_[i].id == keep) ki = static_cast<int>(i);",
-   "mutated": "    if (!(areas_[i].id == keep)) ki = static_cast<int>(i);",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "killed_by": "extra::Sq14UxAreaJoin"
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
    "line": 92,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
    "original": "    if (areas_[i].id == remove) ri = static_cast<int>(i);",
    "mutated": "    if (areas_[i].id != remove) ri = static_cast<int>(i);",
    "operator": "relational",
    "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "killed_by": "extra::Sq14UxAreaJoin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 91,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "original": "    if (areas_[i].id == keep) ki = static_cast<int>(i);",
+   "mutated": "    if (!(areas_[i].id == keep)) ki = static_cast<int>(i);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "killed_by": "extra::Sq14UxAreaJoin"
@@ -278,7 +284,7 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -430,18 +436,6 @@
    "line": 99,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
-   "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w != a.x)) {",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: two areas side by side join into one",
-   "killed_by": "extra::Sq14UxAreaJoin"
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 99,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x - a.w == b.x || b.x + b.w == a.x)) {",
    "operator": "arith",
    "desc": "+ -> -",
@@ -451,12 +445,12 @@
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 100,
+   "line": 99,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "    u = {std::min(a.x, b.x), a.y, a.w + b.w, a.h};",
-   "mutated": "    u = {std::min(a.x, b.x), a.y, a.w - b.w, a.h};",
-   "operator": "arith",
-   "desc": "+ -> -",
+   "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
+   "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w != a.x)) {",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
    "killed_by": "extra::Sq14UxAreaJoin"
@@ -475,14 +469,14 @@
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 102,
+   "line": 100,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "    return false;",
-   "mutated": "    return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
+   "original": "    u = {std::min(a.x, b.x), a.y, a.w + b.w, a.h};",
+   "mutated": "    u = {std::min(a.x, b.x), a.y, a.w - b.w, a.h};",
+   "operator": "arith",
+   "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: area 1 shares only part of a side with 2 and with 3 (widths 800 against 300 and 500): both joins are refused, in both orders, and nothing changes",
+   "first_failing_check": "FAILED: two areas side by side join into one",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -499,14 +493,14 @@
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 105,
+   "line": 102,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "original": "  areas_.erase(areas_.begin() + ri);",
-   "mutated": "  areas_.erase(areas_.begin() - ri);",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: area 1 shares only part of a side with 2 and with 3 (widths 800 against 300 and 500): both joins are refused, in both orders, and nothing changes",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -519,6 +513,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "killed_by": "extra::Sq14UxAreaJoin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 105,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "original": "  areas_.erase(areas_.begin() + ri);",
+   "mutated": "  areas_.erase(areas_.begin() - ri);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "killed_by": "extra::Sq14UxAreaJoin"
   },
   {
@@ -558,14 +564,14 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "literal-int": {
-   "killed": 3,
-   "survived": 4,
-   "compile_failed": 0
-  },
   "relational": {
    "killed": 10,
    "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 2,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -596,16 +602,16 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_layout.cpp :: dino8::kernel::ux::AreaLayout::Join(int, int)": {
-   "killed": 38,
-   "survived": 6,
+   "killed": 40,
+   "survived": 4,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 58.9,
-  "per_mutant_wall": 1.3,
-  "per_mutant_worker_mean": 2.7,
-  "build_mean": 2.6,
+  "wall_total": 61.8,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 2.8,
+  "build_mean": 2.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 2
@@ -622,13 +628,13 @@
    "desc": "false -> true",
    "original": "  if (keep == remove) return false;",
    "mutated": "  if (keep == remove) return true;",
-   "build_seconds": 2.37,
+   "build_seconds": 2.82,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
-   "test_seconds": 0.01,
-   "seconds": 2.4
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.02,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -638,28 +644,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (keep == remove) return false;",
    "mutated": "  if (!(keep == remove)) return false;",
-   "build_seconds": 2.7,
+   "build_seconds": 2.84,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.74
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "  int ki = -1, ri = -1;",
-   "mutated": "  int ki = -0, ri = -1;",
-   "build_seconds": 3.15,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 3.19
+   "test_seconds": 0.03,
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -669,13 +660,29 @@
    "desc": "== -> !=",
    "original": "  if (keep == remove) return false;",
    "mutated": "  if (keep != remove) return false;",
-   "build_seconds": 3.5,
+   "build_seconds": 2.48,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 3.54
+   "test_seconds": 0.04,
+   "seconds": 2.54
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  int ki = -1, ri = -1;",
+   "mutated": "  int ki = -0, ri = -1;",
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq14UxAreaJoin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.03,
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -685,13 +692,13 @@
    "desc": "remove unary minus",
    "original": "  int ki = -1, ri = -1;",
    "mutated": "  int ki = -1, ri = 1;",
-   "build_seconds": 2.34,
+   "build_seconds": 2.42,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
-   "test_seconds": 0.01,
-   "seconds": 2.38
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.02,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -701,27 +708,12 @@
    "desc": "1 -> 2",
    "original": "  int ki = -1, ri = -1;",
    "mutated": "  int ki = -1, ri = -2;",
-   "build_seconds": 2.36,
+   "build_seconds": 2.56,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 2.39
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 89,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "  int ki = -1, ri = -1;",
-   "mutated": "  int ki = -2, ri = -1;",
-   "build_seconds": 2.47,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.51
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -731,28 +723,28 @@
    "desc": "1 -> 0",
    "original": "  int ki = -1, ri = -1;",
    "mutated": "  int ki = -1, ri = -0;",
-   "build_seconds": 3.04,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 3.09
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 90,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "original": "  for (size_t i = 0; i < areas_.size(); ++i) {",
-   "mutated": "  for (size_t i = 0; i + 1 < areas_.size(); ++i) {",
-   "build_seconds": 2.38,
+   "build_seconds": 2.43,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.41
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.03,
+   "seconds": 2.48
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 89,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  int ki = -1, ri = -1;",
+   "mutated": "  int ki = -2, ri = -1;",
+   "build_seconds": 2.53,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -762,13 +754,29 @@
    "desc": "remove unary minus",
    "original": "  int ki = -1, ri = -1;",
    "mutated": "  int ki = 1, ri = -1;",
-   "build_seconds": 3.09,
+   "build_seconds": 3.12,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
-   "test_seconds": 0.01,
-   "seconds": 3.12
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.02,
+   "seconds": 3.17
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 90,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < areas_.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < areas_.size(); ++i) {",
+   "build_seconds": 2.26,
+   "killed_by": "extra::Sq14UxAreaJoin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "test_seconds": 0.04,
+   "seconds": 2.33
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -778,12 +786,12 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < areas_.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i <= areas_.size(); ++i) {",
-   "build_seconds": 2.38,
+   "build_seconds": 3.03,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.41
+   "test_seconds": 0.02,
+   "seconds": 3.07
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -793,13 +801,13 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < areas_.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < areas_.size(); ++i) {",
-   "build_seconds": 2.68,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.72
+   "test_seconds": 0.03,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -809,13 +817,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < areas_.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i > areas_.size(); ++i) {",
-   "build_seconds": 2.38,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.02,
-   "seconds": 2.42
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -825,29 +833,13 @@
    "desc": "== -> !=",
    "original": "    if (areas_[i].id == keep) ki = static_cast<int>(i);",
    "mutated": "    if (areas_[i].id != keep) ki = static_cast<int>(i);",
-   "build_seconds": 2.41,
+   "build_seconds": 3.17,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.46
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 91,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (areas_[i].id == keep) ki = static_cast<int>(i);",
-   "mutated": "    if (!(areas_[i].id == keep)) ki = static_cast<int>(i);",
-   "build_seconds": 2.81,
-   "killed_by": "extra::Sq14UxAreaJoin",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.85
+   "test_seconds": 0.03,
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -857,13 +849,29 @@
    "desc": "== -> !=",
    "original": "    if (areas_[i].id == remove) ri = static_cast<int>(i);",
    "mutated": "    if (areas_[i].id != remove) ri = static_cast<int>(i);",
-   "build_seconds": 2.52,
+   "build_seconds": 2.1,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.02,
-   "seconds": 2.56
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 91,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (areas_[i].id == keep) ki = static_cast<int>(i);",
+   "mutated": "    if (!(areas_[i].id == keep)) ki = static_cast<int>(i);",
+   "build_seconds": 3.12,
+   "killed_by": "extra::Sq14UxAreaJoin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "test_seconds": 0.02,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -873,13 +881,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (areas_[i].id == remove) ri = static_cast<int>(i);",
    "mutated": "    if (!(areas_[i].id == remove)) ri = static_cast<int>(i);",
-   "build_seconds": 2.46,
+   "build_seconds": 2.36,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.02,
-   "seconds": 2.5
+   "seconds": 2.4
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -889,13 +897,13 @@
    "desc": "0 -> 1",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (ki < 0 || ri < 1) return false;",
-   "build_seconds": 2.37,
+   "build_seconds": 3.09,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the other way round keeps id 2 and removes 1: the area is 800 x 600 from 0,0",
    "test_seconds": 0.02,
-   "seconds": 2.43
+   "seconds": 3.13
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -905,13 +913,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (!(ki < 0 || ri < 0)) return false;",
-   "build_seconds": 2.59,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.61
+   "test_seconds": 0.02,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -921,13 +929,13 @@
    "desc": "< -> >",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (ki < 0 || ri > 0) return false;",
-   "build_seconds": 2.84,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.86
+   "test_seconds": 0.02,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -937,13 +945,13 @@
    "desc": "false -> true",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (ki < 0 || ri < 0) return true;",
-   "build_seconds": 2.53,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: joining an area with itself or with an unknown id is refused",
-   "test_seconds": 0.01,
-   "seconds": 2.55
+   "first_failing_check": "FAILED: joining an area with itself or with an unknown id (also when the other one is a neighbour) is refused and changes nothing",
+   "test_seconds": 0.02,
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -953,12 +961,12 @@
    "desc": "|| -> &&",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (ki < 0 && ri < 0) return false;",
-   "build_seconds": 2.93,
+   "build_seconds": 2.27,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 2.97
+   "test_seconds": 0.02,
+   "seconds": 2.32
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -968,13 +976,13 @@
    "desc": "0 -> 1",
    "original": "  if (ki < 0 || ri < 0) return false;",
    "mutated": "  if (ki < 1 || ri < 0) return false;",
-   "build_seconds": 2.97,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.01,
-   "seconds": 2.99
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -984,13 +992,13 @@
    "desc": "== -> !=",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (a.x != b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
-   "build_seconds": 2.76,
+   "build_seconds": 2.51,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.82
+   "test_seconds": 0.02,
+   "seconds": 2.55
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1000,13 +1008,13 @@
    "desc": "|| -> &&",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y && b.y + b.h == a.y)) {",
-   "build_seconds": 2.68,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.71
+   "test_seconds": 0.02,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1016,13 +1024,13 @@
    "desc": "+ -> -",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (a.x == b.x && a.w == b.w && (a.y - a.h == b.y || b.y + b.h == a.y)) {",
-   "build_seconds": 2.55,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.58
+   "test_seconds": 0.02,
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1032,13 +1040,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (!(a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y))) {",
-   "build_seconds": 2.83,
+   "build_seconds": 2.69,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.87
+   "test_seconds": 0.03,
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1048,13 +1056,13 @@
    "desc": "== -> !=",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (a.x == b.x && a.w == b.w && (a.y + a.h != b.y || b.y + b.h == a.y)) {",
-   "build_seconds": 2.93,
+   "build_seconds": 2.74,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.96
+   "test_seconds": 0.02,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1064,13 +1072,13 @@
    "desc": "== -> !=",
    "original": "  if (a.x == b.x && a.w == b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
    "mutated": "  if (a.x == b.x && a.w != b.w && (a.y + a.h == b.y || b.y + b.h == a.y)) {",
-   "build_seconds": 2.48,
+   "build_seconds": 2.68,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.02,
-   "seconds": 2.51
+   "test_seconds": 0.03,
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1080,13 +1088,13 @@
    "desc": "delete statement",
    "original": "    u = {a.x, std::min(a.y, b.y), a.w, a.h + b.h};",
    "mutated": "    ;",
-   "build_seconds": 2.46,
+   "build_seconds": 2.85,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.02,
-   "seconds": 2.5
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1096,13 +1104,13 @@
    "desc": "+ -> -",
    "original": "    u = {a.x, std::min(a.y, b.y), a.w, a.h + b.h};",
    "mutated": "    u = {a.x, std::min(a.y, b.y), a.w, a.h - b.h};",
-   "build_seconds": 2.25,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.27
+   "test_seconds": 0.02,
+   "seconds": 2.78
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1112,13 +1120,13 @@
    "desc": "== -> !=",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (a.y != b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
-   "build_seconds": 2.49,
+   "build_seconds": 2.64,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 2.51
+   "test_seconds": 0.02,
+   "seconds": 2.69
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1128,13 +1136,13 @@
    "desc": "|| -> &&",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x && b.x + b.w == a.x)) {",
-   "build_seconds": 3.14,
+   "build_seconds": 2.67,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 3.18
+   "test_seconds": 0.02,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1144,29 +1152,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (!(a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x))) {",
-   "build_seconds": 2.63,
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 2.66
-  },
-  {
-   "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 99,
-   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
-   "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w != a.x)) {",
-   "build_seconds": 2.24,
-   "killed_by": "extra::Sq14UxAreaJoin",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 2.27
+   "test_seconds": 0.02,
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1176,29 +1168,29 @@
    "desc": "+ -> -",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x - a.w == b.x || b.x + b.w == a.x)) {",
-   "build_seconds": 2.56,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: areas 2 and 3 share a whole side (same y and height, touching): they join into 0,200 800 x 400",
-   "test_seconds": 0.01,
-   "seconds": 2.58
+   "test_seconds": 0.02,
+   "seconds": 2.83
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 100,
+   "line": 99,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    u = {std::min(a.x, b.x), a.y, a.w + b.w, a.h};",
-   "mutated": "    u = {std::min(a.x, b.x), a.y, a.w - b.w, a.h};",
-   "build_seconds": 2.53,
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
+   "mutated": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w != a.x)) {",
+   "build_seconds": 2.83,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 2.57
+   "test_seconds": 0.04,
+   "seconds": 2.88
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1208,29 +1200,29 @@
    "desc": "&& -> ||",
    "original": "  } else if (a.y == b.y && a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
    "mutated": "  } else if (a.y == b.y || a.h == b.h && (a.x + a.w == b.x || b.x + b.w == a.x)) {",
-   "build_seconds": 2.72,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: areas that only meet at a corner cannot be joined",
-   "test_seconds": 0.01,
-   "seconds": 2.75
+   "test_seconds": 0.03,
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 102,
+   "line": 100,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    return false;",
-   "mutated": "    return true;",
-   "build_seconds": 2.41,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    u = {std::min(a.x, b.x), a.y, a.w + b.w, a.h};",
+   "mutated": "    u = {std::min(a.x, b.x), a.y, a.w - b.w, a.h};",
+   "build_seconds": 3.64,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: area 1 shares only part of a side with 2 and with 3 (widths 800 against 300 and 500): both joins are refused, in both orders, and nothing changes",
-   "test_seconds": 0.01,
-   "seconds": 2.45
+   "first_failing_check": "FAILED: two areas side by side join into one",
+   "test_seconds": 0.03,
+   "seconds": 3.69
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1240,29 +1232,29 @@
    "desc": "delete statement",
    "original": "    u = {std::min(a.x, b.x), a.y, a.w + b.w, a.h};",
    "mutated": "    ;",
-   "build_seconds": 2.71,
+   "build_seconds": 3.14,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two areas side by side join into one",
-   "test_seconds": 0.01,
-   "seconds": 2.74
+   "test_seconds": 0.02,
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
-   "line": 105,
+   "line": 102,
    "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "  areas_.erase(areas_.begin() + ri);",
-   "mutated": "  areas_.erase(areas_.begin() - ri);",
-   "build_seconds": 2.11,
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 2.23,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.13
+   "tag": "check",
+   "first_failing_check": "FAILED: area 1 shares only part of a side with 2 and with 3 (widths 800 against 300 and 500): both joins are refused, in both orders, and nothing changes",
+   "test_seconds": 0.02,
+   "seconds": 2.27
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1272,13 +1264,29 @@
    "desc": "delete statement",
    "original": "  areas_[ki].r = u;",
    "mutated": "  ;",
-   "build_seconds": 2.91,
+   "build_seconds": 2.67,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.01,
-   "seconds": 2.94
+   "seconds": 2.71
+  },
+  {
+   "file": "dino8-kernel/src/ux_layout.cpp",
+   "line": 105,
+   "function": "dino8::kernel::ux::AreaLayout::Join(int, int)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  areas_.erase(areas_.begin() + ri);",
+   "mutated": "  areas_.erase(areas_.begin() - ri);",
+   "build_seconds": 2.08,
+   "killed_by": "extra::Sq14UxAreaJoin",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
+   "test_seconds": 0.02,
+   "seconds": 2.13
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1288,13 +1296,13 @@
    "desc": "delete statement",
    "original": "  areas_.erase(areas_.begin() + ri);",
    "mutated": "  ;",
-   "build_seconds": 2.47,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
-   "test_seconds": 0.01,
-   "seconds": 2.51
+   "test_seconds": 0.02,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/ux_layout.cpp",
@@ -1304,13 +1312,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 2.5,
+   "build_seconds": 3.22,
    "killed_by": "extra::Sq14UxAreaJoin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: joining the two stacked areas gives one area 800 x 600 that keeps the id 1",
    "test_seconds": 0.02,
-   "seconds": 2.54
+   "seconds": 3.29
   }
  ]
 }
