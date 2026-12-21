@@ -351,6 +351,10 @@ D8_EXTRA_TEST(Sq16UxPolarCoordinateEntry) {
   d8test::Check(NearP(PolarPoint("10<90", from, Vector3d(3, 0, 0), Vector3d(0, 5, 0)), 1, 12, 3) && NearP(PolarPoint("10<0", from, Vector3d(3, 0, 0), Vector3d(0, 5, 0)), 11, 2, 3), "axes of length 3 and 5 give the same points as unit axes");
   // A plane standing up: x along world z, y along world y.
   d8test::Check(NearP(PolarPoint("10<0", from, Vector3d(0, 0, 1), Vector3d(0, 1, 0)), 1, 2, 13) && NearP(PolarPoint("10<90", from, Vector3d(0, 0, 1), Vector3d(0, 1, 0)), 1, 12, 3), "in a plane with x along world z, 0 degrees goes up");
+  d8test::Check(NearP(PolarPoint("10<0", from, Vector3d(1, 0, 0), Vector3d(5e-10, 1, 0)), 11, 2, 3, 1e-8) && !PolarPoint("10<0", from, Vector3d(1, 0, 0), Vector3d(1.5e-9, 1, 0)) && !PolarPoint("10<0", from, Vector3d(1, 0, 0), Vector3d(1e-6, 1, 0)),
+                "axes whose unit directions have a dot product of 5e-10 count as at right angles, 1.5e-9 and 1e-6 do not");
+  d8test::Check(!PolarPoint("10<30", from, Vector3d(kInf, 0, 0), Vector3d(0, 1, 0)) && !PolarPoint("10<30", from, Vector3d(1, 0, 0), Vector3d(0, kNaN, 0)) && !PolarPoint("10<30", from, Vector3d(kNaN, 0, 0), Vector3d(0, 1, 0)) &&
+                    !PolarPoint("10<30", from, Vector3d(1, 0, 0), Vector3d(0, kInf, 0)), "axes with an infinite or non-numeric length give nothing");
   d8test::Check(!PolarPoint("10<30", from, Vector3d(1, 0, 0), Vector3d(1, 1, 0)) && !PolarPoint("10<30", from, Vector3d(0, 0, 0), Vector3d(0, 1, 0)) && !PolarPoint("10<30", from, Vector3d(1, 0, 0), Vector3d(0, 0, 0)) &&
                     !PolarPoint("10<30", from, Vector3d(1, 0, 0), Vector3d(1, 0, 0)), "axes that are not at right angles, or zero, or equal give nothing");
 }

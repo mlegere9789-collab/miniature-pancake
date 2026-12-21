@@ -114,6 +114,9 @@ D8_EXTRA_TEST(Sq16UxViewRoll) {
   d8test::Check(!RollView(Cam(Point3d(1, 1, 1), Point3d(1, 1, 1), Vector3d(0, 0, 1)), 10), "eye on the target: refused");
   d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 0)), 10), "zero up vector: refused");
   d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 5, 0)), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, -2, 0)), 10), "an up vector along the view (either way): refused");
+  // An up vector counts as along the view when its part at right angles to the view is smaller than 1e-9 of its length.
+  d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, -1e6, 1e-4)), 10) && RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, -1e6, 1e-2)), 10).has_value(),
+                "an up vector of length 1e6 whose level part is 1e-4 (below 1e-9 of its length) is along the view: refused; with a level part of 1e-2 it is accepted");
   d8test::Check(!RollView(base, kNaN) && !RollView(base, kInf) && !RollView(base, -kInf), "an angle that is not finite: refused");
   d8test::Check(!RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 0.0), 10) && !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, 180.0), 10) &&
                     !RollView(Cam(Point3d(0, -10, 0), Point3d(0, 0, 0), Vector3d(0, 0, 1), false, kNaN), 10), "a field of view of 0, 180 or not a number: refused");
@@ -338,6 +341,16 @@ D8_EXTRA_TEST(Sq16UxDisplayInkByBackground) {
     (white_wins ? white_ink : black_ink)++;
   }
   d8test::Check(spread && white_ink > 20 && black_ink > 20, "over 216 colours the ink is the one with the higher contrast ratio (both inks occur)");
+  // A finer spread (every 7th level of each channel, 37 x 37 x 37 colours) including many that lie close to the switch between the inks.
+  bool fine = true;
+  int close_calls = 0;
+  for (int r = 0; r < 256; r += 7) for (int g = 0; g < 256; g += 7) for (int b = 0; b < 256; b += 7) {
+    const Rgb bg{static_cast<std::uint8_t>(r), static_cast<std::uint8_t>(g), static_cast<std::uint8_t>(b)};
+    const double cw = RefContrast(bg, white), cb = RefContrast(bg, black);
+    if (std::fabs(cw - cb) < 0.002 * cb) ++close_calls;
+    fine = fine && (InkForBackground(bg) == Ink::White) == (cw > cb);
+  }
+  d8test::Check(fine && close_calls >= 5, "over 50653 colours, at least 5 of them within 0.2 percent of the switch, the ink is always the higher-contrast one");
 
   // The two elements follow the switch.
   const ElementColours configured{Rgb{10, 20, 30}, Rgb{40, 50, 60}};
