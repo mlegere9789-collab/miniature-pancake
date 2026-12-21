@@ -48,9 +48,10 @@ struct PeditStart {
 };
 inline PeditStart PeditConvertPrompt(const sv::Store& s, bool is_polyline) {
   PeditStart r;
-  if (is_polyline) return r;
-  r.ask = s.Num("PEDITACCEPT") == 0;
-  r.converts_silently = !r.ask;
+  if (!is_polyline) {
+    r.ask = s.Num("PEDITACCEPT") == 0;
+    r.converts_silently = !r.ask;
+  }
   return r;
 }
 

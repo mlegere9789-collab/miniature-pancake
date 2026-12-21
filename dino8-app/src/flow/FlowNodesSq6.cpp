@@ -210,15 +210,13 @@ void AddSets() {
       for (int p : pattern) if (p < 0 || p > 2) { c.Fail("The pattern names stream " + std::to_string(p) + "; only streams 0, 1 and 2 exist"); return; }
       const std::vector<Value>* streams[3] = {&c.List(1), &c.List(2), &c.List(3)};
       size_t used[3] = {0, 0, 0};
-      size_t remaining = 0;
-      std::set<int> named(pattern.begin(), pattern.end());
-      for (int s : named) remaining += streams[s]->size();
       std::vector<Value> out;
+      // Weaving ends after one whole turn of the pattern in which every stream the pattern names was already used up (idle counts the entries of the turn that took nothing).
       size_t idle = 0, k = 0;
-      while (remaining > 0 && idle < pattern.size()) {
+      while (idle < pattern.size()) {
         const int s = pattern[k % pattern.size()];
         ++k;
-        if (used[s] < streams[s]->size()) { out.push_back((*streams[s])[used[s]++]); --remaining; idle = 0; }
+        if (used[s] < streams[s]->size()) { out.push_back((*streams[s])[used[s]++]); idle = 0; }
         else ++idle;
       }
       c.OutList(0, out);
