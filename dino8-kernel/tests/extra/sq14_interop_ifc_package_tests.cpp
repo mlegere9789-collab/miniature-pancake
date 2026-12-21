@@ -85,6 +85,13 @@ D8_EXTRA_TEST(Sq14InteropIfcZipWriteDecoded) {
     names = names && w && o && nz.size() == 1 && nz[0].name == n;
   }
   d8test::Check(names, "ifcZIP: the entry gets the name asked for (any case of .ifc, spaces, dots, non ASCII)");
+  // The name ".ifc" alone is a valid entry name; "ifc" is not.
+  bool ok4 = false;
+  const std::string p4 = TempPath("dotifc.ifcZIP");
+  const bool w4 = WriteIfcZip(p4, step, ".ifc");
+  const std::vector<ZEntry> z4 = sq14b::ReadZip(sq14b::ReadBytes(p4), ok4);
+  d8test::Check(w4 && ok4 && z4.size() == 1 && z4[0].name == ".ifc" && !WriteIfcZip(TempPath("x.ifcZIP"), step, "ifc") && !WriteIfcZip(TempPath("x.ifcZIP"), step, "x.abfc") && !WriteIfcZip(TempPath("x.ifcZIP"), step, "x.jfc") && !WriteIfcZip(TempPath("x.ifcZIP"), step, "x.icc"),
+                "ifcZIP: the entry name .ifc is written, ifc and names that end in three of the four characters are refused");
   // Writing refusals.
   std::string e1, e2;
   const std::string rp = TempPath("refused.ifcZIP");
@@ -123,6 +130,15 @@ D8_EXTRA_TEST(Sq14InteropIfcReadForms) {
     forms = forms && ReadText(sq14b::BuildZip({E(n, step)}), text) && text == step;
   }
   d8test::Check(forms, "IFC read: the entry may end in .IFC or .Ifc and may lie in a folder");
+  // The shortest names: ".ifc" (an entry that is nothing but the extension) counts, "ifc" and "fc" do not; names that end in three of the four characters do not.
+  text.clear();
+  d8test::Check(ReadText(sq14b::BuildZip({E(".ifc", step)}), text) && text == step && ReadText(sq14b::BuildZip({E("a.IFC", step)}), text), "IFC read: an entry named .ifc, and one named a.IFC, are the .ifc file");
+  int wrongName = 0;
+  for (const char* n : {"ifc", "fc", "c", "x.abfc", "x.ifd", "x.jfc", "x.icc", "x.ifcc", "x.fic", "xifc", ".if", "x.ifc.bak", "ifc.txt"}) {
+    std::string t, m;
+    if (ReadText(sq14b::BuildZip({E(n, step)}), t, nullptr, &m) || m.empty()) ++wrongName;
+  }
+  d8test::Check(wrongName == 0, "IFC read: entries called ifc, fc, x.abfc, x.ifd, x.jfc, x.icc, x.ifcc, x.fic, xifc, .if, x.ifc.bak or ifc.txt are not .ifc files");
   // Other entries next to the .ifc are ignored; the .ifc may come second.
   text.clear();
   d8test::Check(ReadText(sq14b::BuildZip({E("readme.txt", "hello"), E("x.ifc", step), E("thumb.png", "png")}), text) && text == step, "IFC read: other entries of the archive are ignored");

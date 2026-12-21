@@ -113,6 +113,7 @@ std::vector<std::vector<std::string>> ParseCsv(const std::string& text, bool& ok
 
 struct Tag {
   int type = 0;
+  uint32_t offset = 0;  // where the value bytes are (the entry's own value field when they fit in 4 bytes)
   uint32_t count = 0;
   std::string bytes;  // the value bytes, as stored
 };
@@ -164,12 +165,14 @@ Tiff DecodeTiff(const std::string& b) {
     }
     const size_t total = static_cast<size_t>(sz->second) * g.count;
     size_t at = e + 8;
+    g.offset = static_cast<uint32_t>(at);
     if (total > 4) {
       at = Rd(b, e + 8, 4);
       if (at % 2 != 0 || at + total > b.size()) {
         t.why = "value offset";
         return t;
       }
+      g.offset = static_cast<uint32_t>(at);
     }
     g.bytes = b.substr(at, total);
     if (!t.order.empty() && tag <= t.order.back()) {
@@ -318,8 +321,13 @@ D8_EXTRA_TEST(Sq14InteropAnalysisGeoTiffDecoded) {
   d8test::Check(t.order == std::vector<int>({256, 257, 258, 259, 262, 273, 277, 278, 279, 339, 33550, 33922, 34735, 42113}), "GeoTIFF: the tags are the baseline set, SampleFormat, the three GeoTIFF tags and the GDAL no-data tag");
   d8test::Check(Word(t, 256) == 3 && Word(t, 257) == 2 && Word(t, 258) == 32 && Word(t, 259) == 1 && Word(t, 262) == 1 && Word(t, 277) == 1 && Word(t, 278) == 2 && Word(t, 279) == 24 && Word(t, 339) == 3,
                 "GeoTIFF: width 3, height 2, 32 bits, no compression, BlackIsZero, one sample, 2 rows per strip, 24 strip bytes, IEEE float samples");
-  d8test::Check(t.tags.at(256).type == 4 && t.tags.at(258).type == 3 && t.tags.at(273).type == 4 && t.tags.at(339).type == 3 && t.tags.at(33550).type == 12 && t.tags.at(33922).type == 12 && t.tags.at(34735).type == 3 && t.tags.at(42113).type == 2,
-                "GeoTIFF: the tag types are LONG for sizes and offsets, SHORT for bits and format, DOUBLE for the model tags, SHORT for the geokeys, ASCII for no-data");
+  const std::map<int, int> wantTypes = {{256, 4}, {257, 4}, {258, 3}, {259, 3}, {262, 3}, {273, 4}, {277, 3}, {278, 4}, {279, 4}, {339, 3}, {33550, 12}, {33922, 12}, {34735, 3}, {42113, 2}};
+  bool typesOk = t.tags.size() == wantTypes.size();
+  for (const auto& kv : wantTypes) typesOk = typesOk && t.tags.count(kv.first) == 1 && t.tags.at(kv.first).type == kv.second;
+  d8test::Check(typesOk, "GeoTIFF: the tag types are LONG for sizes and offsets (256, 257, 273, 278, 279), SHORT for bits, compression, photometric, samples, format and the geokeys, DOUBLE for the model tags, ASCII for no-data");
+  // The values of the three model tags lie one after the other in the file (3 + 6 doubles, then 16 shorts) without overlap, after the pixel strip.
+  d8test::Check(t.tags.at(33550).offset >= Word(t, 273) + 24 && t.tags.at(33550).offset + 24 <= t.tags.at(33922).offset && t.tags.at(33922).offset + 48 <= t.tags.at(34735).offset && t.tags.at(34735).offset + 32 <= bytes.size(),
+                "GeoTIFF: the values of ModelPixelScale (24 bytes), ModelTiepoint (48 bytes) and the geokeys (32 bytes) follow the strip one after the other without overlap");
   const uint32_t at = Word(t, 273);
   d8test::Check(at + 24 <= bytes.size() && at % 2 == 0, "GeoTIFF: the strip lies inside the file at an even offset");
   if (at + 24 <= bytes.size()) {

@@ -308,6 +308,7 @@ D8_EXTRA_TEST(Sq14InteropBcfExportRefusals) {
   add("date only", false, [](bcf::Topic& t) { t.creation_date = "2025-01-01"; });
   add("offset +05:30", true, [](bcf::Topic& t) { t.creation_date = "2025-01-01T00:00:00+05:30"; });
   add("offset -08:00 with fraction", true, [](bcf::Topic& t) { t.creation_date = "2025-12-31T00:00:00.123-08:00"; });
+  add("offset 14:30", false, [](bcf::Topic& t) { t.creation_date = "2025-01-01T00:00:00+14:30"; });
   add("offset hour 15", false, [](bcf::Topic& t) { t.creation_date = "2025-01-01T00:00:00+15:00"; });
   add("offset minute 60", false, [](bcf::Topic& t) { t.creation_date = "2025-01-01T00:00:00+05:60"; });
   add("offset without colon", false, [](bcf::Topic& t) { t.creation_date = "2025-01-01T00:00:00+0530"; });
@@ -399,6 +400,7 @@ D8_EXTRA_TEST(Sq14InteropBcfExportRefusals) {
                     !bcf::IsDateTime("202x-01-01T00:00:00Z") && !bcf::IsDateTime("2025-0x-01T00:00:00Z") && !bcf::IsDateTime("2025-01-0xT00:00:00Z") && !bcf::IsDateTime("2025-01-01T0x:00:00Z") && !bcf::IsDateTime("2025-01-01T00:0x:00Z") &&
                     !bcf::IsDateTime("2025-01-01T00:00:0xZ") && !bcf::IsDateTime("2025-01-01T00:00:0Z") && !bcf::IsDateTime("2025-01-01T00:00:00+05:3x") && !bcf::IsDateTime("2025-01-01T00:00:00+0x:30") && !bcf::IsDateTime("x025-01-01T00:00:00Z") &&
                     !bcf::IsDateTime("2025-x1-01T00:00:00Z") && !bcf::IsDateTime("2025-01-x1T00:00:00Z") && !bcf::IsDateTime("2025-01-01Tx0:00:00Z") && !bcf::IsDateTime("2025-01-01T00:x0:00Z") && !bcf::IsDateTime("2025-01-01T00:00:x0Z") &&
+                    !bcf::IsDateTime("2025-01-01T00:00:00+14:30") && !bcf::IsDateTime("2025-01-01T00:00:00-14:01") && bcf::IsDateTime("2025-01-01T00:00:00+13:59") && bcf::IsDateTime("2025-01-01T00:00:00-14:00") && !bcf::IsDateTime("2025-01-01T00:00:00+14:60") &&
                     bcf::IsDateTime("2025-01-01T00:00:00+14:00") && !bcf::IsDateTime("2025-01-01T00:00:00*14:00") && bcf::IsDateTime("2025-06-30T12:30:45-00:30"),
                 "BCF export: date and time shape and range");
 }

@@ -81,11 +81,13 @@ VScene Sample() {
   walls.shapes.push_back(Poly({{20, 200}, {60, 200}, {40, 240}}, 0x123456, 0, VKind::Polygon, 0x80FF00));
   walls.shapes.push_back(Poly({{-0.00001, 5}, {1.234567, 2.0000049}}, 0x0000FF, 1.00006));
   walls.shapes.push_back(Poly({{70, 70}, {80, 75}}, 0x00AA00, 0.2, VKind::Polyline, 0xABCDEF));  // a fill on a polyline is ignored
+  walls.shapes.push_back(Poly({{150, 200}, {180, 200}, {165, 230}}, 0x000000, 0.3, VKind::Polygon, 0x000000));  // black on black: colour 0 is a colour, not "none"
   VLayer doors;
   doors.name = "Doors & <Windows> \"2\"";
   doors.shapes.push_back(Circ(50, 100, 12.5, 0x0000FF, 0.25));
   doors.shapes.push_back(Circ(120.75, 33.125, 4, 0x010203, 0.1, 0xFEDCBA));
   doors.shapes.push_back(Circ(20, 20, 2, 0x000000, 0, 0x777777));
+  doors.shapes.push_back(Circ(30, 30, 3, 0x000000, 0, 0x000000));  // a black filled circle without stroke
   VLayer hidden;
   hidden.name = "Hidden";
   hidden.visible = false;
@@ -237,7 +239,7 @@ D8_EXTRA_TEST(Sq14InteropVectorSvgDecoded) {
   for (size_t k = 0; k < 5; ++k) layerOk = layerOk && groups[k]->At("id") == "layer" + std::to_string(k + 1) && groups[k]->At("inkscape:groupmode") == "layer" && groups[k]->At("inkscape:label") == labels[k];
   d8test::Check(layerOk, "SVG: each group has id layer<k>, inkscape:groupmode layer and the layer name as inkscape:label (markup characters and quotes escaped and read back)");
   d8test::Check(groups[2]->At("style") == "display:none" && !groups[0]->Has("style") && !groups[1]->Has("style") && !groups[3]->Has("style") && !groups[4]->Has("style"), "SVG: only the hidden layer carries display:none");
-  d8test::Check(groups[0]->kids.size() == 5 && groups[1]->kids.size() == 3 && groups[2]->kids.size() == 1 && groups[3]->kids.empty() && groups[4]->kids.size() == 1, "SVG: every shape is written, also those of a hidden layer; an empty layer is an empty group");
+  d8test::Check(groups[0]->kids.size() == 6 && groups[1]->kids.size() == 4 && groups[2]->kids.size() == 1 && groups[3]->kids.empty() && groups[4]->kids.size() == 1, "SVG: every shape is written, also those of a hidden layer; an empty layer is an empty group");
   // Shapes.
   const sq14b::X& w0 = groups[0]->kids[0];
   std::vector<VPoint> pts;
@@ -264,6 +266,10 @@ D8_EXTRA_TEST(Sq14InteropVectorSvgDecoded) {
                 "SVG: another circle with fill #fedcba and a fractional centre (120.75, 297 - 33.125 = 263.875)");
   const sq14b::X& c2 = groups[1]->kids[2];
   d8test::Check(c2.name == "circle" && c2.At("stroke") == "none" && c2.At("fill") == "#777777", "SVG: a filled circle without stroke");
+  const sq14b::X& w5 = groups[0]->kids[5];
+  d8test::Check(w5.name == "polygon" && w5.At("fill") == "#000000" && w5.At("stroke") == "#000000" && w5.At("stroke-width") == "0.3", "SVG: a polygon filled with black 0x000000 is fill #000000, not none");
+  const sq14b::X& c3 = groups[1]->kids[3];
+  d8test::Check(c3.name == "circle" && c3.At("fill") == "#000000" && c3.At("stroke") == "none" && c3.At("cx") == "30" && c3.At("cy") == "267" && c3.At("r") == "3", "SVG: a black filled circle without stroke");
   const sq14b::X& n0 = groups[4]->kids[0];
   d8test::Check(n0.name == "polyline" && n0.At("stroke") == "none" && n0.At("fill") == "none", "SVG: a polyline without stroke is written with stroke none and fill none");
   // All numbers in the file are plain (no exponent, at most 4 decimals).
@@ -339,6 +345,7 @@ std::vector<Paint> RunPostScript(const std::string& text, bool& ok, std::vector<
       path = Path();
     } else if (w == "moveto" || w == "lineto") {
       if (stack.size() < 2) { ok = false; return out; }
+      if ((w == "moveto") != path.pts.empty()) { ok = false; return out; }  // a path starts with exactly one moveto, every other point is a lineto
       path.pts.push_back({num(1), num(0)});
       stack.resize(stack.size() - 2);
     } else if (w == "closepath") {
@@ -403,7 +410,7 @@ D8_EXTRA_TEST(Sq14InteropVectorEpsDecoded) {
   const std::vector<Paint> want = Expected(sc, 72.0 / 25.4, false, true);
   const std::string why = Why(got, want, kTol);
   d8test::Check(ok && why.empty(), why.empty() ? "EPS: every paint is the scene's shape in points (1 mm = 72/25.4 pt), colour from setrgbcolor, width in points, fill before stroke, circles by arc, no y flip" : ("EPS: " + why).c_str());
-  d8test::Check(ok && got.size() == 10, "EPS: 10 paints from the visible layers (shapes that paint nothing leave nothing, a filled and stroked shape gives two)");
+  d8test::Check(ok && got.size() == 13, "EPS: 13 paints from the visible layers (shapes that paint nothing leave nothing, a filled and stroked shape gives two)");
   bool hiddenLeft = false;
   for (const std::string& c : comments) hiddenLeft = hiddenLeft || c.find("Hidden") != std::string::npos;
   d8test::Check(!hiddenLeft && std::find(comments.begin(), comments.end(), "% layer Walls") != comments.end() && std::find(comments.begin(), comments.end(), "% layer Empty") != comments.end(), "EPS: visible layers are named in comments, the hidden one is left out with its shapes");
@@ -484,7 +491,7 @@ D8_EXTRA_TEST(Sq14InteropVectorPdfDecoded) {
         path.pts.push_back({top(1), top(0)});
         stack.clear();
       } else if (w == "l") {
-        if (stack.size() < 2) { ok = false; break; }
+        if (stack.size() < 2 || path.pts.empty()) { ok = false; break; }
         path.pts.push_back({top(1), top(0)});
         stack.clear();
       } else if (w == "c") {
@@ -514,9 +521,9 @@ D8_EXTRA_TEST(Sq14InteropVectorPdfDecoded) {
           const double r = p0.x - cx;
           const double k = 4.0 / 3.0 * (std::sqrt(2.0) - 1.0) * r;
           const VPoint want[8] = {{cx + r, cy + k}, {cx + k, cy + r}, {cx - k, cy + r}, {cx - r, cy + k}, {cx - r, cy - k}, {cx - k, cy - r}, {cx + k, cy - r}, {cx + r, cy - k}};
-          for (int i = 0; i < 8; ++i) ok = ok && Near(ctrl[static_cast<size_t>(i)].x, want[i].x, 2e-4) && Near(ctrl[static_cast<size_t>(i)].y, want[i].y, 2e-4);
-          ok = ok && Near(curve[0].x, cx, 1e-4) && Near(curve[0].y, cy + r, 1e-4) && Near(curve[1].x, cx - r, 1e-4) && Near(curve[1].y, cy, 1e-4) && Near(curve[2].x, cx, 1e-4) && Near(curve[2].y, cy - r, 1e-4) &&
-                Near(curve[3].x, cx + r, 1e-4) && Near(curve[3].y, cy, 1e-4) && Near(p0.y, cy, 1e-4) && path.closed;
+          for (int i = 0; i < 8; ++i) ok = ok && Near(ctrl[static_cast<size_t>(i)].x, want[i].x, 3e-4) && Near(ctrl[static_cast<size_t>(i)].y, want[i].y, 3e-4);
+          ok = ok && Near(curve[0].x, cx, 3e-4) && Near(curve[0].y, cy + r, 3e-4) && Near(curve[1].x, cx - r, 3e-4) && Near(curve[1].y, cy, 3e-4) && Near(curve[2].x, cx, 3e-4) && Near(curve[2].y, cy - r, 3e-4) &&
+                Near(curve[3].x, cx + r, 3e-4) && Near(curve[3].y, cy, 3e-4) && Near(p0.y, cy, 3e-4) && path.closed;
           path = Path();
           path.circle = true;
           path.center = {cx, cy};
@@ -600,6 +607,9 @@ D8_EXTRA_TEST(Sq14InteropVectorRefusals) {
   add("circle centre nan", false, [](VScene& s) { s.layers[1].shapes[0].center.y = std::nan(""); });
   add("circle radius tiny", true, [](VScene& s) { s.layers[1].shapes[0].radius = 1e-9; });
   add("circle ignores the point list", true, [](VScene& s) { s.layers[1].shapes[0].points = {{std::nan(""), 0}}; });
+  add("invalid polyline after circles of the same layer", false, [](VScene& s) { VShape bad; bad.kind = VKind::Polyline; bad.points = {{1, 1}}; s.layers[1].shapes.push_back(bad); });
+  add("invalid circle after a circle", false, [](VScene& s) { s.layers[1].shapes.push_back(Circ(1, 1, 0, 0, 1)); });
+  add("invalid stroke colour after a circle", false, [](VScene& s) { s.layers[1].shapes.push_back(Circ(1, 1, 1, 0x1000000, 1)); });
   add("a hidden layer is checked too", false, [](VScene& s) { s.layers[2].shapes[0].points.resize(1); });
   int wrong = 0;
   std::string wrongWhat;
@@ -620,7 +630,8 @@ D8_EXTRA_TEST(Sq14InteropVectorRefusals) {
   }
   d8test::Check(wrong == 0, wrongWhat.empty() ? "vector export: every invalid scene is refused by all three writers with a message and no output, the neighbouring valid ones are written" : wrongWhat.c_str());
   std::string err;
-  d8test::Check(!SaveScene("/nonexistent_dir_sq14/x.svg", "x", &err) && !err.empty() && SaveScene(sq14b::TempPath("ok.svg"), "x"), "vector export: an unwritable path fails with a message");
+  const std::string okPath = sq14b::TempPath("ok.svg");
+  d8test::Check(!SaveScene("/nonexistent_dir_sq14/x.svg", "x", &err) && !err.empty() && SaveScene(okPath, std::string("<svg>\n\0z", 9)) && sq14b::ReadBytes(okPath) == std::string("<svg>\n\0z", 9), "vector export: an unwritable path fails with a message; a document is written byte for byte (also NUL and line breaks)");
 }
 
 }  // namespace

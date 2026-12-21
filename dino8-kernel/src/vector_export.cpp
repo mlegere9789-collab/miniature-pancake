@@ -134,11 +134,7 @@ bool SceneToEps(const VScene& s, std::string& out, std::string* error) {
         x += RgbOps(sh.fill, "setrgbcolor") + "\n";
         x += stroked ? "gsave fill grestore\n" : "fill\n";
       }
-      if (stroked) {
-        x += RgbOps(sh.stroke, "setrgbcolor") + "\n" + Num(sh.stroke_width * kPt) + " setlinewidth\nstroke\n";
-      } else if (!filled) {
-        x += "newpath\n";
-      }
+      if (stroked) x += RgbOps(sh.stroke, "setrgbcolor") + "\n" + Num(sh.stroke_width * kPt) + " setlinewidth\nstroke\n";
     }
   }
   x += "showpage\n%%EOF\n";

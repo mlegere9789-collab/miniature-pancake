@@ -467,7 +467,8 @@ bool IsDateTime(const std::string& s) {
   if (p == s.size()) return true;
   if (s[p] == 'Z') return p + 1 == s.size();
   if ((s[p] == '+' || s[p] == '-') && p + 6 == s.size() && AllDigits(s, p + 1, 2) && s[p + 3] == ':' && AllDigits(s, p + 4, 2)) {
-    return Num(s, p + 1, 2) <= 14 && Num(s, p + 4, 2) <= 59;
+    const int zh = Num(s, p + 1, 2), zm = Num(s, p + 4, 2);
+    return zh < 14 ? zm <= 59 : (zh == 14 && zm == 0);  // XML Schema: offsets from -14:00 to +14:00
   }
   return false;
 }
