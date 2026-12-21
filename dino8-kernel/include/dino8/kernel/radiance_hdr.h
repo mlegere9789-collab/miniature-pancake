@@ -29,6 +29,28 @@ struct HdrImage {
 void FloatToRgbe(float r, float g, float b, unsigned char out[4]);
 void RgbeToFloat(const unsigned char in[4], float out[3]);
 
+// Reading with options (DecodeRadianceHdr above is DecodeRadianceHdrEx with the default options and no report).
+//   any_orientation: the resolution line may be any of the eight forms "<s>Y <n> <s>X <m>" and "<s>X <m> <s>Y <n>" (s is + or -; the axis listed first
+//     changes slowest, i.e. one stored scanline runs along the second axis). "-Y" lists the rows from the top and "+Y" from the bottom; "+X" lists the
+//     pixels of a row from the left and "-X" from the right; an X-first form stores columns (scanline k is column k, running down for "-Y" and up for "+Y").
+//     The image is always delivered top row first, left to right (width = the X extent, height = the Y extent). Run-length scanlines have the length of the
+//     stored scanline. Axes named twice, a missing axis, a count that is not a positive decimal integer, a fifth token or a sign missing are refused.
+//   apply_exposure: every `EXPOSURE=v` header line is a factor that was applied to the stored values; the pixel values are divided by the product of all of
+//     them (floats, divided in double). A value that is not a positive finite number, text after the number or an empty value is refused when this is on.
+// The report gives the product of the EXPOSURE lines (1 when there are none or when one is invalid: exposure_valid is then false) and the orientation read.
+struct HdrReadOptions {
+  bool any_orientation = false;
+  bool apply_exposure = false;
+};
+struct HdrReadReport {
+  double exposure = 1.0;
+  bool exposure_valid = true;
+  bool y_major = true;
+  bool y_decreasing = true;
+  bool x_decreasing = false;
+};
+bool DecodeRadianceHdrEx(const std::string& bytes, HdrImage& out, const HdrReadOptions& options, HdrReadReport* report = nullptr, std::string* error = nullptr);
+
 bool EncodeRadianceHdr(const HdrImage& image, std::string& out, std::string* error = nullptr);
 bool DecodeRadianceHdr(const std::string& bytes, HdrImage& out, std::string* error = nullptr);
 Result SaveRadianceHdr(const std::string& path, const HdrImage& image, std::string* error = nullptr);

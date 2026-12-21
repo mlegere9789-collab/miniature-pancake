@@ -1,0 +1,628 @@
+{
+ "link": [
+  {
+   "name": "different roots accepted",
+   "result": "killed",
+   "old": "  if (h.root != t.root) return fail(\"the host file and the target are on different roots\");",
+   "new": ""
+  },
+  {
+   "name": "host file name kept as a folder",
+   "result": "killed",
+   "old": "  if (!h.parts.empty()) h.parts.pop_back();  // the folder of the host file\n  size_t common",
+   "new": "  size_t common"
+  },
+  {
+   "name": "blend prefix is one slash",
+   "result": "killed",
+   "old": "  out = \"//\" + rel;",
+   "new": "  out = \"/\" + rel;"
+  },
+  {
+   "name": "three slashes accepted as the prefix",
+   "result": "survived",
+   "old": "text[1] == '/' && text[2] != '/') {\n    return ResolveLinkPath",
+   "new": "text[1] == '/') {\n    return ResolveLinkPath"
+  },
+  {
+   "name": "repair ignores the shared parts",
+   "result": "killed",
+   "old": "static_cast<int>(cut.first - wanted.rbegin())",
+   "new": "0"
+  },
+  {
+   "name": "candidates not sorted",
+   "result": "killed",
+   "old": "  std::sort(top.begin(), top.end());\n",
+   "new": "  std::reverse(top.begin(), top.end());\n"
+  },
+  {
+   "name": "double dot at the root kept",
+   "result": "killed",
+   "old": "      } else if (p.root.empty()) {\n        p.parts.push_back(\"..\");",
+   "new": "      } else {\n        p.parts.push_back(\"..\");"
+  },
+  {
+   "name": "backslashes not read as separators",
+   "result": "killed",
+   "old": "  std::replace(s.begin(), s.end(), '\\\\', '/');",
+   "new": ""
+  },
+  {
+   "name": "existing target not looked at first",
+   "result": "killed",
+   "old": "  if (!current.empty() && fs::exists(current, ec)) {",
+   "new": "  if (false) {"
+  },
+  {
+   "name": "share roots not recognised",
+   "result": "killed",
+   "old": "  if (s.size() >= 3 && s[0] == '/' && s[1] == '/' && s[2] != '/') {",
+   "new": "  if (false) {"
+  },
+  {
+   "name": "drive letter compared with its case",
+   "result": "killed",
+   "old": "root = std::string(1, static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])))) + \":\";",
+   "new": "root = std::string(1, s[0]) + \":\";"
+  },
+  {
+   "name": "relative text of the target itself without dot",
+   "result": "killed",
+   "old": "  if (root.empty()) return body.empty() ? \".\" : body;",
+   "new": "  if (root.empty()) return body;"
+  }
+ ],
+ "point": [
+  {
+   "name": "colour scale ignored",
+   "result": "killed",
+   "old": "c[k] = static_cast<int>(std::floor(q * 255.0 / o.color_scale + 0.5));",
+   "new": "c[k] = static_cast<int>(std::floor(q + 0.5));"
+  },
+  {
+   "name": "colour rounds down",
+   "result": "killed",
+   "old": "std::floor(q * 255.0 / o.color_scale + 0.5)",
+   "new": "std::floor(q * 255.0 / o.color_scale)"
+  },
+  {
+   "name": "comments never skipped",
+   "result": "killed",
+   "old": "    if (o.skip_comments && IsStartComment(line)) continue;",
+   "new": ""
+  },
+  {
+   "name": "header lines not skipped",
+   "result": "killed",
+   "old": "size_t li = static_cast<size_t>(o.skip_lines);",
+   "new": "size_t li = 0;"
+  },
+  {
+   "name": "intensity read from the wrong column",
+   "result": "killed",
+   "old": "if (o.intensity >= 0) t.intensity.push_back(v[6]);",
+   "new": "if (o.intensity >= 0) t.intensity.push_back(v[0]);"
+  },
+  {
+   "name": "x and z swapped",
+   "result": "killed",
+   "old": "t.cloud.AppendPoint(Point3d(v[0], v[1], v[2]));\n    if (any_color)",
+   "new": "t.cloud.AppendPoint(Point3d(v[2], v[1], v[0]));\n    if (any_color)"
+  },
+  {
+   "name": "leica layout 4 read as colour",
+   "result": "killed",
+   "old": "if (layout == 4 || layout == 7) t.intensity.push_back(v[next++]);",
+   "new": "if (layout == 7) t.intensity.push_back(v[next++]);"
+  },
+  {
+   "name": "leica second scan not appended",
+   "result": "killed",
+   "old": "    ++t.scans;\n    const long long n",
+   "new": "    if (t.scans++ > 0) break;\n    const long long n"
+  },
+  {
+   "name": "leica colour accepted above 255",
+   "result": "killed",
+   "old": "if (w < 0 || w > 255 || w != std::floor(w))",
+   "new": "if (w < 0 || w != std::floor(w))"
+  },
+  {
+   "name": "extra columns need to parse",
+   "result": "killed",
+   "old": "    for (int i = 0; i < 7; ++i) {\n      if (cols[i] < 0) continue;\n      if (!ParseNumber(f[static_cast<size_t>(cols[i])], v[i]))",
+   "new": "    for (int i = 0; i < 7; ++i) {\n      if (cols[i] < 0 && i + 1 > 0) {}\n      if (cols[i] < 0) continue;\n      for (const std::string& ff : f) { double dd; if (!ParseNumber(ff, dd)) return fail(where + \"x\"); }\n      if (!ParseNumber(f[static_cast<size_t>(cols[i])], v[i]))"
+  },
+  {
+   "name": "plus sign refused",
+   "result": "killed",
+   "old": "  if (*b == '+') ++b;",
+   "new": ""
+  }
+ ],
+ "handles": [
+  {
+   "name": "dimstyle handle read from code 5",
+   "result": "killed",
+   "old": "int HandleCodeOf(const std::string& type) { return type == \"DIMSTYLE\" ? 105 : 5; }",
+   "new": "int HandleCodeOf(const std::string& type) { return 5; }"
+  },
+  {
+   "name": "seed equal to the greatest handle accepted",
+   "result": "killed",
+   "old": "  if (scan.seed <= scan.max_handle) return Fail",
+   "new": "  if (scan.seed < scan.max_handle) return Fail"
+  },
+  {
+   "name": "handles compared as text",
+   "result": "killed",
+   "old": "        if (!seen.insert(entry.value).second) scan.duplicates.push_back(g.value);",
+   "new": "        if (!seen.insert(std::hash<std::string>()(g.value)).second) scan.duplicates.push_back(g.value);"
+  },
+  {
+   "name": "new handle inserted at the end of the record",
+   "result": "killed",
+   "old": "      r.insert(r.begin() + 1, Group{5, FormatHandle(next)});",
+   "new": "      r.push_back(Group{5, FormatHandle(next)});"
+  },
+  {
+   "name": "seed left alone when behind",
+   "result": "killed",
+   "old": "  if (scan.seed_valid && scan.seed > next) next = scan.seed;",
+   "new": "  if (scan.seed_valid) next = scan.seed;"
+  },
+  {
+   "name": "new handles in lower case",
+   "result": "killed",
+   "old": "    s.insert(s.begin(), \"0123456789ABCDEF\"[value & 15]);",
+   "new": "    s.insert(s.begin(), \"0123456789abcdef\"[value & 15]);"
+  },
+  {
+   "name": "R12 allowed",
+   "result": "killed",
+   "old": "  if (file.version < \"AC1012\") return",
+   "new": "  if (file.version < \"AC1000\") return"
+  },
+  {
+   "name": "OBJECTS records also given handles",
+   "result": "killed",
+   "old": "    if (sec.name != \"BLOCKS\" && sec.name != \"ENTITIES\") continue;",
+   "new": "    if (sec.name != \"BLOCKS\" && sec.name != \"ENTITIES\" && sec.name != \"OBJECTS\") continue;"
+  },
+  {
+   "name": "handle 0 accepted",
+   "result": "killed",
+   "old": "  if (v == 0) return false;",
+   "new": ""
+  }
+ ],
+ "layers": [
+  {
+   "name": "layer names compared with case",
+   "result": "killed",
+   "old": "    if (c >= 'a' && c <= 'z') c = static_cast<char>(c - 'a' + 'A');",
+   "new": ""
+  },
+  {
+   "name": "defpoints removable",
+   "result": "killed",
+   "old": "    if (u == \"0\" || u == \"DEFPOINTS\") return",
+   "new": "    if (u == \"0\") return"
+  },
+  {
+   "name": "current layer removable",
+   "result": "killed",
+   "old": "      if (header->groups[i].code == 9 && header->groups[i].value == \"$CLAYER\"",
+   "new": "      if (false && header->groups[i].code == 9 && header->groups[i].value == \"$CLAYER\""
+  },
+  {
+   "name": "polyline vertices left behind",
+   "result": "killed",
+   "old": "      if (hit) {\n        ++removed;\n      } else {\n        for (size_t k = i; k <= end; ++k) out.push_back(in[k]);\n      }",
+   "new": "      if (hit) {\n        ++removed;\n        out.push_back(in[i + 1]);\n      } else {\n        for (size_t k = i; k <= end; ++k) out.push_back(in[k]);\n      }"
+  },
+  {
+   "name": "block layer not reset",
+   "result": "killed",
+   "old": "          if (g.code == 8 && gone.count(Upper(g.value))) g.value = \"0\";",
+   "new": ""
+  },
+  {
+   "name": "block entities untouched",
+   "result": "killed",
+   "old": "      Filter(body, gone, rep.block_entities_removed)",
+   "new": "      body"
+  },
+  {
+   "name": "table entry kept",
+   "result": "killed",
+   "old": "  layer_table->entries = kept;",
+   "new": "  (void)kept;"
+  },
+  {
+   "name": "polyline decided by its vertices",
+   "result": "killed",
+   "old": "    const bool hit = gone.count(Upper(LayerOf(r))) > 0;\n    if (IsComposite(r)) {",
+   "new": "    const bool hit = gone.count(Upper(LayerOf(r))) > 0;\n    if (IsComposite(r) && i + 1 < in.size()) { if (gone.count(Upper(LayerOf(in[i + 1]))) > 0) { size_t e2 = i; while (e2 + 1 < in.size() && in[e2].front().value != \"SEQEND\") ++e2; ++removed; i = e2; continue; } }\n    if (IsComposite(r)) {"
+  },
+  {
+   "name": "unknown layer ignored",
+   "result": "killed",
+   "old": "    if (!found.count(Upper(l))) return Fail(error, \"the layer \" + l + \" is not in the LAYER table\");",
+   "new": ""
+  }
+ ],
+ "sheet": [
+  {
+   "name": "read-only column applied",
+   "result": "killed",
+   "old": "      const bool is_edit = editable.count(head[c]) > 0;",
+   "new": "      const bool is_edit = editable.count(head[c]) > 0 || read_only.count(head[c]) > 0;"
+  },
+  {
+   "name": "empty cell overwrites",
+   "result": "killed",
+   "old": "      if (cellv.empty()) continue;",
+   "new": ""
+  },
+  {
+   "name": "keys compared without case",
+   "result": "killed",
+   "old": "  for (size_t e = 0; e < work.size(); ++e) index.emplace(work[e].key, e);",
+   "new": "  for (size_t e = 0; e < work.size(); ++e) { std::string k = work[e].key; for (char& ch : k) ch = static_cast<char>(std::tolower(ch)); index.emplace(k, e); }"
+  },
+  {
+   "name": "import not atomic",
+   "result": "killed",
+   "old": "  std::vector<SheetElement> work = elements;",
+   "new": "  std::vector<SheetElement>& work = elements;"
+  },
+  {
+   "name": "quotes not doubled",
+   "result": "killed",
+   "old": "    if (c == '\"') out += '\"';\n    out += c;",
+   "new": "    out += c;"
+  },
+  {
+   "name": "line break does not need quotes",
+   "result": "killed",
+   "old": "    if (c == ',' || c == '\"' || c == '\\r' || c == '\\n') return true;",
+   "new": "    if (c == ',' || c == '\"') return true;"
+  },
+  {
+   "name": "LF only row end on write",
+   "result": "killed",
+   "old": "  out += \"\\r\\n\";\n  for (const SheetElement& e : elements) {",
+   "new": "  out += \"\\n\";\n  for (const SheetElement& e : elements) {"
+  },
+  {
+   "name": "unknown columns not reported",
+   "result": "killed",
+   "old": "    if (!editable.count(head[c]) && !read_only.count(head[c])) rep.unknown_columns.push_back(head[c]);",
+   "new": ""
+  },
+  {
+   "name": "duplicate keys accepted",
+   "result": "killed",
+   "old": "    if (!keys_seen.insert(k).second) return Fail(error, \"the key '\" + k + \"' is in two rows\");",
+   "new": ""
+  },
+  {
+   "name": "byte order mark kept",
+   "result": "killed",
+   "old": "  if (text.compare(0, 3, \"\\xEF\\xBB\\xBF\") == 0) i = 3;",
+   "new": ""
+  }
+ ],
+ "ifcfilter": [
+  {
+   "name": "selected scope also needs visibility",
+   "result": "killed",
+   "old": "        case IfcExportScope::Selected: pass = f.selected.count({static_cast<int>(si), static_cast<int>(ei)}) > 0; break;",
+   "new": "        case IfcExportScope::Selected: pass = f.selected.count({static_cast<int>(si), static_cast<int>(ei)}) > 0 && e.visible; break;"
+  },
+  {
+   "name": "entire scope drops hidden",
+   "result": "killed",
+   "old": "        case IfcExportScope::Entire: break;",
+   "new": "        case IfcExportScope::Entire: pass = e.visible; break;"
+  },
+  {
+   "name": "not-stated counts unset as false",
+   "result": "killed",
+   "old": "case IfcStructuralFilter::NotLoadBearing: pass = e.load_bearing.has_value() && !*e.load_bearing; break;",
+   "new": "case IfcStructuralFilter::NotLoadBearing: pass = !e.load_bearing.has_value() || !*e.load_bearing; break;"
+  },
+  {
+   "name": "class filter by kind not by written class",
+   "result": "killed",
+   "old": "  if (pass && !classes.empty()) pass = classes.count(Lower(IfcEffectiveClass(e, model.schema))) > 0;",
+   "new": "  if (pass && !classes.empty()) pass = classes.count(Lower(IfcEffectiveClass(IfcElementSpec{e.kind}, model.schema))) > 0;"
+  },
+  {
+   "name": "visible_only not set",
+   "result": "killed",
+   "old": "  out.visible_only = true;",
+   "new": ""
+  },
+  {
+   "name": "class filter case sensitive",
+   "result": "killed",
+   "old": "  for (const std::string& c : f.classes) classes.insert(Lower(c));",
+   "new": "  for (const std::string& c : f.classes) classes.insert(c);"
+  },
+  {
+   "name": "override valid in every schema",
+   "result": "killed",
+   "old": "  if (!e.ifc_class.empty() && IfcClassOverrideSupported(e.ifc_class, schema)) {",
+   "new": "  if (!e.ifc_class.empty() && IfcClassOverrideSupported(e.ifc_class, IfcSchema::Ifc4)) {"
+  },
+  {
+   "name": "filters ORed",
+   "result": "killed",
+   "old": "      if (pass) {\n        switch (f.structural) {",
+   "new": "      if (true) {\n        switch (f.structural) {"
+  }
+ ],
+ "classmap": [
+  {
+   "name": "type entry ignored",
+   "result": "killed",
+   "old": "      const auto it = map.entries.find(c + \".\" + type);",
+   "new": "      const auto it = map.entries.find(c + \".\" + std::string(\"~\"));"
+  },
+  {
+   "name": "supertype step missing",
+   "result": "killed",
+   "old": "  if (!super.empty()) classes.push_back(Lower(super));",
+   "new": ""
+  },
+  {
+   "name": "supertype tried before the class itself",
+   "result": "killed",
+   "old": "  std::vector<std::string> classes = {cls};\n  const std::string super = IfcSupertypeOf(ifc_class);\n  if (!super.empty()) classes.push_back(Lower(super));",
+   "new": "  std::vector<std::string> classes;\n  const std::string super = IfcSupertypeOf(ifc_class);\n  if (!super.empty()) classes.push_back(Lower(super));\n  classes.push_back(cls);"
+  },
+  {
+   "name": "duplicate keys accepted",
+   "result": "killed",
+   "old": "    if (m.entries.count(k)) return fail(\"the key \" + key + \" appears twice\");",
+   "new": ""
+  },
+  {
+   "name": "mapped flag always true",
+   "result": "killed",
+   "old": "  if (mapped) *mapped = false;\n  return map.fallback;",
+   "new": "  return map.fallback;"
+  },
+  {
+   "name": "default line ignored",
+   "result": "killed",
+   "old": "      m.fallback = cat;",
+   "new": ""
+  },
+  {
+   "name": "opening subtype missing",
+   "result": "killed",
+   "old": "{\"ifcopeningstandardcase\", \"IfcOpeningElement\"}",
+   "new": "{\"ifcopeningstandardcase\", \"IfcOpening\"}"
+  },
+  {
+   "name": "comments not skipped",
+   "result": "killed",
+   "old": "    if (t.empty() || t[0] == '#') continue;",
+   "new": "    if (t.empty()) continue;"
+  }
+ ],
+ "hdr": [
+  {
+   "name": "exposure multiplied instead of divided",
+   "result": "killed",
+   "old": "        px[0] = static_cast<float>(px[0] / exposure);\n        px[1] = static_cast<float>(px[1] / exposure);\n        px[2] = static_cast<float>(px[2] / exposure);",
+   "new": "        px[0] = static_cast<float>(px[0] * exposure);\n        px[1] = static_cast<float>(px[1] * exposure);\n        px[2] = static_cast<float>(px[2] * exposure);"
+  },
+  {
+   "name": "exposure lines replace each other",
+   "result": "killed",
+   "old": "        exposure *= v;",
+   "new": "        exposure = v;"
+  },
+  {
+   "name": "plus Y not flipped",
+   "result": "killed",
+   "old": "        row = y_decr ? y : h - 1 - y;",
+   "new": "        row = y;"
+  },
+  {
+   "name": "minus X not mirrored",
+   "result": "killed",
+   "old": "        col = x_decr ? w - 1 - j : j;",
+   "new": "        col = j;"
+  },
+  {
+   "name": "column-wise plus X reversed",
+   "result": "killed",
+   "old": "        col = x_decr ? w - 1 - y : y;",
+   "new": "        col = x_decr ? y : w - 1 - y;"
+  },
+  {
+   "name": "column-wise rows not flipped",
+   "result": "killed",
+   "old": "        row = y_decr ? j : h - 1 - j;",
+   "new": "        row = j;"
+  },
+  {
+   "name": "exposure applied without being asked",
+   "result": "killed",
+   "old": "      if (options.apply_exposure) {\n        px[0]",
+   "new": "      if (true) {\n        px[0]"
+  },
+  {
+   "name": "scanline length is the image width",
+   "result": "killed",
+   "old": "  const int scan_len = y_major ? w : h;",
+   "new": "  const int scan_len = w;"
+  },
+  {
+   "name": "invalid exposure accepted",
+   "result": "killed",
+   "old": "  if (options.apply_exposure && exposure_bad) return Fail",
+   "new": "  if (false) return Fail"
+  },
+  {
+   "name": "any orientation always on",
+   "result": "killed",
+   "old": "  if (!options.any_orientation) {",
+   "new": "  if (false) {"
+  }
+ ],
+ "update": [
+  {
+   "name": "locked elements updated",
+   "result": "killed",
+   "old": "    if (el.locked) {",
+   "new": "    if (false) {"
+  },
+  {
+   "name": "properties matched without the set name",
+   "result": "killed",
+   "old": "props[set_name + \"/\" + IfcDecodeStepString(p->second.args[0])]",
+   "new": "props[IfcDecodeStepString(p->second.args[0])]"
+  },
+  {
+   "name": "project-only elements counted as matched",
+   "result": "killed",
+   "old": "    seen.insert(kv.first);\n    ++rep.matched;",
+   "new": "    seen.insert(kv.first);\n    ++rep.matched; ++rep.matched;"
+  },
+  {
+   "name": "GlobalIds compared without case",
+   "result": "killed",
+   "old": "  for (size_t i = 0; i < project.size(); ++i) in_project.emplace(project[i].global_id, i);",
+   "new": "  for (size_t i = 0; i < project.size(); ++i) { std::string k = project[i].global_id; for (char& ch : k) ch = static_cast<char>(std::tolower(ch)); in_project.emplace(k, i); }\n  for (auto& kv : by_guid) { (void)kv; }"
+  },
+  {
+   "name": "unset name overwrites the name",
+   "result": "killed",
+   "old": "    if (kv.second.has_name && el.name != kv.second.name) {",
+   "new": "    if (el.name != kv.second.name) {"
+  },
+  {
+   "name": "classification of another system replaced",
+   "result": "killed",
+   "old": "        if (have.system != c.system) continue;",
+   "new": "        if (false) continue;"
+  },
+  {
+   "name": "booleans as .T. text",
+   "result": "killed",
+   "old": "if (type == \"IFCBOOLEAN\" || type == \"IFCLOGICAL\") return inner == \".T.\" ? \"true\" : (inner == \".F.\" ? \"false\" : \"unknown\");",
+   "new": "if (type == \"IFCBOOLEAN\" || type == \"IFCLOGICAL\") return inner;"
+  },
+  {
+   "name": "doubled quote not decoded",
+   "result": "killed",
+   "old": "    if (s[i] == '\\'' && i + 1 < s.size() && s[i + 1] == '\\'') {\n      out += '\\'';",
+   "new": "    if (false) {\n      out += '\\'';"
+  },
+  {
+   "name": "X2 units not decoded",
+   "result": "killed",
+   "old": "    } else if (s.compare(i, 4, \"\\\\X2\\\\\") == 0) {",
+   "new": "    } else if (false) {"
+  },
+  {
+   "name": "quantities read as properties",
+   "result": "killed",
+   "old": "if (e.name.compare(0, 6, \"IFCREL\") == 0 || e.name == \"IFCPROPERTYSET\" || e.name == \"IFCELEMENTQUANTITY\") continue;",
+   "new": "if (e.name.compare(0, 6, \"IFCREL\") == 0 || e.name == \"IFCPROPERTYSET\") continue;"
+  },
+  {
+   "name": "geometry map cleared",
+   "result": "killed",
+   "old": "    bool changed = false;\n    if (kv.second.has_name",
+   "new": "    el.other.clear();\n    bool changed = false;\n    if (kv.second.has_name"
+  },
+  {
+   "name": "names compared without the lock",
+   "result": "killed",
+   "old": "    ++rep.matched;\n    UpdElement& el = work[it->second];\n    if (el.locked) {",
+   "new": "    ++rep.matched;\n    UpdElement& el = work[it->second];\n    if (el.locked && false) {"
+  }
+ ],
+ "las14": [
+  {
+   "name": "colour not multiplied by 257",
+   "result": "killed",
+   "old": "static_cast<uint16_t>(col.Red() * 257), static_cast<uint16_t>(col.Green() * 257), static_cast<uint16_t>(col.Blue() * 257)",
+   "new": "static_cast<uint16_t>(col.Red()), static_cast<uint16_t>(col.Green()), static_cast<uint16_t>(col.Blue())"
+  },
+  {
+   "name": "return nibbles swapped",
+   "result": "killed",
+   "old": "r[14] = static_cast<unsigned char>((rn & 15u) | ((nr & 15u) << 4));",
+   "new": "r[14] = static_cast<unsigned char>((nr & 15u) | ((rn & 15u) << 4));"
+  },
+  {
+   "name": "legacy count written",
+   "result": "killed",
+   "old": "  PutU64(b, 247, count);",
+   "new": "  PutU64(b, 247, count);\n  PutU32(b, 107, static_cast<uint32_t>(count));"
+  },
+  {
+   "name": "format 7 for every cloud",
+   "result": "killed",
+   "old": "  const int fmt = colors ? 7 : 6;",
+   "new": "  const int fmt = 7;"
+  },
+  {
+   "name": "offset is the maximum",
+   "result": "killed",
+   "old": "    PutF64(b, 155 + 8 * static_cast<size_t>(k), lo[k]);",
+   "new": "    PutF64(b, 155 + 8 * static_cast<size_t>(k), hi[k]);"
+  },
+  {
+   "name": "truncation instead of rounding",
+   "result": "killed",
+   "old": "const double q = std::round((c[k] - lo[k]) / options.scale);",
+   "new": "const double q = std::floor((c[k] - lo[k]) / options.scale);"
+  },
+  {
+   "name": "counts by return start at 0",
+   "result": "killed",
+   "old": "    ++by_return[rn - 1];",
+   "new": "    ++by_return[rn % 15];"
+  },
+  {
+   "name": "read ignores the VLR gap",
+   "result": "killed",
+   "old": "  const uint64_t start = GetU32(b, 96);",
+   "new": "  const uint64_t start = GetU16(b, 94);"
+  },
+  {
+   "name": "read ignores record length",
+   "result": "killed",
+   "old": "    const size_t at = static_cast<size_t>(start + i * rec);",
+   "new": "    const size_t at = static_cast<size_t>(start + i * min_rec);"
+  },
+  {
+   "name": "colour rounding down",
+   "result": "killed",
+   "old": "(GetU16(b, at + 30 + 2 * static_cast<size_t>(k)) + 128) / 257",
+   "new": "GetU16(b, at + 30 + 2 * static_cast<size_t>(k)) / 257"
+  },
+  {
+   "name": "version 1.3 accepted",
+   "result": "killed",
+   "old": "  if (b[24] != 1 || b[25] != 4) return fail(\"the version is not 1.4\");",
+   "new": "  if (b[24] != 1 || b[25] < 3) return fail(\"the version is not 1.4\");"
+  },
+  {
+   "name": "format 5 accepted",
+   "result": "killed",
+   "old": "    case 8: return 38;",
+   "new": "    case 8: return 38;\n    case 5: return 63;"
+  }
+ ]
+}
