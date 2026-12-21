@@ -761,6 +761,150 @@ bool ParseTablesSection(const Section& section, std::vector<Table>& out, std::st
   return true;
 }
 
+// ---------------------------------------------------------------------------------------------------- blocks
+namespace {
+bool SameNameNoCase(const std::string& a, const std::string& b) {
+  if (a.size() != b.size()) return false;
+  for (size_t i = 0; i < a.size(); ++i) {
+    char x = a[i], y = b[i];
+    if (x >= 'a' && x <= 'z') x = static_cast<char>(x - 'a' + 'A');
+    if (y >= 'a' && y <= 'z') y = static_cast<char>(y - 'a' + 'A');
+    if (x != y) return false;
+  }
+  return true;
+}
+bool IsBlockFramingType(const std::string& t) { return t == "BLOCK" || t == "ENDBLK" || t == "SECTION" || t == "ENDSEC" || t == "EOF"; }
+}  // namespace
+
+bool IsValidBlockName(const std::string& name) {
+  if (name.empty() || name.size() > 255) return false;
+  for (size_t i = 0; i < name.size(); ++i) {
+    const char c = name[i];
+    if (c == '*' && i == 0) continue;
+    if (std::strchr("<>/\\\":;?*|,=`", c) != nullptr) return false;
+  }
+  return true;
+}
+
+bool BuildBlocksSection(const std::vector<BlockDef>& blocks, const std::string& version, Section& out, std::string* error) {
+  if (!IsKnownVersion(version)) return Fail(error, "unknown release " + version);
+  const bool r13 = version != "AC1009";
+  Section s;
+  s.name = "BLOCKS";
+  std::vector<std::string> names;
+  for (const BlockDef& b : blocks) {
+    if (!IsValidBlockName(b.name)) return Fail(error, "invalid block name '" + b.name + "'");
+    for (const std::string& n : names) {
+      if (SameNameNoCase(n, b.name)) return Fail(error, "block " + b.name + " is defined twice");
+    }
+    names.push_back(b.name);
+    if (b.flags < 0 || b.flags > 127) return Fail(error, "block " + b.name + ": flags out of range");
+    const bool xref_flag = (b.flags & 12) != 0;
+    if (xref_flag != !b.xref_path.empty()) return Fail(error, "block " + b.name + ": the xref flag and the xref path disagree");
+    if (b.layer.empty()) return Fail(error, "block " + b.name + ": no layer");
+    if (r13 && (b.handle.empty() || b.owner.empty() || b.end_handle.empty())) return Fail(error, "block " + b.name + ": handles and owner are required from AC1012");
+    s.groups.push_back({0, "BLOCK"});
+    if (r13) {
+      s.groups.push_back({5, b.handle});
+      s.groups.push_back({330, b.owner});
+      s.groups.push_back({100, "AcDbEntity"});
+    }
+    s.groups.push_back({8, b.layer});
+    if (r13) s.groups.push_back({100, "AcDbBlockBegin"});
+    s.groups.push_back({2, b.name});
+    s.groups.push_back({70, std::to_string(b.flags)});
+    s.groups.push_back({10, NumberText(b.base_x)});
+    s.groups.push_back({20, NumberText(b.base_y)});
+    s.groups.push_back({30, NumberText(b.base_z)});
+    s.groups.push_back({3, b.name});
+    if (!b.xref_path.empty()) s.groups.push_back({1, b.xref_path});
+    for (const Record& e : b.entities) {
+      if (e.empty() || e[0].code != 0 || IsBlockFramingType(e[0].value)) return Fail(error, "block " + b.name + ": malformed entity record");
+      s.groups.insert(s.groups.end(), e.begin(), e.end());
+    }
+    s.groups.push_back({0, "ENDBLK"});
+    if (r13) {
+      s.groups.push_back({5, b.end_handle});
+      s.groups.push_back({330, b.owner});
+      s.groups.push_back({100, "AcDbEntity"});
+    }
+    s.groups.push_back({8, b.layer});
+    if (r13) s.groups.push_back({100, "AcDbBlockEnd"});
+  }
+  out = std::move(s);
+  return true;
+}
+
+bool ParseBlocksSection(const Section& section, std::vector<BlockDef>& out, std::string* error) {
+  std::vector<BlockDef> blocks;
+  if (!section.groups.empty() && section.groups[0].code != 0) return Fail(error, "groups before the first record");
+  const std::vector<Record> records = SplitRecords(section.groups);
+  bool open = false;
+  for (const Record& r : records) {
+    const std::string& type = r[0].value;
+    if (type == "BLOCK") {
+      if (open) return Fail(error, "BLOCK inside a block");
+      BlockDef b;
+      b.layer.clear();
+      bool have_name = false, have_name3 = false, have_flags = false;
+      std::string name3;
+      for (size_t i = 1; i < r.size(); ++i) {
+        const Group& g = r[i];
+        switch (g.code) {
+          case 5: b.handle = g.value; break;
+          case 330: b.owner = g.value; break;
+          case 8: b.layer = g.value; break;
+          case 2:
+            if (have_name) return Fail(error, "BLOCK with two names");
+            have_name = true;
+            b.name = g.value;
+            break;
+          case 3: have_name3 = true; name3 = g.value; break;
+          case 70: {
+            long long f = 0;
+            if (have_flags || !ParseInt(g.value, 0, 127, f)) return Fail(error, "bad flags in a BLOCK");
+            have_flags = true;
+            b.flags = static_cast<int>(f);
+            break;
+          }
+          case 10: case 20: case 30: {
+            double v = 0;
+            if (!ParseDouble(g.value, v)) return Fail(error, "bad base point in a BLOCK");
+            (g.code == 10 ? b.base_x : g.code == 20 ? b.base_y : b.base_z) = v;
+            break;
+          }
+          case 1: b.xref_path = g.value; break;
+          default: break;
+        }
+      }
+      if (!have_name || !IsValidBlockName(b.name)) return Fail(error, "BLOCK without a valid name");
+      if (have_name3 && name3 != b.name) return Fail(error, "BLOCK names (2 and 3) differ");
+      if (b.layer.empty()) b.layer = "0";
+      for (const BlockDef& o : blocks) {
+        if (SameNameNoCase(o.name, b.name)) return Fail(error, "block " + b.name + " is defined twice");
+      }
+      if (((b.flags & 12) != 0) != !b.xref_path.empty()) return Fail(error, "block " + b.name + ": the xref flag and the xref path disagree");
+      blocks.push_back(std::move(b));
+      open = true;
+    } else if (type == "ENDBLK") {
+      if (!open) return Fail(error, "ENDBLK without BLOCK");
+      BlockDef& b = blocks.back();
+      for (const Group& g : r) {
+        if (g.code == 5) b.end_handle = g.value;
+        if (g.code == 330 && !b.owner.empty() && g.value != b.owner) return Fail(error, "ENDBLK owner differs from the BLOCK owner");
+      }
+      open = false;
+    } else {
+      if (!open) return Fail(error, "record " + type + " outside a block");
+      if (IsBlockFramingType(type)) return Fail(error, "record " + type + " inside a block");
+      blocks.back().entities.push_back(r);
+    }
+  }
+  if (open) return Fail(error, "block " + blocks.back().name + " has no ENDBLK");
+  out = std::move(blocks);
+  return true;
+}
+
 // ---------------------------------------------------------------------------------------------------- objects
 bool IsStandardObjectType(const std::string& type) {
   for (const char* t : kStandardObjects) {
@@ -841,6 +985,11 @@ bool CheckFile(const File& file, std::string* error) {
     for (const Record& r : SplitRecords(s->groups)) {
       if (!add_handle(r)) return Fail(error, "duplicate handle in " + std::string(name));
     }
+  }
+  if (const Section* blocks = file.Find("BLOCKS")) {
+    std::vector<BlockDef> parsed;
+    std::string block_error;
+    if (!ParseBlocksSection(*blocks, parsed, &block_error)) return Fail(error, "BLOCKS: " + block_error);
   }
   if (const Section* tables = file.Find("TABLES")) {
     std::vector<Table> parsed;
