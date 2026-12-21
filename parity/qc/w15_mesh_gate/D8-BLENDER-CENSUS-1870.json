@@ -1,0 +1,415 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17MutedShapeKeyContributesNothing"
+ ],
+ "control": null,
+ "lines": [
+  "mesh_sq15.cpp:188-199"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_sq15.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq17MutedShapeKeyContributesNothing": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17MutedShapeKeyContributesNothing"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 190,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    if (key.mute) continue;",
+   "mutated": "    if (key.mute) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted, B at 1: only B's (0,0,4)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 190,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    if (key.mute) continue;",
+   "mutated": "    if (!(key.mute)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 192,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    const std::vector<Point3d>& ref = key.relative_to < 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "mutated": "    const std::vector<Point3d>& ref = key.relative_to < 1 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted but still the reference of B: B adds 0.5 * (B - A) = (-5,0,2) at vertex 0 and (0,-1,0) at vertex 1",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 192,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    const std::vector<Point3d>& ref = key.relative_to < 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "mutated": "    const std::vector<Point3d>& ref = key.relative_to <= 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted but still the reference of B: B adds 0.5 * (B - A) = (-5,0,2) at vertex 0 and (0,-1,0) at vertex 1",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 193,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    for (size_t v = 0; v < n; ++v) {",
+   "mutated": "    for (size_t v = 0; v + 1 < n; ++v) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 193,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "    for (size_t v = 0; v < n; ++v) {",
+   "mutated": "    for (size_t v = 0; v > n; ++v) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 194,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "      const double w = value * (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "mutated": "      const double w = value * (key.vertex_weights.empty() ? 2.0 : key.vertex_weights[v]);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 194,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "      const double w = value * (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "mutated": "      const double w = value / (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: weights 1, 0 on A: vertex 1 stays; B unmuted adds (0,0,4)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 195,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "      out[v] += (key.points[v] - ref[v]) * w;",
+   "mutated": "      out[v] += (key.points[v] + ref[v]) * w;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 195,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "      out[v] += (key.points[v] - ref[v]) * w;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 198,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq15.cpp :: dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 21.6,
+  "per_mutant_wall": 2.0,
+  "per_mutant_worker_mean": 2.0,
+  "build_mean": 1.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 190,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (key.mute) continue;",
+   "mutated": "    if (key.mute) break;",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted, B at 1: only B's (0,0,4)",
+   "test_seconds": 0.01,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 190,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (key.mute) continue;",
+   "mutated": "    if (!(key.mute)) continue;",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.02,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 192,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const std::vector<Point3d>& ref = key.relative_to < 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "mutated": "    const std::vector<Point3d>& ref = key.relative_to < 1 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted but still the reference of B: B adds 0.5 * (B - A) = (-5,0,2) at vertex 0 and (0,-1,0) at vertex 1",
+   "test_seconds": 0.02,
+   "seconds": 2.24
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 192,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    const std::vector<Point3d>& ref = key.relative_to < 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "mutated": "    const std::vector<Point3d>& ref = key.relative_to <= 0 ? basis : keys[static_cast<size_t>(key.relative_to)].points;",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A muted but still the reference of B: B adds 0.5 * (B - A) = (-5,0,2) at vertex 0 and (0,-1,0) at vertex 1",
+   "test_seconds": 0.01,
+   "seconds": 1.8
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 193,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t v = 0; v < n; ++v) {",
+   "mutated": "    for (size_t v = 0; v + 1 < n; ++v) {",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 193,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (size_t v = 0; v < n; ++v) {",
+   "mutated": "    for (size_t v = 0; v > n; ++v) {",
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.24
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 194,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "      const double w = value * (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "mutated": "      const double w = value * (key.vertex_weights.empty() ? 2.0 : key.vertex_weights[v]);",
+   "build_seconds": 2.15,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.2
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 194,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      const double w = value * (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "mutated": "      const double w = value / (key.vertex_weights.empty() ? 1.0 : key.vertex_weights[v]);",
+   "build_seconds": 2.04,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: weights 1, 0 on A: vertex 1 stays; B unmuted adds (0,0,4)",
+   "test_seconds": 0.02,
+   "seconds": 2.07
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 195,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      out[v] += (key.points[v] - ref[v]) * w;",
+   "mutated": "      out[v] += (key.points[v] + ref[v]) * w;",
+   "build_seconds": 2.03,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.07
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 195,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      out[v] += (key.points[v] - ref[v]) * w;",
+   "mutated": "      ;",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.0,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 198,
+   "function": "dino8::kernel::EvaluateRelativeShapeKeys(std::vector<ON_3dPoint, std::allocator<ON_3dPoint> > const&, std::vector<dino8::kernel::RelativeShapeKey, std::allocator<dino8::kernel::RelativeShapeKey> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17MutedShapeKeyContributesNothing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key A at 0.5 moves vertex 0 by (5,0,0) and vertex 1 by (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.57
+  }
+ ]
+}
