@@ -203,6 +203,13 @@ D8_EXTRA_TEST(Sq19HyperlinksFullAndRelativeToBase) {
                      {"g;x=1/./y", "http://a/b/c/g;x=1/y"}, {"g;x=1/../y", "http://a/b/c/y"}, {"g?y/./x", "http://a/b/c/g?y/./x"}, {"g?y/../x", "http://a/b/c/g?y/../x"},
                      {"g#s/./x", "http://a/b/c/g#s/./x"}, {"g#s/../x", "http://a/b/c/g#s/../x"}, {"http:g", "http:g"}};
   for (const R& r : table) d8test::Check(ResolveReference(base, r.ref) == r.want, (std::string("RFC 3986: \"") + r.ref + "\" is " + r.want).c_str());
+  // Further cases worked from the same algorithm (section 5.2.2 and 5.2.4): a reference with its own scheme or authority is cleaned of dot segments too; schemes may hold + - and a full stop; a base with no
+  // slash merges to the reference alone (so a leading ./ or ../ is dropped), a relative base a/b with ./g gives a/g.
+  d8test::Check(ResolveReference(base, "https://h/a/./b/../c") == "https://h/a/c", "own scheme and authority: the dot segments go, https://h/a/c");
+  d8test::Check(ResolveReference(base, "//h/x/../y") == "http://h/y", "own authority: //h/x/../y is http://h/y");
+  d8test::Check(ResolveReference(base, "svn+ssh://h/p") == "svn+ssh://h/p" && ResolveReference(base, "a-b.c+d:x/y") == "a-b.c+d:x/y", "schemes with + - and a full stop are schemes");
+  d8test::Check(ResolveReference("x", "./g") == "g" && ResolveReference("x", "../g") == "g" && ResolveReference("x", "g") == "g", "a base with no slash: ./g, ../g and g are g");
+  d8test::Check(ResolveReference("a/b", "./g") == "a/g" && ResolveReference("a/b/", "g/./h") == "a/b/g/h", "a relative base: a/b with ./g is a/g, a/b/ with g/./h is a/b/g/h");
   HyperlinkTable t;
   d8test::Check(t.Attach(1, "docs/spec.pdf", "the spec") && t.Attach(1, "https://example.org/x") && t.Attach(2, "D:\\data\\x.pdf"), "links attached to two objects");
   d8test::Check(t.Links(1).size() == 2 && t.Links(1)[0].target == "docs/spec.pdf" && t.Links(1)[0].description == "the spec" && t.Links(1)[1].target == "https://example.org/x", "object 1 has its two links, relative as typed");
