@@ -5,6 +5,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <limits>
+#include <locale>
+#include <sstream>
 
 namespace dino8::kernel {
 namespace {
@@ -45,9 +47,13 @@ bool ParseNumber(const std::string& field, double& v) {
   // from_chars (general format) accepts "inf" and "nan" spellings; a decimal number starts with a digit, a point or a minus sign followed by one of them.
   const char* d = (*b == '-') ? b + 1 : b;
   if (d == e || !((*d >= '0' && *d <= '9') || *d == '.')) return false;
+  // Floating-point std::from_chars is deleted in some standard libraries (libc++ before its 2023 release): the text is read through a
+  // classic-locale stream; the whole field must be consumed (hex and inf/nan forms are already excluded above).
+  std::istringstream is(std::string(b, e));
+  is.imbue(std::locale::classic());
   double x = std::numeric_limits<double>::quiet_NaN();
-  const auto res = std::from_chars(b, e, x);
-  if (res.ec != std::errc() || res.ptr != e) return false;
+  is >> x;
+  if (is.fail() || !is.eof()) return false;
   if (!std::isfinite(x)) return false;
   v = x;
   return true;

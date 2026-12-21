@@ -1,6 +1,7 @@
 #include "dino8/kernel/ifc_update.h"
 
 #include <charconv>
+#include "dino8/kernel/shortest_text.h"
 #include <cmath>
 #include <cstdlib>
 #include <set>
@@ -212,9 +213,7 @@ std::string IfcDecodeStepString(const std::string& literal) {
 }
 
 std::string IfcShortestReal(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof(buf), v);
-  return std::string(buf, r.ptr);
+  return ShortestFloatingText(v);  // floating-point std::to_chars is missing from older macOS standard libraries
 }
 
 bool UpdateFromIfc(std::vector<UpdElement>& project, const std::string& ifc_text, IfcUpdateReport* report, std::string* error) {
