@@ -1,0 +1,1715 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16AliasG",
+  "extra::Sq16AliasRo",
+  "extra::Sq16AliasLts",
+  "extra::Sq16AliasF",
+  "extra::Sq16AliasReg",
+  "extra::Sq16AliasTb",
+  "extra::Sq16AliasB",
+  "extra::Sq16AliasEd",
+  "extra::Sq16AliasCha",
+  "extra::Sq16AliasMs",
+  "extra::Sq16AliasD",
+  "extra::Sq16AliasDs",
+  "extra::Sq16AliasZ",
+  "extra::Sq16AliasRr",
+  "extra::Sq16AliasSu",
+  "extra::Sq16AliasW",
+  "extra::Sq16AliasPs",
+  "extra::Sq16AliasOrbit",
+  "extra::Sq16AliasDdi",
+  "extra::Sq16AliasXr"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h"
+ ],
+ "commit": "9bd6c50a87ab0ac64eff634b29f8049e02a78341",
+ "seed": "1",
+ "executed_line_count": 52,
+ "candidate_mutants": 76,
+ "baseline": {
+  "extra::Sq16AliasG": {
+   "seconds": 0.03,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasG"
+   ]
+  },
+  "extra::Sq16AliasRo": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasRo"
+   ]
+  },
+  "extra::Sq16AliasLts": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasLts"
+   ]
+  },
+  "extra::Sq16AliasF": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasF"
+   ]
+  },
+  "extra::Sq16AliasReg": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasReg"
+   ]
+  },
+  "extra::Sq16AliasTb": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasTb"
+   ]
+  },
+  "extra::Sq16AliasB": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasB"
+   ]
+  },
+  "extra::Sq16AliasEd": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasEd"
+   ]
+  },
+  "extra::Sq16AliasCha": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasCha"
+   ]
+  },
+  "extra::Sq16AliasMs": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasMs"
+   ]
+  },
+  "extra::Sq16AliasD": {
+   "seconds": 0.01,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasD",
+    "extra::Sq16AliasDdi",
+    "extra::Sq16AliasDs"
+   ]
+  },
+  "extra::Sq16AliasDs": {
+   "seconds": 0.03,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasDs"
+   ]
+  },
+  "extra::Sq16AliasZ": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasZ"
+   ]
+  },
+  "extra::Sq16AliasRr": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasRr"
+   ]
+  },
+  "extra::Sq16AliasSu": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasSu"
+   ]
+  },
+  "extra::Sq16AliasW": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasW"
+   ]
+  },
+  "extra::Sq16AliasPs": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasPs"
+   ]
+  },
+  "extra::Sq16AliasOrbit": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasOrbit"
+   ]
+  },
+  "extra::Sq16AliasDdi": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasDdi"
+   ]
+  },
+  "extra::Sq16AliasXr": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16AliasXr"
+   ]
+  }
+ },
+ "mutants_tried": 50,
+ "killed": 42,
+ "survived": 4,
+ "compile_failed": 4,
+ "timeout_killed": 4,
+ "crash_killed": 0,
+ "kill_rate": 0.913,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a + 1 < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos + 1 <= text.size()) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos < text.size()) {",
+   "operator": "relational",
+   "desc": "<= -> <"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a < b || std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 0]))) --b;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return s.substr(a, b + a);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    int bad = 0;",
+   "mutated": "    int bad = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    size_t pos = 0;",
+   "mutated": "    size_t pos = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (nl != std::string::npos) nl = text.size();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      std::string line = text.substr(pos, nl - pos);",
+   "mutated": "      std::string line = text.substr(pos, nl + pos);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (!(semi != std::string::npos)) line.erase(semi);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (semi == std::string::npos) line.erase(semi);",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      line = AliasTrim(line);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (!(line.empty())) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (line.empty()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma != std::string::npos) { ++bad; continue; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma == std::string::npos) { ++bad; break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      const std::string alias = AliasTrim(line.substr(0, comma));",
+   "mutated": "      const std::string alias = AliasTrim(line.substr(1, comma));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma + 0));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma - 1));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() || cmd[0] == '*') { ++bad; continue; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() && cmd[0] != '*') { ++bad; continue; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(-1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551615) > this->size() (which is 4))",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(2));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 57,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!Set(alias, cmd)) ++bad;",
+   "mutated": "      if (Set(alias, cmd)) ++bad;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return bad;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() || s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") != std::string::npos; };",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!(!ok(alias) || !ok(command))) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!ok(alias) && !ok(command)) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 65,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    map_[AliasUp(alias)] = AliasUp(command);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) < 0; }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: removed, the word is itself again and the others stay",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 1; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: removed, the word is itself again and the others stay",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return it != map_.end() ? AliasUp(word) : it->second;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 1; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) >= 0; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: neighbours are not defined",
+   "killed_by": "extra::Sq16AliasG"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the saved file has the line 'ALIAS, *COMMAND'",
+   "killed_by": "extra::Sq16AliasG"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    for (const auto& kv : map_) out -= kv.first + \", *\" + kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:37: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    for (const auto& kv : map_) out += kv.first + \", *\" - kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:57: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 138,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) - DraftingAliasPgpText(); }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:138:76: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 164,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "inline std::string FullShippedPgpText() { return ShippedPgpText() - EditingAliasPgpText(); }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:164:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 8,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 4
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 23,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::ShippedPgpText[abi:cxx11]()": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::FullShippedPgpText[abi:cxx11]()": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 423.8,
+  "per_mutant_wall": 8.5,
+  "per_mutant_worker_mean": 8.5,
+  "build_mean": 6.8,
+  "test_mean": 1.8,
+  "baseline_tests": 0.3,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 9.59,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.02,
+   "seconds": 9.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "build_seconds": 8.35,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "test_seconds": 0.02,
+   "seconds": 8.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a < b || std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "build_seconds": 7.69,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "test_seconds": 0.02,
+   "seconds": 7.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a + 1 < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "build_seconds": 7.55,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.26,
+   "seconds": 7.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "build_seconds": 9.14,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.36,
+   "seconds": 9.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 0]))) --b;",
+   "build_seconds": 8.39,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "test_seconds": 0.02,
+   "seconds": 8.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "build_seconds": 7.53,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "test_seconds": 0.02,
+   "seconds": 7.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return s.substr(a, b + a);",
+   "build_seconds": 8.0,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "test_seconds": 0.02,
+   "seconds": 8.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    int bad = 0;",
+   "mutated": "    int bad = 1;",
+   "build_seconds": 7.98,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 8.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    size_t pos = 0;",
+   "mutated": "    size_t pos = 1;",
+   "build_seconds": 6.9,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 6.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos + 1 <= text.size()) {",
+   "build_seconds": 7.35,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.34,
+   "seconds": 7.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos < text.size()) {",
+   "build_seconds": 6.89,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.25,
+   "seconds": 7.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
+   "build_seconds": 7.6,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 27.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (nl != std::string::npos) nl = text.size();",
+   "build_seconds": 5.78,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.11,
+   "seconds": 25.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      std::string line = text.substr(pos, nl - pos);",
+   "mutated": "      std::string line = text.substr(pos, nl + pos);",
+   "build_seconds": 8.04,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 8.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + -1;",
+   "build_seconds": 5.94,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.13,
+   "seconds": 26.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + 0;",
+   "build_seconds": 8.11,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.11,
+   "seconds": 28.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (!(semi != std::string::npos)) line.erase(semi);",
+   "build_seconds": 7.38,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "test_seconds": 0.02,
+   "seconds": 7.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (semi == std::string::npos) line.erase(semi);",
+   "build_seconds": 6.63,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "test_seconds": 0.01,
+   "seconds": 6.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      line = AliasTrim(line);",
+   "mutated": "      ;",
+   "build_seconds": 7.5,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: spaces and comments in a user line are read",
+   "test_seconds": 0.02,
+   "seconds": 7.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (!(line.empty())) continue;",
+   "build_seconds": 8.23,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 8.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (line.empty()) break;",
+   "build_seconds": 7.32,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "test_seconds": 0.02,
+   "seconds": 7.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma != std::string::npos) { ++bad; continue; }",
+   "build_seconds": 6.41,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 6.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma == std::string::npos) { ++bad; break; }",
+   "build_seconds": 6.1,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "test_seconds": 0.02,
+   "seconds": 6.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string alias = AliasTrim(line.substr(0, comma));",
+   "mutated": "      const std::string alias = AliasTrim(line.substr(1, comma));",
+   "build_seconds": 5.82,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 5.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma + 0));",
+   "build_seconds": 5.85,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 5.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma - 1));",
+   "build_seconds": 6.78,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 6.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() || cmd[0] == '*') { ++bad; continue; }",
+   "build_seconds": 4.59,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() && cmd[0] != '*') { ++bad; continue; }",
+   "build_seconds": 6.37,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "test_seconds": 0.02,
+   "seconds": 6.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(-1));",
+   "build_seconds": 5.98,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq16AliasG threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551615) > this->size() (which is 4))",
+   "test_seconds": 0.01,
+   "seconds": 6.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(2));",
+   "build_seconds": 6.84,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.02,
+   "seconds": 6.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 57,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!Set(alias, cmd)) ++bad;",
+   "mutated": "      if (Set(alias, cmd)) ++bad;",
+   "build_seconds": 6.67,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 6.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return bad;",
+   "mutated": "    return {};",
+   "build_seconds": 7.5,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "test_seconds": 0.02,
+   "seconds": 7.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() || s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "build_seconds": 6.32,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "test_seconds": 0.01,
+   "seconds": 6.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") != std::string::npos; };",
+   "build_seconds": 6.08,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 6.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!(!ok(alias) || !ok(command))) return false;",
+   "build_seconds": 6.44,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 6.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!ok(alias) && !ok(command)) return false;",
+   "build_seconds": 5.87,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: six invalid lines are counted and define nothing, and the line after each is still read",
+   "test_seconds": 0.02,
+   "seconds": 5.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 65,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    map_[AliasUp(alias)] = AliasUp(command);",
+   "mutated": "    ;",
+   "build_seconds": 5.94,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 5.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 6.76,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 6.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) < 0; }",
+   "build_seconds": 6.59,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: removed, the word is itself again and the others stay",
+   "test_seconds": 0.02,
+   "seconds": 6.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 1; }",
+   "build_seconds": 6.93,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: removed, the word is itself again and the others stay",
+   "test_seconds": 0.01,
+   "seconds": 6.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return it != map_.end() ? AliasUp(word) : it->second;",
+   "build_seconds": 6.02,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.02,
+   "seconds": 6.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return {};",
+   "build_seconds": 7.17,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.01,
+   "seconds": 7.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 1; }",
+   "build_seconds": 6.79,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 6.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) >= 0; }",
+   "build_seconds": 6.87,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: neighbours are not defined",
+   "test_seconds": 0.02,
+   "seconds": 6.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    for (const auto& kv : map_) out += kv.first + \", *\" + kv.second + \"\\n\";",
+   "mutated": "    for (const auto& kv : map_) out -= kv.first + \", *\" + kv.second + \"\\n\";",
+   "build_seconds": 5.13,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:37: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 5.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    for (const auto& kv : map_) out += kv.first + \", *\" + kv.second + \"\\n\";",
+   "mutated": "    for (const auto& kv : map_) out += kv.first + \", *\" - kv.second + \"\\n\";",
+   "build_seconds": 4.9,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:57: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 4.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "build_seconds": 7.56,
+   "killed_by": "extra::Sq16AliasG",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: G -> GROUP: the saved file has the line 'ALIAS, *COMMAND'",
+   "test_seconds": 0.01,
+   "seconds": 7.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::sq11::ShippedPgpText[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }",
+   "mutated": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) - DraftingAliasPgpText(); }",
+   "build_seconds": 4.2,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:138:76: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 4.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sq11::FullShippedPgpText[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline std::string FullShippedPgpText() { return ShippedPgpText() + EditingAliasPgpText(); }",
+   "mutated": "inline std::string FullShippedPgpText() { return ShippedPgpText() - EditingAliasPgpText(); }",
+   "build_seconds": 3.82,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:164:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 3.85
+  }
+ ]
+}
