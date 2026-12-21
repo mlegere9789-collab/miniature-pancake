@@ -23,6 +23,7 @@ bool SameBits(double a, double b) { return std::memcmp(&a, &b, sizeof a) == 0; }
 // (4) any other type (2, -1) and not-a-number in any input are flagged with no output; (5) infinite bounds are allowed: (7,-inf,inf) -> 7, (7,-inf,3) -> 3; (6) the defaults are Value 1, Min 0, Max 1, type 0 (result 1); (7) a list of values gives a list in order, exact to 1e-15; (8) .dflow save.
 D8_EXTRA_TEST(Sq15FlowClampLimitsAValueToARange) {
   Chk(InPalette("Clamp", "Blender Geometry", "Utilities"), "Clamp is in the palette under Blender Geometry > Utilities");
+  Chk(Palette("Clamp") && PortSignature(Palette("Clamp")->inputs) == "Value:Number:item, Min:Number:item, Max:Number:item, Clamp Type:Integer:item" && PortSignature(Palette("Clamp")->outputs) == "Result:Number:item", "Clamp: the ports, in order, with their kinds");
   Chk(Palette("Clamp") && PortSignature(Palette("Clamp")->inputs).rfind("Value:", 0) == 0, "the first input of Clamp is Value");
   struct Row { double v, lo, hi; int type; double want; };
   const Row rows[] = {
@@ -74,6 +75,7 @@ D8_EXTRA_TEST(Sq15FlowClampLimitsAValueToARange) {
 // (3) infinity and not-a-number are flagged with no output; (4) the default is 0; (5) a list gives a list in order; (6) .dflow save.
 D8_EXTRA_TEST(Sq15FlowIntegerNodeIsAConstantWholeNumber) {
   Chk(InPalette("Integer", "Blender Geometry", "Input"), "Integer is in the palette under Blender Geometry > Input");
+  Chk(Palette("Integer") && PortSignature(Palette("Integer")->inputs) == "Integer:Integer:item" && PortSignature(Palette("Integer")->outputs) == "Integer:Integer:item", "Integer: the ports, in order, with their kinds");
   struct Row { double in; long long want; };
   const Row rows[] = {{7, 7}, {2.4, 2}, {2.5, 3}, {2.6, 3}, {-2.4, -2}, {-2.5, -3}, {-2.6, -3}, {0.49999999999999994, 0}, {0.5, 1}, {-0.5, -1}, {1e9 + 0.5, 1000000001}, {0, 0}, {-0.0, 0}, {1234567.0, 1234567},
                       {2147483647.0, 2147483647LL}, {2147483648.0, 2147483647LL}, {-2147483648.0, -2147483647LL - 1}, {-2147483649.0, -2147483647LL - 1}, {1e10, 2147483647LL}, {-1e10, -2147483647LL - 1}, {1e300, 2147483647LL}};
@@ -110,6 +112,7 @@ D8_EXTRA_TEST(Sq15FlowIntegerNodeIsAConstantWholeNumber) {
 // (6) the default is 0.5; (7) a list gives a list in order.
 D8_EXTRA_TEST(Sq15FlowValueNodeKeepsTheTypedNumberExactly) {
   Chk(InPalette("Value", "Blender Geometry", "Input"), "Value is in the palette under Blender Geometry > Input");
+  Chk(Palette("Value") && PortSignature(Palette("Value")->inputs) == "Value:Number:item" && PortSignature(Palette("Value")->outputs) == "Value:Number:item", "Value: the ports, in order, with their kinds");
   for (double x : {1.0 / 3.0, 0.1, -0.0, 1e-300, 5e-324, 1.7976931348623157e308, 123456789.123456789, 2.5, -1.0 / 7.0}) {
     Rig r("Value");
     if (!r.node) { Chk(false, "Value can be added to a graph"); return; }

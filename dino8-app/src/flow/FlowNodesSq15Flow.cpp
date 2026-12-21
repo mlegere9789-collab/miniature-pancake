@@ -118,7 +118,7 @@ void RegisterSq15FlowNodes() {
   {
     NodeDef d; d.name = "Date Range"; d.nick = "DateRng"; d.category = "Maths"; d.subcategory = "Time";
     d.description = "The dates from Start to End, one every Step days, both ends included when the step lands on them: Start, Start + Step, Start + 2 Step ... up to and including End. Start and End are ISO 8601 text, "
-                    "YYYY-MM-DD or YYYY-MM-DDThh:mm:ss, and each date keeps the time of day of Start; the dates are given as YYYY-MM-DDThh:mm:ss. Step is a whole number of days, at least 1 (default 1). "
+                    "YYYY-MM-DD or YYYY-MM-DDThh:mm:ss, and each date keeps the time of day of Start; the dates are given as YYYY-MM-DDThh:mm:ss. Step is a whole number of days, 1 to 4000000 (default 1). "
                     "An End before Start gives no dates (and a warning). More than 100000 dates, a bad date or a bad Step is flagged. Count is the number of dates.";
     d.inputs = {In("Start", Kind::Text, Access::Item, Value::Text("1970-01-01")), In("End", Kind::Text, Access::Item, Value::Text("1970-01-02")), In("Step", Kind::Integer, Access::Item, Value::Integer(1))};
     d.outputs = {Out("Dates", Kind::Text), Out("Count", Kind::Integer)};
@@ -368,6 +368,20 @@ void RegisterSq15FlowNodes() {
     d.eval = [](EvalContext& c) {
       const NodeDef* number = Registry::Get().Find("Number");
       if (number) number->eval(c);
+    };
+    r.Add(d);
+  }
+  {
+    NodeDef d; d.name = "Is Linear"; d.nick = "IsLin"; d.category = "Curve"; d.subcategory = "Analysis";
+    d.description = "True when the whole curve lies within Tolerance (default 1e-6) of the straight line through its two end points: a line, or a polyline or spline whose points are all on that line (a bump of height h is linear for Tolerance at least h and not below it). "
+                    "A closed curve and any curve whose ends coincide have no such line and give False, as do arcs and circles. A tolerance below 1e-12 is taken as 1e-12; no curve is flagged.";
+    d.inputs = {In("Curve", Kind::Curve), In("Tolerance", Kind::Number, Access::Item, Value::Number(1e-6))};
+    d.outputs = {Out("Linear", Kind::Boolean)};
+    d.eval = [](EvalContext& c) {
+      if (!c.In(0).curve) { c.Fail("Is Linear needs a curve"); return; }
+      const double tol = c.Num(1, 1e-6);
+      if (std::isnan(tol)) { c.Fail("The tolerance must be a number"); return; }
+      c.Out(0, Value::Boolean(c.In(0).curve->IsLinear(std::max(tol, 1e-12))));
     };
     r.Add(d);
   }

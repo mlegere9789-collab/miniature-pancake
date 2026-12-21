@@ -26,6 +26,7 @@ bool Flagged15(Rig& r) { return !r.node->error.empty() && r.Out(0).ItemCount() =
 // (4) the defaults are black and opaque (A 255, R G B 0); (5) a list of alpha values gives a list of colours in order; (6) the stored values agree to 1e-6 (they are single precision); (7) .dflow save; (8) a channel that is not a number (text) takes its default: alpha 255, the colour channels 0.
 D8_EXTRA_TEST(Sq15FlowColourArgbKeepsAlphaAndScalesChannels) {
   Chk(InPalette("Colour ARGB", "Display", "Colour"), "Colour ARGB is in the palette under Display > Colour");
+  Chk(Palette("Colour ARGB") && PortSignature(Palette("Colour ARGB")->inputs) == "Alpha:Number:item, Red:Number:item, Green:Number:item, Blue:Number:item" && PortSignature(Palette("Colour ARGB")->outputs) == "Colour:Colour:item", "Colour ARGB: the ports, in order, with their kinds");
   Chk(PortSignature(Palette("Colour ARGB")->inputs).rfind("Alpha:", 0) == 0, "the first input of Colour ARGB is Alpha");
   Chk(Palette("Colour ARGB")->description.size() > 100, "Colour ARGB carries a description in the palette");
   struct Row { const char* name; double a, r, g, b; double ea, er, eg, eb; };
@@ -91,6 +92,7 @@ D8_EXTRA_TEST(Sq15FlowColourArgbKeepsAlphaAndScalesChannels) {
 // (4) the colour comes back as R = (1 - C)(1 - K) etc. for 125 colours on a 5 x 5 x 5 grid, within 1e-12; (5) Alpha is the colour's opacity; (6) all outputs are numbers; (7) .dflow save.
 D8_EXTRA_TEST(Sq15FlowSplitCmykIsTheDeviceConversion) {
   Chk(InPalette("Split CMYK", "Display", "Colour"), "Split CMYK is in the palette under Display > Colour");
+  Chk(Palette("Split CMYK") && PortSignature(Palette("Split CMYK")->inputs) == "Colour:Colour:item" && PortSignature(Palette("Split CMYK")->outputs) == "C:Number:item, M:Number:item, Y:Number:item, K:Number:item, Alpha:Number:item", "Split CMYK: the ports, in order, with their kinds");
   Chk(PortSignature(Palette("Split CMYK")->outputs).rfind("C:", 0) == 0, "the first output of Split CMYK is C");
   struct Row { const char* name; double r, g, b, a; double c, m, y, k; };
   const Row rows[] = {
@@ -160,6 +162,7 @@ D8_EXTRA_TEST(Sq15FlowSplitCmykIsTheDeviceConversion) {
 // (4) a result that underflows to 0 (x = -400, -inf) gives 0 and a warning, while -320 stays non-zero; (5) not-a-number is flagged; (6) a list gives a list in order; (7) the default exponent is 0 (result 1); (8) .dflow save.
 D8_EXTRA_TEST(Sq15FlowPowerOfTenIsTenToTheX) {
   Chk(InPalette("Power of 10", "Maths", "Polynomials"), "Power of 10 is in the palette under Maths > Polynomials");
+  Chk(Palette("Power of 10") && PortSignature(Palette("Power of 10")->inputs) == "Exponent:Number:item" && PortSignature(Palette("Power of 10")->outputs) == "Result:Number:item", "Power of 10: the ports, in order, with their kinds");
   Chk(Palette("Power of 10")->description.size() > 100, "Power of 10 carries a description in the palette");
   auto rel = [](double got, double want) { return std::fabs(got - want) <= 1e-14 * std::fabs(want); };
   for (int n = -20; n <= 22; ++n) {

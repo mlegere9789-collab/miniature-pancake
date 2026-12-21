@@ -62,6 +62,7 @@ long long IntOut(Rig& r, int port) {
 // (6) nothing connected is 1970-01-01 (Thursday, day 1); (7) a list of dates gives lists in order; (8) .dflow save.
 D8_EXTRA_TEST(Sq15FlowDeconstructDateGivesFieldsWeekdayAndDayOfYear) {
   Chk(InPalette("Deconstruct Date", "Maths", "Time"), "Deconstruct Date is in the palette under Maths > Time");
+  Chk(Palette("Deconstruct Date") && PortSignature(Palette("Deconstruct Date")->inputs) == "Date:Text:item" && PortSignature(Palette("Deconstruct Date")->outputs) == "Year:Integer:item, Month:Integer:item, Day:Integer:item, Hour:Integer:item, Minute:Integer:item, Second:Integer:item, Weekday:Integer:item, Day of Year:Integer:item", "Deconstruct Date: the ports, in order, with their kinds");
   {
     const NodeDef* d = Palette("Deconstruct Date");
     Chk(d && PortSignature(d->outputs).find("Weekday") != std::string::npos && d->description.size() > 100, "Deconstruct Date carries a description and a Weekday output");
@@ -168,10 +169,11 @@ D8_EXTRA_TEST(Sq15FlowDeconstructDateGivesFieldsWeekdayAndDayOfYear) {
 // Clauses: (1) Start .. End with step 1 counts the days inclusively: 2024-02-27..2024-03-02 is 5 dates (27, 28, 29 February, 1, 2 March), the same in 2023 is 4, 1900 is 4, 2000 is 5, a single day (Start = End) is 1, across a year end 2023-12-30..2024-01-02 is 4;
 // (2) Step n gives Start, Start + n days ...: 2024-01-01..2024-02-05 step 7 is 6 dates ending on 02-05, End 02-04 gives 5, step 2 over 01-01..01-10 gives 1,3,5,7,9;
 // (3) the time of day of Start is kept and compared with End: 2024-03-09T13:30:00 to 03-12T13:30:00 is 4 dates, to 13:29:59 is 3; (4) the long ranges against a day-by-day walk: 1970-01-01..2024-12-31 (20089 days) and 2000 (366) and 2001 (365), step 3 over 2000;
-// (5) End before Start gives no dates, Count 0 and a warning, no error; (6) Step 0, -1, 1.5 and a bad date are flagged with no output; the default Step is 1; (7) at most 100000 dates: exactly 100000 is fine, 100001 is flagged;
+// (5) End before Start gives no dates, Count 0 and a warning, no error; (6) Step 0, -1, 1.5, 4000001 and a bad date (16 kinds, 29 February of 2023, 1900 and 2100 among them) are flagged with no output, Step 4000000 and 29 February of 2024, 2000, 1600 and 4 typed as Start or End are fine; the default Step is 1; (7) at most 100000 dates: exactly 100000 is fine, 100001 is flagged;
 // (8) Count is the number of dates; the dates are YYYY-MM-DDThh:mm:ss text; (9) .dflow save.
 D8_EXTRA_TEST(Sq15FlowDateRangeCountsInclusivelyByStep) {
   Chk(InPalette("Date Range", "Maths", "Time"), "Date Range is in the palette under Maths > Time");
+  Chk(Palette("Date Range") && PortSignature(Palette("Date Range")->inputs) == "Start:Text:item, End:Text:item, Step:Integer:item" && PortSignature(Palette("Date Range")->outputs) == "Dates:Text:item, Count:Integer:item", "Date Range: the ports, in order, with their kinds");
   Chk(Palette("Date Range") && Palette("Date Range")->description.size() > 100, "Date Range carries a description in the palette");
   struct Case { const char* name; const char* a; const char* b; long long step; std::vector<std::string> want; };
   const std::vector<Case> cases = {
@@ -259,18 +261,42 @@ D8_EXTRA_TEST(Sq15FlowDateRangeCountsInclusivelyByStep) {
       r.Solve();
       Chk(Flagged(r), "Step " + std::to_string(st) + " is flagged, no dates");
     }
-    const char* bad[] = {"2024-02-30", "x", "", "2024-01-01T25:00:00"};
+    const char* bad[] = {"2024-02-30", "x", "", "2024-01-01T25:00:00", "0000-01-01", "2024-13-01", "2024-00-10", "2024-01-00", "2024-04-31", "2024-01-01T12:60:00", "2024-01-01T12:00:60", "2023-02-29", "1900-02-29", "2100-02-29",
+                         "2024/01/01", "2024-01-01 10:00:00"};
     for (const char* b : bad) {
       Rig s("Date Range");
       s.Set(0, T(b));
       s.Set(1, T("2024-03-01"));
       s.Solve();
-      Chk(Flagged(s), std::string("a bad Start \"") + b + "\" is flagged");
+      Chk(Flagged(s) && s.node->error.find("Start and End must be dates") != std::string::npos, std::string("a bad Start \"") + b + "\" is flagged as a bad date");
       Rig e("Date Range");
       e.Set(0, T("2024-01-01"));
       e.Set(1, T(b));
       e.Solve();
-      Chk(Flagged(e), std::string("a bad End \"") + b + "\" is flagged");
+      Chk(Flagged(e) && e.node->error.find("Start and End must be dates") != std::string::npos, std::string("a bad End \"") + b + "\" is flagged as a bad date");
+    }
+    // 29 February typed as Start or End exists in leap years only
+    const char* leap[] = {"2024-02-29", "2000-02-29", "1600-02-29", "0004-02-29"};
+    for (const char* t : leap) {
+      Rig s("Date Range");
+      s.Set(0, T(t)); s.Set(1, T("9999-12-31")); s.Set(2, I(4000000));
+      s.Solve();
+      Chk(s.node->error.empty() && IntOut(s, 1) == 1 && s.Texts(0).size() == 1 && s.Texts(0)[0] == std::string(t) + "T00:00:00", std::string(t) + " typed as Start exists: one date");
+      Rig e("Date Range");
+      e.Set(0, T("0001-01-01")); e.Set(1, T(t)); e.Set(2, I(4000000));
+      e.Solve();
+      Chk(e.node->error.empty() && IntOut(e, 1) == 1, std::string(t) + " typed as End exists");
+    }
+    // the largest Step is 4000000 days
+    {
+      Rig ok("Date Range");
+      ok.Set(0, T("2024-01-01")); ok.Set(1, T("2024-01-02")); ok.Set(2, I(4000000));
+      ok.Solve();
+      Chk(ok.node->error.empty() && IntOut(ok, 1) == 1, "Step 4000000 is allowed");
+      Rig no("Date Range");
+      no.Set(0, T("2024-01-01")); no.Set(1, T("2024-01-02")); no.Set(2, I(4000001));
+      no.Solve();
+      Chk(Flagged(no), "Step 4000001 is flagged");
     }
   }
   // (7) the limit of 100000 dates

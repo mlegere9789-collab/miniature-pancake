@@ -48,10 +48,11 @@ double VolOf(const dino8::kernel::Mesh& m, Point3d* centroid = nullptr, bool* fl
 // Clauses: (1) a box x0..x1, y0..y1, z0..z1 has volume (x1-x0)(y1-y0)(z1-z0) and centroid at its middle: side 2 cube at the origin corner -> 8, (1,1,1); 2 x 3 x 5 at (10,-20,30) -> 30, (11,-18.5,32.5); the same with triangles instead of quads;
 // the same box as n-gons; (2) a tetrahedron (0,0,0),(1,0,0),(0,1,0),(0,0,1) has volume 1/6 and centroid (1/4,1/4,1/4); (3) a non-convex L prism (three unit squares in an L, height 2) has volume 6 and centroid (5/6,5/6,1);
 // (4) a slanted box spanned by (2,0,0),(1,2,0),(0.5,0.5,2) from (1,2,3) has volume |det| = 8 and centroid (1,2,3) + (a+b+c)/2 = (2.75,3.25,4); (5) faces pointing inward give the positive volume and the same centroid with a warning;
-// (6) an open mesh (a face missing), a mesh with one face wound the wrong way, a face listed twice, a mesh with no faces and a mesh with zero volume (two triangles back to back) are flagged, no output; (7) a list of meshes gives lists in order;
+// (6) an open mesh (a face missing), a mesh with one face wound the wrong way, a face listed twice, a closed cube with one loose edge, a mesh with no faces and a mesh with zero volume (two triangles back to back) are flagged, no output; (7) a list of meshes gives lists in order;
 // (8) the value is the volume, not the area: a 1 x 1 x 10 box has volume 10 (area 42); (9) tolerance 1e-9 (inputs here are exact in single precision); (10) .dflow save.
 D8_EXTRA_TEST(Sq15FlowMeshVolumeAndCentroidOfClosedMeshes) {
   Chk(InPalette("Mesh Volume", "Mesh", "Analysis"), "Mesh Volume is in the palette under Mesh > Analysis");
+  Chk(Palette("Mesh Volume") && PortSignature(Palette("Mesh Volume")->inputs) == "Mesh:Mesh:item" && PortSignature(Palette("Mesh Volume")->outputs) == "Volume:Number:item, Centroid:Point:item", "Mesh Volume: the ports, in order, with their kinds");
   Chk(Palette("Mesh Volume") && Palette("Mesh Volume")->description.size() > 100, "Mesh Volume carries a description in the palette");
   struct Row { const char* name; dino8::kernel::Mesh m; double vol, cx, cy, cz; };
   std::vector<Row> rows;
@@ -152,6 +153,14 @@ D8_EXTRA_TEST(Sq15FlowMeshVolumeAndCentroidOfClosedMeshes) {
       Chk(fl, "two triangles back to back enclose nothing: flagged");
     }
     {
+      dino8::flow::bl::MB mb;   // a closed cube plus one loose edge (a wire between two corners)
+      const int v0 = mb.V(0, 0, 0), v1 = mb.V(2, 0, 0), v2 = mb.V(2, 2, 0), v3 = mb.V(0, 2, 0), v4 = mb.V(0, 0, 2), v5 = mb.V(2, 0, 2), v6 = mb.V(2, 2, 2), v7 = mb.V(0, 2, 2);
+      mb.Quad(v0, v3, v2, v1); mb.Quad(v4, v5, v6, v7); mb.Quad(v0, v1, v5, v4); mb.Quad(v3, v7, v6, v2); mb.Quad(v0, v4, v7, v3); mb.Quad(v1, v2, v6, v5);
+      mb.Wire(v0, v6);
+      VolOf(mb.Build(), nullptr, &fl);
+      Chk(fl, "a closed cube with a loose edge is not a solid: flagged");
+    }
+    {
       dino8::flow::bl::MB mb;   // vertices only
       mb.V(0, 0, 0); mb.V(1, 0, 0);
       VolOf(mb.Build(), nullptr, &fl);
@@ -178,9 +187,10 @@ D8_EXTRA_TEST(Sq15FlowMeshVolumeAndCentroidOfClosedMeshes) {
 // Clauses: (1) the unit domain divided 3 x 2 gives 6 cells in the branches {0} and {1} of 3 cells each; row 0 has V from 0 to 1/2, row 1 from 1/2 to 1; inside a row U runs 0..1/3, 1/3..2/3, 2/3..1;
 // (2) the four outputs are the lower U, upper U, lower V and upper V of every cell, in the same tree shape; (3) the domain U 2..8 x V -1..1 divided 3 x 4 gives cell widths 2 and heights 0.5, e.g. cell (column 1, row 2) is U 4..6, V 0..0.5;
 // (4) the cells tile the domain: the last upper bound is exactly the domain maximum (0..0.3 into 7 gives exactly 0.3) and the widths add up to the domain width within 1e-12; (5) a reversed domain (8..2) is divided the same way running backwards: cells 8..6, 6..4, 4..2;
-// (6) one cell by one cell is the whole domain; (7) counts of 0, -1 and 1001, and a NaN or infinite bound, are flagged with no output; (8) the defaults are 0..1 x 0..1 divided 10 x 10: 10 branches of 10 cells; (9) a zero-width domain gives zero-width cells; (10) .dflow save; tolerance 1e-12.
+// (6) one cell by one cell is the whole domain; (7) counts of 0, -1 and 1001, and a NaN or infinite bound, are flagged with no output; (8) the defaults are 0..1 x 0..1 divided 10 x 10: 10 branches of 10 cells, and a count that is not a number counts as 10; (9) a zero-width domain gives zero-width cells; (10) .dflow save; tolerance 1e-12.
 D8_EXTRA_TEST(Sq15FlowDivideDomain2GivesRowsOfEqualCells) {
   Chk(InPalette("Divide Domain2", "Maths", "Domain"), "Divide Domain2 is in the palette under Maths > Domain");
+  Chk(Palette("Divide Domain2") && PortSignature(Palette("Divide Domain2")->inputs) == "U Min:Number:item, U Max:Number:item, V Min:Number:item, V Max:Number:item, U Count:Integer:item, V Count:Integer:item" && PortSignature(Palette("Divide Domain2")->outputs) == "Cell U Min:Number:item, Cell U Max:Number:item, Cell V Min:Number:item, Cell V Max:Number:item", "Divide Domain2: the ports, in order, with their kinds");
   Chk(Palette("Divide Domain2") && Palette("Divide Domain2")->description.size() > 100, "Divide Domain2 carries a description in the palette");
   struct Dom { const char* name; double u0, u1, v0, v1; int nu, nv; };
   const Dom doms[] = {
@@ -249,6 +259,10 @@ D8_EXTRA_TEST(Sq15FlowDivideDomain2GivesRowsOfEqualCells) {
       r.Solve();
       Chk(Flagged15g(r), "counts " + std::to_string(b[0]) + " x " + std::to_string(b[1]) + " are flagged, no cells");
     }
+    Rig tx("Divide Domain2");   // a count that is not a number counts as the default 10
+    tx.Set(4, T("x")); tx.Set(5, T("y"));
+    tx.Solve();
+    Chk(tx.node->error.empty() && tx.Out(0).branches.size() == 10 && tx.Out(0).ItemCount() == 100, "counts that are not numbers count as 10: 10 branches of 10 cells");
     Rig ok("Divide Domain2");
     ok.Set(4, I(1000)); ok.Set(5, I(1));
     ok.Solve();
@@ -274,6 +288,7 @@ D8_EXTRA_TEST(Sq15FlowDivideDomain2GivesRowsOfEqualCells) {
 D8_EXTRA_TEST(Sq15FlowLengthDomainMeasuresTheSubCurve) {
   using dino8::kernel::NurbsCurve;
   Chk(InPalette("Length Domain", "Curve", "Analysis"), "Length Domain is in the palette under Curve > Analysis");
+  Chk(Palette("Length Domain") && PortSignature(Palette("Length Domain")->inputs) == "Curve:Curve:item, Domain Start:Number:item, Domain End:Number:item" && PortSignature(Palette("Length Domain")->outputs) == "Length:Number:item", "Length Domain: the ports, in order, with their kinds");
   Chk(Palette("Length Domain") && Palette("Length Domain")->description.size() > 100, "Length Domain carries a description in the palette");
   auto line = [](double lo, double hi) {
     ON_NurbsCurve nc(3, false, 2, 2);

@@ -295,6 +295,7 @@ D8_EXTRA_TEST(Sq15FlowMeshCurvatureOfASphereIsOneOverRSquaredAndOneOverR) {
 // (5) infinity and not-a-number (typed, or 1e999 from text) are flagged; (6) a list gives a list in order; (7) the default is 0.
 D8_EXTRA_TEST(Sq15FlowNumberParameterKeepsDoublePrecision) {
   Chk(InPalette("Number", "Params", "Primitive"), "Number is in the palette under Params > Primitive");
+  Chk(Palette("Number") && PortSignature(Palette("Number")->inputs) == "Number:Number:item" && PortSignature(Palette("Number")->outputs) == "Number:Number:item", "Number: the ports, in order, with their kinds");
   const double doubles[] = {1.0 / 3.0, 2.0 / 3.0, 0.1, 1e-300, 5e-324, 1.7976931348623157e308, -0.0, 123456789.123456789, 1.0 + std::ldexp(1.0, -52), -1.0 / 7.0, 1e22, 0.30000000000000004};
   for (double x : doubles) {
     Rig r("Number");
@@ -361,6 +362,7 @@ D8_EXTRA_TEST(Sq15FlowNumberParameterKeepsDoublePrecision) {
 // (6) Count 0 gives no points and no error; (7) Count -1, 100001, 2.5 and a Seed of -1 or 2.5, and a non-finite bound, are flagged with no output; (8) the defaults are the 10 x 10 square, 100 points, seed 1.
 D8_EXTRA_TEST(Sq15FlowPopulate2DIsSeededUniformAndInsideTheRegion) {
   Chk(InPalette("Populate 2D", "Vector", "Grid"), "Populate 2D is in the palette under Vector > Grid");
+  Chk(Palette("Populate 2D") && PortSignature(Palette("Populate 2D")->inputs) == "X Min:Number:item, X Max:Number:item, Y Min:Number:item, Y Max:Number:item, Count:Integer:item, Seed:Integer:item" && PortSignature(Palette("Populate 2D")->outputs) == "Points:Point:item", "Populate 2D: the ports, in order, with their kinds");
   auto points = [](double x0, double x1, double y0, double y1, double count, double seed) {
     auto r = std::make_unique<Rig>("Populate 2D");
     r->Set(0, N(x0)); r->Set(1, N(x1)); r->Set(2, N(y0)); r->Set(3, N(y1)); r->Set(4, N(count)); r->Set(5, N(seed));
