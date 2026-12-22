@@ -1,5 +1,6 @@
 #include "flow/FlowGraph.h"
 
+#include <cmath>
 #include <algorithm>
 #include <cctype>
 #include <chrono>
@@ -783,6 +784,15 @@ bool Graph::FromJson(const std::string& text, std::string& error, bool merge, fl
     const std::string type = jn["type"].AsString();
     Node* n = Add(type, static_cast<float>(jn["x"].number) + dx, static_cast<float>(jn["y"].number) + dy);
     if (!n) { error = "unknown node type: " + type; continue; }
+    // A graph that is loaded (an undo step, a saved document) keeps its node numbers, gaps from deleted nodes included, so that an undo step restores the document
+    // exactly; pasted nodes (merge) get fresh numbers. A missing, fractional, huge or already used number falls back to the next free one.
+    if (!merge) {
+      const double want = jn["id"].number;
+      if (want >= 1.0 && want < 4.0e9 && std::floor(want) == want && !Find(static_cast<NodeId>(want))) {
+        n->id = static_cast<NodeId>(want);
+        next_id_ = std::max(next_id_, n->id + 1);
+      }
+    }
     remap[static_cast<std::uint64_t>(jn["id"].number)] = n->id;
     n->enabled = jn["enabled"].type != json::Value::Type::Bool || jn["enabled"].boolean;
     n->preview = jn["preview"].type != json::Value::Type::Bool || jn["preview"].boolean;
@@ -937,8 +947,8 @@ bool Graph::DeleteReconnect(NodeId id, std::string& error) {
     const Kind want = target->inputs[static_cast<size_t>(out.to_port)].kind;
     const Wire* pick = nullptr;
     for (const Wire& in : in_wires) if (!pick && n->inputs[static_cast<size_t>(in.to_port)].kind == out_kind) pick = &in;
-    for (const Wire& in : in_wires) {
-      if (pick) break;
+    for (size_t i = 0; !pick && i < in_wires.size(); ++i) {
+      const Wire& in = in_wires[i];
       const Node* src = Find(in.from);
       if (src && KindCompatible(src->outputs[static_cast<size_t>(in.from_port)].kind, want)) pick = &in;
     }
@@ -998,8 +1008,7 @@ bool Graph::Undo() {
   const std::string snap = undo_.back();
   undo_.pop_back();
   std::string err;
-  Clear();
-  FromJson(snap, err, false);
+  FromJson(snap, err, false);  // a load that is not a merge starts from an empty graph
   return true;
 }
 bool Graph::Redo() {
@@ -1008,8 +1017,7 @@ bool Graph::Redo() {
   const std::string snap = redo_.back();
   redo_.pop_back();
   std::string err;
-  Clear();
-  FromJson(snap, err, false);
+  FromJson(snap, err, false);  // a load that is not a merge starts from an empty graph
   return true;
 }
 

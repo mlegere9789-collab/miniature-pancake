@@ -1,0 +1,134 @@
+[
+ {
+  "id": "a1",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "in.bars < 1 ||",
+  "new": "in.bars < 2 ||",
+  "desc": "a single bar is refused",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a2",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "!(in.lap_length > 0) ||",
+  "new": "!(in.lap_length >= 0) ||",
+  "desc": "a lap of 0 is accepted",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a3",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "!(in.stagger_multiplier >= 0)) return out;",
+  "new": "!(in.stagger_multiplier > 0)) return out;",
+  "desc": "multiplier 0 refused",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a4",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "kv.first >= in.bars",
+  "new": "kv.first > in.bars",
+  "desc": "override for bar index = bars accepted",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a5",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "kv.first < 0 ||",
+  "new": "kv.first <= 0 ||",
+  "desc": "override on bar 0 refused",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a6",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "out.stagger = in.lap_length * in.stagger_multiplier;",
+  "new": "out.stagger = in.lap_length + in.stagger_multiplier;",
+  "desc": "stagger = lap + multiplier",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a7",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "(k % 2)",
+  "new": "(k % 3)",
+  "desc": "alternation period 3",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a8",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "p + in.lap_length > in.bar_length",
+  "new": "p + in.lap_length >= in.bar_length",
+  "desc": "a lap that ends exactly at the bar end refused",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a9",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "!(p >= 0) ||",
+  "new": "!(p > 0) ||",
+  "desc": "position 0 refused",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a10",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "in.pattern == StaggerPattern::Alternating ?",
+  "new": "in.pattern != StaggerPattern::Alternating ?",
+  "desc": "patterns swapped",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ },
+ {
+  "id": "a11",
+  "row": "D8-REVIT-STRUCT-0077",
+  "file": "dino8-kernel/include/dino8/kernel/sq21_bim_struct.h",
+  "old": "p = o->second;",
+  "new": "p += o->second;",
+  "desc": "override added to the computed position",
+  "tests": [
+   "extra::Sq21RebarStaggerPositionsAndPerSpliceSetting",
+   "extra::Sq22R3SpliceSetOfOneBarAndLongerAlternation"
+  ]
+ }
+]
