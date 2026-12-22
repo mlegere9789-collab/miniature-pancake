@@ -1,0 +1,250 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowUnitVectorOnListsAndTrees"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:59-69"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "e82de4ec7f3a9b214f2d389322904e804574e0a0",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 8,
+ "baseline": {
+  "extra::Sq21FlowUnitVectorOnListsAndTrees": {
+   "seconds": 0.02,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowUnitVectorOnListsAndTrees"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 64,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d v = c.Vec(0);",
+   "mutated": "      Vector3d v = c.Vec(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 65,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(v.Length() > 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "mutated": "      if (!(v.Length() < 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 65,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(v.Length() > 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "mutated": "      if (!(v.Length() > 1e-9)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: a vector of exactly 1e-12 counts as zero (flagged) while 2e-12 is unitized",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 66,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      v.Unitize();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 67,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 67,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      c.Out(1, Value::Vector(v));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 62.5,
+  "per_mutant_wall": 10.4,
+  "per_mutant_worker_mean": 10.4,
+  "build_mean": 10.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 64,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      Vector3d v = c.Vec(0);",
+   "mutated": "      Vector3d v = c.Vec(1);",
+   "build_seconds": 10.97,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "test_seconds": 0.02,
+   "seconds": 11.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 65,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (!(v.Length() > 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "mutated": "      if (!(v.Length() < 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "build_seconds": 10.15,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "test_seconds": 0.02,
+   "seconds": 10.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 65,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "      if (!(v.Length() > 1e-12)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "mutated": "      if (!(v.Length() > 1e-9)) { c.Fail(\"A zero-length vector cannot be unitized\"); return; }",
+   "build_seconds": 10.38,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a vector of exactly 1e-12 counts as zero (flagged) while 2e-12 is unitized",
+   "test_seconds": 0.02,
+   "seconds": 10.44
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 66,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      v.Unitize();",
+   "mutated": "      ;",
+   "build_seconds": 8.66,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "test_seconds": 0.02,
+   "seconds": 8.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 67,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      ;",
+   "build_seconds": 11.2,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "test_seconds": 0.02,
+   "seconds": 11.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 67,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      c.Out(1, Value::Vector(v));",
+   "build_seconds": 10.8,
+   "killed_by": "extra::Sq21FlowUnitVectorOnListsAndTrees",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit Vector list [solved]: four unit vectors in order",
+   "test_seconds": 0.02,
+   "seconds": 10.85
+  }
+ ]
+}

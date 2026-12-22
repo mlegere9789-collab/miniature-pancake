@@ -149,6 +149,15 @@ size_t EdgeCount(const PolyMesh& m) {
   return e.size();
 }
 
+// A mesh with no faces, one with only a wire edge, and a quad with a wire edge beside it: none of them can be subdivided.
+std::vector<Value> UnusableMeshes() {
+  std::vector<Value> out;
+  { bl::MB mb; out.push_back(Value::MeshV(mb.Build())); }
+  { bl::MB mb; const int a = mb.V(0, 0, 0), b = mb.V(1, 0, 0); mb.Wire(a, b); out.push_back(Value::MeshV(mb.Build())); }
+  { bl::MB mb; const int a = mb.V(0, 0, 0), b = mb.V(1, 0, 0), c = mb.V(1, 1, 0), d = mb.V(0, 1, 0), e = mb.V(3, 3, 3); mb.Quad(a, b, c, d); mb.Wire(c, e); out.push_back(Value::MeshV(mb.Build())); }
+  return out;
+}
+
 struct Shape { const char* name; std::vector<P3> pts; std::vector<std::vector<int>> rings; };
 std::vector<Shape> Shapes() {
   std::vector<Shape> s;
@@ -171,7 +180,7 @@ std::vector<Shape> Shapes() {
 // Clauses: (1) for the open meshes one quad, one triangle, a strip of two quads, three quads round a corner (one corner lifted so the surface is not flat), two quads that meet at one vertex and three quads that share one edge (a boundary vertex with other than two boundary edges, and a vertex on a non-manifold edge, stay where they are) and for levels 1 and 2 the output mesh has the same points and the same faces (up to the numbering of the points, to 1e-5, the mesh holds 32-bit coordinates) as a separate
 // Catmull-Clark routine written in the test from the published rules: the point of a face is the mean of its corners, an edge on one face has its midpoint as its point, an edge between two faces the mean of its two ends and the two face points, a vertex with exactly two boundary edges moves to (6 P + A + B) / 8 (A and B the far ends of those edges), an interior vertex of valence n to (Q + 2 R + (n - 3) P) / n;
 // (2) hand-worked values for the single 2 x 2 quad at level 1: nine points, the four corners at (1/4,1/4,0), (7/4,1/4,0), (7/4,7/4,0), (1/4,7/4,0) ((6 P + A + B) / 8 with A and B the neighbouring corners), the four edge midpoints (1,0,0), (2,1,0), (1,2,0), (0,1,0) and the face point (1,1,0), four quads; and for the triangle (0,0,0), (4,0,0), (0,4,0) the corner (0,0,0) goes to (6 x 0 + (4,0,0) + (0,4,0)) / 8 = (1/2,1/2,0);
-// (3) the counts: open quad 4/4/1 -> 9/12/4 -> 25/40/16, triangle 3/3/1 -> 7/9/3 -> 19/30/12, strip 6/7/2 -> 15/22/8 -> (V + E + F, 2E + corners, corners again) as worked from V' = V + E + F, E' = 2 E + corners, F' = corners; the level 0 mesh is the mesh unchanged (same counts); (4) the level is limited to 0..4: the quad gives 81/144/64 at level 3 and 289/544/256 at level 4, levels 5 and 99 give level 4, a level below 0 gives level 0, and the default level is 1; (5) after .dflow save and load the node gives the same mesh and counts; within 1e-5.
+// (3) the counts: open quad 4/4/1 -> 9/12/4 -> 25/40/16, triangle 3/3/1 -> 7/9/3 -> 19/30/12, strip 6/7/2 -> 15/22/8 -> (V + E + F, 2E + corners, corners again) as worked from V' = V + E + F, E' = 2 E + corners, F' = corners; the level 0 mesh is the mesh unchanged (same counts); (4) the level is limited to 0..4: the quad gives 81/144/64 at level 3 and 289/544/256 at level 4, levels 5 and 99 give level 4, a level below 0 gives level 0, and the default level is 1; (5) a mesh with no faces, a mesh with only a wire edge and a quad with a wire edge beside it are flagged with no output; (6) after .dflow save and load the node gives the same mesh and counts; within 1e-5.
 D8_EXTRA_TEST(Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules) {
   Chk(InPalette("Subdivision Surface", "Blender Geometry", "Mesh"), "Subdivision Surface is in the palette under Blender Geometry > Mesh");
   const std::vector<Shape> shapes = Shapes();
@@ -240,6 +249,17 @@ D8_EXTRA_TEST(Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules) {
     Chk(d.Item(0).mesh && static_cast<long long>(Read(d.Item(0)).v.size()) == 9, "with no Level the default 1 gives nine points");
   }
   {
+    const std::vector<Value> bad = UnusableMeshes();
+    const char* what[] = {"a mesh with no faces", "a mesh with only a wire edge", "a quad with a wire edge beside it"};
+    for (size_t k = 0; k < bad.size(); ++k) {
+      Rig r("Subdivision Surface");
+      r.FeedList(0, {bad[k]});
+      r.Set(1, I(1));
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, std::string(what[k]) + " is flagged, no output");
+    }
+  }
+  {
     struct Row { const char* name; long long v1, e1, f1, v2, e2, f2; };
     const Row rows[] = {{"one quad", 9, 12, 4, 25, 40, 16}, {"one triangle", 7, 9, 3, 19, 30, 12}, {"strip of two quads", 15, 22, 8, 45, 76, 32}};
     for (const Row& w : rows) {
@@ -265,7 +285,7 @@ D8_EXTRA_TEST(Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules) {
 // Clauses: (1) ports: Mesh, Level (whole number, default 1) in; Mesh, Counts Before, Counts After out; (2) Counts Before holds the number of vertices, edges and faces of the mesh that was read and Counts After those of the mesh made, as three whole numbers each, in that order: for the cube 8, 12, 6 and 26, 48, 24 at level 1 and 98, 192, 96 at level 2; the tetrahedron 4, 6, 4 -> 14, 24, 12;
 // the L-shaped prism 16, 28, 14 -> 58, 112, 56 (V + E + F, 2 E + corners = 56 + 56, corners = 14 x 4); an open quad 4, 4, 1 -> 9, 12, 4; with Level 0 the two reports are equal to each other and to the mesh's own counts; (3) the report agrees with the mesh the component outputs (the test counts the points, distinct edges and faces of the output mesh itself);
 // (4) a vertex the vertex rule cannot place is not moved: the pinch point of two quads that meet only at one corner (four boundary edges) and the two ends of an edge shared by three quads stay exactly where they were, while every other point of the output equals the reference Catmull-Clark mesh (the same separate routine as above: all points and faces agree up to the numbering, 1e-5);
-// (5) for all of the shapes (cube, tetrahedron, L prism, the open meshes, the pinched and three-on-an-edge meshes) at levels 1 and 2 the output equals that reference, and the level is limited to 0..4 (a quad: 289, 544, 256 at levels 4, 5 and 99, 4, 4, 1 below 0); (6) after .dflow save and load the same mesh and counts come out; within 1e-5.
+// (5) for all of the shapes (cube, tetrahedron, L prism, the open meshes, the pinched and three-on-an-edge meshes) at levels 1 and 2 the output equals that reference, and the level is limited to 0..4 (a quad: 289, 544, 256 at levels 4, 5 and 99, 4, 4, 1 below 0); (6) a mesh with no faces, with only a wire edge, or a quad with a wire edge beside it is flagged with no mesh and no counts; (7) after .dflow save and load the same mesh and counts come out; within 1e-5.
 D8_EXTRA_TEST(Sq21FlowMeshSubdivideReportsCountsAndLeavesPinchedVerticesAlone) {
   Chk(InPalette("Mesh Subdivide", "Mesh", "Util"), "Mesh Subdivide is in the palette under Mesh > Util");
   Chk(Palette("Mesh Subdivide") && PortSignature(Palette("Mesh Subdivide")->inputs) == "Mesh:Mesh:item, Level:Integer:item" && PortSignature(Palette("Mesh Subdivide")->outputs) == "Mesh:Mesh:item, Counts Before:Integer:item, Counts After:Integer:item", "Mesh Subdivide: the ports, in order, with their kinds");
@@ -339,6 +359,17 @@ D8_EXTRA_TEST(Sq21FlowMeshSubdivideReportsCountsAndLeavesPinchedVerticesAlone) {
       r.Set(1, I(levels[k]));
       r.Solve();
       Chk(SameNums(r.Numbers(2), {want[idx[k]][0], want[idx[k]][1], want[idx[k]][2]}, 0), "Level " + std::to_string(levels[k]) + " on a quad reports " + Join({want[idx[k]][0], want[idx[k]][1], want[idx[k]][2]}) + " (got " + Join(r.Numbers(2)) + ")");
+    }
+  }
+  {
+    const std::vector<Value> bad = UnusableMeshes();
+    const char* what[] = {"a mesh with no faces", "a mesh with only a wire edge", "a quad with a wire edge beside it"};
+    for (size_t k = 0; k < bad.size(); ++k) {
+      Rig r("Mesh Subdivide");
+      r.FeedList(0, {bad[k]});
+      r.Set(1, I(1));
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Items(1).empty() && r.Items(2).empty(), std::string(what[k]) + " is flagged, no mesh and no counts");
     }
   }
   {
