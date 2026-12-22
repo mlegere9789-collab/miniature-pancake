@@ -44,7 +44,6 @@ std::vector<int> FacesOfEdge(const ON_Brep& b, int ei) {
 
 // An ellipse with semi-axes rx along the plane's X and ry along its Y, as an exact rational NURBS curve.
 bool EllipseCurve(const Plane& pl, double rx, double ry, kernel::NurbsCurve& out) {
-  if (!(rx > 0) || !(ry > 0) || !std::isfinite(rx) || !std::isfinite(ry)) return false;
   ON_Ellipse el(pl.ToON(), rx, ry);
   ON_NurbsCurve nc;
   if (el.GetNurbForm(nc) == 0) return false;
@@ -142,10 +141,13 @@ void RegisterSq26FlowNodes2() {
     d.inputs = {In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{})), In("X Radius", Kind::Number, Access::Item, Value::Number(2)), In("Y Radius", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Ellipse", Kind::Curve)};
     d.eval = [](EvalContext& c) {
-      const Plane pl = c.PlaneIn(0);
+      Plane pl;
+      double rx = 0, ry = 0;
       kernel::NurbsCurve k;
-      if (!std::isfinite(pl.origin.x + pl.origin.y + pl.origin.z + pl.x.x + pl.x.y + pl.x.z + pl.y.x + pl.y.y + pl.y.z)) { c.Fail("The plane must be finite"); return; }
-      if (!EllipseCurve(pl, c.Num(1, 2), c.Num(2, 1), k)) { c.Fail("Both radii must be positive finite numbers"); return; }
+      if (!c.In(0).AsPlane(pl) || !std::isfinite(pl.origin.x + pl.origin.y + pl.origin.z + pl.x.x + pl.x.y + pl.x.z + pl.y.x + pl.y.y + pl.y.z)) { c.Fail("The plane must be a finite plane"); return; }
+      if (!c.In(1).AsNumber(rx) || !(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
+      if (!c.In(2).AsNumber(ry) || !(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
+      if (!EllipseCurve(pl, rx, ry, k)) { c.Fail("The ellipse could not be built"); return; }
       c.Out(0, Value::Curve(std::move(k)));
     };
     r.Add(d);
@@ -157,12 +159,15 @@ void RegisterSq26FlowNodes2() {
     d.inputs = {In("Origin", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("X Radius", Kind::Number, Access::Item, Value::Number(2)), In("Y Radius", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Ellipse", Kind::Curve)};
     d.eval = [](EvalContext& c) {
-      const Point3d o = c.Pt(0);
+      Point3d o;
+      double rx = 0, ry = 0;
       Plane pl;
-      pl.origin = o;
       kernel::NurbsCurve k;
-      if (!std::isfinite(o.x + o.y + o.z)) { c.Fail("The origin must be finite"); return; }
-      if (!EllipseCurve(pl, c.Num(1, 2), c.Num(2, 1), k)) { c.Fail("Both radii must be positive finite numbers"); return; }
+      if (!c.In(0).AsPoint(o) || !std::isfinite(o.x + o.y + o.z)) { c.Fail("The origin must be a finite point"); return; }
+      pl.origin = o;
+      if (!c.In(1).AsNumber(rx) || !(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
+      if (!c.In(2).AsNumber(ry) || !(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
+      if (!EllipseCurve(pl, rx, ry, k)) { c.Fail("The ellipse could not be built"); return; }
       c.Out(0, Value::Curve(std::move(k)));
     };
     r.Add(d);

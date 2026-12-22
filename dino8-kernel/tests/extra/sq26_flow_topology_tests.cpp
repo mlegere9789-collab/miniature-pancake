@@ -375,7 +375,7 @@ D8_EXTRA_TEST(Sq26FlowEllipseByRadii) {
         ymax = std::max(ymax, a.y);
         ok = ok && Near(a.x * a.x / 4 + a.y * a.y, 1.0, 1e-12) && Near(b.x * b.x / 4 + b.y * b.y, 1.0, 1e-12);
       }
-      ok = ok && xmax > 1.999 && ymax > 0.999;
+      ok = ok && xmax > 1.999 && ymax > 0.999 && Near(cp.PointAt(cp.Domain().min).z, 0.0, 1e-12) && Near(co.PointAt(co.Domain().min).z, 0.0, 1e-12) && Near(co.PointAt(co.Domain().min).x, 2.0, 1e-12) && Near(co.PointAt(co.Domain().min).y, 0.0, 1e-12);
     }
     Chk(ok, "Ellipse components: the defaults are the ellipse x^2/4 + y^2 = 1 at the world origin");
   }
@@ -383,6 +383,8 @@ D8_EXTRA_TEST(Sq26FlowEllipseByRadii) {
     const double nan = std::nan(""), inf = 1.0 / 0.0 * 1.0;
     const double bad[][2] = {{0, 1}, {1, 0}, {-1, 1}, {1, -2}, {nan, 1}, {1, nan}, {inf, 1}, {1, inf}};
     for (const auto& b : bad) {
+      // the message names the radius at fault (X Radius for the first number, Y Radius for the second)
+      const char* word = (b[0] > 0 && std::isfinite(b[0])) ? "Y Radius" : "X Radius";
       Rig r("Ellipse.ByPlaneRadii");
       r.FeedList(0, {Value::PlaneV(Plane{})});
       r.FeedNums(1, {b[0]});
@@ -394,11 +396,27 @@ D8_EXTRA_TEST(Sq26FlowEllipseByRadii) {
       o.FeedNums(2, {b[1]});
       o.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && !o.node->error.empty() && o.Out(0).ItemCount() == 0, "Ellipse components refuse radii " + F(b[0]) + " and " + F(b[1]));
+      Chk(r.node->error.find(word) != std::string::npos && o.node->error.find(word) != std::string::npos, "Ellipse components name the radius at fault (" + std::string(word) + ") for " + F(b[0]) + " and " + F(b[1]));
+    }
+    Plane bad_plane;
+    bad_plane.origin = Point3d(nan, 0, 0);
+    Rig bp("Ellipse.ByPlaneRadii");
+    bp.FeedList(0, {Value::PlaneV(bad_plane)});
+    bp.Solve();
+    Chk(bp.node->error.find("plane") != std::string::npos && bp.Out(0).ItemCount() == 0, "Ellipse.ByPlaneRadii names a plane that is not finite");
+    for (int port : {0, 1, 2}) {
+      Rig t("Ellipse.ByPlaneRadii");
+      t.FeedList(port, {T("abc")});
+      t.Solve();
+      Rig u("Ellipse.ByOriginRadii");
+      u.FeedList(port, {T("abc")});
+      u.Solve();
+      Chk(!t.node->error.empty() && t.Out(0).ItemCount() == 0 && !u.node->error.empty() && u.Out(0).ItemCount() == 0, "Ellipse components refuse text on input " + std::to_string(port));
     }
     Rig o("Ellipse.ByOriginRadii");
     o.FeedList(0, {P(std::nan(""), 0, 0)});
     o.Solve();
-    Chk(!o.node->error.empty() && o.Out(0).ItemCount() == 0, "Ellipse.ByOriginRadii refuses a NaN origin");
+    Chk(o.node->error.find("origin") != std::string::npos && o.Out(0).ItemCount() == 0, "Ellipse.ByOriginRadii names an origin that is not finite");
   }
 }
 
