@@ -84,6 +84,20 @@ D8_EXTRA_TEST(Sq21OutscapeDepthPassStoresTheCameraSpaceDistanceOfEachPixel) {
       }
     Chk(ok, "the plane x = 3 is met only to the right of the middle, at 3 / nx, and elsewhere the background shows as infinity");
     Chk(Near(d[4], 24.0, 1e-9) && d[3] == kInf, "column 4 reads 24 and column 3 is infinity");
+    // an odd width has a middle column that looks straight along the plane (nx = 0): infinity there, and the columns after it are still computed
+    const std::vector<double> odd = os::DepthPassOfPlane(cam, kPiT / 2.0, 9, 3, {3, 0, 0}, {1, 0, 0});
+    bool oddOk = odd.size() == 27;
+    for (int y = 0; y < 3 && oddOk; ++y)
+      for (int x = 0; x < 9; ++x) {
+        const double nx = 2.0 * (x + 0.5) / 9.0 - 1.0, v = odd[static_cast<size_t>(y) * 9 + x];
+        oddOk = oddOk && (x <= 4 ? v == kInf : Near(v, 3.0 / nx, 1e-9));
+      }
+    Chk(oddOk && Near(odd[5], 3.0 / (2.0 * 5.5 / 9.0 - 1.0), 1e-9) && Near(odd[26], 3.0 / (2.0 * 8.5 / 9.0 - 1.0), 1e-9), "the middle column of 9 looks along the plane and the columns to its right still read 3 / nx");
+    // a plane close to the camera: 0.5 m and 0.01 m read as such (the distance is not limited to more than 1)
+    const std::vector<double> close = os::DepthPassOfPlane(cam, kPiT / 2.0, 6, 4, {0, 0.5, 0}, {0, -1, 0}), closer = os::DepthPassOfPlane(cam, kPiT / 2.0, 6, 4, {0, 0.01, 0}, {0, -1, 0});
+    bool closeOk = close.size() == 24 && closer.size() == 24;
+    for (size_t i = 0; i < 24 && closeOk; ++i) closeOk = Near(close[i], 0.5, 1e-12) && Near(closer[i], 0.01, 1e-12);
+    Chk(closeOk, "a plane 0.5 m and one 0.01 m in front of the camera read 0.5 and 0.01");
     const std::vector<double> behind = os::DepthPassOfPlane(cam, kPiT / 2.0, 8, 4, {0, -5, 0}, {0, 1, 0});
     bool allInf = behind.size() == 32;
     for (double v : behind) allInf = allInf && v == kInf;
