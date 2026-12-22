@@ -274,7 +274,7 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
     GraphDoc d2;
     struct Msg { std::string text; const char* kw; };
     const std::vector<Msg> msgs = {
-        {"", "first line"}, {"dino8-graph 2\n", "first line"}, {H + "node \"a\" \"T\"", "line end"}, {H + "edge \"a\"\n", "unknown line kind"}, {H + "node\n", "nothing after"},
+        {"", "text is empty"}, {"dino8-graph 2\n", "first line"}, {H + "node \"a\" \"T\"", "line end"}, {H + "edge \"a\"\n", "unknown line kind"}, {H + "node\n", "nothing after"},
         {H + "node \"a\" \"T\"\nnode \"a\" \"U\"\n", "declared twice"}, {H + "prop \"a\" \"k\" \"v\"\n", "not declared"}, {H + "node \"a\" \"T\"\nprop \"a\" \"k\" \"v\"\nprop \"a\" \"k\" \"w\"\n", "occurs twice"},
         {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 0 \"b\" 0\n", "occurs twice"}, {H + "node \"a\" \"T\" x\n", "after the type"},
         {H + "node \"a\" \"T\"\nprop \"a\" \"k\" \"v\" x\n", "after the value"}, {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0 x\n", "after the to port"},
