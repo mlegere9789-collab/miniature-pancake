@@ -158,6 +158,9 @@ D8_EXTRA_TEST(Sq23OsnapKeywordInt) {
   a.arcs = {Arc(0, 0, 10, 0, 90)};
   Hit("an arc and a line: the point inside the sweep", "INT", a, 8.5, 5, 0.5, std::sqrt(75.0), 5);
   Miss("the other point of the circle (150 degrees) is not on the arc", "INT", a, -8.66, 5, 0.5);
+  // With a wide aperture the pick (-3,5) is over the line and (through the arc's end (0,10), 5.83 away) over the arc: the point at 150 degrees (-8.66,5) is nearer (5.66 away) but
+  // outside the sweep, so the point inside the sweep, (8.66,5), is the one.
+  Hit("a wide aperture: the nearer point is off the arc, so the other one is found", "INT", a, -3, 5, 10, std::sqrt(75.0), 5);
   // Two circles: radius 5 about (0,0) and about (6,0) meet at (3,4) and (3,-4) (a = 3, h = 4).
   SnapScene cc;
   cc.arcs = {Arc(0, 0, 5, 0, 360), Arc(6, 0, 5, 0, 360)};
