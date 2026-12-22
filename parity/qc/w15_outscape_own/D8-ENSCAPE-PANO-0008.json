@@ -2,8 +2,8 @@
  "row": "D8-ENSCAPE-PANO-0008",
  "tests": "Sq26OutscapePanoramaFilesCarryTheStandardTags",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
- "own_mutants": 14,
- "own_killed": 14,
+ "own_mutants": 17,
+ "own_killed": 17,
  "results": [
   {
    "desc": "projection type cylindrical",
@@ -28,8 +28,8 @@
   },
   {
    "desc": "non 2:1 accepted",
-   "old": "widthPx != 2 * heightPx) return \"\";",
-   "new": "false) return \"\";",
+   "old": "widthPx == 2 * heightPx",
+   "new": "true",
    "status": "killed",
    "by": "FAILED: a width other than twice the height, and non-positive sizes, give an empty packet"
   },
@@ -102,6 +102,27 @@
    "new": "</rdf:Descriptio>",
    "status": "killed",
    "by": "FAILED: the packet for 8192 x 4096 is well-formed XML"
+  },
+  {
+   "desc": "iTXt keyword rules dropped",
+   "old": "if (!PngKeywordOk(keyword)) return false;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: the iTXt keyword rules are those of tEXt: empty, 80 characters, edge or doubled spaces and code 127 are refused "
+  },
+  {
+   "desc": "iTXt text omitted",
+   "old": "d.insert(d.end(), utf8Text.begin(), utf8Text.end());",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: the iTXt chunk holds keyword 'XML:com.adobe.xmp', zero, flag 0, method 0, empty language, empty translated keywo"
+  },
+  {
+   "desc": "keyword length 80 accepted in iTXt",
+   "old": "keyword.size() > 79",
+   "new": "keyword.size() > 80",
+   "status": "killed",
+   "by": "FAILED: the iTXt keyword rules are those of tEXt: empty, 80 characters, edge or doubled spaces and code 127 are refused "
   }
  ]
 }

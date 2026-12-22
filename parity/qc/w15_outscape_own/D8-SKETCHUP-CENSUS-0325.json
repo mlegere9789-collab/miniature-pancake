@@ -14,8 +14,8 @@
   },
   {
    "desc": "hue does not wrap negative",
-   "old": "if (h < 0.0) h += 360.0;\n  const double c = (1.0",
-   "new": "if (false) h += 360.0;\n  const double c = (1.0",
+   "old": "const double h = in.h - 360.0 * std::floor(in.h / 360.0);",
+   "new": "const double h = std::fmod(in.h, 360.0);",
    "status": "killed",
    "by": "FAILED: hue wraps modulo 360"
   },
@@ -28,15 +28,15 @@
   },
   {
    "desc": "swap sector 2 colours",
-   "old": "else if (hp < 2.0) { r = x; g = c; }",
-   "new": "else if (hp < 2.0) { r = c; g = x; }",
+   "old": "case 1: r = x; g = c; break;",
+   "new": "case 1: r = c; g = x; break;",
    "status": "killed",
    "by": "FAILED: every colour of a grid of hues, lightnesses and saturations survives the round trip"
   },
   {
    "desc": "sector 4 blue/red",
-   "old": "else if (hp < 5.0) { r = x; b = c; }",
-   "new": "else if (hp < 5.0) { r = c; b = x; }",
+   "old": "case 4: r = x; b = c; break;",
+   "new": "case 4: r = c; b = x; break;",
    "status": "killed",
    "by": "FAILED: hue 180, 240, 300 are cyan, blue, magenta"
   },

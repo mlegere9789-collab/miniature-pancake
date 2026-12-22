@@ -94,7 +94,7 @@
    "old": "static_cast<long long>(fz) & 255)",
    "new": "static_cast<long long>(fz) & 127)",
    "status": "killed",
-   "by": "FAILED: negative control: a shift of 128 (half the period) along an axis changes the noise at most points"
+   "by": "FAILED: 40 points of a grid from -20 to 20 (all 16 gradient directions occur among their corners) equal the independent "
   }
  ]
 }

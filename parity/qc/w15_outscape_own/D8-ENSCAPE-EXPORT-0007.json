@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeExportedPngCarriesAStraightAlphaChannel",
  "file": "dino8-app/src/render/ImageIO.cpp",
  "own_mutants": 11,
- "own_killed": 10,
+ "own_killed": 11,
  "results": [
   {
    "desc": "colour type 2 for four channels",
@@ -28,8 +28,8 @@
   },
   {
    "desc": "alpha truncated not rounded",
-   "old": "return static_cast<uint8_t>(std::lround(static_cast<double>(coverage) * 255.0));",
-   "new": "return static_cast<uint8_t>(static_cast<double>(coverage) * 255.0);",
+   "old": "std::lround(std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0) * 255.0)",
+   "new": "static_cast<long>(std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0) * 255.0)",
    "status": "killed",
    "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
   },
@@ -39,20 +39,6 @@
    "new": "rgba[i * 4 + 3] = static_cast<unsigned char>(255 - AlphaCode(coverage[i]));",
    "status": "killed",
    "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
-  },
-  {
-   "desc": "NaN coverage opaque",
-   "old": "if (!(coverage > 0.0f)) return 0;  // negative and NaN",
-   "new": "if (coverage < 0.0f) return 0;",
-   "status": "SURVIVED",
-   "by": ""
-  },
-  {
-   "desc": "coverage above 1 wraps",
-   "old": "if (coverage >= 1.0f) return 255;",
-   "new": "",
-   "status": "killed",
-   "by": "FAILED: alpha is round(coverage x 255): 0, 0.001, 0.002, 0.25, 0.5, 0.998, 0.999, 1, -0.3, 7, NaN, +inf, -inf give 0, 0,"
   },
   {
    "desc": "row order flipped",
@@ -81,6 +67,20 @@
    "new": "rgba[i * 4 + 2] = AlphaCode(coverage[i]);",
    "status": "killed",
    "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
+  },
+  {
+   "desc": "coverage not limited above 1",
+   "old": "std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0)",
+   "new": "std::fmax(static_cast<double>(coverage), 0.0)",
+   "status": "killed",
+   "by": "FAILED: alpha is round(coverage x 255): 0, 0.001, 0.002, 0.25, 0.5, 0.998, 0.999, 1, -0.3, 7, NaN, +inf, -inf give 0, 0,"
+  },
+  {
+   "desc": "coverage not limited below 0",
+   "old": "std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0)",
+   "new": "std::fmin(static_cast<double>(coverage), 1.0)",
+   "status": "killed",
+   "by": "FAILED: alpha is round(coverage x 255): 0, 0.001, 0.002, 0.25, 0.5, 0.998, 0.999, 1, -0.3, 7, NaN, +inf, -inf give 0, 0,"
   }
  ]
 }

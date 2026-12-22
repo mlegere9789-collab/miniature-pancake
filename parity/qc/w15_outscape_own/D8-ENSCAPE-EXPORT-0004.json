@@ -2,8 +2,8 @@
  "row": "D8-ENSCAPE-EXPORT-0004",
  "tests": "Sq26OutscapeBatchExportPlansOneFilePerView",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
- "own_mutants": 11,
- "own_killed": 11,
+ "own_mutants": 14,
+ "own_killed": 14,
  "results": [
   {
    "desc": "colon allowed",
@@ -21,24 +21,24 @@
   },
   {
    "desc": "blanks not trimmed",
-   "old": "while (a < b && s[a] == ' ') ++a;",
-   "new": "",
-   "status": "bad-pattern",
-   "count": 0
+   "old": "const size_t first = s.find_first_not_of(' '), last = s.find_last_not_of(\" .\");",
+   "new": "const size_t first = 0, last = s.find_last_not_of(\" .\");",
+   "status": "killed",
+   "by": "FAILED: one blank, one dot, edges and a run of leading dots are handled"
   },
   {
    "desc": "trailing dot kept",
-   "old": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '.')) --b;",
-   "new": "while (b > a && s[b - 1] == ' ') --b;",
-   "status": "bad-pattern",
-   "count": 0
+   "old": "last = s.find_last_not_of(\" .\");",
+   "new": "last = s.find_last_not_of(\" \");",
+   "status": "killed",
+   "by": "FAILED: one blank, one dot, edges and a run of leading dots are handled"
   },
   {
    "desc": "empty name stays empty",
-   "old": "if (s.empty()) return \"view\";",
-   "new": "if (s.empty()) return \"\";",
-   "status": "bad-pattern",
-   "count": 0
+   "old": "if (first == std::string::npos || last == std::string::npos) return \"view\";",
+   "new": "if (first == std::string::npos || last == std::string::npos) return \"\";",
+   "status": "killed",
+   "by": "FAILED: one blank, one dot, edges and a run of leading dots are handled"
   },
   {
    "desc": "reserved names ignored",

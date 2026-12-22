@@ -42,15 +42,15 @@
   },
   {
    "desc": "weights not separable (radial)",
-   "old": "const double w = wy * FilmFilterWeight(type, dx, radius);",
-   "new": "const double w = FilmFilterWeight(type, std::hypot(dx, dy), radius);",
+   "old": "const double w = wy * FilmFilterWeight(type, xx - x, radius);",
+   "new": "const double w = FilmFilterWeight(type, std::hypot(xx - x, yy - y), radius);",
    "status": "killed",
    "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
   },
   {
    "desc": "reach one short",
-   "old": "static_cast<int>(std::floor(radius)) : 0;",
-   "new": "static_cast<int>(std::floor(radius)) - 1 : 0;",
+   "old": "static_cast<int>(std::floor(std::fmin(std::fmax(radius, 0.0), 1e6)));",
+   "new": "static_cast<int>(std::floor(std::fmin(std::fmax(radius, 0.0), 1e6))) - 1;",
    "status": "killed",
    "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
   },

@@ -1,0 +1,402 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_sq26_cam.h:185-192"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h"
+ ],
+ "commit": "7efa2146272498fcff31787b520741c06fe0b294",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::Sq26OutscapeRenderTimeStampWritesClockText": {
+   "seconds": 0.03,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 10,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9091,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 6000) % -60, s = (cs / 100) % 60, c = cs % 100;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 60"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 186,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  long long cs = 0;",
+   "mutated": "  long long cs = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 - 0.5));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 || std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a negative, NaN or infinite time is 00:00:00.00",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, -1e12) * 100.0 + 0.5));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e12",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds < 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 5999) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "operator": "literal-int",
+   "desc": "6000 -> 5999",
+   "tag": "check",
+   "first_failing_check": "FAILED: hundredths are rounded to the nearest",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs * 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 101;",
+   "operator": "literal-int",
+   "desc": "100 -> 101",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 190,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  std::snprintf(buf, sizeof buf, \"%02lld:%02lld:%02lld.%02lld\", h, m, s, c);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 191,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "original": "  return buf;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h :: dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)": {
+   "killed": 10,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 116.2,
+  "per_mutant_wall": 10.6,
+  "per_mutant_worker_mean": 10.6,
+  "build_mean": 10.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 186,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long cs = 0;",
+   "mutated": "  long long cs = 1;",
+   "build_seconds": 8.39,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "test_seconds": 0.03,
+   "seconds": 8.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 - 0.5));",
+   "build_seconds": 11.52,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "test_seconds": 0.01,
+   "seconds": 11.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 || std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "build_seconds": 10.93,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a negative, NaN or infinite time is 00:00:00.00",
+   "test_seconds": 0.02,
+   "seconds": 11.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e12",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, -1e12) * 100.0 + 0.5));",
+   "build_seconds": 10.21,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "test_seconds": 0.02,
+   "seconds": 10.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 187,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (seconds > 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "mutated": "  if (seconds < 0.0 && std::isfinite(seconds)) cs = static_cast<long long>(std::floor(std::min(seconds, 1e12) * 100.0 + 0.5));",
+   "build_seconds": 8.89,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "test_seconds": 0.03,
+   "seconds": 9.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 60",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 6000) % -60, s = (cs / 100) % 60, c = cs % 100;",
+   "build_seconds": 12.55,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 12.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "literal-int",
+   "desc": "6000 -> 5999",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 5999) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "build_seconds": 9.33,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: hundredths are rounded to the nearest",
+   "test_seconds": 0.01,
+   "seconds": 9.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs * 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "build_seconds": 11.0,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "test_seconds": 0.03,
+   "seconds": 11.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 188,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "literal-int",
+   "desc": "100 -> 101",
+   "original": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 100;",
+   "mutated": "  const long long h = cs / 360000, m = (cs / 6000) % 60, s = (cs / 100) % 60, c = cs % 101;",
+   "build_seconds": 10.31,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3725.5 s is 01:02:05.50",
+   "test_seconds": 0.01,
+   "seconds": 10.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 190,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(buf, sizeof buf, \"%02lld:%02lld:%02lld.%02lld\", h, m, s, c);",
+   "mutated": "  ;",
+   "build_seconds": 10.26,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "test_seconds": 0.03,
+   "seconds": 10.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 191,
+   "function": "dino8::kernel::outscape::StampRenderTime[abi:cxx11](double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return buf;",
+   "mutated": "  return {};",
+   "build_seconds": 11.98,
+   "killed_by": "extra::Sq26OutscapeRenderTimeStampWritesClockText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 s is 00:00:00.00",
+   "test_seconds": 0.02,
+   "seconds": 12.02
+  }
+ ]
+}

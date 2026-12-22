@@ -2,8 +2,8 @@
  "row": "D8-BLENDER-CENSUS-2070",
  "tests": "Sq26OutscapeUvPivotChoosesTheCentreOfRotationAndScale",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
- "own_mutants": 10,
- "own_killed": 10,
+ "own_mutants": 11,
+ "own_killed": 11,
  "results": [
   {
    "desc": "median uses bounding box",
@@ -49,10 +49,10 @@
   },
   {
    "desc": "length mismatch accepted",
-   "old": "if (selected.size() != pts.size() ||",
-   "new": "if (false ||",
-   "status": "bad-pattern",
-   "count": 0
+   "old": "if (selected.size() != pts.size()) return out;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: nothing selected, or a selection of the wrong length, moves nothing; the pivot of an empty selection is the curs"
   },
   {
    "desc": "empty selection pivot is the origin",

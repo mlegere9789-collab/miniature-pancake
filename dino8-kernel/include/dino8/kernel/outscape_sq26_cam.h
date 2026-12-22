@@ -63,23 +63,22 @@ inline bool SensorFieldsOfView(double widthMm, double heightMm, double focalMm, 
 // (a box that reaches the camera or surrounds it gets minNear). A box wholly behind the camera (greatest depth not above 0), a viewing direction of length 0, a box with a
 // corner below its other corner, or a minNear that is not above 0 is refused (ok = false); a box that lies partly behind the camera still gets its far distance.
 struct ClipPlanes { bool ok = false; double nearDist = 0.0, farDist = 0.0; };
-inline ClipPlanes ClipPlanesForBox(const double p[3], const double dir[3], const double lo[3], const double hi[3], double minNear = 0.01) {
+inline ClipPlanes ClipPlanesForBox(const double* p, const double* dir, const double* lo, const double* hi, double minNear = 0.01) {
   ClipPlanes out;
   const double len = std::sqrt(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
-  if (!(len > 0.0) || !(minNear > 0.0)) return out;
-  for (int a = 0; a < 3; ++a)
-    if (lo[a] > hi[a]) return out;
-  double dmin = 1e300, dmax = -1e300;
-  for (int i = 0; i < 8; ++i) {
-    const double c[3] = {(i & 1) ? hi[0] : lo[0], (i & 2) ? hi[1] : lo[1], (i & 4) ? hi[2] : lo[2]};
-    const double d = ((c[0] - p[0]) * dir[0] + (c[1] - p[1]) * dir[1] + (c[2] - p[2]) * dir[2]) / len;
-    dmin = std::min(dmin, d);
-    dmax = std::max(dmax, d);
+  if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[2] > hi[2]) return out;
+  // The depth of a point c is (c - p) . dir / len, linear in c, so over the box its least and greatest values are the sums of the per-axis extremes.
+  const double base = -(p[0] * dir[0] + p[1] * dir[1] + p[2] * dir[2]) / len;
+  const double a0 = lo[0] * dir[0] / len, b0 = hi[0] * dir[0] / len;
+  const double a1 = lo[1] * dir[1] / len, b1 = hi[1] * dir[1] / len;
+  const double a2 = lo[2] * dir[2] / len, b2 = hi[2] * dir[2] / len;
+  const double dmin = base + std::min(a0, b0) + std::min(a1, b1) + std::min(a2, b2);
+  const double dmax = base + std::max(a0, b0) + std::max(a1, b1) + std::max(a2, b2);
+  out.ok = dmax > 0.0;
+  if (out.ok) {
+    out.nearDist = std::max(dmin, minNear);
+    out.farDist = std::max(dmax, out.nearDist);
   }
-  if (!(dmax > 0.0)) return out;
-  out.ok = true;
-  out.nearDist = std::max(dmin, minNear);
-  out.farDist = std::max(dmax, out.nearDist);
   return out;
 }
 
