@@ -53,15 +53,11 @@ inline bool PngInsertChunk(std::vector<std::uint8_t>& png, const char* type, con
 // The chunks are written in the order gAMA, cHRM, sRGB right after IHDR. A rendering intent outside 0..3 is refused.
 inline bool PngTagSrgb(std::vector<std::uint8_t>& png, int renderingIntent = 0) {
   if (renderingIntent < 0 || renderingIntent > 3) return false;
-  std::vector<std::uint8_t> backup = png;
   std::vector<std::uint8_t> srgb = {static_cast<std::uint8_t>(renderingIntent)}, gama, chrm;
   PutBe32(gama, 45455);
   for (std::uint32_t v : {31270u, 32900u, 64000u, 33000u, 30000u, 60000u, 15000u, 6000u}) PutBe32(chrm, v);
-  if (!PngInsertChunk(png, "sRGB", srgb) || !PngInsertChunk(png, "cHRM", chrm) || !PngInsertChunk(png, "gAMA", gama)) {
-    png = backup;
-    return false;
-  }
-  return true;
+  // The first insertion decides: a file that is refused there is refused whole and unchanged, and the next two cannot fail after it.
+  return PngInsertChunk(png, "sRGB", srgb) && PngInsertChunk(png, "cHRM", chrm) && PngInsertChunk(png, "gAMA", gama);
 }
 // Adds a tEXt chunk (Latin-1 keyword, a zero byte, the text). The keyword must be 1 to 79 characters of code 32..126 or 161..255 without leading, trailing or doubled spaces, and the text
 // must not contain a zero byte; anything else is refused. Several entries end up in reverse order of calls (each is inserted right after IHDR), so call them last to first.
@@ -127,7 +123,7 @@ inline bool JpegAddXmp(std::vector<std::uint8_t>& jpeg, const std::string& packe
 // ProjectionType equirectangular, UsePanoramaViewer True, FullPanoWidthPixels and FullPanoHeightPixels the picture size, CroppedAreaImageWidthPixels and CroppedAreaImageHeightPixels the same,
 // CroppedAreaLeftPixels and CroppedAreaTopPixels 0. A full panorama is twice as wide as high, so any other size (and a size that is not positive) is refused with an empty string.
 inline std::string PanoramaXmpPacket(int widthPx, int heightPx) {
-  if (widthPx < 2 || heightPx < 1 || widthPx != 2 * heightPx) return "";
+  if (heightPx < 1 || widthPx != 2 * heightPx) return "";
   char buf[1400];
   std::snprintf(buf, sizeof buf,
                 "<?xpacket begin=\"\xEF\xBB\xBF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"
@@ -183,12 +179,9 @@ inline std::vector<std::pair<std::string, std::string>> RenderMetadataEntries(co
 // Writes the entries into a PNG as tEXt chunks that read back in the order of the list. False when the file is refused (the file is then unchanged).
 inline bool PngAddRenderMetadata(std::vector<std::uint8_t>& png, const RenderMetadata& m) {
   const auto entries = RenderMetadataEntries(m);
-  std::vector<std::uint8_t> backup = png;
+  // The first insertion decides: a file that is not a PNG is refused there, unchanged, and the keys and texts above are always valid.
   for (size_t k = entries.size(); k-- > 0;)
-    if (!PngAddText(png, entries[k].first, entries[k].second)) {
-      png = backup;
-      return false;
-    }
+    if (!PngAddText(png, entries[k].first, entries[k].second)) return false;
   return true;
 }
 

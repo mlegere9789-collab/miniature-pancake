@@ -225,6 +225,13 @@ D8_EXTRA_TEST(Sq26OutscapeExportedImagesCarryTheSrgbTag) {
   Chk(jpeg[apBegin] == 0xFF && jpeg[apBegin + 1] == 0xE1 && app1Len == ex.size() + 2 && stripped == jpegOriginal, "the APP1 length counts itself and the payload; without the segment the file is the original");
   Bytes bare = BaseJpeg(false);
   Chk(os::JpegTagSrgb(bare) && bare.size() > 6 && bare[2] == 0xFF && bare[3] == 0xE1 && ReadSegments(bare, &seg, &sos) && seg.size() == 2 && seg[0].marker == 0xE1 && seg[1].marker == 0xDB, "a JPEG without APP0 gets the APP1 segment right after SOI");
+  Bytes longNotPng(60, 0), longNotJpeg(60, 0xFF);
+  longNotPng[11] = 13;
+  std::memcpy(&longNotPng[12], "IHDR", 4);
+  longNotJpeg[0] = 0xFE;
+  longNotJpeg[1] = 0xD8;
+  const Bytes lnpKeep = longNotPng, lnjKeep = longNotJpeg;
+  Chk(!os::PngTagSrgb(longNotPng) && longNotPng == lnpKeep && !os::JpegTagSrgb(longNotJpeg) && longNotJpeg == lnjKeep, "a long buffer with an IHDR-like head but no PNG signature, and one with an FF D8-like head but no SOI, are refused unchanged");
   Bytes p2c = BasePng(), e2, soi = {0xFF, 0xD8};
   const Bytes p2Keep = p2c;
   Chk(!os::JpegTagSrgb(p2c) && !os::JpegTagSrgb(e2) && !os::JpegTagSrgb(soi) && p2c == p2Keep && soi.size() == 2, "a PNG, an empty file and a lone SOI are refused for the JPEG tag");
@@ -347,6 +354,12 @@ D8_EXTRA_TEST(Sq26OutscapePanoramaFilesCarryTheStandardTags) {
   Chk(!os::JpegTagPanorama(badJ, 4096, 4096) && badJ == jpegOriginal && !os::PngTagPanorama(badP, 4096, 4096) && badP == pngOriginal && !os::PngTagPanorama(badP, 8192, 4095) && !os::JpegTagPanorama(badJ, 0, 0), "a size that is not 2:1 is refused for both file kinds and nothing changes");
   Bytes hugeJ = BaseJpeg(true);
   Chk(!os::JpegAddXmp(hugeJ, std::string(70000, 'x')) && hugeJ == jpegOriginal && os::JpegAddXmp(hugeJ, std::string(60000, 'x')) && hugeJ.size() > 60000, "an XMP payload that does not fit the 16-bit segment length is refused, a large one that fits is accepted");
+  Bytes edgeJ = BaseJpeg(true);
+  const Bytes edgeKeep = edgeJ;
+  const std::string edgeOk(65504, 'p'), edgeBad(65505, 'p');
+  Chk(os::JpegAddXmp(edgeJ, edgeOk) && edgeJ.size() == edgeKeep.size() + 4 + 29 + 65504 && edgeJ[20] == 0xFF && edgeJ[21] == 0xE1 && edgeJ[22] == 0xFF && edgeJ[23] == 0xFF, "the largest XMP payload (length field 65535) is accepted");
+  Bytes edgeJ2 = BaseJpeg(true);
+  Chk(!os::JpegAddXmp(edgeJ2, edgeBad) && edgeJ2 == edgeKeep, "one byte more is refused and the file unchanged");
   Bytes notJpeg = BasePng();
   Chk(!os::JpegTagPanorama(notJpeg, 8192, 4096) && notJpeg == pngOriginal && !os::PngTagPanorama(badJ, 8192, 4096), "a file of the other kind is refused");
 }

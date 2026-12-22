@@ -170,8 +170,8 @@ inline int FalseColourSegment(double value, const FalseColourSettings& s) {
     t = (value - s.minValue) / (s.maxValue - s.minValue);
   }
   if (t <= 0.0) return 0;
-  if (t >= 1.0) return s.segments - 1;
-  return std::min(static_cast<int>(std::floor(t * s.segments)), s.segments - 1);
+  const double k = std::floor(t * s.segments);
+  return k < s.segments ? static_cast<int>(k) : s.segments - 1;
 }
 // The legend: the segments + 1 boundary values, min + i (max - min) / segments on the linear axis and min (max / min)^(i / segments) on the log axis. Empty for settings that do not make sense.
 inline std::vector<double> FalseColourLegend(const FalseColourSettings& s) {

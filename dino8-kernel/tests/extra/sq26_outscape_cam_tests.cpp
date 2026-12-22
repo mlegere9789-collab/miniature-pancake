@@ -254,7 +254,7 @@ D8_EXTRA_TEST(Sq26OutscapeFrameStretchRemapsOutputFrames) {
   Chk(os::StretchedFrameCount(-5, -1, 1, 3) == 15 && Near(os::SourceTimeForOutputFrame(-3, -5, 1, 3), -5.0 + 2.0 / 3.0, 1e-12), "a negative start works: -5..-1 stretched by 3 is 15 frames and frame -3 shows -4.333");
   Chk(os::StretchedFrameCount(1, 10, 0, 2) == 0 && os::StretchedFrameCount(1, 10, 2, 0) == 0 && os::StretchedFrameCount(1, 10, -1, 2) == 0 && os::StretchedFrameCount(1, 10, 2, -1) == 0, "an old or new range of 0 or below gives 0 frames");
   Chk(Near(os::SourceTimeForOutputFrame(9, 4, 0, 2), 4.0, 0) && Near(os::SourceTimeForOutputFrame(9, 4, 2, 0), 4.0, 0) && Near(os::SourceTimeForOutputFrame(9, 4, -2, 2), 4.0, 0), "the source time of a refused ratio is the start");
-  Chk(os::StretchedFrameCount(5, 4, 1, 1) == 0 && os::StretchedFrameCount(5, 5, 1, 1) == 1, "an end before the start gives 0 frames; a single frame stays one");
+  Chk(os::StretchedFrameCount(5, 4, 1, 1) == 0 && os::StretchedFrameCount(5, 2, 1, 1) == 0 && os::StretchedFrameCount(5, -9, 3, 2) == 0 && os::StretchedFrameCount(5, 5, 1, 1) == 1, "an end before the start gives 0 frames; a single frame stays one");
   Chk(os::StretchedFrameCount(1, 10, 1, 2) != os::StretchedFrameCount(1, 10, 2, 1) && !Near(os::SourceTimeForOutputFrame(5, 1, 1, 2), os::SourceTimeForOutputFrame(5, 1, 2, 1), 1e-9), "negative control: stretching by 2 and by 1/2 differ");
 }
 
@@ -276,7 +276,7 @@ D8_EXTRA_TEST(Sq26OutscapeOutputFileNamesTakeTheFormatExtension) {
 // BLENDER-CENSUS-0861 (date stamp). Clauses (dates from Python's datetime, UTC): 0 is 1970-01-01, 86399 the same day, 86400 1970-01-02, -1 and -86400 1969-12-31, -86401 1969-12-30; 951782400 2000-02-29 and
 // 951868800 2000-03-01 (a leap century year); 1709164800 2024-02-29 and 1709251200 2024-03-01; 4107456000 2100-02-28 and 4107542400 2100-03-01 (no leap day in 2100); -2203977600 1900-02-28 and -2203891200
 // 1900-03-01; -11670998400 1600-02-29 and -11670912000 1600-03-01; 978220800 2000-12-31, 946598400 1999-12-31, 1767225599 2025-12-31 and 1767225600 2026-01-01; 1234567890 2009-02-13; 1000000000 2001-09-09;
-// 253402300799 9999-12-31; the format is YYYY-MM-DD with zero padding.
+// 253402300799 9999-12-31; -62162121600 is 0000-02-29 (year 0 is a leap year of the proleptic calendar), -62162035200 0000-03-01, -62167219200 0000-01-01 and -62135596800 0001-01-01 (day counts worked by hand from the 400-year cycle); the format is YYYY-MM-DD with zero padding.
 D8_EXTRA_TEST(Sq26OutscapeDateStampWritesIsoCivilDates) {
   struct Case { long long t; const char* date; };
   const Case cases[] = {{0, "1970-01-01"}, {86399, "1970-01-01"}, {86400, "1970-01-02"}, {-1, "1969-12-31"}, {-86400, "1969-12-31"}, {-86401, "1969-12-30"}, {951782400, "2000-02-29"}, {951868800, "2000-03-01"},
@@ -288,6 +288,7 @@ D8_EXTRA_TEST(Sq26OutscapeDateStampWritesIsoCivilDates) {
   for (const Case& c : cases)
     if (os::StampDate(c.t) != c.date) { all = false; if (firstBad.empty()) firstBad = std::to_string(c.t) + " gave " + os::StampDate(c.t); }
   Chk(all, "the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates" + (firstBad.empty() ? std::string() : " [" + firstBad + "]"));
+  Chk(os::StampDate(-62162121600LL) == "0000-02-29" && os::StampDate(-62162035200LL) == "0000-03-01" && os::StampDate(-62167219200LL) == "0000-01-01" && os::StampDate(-62135596800LL) == "0001-01-01" && os::StampDate(-62162035201LL) == "0000-02-29", "before the first of March of year 0 (a leap year of the proleptic calendar) the days count back correctly: 0000-02-29, 0000-03-01, 0000-01-01, 0001-01-01");
   Chk(os::StampDate(1709164800).size() == 10 && os::StampDate(1709164800 + 10 * 86400) == "2024-03-10" && os::StampDate(1709164800 - 60 * 86400) == "2023-12-31", "10 characters, zero-padded day (2024-03-10), and the day count carries across a year end (2023-12-31)");
   Chk(os::StampDate(0) != os::StampDate(86400), "negative control: consecutive days differ");
 }

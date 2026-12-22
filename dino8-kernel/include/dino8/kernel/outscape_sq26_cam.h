@@ -86,11 +86,11 @@ inline ClipPlanes ClipPlanesForBox(const double p[3], const double dir[3], const
 // ---- Largest image for a memory budget ------------------------------------------------------------------------------------
 // The largest image of a given aspect ratio (width over height) whose buffers fit in `budgetBytes`, each pixel needing `bytesPerPixel` (the buffers of all passes together):
 // the greatest width w from 1 up to `maxSide` such that w x h x bytesPerPixel <= budgetBytes with h = floor(w / aspect + 1/2) (at least 1, and at most maxSide). Refused
-// (ok = false) for a budget, pixel size or aspect ratio that is not a positive finite number, a maxSide below 1, or when not even one pixel fits.
+// (ok = false) for a budget, pixel size or aspect ratio that is not a positive finite number, or when not even one pixel fits (a maxSide below 1 admits none).
 struct LargestImage { bool ok = false; int width = 0, height = 0; double megapixels = 0.0; };
 inline LargestImage LargestImageForMemory(double budgetBytes, double bytesPerPixel, double aspect, int maxSide = 16384) {
   LargestImage out;
-  if (!(budgetBytes > 0.0) || !(bytesPerPixel > 0.0) || !(aspect > 0.0) || !std::isfinite(budgetBytes) || !std::isfinite(bytesPerPixel) || !std::isfinite(aspect) || maxSide < 1) return out;
+  if (!(budgetBytes > 0.0) || !(bytesPerPixel > 0.0) || !(aspect > 0.0) || !std::isfinite(budgetBytes) || !std::isfinite(bytesPerPixel) || !std::isfinite(aspect)) return out;
   auto heightFor = [&](long long w) { return std::max<long long>(1, static_cast<long long>(std::floor(static_cast<double>(w) / aspect + 0.5))); };
   auto fits = [&](long long w) {
     const long long h = heightFor(w);

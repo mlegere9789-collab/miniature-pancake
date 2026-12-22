@@ -44,6 +44,13 @@ D8_EXTRA_TEST(Sq26OutscapeImprovedNoiseMatchesTheReferenceImplementation) {
     period = period && Near(os::ImprovedNoise(x + 256, y, z), n, 1e-9) && Near(os::ImprovedNoise(x, y - 256, z), n, 1e-9) && Near(os::ImprovedNoise(x, y, z + 512), n, 1e-9);
   }
   Chk(period, "the noise repeats with the period 256 along each axis");
+  int differs = 0;
+  for (int t = 0; t < 25; ++t) {
+    const double x = 0.37 * t - 3.1, y = 1.13 * t + 0.2, z = 0.71 * t - 5.5;
+    const double n = os::ImprovedNoise(x, y, z);
+    if (!Near(os::ImprovedNoise(x + 128, y, z), n, 1e-6) && !Near(os::ImprovedNoise(x, y + 128, z), n, 1e-6) && !Near(os::ImprovedNoise(x, y, z + 128), n, 1e-6)) ++differs;
+  }
+  Chk(differs >= 20, "negative control: a shift of 128 (half the period) along an axis changes the noise at most points");
   double sum = 0.0, sumsq = 0.0, mx = 0.0;
   int count = 0;
   bool slow = true;
@@ -90,6 +97,10 @@ D8_EXTRA_TEST(Sq26OutscapeMarbleVeinsFollowTheSineOfTheTurbulence) {
   t.octaves = 2;
   const double want2 = 0.5 + 0.5 * std::sin(kTwoPi * (0.25 * 3.14 + 2.0 * (0.13691995878400012 + 0.3405650411520003 / 2.0)));
   Chk(Near(os::MarbleVeinValue(t, 3.14, 42, 7), want2, 1e-12) && !Near(want1, want2, 1e-3), "two octaves add |noise(2q)| / 2 (0.3405650411520003 / 2) to the turbulence");
+  os::MarbleSettings neg1;
+  neg1.strength = 2.0; neg1.frequency = 0.25; neg1.octaves = 1;
+  const double wantNeg = 0.5 + 0.5 * std::sin(kTwoPi * (0.25 * 0.25 + 2.0 * 0.16791534423828125));
+  Chk(Near(os::MarbleVeinValue(neg1, 0.25, 0.75, 0.5), wantNeg, 1e-12), "where the noise is negative (-0.16791534423828125 at (0.25, 0.75, 0.5)) the turbulence takes its absolute value");
   os::MarbleSettings z = t;
   z.octaves = 0;
   os::MarbleSettings neg = t;
