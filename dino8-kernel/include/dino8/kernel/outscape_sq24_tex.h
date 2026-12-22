@@ -18,7 +18,7 @@ namespace dino8::kernel::outscape {
 // odd, so neighbours across an edge always differ and diagonal neighbours match. A cell count below 1 counts as 1.
 inline Rgb3 CheckerColour(double u, double v, int repeatU, int repeatV, const Rgb3& a, const Rgb3& b) {
   const long long i = static_cast<long long>(std::floor(u * std::max(repeatU, 1))), j = static_cast<long long>(std::floor(v * std::max(repeatV, 1)));
-  return ((i + j) % 2 == 0) ? a : b;
+  return (((i ^ j) & 1LL) == 0) ? a : b;
 }
 
 // ---- Blend and multiply -----------------------------------------------------------------------------------------------------
@@ -34,18 +34,19 @@ inline Rgb3 MultiplyColours(const Rgb3& a, const Rgb3& b) { return {a.r * b.r, a
 struct RangeStop { double position = 0.0; Rgb3 colour; };
 // A gradient colour range read with a slider value t: the colours of the stops (positions 0..1, in increasing order) are interpolated linearly per channel between the two
 // stops around t; below the first stop the first colour is returned and above the last stop the last one; a range without stops gives black, and t that is not a number
-// reads the first stop.
+// reads the first stop (infinity reads the end it points to). Two stops at the same position make a hard edge: the slider at that position gives the first of the two colours, just above it the second.
 inline Rgb3 ColourRangeAt(const std::vector<RangeStop>& stops, double t) {
   if (stops.empty()) return {0.0, 0.0, 0.0};
-  if (!std::isfinite(t) || t <= stops.front().position) return stops.front().colour;
-  if (t >= stops.back().position) return stops.back().colour;
-  size_t k = 1;
-  while (stops[k].position < t) ++k;
-  const RangeStop& lo = stops[k - 1];
-  const RangeStop& hi = stops[k];
-  const double span = hi.position - lo.position;
-  const double f = span > 0.0 ? (t - lo.position) / span : 1.0;
-  return {lo.colour.r + (hi.colour.r - lo.colour.r) * f, lo.colour.g + (hi.colour.g - lo.colour.g) * f, lo.colour.b + (hi.colour.b - lo.colour.b) * f};
+  if (std::isnan(t) || t <= stops.front().position) return stops.front().colour;
+  for (size_t k = 0; k + 1 < stops.size(); ++k) {
+    const RangeStop& lo = stops[k];
+    const RangeStop& hi = stops[k + 1];
+    if (t > hi.position) continue;
+    const double span = hi.position - lo.position;
+    const double f = span > 0.0 ? (t - lo.position) / span : 1.0;
+    return {lo.colour.r + (hi.colour.r - lo.colour.r) * f, lo.colour.g + (hi.colour.g - lo.colour.g) * f, lo.colour.b + (hi.colour.b - lo.colour.b) * f};
+  }
+  return stops.back().colour;
 }
 
 // ---- Hue --------------------------------------------------------------------------------------------------------------------

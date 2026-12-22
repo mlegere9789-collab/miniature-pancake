@@ -65,7 +65,7 @@ D8_EXTRA_TEST(Sq24OutscapeCheckerAlternatesTwoColoursByCellParity) {
   Chk(Is(os::CheckerColour(0.1, 0.5, 4, 2, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(0.1, 0.5 - 1e-9, 4, 2, a, b), 1, 0, 0, 0), "the same along v with 2 cells: v = 0.5 is the second row");
   Chk(Is(os::CheckerColour(-0.1, 0.1, 4, 4, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(0.1, -0.1, 4, 4, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(-0.1, -0.1, 4, 4, a, b), 1, 0, 0, 0), "negative coordinates continue the pattern (u = -0.1 is the last cell: b; both negative: a)");
   Chk(Is(os::CheckerColour(0.3, 0.7, 0, 0, a, b), 1, 0, 0, 0) && Is(os::CheckerColour(0.9, 0.2, -3, 0, a, b), 1, 0, 0, 0), "a cell count of 0 or below counts as one cell");
-  Chk(Is(os::CheckerColour(1.3, 0.2, 0, 1, a, b), 0, 0, 1, 0), "one cell per unit alternates every whole unit: u = 1.3 is the next cell, b");
+  Chk(Is(os::CheckerColour(1.3, 0.2, 0, 1, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(0.1, 1.3, 1, 0, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(0.1, 1.3, 1, -2, a, b), 0, 0, 1, 0) && Is(os::CheckerColour(1.3, 1.3, 0, 0, a, b), 1, 0, 0, 0), "one cell per unit alternates every whole unit: u = 1.3 or v = 1.3 is the next cell, b, and both is a again");
 }
 
 // CENSUS-0502 (blend). Clauses (a = (0.2, 0.4, 0.8), b = (0.6, 0, 0.4)): factor 0 gives a and 1 gives b; 0.25 gives (0.3, 0.3, 0.7); 0.5 gives (0.4, 0.2, 0.6); a factor below 0 counts as 0 and above 1 as 1 (-1,
@@ -118,7 +118,7 @@ D8_EXTRA_TEST(Sq24OutscapeMultiplyGivesTheChannelProduct) {
 }
 
 // CENSUS-1735 (colour range). Clauses (stops red at 0, green at 0.5, blue at 1): the slider 0 gives red, 0.5 green, 1 blue; 0.25 gives (0.5, 0.5, 0) and 0.75 gives (0, 0.5, 0.5), 0.1 gives (0.8, 0.2, 0);
-// below the first stop (-0.5) the first colour and above the last stop (1.5) the last; a slider that is not a number reads the first stop; uneven stops (black at 0.2, white at 0.6): 0.4 gives mid grey,
+// below the first stop (-0.5) the first colour and above the last stop (1.5) the last; a slider that is not a number reads the first stop, an infinite one the end it points to; two stops at one position make a hard edge (0.5 gives the first colour, 0.5 + 1e-9 the second); uneven stops (black at 0.2, white at 0.6): 0.4 gives mid grey,
 // 0.1 black, 0.9 white, 0.3 and 0.5 the quarter and three quarter greys (0.25, 0.75); a single stop gives its colour for every slider; no stop gives black; a stop is reached exactly at its position
 // (stop at 0.3 colour (0.2, 0.4, 0.6) among others); the colour is a continuous function of the slider (steps of 1e-4 move every channel by less than 5e-4).
 D8_EXTRA_TEST(Sq24OutscapeColourRangeReadsAGradientWithASlider) {
@@ -127,6 +127,10 @@ D8_EXTRA_TEST(Sq24OutscapeColourRangeReadsAGradientWithASlider) {
   Chk(Is(os::ColourRangeAt(rgb, 0.25), 0.5, 0.5, 0) && Is(os::ColourRangeAt(rgb, 0.75), 0, 0.5, 0.5) && Is(os::ColourRangeAt(rgb, 0.1), 0.8, 0.2, 0), "between the stops the colours are interpolated linearly");
   Chk(Is(os::ColourRangeAt(rgb, -0.5), 1, 0, 0) && Is(os::ColourRangeAt(rgb, 1.5), 0, 0, 1), "outside the range the end colours are held");
   Chk(Is(os::ColourRangeAt(rgb, std::nan("")), 1, 0, 0), "a slider that is not a number reads the first stop");
+  const double inf = std::numeric_limits<double>::infinity();
+  Chk(Is(os::ColourRangeAt(rgb, inf), 0, 0, 1) && Is(os::ColourRangeAt(rgb, -inf), 1, 0, 0), "an infinite slider reads the end it points to");
+  const std::vector<os::RangeStop> edge = {{0.0, Rgb3{1, 0, 0}}, {0.5, Rgb3{0, 1, 0}}, {0.5, Rgb3{0, 0, 1}}, {1.0, Rgb3{1, 1, 1}}};
+  Chk(Is(os::ColourRangeAt(edge, 0.5), 0, 1, 0) && Is(os::ColourRangeAt(edge, 0.5 + 1e-9), 0, 0, 1, 1e-6) && Is(os::ColourRangeAt(edge, 0.25), 0.5, 0.5, 0) && Is(os::ColourRangeAt(edge, 0.75), 0.5, 0.5, 1), "two stops at one position make a hard edge: green at 0.5, blue just above, white at the end");
   const std::vector<os::RangeStop> bw = {{0.2, Rgb3{0, 0, 0}}, {0.6, Rgb3{1, 1, 1}}};
   Chk(Is(os::ColourRangeAt(bw, 0.4), 0.5, 0.5, 0.5) && Is(os::ColourRangeAt(bw, 0.1), 0, 0, 0) && Is(os::ColourRangeAt(bw, 0.9), 1, 1, 1) && Is(os::ColourRangeAt(bw, 0.3), 0.25, 0.25, 0.25) && Is(os::ColourRangeAt(bw, 0.5), 0.75, 0.75, 0.75), "uneven stops: the span 0.2 to 0.6 runs black to white");
   Chk(Is(os::ColourRangeAt({{0.5, Rgb3{0.3, 0.2, 0.1}}}, 0.0), 0.3, 0.2, 0.1) && Is(os::ColourRangeAt({{0.5, Rgb3{0.3, 0.2, 0.1}}}, 0.9), 0.3, 0.2, 0.1), "a single stop gives its colour for every slider");
