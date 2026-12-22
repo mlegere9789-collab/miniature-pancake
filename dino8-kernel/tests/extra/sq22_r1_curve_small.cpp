@@ -64,3 +64,61 @@ D8_EXTRA_TEST(Sq22R1PlaceHoleAcceptsADirectionJustOffTheFacePlaneAndRefusesOneIn
     d8test::Check(std::fabs(hole.Area() - (plate_area - 0.5)) < 1e-6, "the triangular hole of area 1/2 is punched where the outline was drawn");
   }
 }
+
+// Tangent directions that differ by a very small angle theta. Oracle (derived first, long double): the two arcs of the S blend are circular when each control triangle is isosceles, which
+// puts both end legs at the length d with a d^2 + 2 (v.t) d - v.v = 0, v = p1 - p0, t = t0 + t1, a = |t0 - t1|^2 = 4 sin^2(theta / 2) (written without the cancellation of 2 - 2 cos theta),
+// whose positive root is d = v.v / (v.t + sqrt((v.t)^2 + a v.v)) (the same root without the cancellation of -v.t + sqrt(...)). The legs 0-1 and 3-4 of the control polygon have the length d, and the
+// two middle legs are each |q1 - q0| / 2 = d as well. The unit vectors are rounded to doubles before the blend is made, so the reference takes the rounded numbers as its input.
+D8_EXTRA_TEST(Sq22R1ArcBlendLegsAreEqualToTheClosedFormForNearlyParallelTangents) {
+  using dino8::kernel::ArcBlend;
+  for (double theta : {3e-2, 1e-3, 1e-4, 1e-5, 3e-6}) {
+    const double cx = std::cos(theta), sx = std::sin(theta);
+    const Vector3d t0(1, 0, 0), t1(cx, sx, 0);
+    const Point3d p0 = Pt(0, 0, 0), p1 = Pt(6, 1, 0);
+    NurbsCurve blend;
+    d8test::Check(ArcBlend(p0, t0, p1, t1, blend) == Result::Ok && blend.ControlPointCount() == 5, "the blend between nearly parallel tangents exists");
+    if (blend.ControlPointCount() != 5) continue;
+    const long double len1 = std::sqrt(static_cast<long double>(cx) * cx + static_cast<long double>(sx) * sx);
+    const long double u1x = cx / len1, u1y = sx / len1;
+    const long double a = (1.0L - u1x) * (1.0L - u1x) + u1y * u1y;                // |t0 - t1|^2
+    const long double vt = 6.0L * (1.0L + u1x) + 1.0L * u1y, vv = 37.0L;           // v = (6, 1, 0), t = t0 + t1
+    const long double d = vv / (vt + std::sqrt(vt * vt + a * vv));
+    const auto leg = [&](int i, int j) { return static_cast<long double>(blend.ControlPointAt(i).DistanceTo(blend.ControlPointAt(j))); };
+    const long double rel0 = std::fabs(leg(0, 1) - d) / d, rel3 = std::fabs(leg(3, 4) - d) / d, rel1 = std::fabs(leg(1, 2) - d) / d, rel2 = std::fabs(leg(2, 3) - d) / d;
+    d8test::Check(rel0 < 5e-14L && rel3 < 5e-14L, "the end legs of the blend are the closed-form length d for tangents theta apart");
+    d8test::Check(rel1 < 1e-9L && rel2 < 1e-9L, "the middle legs equal d as well: both arcs are circular");
+  }
+}
+
+// A blend whose end points and tangents are nearly in line makes a joint tangent that is almost the end tangent: the dot product of two unit vectors that are nearly equal can round to a
+// hair above 1, and the half-angle weight must still be a number. Three hundred spacings of the same configuration (p1 = (5 s, 1e-9), both tangents +x, the case of the straight S
+// stretched a little sideways) must all give a blend that starts and ends where it was asked to and is as long as the chord within 1e-9 (the arcs are tiny deviations from the chord).
+D8_EXTRA_TEST(Sq22R1ArcBlendOfNearlyStraightConfigurationsIsAlwaysAValidBlend) {
+  using dino8::kernel::ArcBlend;
+  int ok = 0, all = 0;
+  for (int k = 0; k < 300; ++k) {
+    const double s = 1.0 + 0.0137 * k;
+    const Point3d p1 = Pt(5.0 * s, 1e-9, 0);
+    NurbsCurve blend;
+    ++all;
+    if (ArcBlend(Pt(0, 0, 0), Vector3d(1, 0, 0), p1, Vector3d(1, 0, 0), blend) != Result::Ok || blend.ControlPointCount() != 5) continue;
+    const double chord = std::sqrt(25.0 * s * s + 1e-18);
+    if (blend.PointAt(blend.Domain().min).DistanceTo(Pt(0, 0, 0)) < 1e-12 && blend.PointAt(blend.Domain().max).DistanceTo(p1) < 1e-12 * s &&
+        std::fabs(blend.LengthToTolerance(1e-10) - chord) < 1e-9 * chord)
+      ++ok;
+  }
+  d8test::Check(ok == all, "every nearly straight S configuration gives a blend that joins the two end points and is as long as the chord");
+}
+
+// A blend promised as Ok has to be there: whatever the answer for the degenerate straight configuration (the end point straight ahead of the start along the shared tangent, where the
+// two tangent points meet and no joint tangent exists), a result of Ok comes with the five-point curve that runs from the first end point to the second.
+D8_EXTRA_TEST(Sq22R1ArcBlendOkAlwaysComesWithTheBlendCurve) {
+  using dino8::kernel::ArcBlend;
+  const Vector3d x(1, 0, 0);
+  for (double len : {5.0, 0.5, 1e-3, 120.0}) {
+    NurbsCurve blend;
+    const Result r = ArcBlend(Pt(0, 0, 0), x, Pt(len, 0, 0), x, blend);
+    const bool good = r != Result::Ok || (blend.ControlPointCount() == 5 && blend.PointAt(blend.Domain().min).DistanceTo(Pt(0, 0, 0)) < 1e-12 && blend.PointAt(blend.Domain().max).DistanceTo(Pt(len, 0, 0)) < 1e-12 * (1.0 + len));
+    d8test::Check(good, "a collinear same-direction configuration is either refused or gives the curve between the two end points");
+  }
+}
