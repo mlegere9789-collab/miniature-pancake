@@ -222,8 +222,11 @@ D8_EXTRA_TEST(Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder) {
       r.FeedList(0, {Value::BrepV(cyl)});
       r.FeedList(1, {I(e)});
       r.Solve();
-      double len = 0;
-      cyl.raw().m_E[e].GetLength(&len);
+      ON_NurbsCurve enc;
+      cyl.raw().m_E[e].NurbsCurve(&enc);
+      dino8::kernel::NurbsCurve ek;
+      ek.raw() = enc;
+      const double len = ek.LengthToTolerance(1e-9);
       if (Near(len, 4.0, 1e-6)) seam += (r.Out(0).ItemCount() == 1 && r.node->error.empty()) ? 1 : 0;
       else rims += (r.Out(0).ItemCount() == 2 && r.node->error.empty() && r.Num(0, 0) != r.Num(0, 1)) ? 1 : 0;
     }

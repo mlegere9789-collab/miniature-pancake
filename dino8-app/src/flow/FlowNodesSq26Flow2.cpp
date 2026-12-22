@@ -98,10 +98,9 @@ void RegisterSq26FlowNodes2() {
         const ON_BrepEdge& e = b.m_E[i];
         ON_NurbsCurve nc;
         if (e.NurbsCurve(&nc) == 0) { c.Fail("Edge " + std::to_string(i) + " has no curve"); return; }
-        double len = 0;
-        e.GetLength(&len, 1e-9);
         kernel::NurbsCurve k;
         k.raw() = nc;
+        const double len = k.LengthToTolerance(1e-9);
         edges.push_back(Value::Curve(std::move(k)));
         lengths.push_back(Value::Number(len));
       }
