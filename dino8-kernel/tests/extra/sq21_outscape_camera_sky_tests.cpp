@@ -165,6 +165,23 @@ D8_EXTRA_TEST(Sq21OutscapeEnvironmentImageRotatesAboutTheVerticalAxisAndScalesIn
   Chk(m2.r == 10.0 && m2.g == 0.0 && Near(g2.r, 0.4) && Near(g2.g, 0.4) && Near(m05.r, 2.5) && Near(at(0, 0.5, 12, 12).b, 0.1), "brightness 2 and 0.5 scale the radiance");
   Chk(at(0, 0.0, 10, 12).r == 0.0 && at(0, -3.0, 10, 12).r == 0.0 && at(0, kNaN, 10, 12).r == 0.0 && at(0, kInf, 10, 12).r == 0.0, "brightness 0, negative, unknown or infinite gives black");
   Chk(os::EnvironmentRadiance(os::EnvironmentImage{}, os::EnvironmentSettings{}, {1, 0, 0}).r == 0.0 && os::EnvironmentRadiance(img, os::EnvironmentSettings{}, {0, 0, 0}).r == 0.0, "an empty image or a zero direction gives black");
+  {
+    // the edges of the panorama: straight up reads the top row (pixel 32 of row 0), straight down the bottom row (the row index 32 is clamped to 31), longitude 180 degrees the last column (index 64 clamped to 63);
+    // a one row image answers every direction with its row
+    os::EnvironmentImage e = img;
+    e.pixels[0 * 64 + 32] = {1.0, 2.0, 3.0};
+    e.pixels[31 * 64 + 32] = {4.0, 5.0, 6.0};
+    e.pixels[16 * 64 + 63] = {7.0, 8.0, 9.0};
+    const os::EnvironmentSettings none;
+    const os::Rgb3 up = os::EnvironmentRadiance(e, none, {0, 0, 1}), down = os::EnvironmentRadiance(e, none, {0, 0, -3}), back = os::EnvironmentRadiance(e, none, {-2, 0, 0});
+    Chk(up.r == 1.0 && up.g == 2.0 && up.b == 3.0 && down.r == 4.0 && down.g == 5.0 && down.b == 6.0 && back.r == 7.0 && back.g == 8.0 && back.b == 9.0, "straight up, straight down and longitude 180 read the edge pixels");
+    os::EnvironmentImage one;
+    one.width = 64;
+    one.height = 1;
+    for (int i = 0; i < 64; ++i) one.pixels.push_back({1.0 * i, 0.0, 0.0});
+    const os::Rgb3 a = os::EnvironmentRadiance(one, none, os::EnvironmentPixelDirection(10, 0, 64, 1)), b = os::EnvironmentRadiance(one, none, {0, 0, 1}), c = os::EnvironmentRadiance(one, none, {0.3, -0.4, -0.9});
+    Chk(a.r == 10.0 && b.r == 32.0 && c.r == 22.0, "a one row image answers every direction with its row: longitude -53.13 degrees (the 3-4-5 triangle) is column floor((0.5 - 53.13 / 360) 64) = 22");
+  }
   // the rotation and the pixel direction agree for every pixel of a row at a quarter turn
   bool all = true;
   for (int col = 0; col < 64; ++col) {
