@@ -164,6 +164,7 @@ D8_EXTRA_TEST(Sq23InteropXyzWriteNumbersAndRefusals) {
   Check(text.find("inf") == std::string::npos && text.find("nan") == std::string::npos && text.find("-0,") == std::string::npos && text.find("-0\n") == std::string::npos,
         "xyz numbers: no inf, nan or negative zero in the text");
   Check(W(Make({{0.1, 1e-7, 1e20}}), Opt(' ', "XYZ")) == "0.1 1e-07 1e+20\n", "xyz numbers: 0.1 stays 0.1, a small and a large value use an exponent");
+  Check(W(Make({{999999999999999.0, 1e15, -1e15}}), Opt(' ', "XYZ")) == "999999999999999 1e+15 -1e+15\n", "xyz numbers: 15 digits are written in full, 1e15 and above with an exponent");
   Check(W(Make({{-0.0, 0.0, 100000}}), Opt(' ', "XYZ")) == "0 0 100000\n", "xyz numbers: negative zero is 0, 1e5 is written in full");
   Check(W(Make({{0.00001, 0.000001, 123456789012345.0}}), Opt(' ', "XYZ")) == "0.00001 1e-06 123456789012345\n", "xyz numbers: 1e-5 is written plain, 1e-6 with an exponent");
 
@@ -181,12 +182,14 @@ D8_EXTRA_TEST(Sq23InteropXyzWriteNumbersAndRefusals) {
   cases.push_back({"a lower-case letter", ok1, Opt(' ', "xyz")});
   cases.push_back({"intensity without values", Make({{1, 2, 3}}), Opt(' ', "XYZI")});
   cases.push_back({"intensity with the wrong count", Make({{1, 2, 3}, {4, 5, 6}}, {1.0}), Opt(' ', "XYZI")});
+  cases.push_back({"intensity with too many values", Make({{1, 2, 3}, {4, 5, 6}}, {1.0, 2.0, 3.0}), Opt(' ', "XYZI")});
   cases.push_back({"colours without colours", Make({{1, 2, 3}}), Opt(' ', "XYZRGB")});
   cases.push_back({"a bad delimiter", ok1, Opt('|', "XYZ")});
   cases.push_back({"decimals too large", ok1, [] { PointTableWriteOptions o; o.decimals = 16; return o; }()});
   cases.push_back({"decimals below -1", ok1, [] { PointTableWriteOptions o; o.decimals = -2; return o; }()});
   cases.push_back({"a zero colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = 0; return o; }()});
   cases.push_back({"a NaN colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = std::nan(""); return o; }()});
+  cases.push_back({"an infinite colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = INFINITY; return o; }()});
   cases.push_back({"an empty table", PointTable(), Opt(' ', "XYZ")});
   for (const Case& c : cases) {
     std::string out = "keep", err;

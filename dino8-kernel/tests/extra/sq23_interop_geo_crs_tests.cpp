@@ -2,7 +2,7 @@
 //
 // Row D8-AUTOCAD-CLOUD-0066: assign a geographic or a projected (UTM / Transverse Mercator) coordinate system, with its datum, to a drawing apart from the user
 // and world coordinate systems, and carry model points to latitude / longitude on WGS84 including projection and datum effects.
-// -> Sq23InteropGisTransverseMercator, Sq23InteropGisUtmZonesAndRefusals, Sq23InteropGisDatumShift, Sq23InteropGisDrawingPlacement
+// -> Sq23InteropGisTransverseMercator, Sq23InteropGisUtmZonesAndRefusals, Sq23InteropGisEcef, Sq23InteropGisDatumShift, Sq23InteropGisDrawingPlacement
 //
 // ORACLE (tests/extra/sq23_interop_geo_support.h, none of it shared with the library): the meridian arc by numerical integration; Snyder's series for the
 // Transverse Mercator in powers of (lambda - lambda0) cos phi; the textbook geodetic -> geocentric formula; the position-vector Helmert formula (EPSG method
@@ -140,6 +140,52 @@ D8_EXTRA_TEST(Sq23InteropGisUtmZonesAndRefusals) {
   Check(TmForward(z1, 40.0, 179.0, e179, n179) && TmForward(z1, 40.0, -177.0 - 4.0, em, nm) && std::fabs(e179 - em) < 1e-6 && std::fabs(n179 - nm) < 1e-6, "utm: a longitude 4 degrees across the date line wraps to the matching longitude");
   // Control: the same point in zone 31 is refused (far from its meridian).
   Check(!TmForward(Utm(31), 40.0, 179.0, e, n), "utm: control: longitude 179 in zone 31 is too far from the central meridian");
+}
+
+D8_EXTRA_TEST(Sq23InteropGisEcef) {
+  using d8test::Check;
+  // The geocentric formulas against the textbook ones in the support header, and the reverse over latitudes from the pole to the equator.
+  Ellipsoid wgs;
+  Ellipsoid clarke;
+  clarke.a = 6378206.4;
+  clarke.inv_f = 1.0 / g::Clarke1866().f;
+  bool fwd = true, rev = true;
+  int n = 0;
+  for (const Ellipsoid* e : {&wgs, &clarke})
+    for (double lat : {-89.9, -60.0, -1e-3, 0.0, 1e-3, 30.0, 45.0, 89.9, 90.0, -90.0})
+      for (double lon : {-179.5, -90.0, 0.0, 12.25, 180.0})
+        for (double h : {-100.0, 0.0, 8000.0}) {
+          const g::Ell ref{e->a, 1.0 / e->inv_f};
+          const auto want = g::RefEcef(ref, lat, lon, h);
+          const auto got = GeodeticToEcef(*e, Geodetic{lat, lon, h});
+          for (int k = 0; k < 3; ++k)
+            if (std::fabs(got[static_cast<size_t>(k)] - want[static_cast<size_t>(k)]) > 1e-6) fwd = false;
+          const Geodetic back = EcefToGeodetic(*e, got);
+          const bool pole = std::fabs(lat) == 90.0;
+          double dlon = std::fabs(back.lon - lon);
+          if (dlon > 180) dlon = 360 - dlon;
+          if (std::fabs(back.lat - lat) > 1e-9 || std::fabs(back.height - h) > 1e-6 || (!pole && dlon > 1e-9)) rev = false;
+          ++n;
+        }
+  Check(n == 300, "ecef: 300 positions on two ellipsoids");
+  Check(fwd, "ecef: geodetic -> geocentric equals the textbook formula within 1 micrometre (poles, equator, +-60, +-0.001, heights -100, 0, 8000)");
+  Check(rev, "ecef: geocentric -> geodetic returns latitude (1e-9 degree), longitude and height (1 micrometre) at every one of them");
+  // Closed forms: on the equator at longitude 0 the point is (a + h, 0, 0); at the pole (0, 0, b + h) with b = a (1 - f).
+  auto eq = GeodeticToEcef(wgs, Geodetic{0, 0, 10});
+  Check(std::fabs(eq[0] - 6378147.0) < 1e-9 && std::fabs(eq[1]) < 1e-9 && std::fabs(eq[2]) < 1e-9, "ecef: the equator point at longitude 0, height 10 is (a + 10, 0, 0)");
+  auto pole = GeodeticToEcef(wgs, Geodetic{90, 0, 10});
+  const double b = 6378137.0 * (1 - 1 / 298.257223563);
+  Check(std::fabs(pole[0]) < 1e-6 && std::fabs(pole[2] - (b + 10)) < 1e-9, "ecef: the pole at height 10 is (0, 0, b + 10), b = 6356752.314245");
+  auto east = GeodeticToEcef(wgs, Geodetic{0, 90, 0});
+  Check(std::fabs(east[0]) < 1e-6 && std::fabs(east[1] - 6378137.0) < 1e-9, "ecef: the equator at longitude 90 is (0, a, 0)");
+  // A sphere: the geocentric radius is R + h everywhere.
+  Ellipsoid sph;
+  sph.a = 6371000.0;
+  sph.inv_f = 0;
+  const auto sp = GeodeticToEcef(sph, Geodetic{37.5, -122.25, 1000});
+  Check(std::fabs(std::sqrt(sp[0] * sp[0] + sp[1] * sp[1] + sp[2] * sp[2]) - 6372000.0) < 1e-6, "ecef: on a sphere the geocentric distance is R + h");
+  const Geodetic sb = EcefToGeodetic(sph, sp);
+  Check(std::fabs(sb.lat - 37.5) < 1e-9 && std::fabs(sb.lon + 122.25) < 1e-9 && std::fabs(sb.height - 1000) < 1e-6, "ecef: and the reverse on a sphere");
 }
 
 D8_EXTRA_TEST(Sq23InteropGisDatumShift) {

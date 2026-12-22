@@ -121,11 +121,10 @@ Geodetic EcefToGeodetic(const Ellipsoid& e, const std::array<double, 3>& x) {
   Geodetic g;
   g.lon = std::atan2(x[1], x[0]) / kDeg;
   double phi = std::atan2(x[2], p * (1 - e2));
-  double h = 0;
   for (int i = 0; i < 20; ++i) {
     const double sp = std::sin(phi);
     const double N = e.a / std::sqrt(1 - e2 * sp * sp);
-    h = p / std::cos(phi) - N;
+    const double h = p / std::cos(phi) - N;
     const double next = std::atan2(x[2], p * (1 - e2 * N / (N + h)));
     const bool done = std::fabs(next - phi) < 1e-15;
     phi = next;
@@ -136,7 +135,6 @@ Geodetic EcefToGeodetic(const Ellipsoid& e, const std::array<double, 3>& x) {
   g.lat = phi / kDeg;
   // Height from the better-conditioned of the two forms.
   g.height = std::fabs(std::cos(phi)) > 0.7 ? p / std::cos(phi) - N : x[2] / sp - N * (1 - e2);
-  (void)h;
   return g;
 }
 
