@@ -1,0 +1,121 @@
+{
+ "row": "D8-ENSCAPE-LIGHT-0007",
+ "tests": [
+  "extra::Sq21OutscapeRectLightEmitsFromOneFaceWithSettableSizeColourIntensityAndSoftShadows"
+ ],
+ "mutants": [
+  {
+   "name": "r7_luminance_no_pi",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 2 at 1 m, floor point (0, 0): 138.532 lux (got 435.238)"
+  },
+  {
+   "name": "r7_backface_emits",
+   "status": "killed",
+   "detail": "FAILED: the point 1 m in front is lit and the point 1 m behind gets nothing"
+  },
+  {
+   "name": "r7_surface_facing_away",
+   "status": "killed",
+   "detail": "FAILED: a surface facing away from the panel gets nothing"
+  },
+  {
+   "name": "r7_r_not_r2",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 2 at 1 m, floor point (0, 0): 138.532 lux (got 166.677)"
+  },
+  {
+   "name": "r7_no_cos_panel",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 2 at 1 m, floor point (0, 0): 138.532 lux (got 166.677)"
+  },
+  {
+   "name": "r7_no_cos_surf",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 2 at 1 m, floor point (0, 0): 138.532 lux (got 166.677)"
+  },
+  {
+   "name": "r7_cell_area",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 2 at 1 m, floor point (0, 0): 138.532 lux (got 8866.59)"
+  },
+  {
+   "name": "r7_cell_centre",
+   "status": "killed",
+   "detail": "FAILED: panel 2 x 1.5 at 2 m, floor point (0.5, 0.25): 46.1288 lux (got 46.0097)"
+  },
+  {
+   "name": "r7_height_by_width",
+   "status": "killed",
+   "detail": "FAILED: panel 4 x 1 at 1.5 m, floor point (0, 0): 70.5217 lux (got 42.9578)"
+  },
+  {
+   "name": "r7_colour_g",
+   "status": "killed",
+   "detail": "FAILED: the colour scales each channel of the illuminance"
+  },
+  {
+   "name": "r7_colour_b",
+   "status": "killed",
+   "detail": "FAILED: the colour scales each channel of the illuminance"
+  },
+  {
+   "name": "r7_zero_width_ok",
+   "status": "survived",
+   "detail": ""
+  },
+  {
+   "name": "r7_ramp_flipped",
+   "status": "killed",
+   "detail": "FAILED: panel width 1: 0.25 of the panel is seen at x = -0.125"
+  },
+  {
+   "name": "r7_ramp_clip_t",
+   "status": "killed",
+   "detail": "FAILED: panel width 1: 0.25 of the panel is seen at x = -0.125"
+  },
+  {
+   "name": "r7_area_no_half",
+   "status": "killed",
+   "detail": "FAILED: panel width 1: 0.25 of the panel is seen at x = -0.125"
+  },
+  {
+   "name": "r7_g_x_side",
+   "status": "killed",
+   "detail": "FAILED: panel width 1: 0.25 of the panel is seen at x = -0.125"
+  },
+  {
+   "name": "r7_below_screen",
+   "status": "killed",
+   "detail": "FAILED: a panel without area, or one below the screen, is not handled and returns 0"
+  },
+  {
+   "name": "r7_receiver_dz_k",
+   "status": "killed",
+   "detail": "FAILED: a receiver 0.5 m up has a ramp 0.5 + 2 x (panel width 2): the penumbra shrinks to s / 4 = 0.5"
+  },
+  {
+   "name": "r7_third_swapped",
+   "status": "killed",
+   "detail": "FAILED: panel width 1: 0.25 of the panel is seen at x = -0.125"
+  },
+  {
+   "name": "r7_colour_r_div",
+   "status": "killed",
+   "detail": "FAILED: a warm colour (0.8, 0.4, 0.2) scales red, green and blue by their own factors"
+  },
+  {
+   "name": "r7_grid_guard",
+   "status": "killed",
+   "detail": "FAILED: one sample at the panel middle gives 1000 / pi lux at 1 m"
+  },
+  {
+   "name": "r7_r2_guard",
+   "status": "killed",
+   "detail": "FAILED: a receiver inside the panel's own sample gets nothing from it, and a grid below 1 gives 0"
+  }
+ ],
+ "justified_equivalent": {
+  "r7_zero_width_ok": "equivalent: a panel with zero area has luminance 0, so the illuminance is 0 either way"
+ }
+}

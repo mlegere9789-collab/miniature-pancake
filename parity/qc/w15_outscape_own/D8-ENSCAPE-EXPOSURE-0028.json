@@ -1,0 +1,69 @@
+{
+ "row": "D8-ENSCAPE-EXPOSURE-0028",
+ "tests": [
+  "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+ ],
+ "mutants": [
+  {
+   "name": "t28_reinhard_is_aces",
+   "status": "killed",
+   "detail": "FAILED: Reinhard x / (1 + x)"
+  },
+  {
+   "name": "t28_filmic_is_reinhard",
+   "status": "killed",
+   "detail": "FAILED: the filmic curve is the straight line between 0.22 and 0.532"
+  },
+  {
+   "name": "t28_aces_is_filmic",
+   "status": "killed",
+   "detail": "FAILED: the ACES fit gives 2.54 / 3.16 at 1"
+  },
+  {
+   "name": "t28_wb_from_scene",
+   "status": "killed",
+   "detail": "FAILED: neutral: white balance and saturation leave the colour alone"
+  },
+  {
+   "name": "t28_sat_from_exposed",
+   "status": "killed",
+   "detail": "FAILED: saturation 0.7 pulls each channel 30 percent toward the luminance"
+  },
+  {
+   "name": "t28_tone_on_exposed",
+   "status": "killed",
+   "detail": "FAILED: the tone-mapped stage is the chosen curve of the saturated stage"
+  },
+  {
+   "name": "t28_with_resets_sat",
+   "status": "killed",
+   "detail": "FAILED: choosing a curve keeps exposure, white balance and saturation settings"
+  },
+  {
+   "name": "t28_with_resets_exposure",
+   "status": "killed",
+   "detail": "FAILED: choosing a curve keeps exposure, white balance and saturation settings"
+  },
+  {
+   "name": "t28_with_resets_kelvin",
+   "status": "killed",
+   "detail": "FAILED: choosing a curve keeps exposure, white balance and saturation settings"
+  },
+  {
+   "name": "t28_exposure_skipped",
+   "status": "killed",
+   "detail": "FAILED: exposure 2 doubles the scene colour"
+  },
+  {
+   "name": "t28_default_kelvin",
+   "status": "killed",
+   "detail": "FAILED: neutral: white balance and saturation leave the colour alone"
+  },
+  {
+   "name": "t28_default_curve",
+   "status": "killed",
+   "detail": "FAILED: neutral Reinhard: (0.6, 0.428571, 0.230769)"
+  }
+ ],
+ "justified_equivalent": {}
+}

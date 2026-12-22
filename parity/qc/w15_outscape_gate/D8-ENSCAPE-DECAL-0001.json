@@ -1,0 +1,494 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "13315193048d881d32096eb17ab4dd7f4a872fad",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 56,
+ "baseline": {
+  "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 13,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9286,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height >= 0.0 && f.depth > 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a height of 0 never contains a point",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) || std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a width of 0 never contains a point",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) return r;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const Pt3 d = p - f.centre;",
+   "mutated": "  const Pt3 d = p + f.centre;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) >= f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (1, 2) maps to (0, 0)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.inside = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) > f.width / -2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.inside = true;",
+   "mutated": "  r.inside = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  r.u = a / f.width - 0.5;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 1.0 - b / f.height;",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 0.5 + b / f.height;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (1, 2) maps to (0, 0)",
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 200.3,
+  "per_mutant_wall": 14.3,
+  "per_mutant_worker_mean": 28.6,
+  "build_mean": 28.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height >= 0.0 && f.depth > 0.0;",
+   "build_seconds": 29.88,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a height of 0 never contains a point",
+   "test_seconds": 0.02,
+   "seconds": 29.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) || std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "build_seconds": 30.39,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a width of 0 never contains a point",
+   "test_seconds": 0.02,
+   "seconds": 30.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) return r;",
+   "build_seconds": 31.04,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.02,
+   "seconds": 31.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return {};",
+   "build_seconds": 30.67,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 30.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const Pt3 d = p - f.centre;",
+   "mutated": "  const Pt3 d = p + f.centre;",
+   "build_seconds": 27.76,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 27.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) >= f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "build_seconds": 28.36,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (1, 2) maps to (0, 0)",
+   "test_seconds": 0.02,
+   "seconds": 28.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.inside = true;",
+   "mutated": "  ;",
+   "build_seconds": 28.18,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 28.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) > f.width / -2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "build_seconds": 29.03,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.02,
+   "seconds": 29.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.inside = true;",
+   "mutated": "  r.inside = false;",
+   "build_seconds": 28.19,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.02,
+   "seconds": 28.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  r.u = a / f.width - 0.5;",
+   "build_seconds": 28.52,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 28.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  ;",
+   "build_seconds": 26.31,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 26.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 1.0 - b / f.height;",
+   "build_seconds": 26.07,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 26.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 27.33,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (2, 1) maps to (0.5, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 27.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 0.5 + b / f.height;",
+   "build_seconds": 27.9,
+   "killed_by": "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wall point (1, 2) maps to (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 27.94
+  }
+ ]
+}

@@ -475,6 +475,7 @@ D8_EXTRA_TEST(Sq15OutscapeChromaticAberrationShiftsRedAndBlueOppositelyAndNotAtT
   const std::vector<Rgb3> big = os::ApplyChromaticAberration(ramp, w, h, 5.0), bigNeg = os::ApplyChromaticAberration(ramp, w, h, -5.0);
   Chk(Near(big[3 * w + 6].r, 4.5 + 2.0 / 1.2, 1e-9) && Near(big[3 * w + 6].b, 3.0 * (4.5 + 2.0 / 0.8), 1e-9), "the strength is limited to 0.2");
   Chk(Near(bigNeg[3 * w + 6].r, 4.5 + 2.0 / 0.8, 1e-9) && Near(bigNeg[3 * w + 6].b, 3.0 * (4.5 + 2.0 / 1.2), 1e-9), "and to -0.2");
+  Chk(big[3 * w + 8].b == 25.5 && big[3 * w + 0].b == 1.5 && bigNeg[3 * w + 8].r == 8.5 && bigNeg[3 * w + 0].r == 0.5, "at the strength limit the reads beyond the first and last pixel centre use the edge values (blue 25.5 and 1.5, red 8.5 and 0.5)");
   const std::vector<Rgb3> nanS = os::ApplyChromaticAberration(ramp, w, h, std::nan(""));
   Chk(nanS[3 * w + 6].r == ramp[3 * w + 6].r && nanS[3 * w + 6].b == ramp[3 * w + 6].b, "an unknown strength counts as 0");
   const std::vector<Rgb3> mism = os::ApplyChromaticAberration(std::vector<Rgb3>(10, Rgb3{1, 2, 3}), w, h, 0.1);
@@ -686,6 +687,22 @@ D8_EXTRA_TEST(Sq15OutscapeBloomOnAColourImageSpreadsByTheGaussianAndFollowsTheIm
   Chk(shape, "bloom with a radius spreads the excess by the separable Gaussian weights sigma 4/3 cut at 4 pixels");
   Chk(Near(added, 0.5 * 4.0, 1e-9), "the energy added is intensity * (v - threshold)");
   Chk(Near(o1[8 * 16 + 8].b, 0.2, 1e-12) && Near(o1[8 * 16 + 9].b, 0.5, 1e-12), "the blue channel (below the threshold) glows nowhere");
+  {
+    // a radius that is not a whole number of pixels: fraction 0.3 of 16 rows is 4.8 pixels, sigma 1.6, the kernel is cut at ceil(4.8) = 5 pixels
+    std::vector<Rgb3> of = dark;
+    os::ApplyBloomToImage(&of, 16, 16, 1.0, 0.5, 0.3);
+    double fw[11], fs = 0;
+    for (int i = -5; i <= 5; ++i) { fw[i + 5] = std::exp(-0.5 * i * i / (1.6 * 1.6)); fs += fw[i + 5]; }
+    for (int i = 0; i < 11; ++i) fw[i] /= fs;
+    bool fshape = true;
+    for (int y = 0; y < 16; ++y)
+      for (int x = 0; x < 16; ++x) {
+        const int dx = x - 8, dy = y - 8;
+        const double expect = 0.5 + (std::abs(dx) <= 5 && std::abs(dy) <= 5 ? 0.5 * 4.0 * fw[dx + 5] * fw[dy + 5] : 0.0) + (x == 8 && y == 8 ? 4.5 : 0.0);
+        fshape = fshape && Near(of[y * 16 + x].g, expect, 1e-12);
+      }
+    Chk(fshape, "a radius of 4.8 pixels uses sigma 1.6 and a kernel cut at 5 pixels");
+  }
   std::vector<Rgb3> o3 = dark;
   os::ApplyBloomToImage(&o3, 16, 16, 1.0, 0.5, 0.0625);  // radius 1 px, sigma 1/3
   Chk(o3[8 * 16 + 9].g > 0.5 + 1e-3 && o3[8 * 16 + 10].g == 0.5, "a radius of one pixel reaches one pixel out");

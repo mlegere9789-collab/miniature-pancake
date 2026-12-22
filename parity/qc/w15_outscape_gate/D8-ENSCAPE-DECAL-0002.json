@@ -1,0 +1,225 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "5a8f96082fc70588bb1262681628ad3c7799e5b2",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), -1.0); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 2.0); }",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: an opacity above 1 counts as 1",
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double k = Clamp01OrZero(imageAlpha) * Clamp01OrZero(opacity);",
+   "mutated": "  const double k = Clamp01OrZero(imageAlpha) / Clamp01OrZero(opacity);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g + surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 1 shows the decal only",
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::Clamp01OrZero(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 60.3,
+  "per_mutant_wall": 12.1,
+  "per_mutant_worker_mean": 21.2,
+  "build_mean": 21.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), -1.0); }",
+   "build_seconds": 21.72,
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "test_seconds": 0.02,
+   "seconds": 21.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 2.0); }",
+   "build_seconds": 22.42,
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an opacity above 1 counts as 1",
+   "test_seconds": 0.02,
+   "seconds": 22.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double k = Clamp01OrZero(imageAlpha) * Clamp01OrZero(opacity);",
+   "mutated": "  const double k = Clamp01OrZero(imageAlpha) / Clamp01OrZero(opacity);",
+   "build_seconds": 22.24,
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "test_seconds": 0.01,
+   "seconds": 22.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {};",
+   "build_seconds": 23.18,
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 0 shows the surface only",
+   "test_seconds": 0.01,
+   "seconds": 23.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g + surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "build_seconds": 16.19,
+   "killed_by": "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: opacity 1 shows the decal only",
+   "test_seconds": 0.01,
+   "seconds": 16.22
+  }
+ ]
+}

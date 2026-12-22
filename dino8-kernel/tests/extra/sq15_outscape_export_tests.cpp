@@ -247,6 +247,11 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesTheSrgbTag) {
   }
   Chk(!os::PngAddMetadata(withIccp, meta, &again, &err) && err.find("ICC") != std::string::npos, "an image with an ICC profile is refused");
   CheckPngRefusals(in);
+  for (size_t at : {size_t{0}, size_t{1}, size_t{4}, size_t{7}}) {
+    std::vector<uint8_t> broken = in;  // one wrong byte in the eight byte signature, the rest a valid PNG
+    broken[at] ^= 0x20;
+    Chk(!os::PngAddMetadata(broken, meta, &again, &err) && err.find("not a PNG") != std::string::npos, "a wrong signature byte at " + S(static_cast<double>(at)) + " is refused");
+  }
 }
 
 // EXPORT-0015. Clauses: the text chunks are tEXt chunks (keyword, a zero byte, text) placed before the image data, with valid CRCs, in the order given, after the colour
@@ -270,6 +275,17 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesCameraAndTimeText) {
   Chk(find("Dino8 Camera Target") == "0 0 1.2", "camera target");
   Chk(find("Dino8 Camera Field Of View") == "62.5", "camera field of view");
   Chk(os::ExportTextChunks(cam, os::ExportTime{2000, 1, 1, 0, 0, 0})[0].second == "Sat, 01 Jan 2000 00:00:00 +0000", "Creation Time on 2000-01-01");
+  {
+    // the weekday of the 15th of every month of 2026 from the calendar (Sunday = 0): Thu Sun Sun Wed Fri Mon Wed Sat Tue Thu Sun Tue
+    const int wd[12] = {4, 0, 0, 3, 5, 1, 3, 6, 2, 4, 0, 2};
+    for (int mo = 1; mo <= 12; ++mo) Chk(os::WeekdayOfDate(2026, mo, 15) == wd[mo - 1], "weekday of 2026-" + S(static_cast<double>(mo)) + "-15");
+    os::ExportCameraInfo wide;
+    wide.positionX = 1234.56789;
+    wide.positionY = -0.000123456789;
+    wide.targetZ = 98765.4321;
+    const auto t9 = os::ExportTextChunks(wide, os::ExportTime{2026, 4, 15, 1, 2, 3});
+    Chk(t9[2].second == "1234.56789 -0.000123456789 0" && t9[3].second == "0 0 98765.4321" && t9[0].second == "Wed, 15 Apr 2026 01:02:03 +0000", "nine significant digits are kept in the camera position and target");
+  }
   Chk(os::ExportTextChunks(cam, os::ExportTime{2024, 2, 29, 23, 59, 59})[0].second == "Thu, 29 Feb 2024 23:59:59 +0000", "Creation Time on a leap day");
   const std::vector<uint8_t> in = TinyPng(1, 2, 3);
   os::PngMetadata meta;
@@ -294,6 +310,17 @@ D8_EXTRA_TEST(Sq15OutscapeExportedPngCarriesCameraAndTimeText) {
   Chk(crc, "every chunk CRC is valid");
   Chk(order == "IHDR tEXt tEXt tEXt tEXt tEXt IDAT IEND ", "order is the header, the five text chunks in order, then the image data, got " + order);
   Chk(back == text, "the text read back equals the text written, in order");
+  {
+    os::PngMetadata both;  // the colour-space tag and the text together: the text comes after sRGB, gAMA and cHRM and before the image data
+    both.srgb = true;
+    both.text = {{"Title", "x"}, {"Author", "y"}};
+    std::vector<uint8_t> o3;
+    std::vector<ParsedChunk> c3;
+    std::string order3;
+    Chk(os::PngAddMetadata(in, both, &o3, &err) && ParsePng(o3, &c3), "the PNG with the colour space tag and text is accepted");
+    for (const ParsedChunk& k : c3) order3 += k.type + " ";
+    Chk(order3 == "IHDR sRGB gAMA cHRM tEXt tEXt IDAT IEND ", "the text follows the colour space chunks, got " + order3);
+  }
   os::PngMetadata only;
   only.srgb = false;
   only.text = {{"Title", "x"}};

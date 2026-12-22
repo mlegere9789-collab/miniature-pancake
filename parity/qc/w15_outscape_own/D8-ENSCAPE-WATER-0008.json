@@ -1,0 +1,51 @@
+{
+ "row": "D8-ENSCAPE-WATER-0008",
+ "tests": [
+  "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+ ],
+ "mutants": [
+  {
+   "name": "WATER-0008_time_sign",
+   "status": "killed",
+   "detail": "FAILED: frame 12 equals the closed form at (0, 0)"
+  },
+  {
+   "name": "WATER-0008_dispersion",
+   "status": "killed",
+   "detail": "FAILED: frame 12 equals the closed form at (0, 0)"
+  },
+  {
+   "name": "WATER-0008_amplitude",
+   "status": "killed",
+   "detail": "FAILED: frame 0 equals the closed form at (0, 1.3)"
+  },
+  {
+   "name": "WATER-0008_direction",
+   "status": "killed",
+   "detail": "FAILED: frame 0 equals the closed form at (0, 1.3)"
+  },
+  {
+   "name": "WATER-0008_frame_time",
+   "status": "killed",
+   "detail": "FAILED: frame 12 equals the closed form at (0, 0)"
+  },
+  {
+   "name": "WATER-0008_fps_guard",
+   "status": "killed",
+   "detail": "FAILED: a clip rate that is not positive gives time 0"
+  },
+  {
+   "name": "WATER-0008_static_state",
+   "status": "killed",
+   "detail": "FAILED: frame 0 equals the closed form at (0, 0)"
+  },
+  {
+   "name": "WATER-0008_valid_wavelength",
+   "status": "survived",
+   "detail": ""
+  }
+ ],
+ "justified_equivalent": {
+  "WATER-0008_valid_wavelength": "equivalent: an infinite wavelength gives wave number 0 and frequency 0, so the height is 0 either way"
+ }
+}

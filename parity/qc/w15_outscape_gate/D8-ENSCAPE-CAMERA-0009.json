@@ -1,0 +1,268 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "69eb60f7738a4d0881f7ff042b0cb5340f19605e",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 13,
+ "baseline": {
+  "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 6,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8571,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: off: no blur at 100 mm, f/1.4",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if ((objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the focused object is sharp",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(objectDistance > d.focal)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: an object at or inside the focal length has no image distance: NaN",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the focused object is sharp",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: on, focused at infinity: the object at 6000 mm has the blur f^2 / (N s) = 0.2083333 mm",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 404,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  return ThinLensBlurDiameter(d.focal, d.fNumber, d.focusDistance, objectDistance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the object at 6000 mm has the lens-equation blur",
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 56.9,
+  "per_mutant_wall": 8.1,
+  "per_mutant_worker_mean": 14.7,
+  "build_mean": 14.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return 1.0;",
+   "build_seconds": 14.31,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off: no blur at 100 mm, f/1.4",
+   "test_seconds": 0.03,
+   "seconds": 14.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return {};",
+   "build_seconds": 15.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 15.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if ((objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 15.99,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the focused object is sharp",
+   "test_seconds": 0.02,
+   "seconds": 16.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(objectDistance > d.focal)) return {};",
+   "build_seconds": 15.68,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an object at or inside the focal length has no image distance: NaN",
+   "test_seconds": 0.02,
+   "seconds": 15.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "build_seconds": 12.98,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the focused object is sharp",
+   "test_seconds": 0.02,
+   "seconds": 13.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "build_seconds": 14.72,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: on, focused at infinity: the object at 6000 mm has the blur f^2 / (N s) = 0.2083333 mm",
+   "test_seconds": 0.01,
+   "seconds": 14.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 404,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return ThinLensBlurDiameter(d.focal, d.fNumber, d.focusDistance, objectDistance);",
+   "mutated": "  return {};",
+   "build_seconds": 13.48,
+   "killed_by": "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: on: the object at 6000 mm has the lens-equation blur",
+   "test_seconds": 0.02,
+   "seconds": 13.52
+  }
+ ]
+}
