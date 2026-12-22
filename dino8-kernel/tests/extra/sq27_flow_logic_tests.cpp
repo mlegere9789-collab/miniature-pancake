@@ -238,6 +238,18 @@ D8_EXTRA_TEST(Sq27FlowBooleanMathTruthTable) {
       Chk(r.node->error.empty() && IsBoolean(r.Item(0), n.want), "Boolean Math And of the numbers " + F(n.a) + " and " + F(n.b));
     }
   }
+  {  // integers as truth values: And of (3, 0) is false, Or is true, Not of 0 is true
+    const long long a = 3, b = 0;
+    for (int op : {0, 1, 2}) {
+      Rig r("Boolean Math");
+      r.FeedList(0, {I(a)});
+      r.FeedList(1, {I(b)});
+      r.FeedList(2, {I(op)});
+      r.Solve();
+      const bool want = op == 1;
+      Chk(r.node->error.empty() && IsBoolean(r.Item(0), op == 2 ? false : want), "Boolean Math on the integers 3 and 0, operation " + std::to_string(op));
+    }
+  }
   {  // defaults
     Rig d("Boolean Math");
     d.Solve();
@@ -305,6 +317,12 @@ D8_EXTRA_TEST(Sq27FlowBooleanConstant) {
     r.FeedNums(0, {n.v});
     r.Solve();
     Chk(r.node->error.empty() && IsBoolean(r.Item(0), n.want), "Boolean of the number " + F(n.v));
+  }
+  for (long long iv : {0LL, 3LL, -2LL}) {  // integers are truth values too
+    Rig r("Boolean");
+    r.FeedList(0, {I(iv)});
+    r.Solve();
+    Chk(r.node->error.empty() && IsBoolean(r.Item(0), iv != 0), "Boolean of the integer " + std::to_string(iv));
   }
   {
     Rig t("Boolean");
