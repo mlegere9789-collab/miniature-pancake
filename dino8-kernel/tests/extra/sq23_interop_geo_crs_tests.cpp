@@ -48,7 +48,7 @@ D8_EXTRA_TEST(Sq23InteropGisTransverseMercator) {
     double e, n;
     const bool ok = TmForward(z31, lat, 3.0, e, n);
     const double want_n = 0.9996 * (lat >= 0 ? 1 : -1) * g::RefMeridian(w, g::Rad(std::fabs(lat)));
-    if (!ok || std::fabs(e - 500000.0) > 1e-6 || std::fabs(n - want_n) > 1e-3) cm_ok = false;
+    if (!ok || !(std::fabs(e - 500000.0) <= 1e-6) || !(std::fabs(n - want_n) <= 1e-3)) cm_ok = false;
   }
   Check(cm_ok, "tm: on the central meridian the easting is 500000 and the northing is k0 times the meridian arc (within 1 mm), 8 latitudes");
   // Off the central meridian: against the series, within 1 mm.
@@ -60,9 +60,9 @@ D8_EXTRA_TEST(Sq23InteropGisTransverseMercator) {
       if (!TmForward(z31, lat, 3.0 + dl, e, n)) { fwd_ok = false; continue; }
       double x, y;
       g::RefTm(w, 0.9996, 3.0, lat, 3.0 + dl, x, y);
-      if (std::fabs(e - (500000.0 + x)) > 1e-3 || std::fabs(n - y) > 1e-3) fwd_ok = false;
+      if (!(std::fabs(e - (500000.0 + x)) <= 1e-3) || !(std::fabs(n - y) <= 1e-3)) fwd_ok = false;
       double la, lo;
-      if (!TmInverse(z31, e, n, la, lo) || std::fabs(la - lat) > 1e-10 || std::fabs(lo - (3.0 + dl)) > 1e-10) inv_ok = false;
+      if (!TmInverse(z31, e, n, la, lo) || !(std::fabs(la - lat) <= 1e-10) || !(std::fabs(lo - (3.0 + dl)) <= 1e-10)) inv_ok = false;
       ++count;
     }
   Check(count == 30 && fwd_ok, "tm: 30 points off the central meridian match the reference series within 1 mm");
@@ -117,10 +117,11 @@ D8_EXTRA_TEST(Sq23InteropGisUtmZonesAndRefusals) {
   Check(UtmZoneOf(-180) == 1 && UtmZoneOf(-174.0001) == 1 && UtmZoneOf(-174) == 2 && UtmZoneOf(0) == 31 && UtmZoneOf(-0.0001) == 30 && UtmZoneOf(3) == 31 && UtmZoneOf(5.9999) == 31 && UtmZoneOf(6) == 32 &&
             UtmZoneOf(174) == 60 && UtmZoneOf(179.9999) == 60 && UtmZoneOf(180) == 60 && UtmZoneOf(15) == 33,
         "utm: zone of a longitude at the edges, the meridian 0, the date line");
+  Check(UtmZoneOf(-181) == 1 && UtmZoneOf(-1000) == 1 && UtmZoneOf(181) == 60 && UtmZoneOf(1000) == 60, "utm: longitudes beyond the date line stay in zones 1 and 60");
   bool cm = true;
   for (int z = 1; z <= 60; ++z) {
     TransverseMercator p;
-    if (!UtmProjection(z, true, p) || std::fabs(p.lon0 - (6.0 * z - 183.0)) > 1e-12 || p.k0 != 0.9996 || p.false_easting != 500000.0 || p.false_northing != 0.0) cm = false;
+    if (!UtmProjection(z, true, p) || !(std::fabs(p.lon0 - (6.0 * z - 183.0)) <= 1e-12) || p.k0 != 0.9996 || p.false_easting != 500000.0 || p.false_northing != 0.0) cm = false;
     if (!UtmProjection(z, false, p) || p.false_northing != 1e7) cm = false;
     if (UtmZoneOf(6.0 * z - 183.0) != z) cm = false;  // the centre of each zone is in that zone
   }
@@ -138,6 +139,10 @@ D8_EXTRA_TEST(Sq23InteropGisUtmZonesAndRefusals) {
   const TransverseMercator z1 = [] { TransverseMercator q; UtmProjection(1, true, q); return q; }();
   double e179, n179, em, nm;
   Check(TmForward(z1, 40.0, 179.0, e179, n179) && TmForward(z1, 40.0, -177.0 - 4.0, em, nm) && std::fabs(e179 - em) < 1e-6 && std::fabs(n179 - nm) < 1e-6, "utm: a longitude 4 degrees across the date line wraps to the matching longitude");
+  // The same from the other side: zone 60 (central meridian 177), longitude -179 is 4 degrees east of it (lon 181).
+  const TransverseMercator z60 = [] { TransverseMercator q; UtmProjection(60, true, q); return q; }();
+  double e181, n181, ew, nw;
+  Check(TmForward(z60, 40.0, -179.0, ew, nw) && TmForward(z60, 40.0, 181.0, e181, n181) && std::fabs(ew - e181) < 1e-6 && std::fabs(nw - n181) < 1e-6 && ew > 500000.0 + 300000.0, "utm: longitude -179 in zone 60 wraps to 4 degrees east of its meridian (181)");
   // Control: the same point in zone 31 is refused (far from its meridian).
   Check(!TmForward(Utm(31), 40.0, 179.0, e, n), "utm: control: longitude 179 in zone 31 is too far from the central meridian");
 }
@@ -159,12 +164,12 @@ D8_EXTRA_TEST(Sq23InteropGisEcef) {
           const auto want = g::RefEcef(ref, lat, lon, h);
           const auto got = GeodeticToEcef(*e, Geodetic{lat, lon, h});
           for (int k = 0; k < 3; ++k)
-            if (std::fabs(got[static_cast<size_t>(k)] - want[static_cast<size_t>(k)]) > 1e-6) fwd = false;
+            if (!(std::fabs(got[static_cast<size_t>(k)] - want[static_cast<size_t>(k)]) <= 1e-6)) fwd = false;
           const Geodetic back = EcefToGeodetic(*e, got);
           const bool pole = std::fabs(lat) == 90.0;
           double dlon = std::fabs(back.lon - lon);
           if (dlon > 180) dlon = 360 - dlon;
-          if (std::fabs(back.lat - lat) > 1e-9 || std::fabs(back.height - h) > 1e-6 || (!pole && dlon > 1e-9)) rev = false;
+          if (!(std::fabs(back.lat - lat) <= 1e-9) || !(std::fabs(back.height - h) <= 1e-6) || (!pole && !(dlon <= 1e-9))) rev = false;
           ++n;
         }
   Check(n == 300, "ecef: 300 positions on two ellipsoids");
@@ -213,6 +218,12 @@ D8_EXTRA_TEST(Sq23InteropGisDatumShift) {
   Check(ModelToWgs84(only_ell, -100.0, 40.0, 25.0, out) && std::fabs(out.lat - 40.0) > 1e-6, "datum: a datum with another ellipsoid and no translation still moves the point");
   const auto dst2 = g::RefEcef(w, out.lat, out.lon, out.height);
   Check(std::fabs(dst2[0] - src[0]) < 1e-6 && std::fabs(dst2[1] - src[1]) < 1e-6 && std::fabs(dst2[2] - src[2]) < 1e-6, "datum: with no translation the geocentric position is unchanged");
+  // Same semi-major axis as WGS84 but another flattening (a sphere of radius a) is another datum: the point at latitude 45 moves by kilometres.
+  DrawingGis sphere;
+  sphere.kind = GisKind::Geographic;
+  sphere.datum.ellipsoid.a = 6378137.0;
+  sphere.datum.ellipsoid.inv_f = 0;
+  Check(ModelToWgs84(sphere, 10.0, 45.0, 0.0, out) && std::fabs(out.lat - 45.0) > 0.05 && std::fabs(out.height) > 5000.0, "datum: an ellipsoid with the semi-major axis of WGS84 and another flattening still moves the point (about 0.19 degrees, 21 km)");
   // Seven parameters: rx = 0.5", ry = -0.3", rz = 0.8", s = 2 ppm, T = (10, -20, 30). X' = T + (1+s)(R X), R from EPSG 9606, written out.
   gis.datum.to_wgs84 = Helmert{10, -20, 30, 0.5, -0.3, 0.8, 2.0};
   Check(ModelToWgs84(gis, -100.0, 40.0, 25.0, out), "datum: seven parameters convert");
@@ -241,7 +252,7 @@ D8_EXTRA_TEST(Sq23InteropGisDatumShift) {
   bool all = true;
   for (int i = 0; i < 40; ++i) {
     const double lo2 = -8.0 + i * 0.4, la2 = -60.0 + i * 3.0;
-    if (!ModelToWgs84(gis, lo2, la2, 100.0 + i, out) || !Wgs84ToModel(gis, out, x, y, z) || std::fabs(x - lo2) > 1e-9 || std::fabs(y - la2) > 1e-9 || std::fabs(z - (100.0 + i)) > 1e-5) all = false;
+    if (!ModelToWgs84(gis, lo2, la2, 100.0 + i, out) || !Wgs84ToModel(gis, out, x, y, z) || !(std::fabs(x - lo2) <= 1e-9) || !(std::fabs(y - la2) <= 1e-9) || !(std::fabs(z - (100.0 + i)) <= 1e-5)) all = false;
   }
   Check(all, "datum: a shift with arc-second rotations and 20 ppm round-trips 40 positions across the globe");
 }
@@ -333,4 +344,22 @@ D8_EXTRA_TEST(Sq23InteropGisDrawingPlacement) {
   Check(!ModelToWgs84(geo, 1, 1, 0, out), "place: a negative scale is refused");
   geo.scale = 1;
   Check(!ModelToWgs84(geo, std::nan(""), 1, 0, out) && !ModelToWgs84(geo, 1, INFINITY, 0, out), "place: a non-finite model point is refused");
+  {
+    DrawingGis proj;
+    proj.kind = GisKind::Projected;
+    UtmProjection(33, true, proj.projection);
+    proj.origin_u = 500000;
+    proj.origin_v = 5000000;
+    int refused = 0, total = 0;
+    for (const DrawingGis* d : {&geo, &proj})
+      for (int field = 0; field < 3; ++field)
+        for (double bad : {std::nan(""), HUGE_VAL, -HUGE_VAL}) {
+          double c[3] = {1, 1, 1};
+          c[field] = bad;
+          Geodetic o3;
+          ++total;
+          if (!ModelToWgs84(*d, c[0], c[1], c[2], o3)) ++refused;
+        }
+    Check(total == 18 && refused == 18, "place: NaN and +-infinity in x, y or z are refused for a geographic and for a projected drawing");
+  }
 }
