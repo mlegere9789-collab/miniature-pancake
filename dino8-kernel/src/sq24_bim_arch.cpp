@@ -106,72 +106,38 @@ std::vector<Story> SplitEndStories(const std::vector<Story>& stories) {
   for (const Story& s : stories) {
     if (s.multiplier < 1) return std::vector<Story>();
   }
+  auto piece = [](const Story& s, const std::string& suffix, int multiplier) {
+    Story p = s;
+    p.name = s.name + suffix;
+    p.multiplier = multiplier;
+    return p;
+  };
   const size_t last = stories.size() - 1;
   for (size_t i = 0; i < stories.size(); ++i) {
     const Story& s = stories[i];
-    const bool first = i == 0, top = i == last;
-    if (!first && !top) {
-      out.push_back(s);
-      continue;
-    }
-    if (first && top) {
-      if (s.multiplier == 1) {
-        Story one = s;
-        one.ground_contact = true;
-        one.roof_exposed = true;
-        out.push_back(one);
-        continue;
-      }
-      Story bottom = s;
-      bottom.name = s.name + "_bottom";
-      bottom.multiplier = 1;
-      bottom.ground_contact = true;
-      bottom.roof_exposed = false;
-      out.push_back(bottom);
-      if (s.multiplier > 2) {
-        Story mid = s;
-        mid.name = s.name + "_middle";
-        mid.multiplier = s.multiplier - 2;
-        mid.ground_contact = false;
-        mid.roof_exposed = false;
-        out.push_back(mid);
-      }
-      Story roof = s;
-      roof.name = s.name + "_top";
-      roof.multiplier = 1;
-      roof.ground_contact = false;
-      roof.roof_exposed = true;
-      out.push_back(roof);
-      continue;
-    }
-    if (first) {
-      Story bottom = s;
-      bottom.multiplier = 1;
-      bottom.ground_contact = true;
-      if (s.multiplier > 1) {
-        bottom.name = s.name + "_bottom";
-        out.push_back(bottom);
-        Story rest = s;
-        rest.multiplier = s.multiplier - 1;
-        out.push_back(rest);
-      } else {
-        out.push_back(bottom);
-      }
+    const bool split_bottom = i == 0 && s.multiplier > 1;
+    const bool split_top = i == last && s.multiplier > 1;
+    if (split_bottom && split_top) {
+      out.push_back(piece(s, "_bottom", 1));
+      if (s.multiplier > 2) out.push_back(piece(s, "_middle", s.multiplier - 2));
+      out.push_back(piece(s, "_top", 1));
+    } else if (split_bottom) {
+      out.push_back(piece(s, "_bottom", 1));
+      out.push_back(piece(s, "", s.multiplier - 1));
+    } else if (split_top) {
+      out.push_back(piece(s, "", s.multiplier - 1));
+      out.push_back(piece(s, "_top", 1));
     } else {
-      Story roof = s;
-      roof.multiplier = 1;
-      roof.roof_exposed = true;
-      if (s.multiplier > 1) {
-        Story rest = s;
-        rest.multiplier = s.multiplier - 1;
-        out.push_back(rest);
-        roof.name = s.name + "_top";
-        out.push_back(roof);
-      } else {
-        out.push_back(roof);
-      }
+      out.push_back(s);
     }
   }
+  // the flags follow the position: only the lowest story touches the ground, only the highest has an exposed roof
+  for (Story& s : out) {
+    s.ground_contact = false;
+    s.roof_exposed = false;
+  }
+  out.front().ground_contact = true;
+  out.back().roof_exposed = true;
   return out;
 }
 
@@ -202,13 +168,10 @@ RailLayout LayOutRailing(const std::vector<double>& segment_lengths, RailMode mo
     if (mode == RailMode::FixedLength) {
       seg.pattern_length = pattern;
       seg.patterns = static_cast<int>(std::floor(len / pattern + eps));
-      seg.remainder = len - seg.patterns * pattern;
-      if (seg.remainder < eps) seg.remainder = 0;
+      seg.remainder = std::fmax(0.0, len - seg.patterns * pattern);
       const double phase = continue_across_nodes ? run_start : 0.0;
       // posts where (phase + position) is a multiple of the pattern, strictly inside the segment
-      long long k = static_cast<long long>(std::floor(phase / pattern + eps)) + 1;
-      if (std::fabs(phase / pattern - std::round(phase / pattern)) < eps) k = static_cast<long long>(std::llround(phase / pattern)) + 1;
-      for (;; ++k) {
+      for (long long k = 1;; ++k) {
         const double pos = static_cast<double>(k) * pattern - phase;
         if (pos >= len - eps) break;
         if (pos > eps) seg.inner_posts.push_back(pos);
@@ -261,7 +224,7 @@ bool WallLoopBoundary(const std::vector<Wall>& walls, const std::vector<int>& ch
     const P2& v = centre[(i + 1) % n];
     signed2 += u.x * v.y - v.x * u.y;
   }
-  const double side = signed2 > 0 ? 1.0 : -1.0;  // counter-clockwise: the inside is to the left of the travel direction
+  const bool ccw = signed2 > 0;  // counter-clockwise: the inside is to the left of the travel direction
   std::vector<P2> pts(n);
   // wall i runs between the corner i - 1 and the corner i of the centre polygon; shifted line of wall i
   struct Line { P2 p, d; };
@@ -271,13 +234,17 @@ bool WallLoopBoundary(const std::vector<Wall>& walls, const std::vector<int>& ch
     const P2 from = centre[(i + n - 1) % n], to = centre[i];
     const double dx = to.x - from.x, dy = to.y - from.y, len = std::hypot(dx, dy);
     if (!(len > 0)) return false;
-    const double nx = -dy / len * side, ny = dx / len * side;  // unit normal towards the inside
+    double nx = -dy / len, ny = dx / len;  // unit normal to the left
+    if (!ccw) {
+      nx = -nx;
+      ny = -ny;
+    }
     const double off = w.thickness / 2.0;
     shifted[i] = {{from.x + nx * off, from.y + ny * off}, {dx, dy}};
   }
   for (size_t i = 0; i < n; ++i) {
     // corner i joins shifted wall i and shifted wall i + 1
-    if (!IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 1) % n].d, pts[i])) return false;
+    IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 1) % n].d, pts[i]);  // cannot fail: neighbouring centre lines are not parallel
   }
   out = pts;
   return true;

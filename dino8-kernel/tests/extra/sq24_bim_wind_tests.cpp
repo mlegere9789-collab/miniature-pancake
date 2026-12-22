@@ -150,4 +150,21 @@ D8_EXTRA_TEST(Sq24WindWeibullFit) {
   k = c = -7.0;
   d8test::Check(!FitWeibull({3.0, 3.0, 3.0}, k, c) && !FitWeibull({5.0}, k, c) && !FitWeibull({}, k, c) && !FitWeibull({1.0, 0.0, 2.0}, k, c) && !FitWeibull({1.0, -2.0, 2.0}, k, c) && k == -7.0 && c == -7.0, "weibull: equal values, fewer than two values and a value <= 0 are refused and leave k, c alone");
 }
+
+// Further guards. Turbulence intensity needs 0 < z <= 200 and z0 > 0 (NaN otherwise); a reference speed of 0.5 m/s is fine; a calm sample of speed 0 is a valid sample; directions of -10, 350 and 710 are the
+// same direction (north sector 0 for 4 sectors: 350 and -10 and 710 are all within 45 degrees of north).
+D8_EXTRA_TEST(Sq24WindGuardsAndDirectionWrap) {
+  d8test::Check(std::isnan(TurbulenceIntensity(200.01, 0.05, 2)) && !std::isnan(TurbulenceIntensity(200.0, 0.05, 2)) && std::isnan(TurbulenceIntensity(0.0, 0.05, 2)) && std::isnan(TurbulenceIntensity(-1.0, 0.05, 2)) && std::isnan(TurbulenceIntensity(10.0, 0.0, 2)) && std::isnan(TurbulenceIntensity(10.0, -0.05, 2)) && !std::isnan(TurbulenceIntensity(10.0, 0.001, 1)), "wind: turbulence intensity is NaN for z above 200, z <= 0 and z0 <= 0");
+  d8test::Check(std::isnan(RoughnessFactorCr(10.0, -0.05, 2)) && std::isnan(RoughnessFactorCr(10.0, 0.0, 2)), "wind: a roughness length of 0 or below gives NaN");
+  const AblInlet slow = AtmosphericInlet(0.0, 0.5, 10.0, 0.1, {10});
+  d8test::Check(slow.ok && Near(slow.speed[0], 0.5) && Near(slow.ustar, 0.41 * 0.5 / std::log(10.1 / 0.1)), "inlet: a reference speed of 0.5 m/s is accepted (speed 0.5 at the reference height)");
+  const WindStats z = AnalyseWind({{0.0, 10.0, 1}, {3.0, 10.0, 1}}, 4, 0.5, 2.0, 4, {});
+  d8test::Check(z.ok && z.total == 2 && z.calm == 1 && z.sectors[0].count == 1, "wind sectors: a sample of speed 0 is valid and calm");
+  const WindStats z2 = AnalyseWind({{0.0, 10.0, 1}, {3.0, 10.0, 1}}, 4, 0.0, 2.0, 4, {});
+  d8test::Check(z2.ok && z2.calm == 0 && z2.sectors[0].count == 2 && !z2.sectors[0].weibull_ok, "wind sectors: with calm limit 0 the zero speed is a normal sample (histogram bin 0) but a Weibull fit needs positive speeds");
+  const WindStats w = AnalyseWind({{3, -10, 1}, {3, 350, 1}, {3, 710, 1}, {3, -370, 1}, {3, 1070, 1}, {3, 80, 1}, {3, -280, 1}}, 4, 0.5, 2.0, 4, {});
+  d8test::Check(w.ok && w.sectors[0].count == 5 && w.sectors[1].count == 2, "wind sectors: -10, 350, 710, -370, 1070 are all north; 80 and -280 are east");
+  const WindStats e = AnalyseWind({{3, 44.9999, 1}, {3, 405.0, 1}, {3, -315.0, 1}, {3, 404.9999, 1}}, 4, 0.5, 2.0, 4, {});
+  d8test::Check(e.ok && e.sectors[0].count == 2 && e.sectors[1].count == 2, "wind sectors: 45 degrees, also written 405 and -315, is the east sector; 44.9999 and 404.9999 north");
+}
 }  // namespace

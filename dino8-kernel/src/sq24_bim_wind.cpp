@@ -22,9 +22,8 @@ bool TerrainCategoryParams(int cat, double& z0, double& zmin) {
 double TerrainFactorKr(double z0) { return 0.19 * std::pow(z0 / 0.05, 0.07); }
 
 double RoughnessFactorCr(double z, double z0, double zmin) {
-  if (!(z > 0) || !(z0 > 0) || z > 200.0) return Nan();
-  const double zz = z < zmin ? zmin : z;
-  return TerrainFactorKr(z0) * std::log(zz / z0);
+  if (!(z > 0) || z > 200.0) return Nan();  // a z0 of zero or below gives NaN through the logarithm
+  return TerrainFactorKr(z0) * std::log(std::fmax(z, zmin) / z0);
 }
 
 double BasicWindVelocity(double vb0, double cdir, double cseason) { return cdir * cseason * vb0; }
@@ -33,8 +32,7 @@ double MeanWindVelocity(double vb, double z, double z0, double zmin, double co) 
 
 double TurbulenceIntensity(double z, double z0, double zmin, double co, double ki) {
   if (!(z > 0) || !(z0 > 0) || z > 200.0) return Nan();
-  const double zz = z < zmin ? zmin : z;
-  return ki / (co * std::log(zz / z0));
+  return ki / (co * std::log(std::fmax(z, zmin) / z0));
 }
 
 double PeakVelocityPressure(double vb, double z, double z0, double zmin, double rho, double co, double ki) {
@@ -47,16 +45,13 @@ double SurfacePressure(double qp, double coefficient) { return qp * coefficient;
 
 double OpeningAirflow(double dp, double area, double cd, double rho) {
   if (area < 0 || !(cd > 0) || !(rho > 0)) return Nan();
-  if (dp == 0) return 0.0;
-  const double q = cd * area * std::sqrt(2.0 * std::fabs(dp) / rho);
-  return dp > 0 ? q : -q;
+  return std::copysign(cd * area * std::sqrt(2.0 * std::fabs(dp) / rho), dp);
 }
 
 FacadeOpeningWind FacadeOpeningWindLoad(double vb0, int cat, double z, double cpe, double cpi, double area, double cdir, double cseason) {
   FacadeOpeningWind r;
-  double z0 = 0, zmin = 0;
+  double z0 = Nan(), zmin = Nan();
   if (!TerrainCategoryParams(cat, z0, zmin)) return r;
-  if (!(z > 0) || z > 200.0) return r;
   r.vb = BasicWindVelocity(vb0, cdir, cseason);
   r.cr = RoughnessFactorCr(z, z0, zmin);
   r.vm = r.cr * r.vb;
@@ -71,7 +66,7 @@ FacadeOpeningWind FacadeOpeningWindLoad(double vb0, int cat, double z, double cp
 }
 
 double AdjustSpeedToTerrain(double v, double z_ref, int cat_ref, double z_site, int cat_site) {
-  double z0r = 0, zminr = 0, z0s = 0, zmins = 0;
+  double z0r = Nan(), zminr = Nan(), z0s = Nan(), zmins = Nan();
   if (!TerrainCategoryParams(cat_ref, z0r, zminr) || !TerrainCategoryParams(cat_site, z0s, zmins)) return Nan();
   return v * RoughnessFactorCr(z_site, z0s, zmins) / RoughnessFactorCr(z_ref, z0r, zminr);
 }
@@ -162,8 +157,7 @@ WindStats AnalyseWind(const std::vector<WindSample>& samples, int n_sectors, dou
       ++st.calm;
       continue;
     }
-    double d = std::fmod(s.direction, 360.0);
-    if (d < 0) d += 360.0;
+    const double d = s.direction - 360.0 * std::floor(s.direction / 360.0);  // 0 <= d < 360
     int idx = static_cast<int>(std::floor((d + width / 2.0) / width)) % n_sectors;
     speeds[static_cast<size_t>(idx)].push_back(s.speed);
     WindSector& sec = st.sectors[static_cast<size_t>(idx)];

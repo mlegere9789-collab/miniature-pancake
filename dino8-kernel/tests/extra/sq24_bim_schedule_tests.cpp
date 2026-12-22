@@ -210,4 +210,64 @@ D8_EXTRA_TEST(Sq24ScheduleApertureGroupStates) {
   const DaylightMetrics dm = ComputeDaylightMetrics({r.values}, std::vector<int>(r.values.size(), 1), 30.0, 0.0, 1000.0);
   d8test::Check(dm.ok && Near(dm.da[0], 100.0 * 2.0 / 6.0, 1e-9), "state schedule: the scheduled series feeds a daylight metric (2 of 6 hours reach 30 lux)");
 }
+
+// Further clauses. Multi-day windows: 21..23 June, hours 9..11, 2 steps per hour: 3 x 3 x 2 = 18 values, value = index; 22 June 10:30 is day 1, hour 1, step 1: 1 x 6 + 1 x 2 + 1 = 9; 23 June 11:00 is 16;
+// 21 June 09:30 is 1. Messages of refusals. The limit and its unit are kept. A discrete limit refuses 3.0000000001. A seasonal list that leaves only 31 March uncovered or only 31 December does
+// not cover the year; a rule with a date that does not exist never applies.
+D8_EXTRA_TEST(Sq24ScheduleWindowsMessagesAndCoverage) {
+  AnalysisPeriod w;
+  w.st_month = w.end_month = 6;
+  w.st_day = 21;
+  w.end_day = 23;
+  w.st_hour = 9;
+  w.end_hour = 11;
+  w.timestep = 2;
+  std::vector<double> v(18);
+  for (int i = 0; i < 18; ++i) v[i] = i;
+  const FixedIntervalSchedule s = MakeFixedIntervalSchedule(v, w, TypeLimit(), -1.0);
+  d8test::Check(s.ok && Near(FixedIntervalValueAt(s, 6, 22, 10, 30), 9.0) && Near(FixedIntervalValueAt(s, 6, 23, 11, 0), 16.0) && Near(FixedIntervalValueAt(s, 6, 21, 9, 30), 1.0) && Near(FixedIntervalValueAt(s, 6, 21, 9, 0), 0.0) && Near(FixedIntervalValueAt(s, 6, 23, 11, 59), 17.0) && Near(FixedIntervalValueAt(s, 6, 22, 9, 0), 6.0), "fixed schedule: three days, hours 9..11, 2 steps: 22 June 10:30 is entry 9, 23 June 11:00 entry 16, 23 June 11:59 entry 17, 22 June 09:00 entry 6");
+  d8test::Check(Near(FixedIntervalValueAt(s, 6, 22, 12, 0), -1.0) && Near(FixedIntervalValueAt(s, 6, 22, 8, 30), -1.0) && Near(FixedIntervalValueAt(s, 6, 24, 10, 0), -1.0), "fixed schedule: the hours before and after the window and the day after the period are outside");
+  const FixedIntervalSchedule bad = MakeFixedIntervalSchedule(std::vector<double>(17, 0.0), w, TypeLimit());
+  d8test::Check(!bad.ok && bad.error.find("18") != std::string::npos && bad.error.find("17") != std::string::npos, "fixed schedule: the count refusal names the expected 18 and the given 17 values");
+  TypeLimit t;
+  t.name = "Power";
+  t.has_lower = true;
+  t.lower = 0;
+  t.unit = "W";
+  const FixedIntervalSchedule u = MakeFixedIntervalSchedule(v, w, t);
+  d8test::Check(u.ok && u.limit.name == "Power" && u.limit.unit == "W" && u.limit.has_lower && Near(u.outside_value, 0.0) && u.period.timestep == 2 && u.values.size() == 18, "fixed schedule: limit, outside value and period are kept");
+  const ConstantSchedule c = MakeConstantSchedule(0.7, Fraction());
+  d8test::Check(c.limit.unit == "fraction" && c.limit.name == "Fractional" && c.ok, "constant schedule: the limit is kept");
+  TypeLimit discrete;
+  discrete.has_lower = discrete.has_upper = true;
+  discrete.lower = 0;
+  discrete.upper = 10;
+  discrete.discrete = true;
+  d8test::Check(ValueWithinLimit(discrete, 3.0) && ValueWithinLimit(discrete, 3.0 + 1e-14) && !ValueWithinLimit(discrete, 3.0000000001) && !ValueWithinLimit(discrete, 3.5) && ValueWithinLimit(discrete, 10.0) && !ValueWithinLimit(discrete, 11.0), "type limit: a discrete limit accepts whole numbers (to 1e-12) within its bounds");
+  std::vector<std::vector<double>> wk(7, std::vector<double>(24, 0.5));
+  const WeeklySchedule ws = MakeWeeklySchedule(wk, {}, {}, {}, {}, 2, false, Fraction());
+  d8test::Check(ws.ok && ws.limit.unit == "fraction" && ws.jan1_weekday == 2 && !ws.leap, "weekly schedule: the limit and the weekday of 1 January are kept");
+  std::vector<std::vector<double>> hi = wk;
+  hi[3][4] = 2.0;
+  d8test::Check(MakeWeeklySchedule(wk, std::vector<double>(23, 0.1), {}, {}, {}, 0, false, Fraction()).error.find("24") != std::string::npos && MakeWeeklySchedule(hi, {}, {}, {}, {}, 0, false, Fraction()).error.find("limit") != std::string::npos && MakeWeeklySchedule(wk, {}, {}, {}, {}, 9, false, Fraction()).error.find("1 January") != std::string::npos && MakeWeeklySchedule(wk, {}, {}, {}, {{2, 30}}, 0, false, Fraction()).error.find("holiday") != std::string::npos, "weekly schedule: the refusals say what is wrong (24 values, the type limit, the weekday of 1 January, the holiday)");
+  // coverage
+  const WeeklySchedule any = MakeWeeklySchedule(wk, {}, {}, {}, {}, 0, false, Fraction());
+  SeasonRule first, second;
+  first.schedule = second.schedule = any;
+  first.st_month = 1; first.st_day = 1; first.end_month = 3; first.end_day = 30;
+  second.st_month = 4; second.st_day = 1; second.end_month = 12; second.end_day = 31;
+  d8test::Check(!SeasonalCoversYear({first, second}, false), "seasonal schedule: 1 Jan - 30 Mar and 1 Apr - 31 Dec leave 31 March uncovered");
+  first.end_month = 3; first.end_day = 31;
+  second.end_month = 12; second.end_day = 30;
+  d8test::Check(!SeasonalCoversYear({first, second}, false), "seasonal schedule: ending on 30 December leaves 31 December uncovered");
+  second.end_day = 31;
+  d8test::Check(SeasonalCoversYear({first, second}, false), "seasonal schedule: 1 Jan - 31 Mar and 1 Apr - 31 Dec cover the year");
+  SeasonRule weird = first;
+  weird.st_month = 2; weird.st_day = 30;
+  d8test::Check(!SeasonalCoversYear({weird, second}, false) && std::isnan(SeasonalValueAt({weird}, 2, 10, 5)) && std::isnan(SeasonalValueAt({weird}, 3, 10, 5)), "seasonal schedule: a rule that starts on a date that does not exist never applies");
+  SeasonRule weird_end = first;
+  weird_end.end_month = 2; weird_end.end_day = 30;
+  d8test::Check(std::isnan(SeasonalValueAt({weird_end}, 1, 10, 5)) && !SeasonalCoversYear({weird_end, second}, false), "seasonal schedule: a rule that ends on a date that does not exist never applies");
+  d8test::Check(MakeStateSchedule({0, 0, -1}, 1).ok && MakeStateSchedule({0}, 1).ok && !MakeStateSchedule({1}, 1).ok && ApplyStateSchedule({{5.0, 6.0, 7.0}}, MakeStateSchedule({0, 0, -1}, 1)).values.size() == 2, "state schedule: a single state is allowed (index 0), index 1 is not");
+}
 }  // namespace

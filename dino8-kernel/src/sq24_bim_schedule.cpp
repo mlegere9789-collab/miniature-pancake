@@ -160,12 +160,7 @@ bool SeasonalCoversYear(const std::vector<SeasonRule>& rules, bool leap) {
   for (int m = 1; m <= 12; ++m) {
     for (int d = 1; d <= DaysInMonth(m, leap); ++d) {
       bool covered = false;
-      for (const SeasonRule& r : rules) {
-        if (RuleContains(r, m, d, leap)) {
-          covered = true;
-          break;
-        }
-      }
+      for (const SeasonRule& r : rules) covered = covered || RuleContains(r, m, d, leap);
       if (!covered) return false;
     }
   }

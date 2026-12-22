@@ -298,4 +298,47 @@ D8_EXTRA_TEST(Sq24ArchMorphSolidCheck) {
   MorphMesh none;
   d8test::Check(!CheckSolid(bad).valid_input && !CheckSolid(bad).solid && !CheckSolid(badidx).valid_input && !CheckSolid(none).valid_input && MorphVolume(bad) == 0.0 && !Solidify(bad) && !Solidify(badidx) && !Solidify(none), "morph: a face of two vertices, an index out of range and an empty mesh are invalid input");
 }
+
+// Further clauses. Rooms lower than 1 m: the default floor-to-floor is the tallest room, 0.5. Stale flags: a story that arrives with ground contact or a roof set keeps them only when its position
+// says so (a middle story loses them; after splitting a single story, only the bottom has ground contact and only the top a roof). Messages. Three concurrent walls and nearly parallel neighbours
+// do not close a zone. A face index equal to the vertex count is out of range.
+D8_EXTRA_TEST(Sq24ArchFurtherClauses) {
+  Story low;
+  low.name = "low";
+  low.rooms = {Room("a", Rect(2, 2), 0.5), Room("b", Rect(1, 1), 0.4)};
+  low.multiplier = 3;
+  const StoryProps lp = ComputeStory(low);
+  d8test::Check(lp.ok && Near(lp.floor_to_floor, 0.5) && Near(lp.total_height, 1.5) && Near(lp.floor_area, 5.0) && Near(lp.volume, 2.0 * 0.5 * 2 + 0.4), "story: rooms 0.5 and 0.4 high: floor-to-floor 0.5, three floors 1.5 m, area 5, volume 2.4");
+  Story stale;
+  stale.name = "s";
+  stale.rooms = {Room("r", Rect(5, 4), 3.0)};
+  stale.multiplier = 6;
+  stale.ground_contact = true;
+  stale.roof_exposed = true;
+  const std::vector<Story> sp = SplitEndStories({stale});
+  d8test::Check(sp.size() == 3 && sp[0].ground_contact && !sp[0].roof_exposed && !sp[1].ground_contact && !sp[1].roof_exposed && sp[1].multiplier == 4 && !sp[2].ground_contact && sp[2].roof_exposed, "split: stale flags on the input do not leak: bottom ground only, middle none, top roof only");
+  Story a = stale, b = stale, c = stale;
+  a.name = "A"; a.multiplier = 1; a.ground_contact = false; a.roof_exposed = true;
+  b.name = "B"; b.multiplier = 5;
+  c.name = "C"; c.multiplier = 1; c.ground_contact = true; c.roof_exposed = false;
+  const std::vector<Story> three = SplitEndStories({a, b, c});
+  d8test::Check(three.size() == 3 && three[0].ground_contact && !three[0].roof_exposed && !three[1].ground_contact && !three[1].roof_exposed && three[1].multiplier == 5 && !three[2].ground_contact && three[2].roof_exposed, "split: flags follow the position: first story ground, last story roof, a middle story neither, whatever the input said");
+  d8test::Check(ComputeBuilding({}).error.find("no stories") != std::string::npos, "building: the refusal of an empty building says so");
+  d8test::Check(LayOutRailing({1.0}, RailMode::FixedDivisions, 0.0, 0, false).error.find("division") != std::string::npos && LayOutRailing({}, RailMode::Stretch, 1.0, 0, false).error.find("segment") != std::string::npos && LayOutRailing({1.0, -1.0}, RailMode::Stretch, 1.0, 0, false).error.find("length") != std::string::npos && LayOutRailing({1.0}, RailMode::Stretch, 0.0, 0, false).error.find("pattern") != std::string::npos, "railing: each refusal says what is wrong (division, segments, length, pattern)");
+  // three concurrent walls: W0 (0,0)-(4,0), W1 (4,0)-(4,3), W2 (4,0)-(0,3) meet in one point, so the chain has a segment of length 0
+  std::vector<Wall> walls = {W(0, 0, 4, 0, 0.2), W(4, 0, 4, 3, 0.2), W(4, 0, 0, 3, 0.2), W(0, 3, 0, 0, 0.2)};
+  Zone z;
+  d8test::Check(!MakeAutomaticZone("c", walls, {0, 1, 2, 3}, z), "zone: three walls through one point leave a zero length side: refused");
+  // nearly parallel neighbours: W0 along x, 100 long; W1 turned by 1e-13 rad, 1 long: refused
+  const double eps_angle = 1e-13;
+  std::vector<Wall> near_par = {W(0, 0, 100, 0, 0.2), W(100, 0, 100 + std::cos(eps_angle), std::sin(eps_angle), 0.2), W(100 + std::cos(eps_angle), std::sin(eps_angle), 100, 50, 0.2), W(100, 50, 0, 50, 0.2), W(0, 50, 0, 0, 0.2)};
+  d8test::Check(!MakeAutomaticZone("n", near_par, {0, 1, 2, 3, 4}, z), "zone: neighbouring walls 1e-13 rad off parallel count as parallel and do not close");
+  // face index equal to the vertex count
+  MorphMesh cube = Cube(1, 1, 1);
+  MorphMesh edge = cube;
+  edge.faces.push_back({0, 1, 8});
+  MorphMesh neg = cube;
+  neg.faces.push_back({0, 1, -1});
+  d8test::Check(!CheckSolid(edge).valid_input && !Solidify(edge) && !CheckSolid(neg).valid_input && CheckSolid(cube).valid_input, "morph: a vertex index equal to the vertex count (8) or -1 is invalid input");
+}
 }  // namespace
