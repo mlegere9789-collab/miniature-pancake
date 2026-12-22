@@ -90,6 +90,8 @@ D8_EXTRA_TEST(Sq23ShpFontReadsShapeZeroAndCharacterShapes) {
   lib.clear();
   d8test::Check(ParseShpSource("*7,3,X\n010,0FF,0\n", lib) == 0 && lib.at(7).bytes == ShpBytes({16, 255, 0}), "a leading 0 makes a number hexadecimal: 010 is 16 and 0FF is 255");
   lib.clear();
+  d8test::Check(ParseShpSource("  *7,3,  Name  \r\n  9 , 0 ,\t0  \r\n", lib) == 0 && lib.count(7) == 1 && lib.at(7).name == "Name" && lib.at(7).bytes == ShpBytes({9, 0, 0}), "blanks and a carriage return round lines and numbers are skipped, also round the name");
+  lib.clear();
   d8test::Check(ParseShpSource("junk\n*7,2,X\n9,0\n", lib) == 1 && lib.count(7) == 1, "bytes before any header are a fault; the shape after them is read");
 }
 
@@ -203,6 +205,12 @@ D8_EXTRA_TEST(Sq23ShpMakeShapeBytesAndIgnoredGeometry) {
   d8test::Check(m.ok && m.lib.at(200).bytes == ShpBytes({9, 127, 0, 127, 0, 46, 0, 0, 0, 0}), "a move of 300 is 127, 127 and 46");
   m = MakeShapeFromStrokes({{{0, 0}, {-200, 0}}}, 200, "W");
   d8test::Check(m.ok && m.lib.at(200).bytes == ShpBytes({9, 129, 0, 183, 0, 0, 0, 0}), "a move of -200 is -127 and -73 (bytes 129 and 183)");
+  m = MakeShapeFromStrokes({{{0, 0}, {0, -200}}}, 200, "W");
+  d8test::Check(m.ok && m.lib.at(200).bytes == ShpBytes({9, 0, 129, 0, 183, 0, 0, 0}), "a vertical move of -200 is -127 and -73 as well");
+  m = MakeShapeFromStrokes({{{0, 0}, {0, 300}}}, 200, "W");
+  d8test::Check(m.ok && m.lib.at(200).bytes == ShpBytes({9, 0, 127, 0, 127, 0, 46, 0, 0, 0}), "a vertical move of 300 is 127, 127 and 46");
+  m = MakeShapeFromStrokes({{{0, 0}, {-300, 200}}}, 200, "W");
+  d8test::Check(m.ok && m.lib.at(200).bytes == ShpBytes({9, 129, 127, 129, 73, 210, 0, 0, 0, 0}), "a move of (-300,200) is (-127,127), (-127,73) and (-46,0)");
   // Running the shape reproduces the drawn segments exactly; the pen up move is not drawn.
   m = MakeShapeFromStrokes({{{1, 1}, {4, 1}, {4, 5}}, {{-2, 3}, {6, -2}}}, 201, "R");
   ShpState st = ShpStart();

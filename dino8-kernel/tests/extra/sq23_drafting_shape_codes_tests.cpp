@@ -132,6 +132,12 @@ D8_EXTRA_TEST(Sq23ShpCodesStackSubshapeFlag) {
   ShpState st = ShpStart();
   r = GoLib(lib, 30, st);
   d8test::Check(!r.ok && r.error == "Position stack underflow in shape 31", "the underflow is reported in the sub-shape 31");
+  // A sub-shape that fails stops the caller: shape 50 draws nothing after the failing call of shape 51 (east 1 would be drawn otherwise).
+  lib[50].bytes = {7, 51, 0x10, 0};
+  lib[51].bytes = {6, 0};
+  st = ShpStart();
+  r = GoLib(lib, 50, st);
+  d8test::Check(!r.ok && r.error == "Position stack underflow in shape 51" && r.pieces.empty() && At(r.pos, 0, 0), "after a failing sub-shape the caller does not go on: nothing drawn, the pen has not moved");
   lib[40].bytes = {5, 0x30, 7, 41, 0};
   lib[41].bytes = {6, 0x10, 0};
   st = ShpStart();
@@ -157,8 +163,17 @@ D8_EXTRA_TEST(Sq23ShpCodesStackSubshapeFlag) {
   r = GoLib(lib, 23, st);
   d8test::Check(!r.ok, "a shape that calls itself is stopped, not run for ever");
   st = ShpStart();
+  st.pos = {3, 4};
   r = GoLib(lib, 5, st);
-  d8test::Check(!r.ok, "a shape that is not defined is an error");
+  d8test::Check(!r.ok && !r.error.empty() && At(r.pos, 3, 4) && r.pieces.empty(), "a shape that is not defined is an error and the pen stays where it was, (3,4)");
+  // The start state is for horizontal text: the flag skips the next command.
+  lib[60].bytes = {14, 0x10, 0x20, 0};
+  st = ShpStart();
+  r = GoLib(lib, 60, st);
+  d8test::Check(r.ok && At(r.pos, 2, 0) && !st.vertical, "a fresh state is for horizontal text: the vector after 14 is skipped");
+  ShpState sv = ShpStart(true);
+  r = GoLib(lib, 60, sv);
+  d8test::Check(r.ok && At(r.pos, 3, 0) && sv.vertical, "a state made for vertical text runs it");
   // The pen and the scale of the caller carry into the sub-shape: pen up in the caller, sub-shape east 2 with scale 3 = 6, nothing drawn.
   lib[24].bytes = {2, 4, 3, 7, 25, 0};
   lib[25].bytes = {0x20, 0};
@@ -197,9 +212,10 @@ D8_EXTRA_TEST(Sq23ShpCodesArcs) {
   ShpRun r = Go({10, 5, 0x02, 0});
   d8test::Check(r.ok && r.pieces.size() == 1 && r.pieces[0].arc && At(r.pieces[0].c, -5, 0) && Near(r.pieces[0].r, 5) && Near(r.pieces[0].a0, 0) && Near(r.pieces[0].a1, 90) && At(r.pos, -5, 5),
                 "octant arc 5, start 0, 2 octants ccw: centre (-5,0), 0 to 90 degrees, ends at (-5,5)");
+  d8test::Check(At(r.pieces[0].a, 0, 0) && At(r.pieces[0].b, -5, 5), "the arc piece runs from (0,0) to (-5,5)");
   // Clockwise (minus): the byte -2 (254): from angle 0 down to -90, ends at (-5,-5).
   r = Go({10, 5, 0xFE, 0});
-  d8test::Check(r.ok && r.pieces.size() == 1 && At(r.pieces[0].c, -5, 0) && Near(r.pieces[0].a0, 0) && Near(r.pieces[0].a1, -90) && At(r.pos, -5, -5), "a minus sign turns clockwise: ends at (-5,-5)");
+  d8test::Check(r.ok && r.pieces.size() == 1 && At(r.pieces[0].c, -5, 0) && Near(r.pieces[0].a0, 0) && Near(r.pieces[0].a1, -90) && At(r.pos, -5, -5) && At(r.pieces[0].a, 0, 0) && At(r.pieces[0].b, -5, -5), "a minus sign turns clockwise: from (0,0) to (-5,-5)");
   // Start octant 2 (90 degrees), one octant: centre (0,-5); ends at angle 135: (5 cos 135, -5 + 5 sin 135).
   r = Go({10, 5, 0x21, 0});
   d8test::Check(r.ok && At(r.pieces[0].c, 0, -5) && Near(r.pieces[0].a0, 90) && Near(r.pieces[0].a1, 135) && At(r.pos, -5 * s2, -5 + 5 * s2), "start octant 2, one octant: centre (0,-5), ends at 135 degrees");
@@ -221,7 +237,8 @@ D8_EXTRA_TEST(Sq23ShpCodesArcs) {
   d8test::Check(!r.ok, "an octant arc without its second byte is an error");
   // Bulge 127 is a half circle: from (0,0) to (10,0) counter-clockwise it passes below: centre (5,0), radius 5, from 180 to 360 degrees; the point halfway is (5,-5).
   r = Go({12, 10, 0, 127, 0});
-  d8test::Check(r.ok && r.pieces.size() == 1 && r.pieces[0].arc && At(r.pieces[0].c, 5, 0) && Near(r.pieces[0].r, 5) && Near(r.pieces[0].a1 - r.pieces[0].a0, 180) && At(r.pos, 10, 0), "bulge 127 is a half circle about (5,0)");
+  d8test::Check(r.ok && r.pieces.size() == 1 && r.pieces[0].arc && At(r.pieces[0].c, 5, 0) && Near(r.pieces[0].r, 5) && Near(r.pieces[0].a1 - r.pieces[0].a0, 180) && At(r.pos, 10, 0) && At(r.pieces[0].a, 0, 0) && At(r.pieces[0].b, 10, 0),
+                "bulge 127 is a half circle about (5,0), from (0,0) to (10,0)");
   {
     const double am = 0.5 * (r.pieces[0].a0 + r.pieces[0].a1) * 3.14159265358979323846 / 180.0;
     d8test::Check(At({r.pieces[0].c.x + 5 * std::cos(am), r.pieces[0].c.y + 5 * std::sin(am)}, 5, -5), "a positive bulge from west to east bulges to the south");
