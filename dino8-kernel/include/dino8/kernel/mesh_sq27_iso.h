@@ -3,6 +3,7 @@
 // Wave 27 mesh squad: isosurface extraction from a scalar field sampled on a regular grid, smoothing of such a grid, and metaball meshes (point charges with a radius of
 // influence and a strength, possibly negative). Headless logic only.
 
+#include <cstddef>
 #include <functional>
 #include <vector>
 

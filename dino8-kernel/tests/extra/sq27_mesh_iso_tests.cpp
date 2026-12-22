@@ -2,6 +2,7 @@
 // closed forms (planes, spheres, the one-node star of the lattice) or comparisons with a separate evaluation of the field written here; none comes from the code under test.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <set>

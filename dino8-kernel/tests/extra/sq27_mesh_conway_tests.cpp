@@ -2,6 +2,7 @@
 // truncated cube, tetrakis hexahedron, octahedron, ...), expected volumes come from cutting or adding simple pieces to a cube of known size, never from the code under test.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <map>
 #include <set>
 #include <stdexcept>

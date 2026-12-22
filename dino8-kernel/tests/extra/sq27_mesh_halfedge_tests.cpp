@@ -2,6 +2,8 @@
 // of dino8/kernel/mesh_sq27.h. Expected numbers come from the closed-form solids of sq27_mesh_support.h and from hand-worked fixtures, never from the code under test.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <initializer_list>
 #include <set>
 #include <stdexcept>
 #include <string>
