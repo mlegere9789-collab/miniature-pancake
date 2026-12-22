@@ -1,0 +1,34 @@
+{
+ "row": "D8-ENSCAPE-CAMERA-0009",
+ "tests": [
+  "extra::Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZeroBlur"
+ ],
+ "mutants": [
+  {
+   "name": "c9_off_ignored",
+   "status": "killed",
+   "detail": "FAILED: off: no blur at 100 mm, f/1.4"
+  },
+  {
+   "name": "c9_off_nan_first",
+   "status": "killed",
+   "detail": "FAILED: off: no blur at nan mm, f/1.4"
+  },
+  {
+   "name": "c9_focal_gate",
+   "status": "killed",
+   "detail": "FAILED: an object at or inside the focal length has no image distance: NaN"
+  },
+  {
+   "name": "c9_focus_swapped",
+   "status": "killed",
+   "detail": "FAILED: on: the object at 6000 mm has the lens-equation blur"
+  },
+  {
+   "name": "c9_N_ignored",
+   "status": "killed",
+   "detail": "FAILED: on: the object at 6000 mm has the lens-equation blur"
+  }
+ ],
+ "justified_equivalent": {}
+}
