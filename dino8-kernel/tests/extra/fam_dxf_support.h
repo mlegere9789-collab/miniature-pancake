@@ -148,6 +148,10 @@ inline void CheckReadBack(const Row& row, bool binary) {
 // One value outside the type of its code, per type present in the case: both encodings refuse and make no file.
 inline void CheckRefusals(const Row& row) {
   const Case& c = row.cases[0];
+  for (int bin = 0; bin < 2; ++bin) {  // a target that cannot be created is refused too
+    const std::string bad = famh::TempPath("nodir") + "/x.dxf";
+    d8test::Check(!WriteCase(c, bin != 0, bad), famh::Where(row.id, c.label, bin ? "binary write into a missing folder refused" : "ASCII write into a missing folder refused").c_str());
+  }
   d8test::Check(c.n_refusals >= 1, famh::Where(row.id, c.label, "case has an out-of-type probe").c_str());
   for (std::size_t r = 0; r < c.n_refusals; ++r) {
     for (int bin = 0; bin < 2; ++bin) {

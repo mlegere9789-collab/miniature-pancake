@@ -26,7 +26,7 @@
   "entity": "LINE",
   "id": "D8-AUTOCAD-DWGFID-0145",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the LINE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds LINE records (group codes 10, 11, 20, 21, 30, 31, 39, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds LINE records (group codes 10, 11, 20, 21, 30, 31, 39, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0145",
   "tolerance": {
    "class": "EXACT",
@@ -60,7 +60,7 @@
   "entity": "ARC",
   "id": "D8-AUTOCAD-DWGFID-0125",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the ARC record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds ARC records (group codes 10, 20, 30, 39, 40, 50, 51, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds ARC records (group codes 10, 20, 30, 39, 40, 50, 51, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0125",
   "tolerance": {
    "class": "EXACT",
@@ -94,7 +94,7 @@
   "entity": "CIRCLE",
   "id": "D8-AUTOCAD-DWGFID-0129",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the CIRCLE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds CIRCLE records (group codes 10, 20, 30, 39, 40, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds CIRCLE records (group codes 10, 20, 30, 39, 40, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0129",
   "tolerance": {
    "class": "EXACT",
@@ -128,7 +128,7 @@
   "entity": "ELLIPSE",
   "id": "D8-AUTOCAD-DWGFID-0137",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the ELLIPSE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds ELLIPSE records (group codes 10, 11, 20, 21, 30, 31, 40, 41, 42, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds ELLIPSE records (group codes 10, 11, 20, 21, 30, 31, 40, 41, 42, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0137",
   "tolerance": {
    "class": "EXACT",
@@ -162,7 +162,7 @@
   "entity": "POINT",
   "id": "D8-AUTOCAD-DWGFID-0156",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the POINT record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds POINT records (group codes 10, 20, 30, 39, 50, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds POINT records (group codes 10, 20, 30, 39, 50, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0156",
   "tolerance": {
    "class": "EXACT",
@@ -196,7 +196,7 @@
   "entity": "RAY",
   "id": "D8-AUTOCAD-DWGFID-0158",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the RAY record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds RAY records (group codes 10, 11, 20, 21, 30, 31, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds RAY records (group codes 10, 11, 20, 21, 30, 31, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0158",
   "tolerance": {
    "class": "EXACT",
@@ -230,7 +230,7 @@
   "entity": "XLINE",
   "id": "D8-AUTOCAD-DWGFID-0177",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the XLINE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds XLINE records (group codes 10, 11, 20, 21, 30, 31, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds XLINE records (group codes 10, 11, 20, 21, 30, 31, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0177",
   "tolerance": {
    "class": "EXACT",
@@ -264,7 +264,7 @@
   "entity": "SOLID",
   "id": "D8-AUTOCAD-DWGFID-0163",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the SOLID record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds SOLID records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 39, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds SOLID records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 39, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0163",
   "tolerance": {
    "class": "EXACT",
@@ -298,7 +298,7 @@
   "entity": "TRACE",
   "id": "D8-AUTOCAD-DWGFID-0172",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the TRACE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds TRACE records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 39, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds TRACE records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 39, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0172",
   "tolerance": {
    "class": "EXACT",
@@ -332,7 +332,7 @@
   "entity": "3DFACE",
   "id": "D8-AUTOCAD-DWGFID-0123",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the 3DFACE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds 3DFACE records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds 3DFACE records (group codes 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0123",
   "tolerance": {
    "class": "EXACT",
@@ -366,7 +366,7 @@
   "entity": "TEXT",
   "id": "D8-AUTOCAD-DWGFID-0170",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the TEXT record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds TEXT records (group codes 1, 7, 10, 11, 20, 21, 30, 31, 39, 40, 41, 50, 51, 71, 72, 73, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds TEXT records (group codes 1, 7, 10, 11, 20, 21, 30, 31, 39, 40, 41, 50, 51, 71, 72, 73, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0170",
   "tolerance": {
    "class": "EXACT",
@@ -400,7 +400,7 @@
   "entity": "SHAPE",
   "id": "D8-AUTOCAD-DWGFID-0162",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the SHAPE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds SHAPE records (group codes 2, 10, 20, 30, 39, 40, 41, 50, 51, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds SHAPE records (group codes 2, 10, 20, 30, 39, 40, 41, 50, 51, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0162",
   "tolerance": {
    "class": "EXACT",
@@ -434,7 +434,7 @@
   "entity": "INSERT",
   "id": "D8-AUTOCAD-DWGFID-0142",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the INSERT record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds INSERT records (group codes 2, 10, 20, 30, 41, 42, 43, 44, 45, 50, 66, 70, 71, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds INSERT records (group codes 2, 10, 20, 30, 41, 42, 43, 44, 45, 50, 66, 70, 71, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0142",
   "tolerance": {
    "class": "EXACT",
@@ -468,7 +468,7 @@
   "entity": "ATTRIB",
   "id": "D8-AUTOCAD-DWGFID-0127",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the ATTRIB record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds ATTRIB records (group codes 1, 2, 10, 20, 30, 40, 70, 73, 74, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds ATTRIB records (group codes 1, 2, 10, 20, 30, 40, 70, 73, 74, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0127",
   "tolerance": {
    "class": "EXACT",
@@ -502,7 +502,7 @@
   "entity": "TOLERANCE",
   "id": "D8-AUTOCAD-DWGFID-0171",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the TOLERANCE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds TOLERANCE records (group codes 1, 3, 10, 11, 20, 21, 30, 31, 210, 220, 230, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds TOLERANCE records (group codes 1, 3, 10, 11, 20, 21, 30, 31, 210, 220, 230, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0171",
   "tolerance": {
    "class": "EXACT",
@@ -536,7 +536,7 @@
   "entity": "VERTEX",
   "id": "D8-AUTOCAD-DWGFID-0174",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the polyline VERTEX record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds polyline VERTEX records (group codes 10, 20, 30, 40, 41, 42, 50, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds polyline VERTEX records (group codes 10, 20, 30, 40, 41, 42, 50, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0174",
   "tolerance": {
    "class": "EXACT",
@@ -638,7 +638,7 @@
   "entity": "MLINE",
   "id": "D8-AUTOCAD-DWGFID-0153",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the MLINE record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds MLINE records (group codes 2, 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 40, 41, 42, 70, 71, 72, 73, 74, 75, 210, 220, 230, 340, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds MLINE records (group codes 2, 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 40, 41, 42, 70, 71, 72, 73, 74, 75, 210, 220, 230, 340, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0153",
   "tolerance": {
    "class": "EXACT",
@@ -672,7 +672,7 @@
   "entity": "DIM_ALIGNED",
   "id": "D8-AUTOCAD-DWGFID-0131",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the aligned DIMENSION record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds aligned DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds aligned DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0131",
   "tolerance": {
    "class": "EXACT",
@@ -706,7 +706,7 @@
   "entity": "DIM_LINEAR",
   "id": "D8-AUTOCAD-DWGFID-0133",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the linear (rotated) DIMENSION record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds linear (rotated) DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 50, 52, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds linear (rotated) DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 50, 52, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0133",
   "tolerance": {
    "class": "EXACT",
@@ -740,7 +740,7 @@
   "entity": "DIM_ORDINATE",
   "id": "D8-AUTOCAD-DWGFID-0134",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the ordinate DIMENSION record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds ordinate DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds ordinate DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 20, 21, 23, 24, 30, 31, 33, 34, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0134",
   "tolerance": {
    "class": "EXACT",
@@ -774,7 +774,7 @@
   "entity": "DIM_RADIAL",
   "id": "D8-AUTOCAD-DWGFID-0135",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the radial DIMENSION record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds radial DIMENSION records (group codes 1, 2, 3, 10, 11, 15, 20, 21, 25, 30, 31, 35, 40, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds radial DIMENSION records (group codes 1, 2, 3, 10, 11, 15, 20, 21, 25, 30, 31, 35, 40, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0135",
   "tolerance": {
    "class": "EXACT",
@@ -808,7 +808,7 @@
   "entity": "DIM_ANGULAR3",
   "id": "D8-AUTOCAD-DWGFID-0132",
   "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); statement narrowed to the group stream of the three-point angular DIMENSION record through dxf_doc Write and Read, not to entity geometry. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes.",
-  "statement": "Writing a DXF drawing whose ENTITIES section holds three-point angular DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 15, 16, 20, 21, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 70, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
+  "statement": "Writing a DXF drawing whose ENTITIES section holds three-point angular DIMENSION records (group codes 1, 2, 3, 10, 11, 13, 14, 15, 16, 20, 21, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 70, 370, after the entity, handle, subclass and layer groups) in the ASCII and the binary encoding gives the exact layout of the public DXF file reference, reading either file back gives the same groups with the same values, and a value outside the type of its group code is refused with no file made.",
   "test": "extra::FamDxfEntityRow0132",
   "tolerance": {
    "class": "EXACT",

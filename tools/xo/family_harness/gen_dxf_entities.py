@@ -64,7 +64,7 @@ POOL = {
 STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok \\U+0041 b\\c \u0080\u07ff\u0800\uffff\U00010000"), 2: ("NAME", "Nom\u00e9"),
        3: ("STANDARD", "ISO-25"), 7: ("Standard", "Fran\u00e7ais"), 6: ("CONTINUOUS", "DASHDOT"), 340: ("2A", "FFFF")}
 # per-code numeric overrides (typical, edge): semantically plausible flag values
-NUM = {70: ("1", "32767"), 71: ("1", "4"), 72: ("1", "2"), 73: ("1", "3"), 74: ("1", "0"), 62: ("1", "-3"), 66: ("1", "1"),
+NUM = {370: ("-1", "211"), 70: ("1", "32767"), 71: ("1", "4"), 72: ("1", "2"), 73: ("1", "3"), 74: ("1", "0"), 62: ("1", "-3"), 66: ("1", "1"),
        39: ("0", "2.5"), 210: ("0", "0.5773502691896258"), 220: ("0", "0.5773502691896258"), 230: ("1", "0.5773502691896258"),
        40: ("1.5", "1e-07"), 41: ("1", "1e+10"), 42: ("0", "-1"), 50: ("0", "359.99999999999994"), 51: ("90", "-90.5")}
 
@@ -84,7 +84,7 @@ def auto(code, case, occ):
 
 # ----------------------------------------------------------------------------------------------- templates
 # A template is a list of records; a record is (type, [items]); an item is a code (auto value) or (code, "literal").
-COMMON = [5, (100, "AcDbEntity"), 8]
+COMMON = [5, (100, "AcDbEntity"), 8, 370]
 
 
 def rec(t, *items):
@@ -223,7 +223,7 @@ def build_records(key, case):
 
 
 # ----------------------------------------------------------------------------------------------- encoders (the oracle)
-def esc(text, version=VERSION):
+def esc(text, version=VERSION, lower=False):
     """ASCII text of a string value for releases up to AC1018: \\U+XXXX per UTF-16 unit above 0x7F; a backslash
     before 'U+' is written \\U+005C."""
     out = []
@@ -233,7 +233,7 @@ def esc(text, version=VERSION):
         if ord(ch) > 0x7F:
             b = ch.encode("utf-16-le")
             for j in range(0, len(b), 2):
-                out.append("\\U+%04X" % struct.unpack("<H", b[j:j + 2])[0])
+                out.append(("\\U+%04x" if lower else "\\U+%04X") % struct.unpack("<H", b[j:j + 2])[0])
         elif ch == "\\" and text[i + 1:i + 3] == "U+":
             out.append("\\U+005C")
         else:
@@ -260,7 +260,7 @@ def ascii_alt(entity_groups):
     for i, (code, v) in enumerate(groups):
         k = kind(code)
         e = ends[i % 4]
-        s += "%s%d%s%s%s%s" % (lead[i % 4] if i % 2 else "", code, e, esc(v) if k == 's' else lead[(i + 1) % 4] + v + trail[(i + 2) % 4], "", e)
+        s += "%s%d%s%s%s%s" % (lead[i % 4] if i % 2 else "", code, e, esc(v, lower=True) if k == 's' else lead[(i + 1) % 4] + v + trail[(i + 2) % 4], "", e)
     return s
 
 
