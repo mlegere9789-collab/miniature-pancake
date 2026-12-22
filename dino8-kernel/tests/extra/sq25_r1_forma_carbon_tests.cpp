@@ -146,3 +146,16 @@ D8_EXTRA_TEST(Sq25R1OperationalCarbonFollowsTheGridSeriesLinearlyAndHoldsItsEnds
   one.SetRegion("S", {{2030, 0.25}});
   d8test::Check(Near(one.Factor("S", 2000), 0.25, 1e-12) && Near(one.Factor("S", 2030), 0.25, 1e-12) && Near(one.Factor("S", 2090), 0.25, 1e-12), "a single point holds everywhere");
 }
+
+D8_EXTRA_TEST(Sq25R1WholeLifePerAreaValuesDivideByAnyPositiveFloorAreaAndAreZeroOtherwise) {
+  // Per area is value / area for every area above 0, also below 1 square metre: 1000 kg and 500 kg on 0.5 m2 are 2000 and 1000 kg per m2 (3000 together); on 1 m2 they
+  // are 1000 and 500; on 4 m2 250 and 125 (375 together). An area of 0 gives 0 and not a division by zero.
+  const WholeLife h = WholeLifeCarbon(1000, 500, 0.5), one = WholeLifeCarbon(1000, 500, 1), four = WholeLifeCarbon(1000, 500, 4), zero = WholeLifeCarbon(1000, 500, 0);
+  d8test::Check(Near(h.embodiedPerM2, 2000, 1e-9) && Near(h.operationalPerM2, 1000, 1e-9) && Near(h.totalPerM2, 3000, 1e-9) && Near(h.total, 1500, 1e-12), "0.5 m2: 2000, 1000 and 3000 kg per m2");
+  d8test::Check(Near(one.embodiedPerM2, 1000, 1e-9) && Near(one.operationalPerM2, 500, 1e-9) && Near(one.totalPerM2, 1500, 1e-9), "1 m2: 1000, 500 and 1500 kg per m2");
+  d8test::Check(Near(four.embodiedPerM2, 250, 1e-9) && Near(four.operationalPerM2, 125, 1e-9) && Near(four.totalPerM2, 375, 1e-9), "4 m2: 250, 125 and 375 kg per m2");
+  d8test::Check(zero.embodiedPerM2 == 0 && zero.operationalPerM2 == 0 && zero.totalPerM2 == 0 && Near(zero.embodied, 1000, 0) && Near(zero.operational, 500, 0) && Near(zero.total, 1500, 0), "0 m2: the per-area values are 0, the totals stay 1000, 500, 1500");
+  // The totals do not depend on the area; a credit (negative embodied) is carried through: -300 + 800 = 500, per 2 m2 -150, 400 and 250.
+  const WholeLife c = WholeLifeCarbon(-300, 800, 2);
+  d8test::Check(Near(c.total, 500, 1e-12) && Near(c.embodiedPerM2, -150, 1e-12) && Near(c.operationalPerM2, 400, 1e-12) && Near(c.totalPerM2, 250, 1e-12), "a negative embodied value is carried: total 500, per m2 -150, 400, 250");
+}
