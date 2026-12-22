@@ -1,0 +1,107 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0020",
+ "tests": "Sq26OutscapeExportReportListsFilesSizesAndSettings",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
+ "own_mutants": 13,
+ "own_killed": 12,
+ "results": [
+  {
+   "desc": "decimal kilobytes",
+   "old": "double v = static_cast<double>(bytes) / 1024.0;",
+   "new": "double v = static_cast<double>(bytes) / 1000.0;",
+   "status": "killed",
+   "by": "FAILED: 1024, 1536, 1048576 and 3355443 bytes read 1.0 KiB, 1.5 KiB, 1.0 MiB, 3.2 MiB"
+  },
+  {
+   "desc": "unit step 1000",
+   "old": "v /= 1024.0;",
+   "new": "v /= 1000.0;",
+   "status": "killed",
+   "by": "FAILED: 1024, 1536, 1048576 and 3355443 bytes read 1.0 KiB, 1.5 KiB, 1.0 MiB, 3.2 MiB"
+  },
+  {
+   "desc": "no carry on rounding",
+   "old": "while (std::floor(v * 10.0 + 0.5) / 10.0 >= 1024.0 && u < 3) {",
+   "new": "while (v >= 1024.0 && u < 3) {",
+   "status": "killed",
+   "by": "FAILED: a value that would round to 1024.0 moves to the next unit"
+  },
+  {
+   "desc": "unit names",
+   "old": "static const char* units[] = {\"KiB\", \"MiB\", \"GiB\", \"TiB\"};",
+   "new": "static const char* units[] = {\"KB\", \"MB\", \"GB\", \"TB\"};",
+   "status": "killed",
+   "by": "FAILED: 1024, 1536, 1048576 and 3355443 bytes read 1.0 KiB, 1.5 KiB, 1.0 MiB, 3.2 MiB"
+  },
+  {
+   "desc": "TiB limit",
+   "old": "u < 3",
+   "new": "u < 2",
+   "status": "bad-pattern",
+   "count": 2
+  },
+  {
+   "desc": "negative not limited",
+   "old": "return std::to_string(std::max(bytes, 0LL)) + \" B\";",
+   "new": "return std::to_string(bytes) + \" B\";",
+   "status": "killed",
+   "by": "FAILED: below 1024 the size reads in bytes (negative counts as 0)"
+  },
+  {
+   "desc": "threshold 1000 bytes",
+   "old": "if (bytes < 1024) return",
+   "new": "if (bytes < 1000) return",
+   "status": "killed",
+   "by": "FAILED: below 1024 the size reads in bytes (negative counts as 0)"
+  },
+  {
+   "desc": "singular plural swapped",
+   "old": "(files.size() == 1 ? \" file\" : \" files\")",
+   "new": "(files.size() == 1 ? \" files\" : \" file\")",
+   "status": "killed",
+   "by": "FAILED: one file: 'Exported 1 file, total 1.5 KiB' and its line"
+  },
+  {
+   "desc": "empty text",
+   "old": "return \"No files exported\";",
+   "new": "return \"No files\";",
+   "status": "killed",
+   "by": "FAILED: an empty list reports that no files were exported"
+  },
+  {
+   "desc": "total ignores the list tail",
+   "old": "for (const ReportFile& f : files) total += std::max(f.bytes, 0LL);",
+   "new": "for (const ReportFile& f : files) total = std::max(f.bytes, 0LL);",
+   "status": "killed",
+   "by": "FAILED: two files: the total 3.5 KiB and one line each in order"
+  },
+  {
+   "desc": "size x height order",
+   "old": "std::to_string(f.width) + \" x \" + std::to_string(f.height)",
+   "new": "std::to_string(f.height) + \" x \" + std::to_string(f.width)",
+   "status": "killed",
+   "by": "FAILED: one file: 'Exported 1 file, total 1.5 KiB' and its line"
+  },
+  {
+   "desc": "format dropped",
+   "old": "\"  \" + f.format + \"  \"",
+   "new": "\"  \"",
+   "status": "killed",
+   "by": "FAILED: one file: 'Exported 1 file, total 1.5 KiB' and its line"
+  },
+  {
+   "desc": "line separator crlf",
+   "old": "out += \"\\n\" + f.name",
+   "new": "out += \"\\r\\n\" + f.name",
+   "status": "killed",
+   "by": "FAILED: one file: 'Exported 1 file, total 1.5 KiB' and its line"
+  },
+  {
+   "desc": "negative file bytes add to the total",
+   "old": "total += std::max(f.bytes, 0LL);",
+   "new": "total += f.bytes;",
+   "status": "SURVIVED",
+   "by": ""
+  }
+ ]
+}

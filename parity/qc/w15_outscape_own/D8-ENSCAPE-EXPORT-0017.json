@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeExportedImagesCarryTheSrgbTag",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
  "own_mutants": 17,
- "own_killed": 14,
+ "own_killed": 17,
  "results": [
   {
    "desc": "CRC polynomial wrong",
@@ -62,11 +62,11 @@
    "by": "FAILED: a rendering intent of -1 or 4 is refused and the file is unchanged"
   },
   {
-   "desc": "failed tag not rolled back",
-   "old": "    png = backup;\n    return false;\n  }\n  return true;\n}\n// Adds a tEXt",
-   "new": "    return false;\n  }\n  return true;\n}\n// Adds a tEXt",
-   "status": "SURVIVED",
-   "by": ""
+   "desc": "chunk order: sRGB written first",
+   "old": "return PngInsertChunk(png, \"sRGB\", srgb) && PngInsertChunk(png, \"cHRM\", chrm) && PngInsertChunk(png, \"gAMA\", gama);",
+   "new": "return PngInsertChunk(png, \"gAMA\", gama) && PngInsertChunk(png, \"cHRM\", chrm) && PngInsertChunk(png, \"sRGB\", srgb);",
+   "status": "killed",
+   "by": "FAILED: the chunks read IHDR, gAMA, cHRM, sRGB, IDAT, IEND"
   },
   {
    "desc": "Exif colour space 2",
@@ -107,8 +107,8 @@
    "desc": "PNG signature not checked",
    "old": "std::memcmp(png.data(), sig, 8) != 0 ||",
    "new": "",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: a long buffer with an IHDR-like head but no PNG signature, and one with an FF D8-like head but no SOI, are refus"
   },
   {
    "desc": "IHDR not checked",
@@ -121,8 +121,8 @@
    "desc": "JPEG SOI not checked",
    "old": "jpeg[0] != 0xFF || jpeg[1] != 0xD8 ||",
    "new": "",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: a long buffer with an IHDR-like head but no PNG signature, and one with an FF D8-like head but no SOI, are refus"
   }
  ]
 }

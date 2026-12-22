@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeFrameStretchRemapsOutputFrames",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
  "own_mutants": 8,
- "own_killed": 7,
+ "own_killed": 8,
  "results": [
   {
    "desc": "ratio inverted in the count",
@@ -51,8 +51,8 @@
    "desc": "end before start accepted",
    "old": "if (oldRange < 1 || newRange < 1 || end < start) return 0;",
    "new": "if (oldRange < 1 || newRange < 1) return 0;",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: an end before the start gives 0 frames; a single frame stays one"
   },
   {
    "desc": "refused source time is 0",

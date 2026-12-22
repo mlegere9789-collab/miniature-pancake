@@ -2,8 +2,8 @@
  "row": "D8-BLENDER-CENSUS-2059",
  "tests": "Sq26OutscapeParadeCountsChannelLevelsPerColumn",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
- "own_mutants": 6,
- "own_killed": 6,
+ "own_mutants": 7,
+ "own_killed": 7,
  "results": [
   {
    "desc": "swap red and blue",
@@ -35,10 +35,10 @@
   },
   {
    "desc": "accept any image size",
-   "old": "image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
-   "new": "false) return out;",
-   "status": "bad-pattern",
-   "count": 2
+   "old": "|| levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
+   "new": "|| levels < 1) return out;",
+   "status": "killed",
+   "by": "FAILED: a wrong image size or a non-positive size gives empty grids"
   },
   {
    "desc": "use the row as the column",

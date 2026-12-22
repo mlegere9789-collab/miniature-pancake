@@ -146,6 +146,10 @@ D8_EXTRA_TEST(Sq26OutscapeTexturePaintingSkipsBackFacingFaces) {
   Chk(!os::PaintableFromViewpoint(down, 0, 0, 5, true) && os::PaintableFromViewpoint(down, 0, 0, -5, true), "a -z face is painted from below only");
   const PaintFace side{1, 0, 0, 1, 0, 0};
   Chk(os::PaintableFromViewpoint(side, 3, 5, 5, true) && !os::PaintableFromViewpoint(side, 0.5, 5, 5, true), "a +x face at x = 1 is painted from x = 3 and not from x = 0.5");
+  const PaintFace north{0, 1, 0, 0, 1, 0};
+  Chk(os::PaintableFromViewpoint(north, 0, 5, 0, true) && !os::PaintableFromViewpoint(north, 0, -5, 0, true) && !os::PaintableFromViewpoint(north, 0, 0.5, 0, true) && os::PaintableFromViewpoint(north, 7, 1.5, -3, true), "a +y face at y = 1 is painted from y = 5 and from y = 1.5 off to the side, not from y = -5 or y = 0.5");
+  const PaintFace slanted{0, 0, 0, 0.6, 0.0, 0.8};
+  Chk(os::PaintableFromViewpoint(slanted, 1, 7, 0.1, true) && !os::PaintableFromViewpoint(slanted, -1, 7, 0.1, true) && !os::PaintableFromViewpoint(slanted, 0.8, 7, -0.6, true) && os::PaintableFromViewpoint(slanted, 0.8, -7, -0.4, true), "a slanted normal (0.6, 0, 0.8) decides by the whole dot product: 0.6 + 0.08 > 0, -0.6 + 0.08 < 0, 0.48 - 0.48 = 0 (edge-on, not painted), 0.48 - 0.32 > 0");
   const PaintFace tilted{4, 0, 0, 0, 0, 1};
   Chk(os::PaintableFromViewpoint(tilted, 0, 0, 1, true) && !os::PaintableFromViewpoint(tilted, 0, 0, -1, true), "the vector to the viewer counts, not the viewing axis: a +z face to the side is painted from above the plane");
 }

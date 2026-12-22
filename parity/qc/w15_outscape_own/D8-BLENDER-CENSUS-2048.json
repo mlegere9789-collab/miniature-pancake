@@ -2,34 +2,34 @@
  "row": "D8-BLENDER-CENSUS-2048",
  "tests": "Sq26OutscapeProjectionModesMapPointsToImageCoordinates",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
- "own_mutants": 8,
- "own_killed": 8,
+ "own_mutants": 9,
+ "own_killed": 9,
  "results": [
   {
    "desc": "box tie goes to the last axis",
    "old": "if (ax >= ay && ax >= az) return",
    "new": "if (ax > ay && ax > az) return",
    "status": "killed",
-   "by": "FAILED: on a tie the first of x, y, z wins"
+   "by": "FAILED: the zero normal reads the +x face and a normal component of -0 counts as negative"
   },
   {
    "desc": "box -z face not mirrored",
-   "old": "return nz >= 0.0 ? Uv{x, y} : Uv{x, -y};",
-   "new": "return nz >= 0.0 ? Uv{x, y} : Uv{x, y};",
+   "old": "return std::signbit(nz) ? Uv{x, -y} : Uv{x, y};",
+   "new": "return std::signbit(nz) ? Uv{x, y} : Uv{x, y};",
    "status": "killed",
    "by": "FAILED: Box -z face reads (x, -y)"
   },
   {
    "desc": "box -x face not mirrored",
-   "old": "return nx >= 0.0 ? Uv{y, z} : Uv{-y, z};",
-   "new": "return nx >= 0.0 ? Uv{y, z} : Uv{y, z};",
+   "old": "return std::signbit(nx) ? Uv{-y, z} : Uv{y, z};",
+   "new": "return std::signbit(nx) ? Uv{y, z} : Uv{y, z};",
    "status": "killed",
    "by": "FAILED: Box -x face reads (-y, z)"
   },
   {
    "desc": "box +y face reads x not -x",
-   "old": "return ny >= 0.0 ? Uv{-x, z} : Uv{x, z};",
-   "new": "return ny >= 0.0 ? Uv{x, z} : Uv{x, z};",
+   "old": "return std::signbit(ny) ? Uv{x, z} : Uv{-x, z};",
+   "new": "return std::signbit(ny) ? Uv{x, z} : Uv{x, z};",
    "status": "killed",
    "by": "FAILED: Box +y face reads (-x, z)"
   },
@@ -60,6 +60,13 @@
    "new": "case ProjectionMode::Flat: return {x, z};",
    "status": "killed",
    "by": "FAILED: Flat gives (x, y) whatever the normal"
+  },
+  {
+   "desc": "box x sign by < 0 instead of the sign bit",
+   "old": "std::signbit(nx) ? Uv{-y, z} : Uv{y, z}",
+   "new": "nx < 0.0 ? Uv{-y, z} : Uv{y, z}",
+   "status": "killed",
+   "by": "FAILED: the zero normal reads the +x face and a normal component of -0 counts as negative"
   }
  ]
 }

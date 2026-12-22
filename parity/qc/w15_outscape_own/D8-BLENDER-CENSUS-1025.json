@@ -2,8 +2,8 @@
  "row": "D8-BLENDER-CENSUS-1025",
  "tests": "Sq26OutscapeApertureRotatesThePolygonOpening",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
- "own_mutants": 8,
- "own_killed": 8,
+ "own_mutants": 9,
+ "own_killed": 9,
  "results": [
   {
    "desc": "rotation ignored in the radius",
@@ -56,10 +56,10 @@
   },
   {
    "desc": "contains uses the angle without y",
-   "old": "std::atan2(y, x)));",
-   "new": "std::atan2(x, y)));",
-   "status": "bad-pattern",
-   "count": 0
+   "old": "ApertureRadius(blades, rotation, std::atan2(y, x))",
+   "new": "ApertureRadius(blades, rotation, std::atan2(x, y))",
+   "status": "killed",
+   "by": "FAILED: membership agrees with a half-plane test against the corners at 3 x 47 x 47 points (a good share inside, a good "
   },
   {
    "desc": "corners also for 2 blades",

@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeDateStampWritesIsoCivilDates",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
  "own_mutants": 10,
- "own_killed": 9,
+ "own_killed": 10,
  "results": [
   {
    "desc": "no floor for negative times",
@@ -23,8 +23,8 @@
    "desc": "era without the negative branch",
    "old": "(days >= 0 ? days : days - 146096) / 146097",
    "new": "days / 146097",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: before the first of March of year 0 (a leap year of the proleptic calendar) the days count back correctly: 0000-"
   },
   {
    "desc": "leap-century correction dropped",

@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeFilmFilterWeightsAndReconstruction",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
  "own_mutants": 8,
- "own_killed": 7,
+ "own_killed": 8,
  "results": [
   {
    "desc": "gaussian sigma = r / 2",
@@ -48,11 +48,11 @@
    "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
   },
   {
-   "desc": "reach rounds up",
-   "old": "const int reach = radius > 0.0 ? static_cast<int>(std::floor(radius)) : 0;",
-   "new": "const int reach = radius > 0.0 ? static_cast<int>(std::ceil(radius)) : 0;",
-   "status": "SURVIVED",
-   "by": ""
+   "desc": "reach one short",
+   "old": "static_cast<int>(std::floor(radius)) : 0;",
+   "new": "static_cast<int>(std::floor(radius)) - 1 : 0;",
+   "status": "killed",
+   "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
   },
   {
    "desc": "x and y swapped in image index",

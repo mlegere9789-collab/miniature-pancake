@@ -1,0 +1,107 @@
+{
+ "row": "D8-BLENDER-CENSUS-2192",
+ "tests": "Sq26OutscapeLayerBlendModesFollowTheCompositingSpecification",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+ "own_mutants": 14,
+ "own_killed": 12,
+ "results": [
+  {
+   "desc": "overlay not swapped",
+   "old": "case LayerBlend::Overlay: return hardLight(cs, cb);",
+   "new": "case LayerBlend::Overlay: return hardLight(cb, cs);",
+   "status": "killed",
+   "by": "FAILED: Overlay of backdrop 0.6 and source 0.3"
+  },
+  {
+   "desc": "hard light threshold 0.4",
+   "old": "return s <= 0.5 ? b * (2.0 * s)",
+   "new": "return s <= 0.4 ? b * (2.0 * s)",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "screen sign",
+   "old": "case LayerBlend::Screen: return cb + cs - cb * cs;",
+   "new": "case LayerBlend::Screen: return cb + cs + cb * cs;",
+   "status": "killed",
+   "by": "FAILED: Screen of backdrop 0.6 and source 0.3"
+  },
+  {
+   "desc": "soft light threshold",
+   "old": "if (cs <= 0.5) return cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb);",
+   "new": "if (cs <= 0.4) return cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb);",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "soft light D uses sqrt always",
+   "old": "const double d = cb <= 0.25 ? ((16.0 * cb - 12.0) * cb + 4.0) * cb : std::sqrt(cb);",
+   "new": "const double d = std::sqrt(cb);",
+   "status": "killed",
+   "by": "FAILED: SoftLight with backdrop 0.2 (below 1/4) and source 0.8 is 0.3488"
+  },
+  {
+   "desc": "dodge without the cb zero case",
+   "old": "case LayerBlend::ColorDodge: return cb == 0.0 ? 0.0 : (cs == 1.0 ? 1.0 : std::min(1.0, cb / (1.0 - cs)));",
+   "new": "case LayerBlend::ColorDodge: return cs == 1.0 ? 1.0 : std::min(1.0, cb / (1.0 - cs));",
+   "status": "killed",
+   "by": "FAILED: ColorDodge: 0 for a backdrop of 0, 1 for a source of 1 over a backdrop above 0"
+  },
+  {
+   "desc": "burn without the cb one case",
+   "old": "case LayerBlend::ColorBurn: return cb == 1.0 ? 1.0 : (cs == 0.0 ? 0.0 : 1.0 - std::min(1.0, (1.0 - cb) / cs));",
+   "new": "case LayerBlend::ColorBurn: return cs == 0.0 ? 0.0 : 1.0 - std::min(1.0, (1.0 - cb) / cs);",
+   "status": "killed",
+   "by": "FAILED: ColorBurn: 1 for a backdrop of 1, 0 for a source of 0 under a backdrop below 1"
+  },
+  {
+   "desc": "exclusion as difference",
+   "old": "case LayerBlend::Exclusion: return cb + cs - 2.0 * cb * cs;",
+   "new": "case LayerBlend::Exclusion: return std::fabs(cb - cs);",
+   "status": "killed",
+   "by": "FAILED: Exclusion of backdrop 0.6 and source 0.3"
+  },
+  {
+   "desc": "darken as lighten",
+   "old": "case LayerBlend::Darken: return std::min(cb, cs);",
+   "new": "case LayerBlend::Darken: return std::max(cb, cs);",
+   "status": "killed",
+   "by": "FAILED: Darken of backdrop 0.6 and source 0.3"
+  },
+  {
+   "desc": "alpha not multiplied by opacity",
+   "old": "as = lim(source.a) * lim(opacity);",
+   "new": "as = lim(source.a);",
+   "status": "killed",
+   "by": "FAILED: opacity 0.25 weighs the source with 0.25"
+  },
+  {
+   "desc": "result alpha uses the sum",
+   "old": "const double ar = as + ab * (1.0 - as);",
+   "new": "const double ar = std::min(1.0, as + ab);",
+   "status": "killed",
+   "by": "FAILED: backdrop alpha 0.5 and source alpha 0.5 Multiply of 0.6 and 0.3 gives 0.36 with alpha 0.75"
+  },
+  {
+   "desc": "backdrop term weight",
+   "old": "return (1.0 - k) * cb + k * ((1.0 - ab) * cs + ab * BlendChannel(mode, cb, cs));",
+   "new": "return (1.0 - k) * cb + k * BlendChannel(mode, cb, cs);",
+   "status": "killed",
+   "by": "FAILED: a transparent backdrop gives the source colour with the source alpha for any mode"
+  },
+  {
+   "desc": "opacity not limited",
+   "old": "const double ab = lim(backdrop.a), as = lim(source.a) * lim(opacity);",
+   "new": "const double ab = lim(backdrop.a), as = lim(source.a) * opacity;",
+   "status": "killed",
+   "by": "FAILED: a source alpha or opacity of 0 (or below, or NaN) gives the backdrop"
+  },
+  {
+   "desc": "zero alpha result not special",
+   "old": "if (ar <= 0.0) return {0.0, 0.0, 0.0, 0.0};",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: both alphas 0 give (0, 0, 0, 0)"
+  }
+ ]
+}

@@ -5,19 +5,19 @@
  ],
  "control": null,
  "lines": [
-  "outscape_sq26_scope.h:18-41"
+  "outscape_sq26_scope.h:22-26,29-40"
  ],
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h"
  ],
- "commit": "88a5ab4fa27f3b99c384019ecc7a545dfefeef34",
+ "commit": "a8181c5a2586717e802aa0f371f6751acfc125af",
  "seed": "1",
  "executed_line_count": 15,
  "candidate_mutants": 62,
  "baseline": {
   "extra::Sq26OutscapeVectorscopePlotsBt709Chroma": {
-   "seconds": 0.01,
-   "checks_ok": 20,
+   "seconds": 0.02,
+   "checks_ok": 21,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -25,24 +25,14 @@
    ]
   }
  },
- "mutants_tried": 19,
- "killed": 18,
- "survived": 1,
+ "mutants_tried": 32,
+ "killed": 32,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
- "crash_killed": 2,
- "kill_rate": 0.9474,
- "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
-   "line": 30,
-   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
-   "original": "  if (n < 1) return {};",
-   "mutated": "  if (n < 2) return {};",
-   "operator": "literal-int",
-   "desc": "1 -> 2"
-  }
- ],
+ "crash_killed": 4,
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -66,6 +56,30 @@
    "desc": "0.0 -> 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), -1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 0.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: green sits at (-0.7152 / 1.8556, -0.7152 / 1.5748)",
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
   },
   {
@@ -94,6 +108,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "mutated": "  const double y = 0.4252 * r + 0.7152 * g + 0.0722 * b;",
+   "operator": "literal-float",
+   "desc": "0.2126 -> 0.4252",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "mutated": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 / b;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 25,
    "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
    "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
@@ -118,6 +156,42 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
+   "mutated": "  return {(b - y) / 3.7112, (r - y) / 1.5748};",
+   "operator": "literal-float",
+   "desc": "1.8556 -> 3.7112",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
+   "mutated": "  return {(b - y) / -1.8556, (r - y) / 1.5748};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.8556",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "  if (n < 1) return {};",
+   "mutated": "  if (n < 2) return {};",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 1 x 1 grid holds the 3 counted pixels (a NaN in any single channel leaves the pixel out)",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 30,
    "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
    "original": "  if (n < 1) return {};",
@@ -126,6 +200,30 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "  if (n < 1) return {};",
+   "mutated": "  if (n > 1) return {};",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "  if (n < 1) return {};",
+   "mutated": "  if (n < 0) return {};",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
   },
   {
@@ -178,6 +276,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "mutated": "    if (std::isnan(p.r) || std::isnan(p.g) && std::isnan(p.b)) continue;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "mutated": "    if (std::isnan(p.r) && std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 35,
    "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
    "original": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1);",
@@ -202,6 +324,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1);",
+   "mutated": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 1.0) * n)), 0), n - 1);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 36,
    "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
    "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
@@ -222,6 +356,30 @@
    "desc": "0.5 -> 1.0",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
+   "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: cyan lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
+   "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((-0.5 - c.cr) * n)), 0), n - 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: green lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma"
   },
   {
@@ -264,17 +422,17 @@
  "compile_failures": [],
  "by_operator": {
   "unary-minus": {
-   "killed": 2,
+   "killed": 5,
    "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 2,
+   "killed": 6,
    "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 7,
+   "killed": 8,
    "survived": 0,
    "compile_failed": 0
   },
@@ -284,8 +442,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -293,35 +451,45 @@
    "survived": 0,
    "compile_failed": 0
   },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "break-continue": {
    "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h :: dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)": {
-   "killed": 6,
+   "killed": 12,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h :: dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)": {
-   "killed": 12,
-   "survived": 1,
+   "killed": 20,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 155.8,
-  "per_mutant_wall": 8.2,
-  "per_mutant_worker_mean": 8.2,
-  "build_mean": 8.2,
+  "wall_total": 226.2,
+  "per_mutant_wall": 7.1,
+  "per_mutant_worker_mean": 7.1,
+  "build_mean": 7.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
- "max": 60,
+ "max": 32,
  "worktrees_clean": true,
  "all_mutants": [
   {
@@ -332,13 +500,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
    "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), -1.0);",
-   "build_seconds": 8.75,
+   "build_seconds": 6.42,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 8.79
+   "seconds": 6.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -348,13 +516,45 @@
    "desc": "0.0 -> 1.0",
    "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
    "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 1.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
-   "build_seconds": 7.06,
+   "build_seconds": 4.3,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
-   "test_seconds": 0.02,
-   "seconds": 7.1
+   "test_seconds": 0.01,
+   "seconds": 4.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), -1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "build_seconds": 5.61,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 5.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "mutated": "  const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 0.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "build_seconds": 5.46,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: green sits at (-0.7152 / 1.8556, -0.7152 / 1.5748)",
+   "test_seconds": 0.01,
+   "seconds": 5.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -364,13 +564,13 @@
    "desc": "insert unary minus before 0.0722",
    "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
    "mutated": "  const double y = 0.2126 * r + 0.7152 * g + -0.0722 * b;",
-   "build_seconds": 5.82,
+   "build_seconds": 8.22,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blue sits at (0.5, -0.0722 / 1.5748)",
-   "test_seconds": 0.02,
-   "seconds": 5.86
+   "test_seconds": 0.01,
+   "seconds": 8.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -380,13 +580,45 @@
    "desc": "* -> /",
    "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
    "mutated": "  const double y = 0.2126 / r + 0.7152 * g + 0.0722 * b;",
-   "build_seconds": 8.48,
+   "build_seconds": 6.25,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: green sits at (-0.7152 / 1.8556, -0.7152 / 1.5748)",
    "test_seconds": 0.01,
-   "seconds": 8.51
+   "seconds": 6.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "literal-float",
+   "desc": "0.2126 -> 0.4252",
+   "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "mutated": "  const double y = 0.4252 * r + 0.7152 * g + 0.0722 * b;",
+   "build_seconds": 8.57,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 8.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "mutated": "  const double y = 0.2126 * r + 0.7152 * g + 0.0722 / b;",
+   "build_seconds": 7.69,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 7.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -396,13 +628,13 @@
    "desc": "/ -> *",
    "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
    "mutated": "  return {(b - y) / 1.8556, (r - y) * 1.5748};",
-   "build_seconds": 8.12,
+   "build_seconds": 9.0,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
    "test_seconds": 0.02,
-   "seconds": 8.17
+   "seconds": 9.04
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -412,13 +644,45 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
    "mutated": "  return {};",
-   "build_seconds": 8.12,
+   "build_seconds": 8.45,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "test_seconds": 0.04,
+   "seconds": 8.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "literal-float",
+   "desc": "1.8556 -> 3.7112",
+   "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
+   "mutated": "  return {(b - y) / 3.7112, (r - y) / 1.5748};",
+   "build_seconds": 8.61,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
    "test_seconds": 0.01,
-   "seconds": 8.16
+   "seconds": 8.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::ChromaBt709(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.8556",
+   "original": "  return {(b - y) / 1.8556, (r - y) / 1.5748};",
+   "mutated": "  return {(b - y) / -1.8556, (r - y) / 1.5748};",
+   "build_seconds": 7.19,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)",
+   "test_seconds": 0.02,
+   "seconds": 7.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -428,12 +692,13 @@
    "desc": "1 -> 2",
    "original": "  if (n < 1) return {};",
    "mutated": "  if (n < 2) return {};",
-   "build_seconds": 9.22,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.31
+   "build_seconds": 8.72,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 1 x 1 grid holds the 3 counted pixels (a NaN in any single channel leaves the pixel out)",
+   "test_seconds": 0.01,
+   "seconds": 8.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -443,13 +708,45 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n < 1) return {};",
    "mutated": "  if (!(n < 1)) return {};",
-   "build_seconds": 9.36,
+   "build_seconds": 7.3,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
-   "test_seconds": 0.02,
-   "seconds": 9.41
+   "test_seconds": 0.01,
+   "seconds": 7.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (n < 1) return {};",
+   "mutated": "  if (n > 1) return {};",
+   "build_seconds": 7.67,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "test_seconds": 0.01,
+   "seconds": 7.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (n < 1) return {};",
+   "mutated": "  if (n < 0) return {};",
+   "build_seconds": 9.02,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 9.06
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -459,13 +756,13 @@
    "desc": "* -> /",
    "original": "  std::vector<std::uint32_t> bins(static_cast<size_t>(n) * static_cast<size_t>(n), 0);",
    "mutated": "  std::vector<std::uint32_t> bins(static_cast<size_t>(n) / static_cast<size_t>(n), 0);",
-   "build_seconds": 8.94,
+   "build_seconds": 8.62,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6: FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.01,
-   "seconds": 8.97
+   "seconds": 8.65
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -475,13 +772,13 @@
    "desc": "0 -> 1",
    "original": "  std::vector<std::uint32_t> bins(static_cast<size_t>(n) * static_cast<size_t>(n), 0);",
    "mutated": "  std::vector<std::uint32_t> bins(static_cast<size_t>(n) * static_cast<size_t>(n), 1);",
-   "build_seconds": 8.85,
+   "build_seconds": 6.36,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.02,
-   "seconds": 8.91
+   "seconds": 6.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -491,13 +788,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "    if (!(std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b))) continue;",
-   "build_seconds": 7.98,
+   "build_seconds": 6.2,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.01,
-   "seconds": 8.01
+   "seconds": 6.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -507,13 +804,45 @@
    "desc": "continue -> break",
    "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) break;",
-   "build_seconds": 8.54,
+   "build_seconds": 6.97,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out",
+   "test_seconds": 0.01,
+   "seconds": 7.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "mutated": "    if (std::isnan(p.r) || std::isnan(p.g) && std::isnan(p.b)) continue;",
+   "build_seconds": 7.2,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out",
    "test_seconds": 0.02,
-   "seconds": 8.59
+   "seconds": 7.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "mutated": "    if (std::isnan(p.r) && std::isnan(p.g) || std::isnan(p.b)) continue;",
+   "build_seconds": 7.24,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out",
+   "test_seconds": 0.01,
+   "seconds": 7.27
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -523,13 +852,13 @@
    "desc": "+ -> -",
    "original": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1);",
    "mutated": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb - 0.5) * n)), 0), n - 1);",
-   "build_seconds": 7.44,
+   "build_seconds": 7.87,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
-   "test_seconds": 0.01,
-   "seconds": 7.48
+   "test_seconds": 0.02,
+   "seconds": 7.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -539,13 +868,29 @@
    "desc": "1 -> 0",
    "original": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1);",
    "mutated": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 0);",
-   "build_seconds": 8.37,
+   "build_seconds": 7.24,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blue lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
-   "test_seconds": 0.02,
-   "seconds": 8.46
+   "test_seconds": 0.01,
+   "seconds": 7.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1);",
+   "mutated": "    const int col = std::min(std::max(static_cast<int>(std::floor((c.cb + 1.0) * n)), 0), n - 1);",
+   "build_seconds": 6.85,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "test_seconds": 0.01,
+   "seconds": 6.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -555,13 +900,13 @@
    "desc": "- -> +",
    "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
    "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 + c.cr) * n)), 0), n - 1);",
-   "build_seconds": 8.73,
+   "build_seconds": 5.98,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.01,
-   "seconds": 8.76
+   "seconds": 6.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -571,13 +916,45 @@
    "desc": "0.5 -> 1.0",
    "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
    "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((1.0 - c.cr) * n)), 0), n - 1);",
-   "build_seconds": 6.53,
+   "build_seconds": 6.37,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "test_seconds": 0.02,
+   "seconds": 6.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
+   "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 0);",
+   "build_seconds": 5.86,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cyan lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
+   "test_seconds": 0.02,
+   "seconds": 5.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::VectorscopeBins(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "    const int row = std::min(std::max(static_cast<int>(std::floor((0.5 - c.cr) * n)), 0), n - 1);",
+   "mutated": "    const int row = std::min(std::max(static_cast<int>(std::floor((-0.5 - c.cr) * n)), 0), n - 1);",
+   "build_seconds": 6.61,
+   "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: green lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.01,
-   "seconds": 6.57
+   "seconds": 6.64
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -587,13 +964,13 @@
    "desc": "+ -> -",
    "original": "    ++bins[static_cast<size_t>(row) * n + col];",
    "mutated": "    ++bins[static_cast<size_t>(row) * n - col];",
-   "build_seconds": 6.95,
+   "build_seconds": 6.61,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
-   "test_seconds": 0.02,
-   "seconds": 6.99
+   "test_seconds": 0.01,
+   "seconds": 6.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -603,13 +980,13 @@
    "desc": "* -> /",
    "original": "    ++bins[static_cast<size_t>(row) * n + col];",
    "mutated": "    ++bins[static_cast<size_t>(row) / n + col];",
-   "build_seconds": 7.82,
+   "build_seconds": 4.91,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: green lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
-   "test_seconds": 0.02,
-   "seconds": 7.87
+   "test_seconds": 0.01,
+   "seconds": 4.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -619,13 +996,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return bins;",
    "mutated": "  return {};",
-   "build_seconds": 9.8,
+   "build_seconds": 5.37,
    "killed_by": "extra::Sq26OutscapeVectorscopePlotsBt709Chroma",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it",
    "test_seconds": 0.01,
-   "seconds": 9.84
+   "seconds": 5.4
   }
  ]
 }

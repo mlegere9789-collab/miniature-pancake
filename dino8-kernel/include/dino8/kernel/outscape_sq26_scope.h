@@ -55,7 +55,7 @@ inline Parade RgbParade(const std::vector<Rgb3>& image, int width, int height, i
       const double v[3] = {p.r, p.g, p.b};
       for (int c = 0; c < 3; ++c) {
         const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));
-        ++out.channel[c][static_cast<size_t>(x) * levels + k];
+        ++out.channel[c].at(static_cast<size_t>(x) * levels + k);
       }
     }
   return out;

@@ -1,0 +1,86 @@
+{
+ "row": "D8-BLENDER-CENSUS-2070",
+ "tests": "Sq26OutscapeUvPivotChoosesTheCentreOfRotationAndScale",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+ "own_mutants": 11,
+ "own_killed": 10,
+ "results": [
+  {
+   "desc": "median uses bounding box",
+   "old": "if (pivot == UvPivot::Median) return {su / n, sv / n};",
+   "new": "if (pivot == UvPivot::Median) return {(umin + umax) / 2.0, (vmin + vmax) / 2.0};",
+   "status": "killed",
+   "by": "FAILED: the pivots of the triangle: bounding-box centre (1.5, 1.5), median (1, 1), cursor (2, 2)"
+  },
+  {
+   "desc": "bounding box uses median",
+   "old": "return {(umin + umax) / 2.0, (vmin + vmax) / 2.0};\n}",
+   "new": "return {su / n, sv / n};\n}",
+   "status": "killed",
+   "by": "FAILED: the pivots of the triangle: bounding-box centre (1.5, 1.5), median (1, 1), cursor (2, 2)"
+  },
+  {
+   "desc": "rotation clockwise",
+   "old": "out[i] = {c.u + cs * x - sn * y, c.v + sn * x + cs * y};",
+   "new": "out[i] = {c.u + cs * x + sn * y, c.v - sn * x + cs * y};",
+   "status": "killed",
+   "by": "FAILED: a quarter turn about the bounding-box centre gives (3, 0), (3, 3), (0, 0)"
+  },
+  {
+   "desc": "rotate before scale",
+   "old": "const double x = (pts[i].u - c.u) * scaleU, y = (pts[i].v - c.v) * scaleV;",
+   "new": "const double rx = (pts[i].u - c.u), ry = (pts[i].v - c.v); const double x = (cs * rx - sn * ry) * scaleU, y = (sn * rx + cs * ry) * scaleV;",
+   "status": "killed",
+   "by": "FAILED: a quarter turn about the bounding-box centre gives (3, 0), (3, 3), (0, 0)"
+  },
+  {
+   "desc": "unselected points move",
+   "old": "    if (!selected[i]) continue;\n    const double x",
+   "new": "    const double x",
+   "status": "killed",
+   "by": "FAILED: unselected points stay and a scale of 3 across u about a pivot on the selected points' line keeps them in place "
+  },
+  {
+   "desc": "selection ignored for the pivot",
+   "old": "    if (!selected[i]) continue;\n    umin",
+   "new": "    umin",
+   "status": "killed",
+   "by": "FAILED: only the selected points set the pivot: two corners of a square give (2, 1)"
+  },
+  {
+   "desc": "empty selection still transforms",
+   "old": "|| std::none_of(selected.begin(), selected.end(), [](bool b) { return b; })) return out;",
+   "new": ") return out;",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "length mismatch accepted",
+   "old": "if (selected.size() != pts.size() ||",
+   "new": "if (false ||",
+   "status": "killed",
+   "by": "FAILED: nothing selected, or a selection of the wrong length, moves nothing; the pivot of an empty selection is the curs"
+  },
+  {
+   "desc": "empty selection pivot is the origin",
+   "old": "if (n == 0) return cursor;",
+   "new": "if (n == 0) return {0.0, 0.0};",
+   "status": "killed",
+   "by": "FAILED: nothing selected, or a selection of the wrong length, moves nothing; the pivot of an empty selection is the curs"
+  },
+  {
+   "desc": "cursor ignored",
+   "old": "if (pivot == UvPivot::Cursor) return cursor;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: the pivots of the triangle: bounding-box centre (1.5, 1.5), median (1, 1), cursor (2, 2)"
+  },
+  {
+   "desc": "scale u and v swapped",
+   "old": "const double x = (pts[i].u - c.u) * scaleU, y = (pts[i].v - c.v) * scaleV;",
+   "new": "const double x = (pts[i].u - c.u) * scaleV, y = (pts[i].v - c.v) * scaleU;",
+   "status": "killed",
+   "by": "FAILED: scaling comes before the turn: (1, 0) with scale (2, 1) and a quarter turn about the origin is (0, 2)"
+  }
+ ]
+}

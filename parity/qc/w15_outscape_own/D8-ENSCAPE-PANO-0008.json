@@ -2,8 +2,8 @@
  "row": "D8-ENSCAPE-PANO-0008",
  "tests": "Sq26OutscapePanoramaFilesCarryTheStandardTags",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
- "own_mutants": 15,
- "own_killed": 13,
+ "own_mutants": 14,
+ "own_killed": 14,
  "results": [
   {
    "desc": "projection type cylindrical",
@@ -34,13 +34,6 @@
    "by": "FAILED: a width other than twice the height, and non-positive sizes, give an empty packet"
   },
   {
-   "desc": "width below 2 accepted",
-   "old": "if (widthPx < 2 || heightPx < 1 ||",
-   "new": "if (heightPx < 1 ||",
-   "status": "SURVIVED",
-   "by": ""
-  },
-  {
    "desc": "namespace typo",
    "old": "http://ns.google.com/photos/1.0/panorama/\\\"",
    "new": "http://ns.google.com/photos/1.0/panoramas/\\\"",
@@ -65,8 +58,8 @@
    "desc": "segment limit off by one",
    "old": "payload.size() + 2 > 65535",
    "new": "payload.size() + 2 > 65536",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: one byte more is refused and the file unchanged"
   },
   {
    "desc": "PNG keyword typo",

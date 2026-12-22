@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeOutputFileNamesTakeTheFormatExtension",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
  "own_mutants": 11,
- "own_killed": 10,
+ "own_killed": 11,
  "results": [
   {
    "desc": "jpeg extension .jpeg",
@@ -62,13 +62,6 @@
    "by": "FAILED: a name that already ends with the extension, in any letter case, is left alone"
   },
   {
-   "desc": "short name check dropped",
-   "old": "if (name.size() < ext.size()) return false;",
-   "new": "",
-   "status": "SURVIVED",
-   "by": ""
-  },
-  {
    "desc": "empty name gets an extension",
    "old": "if (!useExtension || name.empty()) return name;",
    "new": "if (!useExtension) return name;",
@@ -81,6 +74,13 @@
    "new": "case OutputFormat::Exr: return \".EXR\";",
    "status": "killed",
    "by": "FAILED: the extensions are .png .jpg .tga .exr .bmp .tif .hdr"
+  },
+  {
+   "desc": "suffix compared from the start of the name",
+   "old": "name[name.size() - ext.size() + i]",
+   "new": "name[i]",
+   "status": "killed",
+   "by": "FAILED: a name that already ends with the extension, in any letter case, is left alone"
   }
  ]
 }

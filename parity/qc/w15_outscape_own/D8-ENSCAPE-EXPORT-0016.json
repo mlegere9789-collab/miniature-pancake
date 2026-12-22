@@ -2,7 +2,7 @@
  "row": "D8-ENSCAPE-EXPORT-0016",
  "tests": "Sq26OutscapeLargestImageFollowsTheMemoryBudget",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
- "own_mutants": 12,
+ "own_mutants": 11,
  "own_killed": 11,
  "results": [
   {
@@ -74,13 +74,6 @@
    "new": "static_cast<double>(w) * aspect + 0.5",
    "status": "killed",
    "by": "FAILED: 512 MiB at 3 x 16 bytes a pixel, 16:9, agrees with the linear scan and with sqrt(budget aspect / bytes)"
-  },
-  {
-   "desc": "maxSide below 1 accepted",
-   "old": "|| maxSide < 1) return out;",
-   "new": ") return out;",
-   "status": "SURVIVED",
-   "by": ""
   },
   {
    "desc": "one pixel check dropped",

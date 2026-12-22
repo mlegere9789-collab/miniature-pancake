@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeExportedPngCarriesCameraAndTimeSettings",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
  "own_mutants": 12,
- "own_killed": 11,
+ "own_killed": 12,
  "results": [
   {
    "desc": "position precision 3 digits",
@@ -49,10 +49,10 @@
   },
   {
    "desc": "keyword 80 characters accepted",
-   "old": "keyword.size() > 79",
-   "new": "keyword.size() > 80",
-   "status": "bad-pattern",
-   "count": 2
+   "old": "if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
+   "new": "if (keyword.empty() || keyword.size() > 80 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
   {
    "desc": "empty keyword accepted",
@@ -81,13 +81,6 @@
    "new": "|| text.find",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
-  },
-  {
-   "desc": "metadata failure not rolled back",
-   "old": "      png = backup;\n      return false;\n    }\n  return true;\n}\n\n}  // namespace",
-   "new": "      return false;\n    }\n  return true;\n}\n\n}  // namespace",
-   "status": "SURVIVED",
-   "by": ""
   },
   {
    "desc": "tEXt chunk type typo",

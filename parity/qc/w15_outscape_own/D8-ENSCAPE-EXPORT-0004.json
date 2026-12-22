@@ -1,0 +1,107 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0004",
+ "tests": "Sq26OutscapeBatchExportPlansOneFilePerView",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
+ "own_mutants": 14,
+ "own_killed": 14,
+ "results": [
+  {
+   "desc": "colon allowed",
+   "old": "c == ':' || ",
+   "new": "false || ",
+   "status": "killed",
+   "by": "FAILED: forbidden and control characters become underscores"
+  },
+  {
+   "desc": "control characters allowed",
+   "old": "if (u < 32 || c == ",
+   "new": "if (c == ",
+   "status": "killed",
+   "by": "FAILED: forbidden and control characters become underscores"
+  },
+  {
+   "desc": "blanks not trimmed",
+   "old": "while (a < b && s[a] == ' ') ++a;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: blanks at both ends and dots at the end are dropped (a leading dot stays)"
+  },
+  {
+   "desc": "trailing dot kept",
+   "old": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '.')) --b;",
+   "new": "while (b > a && s[b - 1] == ' ') --b;",
+   "status": "killed",
+   "by": "FAILED: blanks at both ends and dots at the end are dropped (a leading dot stays)"
+  },
+  {
+   "desc": "empty name stays empty",
+   "old": "if (s.empty()) return \"view\";",
+   "new": "if (s.empty()) return \"\";",
+   "status": "killed",
+   "by": "FAILED: an empty name or one of blanks and dots only becomes 'view'"
+  },
+  {
+   "desc": "reserved names ignored",
+   "old": "return reserved ? s + \"_\" : s;",
+   "new": "return s;",
+   "status": "killed",
+   "by": "FAILED: reserved device names get an underscore"
+  },
+  {
+   "desc": "COM0 reserved",
+   "old": "up[3] >= '1'",
+   "new": "up[3] >= '0'",
+   "status": "killed",
+   "by": "FAILED: near misses are left alone"
+  },
+  {
+   "desc": "LPT not reserved",
+   "old": "up.compare(0, 3, \"COM\") == 0 || up.compare(0, 3, \"LPT\") == 0",
+   "new": "up.compare(0, 3, \"COM\") == 0",
+   "status": "killed",
+   "by": "FAILED: reserved device names get an underscore"
+  },
+  {
+   "desc": "collision compared case-sensitively",
+   "old": "auto isTaken = [&](const std::string& f) { return std::find(taken.begin(), taken.end(), lower(f)) != taken.end(); };",
+   "new": "auto isTaken = [&](const std::string& f) { return std::find(taken.begin(), taken.end(), f) != taken.end(); };",
+   "status": "killed",
+   "by": "FAILED: repeated names, compared without regard to case, get _2, _3, _4"
+  },
+  {
+   "desc": "suffix starts at 1",
+   "old": "for (int n = 2; isTaken(file); ++n)",
+   "new": "for (int n = 1; isTaken(file); ++n)",
+   "status": "killed",
+   "by": "FAILED: repeated names, compared without regard to case, get _2, _3, _4"
+  },
+  {
+   "desc": "suffix without underscore",
+   "old": "file = stem + \"_\" + std::to_string(n) + extension;",
+   "new": "file = stem + std::to_string(n) + extension;",
+   "status": "killed",
+   "by": "FAILED: repeated names, compared without regard to case, get _2, _3, _4"
+  },
+  {
+   "desc": "existing files ignored",
+   "old": "for (const std::string& e : existingFiles) taken.push_back(lower(e));",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: existing files count as taken, without regard to case"
+  },
+  {
+   "desc": "plan entry not remembered",
+   "old": "    taken.push_back(lower(file));\n",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: repeated names, compared without regard to case, get _2, _3, _4"
+  },
+  {
+   "desc": "plan reversed",
+   "old": "    plan.push_back(file);",
+   "new": "    plan.insert(plan.begin(), file);",
+   "status": "killed",
+   "by": "FAILED: three views give three file names in view order"
+  }
+ ]
+}
