@@ -10,13 +10,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h"
  ],
- "commit": "a8181c5a2586717e802aa0f371f6751acfc125af",
+ "commit": "912170bbeda43d70ed08392fb3d38c7160bbdc51",
  "seed": "1",
  "executed_line_count": 13,
  "candidate_mutants": 49,
  "baseline": {
   "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 13,
    "status": "survived",
    "first_fail": null,
@@ -26,23 +26,13 @@
   }
  },
  "mutants_tried": 31,
- "killed": 30,
- "survived": 1,
+ "killed": 31,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
- "crash_killed": 11,
- "kill_rate": 0.9677,
- "survivors": [
-  {
-   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
-   "line": 52,
-   "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
-   "original": "    for (int x = 0; x < width; ++x) {",
-   "mutated": "    for (int x = 0; x <= width; ++x) {",
-   "operator": "relational",
-   "desc": "< -> <="
-  }
- ],
+ "crash_killed": 3,
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -52,8 +42,8 @@
    "mutated": "  if (width < 1 || height < 1 && levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
    "operator": "logical",
    "desc": "|| -> &&",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744073709551615) >= this->size() (which is 0))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -100,8 +90,8 @@
    "mutated": "  for (auto& c : out.channel) c.assign(static_cast<size_t>(width) / levels, 0);",
    "operator": "arith",
    "desc": "* -> /",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 0) >= this->size() (which is 0))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -202,6 +192,18 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
+   "original": "    for (int x = 0; x < width; ++x) {",
+   "mutated": "    for (int x = 0; x <= width; ++x) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 12) >= this->size() (which is 12))",
+   "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 53,
    "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
    "original": "      const Rgb3& p = image[static_cast<size_t>(y) * width + x];",
@@ -244,8 +246,8 @@
    "mutated": "      if (std::isnan(p.r) || std::isnan(p.g) && std::isnan(p.b)) continue;",
    "operator": "logical",
    "desc": "|| -> &&",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744071562067972) >= this->size() (which is 12))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -256,8 +258,8 @@
    "mutated": "      if (!(std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b))) continue;",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: red of column 0: 0 and 0.2499 are both level 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -268,8 +270,8 @@
    "mutated": "      if (std::isnan(p.r) && std::isnan(p.g) || std::isnan(p.b)) continue;",
    "operator": "logical",
    "desc": "|| -> &&",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744071562067968) >= this->size() (which is 12))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -292,8 +294,8 @@
    "mutated": "      for (int c = 0; c <= 3; ++c) {",
    "operator": "relational",
    "desc": "< -> <=",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 2) >= this->size() (which is 12))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -340,8 +342,8 @@
    "mutated": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 2.0));",
    "operator": "literal-float",
    "desc": "1.0 -> 2.0",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: red of column 1: 0.75 is level 3 and -1 is limited to level 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: red of column 1: 0.75 is level 3 and -1 is limited to level 0",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -372,8 +374,8 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 58,
    "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
-   "original": "        ++out.channel[c][static_cast<size_t>(x) * levels + k];",
-   "mutated": "        ++out.channel[c][static_cast<size_t>(x) / levels + k];",
+   "original": "        ++out.channel[c].at(static_cast<size_t>(x) * levels + k);",
+   "mutated": "        ++out.channel[c].at(static_cast<size_t>(x) / levels + k);",
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
@@ -384,12 +386,12 @@
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
    "line": 58,
    "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
-   "original": "        ++out.channel[c][static_cast<size_t>(x) * levels + k];",
-   "mutated": "        ++out.channel[c][static_cast<size_t>(x) * levels - k];",
+   "original": "        ++out.channel[c].at(static_cast<size_t>(x) * levels + k);",
+   "mutated": "        ++out.channel[c].at(static_cast<size_t>(x) * levels - k);",
    "operator": "arith",
    "desc": "+ -> -",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: red of column 0: 0 and 0.2499 are both level 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744073709551615) >= this->size() (which is 12))",
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn"
   },
   {
@@ -423,8 +425,8 @@
    "compile_failed": 0
   },
   "relational": {
-   "killed": 5,
-   "survived": 1,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -455,16 +457,16 @@
  },
  "by_function": {
   "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h :: dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)": {
-   "killed": 30,
-   "survived": 1,
+   "killed": 31,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 214.4,
-  "per_mutant_wall": 6.9,
-  "per_mutant_worker_mean": 6.9,
-  "build_mean": 6.9,
+  "wall_total": 418.4,
+  "per_mutant_wall": 13.5,
+  "per_mutant_worker_mean": 13.5,
+  "build_mean": 13.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -481,13 +483,13 @@
    "desc": "|| -> &&",
    "original": "  if (width < 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
    "mutated": "  if (width < 1 || height < 1 && levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
-   "build_seconds": 5.59,
+   "build_seconds": 11.89,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744073709551615) >= this->size() (which is 0))",
    "test_seconds": 0.01,
-   "seconds": 5.62
+   "seconds": 11.95
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -497,13 +499,13 @@
    "desc": "1 -> 2",
    "original": "  if (width < 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
    "mutated": "  if (width < 2 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
-   "build_seconds": 6.23,
+   "build_seconds": 11.14,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one level holds every pixel",
    "test_seconds": 0.01,
-   "seconds": 6.26
+   "seconds": 11.18
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -513,13 +515,13 @@
    "desc": "* -> /",
    "original": "  if (width < 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
    "mutated": "  if (width < 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) / static_cast<size_t>(height)) return out;",
-   "build_seconds": 6.9,
+   "build_seconds": 13.83,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: each channel grid is width x levels",
-   "test_seconds": 0.01,
-   "seconds": 6.92
+   "test_seconds": 0.02,
+   "seconds": 13.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -529,13 +531,13 @@
    "desc": "< -> >",
    "original": "  if (width < 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
    "mutated": "  if (width > 1 || height < 1 || levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
-   "build_seconds": 4.95,
+   "build_seconds": 12.69,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: each channel grid is width x levels",
-   "test_seconds": 0.01,
-   "seconds": 4.98
+   "test_seconds": 0.02,
+   "seconds": 12.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -545,13 +547,13 @@
    "desc": "* -> /",
    "original": "  for (auto& c : out.channel) c.assign(static_cast<size_t>(width) * levels, 0);",
    "mutated": "  for (auto& c : out.channel) c.assign(static_cast<size_t>(width) / levels, 0);",
-   "build_seconds": 5.07,
+   "build_seconds": 12.76,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 5.11
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 0) >= this->size() (which is 0))",
+   "test_seconds": 0.02,
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -561,13 +563,13 @@
    "desc": "0 -> 1",
    "original": "  for (auto& c : out.channel) c.assign(static_cast<size_t>(width) * levels, 0);",
    "mutated": "  for (auto& c : out.channel) c.assign(static_cast<size_t>(width) * levels, 1);",
-   "build_seconds": 5.5,
+   "build_seconds": 12.7,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 5.54
+   "test_seconds": 0.02,
+   "seconds": 12.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -577,13 +579,13 @@
    "desc": "0 -> 1",
    "original": "  for (int y = 0; y < height; ++y)",
    "mutated": "  for (int y = 1; y < height; ++y)",
-   "build_seconds": 5.69,
+   "build_seconds": 13.39,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 5.74
+   "test_seconds": 0.02,
+   "seconds": 13.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -593,13 +595,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int y = 0; y < height; ++y)",
    "mutated": "  for (int y = 0; y + 1 < height; ++y)",
-   "build_seconds": 7.87,
+   "build_seconds": 12.96,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
    "test_seconds": 0.02,
-   "seconds": 7.91
+   "seconds": 13.02
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -609,13 +611,13 @@
    "desc": "< -> <=",
    "original": "  for (int y = 0; y < height; ++y)",
    "mutated": "  for (int y = 0; y <= height; ++y)",
-   "build_seconds": 5.62,
+   "build_seconds": 13.9,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 5.65
+   "test_seconds": 0.02,
+   "seconds": 13.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -625,13 +627,13 @@
    "desc": "< -> >",
    "original": "  for (int y = 0; y < height; ++y)",
    "mutated": "  for (int y = 0; y > height; ++y)",
-   "build_seconds": 4.43,
+   "build_seconds": 14.43,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.02,
-   "seconds": 4.46
+   "test_seconds": 0.03,
+   "seconds": 14.49
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -641,13 +643,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (int x = 0; x < width; ++x) {",
    "mutated": "    for (int x = 0; x + 1 < width; ++x) {",
-   "build_seconds": 4.03,
+   "build_seconds": 15.04,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every column of every channel adds up to the image height 2",
-   "test_seconds": 0.01,
-   "seconds": 4.05
+   "test_seconds": 0.03,
+   "seconds": 15.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -657,13 +659,13 @@
    "desc": "< -> >",
    "original": "    for (int x = 0; x < width; ++x) {",
    "mutated": "    for (int x = 0; x > width; ++x) {",
-   "build_seconds": 5.07,
+   "build_seconds": 16.07,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 5.11
+   "test_seconds": 0.03,
+   "seconds": 16.15
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -673,13 +675,13 @@
    "desc": "0 -> 1",
    "original": "    for (int x = 0; x < width; ++x) {",
    "mutated": "    for (int x = 1; x < width; ++x) {",
-   "build_seconds": 6.74,
+   "build_seconds": 16.06,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 6.78
+   "test_seconds": 0.02,
+   "seconds": 16.12
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -689,12 +691,13 @@
    "desc": "< -> <=",
    "original": "    for (int x = 0; x < width; ++x) {",
    "mutated": "    for (int x = 0; x <= width; ++x) {",
-   "build_seconds": 6.95,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.01,
-   "seconds": 6.98
+   "build_seconds": 15.46,
+   "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 12) >= this->size() (which is 12))",
+   "test_seconds": 0.03,
+   "seconds": 15.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -704,13 +707,13 @@
    "desc": "* -> /",
    "original": "      const Rgb3& p = image[static_cast<size_t>(y) * width + x];",
    "mutated": "      const Rgb3& p = image[static_cast<size_t>(y) / width + x];",
-   "build_seconds": 7.92,
+   "build_seconds": 17.2,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 1: 0.75 is level 3 and -1 is limited to level 0",
    "test_seconds": 0.02,
-   "seconds": 7.96
+   "seconds": 17.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -720,13 +723,13 @@
    "desc": "+ -> -",
    "original": "      const Rgb3& p = image[static_cast<size_t>(y) * width + x];",
    "mutated": "      const Rgb3& p = image[static_cast<size_t>(y) * width - x];",
-   "build_seconds": 7.41,
+   "build_seconds": 11.25,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: green of column 1: 1 is level 3 (limit) and 0 is level 0",
    "test_seconds": 0.02,
-   "seconds": 7.46
+   "seconds": 11.29
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -736,13 +739,13 @@
    "desc": "continue -> break",
    "original": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) break;",
-   "build_seconds": 8.48,
+   "build_seconds": 12.05,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a pixel with a NaN channel is counted in no channel (5 pixels x 3 channels = 15 counts)",
-   "test_seconds": 0.01,
-   "seconds": 8.52
+   "test_seconds": 0.02,
+   "seconds": 12.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -752,13 +755,13 @@
    "desc": "|| -> &&",
    "original": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "      if (std::isnan(p.r) || std::isnan(p.g) && std::isnan(p.b)) continue;",
-   "build_seconds": 7.09,
+   "build_seconds": 12.7,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 7.12
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744071562067972) >= this->size() (which is 12))",
+   "test_seconds": 0.03,
+   "seconds": 12.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -768,13 +771,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "      if (!(std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b))) continue;",
-   "build_seconds": 7.45,
+   "build_seconds": 10.19,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 7.48
+   "tag": "check",
+   "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
+   "test_seconds": 0.02,
+   "seconds": 10.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -784,13 +787,13 @@
    "desc": "|| -> &&",
    "original": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;",
    "mutated": "      if (std::isnan(p.r) && std::isnan(p.g) || std::isnan(p.b)) continue;",
-   "build_seconds": 6.35,
+   "build_seconds": 12.18,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 6.39
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744071562067968) >= this->size() (which is 12))",
+   "test_seconds": 0.03,
+   "seconds": 12.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -800,13 +803,13 @@
    "desc": "0 -> 1",
    "original": "      for (int c = 0; c < 3; ++c) {",
    "mutated": "      for (int c = 1; c < 3; ++c) {",
-   "build_seconds": 7.53,
+   "build_seconds": 16.09,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 7.57
+   "test_seconds": 0.03,
+   "seconds": 16.16
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -816,13 +819,13 @@
    "desc": "< -> <=",
    "original": "      for (int c = 0; c < 3; ++c) {",
    "mutated": "      for (int c = 0; c <= 3; ++c) {",
-   "build_seconds": 6.77,
+   "build_seconds": 13.2,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 6.8
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 2) >= this->size() (which is 12))",
+   "test_seconds": 0.02,
+   "seconds": 13.24
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -832,13 +835,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (int c = 0; c < 3; ++c) {",
    "mutated": "      for (int c = 0; c + 1 < 3; ++c) {",
-   "build_seconds": 5.81,
+   "build_seconds": 14.92,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blue of column 0: 0.5 and 0.74 are both level 2",
-   "test_seconds": 0.01,
-   "seconds": 5.85
+   "test_seconds": 0.03,
+   "seconds": 14.99
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -848,13 +851,13 @@
    "desc": "3 -> 2",
    "original": "      for (int c = 0; c < 3; ++c) {",
    "mutated": "      for (int c = 0; c < 2; ++c) {",
-   "build_seconds": 7.39,
+   "build_seconds": 13.39,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: blue of column 0: 0.5 and 0.74 are both level 2",
    "test_seconds": 0.02,
-   "seconds": 7.44
+   "seconds": 13.44
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -864,13 +867,13 @@
    "desc": "* -> /",
    "original": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));",
    "mutated": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] / levels), 0.0), levels - 1.0));",
-   "build_seconds": 7.79,
+   "build_seconds": 13.28,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: green of column 0: 0.25 (the lower edge of level 1) and 0.49 are both level 1",
-   "test_seconds": 0.01,
-   "seconds": 7.83
+   "test_seconds": 0.02,
+   "seconds": 13.33
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -880,13 +883,13 @@
    "desc": "1.0 -> 2.0",
    "original": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));",
    "mutated": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 2.0));",
-   "build_seconds": 8.57,
+   "build_seconds": 13.39,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: red of column 1: 0.75 is level 3 and -1 is limited to level 0",
-   "test_seconds": 0.01,
-   "seconds": 8.61
+   "tag": "check",
+   "first_failing_check": "FAILED: red of column 1: 0.75 is level 3 and -1 is limited to level 0",
+   "test_seconds": 0.02,
+   "seconds": 13.45
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -896,13 +899,13 @@
    "desc": "- -> +",
    "original": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));",
    "mutated": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels + 1.0));",
-   "build_seconds": 9.96,
+   "build_seconds": 11.83,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: every column of every channel adds up to the image height 2",
-   "test_seconds": 0.01,
-   "seconds": 9.99
+   "test_seconds": 0.02,
+   "seconds": 11.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -912,13 +915,13 @@
    "desc": "0.0 -> 1.0",
    "original": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));",
    "mutated": "        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 1.0), levels - 1.0));",
-   "build_seconds": 11.21,
+   "build_seconds": 11.89,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.02,
-   "seconds": 11.26
+   "test_seconds": 0.01,
+   "seconds": 11.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -926,15 +929,15 @@
    "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
    "operator": "arith",
    "desc": "* -> /",
-   "original": "        ++out.channel[c][static_cast<size_t>(x) * levels + k];",
-   "mutated": "        ++out.channel[c][static_cast<size_t>(x) / levels + k];",
-   "build_seconds": 9.0,
+   "original": "        ++out.channel[c].at(static_cast<size_t>(x) * levels + k);",
+   "mutated": "        ++out.channel[c].at(static_cast<size_t>(x) / levels + k);",
+   "build_seconds": 16.29,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 9.03
+   "test_seconds": 0.02,
+   "seconds": 16.35
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -942,15 +945,15 @@
    "function": "dino8::kernel::outscape::RgbParade(std::vector<dino8::kernel::outscape::Rgb3, std::allocator<dino8::kernel::outscape::Rgb3> > const&, int, int, int)",
    "operator": "arith",
    "desc": "+ -> -",
-   "original": "        ++out.channel[c][static_cast<size_t>(x) * levels + k];",
-   "mutated": "        ++out.channel[c][static_cast<size_t>(x) * levels - k];",
-   "build_seconds": 7.41,
+   "original": "        ++out.channel[c].at(static_cast<size_t>(x) * levels + k);",
+   "mutated": "        ++out.channel[c].at(static_cast<size_t>(x) * levels - k);",
+   "build_seconds": 11.86,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 6: FAILED: red of column 0: 0 and 0.2499 are both level 0",
-   "test_seconds": 0.01,
-   "seconds": 7.5
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 18446744073709551615) >= this->size() (which is 12))",
+   "test_seconds": 0.02,
+   "seconds": 11.91
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
@@ -960,13 +963,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 6.43,
+   "build_seconds": 12.63,
    "killed_by": "extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: each channel grid is width x levels",
-   "test_seconds": 0.01,
-   "seconds": 6.47
+   "test_seconds": 0.02,
+   "seconds": 12.67
   }
  ]
 }

@@ -39,32 +39,30 @@ inline bool FindImageSizePreset(const std::string& name, ImageSize* out) {
 // must be 1 to 16384. Anything else (a sign, a decimal point, a missing number, 0, a number above the limit, text after the height, no separator) is refused and *out is left alone.
 inline bool ParseImageSize(const std::string& text, ImageSize* out) {
   size_t i = 0;
-  auto skipBlanks = [&]() { while (i < text.size() && (text[i] == ' ' || text[i] == '\t')) ++i; };
+  auto skipBlanks = [&]() { while (i < text.size() && (text.at(i) == ' ' || text.at(i) == '\t')) ++i; };
   auto number = [&](int* v) {
-    if (i >= text.size() || !std::isdigit(static_cast<unsigned char>(text[i]))) return false;
     long long n = 0;
-    while (i < text.size() && std::isdigit(static_cast<unsigned char>(text[i]))) {
-      n = n * 10 + (text[i] - '0');
+    while (i < text.size() && std::isdigit(static_cast<unsigned char>(text.at(i)))) {
+      n = n * 10 + (text.at(i) - '0');
       if (n > kMaxImageSide) return false;
       ++i;
     }
-    if (n < 1) return false;
+    if (n < 1) return false;  // no digits, or only zeros
     *v = static_cast<int>(n);
     return true;
   };
-  int w = 0, h = 0;
+  ImageSize r;
   skipBlanks();
-  if (!number(&w)) return false;
+  if (!number(&r.width)) return false;
   skipBlanks();
-  if (i < text.size() && (text[i] == 'x' || text[i] == 'X' || text[i] == '*')) ++i;
-  else if (i + 1 < text.size() && static_cast<unsigned char>(text[i]) == 0xC3 && static_cast<unsigned char>(text[i + 1]) == 0x97) i += 2;
+  if (i < text.size() && (text.at(i) == 'x' || text.at(i) == 'X' || text.at(i) == '*')) ++i;
+  else if (i + 1 < text.size() && static_cast<unsigned char>(text.at(i)) == 0xC3 && static_cast<unsigned char>(text.at(i + 1)) == 0x97) i += 2;
   else return false;
   skipBlanks();
-  if (!number(&h)) return false;
+  if (!number(&r.height)) return false;
   skipBlanks();
   if (i != text.size()) return false;
-  out->width = w;
-  out->height = h;
+  *out = r;
   return true;
 }
 
