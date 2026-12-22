@@ -206,6 +206,26 @@ D8_EXTRA_TEST(Sq27IsoSurfaceIsExactForLinearFieldsAndTheLatticeStar) {
       if (Near(p.x, 1, 1e-14) && Near(p.y, -1, 1e-14) && Near(p.z, 0, 1e-14)) anti = true;
     }
     d8test::Check(diag && !anti, "the cube is cut along the same diagonal in every cube: (1,1,0) is a neighbour, (1,-1,0) is not");
+    {
+      // two neighbouring nodes above the iso value in a 4 x 3 x 3 grid, everything else exactly at the iso value: the outside nodes next to both are shared, no vertex is repeated
+      ScalarGrid c;
+      c.origin = P(0, 0, 0);
+      c.spacing = 1.0;
+      c.nx = 4;
+      c.ny = c.nz = 3;
+      c.values.assign(36, 0.5);
+      c.values[1 + 4 * (1 + 3 * 1)] = 1.0;
+      c.values[2 + 4 * (1 + 3 * 1)] = 1.0;
+      const FaceMesh pair = ExtractIsoSurface(c, 0.5);
+      std::set<std::vector<long long>> positions;
+      for (const Point3d& p : pair.vertices) positions.insert({std::llround(p.x * 1e6), std::llround(p.y * 1e6), std::llround(p.z * 1e6)});
+      d8test::Check(!pair.faces.empty() && positions.size() == pair.vertices.size(), "two inside nodes whose neighbours sit exactly at the iso value: every surface vertex is shared (no two vertices at one place)");
+      bool no_degenerate = true;
+      for (const auto& f : pair.faces) {
+        if (f[0] == f[1] || f[1] == f[2] || f[0] == f[2]) no_degenerate = false;
+      }
+      d8test::Check(no_degenerate && sq27::ClosedAndConsistent(pair) && Euler(pair) == 2 && Components(pair) == 1 && sq27::SignedVolume(pair) > 0.0, "the surface around the two nodes is closed, consistent and outward with no collapsed triangle (V - E + F = 2)");
+    }
     ScalarGrid e = g;
     for (double& v : e.values) v = 0.5;
     e.values[1 + 3 * (1 + 3 * 1)] = 1.0;
@@ -224,6 +244,8 @@ D8_EXTRA_TEST(Sq27IsoSurfaceIsExactForLinearFieldsAndTheLatticeStar) {
     thin.nx = 1;
     ScalarGrid wrong = ok;
     wrong.values.pop_back();
+    ScalarGrid wrong_big = ok;
+    wrong_big.values.push_back(0.0);
     ScalarGrid zero = ok;
     zero.spacing = 0.0;
     ScalarGrid neg = ok;
@@ -232,7 +254,7 @@ D8_EXTRA_TEST(Sq27IsoSurfaceIsExactForLinearFieldsAndTheLatticeStar) {
     nan_spacing.spacing = std::nan("");
     ScalarGrid nan_value = ok;
     nan_value.values[4] = std::nan("");
-    d8test::Check(Throws([&] { ExtractIsoSurface(thin, 0.5); }) && Throws([&] { ExtractIsoSurface(wrong, 0.5); }) && Throws([&] { ExtractIsoSurface(zero, 0.5); }) && Throws([&] { ExtractIsoSurface(neg, 0.5); }) &&
+    d8test::Check(Throws([&] { ExtractIsoSurface(thin, 0.5); }) && Throws([&] { ExtractIsoSurface(wrong, 0.5); }) && Throws([&] { ExtractIsoSurface(wrong_big, 0.5); }) && Throws([&] { ExtractIsoSurface(zero, 0.5); }) && Throws([&] { ExtractIsoSurface(neg, 0.5); }) &&
                       Throws([&] { ExtractIsoSurface(nan_spacing, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_value, 0.5); }) && Throws([&] { ExtractIsoSurface(ok, std::nan("")); }),
                   "a grid with one node along an axis, a wrong value count, a zero, negative or NaN spacing, a NaN value or a NaN iso value is refused");
     d8test::Check(Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 1.0, 1, 3, 3); }) && Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 0.0, 3, 3, 3); }) &&

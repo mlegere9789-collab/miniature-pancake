@@ -49,8 +49,9 @@ struct MetaCharge {
 // The field of the charges (the sum of their contributions) at p.
 double MetaballField(const std::vector<MetaCharge>& charges, const Point3d& p);
 
-// The surface where the field of the charges equals `iso` (> 0), sampled on a lattice of step `cell` that covers the spheres of influence of the positive charges plus one cell all
-// round (negative charges only remove material, so they never enlarge the lattice), extracted with ExtractIsoSurface. Throws std::invalid_argument for no charge, no charge with
+// The surface where the field of the charges equals `iso` (> 0), sampled on a lattice of step `cell` that starts at the lowest corner of the spheres of influence of the positive
+// charges and covers them (negative charges only remove material, so they never enlarge the lattice; the field is 0 on and beyond the sphere of influence, so the surface never
+// touches the lattice border), extracted with ExtractIsoSurface. Throws std::invalid_argument for no charge, no charge with
 // positive strength, a radius or strength that is not finite (radius also positive), an iso or cell that is not finite and positive, or a lattice with more than 64 million nodes.
 FaceMesh MetaballMesh(const std::vector<MetaCharge>& charges, double iso, double cell);
 

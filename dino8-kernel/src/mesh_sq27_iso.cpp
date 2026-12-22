@@ -19,7 +19,6 @@ void CheckGrid(const ScalarGrid& g) {
   if (!(g.spacing > 0.0) || !std::isfinite(g.spacing)) throw std::invalid_argument("the grid spacing must be finite and positive");
   if (!std::isfinite(g.origin.x) || !std::isfinite(g.origin.y) || !std::isfinite(g.origin.z)) throw std::invalid_argument("the grid origin must be finite");
   const double total = static_cast<double>(g.nx) * static_cast<double>(g.ny) * static_cast<double>(g.nz);
-  if (total > kMaxNodes) throw std::invalid_argument("the grid has too many nodes");
   if (static_cast<double>(g.values.size()) != total) throw std::invalid_argument("the number of values does not match the grid size");
   for (const double v : g.values) {
     if (!std::isfinite(v)) throw std::invalid_argument("a grid value is not finite");
@@ -35,12 +34,8 @@ ScalarGrid SampleGrid(const std::function<double(const Point3d&)>& field, const 
   g.nx = nx;
   g.ny = ny;
   g.nz = nz;
-  if (nx < 2 || ny < 2 || nz < 2) throw std::invalid_argument("a grid needs at least 2 nodes along every axis");
-  if (!(spacing > 0.0) || !std::isfinite(spacing)) throw std::invalid_argument("the grid spacing must be finite and positive");
-  if (!std::isfinite(origin.x) || !std::isfinite(origin.y) || !std::isfinite(origin.z)) throw std::invalid_argument("the grid origin must be finite");
   const double total = static_cast<double>(nx) * static_cast<double>(ny) * static_cast<double>(nz);
   if (total > kMaxNodes) throw std::invalid_argument("the grid has too many nodes");
-  g.values.reserve(static_cast<size_t>(total));
   for (int k = 0; k < nz; ++k) {
     for (int j = 0; j < ny; ++j) {
       for (int i = 0; i < nx; ++i) g.values.push_back(field(g.PointAt(i, j, k)));
@@ -59,7 +54,7 @@ FaceMesh ExtractIsoSurface(const ScalarGrid& grid, double iso) {
     return static_cast<long long>(i) + static_cast<long long>(grid.nx) * (static_cast<long long>(j) + static_cast<long long>(grid.ny) * static_cast<long long>(k));
   };
   // The six tetrahedra of a cube: the corner bits are x = 1, y = 2, z = 4 and every tetrahedron is the path from corner 0 to corner 7 that adds the axes in one order.
-  static const int kAxisOrders[6][3] = {{1, 2, 4}, {1, 4, 2}, {2, 1, 4}, {2, 4, 1}, {4, 1, 2}, {4, 2, 1}};
+  static const int kAxisOrders[6][2] = {{1, 2}, {1, 4}, {2, 1}, {2, 4}, {4, 1}, {4, 2}};
   for (int k = 0; k + 1 < grid.nz; ++k) {
     for (int j = 0; j + 1 < grid.ny; ++j) {
       for (int i = 0; i + 1 < grid.nx; ++i) {
@@ -183,8 +178,7 @@ double MetaballField(const std::vector<MetaCharge>& charges, const Point3d& p) {
     const double dy = p.y - c.center.y;
     const double dz = p.z - c.center.z;
     const double q = (dx * dx + dy * dy + dz * dz) / (c.radius * c.radius);
-    if (q >= 1.0) continue;
-    const double w = 1.0 - q;
+    const double w = std::max(0.0, 1.0 - q);
     sum += c.strength * w * w * w;
   }
   return sum;
@@ -214,9 +208,9 @@ FaceMesh MetaballMesh(const std::vector<MetaCharge>& charges, double iso, double
   for (int a = 0; a < 3; ++a) {
     const double cells = std::ceil((hi[a] - lo[a]) / cell);
     if (!(cells < 100000.0)) throw std::invalid_argument("the lattice is too large");
-    n[a] = static_cast<int>(cells) + 3;
+    n[a] = static_cast<int>(cells) + 1;
   }
-  const Point3d origin(lo[0] - cell, lo[1] - cell, lo[2] - cell);
+  const Point3d origin(lo[0], lo[1], lo[2]);
   const ScalarGrid grid = SampleGrid([&charges](const Point3d& p) { return MetaballField(charges, p); }, origin, cell, n[0], n[1], n[2]);
   return ExtractIsoSurface(grid, iso);
 }
