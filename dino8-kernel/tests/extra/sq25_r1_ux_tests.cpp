@@ -204,3 +204,35 @@ D8_EXTRA_TEST(Sq25R1PopupsAndMonitorsOneBySizeAreValid) {
   const auto d = PlacePopupOnDisplays(5, 6, 3, 3, std::vector<PopupRect>{PopupRect{5, 6, 0, 10}, one});
   d8test::Check(d && d->monitor == 1 && d->rect.x == 5 && d->rect.y == 6 && d->rect.w == 1 && d->rect.h == 1, "placed on the displays: the 1 x 1 monitor is the one and the popup is cut to it");
 }
+
+// Monitors of no size are ignored whichever side is empty, and stacked monitors meet at a seam row: the row y + h - 1 belongs to the upper one and the next row to the lower one.
+// Oracle: A = (0, 0, 10, 10) covers y 0..9 and B = (0, 10, 10, 10) covers y 10..19, so pointer (5, 9) is on A and (5, 10) on B, (5, 19) on B and (5, 20) is 1 below B (nearest B).
+// An empty monitor E = (0, 0, 100, 0) (height 0) and E2 = (0, 0, 0, 100) (width 0) hold no pixel: the pointer (50, 0) is nearer to E (distance 1 row) than to the real monitor
+// R = (200, 200, 10, 10) (far), but E is ignored, so R is the answer.
+D8_EXTRA_TEST(Sq25R1StackedMonitorsMeetAtTheSeamRowAndEmptyMonitorsOfEitherSideAreIgnored) {
+  const PopupRect a{0, 0, 10, 10}, b{0, 10, 10, 10};
+  const std::vector<PopupRect> ab{a, b};
+  const auto at9 = ActiveMonitor(5, 9, ab), at10 = ActiveMonitor(5, 10, ab), at19 = ActiveMonitor(5, 19, ab), at20 = ActiveMonitor(5, 20, ab);
+  d8test::Check(at9 && *at9 == 0 && at10 && *at10 == 1 && at19 && *at19 == 1 && at20 && *at20 == 1, "the last row of the upper monitor is its own, the next row is the lower monitor's; one row below the lower one still maps to it");
+  const std::vector<PopupRect> ba{b, a};
+  const auto r10 = ActiveMonitor(5, 10, ba), r9 = ActiveMonitor(5, 9, ba), r11 = ActiveMonitor(5, 11, ba);
+  d8test::Check(r10 && *r10 == 0 && r9 && *r9 == 1 && r11 && *r11 == 0, "the same seam with the lower monitor listed first");
+  // Two rows below the upper monitor with a gap: A = (0, 0, 10, 10), B2 = (0, 12, 10, 10); pointer (5, 11) is 2 below A (distance 4) and 1 above B2 (distance 1): B2.
+  const PopupRect b2{0, 12, 10, 10};
+  const auto gap = ActiveMonitor(5, 11, std::vector<PopupRect>{a, b2}), gap2 = ActiveMonitor(5, 10, std::vector<PopupRect>{a, b2});
+  d8test::Check(gap && *gap == 1 && gap2 && *gap2 == 0, "with a gap of two rows, row 11 is nearer the lower monitor (1 against 2) and row 10 the upper one (1 against 2)");
+  // The same side by side: C = (10, 0, 10, 10) covers x 10..19, so (9, 5) is on A, (10, 5) on C, (19, 5) on C and (20, 5) is 1 right of C; with a gap of two columns
+  // (C2 = (12, 0, 10, 10)) column 11 is nearer C2 (1 against 2) and column 10 nearer A (1 against 2).
+  const PopupRect c{10, 0, 10, 10}, c2{12, 0, 10, 10};
+  const std::vector<PopupRect> ac{a, c}, ca{c, a};
+  const auto h9 = ActiveMonitor(9, 5, ac), h10 = ActiveMonitor(10, 5, ac), h19 = ActiveMonitor(19, 5, ac), h20 = ActiveMonitor(20, 5, ac);
+  d8test::Check(h9 && *h9 == 0 && h10 && *h10 == 1 && h19 && *h19 == 1 && h20 && *h20 == 1, "the last column of the left monitor is its own, the next column is the right monitor's; one column right of the right one still maps to it");
+  const auto q10 = ActiveMonitor(10, 5, ca), q9 = ActiveMonitor(9, 5, ca);
+  d8test::Check(q10 && *q10 == 0 && q9 && *q9 == 1, "the same seam with the right monitor listed first");
+  const auto hg = ActiveMonitor(11, 5, std::vector<PopupRect>{a, c2}), hg2 = ActiveMonitor(10, 5, std::vector<PopupRect>{a, c2});
+  d8test::Check(hg && *hg == 1 && hg2 && *hg2 == 0, "with a gap of two columns, column 11 is nearer the right monitor and column 10 the left one");
+  const PopupRect empty_h{0, 0, 100, 0}, empty_w{0, 0, 0, 100}, real{200, 200, 10, 10};
+  const auto e1 = ActiveMonitor(50, 0, std::vector<PopupRect>{empty_h, real}), e2 = ActiveMonitor(0, 50, std::vector<PopupRect>{empty_w, real});
+  d8test::Check(e1 && *e1 == 1 && e2 && *e2 == 1, "a monitor of height 0 or of width 0 is ignored even when the pointer is next to it");
+  d8test::Check(!ActiveMonitor(5, 5, std::vector<PopupRect>{empty_h, empty_w, PopupRect{0, 0, -5, 10}, PopupRect{0, 0, 10, -5}}) && !ActiveMonitor(5, 5, std::vector<PopupRect>{}), "with only empty monitors, or none, there is no monitor");
+}
