@@ -37,30 +37,33 @@ int FlatAxis(const ON_BoundingBox& bb, double& at) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Solid.Faces. Clauses: (1) port Solid (brep) in; Faces (breps), Areas (numbers) and Count (integer) out; (2) a welded box 3 x 4 x 6 from (1,2,3) to (4,6,9) has Count 6 and Areas {12,12,18,18,24,24} (3x4, 3x6, 4x6 twice) adding up to its area 108, each face is a
-// one-face brep whose area is the entry of Areas, the six faces are flat on the six planes x=1, x=4, y=2, y=6, z=3, z=9, one each, and the faces come in the brep's own face order (face i is flat where the original face i of the box is); (3) a welded cylinder of radius 1.5 and height 4 has Count 3 and Areas {pi r^2 twice = 2.25 pi, 2 pi r h = 12 pi},
-// adding up to 16.5 pi; (4) the faces of an open one-face brep are that one face; (5) a value that is not a brep and a brep without faces are flagged with no output; (6) the same after .dflow save and load.
+// Solid.Faces. Clauses: (1) port Solid (brep) in; Faces (breps) and Count (integer) out; (2) a welded box 3 x 4 x 6 from (1,2,3) to (4,6,9) has Count 6; each face is a one-face brep, flat (the product of its two extents is its area: 3x4, 3x6, 4x6 twice, so 12, 12, 18, 18, 24, 24), the six faces are flat on the six planes
+// x=1, x=4, y=2, y=6, z=3, z=9, one each, and the faces come in the brep's own face order (face i is flat where the original face i of the box is); (3) a welded cylinder of radius 1.5 and height 4 has Count 3: a flat cap at z = 0, a flat cap at z = 4 (each 3 across) and the wall (3 across, from z = 0 to z = 4);
+// (4) the faces of an open one-face brep are that one face; (5) a value that is not a brep and a brep without faces are flagged with no output; (6) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq26FlowSolidFacesOfBoxAndCylinder) {
   Chk(InPalette("Solid.Faces", "Surface", "Analysis"), "Solid.Faces is in the palette under Surface > Analysis");
-  Chk(Palette("Solid.Faces") && PortSignature(Palette("Solid.Faces")->inputs) == "Solid:Brep:item" && PortSignature(Palette("Solid.Faces")->outputs) == "Faces:Brep:item, Areas:Number:item, Count:Integer:item", "Solid.Faces: ports in order");
+  Chk(Palette("Solid.Faces") && PortSignature(Palette("Solid.Faces")->inputs) == "Solid:Brep:item" && PortSignature(Palette("Solid.Faces")->outputs) == "Faces:Brep:item, Count:Integer:item", "Solid.Faces: ports in order");
   const Brep box = Brep::BoxWelded(1, 2, 3, 4, 6, 9);
   {
     Rig r("Solid.Faces");
     r.FeedList(0, {Value::BrepV(box)});
     BothWays(r, "Solid.Faces of a box", [&](Rig& x, const std::string& what) {
-      Chk(x.node->error.empty() && x.Out(0).ItemCount() == 6 && x.Item(2).num == 6, what + ": 6 faces, Count 6");
-      Chk(Sorted(x.Numbers(1), {12, 12, 18, 18, 24, 24}, 1e-9), what + ": the areas are 12, 12, 18, 18, 24, 24 (got " + Join(x.Numbers(1)) + ")");
-      double sum = 0;
-      for (double a : x.Numbers(1)) sum += a;
-      Chk(Near(sum, 108.0, 1e-9), what + ": the areas add up to the box area 108");
+      Chk(x.node->error.empty() && x.Out(0).ItemCount() == 6 && x.Item(1).num == 6, what + ": 6 faces, Count 6");
       std::set<std::pair<int, double>> planes;
+      std::vector<double> areas;
       bool ok = x.Out(0).ItemCount() == 6;
       for (size_t i = 0; ok && i < 6; ++i) {
         const Value f = x.Item(0, i);
-        ok = f.kind == Kind::Brep && f.brep && f.brep->raw().m_F.Count() == 1 && Near(f.brep->Area(), x.Num(1, i), 1e-9);
+        ok = f.kind == Kind::Brep && f.brep && f.brep->raw().m_F.Count() == 1;
         if (!ok) break;
         double at = 0;
-        const int axis = FlatAxis(BoxOf(*f.brep), at);
+        const ON_BoundingBox fb = BoxOf(*f.brep);
+        const int axis = FlatAxis(fb, at);
+        ok = axis >= 0;
+        if (!ok) break;
+        double area = 1;  // the area of a flat box face is the product of its two extents
+        for (int k = 0; k < 3; ++k) if (k != axis) area *= fb.m_max[k] - fb.m_min[k];
+        areas.push_back(area);
         planes.insert({axis, at});
         // the order of the brep's own face list: face i of the original is flat on the same plane
         std::unique_ptr<ON_Brep> own(box.raw().DuplicateFace(static_cast<int>(i), true));
@@ -70,7 +73,8 @@ D8_EXTRA_TEST(Sq26FlowSolidFacesOfBoxAndCylinder) {
         const int axis2 = FlatAxis(bb, at2);
         ok = ok && axis == axis2 && Near(at, at2, 1e-9);
       }
-      Chk(ok, what + ": each face is a one-face brep of the entry's area, in the brep's face order");
+      Chk(ok, what + ": each face is a one-face brep, flat, in the brep's face order");
+      Chk(Sorted(areas, {12, 12, 18, 18, 24, 24}, 1e-9), what + ": the face extents give the areas 12, 12, 18, 18, 24, 24 (got " + Join(areas) + ")");
       const std::set<std::pair<int, double>> want = {{0, 1}, {0, 4}, {1, 2}, {1, 6}, {2, 3}, {2, 9}};
       Chk(planes == want, what + ": the faces are flat on x=1, x=4, y=2, y=6, z=3, z=9, one each");
     });
@@ -80,11 +84,21 @@ D8_EXTRA_TEST(Sq26FlowSolidFacesOfBoxAndCylinder) {
     Rig r("Solid.Faces");
     r.FeedList(0, {Value::BrepV(cyl)});
     BothWays(r, "Solid.Faces of a cylinder", [&](Rig& x, const std::string& what) {
-      Chk(x.node->error.empty() && x.Out(0).ItemCount() == 3 && x.Item(2).num == 3, what + ": 3 faces, Count 3");
-      Chk(Sorted(x.Numbers(1), {2.25 * kPi, 2.25 * kPi, 12 * kPi}, 1e-6), what + ": the areas are 2.25 pi twice and 12 pi (got " + Join(x.Numbers(1)) + ")");
-      double sum = 0;
-      for (double a : x.Numbers(1)) sum += a;
-      Chk(Near(sum, 16.5 * kPi, 1e-5), what + ": the areas add up to 16.5 pi");
+      Chk(x.node->error.empty() && x.Out(0).ItemCount() == 3 && x.Item(1).num == 3, what + ": 3 faces, Count 3");
+      // two flat caps at z = 0 and z = 4 with the extent of the circle (3 x 3), and one wall covering the whole cylinder box (3 x 3 x 4)
+      int caps0 = 0, caps4 = 0, walls = 0;
+      for (size_t i = 0; i < x.Out(0).ItemCount(); ++i) {
+        const Value f = x.Item(0, i);
+        if (!f.brep) continue;
+        const ON_BoundingBox bb = BoxOf(*f.brep);
+        double at = 0;
+        const int axis = FlatAxis(bb, at);
+        const bool round = Near(bb.m_max.x - bb.m_min.x, 3.0, 1e-6) && Near(bb.m_max.y - bb.m_min.y, 3.0, 1e-6);
+        if (axis == 2 && round && Near(at, 0.0, 1e-9)) ++caps0;
+        else if (axis == 2 && round && Near(at, 4.0, 1e-9)) ++caps4;
+        else if (axis < 0 && round && Near(bb.m_min.z, 0.0, 1e-9) && Near(bb.m_max.z, 4.0, 1e-9)) ++walls;
+      }
+      Chk(caps0 == 1 && caps4 == 1 && walls == 1, what + ": one flat cap at z = 0, one at z = 4 and one wall of height 4, all 3 across");
     });
   }
   {  // an open one-face brep gives that one face
@@ -94,17 +108,17 @@ D8_EXTRA_TEST(Sq26FlowSolidFacesOfBoxAndCylinder) {
     Rig r("Solid.Faces");
     r.FeedList(0, {Value::BrepV(f)});
     r.Solve();
-    Chk(r.node->error.empty() && r.Out(0).ItemCount() == 1 && r.Item(2).num == 1 && Sorted(r.Numbers(1), {f.Area()}, 1e-12), "Solid.Faces: a one-face brep has one face");
+    Chk(r.node->error.empty() && r.Out(0).ItemCount() == 1 && r.Item(1).num == 1 && r.Item(0).brep && r.Item(0).brep->raw().m_F.Count() == 1, "Solid.Faces: a one-face brep has one face");
   }
   {
     Rig a("Solid.Faces");
     a.FeedList(0, {N(3)});
     a.Solve();
-    Chk(!a.node->error.empty() && a.Out(0).ItemCount() == 0 && a.Out(1).ItemCount() == 0 && a.Out(2).ItemCount() == 0, "Solid.Faces: a number is not a brep, flagged");
+    Chk(!a.node->error.empty() && a.Out(0).ItemCount() == 0 && a.Out(1).ItemCount() == 0, "Solid.Faces: a number is not a brep, flagged");
     Rig e("Solid.Faces");
     e.FeedList(0, {Value::BrepV(Brep())});
     e.Solve();
-    Chk(!e.node->error.empty() && e.Out(0).ItemCount() == 0 && e.Out(2).ItemCount() == 0, "Solid.Faces: a brep without faces is flagged");
+    Chk(!e.node->error.empty() && e.Out(0).ItemCount() == 0 && e.Out(1).ItemCount() == 0, "Solid.Faces: a brep without faces is flagged");
   }
 }
 

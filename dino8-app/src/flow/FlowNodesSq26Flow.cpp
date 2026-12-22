@@ -249,7 +249,7 @@ void RegisterSq26FlowNodes() {
   {
     NodeDef d; d.name = "Rotate Direction"; d.nick = "RotDir"; d.category = "Transform"; d.subcategory = "Euclidean";
     d.description = "Turns geometry about Centre by the smallest rotation that takes the direction From onto the direction To: the axis is From x To, the angle is the angle between them (0 to pi, also returned). "
-                    "Equal directions leave the geometry where it is (angle 0). Opposite directions turn it half a turn about the axis From x e, where e is the world axis (X, Y or Z, first on ties) with the smallest component of From. "
+                    "Directions that differ by less than 1e-12 radian count as equal and leave the geometry where it is (angle 0); directions that are that close to opposite turn it half a turn about the axis From x e, where e is the world axis (X, Y or Z, first on ties) with the smallest absolute component of From. "
                     "The lengths of From and To do not matter. A zero vector, a vector, centre or geometry that is not finite is flagged and gives no output.";
     d.inputs = {In("Geometry", Kind::Any), In("Center", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("From", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))),
                 In("To", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0)))};
@@ -260,13 +260,14 @@ void RegisterSq26FlowNodes() {
       if (!c.In(1).AsPoint(centre) || !c.In(2).AsVector(from) || !c.In(3).AsVector(to)) { c.Fail("Center must be a point and From and To vectors"); return; }
       if (!FinitePt(centre) || !FiniteVec(from) || !FiniteVec(to)) { c.Fail("Center, From and To must be finite"); return; }
       if (!from.Unitize() || !to.Unitize()) { c.Fail("From and To must not be zero vectors"); return; }
-      const double dot = std::clamp(DotOf(from, to), -1.0, 1.0);
+      // the angle from atan2 of the cross and dot products stays exact for directions that are almost equal (acos of a dot product near 1 loses half its digits)
       Vector3d axis = CrossOf(from, to);
-      double angle = std::acos(dot);
-      if (dot > 1.0 - 1e-15) {
+      const double sine = std::sqrt(DotOf(axis, axis)), cosine = DotOf(from, to);
+      double angle = std::atan2(sine, cosine);
+      if (sine < 1e-12 && cosine > 0) {
         angle = 0.0;
         axis = Vector3d(0, 0, 1);
-      } else if (dot < -1.0 + 1e-15) {
+      } else if (sine < 1e-12) {
         angle = kPi;
         const double ax = std::fabs(from.x), ay = std::fabs(from.y), az = std::fabs(from.z);
         const Vector3d e = (ax <= ay && ax <= az) ? Vector3d(1, 0, 0) : (ay <= az ? Vector3d(0, 1, 0) : Vector3d(0, 0, 1));

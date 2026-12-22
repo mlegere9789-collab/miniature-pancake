@@ -59,25 +59,23 @@ void RegisterSq26FlowNodes2() {
   // ---- Solid.Faces ----
   {
     NodeDef d; d.name = "Solid.Faces"; d.nick = "SolidFaces"; d.category = "Surface"; d.subcategory = "Analysis";
-    d.description = "The faces of a solid (or of any brep), in the order of the brep's own face list, each as a one-face brep. Areas gives the area of every face in the same order, so a closed solid's areas add up to its total area. "
+    d.description = "The faces of a solid (or of any brep), in the order of the brep's own face list, each as a one-face brep with the face's own surface, trims, edges and vertices. "
                     "Count is the number of faces. A value that is not a brep and a brep without faces are flagged and give no output.";
     d.inputs = {In("Solid", Kind::Brep)};
-    d.outputs = {Out("Faces", Kind::Brep), Out("Areas", Kind::Number), Out("Count", Kind::Integer)};
+    d.outputs = {Out("Faces", Kind::Brep), Out("Count", Kind::Integer)};
     d.eval = [](EvalContext& c) {
       if (!c.In(0).brep) { c.Fail("Solid.Faces needs a brep"); return; }
       const kernel::Brep& b = *c.In(0).brep;
       const int n = b.raw().m_F.Count();
       if (n == 0) { c.Fail("The brep has no faces"); return; }
-      std::vector<Value> faces, areas;
+      std::vector<Value> faces;
       for (int i = 0; i < n; ++i) {
         kernel::Brep f;
         if (!FaceBrep(b, i, f)) { c.Fail("Face " + std::to_string(i) + " could not be extracted"); return; }
-        areas.push_back(Value::Number(f.Area()));
         faces.push_back(Value::BrepV(std::move(f)));
       }
       c.OutList(0, faces);
-      c.OutList(1, areas);
-      c.Out(2, Value::Integer(n));
+      c.Out(1, Value::Integer(n));
     };
     r.Add(d);
   }
