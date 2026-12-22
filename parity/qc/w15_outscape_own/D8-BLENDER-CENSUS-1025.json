@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-CENSUS-1025",
+ "tests": "Sq26OutscapeApertureRotatesThePolygonOpening",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "rotation ignored in the radius",
+   "old": "double phi = std::fmod(angle - rotation, sector);",
+   "new": "double phi = std::fmod(angle, sector);",
+   "status": "killed",
+   "by": "FAILED: turned by pi / n the square has a corner at 45 degrees and an edge middle at 0 degrees"
+  },
+  {
+   "desc": "radius uses the circumscribed polygon (no apothem)",
+   "old": "return std::cos(kCamPi / blades) / std::cos(phi - kCamPi / blades);",
+   "new": "return 1.0 / std::cos(phi - kCamPi / blades);",
+   "status": "killed",
+   "by": "FAILED: the radius in a corner direction is 1"
+  },
+  {
+   "desc": "negative phi not wrapped",
+   "old": "if (phi < 0.0) phi += sector;",
+   "new": "if (false) phi += sector;",
+   "status": "killed",
+   "by": "FAILED: turning the opening by 2 pi / n changes nothing"
+  },
+  {
+   "desc": "fewer than 4 blades give a circle",
+   "old": "if (blades < 3) return 1.0;",
+   "new": "if (blades < 4) return 1.0;",
+   "status": "killed",
+   "by": "FAILED: the radius in the middle of an edge is the apothem cos(pi / n): square 0.70711, hexagon 0.86603, triangle 0.5"
+  },
+  {
+   "desc": "corner spacing pi / n",
+   "old": "const double a = rotation + 2.0 * kCamPi * k / blades;",
+   "new": "const double a = rotation + kCamPi * k / blades;",
+   "status": "killed",
+   "by": "FAILED: the hexagon corners are (1, 0), (1/2, sqrt3/2), (-1/2, sqrt3/2), (-1, 0), ... (1/2, -sqrt3/2)"
+  },
+  {
+   "desc": "corners ignore the rotation",
+   "old": "const double a = rotation + 2.0 * kCamPi * k / blades;",
+   "new": "const double a = 2.0 * kCamPi * k / blades;",
+   "status": "killed",
+   "by": "FAILED: turned by 30 degrees the first corner is (cos 30, sin 30) and the next is straight up"
+  },
+  {
+   "desc": "centre treated as outside",
+   "old": "if (r == 0.0) return true;",
+   "new": "if (r == 0.0) return false;",
+   "status": "killed",
+   "by": "FAILED: the centre is inside"
+  },
+  {
+   "desc": "contains uses the angle without y",
+   "old": "std::atan2(y, x)));",
+   "new": "std::atan2(x, y)));",
+   "status": "bad-pattern",
+   "count": 0
+  },
+  {
+   "desc": "corners also for 2 blades",
+   "old": "if (blades < 3) return c;",
+   "new": "if (blades < 2) return c;",
+   "status": "killed",
+   "by": "FAILED: fewer than 3 blades have no corners"
+  }
+ ]
+}

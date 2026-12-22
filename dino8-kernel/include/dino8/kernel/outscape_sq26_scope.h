@@ -41,7 +41,7 @@ inline std::vector<std::uint32_t> VectorscopeBins(const std::vector<Rgb3>& pixel
 
 // ---- RGB parade ------------------------------------------------------------------------------------------------------------
 // The parade of a width x height image (top-down rows): for each channel (0 red, 1 green, 2 blue) a width x levels grid, element [x * levels + k] counting the pixels of
-// column x whose channel value (limited to 0..1) falls into level k = floor(value levels), limited to levels - 1. A pixel with a channel that is not a number is not counted in
+// column x whose channel value falls into level k = floor(value levels), limited to 0..levels - 1 (so a value below 0 is level 0 and one above 1 the last level). A pixel with a channel that is not a number is not counted in
 // any channel. A size that is not positive, or an image of another size, gives three empty grids.
 struct Parade { std::vector<std::uint32_t> channel[3]; };
 inline Parade RgbParade(const std::vector<Rgb3>& image, int width, int height, int levels) {
@@ -54,8 +54,7 @@ inline Parade RgbParade(const std::vector<Rgb3>& image, int width, int height, i
       if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;
       const double v[3] = {p.r, p.g, p.b};
       for (int c = 0; c < 3; ++c) {
-        const double t = std::min(std::max(v[c], 0.0), 1.0);
-        const int k = std::min(static_cast<int>(std::floor(t * levels)), levels - 1);
+        const int k = static_cast<int>(std::min(std::max(std::floor(v[c] * levels), 0.0), levels - 1.0));
         ++out.channel[c][static_cast<size_t>(x) * levels + k];
       }
     }

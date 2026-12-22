@@ -1,0 +1,86 @@
+{
+ "row": "D8-BLENDER-CENSUS-0845",
+ "tests": "Sq26OutscapeOutputFileNamesTakeTheFormatExtension",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 11,
+ "own_killed": 10,
+ "results": [
+  {
+   "desc": "jpeg extension .jpeg",
+   "old": "case OutputFormat::Jpeg: return \".jpg\";",
+   "new": "case OutputFormat::Jpeg: return \".jpeg\";",
+   "status": "killed",
+   "by": "FAILED: the extensions are .png .jpg .tga .exr .bmp .tif .hdr"
+  },
+  {
+   "desc": "tiff extension .tiff",
+   "old": "case OutputFormat::Tiff: return \".tif\";",
+   "new": "case OutputFormat::Tiff: return \".tiff\";",
+   "status": "killed",
+   "by": "FAILED: the extensions are .png .jpg .tga .exr .bmp .tif .hdr"
+  },
+  {
+   "desc": "case-sensitive suffix test",
+   "old": "std::tolower(static_cast<unsigned char>(name[name.size() - ext.size() + i])) != ext[i]",
+   "new": "static_cast<unsigned char>(name[name.size() - ext.size() + i]) != ext[i]",
+   "status": "killed",
+   "by": "FAILED: a name that already ends with the extension, in any letter case, is left alone"
+  },
+  {
+   "desc": "option ignored",
+   "old": "if (!useExtension || name.empty()) return name;",
+   "new": "if (name.empty()) return name;",
+   "status": "killed",
+   "by": "FAILED: with the option off the name is returned as given"
+  },
+  {
+   "desc": "jpeg alias not accepted",
+   "old": "if (format == OutputFormat::Jpeg && endsWith(\".jpeg\")) return name;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a JPEG name may end with .jpeg and a TIFF name with .tiff"
+  },
+  {
+   "desc": "tiff alias accepted for every format",
+   "old": "if (format == OutputFormat::Tiff && endsWith(\".tiff\")) return name;",
+   "new": "if (endsWith(\".tiff\")) return name;",
+   "status": "killed",
+   "by": "FAILED: .jpeg and .tiff are accepted only for their own formats; another extension is not replaced"
+  },
+  {
+   "desc": "jpeg alias accepted for every format",
+   "old": "if (format == OutputFormat::Jpeg && endsWith(\".jpeg\")) return name;",
+   "new": "if (endsWith(\".jpeg\")) return name;",
+   "status": "killed",
+   "by": "FAILED: .jpeg and .tiff are accepted only for their own formats; another extension is not replaced"
+  },
+  {
+   "desc": "always append",
+   "old": "if (endsWith(ext)) return name;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a name that already ends with the extension, in any letter case, is left alone"
+  },
+  {
+   "desc": "short name check dropped",
+   "old": "if (name.size() < ext.size()) return false;",
+   "new": "",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "empty name gets an extension",
+   "old": "if (!useExtension || name.empty()) return name;",
+   "new": "if (!useExtension) return name;",
+   "status": "killed",
+   "by": "FAILED: an empty name stays empty"
+  },
+  {
+   "desc": "exr extension upper case",
+   "old": "case OutputFormat::Exr: return \".exr\";",
+   "new": "case OutputFormat::Exr: return \".EXR\";",
+   "status": "killed",
+   "by": "FAILED: the extensions are .png .jpg .tga .exr .bmp .tif .hdr"
+  }
+ ]
+}
