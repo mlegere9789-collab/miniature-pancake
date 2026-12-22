@@ -189,4 +189,31 @@ D8_EXTRA_TEST(Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve) {
   }
 }
 
+// D8-GH-SURFACE-0051 Box Rectangle, how flat a curve has to be: the corners (0,0,0), (1,0,0), (1,1,h), (0,1,0) lie in one plane only when h = 0. Fitting a plane z = a + b x + c y by least squares to the heights
+// (0, 0, h, 0) at the corners of the unit square gives a = h/4, b = c = h/2, so the corner residuals are +-h/4: the largest distance of a corner from the best plane is h/4 (h/4 times 1/sqrt(1 + b^2 + c^2), the same to first order).
+// A lift of h = 1e-4 (distance 2.5e-5, far above 1e-6) is refused as not planar; a lift of h = 4e-9 (distance 1e-9, far below 1e-6) is flat enough and gives a box of volume 1 x 2 = 2 for the height 2.
+D8_EXTRA_TEST(Sq22R3BoxRectangleAcceptsOnlyPlanarCurvesWithinTheFlatnessTolerance) {
+  namespace bl = dino8::flow::bl;
+  auto run = [&](double h, std::string& error, int& boxes, double& volume) {
+    std::vector<Point3d> pts = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, h), Point3d(0, 1, 0)};
+    Rig r("Box Rectangle");
+    r.Feed(0, L({Value::Curve(bl::PolyCurve(pts, true))}));
+    r.Set(1, N(2.0));
+    r.Solve();
+    error = r.node->error;
+    const std::vector<Value> b = r.Items(0);
+    boxes = static_cast<int>(b.size());
+    volume = b.size() == 1 && b[0].brep ? std::fabs(b[0].brep->Volume()) : -1;
+  };
+  std::string err;
+  int boxes = 0;
+  double vol = 0;
+  run(1e-4, err, boxes, vol);
+  Chk(err == "Box Rectangle needs a closed planar curve" && boxes == 0, "a corner 1e-4 off the plane: refused as not planar (error '" + err + "')");
+  run(4e-9, err, boxes, vol);
+  Chk(err.empty() && boxes == 1 && Near(vol, 2.0, 1e-6), "a corner 4e-9 off the plane is flat enough: a box of volume 2 (error '" + err + "', volume " + std::to_string(vol) + ")");
+  run(0.0, err, boxes, vol);
+  Chk(err.empty() && boxes == 1 && Near(vol, 2.0, 1e-9), "a flat quadrilateral: a box of volume 2");
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
