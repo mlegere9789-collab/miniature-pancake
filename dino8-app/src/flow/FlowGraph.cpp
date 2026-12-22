@@ -947,8 +947,8 @@ bool Graph::DeleteReconnect(NodeId id, std::string& error) {
     const Kind want = target->inputs[static_cast<size_t>(out.to_port)].kind;
     const Wire* pick = nullptr;
     for (const Wire& in : in_wires) if (!pick && n->inputs[static_cast<size_t>(in.to_port)].kind == out_kind) pick = &in;
-    for (const Wire& in : in_wires) {
-      if (pick) break;
+    for (size_t i = 0; !pick && i < in_wires.size(); ++i) {
+      const Wire& in = in_wires[i];
       const Node* src = Find(in.from);
       if (src && KindCompatible(src->outputs[static_cast<size_t>(in.from_port)].kind, want)) pick = &in;
     }
@@ -1008,8 +1008,7 @@ bool Graph::Undo() {
   const std::string snap = undo_.back();
   undo_.pop_back();
   std::string err;
-  Clear();
-  FromJson(snap, err, false);
+  FromJson(snap, err, false);  // a load that is not a merge starts from an empty graph
   return true;
 }
 bool Graph::Redo() {
@@ -1018,8 +1017,7 @@ bool Graph::Redo() {
   const std::string snap = redo_.back();
   redo_.pop_back();
   std::string err;
-  Clear();
-  FromJson(snap, err, false);
+  FromJson(snap, err, false);  // a load that is not a merge starts from an empty graph
   return true;
 }
 
