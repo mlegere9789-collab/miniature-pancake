@@ -2,6 +2,7 @@
 // from the published rules on the cube [-1,1]^3, a regular pentagonal prism, a tetrahedron and a single quad, never taken from the code under test.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 

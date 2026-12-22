@@ -2,6 +2,8 @@
 // kite of two triangles (0,0), (2,0), (1,1), (1,-1) and on quadrilaterals that cannot be flipped.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <utility>
 #include <vector>
 
 #include "dino8/kernel/mesh_sq24.h"

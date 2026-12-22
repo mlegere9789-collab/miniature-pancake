@@ -3,6 +3,7 @@
 // per step, and the vertices are the profile points turned by k angle / steps and lifted by k offset / steps.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 

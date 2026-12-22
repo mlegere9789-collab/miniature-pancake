@@ -2,6 +2,7 @@
 // positions are closed forms of a box, a flat sheet and a triangle extruded by a known distance, never taken from the code under test.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <set>
 #include <stdexcept>
 #include <vector>

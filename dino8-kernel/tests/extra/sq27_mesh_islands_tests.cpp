@@ -2,6 +2,7 @@
 // corner, an unused vertex); the expected piece counts, vertex counts, face counts and positions are worked out by hand from it.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <vector>
 
 #include "dino8/kernel/mesh.h"

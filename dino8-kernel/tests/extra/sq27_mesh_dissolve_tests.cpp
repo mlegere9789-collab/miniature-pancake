@@ -3,6 +3,7 @@
 // checks use the total area, the corner set and the triangle count (corners - 2) rather than a particular triangulation.
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <set>
 #include <stdexcept>
 #include <vector>
