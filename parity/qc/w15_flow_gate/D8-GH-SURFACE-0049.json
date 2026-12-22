@@ -5,19 +5,19 @@
  ],
  "control": "extra::Sq6NodesMeshAreaSumsFaces",
  "lines": [
-  "FlowNodesSq21Flow.cpp:57-74"
+  "FlowNodesSq21Flow.cpp:57-75"
  ],
  "files": [
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp"
  ],
- "commit": "59a7afac1d8a23482780610214bc601454308a38",
+ "commit": "1fb4ed252295dcfe59d035d93c5fb00c79e3edd0",
  "seed": "1",
  "executed_line_count": 6,
- "candidate_mutants": 48,
+ "candidate_mutants": 40,
  "baseline": {
   "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder": {
-   "seconds": 1.69,
-   "checks_ok": 103,
+   "seconds": 1.57,
+   "checks_ok": 117,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,54 +26,53 @@
   }
  },
  "mutants_tried": 8,
- "killed": 4,
- "survived": 4,
+ "killed": 8,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.5,
- "survivors": [
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 64,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 10));",
-   "mutated": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 9));",
-   "operator": "literal-int",
-   "desc": "10 -> 9"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 64,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 10));",
-   "mutated": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, -10, 10));",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 10"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 65,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
-   "mutated": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) && !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 67,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "mutated": "      if (!(x1 - x0 > 1e-9) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
    "line": 65,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPoint(a) || !c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(a) || !c.In(2).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 65,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPoint(a) || !c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(a) || c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 66,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
+   "mutated": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) && !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt infinite in B.x: flagged, no box",
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 66,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
    "mutated": "      if (!(!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z))) { c.Fail(\"The corners must be finite points\"); return; }",
@@ -85,31 +84,31 @@
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 67,
+   "line": 68,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "mutated": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 < 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
+   "original": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "mutated": "      if ((x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 68,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "mutated": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 <= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
    "operator": "relational",
-   "desc": "> -> <",
+   "desc": ">= -> <=",
    "tag": "check",
    "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
    "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 69,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
-   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 69,
+   "line": 70,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
    "mutated": "        c.Out(1, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
@@ -118,26 +117,33 @@
    "tag": "check",
    "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
    "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"
   }
  ],
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 1,
-   "survived": 1,
-   "compile_failed": 0
-  },
-  "unary-minus": {
-   "killed": 0,
-   "survived": 1,
-   "compile_failed": 0
-  },
-  "logical": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
@@ -145,11 +151,6 @@
   "relational": {
    "killed": 1,
    "survived": 0,
-   "compile_failed": 0
-  },
-  "literal-tolerance": {
-   "killed": 0,
-   "survived": 1,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -160,147 +161,151 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp :: dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 4,
-   "survived": 4,
+   "killed": 8,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 86.5,
-  "per_mutant_wall": 10.8,
-  "per_mutant_worker_mean": 10.8,
-  "build_mean": 10.0,
-  "test_mean": 0.8,
-  "baseline_tests": 1.7,
+  "wall_total": 79.4,
+  "per_mutant_wall": 9.9,
+  "per_mutant_worker_mean": 9.9,
+  "build_mean": 9.7,
+  "test_mean": 0.2,
+  "baseline_tests": 1.6,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": true,
+ "worktrees_clean": false,
  "all_mutants": [
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 64,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "10 -> 9",
-   "original": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 10));",
-   "mutated": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 9));",
-   "build_seconds": 11.64,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.62,
-   "seconds": 13.36
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 64,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 10",
-   "original": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 10));",
-   "mutated": "      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, -10, 10));",
-   "build_seconds": 9.71,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.39,
-   "seconds": 11.11
-  },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
    "line": 65,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
-   "mutated": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) && !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
-   "build_seconds": 10.27,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.41,
-   "seconds": 11.7
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (!c.In(0).AsPoint(a) || !c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(a) || !c.In(2).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "build_seconds": 10.26,
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "test_seconds": 0.02,
+   "seconds": 10.31
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
    "line": 65,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
-   "mutated": "      if (!(!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z))) { c.Fail(\"The corners must be finite points\"); return; }",
-   "build_seconds": 9.3,
-   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
-   "test_seconds": 0.02,
-   "seconds": 9.39
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 67,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "relational",
-   "desc": "> -> <",
-   "original": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "mutated": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 < 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "build_seconds": 10.7,
+   "desc": "remove !",
+   "original": "      if (!c.In(0).AsPoint(a) || !c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(a) || c.In(1).AsPoint(b)) { c.Fail(\"Both corners must be points\"); return; }",
+   "build_seconds": 10.58,
    "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
    "test_seconds": 0.03,
-   "seconds": 10.76
+   "seconds": 10.67
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 67,
+   "line": 66,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9",
-   "original": "      if (!(x1 - x0 > 1e-12) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "mutated": "      if (!(x1 - x0 > 1e-9) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail(\"The corners must differ in X, Y and Z to make a box with thickness\"); return; }",
-   "build_seconds": 10.17,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.61,
-   "seconds": 11.81
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 69,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
-   "mutated": "        ;",
-   "build_seconds": 10.02,
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
+   "mutated": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) && !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
+   "build_seconds": 10.84,
    "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
-   "test_seconds": 0.01,
-   "seconds": 10.07
+   "first_failing_check": "FAILED: Box 2Pt infinite in B.x: flagged, no box",
+   "test_seconds": 1.66,
+   "seconds": 12.52
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 69,
+   "line": 66,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
-   "mutated": "        c.Out(1, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
-   "build_seconds": 8.23,
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail(\"The corners must be finite points\"); return; }",
+   "mutated": "      if (!(!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z))) { c.Fail(\"The corners must be finite points\"); return; }",
+   "build_seconds": 9.68,
    "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
    "test_seconds": 0.02,
-   "seconds": 8.28
+   "seconds": 9.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 68,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "mutated": "      if ((x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "build_seconds": 8.59,
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "test_seconds": 0.02,
+   "seconds": 8.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 68,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "mutated": "      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 <= 1e-6)) { c.Fail(\"The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness\"); return; }",
+   "build_seconds": 9.76,
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "test_seconds": 0.02,
+   "seconds": 9.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
+   "mutated": "        c.Out(1, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
+   "build_seconds": 9.56,
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "test_seconds": 0.02,
+   "seconds": 9.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));",
+   "mutated": "        ;",
+   "build_seconds": 8.06,
+   "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Box 2Pt main [solved]: a brep comes out",
+   "test_seconds": 0.02,
+   "seconds": 8.11
   }
  ]
 }
