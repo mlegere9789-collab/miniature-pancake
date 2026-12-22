@@ -118,7 +118,7 @@ void RegisterSq26FlowNodes2() {
     d.eval = [](EvalContext& c) {
       if (!c.In(0).brep) { c.Fail("Edge.AdjacentFaces needs a brep"); return; }
       const kernel::Brep& b = *c.In(0).brep;
-      const double e = c.Num(1, 0);
+      const double e = NumOrNaN(c, 1);
       if (!(e >= 0 && e < b.raw().m_E.Count() && e == std::floor(e))) { c.Fail("Edge must be a whole number from 0 to " + std::to_string(b.raw().m_E.Count() - 1)); return; }
       std::vector<Value> idx, faces;
       for (int fi : FacesOfEdge(b.raw(), static_cast<int>(e))) {

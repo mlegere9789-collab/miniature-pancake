@@ -283,6 +283,11 @@ D8_EXTRA_TEST(Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, "Edge.AdjacentFaces: the edge " + F(bad) + " is flagged");
     }
+    Rig tx("Edge.AdjacentFaces");
+    tx.FeedList(0, {Value::BrepV(box)});
+    tx.FeedList(1, {T("abc")});
+    tx.Solve();
+    Chk(!tx.node->error.empty() && tx.Out(0).ItemCount() == 0 && tx.Out(1).ItemCount() == 0, "Edge.AdjacentFaces: text for the edge is flagged");
     Rig n("Edge.AdjacentFaces");
     n.FeedList(0, {N(2)});
     n.FeedList(1, {I(0)});
