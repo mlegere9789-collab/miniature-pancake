@@ -1,0 +1,457 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowGraph.cpp:93-93,104-104,218-218,223-223",
+  "FlowData.cpp:284-284,308-309,315-315"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp",
+  "dino8-app/src/flow/FlowData.cpp"
+ ],
+ "commit": "35792fc44f4423a7289a0227470b83b30dcb6fdf",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 28,
+ "baseline": {
+  "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved": {
+   "seconds": 0.03,
+   "checks_ok": 96,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 10,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.7692,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 284,
+   "function": "dino8::flow::Tree::Flattened() const",
+   "original": "  b.path = {0};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 218,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "original": "  out.Clear();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 223,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "original": "      if (w->from_port < static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "mutated": "      if (w->from_port <= static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 284,
+   "function": "dino8::flow::Tree::Flattened() const",
+   "original": "  b.path = {0};",
+   "mutated": "  b.path = {1};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Flatten [solved]: the tree is {0}[1,2,3,4,5,6] (got {1}[1,2,3,4,5,6])",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 308,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "original": "    size_t k = 0;",
+   "mutated": "    size_t k = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: paths that differ in the first index stay as they are (got {0}[1,2];{1}[3])",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 309,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "original": "    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "mutated": "    while (k < common && k <= b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 2) >= this->size() (which is 2))",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 309,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "original": "    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "mutated": "    while (k + 1 < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Simplify [solved]: the tree is {0}[1,2,3];{1}[4,5];{2}[6] (got {0;0}[1,2,3];{0;1}[4,5];{0;2}[6])",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 315,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "original": "    if (b.path.empty()) b.path = {0};",
+   "mutated": "    if (b.path.empty()) b.path = {1};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty path becomes {0} (got {1}[1,2])",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 315,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "original": "    if (b.path.empty()) b.path = {0};",
+   "mutated": "    if (!(b.path.empty())) b.path = {0};",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Simplify [solved]: the tree is {0}[1,2,3];{1}[4,5];{2}[6] (got {0}[1,2,3,4,5,6])",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 93,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (port < 0 || port >= static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "mutated": "  if (!(port < 0 || port >= static_cast<int>(n->inputs.size()))) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers R can be set",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 93,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (port < 0 || port >= static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "mutated": "  if (port < 0 || port > static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: an input that does not exist (-1, 3 of 3 inputs, 99) is refused with a message",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 104,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  SetModified();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: a modifier change marks the graph as modified",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 223,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "original": "      if (w->from_port < static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "mutated": "      if (!(w->from_port < static_cast<int>(src->outputs.size()))) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers none [solved]: the tree is {0;0}[1,2,3];{0;1}[4,5];{0;2}[6] (got )",
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowData.cpp :: dino8::flow::Tree::Flattened() const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowData.cpp :: dino8::flow::Tree::Simplified() const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 46.6,
+  "per_mutant_wall": 3.6,
+  "per_mutant_worker_mean": 3.6,
+  "build_mean": 3.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 284,
+   "function": "dino8::flow::Tree::Flattened() const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  b.path = {0};",
+   "mutated": "  ;",
+   "build_seconds": 3.27,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 3.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 284,
+   "function": "dino8::flow::Tree::Flattened() const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  b.path = {0};",
+   "mutated": "  b.path = {1};",
+   "build_seconds": 3.24,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Flatten [solved]: the tree is {0}[1,2,3,4,5,6] (got {1}[1,2,3,4,5,6])",
+   "test_seconds": 0.02,
+   "seconds": 3.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 308,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    size_t k = 0;",
+   "mutated": "    size_t k = 1;",
+   "build_seconds": 3.42,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: paths that differ in the first index stay as they are (got {0}[1,2];{1}[3])",
+   "test_seconds": 0.02,
+   "seconds": 3.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 309,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "mutated": "    while (k < common && k <= b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "build_seconds": 4.18,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved threw an uncaught exception instead of completing (vector::_M_range_check: __n (which is 2) >= this->size() (which is 2))",
+   "test_seconds": 0.03,
+   "seconds": 4.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 309,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    while (k < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "mutated": "    while (k + 1 < common && k < b.path.size() && b.path.at(k) == first.at(k)) ++k;",
+   "build_seconds": 3.97,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Simplify [solved]: the tree is {0}[1,2,3];{1}[4,5];{2}[6] (got {0;0}[1,2,3];{0;1}[4,5];{0;2}[6])",
+   "test_seconds": 0.03,
+   "seconds": 4.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 315,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (b.path.empty()) b.path = {0};",
+   "mutated": "    if (b.path.empty()) b.path = {1};",
+   "build_seconds": 3.64,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty path becomes {0} (got {1}[1,2])",
+   "test_seconds": 0.02,
+   "seconds": 3.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 315,
+   "function": "dino8::flow::Tree::Simplified() const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (b.path.empty()) b.path = {0};",
+   "mutated": "    if (!(b.path.empty())) b.path = {0};",
+   "build_seconds": 2.94,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers Simplify [solved]: the tree is {0}[1,2,3];{1}[4,5];{2}[6] (got {0}[1,2,3,4,5,6])",
+   "test_seconds": 0.02,
+   "seconds": 3.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 93,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (port < 0 || port >= static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "mutated": "  if (!(port < 0 || port >= static_cast<int>(n->inputs.size()))) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "build_seconds": 3.34,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers R can be set",
+   "test_seconds": 0.02,
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 93,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (port < 0 || port >= static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "mutated": "  if (port < 0 || port > static_cast<int>(n->inputs.size())) { error = n->type + \" has no input \" + std::to_string(port); return false; }",
+   "build_seconds": 3.58,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an input that does not exist (-1, 3 of 3 inputs, 99) is refused with a message",
+   "test_seconds": 0.02,
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 104,
+   "function": "dino8::flow::Graph::SetPortModifier(unsigned int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  SetModified();",
+   "mutated": "  ;",
+   "build_seconds": 3.29,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a modifier change marks the graph as modified",
+   "test_seconds": 0.02,
+   "seconds": 3.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 218,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.Clear();",
+   "mutated": "  ;",
+   "build_seconds": 3.79,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 223,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (w->from_port < static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "mutated": "      if (w->from_port <= static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "build_seconds": 3.58,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 223,
+   "function": "dino8::flow::Graph::GatherInput(dino8::flow::Node&, int, dino8::flow::Tree&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (w->from_port < static_cast<int>(src->outputs.size())) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "mutated": "      if (!(w->from_port < static_cast<int>(src->outputs.size()))) out = src->outputs[static_cast<size_t>(w->from_port)].data;",
+   "build_seconds": 3.56,
+   "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: modifiers none [solved]: the tree is {0;0}[1,2,3];{0;1}[4,5];{0;2}[6] (got )",
+   "test_seconds": 0.02,
+   "seconds": 3.62
+  }
+ ]
+}
