@@ -494,6 +494,13 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
     Check(f[0].properties[2].value == GeoValue::Number(-150.0), "import: -1.5e2 is -150");
   }
   Check(GeoJsonToFeatures("{\"type\":\"FeatureCollection\",\"features\":[]}", geo, f) && f.empty(), "import: an empty collection gives no features");
+  Check(GeoJsonToFeatures(" \n\t\r{ \"type\" : \"FeatureCollection\" ,\n \"features\" : [ ] }\r\n  ", geo, f) && f.empty(), "import: white space around the text and between its tokens is allowed");
+  Check(!GeoJsonToFeatures("{\"type\":\"FeatureCollection\",\"features\":[]} \n x", geo, f) && !GeoJsonToFeatures("\n", geo, f), "import: text after white space, and only white space, are refused");
+  const std::string three = "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\u65e5\\u0800\\uffff\"}}";
+  Check(GeoJsonToFeatures(three, geo, f) && f.size() == 1 && f[0].properties[0].value == GeoValue::String("\xE6\x97\xA5\xE0\xA0\x80\xEF\xBF\xBF"), "import: \\u65e5 \\u0800 \\uffff decode to the 3-byte UTF-8 sequences E6 97 A5, E0 A0 80, EF BF BF");
+  const std::string two = "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\u0080\\u07ff\\u007f\\u0000\"}}";
+  Check(GeoJsonToFeatures(two, geo, f) && f.size() == 1 && f[0].properties[0].value == GeoValue::String(std::string("\xC2\x80\xDF\xBF\x7f\0", 6)), "import: \\u0080 \\u07ff \\u007f \\u0000 decode to C2 80, DF BF, 7F and a NUL");
+  Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\uD83D\\uDE00\\u00E9\"}}", geo, f) && f[0].properties[0].value == GeoValue::String("\xF0\x9F\x98\x80\xC3\xA9"), "import: upper-case hex digits are read");
   // Refusals; `f` keeps its content on failure.
   f.assign(2, GeoFeature());
   struct Bad { const char* what; std::string text; };
@@ -510,6 +517,9 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
       {"a ring of 3 positions", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[0,0],[1,0],[0,0]]]},\"properties\":{}}"},
       {"a line of 1 position", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[0,0]]},\"properties\":{}}"},
       {"a high surrogate followed by an ordinary escape", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ud83d\\u0041\"}}"},
+      {"a bad hex digit in a low surrogate", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ud83d\\ude0g\"}}"},
+      {"a bad hex digit in a basic escape", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\u00g9\"}}"},
+      {"a truncated escape", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\u00"},
       {"a lone low surrogate", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ude00\"}}"},
       {"a raw tab inside a string", std::string("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"x\ty\"}}")},
       {"a raw line feed inside a string", std::string("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"x\ny\"}}")},
@@ -593,6 +603,16 @@ D8_EXTRA_TEST(Sq23InteropDistrictGeoJson) {
       if (std::fabs(prop_area - want) > 0.001 * want || std::fabs(prop_area - a * c * b.stories) > 0.001 * a * c * b.stories) area_prop = false;
     }
   }
+  bool ccw = true;
+  if (root.Get("features") && root.Get("features")->Size() == 20) {
+    for (size_t i = 0; i < 20; ++i) {
+      const sq8i::Json& ring = root.Get("features")->At(i).Get("geometry")->Get("coordinates")->At(0);
+      std::vector<std::pair<double, double>> ll;
+      for (size_t k = 0; k < ring.Size(); ++k) ll.push_back({ring.At(k).At(0).num, ring.At(k).At(1).num});
+      if (!(Ring2dArea(ll) > 0) || ring.At(0).At(0).num != ring.At(ring.Size() - 1).At(0).num || ring.At(0).At(1).num != ring.At(ring.Size() - 1).At(1).num) ccw = false;
+    }
+  }
+  Check(ccw, "district: every footprint ring is closed and counter-clockwise in longitude / latitude (RFC 7946 right-hand rule), also for rotated rectangles");
   Check(props, "district: each feature is a Polygon with type Building, id, name and number_of_stories");
   Check(area_ok, "district: the exported footprint, projected independently, has the area of the model rectangle within 0.1 %");
   Check(area_prop, "district: floor_area equals the independently projected footprint area times the stories within 0.1 %");
