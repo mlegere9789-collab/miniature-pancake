@@ -263,17 +263,18 @@ AllInterferenceResult ComputeAllInterference(const std::vector<Mesh>& bodies,
                                               double clearance = 0.0);
 
 // Splits `mesh` into two closed, watertight halves along the plane
-// `{p : dot(p, plane_normal) == plane_offset}`, backed by Manifold's own
+// `{p : dot(p, plane_normal / |plane_normal|) == plane_offset}` (the normal is
+// normalised first, so `plane_offset` is the distance from the origin along the
+// unit normal; checked by tests/extra/sq26_mesh_splitplane_tests.cpp), backed by Manifold's own
 // `Manifold::SplitByPlane` - the real half-space-intersection primitive
 // this kernel's own from-scratch clipping (`TessellateGridClippedExact`,
 // the Greiner-Hormann polygon clipper) has no 3D-solid equivalent of.
 // Returns `{side_along_normal, opposite_side}` - each independently a
 // valid closed solid, auto-capped with a flat face at the cut plane, not
 // two open shells needing a separate capping step. `plane_normal` need
-// not be unit length (Manifold normalizes it internally), but
-// `plane_offset` is measured in the same units as `plane_normal`'s own
-// magnitude, so passing a non-unit normal changes what offset means -
-// pass a unit vector unless that's been accounted for. Throws
+// not be unit length: Manifold normalizes it internally and
+// `plane_offset` is then measured along the unit normal (normal (2,0,0)
+// with offset 3 is the plane x = 3, not x = 1.5). Throws
 // std::runtime_error if `mesh` isn't a valid closed manifold, same
 // requirement/failure mode as BooleanCombine().
 std::pair<Mesh, Mesh> SplitByPlane(const Mesh& mesh, Vector3d plane_normal, double plane_offset);
