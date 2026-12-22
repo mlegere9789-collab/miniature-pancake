@@ -56,15 +56,15 @@ D8_EXTRA_TEST(Sq23UxShortcutConflictWarnsAndHelpsResolve) {
   // Import: a file that binds a chord twice. Line numbers are 1-based; comments and blank lines count as lines.
   ShortcutMap f;
   f.Bind("Ctrl+K", "link.insert");
-  const std::string text = "# my keys\nCtrl+K = other.thing\nF9 = a.b\n\nF9 = c.d\nCtrl+K = link.insert\nbad line\nAlt+X = e.f\n";
+  const std::string text = "# my keys\nCtrl+K = other.thing\nF9 = a.b\n\nF9 = c.d\nCtrl+K = link.insert\nbad line\nAlt+X = e.f\nShift+F3=no.blank\n";
   const ShortcutMap::ImportReport rep = f.Import(text, false);
-  d8test::Check(rep.conflict_lines == std::vector<int>({2, 5}) && rep.bad_lines == std::vector<int>({7}) && rep.bound == 2 && rep.replaced == 0 && rep.unchanged == 1, "importing without replacing: lines 2 and 5 are conflicts, line 7 is bad, 2 lines bound (F9, Alt+X), 1 repeated line");
-  d8test::Check(f.CommandFor("Ctrl+K") == "link.insert" && f.CommandFor("F9") == "a.b" && f.CommandFor("Alt+X") == "e.f" && f.Size() == 3u, "the conflicting lines were skipped: Ctrl+K keeps link.insert, F9 keeps a.b");
+  d8test::Check(rep.conflict_lines == std::vector<int>({2, 5}) && rep.bad_lines == std::vector<int>({7}) && rep.bound == 3 && rep.replaced == 0 && rep.unchanged == 1, "importing without replacing: lines 2 and 5 are conflicts, line 7 is bad, 3 lines bound (F9, Alt+X, Shift+F3 written without blanks), 1 repeated line");
+  d8test::Check(f.CommandFor("Ctrl+K") == "link.insert" && f.CommandFor("F9") == "a.b" && f.CommandFor("Alt+X") == "e.f" && f.CommandFor("Shift+F3") == "no.blank" && f.Size() == 4u, "the conflicting lines were skipped: Ctrl+K keeps link.insert, F9 keeps a.b");
   // The same file importing with replacement: the later line wins and the counts say how many were replaced.
   ShortcutMap g;
   g.Bind("Ctrl+K", "link.insert");
   const ShortcutMap::ImportReport rep2 = g.Import(text, true);
-  d8test::Check(rep2.conflict_lines.empty() && rep2.bad_lines == std::vector<int>({7}) && rep2.replaced == 3 && rep2.bound == 2 && rep2.unchanged == 0 && g.CommandFor("Ctrl+K") == "link.insert" && g.CommandFor("F9") == "c.d", "importing with replacement: no conflicts, 3 replaced (lines 2, 5, 6), the last line for each chord wins (F9 is c.d, Ctrl+K is link.insert again)");
+  d8test::Check(rep2.conflict_lines.empty() && rep2.bad_lines == std::vector<int>({7}) && rep2.replaced == 3 && rep2.bound == 3 && rep2.unchanged == 0 && g.CommandFor("Shift+F3") == "no.blank" && g.CommandFor("Ctrl+K") == "link.insert" && g.CommandFor("F9") == "c.d", "importing with replacement: no conflicts, 3 replaced (lines 2, 5, 6), the last line for each chord wins (F9 is c.d, Ctrl+K is link.insert again)");
 }
 
 // The same chord in other spellings is the same binding; different chords are not. The oracle is the canonical spelling written out by hand for each pair.
