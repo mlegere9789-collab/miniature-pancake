@@ -366,6 +366,21 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
       }
     Chk(ok, "on a tilted plane of " + S(wgt) + " pixels width every pixel (edges included) reads red and blue from the scaled positions along both axes, held at the edge value beyond it");
   }
+  {  // a frame one pixel high: the y read position is held at the only row; a buffer that does not fit the frame is returned as it is
+    std::vector<Rgb3> row(12);
+    for (int x = 0; x < 12; ++x) row[x] = {x + 0.5, 1.0, 2.0 * (x + 0.5)};
+    const std::vector<Rgb3> ab = os::ApplyChromaticAberration(row, 12, 1, 0.05);
+    bool ok = ab.size() == 12;
+    for (int x = 0; x < 12 && ok; ++x) {
+      const double rx = std::min(std::max(6.0 + (x + 0.5 - 6.0) / 1.05, 0.5), 11.5), bx = std::min(std::max(6.0 + (x + 0.5 - 6.0) / 0.95, 0.5), 11.5);
+      ok = Near(ab[x].r, rx, 1e-9) && Near(ab[x].b, 2.0 * bx, 1e-9) && ab[x].g == 1.0;
+    }
+    Chk(ok, "a frame one pixel high reads red and blue along x (held at the edge value beyond the first and last centre)");
+    const std::vector<Rgb3> mis = os::ApplyChromaticAberration(row, 12, 2, 0.05);
+    bool same = mis.size() == 12;
+    for (int x = 0; x < 12 && same; ++x) same = mis[x].r == row[x].r && mis[x].b == row[x].b;
+    Chk(same, "a buffer that does not fit the frame is returned as it is");
+  }
   {
     const os::ChromaSource hi = os::ChromaticAberrationSource(2, 1, 8, 6, 0.5), cap = os::ChromaticAberrationSource(2, 1, 8, 6, 0.2), lo = os::ChromaticAberrationSource(2, 1, 8, 6, -0.9), capLo = os::ChromaticAberrationSource(2, 1, 8, 6, -0.2), nan = os::ChromaticAberrationSource(2, 1, 8, 6, std::nan(""));
     Chk(hi.rx == cap.rx && hi.ry == cap.ry && hi.bx == cap.bx && hi.by == cap.by && lo.rx == capLo.rx && lo.by == capLo.by && Near(cap.rx, 4.0 + (2.5 - 4.0) / 1.2, 1e-12) && Near(capLo.rx, 4.0 + (2.5 - 4.0) / 0.8, 1e-12), "the aberration strength is limited to -0.2 .. 0.2");
