@@ -1,0 +1,76 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0538",
+ "tests": [
+  "extra::Sq23ScriptLisp0538StrEqual"
+ ],
+ "group_run": "grp_str.json (tests extra::Sq23ScriptLisp0357VlStringElt,extra::Sq23ScriptLisp0359VlStringMismatch,extra::Sq23ScriptLisp0364VlStringTranslate,extra::Sq23ScriptLisp0366VlSymbolName,extra::Sq23ScriptLisp0538StrEqual,extra::Sq23ScriptLisp0320VlDocSet,extra::Sq23ScriptLisp0546KeyState, lines ['Lisp.cpp:3696-3741,3757-3772,1516-1522'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3757,
+   3762
+  ]
+ ],
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3759,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "mutated": "      if (a.size() < 2 && a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "build_seconds": 94.96,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.12,
+   "seconds": 95.11
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3760,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      const bool match_case = a.size() == 3 && !IsNil(a[2]);",
+   "mutated": "      const bool match_case = a.size() != 3 && !IsNil(a[2]);",
+   "build_seconds": 88.4,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.12,
+   "seconds": 88.55
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3761,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "mutated": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[0].s));",
+   "build_seconds": 86.95,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"abc\" \"abd\") -> nil   [got T (type 1)]",
+   "test_seconds": 0.18,
+   "seconds": 87.17
+  }
+ ]
+}
