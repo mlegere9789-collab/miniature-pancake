@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d1",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "seam input not optional",
+  "first": "FAILED: Dash Pattern: Curve and Pattern are required, Seam is optional, the output is Dashes"
+ },
+ {
+  "id": "d2",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "seam read although none is given",
+  "first": "FAILED: seam at the corner (4,0) [solved]: the four dashes start and end where they should (got 4 dashes, error '')"
+ },
+ {
+  "id": "d3",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "no sub-branch for several curves",
+  "first": "FAILED: Dash Pattern on two branches [solved]: three branches (got {0}:3 {1}:2 )"
+ },
+ {
+  "id": "d4",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "a sub-branch for every curve",
+  "first": "FAILED: Dash Pattern on two branches [solved]: {1} keeps its path and holds the 2 dashes of the lone curve (got {0;0}:2 {0;1}:1 {1;0}:2 )"
+ },
+ {
+  "id": "d5",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "a sub-branch for a lone curve",
+  "first": "FAILED: Dash Pattern on two branches [solved]: {1} keeps its path and holds the 2 dashes of the lone curve (got {0;0}:2 {0;1}:1 {1;0}:2 )"
+ },
+ {
+  "id": "d6",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "seam on a closed curve refused",
+  "first": "FAILED: seam at the corner (4,0) [solved]: the four dashes start and end where they should (got 0 dashes, error 'Dash Pattern: a seam needs a closed curve')"
+ },
+ {
+  "id": "d7",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "seam at the domain start refused",
+  "first": "FAILED: seam at the start of the domain [solved]: the four dashes start and end where they should (got 0 dashes, error 'Dash Pattern: the seam is outside the domain of the curve')"
+ },
+ {
+  "id": "d8",
+  "row": "D8-GH-CURVE-0037",
+  "result": "killed",
+  "desc": "seam not moved",
+  "first": "FAILED: seam at the corner (4,0) [solved]: the four dashes start and end where they should (got 0 dashes, error 'Dash Pattern: the seam of the curve could not be moved')"
+ }
+]
