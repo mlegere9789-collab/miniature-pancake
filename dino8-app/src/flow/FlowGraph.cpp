@@ -1,5 +1,6 @@
 #include "flow/FlowGraph.h"
 
+#include <cmath>
 #include <algorithm>
 #include <cctype>
 #include <chrono>
@@ -783,6 +784,15 @@ bool Graph::FromJson(const std::string& text, std::string& error, bool merge, fl
     const std::string type = jn["type"].AsString();
     Node* n = Add(type, static_cast<float>(jn["x"].number) + dx, static_cast<float>(jn["y"].number) + dy);
     if (!n) { error = "unknown node type: " + type; continue; }
+    // A graph that is loaded (an undo step, a saved document) keeps its node numbers, gaps from deleted nodes included, so that an undo step restores the document
+    // exactly; pasted nodes (merge) get fresh numbers. A missing, fractional, huge or already used number falls back to the next free one.
+    if (!merge) {
+      const double want = jn["id"].number;
+      if (want >= 1.0 && want < 4.0e9 && std::floor(want) == want && !Find(static_cast<NodeId>(want))) {
+        n->id = static_cast<NodeId>(want);
+        next_id_ = std::max(next_id_, n->id + 1);
+      }
+    }
     remap[static_cast<std::uint64_t>(jn["id"].number)] = n->id;
     n->enabled = jn["enabled"].type != json::Value::Type::Bool || jn["enabled"].boolean;
     n->preview = jn["preview"].type != json::Value::Type::Bool || jn["preview"].boolean;
