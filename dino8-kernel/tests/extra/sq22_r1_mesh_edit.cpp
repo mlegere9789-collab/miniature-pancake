@@ -11,6 +11,7 @@
 // (C) Shortest paths on a lattice of 4 x 3 quads with spacing h: along edges only the corner-to-corner path takes 7 steps of length 7h; with face stepping 3 diagonals and
 //     one step along x, 3 sqrt(2) h + h, and a vertex index equal to the vertex count or below zero is refused as `from` and as `to`.
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
@@ -207,4 +208,48 @@ D8_EXTRA_TEST(Sq22R1ShortestPathOnAFineLatticeAndWithOutOfRangeVertices) {
   // Two disjoint squares have no path between them, in either function.
   const Mesh two = BuildR1({{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {5, 0, 0}, {6, 0, 0}, {6, 1, 0}, {5, 1, 0}}, {{0, 1, 2, 3}, {4, 5, 6, 7}});
   d8test::Check(ShortestEdgePath(two, 0, 5, false).empty() && ShortestVertexPathAcrossFaces(two, 0, 5, true).empty(), "vertices of two disjoint squares have no path");
+}
+
+D8_EXTRA_TEST(Sq22R1FlatLinkedFacesRefuseAnAngleThatIsNegativeOrNotFinite) {
+  using dino8::kernel::FlatLinkedFaces;
+  using dino8::kernel::FlatLinkedFacesFrom;
+  using dino8::kernel::FlatReference;
+  // The limit is an angle between 0 and 180 degrees: a negative or a non-finite one names no limit and is refused by every entry point (NaN, +inf, -inf and -0.5 are each
+  // refused on their own, so a guard that asks for both conditions at once does not pass).
+  const Mesh pair = BuildR1({{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, -1, 0}}, {{0, 1, 2}, {1, 0, 3}});
+  const double bad[] = {-0.5, -1e-9, std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity(), -std::numeric_limits<double>::infinity()};
+  for (double a : bad) {
+    d8test::Check(ThrowsInvalid([&] { FlatLinkedFaces(pair, 0, a); }), "FlatLinkedFaces refuses a negative or non-finite angle");
+    d8test::Check(ThrowsInvalid([&] { FlatLinkedFacesFrom(pair, 0, a, FlatReference::Seed); }), "the seed reference refuses a negative or non-finite angle");
+    d8test::Check(ThrowsInvalid([&] { FlatLinkedFacesFrom(pair, 0, a, FlatReference::Neighbour); }), "the neighbour reference refuses a negative or non-finite angle");
+  }
+  d8test::Check(!ThrowsInvalid([&] { FlatLinkedFaces(pair, 0, 0.0); }) && FlatLinkedFaces(pair, 0, 0.0) == std::vector<int>({0, 1}), "an angle of exactly 0 is a limit: the two coplanar triangles are linked");
+}
+
+D8_EXTRA_TEST(Sq22R1ShortestPathHopCountsOnABandOfQuadsAndOnASingleQuad) {
+  using dino8::kernel::ShortestEdgePath;
+  using dino8::kernel::ShortestVertexPathAcrossFaces;
+  // A single unit quad 0 1 2 3: vertices 0 and 3 are joined by the last edge of the face (3 -> 0), so the edge path is the one step {0, 3}, 1 hop and length 1 (and not the three
+  // steps round the other way).
+  const Mesh quad = BuildR1({{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}, {{0, 1, 2, 3}});
+  d8test::Check(ShortestEdgePath(quad, 0, 3, false) == std::vector<int>({0, 3}) && ShortestEdgePath(quad, 0, 3, true) == std::vector<int>({0, 3}) && ShortestEdgePath(quad, 3, 0, false) == std::vector<int>({3, 0}),
+                "on one quad the last edge joins vertices 0 and 3 in a single step");
+  d8test::Check(ShortestVertexPathAcrossFaces(quad, 1, 3, true) == std::vector<int>({1, 3}) && ShortestVertexPathAcrossFaces(quad, 0, 2, false) == std::vector<int>({0, 2}), "face stepping crosses a quad's diagonal in one step");
+  // A closed band of 8 quads: outer ring 0..7 on a circle of radius 3 in z = 0, inner ring 8..15 above it at z = 1, faces (i, i+1, 8+i+1, 8+i) with indices mod 8. Going round the
+  // ring the way that is shorter is the only shortest way: from 0 to 5 that is 0 7 6 5 (3 hops of one chord 2 R sin(pi/8) each, the 5-hop way round the other side is longer).
+  const double pi = kPiR1;
+  std::vector<V3> v;
+  for (int level = 0; level < 2; ++level)
+    for (int i = 0; i < 8; ++i) v.push_back({3.0 * std::cos(i * pi / 4.0), 3.0 * std::sin(i * pi / 4.0), static_cast<double>(level)});
+  std::vector<std::vector<int>> faces;
+  for (int i = 0; i < 8; ++i) faces.push_back({i, (i + 1) % 8, 8 + (i + 1) % 8, 8 + i});
+  const Mesh band = BuildR1(v, faces);
+  const std::vector<int> expected = {0, 7, 6, 5};
+  d8test::Check(ShortestEdgePath(band, 0, 5, true) == expected, "by hop count the edge path round the short side of a ring of quads takes 3 steps");
+  d8test::Check(ShortestEdgePath(band, 0, 5, false) == expected, "by distance the edge path round the short side of a ring of quads is the 3 chords 0 7 6 5");
+  d8test::Check(ShortestEdgePath(band, 5, 0, true) == std::vector<int>({5, 6, 7, 0}), "the reverse path is the same chain");
+  const std::vector<int> stepping = ShortestVertexPathAcrossFaces(band, 0, 5, true);
+  d8test::Check(stepping.size() == 4 && stepping.front() == 0 && stepping.back() == 5, "by hop count the face-stepping path takes 3 steps (a quad spans two neighbours of the ring)");
+  const std::vector<int> opposite = ShortestVertexPathAcrossFaces(band, 0, 4, true);
+  d8test::Check(opposite.size() == 5 && opposite.front() == 0 && opposite.back() == 4, "to the vertex opposite on the ring face stepping needs 4 steps, whichever side is taken");
 }
