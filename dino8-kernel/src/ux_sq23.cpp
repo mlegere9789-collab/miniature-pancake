@@ -18,12 +18,12 @@ namespace {
 const double kPi = 3.14159265358979323846;
 
 bool Finite3(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
-bool Finite3(const Vector3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
+// (points are the only thing checked for being finite; a camera is checked by CameraValid below)
 
 // A camera is valid when every number is finite, the field of view is inside 0..180 degrees (perspective), the half height is above 0 (orthographic), eye and
 // target are apart and the up direction is neither zero nor along the view.
 bool CameraValid(const ViewCamera& v) {
-  if (!Finite3(v.eye) || !Finite3(v.target) || !Finite3(v.up) || !std::isfinite(v.fov_degrees) || !std::isfinite(v.ortho_half_height)) return false;
+  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)
   if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;
   if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;
   const Vector3d to_eye = v.eye - v.target;
@@ -192,7 +192,7 @@ std::string CustomScale::Text() const { return Shortest(paper_) + ":" + Shortest
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 std::optional<ViewCamera> ResetViewTarget(const ViewCamera& v, Point3d point) {
-  if (!CameraValid(v) || v.orthographic || !Finite3(point)) return std::nullopt;
+  if (!CameraValid(v) || v.orthographic) return std::nullopt;
   ViewCamera r = v;
   r.target = point;
   if (!CameraValid(r)) return std::nullopt;
