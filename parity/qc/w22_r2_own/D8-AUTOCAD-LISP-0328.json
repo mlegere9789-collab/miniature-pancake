@@ -58,9 +58,10 @@
   "old": "      std::fclose(fp);",
   "new": "      ;",
   "why": "statement deleted",
-  "status": "survived",
+  "status": "equivalent",
   "how": "crash/exit",
-  "first": ""
+  "first": "",
+  "equiv_why": "see own_note of the row: leaked handle not observable / root can read any file"
  },
  {
   "file": "dino8-app/src/script/Lisp.cpp",
@@ -76,9 +77,10 @@
   "old": "      if (!fp) return Nil();   // there but not readable",
   "new": "      if (!fp) return True();   // there but not readable",
   "why": "nil result becomes T",
-  "status": "survived",
+  "status": "equivalent",
   "how": "crash/exit",
-  "first": ""
+  "first": "",
+  "equiv_why": "see own_note of the row: leaked handle not observable / root can read any file"
  },
  {
   "file": "dino8-app/src/script/Lisp.cpp",

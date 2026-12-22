@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"read-line\", a, 1, 1);",
+  "new": "      NeedArgs(\"read-line\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"read-line\", a, 1, 1);",
+  "new": "      NeedArgs(\"read-line\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (read-line g g) -> an error   [got \"one\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-line\");",
+  "new": "      if (!(a[0].t != Value::T::File || !in.files_.count(a[0].i))) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-line\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_s"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-line\");",
+  "new": "      if (a[0].t == Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-line\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_s"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        if (c == '\\n') { ended = true; break; }",
+  "new": "        if (c != '\\n') { ended = true; break; }",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got (\"\" \"\" \"\" \"\\n\") (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!any) return Nil();",
+  "new": "      if (!any) return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got (\"one\" \"two\" T T) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!f.readable) Fail(\"bad argument: the file is not open for reading in read-line\");",
+  "new": "      if (!(!f.readable)) Fail(\"bad argument: the file is not open for reading in read-line\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got error: bad argument: the file is not open for reading in read-line]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      while ((c = std::fgetc(f.fp)) != EOF) {",
+  "new": "      while ((c = std::fgetc(f.fp)) == EOF) {",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "timeout",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (ended && !line.empty() && line.back() == '\\r') line.pop_back();   // CR LF ends a line; a CR on its own is text",
+  "new": "      if (ended && !line.empty() && line.back() != '\\r') line.pop_back();   // CR LF ends a line; a CR on its own is text",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got (\"on\" \"tw\" nil nil) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        if (c == '\\n') { ended = true; break; }",
+  "new": "        if (!(c == '\\n')) { ended = true; break; }",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got (\"\" \"\" \"\" \"\\n\") (type 6)]"
+ }
+]
