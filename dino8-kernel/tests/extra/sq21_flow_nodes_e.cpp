@@ -33,7 +33,7 @@ bool Set(Rig& r, const std::string& what, int mode, std::string* err = nullptr) 
 // Clauses: on the tree {0;0}: [1,2,3], {0;1}: [4,5], {0;2}: [6] fed to Merge 3: (1) no modifier gives the tree unchanged; Reverse turns the items of every branch back to front and leaves the branch order: {0;0}: [3,2,1], {0;1}: [5,4], {0;2}: [6]; Flatten gives one branch {0}: [1,2,3,4,5,6];
 // Graft gives every item its own branch with the item index added to the path: {0;0;0}: [1], {0;0;1}: [2], {0;0;2}: [3], {0;1;0}: [4], {0;1;1}: [5], {0;2;0}: [6]; Simplify removes the leading path indices every branch shares (here the leading 0): {0}: [1,2,3], {1}: [4,5], {2}: [6]; (2) the modifiers apply in the order
 // Reverse, then Flatten or Graft, then Simplify: Reverse + Flatten gives {0}: [3,2,1,5,4,6] (flattening first would give 6,5,4,3,2,1); Reverse + Graft gives {0;0;0}: [3], {0;0;1}: [2], {0;0;2}: [1], {0;1;0}: [5], {0;1;1}: [4], {0;2;0}: [6]; Graft + Simplify gives {0;0}: [1], {0;1}: [2], {0;2}: [3], {1;0}: [4], {1;1}: [5], {2;0}: [6]
-// (simplifying first and grafting after would give {0;0}, {1;0}, {2;0}...); Flatten + Simplify gives {0}: [1,...,6]; Reverse + Graft + Simplify gives {0;0}: [3], {0;1}: [2], {0;2}: [1], {1;0}: [5], {1;1}: [4], {2;0}: [6]; Reverse + Flatten + Simplify gives {0}: [3,2,1,5,4,6]; (3) Simplify takes off every shared leading index: {2;5;0}: [1], {2;5;1}: [2] gives
+// (here either order gives this tree; the single branch {0;0}: [1,2,3] tells the order: Graft + Simplify gives {0}: [1], {1}: [2], {2}: [3] since grafting makes {0;0;0}, {0;0;1}, {0;0;2} whose shared {0;0} is then taken off, while simplifying first would leave {0;0}, {0;1}, {0;2}); Flatten + Simplify gives {0}: [1,...,6]; Reverse + Graft + Simplify gives {0;0}: [3], {0;1}: [2], {0;2}: [1], {1;0}: [5], {1;1}: [4], {2;0}: [6]; Reverse + Flatten + Simplify gives {0}: [3,2,1,5,4,6]; (3) Simplify takes off every shared leading index: {2;5;0}: [1], {2;5;1}: [2] gives
 // {0}: [1], {1}: [2]; and a single branch {3;4}: [7,8] gives {0}: [7,8]; (4) a modifier is set by name without regard to case, mode 1 switches it on, 0 off and 2 toggles: Reverse on, off, toggled twice; (5) Flatten and Graft exclude each other: switching Graft on while Flatten is on turns Flatten off and the other way round; switching one off leaves the
 // other alone; (6) the letters of the set modifiers read R, F, G, S in that order ("RS" for Reverse and Simplify, "RFS", "RGS"); (7) an unknown modifier name, an unknown node and an input that does not exist are refused (false, a message) and change nothing; (8) the settings are saved with the input in the .dflow text and are there again after loading, with the same result
 // when solved; (9) changing a modifier changes the next solve without the graph being marked dirty by hand.
@@ -64,6 +64,21 @@ D8_EXTRA_TEST(Sq21FlowPortModifiersApplyInOrderAndAreSaved) {
       Chk(Dump(x.Out(0)) == w.want, what + ": the tree is " + w.want + " (got " + Dump(x.Out(0)) + ")");
       Chk(PortModifierLetters(x.node->inputs[0]) == w.mods, what + ": the letters of the set modifiers read " + w.mods + " (got " + PortModifierLetters(x.node->inputs[0]) + ")");
     });
+  }
+  {
+    // the order of Graft and Simplify: graft first, then simplify
+    Rig r("Merge 3");
+    Tree one;
+    one.Add(N(1), {0, 0}); one.Add(N(2), {0, 0}); one.Add(N(3), {0, 0});
+    r.Feed(0, one);
+    Set(r, "Graft", 1);
+    Set(r, "Simplify", 1);
+    BothWays(r, "Graft and Simplify on a single branch", [&](Rig& x, const std::string& what) { Chk(Dump(x.Out(0)) == "{0}[1];{1}[2];{2}[3]", what + ": {0;0}: [1,2,3] gives {0}: [1], {1}: [2], {2}: [3] (got " + Dump(x.Out(0)) + ")"); });
+    Rig f("Merge 3");
+    f.Feed(0, one);
+    Set(f, "Graft", 1);
+    f.Solve();
+    Chk(Dump(f.Out(0)) == "{0;0;0}[1];{0;0;1}[2];{0;0;2}[3]", "Graft alone on it gives {0;0;0}, {0;0;1}, {0;0;2} (got " + Dump(f.Out(0)) + ")");
   }
   {
     Rig r("Merge 3");
