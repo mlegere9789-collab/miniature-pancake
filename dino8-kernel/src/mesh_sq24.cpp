@@ -596,10 +596,9 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
   };
   for (const int f : faces) {
     if (f < 0 || f >= fcount) throw std::out_of_range("no such face");
-    const std::vector<int>& c = mesh.faces[f];
-    for (size_t i = 1; i < c.size(); ++i) {
-      const int a = find(c[0]);
-      const int b = find(c[i]);
+    for (const int v : mesh.faces[f]) {
+      const int a = find(mesh.faces[f][0]);
+      const int b = find(v);
       parent[std::max(a, b)] = std::min(a, b);
     }
   }
@@ -611,9 +610,10 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
     ++count[r];
   }
   FaceMesh work;
-  work.vertices = mesh.vertices;
+  work.vertices.resize(mesh.vertices.size());
   for (size_t v = 0; v < mesh.vertices.size(); ++v) {
-    if (find(static_cast<int>(v)) == static_cast<int>(v)) work.vertices[v] = Point3d(sum[v].x / count[v], sum[v].y / count[v], sum[v].z / count[v]);
+    const int r = find(static_cast<int>(v));  // every vertex takes the mean of its group (only the lowest id of a group is used by the faces below)
+    work.vertices[v] = Point3d(sum[r].x / count[r], sum[r].y / count[r], sum[r].z / count[r]);
   }
   for (int f = 0; f < fcount; ++f) {
     std::vector<int> g;
@@ -621,7 +621,7 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
       const int r = find(v);
       if (g.empty() || g.back() != r) g.push_back(r);
     }
-    while (g.size() > 1 && g.front() == g.back()) g.pop_back();
+    while (!g.empty() && g.front() == g.back()) g.pop_back();
     if (g.size() < 3) continue;
     if (std::set<int>(g.begin(), g.end()).size() != g.size()) continue;
     work.faces.push_back(g);
