@@ -159,3 +159,16 @@ D8_EXTRA_TEST(Sq25R1WholeLifePerAreaValuesDivideByAnyPositiveFloorAreaAndAreZero
   const WholeLife c = WholeLifeCarbon(-300, 800, 2);
   d8test::Check(Near(c.total, 500, 1e-12) && Near(c.embodiedPerM2, -150, 1e-12) && Near(c.operationalPerM2, 400, 1e-12) && Near(c.totalPerM2, 250, 1e-12), "a negative embodied value is carried: total 500, per m2 -150, 400, 250");
 }
+
+D8_EXTRA_TEST(Sq25R1WholeLifeFiguresHoldToOneNanoKilogram) {
+  // The row states the whole-life figures to an absolute error of 1e-9: embodied 297664 (the items above), operational 117500 (100000 kWh a year for 2026..2035 at a grid
+  // factor falling linearly from 0.20 in 2025 to 0.05 in 2035: the ten factors 0.185, 0.17, ..., 0.05 add up to 1.175), total 415164, and on 2500 m2: 119.0656, 47 and 166.0656.
+  GridFactors g;
+  g.SetRegion("UK", {{2025, 0.20}, {2035, 0.05}});
+  const CarbonBreakdown e = EmbodiedCarbon(Db(), "global", Items());
+  const double op = OperationalCarbon(g, "UK", 100000, 2026, 10);
+  const WholeLife w = WholeLifeCarbon(e.total, op, 2500);
+  d8test::Check(Near(w.embodied, 297664, 1e-9) && Near(w.operational, 117500, 1e-9) && Near(w.total, 415164, 1e-9), "embodied 297664, operational 117500 and total 415164 to 1e-9");
+  d8test::Check(Near(w.embodiedPerM2, 119.0656, 1e-9) && Near(w.operationalPerM2, 47.0, 1e-9) && Near(w.totalPerM2, 166.0656, 1e-9), "per m2: 119.0656, 47 and 166.0656 to 1e-9");
+  d8test::Check(Near(e.total, 297664, 1e-9) && Near(op, 117500, 1e-9), "the pieces: the breakdown total 297664 and the operational sum 117500 to 1e-9");
+}
