@@ -170,6 +170,22 @@ D8_EXTRA_TEST(Sq24SunlightExposureAnnualDefaults) {
   d8test::Check(Near(AnnualSunlightExposure(lux, occ, area, 1000.1, 250), 100.0 * 16.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 5000.0, 250), 100.0 * 16.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 5000.1, 250), 0.0), "ASE: 1000.1 lux leaves only sensor E (16 of 127), 5000 lux too (the night hours do not count), 5000.1 lux none");
 }
 
+
+// Small total areas and the messages of the daylight refusals (areas below 1 are real: square metres of a test cell).
+D8_EXTRA_TEST(Sq24DaylightSmallAreasAndMessages) {
+  const std::vector<int> occ = {1, 1, 1};
+  d8test::Check(Near(AnnualSunlightExposure({{1500, 1500, 1500}, {0, 0, 0}}, occ, {0.25, 0.25}, 1000.0, 2), 50.0) && Near(SpatialDaylightAutonomy({100, 0}, {0.25, 0.75}, 50.0), 25.0) && Near(SpatialGlareAutonomy({{0.1}, {0.9}}, {0.1, 0.3}, 0), 25.0), "areas below 1: ASE 50 percent of 0.5 m2, spatial DA 25 percent, spatial glare 25 percent");
+  const std::vector<double> a = {1, 2, 3};
+  const DaylightMetrics none = ComputeDaylightMetrics({a}, {0, 0, 0}, 300.0, 100.0, 2000.0);
+  const DaylightMetrics shortseries = ComputeDaylightMetrics({a, {1, 2}}, occ, 300.0, 100.0, 2000.0);
+  const DaylightMetrics bad_da = ComputeDaylightMetrics({a}, occ, 0.0, 100.0, 2000.0);
+  const DaylightMetrics bad_udi = ComputeDaylightMetrics({a}, occ, 300.0, 2000.0, 100.0);
+  d8test::Check(!none.ok && none.error.find("occupied") != std::string::npos && !shortseries.ok && shortseries.error.find("length") != std::string::npos && !bad_da.ok && bad_da.error.find("threshold") != std::string::npos && !bad_udi.ok && bad_udi.error.find("UDI") != std::string::npos, "daylight: each refusal carries its own message (occupied hour, length, DA threshold, UDI order)");
+  d8test::Check(none.da.empty() && shortseries.da.empty() && none.occupied_hours == 0, "daylight: a refused run returns no values");
+  const DaylightMetrics ok = ComputeDaylightMetrics({a}, occ, 300.0, 100.0, 2000.0);
+  d8test::Check(ok.ok && ok.error.empty() && ok.da.size() == 1 && Near(ok.da[0], 0.0) && Near(ok.udi_low[0], 100.0), "daylight: a valid run has no message");
+}
+
 // D8-GH-HONEYBEE-5382. DGP of one sensor over 4 occupied hours 0.2, 0.4, 0.41, 0.5: glare occurs above the threshold, so 0.4 is still without glare: 2/4 = 50 percent;
 // threshold 0.45: 3/4 = 75; threshold 0.1: 0. With the schedule 1 1 0 1 the third hour drops: 0.2, 0.4, 0.5 -> 2/3. Spatial at hour 1: sensors with 0.3, 0.4, 0.5
 // and areas 2, 3, 5: the first two are without glare: 5/10 = 50 percent; at hour 0 (0.1, 0.45, 0.2): areas 2 + 5 -> 7/10 = 70.

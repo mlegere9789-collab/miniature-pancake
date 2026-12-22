@@ -187,7 +187,7 @@ D8_EXTRA_TEST(Sq24SectionHoleContainmentProbes) {
   const SecPt out2 = {mid.x + 1e-3 * nrm.x, mid.y + 1e-3 * nrm.y};
   d8test::Check(!ComputePolygonSection(sq, {{out1, centre, {centre.x + 0.5, centre.y + 0.2}}}).valid && !ComputePolygonSection(sq, {{out2, centre, {centre.x + 0.5, centre.y + 0.2}}}).valid, "section: a hole vertex 1e-6 or 1e-3 outside the turned edge is refused");
   // messages of the refusals
-  d8test::Check(ComputePolygonSection({{0, 0}, {1, 0}}, {}).error.find("three") != std::string::npos && ComputePolygonSection({{0, 0}, {1, 0}, {0, 0}}, {}).error.find("three") != std::string::npos, "section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices");
+  d8test::Check(ComputePolygonSection({{0, 0}, {1, 0}}, {}).error.find("three") != std::string::npos && ComputePolygonSection({{0, 0}, {1, 0}, {0, 0}}, {}).error.find("zero area") != std::string::npos && ComputePolygonSection({{0, 0}, {1, 0}, {0, 0}}, {}).valid == false, "section: a loop with two distinct vertices is refused with a message about three vertices (two written) or zero area (closed form, three written)");
   d8test::Check(ComputePolygonSection({{0, 0}, {1, 1}, {2, 2}}, {}).error.find("zero area") != std::string::npos, "section: a collinear outer loop is refused as having zero area");
   d8test::Check(ComputePolygonSection(Rect(0, 0, 200, 200), {{{50, 50}, {60, 60}}}).error.find("three") != std::string::npos && ComputePolygonSection(Rect(0, 0, 200, 200), {{{50, 50}, {60, 60}, {70, 70}}}).error.find("zero area") != std::string::npos && ComputePolygonSection(Rect(0, 0, 200, 200), {Rect(0, 0, 200, 200)}).error.find("all the material") != std::string::npos, "section: the hole refusals say why (three vertices, zero area, all the material)");
   // a very small section in metres (0.1 x 0.2): the isotropy test scales with the moments, so a square section of 0.1 m is isotropic and a 0.1 x 0.2 one is not
@@ -225,5 +225,17 @@ D8_EXTRA_TEST(Sq24SectionAreasBelowOne) {
   d8test::Check(b.valid && Rel(b.area, 3.75) && Rel(b.ix, a.ix), "section: the same hole written clockwise removes the same area");
   const PolygonSectionProps c = ComputePolygonSection(Reversed(Rect(0, 0, 0.5, 0.5)), {});
   d8test::Check(c.valid && Rel(c.area, 0.25) && Rel(c.cx, 0.25) && Rel(c.ix, 0.5 * 0.5 * 0.5 * 0.5 / 12.0), "section: a clockwise 0.5 x 0.5 outline has area 0.25");
+}
+
+// Tolerances at other scales. A section of size 0.01 (outline 0.01 x 0.01): the 'on the outline' tolerance scales with the outline (1e-14 here), so a hole vertex 1e-13 beyond the east edge is
+// refused, and one 1e-15 beyond is on it. A rectangle 1.0000000003 x 1 (relative difference of the moments 3e-10, between 1e-12 and 1e-9) is not isotropic: its major axis is y.
+D8_EXTRA_TEST(Sq24SectionToleranceScales) {
+  const std::vector<SecPt> small = Rect(0, 0, 0.01, 0.01);
+  auto accepts = [&](double dx) { return ComputePolygonSection(small, {{{0.01 + dx, 0.005}, {0.002, 0.002}, {0.003, 0.004}}}).valid; };
+  d8test::Check(accepts(1e-15) && accepts(0.0) && !accepts(1e-13) && !accepts(1e-11), "section: on a 0.01 outline a vertex 1e-15 beyond the edge is on it, 1e-13 and 1e-11 beyond are outside");
+  const PolygonSectionProps r = ComputePolygonSection(Rect(0, 0, 1.0000000003, 1.0), {});
+  d8test::Check(r.valid && Near(r.angle_deg, 90.0, 1e-3) && r.i_major > r.i_minor, "section: a relative difference of 3e-10 between the moments is real anisotropy (major axis y)");
+  const PolygonSectionProps q = ComputePolygonSection(Rect(0, 0, 1.0 + 1e-14, 1.0), {});
+  d8test::Check(q.valid && q.angle_deg == 0.0, "section: a relative difference of 1e-14 is below the isotropy tolerance (angle 0)");
 }
 }  // namespace

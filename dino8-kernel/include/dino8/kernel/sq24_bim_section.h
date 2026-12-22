@@ -23,8 +23,8 @@ struct PolygonSectionProps {
                                    // in (-90, 90]; 0 when the section has no preferred direction (Ix == Iy and Ixy == 0)
 };
 
-// A loop may repeat its first vertex at the end (the closing vertex is dropped) and may run either way round. Refused: fewer than three
-// distinct vertices, a loop of zero area, a hole with a vertex strictly outside the outer loop, and holes that remove all the material
+// A loop may repeat its first vertex at the end (the extra edge has no length and changes nothing) and may run either way round. Refused: fewer
+// than three vertices, a loop of zero area, a hole with a vertex strictly outside the outer loop, and holes that remove all the material
 // (net area not positive).
 PolygonSectionProps ComputePolygonSection(const std::vector<SecPt>& outer, const std::vector<std::vector<SecPt>>& holes);
 
