@@ -103,6 +103,16 @@ D8_EXTRA_TEST(Sq22R3BoxRectangleRefusesAPolygonWithNoArea) {
     Chk(r.node->error == "Box Rectangle needs a height other than 0" && r.Out(0).ItemCount() == 0, "a zero height is refused with its own message (error '" + r.node->error + "')");
   }
   {
+    // a planar figure-eight (the corners (0,0) (1,1) (1,0) (0,1)): the two loops have equal and opposite signed areas, so the area vector is 0 although the corners are not collinear:
+    // the signed area is the sum of (a.x - b.x)(a.y + b.y) over the edges = (0-1)(0+1) + (1-1)(1+0) + (1-0)(0+1) + (0-0)(1+0) = -1 + 0 + 1 + 0 = 0
+    std::vector<Point3d> eight = {Point3d(0, 0, 0), Point3d(1, 1, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
+    Rig r("Box Rectangle");
+    r.Feed(0, L({Value::Curve(bl::PolyCurve(eight, true))}));
+    r.Set(1, N(2.0));
+    r.Solve();
+    Chk(r.node->error == "Box Rectangle needs a closed planar curve" && r.Out(0).ItemCount() == 0, "a figure-eight with no net area has no side to push: refused as not a closed planar curve (error '" + r.node->error + "')");
+  }
+  {
     // a polygon with area does come out as a box: the unit square, height 2 -> volume 2 (the control of the refusals above)
     std::vector<Point3d> sq = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
     Rig r("Box Rectangle");
