@@ -1,0 +1,370 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowSimilarityByPercentage"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow.cpp:28-29,355-371"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp"
+ ],
+ "commit": "8339dcef40593172fdbf674dd9e39627c871d40d",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 43,
+ "baseline": {
+  "extra::Sq26FlowSimilarityByPercentage": {
+   "seconds": 0.03,
+   "checks_ok": 65,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowSimilarityByPercentage"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 8,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 363,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 1, t = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 363,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 0, t = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 364,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got nan)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 364,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) && !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got 100)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 366,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 0.0;",
+   "mutated": "      const double diff = big > 0 ? -100.0 * std::fabs(a - b) / big : 0.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got -12.5)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 366,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 0.0;",
+   "mutated": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 0 vs 0 at 0 [solved]: similar true, difference 0 (got 1)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 367,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(diff <= t));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got 12.5)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 367,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(diff <= t));",
+   "mutated": "      c.Out(0, Value::Boolean(diff >= t));",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.4 [solved]: similar false, difference 12.5 (got 12.5)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 368,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(diff));",
+   "mutated": "      c.Out(-1, Value::Number(diff));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 368,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(diff));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got nan)",
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 184.5,
+  "per_mutant_wall": 18.4,
+  "per_mutant_worker_mean": 18.4,
+  "build_mean": 18.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 363,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 1, t = 0;",
+   "build_seconds": 15.64,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 15.75
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 363,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 0, t = 1;",
+   "build_seconds": 19.78,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 19.88
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 364,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "build_seconds": 18.27,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got nan)",
+   "test_seconds": 0.03,
+   "seconds": 18.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 364,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) && !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Threshold 0 or more\"); return; }",
+   "build_seconds": 18.97,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got 100)",
+   "test_seconds": 0.03,
+   "seconds": 19.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 366,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "original": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 0.0;",
+   "mutated": "      const double diff = big > 0 ? -100.0 * std::fabs(a - b) / big : 0.0;",
+   "build_seconds": 21.73,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got -12.5)",
+   "test_seconds": 0.04,
+   "seconds": 21.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 366,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 0.0;",
+   "mutated": "      const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 1.0;",
+   "build_seconds": 19.47,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 0 vs 0 at 0 [solved]: similar true, difference 0 (got 1)",
+   "test_seconds": 0.03,
+   "seconds": 19.54
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 367,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Boolean(diff <= t));",
+   "mutated": "      ;",
+   "build_seconds": 18.7,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got 12.5)",
+   "test_seconds": 0.03,
+   "seconds": 18.77
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 367,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "      c.Out(0, Value::Boolean(diff <= t));",
+   "mutated": "      c.Out(0, Value::Boolean(diff >= t));",
+   "build_seconds": 20.58,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.4 [solved]: similar false, difference 12.5 (got 12.5)",
+   "test_seconds": 0.05,
+   "seconds": 20.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 368,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Number(diff));",
+   "mutated": "      c.Out(-1, Value::Number(diff));",
+   "build_seconds": 15.09,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 15.14
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 368,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(1, Value::Number(diff));",
+   "mutated": "      ;",
+   "build_seconds": 15.4,
+   "killed_by": "extra::Sq26FlowSimilarityByPercentage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Similarity 8 vs 7 at 12.5 [solved]: similar true, difference 12.5 (got nan)",
+   "test_seconds": 0.04,
+   "seconds": 15.47
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "percentage of the smaller value", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "a non-finite A accepted", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "text for B accepted", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Difference as a fraction", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "boundary excluded", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "fraction instead of percentage", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "zero over zero", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default threshold 2", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "negative threshold accepted", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}
+{"row": "D8-GH-MATHS-0027", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "signed difference", "result": "killed", "killed_by": "extra::Sq26FlowSimilarityByPercentage"}

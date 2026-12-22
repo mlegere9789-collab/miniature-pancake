@@ -1,0 +1,9 @@
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowData.cpp", "note": "surfaces are not turned", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowData.cpp", "note": "solids are not turned", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowData.cpp", "note": "meshes are not turned", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "centre handled with the wrong sign", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "rotation matrix entry with the wrong sign", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "large angles turn about Z", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "turn in the wrong direction", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowData.cpp", "note": "solids with more than four vertices are not turned", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
+{"row": "D8-GH-SPLITB-1902", "file": "dino8-app/src/flow/FlowData.cpp", "note": "meshes with more than eight vertices are not turned", "result": "killed", "killed_by": "extra::Sq26FlowRotate3DTurnsSurfacesSolidsMeshes"}
