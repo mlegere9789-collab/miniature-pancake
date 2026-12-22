@@ -146,4 +146,70 @@ D8_EXTRA_TEST(Sq22R1IcoSphereReadsMissingInputsAsItsDefaults) {
   Chk(s2, "Subdivisions 2 with an unusable Radius: 42 vertices, 80 triangles, all on the unit sphere");
 }
 
+// Nodes left exactly as they are placed (no input typed, none wired) read the defaults of their input ports, which are the defaults named in each node's description: Ico Sphere Radius 1 and
+// Subdivisions 1; Mesh Circle Vertices 32, Radius 1, Fill Type 0; Curve Line Mode 0 (Points) with Start (0,0,0) and End (0,0,1).
+D8_EXTRA_TEST(Sq22R1UntouchedNodesReadTheDefaultsOfTheirPorts) {
+  {
+    Graph g;
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    Solve(g);
+    const Value m = Item(*ico, 0);
+    bool unit = m.mesh && m.mesh->VertexCount() == 12 && m.mesh->FaceCount() == 20;
+    for (int i = 0; unit && i < 12; ++i) {
+      const ON_3fPoint& p = m.mesh->raw().m_V[i];
+      unit = std::fabs(std::sqrt(double(p.x) * p.x + double(p.y) * p.y + double(p.z) * p.z) - 1.0) < 1e-6;
+    }
+    Chk(unit, "an untouched Ico Sphere is the unit icosahedron: 12 vertices on the unit sphere, 20 triangles");
+  }
+  {
+    Graph g;
+    Node* mc = g.Add("Mesh Circle", 0, 0);
+    Solve(g);
+    const Value m = Item(*mc, 0);
+    const dino8::flow::bl::MeshCounts k = m.mesh ? dino8::flow::bl::CountMesh(m.mesh->raw()) : dino8::flow::bl::MeshCounts{};
+    Chk(m.mesh && k.points == 32 && k.edges == 32 && k.faces == 0 && std::fabs(m.mesh->raw().m_V[0].x - 1.0) < 1e-6 && std::fabs(m.mesh->raw().m_V[8].y - 1.0) < 1e-5,
+        "an untouched Mesh Circle has 32 points of radius 1 from (1,0,0), 32 edges and no face");
+  }
+  {
+    Graph g;
+    Node* line = g.Add("Curve Line", 0, 0);
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*line, 0));
+    Chk(c.ok && c.pts.size() == 2 && Near(c.pts[0].x, 0) && Near(c.pts[0].y, 0) && Near(c.pts[0].z, 0) && Near(c.pts[1].x, 0) && Near(c.pts[1].y, 0) && Near(c.pts[1].z, 1),
+        "an untouched Curve Line runs from (0,0,0) to (0,0,1)");
+  }
+  {
+    // Direction mode with Direction and Length untouched: the default direction (0,0,1) and length 1 from the typed start (2,3,4) end at (2,3,5).
+    Graph g;
+    Node* line = g.Add("Curve Line", 0, 0);
+    Type(line, 0, I(1));
+    Type(line, 1, P(2, 3, 4));
+    Solve(g);
+    const PolyPts c = ReadPoly(Item(*line, 0));
+    Chk(c.ok && c.pts.size() == 2 && Near(c.pts[0].x, 2) && Near(c.pts[0].y, 3) && Near(c.pts[0].z, 4) && Near(c.pts[1].x, 2) && Near(c.pts[1].y, 3) && Near(c.pts[1].z, 5),
+        "an untouched Direction and Length in Direction mode are (0,0,1) and 1: the line from (2,3,4) ends at (2,3,5)");
+  }
+}
+
+// Subdivisions is limited to 1..7: below 1 reads as 1 (the icosahedron), above 7 reads as 7. With V = 10 * 4^(s-1) + 2 and F = 20 * 4^(s-1) (the closed forms of the description): s = 7 gives
+// 40962 vertices and 81920 triangles.
+D8_EXTRA_TEST(Sq22R1IcoSphereLimitsItsSubdivisionsToOneThroughSeven) {
+  for (long long sub : {0LL, -3LL, 1LL}) {
+    Graph g;
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    Type(ico, 1, I(sub));
+    Solve(g);
+    const Value m = Item(*ico, 0);
+    Chk(m.mesh && m.mesh->VertexCount() == 12 && m.mesh->FaceCount() == 20, "a Subdivisions of 1 or below gives the icosahedron: 12 vertices, 20 triangles");
+  }
+  for (long long sub : {7LL, 9LL, 100LL}) {
+    Graph g;
+    Node* ico = g.Add("Ico Sphere", 0, 0);
+    Type(ico, 1, I(sub));
+    Solve(g);
+    const Value m = Item(*ico, 0);
+    Chk(m.mesh && m.mesh->VertexCount() == 40962 && m.mesh->FaceCount() == 81920, "a Subdivisions of 7 or above gives 40962 vertices and 81920 triangles");
+  }
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
