@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <locale>
 #include <sstream>
 
 namespace dino8::kernel {
@@ -183,7 +184,7 @@ bool ParseOsmLength(const std::string& text, double& metres) {
   while (e > b && text[e - 1] == ' ') --e;
   std::string t = text.substr(b, e - b);
   double factor = 1.0;
-  if (t.size() >= 2 && t.compare(t.size() - 2, 2, "ft") == 0) {
+  if (t.size() >= 2 && t.substr(t.size() - 2) == "ft") {
     factor = 0.3048;
     t.erase(t.size() - 2);
   } else if (!t.empty() && t.back() == '\'') {
@@ -196,34 +197,31 @@ bool ParseOsmLength(const std::string& text, double& metres) {
   if (t.empty()) return false;
   std::istringstream in(t);
   in.imbue(std::locale::classic());
-  double v = 0;
+  double v{};
   in >> v;
-  if (in.fail()) return false;
+  const bool read = !in.fail();  // std::ws on a stream that already hit the end sets the fail bit, so look first
   in >> std::ws;
-  if (!in.eof() || !(v >= 0.0)) return false;
+  if (!read || !in.eof() || !(v >= 0.0)) return false;
   metres = v * factor;
   return true;
 }
 
 namespace {
 bool ParsePlain(const std::string& text, double& v) {
-  if (text.empty()) return false;
   std::istringstream in(text);
   in.imbue(std::locale::classic());
   in >> v;
-  if (in.fail()) return false;
+  const bool read = !in.fail();
   in >> std::ws;
-  return in.eof() && std::isfinite(v);
+  return read && in.eof() && std::isfinite(v);
 }
 // area of a ring after dropping a repeated closing corner; -1 for fewer than three distinct corners
 double RingArea(const std::vector<std::pair<double, double>>& ring) {
   std::vector<std::pair<double, double>> p = ring;
-  if (p.size() > 1 && p.front() == p.back()) p.pop_back();
-  for (size_t i = 0; i < p.size(); ++i) {
-    for (size_t j = i + 1; j < p.size(); ++j) {
-      if (p[i] == p[j]) return -1.0;
-    }
-  }
+  if (p.size() >= 4 && p.front() == p.back()) p.pop_back();
+  std::vector<std::pair<double, double>> sorted = p;
+  std::sort(sorted.begin(), sorted.end());
+  if (std::adjacent_find(sorted.begin(), sorted.end()) != sorted.end()) return -1.0;
   if (p.size() < 3) return -1.0;
   double twice = 0.0;
   for (size_t i = 0; i < p.size(); ++i) {

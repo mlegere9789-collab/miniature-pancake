@@ -4,7 +4,7 @@
 // latitude 11.119508023353292 m. Footprints are lat/lon rectangles in units of 0.0001 degree, so every area is (width x 5.559754..) x (height x 11.119508..):
 //   way 100 4 x 2 units = 494.5738347 m2 at height 12 -> 5934.886017 m3; way 101 triangle 4 x 3 (area 0.5 x 4 x 3 units) = 370.9303760 m2 with building:levels 3 at 3 m (9 m) -> 3338.373384;
 //   relation 200: outer 6 x 4 = 1483.721504, inner 2 x 2 = 247.286917, net 1236.434587 at "20 m" -> 24728.69174; relation 201: outer 4 x 4 minus inner 2 x 2 = 741.8607521 and
-//   outer 6 x 6 minus inner 2 x 2 = 1978.295339, both at 2.5 levels of 3 m = 7.5 m -> 5563.955641 and 14837.21504.
+//   outer 6 x 6 minus inner 1 x 1 = 2163.760527, both at 2.5 levels of 3 m = 7.5 m -> 5563.955641 and 16228.20395; relation 205: triangle 6 x 6 = 1112.791 minus a triangle 2 x 2 = 989.1477 at 10 m.
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -39,12 +39,14 @@ std::string Corpus() {
   // relation 200: outer 110 = 6 x 4 at (0..4, 20..26), inner 111 = 2 x 2 inside, inner 112 outside
   x += N(20, 0, 20) + N(21, 0, 26) + N(22, 4, 26) + N(23, 4, 20);
   x += N(24, 1, 21) + N(25, 1, 23) + N(26, 3, 23) + N(27, 3, 21);
-  x += N(28, 6, 21) + N(29, 6, 23) + N(30, 8, 23) + N(31, 8, 21);
+  x += N(28, 6, 21) + N(29, 6, 24) + N(30, 7, 24) + N(31, 7, 21);
   // relation 201: outers 120 (4 x 4 at 0..4, 40..44) and 121 (6 x 6 at 0..6, 50..56), inners 123 (in 121) then 122 (in 120) listed in swapped order
   x += N(40, 0, 40) + N(41, 0, 44) + N(42, 4, 44) + N(43, 4, 40);
   x += N(44, 1, 41) + N(45, 1, 43) + N(46, 3, 43) + N(47, 3, 41);
   x += N(50, 0, 50) + N(51, 0, 56) + N(52, 6, 56) + N(53, 6, 50);
-  x += N(54, 2, 51) + N(55, 2, 53) + N(56, 4, 53) + N(57, 4, 51);
+  x += N(54, 2, 51) + N(55, 2, 52) + N(56, 3, 52) + N(57, 3, 51);
+  // relation 205: a triangular outer 6 x 6 (legs along north and east), an inner triangle 2 x 2 inside and a 3 x 1 triangle outside
+  x += N(60, 0, 60) + N(61, 0, 66) + N(62, 6, 60) + N(63, 1, 61) + N(64, 1, 63) + N(65, 3, 61) + N(66, 5, 65) + N(67, 5, 68) + N(68, 6, 65);
   x += W(100, {1, 2, 3, 4, 1}, T("building", "yes") + T("height", "12"));
   x += W(101, {5, 6, 7, 5}, T("building", "apartments") + T("building:levels", "3"));
   x += W(102, {8, 9, 10}, T("building", "yes"));
@@ -54,8 +56,10 @@ std::string Corpus() {
   x += W(111, {24, 25, 26, 27, 24}, "");
   x += W(112, {28, 29, 30, 31, 28}, "");
   x += W(120, {40, 41, 42, 43, 40}, "") + W(121, {50, 51, 52, 53, 50}, "") + W(122, {44, 45, 46, 47, 44}, "") + W(123, {54, 55, 56, 57, 54}, "");
+  x += W(130, {60, 61, 62, 60}, "") + W(131, {63, 64, 65, 63}, "") + W(132, {66, 67, 68, 66}, "");
   x += "<relation id=\"200\"><member type=\"way\" ref=\"110\" role=\"outer\"/><member type=\"way\" ref=\"111\" role=\"inner\"/><member type=\"way\" ref=\"112\" role=\"inner\"/>" + T("type", "multipolygon") + T("building", "yes") + T("height", "20 m") + "</relation>\n";
   x += "<relation id=\"201\"><member type=\"way\" ref=\"120\" role=\"outer\"/><member type=\"way\" ref=\"121\" role=\"outer\"/><member type=\"way\" ref=\"123\" role=\"inner\"/><member type=\"way\" ref=\"122\" role=\"inner\"/>" + T("type", "multipolygon") + T("building", "retail") + T("building:levels", "2.5") + "</relation>\n";
+  x += "<relation id=\"205\"><member type=\"way\" ref=\"131\" role=\"inner\"/><member type=\"way\" ref=\"130\" role=\"outer\"/><member type=\"way\" ref=\"132\" role=\"inner\"/>" + T("type", "multipolygon") + T("building", "yes") + T("height", "10") + "</relation>\n";
   x += "<relation id=\"202\"><member type=\"way\" ref=\"110\" role=\"outer\"/>" + T("type", "multipolygon") + T("landuse", "forest") + "</relation>\n";
   x += "<relation id=\"203\"><member type=\"way\" ref=\"110\" role=\"outer\"/>" + T("type", "route") + T("building", "yes") + "</relation>\n";
   x += "<relation id=\"204\"><member type=\"way\" ref=\"111\" role=\"inner\"/>" + T("type", "multipolygon") + T("building", "yes") + "</relation>\n";
@@ -65,8 +69,8 @@ std::string Corpus() {
 
 D8_EXTRA_TEST(Sq26OsmXmlBuildingsFromWaysAndRelations) {
   const OsmImport r = ImportOsmBuildings(Corpus(), 60.0, 10.0);
-  d8test::Check(r.ok && r.buildings.size() == 5 && r.skipped == 2, "osm import: 2 closed ways, one relation with one outer and one with two outers give 5 buildings; 2 are skipped (open way, relation with no outer)");
-  if (r.buildings.size() != 5) return;
+  d8test::Check(r.ok && r.buildings.size() == 6 && r.skipped == 2, "osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)");
+  if (r.buildings.size() != 6) return;
   const OsmImportedBuilding& a = r.buildings[0];
   const OsmImportedBuilding& t = r.buildings[1];
   d8test::Check(a.id == 100 && !a.from_relation && a.massing.ok && Rel(a.massing.footprint_area, 494.57383472567307) && Rel(a.massing.height, 12.0) && Rel(a.massing.volume, 5934.886016708077) && a.massing.height_source == 1, "osm way 100: 4 x 2 units = 494.5738 m2, height 12 -> 5934.886 m3");
@@ -74,15 +78,16 @@ D8_EXTRA_TEST(Sq26OsmXmlBuildingsFromWaysAndRelations) {
   const OsmImportedBuilding& m = r.buildings[2];
   d8test::Check(m.id == 200 && m.from_relation && m.massing.ok && Rel(m.massing.footprint_area, 1236.434586814183) && Rel(m.massing.height, 20.0) && Rel(m.massing.volume, 24728.691736283658), "osm relation 200: outer 1483.72 minus the inner courtyard 247.29 = 1236.43 m2 (the inner way outside the outer ring is ignored), 20 m -> 24728.69 m3");
   d8test::Check(r.buildings[3].id == 201 && r.buildings[4].id == 201 && r.buildings[3].from_relation && r.buildings[4].from_relation, "osm relation 201 gives one building per outer ring");
-  d8test::Check(Rel(r.buildings[3].massing.footprint_area, 741.8607520885096) && Rel(r.buildings[4].massing.footprint_area, 1978.2953389026925), "osm relation 201: each inner ring goes to the outer ring that contains it (989.15 - 247.29 and 2225.58 - 247.29), whatever the member order");
-  d8test::Check(Rel(r.buildings[3].massing.height, 7.5) && Rel(r.buildings[3].massing.volume, 5563.955640663822) && Rel(r.buildings[4].massing.volume, 14837.215041770194), "osm relation 201: 2.5 levels of 3 m = 7.5 m: volumes 5563.956 and 14837.215");
+  d8test::Check(Rel(r.buildings[3].massing.footprint_area, 741.8607520885096) && Rel(r.buildings[4].massing.footprint_area, 2163.7605269248197), "osm relation 201: each inner ring goes to the outer ring that contains it (989.15 - 247.29 and 2225.58 - 61.82), whatever the member order");
+  d8test::Check(Rel(r.buildings[3].massing.height, 7.5) && Rel(r.buildings[3].massing.volume, 5563.955640663822) && Rel(r.buildings[4].massing.volume, 16228.203951936148), "osm relation 201: 2.5 levels of 3 m = 7.5 m: volumes 5563.956 and 16228.204");
+  d8test::Check(r.buildings[5].id == 205 && r.buildings[5].from_relation && Rel(r.buildings[5].massing.footprint_area, 989.1476694513461) && Rel(r.buildings[5].massing.volume, 9891.476694513461), "osm relation 205: a triangular outer ring (18 unit areas of 61.82 m2) with the inner triangle inside it (2) subtracted and the one outside it ignored: 989.1477 m2, 10 m -> 9891.477 m3");
   OsmDefaults lv;
   lv.level_height = 4.0;
   const OsmImport r4 = ImportOsmBuildings(Corpus(), 60.0, 10.0, lv);
-  d8test::Check(r4.ok && r4.buildings.size() == 5 && Rel(r4.buildings[1].massing.height, 12.0) && Rel(r4.buildings[0].massing.height, 12.0) && Rel(r4.buildings[3].massing.height, 10.0), "osm: the level height setting reaches the massing (3 levels of 4 m = 12 m, 2.5 levels 10 m), a height tag does not change");
+  d8test::Check(r4.ok && r4.buildings.size() == 6 && Rel(r4.buildings[1].massing.height, 12.0) && Rel(r4.buildings[0].massing.height, 12.0) && Rel(r4.buildings[3].massing.height, 10.0), "osm: the level height setting reaches the massing (3 levels of 4 m = 12 m, 2.5 levels 10 m), a height tag does not change");
   // another origin: the plane is only shifted, the longitudes are no longer scaled by cos(60 degrees) but all coordinates move together, so areas change with the cos factor
   const OsmImport eq = ImportOsmBuildings(Corpus(), 0.0, 0.0);
-  d8test::Check(eq.ok && eq.buildings.size() == 5, "osm: the origin only shifts the plane (5 buildings again)");
+  d8test::Check(eq.ok && eq.buildings.size() == 6, "osm: the origin only shifts the plane (6 buildings again)");
 }
 
 D8_EXTRA_TEST(Sq26OsmXmlParserAndProjection) {
@@ -105,42 +110,44 @@ D8_EXTRA_TEST(Sq26OsmXmlParserAndProjection) {
   d8test::Check(d.ok && d.nodes.size() == 1 && d.nodes[0].id == 7 && d.nodes[0].lat == -90.0 && d.nodes[0].lon == 180.0, "xml: a comment, a declaration and an unknown element are skipped; a node at the latitude and longitude limits, single or double quotes, spaces around '='");
   d8test::Check(d.ways.size() == 1 && d.ways[0].id == 8 && d.ways[0].refs.size() == 2 && d.ways[0].refs[1] == 7 && d.ways[0].tags.at("name") == "Tom & \"Jerry\" <x> 'y'" && d.ways[0].tags.at("gt") == "a>b", "xml: a way with refs, entity-decoded tag values, and a '>' inside a quoted value");
   d8test::Check(d.relations.size() == 1 && d.relations[0].id == 9 && d.relations[0].members.size() == 2 && d.relations[0].members[0].type == "way" && d.relations[0].members[0].role == "outer" && d.relations[0].members[0].ref == 8 && d.relations[0].members[1].role.empty() && d.relations[0].tags.at("type") == "multipolygon", "xml: a relation with members (type, ref, role) and tags; the tag of a node is not kept");
-  const char* bad[] = {
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10\"></osm>",                      // node not closed
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10\"/>",                           // osm not closed
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10\"/></way></osm>",               // closing tag without opening
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10\"/",                            // unterminated tag
-      "<osm><!-- never closed <node id=\"1\" lat=\"60\" lon=\"10\"/></osm>",   // unterminated comment
-      "<?xml version='1.0'<osm></osm>",                                         // unterminated declaration
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10/></osm>",                       // unterminated attribute value
-      "<osm><node id=1 lat=\"60\" lon=\"10\"/></osm>",                         // unquoted attribute
-      "<osm><node id lat=\"60\" lon=\"10\"/></osm>",                           // attribute without value
-      "<osm><node lat=\"60\" lon=\"10\"/></osm>",                              // node without id
-      "<osm><node id=\"1\" lon=\"10\"/></osm>",                                // node without lat
-      "<osm><node id=\"1\" lat=\"60\"/></osm>",                                // node without lon
-      "<osm><node id=\"1\" lat=\"north\" lon=\"10\"/></osm>",                  // non-numeric lat
-      "<osm><node id=\"1\" lat=\"90.0001\" lon=\"10\"/></osm>",                // latitude out of range
-      "<osm><node id=\"1\" lat=\"-90.1\" lon=\"10\"/></osm>",
-      "<osm><node id=\"1\" lat=\"60\" lon=\"180.0001\"/></osm>",               // longitude out of range
-      "<osm><node id=\"1\" lat=\"60\" lon=\"-181\"/></osm>",
-      "<osm><node id=\"1.5\" lat=\"60\" lon=\"10\"/></osm>",                   // id not an integer
-      "<osm><way><nd ref=\"1\"/></way></osm>",                                  // way without id
-      "<osm><way id=\"1\"><nd ref=\"x\"/></way></osm>",                         // nd with a bad ref
-      "<osm><relation><member type=\"way\" ref=\"1\" role=\"outer\"/></relation></osm>",  // relation without id
-      "<osm><relation id=\"1\"><member type=\"way\" role=\"outer\"/></relation></osm>",   // member without ref
-      "<osm><node id=\"1\" lat=\"60\" lon=\"10\" 5/></osm>",                   // attribute junk
-      "<osm></ ></osm>",                                                        // nameless tag
+  struct BadDoc { const char* xml; const char* error; };
+  const BadDoc bad[] = {
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10\"></osm>", "the closing tag </osm> does not match"},
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10\"/>", "the element <osm> is not closed"},
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10\"/></way></osm>", "the closing tag </way> does not match"},
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10\"/", "unterminated tag"},
+      {"<osm><!-- never closed <node id=\"1\" lat=\"60\" lon=\"10\"/></osm>", "unterminated comment"},
+      {"<?xml version='1.0'<osm></osm>", "unterminated declaration"},
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10/></osm>", "unterminated tag"},
+      {"<osm><node id=1 lat=\"60\" lon=\"10\"/></osm>", "attribute id of <node> is not quoted"},
+      {"<osm><node id lat=\"60\" lon=\"10\"/></osm>", "attribute id of <node> has no value"},
+      {"<osm><node lat=\"60\" lon=\"10\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1\" lon=\"10\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1\" lat=\"60\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1\" lat=\"north\" lon=\"10\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1\" lat=\"60abc\" lon=\"10\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1.5\" lat=\"60\" lon=\"10\"/></osm>", "a node needs a numeric id, lat and lon"},
+      {"<osm><node id=\"1\" lat=\"90.0001\" lon=\"10\"/></osm>", "node 1 is outside the latitude and longitude range"},
+      {"<osm><node id=\"2\" lat=\"-90.1\" lon=\"10\"/></osm>", "node 2 is outside the latitude and longitude range"},
+      {"<osm><node id=\"3\" lat=\"60\" lon=\"180.0001\"/></osm>", "node 3 is outside the latitude and longitude range"},
+      {"<osm><node id=\"4\" lat=\"60\" lon=\"-181\"/></osm>", "node 4 is outside the latitude and longitude range"},
+      {"<osm><way><nd ref=\"1\"/></way></osm>", "a way needs a numeric id"},
+      {"<osm><way id=\"1\"><nd ref=\"x\"/></way></osm>", "a nd needs a numeric ref"},
+      {"<osm><relation><member type=\"way\" ref=\"1\" role=\"outer\"/></relation></osm>", "a relation needs a numeric id"},
+      {"<osm><relation id=\"1\"><member type=\"way\" role=\"outer\"/></relation></osm>", "a member needs a numeric ref"},
+      {"<osm><node id=\"1\" lat=\"60\" lon=\"10\" 5/></osm>", "attribute 5/ of <node> has no value"},
+      {"<osm></ ></osm>", "a tag without a name"},
   };
   bool all = true;
   std::string first_bad;
-  for (const char* b : bad) {
-    const OsmData e = ParseOsmXml(b);
-    if (e.ok || e.error.empty()) {
+  for (const BadDoc& b : bad) {
+    const OsmData e = ParseOsmXml(b.xml);
+    if (e.ok || e.error != b.error) {
       all = false;
-      if (first_bad.empty()) first_bad = b;
+      if (first_bad.empty()) first_bad = std::string(b.xml) + " -> " + e.error;
     }
   }
-  d8test::Check(all, first_bad.empty() ? "xml refused: 24 malformed documents are each refused with a message" : first_bad.c_str());
+  d8test::Check(all, first_bad.empty() ? "xml refused: 25 malformed documents are each refused with its own exact message" : first_bad.c_str());
   const OsmData e1 = ParseOsmXml("<osm><node id=\"1\" lat=\"91\" lon=\"10\"/></osm>");
   const OsmData e2 = ParseOsmXml("<osm><way><nd ref=\"1\"/></way></osm>");
   const OsmData e3 = ParseOsmXml("<osm><way id=\"4\"></relation></osm>");
@@ -154,6 +161,8 @@ D8_EXTRA_TEST(Sq26OsmXmlParserAndProjection) {
   // a building with no usable footprint is reported, not dropped silently
   const OsmImport f = ImportOsmBuildings(Wrap(N(1, 0, 0) + N(2, 0, 4) + W(5, {1, 2, 1, 1}, T("building", "yes"))), 60.0, 10.0);
   d8test::Check(f.ok && f.buildings.size() == 1 && !f.buildings[0].massing.ok && !f.buildings[0].massing.error.empty(), "osm import: a closed way with fewer than three distinct corners is kept as a building that reports its error");
+  const OsmImport short_way = ImportOsmBuildings(Wrap(N(1, 0, 0) + N(2, 0, 4) + W(5, {1, 2, 1}, T("building", "yes"))), 60.0, 10.0);
+  d8test::Check(short_way.ok && short_way.buildings.empty() && short_way.skipped == 1, "osm import: a way of three refs is not a closed ring (needs four): skipped");
   const OsmImport empty = ImportOsmBuildings(Wrap(""), 60.0, 10.0);
   d8test::Check(empty.ok && empty.buildings.empty() && empty.skipped == 0, "osm import: no buildings in the file");
   // tags of the relation: min_height and building:min_level reach the massing

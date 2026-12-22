@@ -2,6 +2,7 @@
 
 #include <cctype>
 #include <cmath>
+#include <locale>
 #include <sstream>
 
 namespace dino8::kernel {
@@ -94,7 +95,7 @@ bool Number(const std::map<std::string, std::string>& a, const char* key, double
   return in.eof() && std::isfinite(v);
 }
 bool Integer(const std::map<std::string, std::string>& a, const char* key, long long& v) {
-  double d = 0;
+  double d{};
   if (!Number(a, key, d) || d != std::floor(d)) return false;
   v = static_cast<long long>(d);
   return true;
@@ -114,7 +115,7 @@ bool Inside(const std::vector<std::pair<double, double>>& ring, const std::pair<
 OsmData ParseOsmXml(const std::string& xml) {
   OsmData d;
   std::vector<std::string> stack;
-  enum { kNone, kNode, kWay, kRelation } cur = kNone;
+  enum { kNone, kWay, kRelation } cur = kNone;
   size_t i = 0;
   while (i < xml.size()) {
     if (xml[i] != '<') {
@@ -164,7 +165,7 @@ OsmData ParseOsmXml(const std::string& xml) {
         return d;
       }
       stack.pop_back();
-      if (t.name == "node" || t.name == "way" || t.name == "relation") cur = kNone;
+      if (t.name == "way" || t.name == "relation") cur = kNone;
       continue;
     }
     if (!t.self_closing) stack.push_back(t.name);
@@ -179,7 +180,6 @@ OsmData ParseOsmXml(const std::string& xml) {
         return d;
       }
       d.nodes.push_back(n);
-      cur = t.self_closing ? kNone : kNode;
     } else if (t.name == "way") {
       OsmWay w;
       if (!Integer(t.attrs, "id", w.id)) {
@@ -261,7 +261,6 @@ OsmImport ImportOsmBuildings(const std::string& xml, double lat0, double lon0, c
     return t;
   };
   auto ring_of = [&](const OsmWay& w, std::vector<std::pair<double, double>>& ring, std::string& err) {
-    ring.clear();
     for (long long ref : w.refs) {
       const auto it = pos.find(ref);
       if (it == pos.end()) {

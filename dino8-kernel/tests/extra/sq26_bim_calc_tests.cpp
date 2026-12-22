@@ -136,6 +136,9 @@ D8_EXTRA_TEST(Sq26RotateElementsCentreAngleAndCopy) {
   d8test::Check(RotateElements(sel, 1.0, 1.0, 90.0, true, 3).ok && !RotateElements(sel, 1.0, 1.0, 90.0, true, 1).ok, "rotate with copy: ids 3 and 4 are free, id 1 is taken");
   const double nan = std::nan("");
   d8test::Check(!RotateElements(sel, 1.0, 1.0, nan, false).ok && !RotateElements(sel, nan, 1.0, 10.0, false).ok && !RotateElements(sel, 1.0, nan, 10.0, false).ok && !RotateElements(sel, 1.0, 1.0, INFINITY, false).ok, "rotate: a non-finite angle or centre is refused");
+  const RotateResult bad_angle = RotateElements(sel, 1.0, 1.0, nan, true, 500);
+  d8test::Check(!bad_angle.ok && !bad_angle.error.empty() && bad_angle.elements.empty() && bad_angle.rotated == 0 && bad_angle.error != clash.error, "rotate: a refusal carries its message, returns no elements and rotates nothing");
+  d8test::Check(!RotateElements(sel, 1.0, 1.0, 90.0, true, 0).ok && !RotateElements(sel, 1.0, 1.0, 90.0, true, 1).ok && RotateElements(sel, 1.0, 1.0, 90.0, true, 3).ok, "rotate with copy: a clash at the last copy id (ids 0 and 1 against 1 and 2) is found too");
   const RotateResult none = RotateElements({}, 1.0, 1.0, 90.0, true);
   d8test::Check(none.ok && none.rotated == 0 && none.elements.empty(), "rotate: an empty selection rotates nothing");
 }
@@ -178,6 +181,14 @@ D8_EXTRA_TEST(Sq26SplineCutIntoBeams) {
   auto line = [](double t) { return FrV3{2.0 * t, 3.0 * t, 6.0 * t}; };
   const CurveCut ln = CutCurve(line, 1e-12);
   d8test::Check(ln.ok && ln.segments == 1 && ln.points.size() == 2 && V(ln.points[0], 0, 0, 0) && V(ln.points[1], 2, 3, 6), "cut: a straight curve is one segment whatever the tolerance");
+  // the same quarter circle in the other coordinate planes: the deviation is measured in all three coordinates
+  auto quarter_xz = [](double t) { return FrV3{5.0 * std::cos(kPi / 2 * t), 0.0, 5.0 * std::sin(kPi / 2 * t)}; };
+  auto quarter_yz = [](double t) { return FrV3{0.0, 5.0 * std::cos(kPi / 2 * t), 5.0 * std::sin(kPi / 2 * t)}; };
+  d8test::Check(CutCurve(quarter_xz, 0.01).segments == 13 && CutCurve(quarter_yz, 0.01).segments == 13 && CutCurve(quarter_xz, 0.01071).segments == 12 && CutCurve(quarter_yz, 0.0107).segments == 13, "cut: quarter circles in the XZ and YZ planes need the same 13 segments (12 at 0.01071)");
+  // a tent: (0,0), (1,1), (2,0) as one curve, the apex at parameter 0.5 is a sample point of the single segment; its distance from the chord is exactly 1
+  auto tent = [](double t) { return FrV3{2.0 * t, 1.0 - std::fabs(2.0 * t - 1.0), 0.0}; };
+  d8test::Check(CutCurve(tent, 1.0).segments == 1 && CutCurve(tent, 0.999999).segments == 2 && CutCurve(tent, 0.5).segments == 2 && CutCurve(tent, 2.0).segments == 1, "cut: a deviation exactly equal to the tolerance fits (tolerance 1.0: one segment; just below: two)");
+  d8test::Check(CutCurve(line, 0.001, 1).ok && CutCurve(line, 0.001, 1).segments == 1, "cut: a cap of 1 is enough for a straight curve");
   // brute-force oracle on curves without a closed form: a cubic Bezier S curve and a helix
   auto bez = [](double t) {
     const double u = 1 - t;
@@ -198,6 +209,7 @@ D8_EXTRA_TEST(Sq26SplineCutIntoBeams) {
   const CurveCut r5 = CutCurve(bad, 0.1);
   d8test::Check(!r0.ok && !r1.ok && !r2.ok && !r3.ok && !r4.ok && !r5.ok && r0.points.empty() && r3.points.empty(), "cut refused: tolerance 0, negative or NaN, more segments than the cap, a cap of 0, a non-finite curve point");
   d8test::Check(CutCurve(quarter, 0.01, 13).ok && !CutCurve(quarter, 0.01, 12).ok, "cut: a cap of 13 is enough for the quarter circle, a cap of 12 is not");
+  d8test::Check(r0.error == "the deviation tolerance must be positive" && r4.error == "the segment cap must be at least 1" && r5.error == "the curve has a non-finite point" && r3.error == "the curve needs more segments than the cap", "cut: the exact refusal messages");
   d8test::Check(r3.error != r4.error && r4.error != r5.error && r0.error != r3.error && r5.error != r3.error && r5.error != r0.error && r4.error != r0.error, "cut: the refusals have different messages");
   // beams
   BeamCurve proto;
@@ -276,6 +288,8 @@ D8_EXTRA_TEST(Sq26OsmFootprintMassing) {
   d8test::Check(tb.ok && Near(tb.footprint_area, 6.0) && Near(tb.volume, 12.0), "osm: an unclosed triangle ring 4 x 3 has area 6, volume 12 at height 2");
   const std::vector<std::pair<double, double>> cw = {{0, 3}, {4, 0}, {0, 0}};
   d8test::Check(Near(BuildOsmMassing(cw, {}, h2).footprint_area, 6.0), "osm: the winding of the ring does not matter");
+  const std::vector<std::pair<double, double>> closed_tri = {{0, 0}, {4, 0}, {0, 3}, {0, 0}}, closed3 = {{0, 0}, {4, 0}, {0, 0}}, repeated = {{0, 0}, {4, 0}, {4, 0}, {4, 3}};
+  d8test::Check(BuildOsmMassing(closed_tri, {}, h2).ok && Near(BuildOsmMassing(closed_tri, {}, h2).footprint_area, 6.0) && !BuildOsmMassing(closed3, {}, h2).ok && !BuildOsmMassing(repeated, {}, h2).ok, "osm: a closed triangle ring (closing corner repeated) has area 6, a closed ring of three entries and a ring that repeats a corner with positive area are refused");
   const std::vector<std::pair<double, double>> two = {{0, 0}, {4, 0}}, dup = {{0, 0}, {4, 0}, {4, 0}}, flat = {{0, 0}, {2, 0}, {4, 0}};
   d8test::Check(!BuildOsmMassing(two, {}, h2).ok && !BuildOsmMassing(dup, {}, h2).ok && !BuildOsmMassing(flat, {}, h2).ok && !BuildOsmMassing({}, {}, h2).ok, "osm refused: an outer ring of two corners, with a repeated corner, with zero area or empty");
   const std::vector<std::vector<std::pair<double, double>>> big = {{{0, 0}, {20, 0}, {20, 10}, {0, 10}}}, equal_area = {{{1, 1}, {21, 1}, {21, 11}, {1, 11}}}, line_yard = {{{5, 2}, {6, 2}, {7, 2}}}, two_yard = {{{5, 2}, {6, 2}}};
