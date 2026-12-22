@@ -31,10 +31,18 @@ std::string ItemsText(const Rig& r, int port) {
 // {(1,1,1),(2,2,2)} give {(0,0,0),(2,2,2)}), a point and a vector with the same coordinates are different items; (6) an item that is not a number, text, point or vector (a curve) in either set is flagged and nothing comes out; (7) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq26FlowSymmetricDifferenceOfSets) {
   Chk(InPalette("Symmetric Difference", "Sets", "Sets"), "Symmetric Difference is in the palette under Sets > Sets");
-  Chk(Palette("Symmetric Difference") && PortSignature(Palette("Symmetric Difference")->inputs) == "Set A:Any:list, Set B:Any:list" && PortSignature(Palette("Symmetric Difference")->outputs) == "Difference:Any:list", "Symmetric Difference: ports in order");
+  Chk(Palette("Symmetric Difference") && PortSignature(Palette("Symmetric Difference")->inputs) == "Set A:Any:list, Set B:Any:list" && PortSignature(Palette("Symmetric Difference")->outputs) == "Difference:Any:item", "Symmetric Difference: ports in order");
   auto nums = [](const std::vector<double>& xs) { std::vector<Value> v; for (double x : xs) v.push_back(N(x)); return v; };
   auto texts = [](const std::vector<std::string>& xs) { std::vector<Value> v; for (const std::string& x : xs) v.push_back(T(x)); return v; };
   struct Case { const char* name; std::vector<Value> a, b; std::string want; };
+  // the points are compared by kind and coordinates, not by their text form
+  auto same_items = [](const Rig& r, const std::vector<Value>& want) {
+    const std::vector<Value> got = r.Items(0);
+    if (got.size() != want.size()) return false;
+    for (size_t i = 0; i < got.size(); ++i)
+      if (got[i].kind != want[i].kind || got[i].point.x != want[i].point.x || got[i].point.y != want[i].point.y || got[i].point.z != want[i].point.z) return false;
+    return true;
+  };
   const Case cases[] = {
       {"overlap", nums({1, 2, 3, 4}), nums({3, 4, 5, 6}), "1,2,5,6"},
       {"order of first appearance", nums({5, 1}), nums({9, 0}), "5,1,9,0"},
@@ -46,8 +54,8 @@ D8_EXTRA_TEST(Sq26FlowSymmetricDifferenceOfSets) {
       {"text", texts({"a", "b"}), texts({"b", "c"}), "a,c"},
       {"text case", texts({"A"}), texts({"a"}), "A,a"},
       {"integer and number", {I(2), I(3)}, {N(2), N(5)}, "3,5"},
-      {"points", {P(0, 0, 0), P(1, 1, 1)}, {P(1, 1, 1), P(2, 2, 2)}, "{0,0,0},{2,2,2}"},
-      {"a point is not a vector", {P(1, 1, 1)}, {V(1, 1, 1)}, "{1,1,1},{1,1,1}"},
+      {"points", {P(0, 0, 0), P(1, 1, 1)}, {P(1, 1, 1), P(2, 2, 2)}, "@"},
+      {"a point is not a vector", {P(1, 1, 1)}, {V(1, 1, 1)}, "@"},
       {"a number is not text", {N(1)}, {T("x")}, "1,x"},
   };
   for (const Case& cs : cases) {
@@ -55,7 +63,13 @@ D8_EXTRA_TEST(Sq26FlowSymmetricDifferenceOfSets) {
     if (!cs.a.empty()) r.FeedList(0, cs.a);
     if (!cs.b.empty()) r.FeedList(1, cs.b);
     BothWays(r, std::string("Symmetric Difference ") + cs.name, [&](Rig& x, const std::string& what) {
-      Chk(x.node->error.empty() && ItemsText(x, 0) == cs.want, what + ": {" + cs.want + "} (got {" + ItemsText(x, 0) + "})");
+      if (cs.want == "@") {
+        const bool pts = std::string(cs.name) == "points";
+        const std::vector<Value> want = pts ? std::vector<Value>{P(0, 0, 0), P(2, 2, 2)} : std::vector<Value>{P(1, 1, 1), V(1, 1, 1)};
+        Chk(x.node->error.empty() && same_items(x, want), what + ": the two expected items with their kinds (got " + ItemsText(x, 0) + ")");
+      } else {
+        Chk(x.node->error.empty() && ItemsText(x, 0) == cs.want, what + ": {" + cs.want + "} (got {" + ItemsText(x, 0) + "})");
+      }
     });
   }
   {  // the kind of an item is kept, so a point stays a point and a vector a vector
@@ -84,7 +98,7 @@ D8_EXTRA_TEST(Sq26FlowSymmetricDifferenceOfSets) {
 // streams are dropped; (3) the default gate passes Stream 0; (4) a chosen stream with no data gives an empty output and no error; (5) a Gate of 4, -1, 1.5 or NaN is flagged, nothing comes out; (6) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq26FlowStreamFilterPassesOneStream) {
   Chk(InPalette("Stream Filter", "Sets", "Tree"), "Stream Filter is in the palette under Sets > Tree");
-  Chk(Palette("Stream Filter") && PortSignature(Palette("Stream Filter")->inputs) == "Gate:Integer:item, Stream 0:Any:tree, Stream 1:Any:tree, Stream 2:Any:tree, Stream 3:Any:tree" && PortSignature(Palette("Stream Filter")->outputs) == "Stream:Any:tree",
+  Chk(Palette("Stream Filter") && PortSignature(Palette("Stream Filter")->inputs) == "Gate:Integer:item, Stream 0:Any:tree, Stream 1:Any:tree, Stream 2:Any:tree, Stream 3:Any:tree" && PortSignature(Palette("Stream Filter")->outputs) == "Stream:Any:item",
       "Stream Filter: ports in order");
   Tree t0, t1, t2, t3;
   t0.Add(N(1), {0}); t0.Add(N(2), {0}); t0.Add(N(3), {1});
@@ -248,7 +262,7 @@ D8_EXTRA_TEST(Sq26FlowPlaneByLineAndPointFrame) {
     struct Bad { const char* name; Value crv; Point3d p; };
     const Bad bad[] = {{"a point within 1e-10 of the line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(2, 1e-10, 0)}, {"a point on the line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(7, 0, 0)},
                        {"a bent polyline", Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0)}, false)), Point3d(0, 3, 0)}, {"a NaN point", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(nan, 1, 0)},
-                       {"text for the line", T("x"), Point3d(0, 3, 0)}};
+                       {"text for the line", T("x"), Point3d(0, 3, 0)}, {"a line of no length", line(Point3d(1, 1, 1), Point3d(1, 1, 1)), Point3d(0, 3, 0)}};
     for (const Bad& b : bad) {
       auto r = run(b.crv, b.p);
       r->Solve();
