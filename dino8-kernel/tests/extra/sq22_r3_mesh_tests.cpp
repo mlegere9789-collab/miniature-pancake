@@ -43,3 +43,29 @@ D8_EXTRA_TEST(Sq22R3ProportionalMoveConnectedOnlyIgnoresTheQuadDiagonalWhateverC
   for (int v = 0; v < m.raw().m_V.Count(); ++v) still = still && moved.raw().m_V[v].x == m.raw().m_V[v].x && moved.raw().m_V[v].y == m.raw().m_V[v].y;
   d8test::Check(still, "only z changes under an offset along z");
 }
+
+// D8-RHINO-REQ-0030 refusals do not depend on the selection: a radius that is zero, negative, not a number or infinite is refused even when nothing is selected (so no vertex is ever weighed
+// and only the argument check can refuse it); a finite positive radius with an empty selection is a no-op that returns the same vertices.
+D8_EXTRA_TEST(Sq22R3ProportionalMoveRefusesABadRadiusEvenWithNothingSelected) {
+  using namespace sq10;
+  Mesh m;
+  for (int k = 0; k < 4; ++k) m.raw().m_V.Append(ON_3fPoint(float(k), 0.0f, 0.0f));
+  AddTri(m, 0, 1, 2);
+  AddTri(m, 1, 2, 3);
+  const double bad[] = {0.0, -1.0, std::nan(""), INFINITY, -INFINITY};
+  for (const bool connected : {false, true}) {
+    for (const double radius : bad) {
+      bool refused = false;
+      try {
+        (void)ProportionalMove(m, {}, Vector3d(0, 0, 1), radius, Falloff::Linear, connected);
+      } catch (const std::invalid_argument&) {
+        refused = true;
+      }
+      d8test::Check(refused, W("empty selection, radius %g, connected-only %.0f: refused", radius, connected ? 1.0 : 0.0));
+    }
+    const Mesh same = ProportionalMove(m, {}, Vector3d(0, 0, 1), 2.0, Falloff::Linear, connected);
+    bool unchanged = same.raw().m_V.Count() == m.raw().m_V.Count();
+    for (int v = 0; unchanged && v < m.raw().m_V.Count(); ++v) unchanged = same.raw().m_V[v].z == m.raw().m_V[v].z && same.raw().m_V[v].x == m.raw().m_V[v].x;
+    d8test::Check(unchanged, "a finite positive radius with nothing selected moves nothing");
+  }
+}
