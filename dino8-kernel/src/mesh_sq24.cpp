@@ -4,6 +4,7 @@
 #include <cmath>
 #include <functional>
 #include <map>
+#include <numeric>
 #include <set>
 #include <stdexcept>
 
@@ -572,7 +573,7 @@ FaceMesh DropUnusedVertices(const FaceMesh& mesh) {
   for (const std::vector<int>& f : mesh.faces) {
     for (const int v : f) used[v] = true;
   }
-  std::vector<int> new_id(mesh.vertices.size(), -1);
+  std::vector<int> new_id(mesh.vertices.size());  // read for used vertices only
   FaceMesh out;
   for (size_t v = 0; v < mesh.vertices.size(); ++v) {
     if (!used[v]) continue;
@@ -592,7 +593,7 @@ FaceMesh DropUnusedVertices(const FaceMesh& mesh) {
 FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
   const int fcount = static_cast<int>(mesh.faces.size());
   std::vector<int> parent(mesh.vertices.size());
-  for (size_t i = 0; i < parent.size(); ++i) parent[i] = static_cast<int>(i);
+  std::iota(parent.begin(), parent.end(), 0);
   const std::function<int(int)> find = [&](int v) {
     while (parent[v] != v) v = parent[v] = parent[parent[v]];
     return v;
@@ -603,9 +604,7 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
     for (size_t i = 1; i < c.size(); ++i) {
       const int a = find(c[0]);
       const int b = find(c[i]);
-      if (a == b) continue;
-      if (a < b) parent[b] = a;
-      else parent[a] = b;
+      parent[std::max(a, b)] = std::min(a, b);
     }
   }
   std::vector<Point3d> sum(mesh.vertices.size(), Point3d(0, 0, 0));

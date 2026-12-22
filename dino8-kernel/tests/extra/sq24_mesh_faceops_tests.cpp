@@ -53,6 +53,14 @@ int CountSides(const FaceMesh& m, size_t sides) {
   return n;
 }
 
+// Square pyramid: base (+-1,+-1,-1) (area 4, one quad facing down) and apex (0,0,1); each of the four side triangles has base 2 and slant height sqrt (1 + 4), area sqrt 5 = 2.2360679775.
+FaceMesh Pyramid() {
+  FaceMesh m;
+  m.vertices = {Point3d(-1, -1, -1), Point3d(1, -1, -1), Point3d(-1, 1, -1), Point3d(1, 1, -1), Point3d(0, 0, 1)};
+  m.faces = {{0, 2, 3, 1}, {0, 1, 4}, {1, 3, 4}, {3, 2, 4}, {2, 0, 4}};
+  return m;
+}
+
 // D8-RHINO-MESH-0100: collapse a mesh face to a single vertex.
 // 3 x 3 unit grid (16 vertices 0..15, vertex id = 4 j + i, 9 quads, area 9), face 4 = (5,6,10,9) with corners (1,1),(2,1),(2,2),(1,2). Collapsing it merges its four corners into one
 // vertex at their mean (3/2,3/2) in the slot of the lowest id (5); 13 vertices, 8 faces (the face itself is gone). The four quads that share an edge with it lose two corners and
@@ -134,6 +142,11 @@ D8_EXTRA_TEST(Sq24MeshCollapseFacesSmallerThanAnAreaIsStrictAndMergesClusters) {
   d8test::Check(Throws<std::invalid_argument>([&] { FacesSmallerThanArea(m, std::nan("")); }) && Throws<std::invalid_argument>([&] { FacesSmallerThanArea(m, INFINITY); }), "a limit that is not finite is refused");
   const FaceMesh c = CollapseFaces(m, FacesSmallerThanArea(m, 4.0));
   d8test::Check(c.vertices.size() == 8 && c.faces.size() == 2 && Near(ShoelaceTotal(c), 13.0, t), "collapsing them leaves the faces of area 4 and 9 on 8 vertices");
+  {
+    const FaceMesh p = Pyramid();
+    d8test::Check(FacesSmallerThanArea(p, 2.236) .empty() && FacesSmallerThanArea(p, 2.2361) == std::vector<int>({1, 2, 3, 4}) && FacesSmallerThanArea(p, 4.0).size() == 4 && FacesSmallerThanArea(p, 4.0001).size() == 5,
+                  "pyramid in space: the four side triangles have area sqrt 5 = 2.23607 (selected from the limit 2.2361 on, not at 2.236), the base quad 4 (strict at 4)");
+  }
   const FaceMesh g = Rect({0, 1, 1.5, 3}, {0, 1, 1.5, 3});
   d8test::Check(FacesSmallerThanArea(g, 0.3) == std::vector<int>({4}) && FacesSmallerThanArea(g, 0.5) == std::vector<int>({4}) && FacesSmallerThanArea(g, 0.5001) == std::vector<int>({1, 3, 4}),
                 "non-uniform grid: limit 0.3 and 0.5 select the cell of area 1/4, 0.5001 also the two cells of area exactly 1/2");
@@ -168,6 +181,18 @@ D8_EXTRA_TEST(Sq24MeshCollapseFacesWithAnEdgeShorterThanTheLimit) {
   d8test::Check(FacesWithEdgeShorterThan(m, 1.0000001) == std::vector<int>({0, 1, 3}) && FacesWithEdgeShorterThan(m, 3.0000001) == std::vector<int>({0, 1, 2, 3}) && FacesWithEdgeShorterThan(m, 3.0) == std::vector<int>({0, 1, 3}),
                 "limits just above 1 and 3 add the unit square and the 3-4-5 triangle; the limit 3 itself does not select the triangle");
   d8test::Check(Throws<std::invalid_argument>([&] { FacesWithEdgeShorterThan(m, std::nan("")); }), "a limit that is not finite is refused");
+  {
+    // A skew triangle (0,0,0), (1,2,2), (0,5,0): edges sqrt (1 + 4 + 4) = 3, sqrt (1 + 9 + 4) = sqrt 14 = 3.742, 5.
+    FaceMesh sk;
+    sk.vertices = {Point3d(0, 0, 0), Point3d(1, 2, 2), Point3d(0, 5, 0)};
+    sk.faces = {{0, 1, 2}};
+    d8test::Check(FacesWithEdgeShorterThan(sk, 3.0).empty() && FacesWithEdgeShorterThan(sk, 3.0001) == std::vector<int>({0}) && FacesWithEdgeShorterThan(sk, 2.9999).empty(),
+                  "skew triangle: the shortest edge sqrt (1 + 4 + 4) = 3 uses all three coordinates, strict at 3");
+    sk.vertices[1] = Point3d(2, 1, 2);
+    d8test::Check(FacesWithEdgeShorterThan(sk, 3.0).empty() && FacesWithEdgeShorterThan(sk, 3.0001) == std::vector<int>({0}), "the same with the x and y offsets exchanged (edge sqrt (4 + 1 + 4) = 3 from the origin)");
+    sk.vertices[1] = Point3d(2, 2, 1);
+    d8test::Check(FacesWithEdgeShorterThan(sk, 3.0).empty() && FacesWithEdgeShorterThan(sk, 3.0001) == std::vector<int>({0}), "and with z and x exchanged (edge sqrt (4 + 4 + 1) = 3)");
+  }
   const FaceMesh s = Rect({0, 3}, {0, 0.25, 1.25});
   const std::vector<int> sel = FacesWithEdgeShorterThan(s, 0.5);
   d8test::Check(sel == std::vector<int>({0}), "stacked quads: the thin lower quad is selected, the upper one (edges 3 and 1) is not");
@@ -188,6 +213,11 @@ D8_EXTRA_TEST(Sq24MeshSeparateFacesByAreaRangeIncludesBothLimits) {
   d8test::Check(FacesByArea(g, 0.5001, 0.75) == std::vector<int>({5, 7}) && FacesByArea(g, 0.5, 0.7499) == std::vector<int>({1, 3}), "range [0.5001, 3/4] gives 5 and 7, [1/2, 0.7499] gives 1 and 3");
   d8test::Check(FacesByArea(g, 0.0, 0.0).empty() && FacesByArea(g, 2.25, 2.25) == std::vector<int>({8}) && FacesByArea(g, 0.25, 0.25) == std::vector<int>({4}), "a degenerate range [a, a] selects the faces of exactly that area");
   d8test::Check(FacesByArea(g, 0, 100).size() == 9, "a wide range selects everything");
+  {
+    const FaceMesh p = Pyramid();
+    d8test::Check(FacesByArea(p, 2.2360, 2.2361) == std::vector<int>({1, 2, 3, 4}) && FacesByArea(p, 2.2361, 3.0).empty() && FacesByArea(p, 0.0, 2.2360).empty() && FacesByArea(p, 3.0, 4.0) == std::vector<int>({0}),
+                  "pyramid in space: the side triangles (area 2.23607) lie in [2.2360, 2.2361] only, the base (area 4) in [3, 4]");
+  }
   d8test::Check(Throws<std::invalid_argument>([&] { FacesByArea(g, 1.0, 0.5); }) && Throws<std::invalid_argument>([&] { FacesByArea(g, -1.0, 1.0); }) && Throws<std::invalid_argument>([&] { FacesByArea(g, 0.0, std::nan("")); }) &&
                     Throws<std::invalid_argument>([&] { FacesByArea(g, 0.0, INFINITY); }) && Throws<std::invalid_argument>([&] { FacesByArea(g, 0.0, -1.0); }),
                 "a reversed range, a negative or a non-finite limit is refused");
