@@ -108,6 +108,21 @@ FrameBeam MkBeam(int a, int b) {
   return f;
 }
 
+
+// A refusal discards everything built so far: curve 0 is fine (one beam), curve 1 has a custom Z parallel to its element: the result has no beams and no nodes and names curve 1.
+D8_EXTRA_TEST(Sq24FrameRefusalDiscardsPartialModel) {
+  BeamCurve ok = Curve({{0, 0, 0}, {4, 0, 0}}, 0, 0, "ok");
+  BeamCurve bad = Curve({{4, 0, 0}, {4, 3, 0}}, 0, 0, "bad");
+  bad.has_custom_z = true;
+  bad.custom_z = {0, 5, 0};
+  const FrameModel m = LinesToBeams({ok, bad}, 0.0);
+  d8test::Check(!m.ok && m.beams.empty() && m.nodes.empty() && m.error.find("curve 1") != std::string::npos, "beams: a custom Z refusal on curve 1 discards the beams and nodes of curve 0");
+  const FrameModel good = LinesToBeams({ok}, 0.0);
+  d8test::Check(good.ok && good.beams.size() == 1 && good.nodes.size() == 2, "beams: curve 0 alone gives one beam and two nodes");
+  const FrameModel few = LinesToBeams({ok, Curve({{1, 1, 1}}, 0, 0, "short")}, 0.0);
+  d8test::Check(!few.ok && few.beams.empty() && few.nodes.empty(), "beams: a one-point curve after a good one discards the partial model too");
+}
+
 // D8-GH-KARAMBA-5762. Beams (nodes in the list): b0 (0,0,0)-(10,0,0); b1 (4,-3,2)-(4,3,2); b2 (13,0,1)-(13,5,1); b3 (6,-4,-1)-(6,-8,-1).
 // Shortest distances: b0-b1 2 (closest points (4,0,0) and (4,0,2): t 0.4 and 0.5); b0-b2 sqrt(10) = 3.1622777 (end (10,0,0) to (13,0,1));
 // b1-b3 sqrt(14) = 3.7416574 (ends (4,-3,2) and (6,-4,-1)); b0-b3 sqrt(17) = 4.1231056 (point (6,0,0) at t 0.6 to the end (6,-4,-1)); b1-b2 and
