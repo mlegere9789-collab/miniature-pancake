@@ -1,0 +1,541 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23ErhighlightHighlightsPickedReferences",
+  "extra::Sq23TextoutputfileformatEncodesLogText",
+  "extra::Sq23EqualXYSnapSpacingKeepsTheIntervalsEqual"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h:73-73,41-41,48-51,106-106,116-116,123-123"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h"
+ ],
+ "commit": "be7bd5cd6495ac8543079b02485cd43f9422fdb2",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq23ErhighlightHighlightsPickedReferences": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ErhighlightHighlightsPickedReferences"
+   ]
+  },
+  "extra::Sq23TextoutputfileformatEncodesLogText": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23TextoutputfileformatEncodesLogText"
+   ]
+  },
+  "extra::Sq23EqualXYSnapSpacingKeepsTheIntervalsEqual": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23EqualXYSnapSpacingKeepsTheIntervalsEqual"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 6,
+ "survived": 10,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.375,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    int n = 0;",
+   "mutated": "    int n = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    bool ok = i + static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "mutated": "    bool ok = i - static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "operator": "arith",
+   "desc": "+ -> -"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    bool ok = i + static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "mutated": "    bool ok = i + static_cast<size_t>(n) <= t.size();  // the continuation bytes are all there",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if ((d & 0xC0) != 0x80) { ok = false; break; }",
+   "mutated": "      if ((d & 0xC0) != 0x80) { ok = true; break; }",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)",
+   "original": "      double x = 0, y = 0;",
+   "mutated": "      double x = 0, y = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)",
+   "original": "      double x = 0, y = 0;",
+   "mutated": "      double x = 1, y = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 0, oy = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 1, oy = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 1, oy = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 0, oy = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    for (int k = 1; ok && k <= n; ++k) {",
+   "mutated": "    for (int k = -1; ok && k <= n; ++k) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    for (int k = 1; ok && k <= n; ++k) {",
+   "mutated": "    for (int k = 0; ok && k <= n; ++k) {",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      const unsigned char d = static_cast<unsigned char>(t[i + k]);",
+   "mutated": "      const unsigned char d = static_cast<unsigned char>(t[i - k]);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if ((d & 0xC0) != 0x80) { ok = false; break; }",
+   "mutated": "      if (!((d & 0xC0) != 0x80)) { ok = false; break; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cp < 0x80) out.push_back(static_cast<char>(cp));",
+   "mutated": "      if (cp <= 0x80) out.push_back(static_cast<char>(cp));",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: the range edges U+7F, U+80, U+7FF, U+800, U+FFFF and U+10000 come out as they went in",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cp < 0x80) out.push_back(static_cast<char>(cp));",
+   "mutated": "      if (!(cp < 0x80)) out.push_back(static_cast<char>(cp));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: UTF-8 with the mark EF BB BF",
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 7,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h :: dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h :: dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h :: dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h :: dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h :: dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 135.6,
+  "per_mutant_wall": 8.5,
+  "per_mutant_worker_mean": 8.5,
+  "build_mean": 8.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    int n = 0;",
+   "mutated": "    int n = 1;",
+   "build_seconds": 9.34,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 9.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    bool ok = i + static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "mutated": "    bool ok = i - static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "build_seconds": 12.52,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.08,
+   "seconds": 12.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    bool ok = i + static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "mutated": "    bool ok = i + static_cast<size_t>(n) <= t.size();  // the continuation bytes are all there",
+   "build_seconds": 9.68,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 9.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    for (int k = 1; ok && k <= n; ++k) {",
+   "mutated": "    for (int k = -1; ok && k <= n; ++k) {",
+   "build_seconds": 9.98,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "test_seconds": 0.05,
+   "seconds": 10.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    for (int k = 1; ok && k <= n; ++k) {",
+   "mutated": "    for (int k = 0; ok && k <= n; ++k) {",
+   "build_seconds": 10.1,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "test_seconds": 0.03,
+   "seconds": 10.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const unsigned char d = static_cast<unsigned char>(t[i + k]);",
+   "mutated": "      const unsigned char d = static_cast<unsigned char>(t[i - k]);",
+   "build_seconds": 10.53,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "test_seconds": 0.03,
+   "seconds": 10.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      if ((d & 0xC0) != 0x80) { ok = false; break; }",
+   "mutated": "      if ((d & 0xC0) != 0x80) { ok = true; break; }",
+   "build_seconds": 6.95,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 7.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if ((d & 0xC0) != 0x80) { ok = false; break; }",
+   "mutated": "      if (!((d & 0xC0) != 0x80)) { ok = false; break; }",
+   "build_seconds": 8.34,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0: one byte per character, E9 for e-acute, '?' for the euro sign and for the face",
+   "test_seconds": 0.03,
+   "seconds": 8.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (cp < 0x80) out.push_back(static_cast<char>(cp));",
+   "mutated": "      if (cp <= 0x80) out.push_back(static_cast<char>(cp));",
+   "build_seconds": 7.65,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: the range edges U+7F, U+80, U+7FF, U+800, U+FFFF and U+10000 come out as they went in",
+   "test_seconds": 0.04,
+   "seconds": 7.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (cp < 0x80) out.push_back(static_cast<char>(cp));",
+   "mutated": "      if (!(cp < 0x80)) out.push_back(static_cast<char>(cp));",
+   "build_seconds": 7.72,
+   "killed_by": "extra::Sq23TextoutputfileformatEncodesLogText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: UTF-8 with the mark EF BB BF",
+   "test_seconds": 0.03,
+   "seconds": 7.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double x = 0, y = 0;",
+   "mutated": "      double x = 0, y = 1;",
+   "build_seconds": 11.42,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 11.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double x = 0, y = 0;",
+   "mutated": "      double x = 1, y = 0;",
+   "build_seconds": 7.35,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 7.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 0, oy = 1;",
+   "build_seconds": 5.44,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 5.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 1, oy = 0;",
+   "build_seconds": 5.95,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 5.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 1, oy = 0;",
+   "build_seconds": 6.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 6.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 0, oy = 1;",
+   "build_seconds": 5.28,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 5.36
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "row": "D8-AUTOCAD-SPLIT-9954",
+ "group_run": "mass.json",
+ "tests": [
+  "extra::Sq23MassPropertiesOfPolygonRegions",
+  "extra::Sq23MassPropertiesOfArcsAndIslands"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h"
+ ],
+ "commit": "5f37e8959fd69a20e87929436858e779caa76f61",
+ "mutants_valid": 30,
+ "killed": 27,
+ "equivalent": 3,
+ "raw_killed": 27,
+ "raw_survived": 3,
+ "kill_rate_raw": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq23::mass_detail::GaussLegendre24()::{lambda()#1}::operator()() const",
+   "original": "      for (int it = 0; it < 100; ++it) {",
+   "mutated": "      for (int it = 0; it < 101; ++it) {",
+   "operator": "literal-int",
+   "desc": "100 -> 101"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::sq23::mass_detail::LoopSums(std::vector<dino8::kernel::cad2d::sq23::MassVertex, std::allocator<dino8::kernel::cad2d::sq23::MassVertex> > const&, dino8::kernel::cad2d::sq23::mass_detail::Sums&)",
+   "original": "    double cx = 0, cy = 0, r = 0, a0 = 0, sweep = 0;",
+   "mutated": "    double cx = 0, cy = 0, r = 0, a0 = 1, sweep = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+   "line": 147,
+   "function": "dino8::kernel::cad2d::sq23::RegionMassProperties(std::vector<dino8::kernel::cad2d::sq23::MassVertex, std::allocator<dino8::kernel::cad2d::sq23::MassVertex> > const&, std::vector<std::vector<dino8::kernel::cad2d::sq23::MassVertex, std::allocator<dino8::kernel::cad2d::sq23::MassVertex> >, std::allocator<std::vector<dino8::kernel::cad2d::sq23::MassVertex, std::allocator<dino8::kernel::cad2d::sq23::MassVertex> > > > const&)",
+   "original": "    if (!mass_detail::LoopSums(h, s)) return m;",
+   "mutated": "    if (!mass_detail::LoopSums(h, s)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "equivalent_notes": "line 54 (100 -> 101 Newton steps) the iteration has converged long before the cap; line 96 (initial a0 = 1) is assigned before use in the arc branch and not used for a straight side; line 147 (return {} for return m) m is still the default result at that point, so the value is the same"
+}
