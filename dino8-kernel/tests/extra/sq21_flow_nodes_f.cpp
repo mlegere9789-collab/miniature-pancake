@@ -265,7 +265,7 @@ D8_EXTRA_TEST(Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules) {
 // Clauses: (1) ports: Mesh, Level (whole number, default 1) in; Mesh, Counts Before, Counts After out; (2) Counts Before holds the number of vertices, edges and faces of the mesh that was read and Counts After those of the mesh made, as three whole numbers each, in that order: for the cube 8, 12, 6 and 26, 48, 24 at level 1 and 98, 192, 96 at level 2; the tetrahedron 4, 6, 4 -> 14, 24, 12;
 // the L-shaped prism 16, 28, 14 -> 58, 112, 56 (V + E + F, 2 E + corners = 56 + 56, corners = 14 x 4); an open quad 4, 4, 1 -> 9, 12, 4; with Level 0 the two reports are equal to each other and to the mesh's own counts; (3) the report agrees with the mesh the component outputs (the test counts the points, distinct edges and faces of the output mesh itself);
 // (4) a vertex the vertex rule cannot place is not moved: the pinch point of two quads that meet only at one corner (four boundary edges) and the two ends of an edge shared by three quads stay exactly where they were, while every other point of the output equals the reference Catmull-Clark mesh (the same separate routine as above: all points and faces agree up to the numbering, 1e-5);
-// (5) for all of the shapes (cube, tetrahedron, L prism, the open meshes, the pinched and three-on-an-edge meshes) at levels 1 and 2 the output equals that reference; (6) after .dflow save and load the same mesh and counts come out; within 1e-5.
+// (5) for all of the shapes (cube, tetrahedron, L prism, the open meshes, the pinched and three-on-an-edge meshes) at levels 1 and 2 the output equals that reference, and the level is limited to 0..4 (a quad: 289, 544, 256 at levels 4, 5 and 99, 4, 4, 1 below 0); (6) after .dflow save and load the same mesh and counts come out; within 1e-5.
 D8_EXTRA_TEST(Sq21FlowMeshSubdivideReportsCountsAndLeavesPinchedVerticesAlone) {
   Chk(InPalette("Mesh Subdivide", "Mesh", "Util"), "Mesh Subdivide is in the palette under Mesh > Util");
   Chk(Palette("Mesh Subdivide") && PortSignature(Palette("Mesh Subdivide")->inputs) == "Mesh:Mesh:item, Level:Integer:item" && PortSignature(Palette("Mesh Subdivide")->outputs) == "Mesh:Mesh:item, Counts Before:Integer:item, Counts After:Integer:item", "Mesh Subdivide: the ports, in order, with their kinds");
@@ -326,6 +326,20 @@ D8_EXTRA_TEST(Sq21FlowMeshSubdivideReportsCountsAndLeavesPinchedVerticesAlone) {
     bool still = false;
     for (const auto& p : got.v) if (std::fabs(p[0]) < 1e-6 && std::fabs(p[1]) < 1e-6) still = true;
     Chk(!still, "while the corner of a lone quad does move (to 1/4,1/4)");
+  }
+  {
+    // levels beyond the range: the report follows the limit 0..4 (a quad 4/4/1 gives 289/544/256 at level 4 and at levels 5 and 99; a level below 0 gives level 0)
+    const Built q = Make(shapes[2].pts, shapes[2].rings);
+    const double want[3][3] = {{4, 4, 1}, {81, 144, 64}, {289, 544, 256}};
+    const int levels[] = {-3, 3, 4, 5, 99};
+    const int idx[] = {0, 1, 2, 2, 2};
+    for (int k = 0; k < 5; ++k) {
+      Rig r("Mesh Subdivide");
+      r.FeedList(0, {q.value});
+      r.Set(1, I(levels[k]));
+      r.Solve();
+      Chk(SameNums(r.Numbers(2), {want[idx[k]][0], want[idx[k]][1], want[idx[k]][2]}, 0), "Level " + std::to_string(levels[k]) + " on a quad reports " + Join({want[idx[k]][0], want[idx[k]][1], want[idx[k]][2]}) + " (got " + Join(r.Numbers(2)) + ")");
+    }
   }
   {
     Rig d("Mesh Subdivide");
