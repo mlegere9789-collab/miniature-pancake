@@ -348,7 +348,9 @@ std::vector<kernel::NurbsCurve> HatchPatternCurves(const HatchPattern& pattern, 
   if (scale <= 0) scale = 1;
   for (const HatchFamily& fam : pattern.families) {
     ClipFamily(fam, loops, plane, scale, rotation, base, &out, nullptr, max_segments, truncated);
-    if (out.size() >= max_segments) break;
+    // The cap is checked when a segment is about to be added (ClipFamily sets `truncated` then), so a cap that is exactly
+    // filled by the families so far still reports the truncation when a later family has more to draw.
+    if (truncated && *truncated) break;
   }
   return out;
 }
