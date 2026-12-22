@@ -82,4 +82,36 @@ D8_EXTRA_TEST(Sq22R3BrepXCurveFindsTheTwoPointsOfAGrazingLineAndNoneBeyondTheCap
   }
 }
 
+// D8-GH-SURFACE-0051 Box Rectangle: a closed polygon that encloses no area (all its corners on one line) has no normal, so it has no side to push: it is refused with the reason, and no box comes out.
+// The four corners (0,0,0), (1,0,0), (2,0,0), (3,0,0) lie on the x axis: every term of the area vector (sum over the edges of the cross products of the corner positions) is the cross product of two vectors along x, zero.
+// A zero height is refused with its own message; the same degenerate polygon with a good height still names the polygon (the polygon is looked at after the height).
+D8_EXTRA_TEST(Sq22R3BoxRectangleRefusesAPolygonWithNoArea) {
+  namespace bl = dino8::flow::bl;
+  std::vector<Point3d> pts = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0), Point3d(3, 0, 0)};
+  {
+    Rig r("Box Rectangle");
+    r.Feed(0, L({Value::Curve(bl::PolyCurve(pts, true))}));
+    r.Set(1, N(2.0));
+    r.Solve();
+    Chk(r.node->error == "Box Rectangle needs a closed planar curve" && r.Out(0).ItemCount() == 0, "a polygon on one line is refused as not a closed planar curve (error '" + r.node->error + "')");
+  }
+  {
+    Rig r("Box Rectangle");
+    r.Feed(0, L({Value::Curve(bl::PolyCurve(pts, true))}));
+    r.Set(1, N(0.0));
+    r.Solve();
+    Chk(r.node->error == "Box Rectangle needs a height other than 0" && r.Out(0).ItemCount() == 0, "a zero height is refused with its own message (error '" + r.node->error + "')");
+  }
+  {
+    // a polygon with area does come out as a box: the unit square, height 2 -> volume 2 (the control of the refusals above)
+    std::vector<Point3d> sq = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
+    Rig r("Box Rectangle");
+    r.Feed(0, L({Value::Curve(bl::PolyCurve(sq, true))}));
+    r.Set(1, N(2.0));
+    r.Solve();
+    const std::vector<Value> b = r.Items(0);
+    Chk(r.node->error.empty() && b.size() == 1 && b[0].brep && Near(std::fabs(b[0].brep->Volume()), 2.0, 1e-9), "the unit square with height 2 gives a box of volume 2");
+  }
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
