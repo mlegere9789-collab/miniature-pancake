@@ -68,7 +68,7 @@ D8_EXTRA_TEST(Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints) {
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-GH-VECTOR-0049 Plane Normal (Vector > Plane): a plane from an origin and a normal.
 // Clauses: (1) ports: Origin (point), Normal (vector) in; Plane out; palette Vector > Plane; defaults origin (0,0,0), normal Z; (2) the plane's origin is Origin and its normal (X cross Y) is the unit vector of Normal whatever its length: (0,0,5) -> (0,0,1); (1,1,0) -> (1,1,0)/sqrt 2; (2,3,6) -> (2,3,6)/7; (0,0,-2) -> (0,0,-1); (-4,0,0) -> (-1,0,0);
-// (0,0,1e-6) -> (0,0,1); (0,0,1e6) -> (0,0,1); (3) the X and Y axes are unit vectors at right angles to each other and to the normal (|X| = |Y| = 1, X.Y = 0, X.N = 0, Y.N = 0 within 1e-12), also for the slanted normals (1,2,3), (-5,1,0), (1e-3,1,1e-3); (4) a zero normal and one of length exactly 1e-12 are flagged with no plane while 2e-12 gives
+// (0,0,1e-6) -> (0,0,1); (0,0,1e6) -> (0,0,1); (3) the X and Y axes are unit vectors at right angles to each other and to the normal (|X| = |Y| = 1, X.Y = 0, X.N = 0, Y.N = 0 within 1e-12), also for the slanted normals (1,2,3), (-5,1,0), (1e-3,1,1e-3); (4) a zero normal, one of length exactly 1e-12, a normal that is text and an origin that is text are flagged with no plane while 2e-12 gives
 // one; (5) lists pair item by item; (6) the same after .dflow save and load; within 1e-12.
 D8_EXTRA_TEST(Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes) {
   Chk(InPalette("Plane Normal", "Vector", "Plane"), "Plane Normal is in the palette under Vector > Plane");
@@ -117,6 +117,14 @@ D8_EXTRA_TEST(Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes) {
     e.Set(1, V(0, 0, 1e-12));
     e.Solve();
     Chk(Flagged(e), "a normal of length exactly 1e-12 is flagged, no plane");
+    Rig tx("Plane Normal");
+    tx.Set(1, T("up"));
+    tx.Solve();
+    Chk(Flagged(tx), "a normal that is text is flagged, no plane");
+    Rig to("Plane Normal");
+    to.Set(0, T("here"));
+    to.Solve();
+    Chk(Flagged(to), "an origin that is text is flagged, no plane");
     Rig g("Plane Normal");
     g.Set(1, V(0, 0, 2e-12));
     g.Solve();

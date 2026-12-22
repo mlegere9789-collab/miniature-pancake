@@ -116,13 +116,15 @@ void AddVector() {
   {
     NodeDef d; d.name = "Plane Normal"; d.nick = "PlN"; d.category = "Vector"; d.subcategory = "Plane";
     d.description = "A plane from an origin and a normal: the plane passes through Origin and its normal is the unit vector of Normal, whatever the length of Normal. Its X and Y axes are unit vectors at right angles to each other and to the normal, "
-                    "with X crossed with Y equal to the normal; which way round they lie in the plane is not fixed. A zero Normal (no longer than 1e-12) has no plane and is flagged.";
+                    "with X crossed with Y equal to the normal; which way round they lie in the plane is not fixed. A zero Normal (no longer than 1e-12) and an input of the wrong kind have no plane and are flagged.";
     d.inputs = {In("Origin", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Normal", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};
     d.outputs = {Out("Plane", Kind::Plane)};
     d.eval = [](EvalContext& c) {
-      const Vector3d nrm = c.Vec(1, Vector3d(0, 0, 1));
+      Point3d org;
+      Vector3d nrm;
+      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail("Origin must be a point and Normal a vector"); return; }
       if (!(nrm.Length() > 1e-12)) { c.Fail("The normal must not be the zero vector"); return; }
-      ON_Plane pl(c.Pt(0), nrm);
+      ON_Plane pl(org, nrm);
       c.Out(0, Value::PlaneV(Plane::FromON(pl)));
     };
     r.Add(d);
