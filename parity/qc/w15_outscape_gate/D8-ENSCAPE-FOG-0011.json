@@ -1,0 +1,243 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "13315193048d881d32096eb17ab4dd7f4a872fad",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 28,
+ "baseline": {
+  "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 541,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double t = std::exp(-sigma * std::max(distance, 0.0));",
+   "mutated": "  const double t = std::exp(-sigma * std::max(distance, 1.0));",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 541,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double t = std::exp(-sigma * std::max(distance, 0.0));",
+   "mutated": "  const double t = std::exp(-sigma / std::max(distance, 0.0));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 542,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "mutated": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (0.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: at ln 2 / sigma the colour is the mean of surface and air",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 542,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "mutated": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 + t)};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 545,
+   "function": "dino8::kernel::outscape::ClearAirExtinction(double)",
+   "original": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) / visibilityMetres; }",
+   "mutated": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(100.0) / visibilityMetres; }",
+   "operator": "literal-float",
+   "desc": "50.0 -> 100.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 545,
+   "function": "dino8::kernel::outscape::ClearAirExtinction(double)",
+   "original": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) / visibilityMetres; }",
+   "mutated": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) * visibilityMetres; }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre",
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::ClearAirExtinction(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 82.7,
+  "per_mutant_wall": 13.8,
+  "per_mutant_worker_mean": 27.5,
+  "build_mean": 27.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 541,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  const double t = std::exp(-sigma * std::max(distance, 0.0));",
+   "mutated": "  const double t = std::exp(-sigma * std::max(distance, 1.0));",
+   "build_seconds": 28.18,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "test_seconds": 0.01,
+   "seconds": 28.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 541,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double t = std::exp(-sigma * std::max(distance, 0.0));",
+   "mutated": "  const double t = std::exp(-sigma / std::max(distance, 0.0));",
+   "build_seconds": 28.5,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "test_seconds": 0.01,
+   "seconds": 28.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 542,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "mutated": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (0.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "build_seconds": 27.31,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at ln 2 / sigma the colour is the mean of surface and air",
+   "test_seconds": 0.02,
+   "seconds": 27.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 542,
+   "function": "dino8::kernel::outscape::FoggedRadiance(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 - t)};",
+   "mutated": "  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 + t)};",
+   "build_seconds": 28.47,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no distance: full contrast",
+   "test_seconds": 0.01,
+   "seconds": 28.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 545,
+   "function": "dino8::kernel::outscape::ClearAirExtinction(double)",
+   "operator": "literal-float",
+   "desc": "50.0 -> 100.0",
+   "original": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) / visibilityMetres; }",
+   "mutated": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(100.0) / visibilityMetres; }",
+   "build_seconds": 25.66,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre",
+   "test_seconds": 0.02,
+   "seconds": 25.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 545,
+   "function": "dino8::kernel::outscape::ClearAirExtinction(double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) / visibilityMetres; }",
+   "mutated": "inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) * visibilityMetres; }",
+   "build_seconds": 26.73,
+   "killed_by": "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre",
+   "test_seconds": 0.01,
+   "seconds": 26.78
+  }
+ ]
+}

@@ -151,8 +151,9 @@ D8_EXTRA_TEST(Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox) {
     b2.height = bad;
     b3.depth = bad;
     Chk(!os::DecalProject(b1, {0.0, -1.0, 0.5}).inside && !os::DecalProject(b2, {0.0, -1.0, 0.5}).inside && !os::DecalProject(b3, {0.0, -1.0, 0.5}).inside, "a decal box with an unusable size (" + S(bad) + ") covers nothing");
+    Chk(!os::DecalProject(b1, {0.0, -0.8, 0.5}).inside && !os::DecalProject(b2, {0.0, -0.8, 0.5}).inside && !os::DecalProject(b3, {0.0, -0.8, 0.5}).inside, "not even the centre of a box with an unusable size (" + S(bad) + ") is covered");
   }
-  Chk(!os::DecalProject(f, {kNaN, -1.0, 0.5}).inside && !os::DecalProject(f, {0.0, kNaN, 0.5}).inside && !os::DecalProject(f, {0.0, -1.0, kInf}).inside, "a surface point that is not finite is not covered");
+  Chk(!os::DecalProject(f, {kNaN, -1.0, 0.5}).inside && !os::DecalProject(f, {0.0, kNaN, 0.5}).inside && !os::DecalProject(f, {0.0, -1.0, kInf}).inside && !os::DecalProject(f, {0.0, -1.0, kNaN}).inside, "a surface point that is not finite is not covered");
 }
 
 // ---- D8-ENSCAPE-DECAL-0004 -------------------------------------------------------------------------------------------------
