@@ -1,4 +1,5 @@
 #include "dino8/kernel/csv_table.h"
+#include "dino8/kernel/shortest_text.h"
 
 #include <charconv>
 #include <cmath>
@@ -130,9 +131,7 @@ CsvTable ParseCsv(const std::string& text, const CsvOptions& options) {
 namespace {
 
 std::string Num(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof buf, v);
-  return std::string(buf, r.ptr);
+  return ShortestDoubleText(v);
 }
 
 }  // namespace

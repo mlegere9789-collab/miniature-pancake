@@ -1,4 +1,5 @@
 #include "dino8/kernel/point_text.h"
+#include "dino8/kernel/shortest_text.h"
 
 #include <algorithm>
 #include <charconv>
@@ -207,15 +208,24 @@ namespace {
 std::string FormatNumber(double v, int decimals) {
   char buf[400];
   if (decimals >= 0) {
-    const auto r = std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed, decimals);
-    std::string t(buf, r.ptr);
+    std::snprintf(buf, sizeof buf, "%.*f", decimals, v);  // floating-point std::to_chars needs macOS 13.3
+    std::string t(buf);
     if (t == "-0" || (t.size() > 2 && t[0] == '-' && t.find_first_not_of("-0.") == std::string::npos)) t.erase(0, 1);
     return t;
   }
   const double a = std::fabs(v);
   const bool plain = a >= 1e-5 && a < 1e15;
-  const auto r = plain ? std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed) : std::to_chars(buf, buf + sizeof buf, v);
-  std::string t(buf, r.ptr);
+  std::string t;
+  if (plain) {
+    // fewest decimals that read back as the same double, always in fixed notation
+    for (int d = 0; d <= 40; ++d) {
+      std::snprintf(buf, sizeof buf, "%.*f", d, v);
+      if (std::strtod(buf, nullptr) == v || d == 40) break;
+    }
+    t = buf;
+  } else {
+    t = ShortestDoubleText(v);
+  }
   if (t == "-0") t = "0";
   return t;
 }

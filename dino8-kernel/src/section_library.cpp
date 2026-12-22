@@ -1,4 +1,5 @@
 #include "dino8/kernel/section_library.h"
+#include "dino8/kernel/shortest_text.h"
 
 #include <cctype>
 #include <charconv>
@@ -16,9 +17,7 @@ namespace {
 const char* const kHeader[15] = {"name", "area", "ybar", "depth", "width", "ix", "iy", "zx_top", "zx_bottom", "zx", "zy", "rx", "ry", "plastic_zx", "j"};
 
 std::string Num(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof buf, v);
-  std::string t(buf, r.ptr);
+  std::string t = ShortestDoubleText(v);
   return t == "-0" ? "0" : t;
 }
 

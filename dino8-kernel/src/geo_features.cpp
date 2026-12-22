@@ -1,4 +1,5 @@
 #include "dino8/kernel/geo_features.h"
+#include "dino8/kernel/shortest_text.h"
 
 #include <algorithm>
 #include <charconv>
@@ -11,15 +12,13 @@ namespace dino8::kernel {
 namespace {
 
 std::string Shortest(double v) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof buf, v);
-  return std::string(buf, r.ptr);
+  return ShortestDoubleText(v);
 }
 
 std::string Fixed(double v, int decimals) {
-  char buf[64];
-  const auto r = std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed, decimals);
-  std::string t(buf, r.ptr);
+  char buf[400];
+  std::snprintf(buf, sizeof buf, "%.*f", decimals, v);  // floating-point std::to_chars needs macOS 13.3
+  std::string t(buf);
   if (t.size() > 1 && t[0] == '-' && t.find_first_not_of("-0.") == std::string::npos) t.erase(0, 1);  // no negative zero
   return t;
 }
