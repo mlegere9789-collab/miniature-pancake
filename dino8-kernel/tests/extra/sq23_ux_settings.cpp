@@ -67,6 +67,52 @@ D8_EXTRA_TEST(Sq23UxShortcutConflictWarnsAndHelpsResolve) {
   d8test::Check(rep2.conflict_lines.empty() && rep2.bad_lines == std::vector<int>({7}) && rep2.replaced == 3 && rep2.bound == 2 && rep2.unchanged == 0 && g.CommandFor("Ctrl+K") == "link.insert" && g.CommandFor("F9") == "c.d", "importing with replacement: no conflicts, 3 replaced (lines 2, 5, 6), the last line for each chord wins (F9 is c.d, Ctrl+K is link.insert again)");
 }
 
+// The same chord in other spellings is the same binding; different chords are not. The oracle is the canonical spelling written out by hand for each pair.
+D8_EXTRA_TEST(Sq23UxShortcutChordSpellingsAreOneBinding) {
+  struct Same { const char* a; const char* b; const char* canonical; };
+  const Same same[] = {
+      {"Ctrl+A", "control+a", "Ctrl+A"}, {"Alt+B", "Option+b", "Alt+B"}, {"Meta+C", "Cmd+c", "Meta+C"}, {"Meta+D", "Command+D", "Meta+D"}, {"Meta+E", "Win+E", "Meta+E"},
+      {"Meta+F", "Super+F", "Meta+F"}, {"Esc", "Escape", "Esc"}, {"Enter", "Return", "Enter"}, {"Delete", "Del", "Delete"}, {"Insert", "Ins", "Insert"},
+      {"PageUp", "PgUp", "PageUp"}, {"PageDown", "PgDn", "PageDown"}, {"Tab", "tab", "Tab"}, {"Space", "SPACE", "Space"}, {"Backspace", "backspace", "Backspace"},
+      {"Home", "home", "Home"}, {"End", "END", "End"}, {"Up", "up", "Up"}, {"Down", "DOWN", "Down"}, {"Left", "left", "Left"}, {"Right", "rIGHT", "Right"},
+      {"F1", "f1", "F1"}, {"F9", "f9", "F9"}, {"F10", "f10", "F10"}, {"F19", "F19", "F19"}, {"F24", "f24", "F24"}, {"5", "5", "5"}, {"0", " 0 ", "0"}, {"z", "Z", "Z"},
+      {"Ctrl+Alt+Shift+Meta+Z", "Meta+Shift+Alt+Ctrl+z", "Ctrl+Alt+Shift+Meta+Z"}, {"Shift + 7", " shift+7 ", "Shift+7"}, {"Shift+Ctrl+Home", "ctrl + shift + HOME", "Ctrl+Shift+Home"},
+      {"Alt+Meta+Q", "cmd+option+q", "Alt+Meta+Q"}};
+  bool spelled = true, conflicts = true, canon = true;
+  for (const Same& c : same) {
+    ShortcutMap m;
+    if (m.Bind(c.a, "x.one") != ShortcutMap::BindResult::Bound) spelled = false;
+    if (m.Bind(c.b, "x.two") != ShortcutMap::BindResult::Conflict) { conflicts = false; d8test::Check(false, (std::string("must conflict: ") + c.a + " and " + c.b).c_str()); }
+    if (m.ToText() != std::string(c.canonical) + "=x.one\n" || m.CommandFor(c.b) != "x.one" || m.ChordsFor("x.one") != std::vector<std::string>({c.canonical})) { canon = false; d8test::Check(false, (std::string("canonical spelling of ") + c.a).c_str()); }
+  }
+  d8test::Check(spelled && conflicts && canon, "34 pairs of spellings (aliases, letter case, modifier order, blanks) are one chord: the second conflicts, and the text holds the canonical spelling");
+  // Different chords never conflict: both are bound.
+  const char* diff[][2] = {{"Home", "End"}, {"Up", "Down"}, {"Left", "Right"}, {"PageUp", "PageDown"}, {"Delete", "Insert"}, {"Esc", "Enter"}, {"Tab", "Space"}, {"Backspace", "Delete"}, {"F1", "F11"}, {"F2", "F12"}, {"F1", "F2"}, {"F23", "F24"}, {"A", "B"}, {"1", "2"}, {"0", "9"}, {"Ctrl+A", "Alt+A"}, {"Alt+A", "Shift+A"}, {"Shift+A", "Meta+A"}, {"Ctrl+A", "Meta+A"}, {"Ctrl+A", "A"}, {"Ctrl+Alt+A", "Ctrl+Shift+A"}, {"Ctrl+A", "Ctrl+Alt+A"}, {"F", "F6"}};
+  bool distinct = true;
+  for (const auto& d : diff) {
+    ShortcutMap m;
+    if (m.Bind(d[0], "x.one") != ShortcutMap::BindResult::Bound || m.Bind(d[1], "x.two") != ShortcutMap::BindResult::Bound || m.Size() != 2u || m.CommandFor(d[0]) != "x.one" || m.CommandFor(d[1]) != "x.two") {
+      distinct = false;
+      d8test::Check(false, (std::string("must be different chords: ") + d[0] + " and " + d[1]).c_str());
+    }
+  }
+  d8test::Check(distinct, "23 pairs of different chords (other key, other modifier, an extra modifier) are both bound without a warning");
+  // Spellings that are no chord are Invalid (never a conflict): numbers of function keys outside 1..24, repeated modifiers, two keys, no key, empty parts, unknown words.
+  const char* invalid[] = {"F0", "F25", "F01", "F100", "F1x", "Ctrl+Ctrl+A", "Alt+Option+A", "Shift+Shift+A", "Meta+Cmd+A", "Control+Ctrl+A", "Ctrl+A+B", "A+B", "Ctrl", "Ctrl+Alt", "+", "Ctrl++A", "", "  ", "Foo", "AB", "ctrl+", "+A", "Page Up", "FF1", "Esc2", "Ctrl+Foo", "12", "Win+Super+A"};
+  bool bad = true;
+  for (const char* t : invalid) {
+    ShortcutMap m;
+    m.Bind("A", "x.one");
+    m.Bind("F1", "x.two");
+    if (m.Bind(t, "y") != ShortcutMap::BindResult::Invalid || m.Size() != 2u) { bad = false; d8test::Check(false, (std::string("must be invalid: ") + t).c_str()); }
+  }
+  d8test::Check(bad, "28 spellings that are not a chord (F0, F25, F01, repeated modifiers, two keys, no key, empty parts, unknown words) are Invalid and change nothing");
+  // A spelling that is no chord is not found either.
+  ShortcutMap m;
+  m.Bind("Ctrl+K", "link.insert");
+  d8test::Check(m.CommandFor("Ctrl+K") == "link.insert" && m.CommandFor("control+k") == "link.insert" && m.CommandFor("Ctrl+L").empty() && m.CommandFor("Ctrl+Ctrl+K").empty() && m.CommandFor("").empty() && !m.Unbind("Ctrl+Ctrl+K") && !m.Unbind("Ctrl+L") && m.Unbind(" CONTROL+k ") && m.Size() == 0u, "lookup and removal read the same spellings: control+k finds and removes Ctrl+K; Ctrl+L, a bad spelling and an empty text find nothing");
+}
+
 D8_EXTRA_TEST(Sq23UxColourThemeSettingLightDarkSystem) {
   // The three values are named light, dark, system; read in any letter case with blanks around; anything else is refused and leaves the value alone.
   d8test::Check(std::string(ThemeName(ThemeChoice::Light)) == "light" && std::string(ThemeName(ThemeChoice::Dark)) == "dark" && std::string(ThemeName(ThemeChoice::FollowSystem)) == "system", "the names are light, dark and system");
@@ -128,8 +174,9 @@ D8_EXTRA_TEST(Sq23UxBackupIntervalSetting) {
   d8test::Check(a.ToText() == "autosave_minutes=30\n" && AutosaveInterval().ToText() == "autosave_minutes=10\n" && off.ToText() == "autosave_minutes=0\n", "the text is autosave_minutes=30 and a line break (10 by default, 0 for off)");
   AutosaveInterval r;
   d8test::Check(AutosaveInterval::FromText("autosave_minutes=45\n", r) && r.Minutes() == 45 && AutosaveInterval::FromText("autosave_minutes=0", r) && r.Minutes() == 0 && AutosaveInterval::FromText("autosave_minutes=1440\n", r) && r.Minutes() == 1440, "the text reads back: 45, 0 and 1440");
+  d8test::Check(AutosaveInterval::FromText(" autosave_minutes = 20 ", r) && r.Minutes() == 20 && AutosaveInterval::FromText("\tautosave_minutes=\t15\t\n", r) && r.Minutes() == 15 && AutosaveInterval::FromText("autosave_minutes=5\r\n", r) && r.Minutes() == 5 && AutosaveInterval::FromText("autosave_minutes=007", r) && r.Minutes() == 7, "blanks, tabs and a carriage return around the key and the number are fine; 007 is 7");
   r.SetMinutes(7);
-  const char* bad[] = {"autosave_minutes=1441", "autosave_minutes=-1", "autosave_minutes=ten", "autosave_minutes=1.5", "autosave_minutes=", "backup_minutes=5", "", "autosave_minutes=5\nautosave_minutes=6\n", "autosave_minutes=12345", "autosave_minutes=+5"};
+  const char* bad[] = {"AUTOSAVE_MINUTES=5", " =5", "autosave_minutes=5\n\n", "autosave_minutes=\n5", "autosave_minutes=1441", "autosave_minutes=-1", "autosave_minutes=ten", "autosave_minutes=1.5", "autosave_minutes=", "backup_minutes=5", "", "autosave_minutes=5\nautosave_minutes=6\n", "autosave_minutes=12345", "autosave_minutes=+5"};
   bool refused = true;
   for (const char* b : bad) if (AutosaveInterval::FromText(b, r) || r.Minutes() != 7) { refused = false; d8test::Check(false, (std::string("must be refused: ") + b).c_str()); }
   d8test::Check(refused, "values outside 0..1440, words, decimals, empty values, a wrong key and repeated lines are refused and leave the interval as it was");
