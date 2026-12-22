@@ -31,7 +31,7 @@ os.makedirs(os.path.join(ROOT, "parity", "qc", "w0_p0_harness_gate"), exist_ok=T
 shutil.copyfile(a.gate, os.path.join(ROOT, rel))
 valid = g["mutants_tried"] - g.get("compile_failed", 0)
 rate = g["killed"] / float(g["killed"] + g["survived"])
-manifest = {"batch_id": a.batch_id, "branch": a.branch, "rows": []}
+manifest = {"batch_id": a.batch_id, "branch": a.branch, "scope_note": "These 25 credits cover one entity-agnostic group codec (dxf_doc Write and Read), differing only in the listed group codes; they do not claim entity geometry.", "rows": []}
 lines = []
 for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel],

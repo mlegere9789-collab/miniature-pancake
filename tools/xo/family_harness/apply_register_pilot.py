@@ -23,7 +23,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "**", "*.j
                 r["statement"] = p["statement"]
                 r["acceptance"] = [{"test_id": p["test"], "corpus": p["corpus"], "tolerance": p["tolerance"]}]
                 old = (r.get("notes") or "").strip()
-                r["notes"] = (old + " " if old else "") + p["notes"] if "P0-6 pilot" not in old else old
+                if "P0-6 pilot" in old:  # re-run: replace our own earlier line
+                    old = old[:old.index("P0-6 pilot")].strip()
+                r["notes"] = (old + " " if old else "") + p["notes"]
                 ln = json.dumps(r, ensure_ascii=False)
                 done.add(r["id"])
                 changed = True

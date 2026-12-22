@@ -345,16 +345,22 @@ def cstr(s):
     return '"' + "".join(out) + '"'
 
 
+# out-of-type texts per value type: just outside each range end, a non-integer in an integer group, empty and garbage numbers
+BAD = {'d': ["abc", "", "1.5z", "inf"],
+       'h': ["32768", "-32769", "1.5", "", "abc"],
+       'i': ["2147483648", "-2147483649", "1.5", "", "3000000000"]}
+
+
 def refusals(groups):
-    """bad values by type, taken on the first group of that type (the reference's value types)."""
+    """out-of-type values, put on the first group of each value type (the reference's value types)."""
     out = []
     seen = set()
-    bad = {'d': "abc", 'h': "40000", 'i': "3000000000"}
     for idx, (code, v) in enumerate(groups):
         k = kind(code)
-        if k in bad and k not in seen and code not in (0, 5):
+        if k in BAD and k not in seen and code not in (0, 5):
             seen.add(k)
-            out.append((idx, bad[k]))
+            for bad in BAD[k]:
+                out.append((idx, bad))
     return out
 
 
@@ -435,7 +441,9 @@ def main():
                       % nm,
             "tolerance": {"class": "EXACT", "threshold": "ASCII and binary file bytes equal the reference layout; doubles read back bit-equal after parsing (tolerance 0)"},
             "notes": "P0-6 pilot 2026-12-22: table-driven family test (tests/extra/fam_dxf_entities_tests.cpp, data from tools/xo/family_harness/gen_dxf_entities.py); "
-                     "statement narrowed to the group stream of the %s record through dxf_doc Write and Read, not to entity geometry." % nm,
+                     "statement narrowed to the group stream of the %s record through dxf_doc Write and Read, not to entity geometry. "
+                     "The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. "
+                     "Scope: the 25 rows of this pilot are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes." % nm,
             "clauses": [
                 {"id": "c1", "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"},
                 {"id": "c2", "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"},
