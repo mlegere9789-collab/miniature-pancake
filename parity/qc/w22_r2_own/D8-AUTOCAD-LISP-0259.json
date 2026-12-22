@@ -2,15 +2,6 @@
  {
   "file": "dino8-app/src/script/Lisp.cpp",
   "old": "      NeedArgs(\"read-line\", a, 1, 1);",
-  "new": "      NeedArgs(\"read-line\", a, 0, 1);",
-  "why": "one argument too few accepted",
-  "status": "survived",
-  "how": "crash/exit",
-  "first": ""
- },
- {
-  "file": "dino8-app/src/script/Lisp.cpp",
-  "old": "      NeedArgs(\"read-line\", a, 1, 1);",
   "new": "      NeedArgs(\"read-line\", a, 1, 2);",
   "why": "one argument too many accepted",
   "status": "killed",
@@ -88,5 +79,14 @@
   "status": "killed",
   "how": "check",
   "first": "FAILED: LISP-0259 read-line: (list (read-line f) (read-line f) (read-line f) (read-line f)) -> (\"one\" \"two\" nil nil)   [got (\"\" \"\" \"\" \"\\n\") (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"read-line\", a, 1, 1);",
+  "new": "      NeedArgs(\"read-line\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
  }
 ]
