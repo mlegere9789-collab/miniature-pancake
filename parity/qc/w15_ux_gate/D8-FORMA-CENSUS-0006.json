@@ -10,14 +10,14 @@
  "files": [
   "dino8-kernel/src/ux_sq23.cpp"
  ],
- "commit": "d6a5cd71fde3fabd1311a159cd3752d4f365ba04",
+ "commit": "f2384cb42c9c0d46d9407512d108716ef5121b7d",
  "seed": "1",
  "executed_line_count": 32,
  "candidate_mutants": 154,
  "baseline": {
   "extra::Sq23UxZoomToSelectionWithAMargin": {
    "seconds": 0.02,
-   "checks_ok": 14,
+   "checks_ok": 16,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,31 +26,13 @@
   }
  },
  "mutants_tried": 47,
- "killed": 36,
- "survived": 8,
+ "killed": 41,
+ "survived": 3,
  "compile_failed": 3,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8182,
+ "kill_rate": 0.9318,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/ux_sq23.cpp",
-   "line": 27,
-   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
-   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
-   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 360.0)) return false;",
-   "operator": "literal-float",
-   "desc": "180.0 -> 360.0"
-  },
-  {
-   "file": "dino8-kernel/src/ux_sq23.cpp",
-   "line": 29,
-   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
-   "original": "  const Vector3d to_eye = v.eye - v.target;",
-   "mutated": "  const Vector3d to_eye = v.eye + v.target;",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
    "line": 31,
@@ -77,33 +59,6 @@
    "mutated": "      if (!std::isfinite(mn[k]) || !std::isfinite(mx[k]) || mn[k] > mx[k]) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/ux_sq23.cpp",
-   "line": 223,
-   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
-   "original": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[1], dz = hi[2] - lo[2];",
-   "mutated": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[2], dz = hi[2] - lo[2];",
-   "operator": "literal-int",
-   "desc": "1 -> 2"
-  },
-  {
-   "file": "dino8-kernel/src/ux_sq23.cpp",
-   "line": 227,
-   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
-   "original": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[2] + hi[2]));",
-   "mutated": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[1] + hi[2]));",
-   "operator": "literal-int",
-   "desc": "2 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/ux_sq23.cpp",
-   "line": 234,
-   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
-   "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
-   "mutated": "    const Vector3d back = (v.eye + v.target) / (v.eye - v.target).Length();",
-   "operator": "arith",
-   "desc": "- -> +"
   }
  ],
  "kills": [
@@ -129,6 +84,18 @@
    "desc": "false -> true",
    "tag": "check",
    "first_failing_check": "FAILED: an orthographic camera with an infinite, NaN, zero or negative half height is refused",
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 27,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 360.0)) return false;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a field of view of 179 degrees is accepted, 180 and 200 are refused, an eye on its target away from the origin is refused",
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
   },
   {
@@ -165,6 +132,18 @@
    "desc": "> -> <",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 29,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  const Vector3d to_eye = v.eye - v.target;",
+   "mutated": "  const Vector3d to_eye = v.eye + v.target;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a field of view of 179 degrees is accepted, 180 and 200 are refused, an eye on its target away from the origin is refused",
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
   },
   {
@@ -344,7 +323,19 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
+   "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 223,
+   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
+   "original": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[1], dz = hi[2] - lo[2];",
+   "mutated": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[2], dz = hi[2] - lo[2];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
   },
   {
@@ -405,6 +396,18 @@
    "desc": "> -> <",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 227,
+   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
+   "original": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[2] + hi[2]));",
+   "mutated": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[1] + hi[2]));",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
   },
   {
@@ -501,6 +504,18 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 234,
+   "function": "dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)",
+   "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
+   "mutated": "    const Vector3d back = (v.eye + v.target) / (v.eye - v.target).Length();",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin"
   },
   {
@@ -578,8 +593,8 @@
    "compile_failed": 0
   },
   "literal-float": {
-   "killed": 4,
-   "survived": 1,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -588,8 +603,8 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 9,
-   "survived": 3,
+   "killed": 11,
+   "survived": 1,
    "compile_failed": 3
   },
   "return-default": {
@@ -603,8 +618,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 2,
-   "survived": 2,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
@@ -620,21 +635,21 @@
  },
  "by_function": {
   "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)": {
-   "killed": 9,
-   "survived": 4,
+   "killed": 11,
+   "survived": 2,
    "compile_failed": 1
   },
   "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::FrameSelection(dino8::kernel::ux::ViewCamera const&, std::vector<dino8::kernel::ux::Box3, std::allocator<dino8::kernel::ux::Box3> > const&, double)": {
-   "killed": 27,
-   "survived": 4,
+   "killed": 30,
+   "survived": 1,
    "compile_failed": 2
   }
  },
  "seconds": {
-  "wall_total": 513.6,
-  "per_mutant_wall": 10.9,
-  "per_mutant_worker_mean": 10.9,
-  "build_mean": 10.9,
+  "wall_total": 164.8,
+  "per_mutant_wall": 3.5,
+  "per_mutant_worker_mean": 3.5,
+  "build_mean": 3.5,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -651,13 +666,13 @@
    "desc": "remove !",
    "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
    "mutated": "  if (std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
-   "build_seconds": 6.09,
+   "build_seconds": 3.39,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.03,
-   "seconds": 6.14
+   "test_seconds": 0.01,
+   "seconds": 3.44
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -667,13 +682,13 @@
    "desc": "false -> true",
    "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
    "mutated": "  if (!std::isfinite(v.ortho_half_height)) return true;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
-   "build_seconds": 5.44,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an orthographic camera with an infinite, NaN, zero or negative half height is refused",
-   "test_seconds": 0.03,
-   "seconds": 5.54
+   "test_seconds": 0.02,
+   "seconds": 3.13
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -683,12 +698,13 @@
    "desc": "180.0 -> 360.0",
    "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
    "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 360.0)) return false;",
-   "build_seconds": 4.92,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 4.97
+   "build_seconds": 3.13,
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a field of view of 179 degrees is accepted, 180 and 200 are refused, an eye on its target away from the origin is refused",
+   "test_seconds": 0.01,
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -698,13 +714,13 @@
    "desc": "false -> true",
    "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
    "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return true;",
-   "build_seconds": 3.76,
+   "build_seconds": 3.94,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: an invalid camera is refused",
    "test_seconds": 0.03,
-   "seconds": 3.83
+   "seconds": 4.0
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -714,13 +730,13 @@
    "desc": "remove !",
    "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
    "mutated": "  if (v.orthographic && (v.ortho_half_height > 0.0)) return false;",
-   "build_seconds": 9.55,
+   "build_seconds": 4.92,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
-   "test_seconds": 0.04,
-   "seconds": 9.64
+   "test_seconds": 0.02,
+   "seconds": 4.99
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -730,13 +746,13 @@
    "desc": "> -> <",
    "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
    "mutated": "  if (v.orthographic && !(v.ortho_half_height < 0.0)) return false;",
-   "build_seconds": 5.37,
+   "build_seconds": 4.14,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
-   "test_seconds": 0.03,
-   "seconds": 5.42
+   "test_seconds": 0.01,
+   "seconds": 4.18
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -746,12 +762,13 @@
    "desc": "- -> +",
    "original": "  const Vector3d to_eye = v.eye - v.target;",
    "mutated": "  const Vector3d to_eye = v.eye + v.target;",
-   "build_seconds": 7.04,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 7.12
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a field of view of 179 degrees is accepted, 180 and 200 are refused, an eye on its target away from the origin is refused",
+   "test_seconds": 0.01,
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -761,12 +778,12 @@
    "desc": "> -> >=",
    "original": "  if (!(dist > 0.0)) return false;",
    "mutated": "  if (!(dist >= 0.0)) return false;",
-   "build_seconds": 6.34,
+   "build_seconds": 3.01,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 6.42
+   "test_seconds": 0.01,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -776,13 +793,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(dist > 0.0)) return false;",
    "mutated": "  if (!(dist > 1.0)) return false;",
-   "build_seconds": 6.38,
+   "build_seconds": 2.5,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a tall up direction is fine on a slanted view and refused on a view straight above the target; a view 0.5 from its old target is framed like any other",
-   "test_seconds": 0.03,
-   "seconds": 6.44
+   "test_seconds": 0.01,
+   "seconds": 2.53
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -792,13 +809,13 @@
    "desc": "/ -> *",
    "original": "  const Vector3d back = to_eye / dist;",
    "mutated": "  const Vector3d back = to_eye * dist;",
-   "build_seconds": 5.34,
+   "build_seconds": 4.35,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a tall up direction is fine on a slanted view and refused on a view straight above the target; a view 0.5 from its old target is framed like any other",
    "test_seconds": 0.02,
-   "seconds": 5.38
+   "seconds": 4.4
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -808,10 +825,10 @@
    "desc": "* -> /",
    "original": "  const Vector3d u = v.up - back * (v.up * back);",
    "mutated": "  const Vector3d u = v.up - back * (v.up / back);",
-   "build_seconds": 8.01,
+   "build_seconds": 4.12,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_sq23.cpp:33:44: error: invalid user-defined conversion from \u2018const dino8::kernel::Vector3d\u2019 {aka \u2018const ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
-   "seconds": 8.06
+   "seconds": 4.15
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -821,13 +838,13 @@
    "desc": "* -> /",
    "original": "  const Vector3d u = v.up - back * (v.up * back);",
    "mutated": "  const Vector3d u = v.up - back / (v.up * back);",
-   "build_seconds": 4.33,
+   "build_seconds": 2.77,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 4.36
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -837,13 +854,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return u.Length() > 1e-9 * v.up.Length();",
    "mutated": "  return {};",
-   "build_seconds": 5.1,
+   "build_seconds": 3.31,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 5.14
+   "test_seconds": 0.01,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -853,12 +870,12 @@
    "desc": "* -> /",
    "original": "  return u.Length() > 1e-9 * v.up.Length();",
    "mutated": "  return u.Length() > 1e-9 / v.up.Length();",
-   "build_seconds": 5.51,
+   "build_seconds": 2.9,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 5.55
+   "test_seconds": 0.01,
+   "seconds": 2.94
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -868,13 +885,13 @@
    "desc": "> -> >=",
    "original": "  if (!CameraValid(v) || boxes.empty() || !std::isfinite(margin) || margin < 0.0 || margin > 1.0) return std::nullopt;",
    "mutated": "  if (!CameraValid(v) || boxes.empty() || !std::isfinite(margin) || margin < 0.0 || margin >= 1.0) return std::nullopt;",
-   "build_seconds": 13.88,
+   "build_seconds": 2.58,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: margin 0, 0.5 and 1 give the distances 2 r, 3 r and 4 r",
    "test_seconds": 0.02,
-   "seconds": 13.93
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -884,13 +901,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!CameraValid(v) || boxes.empty() || !std::isfinite(margin) || margin < 0.0 || margin > 1.0) return std::nullopt;",
    "mutated": "  if (!CameraValid(v) || boxes.empty() || !std::isfinite(margin) || margin < 1.0 || margin > 1.0) return std::nullopt;",
-   "build_seconds": 11.88,
+   "build_seconds": 2.38,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 11.94
+   "test_seconds": 0.01,
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -900,13 +917,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < boxes.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i <= boxes.size(); ++i) {",
-   "build_seconds": 13.22,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
-   "test_seconds": 0.02,
-   "seconds": 13.28
+   "test_seconds": 0.01,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -916,13 +933,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < boxes.size(); ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 < boxes.size(); ++i) {",
-   "build_seconds": 13.95,
+   "build_seconds": 2.19,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 13.99
+   "test_seconds": 0.01,
+   "seconds": 2.23
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -932,13 +949,13 @@
    "desc": "3 -> 4",
    "original": "    for (int k = 0; k < 3; ++k) {",
    "mutated": "    for (int k = 0; k < 4; ++k) {",
-   "build_seconds": 13.76,
+   "build_seconds": 2.38,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 13.82
+   "seconds": 2.42
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -948,13 +965,13 @@
    "desc": "< -> <=",
    "original": "    for (int k = 0; k < 3; ++k) {",
    "mutated": "    for (int k = 0; k <= 3; ++k) {",
-   "build_seconds": 11.89,
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 11.94
+   "test_seconds": 0.01,
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -964,13 +981,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (!std::isfinite(mn[k]) || !std::isfinite(mx[k]) || mn[k] > mx[k]) return std::nullopt;",
    "mutated": "      if (!(!std::isfinite(mn[k]) || !std::isfinite(mx[k]) || mn[k] > mx[k])) return std::nullopt;",
-   "build_seconds": 10.65,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.01,
-   "seconds": 10.69
+   "test_seconds": 0.02,
+   "seconds": 3.38
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -980,12 +997,12 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (!std::isfinite(mn[k]) || !std::isfinite(mx[k]) || mn[k] > mx[k]) return std::nullopt;",
    "mutated": "      if (!std::isfinite(mn[k]) || !std::isfinite(mx[k]) || mn[k] > mx[k]) return {};",
-   "build_seconds": 12.07,
+   "build_seconds": 3.53,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.02,
-   "seconds": 12.12
+   "seconds": 3.56
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -995,13 +1012,13 @@
    "desc": "0 -> 1",
    "original": "      if (i == 0 || mn[k] < lo[k]) lo[k] = mn[k];",
    "mutated": "      if (i == 1 || mn[k] < lo[k]) lo[k] = mn[k];",
-   "build_seconds": 13.96,
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
    "test_seconds": 0.02,
-   "seconds": 14.04
+   "seconds": 3.65
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1011,13 +1028,13 @@
    "desc": "< -> >",
    "original": "      if (i == 0 || mn[k] < lo[k]) lo[k] = mn[k];",
    "mutated": "      if (i == 0 || mn[k] > lo[k]) lo[k] = mn[k];",
-   "build_seconds": 15.87,
+   "build_seconds": 3.95,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
    "test_seconds": 0.02,
-   "seconds": 15.93
+   "seconds": 4.01
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1027,13 +1044,13 @@
    "desc": "> -> <",
    "original": "      if (i == 0 || mx[k] > hi[k]) hi[k] = mx[k];",
    "mutated": "      if (i == 0 || mx[k] < hi[k]) hi[k] = mx[k];",
-   "build_seconds": 16.22,
+   "build_seconds": 4.64,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
    "test_seconds": 0.03,
-   "seconds": 16.3
+   "seconds": 4.7
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1043,13 +1060,13 @@
    "desc": "|| -> &&",
    "original": "      if (i == 0 || mx[k] > hi[k]) hi[k] = mx[k];",
    "mutated": "      if (i == 0 && mx[k] > hi[k]) hi[k] = mx[k];",
-   "build_seconds": 18.63,
+   "build_seconds": 5.15,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.03,
-   "seconds": 18.7
+   "first_failing_check": "FAILED: two boxes: target (2.5, 1.5, 0.5), distance 2.4 r with r = sqrt(35) / 2",
+   "test_seconds": 0.05,
+   "seconds": 5.27
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1059,12 +1076,13 @@
    "desc": "1 -> 2",
    "original": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[1], dz = hi[2] - lo[2];",
    "mutated": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[2], dz = hi[2] - lo[2];",
-   "build_seconds": 18.6,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 4.41,
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
    "test_seconds": 0.01,
-   "seconds": 18.64
+   "seconds": 4.44
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1074,13 +1092,13 @@
    "desc": "- -> +",
    "original": "  const double dx = hi[0] - lo[0], dy = hi[1] - lo[1], dz = hi[2] - lo[2];",
    "mutated": "  const double dx = hi[0] - lo[0], dy = hi[1] + lo[1], dz = hi[2] - lo[2];",
-   "build_seconds": 15.65,
+   "build_seconds": 4.49,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: no boxes, inverted boxes, a box of no size and non-finite boxes are refused",
-   "test_seconds": 0.02,
-   "seconds": 15.71
+   "test_seconds": 0.01,
+   "seconds": 4.53
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1090,13 +1108,13 @@
    "desc": "* -> /",
    "original": "  const double radius = 0.5 * std::sqrt(dx * dx + dy * dy + dz * dz);",
    "mutated": "  const double radius = 0.5 / std::sqrt(dx * dx + dy * dy + dz * dz);",
-   "build_seconds": 15.47,
+   "build_seconds": 3.48,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.03,
-   "seconds": 15.53
+   "test_seconds": 0.02,
+   "seconds": 3.56
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1106,13 +1124,13 @@
    "desc": "0.5 -> 1.0",
    "original": "  const double radius = 0.5 * std::sqrt(dx * dx + dy * dy + dz * dz);",
    "mutated": "  const double radius = 1.0 * std::sqrt(dx * dx + dy * dy + dz * dz);",
-   "build_seconds": 14.86,
+   "build_seconds": 3.6,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 14.91
+   "test_seconds": 0.01,
+   "seconds": 3.64
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1122,13 +1140,13 @@
    "desc": "remove !",
    "original": "  if (!(radius > 0.0)) return std::nullopt;",
    "mutated": "  if ((radius > 0.0)) return std::nullopt;",
-   "build_seconds": 13.56,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.04,
-   "seconds": 13.65
+   "test_seconds": 0.02,
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1138,13 +1156,13 @@
    "desc": "> -> <",
    "original": "  if (!(radius > 0.0)) return std::nullopt;",
    "mutated": "  if (!(radius < 0.0)) return std::nullopt;",
-   "build_seconds": 14.23,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.01,
-   "seconds": 14.28
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1154,12 +1172,13 @@
    "desc": "2 -> 1",
    "original": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[2] + hi[2]));",
    "mutated": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[1] + hi[2]));",
-   "build_seconds": 13.3,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.25,
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
    "test_seconds": 0.03,
-   "seconds": 13.37
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1169,13 +1188,13 @@
    "desc": "+ -> -",
    "original": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[2] + hi[2]));",
    "mutated": "  r.target = Point3d(0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] - hi[1]), 0.5 * (lo[2] + hi[2]));",
-   "build_seconds": 15.11,
+   "build_seconds": 3.18,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.03,
-   "seconds": 15.2
+   "test_seconds": 0.02,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1185,13 +1204,13 @@
    "desc": "* -> /",
    "original": "  const double shown = radius * (1.0 + margin);",
    "mutated": "  const double shown = radius / (1.0 + margin);",
-   "build_seconds": 16.72,
+   "build_seconds": 3.29,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.01,
-   "seconds": 16.76
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1201,13 +1220,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double shown = radius * (1.0 + margin);",
    "mutated": "  const double shown = radius * (2.0 + margin);",
-   "build_seconds": 10.5,
+   "build_seconds": 3.64,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 10.54
+   "seconds": 3.68
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1217,13 +1236,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (v.orthographic) {",
    "mutated": "  if (!(v.orthographic)) {",
-   "build_seconds": 13.19,
+   "build_seconds": 3.36,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
-   "test_seconds": 0.02,
-   "seconds": 13.25
+   "test_seconds": 0.01,
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1233,13 +1252,13 @@
    "desc": "delete statement",
    "original": "    r.ortho_half_height = shown;",
    "mutated": "    ;",
-   "build_seconds": 12.08,
+   "build_seconds": 2.94,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
-   "test_seconds": 0.01,
-   "seconds": 12.13
+   "test_seconds": 0.02,
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1249,10 +1268,10 @@
    "desc": "- -> +",
    "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
    "mutated": "    const Vector3d back = (v.eye - v.target) / (v.eye + v.target).Length();",
-   "build_seconds": 4.48,
+   "build_seconds": 4.36,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_sq23.cpp:231:67: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019",
-   "seconds": 4.51
+   "seconds": 4.39
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1262,13 +1281,13 @@
    "desc": "/ -> *",
    "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
    "mutated": "    const Vector3d back = (v.eye - v.target) * (v.eye - v.target).Length();",
-   "build_seconds": 7.52,
+   "build_seconds": 3.51,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
-   "test_seconds": 0.01,
-   "seconds": 7.56
+   "test_seconds": 0.02,
+   "seconds": 3.55
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1278,13 +1297,13 @@
    "desc": "+ -> -",
    "original": "    r.eye = r.target + back * (v.eye - v.target).Length();",
    "mutated": "    r.eye = r.target - back * (v.eye - v.target).Length();",
-   "build_seconds": 9.39,
+   "build_seconds": 3.33,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
-   "test_seconds": 0.01,
-   "seconds": 9.43
+   "test_seconds": 0.02,
+   "seconds": 3.37
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1294,13 +1313,13 @@
    "desc": "delete statement",
    "original": "    r.eye = r.target + back * (v.eye - v.target).Length();",
    "mutated": "    ;",
-   "build_seconds": 11.47,
+   "build_seconds": 3.52,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target",
    "test_seconds": 0.02,
-   "seconds": 11.51
+   "seconds": 3.59
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1310,12 +1329,13 @@
    "desc": "- -> +",
    "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
    "mutated": "    const Vector3d back = (v.eye + v.target) / (v.eye - v.target).Length();",
-   "build_seconds": 12.78,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 12.82
+   "build_seconds": 3.29,
+   "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r",
+   "test_seconds": 0.01,
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1325,10 +1345,10 @@
    "desc": "- -> +",
    "original": "    const Vector3d back = (v.eye - v.target) / (v.eye - v.target).Length();",
    "mutated": "    const Vector3d back = (v.eye - v.target) / (v.eye + v.target).Length();",
-   "build_seconds": 5.49,
+   "build_seconds": 4.17,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/ux_sq23.cpp:234:67: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019",
-   "seconds": 5.52
+   "seconds": 4.21
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1338,13 +1358,13 @@
    "desc": "* -> /",
    "original": "    r.eye = r.target + back * (shown / std::sin(v.fov_degrees * kPi / 360.0));",
    "mutated": "    r.eye = r.target + back * (shown / std::sin(v.fov_degrees / kPi / 360.0));",
-   "build_seconds": 11.67,
+   "build_seconds": 3.46,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 11.7
+   "seconds": 3.5
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1354,13 +1374,13 @@
    "desc": "delete statement",
    "original": "    r.eye = r.target + back * (shown / std::sin(v.fov_degrees * kPi / 360.0));",
    "mutated": "    ;",
-   "build_seconds": 11.2,
+   "build_seconds": 3.74,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 11.26
+   "seconds": 3.78
   },
   {
    "file": "dino8-kernel/src/ux_sq23.cpp",
@@ -1370,13 +1390,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 14.5,
+   "build_seconds": 3.68,
    "killed_by": "extra::Sq23UxZoomToSelectionWithAMargin",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one box with margin 0.1: target (1, 1, 1), eye (1, 1 - 2.2 sqrt 3, 1)",
    "test_seconds": 0.02,
-   "seconds": 14.56
+   "seconds": 3.73
   }
  ]
 }

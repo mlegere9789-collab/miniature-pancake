@@ -8,3 +8,4 @@
 {"row": "D8-REVIT-CENSUS-0772", "tests": ["extra::Sq23UxResetTargetOfAPerspectiveView"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 0.6842, "gate_mutants": 19, "survivors_justified": 6, "own_mutants": 5, "own_killed": 5}
 {"row": "D8-BLENDER-VIEW3D-0064", "tests": ["extra::Sq23UxZoomViewByAFactor"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 0.8182, "gate_mutants": 22, "survivors_justified": 4, "own_mutants": 7, "own_killed": 6}
 {"row": "D8-GH-CENSUS-0096", "tests": ["extra::Sq23UxSliderFloatMode"], "files": ["dino8-kernel/src/ux_slider.cpp"], "gate_kill_rate": 0.9024, "gate_mutants": 41, "survivors_justified": 4, "own_mutants": 7, "own_killed": 7}
+{"row": "D8-FORMA-CENSUS-0006", "tests": ["extra::Sq23UxZoomToSelectionWithAMargin"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 0.9318, "gate_mutants": 44, "survivors_justified": 3, "own_mutants": 9, "own_killed": 9}
