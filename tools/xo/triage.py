@@ -128,7 +128,7 @@ CLOUD_RE = re.compile(
     r"collaborat\w*|co-author\w*|live link|live-link|multi-user|multiuser|team\b|teams|workshare|"
     r"worksharing|central model|permissions?|sharing|share link|comment thread|notification|"
     r"mobile|ios|android|ipad|iphone|browser|telemetry|analytics|http|https|rest api|web service|"
-    r"add-ins?|\.net runtime|manifest|webhook|oauth|sso|ldap|firewall|proxy|bim 360|bim360|autodesk docs|construction cloud|"
+    r"add-ins?|\.net runtime|manifest|web callback|oauth|sso|ldap|firewall|proxy|bim 360|bim360|autodesk docs|construction cloud|"
     r"trimble connect|bimcloud|speckle|github|git\b)\b",
     re.I)
 HW_RE = re.compile(
@@ -737,7 +737,7 @@ def write_md(path, root, rows, res, credited, no_hints):
             L.append("(hint index failed: %s)\n" % e)
     L.append("## Top 50 families by size\n")
     L.append("Family = statement skeleton (quoted names, numbers, units, ids masked) + factory; rows whose skeleton "
-             "is unique fall back to the first six masked words + id segment + factory. `claimable` counts L1+L2 members. "Nearest code/tests" are guesses from identifier overlap (low confidence, especially for census families); confirm before relying on them.\n")
+             "is unique fall back to the first six masked words + id segment + factory. `claimable` counts L1+L2 members. Nearest code/tests are guesses from identifier overlap (low confidence, especially for census families); confirm before relying on them.\n")
     body = []
     for i, k in enumerate(ranked, 1):
         mem = fam[k]
