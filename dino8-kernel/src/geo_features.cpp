@@ -521,9 +521,7 @@ bool DistrictToGeoJson(const std::vector<DistrictBuilding>& buildings, const Dra
     GeoFeature f;
     f.kind = GeoFeature::Kind::Polygon;
     f.parts = {b.footprint};
-    std::vector<std::array<double, 3>> ring = b.footprint;
-    if (ring.size() >= 2 && ring.front() == ring.back()) ring.pop_back();
-    const double footprint = RingArea(ring) * gis.scale * gis.scale;
+    const double footprint = RingArea(b.footprint) * gis.scale * gis.scale;  // a closing vertex repeated at the end adds nothing to the shoelace sum
     f.properties.push_back({"type", GeoValue::String("Building")});
     f.properties.push_back({"id", GeoValue::String(b.id)});
     f.properties.push_back({"name", GeoValue::String(b.name)});

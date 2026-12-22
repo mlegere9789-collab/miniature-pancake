@@ -58,7 +58,7 @@ bool FeaturesToKml(const std::vector<GeoFeature>& features, const DrawingGis& gi
 // Reads a GeoJSON FeatureCollection (or one Feature) of Point, LineString and Polygon geometries into model coordinates; polygon rings lose the closing
 // vertex; a position without height gets 0. Properties must be string, number or boolean (null is skipped; objects and arrays are refused). Fails (features
 // untouched, message names the feature) for text that is not JSON, a feature without geometry, a Multi* or other geometry type, positions with fewer than
-// two numbers, longitude / latitude out of range, or a position that does not project.
+// two numbers, longitude / latitude out of range, a string with a raw control character, a nesting of more than 64 levels, or a position that does not project.
 bool GeoJsonToFeatures(const std::string& text, const DrawingGis& gis, std::vector<GeoFeature>& out, std::string* error = nullptr);
 
 // District model: buildings as footprints with attributes, in the GeoJSON form that URBANopt reads (each building a Polygon feature whose properties are
@@ -73,7 +73,7 @@ struct DistrictBuilding {
 };
 bool DistrictToGeoJson(const std::vector<DistrictBuilding>& buildings, const DrawingGis& gis, std::string& out, std::string* error = nullptr);
 // Reads the features of a GeoJSON text whose Polygon features have type Building (other features are skipped and counted in `skipped`); needs "id" (string) and
-// number_of_stories (a positive whole number) in each building; name and detailed_model_filename are optional.
+// number_of_stories (a whole number from 1 to 1000) in each building; name and detailed_model_filename are optional.
 bool GeoJsonToDistrict(const std::string& text, const DrawingGis& gis, std::vector<DistrictBuilding>& out, int* skipped = nullptr, std::string* error = nullptr);
 
 }  // namespace dino8::kernel
