@@ -1,0 +1,396 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h"
+ ],
+ "commit": "a46ebd24120877e9b0166ba81bd74f39c3b4fbd0",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 27,
+ "baseline": {
+  "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths": {
+   "seconds": 0.02,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 9,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8182,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "  int total = 0, counts[4] = {0, 0, 0, 0};",
+   "mutated": "  int total = 0, counts[4] = {0, 1, 0, 0};",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "mutated": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "  int total = 0, counts[4] = {0, 0, 0, 0};",
+   "mutated": "  int total = 1, counts[4] = {0, 0, 0, 0};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default limit is 12: twelve sheets pass, thirteen do not",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    ++total;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total limit counts every kind: 5 bounces with total 4 give nothing",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    ++counts[kind];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: with 2 allowed the third sheet ends the path, two sheets give 8.1",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "mutated": "    if (total > std::max(limits.total, 0) && counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: with 2 allowed the third sheet ends the path, two sheets give 8.1",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "mutated": "    const double f = std::isnan(l.factor) ? 1.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor above 1 counts as 1, below 0 or not a number as 0; 1 passes everything, 0 nothing, 0.5 twice gives a quarter",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "mutated": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    radiance *= f;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "    radiance *= f;",
+   "mutated": "    radiance /= f;",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "original": "  return radiance;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h :: dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)": {
+   "killed": 9,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 111.9,
+  "per_mutant_wall": 10.2,
+  "per_mutant_worker_mean": 10.2,
+  "build_mean": 10.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  int total = 0, counts[4] = {0, 0, 0, 0};",
+   "mutated": "  int total = 1, counts[4] = {0, 0, 0, 0};",
+   "build_seconds": 11.16,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default limit is 12: twelve sheets pass, thirteen do not",
+   "test_seconds": 0.04,
+   "seconds": 11.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  int total = 0, counts[4] = {0, 0, 0, 0};",
+   "mutated": "  int total = 0, counts[4] = {0, 1, 0, 0};",
+   "build_seconds": 10.49,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 10.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    ++total;",
+   "mutated": "    ;",
+   "build_seconds": 11.48,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the total limit counts every kind: 5 bounces with total 4 give nothing",
+   "test_seconds": 0.02,
+   "seconds": 11.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    ++counts[kind];",
+   "mutated": "    ;",
+   "build_seconds": 11.17,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with 2 allowed the third sheet ends the path, two sheets give 8.1",
+   "test_seconds": 0.02,
+   "seconds": 11.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "mutated": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return {};",
+   "build_seconds": 9.95,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 10.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (total > std::max(limits.total, 0) || counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "mutated": "    if (total > std::max(limits.total, 0) && counts[kind] > std::max(cap[kind], 0)) return 0.0;",
+   "build_seconds": 10.19,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with 2 allowed the third sheet ends the path, two sheets give 8.1",
+   "test_seconds": 0.02,
+   "seconds": 10.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "mutated": "    const double f = std::isnan(l.factor) ? 1.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "build_seconds": 10.31,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor above 1 counts as 1, below 0 or not a number as 0; 1 passes everything, 0 nothing, 0.5 twice gives a quarter",
+   "test_seconds": 0.02,
+   "seconds": 10.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), 1.0);",
+   "mutated": "    const double f = std::isnan(l.factor) ? 0.0 : std::min(std::max(l.factor, 0.0), -1.0);",
+   "build_seconds": 8.53,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "test_seconds": 0.01,
+   "seconds": 8.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    radiance *= f;",
+   "mutated": "    ;",
+   "build_seconds": 8.91,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "test_seconds": 0.02,
+   "seconds": 8.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 31,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "original": "    radiance *= f;",
+   "mutated": "    radiance /= f;",
+   "build_seconds": 9.25,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "test_seconds": 0.03,
+   "seconds": 9.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_paths.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::PathRadianceThroughLayers(std::vector<dino8::kernel::outscape::BounceLayer, std::allocator<dino8::kernel::outscape::BounceLayer> > const&, dino8::kernel::outscape::BounceLimits const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return radiance;",
+   "mutated": "  return {};",
+   "build_seconds": 9.42,
+   "killed_by": "extra::Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: three sheets of 0.9 with 3 transmission bounces allowed give 7.29",
+   "test_seconds": 0.02,
+   "seconds": 9.59
+  }
+ ]
+}

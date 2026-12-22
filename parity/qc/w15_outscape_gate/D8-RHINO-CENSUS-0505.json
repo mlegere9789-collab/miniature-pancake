@@ -8,7 +8,7 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h"
  ],
- "commit": "7efc53a91e9d70d88ca6c6ae72fc307d3ba50638",
+ "commit": "a46ebd24120877e9b0166ba81bd74f39c3b4fbd0",
  "seed": "1",
  "executed_line_count": 16,
  "candidate_mutants": 42,
@@ -399,16 +399,16 @@
   }
  },
  "seconds": {
-  "wall_total": 138.6,
-  "per_mutant_wall": 5.5,
-  "per_mutant_worker_mean": 5.5,
-  "build_mean": 5.5,
+  "wall_total": 284.9,
+  "per_mutant_wall": 11.4,
+  "per_mutant_worker_mean": 11.4,
+  "build_mean": 11.3,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
- "max": 60,
+ "max": 40,
  "worktrees_clean": true,
  "all_mutants": [
   {
@@ -419,13 +419,13 @@
    "desc": "1 -> 2",
    "original": "  const int n = std::min(std::max(s.octaves, 1), kFractalMaxOctaves);",
    "mutated": "  const int n = std::min(std::max(s.octaves, 2), kFractalMaxOctaves);",
-   "build_seconds": 6.34,
+   "build_seconds": 13.34,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: one octave is the plain noise (published value at (3.14, 42, 7))",
-   "test_seconds": 0.02,
-   "seconds": 6.41
+   "test_seconds": 0.04,
+   "seconds": 13.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -435,13 +435,13 @@
    "desc": "insert unary minus before 1",
    "original": "  const int n = std::min(std::max(s.octaves, 1), kFractalMaxOctaves);",
    "mutated": "  const int n = std::min(std::max(s.octaves, -1), kFractalMaxOctaves);",
-   "build_seconds": 6.28,
+   "build_seconds": 12.53,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: octaves 0 or below count as 1",
-   "test_seconds": 0.01,
-   "seconds": 6.34
+   "test_seconds": 0.03,
+   "seconds": 12.6
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -451,13 +451,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double gain = std::min(std::max(FractalFiniteOr(s.gain, 0.5), 0.0), 1.0);",
    "mutated": "  const double gain = std::min(std::max(FractalFiniteOr(s.gain, 0.5), 0.0), 2.0);",
-   "build_seconds": 6.68,
+   "build_seconds": 11.76,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: gain 1 and gain above 1 (counted as 1) give the equal-weight sum 0.07700553425920079",
-   "test_seconds": 0.02,
-   "seconds": 6.74
+   "test_seconds": 0.04,
+   "seconds": 11.96
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -467,13 +467,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double gain = std::min(std::max(FractalFiniteOr(s.gain, 0.5), 0.0), 1.0);",
    "mutated": "  const double gain = std::min(std::max(FractalFiniteOr(s.gain, 0.5), 0.0), -1.0);",
-   "build_seconds": 6.85,
+   "build_seconds": 10.66,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.02,
-   "seconds": 6.92
+   "test_seconds": 0.03,
+   "seconds": 10.78
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -483,13 +483,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double lac = std::max(FractalFiniteOr(s.lacunarity, 2.0), 1.0);",
    "mutated": "  const double lac = std::max(FractalFiniteOr(s.lacunarity, 2.0), 2.0);",
-   "build_seconds": 6.27,
+   "build_seconds": 12.17,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 16 and 15 octaves differ and equal the port",
-   "test_seconds": 0.02,
-   "seconds": 6.37
+   "test_seconds": 0.03,
+   "seconds": 12.25
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -499,13 +499,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double lac = std::max(FractalFiniteOr(s.lacunarity, 2.0), 1.0);",
    "mutated": "  const double lac = std::max(FractalFiniteOr(s.lacunarity, 2.0), -1.0);",
-   "build_seconds": 4.88,
+   "build_seconds": 12.93,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: lacunarity below 1 counts as 1, every octave reads the same noise",
-   "test_seconds": 0.01,
-   "seconds": 4.94
+   "test_seconds": 0.03,
+   "seconds": 13.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -515,13 +515,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
    "mutated": "  const double sc = FractalFiniteOr(s.scale, -1.0);",
-   "build_seconds": 4.83,
+   "build_seconds": 14.89,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a scale, lacunarity or gain that is not a number counts as 1, 2 or 0.5",
-   "test_seconds": 0.02,
-   "seconds": 4.9
+   "test_seconds": 0.03,
+   "seconds": 15.0
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -531,13 +531,13 @@
    "desc": "1.0 -> 2.0",
    "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
    "mutated": "  const double sc = FractalFiniteOr(s.scale, 2.0);",
-   "build_seconds": 5.77,
+   "build_seconds": 12.09,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a scale, lacunarity or gain that is not a number counts as 1, 2 or 0.5",
    "test_seconds": 0.02,
-   "seconds": 5.82
+   "seconds": 12.14
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -547,13 +547,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double sum = 0.0, weight = 0.0, f = sc;",
    "mutated": "  double sum = 1.0, weight = 0.0, f = sc;",
-   "build_seconds": 5.09,
+   "build_seconds": 11.86,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.16
+   "test_seconds": 0.03,
+   "seconds": 12.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -563,13 +563,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double sum = 0.0, weight = 0.0, f = sc;",
    "mutated": "  double sum = 0.0, weight = 1.0, f = sc;",
-   "build_seconds": 5.64,
+   "build_seconds": 12.74,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.02,
-   "seconds": 5.71
+   "test_seconds": 0.04,
+   "seconds": 12.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -579,13 +579,13 @@
    "desc": "< -> >",
    "original": "  for (int k = 0; k < n; ++k) {",
    "mutated": "  for (int k = 0; k > n; ++k) {",
-   "build_seconds": 5.76,
+   "build_seconds": 10.53,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.81
+   "test_seconds": 0.03,
+   "seconds": 10.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -595,13 +595,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int k = 0; k < n; ++k) {",
    "mutated": "  for (int k = 0; k + 1 < n; ++k) {",
-   "build_seconds": 5.44,
+   "build_seconds": 11.16,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.02,
-   "seconds": 5.48
+   "test_seconds": 0.03,
+   "seconds": 11.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -611,13 +611,13 @@
    "desc": "* -> /",
    "original": "    const double v = ImprovedNoise(x * f, y * f, z * f);",
    "mutated": "    const double v = ImprovedNoise(x / f, y * f, z * f);",
-   "build_seconds": 5.13,
+   "build_seconds": 13.35,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.16
+   "test_seconds": 0.02,
+   "seconds": 13.4
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -627,13 +627,13 @@
    "desc": "* -> /",
    "original": "    const double v = ImprovedNoise(x * f, y * f, z * f);",
    "mutated": "    const double v = ImprovedNoise(x * f, y / f, z * f);",
-   "build_seconds": 5.98,
+   "build_seconds": 10.44,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 6.04
+   "test_seconds": 0.03,
+   "seconds": 10.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -643,13 +643,13 @@
    "desc": "+= -> -=",
    "original": "    sum += amp * (absolute ? std::fabs(v) : v);",
    "mutated": "    sum -= amp * (absolute ? std::fabs(v) : v);",
-   "build_seconds": 4.54,
+   "build_seconds": 10.65,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 4.57
+   "test_seconds": 0.02,
+   "seconds": 10.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -659,13 +659,13 @@
    "desc": "delete statement",
    "original": "    sum += amp * (absolute ? std::fabs(v) : v);",
    "mutated": "    ;",
-   "build_seconds": 4.19,
+   "build_seconds": 10.34,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 4.24
+   "test_seconds": 0.02,
+   "seconds": 10.46
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -675,13 +675,13 @@
    "desc": "+= -> -=",
    "original": "    weight += amp;",
    "mutated": "    weight -= amp;",
-   "build_seconds": 5.08,
+   "build_seconds": 10.88,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.12
+   "test_seconds": 0.02,
+   "seconds": 10.93
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -691,13 +691,13 @@
    "desc": "delete statement",
    "original": "    weight += amp;",
    "mutated": "    ;",
-   "build_seconds": 4.55,
+   "build_seconds": 10.26,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.02,
-   "seconds": 4.63
+   "test_seconds": 0.03,
+   "seconds": 10.41
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -707,13 +707,13 @@
    "desc": "*= -> /=",
    "original": "    f *= lac;",
    "mutated": "    f /= lac;",
-   "build_seconds": 5.36,
+   "build_seconds": 11.22,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.39
+   "test_seconds": 0.04,
+   "seconds": 11.31
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -723,13 +723,13 @@
    "desc": "delete statement",
    "original": "    f *= lac;",
    "mutated": "    ;",
-   "build_seconds": 4.74,
+   "build_seconds": 10.14,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 4.79
+   "test_seconds": 0.02,
+   "seconds": 10.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -739,13 +739,13 @@
    "desc": "/ -> *",
    "original": "  return sum / weight;",
    "mutated": "  return sum * weight;",
-   "build_seconds": 4.41,
+   "build_seconds": 10.27,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 4.49
+   "test_seconds": 0.02,
+   "seconds": 10.39
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -755,13 +755,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return sum / weight;",
    "mutated": "  return {};",
-   "build_seconds": 4.87,
+   "build_seconds": 8.78,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 4.91
+   "test_seconds": 0.02,
+   "seconds": 8.88
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -771,13 +771,13 @@
    "desc": "false -> true",
    "original": "inline double FractalValue(const FractalSettings& s, double x, double y, double z) { return FractalSum(s, x, y, z, false); }",
    "mutated": "inline double FractalValue(const FractalSettings& s, double x, double y, double z) { return FractalSum(s, x, y, z, true); }",
-   "build_seconds": 5.39,
+   "build_seconds": 9.11,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the fractal value (scale 1, lacunarity 2, gain 0.5, 4 octaves) equals the independent port at eight points",
-   "test_seconds": 0.01,
-   "seconds": 5.44
+   "test_seconds": 0.02,
+   "seconds": 9.28
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -787,13 +787,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "inline double FractalGrey(const FractalSettings& s, double x, double y, double z) { return 0.5 + 0.5 * FractalValue(s, x, y, z); }",
    "mutated": "inline double FractalGrey(const FractalSettings& s, double x, double y, double z) { return -0.5 + 0.5 * FractalValue(s, x, y, z); }",
-   "build_seconds": 6.31,
+   "build_seconds": 9.76,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the grey is 1/2 + F/2 (0.5530014... at (3.14, 42, 7), 1/2 on the lattice)",
    "test_seconds": 0.02,
-   "seconds": 6.35
+   "seconds": 9.86
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
@@ -803,13 +803,13 @@
    "desc": "* -> /",
    "original": "inline double FractalGrey(const FractalSettings& s, double x, double y, double z) { return 0.5 + 0.5 * FractalValue(s, x, y, z); }",
    "mutated": "inline double FractalGrey(const FractalSettings& s, double x, double y, double z) { return 0.5 + 0.5 / FractalValue(s, x, y, z); }",
-   "build_seconds": 6.74,
+   "build_seconds": 10.21,
    "killed_by": "extra::Sq27OutscapeFractalPatternSumsWeightedOctavesOfNoise",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: the grey is 1/2 + F/2 (0.5530014... at (3.14, 42, 7), 1/2 on the lattice)",
-   "test_seconds": 0.02,
-   "seconds": 6.88
+   "test_seconds": 0.04,
+   "seconds": 10.34
   }
  ]
 }
