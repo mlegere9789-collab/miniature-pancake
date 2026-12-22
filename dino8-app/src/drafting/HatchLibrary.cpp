@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <sstream>
 
 namespace dino8::app::drafting {
@@ -232,6 +233,9 @@ std::vector<std::string> HatchLibrary::Names() {
 
 namespace {
 
+// Safety cap on the dash walk along one run (a pattern scaled so small that a run would hold millions of dashes).
+constexpr size_t kMaxDashSteps = 400000;
+
 // Clips one infinite family of parallel lines (in the pattern's own,
 // unscaled/unrotated space, then mapped onto `plane`) to `loops` (even-odd),
 // applying dashes if given. Appends segments (as plane-space (s,t) pairs) to
@@ -251,7 +255,7 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
 
   // Project every loop into (s, t) coordinates along dir / perp.
   std::vector<std::vector<std::pair<double, double>>> polys2d;
-  double tmin = 1e300, tmax = -1e300;
+  double tmin = std::numeric_limits<double>::infinity(), tmax = -std::numeric_limits<double>::infinity();
   for (const Loop& loop : loops) {
     std::vector<std::pair<double, double>> p2;
     for (const kernel::Point3d& p : loop) {
@@ -304,17 +308,8 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
           // hatches next to each other line up. Start at the beginning of the dash period that contains s0 and walk forward.
           double pos = along_shift + std::floor((s0 - along_shift) / period) * period;
           size_t di = 0;
-          // Walk forward through the dashes before the boundary (they are clipped away or cut at s0).
-          while (pos < s0) {
-            const double len = std::fabs(fam.dashes[di % fam.dashes.size()]) * scale;
-            const bool draw = fam.dashes[di % fam.dashes.size()] > 0;
-            const double a = std::max(pos, s0), b = std::min(pos + len, s1);
-            if (draw && b > a + 1e-9) runs.push_back({a, b});
-            pos += len;
-            ++di;
-            if (di > 200000) break;
-          }
-          while (pos < s1 && di < 400000) {
+          // Walk forward from the start of that period: the dashes before the boundary are clipped away or cut at s0 by the same rule as the others.
+          while (pos < s1 && di < kMaxDashSteps) {
             const double len = std::fabs(fam.dashes[di % fam.dashes.size()]) * scale;
             const bool draw = fam.dashes[di % fam.dashes.size()] > 0;
             const double a = std::max(pos, s0), b = std::min(pos + len, s1);
@@ -358,11 +353,14 @@ std::vector<kernel::NurbsCurve> HatchPatternCurves(const HatchPattern& pattern, 
 std::vector<double> HatchPatternPreview(const HatchPattern& pattern, double size, double scale, double rotation,
                                         size_t max_segments) {
   const ON_Plane plane(ON_origin, ON_xaxis, ON_yaxis);
-  Loop square = {kernel::Point3d(0, 0, 0), kernel::Point3d(size, 0, 0), kernel::Point3d(size, size, 0),
-                 kernel::Point3d(0, size, 0)};
+  const double xs[4] = {0, size, size, 0}, ys[4] = {0, 0, size, size};
+  const double kPlaneZ = 0;
+  Loop square;
+  for (int i = 0; i < 4; ++i) square.push_back(kernel::Point3d(xs[i], ys[i], kPlaneZ));
+  const kernel::Point3d kOrigin(0, 0, 0);
   std::vector<double> segs;
   for (const HatchFamily& fam : pattern.families) {
-    ClipFamily(fam, {square}, plane, scale, rotation, kernel::Point3d(0, 0, 0), nullptr, &segs, max_segments, nullptr);
+    ClipFamily(fam, {square}, plane, scale, rotation, kOrigin, nullptr, &segs, max_segments, nullptr);
     if (segs.size() / 4 >= max_segments) break;
   }
   return segs;

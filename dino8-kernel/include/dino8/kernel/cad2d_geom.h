@@ -44,7 +44,7 @@ inline ApparentHit ApparentIntersection(V3 a0, V3 a1, V3 b0, V3 b1, V3 view_dir,
   // Solve pa + s da = pb + t db in the projection plane; the cross product along d gives the 2D determinant.
   const double den = Dot(Cross(da, db), d);
   const double scale = std::max({Len(da), Len(db), 1e-300});
-  if (std::fabs(den) < 1e-12 * scale * scale) return h;  // parallel in this view
+  if (std::fabs(den) <= 1e-12 * scale * scale) return h;  // parallel in this view (also two zero-length segments, where both sides underflow to 0)
   const V3 w = pb - pa;
   const double s = Dot(Cross(w, db), d) / den, t = Dot(Cross(w, da), d) / den;
   const double eps = 1e-9;
