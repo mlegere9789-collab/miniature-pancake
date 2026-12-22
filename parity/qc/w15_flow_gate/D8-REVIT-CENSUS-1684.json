@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp"
  ],
- "commit": "4c92a6f08288749600dbfb30bf8ede342d2675bc",
+ "commit": "be353c3b152eadd4b759285846b91e6134ad8ff7",
  "seed": "1",
  "executed_line_count": 14,
  "candidate_mutants": 36,
  "baseline": {
   "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane": {
-   "seconds": 0.01,
-   "checks_ok": 133,
+   "seconds": 0.03,
+   "checks_ok": 159,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,23 +26,13 @@
   }
  },
  "mutants_tried": 18,
- "killed": 17,
- "survived": 1,
+ "killed": 18,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.9444,
- "survivors": [
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 173,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (!(x.Length() > 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
-   "mutated": "      if (!(x.Length() > 1e-9)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
-   "operator": "literal-tolerance",
-   "desc": "1e-12 -> 1e-9"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -97,6 +87,18 @@
    "line": 173,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (!(x.Length() > 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
+   "mutated": "      if (!(x.Length() > 1e-9)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Origin Normal X X axis of length 1e-10 [solved]: a plane comes out",
+   "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 173,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(x.Length() > 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
    "mutated": "      if (!(x.Length() >= 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
    "operator": "relational",
    "desc": "> -> >=",
@@ -125,7 +127,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: Plane Origin Normal X X across 1e-12 of a long axis: flagged, no plane",
+   "first_failing_check": "FAILED: Plane Origin Normal X X axis of length 1e-10 [solved]: a plane comes out",
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"
   },
   {
@@ -272,8 +274,8 @@
    "compile_failed": 0
   },
   "literal-tolerance": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -289,23 +291,23 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp :: dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 17,
-   "survived": 1,
+   "killed": 18,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 301.7,
-  "per_mutant_wall": 16.8,
-  "per_mutant_worker_mean": 16.8,
-  "build_mean": 16.7,
+  "wall_total": 73.7,
+  "per_mutant_wall": 4.1,
+  "per_mutant_worker_mean": 4.1,
+  "build_mean": 4.0,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": true,
+ "worktrees_clean": false,
  "all_mutants": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -315,13 +317,13 @@
    "desc": "0 -> 1",
    "original": "      if (!c.In(0).AsPoint(o) || !c.In(1).AsVector(n) || !c.In(2).AsVector(x)) { c.Fail(\"Origin must be a point and Normal and X Axis vectors\"); return; }",
    "mutated": "      if (!c.In(1).AsPoint(o) || !c.In(1).AsVector(n) || !c.In(2).AsVector(x)) { c.Fail(\"Origin must be a point and Normal and X Axis vectors\"); return; }",
-   "build_seconds": 17.23,
+   "build_seconds": 3.84,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: the origin",
-   "test_seconds": 0.03,
-   "seconds": 17.38
+   "test_seconds": 0.02,
+   "seconds": 3.91
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -331,13 +333,13 @@
    "desc": "|| -> &&",
    "original": "      if (!c.In(0).AsPoint(o) || !c.In(1).AsVector(n) || !c.In(2).AsVector(x)) { c.Fail(\"Origin must be a point and Normal and X Axis vectors\"); return; }",
    "mutated": "      if (!c.In(0).AsPoint(o) && !c.In(1).AsVector(n) || !c.In(2).AsVector(x)) { c.Fail(\"Origin must be a point and Normal and X Axis vectors\"); return; }",
-   "build_seconds": 13.77,
+   "build_seconds": 4.09,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.04,
-   "seconds": 13.84
+   "test_seconds": 0.03,
+   "seconds": 4.15
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -347,13 +349,13 @@
    "desc": "> -> <",
    "original": "      if (!(n.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
    "mutated": "      if (!(n.Length() < 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
-   "build_seconds": 17.36,
+   "build_seconds": 4.22,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
    "test_seconds": 0.02,
-   "seconds": 17.4
+   "seconds": 4.28
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -363,13 +365,13 @@
    "desc": "remove !",
    "original": "      if (!(n.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
    "mutated": "      if ((n.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
-   "build_seconds": 13.48,
+   "build_seconds": 3.86,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.04,
-   "seconds": 13.55
+   "test_seconds": 0.03,
+   "seconds": 3.92
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -379,12 +381,13 @@
    "desc": "1e-12 -> 1e-9",
    "original": "      if (!(x.Length() > 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
    "mutated": "      if (!(x.Length() > 1e-9)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
-   "build_seconds": 17.07,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 17.15
+   "build_seconds": 3.52,
+   "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Origin Normal X X axis of length 1e-10 [solved]: a plane comes out",
+   "test_seconds": 0.03,
+   "seconds": 3.6
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -394,13 +397,13 @@
    "desc": "> -> >=",
    "original": "      if (!(x.Length() > 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
    "mutated": "      if (!(x.Length() >= 1e-12)) { c.Fail(\"The X axis must not be the zero vector\"); return; }",
-   "build_seconds": 16.53,
+   "build_seconds": 4.02,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X X axis of length 1e-12: flagged, no plane",
    "test_seconds": 0.02,
-   "seconds": 16.58
+   "seconds": 4.07
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -410,13 +413,13 @@
    "desc": "delete statement",
    "original": "      n.Unitize();",
    "mutated": "      ;",
-   "build_seconds": 15.69,
+   "build_seconds": 4.76,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: Y axis",
-   "test_seconds": 0.02,
-   "seconds": 15.76
+   "test_seconds": 0.03,
+   "seconds": 4.82
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -426,13 +429,13 @@
    "desc": "delete statement",
    "original": "      x.Unitize();",
    "mutated": "      ;",
-   "build_seconds": 15.29,
+   "build_seconds": 3.28,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: Plane Origin Normal X X across 1e-12 of a long axis: flagged, no plane",
-   "test_seconds": 0.02,
-   "seconds": 15.35
+   "first_failing_check": "FAILED: Plane Origin Normal X X axis of length 1e-10 [solved]: a plane comes out",
+   "test_seconds": 0.01,
+   "seconds": 3.31
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -442,13 +445,13 @@
    "desc": "- -> +",
    "original": "      x = x - n * ON_DotProduct(x, n);",
    "mutated": "      x = x + n * ON_DotProduct(x, n);",
-   "build_seconds": 16.5,
+   "build_seconds": 3.48,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X slanted X [solved]: X axis",
    "test_seconds": 0.03,
-   "seconds": 16.57
+   "seconds": 3.56
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -458,13 +461,13 @@
    "desc": "delete statement",
    "original": "      x = x - n * ON_DotProduct(x, n);",
    "mutated": "      ;",
-   "build_seconds": 15.95,
+   "build_seconds": 4.24,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X slanted X [solved]: X axis",
-   "test_seconds": 0.03,
-   "seconds": 16.01
+   "test_seconds": 0.05,
+   "seconds": 4.34
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -474,13 +477,13 @@
    "desc": "remove !",
    "original": "      if (!(x.Length() > 1e-9)) { c.Fail(\"The X axis lies along the normal, so it gives no direction in the plane\"); return; }",
    "mutated": "      if ((x.Length() > 1e-9)) { c.Fail(\"The X axis lies along the normal, so it gives no direction in the plane\"); return; }",
-   "build_seconds": 18.04,
+   "build_seconds": 3.2,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.04,
-   "seconds": 18.11
+   "test_seconds": 0.03,
+   "seconds": 3.25
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -490,13 +493,13 @@
    "desc": "> -> <",
    "original": "      if (!(x.Length() > 1e-9)) { c.Fail(\"The X axis lies along the normal, so it gives no direction in the plane\"); return; }",
    "mutated": "      if (!(x.Length() < 1e-9)) { c.Fail(\"The X axis lies along the normal, so it gives no direction in the plane\"); return; }",
-   "build_seconds": 18.95,
+   "build_seconds": 3.98,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.03,
-   "seconds": 19.02
+   "test_seconds": 0.04,
+   "seconds": 4.06
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -506,13 +509,13 @@
    "desc": "delete statement",
    "original": "      x.Unitize();",
    "mutated": "      ;",
-   "build_seconds": 16.06,
+   "build_seconds": 3.66,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X slanted X [solved]: X axis",
-   "test_seconds": 0.01,
-   "seconds": 16.09
+   "test_seconds": 0.02,
+   "seconds": 3.71
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -522,13 +525,13 @@
    "desc": "delete statement",
    "original": "      pl.origin = o;",
    "mutated": "      ;",
-   "build_seconds": 18.11,
+   "build_seconds": 4.8,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: the origin",
    "test_seconds": 0.03,
-   "seconds": 18.19
+   "seconds": 4.87
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -538,13 +541,13 @@
    "desc": "delete statement",
    "original": "      pl.x = x;",
    "mutated": "      ;",
-   "build_seconds": 16.26,
+   "build_seconds": 4.95,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X normal X [solved]: X axis",
-   "test_seconds": 0.02,
-   "seconds": 16.33
+   "test_seconds": 0.04,
+   "seconds": 5.05
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -554,13 +557,13 @@
    "desc": "delete statement",
    "original": "      pl.y = ON_CrossProduct(n, x);",
    "mutated": "      ;",
-   "build_seconds": 15.25,
+   "build_seconds": 4.4,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X normal X [solved]: Y axis",
-   "test_seconds": 0.02,
-   "seconds": 15.3
+   "test_seconds": 0.03,
+   "seconds": 4.46
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -570,13 +573,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::PlaneV(pl));",
    "mutated": "      ;",
-   "build_seconds": 19.04,
+   "build_seconds": 3.56,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.04,
-   "seconds": 19.18
+   "test_seconds": 0.02,
+   "seconds": 3.62
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -586,13 +589,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::PlaneV(pl));",
    "mutated": "      c.Out(1, Value::PlaneV(pl));",
-   "build_seconds": 19.84,
+   "build_seconds": 4.63,
    "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Plane Origin Normal X flat [solved]: a plane comes out",
-   "test_seconds": 0.04,
-   "seconds": 19.92
+   "test_seconds": 0.03,
+   "seconds": 4.7
   }
  ]
 }

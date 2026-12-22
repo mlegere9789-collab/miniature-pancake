@@ -33,7 +33,7 @@ bool Set(Rig& r, const std::string& what, int mode, std::string* err = nullptr) 
 // Clauses: on the tree {0;0}: [1,2,3], {0;1}: [4,5], {0;2}: [6] fed to Merge 3: (1) no modifier gives the tree unchanged; Reverse turns the items of every branch back to front and leaves the branch order: {0;0}: [3,2,1], {0;1}: [5,4], {0;2}: [6]; Flatten gives one branch {0}: [1,2,3,4,5,6];
 // Graft gives every item its own branch with the item index added to the path: {0;0;0}: [1], {0;0;1}: [2], {0;0;2}: [3], {0;1;0}: [4], {0;1;1}: [5], {0;2;0}: [6]; Simplify removes the leading path indices every branch shares (here the leading 0): {0}: [1,2,3], {1}: [4,5], {2}: [6]; (2) the modifiers apply in the order
 // Reverse, then Flatten or Graft, then Simplify: Reverse + Flatten gives {0}: [3,2,1,5,4,6] (flattening first would give 6,5,4,3,2,1); Reverse + Graft gives {0;0;0}: [3], {0;0;1}: [2], {0;0;2}: [1], {0;1;0}: [5], {0;1;1}: [4], {0;2;0}: [6]; Graft + Simplify gives {0;0}: [1], {0;1}: [2], {0;2}: [3], {1;0}: [4], {1;1}: [5], {2;0}: [6]
-// (here either order gives this tree; the single branch {0;0}: [1,2,3] tells the order: Graft + Simplify gives {0}: [1], {1}: [2], {2}: [3] since grafting makes {0;0;0}, {0;0;1}, {0;0;2} whose shared {0;0} is then taken off, while simplifying first would leave {0;0}, {0;1}, {0;2}); Flatten + Simplify gives {0}: [1,...,6]; Reverse + Graft + Simplify gives {0;0}: [3], {0;1}: [2], {0;2}: [1], {1;0}: [5], {1;1}: [4], {2;0}: [6]; Reverse + Flatten + Simplify gives {0}: [3,2,1,5,4,6]; (3) Simplify takes off every shared leading index: {2;5;0}: [1], {2;5;1}: [2] gives
+// (here either order gives this tree; the single branch {0;0}: [1,2,3] tells the order: Graft + Simplify gives {0}: [1], {1}: [2], {2}: [3] since grafting makes {0;0;0}, {0;0;1}, {0;0;2} whose shared {0;0} is then taken off, while simplifying first would leave {0;0}, {0;1}, {0;2}); Flatten + Simplify gives {0}: [1,...,6]; Reverse + Graft + Simplify gives {0;0}: [3], {0;1}: [2], {0;2}: [1], {1;0}: [5], {1;1}: [4], {2;0}: [6]; Reverse + Flatten + Simplify gives {0}: [3,2,1,5,4,6]; (3) Simplify takes off every shared leading index (paths that differ in the first index stay as they are, {0;0}, {1;0}, {2;1} give the same; {0;1;2} and {0;1} give {2} and {0;1}, a path that is no longer than the shared part keeps its indices; an empty path becomes {0}): {2;5;0}: [1], {2;5;1}: [2] gives
 // {0}: [1], {1}: [2]; and a single branch {3;4}: [7,8] gives {0}: [7,8]; (4) a modifier is set by name without regard to case, mode 1 switches it on, 0 off and 2 toggles: Reverse on, off, toggled twice; (5) Flatten and Graft exclude each other: switching Graft on while Flatten is on turns Flatten off and the other way round; switching one off leaves the
 // other alone; (6) the letters of the set modifiers read R, F, G, S in that order ("RS" for Reverse and Simplify, "RFS", "RGS"); (7) an unknown modifier name, an unknown node and an input that does not exist are refused (false, a message) and change nothing; (8) the settings are saved with the input in the .dflow text and are there again after loading, with the same result
 // when solved; (9) changing a modifier changes the next solve without the graph being marked dirty by hand.
@@ -81,6 +81,30 @@ D8_EXTRA_TEST(Sq21FlowPortModifiersApplyInOrderAndAreSaved) {
     Chk(Dump(f.Out(0)) == "{0;0;0}[1];{0;0;1}[2];{0;0;2}[3]", "Graft alone on it gives {0;0;0}, {0;0;1}, {0;0;2} (got " + Dump(f.Out(0)) + ")");
   }
   {
+    // Simplify with paths that differ in the first index (nothing is shared, nothing is taken off) and with paths of different lengths
+    Rig r("Merge 3");
+    Tree t;
+    t.Add(N(1), {0, 0}); t.Add(N(2), {1, 0}); t.Add(N(3), {2, 1});
+    r.Feed(0, t);
+    Set(r, "Simplify", 1);
+    r.Solve();
+    Chk(Dump(r.Out(0)) == "{0;0}[1];{1;0}[2];{2;1}[3]", "paths that differ in the first index stay as they are (got " + Dump(r.Out(0)) + ")");
+    Rig q("Merge 3");
+    Tree u;
+    u.Add(N(1), {0, 1, 2}); u.Add(N(2), {0, 1});
+    q.Feed(0, u);
+    Set(q, "Simplify", 1);
+    q.Solve();
+    Chk(Dump(q.Out(0)) == "{2}[1];{0;1}[2]", "{0;1;2} and {0;1} share {0;1}: the longer path loses it and becomes {2}, the path that is no longer than the shared part stays {0;1} (got " + Dump(q.Out(0)) + ")");
+    Rig e("Merge 3");
+    Tree w;
+    w.Add(N(1), {}); w.Add(N(2), {1});
+    e.Feed(0, w);
+    Set(e, "Simplify", 1);
+    e.Solve();
+    Chk(Dump(e.Out(0)) == "{0}[1];{1}[2]", "an empty path becomes {0} (got " + Dump(e.Out(0)) + ")");
+  }
+  {
     Rig r("Merge 3");
     Tree t;
     t.Add(N(1), {2, 5, 0}); t.Add(N(2), {2, 5, 1});
@@ -108,8 +132,11 @@ D8_EXTRA_TEST(Sq21FlowPortModifiersApplyInOrderAndAreSaved) {
     Chk(Set(r, "Graft", 2) && !r.node->inputs[0].graft && Set(r, "Flatten", 2) && r.node->inputs[0].flatten && Set(r, "Graft", 2) && r.node->inputs[0].graft && !r.node->inputs[0].flatten, "toggling one on turns the other off too");
     Chk(!r.g.SetPortModifier(r.node->id, 0, "Shuffle", 1, err) && !err.empty() && err.find("Shuffle") != std::string::npos, "an unknown modifier is refused with a message naming it");
     Chk(!r.g.SetPortModifier(r.node->id + 999, 0, "Reverse", 1, err) && !err.empty(), "an unknown node is refused with a message");
-    Chk(!r.g.SetPortModifier(r.node->id, 99, "Reverse", 1, err) && !err.empty() && !r.g.SetPortModifier(r.node->id, -1, "Reverse", 1, err), "an input that does not exist is refused with a message");
+    Chk(!r.g.SetPortModifier(r.node->id, 99, "Reverse", 1, err) && !err.empty() && !r.g.SetPortModifier(r.node->id, -1, "Reverse", 1, err) && !r.g.SetPortModifier(r.node->id, 3, "Reverse", 1, err), "an input that does not exist (-1, 3 of 3 inputs, 99) is refused with a message");
     Chk(PortModifierLetters(r.node->inputs[0]) == "G", "the refused calls changed nothing: only Graft is set");
+    r.g.ClearModified();
+    Chk(!r.g.Modified(), "the graph is not modified after ClearModified");
+    Chk(Set(r, "Simplify", 1) && r.g.Modified(), "a modifier change marks the graph as modified");
   }
   {
     // a change of modifier reaches the next solve without MarkAllDirty
