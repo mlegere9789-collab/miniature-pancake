@@ -85,6 +85,26 @@ D8_EXTRA_TEST(Sq25R1EveryNumberOfAPerspectiveCameraMustBeFinite) {
   d8test::Check(tried == 12 && refused == 12, "NaN or infinity in the eye, target, up direction or field of view is refused by both operations");
 }
 
+D8_EXTRA_TEST(Sq25R1ZoomViewRefusesAFieldOfViewOutsideZeroToOneEightyDegrees) {
+  // A perspective field of view is an angle strictly between 0 and 180 degrees: 0, 180, negative angles and beyond are refused by zoom (the view is not valid);
+  // just inside either end (0.001 and 179.999 degrees) it is fine and the eye still goes to (7, 6, 3) for factor 2 on the eye (10, 10, 5), target (4, 2, 1).
+  const double nan = std::numeric_limits<double>::quiet_NaN(), inf = std::numeric_limits<double>::infinity();
+  int refused = 0, tried = 0;
+  for (double fov : {0.0, -0.0, -1e-9, -10.0, 180.0, 180.0001, 181.0, 360.0, -180.0, nan, inf, -inf}) {
+    ViewCamera v = Persp();
+    v.fov_degrees = fov;
+    ++tried;
+    if (!ZoomView(v, 2.0) && !ZoomView(v, 1.0) && !ResetViewTarget(v, Point3d(0, 0, 0))) ++refused;
+  }
+  d8test::Check(tried == 12 && refused == 12, "a field of view of 0, 180 or more, below 0 or not finite is refused by zoom and by reset target");
+  for (double fov : {0.001, 1.0, 89.999, 90.0, 179.0, 179.999}) {
+    ViewCamera v = Persp();
+    v.fov_degrees = fov;
+    const auto z = ZoomView(v, 2.0);
+    d8test::Check(z && Near(z->eye, 7, 6, 3) && z->fov_degrees == fov, (std::string("a field of view of ") + std::to_string(fov) + " degrees is valid, the eye goes to (7, 6, 3)").c_str());
+  }
+}
+
 D8_EXTRA_TEST(Sq25R1IncrementalSaveTextIsOneLineAndReadsLeadingZeros) {
   IncrementalSavePolicy r;
   r.SetPercent(33);
