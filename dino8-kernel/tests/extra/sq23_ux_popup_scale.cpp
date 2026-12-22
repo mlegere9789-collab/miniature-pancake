@@ -134,8 +134,11 @@ D8_EXTRA_TEST(Sq23UxCustomScaleRatio) {
   // Blanks around the numbers and the colon, leading zeros, decimals on both sides: 1 : 20, " 2.5 :100 ", 01:050.
   const auto b = CustomScale::Parse(" 1 : 20 "), d = CustomScale::Parse("2.5 :100"), z = CustomScale::Parse("01:050");
   d8test::Check(b && b->Paper() == 1.0 && b->Model() == 20.0 && d && d->Paper() == 2.5 && d->Model() == 100.0 && z && z->Paper() == 1.0 && z->Model() == 50.0, "blanks around the numbers and the colon are fine; 2.5 :100 and 01:050 are read as 2.5 : 100 and 1 : 50");
+  // A zero digit after the point or in a whole part is a digit: 1.05, 2.0, 12.05, 10, 1000.50.
+  const auto z1 = CustomScale::Parse("1.05:1"), z2 = CustomScale::Parse("1:2.0"), z3 = CustomScale::Parse("10:100"), z4 = CustomScale::Parse("1:12.05"), z5 = CustomScale::Parse("100:1000.50"), z6 = CustomScale::Parse("1:10");
+  d8test::Check(z1 && z1->Paper() == 1.05 && z1->Model() == 1.0 && z2 && z2->Model() == 2.0 && z3 && z3->Paper() == 10.0 && z3->Model() == 100.0 && z4 && z4->Model() == 12.05 && z5 && z5->Paper() == 100.0 && z5->Model() == 1000.5 && z6 && z6->Model() == 10.0, "1.05:1, 1:2.0, 10:100, 1:12.05, 100:1000.50 and 1:10 are read with their zero digits");
   // Everything else is refused: zero, negative, wrong separator, a second colon, exponent, grouping, a sign, lone point, empty sides, words.
-  const char* bad[] = {"1:0", "0:1", "0:0", "-1:50", "1:-50", "+1:50", "1/50", "1;50", "1:50:2", "1:5e1", "1e0:50", "1,5:50", "1:1,000", ".5:1", "5.:1", "1:.5", "1:5.", "1.2.3:4", ":50", "1:", ":", "", "  ", "one:two", "1:fifty", "1 2:50", "1:5 0", "1:50 mm", "1:inf", "nan:1", "1:0.0", "0.0:5"};
+  const char* bad[] = {"1:0", "0:1", "0:0", "-1:50", "1:-50", "+1:50", "1/50", "1;50", "1:50:2", "1:5e1", "1e0:50", "1,5:50", "1:1,000", ".5:1", "5.:1", "1:.5", "1:5.", "1.2.3:4", ":50", "1:", ":", "", "  ", "one:two", "1:fifty", "1 2:50", "1:5 0", "1:50 mm", "1:inf", "nan:1", "1:0.0", "0.0:5", "150", "5", "1.5", "0", "1::50", "::", "1:2:"};
   bool refused = true;
   for (const char* t : bad) if (CustomScale::Parse(t)) { refused = false; d8test::Check(false, (std::string("must be refused: ") + t).c_str()); }
   d8test::Check(refused, "zero or negative numbers, other separators, a second colon, exponents, grouping, signs, empty sides and words are refused");
