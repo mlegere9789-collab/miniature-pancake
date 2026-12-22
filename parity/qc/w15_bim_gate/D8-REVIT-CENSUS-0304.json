@@ -15,7 +15,7 @@
  "baseline": {
   "extra::Sq26OvalDuctSections": {
    "seconds": 0.03,
-   "checks_ok": 13,
+   "checks_ok": 14,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -23,8 +23,8 @@
    ]
   }
  },
- "mutants_tried": 44,
- "killed": 44,
+ "mutants_tried": 26,
+ "killed": 26,
  "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
@@ -46,18 +46,6 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 9,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "  const double pi = 3.14159265358979323846;",
-   "mutated": "  const double pi = -3.14159265358979323846;",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 3.14159265358979323846",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 10,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "  if (!(d1 > 0.0)) {",
@@ -66,18 +54,6 @@
    "desc": "> -> >=",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 10,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "  if (!(d1 > 0.0)) {",
-   "mutated": "  if (!(d1 > 1.0)) {",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "killed_by": "extra::Sq26OvalDuctSections"
   },
   {
@@ -118,18 +94,6 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 14,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "  if (shape == DuctShape::Round) {",
-   "mutated": "  if (shape != DuctShape::Round) {",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 15,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "    s.area = pi * d1 * d1 / 4.0;",
@@ -142,36 +106,12 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 15,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "    s.area = pi * d1 * d1 / 4.0;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 16,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "    s.perimeter = pi * d1;",
    "mutated": "    s.perimeter = pi / d1;",
    "operator": "arith",
    "desc": "* -> /",
-   "tag": "check",
-   "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 16,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "    s.perimeter = pi * d1;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -196,18 +136,6 @@
    "mutated": "    if (!(d2 < 0.0)) {",
    "operator": "relational",
    "desc": "> -> <",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 19,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "    if (!(d2 > 0.0)) {",
-   "mutated": "    if ((d2 > 0.0)) {",
-   "operator": "negation",
-   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -250,36 +178,12 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 23,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "    if (shape == DuctShape::Rectangular) {",
-   "mutated": "    if (shape != DuctShape::Rectangular) {",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 24,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "      s.area = d1 * d2;",
    "mutated": "      s.area = d1 / d2;",
    "operator": "arith",
    "desc": "* -> /",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 24,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.area = d1 * d2;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -298,18 +202,6 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 25,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.perimeter = 2.0 * (d1 + d2);",
-   "mutated": "      s.perimeter = 2.0 / (d1 + d2);",
-   "operator": "arith",
-   "desc": "* -> /",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 26,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 + d2, 0.25);",
@@ -322,36 +214,12 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 26,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 + d2, 0.25);",
-   "mutated": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 - d2, 0.25);",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 28,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "      if (d1 < d2) {",
    "mutated": "      if (d1 > d2) {",
    "operator": "relational",
    "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 28,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      if (d1 < d2) {",
-   "mutated": "      if (!(d1 < d2)) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -394,36 +262,12 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 32,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.area = pi * d2 * d2 / 4.0 + d2 * (d1 - d2);",
-   "mutated": "      s.area = pi * d2 * d2 / 8.0 + d2 * (d1 - d2);",
-   "operator": "literal-float",
-   "desc": "4.0 -> 8.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 33,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "      s.perimeter = pi * d2 + 2.0 * (d1 - d2);",
    "mutated": "      s.perimeter = pi * d2 + -2.0 * (d1 - d2);",
    "operator": "unary-minus",
    "desc": "insert unary minus before 2.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 33,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.perimeter = pi * d2 + 2.0 * (d1 - d2);",
-   "mutated": "      s.perimeter = pi * d2 + 2.0 / (d1 - d2);",
-   "operator": "arith",
-   "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -442,18 +286,6 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 34,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "      s.equivalent_diameter = 1.55 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
-   "mutated": "      s.equivalent_diameter = 3.1 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
-   "operator": "literal-float",
-   "desc": "1.55 -> 3.1",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 37,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "  s.hydraulic_diameter = 4.0 * s.area / s.perimeter;",
@@ -466,36 +298,12 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 37,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "  s.hydraulic_diameter = 4.0 * s.area / s.perimeter;",
-   "mutated": "  s.hydraulic_diameter = 8.0 * s.area / s.perimeter;",
-   "operator": "literal-float",
-   "desc": "4.0 -> 8.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 38,
    "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
    "original": "  s.ok = true;",
    "mutated": "  s.ok = false;",
    "operator": "bool-literal",
    "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 38,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "original": "  s.ok = true;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "killed_by": "extra::Sq26OvalDuctSections"
@@ -526,18 +334,6 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 43,
-   "function": "dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)",
-   "original": "  if (!s.ok || !(flow >= 0.0)) return -1.0;",
-   "mutated": "  if (!s.ok || (flow >= 0.0)) return -1.0;",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
-   "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 44,
    "function": "dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)",
    "original": "  return flow / s.area;",
@@ -547,39 +343,22 @@
    "tag": "check",
    "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
    "killed_by": "extra::Sq26OvalDuctSections"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 44,
-   "function": "dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)",
-   "original": "  return flow / s.area;",
-   "mutated": "  return flow * s.area;",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
-   "killed_by": "extra::Sq26OvalDuctSections"
   }
  ],
  "compile_failures": [],
  "by_operator": {
   "literal-float": {
-   "killed": 7,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "unary-minus": {
-   "killed": 5,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
   "relational": {
-   "killed": 5,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 8,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -589,12 +368,17 @@
    "compile_failed": 0
   },
   "negation": {
-   "killed": 5,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 8,
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -606,27 +390,27 @@
  },
  "by_function": {
   "dino8-kernel/src/sq26_bim_mep.cpp :: dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)": {
-   "killed": 40,
+   "killed": 24,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq26_bim_mep.cpp :: dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)": {
-   "killed": 4,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 252.2,
-  "per_mutant_wall": 5.7,
-  "per_mutant_worker_mean": 5.7,
-  "build_mean": 5.7,
+  "wall_total": 117.1,
+  "per_mutant_wall": 4.5,
+  "per_mutant_worker_mean": 4.5,
+  "build_mean": 4.5,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
- "max": 60,
+ "max": 26,
  "worktrees_clean": true,
  "all_mutants": [
   {
@@ -637,29 +421,13 @@
    "desc": "3.14159265358979323846 -> 6.283185307179586",
    "original": "  const double pi = 3.14159265358979323846;",
    "mutated": "  const double pi = 6.283185307179586;",
-   "build_seconds": 7.99,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.03,
-   "seconds": 8.02
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 9,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 3.14159265358979323846",
-   "original": "  const double pi = 3.14159265358979323846;",
-   "mutated": "  const double pi = -3.14159265358979323846;",
-   "build_seconds": 6.58,
+   "build_seconds": 4.3,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 6.61
+   "seconds": 4.32
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -669,29 +437,13 @@
    "desc": "> -> >=",
    "original": "  if (!(d1 > 0.0)) {",
    "mutated": "  if (!(d1 >= 0.0)) {",
-   "build_seconds": 4.24,
+   "build_seconds": 5.06,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
-   "test_seconds": 0.03,
-   "seconds": 4.27
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 10,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "literal-float",
-   "desc": "0.0 -> 1.0",
-   "original": "  if (!(d1 > 0.0)) {",
-   "mutated": "  if (!(d1 > 1.0)) {",
-   "build_seconds": 4.73,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 4.76
+   "test_seconds": 0.04,
+   "seconds": 5.11
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -701,13 +453,13 @@
    "desc": "delete statement",
    "original": "    s.error = \"the first dimension must be positive\";",
    "mutated": "    ;",
-   "build_seconds": 4.96,
+   "build_seconds": 4.13,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
-   "test_seconds": 0.01,
-   "seconds": 4.98
+   "test_seconds": 0.02,
+   "seconds": 4.16
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -717,13 +469,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return s;",
    "mutated": "    return {};",
-   "build_seconds": 3.99,
+   "build_seconds": 4.66,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
    "test_seconds": 0.02,
-   "seconds": 4.01
+   "seconds": 4.69
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -733,29 +485,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (shape == DuctShape::Round) {",
    "mutated": "  if (!(shape == DuctShape::Round)) {",
-   "build_seconds": 4.38,
+   "build_seconds": 4.08,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 4.4
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 14,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  if (shape == DuctShape::Round) {",
-   "mutated": "  if (shape != DuctShape::Round) {",
-   "build_seconds": 5.3,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 5.32
+   "test_seconds": 0.03,
+   "seconds": 4.11
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -765,29 +501,13 @@
    "desc": "* -> /",
    "original": "    s.area = pi * d1 * d1 / 4.0;",
    "mutated": "    s.area = pi * d1 / d1 / 4.0;",
-   "build_seconds": 6.3,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
-   "test_seconds": 0.02,
-   "seconds": 6.32
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 15,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    s.area = pi * d1 * d1 / 4.0;",
-   "mutated": "    ;",
-   "build_seconds": 4.9,
+   "build_seconds": 4.63,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
    "test_seconds": 0.01,
-   "seconds": 4.93
+   "seconds": 4.64
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -797,29 +517,13 @@
    "desc": "* -> /",
    "original": "    s.perimeter = pi * d1;",
    "mutated": "    s.perimeter = pi / d1;",
-   "build_seconds": 4.79,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
-   "test_seconds": 0.01,
-   "seconds": 4.81
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 16,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    s.perimeter = pi * d1;",
-   "mutated": "    ;",
-   "build_seconds": 4.02,
+   "build_seconds": 4.92,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
    "test_seconds": 0.02,
-   "seconds": 4.04
+   "seconds": 4.94
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -829,13 +533,13 @@
    "desc": "delete statement",
    "original": "    s.equivalent_diameter = d1;",
    "mutated": "    ;",
-   "build_seconds": 5.85,
+   "build_seconds": 4.35,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: round 0.3 (the second dimension is not read): A 0.070686, P 0.942478, Dh = De = 0.3",
    "test_seconds": 0.02,
-   "seconds": 5.87
+   "seconds": 4.37
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -845,29 +549,13 @@
    "desc": "> -> <",
    "original": "    if (!(d2 > 0.0)) {",
    "mutated": "    if (!(d2 < 0.0)) {",
-   "build_seconds": 4.34,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.01,
-   "seconds": 4.36
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 19,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "    if (!(d2 > 0.0)) {",
-   "mutated": "    if ((d2 > 0.0)) {",
-   "build_seconds": 6.04,
+   "build_seconds": 4.33,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 6.06
+   "seconds": 4.36
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -877,13 +565,13 @@
    "desc": "delete statement",
    "original": "      s.error = \"the second dimension must be positive\";",
    "mutated": "      ;",
-   "build_seconds": 5.49,
+   "build_seconds": 5.15,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
    "test_seconds": 0.02,
-   "seconds": 5.51
+   "seconds": 5.17
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -893,13 +581,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return s;",
    "mutated": "      return {};",
-   "build_seconds": 4.79,
+   "build_seconds": 4.55,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
    "test_seconds": 0.02,
-   "seconds": 4.82
+   "seconds": 4.57
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -909,29 +597,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (shape == DuctShape::Rectangular) {",
    "mutated": "    if (!(shape == DuctShape::Rectangular)) {",
-   "build_seconds": 6.44,
+   "build_seconds": 4.52,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 6.46
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 23,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    if (shape == DuctShape::Rectangular) {",
-   "mutated": "    if (shape != DuctShape::Rectangular) {",
-   "build_seconds": 6.45,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 6.48
+   "seconds": 4.55
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -941,29 +613,13 @@
    "desc": "* -> /",
    "original": "      s.area = d1 * d2;",
    "mutated": "      s.area = d1 / d2;",
-   "build_seconds": 5.81,
+   "build_seconds": 4.73,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "test_seconds": 0.02,
-   "seconds": 5.84
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 24,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      s.area = d1 * d2;",
-   "mutated": "      ;",
-   "build_seconds": 7.95,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "test_seconds": 0.04,
-   "seconds": 8.01
+   "test_seconds": 0.01,
+   "seconds": 4.75
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -973,29 +629,13 @@
    "desc": "2.0 -> 4.0",
    "original": "      s.perimeter = 2.0 * (d1 + d2);",
    "mutated": "      s.perimeter = 4.0 * (d1 + d2);",
-   "build_seconds": 6.97,
+   "build_seconds": 4.54,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
    "test_seconds": 0.01,
-   "seconds": 7.0
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 25,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "      s.perimeter = 2.0 * (d1 + d2);",
-   "mutated": "      s.perimeter = 2.0 / (d1 + d2);",
-   "build_seconds": 6.27,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "test_seconds": 0.02,
-   "seconds": 6.29
+   "seconds": 4.56
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1005,29 +645,13 @@
    "desc": "insert unary minus before 1.30",
    "original": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 + d2, 0.25);",
    "mutated": "      s.equivalent_diameter = -1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 + d2, 0.25);",
-   "build_seconds": 7.89,
+   "build_seconds": 4.29,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "test_seconds": 0.03,
-   "seconds": 7.93
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 26,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 + d2, 0.25);",
-   "mutated": "      s.equivalent_diameter = 1.30 * std::pow(d1 * d2, 0.625) / std::pow(d1 - d2, 0.25);",
-   "build_seconds": 4.8,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: rectangular 0.4 x 0.2: A 0.08, P 1.2, Dh 0.266667, De 0.304675",
-   "test_seconds": 0.03,
-   "seconds": 4.84
+   "test_seconds": 0.02,
+   "seconds": 4.32
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1037,29 +661,13 @@
    "desc": "< -> >",
    "original": "      if (d1 < d2) {",
    "mutated": "      if (d1 > d2) {",
-   "build_seconds": 6.12,
+   "build_seconds": 4.28,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.03,
-   "seconds": 6.16
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 28,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (d1 < d2) {",
-   "mutated": "      if (!(d1 < d2)) {",
-   "build_seconds": 5.23,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.05,
-   "seconds": 5.29
+   "test_seconds": 0.02,
+   "seconds": 4.3
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1069,13 +677,13 @@
    "desc": "delete statement",
    "original": "        s.error = \"the major dimension of a flat oval must not be smaller than its minor dimension\";",
    "mutated": "        ;",
-   "build_seconds": 6.86,
+   "build_seconds": 3.8,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
    "test_seconds": 0.02,
-   "seconds": 6.88
+   "seconds": 3.82
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1085,13 +693,13 @@
    "desc": "return <expr> -> return {}",
    "original": "        return s;",
    "mutated": "        return {};",
-   "build_seconds": 5.92,
+   "build_seconds": 5.58,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sections refused: major smaller than minor, zero or negative dimensions",
    "test_seconds": 0.02,
-   "seconds": 5.95
+   "seconds": 5.61
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1101,29 +709,13 @@
    "desc": "* -> /",
    "original": "      s.area = pi * d2 * d2 / 4.0 + d2 * (d1 - d2);",
    "mutated": "      s.area = pi / d2 * d2 / 4.0 + d2 * (d1 - d2);",
-   "build_seconds": 5.74,
+   "build_seconds": 4.82,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.01,
-   "seconds": 5.76
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 32,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "literal-float",
-   "desc": "4.0 -> 8.0",
-   "original": "      s.area = pi * d2 * d2 / 4.0 + d2 * (d1 - d2);",
-   "mutated": "      s.area = pi * d2 * d2 / 8.0 + d2 * (d1 - d2);",
-   "build_seconds": 4.87,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.01,
-   "seconds": 4.88
+   "test_seconds": 0.02,
+   "seconds": 4.85
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1138,24 +730,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.01,
-   "seconds": 4.11
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 33,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "      s.perimeter = pi * d2 + 2.0 * (d1 - d2);",
-   "mutated": "      s.perimeter = pi * d2 + 2.0 / (d1 - d2);",
-   "build_seconds": 4.61,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 4.64
+   "test_seconds": 0.03,
+   "seconds": 4.13
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1165,29 +741,13 @@
    "desc": "insert unary minus before 1.55",
    "original": "      s.equivalent_diameter = 1.55 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
    "mutated": "      s.equivalent_diameter = -1.55 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
-   "build_seconds": 5.02,
+   "build_seconds": 4.16,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 5.06
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 34,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "literal-float",
-   "desc": "1.55 -> 3.1",
-   "original": "      s.equivalent_diameter = 1.55 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
-   "mutated": "      s.equivalent_diameter = 3.1 * std::pow(s.area, 0.625) / std::pow(s.perimeter, 0.25);",
-   "build_seconds": 7.03,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 7.05
+   "seconds": 4.18
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1197,29 +757,13 @@
    "desc": "insert unary minus before 4.0",
    "original": "  s.hydraulic_diameter = 4.0 * s.area / s.perimeter;",
    "mutated": "  s.hydraulic_diameter = -4.0 * s.area / s.perimeter;",
-   "build_seconds": 6.63,
+   "build_seconds": 4.75,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 6.66
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 37,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "literal-float",
-   "desc": "4.0 -> 8.0",
-   "original": "  s.hydraulic_diameter = 4.0 * s.area / s.perimeter;",
-   "mutated": "  s.hydraulic_diameter = 8.0 * s.area / s.perimeter;",
-   "build_seconds": 5.61,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.01,
-   "seconds": 5.63
+   "seconds": 4.77
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1229,29 +773,13 @@
    "desc": "true -> false",
    "original": "  s.ok = true;",
    "mutated": "  s.ok = false;",
-   "build_seconds": 5.32,
+   "build_seconds": 5.07,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 5.35
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 38,
-   "function": "dino8::kernel::ComputeDuctSection(dino8::kernel::DuctShape, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  s.ok = true;",
-   "mutated": "  ;",
-   "build_seconds": 4.96,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
-   "test_seconds": 0.02,
-   "seconds": 4.99
+   "seconds": 5.1
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1261,13 +789,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 6.6,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval 0.5 x 0.25: A 0.111587, P 1.285398, Dh 0.347246, De 0.369685",
    "test_seconds": 0.02,
-   "seconds": 6.63
+   "seconds": 3.79
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1277,29 +805,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  if (!s.ok || !(flow >= 0.0)) return -1.0;",
    "mutated": "  if (!s.ok || !(flow >= 0.0)) return -0.0;",
-   "build_seconds": 5.88,
+   "build_seconds": 4.0,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: velocity: -1 for a bad section or a negative flow, 0.5 m3/s in 0.08 m2 is 6.25 m/s",
    "test_seconds": 0.02,
-   "seconds": 5.9
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 43,
-   "function": "dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!s.ok || !(flow >= 0.0)) return -1.0;",
-   "mutated": "  if (!s.ok || (flow >= 0.0)) return -1.0;",
-   "build_seconds": 6.22,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
-   "test_seconds": 0.02,
-   "seconds": 6.24
+   "seconds": 4.02
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -1309,29 +821,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return flow / s.area;",
    "mutated": "  return {};",
-   "build_seconds": 5.4,
+   "build_seconds": 3.89,
    "killed_by": "extra::Sq26OvalDuctSections",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
    "test_seconds": 0.02,
-   "seconds": 5.43
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 44,
-   "function": "dino8::kernel::DuctVelocity(double, dino8::kernel::DuctSection const&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  return flow / s.area;",
-   "mutated": "  return flow * s.area;",
-   "build_seconds": 7.65,
-   "killed_by": "extra::Sq26OvalDuctSections",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: oval: 0.9 m3/s in 0.6 x 0.3 is 5.601 m/s, no flow is 0",
-   "test_seconds": 0.04,
-   "seconds": 7.7
+   "seconds": 3.91
   }
  ]
 }

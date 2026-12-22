@@ -318,5 +318,15 @@ D8_EXTRA_TEST(Sq26OsmFootprintMassing) {
   zero2.default_height = 0.0;
   d8test::Check(!BuildOsmMassing(outer, yard, h3, zero).ok && !BuildOsmMassing(outer, yard, h3, zero2).ok, "osm refused: a level height or default height of 0");
   double m = -1;
+  d8test::Check(ParseOsmLength("12 m ", m) && m == 12.0 && ParseOsmLength("  40 ft   ", m) && Near(m, 12.192) && ParseOsmLength("40'  ", m) && Near(m, 12.192) && ParseOsmLength("  7", m) && m == 7.0, "osm length: spaces after the unit and around the number are ignored");
+  const std::vector<std::pair<double, double>> bowtie = {{0, 0}, {4, 0}, {4, 4}, {2, 2}, {0, 4}, {2, 2}};
+  d8test::Check(!BuildOsmMassing(bowtie, {}, h3).ok, "osm refused: a ring that repeats a corner that is not next to itself (area 8 as a polygon)");
+  OsmDefaults odf;
+  odf.level_height = -1.0;
+  const std::vector<std::vector<std::pair<double, double>>> twin = {{{0, 0}, {15, 0}, {15, 10}, {0, 10}}, {{0, 0}, {15, 0}, {15, 10}, {0, 10}}};
+  d8test::Check(BuildOsmMassing(outer, {}, h3, odf).error == "the level height and the default height must be positive" && BuildOsmMassing(two, {}, h3).error == "the outer ring needs three distinct corners and a non-zero area" &&
+                    BuildOsmMassing(outer, line_yard, h3).error == "a courtyard needs three distinct corners and a non-zero area" && BuildOsmMassing(outer, big, h3).error == "a courtyard is not smaller than the outer ring" &&
+                    BuildOsmMassing(outer, twin, h3).error == "the courtyards take up the whole footprint" && tagged("5", "", "5").error == "the base is at or above the top",
+                "osm refused: the exact messages (settings, outer ring, flat courtyard, courtyard too large, courtyards that fill the footprint, base at the top)");
   d8test::Check(ParseOsmLength("12", m) && m == 12.0 && ParseOsmLength("0", m) && m == 0.0 && !ParseOsmLength("", m) && !ParseOsmLength("m", m) && !ParseOsmLength("ft", m) && !ParseOsmLength("-5", m) && !ParseOsmLength("12 cm", m) && !ParseOsmLength("abc", m), "osm length: 12 and 0 parse, empty, bare units, negative and other units do not");
 }

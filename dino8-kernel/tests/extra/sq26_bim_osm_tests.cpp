@@ -174,6 +174,9 @@ D8_EXTRA_TEST(Sq26OsmXmlParserAndProjection) {
   d8test::Check(rel_tags.ok && rel_tags.buildings.size() == 1 && Rel(rel_tags.buildings[0].massing.height, 11.0), "osm import: a multipolygon takes its tags from the relation, not from the member way");
   const OsmImport node_member = ImportOsmBuildings(Wrap(sq + W(5, {1, 2, 3, 4, 1}, "") + "<relation id=\"7\"><member type=\"node\" ref=\"5\" role=\"outer\"/><member type=\"way\" ref=\"5\" role=\"label\"/>" + T("type", "multipolygon") + T("building", "yes") + "</relation>"), 60.0, 10.0);
   d8test::Check(node_member.ok && node_member.buildings.empty() && node_member.skipped == 1, "osm import: only way members with role outer or inner count (a node member and a label role do not)");
+  // an open inner way before the outer ring is skipped, the outer ring after it still counts
+  const OsmImport open_first = ImportOsmBuildings(Wrap(sq + W(5, {1, 2, 3, 4, 1}, "") + W(6, {1, 2, 3}, "") + "<relation id=\"7\"><member type=\"way\" ref=\"6\" role=\"inner\"/><member type=\"way\" ref=\"5\" role=\"outer\"/>" + T("type", "multipolygon") + T("building", "yes") + T("height", "3") + "</relation>"), 60.0, 10.0);
+  d8test::Check(open_first.ok && open_first.buildings.size() == 1 && Rel(open_first.buildings[0].massing.footprint_area, 4 * 4 * 61.82172934070913), "osm import: an open member way is ignored and a later closed outer ring still gives the building (16 unit areas)");
   const OsmImport open_outer = ImportOsmBuildings(Wrap(sq + W(5, {1, 2, 3, 4}, "") + "<relation id=\"7\"><member type=\"way\" ref=\"5\" role=\"outer\"/>" + T("type", "multipolygon") + T("building", "yes") + "</relation>"), 60.0, 10.0);
   d8test::Check(open_outer.ok && open_outer.buildings.empty() && open_outer.skipped == 1, "osm import: an open outer way gives no footprint (skipped)");
 }

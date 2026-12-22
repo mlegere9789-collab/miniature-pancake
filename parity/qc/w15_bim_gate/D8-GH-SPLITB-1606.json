@@ -15,7 +15,7 @@
  "candidate_mutants": 412,
  "baseline": {
   "extra::Sq26EpwWindSeriesFromTheFile": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 26,
    "status": "survived",
    "first_fail": null,
@@ -24,8 +24,8 @@
    ]
   },
   "extra::Sq26WindCsvMultiYearAndComponents": {
-   "seconds": 0.02,
-   "checks_ok": 16,
+   "seconds": 0.01,
+   "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -34,12 +34,12 @@
   }
  },
  "mutants_tried": 29,
- "killed": 23,
- "survived": 3,
+ "killed": 24,
+ "survived": 2,
  "compile_failed": 3,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8846,
+ "kill_rate": 0.9231,
  "survivors": [
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -58,15 +58,6 @@
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_climate.cpp",
-   "line": 259,
-   "function": "dino8::kernel::ReadWindCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 1);",
-   "mutated": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 2);",
-   "operator": "literal-int",
-   "desc": "1 -> 2"
   }
  ],
  "kills": [
@@ -252,6 +243,18 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
+   "line": 259,
+   "function": "dino8::kernel::ReadWindCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 1);",
+   "mutated": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: csv refused: the exact messages of the empty file and the header errors",
+   "killed_by": "extra::Sq26WindCsvMultiYearAndComponents"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_climate.cpp",
    "line": 267,
    "function": "dino8::kernel::ReadWindCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "    if (f.size() < width) return Fail(\"too few fields\", no);",
@@ -420,8 +423,8 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 1,
-   "survived": 1,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -477,8 +480,8 @@
    "compile_failed": 1
   },
   "dino8-kernel/src/sq26_bim_climate.cpp :: dino8::kernel::ReadWindCsv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq26_bim_climate.cpp :: dino8::kernel::ToWindSamples(std::vector<dino8::kernel::HourlyWind, std::allocator<dino8::kernel::HourlyWind> > const&)": {
@@ -488,12 +491,12 @@
   }
  },
  "seconds": {
-  "wall_total": 177.7,
-  "per_mutant_wall": 6.1,
-  "per_mutant_worker_mean": 6.1,
-  "build_mean": 6.1,
+  "wall_total": 86.5,
+  "per_mutant_wall": 3.0,
+  "per_mutant_worker_mean": 3.0,
+  "build_mean": 3.0,
   "test_mean": 0.0,
-  "baseline_tests": 0.1,
+  "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
@@ -508,13 +511,13 @@
    "desc": "== -> !=",
    "original": "    if (c == ',') {",
    "mutated": "    if (c != ',') {",
-   "build_seconds": 4.69,
+   "build_seconds": 4.17,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.03,
-   "seconds": 4.72
+   "test_seconds": 0.01,
+   "seconds": 4.18
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -524,10 +527,10 @@
    "desc": "+= -> -=",
    "original": "      cur += c;",
    "mutated": "      cur -= c;",
-   "build_seconds": 2.25,
+   "build_seconds": 1.93,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq26_bim_climate.cpp:151:11: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
-   "seconds": 2.26
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -537,12 +540,12 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
    "mutated": "  while (a + 1 < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
-   "build_seconds": 4.92,
+   "build_seconds": 3.45,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 4.99
+   "test_seconds": 0.03,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -552,13 +555,13 @@
    "desc": "&& -> ||",
    "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
    "mutated": "  while (b > a || std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-   "build_seconds": 6.26,
+   "build_seconds": 4.0,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.03,
-   "seconds": 6.29
+   "test_seconds": 0.02,
+   "seconds": 4.02
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -568,13 +571,13 @@
    "desc": "- -> +",
    "original": "  return s.substr(a, b - a);",
    "mutated": "  return s.substr(a, b + a);",
-   "build_seconds": 5.51,
+   "build_seconds": 3.91,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: spaces around fields and around the city name are ignored",
-   "test_seconds": 0.04,
-   "seconds": 5.56
+   "test_seconds": 0.01,
+   "seconds": 3.93
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -584,13 +587,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return s;",
    "mutated": "  return {};",
-   "build_seconds": 9.35,
+   "build_seconds": 3.65,
    "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: csv polar: 5 rows, 3 valid and 2 missing (empty speed, NaN direction)",
-   "test_seconds": 0.03,
-   "seconds": 9.38
+   "test_seconds": 0.05,
+   "seconds": 3.7
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -600,12 +603,12 @@
    "desc": "delete statement",
    "original": "  in.imbue(std::locale::classic());",
    "mutated": "  ;",
-   "build_seconds": 4.08,
+   "build_seconds": 2.8,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 4.15
+   "test_seconds": 0.04,
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -615,13 +618,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (in.fail()) return false;",
    "mutated": "  if (!(in.fail())) return false;",
-   "build_seconds": 4.59,
+   "build_seconds": 3.33,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.02,
-   "seconds": 4.61
+   "test_seconds": 0.01,
+   "seconds": 3.34
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -631,13 +634,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return in.eof();",
    "mutated": "  return {};",
-   "build_seconds": 5.27,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
    "test_seconds": 0.02,
-   "seconds": 5.3
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -647,13 +650,13 @@
    "desc": "delete statement",
    "original": "      out.push_back(cur);",
    "mutated": "      ;",
-   "build_seconds": 5.6,
+   "build_seconds": 4.03,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
    "test_seconds": 0.02,
-   "seconds": 5.63
+   "seconds": 4.06
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -663,13 +666,13 @@
    "desc": "delete statement",
    "original": "      cur.clear();",
    "mutated": "      ;",
-   "build_seconds": 4.02,
+   "build_seconds": 3.47,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.02,
-   "seconds": 4.04
+   "test_seconds": 0.01,
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -679,13 +682,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 4.46,
+   "build_seconds": 2.7,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
    "test_seconds": 0.02,
-   "seconds": 4.48
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -695,10 +698,10 @@
    "desc": "+ -> -",
    "original": "  r.error = \"line \" + std::to_string(line_no) + \": \" + msg;",
    "mutated": "  r.error = \"line \" + std::to_string(line_no) - \": \" + msg;",
-   "build_seconds": 2.2,
+   "build_seconds": 1.6,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq26_bim_climate.cpp:193:47: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [3]\u2019)",
-   "seconds": 2.21
+   "seconds": 1.61
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -708,13 +711,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 5.33,
+   "build_seconds": 2.63,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw refused: the first line is not LOCATION (line 1)",
    "test_seconds": 0.02,
-   "seconds": 5.35
+   "seconds": 2.66
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -724,13 +727,13 @@
    "desc": "insert unary minus before 1",
    "original": "  return year == std::floor(year) && month >= 1 && month <= 12 && month == std::floor(month) && day >= 1 && day <= 31 && day == std::floor(day);",
    "mutated": "  return year == std::floor(year) && month >= 1 && month <= 12 && month == std::floor(month) && day >= -1 && day <= 31 && day == std::floor(day);",
-   "build_seconds": 4.28,
+   "build_seconds": 2.61,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw refused: month 13 and 0, day 32 and 0",
    "test_seconds": 0.02,
-   "seconds": 4.3
+   "seconds": 2.63
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -740,13 +743,13 @@
    "desc": "< -> <=",
    "original": "    if (f.size() < 22) return Fail(\"fewer than 22 fields\", no);",
    "mutated": "    if (f.size() <= 22) return Fail(\"fewer than 22 fields\", no);",
-   "build_seconds": 9.21,
+   "build_seconds": 3.61,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: a record with 21 fields is refused, one with exactly 22 fields (the speed last) is read",
-   "test_seconds": 0.02,
-   "seconds": 9.23
+   "test_seconds": 0.01,
+   "seconds": 3.62
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -756,13 +759,13 @@
    "desc": "0.0 -> 1.0",
    "original": "    if (spd < 0.0 || spd > 99.0) return Fail(\"the wind speed is out of range\", no);",
    "mutated": "    if (spd < 1.0 || spd > 99.0) return Fail(\"the wind speed is out of range\", no);",
-   "build_seconds": 5.0,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
    "test_seconds": 0.02,
-   "seconds": 5.03
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -772,13 +775,13 @@
    "desc": "0 -> 1",
    "original": "    for (size_t i = 0; i < head.size(); ++i) {",
    "mutated": "    for (size_t i = 1; i < head.size(); ++i) {",
-   "build_seconds": 12.15,
+   "build_seconds": 2.46,
    "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: csv polar: 5 rows, 3 valid and 2 missing (empty speed, NaN direction)",
-   "test_seconds": 0.05,
-   "seconds": 12.21
+   "test_seconds": 0.03,
+   "seconds": 2.5
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -788,13 +791,13 @@
    "desc": "== -> !=",
    "original": "      if (Lower(Trim(head[i])) == name) return static_cast<int>(i);",
    "mutated": "      if (Lower(Trim(head[i])) != name) return static_cast<int>(i);",
-   "build_seconds": 11.58,
+   "build_seconds": 2.72,
    "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: csv polar: 5 rows, 3 valid and 2 missing (empty speed, NaN direction)",
-   "test_seconds": 0.05,
-   "seconds": 11.63
+   "test_seconds": 0.03,
+   "seconds": 2.75
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -804,10 +807,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    return -1;",
    "mutated": "    return {};",
-   "build_seconds": 2.62,
+   "build_seconds": 1.5,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq26_bim_climate.cpp:252:13: error: returning initializer list",
-   "seconds": 2.63
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -817,12 +820,13 @@
    "desc": "1 -> 2",
    "original": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 1);",
    "mutated": "  if (!polar && !components) return Fail(\"the header needs speed and direction, or u and v\", 2);",
-   "build_seconds": 8.62,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 8.68
+   "build_seconds": 3.5,
+   "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: csv refused: the exact messages of the empty file and the header errors",
+   "test_seconds": 0.04,
+   "seconds": 3.54
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -832,13 +836,13 @@
    "desc": "< -> <=",
    "original": "    if (f.size() < width) return Fail(\"too few fields\", no);",
    "mutated": "    if (f.size() <= width) return Fail(\"too few fields\", no);",
-   "build_seconds": 9.61,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: csv polar: 5 rows, 3 valid and 2 missing (empty speed, NaN direction)",
-   "test_seconds": 0.04,
-   "seconds": 9.67
+   "test_seconds": 0.02,
+   "seconds": 3.17
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -848,13 +852,13 @@
    "desc": "|| -> &&",
    "original": "    if (ta.empty() || tb.empty() || ta == \"nan\" || tb == \"nan\") {",
    "mutated": "    if (ta.empty() || tb.empty() && ta == \"nan\" || tb == \"nan\") {",
-   "build_seconds": 9.21,
+   "build_seconds": 3.05,
    "killed_by": "extra::Sq26WindCsvMultiYearAndComponents",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: csv components: an empty or NaN component makes the row missing",
-   "test_seconds": 0.03,
-   "seconds": 9.24
+   "test_seconds": 0.04,
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -864,13 +868,13 @@
    "desc": "delete statement",
    "original": "    s.direction = h.direction;",
    "mutated": "    ;",
-   "build_seconds": 8.99,
+   "build_seconds": 2.7,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: samples for the wind statistics carry month, speed and direction",
-   "test_seconds": 0.01,
-   "seconds": 9.01
+   "test_seconds": 0.02,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -880,13 +884,13 @@
    "desc": "delete statement",
    "original": "    s.month = h.month;",
    "mutated": "    ;",
-   "build_seconds": 4.2,
+   "build_seconds": 3.26,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: samples for the wind statistics carry month, speed and direction",
-   "test_seconds": 0.02,
-   "seconds": 4.23
+   "test_seconds": 0.01,
+   "seconds": 3.28
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -896,13 +900,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 4.32,
+   "build_seconds": 3.01,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: samples for the wind statistics carry month, speed and direction",
    "test_seconds": 0.02,
-   "seconds": 4.34
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -912,13 +916,13 @@
    "desc": "delete statement",
    "original": "      cur.clear();",
    "mutated": "      ;",
-   "build_seconds": 4.04,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.02,
-   "seconds": 4.07
+   "test_seconds": 0.01,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -928,13 +932,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (t.empty()) return false;",
    "mutated": "  if (!(t.empty())) return false;",
-   "build_seconds": 5.11,
+   "build_seconds": 2.13,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.02,
-   "seconds": 5.14
+   "test_seconds": 0.01,
+   "seconds": 2.15
   },
   {
    "file": "dino8-kernel/src/sq26_bim_climate.cpp",
@@ -944,13 +948,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 9.24,
+   "build_seconds": 1.76,
    "killed_by": "extra::Sq26EpwWindSeriesFromTheFile",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: epw: 5 records, 3 with a wind value and 2 with a missing one",
-   "test_seconds": 0.02,
-   "seconds": 9.27
+   "test_seconds": 0.01,
+   "seconds": 1.77
   }
  ]
 }

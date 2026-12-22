@@ -14,8 +14,8 @@
  "candidate_mutants": 29,
  "baseline": {
   "extra::Sq26ConnectorFlowShares": {
-   "seconds": 0.03,
-   "checks_ok": 7,
+   "seconds": 0.02,
+   "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,86 +24,13 @@
   }
  },
  "mutants_tried": 23,
- "killed": 15,
- "survived": 8,
+ "killed": 23,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.6522,
- "survivors": [
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 50,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    r.error = \"the total flow must not be negative\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 51,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 54,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    r.error = \"no connector\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 55,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 60,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "      r.error = \"a flow factor is negative\";",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 61,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "      return r;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 66,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    r.error = \"the flow factors sum to zero\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
-   "line": 67,
-   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -131,6 +58,30 @@
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 50,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    r.error = \"the total flow must not be negative\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 51,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
    "line": 53,
    "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
    "original": "  if (factors.empty()) {",
@@ -139,6 +90,30 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 54,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    r.error = \"no connector\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 55,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
    "killed_by": "extra::Sq26ConnectorFlowShares"
   },
   {
@@ -175,6 +150,30 @@
    "desc": ">= -> >",
    "tag": "check",
    "first_failing_check": "FAILED: split: a zero factor takes nothing",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 60,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "      r.error = \"a flow factor is negative\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 61,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "      return r;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
    "killed_by": "extra::Sq26ConnectorFlowShares"
   },
   {
@@ -222,7 +221,31 @@
    "operator": "relational",
    "desc": "> -> >=",
    "tag": "check",
-   "first_failing_check": "FAILED: split refused: negative total, no connector, a negative factor, factors summing to 0 (each with its own message)",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 66,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    r.error = \"the flow factors sum to zero\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "killed_by": "extra::Sq26ConnectorFlowShares"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_mep.cpp",
+   "line": 67,
+   "function": "dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
    "killed_by": "extra::Sq26ConnectorFlowShares"
   },
   {
@@ -299,13 +322,13 @@
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 2,
-   "survived": 4,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 1,
-   "survived": 4,
+   "killed": 5,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
@@ -326,22 +349,22 @@
  },
  "by_function": {
   "dino8-kernel/src/sq26_bim_mep.cpp :: dino8::kernel::SplitFlowByFactors(double, std::vector<double, std::allocator<double> > const&)": {
-   "killed": 15,
-   "survived": 8,
+   "killed": 23,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 167.7,
-  "per_mutant_wall": 7.3,
-  "per_mutant_worker_mean": 7.3,
-  "build_mean": 7.3,
+  "wall_total": 107.9,
+  "per_mutant_wall": 4.7,
+  "per_mutant_worker_mean": 4.7,
+  "build_mean": 4.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
- "max": 32,
+ "max": 26,
  "worktrees_clean": true,
  "all_mutants": [
   {
@@ -352,13 +375,13 @@
    "desc": "remove !",
    "original": "  if (!(total_flow >= 0.0)) {",
    "mutated": "  if ((total_flow >= 0.0)) {",
-   "build_seconds": 5.53,
+   "build_seconds": 4.55,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.02,
-   "seconds": 5.55
+   "test_seconds": 0.03,
+   "seconds": 4.58
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -368,13 +391,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(total_flow >= 0.0)) {",
    "mutated": "  if (!(total_flow >= 1.0)) {",
-   "build_seconds": 6.65,
+   "build_seconds": 4.16,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.02,
-   "seconds": 6.68
+   "test_seconds": 0.03,
+   "seconds": 4.2
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -384,12 +407,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"the total flow must not be negative\";",
    "mutated": "    ;",
-   "build_seconds": 6.31,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 6.34
+   "build_seconds": 4.56,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.01,
+   "seconds": 4.58
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -399,12 +423,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 7.1,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 7.14
+   "build_seconds": 4.16,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.02,
+   "seconds": 4.19
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -414,13 +439,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (factors.empty()) {",
    "mutated": "  if (!(factors.empty())) {",
-   "build_seconds": 7.9,
+   "build_seconds": 5.51,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.03,
-   "seconds": 7.93
+   "test_seconds": 0.02,
+   "seconds": 5.54
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -430,12 +455,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"no connector\";",
    "mutated": "    ;",
-   "build_seconds": 8.79,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 8.83
+   "build_seconds": 4.93,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.01,
+   "seconds": 4.94
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -445,12 +471,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 9.1,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.14
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.02,
+   "seconds": 5.09
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -460,13 +487,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  double sum = 0.0;",
    "mutated": "  double sum = 1.0;",
-   "build_seconds": 6.92,
+   "build_seconds": 4.64,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.01,
-   "seconds": 6.94
+   "test_seconds": 0.02,
+   "seconds": 4.69
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -476,13 +503,13 @@
    "desc": "0.0 -> 1.0",
    "original": "    if (!(f >= 0.0)) {",
    "mutated": "    if (!(f >= 1.0)) {",
-   "build_seconds": 7.55,
+   "build_seconds": 5.08,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: factors that sum to 1 are the shares themselves",
-   "test_seconds": 0.04,
-   "seconds": 7.6
+   "test_seconds": 0.02,
+   "seconds": 5.11
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -492,13 +519,13 @@
    "desc": ">= -> >",
    "original": "    if (!(f >= 0.0)) {",
    "mutated": "    if (!(f > 0.0)) {",
-   "build_seconds": 7.22,
+   "build_seconds": 4.84,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: a zero factor takes nothing",
    "test_seconds": 0.02,
-   "seconds": 7.25
+   "seconds": 4.87
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -508,12 +535,13 @@
    "desc": "delete statement",
    "original": "      r.error = \"a flow factor is negative\";",
    "mutated": "      ;",
-   "build_seconds": 8.92,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 8.96
+   "build_seconds": 5.41,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.02,
+   "seconds": 5.44
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -523,12 +551,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 8.34,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 8.36
+   "build_seconds": 4.74,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.03,
+   "seconds": 4.78
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -538,13 +567,13 @@
    "desc": "+= -> -=",
    "original": "    sum += f;",
    "mutated": "    sum -= f;",
-   "build_seconds": 7.92,
+   "build_seconds": 4.27,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 7.96
+   "seconds": 4.3
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -554,13 +583,13 @@
    "desc": "delete statement",
    "original": "    sum += f;",
    "mutated": "    ;",
-   "build_seconds": 7.4,
+   "build_seconds": 4.2,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.03,
-   "seconds": 7.45
+   "test_seconds": 0.02,
+   "seconds": 4.23
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -570,13 +599,13 @@
    "desc": "remove !",
    "original": "  if (!(sum > 0.0)) {",
    "mutated": "  if ((sum > 0.0)) {",
-   "build_seconds": 7.98,
+   "build_seconds": 4.89,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 8.02
+   "seconds": 4.92
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -586,13 +615,13 @@
    "desc": "> -> >=",
    "original": "  if (!(sum > 0.0)) {",
    "mutated": "  if (!(sum >= 0.0)) {",
-   "build_seconds": 7.26,
+   "build_seconds": 4.82,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: split refused: negative total, no connector, a negative factor, factors summing to 0 (each with its own message)",
+   "first_failing_check": "FAILED: split refused: the exact messages",
    "test_seconds": 0.02,
-   "seconds": 7.28
+   "seconds": 4.84
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -602,12 +631,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"the flow factors sum to zero\";",
    "mutated": "    ;",
-   "build_seconds": 7.0,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 4.63,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
    "test_seconds": 0.02,
-   "seconds": 7.03
+   "seconds": 4.65
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -617,12 +647,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 7.48,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 7.51
+   "build_seconds": 4.8,
+   "killed_by": "extra::Sq26ConnectorFlowShares",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: split refused: the exact messages",
+   "test_seconds": 0.03,
+   "seconds": 4.83
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -632,13 +663,13 @@
    "desc": "* -> /",
    "original": "  for (double f : factors) r.flows.push_back(total_flow * f / sum);",
    "mutated": "  for (double f : factors) r.flows.push_back(total_flow / f / sum);",
-   "build_seconds": 6.83,
+   "build_seconds": 4.66,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 6.86
+   "seconds": 4.68
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -648,13 +679,13 @@
    "desc": "/ -> *",
    "original": "  for (double f : factors) r.flows.push_back(total_flow * f / sum);",
    "mutated": "  for (double f : factors) r.flows.push_back(total_flow * f * sum);",
-   "build_seconds": 6.47,
+   "build_seconds": 5.14,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 6.5
+   "seconds": 5.16
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -664,13 +695,13 @@
    "desc": "delete statement",
    "original": "  r.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 6.14,
+   "build_seconds": 4.1,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 6.17
+   "seconds": 4.13
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -680,13 +711,13 @@
    "desc": "true -> false",
    "original": "  r.ok = true;",
    "mutated": "  r.ok = false;",
-   "build_seconds": 6.34,
+   "build_seconds": 4.61,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
    "test_seconds": 0.02,
-   "seconds": 6.36
+   "seconds": 4.63
   },
   {
    "file": "dino8-kernel/src/sq26_bim_mep.cpp",
@@ -696,13 +727,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 5.85,
+   "build_seconds": 3.52,
    "killed_by": "extra::Sq26ConnectorFlowShares",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: 0.9 m3/s over factors 1, 2, 3 is 0.15, 0.30, 0.45",
-   "test_seconds": 0.02,
-   "seconds": 5.88
+   "test_seconds": 0.01,
+   "seconds": 3.54
   }
  ]
 }
