@@ -187,6 +187,7 @@ add_library(dino8_kernel STATIC
   src/ux_search.cpp
   src/ux_sq16.cpp
   src/ux_sq19.cpp
+  src/ux_sq23.cpp
   src/ux_overlay.cpp
   src/link_paths.cpp
   src/point_text.cpp
