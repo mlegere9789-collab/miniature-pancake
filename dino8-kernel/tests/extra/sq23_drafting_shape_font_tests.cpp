@@ -157,7 +157,13 @@ D8_EXTRA_TEST(Sq23ShpPenShiftAndScaleMakeSuperscripts) {
   d8test::Check(l.ok && At(l.glyphs[3].origin, 5, 18) && At(l.pieces.back().a, 5, 18) && At(l.pieces.back().b, 5.75, 18), "two raises: 12 + 6 up at a quarter of the size");
   // The shapes move with the text height: at height 42 everything is doubled.
   l = LayoutShpText(f, "A[B]A", 42);
-  d8test::Check(At(l.glyphs[2].origin, 10, 24) && At(l.glyphs[4].origin, 15, 0), "height 42 doubles the raise and the advances");
+  d8test::Check(At(l.glyphs[2].origin, 10, 24) && At(l.glyphs[4].origin, 15, 0) && At(l.end, 25, 0), "height 42 doubles the raise and the advances: the pen ends at x = 25");
+  bool b2 = false, a2 = false;
+  for (const ShpPiece& p : l.pieces) {
+    if (At(p.a, 10, 24) && At(p.b, 13, 24)) b2 = true;
+    if (At(p.a, 15, 0) && At(p.b, 21, 0)) a2 = true;
+  }
+  d8test::Check(b2 && a2 && l.pieces.size() == 9, "height 42: the raised B runs (10,24)-(13,24), the last A (15,0)-(21,0), nine pieces in all (two boxes of four and the B)");
   // Upper and lower script together: A [ B ] ( B ) A: back at y = 0 between them.
   l = LayoutShpText(f, "[B](B)", 21);
   d8test::Check(l.ok && At(l.glyphs[0].origin, 0, 0) && At(l.glyphs[1].origin, 0, 12) && At(l.glyphs[2].origin, 2.5, 12) && At(l.glyphs[3].origin, 2.5, 0) && At(l.glyphs[4].origin, 2.5, -6) && At(l.end, 5, 0),
