@@ -396,7 +396,7 @@ D8_EXTRA_TEST(Sq21FlowVolumeGivesVolumeAndCentroidOfASolid) {
 // Clauses: (1) ports: Geometry (any) in; Volume, Centroid, Inertia (list), Principal (list), Gyration (list) out; (2) the box (1,-2,4) to (3,1,10) (2 x 3 x 6): volume 36, centroid (2,-0.5,7), Inertia [Ixx, Iyy, Izz, Ixy, Iyz, Ixz] about the centroid = [V (b^2 + c^2)/12, V (a^2 + c^2)/12, V (a^2 + b^2)/12, 0, 0, 0] =
 // [135, 120, 39, 0, 0, 0], Principal [39, 120, 135] ascending, Gyration sqrt(each / 36); a brep box gives the same; (3) a skew tetrahedron (0,0,0), (4,0,0), (1,2,0), (1,1,6) with every second moment from the simplex formula integral x_i x_j = V/20 (S_i S_j + sum v_i v_j) about the centroid, products positive-sign
 // (integral of the coordinates multiplied) and the principal moments as the eigenvalues of [[Ixx,-Ixy,-Ixz],[-Ixy,Iyy,-Iyz],[-Ixz,-Iyz,Izz]] by the trigonometric solution of the cubic; (4) a box 10 x 20 x 6 turned about Z by the 3-4-5 angle (cos 0.6, sin 0.8) has Inertia [24400, 32800, 50000, -14400, 0, 0], the principal moments
-// [13600, 43600, 50000] of the unturned box and volume 1200; (5) faces pointing inward give the same positive volume and moments; (6) an open mesh, a curve and a missing input are flagged with no output; (7) the same after .dflow save and load; relative 1e-9.
+// [13600, 43600, 50000] of the unturned box and volume 1200; (5) faces pointing inward give the same positive volume and moments, also for a small cube (0,0,0)-(0.5,0.5,0.5) of volume 1/8 and every inertia 1/192; (6) an open mesh, a curve and a missing input are flagged with no output; (7) the same after .dflow save and load; relative 1e-9.
 D8_EXTRA_TEST(Sq21FlowVolumeMomentsOfBoxesAndATetrahedron) {
   Chk(InPalette("Volume Moments", "Surface", "Analysis"), "Volume Moments is in the palette under Surface > Analysis");
   Chk(Palette("Volume Moments") && PortSignature(Palette("Volume Moments")->inputs) == "Geometry:Any:item" && PortSignature(Palette("Volume Moments")->outputs) == "Volume:Number:item, Centroid:Point:item, Inertia:Number:item, Principal:Number:item, Gyration:Number:item", "Volume Moments: the ports, in order, with their kinds");
@@ -423,6 +423,15 @@ D8_EXTRA_TEST(Sq21FlowVolumeMomentsOfBoxesAndATetrahedron) {
       r.FeedList(0, {g});
       const char* nm[] = {"box mesh", "inward box mesh", "box brep"};
       BothWays(r, std::string("Volume Moments ") + nm[kind], [&](Rig& x, const std::string& what) { check(x, what, 36, c, {135, 120, 39, 0, 0, 0}, {39, 120, 135}); });
+    }
+  }
+  {
+    // a small solid, volume below 1: the cube (0,0,0)-(0.5,0.5,0.5), V = 1/8, every inertia V (0.25 + 0.25) / 12 = 1/192
+    const double c[3] = {0.25, 0.25, 0.25};
+    for (int inward = 0; inward < 2; ++inward) {
+      Rig r("Volume Moments");
+      r.FeedList(0, {Value::MeshV(BoxMesh(0, 0, 0, 0.5, 0.5, 0.5, inward == 0))});
+      BothWays(r, inward ? "Volume Moments small inward cube" : "Volume Moments small cube", [&](Rig& x, const std::string& what) { check(x, what, 0.125, c, {1.0 / 192, 1.0 / 192, 1.0 / 192, 0, 0, 0}, {1.0 / 192, 1.0 / 192, 1.0 / 192}); });
     }
   }
   {
