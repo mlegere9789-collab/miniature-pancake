@@ -269,6 +269,27 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
     const bool failed = !GraphDocFromText(b.text, d, &err);
     Check(failed && d == keep && err.find(b.where) != std::string::npos, (std::string("graph refusal: ") + b.what + " is refused at " + b.where + " and the document is untouched").c_str());
   }
+  {
+    std::string err2;
+    GraphDoc d2;
+    struct Msg { std::string text; const char* kw; };
+    const std::vector<Msg> msgs = {
+        {"", "text is empty"}, {"dino8-graph 2\n", "first line"}, {H + "node \"a\" \"T\"", "line end"}, {H + "edge \"a\"\n", "unknown line kind"}, {H + "node\n", "nothing after"},
+        {H + "node \"a\" \"T\"\nnode \"a\" \"U\"\n", "declared twice"}, {H + "prop \"a\" \"k\" \"v\"\n", "not declared"}, {H + "node \"a\" \"T\"\nprop \"a\" \"k\" \"v\"\nprop \"a\" \"k\" \"w\"\n", "occurs twice"},
+        {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 0 \"b\" 0\n", "occurs twice"}, {H + "node \"a\" \"T\" x\n", "after the type"},
+        {H + "node \"a\" \"T\"\nprop \"a\" \"k\" \"v\" x\n", "after the value"}, {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0 x\n", "after the to port"},
+        {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" -1 \"b\" 0\n", "from port"}, {H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" x\n", "to port"},
+        {H + "node a \"T\"\n", "quoted"}, {H + "node \"a\" T\n", "quoted"}};
+    for (const Msg& mm : msgs) {
+      std::string e3;
+      GraphDoc d3;
+      Check(!GraphDocFromText(mm.text, d3, &e3) && e3.find(mm.kw) != std::string::npos, (std::string("graph refusal: the message for this fault says \"") + mm.kw + "\"").c_str());
+    }
+    Check(!GraphDocFromText(H + "node \"a\" \"T\"\nwire \"a\" 0 \"a\" 1\n", d2, &err2) && err2.find("to itself") != std::string::npos, "graph refusal: a wire from a node to itself says so");
+    Check(!GraphDocFromText(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"b\" 0 \"a\" 0\n", d2, &err2) && err2.find("cycle") != std::string::npos, "graph refusal: a two-node loop says it is a cycle");
+    Check(!GraphDocFromText(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nnode \"c\" \"T\"\nwire \"a\" 0 \"c\" 0\nwire \"b\" 0 \"c\" 0\n", d2, &err2) && err2.find("two wires go into") != std::string::npos, "graph refusal: two wires into one input say so");
+    Check(!GraphDocFromText(H + "node \"a\" \"T\"\nwire \"a\" 0 \"zz\" 0\n", d2, &err2) && err2.find("not a node") != std::string::npos, "graph refusal: a wire to a missing node says so");
+  }
   // Control: the smallest valid texts.
   Check(Parses(H) && Parses(H + "node \"a\" \"T\"\n") && Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 1 \"b\" 1\n"), "graph refusal: control: the header alone, one node and two wires between two nodes are valid");
   Check(Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 0 \"b\" 1\n") && Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"b\" 0 \"a\" 1\n") == false,
@@ -293,7 +314,7 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
   v = Small(); v.wires.insert({"a", 0, "zz", 0});
   Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("zz") != std::string::npos, "graph write: a wire to a missing node is refused");
   v = Small(); v.wires.insert({"b", 3, "b", 4});
-  Check(!GraphDocToText(v, out, &err) && out == "keep", "graph write: a wire from a node to itself is refused");
+  Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("to itself") != std::string::npos, "graph write: a wire from a node to itself is refused and the message says so");
   v = Small(); v.wires.insert({"c", 1, "b", 0});
   Check(!GraphDocToText(v, out, &err) && out == "keep", "graph write: a second wire into b.0 is refused");
   v = Small(); v.wires.insert({"c", 1, "a", 5});
