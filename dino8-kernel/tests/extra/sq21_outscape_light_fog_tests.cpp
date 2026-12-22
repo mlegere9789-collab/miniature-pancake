@@ -326,6 +326,24 @@ D8_EXTRA_TEST(Sq21OutscapeFogShowsLightShaftsThroughASlitAndNowhereElse) {
     Chk(os::ShaftRadiance({-0.02, 0.05, 0.0}, wall, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0 && os::ShaftRadiance(fog, wall, sun, -5.0, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0, "a negative scattering coefficient or illuminance gives nothing");
   }
   {
+    // a wall that does not pass through the origin: the plane y = 2 (the ray at y = 1 is on the sun side and fully lit, the ray at y = 3 only inside the beam)
+    os::SlitWall w2 = wall;
+    w2.point = {0, 2, 0};
+    w2.slitCentre = {0, 2, 0};
+    const double fullLit = 0.02 * iso * E * (1.0 - std::exp(-0.05 * 10.0)) / 0.05, beam = 0.02 * iso * E * (std::exp(-0.05 * 1.5) - std::exp(-0.05 * 2.5)) / 0.05;
+    Chk(Rel(os::ShaftRadiance(fog, w2, sun, E, {-2, 1, 0}, {1, 0, 0}, 10.0), fullLit, 1e-12) && Rel(os::ShaftRadiance(fog, w2, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0), beam, 1e-12) && os::ShaftRadiance(fog, w2, sun, E, {1, 3, 0}, {1, 0, 0}, 3.0) == 0.0,
+        "a wall in the plane y = 2: the ray at y = 1 is lit all along, the ray at y = 3 only in the beam");
+    // a ray that runs through the slit edge exactly where it crosses the wall (both planes at s = 1): from (-1.5, -1, 0) along (1, 1, 0)/sqrt 2 the ray is on the sun side for s < 1 and inside the beam
+    // for 1 <= s <= 2 (x from -0.5 to 0.5 behind the wall), so it is lit for the whole of s in [0, 2], i.e. t in [0, 2 sqrt 2], and dark after
+    const double r2 = std::sqrt(0.5);
+    const double wantDiag = 0.02 * iso * E * (1.0 - std::exp(-0.05 * 2.0 * std::sqrt(2.0))) / 0.05;
+    Chk(Rel(os::ShaftRadiance(fog, wall, sun, E, {-1.5, -1, 0}, {r2, r2, 0}, 4.0 * std::sqrt(2.0)), wantDiag, 1e-9) && wantDiag > 0.0, "a ray through the slit edge exactly at the wall is lit for the whole of its sun side and beam parts");
+    // a ray that is almost parallel to the wall (direction y component 1e-12) still crosses it at t = 1: lit for t in [0, 1] (sun side) and [4.5, 5.5] (the beam |x| <= 0.5 behind the wall)
+    const double eps = 1e-12, nrm = std::sqrt(1.0 + eps * eps);
+    const double wantNear = 0.02 * iso * E / 0.05 * ((1.0 - std::exp(-0.05 * 1.0)) + (std::exp(-0.05 * 4.5) - std::exp(-0.05 * 5.5)));
+    Chk(Rel(os::ShaftRadiance(fog, wall, sun, E, {-5, -eps, 0}, {1.0 / nrm, eps / nrm, 0}, 10.0), wantNear, 1e-9), "an almost parallel ray still crosses the wall: lit on the sun side and in the beam");
+  }
+  {
     const double g = 0.6;
     const double side = 0.64 / (4.0 * kPiT * std::pow(1.36, 1.5)), toward = 0.64 / (4.0 * kPiT * std::pow(0.16, 1.5));
     Chk(Near(os::HenyeyGreenstein(g, 0.0), side, 1e-12) && Near(os::HenyeyGreenstein(g, 1.0), toward, 1e-12) && Near(toward, 0.79577, 1e-5) && Near(os::HenyeyGreenstein(0.0, 0.3), iso, 1e-15), "Henyey-Greenstein values");

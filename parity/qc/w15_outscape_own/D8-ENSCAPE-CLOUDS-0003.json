@@ -1,0 +1,47 @@
+{
+ "row": "D8-ENSCAPE-CLOUDS-0003",
+ "tests": [
+  "extra::Sq15OutscapeCloudSeedChangesThePatternAndNotTheCoverage",
+  "extra::Sq15OutscapeCloudCoverageGrowsMonotonicallyFromClearToOvercast"
+ ],
+ "mutants": [
+  {
+   "name": "CLOUDS-0003_le",
+   "status": "killed",
+   "detail": "FAILED: cover 0 covers 0 cells, seed 0"
+  },
+  {
+   "name": "CLOUDS-0003_oddmul",
+   "status": "survived",
+   "detail": ""
+  },
+  {
+   "name": "CLOUDS-0003_rounds",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks follow the documented steps for seed 0"
+  },
+  {
+   "name": "CLOUDS-0003_xorshift",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks are a permutation of 0..255 for seed 0"
+  },
+  {
+   "name": "CLOUDS-0003_nan_covered",
+   "status": "killed",
+   "detail": "FAILED: cover beyond 0..1 is limited and unknown counts as clear"
+  },
+  {
+   "name": "CLOUDS-0003_seed_ignored",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks follow the documented steps for seed 0"
+  },
+  {
+   "name": "CLOUDS-0003_coverage_seed",
+   "status": "killed",
+   "detail": "FAILED: cover 0 covers 0 cells, seed 1"
+  }
+ ],
+ "justified_equivalent": {
+  "CLOUDS-0003_oddmul": "equivalent: the factor is odd already"
+ }
+}
