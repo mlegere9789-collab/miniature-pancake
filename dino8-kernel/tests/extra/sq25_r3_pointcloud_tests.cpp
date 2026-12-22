@@ -69,17 +69,26 @@ D8_EXTRA_TEST(Sq25R3PointCloudColourAndNormalArraysNeedOneEntryPerPoint) {
   c.SetNormals({});
   d8test::Check(!c.HasNormals(), "an empty normal list clears the normals");
 
-  // A cloud of one point: the sizes 0 and 2 are wrong, 1 is right (a cleared array must not keep a phantom entry).
+  // A cloud of one point: sizes 0 and 2 are wrong, 1 is right. A refused call must leave nothing behind, also when the arrays held an entry
+  // before (a count of one would then match the single point again).
   PointCloud one = Pts(1);
   one.SetColors({});
   one.SetNormals({});
   d8test::Check(!one.HasColors() && !one.HasNormals(), "no colours and no normals for a one-point cloud when none are given");
-  one.SetColors({ON_Color(1, 2, 3), ON_Color(1, 2, 3)});
-  one.SetNormals({Vector3d(1, 0, 0), Vector3d(1, 0, 0)});
-  d8test::Check(!one.HasColors() && !one.HasNormals(), "two colours or normals for one point are refused");
   one.SetColors({ON_Color(200, 100, 50)});
   one.SetNormals({Vector3d(0, 1, 0)});
   d8test::Check(one.HasColors() && one.HasNormals() && one.ColorAt(0).Red() == 200 && one.NormalAt(0).y == 1, "one colour and one normal for one point are kept");
+  one.SetColors({ON_Color(1, 2, 3), ON_Color(1, 2, 3)});
+  one.SetNormals({Vector3d(1, 0, 0), Vector3d(1, 0, 0)});
+  d8test::Check(!one.HasColors() && !one.HasNormals(), "two colours or normals for one point are refused and the earlier ones are gone");
+  one.SetColors({ON_Color(7, 7, 7)});
+  one.SetNormals({Vector3d(0, 0, 1)});
+  one.SetColors({});
+  one.SetNormals({});
+  d8test::Check(!one.HasColors() && !one.HasNormals(), "empty lists clear the colour and normal of a one-point cloud");
+  one.SetColors({ON_Color(9, 8, 7)});
+  one.SetNormals({Vector3d(0, 1, 0)});
+  d8test::Check(one.HasColors() && one.HasNormals() && one.ColorAt(0).Green() == 8 && one.NormalAt(0).y == 1, "and they can be set again");
 }
 
 D8_EXTRA_TEST(Sq25R3PointCloudTextFilesKeepEveryBitAndRefuseMalformedInput) {
