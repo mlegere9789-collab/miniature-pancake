@@ -472,7 +472,7 @@ D8_EXTRA_TEST(Sq21FlowVolumeMomentsOfBoxesAndATetrahedron) {
 // Clauses: (1) ports: Curve in; Area, Centroid, Polar Moment, Min Moment, Max Moment out; (2) the 6 x 3 rectangle (0,0,0)..(6,3,0): area 18, centroid (3,1.5,0), Polar = A (a^2 + b^2)/12 = 67.5, Min = 6 x 27/12 = 13.5, Max = 3 x 216/12 = 54; the same rectangle walked clockwise gives the same numbers; (3) the rectangle turned
 // into a tilted plane (corners (1,1,1), (3,5,5), (5,6,3), (3,2,-1): edges 6 along (1/3,2/3,2/3) and 3 along (2/3,1/3,-2/3)): area 18, centroid (3,3.5,2) and the same Polar, Min and Max (the moments do not depend on how the curve lies in space); (4) the circle of radius 2 about (1,-1,0): area 4 pi, centroid (1,-1,0), Polar pi r^4/2 = 8 pi,
 // Min = Max = pi r^4/4 = 4 pi, to 1e-6; (5) the right triangle (0,0,0), (4,0,0), (0,3,0): area 6, centroid (4/3,1,0), centroidal Ixx = 3 and Iyy = 16/3 and product -2 -> Polar 25/3 and principal moments (25 -/+ sqrt 193)/6; (6) the concave L (0,0), (2,0), (2,1), (1,1), (1,2), (0,2): area 3, centroid (5/6,5/6,0), Polar 11/6, Min 7/12, Max 5/4;
-// (7) an open polyline, a closed twisted (non-flat) polyline and a closed curve with no area (a line there and back) are flagged with no output; a missing curve too; (8) the same after .dflow save and load; within 1e-9 for polygons.
+// (7) a region smaller than 1e-12 in area is refused as bounding no area (a square of side 1e-7) while the square of side 1e-5 (area 1e-10, polar moment A (a^2 + a^2) / 12) is measured; an open polyline, a closed twisted (non-flat) polyline and a closed curve with no area (a line there and back) are flagged with no output; a missing curve too; (8) the same after .dflow save and load; within 1e-9 for polygons.
 D8_EXTRA_TEST(Sq21FlowAreaMomentsOfClosedPlanarCurves) {
   Chk(InPalette("Area Moments", "Curve", "Analysis"), "Area Moments is in the palette under Curve > Analysis");
   Chk(Palette("Area Moments") && PortSignature(Palette("Area Moments")->inputs) == "Curve:Curve:item" && PortSignature(Palette("Area Moments")->outputs) == "Area:Number:item, Centroid:Point:item, Polar Moment:Number:item, Min Moment:Number:item, Max Moment:Number:item", "Area Moments: the ports, in order, with their kinds");
@@ -509,6 +509,19 @@ D8_EXTRA_TEST(Sq21FlowAreaMomentsOfClosedPlanarCurves) {
     r.FeedList(0, {Value::Curve(ck)});
     const double c[3] = {1, -1, 0};
     BothWays(r, "Area Moments circle", [&](Rig& x, const std::string& what) { check(x, what, 4 * pi, c, 8 * pi, 4 * pi, 4 * pi, 1e-6); });
+  }
+  {
+    // a small region still counts: the 1e-5 square has area 1e-10 (above the 1e-12 limit) and the 1e-7 square (area 1e-14) is refused as bounding no area
+    const double a = 1e-5;
+    Rig r("Area Moments");
+    r.FeedList(0, {poly({Point3d(0, 0, 0), Point3d(a, 0, 0), Point3d(a, a, 0), Point3d(0, a, 0)}, true)});
+    r.Solve();
+    Chk(r.node->error.empty() && std::fabs(r.Num(0) - a * a) <= 1e-6 * a * a && std::fabs(r.Num(2) - a * a * (a * a + a * a) / 12) <= 1e-6 * a * a * a * a, "the 1e-5 square has area 1e-10 and polar moment A (a^2 + a^2) / 12 (got " + Join({r.Num(0), r.Num(2)}) + ")");
+    const double b = 1e-7;
+    Rig q("Area Moments");
+    q.FeedList(0, {poly({Point3d(0, 0, 0), Point3d(b, 0, 0), Point3d(b, b, 0), Point3d(0, b, 0)}, true)});
+    q.Solve();
+    Chk(Flagged(q), "the 1e-7 square, area 1e-14, is refused as bounding no area");
   }
   {
     struct Bad { const char* name; Value c; };
