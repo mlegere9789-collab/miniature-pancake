@@ -23,6 +23,7 @@ void RegisterSq13MoreNodes();
 void RegisterSq15FlowNodes();
 void RegisterSq17FlowNodes();
 void RegisterSq21FlowNodes();
+void RegisterSq24FlowNodes();
 
 namespace {
 
@@ -90,6 +91,7 @@ void RegisterBuiltinNodes() {
   RegisterSq15FlowNodes();
   RegisterSq17FlowNodes();
   RegisterSq21FlowNodes();
+  RegisterSq24FlowNodes();
   AddDisplay();
   AddOutput();
 }
