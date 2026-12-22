@@ -296,6 +296,10 @@ D8_EXTRA_TEST(Sq23UxLongLayerListDrawsOnlyTheVisibleRows) {
   d8test::Check(VirtualList::ChangedRows(a, b) == std::vector<int>({5, 31, 32, 50000}), "the changed rows are 5, 31, 32 and 50000");
   d8test::Check(big.RowsToRedraw(a, b, 0) == std::vector<int>({5, 31}), "at the top only rows 5 and 31 are redrawn (32 is one past the drawn rows, 50000 is far away)");
   d8test::Check(big.RowsToRedraw(a, b, 20000).empty() && big.RowsToRedraw(a, b, 20u * 50000 - 100) == std::vector<int>({50000}), "scrolled to row 1000 nothing is redrawn; scrolled near row 50000 only that row is");
+  // The first row counts as well: renaming row 0 is a changed row and is redrawn at the top, not when scrolled far down.
+  std::vector<std::string> renamed = a;
+  renamed[0] = "Top layer";
+  d8test::Check(VirtualList::ChangedRows(a, renamed) == std::vector<int>({0}) && big.RowsToRedraw(a, renamed, 0) == std::vector<int>({0}) && big.RowsToRedraw(a, renamed, 20000).empty(), "renaming row 0 is a changed row, redrawn at the top and not when scrolled to row 1000");
   // Rows added at the end count as changed; a shorter list counts the missing rows as changed.
   std::vector<std::string> longer = a;
   longer.push_back("new layer");
