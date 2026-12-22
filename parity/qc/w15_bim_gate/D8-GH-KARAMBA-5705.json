@@ -5,14 +5,17 @@
   "extra::Sq24SectionVertexOrderAndClosingVertex",
   "extra::Sq24SectionLShapeAnalytic",
   "extra::Sq24SectionTriangleAndRotatedRectangle",
-  "extra::Sq24SectionHolesAndRefusals"
+  "extra::Sq24SectionHolesAndRefusals",
+  "extra::Sq24SectionHoleContainmentProbes",
+  "extra::Sq24SectionOutlineToleranceAndTinyAnisotropy",
+  "extra::Sq24SectionAreasBelowOne"
  ],
  "control": null,
  "lines": [],
  "files": [
   "dino8-kernel/src/sq24_bim_section.cpp"
  ],
- "commit": "9793c706e70d60ce7a057a4f63b3c50073bb3728",
+ "commit": "db388e14e1bef8d88f031a9a0f639299dfcbf81b",
  "seed": "1",
  "executed_line_count": 89,
  "candidate_mutants": 296,
@@ -54,22 +57,49 @@
    ]
   },
   "extra::Sq24SectionHolesAndRefusals": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::Sq24SectionHolesAndRefusals"
    ]
+  },
+  "extra::Sq24SectionHoleContainmentProbes": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24SectionHoleContainmentProbes"
+   ]
+  },
+  "extra::Sq24SectionOutlineToleranceAndTinyAnisotropy": {
+   "seconds": 0.02,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24SectionOutlineToleranceAndTinyAnisotropy"
+   ]
+  },
+  "extra::Sq24SectionAreasBelowOne": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24SectionAreasBelowOne"
+   ]
   }
  },
  "mutants_tried": 60,
- "killed": 31,
- "survived": 29,
+ "killed": 52,
+ "survived": 8,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.5167,
+ "kill_rate": 0.8667,
  "survivors": [
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -91,33 +121,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 46,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "  for (size_t i = 0, j = n - 1; i < n; j = i++) {",
-   "mutated": "  for (size_t i = 0, j = n - 0; i < n; j = i++) {",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 48,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "    const double dx = xj - xi, dy = yj - yi;",
-   "mutated": "    const double dx = xj + xi, dy = yj - yi;",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 49,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "    const double len2 = dx * dx + dy * dy;",
-   "mutated": "    const double len2 = dx / dx + dy * dy;",
-   "operator": "arith",
-   "desc": "* -> /"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 50,
    "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
    "original": "    if (len2 > 0) {",
@@ -127,64 +130,10 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 51,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "      double t = ((px - xi) * dx + (py - yi) * dy) / len2;",
-   "mutated": "      double t = ((px + xi) * dx + (py - yi) * dy) / len2;",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 52,
    "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
    "original": "      if (t < 0) t = 0;",
    "mutated": "      if (t < 0) t = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 53,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "      if (t > 1) t = 1;",
-   "mutated": "      if (t < 1) t = 1;",
-   "operator": "relational",
-   "desc": "> -> <"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 54,
-   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
-   "original": "      const double ex = xi + t * dx - px, ey = yi + t * dy - py;",
-   "mutated": "      const double ex = xi + t * dx - px, ey = yi - t * dy - py;",
-   "operator": "arith",
-   "desc": "+ -> -"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 68,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    r.error = \"outer loop needs at least three vertices\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 69,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 71,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "  const double ox = outer[0].x, oy = outer[0].y;",
-   "mutated": "  const double ox = outer[1].x, oy = outer[0].y;",
    "operator": "literal-int",
    "desc": "0 -> 1"
   },
@@ -208,120 +157,12 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 78,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    r.error = \"outer loop has zero area\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 81,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "  if (tot.a < 0) {  // a clockwise loop: flip every moment",
-   "mutated": "  if (tot.a < 1) {  // a clockwise loop: flip every moment",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 86,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    if (h.size() < 3) {",
-   "mutated": "    if (h.size() < 2) {",
-   "operator": "literal-int",
-   "desc": "3 -> 2"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 87,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "      r.error = \"a hole needs at least three vertices\";",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 88,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "      return r;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 92,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "        r.error = \"a hole vertex lies outside the outer loop\";",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 93,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "        return r;",
-   "mutated": "        return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 97,
    "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
    "original": "    if (std::fabs(m.a) <= 1e-300) {",
    "mutated": "    if (std::fabs(m.a) <= 1e-297) {",
    "operator": "literal-tolerance",
    "desc": "1e-300 -> 1e-297"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 98,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "      r.error = \"a hole has zero area\";",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 99,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "      return r;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 101,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    if (m.a < 0) {",
-   "mutated": "    if (m.a < 1) {",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 107,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    r.error = \"the holes remove all the material\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_section.cpp",
-   "line": 108,
-   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -480,6 +321,78 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 46,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "  for (size_t i = 0, j = n - 1; i < n; j = i++) {",
+   "mutated": "  for (size_t i = 0, j = n - 0; i < n; j = i++) {",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 48,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "    const double dx = xj - xi, dy = yj - yi;",
+   "mutated": "    const double dx = xj + xi, dy = yj - yi;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 49,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "    const double len2 = dx * dx + dy * dy;",
+   "mutated": "    const double len2 = dx / dx + dy * dy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 51,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "      double t = ((px - xi) * dx + (py - yi) * dy) / len2;",
+   "mutated": "      double t = ((px + xi) * dx + (py - yi) * dy) / len2;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 53,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "      if (t > 1) t = 1;",
+   "mutated": "      if (t < 1) t = 1;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 54,
+   "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
+   "original": "      const double ex = xi + t * dx - px, ey = yi + t * dy - py;",
+   "mutated": "      const double ex = xi + t * dx - px, ey = yi - t * dy - py;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 55,
    "function": "dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)",
    "original": "      if (ex * ex + ey * ey <= tol * tol) return true;",
@@ -528,6 +441,66 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 68,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    r.error = \"outer loop needs at least three vertices\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 69,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 71,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "  const double ox = outer[0].x, oy = outer[0].y;",
+   "mutated": "  const double ox = outer[1].x, oy = outer[0].y;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.0100001 x 0.01 rectangle has its major axis along y (90 degrees), not 'no preferred direction'",
+   "killed_by": "extra::Sq24SectionOutlineToleranceAndTinyAnisotropy"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 78,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    r.error = \"outer loop has zero area\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a collinear outer loop is refused as having zero area",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 81,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "  if (tot.a < 0) {  // a clockwise loop: flip every moment",
+   "mutated": "  if (tot.a < 1) {  // a clockwise loop: flip every moment",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.1 m square is isotropic (angle 0); a 0.1 x 0.2 m rectangle has Ix = 6.667e-5 and Iy = 1.667e-5 m4",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 82,
    "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
    "original": "    tot.a = -tot.a; tot.sx = -tot.sx; tot.sy = -tot.sy; tot.ixx = -tot.ixx; tot.iyy = -tot.iyy; tot.ixy = -tot.ixy;",
@@ -540,6 +513,42 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 86,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    if (h.size() < 3) {",
+   "mutated": "    if (h.size() < 2) {",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 87,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "      r.error = \"a hole needs at least three vertices\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 88,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "      return r;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
    "line": 91,
    "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
    "original": "      if (!InsideOrOn(outer, p.x, p.y, tol)) {",
@@ -549,6 +558,66 @@
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
    "killed_by": "extra::Sq24SectionHolesAndRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 92,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "        r.error = \"a hole vertex lies outside the outer loop\";",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 93,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "        return r;",
+   "mutated": "        return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 98,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "      r.error = \"a hole has zero area\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 99,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "      return r;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 101,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    if (m.a < 0) {",
+   "mutated": "    if (m.a < 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.5 x 0.5 hole in a 2 x 2 square: A 3.75, I = 1.328125",
+   "killed_by": "extra::Sq24SectionAreasBelowOne"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -573,6 +642,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
    "killed_by": "extra::Sq24SectionHolesAndRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 107,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    r.error = \"the holes remove all the material\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_section.cpp",
+   "line": 108,
+   "function": "dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -710,18 +803,18 @@
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 0,
-   "survived": 8,
+   "killed": 5,
+   "survived": 3,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 4,
-   "survived": 5,
+   "killed": 9,
+   "survived": 0,
    "compile_failed": 0
   },
   "relational": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 5,
+   "survived": 1,
    "compile_failed": 0
   },
   "unary-minus": {
@@ -730,13 +823,13 @@
    "compile_failed": 0
   },
   "arith": {
-   "killed": 9,
-   "survived": 4,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 4,
-   "survived": 6,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
@@ -772,21 +865,21 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_section.cpp :: dino8::kernel::(anonymous namespace)::InsideOrOn(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, double, double, double)": {
-   "killed": 4,
-   "survived": 8,
+   "killed": 10,
+   "survived": 2,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_section.cpp :: dino8::kernel::ComputePolygonSection(std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > const&, std::vector<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> >, std::allocator<std::vector<dino8::kernel::SecPt, std::allocator<dino8::kernel::SecPt> > > > const&)": {
-   "killed": 16,
-   "survived": 19,
+   "killed": 31,
+   "survived": 4,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 307.0,
-  "per_mutant_wall": 5.1,
-  "per_mutant_worker_mean": 5.1,
-  "build_mean": 5.0,
+  "wall_total": 225.4,
+  "per_mutant_wall": 3.8,
+  "per_mutant_worker_mean": 3.8,
+  "build_mean": 3.6,
   "test_mean": 0.1,
   "baseline_tests": 0.1,
   "jobs": 1
@@ -803,12 +896,12 @@
    "desc": "2 -> 3",
    "original": "  if (v.size() >= 2 && v.front().x == v.back().x && v.front().y == v.back().y) v.pop_back();",
    "mutated": "  if (v.size() >= 3 && v.front().x == v.back().x && v.front().y == v.back().y) v.pop_back();",
-   "build_seconds": 4.02,
+   "build_seconds": 3.59,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 4.09
+   "test_seconds": 0.19,
+   "seconds": 3.84
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -818,13 +911,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return v;",
    "mutated": "  return {};",
-   "build_seconds": 4.1,
+   "build_seconds": 2.88,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.01,
-   "seconds": 4.14
+   "test_seconds": 0.02,
+   "seconds": 2.95
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -834,13 +927,13 @@
    "desc": "< -> >",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i > n; ++i) {",
-   "build_seconds": 4.85,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.01,
-   "seconds": 4.96
+   "test_seconds": 0.02,
+   "seconds": 3.22
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -850,12 +943,12 @@
    "desc": "insert unary minus before 1",
    "original": "    const SecPt& q = v[(i + 1) % n];",
    "mutated": "    const SecPt& q = v[(i + -1) % n];",
-   "build_seconds": 4.32,
+   "build_seconds": 3.49,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 4.37
+   "test_seconds": 0.13,
+   "seconds": 3.64
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -865,13 +958,13 @@
    "desc": "- -> +",
    "original": "    const double x0 = p.x - ox, y0 = p.y - oy, x1 = q.x - ox, y1 = q.y - oy;",
    "mutated": "    const double x0 = p.x - ox, y0 = p.y - oy, x1 = q.x - ox, y1 = q.y + oy;",
-   "build_seconds": 4.32,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
    "test_seconds": 0.01,
-   "seconds": 4.35
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -881,13 +974,13 @@
    "desc": "- -> +",
    "original": "    const double cr = x0 * y1 - x1 * y0;",
    "mutated": "    const double cr = x0 * y1 + x1 * y0;",
-   "build_seconds": 4.57,
+   "build_seconds": 3.03,
    "killed_by": "extra::Sq24SectionVertexOrderAndClosingVertex",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: the sign of Ixy and the axis angle do not depend on the loop direction",
    "test_seconds": 0.03,
-   "seconds": 4.64
+   "seconds": 3.1
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -897,13 +990,13 @@
    "desc": "delete statement",
    "original": "    m.a += cr / 2.0;",
    "mutated": "    ;",
-   "build_seconds": 3.99,
+   "build_seconds": 3.35,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
    "test_seconds": 0.01,
-   "seconds": 4.05
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -913,13 +1006,13 @@
    "desc": "6.0 -> 12.0",
    "original": "    m.sx += cr * (x0 + x1) / 6.0;",
    "mutated": "    m.sx += cr * (x0 + x1) / 12.0;",
-   "build_seconds": 5.06,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
    "test_seconds": 0.02,
-   "seconds": 5.13
+   "seconds": 2.83
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -929,13 +1022,13 @@
    "desc": "6.0 -> 12.0",
    "original": "    m.sy += cr * (y0 + y1) / 6.0;",
    "mutated": "    m.sy += cr * (y0 + y1) / 12.0;",
-   "build_seconds": 4.54,
+   "build_seconds": 3.43,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
    "test_seconds": 0.02,
-   "seconds": 4.58
+   "seconds": 3.47
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -945,13 +1038,13 @@
    "desc": "insert unary minus before 12.0",
    "original": "    m.ixx += cr * (y0 * y0 + y0 * y1 + y1 * y1) / 12.0;",
    "mutated": "    m.ixx += cr * (y0 * y0 + y0 * y1 + y1 * y1) / -12.0;",
-   "build_seconds": 4.67,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: Ix = b h^3/12 = 1.06667e9, Iy = h b^3/12 = 2.66667e8, Ixy = 0",
    "test_seconds": 0.01,
-   "seconds": 4.74
+   "seconds": 3.81
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -961,13 +1054,13 @@
    "desc": "* -> /",
    "original": "    m.iyy += cr * (x0 * x0 + x0 * x1 + x1 * x1) / 12.0;",
    "mutated": "    m.iyy += cr / (x0 * x0 + x0 * x1 + x1 * x1) / 12.0;",
-   "build_seconds": 5.09,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: Ix = b h^3/12 = 1.06667e9, Iy = h b^3/12 = 2.66667e8, Ixy = 0",
-   "test_seconds": 0.02,
-   "seconds": 5.17
+   "test_seconds": 0.01,
+   "seconds": 2.64
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -977,13 +1070,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "    m.ixy += cr * (x0 * y1 + 2.0 * x0 * y0 + 2.0 * x1 * y1 + x1 * y0) / 24.0;",
    "mutated": "    m.ixy += cr * (x0 * y1 + -2.0 * x0 * y0 + 2.0 * x1 * y1 + x1 * y0) / 24.0;",
-   "build_seconds": 4.86,
+   "build_seconds": 2.24,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: Ix = b h^3/12 = 1.06667e9, Iy = h b^3/12 = 2.66667e8, Ixy = 0",
    "test_seconds": 0.01,
-   "seconds": 4.9
+   "seconds": 2.26
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -993,13 +1086,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m;",
    "mutated": "  return {};",
-   "build_seconds": 4.62,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.02,
-   "seconds": 4.67
+   "test_seconds": 0.01,
+   "seconds": 2.82
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1009,13 +1102,13 @@
    "desc": "false -> true",
    "original": "  bool inside = false;",
    "mutated": "  bool inside = true;",
-   "build_seconds": 6.03,
+   "build_seconds": 3.62,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
-   "test_seconds": 0.12,
-   "seconds": 6.22
+   "test_seconds": 0.1,
+   "seconds": 3.77
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1025,12 +1118,13 @@
    "desc": "1 -> 0",
    "original": "  for (size_t i = 0, j = n - 1; i < n; j = i++) {",
    "mutated": "  for (size_t i = 0, j = n - 0; i < n; j = i++) {",
-   "build_seconds": 5.05,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 5.1
+   "build_seconds": 4.38,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "test_seconds": 0.11,
+   "seconds": 4.52
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1040,12 +1134,13 @@
    "desc": "- -> +",
    "original": "    const double dx = xj - xi, dy = yj - yi;",
    "mutated": "    const double dx = xj + xi, dy = yj - yi;",
-   "build_seconds": 3.61,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 3.74
+   "build_seconds": 2.85,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "test_seconds": 0.08,
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1055,12 +1150,13 @@
    "desc": "* -> /",
    "original": "    const double len2 = dx * dx + dy * dy;",
    "mutated": "    const double len2 = dx / dx + dy * dy;",
-   "build_seconds": 5.79,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.12,
-   "seconds": 5.93
+   "build_seconds": 3.46,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "test_seconds": 0.05,
+   "seconds": 3.56
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1070,12 +1166,12 @@
    "desc": "> -> >=",
    "original": "    if (len2 > 0) {",
    "mutated": "    if (len2 >= 0) {",
-   "build_seconds": 5.17,
+   "build_seconds": 2.86,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.31
+   "test_seconds": 0.15,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1085,12 +1181,13 @@
    "desc": "- -> +",
    "original": "      double t = ((px - xi) * dx + (py - yi) * dy) / len2;",
    "mutated": "      double t = ((px + xi) * dx + (py - yi) * dy) / len2;",
-   "build_seconds": 5.0,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.03,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
    "test_seconds": 0.06,
-   "seconds": 5.09
+   "seconds": 3.13
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1100,12 +1197,12 @@
    "desc": "0 -> 1",
    "original": "      if (t < 0) t = 0;",
    "mutated": "      if (t < 0) t = 1;",
-   "build_seconds": 5.95,
+   "build_seconds": 3.28,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 6.1
+   "test_seconds": 0.06,
+   "seconds": 3.36
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1115,12 +1212,13 @@
    "desc": "> -> <",
    "original": "      if (t > 1) t = 1;",
    "mutated": "      if (t < 1) t = 1;",
-   "build_seconds": 5.51,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.13,
-   "seconds": 5.68
+   "build_seconds": 3.31,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "test_seconds": 0.07,
+   "seconds": 3.42
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1130,12 +1228,13 @@
    "desc": "+ -> -",
    "original": "      const double ex = xi + t * dx - px, ey = yi + t * dy - py;",
    "mutated": "      const double ex = xi + t * dx - px, ey = yi - t * dy - py;",
-   "build_seconds": 5.43,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.56
+   "build_seconds": 3.37,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted",
+   "test_seconds": 0.12,
+   "seconds": 3.57
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1145,13 +1244,13 @@
    "desc": "<= -> >=",
    "original": "      if (ex * ex + ey * ey <= tol * tol) return true;",
    "mutated": "      if (ex * ex + ey * ey >= tol * tol) return true;",
-   "build_seconds": 4.96,
+   "build_seconds": 2.91,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: a hole that sticks out of the outer loop is refused",
-   "test_seconds": 0.06,
-   "seconds": 5.04
+   "test_seconds": 0.05,
+   "seconds": 2.99
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1161,13 +1260,13 @@
    "desc": "> -> <",
    "original": "    if ((yi > py) != (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside;",
    "mutated": "    if ((yi < py) != (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside;",
-   "build_seconds": 5.14,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
    "test_seconds": 0.06,
-   "seconds": 5.27
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1177,13 +1276,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return inside;",
    "mutated": "  return {};",
-   "build_seconds": 4.95,
+   "build_seconds": 2.95,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
-   "test_seconds": 0.04,
-   "seconds": 5.04
+   "test_seconds": 0.07,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1193,13 +1292,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (outer.size() < 3) {",
    "mutated": "  if (!(outer.size() < 3)) {",
-   "build_seconds": 5.05,
+   "build_seconds": 4.28,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.02,
-   "seconds": 5.09
+   "test_seconds": 0.01,
+   "seconds": 4.36
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1209,12 +1308,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"outer loop needs at least three vertices\";",
    "mutated": "    ;",
-   "build_seconds": 4.56,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.11,
-   "seconds": 4.77
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices",
+   "test_seconds": 0.1,
+   "seconds": 3.02
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1224,12 +1324,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 4.37,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 4.47
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices",
+   "test_seconds": 0.07,
+   "seconds": 2.98
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1239,12 +1340,13 @@
    "desc": "0 -> 1",
    "original": "  const double ox = outer[0].x, oy = outer[0].y;",
    "mutated": "  const double ox = outer[1].x, oy = outer[0].y;",
-   "build_seconds": 5.39,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 2.97,
+   "killed_by": "extra::Sq24SectionOutlineToleranceAndTinyAnisotropy",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.0100001 x 0.01 rectangle has its major axis along y (90 degrees), not 'no preferred direction'",
    "test_seconds": 0.1,
-   "seconds": 5.52
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1254,12 +1356,12 @@
    "desc": "0 -> 1",
    "original": "  double size = 0;",
    "mutated": "  double size = 1;",
-   "build_seconds": 6.31,
+   "build_seconds": 3.92,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.14,
-   "seconds": 6.53
+   "test_seconds": 0.11,
+   "seconds": 4.06
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1269,12 +1371,12 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double tol = 1e-12 * (size > 0 ? size : 1.0);",
    "mutated": "  const double tol = 1e-12 * (size > 0 ? size : -1.0);",
-   "build_seconds": 5.75,
+   "build_seconds": 3.37,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.85
+   "test_seconds": 0.09,
+   "seconds": 3.49
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1284,12 +1386,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"outer loop has zero area\";",
    "mutated": "    ;",
-   "build_seconds": 5.41,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.22,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a collinear outer loop is refused as having zero area",
    "test_seconds": 0.08,
-   "seconds": 5.53
+   "seconds": 3.33
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1299,12 +1402,13 @@
    "desc": "0 -> 1",
    "original": "  if (tot.a < 0) {  // a clockwise loop: flip every moment",
    "mutated": "  if (tot.a < 1) {  // a clockwise loop: flip every moment",
-   "build_seconds": 4.97,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.1,
-   "seconds": 5.1
+   "build_seconds": 2.58,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.1 m square is isotropic (angle 0); a 0.1 x 0.2 m rectangle has Ix = 6.667e-5 and Iy = 1.667e-5 m4",
+   "test_seconds": 0.05,
+   "seconds": 2.68
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1314,13 +1418,13 @@
    "desc": "remove unary minus",
    "original": "    tot.a = -tot.a; tot.sx = -tot.sx; tot.sy = -tot.sy; tot.ixx = -tot.ixx; tot.iyy = -tot.iyy; tot.ixy = -tot.ixy;",
    "mutated": "    tot.a = -tot.a; tot.sx = -tot.sx; tot.sy = tot.sy; tot.ixx = -tot.ixx; tot.iyy = -tot.iyy; tot.ixy = -tot.ixy;",
-   "build_seconds": 5.72,
+   "build_seconds": 2.58,
    "killed_by": "extra::Sq24SectionVertexOrderAndClosingVertex",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: a clockwise outer loop gives the same section",
-   "test_seconds": 0.03,
-   "seconds": 5.78
+   "test_seconds": 0.02,
+   "seconds": 2.65
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1330,12 +1434,13 @@
    "desc": "3 -> 2",
    "original": "    if (h.size() < 3) {",
    "mutated": "    if (h.size() < 2) {",
-   "build_seconds": 6.05,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.1,
-   "seconds": 6.59
+   "build_seconds": 4.25,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.11,
+   "seconds": 4.43
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1345,12 +1450,13 @@
    "desc": "delete statement",
    "original": "      r.error = \"a hole needs at least three vertices\";",
    "mutated": "      ;",
-   "build_seconds": 6.36,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 6.51
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.11,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1360,12 +1466,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 5.52,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 5.65
+   "build_seconds": 4.25,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.1,
+   "seconds": 4.39
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1375,13 +1482,13 @@
    "desc": "remove !",
    "original": "      if (!InsideOrOn(outer, p.x, p.y, tol)) {",
    "mutated": "      if (InsideOrOn(outer, p.x, p.y, tol)) {",
-   "build_seconds": 6.98,
+   "build_seconds": 2.96,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
-   "test_seconds": 0.1,
-   "seconds": 7.14
+   "test_seconds": 0.05,
+   "seconds": 3.03
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1391,12 +1498,13 @@
    "desc": "delete statement",
    "original": "        r.error = \"a hole vertex lies outside the outer loop\";",
    "mutated": "        ;",
-   "build_seconds": 5.4,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.5
+   "build_seconds": 5.34,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "test_seconds": 0.18,
+   "seconds": 5.6
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1406,12 +1514,13 @@
    "desc": "return <expr> -> return {}",
    "original": "        return r;",
    "mutated": "        return {};",
-   "build_seconds": 4.91,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 5.0
+   "build_seconds": 4.56,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside",
+   "test_seconds": 0.08,
+   "seconds": 4.75
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1421,12 +1530,12 @@
    "desc": "1e-300 -> 1e-297",
    "original": "    if (std::fabs(m.a) <= 1e-300) {",
    "mutated": "    if (std::fabs(m.a) <= 1e-297) {",
-   "build_seconds": 4.6,
+   "build_seconds": 3.97,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 4.72
+   "test_seconds": 0.11,
+   "seconds": 4.13
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1436,12 +1545,13 @@
    "desc": "delete statement",
    "original": "      r.error = \"a hole has zero area\";",
    "mutated": "      ;",
-   "build_seconds": 5.3,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.47
+   "build_seconds": 4.04,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.06,
+   "seconds": 4.13
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1451,12 +1561,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      return r;",
    "mutated": "      return {};",
-   "build_seconds": 5.43,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.11,
-   "seconds": 5.57
+   "build_seconds": 4.5,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.14,
+   "seconds": 4.68
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1466,12 +1577,13 @@
    "desc": "0 -> 1",
    "original": "    if (m.a < 0) {",
    "mutated": "    if (m.a < 1) {",
-   "build_seconds": 5.49,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.65
+   "build_seconds": 3.95,
+   "killed_by": "extra::Sq24SectionAreasBelowOne",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: a 0.5 x 0.5 hole in a 2 x 2 square: A 3.75, I = 1.328125",
+   "test_seconds": 0.18,
+   "seconds": 4.21
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1481,13 +1593,13 @@
    "desc": "remove unary minus",
    "original": "      m.a = -m.a; m.sx = -m.sx; m.sy = -m.sy; m.ixx = -m.ixx; m.iyy = -m.iyy; m.ixy = -m.ixy;",
    "mutated": "      m.a = -m.a; m.sx = -m.sx; m.sy = -m.sy; m.ixx = -m.ixx; m.iyy = m.iyy; m.ixy = -m.ixy;",
-   "build_seconds": 5.78,
+   "build_seconds": 5.03,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: two holes (one clockwise) subtract their areas and moments",
-   "test_seconds": 0.13,
-   "seconds": 5.99
+   "test_seconds": 0.12,
+   "seconds": 5.21
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1497,13 +1609,13 @@
    "desc": "-= -> +=",
    "original": "    tot.a -= m.a; tot.sx -= m.sx; tot.sy -= m.sy; tot.ixx -= m.ixx; tot.iyy -= m.iyy; tot.ixy -= m.ixy;",
    "mutated": "    tot.a -= m.a; tot.sx -= m.sx; tot.sy -= m.sy; tot.ixx -= m.ixx; tot.iyy += m.iyy; tot.ixy -= m.ixy;",
-   "build_seconds": 4.9,
+   "build_seconds": 4.98,
    "killed_by": "extra::Sq24SectionHolesAndRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: square tube 200 / 160: A 14400, I 7.872e7",
-   "test_seconds": 0.04,
-   "seconds": 4.96
+   "test_seconds": 0.12,
+   "seconds": 5.27
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1513,12 +1625,13 @@
    "desc": "delete statement",
    "original": "    r.error = \"the holes remove all the material\";",
    "mutated": "    ;",
-   "build_seconds": 5.34,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 5.43
+   "build_seconds": 4.92,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.13,
+   "seconds": 5.1
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1528,12 +1641,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return r;",
    "mutated": "    return {};",
-   "build_seconds": 4.84,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 4.98
+   "build_seconds": 4.67,
+   "killed_by": "extra::Sq24SectionHoleContainmentProbes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: section: the hole refusals say why (three vertices, zero area, all the material)",
+   "test_seconds": 0.12,
+   "seconds": 4.88
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1543,13 +1657,13 @@
    "desc": "/ -> *",
    "original": "  const double mx = tot.sx / tot.a, my = tot.sy / tot.a;  // centroid relative to the first vertex",
    "mutated": "  const double mx = tot.sx * tot.a, my = tot.sy / tot.a;  // centroid relative to the first vertex",
-   "build_seconds": 4.26,
+   "build_seconds": 4.07,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.02,
-   "seconds": 4.29
+   "test_seconds": 0.03,
+   "seconds": 4.14
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1559,13 +1673,13 @@
    "desc": "+ -> -",
    "original": "  r.cx = ox + mx;",
    "mutated": "  r.cx = ox - mx;",
-   "build_seconds": 5.06,
+   "build_seconds": 4.08,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.01,
-   "seconds": 5.12
+   "test_seconds": 0.02,
+   "seconds": 4.13
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1575,13 +1689,13 @@
    "desc": "delete statement",
    "original": "  r.cy = oy + my;",
    "mutated": "  ;",
-   "build_seconds": 5.95,
+   "build_seconds": 4.54,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.03,
-   "seconds": 6.03
+   "test_seconds": 0.02,
+   "seconds": 4.64
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1591,13 +1705,13 @@
    "desc": "- -> +",
    "original": "  r.ix = tot.ixx - tot.a * my * my;",
    "mutated": "  r.ix = tot.ixx + tot.a * my * my;",
-   "build_seconds": 6.28,
+   "build_seconds": 4.09,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: Ix = b h^3/12 = 1.06667e9, Iy = h b^3/12 = 2.66667e8, Ixy = 0",
-   "test_seconds": 0.01,
-   "seconds": 6.34
+   "test_seconds": 0.02,
+   "seconds": 4.15
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1607,13 +1721,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  const double mean = (r.ix + r.iy) / 2.0;",
    "mutated": "  const double mean = (r.ix + r.iy) / -2.0;",
-   "build_seconds": 5.71,
+   "build_seconds": 4.2,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: principal moments 1.06667e9 / 2.66667e8, major axis along x (0 degrees)",
-   "test_seconds": 0.02,
-   "seconds": 5.76
+   "test_seconds": 0.01,
+   "seconds": 4.26
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1623,13 +1737,13 @@
    "desc": "- -> +",
    "original": "  const double rad = std::hypot((r.ix - r.iy) / 2.0, r.ixy);",
    "mutated": "  const double rad = std::hypot((r.ix + r.iy) / 2.0, r.ixy);",
-   "build_seconds": 4.49,
+   "build_seconds": 3.84,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: principal moments 1.06667e9 / 2.66667e8, major axis along x (0 degrees)",
-   "test_seconds": 0.01,
-   "seconds": 4.54
+   "test_seconds": 0.02,
+   "seconds": 3.92
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1639,13 +1753,13 @@
    "desc": "delete statement",
    "original": "  r.i_minor = mean - rad;",
    "mutated": "  ;",
-   "build_seconds": 4.96,
+   "build_seconds": 4.33,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: principal moments 1.06667e9 / 2.66667e8, major axis along x (0 degrees)",
    "test_seconds": 0.01,
-   "seconds": 5.02
+   "seconds": 4.4
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1655,12 +1769,12 @@
    "desc": "1e-12 -> 1e-9",
    "original": "  if (rad <= 1e-12 * (mean > 0 ? mean : 1.0)) {",
    "mutated": "  if (rad <= 1e-9 * (mean > 0 ? mean : 1.0)) {",
-   "build_seconds": 5.24,
+   "build_seconds": 4.43,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 5.38
+   "test_seconds": 0.11,
+   "seconds": 4.58
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1670,13 +1784,13 @@
    "desc": "* -> /",
    "original": "    double t = 0.5 * std::atan2(-2.0 * r.ixy, r.ix - r.iy) * 180.0 / kPi;",
    "mutated": "    double t = 0.5 / std::atan2(-2.0 * r.ixy, r.ix - r.iy) * 180.0 / kPi;",
-   "build_seconds": 3.74,
+   "build_seconds": 4.57,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: principal moments 1.06667e9 / 2.66667e8, major axis along x (0 degrees)",
-   "test_seconds": 0.01,
-   "seconds": 3.8
+   "test_seconds": 0.02,
+   "seconds": 4.66
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1686,13 +1800,13 @@
    "desc": "<= -> >=",
    "original": "    if (t <= -90.0) t += 180.0;",
    "mutated": "    if (t >= -90.0) t += 180.0;",
-   "build_seconds": 3.23,
+   "build_seconds": 3.68,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: principal moments 1.06667e9 / 2.66667e8, major axis along x (0 degrees)",
-   "test_seconds": 0.01,
-   "seconds": 3.26
+   "test_seconds": 0.02,
+   "seconds": 3.74
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1702,13 +1816,13 @@
    "desc": "delete statement",
    "original": "    r.angle_deg = t;",
    "mutated": "    ;",
-   "build_seconds": 3.01,
+   "build_seconds": 4.52,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: a 400 x 200 rectangle has its major axis along y (90 degrees)",
-   "test_seconds": 0.01,
-   "seconds": 3.05
+   "test_seconds": 0.02,
+   "seconds": 4.57
   },
   {
    "file": "dino8-kernel/src/sq24_bim_section.cpp",
@@ -1718,13 +1832,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 2.6,
+   "build_seconds": 4.27,
    "killed_by": "extra::Sq24SectionRectangleAndAxisAngle",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: section: rectangle 200 x 400 at (10,20) has A 80000 and centroid (110, 220)",
-   "test_seconds": 0.01,
-   "seconds": 2.64
+   "test_seconds": 0.02,
+   "seconds": 4.33
   }
  ]
 }

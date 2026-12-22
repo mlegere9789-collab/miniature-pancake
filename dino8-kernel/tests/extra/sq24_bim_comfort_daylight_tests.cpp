@@ -137,6 +137,39 @@ D8_EXTRA_TEST(Sq24SunlightExposureAse) {
   d8test::Check(AnnualSunlightExposure({}, occ, {}, 1000.0, 2) == -1.0 && AnnualSunlightExposure(lux, occ, {1, 2}, 1000.0, 2) == -1.0 && AnnualSunlightExposure(lux, {1, 1}, area, 1000.0, 2) == -1.0 && AnnualSunlightExposure({lux[0]}, occ, {0.0}, 1000.0, 2) == -1.0, "ASE: no sensors, mismatched areas or schedule, or a zero total area give -1");
 }
 
+
+// Annual case of D8-GH-HONEYBEE-5331 with its own numbers: 8760 hours, occupied 08:00-17:59 every day (3650 occupied hours), at least 1000 lux for more than 250 occupied hours.
+// Sensor A (area 1): the first 251 occupied hours at 1000 lux -> exposed. B (area 2): 250 hours at 1000 -> not exposed (not more than 250). C (area 4): 251 hours at 1000 lux but one of them in
+// an unoccupied hour -> 250 occupied -> not exposed. D (area 8): all hours at 999.9 -> no hour counts. E (area 16): 300 occupied hours at 5000 -> exposed. F (area 32): 3650 occupied hours at 1000
+// plus nothing else, but 5000 lux at night only -> exposed by the occupied ones. G (area 64): only night hours at 5000 -> not exposed. Exposed area 1 + 16 + 32 = 49 of 127: 38.5827 percent.
+D8_EXTRA_TEST(Sq24SunlightExposureAnnualDefaults) {
+  std::vector<int> occ(8760);
+  for (int h = 0; h < 8760; ++h) occ[h] = (h % 24 >= 8 && h % 24 < 18) ? 1 : 0;
+  auto series = [&](double base, int n_occupied, double value, int extra_unoccupied, double unocc_value) {
+    std::vector<double> v(8760, base);
+    int placed = 0;
+    for (int h = 0; h < 8760 && placed < n_occupied; ++h) {
+      if (occ[h]) {
+        v[h] = value;
+        ++placed;
+      }
+    }
+    int u = 0;
+    for (int h = 0; h < 8760 && u < extra_unoccupied; ++h) {
+      if (!occ[h]) {
+        v[h] = unocc_value;
+        ++u;
+      }
+    }
+    return v;
+  };
+  const std::vector<std::vector<double>> lux = {series(0, 251, 1000, 0, 0), series(0, 250, 1000, 0, 0), series(0, 250, 1000, 1, 1000), series(999.9, 0, 0, 0, 0), series(0, 300, 5000, 0, 0), series(0, 3650, 1000, 5110, 5000), series(0, 0, 0, 5110, 5000)};
+  const std::vector<double> area = {1, 2, 4, 8, 16, 32, 64};
+  d8test::Check(Near(AnnualSunlightExposure(lux, occ, area, 1000.0, 250), 100.0 * 49.0 / 127.0), "ASE: at 1000 lux for more than 250 occupied hours the exposed area is (1 + 16 + 32) / 127 = 38.5827 percent");
+  d8test::Check(Near(AnnualSunlightExposure(lux, occ, area, 1000.0, 249), 100.0 * 55.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 1000.0, 299), 100.0 * 48.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 1000.0, 300), 100.0 * 32.0 / 127.0), "ASE: 249 hours adds B and C (55 of 127), 299 hours drops A and C and B (48), 300 hours drops E as well (32)");
+  d8test::Check(Near(AnnualSunlightExposure(lux, occ, area, 1000.1, 250), 100.0 * 16.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 5000.0, 250), 100.0 * 16.0 / 127.0) && Near(AnnualSunlightExposure(lux, occ, area, 5000.1, 250), 0.0), "ASE: 1000.1 lux leaves only sensor E (16 of 127), 5000 lux too (the night hours do not count), 5000.1 lux none");
+}
+
 // D8-GH-HONEYBEE-5382. DGP of one sensor over 4 occupied hours 0.2, 0.4, 0.41, 0.5: glare occurs above the threshold, so 0.4 is still without glare: 2/4 = 50 percent;
 // threshold 0.45: 3/4 = 75; threshold 0.1: 0. With the schedule 1 1 0 1 the third hour drops: 0.2, 0.4, 0.5 -> 2/3. Spatial at hour 1: sensors with 0.3, 0.4, 0.5
 // and areas 2, 3, 5: the first two are without glare: 5/10 = 50 percent; at hour 0 (0.1, 0.45, 0.2): areas 2 + 5 -> 7/10 = 70.

@@ -15,8 +15,7 @@ int DaysInMonth(int month, bool leap) {
 }
 
 int DayOfYear(int month, int day, bool leap) {
-  if (month < 1 || month > 12) return 0;
-  if (day < 1 || day > DaysInMonth(month, leap)) return 0;
+  if (day < 1 || day > DaysInMonth(month, leap)) return 0;  // DaysInMonth is 0 for a month outside 1..12
   int n = day;
   for (int m = 1; m < month; ++m) n += DaysInMonth(m, leap);
   return n;
@@ -111,29 +110,29 @@ struct UnitDef {
   const char* name;
   Dim dim;
   double factor;  // base = value * factor + offset
-  double offset;
+  double offset = 0;
 };
 constexpr double kFt = 0.3048;
 constexpr double kFt2 = 0.3048 * 0.3048;
 constexpr double kBtu = 1055.05585262;
 const UnitDef kUnits[] = {
-    {"m", kLength, 1.0, 0}, {"mm", kLength, 0.001, 0}, {"cm", kLength, 0.01, 0}, {"km", kLength, 1000.0, 0},
-    {"in", kLength, 0.0254, 0}, {"ft", kLength, kFt, 0}, {"yd", kLength, 0.9144, 0}, {"mi", kLength, 1609.344, 0},
-    {"m2", kArea, 1.0, 0}, {"cm2", kArea, 1e-4, 0}, {"ft2", kArea, kFt2, 0}, {"in2", kArea, 0.0254 * 0.0254, 0},
-    {"m3", kVolume, 1.0, 0}, {"L", kVolume, 0.001, 0}, {"ft3", kVolume, kFt2 * kFt, 0}, {"gal", kVolume, 0.003785411784, 0},
-    {"kg", kMass, 1.0, 0}, {"g", kMass, 0.001, 0}, {"lb", kMass, 0.45359237, 0},
-    {"s", kTime, 1.0, 0}, {"min", kTime, 60.0, 0}, {"h", kTime, 3600.0, 0},
-    {"m/s", kSpeed, 1.0, 0}, {"km/h", kSpeed, 1.0 / 3.6, 0}, {"mph", kSpeed, 0.44704, 0}, {"ft/s", kSpeed, kFt, 0}, {"kt", kSpeed, 1852.0 / 3600.0, 0},
-    {"K", kTemp, 1.0, 0}, {"C", kTemp, 1.0, 273.15}, {"F", kTemp, 5.0 / 9.0, 459.67 * 5.0 / 9.0},
-    {"dC", kTempDiff, 1.0, 0}, {"dF", kTempDiff, 5.0 / 9.0, 0},
-    {"J", kEnergy, 1.0, 0}, {"kJ", kEnergy, 1e3, 0}, {"MJ", kEnergy, 1e6, 0}, {"Wh", kEnergy, 3600.0, 0}, {"kWh", kEnergy, 3.6e6, 0},
-    {"MWh", kEnergy, 3.6e9, 0}, {"Btu", kEnergy, kBtu, 0}, {"kBtu", kEnergy, 1e3 * kBtu, 0},
-    {"W", kPower, 1.0, 0}, {"kW", kPower, 1e3, 0}, {"Btu/h", kPower, kBtu / 3600.0, 0},
-    {"W/m2", kIrradiance, 1.0, 0}, {"kW/m2", kIrradiance, 1e3, 0}, {"Btu/h-ft2", kIrradiance, kBtu / 3600.0 / kFt2, 0},
-    {"kWh/m2", kEnergyArea, 3.6e6, 0}, {"Wh/m2", kEnergyArea, 3600.0, 0}, {"kBtu/ft2", kEnergyArea, 1e3 * kBtu / kFt2, 0}, {"Btu/ft2", kEnergyArea, kBtu / kFt2, 0},
-    {"lux", kIlluminance, 1.0, 0}, {"fc", kIlluminance, 1.0 / kFt2, 0},
-    {"Pa", kPressure, 1.0, 0}, {"kPa", kPressure, 1e3, 0}, {"bar", kPressure, 1e5, 0}, {"atm", kPressure, 101325.0, 0}, {"psi", kPressure, 0.45359237 * 9.80665 / (0.0254 * 0.0254), 0},
-    {"W/m2-K", kUValue, 1.0, 0}, {"Btu/h-ft2-F", kUValue, kBtu / 3600.0 / kFt2 / (5.0 / 9.0), 0},
+    {"m", kLength, 1.0}, {"mm", kLength, 0.001}, {"cm", kLength, 0.01}, {"km", kLength, 1000.0},
+    {"in", kLength, 0.0254}, {"ft", kLength, kFt}, {"yd", kLength, 0.9144}, {"mi", kLength, 1609.344},
+    {"m2", kArea, 1.0}, {"cm2", kArea, 1e-4}, {"ft2", kArea, kFt2}, {"in2", kArea, 0.0254 * 0.0254},
+    {"m3", kVolume, 1.0}, {"L", kVolume, 0.001}, {"ft3", kVolume, kFt2 * kFt}, {"gal", kVolume, 0.003785411784},
+    {"kg", kMass, 1.0}, {"g", kMass, 0.001}, {"lb", kMass, 0.45359237},
+    {"s", kTime, 1.0}, {"min", kTime, 60.0}, {"h", kTime, 3600.0},
+    {"m/s", kSpeed, 1.0}, {"km/h", kSpeed, 1.0 / 3.6}, {"mph", kSpeed, 0.44704}, {"ft/s", kSpeed, kFt}, {"kt", kSpeed, 1852.0 / 3600.0},
+    {"K", kTemp, 1.0}, {"C", kTemp, 1.0, 273.15}, {"F", kTemp, 5.0 / 9.0, 459.67 * 5.0 / 9.0},
+    {"dC", kTempDiff, 1.0}, {"dF", kTempDiff, 5.0 / 9.0},
+    {"J", kEnergy, 1.0}, {"kJ", kEnergy, 1e3}, {"MJ", kEnergy, 1e6}, {"Wh", kEnergy, 3600.0}, {"kWh", kEnergy, 3.6e6},
+    {"MWh", kEnergy, 3.6e9}, {"Btu", kEnergy, kBtu}, {"kBtu", kEnergy, 1e3 * kBtu},
+    {"W", kPower, 1.0}, {"kW", kPower, 1e3}, {"Btu/h", kPower, kBtu / 3600.0},
+    {"W/m2", kIrradiance, 1.0}, {"kW/m2", kIrradiance, 1e3}, {"Btu/h-ft2", kIrradiance, kBtu / 3600.0 / kFt2},
+    {"kWh/m2", kEnergyArea, 3.6e6}, {"Wh/m2", kEnergyArea, 3600.0}, {"kBtu/ft2", kEnergyArea, 1e3 * kBtu / kFt2}, {"Btu/ft2", kEnergyArea, kBtu / kFt2},
+    {"lux", kIlluminance, 1.0}, {"fc", kIlluminance, 1.0 / kFt2},
+    {"Pa", kPressure, 1.0}, {"kPa", kPressure, 1e3}, {"bar", kPressure, 1e5}, {"atm", kPressure, 101325.0}, {"psi", kPressure, 0.45359237 * 9.80665 / (0.0254 * 0.0254)},
+    {"W/m2-K", kUValue, 1.0}, {"Btu/h-ft2-F", kUValue, kBtu / 3600.0 / kFt2 / (5.0 / 9.0)},
 };
 const UnitDef* Find(const std::string& name) {
   for (const UnitDef& u : kUnits) {
