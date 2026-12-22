@@ -25,6 +25,11 @@ void CheckGrid(const ScalarGrid& g) {
   }
 }
 
+// Determinant of the integer vectors u, v, w (columns).
+int Det3(const int u[3], const int v[3], const int w[3]) {
+  return u[0] * (v[1] * w[2] - v[2] * w[1]) - u[1] * (v[0] * w[2] - v[2] * w[0]) + u[2] * (v[0] * w[1] - v[1] * w[0]);
+}
+
 }  // namespace
 
 ScalarGrid SampleGrid(const std::function<double(const Point3d&)>& field, const Point3d& origin, double spacing, int nx, int ny, int nz) {
@@ -107,29 +112,35 @@ FaceMesh ExtractIsoSurface(const ScalarGrid& grid, double iso) {
             ring.push_back(edge_vertex(in[1], out[1]));
             ring.push_back(edge_vertex(in[1], out[0]));
           }
-          // Orientation: the normal of the cut polygon must point away from the inside corners.
-          double nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0;
+          // Orientation from the lattice alone (integer corner offsets), so that nearly degenerate cuts are wound like all the others: the cut polygon's normal must point away from
+          // the inside corners. For one inside corner a with outside corners d0, d1, d2 the ring (a d0, a d1, a d2) faces away from a when det(d0 - a, d1 - a, d2 - a) is positive;
+          // for three inside corners the ring (i0 d, i1 d, i2 d) faces away from them when det(i0 - d, i1 - d, i2 - d) is negative; for two inside corners a, b and outside corners c, d
+          // the ring (a c, a d, b d, b c) faces away from them when det(d - c, b - a, a - c) is negative.
+          const auto offset = [&](int x, int y, int axis_x[3]) {
+            axis_x[0] = ci[x] - ci[y];
+            axis_x[1] = cj[x] - cj[y];
+            axis_x[2] = ck[x] - ck[y];
+          };
+          int u[3], v[3], w[3];
+          bool keep;
+          if (ni == 1) {
+            offset(out[0], in[0], u);
+            offset(out[1], in[0], v);
+            offset(out[2], in[0], w);
+            keep = Det3(u, v, w) > 0;
+          } else if (ni == 3) {
+            offset(in[0], out[0], u);
+            offset(in[1], out[0], v);
+            offset(in[2], out[0], w);
+            keep = Det3(u, v, w) < 0;
+          } else {
+            offset(out[1], out[0], u);
+            offset(in[1], in[0], v);
+            offset(in[0], out[0], w);
+            keep = Det3(u, v, w) < 0;
+          }
+          if (!keep) std::reverse(ring.begin(), ring.end());
           const size_t m = ring.size();
-          for (size_t q = 0; q < m; ++q) {
-            const Point3d& p = mesh.vertices[static_cast<size_t>(ring[q])];
-            const Point3d& r = mesh.vertices[static_cast<size_t>(ring[(q + 1) % m])];
-            nx += (p.y - r.y) * (p.z + r.z);
-            ny += (p.z - r.z) * (p.x + r.x);
-            nz += (p.x - r.x) * (p.y + r.y);
-            cx += p.x;
-            cy += p.y;
-            cz += p.z;
-          }
-          double mx = 0, my = 0, mz = 0;
-          for (int q = 0; q < ni; ++q) {
-            mx += pos[in[q]].x;
-            my += pos[in[q]].y;
-            mz += pos[in[q]].z;
-          }
-          const double dm = static_cast<double>(m);
-          const double dn = static_cast<double>(ni);
-          const double toward_inside = nx * (mx / dn - cx / dm) + ny * (my / dn - cy / dm) + nz * (mz / dn - cz / dm);
-          if (toward_inside > 0.0) std::reverse(ring.begin(), ring.end());
           for (size_t q = 1; q + 1 < m; ++q) {
             const int a = ring[0], b = ring[q], c = ring[q + 1];
             if (a == b || b == c || a == c) continue;

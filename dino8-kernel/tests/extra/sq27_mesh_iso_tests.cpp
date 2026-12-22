@@ -254,13 +254,17 @@ D8_EXTRA_TEST(Sq27IsoSurfaceIsExactForLinearFieldsAndTheLatticeStar) {
     nan_spacing.spacing = std::nan("");
     ScalarGrid nan_value = ok;
     nan_value.values[4] = std::nan("");
+    ScalarGrid nan_ox = ok, nan_oy = ok, nan_oz = ok;
+    nan_ox.origin = P(std::nan(""), 0, 0);
+    nan_oy.origin = P(0, std::nan(""), 0);
+    nan_oz.origin = P(0, 0, std::nan(""));
     d8test::Check(Throws([&] { ExtractIsoSurface(thin, 0.5); }) && Throws([&] { ExtractIsoSurface(wrong, 0.5); }) && Throws([&] { ExtractIsoSurface(wrong_big, 0.5); }) && Throws([&] { ExtractIsoSurface(zero, 0.5); }) && Throws([&] { ExtractIsoSurface(neg, 0.5); }) &&
-                      Throws([&] { ExtractIsoSurface(nan_spacing, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_value, 0.5); }) && Throws([&] { ExtractIsoSurface(ok, std::nan("")); }),
-                  "a grid with one node along an axis, a wrong value count, a zero, negative or NaN spacing, a NaN value or a NaN iso value is refused");
+                      Throws([&] { ExtractIsoSurface(nan_spacing, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_value, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_ox, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_oy, 0.5); }) && Throws([&] { ExtractIsoSurface(nan_oz, 0.5); }) && Throws([&] { ExtractIsoSurface(ok, std::nan("")); }),
+                  "a grid with one node along an axis, a wrong value count, a zero, negative or NaN spacing, a NaN value, a NaN origin coordinate or a NaN iso value is refused");
     d8test::Check(Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 1.0, 1, 3, 3); }) && Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 0.0, 3, 3, 3); }) &&
                       Throws([&] { SampleGrid([](const Point3d&) { return std::nan(""); }, P(0, 0, 0), 1.0, 3, 3, 3); }) && Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(std::nan(""), 0, 0), 1.0, 3, 3, 3); }) &&
-                      Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 1.0, 5000, 5000, 5000); }),
-                  "SampleGrid refuses fewer than 2 nodes, a zero spacing, a NaN sample, a NaN origin and more than 64 million nodes");
+                      Throws([&] { SampleGrid([](const Point3d&) { return 0.0; }, P(0, 0, 0), 1.0, 410, 410, 410); }),
+                  "SampleGrid refuses fewer than 2 nodes, a zero spacing, a NaN sample, a NaN origin and more than 64 million nodes (410 per axis is 68.9 million)");
   }
 }
 
@@ -484,6 +488,21 @@ D8_EXTRA_TEST(Sq27MetaballMeshFollowsTheChargeFieldAndTheClosedFormRadius) {
     for (const Point3d& p : m.vertices) ext = std::max(ext, std::max(std::abs(p.x), std::max(std::abs(p.y), std::abs(p.z))));
     const double rstar = 2.0 * std::sqrt(1.0 - std::cbrt(0.1));
     d8test::Check(ext <= 2.0 + 0.1 && Near(ext, rstar, 0.04), "the surface stays inside the lattice (the sphere of influence plus a cell) and reaches the closed-form radius");
+    {
+      // a tiny iso value puts the surface against the sphere of influence (iso 1e-6, radius 1): the lattice has to reach the whole way to its edge on every side
+      const std::vector<MetaCharge> edge = {MetaCharge{P(0, 0, 0), 1.0, 1.0}};
+      const FaceMesh me = MetaballMesh(edge, 1e-6, 0.05);
+      const double ve = sq27::SignedVolume(me);
+      double lo = 1e9, hi = -1e9;
+      for (const Point3d& p : me.vertices) {
+        lo = std::min(lo, p.x);
+        hi = std::max(hi, p.x);
+      }
+      // every lattice node of the ball above the iso value is enclosed (the nodes within 0.9 of the centre fill a ball of volume 4/3 pi 0.85^3 = 2.57 at least) and nothing can lie
+      // outside the lattice [-1, 1]^3 (volume 8)
+      d8test::Check(!me.faces.empty() && sq27::ClosedAndConsistent(me) && Euler(me) == 2 && Components(me) == 1 && ve > 2.5 && ve < 8.0 && lo < -0.97 && hi > 0.97,
+                    "an iso value of 1e-6 puts the surface against the sphere of influence: one closed surface that reaches out to +-0.97 on both sides, volume between 2.5 and the lattice's 8");
+    }
     const std::vector<MetaCharge> none;
     const std::vector<MetaCharge> neg = {MetaCharge{P(0, 0, 0), 1.0, -1.0}};
     const std::vector<MetaCharge> zero_r = {MetaCharge{P(0, 0, 0), 0.0, 1.0}};
