@@ -25,12 +25,14 @@ double* Field(SectionProps& p, int i) {
 }
 
 bool ReadNumber(const std::string& s, double& v) {
-  if (s.empty()) return false;
-  size_t i = 0;
-  if (s[i] == '-' || s[i] == '+') ++i;
-  if (i >= s.size() || !((s[i] >= '0' && s[i] <= '9') || s[i] == '.')) return false;
-  const auto r = std::from_chars(s.data() + (s[0] == '+' ? 1 : 0), s.data() + s.size(), v);
-  return r.ec == std::errc() && r.ptr == s.data() + s.size() && std::isfinite(v);
+  const char* b = s.data();
+  const char* e = b + s.size();
+  if (b != e && *b == '+') {
+    ++b;
+    if (b != e && (*b == '-' || *b == '+')) return false;  // "+-1" is not a number (from_chars alone would read the "-1")
+  }
+  const auto r = std::from_chars(b, e, v);
+  return r.ec == std::errc() && r.ptr == e && std::isfinite(v);
 }
 
 }  // namespace
@@ -70,7 +72,7 @@ bool SectionsFromCsv(const std::string& text, std::vector<LibrarySection>& secti
   const CsvTable t = ParseCsv(text);
   if (!t.bad.empty()) return fail("row " + std::to_string(t.bad[0].row) + ": " + t.bad[0].reason);
   if (t.rows.empty()) return fail("the table is empty");
-  if (t.row_numbers[0] != 1 || t.rows[0].size() != 15) return fail("the header must have the 15 columns name,area,...,j");
+  if (t.rows[0].size() != 15) return fail("the header must have the 15 columns name,area,...,j");
   for (int i = 0; i < 15; ++i)
     if (t.rows[0][static_cast<size_t>(i)] != kHeader[i]) return fail(std::string("header column ") + std::to_string(i + 1) + " must be " + kHeader[i]);
   std::vector<LibrarySection> result;

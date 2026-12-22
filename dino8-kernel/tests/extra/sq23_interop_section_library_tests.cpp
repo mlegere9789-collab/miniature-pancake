@@ -203,6 +203,10 @@ D8_EXTRA_TEST(Sq23InteropSectionTableReadBack) {
       {"too few fields", std::string(kHeaderText) + "A,2,0.5\r\n", "row 2"},
       {"a stray quote", std::string(kHeaderText) + "A\"x,2,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
       {"a blank between digits", std::string(kHeaderText) + "A,2 0,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
+      {"a plus and a minus", std::string(kHeaderText) + "A,+-2,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
+      {"a double plus", std::string(kHeaderText) + "A,++2,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
+      {"a lone sign", std::string(kHeaderText) + "A,-,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
+      {"a lone plus", std::string(kHeaderText) + "A,+,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
       {"hex", std::string(kHeaderText) + "A,0x10,0.5,1,2,0.5,0.25,1,1,1,0.25,0.5,0.25,1.5,0\r\n", "row 2"},
   };
   for (const Bad& b : bad) {
