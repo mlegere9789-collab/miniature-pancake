@@ -35,8 +35,8 @@ D8_EXTRA_TEST(Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize) {
   d8test::Check(!t.Set("M1", "1") && !t.Set("A21", "1") && !t.Set("A0", "1") && !t.Set("A", "1") && !t.Set("", "1") && !t.Set("a1", "1") && !t.Set("1A", "1") && !t.Set("A1x", "1") && !t.Set("A-1", "1") && !t.Set("AA1", "1") && !t.Set("A100001", "1") && !t.Set("A999999999999", "1") && !t.Set("[1", "1"), "table size: references outside or malformed are refused");
   d8test::Check(IsNum25(t, "A1", 5.0) && IsNum25(t, "L20", 2.0) && IsNum25(t, "L1", 3.0) && IsNum25(t, "A20", 4.0), "table size: A01 is A1 (the later value 5 stands); the corners hold their values");
   d8test::Check(IsErr25(t, "M1", "#REF") && IsErr25(t, "A21", "#REF") && IsErr25(t, "A0", "#REF") && IsErr25(t, "", "#REF") && IsErr25(t, "B", "#REF") && t.Display("M1") == "#REF" && t.Display("A21") == "#REF" && t.Display("") == "#REF", "table size: a reference outside reads and shows #REF");
-  Table small(3, 2);
-  d8test::Check(small.Set("B3", "1") && !small.Set("C1", "1") && !small.Set("B4", "1") && small.Set("A1", "2"), "table size: 3 rows and 2 columns: B3 is the last cell");
+  Table compact(3, 2);
+  d8test::Check(compact.Set("B3", "1") && !compact.Set("C1", "1") && !compact.Set("B4", "1") && compact.Set("A1", "2"), "table size: 3 rows and 2 columns: B3 is the last cell");
   d8test::Check(IsNum25(t, "A1", 5.0) && t.Set("A1", "") && t.Value("A1").kind == CellValue::Empty && t.Display("A1").empty(), "table: empty content removes the cell");
   CellFormat f;
   d8test::Check(t.SetFormat("A1", f) && !t.SetFormat("M1", f) && !t.SetFormat("A21", f) && !t.SetFormat("", f), "format: set on a cell of the table only");

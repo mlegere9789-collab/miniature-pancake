@@ -1,4 +1,4 @@
-// SQ25 r4 test-repair squad, small additions for rows of the AutoLISP-style runtime (dino8-app/src/script/Lisp.cpp, compiled into this binary): D8-AUTOCAD-SPLIT-9927 (vl-cmdf with no
+// SQ25 r4 test-repair squad, additions for rows of the AutoLISP-style runtime (dino8-app/src/script/Lisp.cpp, compiled into this binary): D8-AUTOCAD-SPLIT-9927 (vl-cmdf with no
 // argument) and D8-AUTOCAD-SPLIT-9928 (command with no argument). The earlier tests check that a host that cannot cancel refuses the call with an error "not available"; these check that
 // the error names the function that was called, which is what tells a script author which call failed.
 #ifdef DINO8_TEST_HAS_APP_DRAFTING

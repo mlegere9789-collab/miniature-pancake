@@ -250,17 +250,17 @@ D8_EXTRA_TEST(Sq25R4FootersAndGrandTotalsAggregateTheShownValues) {
   d8test::Check(r.rows.size() == 8 && r.rows[0].cells.size() == 2 && r.rows[2].cells.size() == 2 && r.rows[2].cells[0].empty() && r.rows[2].cells[1].empty() && r.rows[7].cells.size() == 2, "footers: a hidden field has no cell and a field without an aggregate has an empty one");
   d8test::Check(r.rows[0].cells[0] == "10.0" && r.rows[0].cells[1] == "1" && r.rows[7].cells[1].empty(), "footers: data cells of a count field give the number of records in the row");
   // rounded grand totals
-  std::vector<Record> small = {Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}})};
+  std::vector<Record> tiny = {Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.4)}})};
   ScheduleDef t;
   Field ta = Pf("Area", 0); ta.aggregate = Aggregate::Total;
   t.fields = {Pf("Floor"), ta};
   SortKey fk; fk.field = "Floor"; fk.footer = true;
   t.sort = {fk};
   t.grandTotal = true;
-  ScheduleResult t1 = BuildSchedule(t, small);
+  ScheduleResult t1 = BuildSchedule(t, tiny);
   d8test::Check(t1.rows.size() == 5 && t1.rows[3].cells[1] == "1" && t1.rows[4].cells[1] == "1", "totals: unrounded the footer and the grand total are 1.2, shown 1");
   t.roundedGrandTotals = true;
-  ScheduleResult t2 = BuildSchedule(t, small);
+  ScheduleResult t2 = BuildSchedule(t, tiny);
   d8test::Check(t2.rows.size() == 5 && t2.rows[3].cells[1] == "1" && t2.rows[4].cells[1] == "0", "totals: with rounded grand totals the footer stays 1 and the grand total is 0");
   std::vector<Record> scaled = {Rc({{"Floor", Nv(1)}, {"Area", Nv(0.3)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.3)}}), Rc({{"Floor", Nv(1)}, {"Area", Nv(0.3)}})};
   t.fields[1].scale = 2.0;
