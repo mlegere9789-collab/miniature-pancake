@@ -205,8 +205,8 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "List Length"; d.nick = "Len"; d.category = "Sets"; d.subcategory = "List";
-    d.description = "The number of items in a list. Every item counts, whatever its kind and also when it repeats an earlier one. A tree gives one length per branch, at the path of that branch, in the order of its branches "
-                    "; a plain list is the single branch {0}, and nothing wired in gives the single length 0.";
+    d.description = "The number of items in a list. Every item counts, whatever its kind and also when it repeats an earlier one. A tree gives one length per branch, at the path of that branch, in the order of its branches; "
+                    "a plain list is the single branch {0}, and nothing wired in gives the single length 0.";
     d.inputs = {In("List", Kind::Any, Access::Tree)};
     d.outputs = {Out("Length", Kind::Integer)};
     d.eval = [](EvalContext& c) {
