@@ -1,0 +1,928 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimLoadManagerXmlExchange",
+  "extra::Sq25R4LoadFactorsAreWrittenInTheShortestExactForm",
+  "extra::Sq25R4LoadXmlWritesAndReadsTheCharacterReferences",
+  "extra::Sq25R4LoadXmlAcceptsWellFormedFilesAndRefusesTheOthersWithoutChange"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_model.h"
+ ],
+ "commit": "3b7896dafa2a93ced51bbf2565682327deb57bc1",
+ "seed": "2",
+ "executed_line_count": 146,
+ "candidate_mutants": 343,
+ "baseline": {
+  "extra::Sq8BimLoadManagerXmlExchange": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimLoadManagerXmlExchange"
+   ]
+  },
+  "extra::Sq25R4LoadFactorsAreWrittenInTheShortestExactForm": {
+   "seconds": 0.01,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4LoadFactorsAreWrittenInTheShortestExactForm"
+   ]
+  },
+  "extra::Sq25R4LoadXmlWritesAndReadsTheCharacterReferences": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4LoadXmlWritesAndReadsTheCharacterReferences"
+   ]
+  },
+  "extra::Sq25R4LoadXmlAcceptsWellFormedFilesAndRefusesTheOthersWithoutChange": {
+   "seconds": 0.01,
+   "checks_ok": 59,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4LoadXmlAcceptsWellFormedFilesAndRefusesTheOthersWithoutChange"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 23,
+ "survived": 1,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 10,
+ "kill_rate": 0.9583,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 212,
+   "function": "dino8::kernel::bim8::LoadManager::Unesc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    out.clear();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::OneOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::initializer_list<char const*>)",
+   "original": "    if (v == s) return true;",
+   "mutated": "    if (!(v == s)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::LoadManager::AddGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    groups_.push_back(LoadGroup{name, type, relation, {}});",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 140,
+   "function": "dino8::kernel::bim8::LoadManager::AddGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 146,
+   "function": "dino8::kernel::bim8::LoadManager::AddCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::LoadCase const&)",
+   "original": "        !OneOf(c.load, {\"selfweight\", \"imposed\", \"snow\", \"wind\", \"thermal\", \"other\"}) || !OneOf(c.duration, {\"permanent\", \"long\", \"medium\", \"short\", \"instantaneous\"}))",
+   "mutated": "        OneOf(c.load, {\"selfweight\", \"imposed\", \"snow\", \"wind\", \"thermal\", \"other\"}) || !OneOf(c.duration, {\"permanent\", \"long\", \"medium\", \"short\", \"instantaneous\"}))",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 147,
+   "function": "dino8::kernel::bim8::LoadManager::AddCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::LoadCase const&)",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 157,
+   "function": "dino8::kernel::bim8::LoadManager::AddCombination(dino8::kernel::bim8::LoadCombination const&)",
+   "original": "    combos_.push_back(c);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 158,
+   "function": "dino8::kernel::bim8::LoadManager::AddCombination(dino8::kernel::bim8::LoadCombination const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 181,
+   "function": "dino8::kernel::bim8::LoadManager::ImportXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (!fresh.Parse(xml)) return false;",
+   "mutated": "    if (!fresh.Parse(xml)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 183,
+   "function": "dino8::kernel::bim8::LoadManager::ImportXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 188,
+   "function": "dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(dino8::kernel::bim8::LoadGroup const&)#1}::operator()(dino8::kernel::bim8::LoadGroup const&) const",
+   "original": "    const auto it = std::find_if(groups_.begin(), groups_.end(), [&](const LoadGroup& g) { return g.name == n; });",
+   "mutated": "    const auto it = std::find_if(groups_.begin(), groups_.end(), [&](const LoadGroup& g) { return g.name != n; });",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 189,
+   "function": "dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return it == groups_.end() ? nullptr : &*it;",
+   "mutated": "    return it != groups_.end() ? nullptr : &*it;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 194,
+   "function": "dino8::kernel::bim8::LoadManager::HasCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "        if (c.name == n) return true;",
+   "mutated": "        if (!(c.name == n)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 195,
+   "function": "dino8::kernel::bim8::LoadManager::HasCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 200,
+   "function": "dino8::kernel::bim8::LoadManager::HasCombination(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 222,
+   "function": "dino8::kernel::bim8::LoadManager::Unesc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "      else return false;",
+   "mutated": "      else return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 233,
+   "function": "dino8::kernel::bim8::LoadManager::Num[abi:cxx11](double)",
+   "original": "    return b;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: the export is the expected text",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 244,
+   "function": "dino8::kernel::bim8::LoadManager::NextTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, dino8::kernel::bim8::LoadManager::Tag&, bool&)",
+   "original": "    if (pos < s.size() && s[pos] == '/') { t.closing = true; ++pos; }",
+   "mutated": "    if (pos > s.size() && s[pos] == '/') { t.closing = true; ++pos; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 245,
+   "function": "dino8::kernel::bim8::LoadManager::NextTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, dino8::kernel::bim8::LoadManager::Tag&, bool&)",
+   "original": "    while (pos < s.size() && (std::isalnum(static_cast<unsigned char>(s[pos])) || s[pos] == '_')) t.name += s[pos++];",
+   "mutated": "    while (pos < s.size() || (std::isalnum(static_cast<unsigned char>(s[pos])) || s[pos] == '_')) t.name += s[pos++];",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 277,
+   "function": "dino8::kernel::bim8::LoadManager::Parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        return false;",
+   "mutated": "        return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 288,
+   "function": "dino8::kernel::bim8::LoadManager::Parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        combos_.push_back(LoadCombination{t.attr[\"name\"], {}});",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::OneOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::initializer_list<char const*>)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 206,
+   "function": "dino8::kernel::bim8::LoadManager::Esc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (ref) o += ref;",
+   "mutated": "      if (!(ref)) o += ref;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 229,
+   "function": "dino8::kernel::bim8::LoadManager::Num[abi:cxx11](double)",
+   "original": "    for (int p = 1; p <= 17; ++p) {",
+   "mutated": "    for (int p = 1; p < 17; ++p) {",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: a factor of 0.1 + 0.2 survives export and import exactly",
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 168,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      for (const LoadCase& c : g.cases) x += \"    <case name=\\\"\" + Esc(c.name) + \"\\\" action=\\\"\" + c.action + \"\\\" load=\\\"\" - c.load + \"\\\" duration=\\\"\" + c.duration + \"\\\"/>\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:168:123: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 176,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    return x - \"</loads>\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:176:14: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [10]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 207,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "      else o -= c;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:207:14: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::OneOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::initializer_list<char const*>)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::AddGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::AddCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::LoadCase const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::AddCombination(dino8::kernel::bim8::LoadCombination const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::ExportXml[abi:cxx11]() const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::ImportXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(dino8::kernel::bim8::LoadGroup const&)#1}::operator()(dino8::kernel::bim8::LoadGroup const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::HasCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::HasCombination(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::Esc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::Unesc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::Num[abi:cxx11](double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::NextTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, dino8::kernel::bim8::LoadManager::Tag&, bool&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_model.h :: dino8::kernel::bim8::LoadManager::Parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 904.9,
+  "per_mutant_wall": 33.5,
+  "per_mutant_worker_mean": 33.5,
+  "build_mean": 33.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::OneOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::initializer_list<char const*>)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (v == s) return true;",
+   "mutated": "    if (!(v == s)) return true;",
+   "build_seconds": 34.4,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.01,
+   "seconds": 34.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::LoadManager::AddGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    groups_.push_back(LoadGroup{name, type, relation, {}});",
+   "mutated": "    ;",
+   "build_seconds": 34.45,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.02,
+   "seconds": 34.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 140,
+   "function": "dino8::kernel::bim8::LoadManager::AddGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 36.99,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "test_seconds": 0.01,
+   "seconds": 37.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 146,
+   "function": "dino8::kernel::bim8::LoadManager::AddCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::LoadCase const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        !OneOf(c.load, {\"selfweight\", \"imposed\", \"snow\", \"wind\", \"thermal\", \"other\"}) || !OneOf(c.duration, {\"permanent\", \"long\", \"medium\", \"short\", \"instantaneous\"}))",
+   "mutated": "        OneOf(c.load, {\"selfweight\", \"imposed\", \"snow\", \"wind\", \"thermal\", \"other\"}) || !OneOf(c.duration, {\"permanent\", \"long\", \"medium\", \"short\", \"instantaneous\"}))",
+   "build_seconds": 29.84,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.01,
+   "seconds": 29.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 147,
+   "function": "dino8::kernel::bim8::LoadManager::AddCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::LoadCase const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "build_seconds": 33.13,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.01,
+   "seconds": 33.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 157,
+   "function": "dino8::kernel::bim8::LoadManager::AddCombination(dino8::kernel::bim8::LoadCombination const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    combos_.push_back(c);",
+   "mutated": "    ;",
+   "build_seconds": 38.39,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.01,
+   "seconds": 38.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 158,
+   "function": "dino8::kernel::bim8::LoadManager::AddCombination(dino8::kernel::bim8::LoadCombination const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 38.01,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "test_seconds": 0.01,
+   "seconds": 38.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::LoadManager::ExportXml[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      for (const LoadCase& c : g.cases) x += \"    <case name=\\\"\" + Esc(c.name) + \"\\\" action=\\\"\" + c.action + \"\\\" load=\\\"\" + c.load + \"\\\" duration=\\\"\" + c.duration + \"\\\"/>\\n\";",
+   "mutated": "      for (const LoadCase& c : g.cases) x += \"    <case name=\\\"\" + Esc(c.name) + \"\\\" action=\\\"\" + c.action + \"\\\" load=\\\"\" - c.load + \"\\\" duration=\\\"\" + c.duration + \"\\\"/>\\n\";",
+   "build_seconds": 7.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:168:123: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 7.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 176,
+   "function": "dino8::kernel::bim8::LoadManager::ExportXml[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    return x + \"</loads>\\n\";",
+   "mutated": "    return x - \"</loads>\\n\";",
+   "build_seconds": 6.35,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:176:14: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [10]\u2019)",
+   "seconds": 6.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 181,
+   "function": "dino8::kernel::bim8::LoadManager::ImportXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (!fresh.Parse(xml)) return false;",
+   "mutated": "    if (!fresh.Parse(xml)) return true;",
+   "build_seconds": 40.66,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.01,
+   "seconds": 40.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 183,
+   "function": "dino8::kernel::bim8::LoadManager::ImportXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 36.05,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "test_seconds": 0.01,
+   "seconds": 36.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 188,
+   "function": "dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(dino8::kernel::bim8::LoadGroup const&)#1}::operator()(dino8::kernel::bim8::LoadGroup const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    const auto it = std::find_if(groups_.begin(), groups_.end(), [&](const LoadGroup& g) { return g.name == n; });",
+   "mutated": "    const auto it = std::find_if(groups_.begin(), groups_.end(), [&](const LoadGroup& g) { return g.name != n; });",
+   "build_seconds": 33.92,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.01,
+   "seconds": 33.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 189,
+   "function": "dino8::kernel::bim8::LoadManager::FindGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    return it == groups_.end() ? nullptr : &*it;",
+   "mutated": "    return it != groups_.end() ? nullptr : &*it;",
+   "build_seconds": 32.93,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 32.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 194,
+   "function": "dino8::kernel::bim8::LoadManager::HasCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (c.name == n) return true;",
+   "mutated": "        if (!(c.name == n)) return true;",
+   "build_seconds": 39.7,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.02,
+   "seconds": 39.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 195,
+   "function": "dino8::kernel::bim8::LoadManager::HasCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 36.83,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.02,
+   "seconds": 36.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 200,
+   "function": "dino8::kernel::bim8::LoadManager::HasCombination(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 35.73,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.01,
+   "seconds": 35.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 207,
+   "function": "dino8::kernel::bim8::LoadManager::Esc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "      else o += c;",
+   "mutated": "      else o -= c;",
+   "build_seconds": 7.23,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_model.h:207:14: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
+   "seconds": 7.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 212,
+   "function": "dino8::kernel::bim8::LoadManager::Unesc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.clear();",
+   "mutated": "    ;",
+   "build_seconds": 38.06,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 38.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 222,
+   "function": "dino8::kernel::bim8::LoadManager::Unesc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      else return false;",
+   "mutated": "      else return true;",
+   "build_seconds": 41.09,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.01,
+   "seconds": 41.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 233,
+   "function": "dino8::kernel::bim8::LoadManager::Num[abi:cxx11](double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return b;",
+   "mutated": "    return {};",
+   "build_seconds": 39.74,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: the export is the expected text",
+   "test_seconds": 0.01,
+   "seconds": 39.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 244,
+   "function": "dino8::kernel::bim8::LoadManager::NextTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, dino8::kernel::bim8::LoadManager::Tag&, bool&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    if (pos < s.size() && s[pos] == '/') { t.closing = true; ++pos; }",
+   "mutated": "    if (pos > s.size() && s[pos] == '/') { t.closing = true; ++pos; }",
+   "build_seconds": 37.94,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "test_seconds": 0.01,
+   "seconds": 37.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 245,
+   "function": "dino8::kernel::bim8::LoadManager::NextTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, dino8::kernel::bim8::LoadManager::Tag&, bool&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    while (pos < s.size() && (std::isalnum(static_cast<unsigned char>(s[pos])) || s[pos] == '_')) t.name += s[pos++];",
+   "mutated": "    while (pos < s.size() || (std::isalnum(static_cast<unsigned char>(s[pos])) || s[pos] == '_')) t.name += s[pos++];",
+   "build_seconds": 37.38,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: import of the export reproduces groups, cases and combinations; the second export is identical",
+   "test_seconds": 0.01,
+   "seconds": 37.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 277,
+   "function": "dino8::kernel::bim8::LoadManager::Parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "        return false;",
+   "mutated": "        return true;",
+   "build_seconds": 40.73,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.02,
+   "seconds": 40.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 288,
+   "function": "dino8::kernel::bim8::LoadManager::Parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        combos_.push_back(LoadCombination{t.attr[\"name\"], {}});",
+   "mutated": "        ;",
+   "build_seconds": 37.17,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 37.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::OneOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::initializer_list<char const*>)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 36.71,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: fifteen malformed or inconsistent files are refused and leave the manager unchanged",
+   "test_seconds": 0.01,
+   "seconds": 36.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 206,
+   "function": "dino8::kernel::bim8::LoadManager::Esc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (ref) o += ref;",
+   "mutated": "      if (!(ref)) o += ref;",
+   "build_seconds": 38.47,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 38.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "line": 229,
+   "function": "dino8::kernel::bim8::LoadManager::Num[abi:cxx11](double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    for (int p = 1; p <= 17; ++p) {",
+   "mutated": "    for (int p = 1; p < 17; ++p) {",
+   "build_seconds": 33.74,
+   "killed_by": "extra::Sq8BimLoadManagerXmlExchange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: load xml: a factor of 0.1 + 0.2 survives export and import exactly",
+   "test_seconds": 0.02,
+   "seconds": 33.81
+  }
+ ]
+}
