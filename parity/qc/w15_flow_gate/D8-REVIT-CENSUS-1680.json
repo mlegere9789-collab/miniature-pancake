@@ -1,0 +1,489 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24FlowPlaneByOriginNormalFrame"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq24Flow.cpp:205-213,480-492"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp"
+ ],
+ "commit": "68845c8a06192d6021fb38efae99185a8b289ce6",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 39,
+ "baseline": {
+  "extra::Sq24FlowPlaneByOriginNormalFrame": {
+   "seconds": 0.04,
+   "checks_ok": 97,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24FlowPlaneByOriginNormalFrame"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize()) return false;",
+   "mutated": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) && !normal.Unitize()) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal diagonal [solved]: Y axis (-0.4082482905, -0.4082482905, 0.8164965809) (got -0.7071067812, -0.7071067812, 1.414213562)",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize()) return false;",
+   "mutated": "  if (!(!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize())) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, 1), normal);",
+   "mutated": "  Vector3d x = ON_CrossProduct(Vector3d(1, 0, 1), normal);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, 1), normal);",
+   "mutated": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, -1), normal);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal north [solved]: X axis (-1, 0, 0) (got 1, -0, 0)",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(2, 0, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (!(!(x.Length() > 1e-9) || !x.Unitize())) x = Vector3d(1, 0, 0);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 209,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  out.origin = origin;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal up [solved]: the origin is kept",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 210,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  out.x = x;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal north [solved]: X axis (-1, 0, 0) (got 1, 0, 0)",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 211,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  out.y = ON_CrossProduct(normal, x);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal down [solved]: Y axis (0, -1, 0) (got 0, 1, 0)",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 212,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 488,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "mutated": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(2), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal down [solved]: Y axis (0, -1, 0) (got 0, 1, 0)",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 488,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "mutated": "      if (PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 489,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      c.Out(1, Value::PlaneV(pl));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 489,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 151.9,
+  "per_mutant_wall": 10.9,
+  "per_mutant_worker_mean": 21.0,
+  "build_mean": 20.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize()) return false;",
+   "mutated": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) && !normal.Unitize()) return false;",
+   "build_seconds": 19.99,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal diagonal [solved]: Y axis (-0.4082482905, -0.4082482905, 0.8164965809) (got -0.7071067812, -0.7071067812, 1.414213562)",
+   "test_seconds": 0.02,
+   "seconds": 20.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize()) return false;",
+   "mutated": "  if (!(!FinitePt(origin) || !std::isfinite(normal.x) || !std::isfinite(normal.y) || !std::isfinite(normal.z) || !normal.Unitize())) return false;",
+   "build_seconds": 23.0,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.03,
+   "seconds": 23.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, 1), normal);",
+   "mutated": "  Vector3d x = ON_CrossProduct(Vector3d(1, 0, 1), normal);",
+   "build_seconds": 21.72,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.02,
+   "seconds": 21.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, 1), normal);",
+   "mutated": "  Vector3d x = ON_CrossProduct(Vector3d(0, 0, -1), normal);",
+   "build_seconds": 23.27,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal north [solved]: X axis (-1, 0, 0) (got 1, -0, 0)",
+   "test_seconds": 0.03,
+   "seconds": 23.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(2, 0, 0);",
+   "build_seconds": 23.81,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.04,
+   "seconds": 23.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!(x.Length() > 1e-9) || !x.Unitize()) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (!(!(x.Length() > 1e-9) || !x.Unitize())) x = Vector3d(1, 0, 0);",
+   "build_seconds": 23.0,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.03,
+   "seconds": 23.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 209,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.origin = origin;",
+   "mutated": "  ;",
+   "build_seconds": 21.53,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal up [solved]: the origin is kept",
+   "test_seconds": 0.03,
+   "seconds": 21.62
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 210,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.x = x;",
+   "mutated": "  ;",
+   "build_seconds": 21.43,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal north [solved]: X axis (-1, 0, 0) (got 1, 0, 0)",
+   "test_seconds": 0.05,
+   "seconds": 21.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 211,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.y = ON_CrossProduct(normal, x);",
+   "mutated": "  ;",
+   "build_seconds": 20.29,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal down [solved]: Y axis (0, -1, 0) (got 0, 1, 0)",
+   "test_seconds": 0.03,
+   "seconds": 20.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 212,
+   "function": "dino8::flow::(anonymous namespace)::PlaneFromOriginNormal(ON_3dPoint const&, ON_3dVector, dino8::flow::Plane&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 19.42,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.03,
+   "seconds": 19.53
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 488,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "mutated": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(2), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "build_seconds": 18.57,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal down [solved]: Y axis (0, -1, 0) (got 0, 1, 0)",
+   "test_seconds": 0.02,
+   "seconds": 18.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 488,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "mutated": "      if (PlaneFromOriginNormal(c.Pt(0), c.Vec(1), pl)) { c.Fail(\"The origin must be a finite point and the normal a non-zero finite vector\"); return; }",
+   "build_seconds": 19.15,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.03,
+   "seconds": 19.29
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 489,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      c.Out(1, Value::PlaneV(pl));",
+   "build_seconds": 15.65,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.04,
+   "seconds": 15.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 489,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::PlaneV(pl));",
+   "mutated": "      ;",
+   "build_seconds": 21.88,
+   "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane.ByOriginNormal: the defaults give the world XY plane",
+   "test_seconds": 0.04,
+   "seconds": 21.97
+  }
+ ]
+}

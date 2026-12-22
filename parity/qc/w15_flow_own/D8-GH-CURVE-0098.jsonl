@@ -1,0 +1,11 @@
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Normalised ignored", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Normalised measured on half the length", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "length past the end allowed by 1e-3", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "negative length accepted", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "length past the end clamped, never refused", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Point output is the curve start", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Parameter output is the length", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default length not 0", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "start slack 1e-6", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "curves up to length 1 refused", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}
+{"row": "D8-GH-CURVE-0098", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "curve of no length accepted", "result": "killed", "killed_by": "extra::Sq24FlowLengthParameterArcLength"}

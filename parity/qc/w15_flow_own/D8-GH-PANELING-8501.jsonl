@@ -1,0 +1,20 @@
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "no minimum of one cell", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "cell count floors instead of ceil", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "leeway 1e-6", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "no leeway", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "exactly 1000 cells refused", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "count limit 1001", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "count 0 accepted", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "fractional count accepted", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default U cells 5", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default V cells 3", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "V fraction divided by U cells", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "U fraction divided by V cells", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "last row of points missing", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "last column of points missing", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "size measured on the edge iso-curve", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "size of 0 accepted", "result": "survived", "killed_by": null}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "U Count reports V cells", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "V Count reports U cells", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "size in the wrong direction", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
+{"row": "D8-GH-PANELING-8501", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "limit leeway 1e-6", "result": "killed", "killed_by": "extra::Sq24FlowRectangularGridOnASurface"}
