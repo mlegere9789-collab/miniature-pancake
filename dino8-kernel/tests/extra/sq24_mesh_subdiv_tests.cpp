@@ -202,6 +202,38 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
   const FaceMesh s2 = LoopSubdivide(ico, 2);
   d8test::Check(s2.vertices.size() == 162 && s2.faces.size() == 320, "icosahedron level 2: 42 + 120 = 162 vertices, 320 triangles");
   {
+    // Counts by recurrence V' = V + E, F' = 4 F, E' = 2 E + 3 F from (12, 30, 20): level 3 (642, 1920, 1280), level 4 (2562, 7680, 5120); Euler characteristic 2 each time.
+    const FaceMesh s3 = LoopSubdivide(ico, 3);
+    const FaceMesh s4 = LoopSubdivide(ico, 4);
+    d8test::Check(s3.vertices.size() == 642 && s3.faces.size() == 1280 && EdgeCount(s3) == 1920, "icosahedron level 3: 642 vertices, 1280 triangles, 1920 edges");
+    d8test::Check(s4.vertices.size() == 2562 && s4.faces.size() == 5120 && EdgeCount(s4) == 7680, "icosahedron level 4: 2562 vertices, 5120 triangles, 7680 edges");
+    d8test::Check(AllFacesOutward(s4) && SignedVolume(s4) > 0 && SignedVolume(s4) < SignedVolume(ico), "icosahedron level 4: outward triangles, volume shrinking (Loop surfaces lie inside the control mesh)");
+  }
+  {
+    // A 10 082-triangle plane: 71 x 71 vertices at the integer lattice, each unit square cut along its (i,j)-(i+1,j+1) diagonal, heights z = 2 x + 3 y.
+    // Edges 70*71 + 70*71 + 70*70 = 14 840, so level 1 has 5 041 + 14 840 = 19 881 vertices, 4 x 9 800 = 39 200 triangles and 2 x 14 840 + 3 x 9 800 = 59 080 edges.
+    // Every interior vertex has the six neighbours (+-1,0), (0,+-1), (1,1), (-1,-1): their mean is the vertex itself, so it stays; every new point is an affine
+    // combination (weights sum to 1) of points of the plane, so all points stay on z = 2 x + 3 y.
+    FaceMesh pl;
+    for (int j = 0; j <= 70; ++j)
+      for (int i = 0; i <= 70; ++i) pl.vertices.push_back(Point3d(i, j, 2.0 * i + 3.0 * j));
+    for (int j = 0; j < 70; ++j)
+      for (int i = 0; i < 70; ++i) {
+        const int a = j * 71 + i;
+        pl.faces.push_back({a, a + 1, a + 72});
+        pl.faces.push_back({a, a + 72, a + 71});
+      }
+    const FaceMesh lp = LoopSubdivide(pl, 1);
+    d8test::Check(pl.faces.size() == 9800 && lp.vertices.size() == 19881 && lp.faces.size() == 39200 && EdgeCount(lp) == 59080, "71 x 71 triangulated plane level 1: 19881 vertices, 39200 triangles, 59080 edges");
+    bool stay = true, on_plane = true;
+    for (int j = 1; j < 70; ++j)
+      for (int i = 1; i < 70; ++i) stay = stay && NearPt(lp.vertices[j * 71 + i], i, j, 2.0 * i + 3.0 * j, t);
+    for (const Point3d& p : lp.vertices) on_plane = on_plane && Near(p.z, 2 * p.x + 3 * p.y, 1e-9);
+    d8test::Check(stay, "plane level 1: all 69 x 69 interior vertices (valence 6, symmetric neighbours) stay where they are");
+    d8test::Check(on_plane, "plane level 1: every new point and every moved boundary point stays on the plane z = 2 x + 3 y");
+    d8test::Check(FindVertex(lp, 35.5, 35, 2 * 35.5 + 3 * 35, t) >= 5041 && FindVertex(lp, 35.5, 35.5, 2 * 35.5 + 3 * 35.5, t) >= 5041, "plane level 1: the interior edge points are the edge midpoints (35.5,35) and (35.5,35.5)");
+  }
+  {
     const FaceMesh o = Octahedron();
     const FaceMesh so = LoopSubdivide(o, 1);
     d8test::Check(NearPt(so.vertices[4], 0, 0, 33.0 / 64, t) && NearPt(so.vertices[5], 0, 0, -33.0 / 64, t) && NearPt(so.vertices[0], 33.0 / 64, 0, 0, t),

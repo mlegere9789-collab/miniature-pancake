@@ -80,6 +80,40 @@ D8_EXTRA_TEST(Sq24MeshCleanUpRemovesOrphansDuplicatesAndDegenerateFaces) {
     d8test::Check(a.removed_faces == 1 && da.FaceCount() == 0 && da.VertexCount() == 0, "tolerance 1/2: a triangle of height exactly 1/2 is degenerate and removed together with its vertices");
     d8test::Check(b.removed_faces == 0 && db.FaceCount() == 1, "tolerance 0.4999: it is kept");
   }
+  {
+    // Bulk case: a 21 x 21 lattice plane (441 vertices, 400 unit cells, 800 triangles of area 1/2, total 400); five triangles use a private copy of one of their lattice corners
+    // (vertices 441..445, copies of the corners of the cells 11, 48, 85, 122, 159) and 50 collinear triangles of zero area sit apart at y = 100 (150 vertices of their own). Clean-up leaves the lattice:
+    // 441 vertices, 800 triangles, area 400, 5 welded, 50 faces removed; no vertex is left that no face uses.
+    Mesh b;
+    for (int j = 0; j <= 20; ++j)
+      for (int i = 0; i <= 20; ++i) AddV(b, i, j, 0);
+    for (int c = 0; c < 5; ++c) {
+      const int q = 37 * c + 11;  // the cell whose first triangle uses the copy: lattice corner (q % 20, q / 20)
+      AddV(b, q % 20, q / 20, 0);
+    }
+    for (int j = 0; j < 20; ++j)
+      for (int i = 0; i < 20; ++i) {
+        const int a = j * 21 + i;
+        int t1[3] = {a, a + 1, a + 22}, t2[3] = {a, a + 22, a + 21};
+        for (int c = 0; c < 5; ++c) {
+          if (j * 20 + i == 37 * c + 11) t1[0] = 441 + c;
+        }
+        AddTri(b, t1[0], t1[1], t1[2]);
+        AddTri(b, t2[0], t2[1], t2[2]);
+      }
+    for (int k = 0; k < 50; ++k) {
+      const int v0 = AddV(b, 100 + 3 * k, 100, 0);
+      const int v1 = AddV(b, 101 + 3 * k, 100, 0);
+      const int v2 = AddV(b, 102 + 3 * k, 100, 0);
+      AddTri(b, v0, v1, v2);
+    }
+    CleanUpReport rep;
+    const Mesh cb = CleanUpMesh(b, 0.0, &rep);
+    d8test::Check(b.FaceCount() == 850 && b.VertexCount() == 446 + 150, "fixture: 800 lattice triangles + 50 degenerate ones, 446 + 150 vertices");
+    d8test::Check(rep.welded_vertices == 5 && rep.removed_faces == 50, "bulk clean-up: the 5 copies are welded and the 50 zero-area faces removed");
+    d8test::Check(cb.VertexCount() == 441 && cb.FaceCount() == 800, "bulk clean-up: 441 vertices and 800 faces remain (no orphan left)");
+    d8test::Check(Near(cb.Area(), 400.0, 1e-9), "bulk clean-up: the area is still 400 (change below 1e-9)");
+  }
   d8test::Check(Throws<std::invalid_argument>([&] { CleanUpMesh(m, -1.0); }) && Throws<std::invalid_argument>([&] { CleanUpMesh(m, std::nan("")); }) && Throws<std::invalid_argument>([&] { CleanUpMesh(m, INFINITY); }),
                 "a negative, NaN or infinite tolerance is refused");
   {
@@ -128,6 +162,27 @@ D8_EXTRA_TEST(Sq24MeshWeldMergesVerticesWithinTheToleranceSoFacesShareThem) {
   const int wc = c.MergeDuplicateVertices(0.0625);
   d8test::Check(wc == 2 && c.VertexCount() == 6, "a chain 0, 1/16, 1/8 welds into one vertex at tolerance 1/16 (neighbours within the tolerance link the ends)");
   d8test::Check(FaceIds(c, 1)[0] == 0 && FaceIds(c, 2)[0] == 0, "all three triangles now use the chain's lowest vertex");
+  {
+    // Two unit squares whose facing edges are 2^-13 (about 1.2e-4) apart, tolerance 2^-10 (about 1e-3): the seam welds, 6 vertices; no face loses area: the lower id stays so the
+    // left square keeps area 1, the right one grows from 1 - 2^-13 to 1 (lost area would be a collapse by more than 1e-6). With a tolerance below the gap nothing welds.
+    const double gap = 1.0 / 8192;
+    Mesh s;
+    AddV(s, 0, 0, 0);
+    AddV(s, 1, 0, 0);
+    AddV(s, 1, 1, 0);
+    AddV(s, 0, 1, 0);
+    AddV(s, 1 + gap, 0, 0);
+    AddV(s, 2, 0, 0);
+    AddV(s, 2, 1, 0);
+    AddV(s, 1 + gap, 1, 0);
+    AddQuad(s, 0, 1, 2, 3);
+    AddQuad(s, 4, 5, 6, 7);
+    Mesh keep = s;
+    d8test::Check(keep.MergeDuplicateVertices(gap / 2) == 0 && keep.VertexCount() == 8, "seam of 2^-13 with a tolerance of half of it: nothing welds");
+    const int w = s.MergeDuplicateVertices(1.0 / 1024);
+    d8test::Check(w == 2 && s.VertexCount() == 6 && s.FaceCount() == 2, "seam of 2^-13 with tolerance 2^-10: 2 vertices welded, 6 vertices, 2 faces");
+    d8test::Check(Near(MeshFaceArea(s, 0), 1.0, 1e-6) && MeshFaceArea(s, 1) >= (1.0 - gap) - 1e-6 && Near(MeshFaceArea(s, 1), 1.0, 1e-6), "no face has lost area by welding (left 1, right 1 after growing from 1 - 2^-13)");
+  }
   Mesh cube;
   const double lo[2] = {0, 2};
   // six quads, each with private vertices; face k lies on the plane described below (outward winding)
@@ -171,6 +226,21 @@ D8_EXTRA_TEST(Sq24MeshUnreferencedVerticesFlipAndConsistentOrientation) {
     const Mesh same = RemoveUnreferencedVertices(r, &none);
     d8test::Check(none == 0 && same.VertexCount() == 4 && FaceIds(same, 1) == std::vector<int>({2, 1, 3}), "a mesh without orphans is returned as it was");
     d8test::Check(m.VertexCount() == 7, "the input mesh is not changed");
+  }
+  {
+    // 1500 vertices at (i, 0, 0); those with i % 3 == 0 (500 of them) belong to no face, the other 1000 are the corners of the strip of triangles (u_k, u_k+1, u_k+2)
+    // k = 0..997, u_k = 3 (k / 2) + 1 + k % 2 being the k-th used id. After the removal the used vertices are 0..999 in the old order, so the faces are (k, k+1, k+2).
+    Mesh m;
+    for (int i = 0; i < 1500; ++i) AddV(m, i, 0, 0);
+    const auto used = [](int k) { return 3 * (k / 2) + 1 + k % 2; };
+    for (int k = 0; k < 998; ++k) AddTri(m, used(k), used(k + 1), used(k + 2));
+    int removed = -1;
+    const Mesh r = RemoveUnreferencedVertices(m, &removed);
+    d8test::Check(removed == 500 && r.VertexCount() == 1000 && r.FaceCount() == 998, "500 orphans among 1500 vertices: 500 removed, 1000 vertices and 998 faces remain");
+    bool ok = true;
+    for (int k = 0; k < 998 && ok; ++k) ok = FaceIds(r, k) == std::vector<int>({k, k + 1, k + 2});
+    for (int k = 0; k < 1000 && ok; ++k) ok = Near(Vtx(r, k).x, static_cast<double>(used(k)), 0.0);
+    d8test::Check(ok, "500 orphans: the used vertices keep their order and positions (new k is old 3 (k/2) + 1 + k%2) and the faces are renumbered to (k, k+1, k+2)");
   }
   {
     Mesh box = QuadBox(0, 0, 0, 2, 2, 2);

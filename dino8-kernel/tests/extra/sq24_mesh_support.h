@@ -200,6 +200,18 @@ inline std::vector<int> FaceIds(const Mesh& m, int face) {
 
 inline Point3d Vtx(const Mesh& m, int v) { return Point3d(m.raw().m_V[v].x, m.raw().m_V[v].y, m.raw().m_V[v].z); }
 
+// Area of one face lying in z = 0 (shoelace over its corner ids, absolute value).
+inline double MeshFaceArea(const Mesh& m, int face) {
+  const std::vector<int> f = FaceIds(m, face);
+  double s = 0;
+  for (size_t i = 0; i < f.size(); ++i) {
+    const Point3d a = Vtx(m, f[i]);
+    const Point3d b = Vtx(m, f[(i + 1) % f.size()]);
+    s += a.x * b.y - b.x * a.y;
+  }
+  return std::fabs(s) / 2;
+}
+
 // Signed volume of a closed Mesh by the divergence theorem, summed here (triangles and quads split along the first diagonal).
 inline double MeshVolume(const Mesh& m) {
   double v = 0;
