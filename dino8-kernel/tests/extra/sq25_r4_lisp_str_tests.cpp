@@ -62,6 +62,27 @@ D8_EXTRA_TEST(Sq25R4OneSidedTrimsComposeToTheTwoSidedTrim) {
   ExpectStr(in, row, "s", "xxaxbxx");
 }
 
+
+// D8-AUTOCAD-LISP-0360: the defaults of vl-string-position. Oracle: with no start the search starts at the first character (offset 0) and a nil start means the same; "a/b/c" holds a at 0, the
+// slash at 1 and 3, c at 4: the code of a (97) is found at 0 by the default forward search, with a nil start, with a start of 0, and not from a start of 1; searching backward from the end finds a at 0
+// as well, and the slash at 3. The code 0 is a character code that no string holds (a text cannot contain it), so it is found nowhere: nil, forward and backward, also in the empty string.
+D8_EXTRA_TEST(Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault) {
+  Interp in;
+  const char* row = "LISP-0360 vl-string-position defaults";
+  ExpectInt(in, row, "(vl-string-position 97 \"a/b/c\")", 0);
+  ExpectInt(in, row, "(vl-string-position 97 \"a/b/c\" nil)", 0);
+  ExpectInt(in, row, "(vl-string-position 97 \"a/b/c\" 0)", 0);
+  ExpectNil(in, row, "(vl-string-position 97 \"a/b/c\" 1)");
+  ExpectInt(in, row, "(vl-string-position 97 \"a/b/c\" nil T)", 0);
+  ExpectInt(in, row, "(vl-string-position 98 \"a/b/c\" nil)", 2);
+  ExpectNil(in, row, "(vl-string-position 0 \"a/b/c\")");
+  ExpectNil(in, row, "(vl-string-position 0 \"a/b/c\" 0 T)");
+  ExpectNil(in, row, "(vl-string-position 0 \"\")");
+  ExpectInt(in, row, "(vl-string-position 99 \"cc\" nil)", 0);
+  ExpectInt(in, row, "(vl-string-position 99 \"cc\" 1)", 1);
+  ExpectInt(in, row, "(vl-string-position 99 \"cc\" nil T)", 1);
+}
+
 }  // namespace
 
 #endif  // DINO8_TEST_HAS_APP_DRAFTING
