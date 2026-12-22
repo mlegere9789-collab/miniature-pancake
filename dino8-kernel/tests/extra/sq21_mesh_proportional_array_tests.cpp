@@ -34,8 +34,26 @@ bool Throws(F&& f) {
   return false;
 }
 
-// the vertex (i, j) of an n x n quad sheet of pitch 1 has id j (n + 1) + i
-Mesh Grid(int n) { return sq10::FlatSheet(n, 1.0); }
+// the vertex (i, j) of an n x n quad sheet of pitch 1 has id j (n + 1) + i and lies at (3 + i, 5 + j, 7), away from the origin
+Mesh Grid(int n) {
+  Mesh m;
+  sq10::Append(m, sq10::FlatSheet(n, 1.0), 3.0, 5.0, 7.0);
+  return m;
+}
+
+// an n x n sheet of triangles, pitch p, every cell cut along the diagonal from (i, j) to (i + 1, j + 1); vertex id j (n + 1) + i at (3 + p i, 5 + p j, 7)
+Mesh TriGrid(int n, double p) {
+  Mesh m;
+  for (int j = 0; j <= n; ++j)
+    for (int i = 0; i <= n; ++i) m.raw().m_V.Append(ON_3fPoint(float(3 + p * i), float(5 + p * j), 7.0f));
+  const auto id = [n](int i, int j) { return j * (n + 1) + i; };
+  for (int j = 0; j < n; ++j)
+    for (int i = 0; i < n; ++i) {
+      sq10::AddTri(m, id(i, j), id(i + 1, j), id(i + 1, j + 1));
+      sq10::AddTri(m, id(i, j), id(i + 1, j + 1), id(i, j + 1));
+    }
+  return m;
+}
 
 }  // namespace
 
@@ -81,11 +99,11 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid) {
     for (int i = 0; i < w; ++i) {
       const double d = std::sqrt(double((i - a) * (i - a) + (j - b) * (j - b)));
       const double want = std::max(0.0, 1.0 - d / 3.0);
-      worst = std::max(worst, std::fabs(moved.raw().m_V[j * w + i].z - want));
-      xy_kept = xy_kept && moved.raw().m_V[j * w + i].x == float(i) && moved.raw().m_V[j * w + i].y == float(j);
+      worst = std::max(worst, std::fabs(moved.raw().m_V[j * w + i].z - (7.0 + want)));
+      xy_kept = xy_kept && moved.raw().m_V[j * w + i].x == float(3 + i) && moved.raw().m_V[j * w + i].y == float(5 + j);
     }
   d8test::Check(worst < 1e-6 && xy_kept, W("linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap %.2e), x and y untouched", worst));
-  d8test::Check(moved.raw().m_V[b * w + a].z == 1.0f && moved.raw().m_V[(b + 3) * w + a].z == 0.0f && moved.raw().m_V[(b + 1) * w + a + 3].z == 0.0f, "the selected vertex moves by the whole offset; vertices at the radius (distance 3) and beyond (distance sqrt 10) stay");
+  d8test::Check(moved.raw().m_V[b * w + a].z == 8.0f && moved.raw().m_V[(b + 3) * w + a].z == 7.0f && moved.raw().m_V[(b + 1) * w + a + 3].z == 7.0f, "the selected vertex moves by the whole offset; vertices at the radius (distance 3) and beyond (distance sqrt 10) stay");
   d8test::Check(moved.raw().m_F.Count() == g.raw().m_F.Count() && moved.raw().m_V.Count() == g.raw().m_V.Count(), "faces and vertices keep their number");
   // smooth falloff with a general offset on two selected vertices: the nearest selected vertex decides
   const Mesh two = ProportionalMove(g, {1 * w + 1, 7 * w + 7}, Vector3d(2, 0, 0), 4.0, Falloff::Smooth);
@@ -95,18 +113,18 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid) {
       const double d = std::min(std::sqrt(double((i - 1) * (i - 1) + (j - 1) * (j - 1))), std::sqrt(double((i - 7) * (i - 7) + (j - 7) * (j - 7))));
       const double t = std::max(0.0, 1.0 - d / 4.0);
       const double want = d > 4.0 ? 0.0 : 2.0 * (3 * t * t - 2 * t * t * t);
-      worst2 = std::max(worst2, std::fabs(two.raw().m_V[j * w + i].x - (i + want)));
+      worst2 = std::max(worst2, std::fabs(two.raw().m_V[j * w + i].x - (3 + i + want)));
     }
   d8test::Check(worst2 < 1e-5, W("two selected vertices, smooth falloff of radius 4, offset 2: each vertex follows the nearer one (worst gap %.2e)", worst2));
   // a constant falloff moves everything inside the radius by the whole offset
   const Mesh cst = ProportionalMove(g, {b * w + a}, Vector3d(0, 0, 1), 2.0, Falloff::Constant);
   int up = 0;
-  for (int i = 0; i < cst.raw().m_V.Count(); ++i) up += cst.raw().m_V[i].z == 1.0f ? 1 : 0;
+  for (int i = 0; i < cst.raw().m_V.Count(); ++i) up += cst.raw().m_V[i].z == 8.0f ? 1 : 0;
   d8test::Check(up == 13, "constant falloff, radius 2: the 13 vertices within distance 2 of the selection (the lattice points of a disc of radius 2) all move by the whole offset");
   // an empty selection moves nothing
   const Mesh none = ProportionalMove(g, {}, Vector3d(0, 0, 1), 3.0, Falloff::Linear);
   bool same = true;
-  for (int i = 0; i < none.raw().m_V.Count(); ++i) same = same && none.raw().m_V[i].z == 0.0f;
+  for (int i = 0; i < none.raw().m_V.Count(); ++i) same = same && none.raw().m_V[i].z == 7.0f;
   d8test::Check(same, "an empty selection moves nothing");
 }
 
@@ -114,29 +132,63 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges) {
   using namespace sq10;
   const int n = 6, w = n + 1;
   const double pitch = 0.5;  // edges are 0.5 long: the distance along edges of (i, j) from (a, b) is 0.5 (|i - a| + |j - b|)
-  const Mesh m = FlatSheet(n, pitch);
-  // a second, separate sheet whose corner is straight above the selected vertex (1.5, 1.5, 0) at height 1: no edge connects the sheets
+  Mesh m;
+  Append(m, FlatSheet(n, pitch), 3.0, 5.0, 7.0);
+  // a second, separate sheet BEFORE the first one in the vertex list, whose corner is straight above the selected vertex (4.5, 6.5, 7) at height 1 above it
   Mesh two;
-  Append(two, m, 0, 0, 0);
-  const int second = Append(two, FlatSheet(2, 1.0), 1.5, 1.5, 1.0);
-  const int a = 3, b = 3, r = 3;
-  const Mesh straight = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, false);
-  const Mesh along = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, true);
-  (void)r;
+  Append(two, FlatSheet(2, 1.0), 4.5, 6.5, 8.0);
+  const int first = two.raw().m_V.Count();  // vertex ids of the main sheet start here
+  Append(two, m, 0.0, 0.0, 0.0);
+  const int a = 3, b = 3;
+  const int sel = first + b * w + a;
+  const Mesh straight = ProportionalMove(two, {sel}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, false);
+  const Mesh along = ProportionalMove(two, {sel}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, true);
   // the corner of the second sheet is 1 above the selection: straight weight 1 - 1/1.5 = 1/3, unreachable along edges
-  d8test::Check(std::fabs(straight.raw().m_V[second].z - (1.0 + 5.0 / 3.0)) < 1e-5, "straight distance: the corner of a separate sheet 1 above the selection follows with weight 1/3");
-  d8test::Check(along.raw().m_V[second].z == 1.0f, "along the edges the separate sheet is unreachable and does not move");
+  d8test::Check(std::fabs(straight.raw().m_V[0].z - (8.0 + 5.0 / 3.0)) < 1e-5, "straight distance: the corner of a separate sheet 1 above the selection follows with weight 1/3");
+  d8test::Check(along.raw().m_V[0].z == 8.0f, "along the edges the separate sheet (listed first) is unreachable and does not move");
   // the diagonal neighbour (a + 1, b + 1): straight 0.5 sqrt 2 -> weight 1 - sqrt2 / 3, along the edges 2 x 0.5 = 1 -> weight 1/3
-  const int diag = (b + 1) * w + a + 1;
-  d8test::Check(std::fabs(straight.raw().m_V[diag].z - 5.0 * (1.0 - std::sqrt(2.0) / 3.0)) < 1e-5, "straight distance of a diagonal neighbour is 0.5 sqrt 2");
-  d8test::Check(std::fabs(along.raw().m_V[diag].z - 5.0 / 3.0) < 1e-5, "distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)");
+  const int diag = first + (b + 1) * w + a + 1;
+  d8test::Check(std::fabs(straight.raw().m_V[diag].z - (7.0 + 5.0 * (1.0 - std::sqrt(2.0) / 3.0))) < 1e-5, "straight distance of a diagonal neighbour is 0.5 sqrt 2");
+  d8test::Check(std::fabs(along.raw().m_V[diag].z - (7.0 + 5.0 / 3.0)) < 1e-5, "distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)");
   double worst = 0.0;
   for (int j = 0; j < w; ++j)
     for (int i = 0; i < w; ++i) {
       const double want = std::max(0.0, 1.0 - pitch * (std::abs(i - a) + std::abs(j - b)) / 1.5) * 5.0;
-      worst = std::max(worst, std::fabs(along.raw().m_V[j * w + i].z - want));
+      worst = std::max(worst, std::fabs(along.raw().m_V[first + j * w + i].z - (7.0 + want)));
     }
   d8test::Check(worst < 1e-5, W("connected only: every vertex of the sheet follows with weight 1 - 0.5 (|i - a| + |j - b|) / 1.5 (worst gap %.2e)", worst));
+  // selecting the corner vertex 0 of the sheet: its neighbours are reached through the boundary edges of the first face only
+  const Mesh corner = ProportionalMove(m, {0}, Vector3d(0, 0, 5), 1.0, Falloff::Linear, true);
+  double worst_c = 0.0;
+  for (int j = 0; j < w; ++j)
+    for (int i = 0; i < w; ++i) worst_c = std::max(worst_c, std::fabs(corner.raw().m_V[j * w + i].z - (7.0 + 5.0 * std::max(0.0, 1.0 - pitch * (i + j)))));
+  d8test::Check(worst_c < 1e-5 && corner.raw().m_V[0].z == 12.0f, W("selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap %.2e)", worst_c));
+}
+
+D8_EXTRA_TEST(Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals) {
+  using namespace sq10;
+  const int n = 4, w = n + 1;
+  const double p = 1.0;
+  const Mesh t = TriGrid(n, p);
+  const Mesh moved = ProportionalMove(t, {0}, Vector3d(0, 0, 10), 3.0, Falloff::Linear, true);
+  // the cells are cut from (i, j) to (i + 1, j + 1): the shortest way from the corner (0, 0) to (i, j) runs min(i, j) diagonals (sqrt 2 each) and |i - j| edges
+  double worst = 0.0;
+  for (int j = 0; j < w; ++j)
+    for (int i = 0; i < w; ++i) {
+      const double d = std::min(i, j) * std::sqrt(2.0) * p + std::abs(i - j) * p;
+      worst = std::max(worst, std::fabs(moved.raw().m_V[j * w + i].z - (7.0 + 10.0 * std::max(0.0, 1.0 - d / 3.0))));
+    }
+  d8test::Check(worst < 1e-4, W("triangle sheet, connected only from the corner: weight 1 - (min(i, j) sqrt 2 + |i - j|) / 3 (worst gap %.2e)", worst));
+  // from the middle vertex (2, 2) the anti-diagonal neighbour (3, 1) is two edges away (2), not one diagonal (the cut runs the other way)
+  const Mesh mid = ProportionalMove(t, {2 * w + 2}, Vector3d(0, 0, 10), 3.0, Falloff::Linear, true);
+  d8test::Check(std::fabs(mid.raw().m_V[1 * w + 3].z - (7.0 + 10.0 * (1.0 - 2.0 / 3.0))) < 1e-4 && std::fabs(mid.raw().m_V[3 * w + 3].z - (7.0 + 10.0 * (1.0 - std::sqrt(2.0) / 3.0))) < 1e-4,
+                "from the middle: the vertex on the cut diagonal (3, 3) is sqrt 2 away, the one across it (3, 1) is 2 away");
+  // cached normals are dropped from the result
+  Mesh withn = Grid(3);
+  withn.raw().ComputeVertexNormals();
+  withn.raw().ComputeFaceNormals();
+  const Mesh out = ProportionalMove(withn, {5}, Vector3d(0, 0, 1), 2.0, Falloff::Smooth);
+  d8test::Check(withn.raw().HasVertexNormals() && !out.raw().HasVertexNormals() && !out.raw().HasFaceNormals(), "cached vertex and face normals of the input are not carried over to the moved mesh");
 }
 
 D8_EXTRA_TEST(Sq21MeshProportionalMoveRefusesBadArguments) {
@@ -144,7 +196,7 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveRefusesBadArguments) {
   d8test::Check(Throws([&] { (void)ProportionalMove(g, {16}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }) && Throws([&] { (void)ProportionalMove(g, {-1}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }), "a selected vertex outside the mesh is refused");
   d8test::Check(Throws([&] { (void)ProportionalMove(g, {0}, Vector3d(0, 0, 1), 0.0, Falloff::Linear); }) && Throws([&] { (void)ProportionalMove(g, {0}, Vector3d(0, 0, 1), std::nan(""), Falloff::Linear); }), "a zero or NaN radius is refused");
   d8test::Check(Throws([&] { (void)ProportionalMove(g, {0}, Vector3d(0, std::nan(""), 1), 1.0, Falloff::Linear); }) && Throws([&] { (void)ProportionalMove(g, {0}, Vector3d(INFINITY, 0, 1), 1.0, Falloff::Linear); }), "a non-finite offset is refused");
-  d8test::Check(!Throws([&] { (void)ProportionalMove(g, {15}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }), "the last vertex is accepted");
+  d8test::Check(!Throws([&] { (void)ProportionalMove(g, {15}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }) && !Throws([&] { (void)ProportionalMove(g, {0}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }), "the first and the last vertex are accepted");
 }
 
 D8_EXTRA_TEST(Sq21MeshRectangularArrayPlacesRowsColumnsAndLevels) {
