@@ -265,8 +265,9 @@ D8_EXTRA_TEST(Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness) {
 // large image differs by more than 20 percent and by more than 2.5 times the first; vignette and aberration alone agree within 5 percent and the effect is more than 3 times that;
 // the bloom radius follows the height, not the width (an impulse in a 93 x 31 and in a 31 x 93 frame has the glow sigma 0.1 h / 3 = 1.033 and 3.1 pixels along x and along y, each within 3 percent);
 // the vignette gain is 1 - s (dx^2 + dy^2) / 2 with dx and dy in half widths and half heights (0.48898 at the corner pixel of an 8 x 6 frame at s = 0.7, 0.4663 at the corner of 9 x 7, 1 at the
-// middle of the odd frame, 1 at strength 0); the aberration applied to a linear ramp (which a bilinear sample reproduces) reads red from c + (p - c) / 1.05 and blue from c + (p - c) / 0.95 at
-// 30 and at 90 pixels width, green untouched.
+// middle of the odd frame, 1 at strength 0, a strength above 1 counts as 1, below 0 or not a number as 0, a frame without size gives 1); the aberration applied to a linear ramp (which a bilinear sample reproduces) reads red from c + (p - c) / 1.05 and blue from c + (p - c) / 0.95 at
+// 30 and at 90 pixels width, green untouched, also along y on a tilted plane (red = x + 100 y, blue = x - 50 y at 24 and 48 pixels width, every pixel including the edges, held at the edge value beyond the first and last centre); the aberration strength is limited to -0.2 .. 0.2 and a strength that is not
+// a number counts as 0; a bloom radius of 0 adds the glow in place (v + 0.5 (v - 1) above the threshold 1).
 D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
   // bloom size on impulse images
   double sig[3] = {0, 0, 0};
@@ -328,6 +329,7 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
   Chk(Near(os::ArtisticVignetteGain(0, 0, 8, 6, 0.7), 1.0 - 0.35 * (0.765625 + 25.0 / 36.0), 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 8, 6, 0.7), 0.4889757, 1e-6), "vignette gain at the corner pixel of an 8 x 6 frame at strength 0.7 is 0.48898");
   Chk(Near(os::ArtisticVignetteGain(4, 3, 9, 7, 0.7), 1.0, 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 9, 7, 0.7), 1.0 - 0.35 * (64.0 / 81.0 + 36.0 / 49.0), 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 9, 7, 0.7), 0.4663, 1e-4), "vignette gain at the middle of a 9 x 7 frame is 1, at its corner pixel 0.4663");
   Chk(os::ArtisticVignetteGain(0, 0, 8, 6, 0.0) == 1.0 && os::ArtisticVignetteGain(7, 5, 8, 6, 1.0) < 0.6 && os::ArtisticVignetteGain(0, 0, 8, 6, 0.7) < os::ArtisticVignetteGain(1, 1, 8, 6, 0.7), "negative control: strength 0 gives gain 1 and the gain falls toward the corner");
+  Chk(os::ArtisticVignetteGain(0, 0, 0, 5, 0.7) == 1.0 && os::ArtisticVignetteGain(0, 0, 5, 0, 0.7) == 1.0 && os::ArtisticVignetteGain(0, 0, 8, 6, 2.0) == os::ArtisticVignetteGain(0, 0, 8, 6, 1.0) && Near(os::ArtisticVignetteGain(0, 0, 8, 6, 2.0), 1.0 - 0.5 * (0.765625 + 25.0 / 36.0), 1e-12) && os::ArtisticVignetteGain(0, 0, 8, 6, -1.0) == 1.0 && os::ArtisticVignetteGain(0, 0, 8, 6, std::nan("")) == 1.0, "a frame without size, a strength above 1 (counts as 1), below 0 (counts as 0) or not a number (counts as 0) are handled");
   // the aberration applied to a ramp: a bilinear sample of a linear ramp reproduces the coordinate, so red at a pixel is c + (p - c) / (1 + a) and blue c + (p - c) / (1 - a), at both sizes
   for (int wgt : {30, 90}) {
     const int hgt = wgt * 2 / 3;
@@ -342,6 +344,37 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
       ok = ok && Near(q.r, c0 + (x + 0.5 - c0) / 1.05, 1e-9) && Near(q.b, c0 + (x + 0.5 - c0) / 0.95, 1e-9) && q.g == 7.0;
     }
     Chk(ok, "on a ramp of " + S(wgt) + " pixels width red reads from c + (p - c) / 1.05 and blue from c + (p - c) / 0.95, green stays");
+  }
+  // the aberration along y and on a tilted plane: red = (x + 1/2) + 100 (y + 1/2) and blue = (x + 1/2) - 50 (y + 1/2) are linear, so a bilinear sample reproduces them at the read positions of
+  // ChromaticAberrationSource (red from c + (p - c) / 1.05, blue from c + (p - c) / 0.95, both axes); checked inside the frame at 24 x 16 and 48 x 32
+  for (int wgt : {24, 48}) {
+    const int hgt = wgt * 2 / 3;
+    std::vector<Rgb3> plane(static_cast<size_t>(wgt) * hgt);
+    for (int y = 0; y < hgt; ++y)
+      for (int x = 0; x < wgt; ++x) plane[static_cast<size_t>(y) * wgt + x] = {(x + 0.5) + 100.0 * (y + 0.5), 3.0, (x + 0.5) - 50.0 * (y + 0.5)};
+    const std::vector<Rgb3> ab = os::ApplyChromaticAberration(plane, wgt, hgt, 0.05);
+    bool ok = true;
+    const double cxw = 0.5 * wgt, cyh = 0.5 * hgt;
+    auto clampTo = [](double v, double lo, double hi) { return std::min(std::max(v, lo), hi); };
+    // every pixel, edges and corners included: a read position beyond the first or last pixel centre is held at that centre (the edge value)
+    for (int y = 0; y < hgt; ++y)
+      for (int x = 0; x < wgt; ++x) {
+        const Rgb3& q = ab[static_cast<size_t>(y) * wgt + x];
+        const double rx = clampTo(cxw + (x + 0.5 - cxw) / 1.05, 0.5, wgt - 0.5), ry = clampTo(cyh + (y + 0.5 - cyh) / 1.05, 0.5, hgt - 0.5);
+        const double bx = clampTo(cxw + (x + 0.5 - cxw) / 0.95, 0.5, wgt - 0.5), by = clampTo(cyh + (y + 0.5 - cyh) / 0.95, 0.5, hgt - 0.5);
+        ok = ok && Near(q.r, rx + 100.0 * ry, 1e-8) && Near(q.b, bx - 50.0 * by, 1e-8) && q.g == 3.0;
+      }
+    Chk(ok, "on a tilted plane of " + S(wgt) + " pixels width every pixel (edges included) reads red and blue from the scaled positions along both axes, held at the edge value beyond it");
+  }
+  {
+    const os::ChromaSource hi = os::ChromaticAberrationSource(2, 1, 8, 6, 0.5), cap = os::ChromaticAberrationSource(2, 1, 8, 6, 0.2), lo = os::ChromaticAberrationSource(2, 1, 8, 6, -0.9), capLo = os::ChromaticAberrationSource(2, 1, 8, 6, -0.2), nan = os::ChromaticAberrationSource(2, 1, 8, 6, std::nan(""));
+    Chk(hi.rx == cap.rx && hi.ry == cap.ry && hi.bx == cap.bx && hi.by == cap.by && lo.rx == capLo.rx && lo.by == capLo.by && Near(cap.rx, 4.0 + (2.5 - 4.0) / 1.2, 1e-12) && Near(capLo.rx, 4.0 + (2.5 - 4.0) / 0.8, 1e-12), "the aberration strength is limited to -0.2 .. 0.2");
+    Chk(nan.rx == 2.5 && nan.ry == 1.5 && nan.bx == 2.5 && nan.by == 1.5, "a strength that is not a number counts as 0 (read position = pixel centre)");
+  }
+  {  // a bloom radius of 0 adds the glow in place: v + intensity (v - threshold) above the threshold, nothing below
+    std::vector<Rgb3> im = {{3.0, 0.5, 1.0}, {0.2, 2.0, 5.0}};
+    os::ApplyBloomToImage(&im, 2, 1, 1.0, 0.5, 0.0);
+    Chk(Near(im[0].r, 4.0, 1e-12) && Near(im[0].g, 0.5, 1e-12) && Near(im[0].b, 1.0, 1e-12) && Near(im[1].r, 0.2, 1e-12) && Near(im[1].g, 2.5, 1e-12) && Near(im[1].b, 7.0, 1e-12), "a radius of 0 adds the glow in place: v + 0.5 (v - 1) above the threshold 1");
   }
   // whole stage on a smooth scene at two sizes
   auto scene = [](int w, int h) {
