@@ -1021,12 +1021,15 @@ Result ArcBlend(const Point3d& p0, const Vector3d& t0_in, const Point3d& p1, con
   const double vv = v * v;
   if (!(vv > 0.0) || !Finite(vv)) return Result::Failed;
   const Vector3d t = t0 + t1;
-  const double c = t0 * t1, vt = v * t;
-  const double a = 2.0 * (1.0 - c);
+  const double vt = v * t;
+  const Vector3d dt01 = t0 - t1;
+  const double a = dt01 * dt01;  // 2 (1 - t0.t1), taken from the difference so that tangents a hair apart do not round it to nothing
   double d;
   if (a < 1e-12) {
     if (!(vt > 0.0)) return Result::Failed;
     d = vv / (2.0 * vt);
+  } else if (vt >= 0.0) {
+    d = vv / (vt + std::sqrt(vt * vt + a * vv));  // the same positive root as below, without the cancellation of -vt + sqrt(..) when a is small
   } else {
     d = (-vt + std::sqrt(vt * vt + a * vv)) / a;
   }
