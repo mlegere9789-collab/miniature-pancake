@@ -105,7 +105,7 @@ double FalloffWeight(Falloff falloff, double distance, double radius);
 
 // Moves the `selected` vertices by `offset` and every other vertex by offset times FalloffWeight of its distance to the nearest selected vertex. The
 // distance is the straight distance, or with `connected_only` the length of the shortest path along mesh edges (a vertex that no chain of edges
-// connects to the selection does not move). Faces and vertex order are kept; positions are stored as floats. Throws std::invalid_argument for a
+// connects to the selection does not move). Faces and vertex order are kept; positions are stored as floats; cached normals of the result are dropped. Throws std::invalid_argument for a
 // vertex index out of range, a radius that is not finite and positive, or a non-finite offset.
 Mesh ProportionalMove(const Mesh& mesh, const std::vector<int>& selected, const Vector3d& offset, double radius, Falloff falloff, bool connected_only = false);
 
