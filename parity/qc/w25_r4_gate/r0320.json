@@ -1,0 +1,310 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23ScriptLisp0320VlDocSet"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:1516-1522"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "93f79580240bf4f603a033db82121ae64990649c",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq23ScriptLisp0320VlDocSet": {
+   "seconds": 0.01,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0320VlDocSet"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1517,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-doc-set\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"vl-doc-set\", a, -2, 2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1517,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-doc-set\", a, 2, 2);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a) then (+ 1 1) -> ERR / 2   [got nil / 2]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1518,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    const std::string& n = NeedSymName(\"vl-doc-set\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"vl-doc-set\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1519,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (IsBuiltinName(n) && n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "    if (IsBuiltinName(n) || n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1519,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (IsBuiltinName(n) && n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "    if (!(IsBuiltinName(n) && n != \"pi\")) Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1520,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    in.Globals()[n] = a[1];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got 5 / nil]",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1520,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    in.Globals()[n] = a[1];",
+   "mutated": "    in.Globals()[n] = a[2];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1521,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1521:13: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 273.4,
+  "per_mutant_wall": 34.2,
+  "per_mutant_worker_mean": 34.2,
+  "build_mean": 34.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1517,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    NeedArgs(\"vl-doc-set\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"vl-doc-set\", a, -2, 2);",
+   "build_seconds": 51.3,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "test_seconds": 0.01,
+   "seconds": 51.33
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1517,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    NeedArgs(\"vl-doc-set\", a, 2, 2);",
+   "mutated": "    ;",
+   "build_seconds": 45.29,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a) then (+ 1 1) -> ERR / 2   [got nil / 2]",
+   "test_seconds": 0.01,
+   "seconds": 45.32
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1518,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const std::string& n = NeedSymName(\"vl-doc-set\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"vl-doc-set\", a[1]);",
+   "build_seconds": 1.2,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "test_seconds": 0.01,
+   "seconds": 1.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1519,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (IsBuiltinName(n) && n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "    if (IsBuiltinName(n) || n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "build_seconds": 46.05,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "test_seconds": 0.01,
+   "seconds": 46.09
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1519,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (IsBuiltinName(n) && n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "    if (!(IsBuiltinName(n) && n != \"pi\")) Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got ERR / nil]",
+   "test_seconds": 0.01,
+   "seconds": 1.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1520,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    in.Globals()[n] = a[1];",
+   "mutated": "    ;",
+   "build_seconds": 61.13,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0320 vl-doc-set: (vl-doc-set 'a 5) then a -> 5 / 5   [got 5 / nil]",
+   "test_seconds": 0.02,
+   "seconds": 61.2
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1520,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    in.Globals()[n] = a[1];",
+   "mutated": "    in.Globals()[n] = a[2];",
+   "build_seconds": 54.92,
+   "killed_by": "extra::Sq23ScriptLisp0320VlDocSet",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 54.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1521,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return a[1];",
+   "mutated": "    return {};",
+   "build_seconds": 11.36,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1521:13: error: returning initializer list",
+   "seconds": 11.41
+  }
+ ]
+}
