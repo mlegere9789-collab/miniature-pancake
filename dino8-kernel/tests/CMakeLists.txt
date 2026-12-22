@@ -122,6 +122,7 @@ if(EXISTS ${DINO8_APP_SRC}/flow/FlowGraph.cpp AND EXISTS ${DINO8_APP_BREP_MESHER
     ${DINO8_APP_SRC}/flow/FlowNodesSq17Flow.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesSq21Flow.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesSq24Flow.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesSq26Flow.cpp
     ${DINO8_APP_SRC}/util/json_mini.cpp)
   target_sources(dino8_kernel_tests PRIVATE ${DINO8_FLOW_ENGINE_SOURCES})
   target_compile_definitions(dino8_kernel_tests PRIVATE DINO8_TEST_HAS_FLOW_ENGINE=1)
