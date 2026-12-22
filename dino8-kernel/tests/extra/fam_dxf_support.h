@@ -122,6 +122,20 @@ inline void CheckReadBack(const Row& row, bool binary) {
     const Case& c = row.cases[k];
     if (binary) {
       CheckReadBackBytes(row, c, c.label, reinterpret_cast<const char*>(c.bin), c.bin_len, true);
+      for (std::size_t t = 0; t < c.n_trunc; ++t) {
+        const std::string path = famh::TempPath("rt.dxf");
+        std::FILE* fp = std::fopen(path.c_str(), "wb");
+        if (fp) {
+          std::fwrite(c.bin, 1, c.trunc[t], fp);
+          std::fclose(fp);
+        }
+        dxf::File got;
+        std::string err;
+        const bool ok = dxf::Read(path, got, &err) == dino8::kernel::Result::Ok;
+        famh::Remove(path);
+        const std::string what = "binary file cut inside a value after " + std::to_string(c.trunc[t]) + " bytes is refused";
+        d8test::Check(fp != nullptr && !ok, famh::Where(row.id, c.label, what.c_str()).c_str());
+      }
     } else {
       CheckReadBackBytes(row, c, c.label, c.ascii, c.ascii_len, false);
       const std::string alt = std::string(c.label) + "/alt spelling";

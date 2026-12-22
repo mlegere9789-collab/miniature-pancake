@@ -24,6 +24,8 @@ struct Case {
   std::size_t ascii_alt_len;
   const unsigned char* bin;  // expected binary file (whole file)
   std::size_t bin_len;
+  const unsigned long* trunc;  // byte counts that cut the binary file inside a value: Read must refuse the prefix
+  std::size_t n_trunc;
   const Refusal* refusals;
   std::size_t n_refusals;
   double tol;  // absolute tolerance for doubles read back (0 = bit-equal)

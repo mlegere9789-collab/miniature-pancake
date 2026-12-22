@@ -61,7 +61,7 @@ POOL = {
     's': (["Alpha", "Beta", "Gamma", "Delta"], ["Zeta_\u00dcn\u00efcode_\u2713", "Eta\\U+tail", "Theta", "Iota\u00e9"]),
 }
 # per-code string values (typical, edge)
-STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok"), 2: ("NAME", "Nom\u00e9"),
+STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok \\U+0041 b\\c"), 2: ("NAME", "Nom\u00e9"),
        3: ("STANDARD", "ISO-25"), 7: ("Standard", "Fran\u00e7ais"), 6: ("CONTINUOUS", "DASHDOT"), 340: ("2A", "FFFF")}
 # per-code numeric overrides (typical, edge): semantically plausible flag values
 NUM = {70: ("1", "32767"), 71: ("1", "4"), 72: ("1", "2"), 73: ("1", "3"), 74: ("1", "0"), 62: ("1", "-3"), 66: ("1", "1"),
@@ -254,8 +254,24 @@ def ascii_alt(groups):
     s = ""
     for code, v in groups:
         k = kind(code)
-        s += "%5d\n%s\n" % (code, esc(v) if k == 's' else "  " + v + "  ")
+        s += "%5d\n%s\n" % (code, esc(v) if k == 's' else "  " + v + " ")
     return s
+
+
+def truncations(entity_groups):
+    """Cut points inside the first group of each value type (string, double, int16, int32) of the ENTITIES records: the
+    code and one byte of the value are present, the rest is missing. A reader must refuse such a file."""
+    pos = len(SENTINEL)
+    out = []
+    seen = set()
+    n_head = 7
+    for i, (code, v) in enumerate(file_groups(entity_groups)):
+        k = kind(code)
+        if i >= n_head and k not in seen and i < n_head + len(entity_groups):
+            seen.add(k)
+            out.append(pos + 3)
+        pos += len(bin_groups([(code, v)]))
+    return out
 
 
 def bin_groups(groups):
@@ -383,13 +399,14 @@ def main():
             h.append("static const char kL_%s[] = %s;" % (sym, cstr(ascii_alt(file_groups(eg)))))
             h.append("static const unsigned char kB_%s[] = {%s};" % (sym, ",".join(str(x) for x in b)))
             rf = refusals(eg)
+            h.append("static const unsigned long kT_%s[] = {%s};" % (sym, ",".join(str(x) for x in truncations(eg))))
             h.append("static const Refusal kR_%s[] = {%s};" % (sym, ", ".join("{%d, %s}" % (i, cstr(v)) for i, v in rf)))
         h.append("static const Case kC_%s[] = {" % suffix)
         for ci, (eg, a, b) in enumerate(cases):
             sym = "%s_%d" % (suffix, ci)
             lab = ["typical", "edge"][ci]
-            h.append('    {"%s", kG_%s, %d, kA_%s, sizeof(kA_%s) - 1, kL_%s, sizeof(kL_%s) - 1, kB_%s, sizeof(kB_%s), kR_%s, %d, 0.0},'
-                     % (lab, sym, len(eg), sym, sym, sym, sym, sym, sym, sym, len(refusals(eg))))
+            h.append('    {"%s", kG_%s, %d, kA_%s, sizeof(kA_%s) - 1, kL_%s, sizeof(kL_%s) - 1, kB_%s, sizeof(kB_%s), kT_%s, %d, kR_%s, %d, 0.0},'
+                     % (lab, sym, len(eg), sym, sym, sym, sym, sym, sym, sym, len(truncations(eg)), sym, len(refusals(eg))))
         h.append("};")
         h.append('static const Row kRow_%s = {"%s", "%s", kC_%s, 2};' % (suffix, rid, key, suffix))
         h.append("")
@@ -417,7 +434,7 @@ def main():
                 {"id": "c1", "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"},
                 {"id": "c2", "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"},
                 {"id": "c3", "text": "reading the ASCII file gives the same groups with the same values"},
-                {"id": "c4", "text": "reading the binary file gives the same groups, numbers bit-equal"},
+                {"id": "c4", "text": "reading the binary file gives the same groups, numbers bit-equal, and a file cut inside a value is refused"},
                 {"id": "c5", "text": "a value outside the type of its group code is refused and no file is made"}],
         })
     h += ["}  // namespace famdxf", ""]
