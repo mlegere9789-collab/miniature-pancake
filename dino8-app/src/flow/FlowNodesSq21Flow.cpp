@@ -161,13 +161,14 @@ void RegisterSq21FlowNodes() {
     NodeDef d; d.name = "Plane Origin Normal X"; d.nick = "PlONX"; d.category = "Vector"; d.subcategory = "Plane";
     d.description = "A plane from an origin, a normal and an X axis. The plane's normal is the unit vector of Normal. The plane's X axis is the unit vector of X Axis once its part along the normal has been removed, "
                     "so an X Axis that is not at right angles to the normal is turned into the plane (a slanted X Axis (1,0,1) over the normal (0,0,1) gives X (1,0,0)). The Y axis is the normal crossed with X, "
-                    "so that X crossed with Y is the normal. A zero Normal, a zero X Axis, and an X Axis that lies along the normal (the angle between them under 1e-9 radians of a straight line, either way round) have no plane and are flagged.";
+                    "so that X crossed with Y is the normal. A zero Normal, a zero X Axis (no longer than 1e-12), an X Axis that lies along the normal (the part of its direction across the normal is no more than 1e-9, either way round) and an input of the wrong kind have no plane and are flagged.";
     d.inputs = {In("Origin", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Normal", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1))),
                 In("X Axis", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0)))};
     d.outputs = {Out("Plane", Kind::Plane)};
     d.eval = [](EvalContext& c) {
-      const Point3d o = c.Pt(0, Point3d(0, 0, 0));
-      Vector3d n = c.Vec(1, Vector3d(0, 0, 1)), x = c.Vec(2, Vector3d(1, 0, 0));
+      Point3d o;
+      Vector3d n, x;
+      if (!c.In(0).AsPoint(o) || !c.In(1).AsVector(n) || !c.In(2).AsVector(x)) { c.Fail("Origin must be a point and Normal and X Axis vectors"); return; }
       if (!(n.Length() > 1e-12)) { c.Fail("The normal must not be the zero vector"); return; }
       if (!(x.Length() > 1e-12)) { c.Fail("The X axis must not be the zero vector"); return; }
       n.Unitize();
