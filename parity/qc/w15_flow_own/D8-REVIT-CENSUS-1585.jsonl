@@ -1,0 +1,13 @@
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "bisection gives the later side", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Parameter output is the chord", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "bisection of 3 halvings", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "16 coarse steps", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "walk measured from the domain start", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "negative chord accepted", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "start past the end accepted", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "start before the domain accepted", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Start ignored", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default Start is the end", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "never reached not refused", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "walk goes backwards", "result": "killed", "killed_by": "extra::Sq24FlowCurvePointAtChordLengthFirstCrossing"}
+{"row": "D8-REVIT-CENSUS-1585", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "first crossing of the walk taken at the step end", "result": "survived", "killed_by": null}

@@ -1,0 +1,9 @@
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "overflow limit 700", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "overflow limit 710", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "base ten instead of e", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite exponent accepted", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default exponent 0", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "result scaled", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "palette tab Operators", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "output port renamed", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}
+{"row": "D8-GH-MATHS-0119", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "overflow check removed", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfEClosedForms"}

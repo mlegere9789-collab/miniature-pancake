@@ -1,0 +1,390 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq24Flow.cpp:494-511"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp"
+ ],
+ "commit": "28ca5fec86c7fff485c3dfb0b6485ef49d7412d8",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq24FlowSurfaceNormalAtPointNearestFoot": {
+   "seconds": 0.03,
+   "checks_ok": 69,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 500,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "mutated": "      if (c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Surface.NormalAtPoint flat above [solved]: no error (Surface.NormalAtPoint needs a surface)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 500,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "mutated": "      if (!c.In(1).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error (Surface.NormalAtPoint needs a surface)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 501,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d q = c.Pt(1);",
+   "mutated": "      const Point3d q = c.Pt(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 501,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d q = c.Pt(1);",
+   "mutated": "      const Point3d q = c.Pt(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 502,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!FinitePt(q)) { c.Fail(\"The point must be finite\"); return; }",
+   "mutated": "      if (FinitePt(q)) { c.Fail(\"The point must be finite\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error (The point must be finite)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 503,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const ON_NurbsSurface& ns = c.In(0).surface->raw();",
+   "mutated": "      const ON_NurbsSurface& ns = c.In(1).surface->raw();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 504,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::Point2d uv = c.In(0).surface->ClosestPointParameter(q);",
+   "mutated": "      const kernel::Point2d uv = c.In(1).surface->ClosestPointParameter(q);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 507,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(n));",
+   "mutated": "      c.Out(1, Value::Vector(n));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error ()",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 507,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(n));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error ()",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 508,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "mutated": "      c.Out(2, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 508,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 105.5,
+  "per_mutant_wall": 9.6,
+  "per_mutant_worker_mean": 17.7,
+  "build_mean": 17.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 500,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "mutated": "      if (c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "build_seconds": 17.76,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Surface.NormalAtPoint flat above [solved]: no error (Surface.NormalAtPoint needs a surface)",
+   "test_seconds": 0.03,
+   "seconds": 17.89
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 500,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "mutated": "      if (!c.In(1).surface) { c.Fail(\"Surface.NormalAtPoint needs a surface\"); return; }",
+   "build_seconds": 21.69,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error (Surface.NormalAtPoint needs a surface)",
+   "test_seconds": 0.02,
+   "seconds": 21.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 501,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const Point3d q = c.Pt(1);",
+   "mutated": "      const Point3d q = c.Pt(0);",
+   "build_seconds": 15.98,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "test_seconds": 0.09,
+   "seconds": 16.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 501,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const Point3d q = c.Pt(1);",
+   "mutated": "      const Point3d q = c.Pt(-1);",
+   "build_seconds": 22.34,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "test_seconds": 0.05,
+   "seconds": 22.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 502,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!FinitePt(q)) { c.Fail(\"The point must be finite\"); return; }",
+   "mutated": "      if (FinitePt(q)) { c.Fail(\"The point must be finite\"); return; }",
+   "build_seconds": 14.78,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error (The point must be finite)",
+   "test_seconds": 0.02,
+   "seconds": 14.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 503,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const ON_NurbsSurface& ns = c.In(0).surface->raw();",
+   "mutated": "      const ON_NurbsSurface& ns = c.In(1).surface->raw();",
+   "build_seconds": 16.56,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 16.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 504,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const kernel::Point2d uv = c.In(0).surface->ClosestPointParameter(q);",
+   "mutated": "      const kernel::Point2d uv = c.In(1).surface->ClosestPointParameter(q);",
+   "build_seconds": 18.29,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 18.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 507,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Vector(n));",
+   "mutated": "      c.Out(1, Value::Vector(n));",
+   "build_seconds": 15.06,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error ()",
+   "test_seconds": 0.08,
+   "seconds": 15.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 507,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Vector(n));",
+   "mutated": "      ;",
+   "build_seconds": 17.34,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: no error ()",
+   "test_seconds": 0.03,
+   "seconds": 17.42
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 508,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      c.Out(1, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "mutated": "      c.Out(2, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "build_seconds": 16.65,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "test_seconds": 0.03,
+   "seconds": 16.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 508,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#13}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(1, Value::Point(ns.PointAt(uv.x, uv.y)));",
+   "mutated": "      ;",
+   "build_seconds": 16.8,
+   "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Surface.NormalAtPoint flat above [solved]: the closest point is (3, 2, 0) (got 0, 0, 0)",
+   "test_seconds": 0.05,
+   "seconds": 16.88
+  }
+ ]
+}

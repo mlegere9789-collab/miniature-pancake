@@ -1,0 +1,10 @@
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "base 2", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "negated exponent", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "overflow accepted", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "NaN accepted", "result": "survived", "killed_by": null}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "no underflow warning", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "warning for denormals too", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "result scaled", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "palette tab Operators", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "exponent scaled", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
+{"row": "D8-GH-MATHS-0145", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default exponent 1", "result": "killed", "killed_by": "extra::Sq24FlowPowerOfTenClosedForms"}
