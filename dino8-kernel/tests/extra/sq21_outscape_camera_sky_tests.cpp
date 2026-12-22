@@ -112,6 +112,7 @@ D8_EXTRA_TEST(Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit) {
   os::DofSettings off = inf;
   off.enabled = false;
   Chk(os::DofBlurDiameter(off, 3000.0) == 0.0, "off still gives no blur with the focus at infinity");
+  Chk(std::isnan(os::DofBlurDiameter(inf, 50.0)) && std::isnan(os::DofBlurDiameter(inf, 10.0)) && !std::isnan(os::DofBlurDiameter(inf, 50.5)), "at infinity focus an object at or inside the focal length still has no image distance: NaN");
 }
 
 // ---- D8-ENSCAPE-CAMERA-0020 ------------------------------------------------------------------------------------------------
