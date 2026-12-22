@@ -233,8 +233,7 @@ std::vector<std::string> HatchLibrary::Names() {
 
 namespace {
 
-// Safety caps on the dash walk along one run (a pattern scaled so small that a run would hold millions of dashes): the dashes before the boundary, and in all.
-constexpr size_t kMaxLeadDashSteps = 200000;
+// Safety cap on the dash walk along one run (a pattern scaled so small that a run would hold millions of dashes).
 constexpr size_t kMaxDashSteps = 400000;
 
 // Clips one infinite family of parallel lines (in the pattern's own,
@@ -309,16 +308,7 @@ void ClipFamily(const HatchFamily& fam, const std::vector<Loop>& loops, const ON
           // hatches next to each other line up. Start at the beginning of the dash period that contains s0 and walk forward.
           double pos = along_shift + std::floor((s0 - along_shift) / period) * period;
           size_t di = 0;
-          // Walk forward through the dashes before the boundary (they are clipped away or cut at s0).
-          while (pos < s0) {
-            const double len = std::fabs(fam.dashes[di % fam.dashes.size()]) * scale;
-            const bool draw = fam.dashes[di % fam.dashes.size()] > 0;
-            const double a = std::max(pos, s0), b = std::min(pos + len, s1);
-            if (draw && b > a + 1e-9) runs.push_back({a, b});
-            pos += len;
-            ++di;
-            if (di > kMaxLeadDashSteps) break;
-          }
+          // Walk forward from the start of that period: the dashes before the boundary are clipped away or cut at s0 by the same rule as the others.
           while (pos < s1 && di < kMaxDashSteps) {
             const double len = std::fabs(fam.dashes[di % fam.dashes.size()]) * scale;
             const bool draw = fam.dashes[di % fam.dashes.size()] > 0;
@@ -363,7 +353,10 @@ std::vector<kernel::NurbsCurve> HatchPatternCurves(const HatchPattern& pattern, 
 std::vector<double> HatchPatternPreview(const HatchPattern& pattern, double size, double scale, double rotation,
                                         size_t max_segments) {
   const ON_Plane plane(ON_origin, ON_xaxis, ON_yaxis);
-  Loop square = {kernel::Point3d(0, 0, 0), kernel::Point3d(size, 0, 0), kernel::Point3d(size, size, 0), kernel::Point3d(0, size, 0)};
+  const double xs[4] = {0, size, size, 0}, ys[4] = {0, 0, size, size};
+  const double kPlaneZ = 0;
+  Loop square;
+  for (int i = 0; i < 4; ++i) square.push_back(kernel::Point3d(xs[i], ys[i], kPlaneZ));
   const kernel::Point3d kOrigin(0, 0, 0);
   std::vector<double> segs;
   for (const HatchFamily& fam : pattern.families) {
