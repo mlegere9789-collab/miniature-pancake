@@ -204,4 +204,32 @@ D8_EXTRA_TEST(Sq21PipePressureLossReportPerPathWithFittingBreakdown) {
   const PressureLossReport r4 = BuildPressureLossReport(sec, hot);
   d8test::Check(r4.ok && CheckReport(sec, hot, r4, {{0, 2}, {0, 1, 3}, {4}}, 1) == 0 && r4.paths[1].total != rep.paths[1].total, "hot water: another density and viscosity give another report, equal to the reference");
   d8test::Check(!BuildPressureLossReport(sec, bim3::Fluid{-1.0, 1e-3}).ok, "a negative density is refused");
+  // refusals, one defect each, on a two-section pipe
+  const std::vector<LossSection> ok2 = {Round(-1, 0.004, 0.08, 25, 1.5, rough), Round(0, 0.0025, 0.065, 12, 2.0, rough)};
+  d8test::Check(BuildPressureLossReport(ok2, water).ok, "two sections: valid");
+  std::vector<LossSection> bad = ok2;
+  bad[1].parent = 1;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a pipe section upstream of itself: refused");
+  bad = ok2; bad[1].parent = 2;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a pipe section upstream of a later one: refused");
+  bad = ok2; bad[1].parent = -2;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a parent below -1: refused");
+  bad = ok2; bad[1].parent = -1;
+  d8test::Check(BuildPressureLossReport(bad, water).ok && BuildPressureLossReport(bad, water).paths.size() == 2, "a second first section (parent -1) is a second system with its own path");
+  bad = ok2; bad[1].flow = 0;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "no flow: refused");
+  bad = ok2; bad[1].length = -1;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a negative length: refused");
+  bad = ok2; bad[1].roughness = -1e-6;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a negative roughness: refused");
+  bad = ok2; bad[1].sum_k = -0.1;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a negative loss coefficient: refused");
+  bad = ok2; bad[1].sum_k = 0.0; bad[1].roughness = 0.0; bad[1].length = 0.0;
+  d8test::Check(BuildPressureLossReport(bad, water).ok && BuildPressureLossReport(bad, water).sections[1].total == 0.0, "no fittings, a smooth pipe of no length: valid, no loss");
+  bad = ok2; bad[1].diameter = 0;
+  d8test::Check(!BuildPressureLossReport(bad, water).ok, "a pipe without diameter: refused");
+  bim3::Fluid f1 = water; f1.mu = 0;
+  bim3::Fluid f0 = water; f0.rho = 0;
+  d8test::Check(!BuildPressureLossReport(ok2, f0).ok && !BuildPressureLossReport(ok2, f1).ok && !BuildPressureLossReport({}, water).ok, "no density, no viscosity, no sections: refused");
+  d8test::Check(BuildPressureLossReport(ok2, water).ok && BuildPressureLossReport(ok2, water).critical == 0 && BuildPressureLossReport(ok2, water).paths.size() == 1 && BuildPressureLossReport(ok2, water).paths[0].sections == std::vector<int>({0, 1}), "the valid two-section pipe: one path through both sections");
 }

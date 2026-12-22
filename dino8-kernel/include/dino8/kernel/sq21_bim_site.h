@@ -38,9 +38,9 @@ inline FlipResult FlipEdge(const std::vector<TerrainPt>& pts, const Tri3& t0, co
   if (t0.a < 0 || t0.a >= n || t0.b < 0 || t0.b >= n || t0.c < 0 || t0.c >= n) return r;
   if (t1.a < 0 || t1.a >= n || t1.b < 0 || t1.b >= n || t1.c < 0 || t1.c >= n) return r;
   const int v0[3] = {t0.a, t0.b, t0.c};
-  if (!(Cross2(pts[t0.a], pts[t0.b], pts[t0.c]) > 0) || !(Cross2(pts[t1.a], pts[t1.b], pts[t1.c]) > 0)) return r;
+  if (!(Cross2(pts.at(t0.a), pts.at(t0.b), pts.at(t0.c)) > 0) || !(Cross2(pts.at(t1.a), pts.at(t1.b), pts.at(t1.c)) > 0)) return r;
   // the vertices of t0 that t1 also has (the shared edge) and the one it has not
-  int shared[3], nshared = 0, only0 = 0;
+  int shared[3] = {-1, -1, -1}, nshared = 0, only0 = 0;
   for (int i = 0; i < 3; ++i) {
     if (v0[i] == t1.a || v0[i] == t1.b || v0[i] == t1.c) shared[nshared++] = v0[i];
     else only0 = v0[i];
@@ -49,11 +49,11 @@ inline FlipResult FlipEdge(const std::vector<TerrainPt>& pts, const Tri3& t0, co
   const int only1 = (t1.a != shared[0] && t1.a != shared[1]) ? t1.a : (t1.b != shared[0] && t1.b != shared[1]) ? t1.b : t1.c;
   // The shared vertex on the right of only0 -> only1 comes first in the new counter-clockwise triangles. If the quadrilateral is not
   // strictly convex one of the new triangles is clockwise or has no area, which is what the last test finds.
-  const bool first_is_left = Cross2(pts[only0], pts[only1], pts[shared[0]]) > 0;
+  const bool first_is_left = Cross2(pts.at(only0), pts.at(only1), pts.at(shared[0])) > 0;
   const int right = first_is_left ? shared[1] : shared[0], left = first_is_left ? shared[0] : shared[1];
   r.first = {only0, right, only1};
   r.second = {only0, only1, left};
-  r.ok = Cross2(pts[r.first.a], pts[r.first.b], pts[r.first.c]) > 0 && Cross2(pts[r.second.a], pts[r.second.b], pts[r.second.c]) > 0;
+  r.ok = Cross2(pts.at(r.first.a), pts.at(r.first.b), pts.at(r.first.c)) > 0 && Cross2(pts.at(r.second.a), pts.at(r.second.b), pts.at(r.second.c)) > 0;
   return r;
 }
 
@@ -195,7 +195,7 @@ class StoryStack {
     if (i < 0 || !(height > 0)) return false;
     const double delta = height - stories_[static_cast<size_t>(i)].height;
     stories_[static_cast<size_t>(i)].height = height;
-    for (size_t k = static_cast<size_t>(i) + 1; k < stories_.size(); ++k) stories_[k].elevation += delta;
+    for (size_t k = static_cast<size_t>(i) + 1; k < stories_.size(); ++k) stories_.at(k).elevation += delta;
     return true;
   }
   bool SetElevation(const std::string& name, double elevation) {

@@ -115,12 +115,17 @@ D8_EXTRA_TEST(Sq21FlipEdgeSwapsTheSharedDiagonal) {
           if (!(turn(0, 1, 2) > 0 && turn(0, 2, 3) > 0)) continue;
           ++quads;
           const bool strictly_convex = turn(0, 1, 2) > 0 && turn(1, 2, 3) > 0 && turn(2, 3, 0) > 0 && turn(3, 0, 1) > 0;
-          const FlipResult fr = FlipEdge(g4, {0, 1, 2}, {0, 2, 3});
-          if (fr.ok != strictly_convex) { ++wrong; continue; }
-          if (!fr.ok) continue;
-          ++convex;
-          const bool sets = (Key(fr.first) == std::set<int>({1, 2, 3}) && Key(fr.second) == std::set<int>({0, 1, 3})) || (Key(fr.first) == std::set<int>({0, 1, 3}) && Key(fr.second) == std::set<int>({1, 2, 3}));
-          if (!sets || Area(g4, fr.first) <= 0 || Area(g4, fr.second) <= 0) ++wrong;
+          // every cyclic rotation of the vertex order of each triangle describes the same triangle
+          const Tri3 rot0[3] = {{0, 1, 2}, {1, 2, 0}, {2, 0, 1}}, rot1[3] = {{0, 2, 3}, {2, 3, 0}, {3, 0, 2}};
+          for (int q0 = 0; q0 < 3; ++q0)
+            for (int q1 = 0; q1 < 3; ++q1) {
+              const FlipResult fr = FlipEdge(g4, rot0[q0], rot1[q1]);
+              if (fr.ok != strictly_convex) { ++wrong; continue; }
+              if (!fr.ok) continue;
+              ++convex;
+              const bool sets = (Key(fr.first) == std::set<int>({1, 2, 3}) && Key(fr.second) == std::set<int>({0, 1, 3})) || (Key(fr.first) == std::set<int>({0, 1, 3}) && Key(fr.second) == std::set<int>({1, 2, 3}));
+              if (!sets || Area(g4, fr.first) <= 0 || Area(g4, fr.second) <= 0) ++wrong;
+            }
         }
   d8test::Check(quads > 5000 && convex > 1000 && wrong == 0, "every counter-clockwise split quadrilateral on a 4 x 4 grid: the flip exists exactly for strictly convex ones and gives (b,c,d), (a,b,d)");
   d8test::Check(bad == 0, "400 convex quadrilaterals: the diagonal 1-3 results, areas are kept, a second flip returns to the diagonal 0-2");
@@ -307,6 +312,29 @@ D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   dv.kind = EdgeSnapKind::Divisions; dv.value = 4;
   d8test::Check(EdgeSnapPoints(a, a, hz).empty() && EdgeSnapPoints(a, a, dv).empty() && EdgeSnapPoints(a, a, d).empty(), "an edge of no length: none for halves, divisions and distances");
 
+  // an edge that does not start at the origin: (1,2,3)-(4,6,15), direction (3,4,12), length 13
+  const SnapPt sa{1, 2, 3}, sb{4, 6, 15};
+  EdgeSnapRule so;
+  so.kind = EdgeSnapKind::Halves;
+  std::vector<SnapPt> sp = EdgeSnapPoints(sa, sb, so);
+  d8test::Check(sp.size() == 1 && Near(sp[0].x, 2.5) && Near(sp[0].y, 4.0) && Near(sp[0].z, 9.0), "edge (1,2,3)-(4,6,15): the midpoint is (2.5, 4, 9)");
+  so.kind = EdgeSnapKind::Divisions; so.value = 13;
+  sp = EdgeSnapPoints(sa, sb, so);
+  d8test::Check(sp.size() == 12 && Near(sp[0].x, 1.0 + 3.0 / 13.0) && Near(sp[0].y, 2.0 + 4.0 / 13.0) && Near(sp[0].z, 3.0 + 12.0 / 13.0) && Near(sp[11].x, 1.0 + 36.0 / 13.0) && Near(sp[11].y, 2.0 + 48.0 / 13.0) && Near(sp[11].z, 3.0 + 144.0 / 13.0), "13 divisions of the shifted edge: first (1 + 3/13, 2 + 4/13, 3 + 12/13), last 12/13 of the way");
+  so.kind = EdgeSnapKind::Distance; so.value = 6.5; so.from = EdgeRef::End;
+  sp = EdgeSnapPoints(sa, sb, so);
+  d8test::Check(sp.size() == 1 && Near(sp[0].x, 2.5) && Near(sp[0].y, 4.0) && Near(sp[0].z, 9.0), "6.5 from the end of the shifted edge is the midpoint");
+  // short edges: length 1 and length 0.5
+  const SnapPt ua{0, 0, 0}, ub{1, 0, 0}, uc{0.5, 0, 0};
+  EdgeSnapRule us;
+  us.kind = EdgeSnapKind::Halves;
+  d8test::Check(EdgeSnapPoints(ua, ub, us).size() == 1 && Near(EdgeSnapPoints(ua, ub, us)[0].x, 0.5) && EdgeSnapPoints(ua, uc, us).size() == 1 && Near(EdgeSnapPoints(ua, uc, us)[0].x, 0.25), "edges of length 1 and 0.5 have a midpoint: 0.5 and 0.25");
+  us.kind = EdgeSnapKind::Distance; us.value = 0.25; us.from = EdgeRef::Start;
+  d8test::Check(EdgeSnapPoints(ua, ub, us).size() == 3 && Near(EdgeSnapPoints(ua, ub, us)[1].x, 0.5), "0.25 from the start of a 1 m edge: 0.25 0.5 0.75");
+  EdgeSnapRule u99;
+  u99.kind = EdgeSnapKind::Percentage; u99.value = 99; u99.from = EdgeRef::Start;
+  d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, u99)), {9.9}, 1e-9), "99 percent from the start: 9.9");
+
   const SnapPt c{0, 0, 0}, e{3, 4, 12};
   EdgeSnapRule h;
   h.kind = EdgeSnapKind::Halves;
@@ -365,10 +393,12 @@ D8_EXTRA_TEST(Sq21StoryStackHeightShiftsAboveElevationMovesOne) {
   d8test::Check(s.SetElevation("Second", 3.0001) && s.SetElevation("Second", 9.1999), "just inside the neighbours is allowed");
   fresh(s);
   d8test::Check(s.Rename("Ground", "Level 0") && s.Index("Level 0") == 0 && s.Index("Ground") == -1 && NearVec(elev(s), {0.0, 3.0, 6.2, 9.2}), "renaming keeps the elevations");
+  d8test::Check(!s.Rename("Roof", "Level 0") && !s.Rename("Roof", "Second") && s.Index("Roof") == 3, "renaming Roof to the name of the first or the third story is refused");
   d8test::Check(!s.Rename("Level 0", "First") && !s.Rename("Level 0", "") && !s.Rename("Nowhere", "X") && s.Rename("Level 0", "Level 0"), "a name already used, an empty name, an unknown story are refused; the same name is fine");
   StoryStack t;
   d8test::Check(!t.Build({}, 0, {}) && !t.Build({"A", "B"}, 0, {3.0}) && !t.Build({"A", "A"}, 0, {3.0, 3.0}) && !t.Build({"", "B"}, 0, {3.0, 3.0}) && !t.Build({"A", "B"}, 0, {3.0, 0.0}), "empty, mismatched, duplicated or empty names, zero height: refused");
   d8test::Check(t.Build({"B1", "G"}, -3.5, {3.5, 3.0}) && NearVec(elev(t), {-3.5, 0.0}) && chained(t), "a stack starting below zero: -3.5 and 0.0");
+  d8test::Check(t.Build({"A", "B", "C"}, 0.0, {0.5, 0.75, 1.0}) && NearVec(elev(t), {0.0, 0.5, 1.25}) && t.SetHeight("A", 0.25) && NearVec(elev(t), {0.0, 0.25, 1.0}), "heights below 1 are fine: 0.5 0.75 1.0, then A to 0.25 moves B and C down by 0.25");
 }
 
 // D8-REVIT-PARAM-0034: the instance Mark numbers each placed element within its category, increasing by one per placement, and the program

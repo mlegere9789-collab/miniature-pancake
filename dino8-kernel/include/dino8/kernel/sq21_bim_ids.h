@@ -19,7 +19,7 @@ inline std::string IncrementLastNumber(const std::string& id) {
   if (end == 0) return id;  // no digit
   std::string out = id;
   size_t i = end;
-  while (i > 0 && out[i - 1] >= '0' && out[i - 1] <= '9') {
+  while (i > 0 && out.at(i - 1) >= '0' && out.at(i - 1) <= '9') {
     --i;
     if (out[i] == '9') out[i] = '0';
     else {
