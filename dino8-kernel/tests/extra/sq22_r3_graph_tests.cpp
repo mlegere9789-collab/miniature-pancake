@@ -100,4 +100,48 @@ D8_EXTRA_TEST(Sq22R3MuteLinkMarksTheGraphModifiedOnlyWhenItChangesSomething) {
   Chk(g.SetLinkMuted(pid, 0, false, err) && g.Modified() && g.Revision() > r1, "unmuting marks the graph modified again");
 }
 
+
+// Undo and redo around the editor operations of the node-graph rows (NODE-0059, NODE-0124, NODE-0130): "one undo step restores the document".
+// Fixture: slider A (id 1), Negate D (id 2), Addition B (id 3) with A -> B.A. Deleting D leaves the ids 1 and 3 (a gap). Then muting A -> B:
+//  - one undo step brings back exactly the document before the mute: the same saved text, the nodes still numbered 1 and 3 (no renumbering: the wire is still A(1) -> B(3)) and the link active;
+//  - one redo step brings back the muted document (saved text equal to the one after the mute); a second redo has nothing to redo;
+//  - after an undo, a NEW edit (the mute again) drops the redo steps: nothing is left to redo;
+//  - undo with nothing to undo (a fresh graph, or all steps taken back) is refused and changes nothing; redo with nothing to redo likewise.
+D8_EXTRA_TEST(Sq22R3UndoAndRedoKeepIdsAndDropRedoStepsOnANewEdit) {
+  Graph e;
+  Chk(!e.Undo() && !e.Redo() && !e.CanUndo() && !e.CanRedo(), "a fresh graph has nothing to undo and nothing to redo");
+  Graph g;
+  Node* a = AddNode22(g, "Number Slider", 0, 0);
+  a->slider_value = 3.5;
+  Node* d = AddNode22(g, "Negate", 100, 0);
+  Node* b = AddNode22(g, "Addition", 200, 0);
+  const NodeId aid = a->id, did = d->id, bid = b->id;
+  Chk(aid == 1 && did == 2 && bid == 3, "the nodes are numbered 1, 2, 3");
+  Chk(g.Connect(aid, 0, bid, 0), "A -> B.A is linked");
+  std::string err;
+  Chk(g.DeleteReconnect(did, err) && g.Find(did) == nullptr, "Negate is deleted: the ids 1 and 3 remain");
+  const std::string before_mute = g.ToJson();
+  Chk(g.SetLinkMuted(bid, 0, true, err), "the link is muted");
+  const std::string after_mute = g.ToJson();
+  Chk(after_mute != before_mute, "the mute changes the saved text");
+  Chk(g.CanUndo() && !g.CanRedo(), "an undo step is there, no redo step yet");
+  Chk(g.Undo(), "one undo step");
+  Chk(g.ToJson() == before_mute, "undo brings back exactly the document before the mute");
+  Chk(g.Find(aid) != nullptr && g.Find(bid) != nullptr && g.Find(did) == nullptr && g.Find(2) == nullptr, "the nodes keep their numbers 1 and 3 (nothing is renumbered)");
+  const Wire* w = g.WireInto(bid, 0);
+  Chk(w && w->from == aid && !w->muted, "the link A -> B.A is active again");
+  Chk(g.CanRedo(), "one redo step is there");
+  Chk(g.Redo(), "one redo step");
+  Chk(g.ToJson() == after_mute, "redo brings back the muted document");
+  Chk(!g.CanRedo() && !g.Redo(), "a second redo has nothing to redo");
+  Chk(g.Undo() && g.ToJson() == before_mute && g.CanRedo(), "undo again: the document before the mute, a redo step available");
+  Chk(g.SetLinkMuted(bid, 0, true, err), "a new edit (the mute again)");
+  Chk(!g.CanRedo() && !g.Redo(), "a new edit drops the redo steps");
+  Chk(g.ToJson() == after_mute, "the document is the muted one");
+  // all undo steps taken back: the next undo is refused and changes nothing
+  while (g.CanUndo()) Chk(g.Undo(), "an undo step");
+  const std::string first = g.ToJson();
+  Chk(!g.Undo() && g.ToJson() == first, "undo with nothing to undo is refused and changes nothing");
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
