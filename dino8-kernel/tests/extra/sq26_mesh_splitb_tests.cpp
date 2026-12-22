@@ -81,6 +81,12 @@ FaceMesh Jitter(const FaceMesh& in, double amount, Lcg* rng) {
   return out;
 }
 
+FaceMesh Shifted(const FaceMesh& in, double dx, double dy, double dz) {
+  FaceMesh out = in;
+  for (Point3d& v : out.vertices) v = Point3d(v.x + dx, v.y + dy, v.z + dz);
+  return out;
+}
+
 // Rotation by 0.7 rad about the axis (1,2,3)/sqrt14 (or its transpose, the way back): a plane whose normal has all three components.
 FaceMesh RotateTilted(const FaceMesh& in, bool back) {
   const double ka = 1.0 / std::sqrt(14.0), kb = 2.0 / std::sqrt(14.0), kc = 3.0 / std::sqrt(14.0), cs = std::cos(0.7), sn = std::sin(0.7);
@@ -408,6 +414,17 @@ D8_EXTRA_TEST(Sq26MeshOffsetOpeningsFollowTheRequestedDistanceAndSineScalesFollo
       bool same = pent_flat.vertices.size() == pent_tilt.vertices.size() && pent_flat.faces == pent_tilt.faces;
       for (size_t i = 0; same && i < pent_flat.vertices.size(); ++i) same = NearPt(pent_tilt.vertices[i], pent_flat.vertices[i].x, pent_flat.vertices[i].y, pent_flat.vertices[i].z, 1e-11);
       d8test::Check(same, "the regular pentagon framed in a tilted plane gives the flat result after rotating back");
+      // the window opener on the same tilted pentagon and rhombus: the opening about the corner mean in a tilted plane equals the flat opening rotated
+      for (const double sc : {0.4, 0.75}) {
+        const FaceMesh wp_flat = WindowFaces(m, {sc}, true);
+        const FaceMesh wp_tilt = RotateTilted(Shifted(WindowFaces(Shifted(RotateTilted(m, false), 2, -1, 3), {sc}, true), -2, 1, -3), true);
+        const FaceMesh wr_flat = WindowFaces(r, {sc}, true);
+        const FaceMesh wr_tilt = RotateTilted(Shifted(WindowFaces(Shifted(RotateTilted(r, false), 2, -1, 3), {sc}, true), -2, 1, -3), true);
+        bool ok = wp_flat.vertices.size() == wp_tilt.vertices.size() && wr_flat.vertices.size() == wr_tilt.vertices.size();
+        for (size_t i = 0; ok && i < wp_flat.vertices.size(); ++i) ok = NearPt(wp_tilt.vertices[i], wp_flat.vertices[i].x, wp_flat.vertices[i].y, wp_flat.vertices[i].z, 1e-11);
+        for (size_t i = 0; ok && i < wr_flat.vertices.size(); ++i) ok = NearPt(wr_tilt.vertices[i], wr_flat.vertices[i].x, wr_flat.vertices[i].y, wr_flat.vertices[i].z, 1e-11);
+        d8test::Check(ok && Near(Shoelace(wp_flat, wp_flat.faces[5]), sc * sc * Shoelace(m, m.faces[0]), 1e-11), "windows of scale 0.4 and 0.75 on the pentagon and the rhombus in a tilted plane away from the origin (moved by (2,-1,3)) equal the flat result after moving and rotating back, area scale^2 x face");
+      }
       for (const double w : {0.2, 0.85}) {
         const FaceMesh flat = PictureFrame(r, {w}, true);
         const FaceMesh tilt = RotateTilted(PictureFrame(RotateTilted(r, false), {w}, true), true);
