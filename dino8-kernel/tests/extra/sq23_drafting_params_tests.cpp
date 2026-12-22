@@ -43,6 +43,7 @@ D8_EXTRA_TEST(Sq23FormulaOperatorsFunctionsAndPrecedence) {
   // Refusals: division by zero, a negative square root, an unknown name, an unknown function, a function without brackets, bad syntax, empty.
   d8test::Check(Refused("1/0") && Refused("5/(2-2)") && Refused("sqrt(-1)") && Refused("0^-1") && Refused("(-8)^0.5"), "division by 0, sqrt of a negative, 0^-1 and (-8)^0.5 are refused");
   d8test::Check(Refused("foo+1") && Refused("sin(1)") && Refused("sqrt") && Refused("sqrt 4") && Refused("min(1)") && Refused("pow(2)"), "an unknown name or function, sqrt without brackets and min(1) are refused");
+  d8test::Check(Refused("6/") && Refused("6*") && Refused("6/*2") && Refused("6/ ") && Refused("2^") && Refused("-") && Refused("2*(3+)"), "a missing divisor, factor, exponent or operand is refused");
   d8test::Check(Refused("") && Refused("   ") && Refused("2+") && Refused("(2") && Refused("2)") && Refused("2 3") && Refused("*3") && Refused("2**3") && Refused("2+*3") && Refused("1,2") && Refused("3 $ 4"), "empty text, a missing operand, a bracket missing, two numbers in a row, a stray operator are refused");
   d8test::Check(Refused("1e999") && Refused("10^400"), "a result that is not a finite number is refused");
   // References: with a table of values, names in any case.
@@ -67,6 +68,7 @@ D8_EXTRA_TEST(Sq23ParametersReferToEachOtherAndUpdate) {
   d8test::Check(t.Set("d1", "Length/2", ParamKind::Dimensional) && t.Value("d1", x) && Near(x, 5), "d1 = Length / 2 = 5");
   d8test::Check(t.Set("Length", "20") && t.Value("d1", x) && Near(x, 10) && t.Value("Area", x) && Near(x, 180) && t.Value("Radius", x) && Near(x, std::sqrt(180 / 3.141592653589793), 1e-12), "Length 20 updates d1 = 10, Area = 180 and the Radius through both");
   // Names are not case sensitive: a formula written with LENGTH finds length; setting 'WIDTH' changes the same parameter.
+  d8test::Check(!t.Value("Nothing", x) && !t.Has("Nothing") && !t.Has("") && !t.Value("", x), "a parameter that does not exist has no value");
   d8test::Check(t.Has("LENGTH") && t.Has("area") && t.Set("WIDTH", "1") && t.Size() == 5 && t.Value("area", x) && Near(x, 20), "names in any case are the same parameters: Width 1 gives Area 20");
   // The manager lists every parameter in creation order with its formula as written, its value and its kind.
   const std::vector<ParamRow> rows = t.Rows();
