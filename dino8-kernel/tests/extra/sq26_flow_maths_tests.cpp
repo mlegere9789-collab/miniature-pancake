@@ -104,6 +104,12 @@ D8_EXTRA_TEST(Sq26FlowMapRangeModes) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, std::string("Map Range refuses ") + b.name);
     }
+    for (int port : {0, 1, 4, 5, 6}) {  // text where a number is needed
+      Rig r("Map Range");
+      r.FeedList(port, {T("abc")});
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "Map Range refuses text on input " + std::to_string(port));
+    }
   }
 }
 
@@ -141,6 +147,26 @@ D8_EXTRA_TEST(Sq26FlowMixBlendsNumbersVectorsColours) {
     d.Set(2, N(20));
     d.Solve();
     Chk(d.node->error.empty() && Near(d.Num(0), 15, 1e-12), "Mix: the default factor is 0.5");
+  }
+  {  // the defaults of the two clamps: Clamp Factor on, Clamp Result off
+    Rig f("Mix");
+    f.Set(0, N(1.5));
+    f.Set(1, N(10));
+    f.Set(2, N(20));
+    f.Solve();
+    Chk(f.node->error.empty() && Near(f.Num(0), 20.0, 1e-12), "Mix: Clamp Factor is on by default (factor 1.5 gives B)");
+    Rig c("Mix");
+    c.Set(0, N(1));
+    c.Set(1, Value::ColourV(Colour{0.75f, 0.5f, 0.25f, 1.f}));
+    c.Set(2, Value::ColourV(Colour{0.5f, 0.25f, 0.5f, 0.5f}));
+    c.Set(3, I(5));
+    c.Solve();
+    Chk(c.node->error.empty() && Near(c.Item(0).colour.r, 1.25, 1e-6), "Mix: Clamp Result is off by default (Add gives 1.25)");
+  }
+  {  // Overlay with a second pair, A = (0.25, 0.75, 0.5) and B = (0.75, 0.25, 0.25): 2ab = 0.375; 1 - 2 (1-a)(1-b) = 1 - 2 (0.25)(0.75) = 0.625; a = 0.5 is not below 0.5: 1 - 2 (0.5)(0.75) = 0.25
+    auto r = make({1}, Value::ColourV(Colour{0.25f, 0.75f, 0.5f, 1.f}), Value::ColourV(Colour{0.75f, 0.25f, 0.25f, 1.f}), 9, true, false);
+    r->Solve();
+    Chk(Near(r->Item(0).colour.r, 0.375, 1e-6) && Near(r->Item(0).colour.g, 0.625, 1e-6) && Near(r->Item(0).colour.b, 0.25, 1e-6), "Mix colour Overlay: the test is on the A channel, (0.375, 0.625, 0.25)");
   }
   {  // vectors
     auto r = make({0.25}, V(1, 2, 3), V(5, -6, 7), 0, true, false);
@@ -201,6 +227,18 @@ D8_EXTRA_TEST(Sq26FlowMixBlendsNumbersVectorsColours) {
     bad.push_back({"number and vector", make({0.5}, N(1), V(1, 2, 3), 0, true, false)});
     bad.push_back({"text", make({0.5}, T("a"), T("b"), 0, true, false)});
     bad.push_back({"NaN factor", make({std::nan("")}, N(1), N(2), 0, true, false)});
+    {
+      auto t = std::make_unique<Rig>("Mix");
+      t->FeedList(0, {T("x")});
+      t->FeedList(1, {N(1)});
+      t->FeedList(2, {N(2)});
+      bad.push_back({"text for the factor", std::move(t)});
+      auto m = std::make_unique<Rig>("Mix");
+      m->FeedList(1, {N(1)});
+      m->FeedList(2, {N(2)});
+      m->FeedList(3, {T("x")});
+      bad.push_back({"text for the mode", std::move(m)});
+    }
     for (Bad& b : bad) {
       b.r->Solve();
       Chk(!b.r->node->error.empty() && b.r->Out(0).ItemCount() == 0, std::string("Mix refuses ") + b.name);
@@ -297,6 +335,12 @@ D8_EXTRA_TEST(Sq26FlowVectorMathOperations) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, std::string("Vector Math refuses ") + b.name);
     }
+    for (int port : {0, 1, 2, 3, 4}) {  // text where a number or a vector is needed
+      Rig r("Vector Math");
+      r.FeedList(port, {T("abc")});
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, "Vector Math refuses text on input " + std::to_string(port));
+    }
   }
 }
 
@@ -341,6 +385,12 @@ D8_EXTRA_TEST(Sq26FlowSimilarityByPercentage) {
       r.FeedNums(0, {b[0]}); r.FeedNums(1, {b[1]}); r.FeedNums(2, {b[2]});
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, "Similarity refuses a negative threshold and non-finite inputs");
+    }
+    for (int port : {0, 1, 2}) {
+      Rig r("Similarity");
+      r.FeedList(port, {T("abc")});
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "Similarity refuses text on input " + std::to_string(port));
     }
   }
 }
@@ -387,6 +437,12 @@ D8_EXTRA_TEST(Sq26FlowLargerThanWithTolerance) {
       r.FeedNums(0, {b[0]}); r.FeedNums(1, {b[1]}); r.FeedNums(2, {b[2]});
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, "Larger Than refuses a negative tolerance and non-finite inputs");
+    }
+    for (int port : {0, 1, 2}) {
+      Rig r("Larger Than");
+      r.FeedList(port, {T("abc")});
+      r.Solve();
+      Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "Larger Than refuses text on input " + std::to_string(port));
     }
   }
 }

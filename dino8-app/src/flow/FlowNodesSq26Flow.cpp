@@ -24,6 +24,9 @@ bool FiniteVec(const Vector3d& v) { return std::isfinite(v.x) && std::isfinite(v
 bool FinitePt(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
 Vector3d CrossOf(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
 double DotOf(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+// A number input: false when the wired value is not a number (the caller flags the node).
+bool NumIn(const EvalContext& c, int i, double& out) { return c.In(i).AsNumber(out); }
+bool BoolIn(const EvalContext& c, int i, bool& out) { return c.In(i).AsBool(out); }
 
 // ---- Map Range ------------------------------------------------------------------------------------------------------------------------
 // t = (v - FromMin) / (FromMax - FromMin); Stepped keeps floor(t (n + 1)) / n, Smooth step 3 t^2 - 2 t^3 and Smoother step 6 t^5 - 15 t^4 + 10 t^3 of t clamped to 0..1.
@@ -122,11 +125,13 @@ void RegisterSq26FlowNodes() {
     d.outputs = {Out("Result", Kind::Number)};
     d.eval = [](EvalContext& c) {
       double v[5];
-      for (int i = 0; i < 5; ++i) { v[i] = c.Num(i); if (!std::isfinite(v[i])) { c.Fail("Every range value must be a finite number"); return; } }
-      const double steps = c.Num(5, 4), mode = c.Num(6, 0);
+      for (int i = 0; i < 5; ++i) { if (!NumIn(c, i, v[i]) || !std::isfinite(v[i])) { c.Fail("Every range value must be a finite number"); return; } }
+      double steps = 0, mode = 0;
+      bool clamp = true;
+      if (!NumIn(c, 5, steps) || !NumIn(c, 6, mode) || !BoolIn(c, 7, clamp)) { c.Fail("Steps and Mode must be numbers and Clamp a boolean"); return; }
       if (!std::isfinite(steps) || steps < 0 || steps != std::floor(steps) || steps > 1e9) { c.Fail("Steps must be a whole number of 0 or more"); return; }
       if (!(mode == 0 || mode == 1 || mode == 2 || mode == 3)) { c.Fail("Mode must be 0, 1, 2 or 3"); return; }
-      c.Out(0, Value::Number(MapRangeValue(v[0], v[1], v[2], v[3], v[4], static_cast<int>(mode), static_cast<int>(steps), c.Bool(7, true))));
+      c.Out(0, Value::Number(MapRangeValue(v[0], v[1], v[2], v[3], v[4], static_cast<int>(mode), static_cast<int>(steps), clamp)));
     };
     r.Add(d);
   }
@@ -143,11 +148,12 @@ void RegisterSq26FlowNodes() {
                 In("Clamp Factor", Kind::Boolean, Access::Item, Value::Boolean(true)), In("Clamp Result", Kind::Boolean, Access::Item, Value::Boolean(false))};
     d.outputs = {Out("Result", Kind::Any)};
     d.eval = [](EvalContext& c) {
-      double f = c.Num(0, 0.5);
-      if (!std::isfinite(f)) { c.Fail("Factor must be a finite number"); return; }
-      const double mode = c.Num(3, 0);
+      double f = 0, mode = 0;
+      bool clamp_factor = true, clamp = false;
+      if (!NumIn(c, 0, f) || !std::isfinite(f)) { c.Fail("Factor must be a finite number"); return; }
+      if (!NumIn(c, 3, mode) || !BoolIn(c, 4, clamp_factor) || !BoolIn(c, 5, clamp)) { c.Fail("Mode must be a number and the clamps booleans"); return; }
       if (!(mode >= 0 && mode <= 10 && mode == std::floor(mode))) { c.Fail("Mode must be a whole number from 0 to 10"); return; }
-      if (c.Bool(4, true)) f = std::clamp(f, 0.0, 1.0);
+      if (clamp_factor) f = std::clamp(f, 0.0, 1.0);
       const Value& a = c.In(1);
       const Value& b = c.In(2);
       if (a.kind != b.kind) { c.Fail("A and B must be of the same kind"); return; }
@@ -159,7 +165,6 @@ void RegisterSq26FlowNodes() {
         c.Out(0, Value::Vector(Vector3d(a.point.x * (1.0 - f) + b.point.x * f, a.point.y * (1.0 - f) + b.point.y * f, a.point.z * (1.0 - f) + b.point.z * f)));
       } else if (a.kind == Kind::Colour) {
         const int m = static_cast<int>(mode);
-        const bool clamp = c.Bool(5, false);
         const double ca[3] = {a.colour.r, a.colour.g, a.colour.b}, cb[3] = {b.colour.r, b.colour.g, b.colour.b};
         double o[3];
         for (int i = 0; i < 3; ++i) {
@@ -190,11 +195,12 @@ void RegisterSq26FlowNodes() {
                 In("Scale", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Vector", Kind::Vector), Out("Value", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      const double opd = c.Num(0, 0);
+      double opd = 0, sc = 1;
+      if (!NumIn(c, 0, opd)) { c.Fail("Operation must be a number"); return; }
       if (!(opd >= 0 && opd < kVectorMathOps && opd == std::floor(opd))) { c.Fail("Operation must be a whole number from 0 to 25"); return; }
       const int op = static_cast<int>(opd);
-      const Vector3d a = c.Vec(1, Vector3d(0, 0, 0)), b = c.Vec(2, Vector3d(0, 0, 0)), cc = c.Vec(3, Vector3d(0, 0, 0));
-      const double sc = c.Num(4, 1);
+      Vector3d a, b, cc;
+      if (!c.In(1).AsVector(a) || !c.In(2).AsVector(b) || !c.In(3).AsVector(cc) || !NumIn(c, 4, sc)) { c.Fail("A, B and C must be vectors and Scale a number"); return; }
       if (!FiniteVec(a) || !FiniteVec(b) || !FiniteVec(cc) || !std::isfinite(sc)) { c.Fail("Every input must be finite"); return; }
       auto per = [&](auto f) { return Vector3d(f(a.x, b.x, cc.x), f(a.y, b.y, cc.y), f(a.z, b.z, cc.z)); };
       Vector3d v(0, 0, 0);
@@ -249,8 +255,9 @@ void RegisterSq26FlowNodes() {
                 In("To", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0)))};
     d.outputs = {Out("Geometry", Kind::Any), Out("Angle", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      const Point3d centre = c.Pt(1);
-      Vector3d from = c.Vec(2, Vector3d(1, 0, 0)), to = c.Vec(3, Vector3d(0, 1, 0));
+      Point3d centre;
+      Vector3d from, to;
+      if (!c.In(1).AsPoint(centre) || !c.In(2).AsVector(from) || !c.In(3).AsVector(to)) { c.Fail("Center must be a point and From and To vectors"); return; }
       if (!FinitePt(centre) || !FiniteVec(from) || !FiniteVec(to)) { c.Fail("Center, From and To must be finite"); return; }
       if (!from.Unitize() || !to.Unitize()) { c.Fail("From and To must not be zero vectors"); return; }
       const double dot = std::clamp(DotOf(from, to), -1.0, 1.0);
@@ -296,7 +303,8 @@ void RegisterSq26FlowNodes() {
                 In("Stream 2", Kind::Any, Access::Tree, Value::Null(), true), In("Stream 3", Kind::Any, Access::Tree, Value::Null(), true)};
     d.outputs = {Out("Stream", Kind::Any)};
     d.eval = [](EvalContext& c) {
-      const double g = c.Num(0, 0);
+      double g = 0;
+      if (!NumIn(c, 0, g)) { c.Fail("Gate must be a number"); return; }
       if (!(g >= 0 && g <= 3 && g == std::floor(g))) { c.Fail("Gate must be a whole number from 0 to 3"); return; }
       const Tree* t = c.TreeIn(1 + static_cast<int>(g));
       if (!t) return;
@@ -319,7 +327,8 @@ void RegisterSq26FlowNodes() {
         if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail("Every item must be a finite point"); return; }
         pts.push_back(p);
       }
-      const double tol = c.Num(1, 1e-6);
+      double tol = 0;
+      if (!NumIn(c, 1, tol)) { c.Fail("Tolerance must be a number"); return; }
       if (pts.empty()) { c.Fail("Collinear needs at least one point"); return; }
       if (!std::isfinite(tol) || tol < 0) { c.Fail("Tolerance must be 0 or more"); return; }
       size_t ia = 0, ib = 0;
@@ -350,8 +359,8 @@ void RegisterSq26FlowNodes() {
     d.inputs = {In("A", Kind::Number, Access::Item, Value::Number(0)), In("B", Kind::Number, Access::Item, Value::Number(0)), In("Threshold", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Similar", Kind::Boolean), Out("Difference", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      const double a = c.Num(0), b = c.Num(1), t = c.Num(2, 1);
-      if (!std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail("A and B must be finite numbers and Threshold 0 or more"); return; }
+      double a = 0, b = 0, t = 0;
+      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail("A and B must be finite numbers and Threshold 0 or more"); return; }
       const double big = std::max(std::fabs(a), std::fabs(b));
       const double diff = big > 0 ? 100.0 * std::fabs(a - b) / big : 0.0;
       c.Out(0, Value::Boolean(diff <= t));
@@ -367,8 +376,8 @@ void RegisterSq26FlowNodes() {
     d.inputs = {In("A", Kind::Number, Access::Item, Value::Number(0)), In("B", Kind::Number, Access::Item, Value::Number(0)), In("Tolerance", Kind::Number, Access::Item, Value::Number(0))};
     d.outputs = {Out("Larger", Kind::Boolean), Out("Larger Or Equal", Kind::Boolean)};
     d.eval = [](EvalContext& c) {
-      const double a = c.Num(0), b = c.Num(1), t = c.Num(2, 0);
-      if (!std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail("A and B must be finite numbers and Tolerance 0 or more"); return; }
+      double a = 0, b = 0, t = 0;
+      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail("A and B must be finite numbers and Tolerance 0 or more"); return; }
       c.Out(0, Value::Boolean(a - b > t));
       c.Out(1, Value::Boolean(a - b >= -t));
     };
@@ -413,9 +422,10 @@ void RegisterSq26FlowNodes() {
                 In("Elevation", Kind::Number, Access::Item, Value::Number(0))};
     d.outputs = {Out("Point", Kind::Point)};
     d.eval = [](EvalContext& c) {
-      const Plane pl = c.PlaneIn(0);
-      const double rad = c.Num(1, 1), ang = c.Num(2, 0), el = c.Num(3, 0);
-      if (!std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail("Every input must be a finite number"); return; }
+      Plane pl;
+      if (!c.In(0).AsPlane(pl)) { c.Fail("Plane must be a plane"); return; }
+      double rad = 0, ang = 0, el = 0;
+      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail("Every input must be a finite number"); return; }
       const double t = ang * kPi / 180.0;
       c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));
     };

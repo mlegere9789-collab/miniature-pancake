@@ -162,6 +162,11 @@ D8_EXTRA_TEST(Sq26FlowCollinearPointsWithinTolerance) {
       {"one point", {Point3d(3, 4, 5)}, 0.0, true, 0.0},
       {"two points", {Point3d(3, 4, 5), Point3d(-1, 2, 0)}, 0.0, true, 0.0},
       {"all coincide", {Point3d(1, 1, 1), Point3d(1, 1, 1), Point3d(1, 1, 1)}, 0.0, true, 0.0},
+      {"two off-line points, the larger counts", {Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(3, 1, 0), Point3d(7, 2, 0)}, 2.0, true, 2.0},
+      {"two off-line points, below the larger", {Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(3, 1, 0), Point3d(7, 2, 0)}, 1.99, false, 2.0},
+      {"equally far pairs, the first one is the axis", {Point3d(2, 1, 0), Point3d(5, 0, 0), Point3d(4, 4, 0), Point3d(3, 0, 0)}, 3.0, true, 11.0 / std::sqrt(17.0)},
+      {"a small cloud is measured too", {Point3d(0, 0, 0), Point3d(1e-4, 0, 0), Point3d(5e-5, 2e-5, 0)}, 3e-5, true, 2e-5},
+      {"a small cloud against the default tolerance", {Point3d(0, 0, 0), Point3d(1e-4, 0, 0), Point3d(5e-5, 2e-5, 0)}, -1.0, false, 2e-5},
       {"default tolerance accepts 5e-7", {Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(5, 5e-7, 0)}, -1.0, true, 5e-7},
       {"default tolerance rejects 2e-6", {Point3d(0, 0, 0), Point3d(10, 0, 0), Point3d(5, 2e-6, 0)}, -1.0, false, 2e-6},
   };
@@ -188,6 +193,11 @@ D8_EXTRA_TEST(Sq26FlowCollinearPointsWithinTolerance) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0 && r.Out(1).ItemCount() == 0, std::string("Collinear refuses ") + b.name);
     }
+    Rig t("Collinear");
+    t.FeedList(0, {P(0, 0, 0), P(1, 0, 0)});
+    t.FeedList(1, {T("abc")});
+    t.Solve();
+    Chk(!t.node->error.empty() && t.Out(0).ItemCount() == 0, "Collinear refuses text for the tolerance");
   }
 }
 
@@ -218,6 +228,7 @@ D8_EXTRA_TEST(Sq26FlowPlaneByLineAndPointFrame) {
       {"oblique line", line(Point3d(0, 0, 0), Point3d(2, 2, 1)), Point3d(0, 3, 0), Point3d(0, 0, 0), Vector3d(2.0 / 3, 2.0 / 3, 1.0 / 3), Vector3d(-4 / (3 * s5), 5 / (3 * s5), -2 / (3 * s5))},
       {"collinear polyline", Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(4, 0, 0)}, false)), Point3d(1, 2, 0), Point3d(0, 0, 0), Vector3d(1, 0, 0), Vector3d(0, 1, 0)},
       {"point 1e-8 from the line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(2, 1e-8, 0), Point3d(0, 0, 0), Vector3d(1, 0, 0), Vector3d(0, 1, 0)},
+      {"point 2e-9 from a short line", line(Point3d(0, 0, 0), Point3d(0.1, 0, 0)), Point3d(0.05, 2e-9, 0), Point3d(0, 0, 0), Vector3d(1, 0, 0), Vector3d(0, 1, 0)},
   };
   for (const Fr& f : frames) {
     auto r = run(f.crv, f.p);
@@ -261,6 +272,7 @@ D8_EXTRA_TEST(Sq26FlowPlaneByLineAndPointFrame) {
     const double nan = std::nan("");
     struct Bad { const char* name; Value crv; Point3d p; };
     const Bad bad[] = {{"a point within 1e-10 of the line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(2, 1e-10, 0)}, {"a point on the line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(7, 0, 0)},
+                       {"a point within 5e-10 of a long line", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(2, 5e-10, 0)},
                        {"a bent polyline", Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0)}, false)), Point3d(0, 3, 0)}, {"a NaN point", line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(nan, 1, 0)},
                        {"text for the line", T("x"), Point3d(0, 3, 0)}, {"a line of no length", line(Point3d(1, 1, 1), Point3d(1, 1, 1)), Point3d(0, 3, 0)}};
     for (const Bad& b : bad) {
@@ -268,6 +280,9 @@ D8_EXTRA_TEST(Sq26FlowPlaneByLineAndPointFrame) {
       r->Solve();
       Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, std::string("Plane.ByLineAndPoint refuses ") + b.name);
     }
+    auto nanp = run(line(Point3d(0, 0, 0), Point3d(4, 0, 0)), Point3d(nan, 1, 0));
+    nanp->Solve();
+    Chk(nanp->node->error.find("finite") != std::string::npos, "Plane.ByLineAndPoint: a NaN point is named as not finite (not as lying on the line)");
   }
 }
 
@@ -340,6 +355,12 @@ D8_EXTRA_TEST(Sq26FlowPointByCylindricalCoordinates) {
       auto r = run(world, b[0], b[1], b[2]);
       r->Solve();
       Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, "Point.ByCylindricalCoordinates refuses a NaN or infinite value");
+    }
+    for (int port : {0, 1, 2, 3}) {
+      Rig t("Point.ByCylindricalCoordinates");
+      t.FeedList(port, {T("abc")});
+      t.Solve();
+      Chk(!t.node->error.empty() && t.Out(0).ItemCount() == 0, "Point.ByCylindricalCoordinates refuses text on input " + std::to_string(port));
     }
   }
 }

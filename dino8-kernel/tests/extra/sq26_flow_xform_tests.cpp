@@ -65,6 +65,9 @@ D8_EXTRA_TEST(Sq26FlowRotateDirectionAlignsVectors) {
       {"opposite along x", o, Vector3d(1, 0, 0), Vector3d(-3, 0, 0), {Point3d(0, 1, 0), Point3d(1, 0, 0), Point3d(0, 0, 2)}, {Point3d(0, -1, 0), Point3d(-1, 0, 0), Point3d(0, 0, 2)}, kPi},
       {"opposite along z", o, Vector3d(0, 0, 1), Vector3d(0, 0, -1), {Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, 1)}, {Point3d(-1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, -1)}, kPi},
       {"opposite along the diagonal", o, Vector3d(1, 1, 0), Vector3d(-1, -1, 0), {Point3d(1, 1, 0), Point3d(1, -1, 0), Point3d(0, 0, 1)}, {Point3d(-1, -1, 0), Point3d(1, -1, 0), Point3d(0, 0, -1)}, kPi},
+      {"opposite with a negative component", o, Vector3d(0, -3, 0), Vector3d(0, 2, 0), {Point3d(1, 0, 0), Point3d(0, 0, 1), Point3d(0, 5, 0)}, {Point3d(-1, 0, 0), Point3d(0, 0, 1), Point3d(0, -5, 0)}, kPi},
+      {"nearly opposite is not opposite", o, Vector3d(1, 0, 0), Vector3d(-1, 0.01, 0), {Point3d(1, 0, 0), Point3d(0, 0, 4)}, {Point3d(-1 / std::sqrt(1.0001), 0.01 / std::sqrt(1.0001), 0), Point3d(0, 0, 4)}, kPi - std::atan(0.01)},
+      {"nearly equal is not equal", o, Vector3d(1, 0, 0), Vector3d(1, 1e-7, 0), {Point3d(0, 1, 0)}, {Point3d(-std::sin(std::atan(1e-7)), std::cos(std::atan(1e-7)), 0)}, std::atan(1e-7)},
       {"opposite along y", o, Vector3d(0, 1, 0), Vector3d(0, -1, 0), {Point3d(0, 0, 1), Point3d(1, 0, 0), Point3d(0, 1, 0)}, {Point3d(0, 0, 1), Point3d(-1, 0, 0), Point3d(0, -1, 0)}, kPi},
   };
   for (const Hand& h : hand) {
@@ -100,6 +103,24 @@ D8_EXTRA_TEST(Sq26FlowRotateDirectionAlignsVectors) {
            Near(r->Num(1), ang, 1e-9) && PointIs(pv, c.x + dp.x, c.y + dp.y, c.z + dp.z, 1e-12) && PointIs(cv, c.x, c.y, c.z, 1e-12) && Near(pv.point.DistanceTo(c), p.DistanceTo(c), 1e-12);
     }
     Chk(done == 24 && ok, "Rotate Direction: 24 scattered direction pairs carry From onto To, give the angle, agree with the quaternion route and keep the centre");
+  }
+  {  // the defaults: centre the origin, From the X axis, To the Y axis
+    Rig r("Rotate Direction");
+    r.FeedList(0, {P(1, 0, 0), P(0, 0, 3)});
+    r.Solve();
+    Chk(r.node->error.empty() && PointIs(r.Item(0, 0), 0, 1, 0, 1e-12) && PointIs(r.Item(0, 1), 0, 0, 3, 1e-12) && Near(r.Num(1), kPi / 2, 1e-12), "Rotate Direction: the defaults turn X onto Y about the origin");
+    Rig c("Rotate Direction");
+    c.FeedList(0, {P(3, 2, 2)});
+    c.FeedList(1, {P(2, 2, 2)});
+    c.Solve();
+    Chk(PointIs(c.Item(0), 2, 3, 2, 1e-12), "Rotate Direction: a given centre with the default directions: (3,2,2) about (2,2,2) goes to (2,3,2)");
+    for (int port : {1, 2, 3}) {
+      Rig t("Rotate Direction");
+      t.FeedList(0, {P(1, 2, 3)});
+      t.FeedList(port, {T("abc")});
+      t.Solve();
+      Chk(!t.node->error.empty() && t.Out(0).ItemCount() == 0, "Rotate Direction refuses text on input " + std::to_string(port));
+    }
   }
   {  // refused
     const double nan = std::nan(""), inf = 1.0 / 0.0 * 1.0;
@@ -194,6 +215,12 @@ D8_EXTRA_TEST(Sq26FlowRotate3DTurnsSurfacesSolidsMeshes) {
     auto none = run(Value::BrepV(box), 0.0, axis, centre);
     none->Solve();
     Chk(SameVertexSet(BrepVertices(*none->Item(0).brep), corners, 1e-12), "Rotate 3D box solid: a turn by 0 gives the original corners");
+    // a turn by a larger angle about the same oblique axis (2.4 rad) goes where the quaternion route puts it too
+    std::vector<Point3d> want24;
+    for (const Point3d& p : corners) want24.push_back(turn(p, 2.4));
+    auto big = run(Value::BrepV(box), 2.4, axis, centre);
+    big->Solve();
+    Chk(SameVertexSet(BrepVertices(*big->Item(0).brep), want24, 1e-9) && Near(big->Item(0).brep->Volume(), 72.0, 1e-7), "Rotate 3D box solid: 2.4 rad about the oblique axis agrees with the quaternion route and keeps the volume");
     // the half turn about the vertical axis through the box centre (2.5, 4, 6) maps the box onto itself
     auto half = run(Value::BrepV(box), kPi, Vector3d(0, 0, 1), Point3d(2.5, 4, 6));
     half->Solve();
@@ -370,6 +397,14 @@ D8_EXTRA_TEST(Sq26FlowMoveCarriesCurvesSurfacesMeshes) {
     auto back = run(r->Item(0), Vector3d(-10, -20, -30));
     back->Solve();
     Chk(SameVertexSet(MeshVertices(*back->Item(0).mesh), MeshVertices(*mesh.mesh), 1e-4), "Move box mesh: the opposite motion undoes the motion");
+  }
+  {  // no motion wired: the default motion is zero
+    Rig d("Move");
+    d.FeedList(0, {P(1, 2, 3), Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(1, 1, 1)}, false))});
+    d.Solve();
+    ON_3dPoint q;
+    d.Item(0, 1).curve->raw().GetCV(1, q);
+    Chk(d.node->error.empty() && PointIs(d.Item(0, 0), 1, 2, 3, 1e-12) && Near(q.x, 1, 1e-12) && Near(q.y, 1, 1e-12) && Near(q.z, 1, 1e-12), "Move: the default motion is zero (a point and a curve stay)");
   }
   {
     const Brep box = Brep::BoxWelded(1, 2, 3, 4, 6, 9);
