@@ -191,6 +191,59 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagon
   d8test::Check(withn.raw().HasVertexNormals() && !out.raw().HasVertexNormals() && !out.raw().HasFaceNormals(), "cached vertex and face normals of the input are not carried over to the moved mesh");
 }
 
+D8_EXTRA_TEST(Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh) {
+  using namespace sq10;
+  // a jittered 9 x 9 vertex grid with randomly chosen diagonals (a fixed linear congruential generator): edge lengths all differ, so a vertex is often first reached
+  // by a longer way and then by a shorter one
+  unsigned state = 12345u;
+  const auto rnd = [&state]() {
+    state = state * 1664525u + 1013904223u;
+    return double((state >> 8) & 0xFFFF) / 65535.0;
+  };
+  const int n = 8, w = n + 1;
+  Mesh m;
+  for (int j = 0; j <= n; ++j)
+    for (int i = 0; i <= n; ++i) m.raw().m_V.Append(ON_3fPoint(float(i + 0.7 * (rnd() - 0.5)), float(j + 0.7 * (rnd() - 0.5)), float(0.3 * rnd())));
+  const auto id = [w](int i, int j) { return j * w + i; };
+  for (int j = 0; j < n; ++j)
+    for (int i = 0; i < n; ++i) {
+      if (rnd() < 0.5) {
+        AddTri(m, id(i, j), id(i + 1, j), id(i + 1, j + 1));
+        AddTri(m, id(i, j), id(i + 1, j + 1), id(i, j + 1));
+      } else {
+        AddTri(m, id(i, j), id(i + 1, j), id(i, j + 1));
+        AddTri(m, id(i + 1, j), id(i + 1, j + 1), id(i, j + 1));
+      }
+    }
+  // reference: all the edges of the faces with their straight lengths, shortest distances by repeated relaxation (Bellman-Ford) from the selected vertices
+  struct E {
+    int a, b;
+    double len;
+  };
+  std::vector<E> edges;
+  for (int f = 0; f < m.raw().m_F.Count(); ++f) {
+    const std::vector<int> r = Ring(m, f);
+    for (size_t k = 0; k < r.size(); ++k) edges.push_back({r[k], r[(k + 1) % r.size()], (Vtx(m, r[k]) - Vtx(m, r[(k + 1) % r.size()])).Length()});
+  }
+  const std::vector<int> sel = {id(0, 0), id(5, 3)};
+  std::vector<double> d(m.raw().m_V.Count(), 1e30);
+  for (int s : sel) d[s] = 0.0;
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (const E& e : edges) {
+      if (d[e.a] + e.len < d[e.b] - 1e-12) { d[e.b] = d[e.a] + e.len; changed = true; }
+      if (d[e.b] + e.len < d[e.a] - 1e-12) { d[e.a] = d[e.b] + e.len; changed = true; }
+    }
+  }
+  const Mesh moved = ProportionalMove(m, sel, Vector3d(0, 0, 10), 100.0, Falloff::Linear, true);
+  double worst = 0.0;
+  for (int v = 0; v < m.raw().m_V.Count(); ++v) worst = std::max(worst, std::fabs(double(moved.raw().m_V[v].z) - (double(m.raw().m_V[v].z) + 10.0 * (1.0 - d[v] / 100.0))));
+  d8test::Check(worst < 1e-3, W("irregular mesh, connected only: every vertex follows with the weight of its Bellman-Ford edge distance (worst gap %.2e)", worst));
+  double far = 0.0;
+  for (double x : d) far = std::max(far, x);
+  d8test::Check(far > 4.0, "the fixture is big enough: its farthest vertex is more than 4 units of edge length from the selection");
+}
+
 D8_EXTRA_TEST(Sq21MeshProportionalMoveRefusesBadArguments) {
   const Mesh g = Grid(3);
   d8test::Check(Throws([&] { (void)ProportionalMove(g, {16}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }) && Throws([&] { (void)ProportionalMove(g, {-1}, Vector3d(0, 0, 1), 1.0, Falloff::Linear); }), "a selected vertex outside the mesh is refused");
