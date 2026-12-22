@@ -76,6 +76,19 @@ D8_EXTRA_TEST(Sq21MeshSubDCageConeAndTruncatedConeWithOneVerticalFace) {
       d8test::Check(sf.IsValid() && sf.FaceCount() == f.f, ("truncated cone " + tag + ": a valid SubD with the cage's faces").c_str());
     }
   }
+  // the fan centres lie on the axis: the base centre at the origin, the apex or top centre at height 6 (exactly one vertex each)
+  {
+    const auto count_at = [](const Mesh& m, double z) {
+      int c = 0;
+      for (int i = 0; i < m.raw().m_V.Count(); ++i) c += (m.raw().m_V[i].x == 0.0f && m.raw().m_V[i].y == 0.0f && Near(m.raw().m_V[i].z, z, 1e-6)) ? 1 : 0;
+      return c;
+    };
+    const Mesh cone = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cone, 5, 2, 3.0, 0.0, 6.0);
+    const Mesh cyl = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cylinder, 5, 2, 3.0, 0.0, 6.0);
+    const Mesh tc = MakeSubDPrimitiveCage(SubDPrimitiveKind::TruncatedCone, 5, 1, 3.0, 1.0, 6.0);
+    d8test::Check(count_at(cone, 0.0) == 1 && count_at(cone, 6.0) == 1 && count_at(cyl, 0.0) == 1 && count_at(cyl, 6.0) == 1 && count_at(tc, 0.0) == 1 && count_at(tc, 6.0) == 1,
+                  "the base centre (0, 0, 0) and the apex or top centre (0, 0, 6) are single vertices on the axis");
+  }
   // the top radius argument is ignored by a cylinder and a cone (only a truncated cone reads it)
   const Mesh cone_ignored = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cone, 6, 2, 3.0, 1.0, 6.0);
   const Mesh cyl_ignored = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cylinder, 6, 2, 3.0, 1.0, 6.0);

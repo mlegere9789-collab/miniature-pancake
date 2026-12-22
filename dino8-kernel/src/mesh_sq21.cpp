@@ -387,13 +387,9 @@ Mesh MakeSubDPrimitiveCage(SubDPrimitiveKind kind, int sides, int vertical_faces
   for (int i = 0; i < sides; ++i) AddTriangle(m, base_mid, ring[0][(i + 1) % sides], ring[0][i]);
   for (int k = 0; k + 1 < rings; ++k)
     for (int i = 0; i < sides; ++i) AddQuad(m, ring[k][i], ring[k][(i + 1) % sides], ring[k + 1][(i + 1) % sides], ring[k + 1][i]);
-  if (apex) {
-    const int tip = AddVertex(m, Point3d(0, 0, height));
-    for (int i = 0; i < sides; ++i) AddTriangle(m, ring[rings - 1][i], ring[rings - 1][(i + 1) % sides], tip);
-  } else {
-    const int top_mid = AddVertex(m, Point3d(0, 0, height));
-    for (int i = 0; i < sides; ++i) AddTriangle(m, top_mid, ring[rings - 1][i], ring[rings - 1][(i + 1) % sides]);
-  }
+  // the top: a fan from the point on the axis at the full height (the apex of a cone, the centre of the flat top otherwise) to the last ring
+  const int top_point = AddVertex(m, Point3d(0, 0, height));
+  for (int i = 0; i < sides; ++i) AddTriangle(m, top_point, ring[rings - 1][i], ring[rings - 1][(i + 1) % sides]);
   return m;
 }
 
