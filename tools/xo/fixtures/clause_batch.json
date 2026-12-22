@@ -1,0 +1,268 @@
+{
+ "batch_id": "w0-sq26-bim",
+ "branch": "w0-sq26-bim",
+ "base": "08f059eb",
+ "legacy": true,
+ "split_rows": [
+  "D8-GH-SPLITB-2401",
+  "D8-GH-SPLITB-2402",
+  "D8-GH-SPLITB-2403",
+  "D8-GH-SPLITB-2404",
+  "D8-REVIT-SPLITB-2401",
+  "D8-REVIT-SPLITB-2402",
+  "D8-REVIT-SPLITB-2403",
+  "D8-REVIT-SPLITB-2404"
+ ],
+ "rows": [
+  {
+   "id": "D8-GH-SPLITB-1603",
+   "tests": [
+    "extra::Sq26UnitsConductivityAndSpecificHeat",
+    "extra::Sq26UnitsFlowAndEfficacy",
+    "extra::Sq26UnitsDataTypeSelectsTheTarget"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "clause one of the row statement"
+    },
+    {
+     "id": "2",
+     "text": "clause two of the row statement"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1603.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1602",
+   "tests": [
+    "extra::Sq26AdaptiveChartBandsAndPoints"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1602.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5384",
+   "tests": [
+    "extra::Sq26DaylightControlDimmingRule",
+    "extra::Sq26DaylightControlScheduleOfAGrid"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-HONEYBEE-5384.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1607",
+   "tests": [
+    "extra::Sq26EpwWindSeriesFromTheFile"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1607.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1606",
+   "tests": [
+    "extra::Sq26EpwWindSeriesFromTheFile",
+    "extra::Sq26WindCsvMultiYearAndComponents"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1606.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0473",
+   "tests": [
+    "extra::Sq26SpaceLoadsHeatingAndCooling"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-CENSUS-0473.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-MODIFY-0007",
+   "tests": [
+    "extra::Sq26RotateElementsCentreAngleAndCopy"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-MODIFY-0007.json"
+   ],
+   "own_mutants": 13,
+   "own_killed": 13,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1601",
+   "tests": [
+    "extra::Sq26SplineCutIntoBeams"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1601.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-ELK-7504",
+   "tests": [
+    "extra::Sq26OsmFootprintMassing",
+    "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+    "extra::Sq26OsmXmlParserAndProjection"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-ELK-7504.json"
+   ],
+   "own_mutants": 21,
+   "own_killed": 21,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1264",
+   "tests": [
+    "extra::Sq26FormulaExpExponential"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-CENSUS-1264.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1261",
+   "tests": [
+    "extra::Sq26FormulaSqrtSquareRoot"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-CENSUS-1261.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0304",
+   "tests": [
+    "extra::Sq26OvalDuctSections"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-CENSUS-0304.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0320",
+   "tests": [
+    "extra::Sq26ConnectorFlowShares"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-REVIT-CENSUS-0320.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1605",
+   "tests": [
+    "extra::Sq26OpenShadingChoosesTheOpenStates"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1605.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": []
+  },
+  {
+   "id": "D8-ARCHICAD-STRUCT-0017",
+   "tests": [
+    "extra::StructZoneLiveLoads",
+    "extra::Sq26StructZoneLiveLoadsRowClauses"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-ARCHICAD-STRUCT-0017.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1604",
+   "tests": [
+    "extra::Sq26IlluminanceFilesAndSensorMapping"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1604.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-SPLITB-1608",
+   "tests": [
+    "extra::Sq26ScheduleAssignmentRoomsLoadsProgramTypes"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-SPLITB-1608.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  },
+  {
+   "id": "D8-GH-LADYBUG-5022",
+   "tests": [
+    "extra::Sq26SunViewAxesProjectionAndSilhouette"
+   ],
+   "clauses": [],
+   "gate_files": [
+    "parity/qc/w15_bim_gate/D8-GH-LADYBUG-5022.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": []
+  }
+ ]
+}
