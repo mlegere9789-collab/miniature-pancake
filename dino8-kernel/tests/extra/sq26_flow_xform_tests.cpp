@@ -65,6 +65,10 @@ D8_EXTRA_TEST(Sq26FlowRotateDirectionAlignsVectors) {
       {"opposite along x", o, Vector3d(1, 0, 0), Vector3d(-3, 0, 0), {Point3d(0, 1, 0), Point3d(1, 0, 0), Point3d(0, 0, 2)}, {Point3d(0, -1, 0), Point3d(-1, 0, 0), Point3d(0, 0, 2)}, kPi},
       {"opposite along z", o, Vector3d(0, 0, 1), Vector3d(0, 0, -1), {Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, 1)}, {Point3d(-1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, -1)}, kPi},
       {"opposite along the diagonal", o, Vector3d(1, 1, 0), Vector3d(-1, -1, 0), {Point3d(1, 1, 0), Point3d(1, -1, 0), Point3d(0, 0, 1)}, {Point3d(-1, -1, 0), Point3d(1, -1, 0), Point3d(0, 0, -1)}, kPi},
+      {"equal directions, exactly parallel", o, Vector3d(1, 0, 0), Vector3d(3, 0, 0), {Point3d(2, 5, 7)}, {Point3d(2, 5, 7)}, 0},
+      {"equal within 1e-14 counts as equal (angle exactly 0)", o, Vector3d(1, 0, 0), Vector3d(1, 1e-14, 0), {Point3d(0, 1, 0)}, {Point3d(0, 1, 0)}, 0},
+      {"opposite within 1e-14 counts as opposite (angle exactly pi)", o, Vector3d(1, 0, 0), Vector3d(-1, 1e-14, 0), {Point3d(0, 1, 0)}, {Point3d(0, -1, 0)}, kPi},
+      {"the boundary 1e-12 is not equal", o, Vector3d(1, 0, 0), Vector3d(1, 1e-12, 0), {Point3d(0, 1, 0)}, {Point3d(-1e-12, 1, 0)}, 1e-12},
       {"opposite with a negative component", o, Vector3d(0, -3, 0), Vector3d(0, 2, 0), {Point3d(1, 0, 0), Point3d(0, 0, 1), Point3d(0, 5, 0)}, {Point3d(-1, 0, 0), Point3d(0, 0, 1), Point3d(0, -5, 0)}, kPi},
       {"nearly opposite is not opposite", o, Vector3d(1, 0, 0), Vector3d(-1, 0.01, 0), {Point3d(1, 0, 0), Point3d(0, 0, 4)}, {Point3d(-1 / std::sqrt(1.0001), 0.01 / std::sqrt(1.0001), 0), Point3d(0, 0, 4)}, kPi - std::atan(0.01)},
       {"nearly equal is not equal", o, Vector3d(1, 0, 0), Vector3d(1, 1e-7, 0), {Point3d(0, 1, 0)}, {Point3d(-std::sin(std::atan(1e-7)), std::cos(std::atan(1e-7)), 0)}, std::atan(1e-7)},
@@ -79,6 +83,8 @@ D8_EXTRA_TEST(Sq26FlowRotateDirectionAlignsVectors) {
       for (size_t i = 0; i < h.pts.size(); ++i)
         Chk(PointIs(x.Item(0, i), h.want[i].x, h.want[i].y, h.want[i].z, 1e-12), what + ": point " + std::to_string(i) + " goes to (" + F(h.want[i].x) + ", " + F(h.want[i].y) + ", " + F(h.want[i].z) + ") (got " + F(x.Item(0, i).point.x) + ", " + F(x.Item(0, i).point.y) + ", " + F(x.Item(0, i).point.z) + ")");
       Chk(Near(x.Num(1), h.angle, 1e-9), what + ": angle " + F(h.angle) + " (got " + F(x.Num(1)) + ")");
+      if (std::string(h.name).find("exactly") != std::string::npos) Chk(x.Num(1) == h.angle, what + ": the angle is exactly " + F(h.angle));
+      if (std::string(h.name).find("boundary") != std::string::npos) Chk(Near(x.Num(1), 1e-12, 1e-20), what + ": the angle is the 1e-12 of the input, not snapped to 0");
     });
   }
   {  // scattered pairs
@@ -131,6 +137,8 @@ D8_EXTRA_TEST(Sq26FlowRotateDirectionAlignsVectors) {
       auto r = run({P(1, 2, 3)}, b.c, b.f, b.t);
       r->Solve();
       Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0 && r->Out(1).ItemCount() == 0, std::string("Rotate Direction refuses ") + b.name);
+      const bool zero_case = std::string(b.name).find("zero") != std::string::npos;
+      Chk(r->node->error.find(zero_case ? "zero" : "finite") != std::string::npos, std::string("Rotate Direction names the reason for ") + b.name + " (" + r->node->error + ")");
     }
   }
 }

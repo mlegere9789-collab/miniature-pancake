@@ -265,8 +265,8 @@ void RegisterSq26FlowNodes() {
       const double sine = std::sqrt(DotOf(axis, axis)), cosine = DotOf(from, to);
       double angle = std::atan2(sine, cosine);
       if (sine < 1e-12 && cosine > 0) {
-        angle = 0.0;
-        axis = Vector3d(0, 0, 1);
+        c.Out(0, c.In(0)); c.Out(1, Value::Number(0.0));  // equal directions: nothing to turn, the angle is exactly 0
+        return;
       } else if (sine < 1e-12) {
         angle = kPi;
         const double ax = std::fabs(from.x), ay = std::fabs(from.y), az = std::fabs(from.z);
