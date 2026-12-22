@@ -221,18 +221,15 @@ inline double GgxD(double cosThetaH, double alpha) {
   const double a2 = alpha * alpha, d = cosThetaH * cosThetaH * (a2 - 1.0) + 1.0;
   return a2 / (kShadePi * d * d);
 }
-// Angular half width of the highlight: the half-vector angle at which D falls to half of its peak value, found by bisection on D (the peak is
-// 1/(pi a^2)). 0 for alpha <= 0 (a perfect mirror), pi/2 when D never falls to half inside the hemisphere (alpha^4 >= 1/2).
+// Angular half width of the highlight: the half-vector angle at which D falls to half of its peak value (the peak is 1/(pi a^2)).
+// D = a^2 / (pi d^2) with d = cos^2 theta (a^2 - 1) + 1 is half the peak when d^2 = 2 a^4, i.e. cos^2 theta = (1 - sqrt2 a^2) / (1 - a^2), and so
+// sin^2 theta = (sqrt2 - 1) a^2 / (1 - a^2) (written this way it stays exact for a very small a). 0 for alpha <= 0 (a perfect mirror), pi/2 when D
+// never falls to half inside the hemisphere (alpha^4 >= 1/2).
 inline double GgxHighlightHalfWidth(double alpha) {
   if (!(alpha > 0.0)) return 0.0;
   const double target = 0.5 * GgxD(1.0, alpha);
   if (GgxD(0.0, alpha) >= target) return kShadePi / 2.0;
-  double lo = 0.0, hi = kShadePi / 2.0;
-  for (int i = 0; i < 100; ++i) {
-    const double mid = 0.5 * (lo + hi);
-    if (GgxD(std::cos(mid), alpha) > target) lo = mid; else hi = mid;
-  }
-  return 0.5 * (lo + hi);
+  return std::asin(alpha * std::sqrt((std::sqrt(2.0) - 1.0) / (1.0 - alpha * alpha)));
 }
 
 // A glass material: clear by default (white tint, perfectly smooth surface) with a settable tint (the colour a single pass through the pane keeps), refractive index (1.5 by default)

@@ -133,8 +133,11 @@ inline double OrthoPixelsPerUnit(const OrthoCamera& c, int widthPx) { return wid
 
 // ---- Panoramas ------------------------------------------------------------------------------------------------------
 struct PanoSize { int width = 0, height = 0; };
-// An equirectangular panorama covers 360 x 180 degrees, so it is twice as wide as it is tall.
-inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }
+// An equirectangular panorama covers 360 x 180 degrees, so it is twice as wide as it is tall. A height that is not positive, or whose double does
+// not fit an int (above 1073741823), is refused with a size of 0 x 0.
+inline PanoSize PanoramaSizeForHeight(int heightPx) {
+  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};
+}
 // Direction through the centre of pixel (px, py) (integer indices, top-down) of an equirectangular panorama in camera
 // space (+z the view direction, +x right, +y up): longitude grows to the right from the centre column, latitude falls
 // from +90 degrees at the top edge to -90 at the bottom edge.
