@@ -170,31 +170,32 @@ D8_EXTRA_TEST(Sq23InteropXyzWriteNumbersAndRefusals) {
 
   // w6: refusals. Each leaves out alone and says why.
   const PointTable ok1 = Make({{1, 2, 3}}, {5}, {{1, 2, 3}});
-  struct Case { const char* what; PointTable t; PointTableWriteOptions o; };
+  struct Case { const char* what; PointTable t; PointTableWriteOptions o; const char* kw; };
   std::vector<Case> cases;
-  cases.push_back({"an unknown column letter", ok1, Opt(' ', "XYZQ")});
-  cases.push_back({"a repeated letter", ok1, Opt(' ', "XYZX")});
-  cases.push_back({"a missing Z", ok1, Opt(' ', "XY")});
-  cases.push_back({"a missing X", ok1, Opt(' ', "YZI")});
-  cases.push_back({"a missing Y", ok1, Opt(' ', "XZ")});
-  cases.push_back({"partial colours", ok1, Opt(' ', "XYZRG")});
-  cases.push_back({"only blue", ok1, Opt(' ', "XYZB")});
-  cases.push_back({"a lower-case letter", ok1, Opt(' ', "xyz")});
-  cases.push_back({"intensity without values", Make({{1, 2, 3}}), Opt(' ', "XYZI")});
-  cases.push_back({"intensity with the wrong count", Make({{1, 2, 3}, {4, 5, 6}}, {1.0}), Opt(' ', "XYZI")});
-  cases.push_back({"intensity with too many values", Make({{1, 2, 3}, {4, 5, 6}}, {1.0, 2.0, 3.0}), Opt(' ', "XYZI")});
-  cases.push_back({"colours without colours", Make({{1, 2, 3}}), Opt(' ', "XYZRGB")});
-  cases.push_back({"a bad delimiter", ok1, Opt('|', "XYZ")});
-  cases.push_back({"decimals too large", ok1, [] { PointTableWriteOptions o; o.decimals = 16; return o; }()});
-  cases.push_back({"decimals below -1", ok1, [] { PointTableWriteOptions o; o.decimals = -2; return o; }()});
-  cases.push_back({"a zero colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = 0; return o; }()});
-  cases.push_back({"a NaN colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = std::nan(""); return o; }()});
-  cases.push_back({"an infinite colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = INFINITY; return o; }()});
-  cases.push_back({"an empty table", PointTable(), Opt(' ', "XYZ")});
+  cases.push_back({"an unknown column letter", ok1, Opt(' ', "XYZQ"), "unknown column letter"});
+  cases.push_back({"a repeated letter", ok1, Opt(' ', "XYZX"), "twice"});
+  cases.push_back({"a missing Z", ok1, Opt(' ', "XY"), "X, Y and Z"});
+  cases.push_back({"a missing X", ok1, Opt(' ', "YZI"), "X, Y and Z"});
+  cases.push_back({"a missing Y", ok1, Opt(' ', "XZ"), "X, Y and Z"});
+  cases.push_back({"only red", ok1, Opt(' ', "XYZR"), "colour columns"});
+  cases.push_back({"partial colours", ok1, Opt(' ', "XYZRG"), "colour columns"});
+  cases.push_back({"only blue", ok1, Opt(' ', "XYZB"), "colour columns"});
+  cases.push_back({"a lower-case letter", ok1, Opt(' ', "xyz"), "unknown column letter"});
+  cases.push_back({"intensity without values", Make({{1, 2, 3}}), Opt(' ', "XYZI"), "intensity"});
+  cases.push_back({"intensity with the wrong count", Make({{1, 2, 3}, {4, 5, 6}}, {1.0}), Opt(' ', "XYZI"), "intensity"});
+  cases.push_back({"intensity with too many values", Make({{1, 2, 3}, {4, 5, 6}}, {1.0, 2.0, 3.0}), Opt(' ', "XYZI"), "intensity"});
+  cases.push_back({"colours without colours", Make({{1, 2, 3}}), Opt(' ', "XYZRGB"), "colours"});
+  cases.push_back({"a bad delimiter", ok1, Opt('|', "XYZ"), "delimiter"});
+  cases.push_back({"decimals too large", ok1, [] { PointTableWriteOptions o; o.decimals = 16; return o; }(), "decimals"});
+  cases.push_back({"decimals below -1", ok1, [] { PointTableWriteOptions o; o.decimals = -2; return o; }(), "decimals"});
+  cases.push_back({"a zero colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = 0; return o; }(), "color_scale"});
+  cases.push_back({"a NaN colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = std::nan(""); return o; }(), "color_scale"});
+  cases.push_back({"an infinite colour scale", ok1, [] { PointTableWriteOptions o = Opt(' ', "XYZRGB"); o.color_scale = INFINITY; return o; }(), "color_scale"});
+  cases.push_back({"an empty table", PointTable(), Opt(' ', "XYZ"), "no points"});
   for (const Case& c : cases) {
     std::string out = "keep", err;
     const bool failed = WritePointTable(c.t, c.o, out, &err) == Result::Failed;
-    Check(failed && out == "keep" && !err.empty(), (std::string("xyz refusal: ") + c.what + " is refused with a message and `out` untouched").c_str());
+    Check(failed && out == "keep" && err.find(c.kw) != std::string::npos, (std::string("xyz refusal: ") + c.what + " is refused with a message that says \"" + c.kw + "\" and `out` untouched").c_str());
   }
   {
     std::string out = "keep", err;

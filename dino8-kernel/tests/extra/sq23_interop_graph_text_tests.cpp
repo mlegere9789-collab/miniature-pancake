@@ -515,10 +515,13 @@ D8_EXTRA_TEST(Sq23InteropGraphMergeConflicts) {
   r = merge(m, t);
   Check(r.conflicts.size() == 1 && r.conflicts[0].find("a second wire goes into the same input") != std::string::npos, "graph conflicts: a new wire from each side into the same input is a conflict");
   // A cycle from two single edits.
-  m = base; m.wires.insert({"c", 0, "a", 0});
-  t = base; t.wires.insert({"a", 2, "b", 3});
+  m = base; m.wires.insert({"a", 2, "c", 1});
+  t = base; t.wires.insert({"b", 1, "c", 2});
   r = merge(m, t);
-  Check(r.conflicts.empty(), "graph conflicts: control: two wires that do not close a loop merge");
+  Check(r.conflicts.empty() && r.merged.wires.size() == 5, "graph conflicts: control: two new wires that do not close a loop merge");
+  m = base; m.wires.insert({"c", 0, "a", 0});
+  r = merge(m, base);
+  Check(r.conflicts.size() == 1 && r.conflicts[0].find("cycle") != std::string::npos, "graph conflicts: a new wire c -> a that closes a -> b -> c -> a is reported as a cycle");
   m = base; t = base;
   m.nodes["d"] = {"T", {}}; m.wires.insert({"c", 0, "d", 0});
   t.nodes["d"] = {"T", {}}; t.wires.insert({"d", 0, "a", 0});

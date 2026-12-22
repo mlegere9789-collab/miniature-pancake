@@ -213,7 +213,7 @@ std::string FormatNumber(double v, int decimals) {
     return t;
   }
   const double a = std::fabs(v);
-  const bool plain = a == 0 || (a >= 1e-5 && a < 1e15);
+  const bool plain = a >= 1e-5 && a < 1e15;
   const auto r = plain ? std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed) : std::to_chars(buf, buf + sizeof buf, v);
   std::string t(buf, r.ptr);
   if (t == "-0") t = "0";
