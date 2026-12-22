@@ -25,13 +25,12 @@ namespace dino8::kernel::outscape {
 struct PointLight { Pt3 position; double candela = 0.0; };
 inline double LightsIlluminance(const std::vector<PointLight>& lights, const Pt3& p, const Pt3& n) {
   const double nl = Norm(n);
-  if (!(nl > 0.0) || !std::isfinite(nl)) return 0.0;
   double e = 0.0;
   for (const PointLight& l : lights) {
     if (!(l.candela > 0.0)) continue;
     const Pt3 d = l.position - p;
     const double dist2 = Dot(d, d);
-    if (!(dist2 > 0.0)) continue;
+    // A normal of length 0 or a light at the point itself makes this 0 / 0, a number that is not a number: it is not above 0, so such a light adds nothing.
     const double cosTheta = Dot(d, n) / (std::sqrt(dist2) * nl);
     if (cosTheta > 0.0) e += l.candela * cosTheta / dist2;
   }
@@ -40,10 +39,11 @@ inline double LightsIlluminance(const std::vector<PointLight>& lights, const Pt3
 // The illuminance image of a horizontal plane z = 0 facing up: pixel (i, j) (row j from the top, row-major, width x height pixels, `pitch` metres apart) lies at x = (i + 1/2) pitch, y = (j + 1/2) pitch.
 // A size or pitch that is not positive gives an empty image.
 inline std::vector<double> LightsIlluminanceImage(const std::vector<PointLight>& lights, int width, int height, double pitch) {
-  if (width <= 0 || height <= 0 || !(pitch > 0.0)) return {};
-  std::vector<double> img(static_cast<size_t>(width) * static_cast<size_t>(height));
-  for (int j = 0; j < height; ++j)
-    for (int i = 0; i < width; ++i) img[static_cast<size_t>(j) * static_cast<size_t>(width) + static_cast<size_t>(i)] = LightsIlluminance(lights, {(i + 0.5) * pitch, (j + 0.5) * pitch, 0.0}, {0.0, 0.0, 1.0});
+  if (!(pitch > 0.0)) return {};
+  const int w = std::max(width, 0), h = std::max(height, 0);
+  std::vector<double> img(static_cast<size_t>(w) * static_cast<size_t>(h));
+  for (int j = 0; j < h; ++j)
+    for (int i = 0; i < w; ++i) img[static_cast<size_t>(j) * static_cast<size_t>(w) + static_cast<size_t>(i)] = LightsIlluminance(lights, {(i + 0.5) * pitch, (j + 0.5) * pitch, 0.0}, {0.0, 0.0, 1.0});
   return img;
 }
 
