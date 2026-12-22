@@ -20,6 +20,8 @@ struct Case {
   std::size_t n_groups;
   const char* ascii;  // expected ASCII file (whole file), from the DXF reference layout
   std::size_t ascii_len;
+  const char* ascii_alt;  // the same file spelled with LF line ends, blanks before codes and round numbers (must read back the same)
+  std::size_t ascii_alt_len;
   const unsigned char* bin;  // expected binary file (whole file)
   std::size_t bin_len;
   const Refusal* refusals;

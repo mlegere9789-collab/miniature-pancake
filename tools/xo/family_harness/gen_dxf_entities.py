@@ -61,7 +61,7 @@ POOL = {
     's': (["Alpha", "Beta", "Gamma", "Delta"], ["Zeta_\u00dcn\u00efcode_\u2713", "Eta\\U+tail", "Theta", "Iota\u00e9"]),
 }
 # per-code string values (typical, edge)
-STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 ok"), 2: ("NAME", "Nom\u00e9"),
+STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok"), 2: ("NAME", "Nom\u00e9"),
        3: ("STANDARD", "ISO-25"), 7: ("Standard", "Fran\u00e7ais"), 6: ("CONTINUOUS", "DASHDOT"), 340: ("2A", "FFFF")}
 # per-code numeric overrides (typical, edge): semantically plausible flag values
 NUM = {70: ("1", "32767"), 71: ("1", "4"), 72: ("1", "2"), 73: ("1", "3"), 74: ("1", "0"), 62: ("1", "-3"), 66: ("1", "1"),
@@ -249,6 +249,15 @@ def ascii_lines(groups):
     return s
 
 
+def ascii_alt(groups):
+    """Same groups in the other spelling the reference allows: LF line ends, blanks before the code, blanks round numbers."""
+    s = ""
+    for code, v in groups:
+        k = kind(code)
+        s += "%5d\n%s\n" % (code, esc(v) if k == 's' else "  " + v + "  ")
+    return s
+
+
 def bin_groups(groups):
     b = b""
     for code, v in groups:
@@ -371,6 +380,7 @@ def main():
             sym = "%s_%d" % (suffix, ci)
             h.append("static const Grp kG_%s[] = {%s};" % (sym, ", ".join("{%d, %s}" % (c, cstr(v)) for c, v in eg)))
             h.append("static const char kA_%s[] = %s;" % (sym, cstr(a)))
+            h.append("static const char kL_%s[] = %s;" % (sym, cstr(ascii_alt(file_groups(eg)))))
             h.append("static const unsigned char kB_%s[] = {%s};" % (sym, ",".join(str(x) for x in b)))
             rf = refusals(eg)
             h.append("static const Refusal kR_%s[] = {%s};" % (sym, ", ".join("{%d, %s}" % (i, cstr(v)) for i, v in rf)))
@@ -378,8 +388,8 @@ def main():
         for ci, (eg, a, b) in enumerate(cases):
             sym = "%s_%d" % (suffix, ci)
             lab = ["typical", "edge"][ci]
-            h.append('    {"%s", kG_%s, %d, kA_%s, sizeof(kA_%s) - 1, kB_%s, sizeof(kB_%s), kR_%s, %d, 0.0},'
-                     % (lab, sym, len(eg), sym, sym, sym, sym, sym, len(refusals(eg))))
+            h.append('    {"%s", kG_%s, %d, kA_%s, sizeof(kA_%s) - 1, kL_%s, sizeof(kL_%s) - 1, kB_%s, sizeof(kB_%s), kR_%s, %d, 0.0},'
+                     % (lab, sym, len(eg), sym, sym, sym, sym, sym, sym, sym, len(refusals(eg))))
         h.append("};")
         h.append('static const Row kRow_%s = {"%s", "%s", kC_%s, 2};' % (suffix, rid, key, suffix))
         h.append("")

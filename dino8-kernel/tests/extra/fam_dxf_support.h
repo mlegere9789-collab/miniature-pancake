@@ -75,48 +75,57 @@ inline void CheckBinaryLayout(const Row& row) {
   }
 }
 
-// Reads the expected file (written by the generator's bytes, not by Write) and compares the ENTITIES groups with the table.
+// Reads the expected files (the generator's bytes, not written by Write) and compares the ENTITIES groups with the table.
+inline void CheckReadBackBytes(const Row& row, const Case& c, const char* label, const char* data, std::size_t len, bool binary) {
+  const std::string path = famh::TempPath(binary ? "rb.dxf" : "ra.dxf");
+  {
+    std::FILE* fp = std::fopen(path.c_str(), "wb");
+    d8test::Check(fp != nullptr, famh::Where(row.id, label, "scratch file opened").c_str());
+    if (!fp) return;
+    std::fwrite(data, 1, len, fp);
+    std::fclose(fp);
+  }
+  dxf::File got;
+  std::string err;
+  const bool ok = dxf::Read(path, got, &err) == dino8::kernel::Result::Ok;
+  famh::Remove(path);
+  d8test::Check(ok, famh::Where(row.id, label, binary ? "binary file read" : "ASCII file read").c_str());
+  if (!ok) return;
+  d8test::Check(got.version == kVersion, famh::Where(row.id, label, "version read from $ACADVER").c_str());
+  const dxf::Section* ent = got.Find("ENTITIES");
+  d8test::Check(ent != nullptr, famh::Where(row.id, label, "ENTITIES section present").c_str());
+  if (!ent) return;
+  d8test::Check(ent->groups.size() == c.n_groups, famh::Where(row.id, label, "group count read back").c_str());
+  for (std::size_t i = 0; i < c.n_groups && i < ent->groups.size(); ++i) {
+    const Grp& w = c.groups[i];
+    const dxf::Group& g = ent->groups[i];
+    const std::string at = "group " + std::to_string(i) + " (code " + std::to_string(w.code) + ")";
+    if (g.code != w.code) {
+      d8test::Check(false, famh::Where(row.id, label, (at + ": code differs, got " + std::to_string(g.code)).c_str()).c_str());
+      break;
+    }
+    const char t = TypeOf(w.code);
+    if (t == 'd') {
+      famh::CheckNumber(row.id, label, at, std::strtod(g.value.c_str(), nullptr), std::strtod(w.value, nullptr), c.tol);
+    } else if (t == 'h' || t == 'i') {
+      d8test::Check(std::strtoll(g.value.c_str(), nullptr, 10) == std::strtoll(w.value, nullptr, 10),
+                    famh::Where(row.id, label, (at + ": integer value read back").c_str()).c_str());
+    } else {
+      const bool same = g.value == w.value;
+      d8test::Check(same, famh::Where(row.id, label, (at + ": text read back" + (same ? "" : ", got '" + g.value + "'")).c_str()).c_str());
+    }
+  }
+}
+
 inline void CheckReadBack(const Row& row, bool binary) {
   for (std::size_t k = 0; k < row.n_cases; ++k) {
     const Case& c = row.cases[k];
-    const std::string path = famh::TempPath(binary ? "rb.dxf" : "ra.dxf");
-    {
-      std::FILE* fp = std::fopen(path.c_str(), "wb");
-      d8test::Check(fp != nullptr, famh::Where(row.id, c.label, "scratch file opened").c_str());
-      if (!fp) continue;
-      if (binary) std::fwrite(c.bin, 1, c.bin_len, fp);
-      else std::fwrite(c.ascii, 1, c.ascii_len, fp);
-      std::fclose(fp);
-    }
-    dxf::File got;
-    std::string err;
-    const bool ok = dxf::Read(path, got, &err) == dino8::kernel::Result::Ok;
-    famh::Remove(path);
-    d8test::Check(ok, famh::Where(row.id, c.label, binary ? "binary file read" : "ASCII file read").c_str());
-    if (!ok) continue;
-    d8test::Check(got.version == kVersion, famh::Where(row.id, c.label, "version read from $ACADVER").c_str());
-    const dxf::Section* ent = got.Find("ENTITIES");
-    d8test::Check(ent != nullptr, famh::Where(row.id, c.label, "ENTITIES section present").c_str());
-    if (!ent) continue;
-    d8test::Check(ent->groups.size() == c.n_groups, famh::Where(row.id, c.label, "group count read back").c_str());
-    for (std::size_t i = 0; i < c.n_groups && i < ent->groups.size(); ++i) {
-      const Grp& w = c.groups[i];
-      const dxf::Group& g = ent->groups[i];
-      const std::string at = "group " + std::to_string(i) + " (code " + std::to_string(w.code) + ")";
-      if (g.code != w.code) {
-        d8test::Check(false, famh::Where(row.id, c.label, (at + ": code differs, got " + std::to_string(g.code)).c_str()).c_str());
-        break;
-      }
-      const char t = TypeOf(w.code);
-      if (t == 'd') {
-        famh::CheckNumber(row.id, c.label, at, std::strtod(g.value.c_str(), nullptr), std::strtod(w.value, nullptr), c.tol);
-      } else if (t == 'h' || t == 'i') {
-        d8test::Check(std::strtoll(g.value.c_str(), nullptr, 10) == std::strtoll(w.value, nullptr, 10),
-                      famh::Where(row.id, c.label, (at + ": integer value read back").c_str()).c_str());
-      } else {
-        const bool same = g.value == w.value;
-        d8test::Check(same, famh::Where(row.id, c.label, (at + ": text read back" + (same ? "" : ", got '" + g.value + "'")).c_str()).c_str());
-      }
+    if (binary) {
+      CheckReadBackBytes(row, c, c.label, reinterpret_cast<const char*>(c.bin), c.bin_len, true);
+    } else {
+      CheckReadBackBytes(row, c, c.label, c.ascii, c.ascii_len, false);
+      const std::string alt = std::string(c.label) + "/alt spelling";
+      CheckReadBackBytes(row, c, alt.c_str(), c.ascii_alt, c.ascii_alt_len, false);
     }
   }
 }
