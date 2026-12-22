@@ -13,13 +13,13 @@
  "files": [
   "dino8-kernel/src/geo_features.cpp"
  ],
- "commit": "4c5caefce7e781fa8283a81686cc1232ec8335ac",
+ "commit": "7c0d4b4ce0786e4fa2e30ebfda30c14b8b8efcff",
  "seed": "1",
- "executed_line_count": 437,
- "candidate_mutants": 1036,
+ "executed_line_count": 438,
+ "candidate_mutants": 1037,
  "baseline": {
   "extra::Sq23InteropGeoJsonExport500": {
-   "seconds": 0.48,
+   "seconds": 0.5,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -28,7 +28,7 @@
    ]
   },
   "extra::Sq23InteropGeoJsonStringEscapes": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks_ok": 4,
    "status": "survived",
    "first_fail": null,
@@ -46,7 +46,7 @@
    ]
   },
   "extra::Sq23InteropKmlExport500": {
-   "seconds": 0.48,
+   "seconds": 0.43,
    "checks_ok": 12,
    "status": "survived",
    "first_fail": null,
@@ -55,8 +55,8 @@
    ]
   },
   "extra::Sq23InteropGeoJsonImportRfcSample": {
-   "seconds": 0.01,
-   "checks_ok": 46,
+   "seconds": 0.02,
+   "checks_ok": 49,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -64,7 +64,7 @@
    ]
   },
   "extra::Sq23InteropDistrictGeoJson": {
-   "seconds": 0.02,
+   "seconds": 0.04,
    "checks_ok": 22,
    "status": "survived",
    "first_fail": null,
@@ -74,12 +74,12 @@
   }
  },
  "mutants_tried": 72,
- "killed": 54,
- "survived": 6,
+ "killed": 56,
+ "survived": 4,
  "compile_failed": 12,
  "timeout_killed": 0,
  "crash_killed": 6,
- "kill_rate": 0.9,
+ "kill_rate": 0.9333,
  "survivors": [
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -87,15 +87,6 @@
    "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      case '<': o += \"&lt;\"; break;",
    "mutated": "      case '<': o += \"&lt;\"; continue;",
-   "operator": "break-continue",
-   "desc": "break -> continue"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 57,
-   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      case '>': o += \"&gt;\"; break;",
-   "mutated": "      case '>': o += \"&gt;\"; continue;",
    "operator": "break-continue",
    "desc": "break -> continue"
   },
@@ -110,12 +101,12 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 234,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "          else { out += static_cast<char>(0xF0 | (cp >> 18)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "mutated": "          else { out += static_cast<char>(0xF0 | (cp >> 17)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "operator": "literal-int",
-   "desc": "18 -> 17"
+   "line": 57,
+   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      case '>': o += \"&gt;\"; break;",
+   "mutated": "      case '>': o += \"&gt;\"; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -125,15 +116,6 @@
    "mutated": "  return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 303,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "original": "      if (p_ < s_.size() && (s_[p_] == '+' || s_[p_] == '-')) ++p_;",
-   "mutated": "      if (p_ < s_.size() && (s_[p_] == '+' && s_[p_] == '-')) ++p_;",
-   "operator": "logical",
-   "desc": "|| -> &&"
   }
  ],
  "kills": [
@@ -187,6 +169,18 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 41,
+   "function": "dino8::kernel::(anonymous namespace)::JsonString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "          std::snprintf(b, sizeof b, \"\\\\u%04x\", c);",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson escapes: the key and value use \\\" \\\\ \\n \\r \\t and \\u0001 \\u001f, DEL and UTF-8 are copied",
+   "killed_by": "extra::Sq23InteropGeoJsonStringEscapes"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 23,
    "function": "dino8::kernel::(anonymous namespace)::Fixed(double, int)",
    "original": "  if (t.size() > 1 && t[0] == '-' && t.find_first_not_of(\"-0.\") == std::string::npos) t.erase(0, 1);  // no negative zero",
@@ -208,18 +202,6 @@
    "tag": "check",
    "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
    "killed_by": "extra::Sq23InteropGeoJsonExport500"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 41,
-   "function": "dino8::kernel::(anonymous namespace)::JsonString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "          std::snprintf(b, sizeof b, \"\\\\u%04x\", c);",
-   "mutated": "          ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson escapes: the key and value use \\\" \\\\ \\n \\r \\t and \\u0001 \\u001f, DEL and UTF-8 are copied",
-   "killed_by": "extra::Sq23InteropGeoJsonStringEscapes"
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -255,6 +237,18 @@
    "desc": "true -> false",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
+   "killed_by": "extra::Sq23InteropGeoJsonExport500"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 111,
+   "function": "dino8::kernel::(anonymous namespace)::Prepare(dino8::kernel::GeoFeature const&, unsigned long, dino8::kernel::DrawingGis const&, dino8::kernel::(anonymous namespace)::Prepared&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "      if ((area > 0) != want_ccw) std::reverse(g.begin(), g.end());",
+   "mutated": "      if (!((area > 0) != want_ccw)) std::reverse(g.begin(), g.end());",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
    "killed_by": "extra::Sq23InteropGeoJsonExport500"
   },
   {
@@ -295,18 +289,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 111,
-   "function": "dino8::kernel::(anonymous namespace)::Prepare(dino8::kernel::GeoFeature const&, unsigned long, dino8::kernel::DrawingGis const&, dino8::kernel::(anonymous namespace)::Prepared&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "      if ((area > 0) != want_ccw) std::reverse(g.begin(), g.end());",
-   "mutated": "      if (!((area > 0) != want_ccw)) std::reverse(g.begin(), g.end());",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
-   "killed_by": "extra::Sq23InteropGeoJsonExport500"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 136,
    "function": "dino8::kernel::(anonymous namespace)::JsonPosList(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&, bool)",
    "original": "  for (size_t i = 0; i < v.size(); ++i) s += (i ? \",\" : \"\") + JsonPos(v[i], heights);",
@@ -337,6 +319,18 @@
    "mutated": "      if (kv.first == k) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 170,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Parse(dino8::kernel::(anonymous namespace)::J&)",
+   "original": "    return p_ == s_.size();",
+   "mutated": "    return p_ != s_.size();",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
@@ -379,18 +373,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 170,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Parse(dino8::kernel::(anonymous namespace)::J&)",
-   "original": "    return p_ == s_.size();",
-   "mutated": "    return p_ != s_.size();",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 209,
    "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
    "original": "            if (h >= '0' && h <= '9') cp |= static_cast<unsigned>(h - '0');",
@@ -403,12 +385,48 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 234,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "          else { out += static_cast<char>(0xF0 | (cp >> 18)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
+   "mutated": "          else { out += static_cast<char>(0xF0 | (cp >> 17)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
+   "operator": "literal-int",
+   "desc": "18 -> 17",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: surrogate pairs for U+10000, U+20000 and U+10FFFF decode to F0 90 80 80, F0 A0 80 80, F4 8F BF BF",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 246,
    "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
    "original": "      v.t = J::Obj;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 276,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
+   "original": "        v.a.push_back(std::move(child));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 253,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
+   "original": "        if (!Str(k)) return false;",
+   "mutated": "        if (Str(k)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
@@ -439,18 +457,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 253,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "original": "        if (!Str(k)) return false;",
-   "mutated": "        if (Str(k)) return false;",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 358,
    "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&)#1}::operator()(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&) const",
    "original": "    for (size_t i = 0; i < v.size(); ++i) s += (i ? \" \" : \"\") + Fixed(v[i].lon, 9) + \",\" + Fixed(v[i].lat, 9) + \",\" + Fixed(v[i].height, 3);",
@@ -463,15 +469,15 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 276,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "original": "        v.a.push_back(std::move(child));",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
+   "line": 365,
+   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      if (error) *error = err;",
+   "mutated": "      if (!(error)) *error = err;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+   "first_failing_check": "FAILED: kml refusal: a NaN attribute is refused too",
+   "killed_by": "extra::Sq23InteropGeoJsonExportRefusals"
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -511,18 +517,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 365,
-   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "      if (error) *error = err;",
-   "mutated": "      if (!(error)) *error = err;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: kml refusal: a NaN attribute is refused too",
-   "killed_by": "extra::Sq23InteropGeoJsonExportRefusals"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 427,
    "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&)#1}::operator()(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&) const",
    "original": "      for (size_t k = 0; k < pj.a.size() && k < 3; ++k)",
@@ -543,6 +537,18 @@
    "desc": "1 -> 2",
    "tag": "check",
    "first_failing_check": "FAILED: import: the point is (102, 0.5, 0)",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 480,
+   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "        feat.properties.push_back(gp);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: import: a string property",
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
   },
   {
@@ -571,30 +577,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 498,
-   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
-   "original": "  return std::fabs(a) / 2;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "killed_by": "extra::Sq23InteropDistrictGeoJson"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 480,
-   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "        feat.properties.push_back(gp);",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: import: a string property",
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 503,
    "function": "dino8::kernel::(anonymous namespace)::Find(dino8::kernel::GeoFeature const&, char const*)",
    "original": "    if (p.key == key) return &p.value;",
@@ -607,6 +589,18 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 498,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
+   "original": "  return std::fabs(a) / 2;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
+   "killed_by": "extra::Sq23InteropDistrictGeoJson"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 524,
    "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
    "original": "    const double footprint = RingArea(b.footprint) * gis.scale * gis.scale;  // a closing vertex repeated at the end adds nothing to the shoelace sum",
@@ -615,6 +609,18 @@
    "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: district: with scale 2 a 10 x 5 footprint on 3 stories has floor_area 3 * 200 = 600",
+   "killed_by": "extra::Sq23InteropDistrictGeoJson"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 529,
+   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    f.properties.push_back({\"floor_area\", GeoValue::Number(footprint * b.stories)});",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
    "killed_by": "extra::Sq23InteropDistrictGeoJson"
   },
   {
@@ -643,30 +649,6 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 572,
-   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "  out = std::move(result);",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
-   "killed_by": "extra::Sq23InteropDistrictGeoJson"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 529,
-   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "    f.properties.push_back({\"floor_area\", GeoValue::Number(footprint * b.stories)});",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "killed_by": "extra::Sq23InteropDistrictGeoJson"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 568,
    "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
    "original": "    if (const GeoValue* d = Find(f, \"detailed_model_filename\")) b.detailed_model_filename = d->kind == GeoValue::Kind::String ? d->text : \"\";",
@@ -675,6 +657,18 @@
    "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: district: id, name, stories, link and every footprint vertex (within 1 mm) come back",
+   "killed_by": "extra::Sq23InteropDistrictGeoJson"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 572,
+   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  out = std::move(result);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
    "killed_by": "extra::Sq23InteropDistrictGeoJson"
   },
   {
@@ -727,6 +721,18 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 223,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h - 'A' + 10);",
+   "mutated": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h + 'A' + 10);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: upper-case hex digits are read",
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
    "line": 361,
    "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
    "original": "  for (size_t i = 0; i < features.size(); ++i) {",
@@ -736,6 +742,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: kml: a Document with 500 Placemarks",
    "killed_by": "extra::Sq23InteropKmlExport500"
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 530,
+   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (!b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
+   "mutated": "    if (b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: detailed_model_filename is present exactly for the buildings that have one",
+   "killed_by": "extra::Sq23InteropDistrictGeoJson"
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -763,27 +781,15 @@
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 223,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h - 'A' + 10);",
-   "mutated": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h + 'A' + 10);",
-   "operator": "arith",
-   "desc": "- -> +",
+   "line": 302,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
+   "original": "      ++p_;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: import: upper-case hex digits are read",
+   "first_failing_check": "FAILED: import: a single Feature with a height",
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample"
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 530,
-   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "    if (!b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
-   "mutated": "    if (b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: detailed_model_filename is present exactly for the buildings that have one",
-   "killed_by": "extra::Sq23InteropDistrictGeoJson"
   }
  ],
  "compile_failures": [
@@ -895,9 +901,14 @@
    "survived": 0,
    "compile_failed": 10
   },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "literal-int": {
-   "killed": 9,
-   "survived": 1,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 1
   },
   "break-continue": {
@@ -907,11 +918,6 @@
   },
   "loop-bound": {
    "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "delete-statement": {
-   "killed": 7,
    "survived": 0,
    "compile_failed": 0
   },
@@ -937,7 +943,7 @@
   },
   "logical": {
    "killed": 2,
-   "survived": 1,
+   "survived": 0,
    "compile_failed": 0
   }
  },
@@ -1008,13 +1014,13 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/geo_features.cpp :: dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/geo_features.cpp :: dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/geo_features.cpp :: dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
@@ -1052,15 +1058,15 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "dino8-kernel/src/geo_features.cpp :: dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
-   "killed": 3,
-   "survived": 0,
-   "compile_failed": 1
-  },
   "dino8-kernel/src/geo_features.cpp :: dino8::kernel::(anonymous namespace)::Find(dino8::kernel::GeoFeature const&, char const*)": {
    "killed": 1,
    "survived": 1,
    "compile_failed": 0
+  },
+  "dino8-kernel/src/geo_features.cpp :: dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
   },
   "dino8-kernel/src/geo_features.cpp :: dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
    "killed": 2,
@@ -1074,11 +1080,11 @@
   }
  },
  "seconds": {
-  "wall_total": 101.5,
-  "per_mutant_wall": 1.4,
-  "per_mutant_worker_mean": 3.9,
-  "build_mean": 3.1,
-  "test_mean": 0.9,
+  "wall_total": 76.8,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 2.8,
+  "build_mean": 1.8,
+  "test_mean": 1.1,
   "baseline_tests": 1.0,
   "jobs": 3
  },
@@ -1094,13 +1100,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return std::string(buf, r.ptr);",
    "mutated": "  return {};",
-   "build_seconds": 0.96,
+   "build_seconds": 1.32,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: the text is valid JSON",
-   "test_seconds": 0.06,
-   "seconds": 1.05
+   "test_seconds": 0.04,
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1110,13 +1116,13 @@
    "desc": "+ -> -",
    "original": "  const auto r = std::to_chars(buf, buf + sizeof buf, v);",
    "mutated": "  const auto r = std::to_chars(buf, buf - sizeof buf, v);",
-   "build_seconds": 1.01,
+   "build_seconds": 1.77,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq23InteropGeoJsonExport500 threw an uncaught exception instead of completing (basic_string::_M_create)",
    "test_seconds": 0.02,
-   "seconds": 1.06
+   "seconds": 1.82
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1126,13 +1132,13 @@
    "desc": "+ -> -",
    "original": "  const auto r = std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed, decimals);",
    "mutated": "  const auto r = std::to_chars(buf, buf - sizeof buf, v, std::chars_format::fixed, decimals);",
-   "build_seconds": 1.18,
+   "build_seconds": 1.82,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq23InteropGeoJsonExport500 threw an uncaught exception instead of completing (basic_string::_M_create)",
    "test_seconds": 0.01,
-   "seconds": 1.2
+   "seconds": 1.86
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1142,103 +1148,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return t;",
    "mutated": "  return {};",
-   "build_seconds": 1.41,
+   "build_seconds": 1.6,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: the text is valid JSON",
-   "test_seconds": 0.05,
-   "seconds": 1.53
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 23,
-   "function": "dino8::kernel::(anonymous namespace)::Fixed(double, int)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  if (t.size() > 1 && t[0] == '-' && t.find_first_not_of(\"-0.\") == std::string::npos) t.erase(0, 1);  // no negative zero",
-   "mutated": "  if (t.size() > 1 && t[1] == '-' && t.find_first_not_of(\"-0.\") == std::string::npos) t.erase(0, 1);  // no negative zero",
-   "build_seconds": 1.83,
-   "killed_by": "extra::Sq23InteropGeoJsonExport500",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson: a tiny negative longitude is written as 0.000000000, never -0.000000000",
-   "test_seconds": 0.76,
-   "seconds": 2.63
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 44,
-   "function": "dino8::kernel::(anonymous namespace)::JsonString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "          o += static_cast<char>(c);",
-   "mutated": "          o -= static_cast<char>(c);",
-   "build_seconds": 1.97,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/geo_features.cpp:44:13: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
-   "seconds": 2.0
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 56,
-   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "      case '<': o += \"&lt;\"; break;",
-   "mutated": "      case '<': o += \"&lt;\"; continue;",
-   "build_seconds": 1.93,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.15,
-   "seconds": 3.1
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 57,
-   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "      case '>': o += \"&gt;\"; break;",
-   "mutated": "      case '>': o += \"&gt;\"; continue;",
-   "build_seconds": 1.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.91,
-   "seconds": 2.72
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 59,
-   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "      case '\\'': o += \"&apos;\"; break;",
-   "mutated": "      case '\\'': o += \"&apos;\"; continue;",
-   "build_seconds": 1.5,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.89,
-   "seconds": 2.4
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 77,
-   "function": "dino8::kernel::(anonymous namespace)::SignedArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "original": "  for (size_t i = 0; i < n; ++i) {",
-   "mutated": "  for (size_t i = 0; i + 1 < n; ++i) {",
-   "build_seconds": 1.78,
-   "killed_by": "extra::Sq23InteropGeoJsonExport500",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
-   "test_seconds": 0.57,
-   "seconds": 2.38
+   "test_seconds": 0.04,
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1248,13 +1164,103 @@
    "desc": "delete statement",
    "original": "          std::snprintf(b, sizeof b, \"\\\\u%04x\", c);",
    "mutated": "          ;",
-   "build_seconds": 8.37,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq23InteropGeoJsonStringEscapes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson escapes: the key and value use \\\" \\\\ \\n \\r \\t and \\u0001 \\u001f, DEL and UTF-8 are copied",
-   "test_seconds": 0.43,
-   "seconds": 8.82
+   "test_seconds": 0.64,
+   "seconds": 2.44
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 23,
+   "function": "dino8::kernel::(anonymous namespace)::Fixed(double, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (t.size() > 1 && t[0] == '-' && t.find_first_not_of(\"-0.\") == std::string::npos) t.erase(0, 1);  // no negative zero",
+   "mutated": "  if (t.size() > 1 && t[1] == '-' && t.find_first_not_of(\"-0.\") == std::string::npos) t.erase(0, 1);  // no negative zero",
+   "build_seconds": 2.43,
+   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: a tiny negative longitude is written as 0.000000000, never -0.000000000",
+   "test_seconds": 0.76,
+   "seconds": 3.22
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 44,
+   "function": "dino8::kernel::(anonymous namespace)::JsonString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "          o += static_cast<char>(c);",
+   "mutated": "          o -= static_cast<char>(c);",
+   "build_seconds": 1.62,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geo_features.cpp:44:13: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 56,
+   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case '<': o += \"&lt;\"; break;",
+   "mutated": "      case '<': o += \"&lt;\"; continue;",
+   "build_seconds": 1.69,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.3,
+   "seconds": 3.01
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 59,
+   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case '\\'': o += \"&apos;\"; break;",
+   "mutated": "      case '\\'': o += \"&apos;\"; continue;",
+   "build_seconds": 1.6,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.39,
+   "seconds": 3.01
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 57,
+   "function": "dino8::kernel::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case '>': o += \"&gt;\"; break;",
+   "mutated": "      case '>': o += \"&gt;\"; continue;",
+   "build_seconds": 1.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.54,
+   "seconds": 3.54
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 77,
+   "function": "dino8::kernel::(anonymous namespace)::SignedArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < n; ++i) {",
+   "build_seconds": 1.54,
+   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
+   "test_seconds": 0.74,
+   "seconds": 2.3
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1264,13 +1270,13 @@
    "desc": "1 -> 2",
    "original": "    const Pos& q = ring[(i + 1) % n];",
    "mutated": "    const Pos& q = ring[(i + 2) % n];",
-   "build_seconds": 1.5,
+   "build_seconds": 1.46,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
-   "test_seconds": 0.02,
-   "seconds": 1.56
+   "test_seconds": 0.01,
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1280,13 +1286,13 @@
    "desc": "insert unary minus before 1",
    "original": "  if (f.kind == GeoFeature::Kind::Point && f.parts[0].size() != 1) { error = where + \"a point has exactly one position\"; return false; }",
    "mutated": "  if (f.kind == GeoFeature::Kind::Point && f.parts[0].size() != -1) { error = where + \"a point has exactly one position\"; return false; }",
-   "build_seconds": 1.45,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
-   "test_seconds": 0.01,
-   "seconds": 1.48
+   "test_seconds": 0.02,
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1296,13 +1302,29 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.26,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
    "test_seconds": 0.01,
-   "seconds": 1.28
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 111,
+   "function": "dino8::kernel::(anonymous namespace)::Prepare(dino8::kernel::GeoFeature const&, unsigned long, dino8::kernel::DrawingGis const&, dino8::kernel::(anonymous namespace)::Prepared&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if ((area > 0) != want_ccw) std::reverse(g.begin(), g.end());",
+   "mutated": "      if (!((area > 0) != want_ccw)) std::reverse(g.begin(), g.end());",
+   "build_seconds": 1.17,
+   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
+   "test_seconds": 0.62,
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1312,10 +1334,10 @@
    "desc": "+ -> -",
    "original": "    if (!keys.insert(p.key).second) { error = \"feature \" + std::to_string(index) + \": the key \\\"\" + p.key + \"\\\" occurs twice\"; return false; }",
    "mutated": "    if (!keys.insert(p.key).second) { error = \"feature \" - std::to_string(index) + \": the key \\\"\" + p.key + \"\\\" occurs twice\"; return false; }",
-   "build_seconds": 1.29,
+   "build_seconds": 1.55,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:122:58: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [9]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.32
+   "seconds": 1.59
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1325,13 +1347,13 @@
    "desc": "remove !",
    "original": "    if (p.value.kind == GeoValue::Kind::Number && !std::isfinite(p.value.number)) { error = \"feature \" + std::to_string(index) + \": the value of \\\"\" + p.key + \"\\\" is not finite\"; return false; }",
    "mutated": "    if (p.value.kind == GeoValue::Kind::Number && std::isfinite(p.value.number)) { error = \"feature \" + std::to_string(index) + \": the value of \\\"\" + p.key + \"\\\" is not finite\"; return false; }",
-   "build_seconds": 0.97,
+   "build_seconds": 1.45,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
    "test_seconds": 0.01,
-   "seconds": 0.99
+   "seconds": 1.51
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1341,13 +1363,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 1.21,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: 500 features are written",
    "test_seconds": 0.01,
-   "seconds": 1.24
+   "seconds": 1.53
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1360,7 +1382,7 @@
    "build_seconds": 1.23,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:130:18: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.25
+   "seconds": 1.27
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1370,13 +1392,13 @@
    "desc": "insert unary minus before 9",
    "original": "  std::string s = \"[\" + Fixed(g.lon, 9) + \",\" + Fixed(g.lat, 9);",
    "mutated": "  std::string s = \"[\" + Fixed(g.lon, -9) + \",\" + Fixed(g.lat, 9);",
-   "build_seconds": 1.5,
+   "build_seconds": 1.81,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: every vertex is within 0.01 m of the placement of its model vertex (reference Transverse Mercator series)",
-   "test_seconds": 0.75,
-   "seconds": 2.27
+   "test_seconds": 1.09,
+   "seconds": 2.92
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1386,26 +1408,10 @@
    "desc": "+ -> -",
    "original": "  return s + \"]\";",
    "mutated": "  return s - \"]\";",
-   "build_seconds": 1.14,
+   "build_seconds": 1.68,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:131:12: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
-   "seconds": 1.16
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 111,
-   "function": "dino8::kernel::(anonymous namespace)::Prepare(dino8::kernel::GeoFeature const&, unsigned long, dino8::kernel::DrawingGis const&, dino8::kernel::(anonymous namespace)::Prepared&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if ((area > 0) != want_ccw) std::reverse(g.begin(), g.end());",
-   "mutated": "      if (!((area > 0) != want_ccw)) std::reverse(g.begin(), g.end());",
-   "build_seconds": 6.16,
-   "killed_by": "extra::Sq23InteropGeoJsonExport500",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson: exterior rings are counter-clockwise and holes clockwise whatever the model's winding",
-   "test_seconds": 0.48,
-   "seconds": 6.68
+   "seconds": 1.72
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1415,13 +1421,13 @@
    "desc": "< -> <=",
    "original": "  for (size_t i = 0; i < v.size(); ++i) s += (i ? \",\" : \"\") + JsonPos(v[i], heights);",
    "mutated": "  for (size_t i = 0; i <= v.size(); ++i) s += (i ? \",\" : \"\") + JsonPos(v[i], heights);",
-   "build_seconds": 1.32,
+   "build_seconds": 1.06,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: every feature has the geometry type of the model feature and valid coordinates",
    "test_seconds": 0.06,
-   "seconds": 1.4
+   "seconds": 1.14
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1431,10 +1437,10 @@
    "desc": "+ -> -",
    "original": "  return s + \"]\";",
    "mutated": "  return s - \"]\";",
-   "build_seconds": 1.08,
+   "build_seconds": 1.58,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:137:12: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
-   "seconds": 1.09
+   "seconds": 1.62
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1444,13 +1450,13 @@
    "desc": "false -> true",
    "original": "    if (!Val(out, 0)) return false;",
    "mutated": "    if (!Val(out, 0)) return true;",
-   "build_seconds": 1.05,
+   "build_seconds": 1.34,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import refusal: a high surrogate followed by an ordinary escape is refused with a message and the features are untouched",
-   "test_seconds": 0.92,
-   "seconds": 1.99
+   "test_seconds": 1.23,
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1460,61 +1466,13 @@
    "desc": "return <expr> -> return {}",
    "original": "      if (kv.first == k) return &kv.second;",
    "mutated": "      if (kv.first == k) return {};",
-   "build_seconds": 1.28,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.56,
-   "seconds": 2.86
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 177,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Ws()",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "    while (p_ < s_.size() && (s_[p_] == ' ' || s_[p_] == '\\t' || s_[p_] == '\\n' || s_[p_] == '\\r')) ++p_;",
-   "mutated": "    while (p_ < s_.size() && (s_[p_] == ' ' || s_[p_] == '\\t' || s_[p_] == '\\n' && s_[p_] == '\\r')) ++p_;",
-   "build_seconds": 1.82,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.22,
-   "seconds": 3.08
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 180,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Lit(char const*, unsigned long)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (s_.compare(p_, n, w) != 0) return false;",
-   "mutated": "    if (!(s_.compare(p_, n, w) != 0)) return false;",
-   "build_seconds": 1.34,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: a single Feature with a height",
-   "test_seconds": 0.94,
-   "seconds": 2.3
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 181,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Lit(char const*, unsigned long)",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "    p_ += n;",
-   "mutated": "    p_ -= n;",
-   "build_seconds": 1.4,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: a single Feature with a height",
-   "test_seconds": 0.99,
-   "seconds": 2.42
+   "test_seconds": 1.45,
+   "seconds": 3.35
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1524,13 +1482,61 @@
    "desc": "== -> !=",
    "original": "    return p_ == s_.size();",
    "mutated": "    return p_ != s_.size();",
-   "build_seconds": 5.97,
+   "build_seconds": 1.78,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.1,
-   "seconds": 7.08
+   "test_seconds": 1.45,
+   "seconds": 3.25
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 177,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Ws()",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    while (p_ < s_.size() && (s_[p_] == ' ' || s_[p_] == '\\t' || s_[p_] == '\\n' || s_[p_] == '\\r')) ++p_;",
+   "mutated": "    while (p_ < s_.size() && (s_[p_] == ' ' || s_[p_] == '\\t' || s_[p_] == '\\n' && s_[p_] == '\\r')) ++p_;",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "test_seconds": 1.47,
+   "seconds": 3.3
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 180,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Lit(char const*, unsigned long)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (s_.compare(p_, n, w) != 0) return false;",
+   "mutated": "    if (!(s_.compare(p_, n, w) != 0)) return false;",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: a single Feature with a height",
+   "test_seconds": 1.44,
+   "seconds": 3.23
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 181,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Lit(char const*, unsigned long)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    p_ += n;",
+   "mutated": "    p_ -= n;",
+   "build_seconds": 2.03,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: a single Feature with a height",
+   "test_seconds": 1.64,
+   "seconds": 3.7
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1540,29 +1546,13 @@
    "desc": "&& -> ||",
    "original": "            if (h >= '0' && h <= '9') cp |= static_cast<unsigned>(h - '0');",
    "mutated": "            if (h >= '0' || h <= '9') cp |= static_cast<unsigned>(h - '0');",
-   "build_seconds": 8.82,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: \\u00e9, a surrogate pair and \\n decode to UTF-8",
    "test_seconds": 1.36,
-   "seconds": 10.21
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 246,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      v.t = J::Obj;",
-   "mutated": "      ;",
-   "build_seconds": 8.21,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.03,
-   "seconds": 9.27
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1572,89 +1562,29 @@
    "desc": "18 -> 17",
    "original": "          else { out += static_cast<char>(0xF0 | (cp >> 18)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
    "mutated": "          else { out += static_cast<char>(0xF0 | (cp >> 17)); out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); out += static_cast<char>(0x80 | (cp & 0x3F)); }",
-   "build_seconds": 8.51,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.91,
-   "seconds": 9.43
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 318,
-   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  for (size_t i = 0; i < features.size(); ++i) {",
-   "mutated": "  for (size_t i = 0; i > features.size(); ++i) {",
-   "build_seconds": 1.39,
-   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: geojson: a FeatureCollection of 500 features",
-   "test_seconds": 0.02,
-   "seconds": 1.45
+   "first_failing_check": "FAILED: import: surrogate pairs for U+10000, U+20000 and U+10FFFF decode to F0 90 80 80, F0 A0 80 80, F4 8F BF BF",
+   "test_seconds": 1.45,
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 332,
-   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "        text += \"LineString\\\",\\\"coordinates\\\":\" + JsonPosList(p.parts[0], options.heights);",
-   "mutated": "        text -= \"LineString\\\",\\\"coordinates\\\":\" + JsonPosList(p.parts[0], options.heights);",
-   "build_seconds": 1.55,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/geo_features.cpp:332:14: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.59
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 344,
-   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (props[k].value.kind == GeoValue::Kind::String) text += JsonString(props[k].value.text);",
-   "mutated": "      if (!(props[k].value.kind == GeoValue::Kind::String)) text += JsonString(props[k].value.text);",
-   "build_seconds": 1.89,
-   "killed_by": "extra::Sq23InteropGeoJsonExport500",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: geojson: the text is valid JSON",
-   "test_seconds": 0.06,
-   "seconds": 1.99
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 253,
+   "line": 246,
    "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "        if (!Str(k)) return false;",
-   "mutated": "        if (Str(k)) return false;",
-   "build_seconds": 8.14,
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      v.t = J::Obj;",
+   "mutated": "      ;",
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.67,
-   "seconds": 9.85
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 358,
-   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&)#1}::operator()(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&) const",
-   "operator": "literal-int",
-   "desc": "9 -> 8",
-   "original": "    for (size_t i = 0; i < v.size(); ++i) s += (i ? \" \" : \"\") + Fixed(v[i].lon, 9) + \",\" + Fixed(v[i].lat, 9) + \",\" + Fixed(v[i].height, 3);",
-   "mutated": "    for (size_t i = 0; i < v.size(); ++i) s += (i ? \" \" : \"\") + Fixed(v[i].lon, 9) + \",\" + Fixed(v[i].lat, 8) + \",\" + Fixed(v[i].height, 3);",
-   "build_seconds": 2.06,
-   "killed_by": "extra::Sq23InteropKmlExport500",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: kml: a numeric name gives no <name>; keys and values are XML-escaped; coordinates are lon,lat,height with 9 and 3 decimals",
-   "test_seconds": 1.49,
-   "seconds": 3.64
+   "test_seconds": 1.56,
+   "seconds": 3.24
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1664,13 +1594,74 @@
    "desc": "delete statement",
    "original": "        v.a.push_back(std::move(child));",
    "mutated": "        ;",
-   "build_seconds": 8.17,
+   "build_seconds": 1.57,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 0.86,
-   "seconds": 9.06
+   "test_seconds": 1.46,
+   "seconds": 3.05
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 253,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!Str(k)) return false;",
+   "mutated": "        if (Str(k)) return false;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "test_seconds": 1.44,
+   "seconds": 3.34
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 318,
+   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < features.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > features.size(); ++i) {",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: a FeatureCollection of 500 features",
+   "test_seconds": 0.01,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 332,
+   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        text += \"LineString\\\",\\\"coordinates\\\":\" + JsonPosList(p.parts[0], options.heights);",
+   "mutated": "        text -= \"LineString\\\",\\\"coordinates\\\":\" + JsonPosList(p.parts[0], options.heights);",
+   "build_seconds": 1.71,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geo_features.cpp:332:14: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 344,
+   "function": "dino8::kernel::FeaturesToGeoJson(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, dino8::kernel::GeoJsonOptions const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (props[k].value.kind == GeoValue::Kind::String) text += JsonString(props[k].value.text);",
+   "mutated": "      if (!(props[k].value.kind == GeoValue::Kind::String)) text += JsonString(props[k].value.text);",
+   "build_seconds": 1.73,
+   "killed_by": "extra::Sq23InteropGeoJsonExport500",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: geojson: the text is valid JSON",
+   "test_seconds": 0.03,
+   "seconds": 1.78
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1680,71 +1671,26 @@
    "desc": "return <expr> -> return {}",
    "original": "    return s;",
    "mutated": "    return {};",
-   "build_seconds": 2.01,
+   "build_seconds": 1.62,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:359:13: error: returning initializer list",
-   "seconds": 2.04
+   "seconds": 1.64
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 383,
-   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "          text += std::string(\"<\") + tag + \"><LinearRing><coordinates>\" + coords(p.parts[r]) + \"</coordinates></LinearRing></\" + tag + \">\";",
-   "mutated": "          text -= std::string(\"<\") + tag + \"><LinearRing><coordinates>\" + coords(p.parts[r]) + \"</coordinates></LinearRing></\" + tag + \">\";",
-   "build_seconds": 2.2,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/geo_features.cpp:383:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 2.23
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 396,
-   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (error) *error = m;",
-   "mutated": "    if (!(error)) *error = m;",
-   "build_seconds": 2.52,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: import: a nested property is refused naming feature 2 and prop1",
-   "test_seconds": 1.38,
-   "seconds": 3.94
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 397,
-   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    return false;",
-   "mutated": "    return true;",
-   "build_seconds": 2.08,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: a nested property is refused naming feature 2 and prop1",
-   "test_seconds": 1.44,
-   "seconds": 3.54
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 426,
-   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&)#1}::operator()(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&) const",
-   "operator": "relational",
-   "desc": "< -> <=",
-   "original": "      if (pj.t != J::Arr || pj.a.size() < 2) return fail(where + \"a position needs at least two numbers\");",
-   "mutated": "      if (pj.t != J::Arr || pj.a.size() <= 2) return fail(where + \"a position needs at least two numbers\");",
+   "line": 358,
+   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&)#1}::operator()(std::vector<dino8::kernel::Geodetic, std::allocator<dino8::kernel::Geodetic> > const&) const",
+   "operator": "literal-int",
+   "desc": "9 -> 8",
+   "original": "    for (size_t i = 0; i < v.size(); ++i) s += (i ? \" \" : \"\") + Fixed(v[i].lon, 9) + \",\" + Fixed(v[i].lat, 9) + \",\" + Fixed(v[i].height, 3);",
+   "mutated": "    for (size_t i = 0; i < v.size(); ++i) s += (i ? \" \" : \"\") + Fixed(v[i].lon, 9) + \",\" + Fixed(v[i].lat, 8) + \",\" + Fixed(v[i].height, 3);",
    "build_seconds": 1.87,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "killed_by": "extra::Sq23InteropKmlExport500",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.49,
-   "seconds": 3.39
+   "first_failing_check": "FAILED: kml: a numeric name gives no <name>; keys and values are XML-escaped; coordinates are lon,lat,height with 9 and 3 decimals",
+   "test_seconds": 1.4,
+   "seconds": 3.29
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1754,13 +1700,74 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (error) *error = err;",
    "mutated": "      if (!(error)) *error = err;",
-   "build_seconds": 9.75,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq23InteropGeoJsonExportRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: kml refusal: a NaN attribute is refused too",
-   "test_seconds": 0.53,
-   "seconds": 10.29
+   "test_seconds": 0.74,
+   "seconds": 2.46
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 383,
+   "function": "dino8::kernel::FeaturesToKml(std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "          text += std::string(\"<\") + tag + \"><LinearRing><coordinates>\" + coords(p.parts[r]) + \"</coordinates></LinearRing></\" + tag + \">\";",
+   "mutated": "          text -= std::string(\"<\") + tag + \"><LinearRing><coordinates>\" + coords(p.parts[r]) + \"</coordinates></LinearRing></\" + tag + \">\";",
+   "build_seconds": 1.71,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geo_features.cpp:383:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 1.75
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 396,
+   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (error) *error = m;",
+   "mutated": "    if (!(error)) *error = m;",
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: import: a nested property is refused naming feature 2 and prop1",
+   "test_seconds": 1.71,
+   "seconds": 3.44
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 397,
+   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: a nested property is refused naming feature 2 and prop1",
+   "test_seconds": 1.5,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 426,
+   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&)#1}::operator()(dino8::kernel::(anonymous namespace)::J const&, std::array<double, 3ul>&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (pj.t != J::Arr || pj.a.size() < 2) return fail(where + \"a position needs at least two numbers\");",
+   "mutated": "      if (pj.t != J::Arr || pj.a.size() <= 2) return fail(where + \"a position needs at least two numbers\");",
+   "build_seconds": 1.85,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "test_seconds": 1.62,
+   "seconds": 3.49
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1770,10 +1777,10 @@
    "desc": "3 -> 4",
    "original": "      std::vector<std::array<double, 3>> line;",
    "mutated": "      std::vector<std::array<double, 4>> line;",
-   "build_seconds": 1.31,
+   "build_seconds": 2.09,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:449:23: error: no matching function for call to \u2018std::vector<std::array<double, 4> >::push_back(std::array<double, 3>&)\u2019",
-   "seconds": 1.35
+   "seconds": 2.14
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1783,13 +1790,13 @@
    "desc": "0 -> 1",
    "original": "      for (size_t k = 0; k < pj.a.size() && k < 3; ++k)",
    "mutated": "      for (size_t k = 1; k < pj.a.size() && k < 3; ++k)",
-   "build_seconds": 7.16,
+   "build_seconds": 1.69,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import refusal: a string coordinate is refused with a message and the features are untouched",
-   "test_seconds": 1.12,
-   "seconds": 8.3
+   "test_seconds": 1.87,
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1799,61 +1806,13 @@
    "desc": "1 -> 2",
    "original": "      w.lat = pj.a[1].n;",
    "mutated": "      w.lat = pj.a[2].n;",
-   "build_seconds": 7.91,
+   "build_seconds": 2.25,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: the point is (102, 0.5, 0)",
-   "test_seconds": 1.24,
-   "seconds": 9.18
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 453,
-   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    } else if (gt->s == \"Polygon\") {",
-   "mutated": "    } else if (gt->s != \"Polygon\") {",
-   "build_seconds": 7.43,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
-   "test_seconds": 1.01,
-   "seconds": 8.48
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 492,
-   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  double a = 0;",
-   "mutated": "  double a = 1;",
-   "build_seconds": 1.38,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "test_seconds": 2.01,
-   "seconds": 3.43
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 498,
-   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return std::fabs(a) / 2;",
-   "mutated": "  return {};",
-   "build_seconds": 1.46,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "test_seconds": 1.1,
-   "seconds": 2.58
+   "test_seconds": 1.65,
+   "seconds": 3.93
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1863,26 +1822,45 @@
    "desc": "delete statement",
    "original": "        feat.properties.push_back(gp);",
    "mutated": "        ;",
-   "build_seconds": 7.14,
+   "build_seconds": 1.88,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: import: a string property",
-   "test_seconds": 1.21,
-   "seconds": 8.37
+   "test_seconds": 1.72,
+   "seconds": 3.62
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 518,
-   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "      if (error) *error = \"building \" + std::to_string(i) + \" needs at least 1 story\";",
-   "mutated": "      if (error) *error = \"building \" - std::to_string(i) + \" needs at least 1 story\";",
-   "build_seconds": 1.22,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/geo_features.cpp:518:39: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [10]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.26
+   "line": 453,
+   "function": "dino8::kernel::GeoJsonToFeatures(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::GeoFeature, std::allocator<dino8::kernel::GeoFeature> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    } else if (gt->s == \"Polygon\") {",
+   "mutated": "    } else if (gt->s != \"Polygon\") {",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: the RFC 7946 example reads as 3 features",
+   "test_seconds": 1.94,
+   "seconds": 3.77
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 492,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double a = 0;",
+   "mutated": "  double a = 1;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
+   "test_seconds": 1.57,
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1892,13 +1870,29 @@
    "desc": "== -> !=",
    "original": "    if (p.key == key) return &p.value;",
    "mutated": "    if (p.key != key) return &p.value;",
-   "build_seconds": 1.81,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq23InteropDistrictGeoJson",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
-   "test_seconds": 1.5,
-   "seconds": 3.33
+   "test_seconds": 1.53,
+   "seconds": 3.39
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 498,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::array<double, 3ul>, std::allocator<std::array<double, 3ul> > > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::fabs(a) / 2;",
+   "mutated": "  return {};",
+   "build_seconds": 2.03,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
+   "test_seconds": 1.9,
+   "seconds": 3.96
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1908,12 +1902,25 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "build_seconds": 1.84,
+   "build_seconds": 1.8,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 1.32,
-   "seconds": 3.19
+   "test_seconds": 1.63,
+   "seconds": 3.46
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 518,
+   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (error) *error = \"building \" + std::to_string(i) + \" needs at least 1 story\";",
+   "mutated": "      if (error) *error = \"building \" - std::to_string(i) + \" needs at least 1 story\";",
+   "build_seconds": 2.0,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geo_features.cpp:518:39: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [10]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.03
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1923,61 +1930,13 @@
    "desc": "* -> /",
    "original": "    const double footprint = RingArea(b.footprint) * gis.scale * gis.scale;  // a closing vertex repeated at the end adds nothing to the shoelace sum",
    "mutated": "    const double footprint = RingArea(b.footprint) / gis.scale * gis.scale;  // a closing vertex repeated at the end adds nothing to the shoelace sum",
-   "build_seconds": 1.37,
+   "build_seconds": 1.54,
    "killed_by": "extra::Sq23InteropDistrictGeoJson",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: district: with scale 2 a 10 x 5 footprint on 3 stories has floor_area 3 * 200 = 600",
-   "test_seconds": 1.22,
-   "seconds": 2.61
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 543,
-   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (error) *error = m;",
-   "mutated": "    if (!(error)) *error = m;",
-   "build_seconds": 1.71,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: district refusal: a building without id is refused, naming feature 0",
-   "test_seconds": 1.13,
-   "seconds": 2.86
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 544,
-   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    return false;",
-   "mutated": "    return true;",
-   "build_seconds": 1.31,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: district refusal: a building without id is refused, naming feature 0",
-   "test_seconds": 1.28,
-   "seconds": 2.62
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 572,
-   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  out = std::move(result);",
-   "mutated": "  ;",
-   "build_seconds": 1.92,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
-   "test_seconds": 0.98,
-   "seconds": 2.93
+   "test_seconds": 1.55,
+   "seconds": 3.11
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -1987,13 +1946,45 @@
    "desc": "delete statement",
    "original": "    f.properties.push_back({\"floor_area\", GeoValue::Number(footprint * b.stories)});",
    "mutated": "    ;",
-   "build_seconds": 8.48,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq23InteropDistrictGeoJson",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "test_seconds": 1.15,
-   "seconds": 9.65
+   "test_seconds": 1.48,
+   "seconds": 3.36
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 543,
+   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (error) *error = m;",
+   "mutated": "    if (!(error)) *error = m;",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: district refusal: a building without id is refused, naming feature 0",
+   "test_seconds": 1.97,
+   "seconds": 3.89
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 544,
+   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: district refusal: a building without id is refused, naming feature 0",
+   "test_seconds": 1.56,
+   "seconds": 3.4
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2003,13 +1994,29 @@
    "desc": "== -> !=",
    "original": "    if (const GeoValue* d = Find(f, \"detailed_model_filename\")) b.detailed_model_filename = d->kind == GeoValue::Kind::String ? d->text : \"\";",
    "mutated": "    if (const GeoValue* d = Find(f, \"detailed_model_filename\")) b.detailed_model_filename = d->kind != GeoValue::Kind::String ? d->text : \"\";",
-   "build_seconds": 6.94,
+   "build_seconds": 1.67,
    "killed_by": "extra::Sq23InteropDistrictGeoJson",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: district: id, name, stories, link and every footprint vertex (within 1 mm) come back",
-   "test_seconds": 1.19,
-   "seconds": 8.17
+   "test_seconds": 1.49,
+   "seconds": 3.19
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 572,
+   "function": "dino8::kernel::GeoJsonToDistrict(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::DrawingGis const&, std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> >&, int*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = std::move(result);",
+   "mutated": "  ;",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
+   "test_seconds": 0.93,
+   "seconds": 2.73
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2019,10 +2026,10 @@
    "desc": "+= -> -=",
    "original": "      case '&': o += \"&amp;\"; break;",
    "mutated": "      case '&': o -= \"&amp;\"; break;",
-   "build_seconds": 1.43,
+   "build_seconds": 1.6,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:55:19: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [6]\u2019)",
-   "seconds": 1.47
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2032,13 +2039,13 @@
    "desc": "< -> >",
    "original": "        if (c < 0x20) {",
    "mutated": "        if (c > 0x20) {",
-   "build_seconds": 2.13,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq23InteropGeoJsonExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson: attributes are identical in value, type and order (quotes, backslashes, line breaks, unicode, exact numbers, booleans)",
-   "test_seconds": 0.69,
-   "seconds": 2.83
+   "test_seconds": 0.89,
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2048,13 +2055,13 @@
    "desc": "0 -> 1",
    "original": "  double a = 0;",
    "mutated": "  double a = 1;",
-   "build_seconds": 2.3,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq23InteropGeoJsonExportRefusals",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: geojson refusal: a ring with no area is refused, names feature 2, says \"no area\" and leaves the output alone",
-   "test_seconds": 0.62,
-   "seconds": 2.94
+   "test_seconds": 0.95,
+   "seconds": 3.01
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2064,13 +2071,13 @@
    "desc": "delete statement",
    "original": "    Ws();",
    "mutated": "    ;",
-   "build_seconds": 1.76,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: white space around the text and between its tokens is allowed",
-   "test_seconds": 1.67,
-   "seconds": 3.45
+   "test_seconds": 1.82,
+   "seconds": 3.8
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2080,13 +2087,29 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 2.26,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: import: a single Feature with a height",
+   "test_seconds": 1.46,
+   "seconds": 3.35
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 223,
+   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h - 'A' + 10);",
+   "mutated": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h + 'A' + 10);",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: upper-case hex digits are read",
    "test_seconds": 1.77,
-   "seconds": 4.05
+   "seconds": 3.48
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2096,13 +2119,29 @@
    "desc": "0 -> 1",
    "original": "  for (size_t i = 0; i < features.size(); ++i) {",
    "mutated": "  for (size_t i = 1; i < features.size(); ++i) {",
-   "build_seconds": 1.77,
+   "build_seconds": 1.71,
    "killed_by": "extra::Sq23InteropKmlExport500",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: kml: a Document with 500 Placemarks",
-   "test_seconds": 0.68,
-   "seconds": 2.47
+   "test_seconds": 0.8,
+   "seconds": 2.53
+  },
+  {
+   "file": "dino8-kernel/src/geo_features.cpp",
+   "line": 530,
+   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
+   "mutated": "    if (b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq23InteropDistrictGeoJson",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: district: detailed_model_filename is present exactly for the buildings that have one",
+   "test_seconds": 1.66,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2112,13 +2151,13 @@
    "desc": "0 -> 1",
    "original": "    a += p[0] * q[1] - q[0] * p[1];",
    "mutated": "    a += p[1] * q[1] - q[0] * p[1];",
-   "build_seconds": 1.83,
+   "build_seconds": 2.1,
    "killed_by": "extra::Sq23InteropDistrictGeoJson",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: district: floor_area equals the independently projected footprint area times the stories within 0.1 %",
-   "test_seconds": 1.07,
-   "seconds": 2.92
+   "test_seconds": 1.52,
+   "seconds": 3.63
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2133,40 +2172,8 @@
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: district: the text reads back as 20 buildings, none skipped",
-   "test_seconds": 1.51,
-   "seconds": 3.06
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 223,
-   "function": "dino8::kernel::(anonymous namespace)::JReader::Str(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h - 'A' + 10);",
-   "mutated": "              else if (h >= 'A' && h <= 'F') lo |= static_cast<unsigned>(h + 'A' + 10);",
-   "build_seconds": 8.91,
-   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: import: upper-case hex digits are read",
-   "test_seconds": 1.67,
-   "seconds": 10.62
-  },
-  {
-   "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 530,
-   "function": "dino8::kernel::DistrictToGeoJson(std::vector<dino8::kernel::DistrictBuilding, std::allocator<dino8::kernel::DistrictBuilding> > const&, dino8::kernel::DrawingGis const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "    if (!b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
-   "mutated": "    if (b.detailed_model_filename.empty()) f.properties.push_back({\"detailed_model_filename\", GeoValue::String(b.detailed_model_filename)});",
-   "build_seconds": 8.05,
-   "killed_by": "extra::Sq23InteropDistrictGeoJson",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: district: detailed_model_filename is present exactly for the buildings that have one",
-   "test_seconds": 1.06,
-   "seconds": 9.12
+   "test_seconds": 1.62,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
@@ -2176,25 +2183,26 @@
    "desc": "+= -> -=",
    "original": "  text += \"]}\";",
    "mutated": "  text -= \"]}\";",
-   "build_seconds": 1.04,
+   "build_seconds": 1.79,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/geo_features.cpp:349:8: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)",
-   "seconds": 1.06
+   "seconds": 1.87
   },
   {
    "file": "dino8-kernel/src/geo_features.cpp",
-   "line": 303,
+   "line": 302,
    "function": "dino8::kernel::(anonymous namespace)::JReader::Val(dino8::kernel::(anonymous namespace)::J&, int)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "      if (p_ < s_.size() && (s_[p_] == '+' || s_[p_] == '-')) ++p_;",
-   "mutated": "      if (p_ < s_.size() && (s_[p_] == '+' && s_[p_] == '-')) ++p_;",
-   "build_seconds": 3.92,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.73,
-   "seconds": 4.66
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      ++p_;",
+   "mutated": "      ;",
+   "build_seconds": 8.52,
+   "killed_by": "extra::Sq23InteropGeoJsonImportRfcSample",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: import: a single Feature with a height",
+   "test_seconds": 1.33,
+   "seconds": 9.89
   }
  ]
 }
