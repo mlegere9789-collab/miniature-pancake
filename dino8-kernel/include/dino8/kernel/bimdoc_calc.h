@@ -67,10 +67,10 @@ inline std::string FormatNumber(double v, int decimals) {
 class Formula {
  public:
   static bool Eval(const std::string& text, const Record& rec, Value& out) {
+    // Every production leaves the position after the blanks that follow it (a primary through the Eat of "^", a sum or product at the test for its
+    // next operator), so no blanks need skipping before or after the whole text.
     Formula f(text, rec);
-    f.SkipWs();
     bool ok = f.Cmp(out);
-    f.SkipWs();
     return ok && f.p_ == f.t_.size();
   }
 
@@ -111,7 +111,6 @@ class Formula {
   bool Add(Value& out) {
     if (!Mul(out)) return false;
     for (;;) {
-      SkipWs();
       if (p_ >= t_.size() || (t_[p_] != '+' && t_[p_] != '-')) return true;
       char op = t_[p_++];
       Value r;
@@ -122,7 +121,6 @@ class Formula {
   bool Mul(Value& out) {
     if (!Unary(out)) return false;
     for (;;) {
-      SkipWs();
       if (p_ >= t_.size() || (t_[p_] != '*' && t_[p_] != '/')) return true;
       char op = t_[p_++];
       Value r;
