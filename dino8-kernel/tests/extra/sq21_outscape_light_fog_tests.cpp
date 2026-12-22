@@ -134,6 +134,12 @@ D8_EXTRA_TEST(Sq21OutscapeRectLightEmitsFromOneFaceWithSettableSizeColourIntensi
       Chk(Near(hi - startOfLight, sz / 2.0, 1e-6), "the penumbra of a " + S(sz) + " wide panel is " + S(sz / 2.0) + " wide");
     }
   }
+  // (5b) a receiver 0.5 m above the floor: similar triangles with the heights above it (screen 0.5, panel 2.5): the ramp is 0.5 + 4 x / s, width s / 4
+  {
+    const os::RectLight l = Panel(2.0, 2.0, 3.0, 1000.0);
+    Chk(Near(os::RectLightVisibleFraction(l, {0.125, 0.0, 0.5}, screen), 0.75, 1e-12) && Near(os::RectLightVisibleFraction(l, {-0.125, 0.0, 0.5}, screen), 0.25, 1e-12) && os::RectLightVisibleFraction(l, {0.26, 0.0, 0.5}, screen) == 1.0 && os::RectLightVisibleFraction(l, {-0.26, 0.0, 0.5}, screen) == 0.0,
+        "a receiver 0.5 m up has a ramp 0.5 + 2 x (panel width 2): the penumbra shrinks to s / 4 = 0.5");
+  }
   // (6) a tilted edge and a turned panel
   {
     const double r = std::sqrt(0.5);
@@ -238,6 +244,16 @@ D8_EXTRA_TEST(Sq21OutscapeLineLightRadiatesAlongItsLengthWithSoftLinearShadows) 
     Chk(Near(os::LineLightVisibleFraction(diagRod, {0.25, 0.0, 0.0}, across), 0.75, 1e-12) && Near(os::LineLightVisibleFraction(diagRod, {-0.25, 0.0, 0.0}, across), 0.25, 1e-12), "a 45 degree rod: ramp 0.5 + x");
   }
   {
+    // a receiver 0.5 m above the floor: crossing x = x_r (1 - k) + xl k with k = (1 - 0.5) / (3 - 0.5) = 0.2, so xl >= -4 x_r and the fraction is 0.5 + 2 x_r (L = 2)
+    Chk(Near(os::LineLightVisibleFraction(rod, {0.125, 0.0, 0.5}, across), 0.5 + 4.0 * 0.125 / 2.0, 1e-12) && Near(os::LineLightVisibleFraction(rod, {-0.0625, 0.0, 0.5}, across), 0.5 - 4.0 * 0.0625 / 2.0, 1e-12),
+        "a receiver 0.5 m up: ramp 0.5 + 2 x for the 2 m rod");
+    os::LineLight halfBelow = rod;
+    halfBelow.b.z = 0.9;  // one end below the screen at height 1
+    os::LineLight otherBelow = rod;
+    otherBelow.a.z = 0.9;
+    Chk(os::LineLightVisibleFraction(halfBelow, {0.1, 0, 0}, across) == 0.0 && os::LineLightVisibleFraction(otherBelow, {0.1, 0, 0}, across) == 0.0 && os::LineLightVisibleFraction(rod, {0.1, 0, 1.5}, across) == 0.0, "a rod with an end below the screen, or a receiver above it, is not handled and returns 0");
+  }
+  {
     const os::EdgeScreen along{1.0, 0.0, 0.0, 0.0, 1.0};  // blocks y < 0, along the rod
     bool hard = true;
     for (int i = 0; i < 2000; ++i) {
@@ -288,6 +304,27 @@ D8_EXTRA_TEST(Sq21OutscapeFogShowsLightShaftsThroughASlitAndNowhereElse) {
   }
   Chk(os::ShaftRadiance({0.0, 0.05, 0.0}, wall, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0, "without scattering there is nothing to see");
   Chk(os::ShaftRadiance({0.02, 0.0, 0.0}, wall, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0 && os::ShaftRadiance(fog, wall, sun, 0.0, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0 && os::ShaftRadiance(fog, wall, sun, E, {-2, 3, 0}, {1, 0, 0}, 0.0) == 0.0, "no extinction coefficient, no sun or no length gives 0");
+  {
+    // the beam edge is part of the slit (closed), just beyond it is dark: a ray straight along +y at x = 0.5 is lit all along and at x = 0.5 + 1e-9 it is dark
+    const double want = 0.02 * iso * E * (1.0 - std::exp(-0.05 * 4.0)) / 0.05;
+    Chk(Rel(os::ShaftRadiance(fog, wall, sun, E, {0.5, 1, 0}, {0, 1, 0}, 4.0), want, 1e-12) && os::ShaftRadiance(fog, wall, sun, E, {0.5 + 1e-9, 1, 0}, {0, 1, 0}, 4.0) == 0.0 && os::ShaftRadiance(fog, wall, sun, E, {-0.5 - 1e-9, 1, 0}, {0, 1, 0}, 4.0) == 0.0,
+        "the slit edge is lit, a hair beyond it is dark");
+    // a slit away from the origin: slit centre (2, 0, 1) on a wall through (7, 0, 3): the ray along +x at y = 3 from x = -2 is lit for x in [1.5, 2.5], t in [3.5, 4.5]
+    os::SlitWall off = wall;
+    off.point = {7, 0, 3};
+    off.slitCentre = {2, 0, 1};
+    const double wantOff = 0.02 * iso * E * (std::exp(-0.05 * 3.5) - std::exp(-0.05 * 4.5)) / 0.05;
+    Chk(Rel(os::ShaftRadiance(fog, off, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0), wantOff, 1e-12), "a slit off the origin puts the shaft at x from 1.5 to 2.5");
+    // a wider slit: half width 1.25 lights x in [-1.25, 1.25]
+    os::SlitWall wide = wall;
+    wide.halfWidth = 1.25;
+    Chk(Rel(os::ShaftRadiance(fog, wide, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0), 0.02 * iso * E * (std::exp(-0.05 * 0.75) - std::exp(-0.05 * 3.25)) / 0.05, 1e-12), "a slit of half width 1.25 lights t from 0.75 to 3.25");
+    // sunlight along the wall plane never meets the wall: lit everywhere
+    const os::Pt3 grazing{1, 0, 0};
+    Chk(Rel(os::ShaftRadiance(fog, wall, grazing, E, {-2, 3, 0}, {0, 0, 1}, 5.0), 0.02 * iso * E * (1.0 - std::exp(-0.25)) / 0.05, 1e-12), "light parallel to the wall is not stopped by it");
+    // negative coefficients or illuminance give nothing
+    Chk(os::ShaftRadiance({-0.02, 0.05, 0.0}, wall, sun, E, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0 && os::ShaftRadiance(fog, wall, sun, -5.0, {-2, 3, 0}, {1, 0, 0}, 10.0) == 0.0, "a negative scattering coefficient or illuminance gives nothing");
+  }
   {
     const double g = 0.6;
     const double side = 0.64 / (4.0 * kPiT * std::pow(1.36, 1.5)), toward = 0.64 / (4.0 * kPiT * std::pow(0.16, 1.5));

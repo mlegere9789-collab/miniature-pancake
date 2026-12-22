@@ -188,7 +188,6 @@ inline GradeStages RunGrade(const GradeSettings& s, const Rgb3& scene) {
 // Choosing another tone curve changes the curve and nothing else of the settings.
 inline GradeSettings WithToneCurve(GradeSettings s, ToneChoice c) {
   s.curve = c;
-  s.exposureScale = 1.0;
   return s;
 }
 
@@ -387,6 +386,135 @@ inline double ShaftRadiance(const FogMedium& fog, const SlitWall& wall, const Pt
     sum += (std::exp(-fog.sigmaT * t0) - std::exp(-fog.sigmaT * t1)) / fog.sigmaT;
   }
   return fog.sigmaS * phase * sunIlluminance * sum;
+}
+
+// ---- Depth of field switch and focus at infinity ------------------------------------------------------------------------
+// Depth of field of a thin lens (lengths in one unit, e.g. millimetres): `enabled` switches it; `focusInfinity` focuses at infinity whatever `focusDistance` says.
+struct DofSettings {
+  bool enabled = false;
+  double focal = 50.0, fNumber = 8.0, focusDistance = 5000.0;
+  bool focusInfinity = false;
+};
+// Diameter of the blur circle on the sensor for an object at `objectDistance`: 0 for every distance when depth of field is off (everything sharp); on, the thin-lens
+// blur c = f^2 |s - s_f| / (N s (s_f - f)), and for a lens focused at infinity its limit c = f^2 / (N s). An object at or inside the focal length gives NaN.
+inline double DofBlurDiameter(const DofSettings& d, double objectDistance) {
+  if (!d.enabled) return 0.0;
+  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();
+  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);
+  return ThinLensBlurDiameter(d.focal, d.fNumber, d.focusDistance, objectDistance);
+}
+// The near limit of acceptable sharpness for an acceptable blur circle `coc`: focused at infinity everything from f^2 / (N coc) (= the hyperfocal distance less the focal
+// length) outwards is sharp; otherwise the usual limit for the focus distance.
+inline double DofNearLimit(const DofSettings& d, double coc) {
+  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * coc);
+  return DepthOfFieldNear(d.focal, d.fNumber, coc, d.focusDistance);
+}
+// The far limit: unbounded when focused at infinity.
+inline double DofFarLimit(const DofSettings& d, double coc) {
+  if (d.focusInfinity) return std::numeric_limits<double>::infinity();
+  return DepthOfFieldFar(d.focal, d.fNumber, coc, d.focusDistance);
+}
+
+// ---- Panorama field of view ---------------------------------------------------------------------------------------------
+enum class ProjectionMode { Perspective, Panorama };
+struct FieldOfView {
+  double horizontalDeg = 0.0, verticalDeg = 0.0;
+};
+// The field of view the camera really uses. A panorama covers the full sphere, 360 x 180 degrees, and ignores the field-of-view control entirely (any value, even an
+// unusable one). A perspective camera takes the control as its horizontal angle (it must lie strictly between 0 and 180 degrees, else NaN x NaN) and gets the vertical
+// angle from the aspect ratio (width / height): 2 atan(tan(h/2) / aspect).
+inline FieldOfView EffectiveFieldOfView(ProjectionMode mode, double horizontalControlDeg, double aspect) {
+  if (mode == ProjectionMode::Panorama) return {360.0, 180.0};
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || !std::isfinite(aspect)) return {nan, nan};
+  const double h = horizontalControlDeg * kDegToRad;
+  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};
+}
+
+// ---- Environment image (an equirectangular high dynamic range image used as the sky) -----------------------------------------
+// The image is row-major, row 0 at the top (the zenith), the columns running over the full circle: the centre of pixel (px, py) looks along longitude
+// ((px + 1/2) / width - 1/2) 2 pi, measured from +x toward +y (counter-clockwise seen from above), and latitude (1/2 - (py + 1/2) / height) pi. z is up.
+struct EnvironmentImage {
+  int width = 0, height = 0;
+  std::vector<Rgb3> pixels;
+};
+struct EnvironmentSettings {
+  double yawDeg = 0.0;      // rotation of the image about the vertical axis, counter-clockwise seen from above
+  double brightness = 1.0;  // scale of the radiance (negative or unknown counts as 0)
+};
+inline Pt3 EnvironmentPixelDirection(int px, int py, int width, int height) {
+  const double lon = ((px + 0.5) / width - 0.5) * 2.0 * kPi, lat = (0.5 - (py + 0.5) / height) * kPi;
+  return {std::cos(lon) * std::cos(lat), std::sin(lon) * std::cos(lat), std::sin(lat)};
+}
+inline double EnvironmentBrightness(const EnvironmentSettings& s) { return std::isfinite(s.brightness) && s.brightness > 0.0 ? s.brightness : 0.0; }
+inline Pt3 RotateAboutVertical(const Pt3& v, double angleDeg) {
+  const double a = angleDeg * kDegToRad, c = std::cos(a), sn = std::sin(a);
+  return {c * v.x - sn * v.y, sn * v.x + c * v.y, v.z};
+}
+// The radiance the sky shows in a world direction (nearest pixel of the image rotated by the yaw, scaled by the brightness); black for an empty image or a zero direction.
+inline Rgb3 EnvironmentRadiance(const EnvironmentImage& img, const EnvironmentSettings& s, const Pt3& worldDir) {
+  const double len = Norm(worldDir);
+  if (img.width < 1 || img.height < 1 || img.pixels.size() != static_cast<size_t>(img.width) * img.height || !(len > 0.0)) return {};
+  const Pt3 d = RotateAboutVertical(worldDir * (1.0 / len), -s.yawDeg);
+  const double lon = std::atan2(d.y, d.x), lat = std::asin(std::min(1.0, std::max(-1.0, d.z)));
+  const int px = std::min(img.width - 1, std::max(0, static_cast<int>(std::floor((lon / (2.0 * kPi) + 0.5) * img.width))));
+  const int py = std::min(img.height - 1, std::max(0, static_cast<int>(std::floor((0.5 - lat / kPi) * img.height))));
+  const Rgb3 p = img.pixels[static_cast<size_t>(py) * img.width + px];
+  const double b = EnvironmentBrightness(s);
+  return {p.r * b, p.g * b, p.b * b};
+}
+// The radiance leaving a diffuse patch of `albedo` with unit normal `n` under the whole image: albedo / pi times the sum over the pixels of L cos(theta) dOmega (cos limited to
+// the front), dOmega = (2 pi / width) (pi / height) cos(latitude). A uniform image of radiance 1 gives back albedo.
+inline Rgb3 EnvironmentDiffuseRadiance(const EnvironmentImage& img, const EnvironmentSettings& s, const Pt3& n, double albedo) {
+  Rgb3 sum{};
+  if (img.width < 1 || img.height < 1 || img.pixels.size() != static_cast<size_t>(img.width) * img.height) return sum;
+  const double b = EnvironmentBrightness(s);
+  for (int py = 0; py < img.height; ++py) {
+    const double lat = (0.5 - (py + 0.5) / img.height) * kPi;
+    const double dOmega = (2.0 * kPi / img.width) * (kPi / img.height) * std::cos(lat);
+    for (int px = 0; px < img.width; ++px) {
+      const Pt3 w = RotateAboutVertical(EnvironmentPixelDirection(px, py, img.width, img.height), s.yawDeg);
+      const double c = Dot(w, n);
+      if (c <= 0.0) continue;
+      const Rgb3 p = img.pixels[static_cast<size_t>(py) * img.width + px];
+      sum.r += p.r * c * dOmega;
+      sum.g += p.g * c * dOmega;
+      sum.b += p.b * c * dOmega;
+    }
+  }
+  const double k = albedo * b / kPi;
+  return {sum.r * k, sum.g * k, sum.b * k};
+}
+
+// ---- Shadow of a pole in the sun ----------------------------------------------------------------------------------------
+// The sun direction toward the sun from its azimuth (degrees clockwise from north = +y) and elevation: (sin A cos E, cos A cos E, sin E).
+inline Pt3 SunToward(double azimuthDeg, double elevationDeg) {
+  const double a = azimuthDeg * kDegToRad, e = elevationDeg * kDegToRad;
+  return {std::sin(a) * std::cos(e), std::cos(a) * std::cos(e), std::sin(e)};
+}
+// The ground shadow of the top of a vertical pole of `height` standing at `base` on the plane z = base.z, cast by the centre of the sun disc and by its two limbs
+// (the disc has the angular diameter `sunDiameterDeg`, 0.533 degrees on average): the shadow tip is the point where the ray from the pole top away from the sun meets the
+// ground. `valid` is false when the sun (or its upper limb) is not above the horizon; `penumbra` is the distance between the tips of the two limbs along the ground.
+struct PoleShadow {
+  bool valid = false;
+  Pt3 tip, nearTip, farTip;
+  double length = 0.0, penumbra = 0.0;
+};
+inline PoleShadow SunShadowOfPole(const Pt3& base, double height, double azimuthDeg, double elevationDeg, double sunDiameterDeg) {
+  PoleShadow r;
+  if (!(height >= 0.0) || !(elevationDeg - sunDiameterDeg / 2.0 > 0.0) || !(elevationDeg <= 90.0)) return r;
+  const Pt3 top = base + Pt3{0, 0, height};
+  auto tipFor = [&](double elevation) {
+    const Pt3 toSun = SunToward(azimuthDeg, elevation);
+    return top - toSun * (height / toSun.z);
+  };
+  r.tip = tipFor(elevationDeg);
+  r.nearTip = tipFor(elevationDeg + sunDiameterDeg / 2.0);
+  r.farTip = tipFor(elevationDeg - sunDiameterDeg / 2.0);
+  r.length = Norm(r.tip - base);
+  r.penumbra = Norm(r.farTip - r.nearTip);
+  r.valid = true;
+  return r;
 }
 
 }  // namespace dino8::kernel::outscape

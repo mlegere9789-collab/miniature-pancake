@@ -151,7 +151,7 @@ D8_EXTRA_TEST(Sq21OutscapeDecalSizeKeepsTheImageProportions) {
   const Case cases[] = {
       {200, 100, 1.0, kNaN, 1.0, 0.5},   {200, 100, kNaN, 0.3, 0.6, 0.3},  {100, 300, 1.0, kNaN, 1.0, 3.0},   {100, 300, kNaN, 1.5, 0.5, 1.5},
       {200, 100, 2.0, 0.25, 2.0, 0.25},  {200, 100, kNaN, kNaN, 1.0, 0.5}, {100, 300, kNaN, kNaN, 1.0, 3.0},  {200, 100, -1.0, 0.3, 0.6, 0.3},
-      {200, 100, kInf, 0.3, 0.6, 0.3},   {200, 100, 0.0, 0.3, 0.6, 0.3},   {200, 100, 1.0, -2.0, 1.0, 0.5},   {200, 100, 1.0, 0.0, 1.0, 0.5},
+      {200, 100, kInf, 0.3, 0.6, 0.3},   {200, 100, 1.0, kInf, 1.0, 0.5},   {200, 100, kNaN, kInf, 1.0, 0.5},   {200, 100, 0.0, 0.3, 0.6, 0.3},   {200, 100, 1.0, -2.0, 1.0, 0.5},   {200, 100, 1.0, 0.0, 1.0, 0.5},
       {1000, 500, 1.0, kNaN, 1.0, 0.5},  {300, 300, 0.8, kNaN, 0.8, 0.8},  {300, 300, kNaN, 0.8, 0.8, 0.8},   {0, 100, 1.0, kNaN, 0.0, 0.0},
       {100, 0, 1.0, 1.0, 0.0, 0.0},      {-5, 100, 1.0, kNaN, 0.0, 0.0},
   };
@@ -267,5 +267,11 @@ D8_EXTRA_TEST(Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder) {
   const os::Rgb3 tie = os::ApplyDecals(s, {a, b});
   Chk(SameRgb(tie, {0.45, 0.15, 0.475}, 1e-12) && BitRgb(tie, os::ApplyDecals(s, {b, a})), "equal order keys: id 2 draws above id 1, whatever the list order");
   Chk(BitRgb(os::ApplyDecals(s, {}), s), "no layers leave the surface");
+  os::DecalLayer half = red;
+  half.alpha = 1.0;
+  half.opacity = 0.5;
+  Chk(SameRgb(os::ApplyDecals(s, {half}), {0.6, 0.2, 0.3}, 1e-12), "a layer's opacity counts: red at opacity 0.5 over the surface gives (0.6, 0.2, 0.3)");
+  half.opacity = 0.0;
+  Chk(BitRgb(os::ApplyDecals(s, {half, blue}), os::ApplyDecals(s, {blue})), "a layer of opacity 0 changes nothing");
   Chk(BitRgb(os::ApplyDecals(s, {red, blue}), os::ApplyDecals(s, {red, blue})), "calling again gives the same bits");
 }
