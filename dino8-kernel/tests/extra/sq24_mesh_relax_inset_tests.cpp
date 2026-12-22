@@ -208,6 +208,14 @@ D8_EXTRA_TEST(Sq24MeshPictureFrameBorderWidthEqualsTheRequestedDistance) {
     d8test::Check(NearPt(f.vertices[4], h, w, h, t) && NearPt(f.vertices[5], 2 - h, w, 2 - h, t) && NearPt(f.vertices[6], 2 - h, 3 - w, 2 - h, t) && NearPt(f.vertices[7], h, 3 - w, h, t),
                   "tilted rectangle (plane z = x), width 1/10: the inner corners are the outer ones moved by 1/10 along both meeting edges, in the plane");
     d8test::Check(Near(SpaceArea(FaceMesh{f.vertices, {f.faces[4]}}), (2 * std::sqrt(2.0) - 2 * w) * (3 - 2 * w), t) && Near(SpaceArea(f), 6 * std::sqrt(2.0), 1e-12), "tilted rectangle: the inner face has area (2 sqrt 2 - 0.2)(2.8) and the ring and inner face add up to 6 sqrt 2");
+    // The same in the plane z = y (normal with a y component): corners (0,0,0), (3,0,0), (3,2,2), (0,2,2); edge directions (1,0,0) (length 3) and (0,1,1)/sqrt 2 (length 2 sqrt 2).
+    FaceMesh r2;
+    r2.vertices = {Point3d(0, 0, 0), Point3d(3, 0, 0), Point3d(3, 2, 2), Point3d(0, 2, 2)};
+    r2.faces = {{0, 1, 2, 3}};
+    const FaceMesh f2 = PictureFrame(r2, {w}, true);
+    d8test::Check(NearPt(f2.vertices[4], w, h, h, t) && NearPt(f2.vertices[5], 3 - w, h, h, t) && NearPt(f2.vertices[6], 3 - w, 2 - h, 2 - h, t) && NearPt(f2.vertices[7], w, 2 - h, 2 - h, t) &&
+                      Near(SpaceArea(FaceMesh{f2.vertices, {f2.faces[4]}}), (3 - 2 * w) * (2 * std::sqrt(2.0) - 2 * w), t),
+                  "tilted rectangle in the plane z = y, width 1/10: the inner corners are the outer ones moved by 1/10 along both meeting edges, inner area (2.8)(2 sqrt 2 - 0.2)");
     FaceMesh bad = Grid(1, 1);
     bad.faces = {{0, 1, 4}};
     FaceMesh two = Grid(1, 1);
