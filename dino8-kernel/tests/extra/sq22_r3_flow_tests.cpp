@@ -114,4 +114,28 @@ D8_EXTRA_TEST(Sq22R3BoxRectangleRefusesAPolygonWithNoArea) {
   }
 }
 
+// D8-GH-CURVE-0037 Dash Pattern: several curves in one list are dashed one after the other, each in its own branch: the dashes of the k-th curve of a branch of several curves go to the sub-branch
+// {branch; k}, while a branch holding ONE curve keeps its own path. Fixture: branch {0} holds two lines along x, 5 and 3 long; branch {1} holds one line 5 long; pattern [2] (odd, so dash 2, gap 2).
+// By hand: the line 5 long has the dashes [0,2] and [4,5] (the last cut off where the curve ends) = 2 dashes; the line 3 long has [0,2] and the next dash would start at 4 > 3 = 1 dash.
+// Output: {0;0} with 2 dashes, {0;1} with 1 dash, {1} with 2 dashes.
+D8_EXTRA_TEST(Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches) {
+  namespace bl = dino8::flow::bl;
+  auto line = [&](double len) { return Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(len, 0, 0)}, false)); };
+  Tree t = L({line(5), line(3)}, {0});
+  t.branches.push_back(L({line(5)}, {1}).branches[0]);
+  Rig r("Dash Pattern");
+  r.Feed(0, t);
+  r.FeedNums(1, {2.0});
+  BothWays(r, "Dash Pattern on two branches", [&](Rig& x, const std::string& w) {
+    const Tree& out = x.Out(0);
+    std::string got;
+    for (const Branch& b : out.branches) got += PathString(b.path) + ":" + std::to_string(b.items.size()) + " ";
+    Chk(x.node->error.empty() && out.branches.size() == 3, w + ": three branches (got " + got + ")");
+    if (out.branches.size() != 3) return;
+    Chk(PathString(out.branches[0].path) == "{0;0}" && out.branches[0].items.size() == 2, w + ": {0;0} holds the 2 dashes of the first curve (got " + got + ")");
+    Chk(PathString(out.branches[1].path) == "{0;1}" && out.branches[1].items.size() == 1, w + ": {0;1} holds the 1 dash of the second curve (got " + got + ")");
+    Chk(PathString(out.branches[2].path) == "{1}" && out.branches[2].items.size() == 2, w + ": {1} keeps its path and holds the 2 dashes of the lone curve (got " + got + ")");
+  });
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
