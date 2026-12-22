@@ -248,7 +248,7 @@ D8_EXTRA_TEST(Sq24MeshWindowOpeningAreaIsTheScaleSquaredTimesTheFace) {
     const FaceMesh w = WindowFaces(q, {0.5}, true);
     // opening corners: centre (1, 1.5, 1) plus half of each offset
     d8test::Check(NearPt(w.vertices[4], 0.5, 0.75, 0.5, t) && NearPt(w.vertices[6], 1.5, 2.25, 1.5, t), "tilted quad: the opening corners stay in the plane z = x");
-    d8test::Check(Near(dino8::kernel::FaceArea(w, 4), 3.0 * std::sqrt(2.0) / 2, 1e-12) && Near(dino8::kernel::TotalArea(w), 6 * std::sqrt(2.0), 1e-12), "tilted quad: opening area 3 sqrt2 / 2 of the face area 6 sqrt2");
+    d8test::Check(Near(SpaceArea(FaceMesh{w.vertices, {w.faces[4]}}), 3.0 * std::sqrt(2.0) / 2, 1e-12) && Near(SpaceArea(w), 6 * std::sqrt(2.0), 1e-12), "tilted quad: opening area 3 sqrt2 / 2 of the face area 6 sqrt2");
   }
   {
     const FaceMesh sq = Grid(1, 1);

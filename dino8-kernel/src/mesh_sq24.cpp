@@ -321,13 +321,13 @@ bool QuadStrictlyConvex(const Point3d& p0, const Point3d& p1, const Point3d& p2,
   const std::vector<Point3d> p = {p0, p1, p2, p3};
   Vector3d n = NewellVector(p);
   const double len = n.Length();
-  if (!(len > 1e-300)) return false;
+  if (!(len > 0.0)) return false;
   n = Vector3d(n.x / len, n.y / len, n.z / len);
   for (int i = 0; i < 4; ++i) {
     const Vector3d e1 = p[i] - p[(i + 3) % 4];
     const Vector3d e2 = p[(i + 1) % 4] - p[i];
     const Vector3d cr = ON_CrossProduct(e1, e2);
-    if (!(cr * n > 1e-9 * e1.Length() * e2.Length())) return false;
+    if (!(cr * n > 0.0)) return false;
   }
   return true;
 }
@@ -472,26 +472,25 @@ FaceMesh PictureFrame(const FaceMesh& mesh, const std::vector<double>& widths, b
     const size_t k = p.size();
     Vector3d n = NewellVector(p);
     const double len = n.Length();
-    if (!(len > 1e-300)) throw std::invalid_argument("a face has no area");
+    if (!(len > 0.0)) throw std::invalid_argument("a face has no area");
     n = Vector3d(n.x / len, n.y / len, n.z / len);
     std::vector<Vector3d> t(k), m(k);
     for (size_t i = 0; i < k; ++i) {
       Vector3d e = p[(i + 1) % k] - p[i];
       const double el = e.Length();
-      if (!(el > 1e-300)) throw std::invalid_argument("a face has a zero-length edge");
+      if (!(el > 0.0)) throw std::invalid_argument("a face has a zero-length edge");
       t[i] = Vector3d(e.x / el, e.y / el, e.z / el);
       m[i] = ON_CrossProduct(n, t[i]);
     }
     for (size_t i = 0; i < k; ++i) {
       const Vector3d& mp = m[(i + k - 1) % k];
       const Vector3d& mn = m[i];
-      const double denom = 1.0 + mp * mn;
-      if (!(denom > 1e-9)) throw std::invalid_argument("a corner turns back on itself");
+      const double denom = 1.0 + mp * mn;  // 0 for a corner that turns back on itself: the offset is then not finite and the check below refuses it
       const Vector3d off((mp.x + mn.x) * w[f] / denom, (mp.y + mn.y) * w[f] / denom, (mp.z + mn.z) * w[f] / denom);
       inner[f].push_back(p[i] + off);
     }
     for (size_t i = 0; i < k; ++i) {
-      if (!((inner[f][(i + 1) % k] - inner[f][i]) * t[i] > 1e-12)) throw std::invalid_argument("the frame width is too large for the face");
+      if (!((inner[f][(i + 1) % k] - inner[f][i]) * t[i] > 0.0)) throw std::invalid_argument("the frame width is too large for the face");
     }
   }
   return RingFaces(mesh, inner, keep_inner);
@@ -556,7 +555,7 @@ std::vector<int> DuplicateFaces(const FaceMesh& mesh) {
       for (size_t s = 0; s < v.size(); ++s) {
         std::vector<int> cand;
         for (size_t k = 0; k < v.size(); ++k) cand.push_back(v[(s + k) % v.size()]);
-        if (cand < best) best = cand;
+        best = std::min(best, cand);
       }
       std::reverse(v.begin(), v.end());
     }

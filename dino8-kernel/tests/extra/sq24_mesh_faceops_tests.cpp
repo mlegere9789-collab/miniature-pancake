@@ -264,6 +264,17 @@ D8_EXTRA_TEST(Sq24MeshSwapDiagonalFlipsTheSharedEdgeOfTwoTriangles) {
     corner.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(-1, 0, 0), Point3d(0, -1, 0)};
     corner.faces = {{0, 1, 2}, {0, 3, 4}};
     d8test::Check(!SwapDiagonal(&corner, 0, 1) && !MergeTrianglesToQuad(&corner, 0, 1), "two triangles that only touch at a corner are refused");
+    // Straight corner: a = (0,0) lies on the segment from c = (-1,1) to d = (1,-1), b = (2,0): the four corners (a, d, b, c) are not strictly convex, so nothing changes. With
+    // c moved to (-1/2,1) the corner at a turns by a positive angle (cross product 1/2) and every other corner is positive too (2, 7/2, 2): the swap gives (a,d,c) and (d,b,c).
+    FaceMesh flat;
+    flat.vertices = {Point3d(0, 0, 0), Point3d(2, 0, 0), Point3d(-1, 1, 0), Point3d(1, -1, 0)};
+    flat.faces = {{0, 1, 2}, {1, 0, 3}};
+    const FaceMesh flat_before = flat;
+    d8test::Check(!SwapDiagonal(&flat, 0, 1) && flat.faces == flat_before.faces && !MergeTrianglesToQuad(&flat, 0, 1) && flat.faces == flat_before.faces, "a straight corner (three collinear corners) is not strictly convex: refused, nothing changes");
+    flat.vertices[2] = Point3d(-0.5, 1, 0);
+    FaceMesh merged = flat;
+    d8test::Check(SwapDiagonal(&flat, 0, 1) && flat.faces[0] == std::vector<int>({0, 3, 2}) && flat.faces[1] == std::vector<int>({3, 1, 2}), "the corner opened to a positive turn: the swap is allowed and gives (0,3,2) and (3,1,2)");
+    d8test::Check(MergeTrianglesToQuad(&merged, 0, 1) && merged.faces == std::vector<std::vector<int>>({{0, 3, 1, 2}}), "and the merge gives the single quad (0,3,1,2)");
   }
 }
 

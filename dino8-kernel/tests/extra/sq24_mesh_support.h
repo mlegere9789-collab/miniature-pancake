@@ -56,6 +56,22 @@ inline double SignedVolume(const FaceMesh& m) {
   return v;
 }
 
+// Total area of planar faces in space: each face as a fan from its first corner, half the length of the cross product of two edge vectors (independent of FaceArea).
+inline double SpaceArea(const FaceMesh& m) {
+  double total = 0;
+  for (const auto& f : m.faces) {
+    const Point3d& a = m.vertices[f[0]];
+    for (size_t i = 1; i + 1 < f.size(); ++i) {
+      const Point3d& b = m.vertices[f[i]];
+      const Point3d& c = m.vertices[f[i + 1]];
+      const double ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z, vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+      const double cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+      total += 0.5 * std::sqrt(cx * cx + cy * cy + cz * cz);
+    }
+  }
+  return total;
+}
+
 // Number of distinct undirected edges.
 inline int EdgeCount(const FaceMesh& m) {
   std::set<std::pair<int, int>> e;
