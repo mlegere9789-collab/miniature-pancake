@@ -1,0 +1,227 @@
+// SQ24 mesh squad: clean-up, welding and orientation repairs of a Mesh (dino8/kernel/mesh_sq24.h and the Mesh repair methods). Coordinates are multiples of 1/16 so
+// that the single-precision vertices are exact; every count and area is worked out by hand in the comments.
+#include <cmath>
+#include <vector>
+
+#include "dino8/kernel/mesh_sq24.h"
+#include "sq24_mesh_support.h"
+#include "test_registry.h"
+
+namespace {
+using namespace sq24;
+using dino8::kernel::CleanUpMesh;
+using dino8::kernel::CleanUpReport;
+using dino8::kernel::RemoveUnreferencedVertices;
+
+// D8-GH-WEAVER-6908: clean up a mesh before subdivision. Fixture: vertices 0..3 the unit square corners (0,0),(1,0),(1,1),(0,1); faces T1 = (0,1,2) and T2 = (4,5,3) where vertices 4 = (0,0,0) and 5 = (1,1,0)
+// are private copies of corners 0 and 2; vertices 6 (7,7,7) and 7 (8,8,8) belong to no face; vertices 8, 9, 10 at (3,0,0), (4,0,0), (5,0,0) carry the collinear face T3 (zero area); T4 = (2,1,0)
+// repeats T1 reversed; vertices 11, 12, 13 are copies of 0, 1, 2 and T5 = (11,12,13) becomes T1 once they are welded. Hand count: 2 unreferenced vertices (6, 7), 5 welded vertices (4, 5, 11, 12, 13),
+// faces before 5, removed 3 (T3 degenerate, T4 and T5 duplicates of T1), left T1 and T2 in that order on the 4 corners with area 1. Statement limits: two vertices 1/4 apart weld at tolerance 1/4 but not 1/4
+// - 1/16384; a triangle (0,0),(4,0),(2,1/2) has height 1/2 and goes at tolerance 1/2 (height not above it) but stays at 0.4999.
+D8_EXTRA_TEST(Sq24MeshCleanUpRemovesOrphansDuplicatesAndDegenerateFaces) {
+  Mesh m;
+  AddV(m, 0, 0, 0);
+  AddV(m, 1, 0, 0);
+  AddV(m, 1, 1, 0);
+  AddV(m, 0, 1, 0);
+  AddV(m, 0, 0, 0);
+  AddV(m, 1, 1, 0);
+  AddV(m, 7, 7, 7);
+  AddV(m, 8, 8, 8);
+  AddV(m, 3, 0, 0);
+  AddV(m, 4, 0, 0);
+  AddV(m, 5, 0, 0);
+  AddV(m, 0, 0, 0);
+  AddV(m, 1, 0, 0);
+  AddV(m, 1, 1, 0);
+  AddTri(m, 0, 1, 2);
+  AddTri(m, 4, 5, 3);
+  AddTri(m, 8, 9, 10);
+  AddTri(m, 2, 1, 0);
+  AddTri(m, 11, 12, 13);
+  CleanUpReport r;
+  const Mesh c = CleanUpMesh(m, 0.0, &r);
+  d8test::Check(r.unreferenced_vertices == 2 && r.welded_vertices == 5 && r.removed_faces == 3, "report: 2 unreferenced vertices, 5 welded vertices, 3 removed faces");
+  d8test::Check(c.VertexCount() == 4 && c.FaceCount() == 2, "result: 4 vertices and 2 faces");
+  d8test::Check(FaceIds(c, 0) == std::vector<int>({0, 1, 2}) && FaceIds(c, 1) == std::vector<int>({0, 2, 3}), "the faces keep their order and share the welded corners: (0,1,2) and (0,2,3)");
+  d8test::Check(Near(c.Area(), 1.0, 1e-6) && Near(Vtx(c, 3).y, 1.0, 0.0) && Near(Vtx(c, 2).x, 1.0, 0.0), "the area is 1 and the corner positions are unchanged");
+  d8test::Check(m.VertexCount() == 14 && m.FaceCount() == 5, "the input mesh is not changed");
+  CleanUpReport r2;
+  const Mesh again = CleanUpMesh(c, 0.0, &r2);
+  d8test::Check(r2.unreferenced_vertices == 0 && r2.welded_vertices == 0 && r2.removed_faces == 0 && again.VertexCount() == 4 && again.FaceCount() == 2, "cleaning a clean mesh removes nothing");
+  {
+    // weld distance: two triangles whose touching corners are 1/4 apart
+    Mesh w;
+    AddV(w, 0, 0, 0);
+    AddV(w, 1, 0, 0);
+    AddV(w, 0, 1, 0);
+    AddV(w, 0.25, 0, 0);  // 1/4 from vertex 0
+    AddV(w, 0, -1, 0);
+    AddV(w, 1, -1, 0);
+    AddTri(w, 0, 1, 2);
+    AddTri(w, 3, 4, 5);
+    CleanUpReport a, b;
+    const Mesh wa = CleanUpMesh(w, 0.25, &a);
+    const Mesh wb = CleanUpMesh(w, 0.25 - 1.0 / 16384, &b);
+    d8test::Check(a.welded_vertices == 1 && wa.VertexCount() == 5, "tolerance 1/4: two vertices exactly 1/4 apart are welded");
+    d8test::Check(b.welded_vertices == 0 && wb.VertexCount() == 6, "tolerance just below 1/4: they stay apart");
+    d8test::Check(Near(Vtx(wa, 0).x, 0.0, 0.0), "the lowest id survives at its own position (not averaged)");
+  }
+  {
+    // degenerate faces: height 2 A / longest edge; (0,0),(4,0),(2,1/2): area 1, height 1/2
+    Mesh d;
+    AddV(d, 0, 0, 0);
+    AddV(d, 4, 0, 0);
+    AddV(d, 2, 0.5, 0);
+    AddTri(d, 0, 1, 2);
+    CleanUpReport a, b;
+    const Mesh da = CleanUpMesh(d, 0.5, &a);
+    const Mesh db = CleanUpMesh(d, 0.4999, &b);
+    d8test::Check(a.removed_faces == 1 && da.FaceCount() == 0 && da.VertexCount() == 0, "tolerance 1/2: a triangle of height exactly 1/2 is degenerate and removed together with its vertices");
+    d8test::Check(b.removed_faces == 0 && db.FaceCount() == 1, "tolerance 0.4999: it is kept");
+  }
+  d8test::Check(Throws<std::invalid_argument>([&] { CleanUpMesh(m, -1.0); }) && Throws<std::invalid_argument>([&] { CleanUpMesh(m, std::nan("")); }) && Throws<std::invalid_argument>([&] { CleanUpMesh(m, INFINITY); }),
+                "a negative, NaN or infinite tolerance is refused");
+  {
+    Mesh empty;
+    CleanUpReport z;
+    const Mesh ce = CleanUpMesh(empty, 0.0, &z);
+    d8test::Check(ce.VertexCount() == 0 && ce.FaceCount() == 0 && z.removed_faces == 0, "the empty mesh stays empty");
+  }
+}
+
+// D8-GH-MESHPLUS-7305: weld vertices closer than a tolerance. Two unit squares side by side, A = (0,0)-(1,1) on vertices 0..3 and B = (1,0)-(2,1) on its own vertices 4..7 whose shared-edge corners are displaced by
+// 1/16 in x: 4 = (1.0625,0), 7 = (1.0625,1). Tolerance 1/16 welds them (distance exactly 1/16): 6 vertices, the two faces share vertices 1 and 2 as ids, and the survivor is the lower id at (1,0) and
+// (1,1) (not averaged). Tolerance 1/16 - 1/4096 leaves 8 vertices. A chain of three vertices 0, 1/16, 1/8 apart (each pair of neighbours within 1/16, the ends 1/8 apart) welds into one group at
+// tolerance 1/16. Six quads of a cube [0,2]^3 with private corners (24 vertices) weld to 8: closed manifold of volume 8 (originally open).
+D8_EXTRA_TEST(Sq24MeshWeldMergesVerticesWithinTheToleranceSoFacesShareThem) {
+  Mesh m;
+  AddV(m, 0, 0, 0);
+  AddV(m, 1, 0, 0);
+  AddV(m, 1, 1, 0);
+  AddV(m, 0, 1, 0);
+  AddV(m, 1.0625, 0, 0);
+  AddV(m, 2, 0, 0);
+  AddV(m, 2, 1, 0);
+  AddV(m, 1.0625, 1, 0);
+  AddQuad(m, 0, 1, 2, 3);
+  AddQuad(m, 4, 5, 6, 7);
+  Mesh a = m;
+  const int wa = a.MergeDuplicateVertices(0.0625);
+  d8test::Check(wa == 2 && a.VertexCount() == 6 && a.FaceCount() == 2, "tolerance 1/16: 2 vertices welded, 6 vertices and 2 faces remain");
+  d8test::Check(FaceIds(a, 0) == std::vector<int>({0, 1, 2, 3}) && FaceIds(a, 1) == std::vector<int>({1, 4, 5, 2}), "the faces now share the vertex ids 1 and 2 (B = (1,4,5,2))");
+  d8test::Check(Near(Vtx(a, 1).x, 1.0, 0.0) && Near(Vtx(a, 2).x, 1.0, 0.0) && Near(Vtx(a, 4).x, 2.0, 0.0), "the lower id survives at its own position (1,0) and (1,1)");
+  Mesh b = m;
+  d8test::Check(b.MergeDuplicateVertices(0.0625 - 1.0 / 4096) == 0 && b.VertexCount() == 8, "tolerance just below 1/16: nothing welds");
+  Mesh c;
+  AddV(c, 0, 0, 0);
+  AddV(c, 0.0625, 0, 0);
+  AddV(c, 0.125, 0, 0);
+  AddV(c, 0, 5, 0);
+  AddV(c, 0.0625, 5, 1);
+  AddV(c, 0.125, 5, -1);
+  AddV(c, 5, 0, 0);
+  AddV(c, 5, 5, 0);
+  AddTri(c, 0, 3, 6);
+  AddTri(c, 1, 4, 7);
+  AddTri(c, 2, 5, 7);
+  const int wc = c.MergeDuplicateVertices(0.0625);
+  d8test::Check(wc == 2 && c.VertexCount() == 6, "a chain 0, 1/16, 1/8 welds into one vertex at tolerance 1/16 (neighbours within the tolerance link the ends)");
+  d8test::Check(FaceIds(c, 1)[0] == 0 && FaceIds(c, 2)[0] == 0, "all three triangles now use the chain's lowest vertex");
+  Mesh cube;
+  const double lo[2] = {0, 2};
+  // six quads, each with private vertices; face k lies on the plane described below (outward winding)
+  const int face[6][4][3] = {
+      {{0, 0, 0}, {0, 1, 0}, {1, 1, 0}, {1, 0, 0}},  // z = 0, normal -z
+      {{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}},  // z = 2, normal +z
+      {{0, 0, 0}, {1, 0, 0}, {1, 0, 1}, {0, 0, 1}},  // y = 0, normal -y
+      {{0, 1, 0}, {0, 1, 1}, {1, 1, 1}, {1, 1, 0}},  // y = 2, normal +y
+      {{0, 0, 0}, {0, 0, 1}, {0, 1, 1}, {0, 1, 0}},  // x = 0, normal -x
+      {{1, 0, 0}, {1, 1, 0}, {1, 1, 1}, {1, 0, 1}},  // x = 2, normal +x
+  };
+  for (int f = 0; f < 6; ++f) {
+    int id[4];
+    for (int k = 0; k < 4; ++k) id[k] = AddV(cube, lo[face[f][k][0]], lo[face[f][k][1]], lo[face[f][k][2]]);
+    AddQuad(cube, id[0], id[1], id[2], id[3]);
+  }
+  d8test::Check(cube.VertexCount() == 24 && !cube.IsClosedManifold() && Near(MeshVolume(cube), 8.0, 1e-9), "fixture: six private quads of the cube [0,2]^3 (24 vertices) are not closed and enclose volume 8");
+  const int wcube = cube.MergeDuplicateVertices(1e-6);
+  d8test::Check(wcube == 16 && cube.VertexCount() == 8 && cube.FaceCount() == 6, "welded: 16 vertices removed, 8 vertices and 6 faces");
+  d8test::Check(cube.IsClosedManifold() && Near(cube.Volume(), 8.0, 1e-5), "the welded cube is a closed manifold of volume 8");
+}
+
+// D8-GH-MESHPLUS-7304: remove unreferenced vertices, flip normals, make orientation consistent.
+// RemoveUnreferencedVertices: vertices 0 (orphan), 1, 2, 3, 4 (orphan), 5, 6 (orphan) with the faces (1,2,3) and (3,2,5): the orphans 0, 4, 6 go and the ids close up in order: 1,2,3,5 -> 0,1,2,3, so the faces
+// are (0,1,2) and (2,1,3); 3 removed. A box has volume +8 for the outward faces [0,2]^3; FlipNormals reverses every face: volume -8, twice gives +8 again. UnifyNormals on the box with faces 1, 3 and 4 reversed
+// flips exactly those three (the seed face 0 is outward) and gives volume +8; with faces 0, 1, 2 reversed the winding is made consistent first (flipping the three outward ones to follow face 0) and the closed
+// result is turned outward as a whole: volume +8 either way. An open strip of two quads with the second one reversed is made consistent by flipping that one (face 0 keeps its direction, its normal +z); a strip
+// that is consistently reversed (both -z) is left alone, because an open mesh has no outside.
+D8_EXTRA_TEST(Sq24MeshUnreferencedVerticesFlipAndConsistentOrientation) {
+  {
+    Mesh m;
+    for (int i = 0; i < 7; ++i) AddV(m, i, i * 0.5, 0);
+    AddTri(m, 1, 2, 3);
+    AddTri(m, 3, 2, 5);
+    int removed = -1;
+    const Mesh r = RemoveUnreferencedVertices(m, &removed);
+    d8test::Check(removed == 3 && r.VertexCount() == 4 && r.FaceCount() == 2, "3 unreferenced vertices removed: 4 vertices and 2 faces remain");
+    d8test::Check(FaceIds(r, 0) == std::vector<int>({0, 1, 2}) && FaceIds(r, 1) == std::vector<int>({2, 1, 3}), "the ids close up in order: faces (0,1,2) and (2,1,3)");
+    d8test::Check(Near(Vtx(r, 3).x, 5.0, 0.0) && Near(Vtx(r, 0).x, 1.0, 0.0) && Near(Vtx(r, 3).y, 2.5, 0.0), "the remaining vertices keep their positions (old 5 = (5,2.5) is now 3, old 1 = (1,0.5) is now 0)");
+    int none = -1;
+    const Mesh same = RemoveUnreferencedVertices(r, &none);
+    d8test::Check(none == 0 && same.VertexCount() == 4 && FaceIds(same, 1) == std::vector<int>({2, 1, 3}), "a mesh without orphans is returned as it was");
+    d8test::Check(m.VertexCount() == 7, "the input mesh is not changed");
+  }
+  {
+    Mesh box = QuadBox(0, 0, 0, 2, 2, 2);
+    d8test::Check(Near(MeshVolume(box), 8.0, 1e-9) && ConsistentWinding(box), "fixture: the box has volume +8 and consistent winding");
+    const Mesh f1 = box.FlipNormals();
+    d8test::Check(Near(MeshVolume(f1), -8.0, 1e-9) && f1.FaceCount() == 6 && f1.VertexCount() == 8 && ConsistentWinding(f1), "FlipNormals: volume -8, same 8 vertices and 6 faces, still consistent");
+    const Mesh f2 = f1.FlipNormals();
+    d8test::Check(Near(MeshVolume(f2), 8.0, 1e-9), "flipping twice restores +8");
+  }
+  {
+    Mesh box = QuadBox(0, 0, 0, 2, 2, 2);
+    for (const int f : {1, 3, 4}) {
+      ON_MeshFace& face = box.raw().m_F[f];
+      std::swap(face.vi[1], face.vi[3]);
+    }
+    d8test::Check(!ConsistentWinding(box), "fixture: three reversed faces break the winding");
+    const int flips = box.UnifyNormals();
+    d8test::Check(flips == 3 && ConsistentWinding(box) && Near(MeshVolume(box), 8.0, 1e-9), "faces 1, 3, 4 reversed: exactly 3 flips, consistent winding, volume +8");
+    d8test::Check(box.UnifyNormals() == 0, "a second pass changes nothing");
+    Mesh box2 = QuadBox(0, 0, 0, 2, 2, 2);
+    for (const int f : {0, 1, 2}) {
+      ON_MeshFace& face = box2.raw().m_F[f];
+      std::swap(face.vi[1], face.vi[3]);
+    }
+    box2.UnifyNormals();
+    d8test::Check(ConsistentWinding(box2) && Near(MeshVolume(box2), 8.0, 1e-9), "faces 0, 1, 2 reversed (the seed face is inward): the result is turned outward, volume +8");
+  }
+  {
+    Mesh strip;
+    AddV(strip, 0, 0, 0);
+    AddV(strip, 1, 0, 0);
+    AddV(strip, 2, 0, 0);
+    AddV(strip, 0, 1, 0);
+    AddV(strip, 1, 1, 0);
+    AddV(strip, 2, 1, 0);
+    AddQuad(strip, 0, 1, 4, 3);
+    AddQuad(strip, 1, 4, 5, 2);  // the right quad wound clockwise seen from +z: it walks the shared edge 1 -> 4 like the left quad
+    d8test::Check(!ConsistentWinding(strip), "fixture: the second quad is wound against the first");
+    Mesh s = strip;
+    d8test::Check(s.UnifyNormals() == 1 && ConsistentWinding(s) && FaceIds(s, 0) == std::vector<int>({0, 1, 4, 3}), "the open strip is made consistent by one flip and face 0 keeps its direction");
+    Mesh rev;
+    AddV(rev, 0, 0, 0);
+    AddV(rev, 1, 0, 0);
+    AddV(rev, 2, 0, 0);
+    AddV(rev, 0, 1, 0);
+    AddV(rev, 1, 1, 0);
+    AddV(rev, 2, 1, 0);
+    AddQuad(rev, 3, 4, 1, 0);
+    AddQuad(rev, 4, 5, 2, 1);
+    d8test::Check(ConsistentWinding(rev) && rev.UnifyNormals() == 0 && FaceIds(rev, 0) == std::vector<int>({3, 4, 1, 0}), "a consistently reversed open strip is left as it is (no outside to point to)");
+  }
+}
+
+}  // namespace
