@@ -268,7 +268,9 @@ Mesh MeshFromPoints(const std::vector<Point3d>& points) {
   // near-collinear input would leave a gap, which is reported instead of returned.
   {
     std::vector<std::pair<double, double>> pts;
-    for (const Point3d& p : s.p) pts.push_back({p.x, p.y});
+    // Centred on the box centre: the shoelace sum of absolute coordinates loses its digits to cancellation for points far from the origin (a cluster 1e8 away
+    // gave a false "does not tile" report), the differences to the centre are exact enough.
+    for (const Point3d& p : s.p) pts.push_back({p.x - cx, p.y - cy});
     std::sort(pts.begin(), pts.end());
     const auto cross = [](const std::pair<double, double>& o, const std::pair<double, double>& a, const std::pair<double, double>& b) {
       return (a.first - o.first) * (b.second - o.second) - (a.second - o.second) * (b.first - o.first);
