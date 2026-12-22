@@ -77,6 +77,11 @@ D8_EXTRA_TEST(Sq23DonutClosedWidePolylines) {
     ring = ring && e.ok && Near(cv.area, kPiT * (k.od * k.od - k.id * k.id) / 4, 1e-9) && Near(cv.inner, k.id / 2, 1e-12) && Near(cv.outer, k.od / 2, 1e-12) && e.rings[0].solid == (k.id == 0);
   }
   d8test::Check(ring, "five diameter pairs: the area is pi (OD^2 - ID^2) / 4, from radius ID/2 to radius OD/2");
+  // Small donuts: inside 0.1 and outside 0.5 about (2,3): middle radius 0.15, width 0.2: vertices (1.85,3) and (2.15,3); outside 1 with inside 0 is a solid disc of width 0.5.
+  d = MakeDonuts(0.1, 0.5, {{2, 3}});
+  d8test::Check(d.ok && At(d.rings[0].v[0].p, 1.85, 3) && At(d.rings[0].v[1].p, 2.15, 3) && Near(d.rings[0].v[0].w0, 0.2), "a small donut: inside 0.1, outside 0.5");
+  d = MakeDonuts(0, 1, {{0, 0}});
+  d8test::Check(d.ok && d.rings[0].solid && At(d.rings[0].v[0].p, -0.25, 0) && Near(d.rings[0].v[0].w0, 0.5), "outside diameter 1: solid disc, width 0.5 on radius 0.25");
   // Refusals: outside not positive, inside negative, inside not less than outside, no centre, not a number.
   d8test::Check(!MakeDonuts(0, 0, {{0, 0}}).ok && !MakeDonuts(0, -2, {{0, 0}}).ok, "an outside diameter of 0 or less is refused");
   d8test::Check(!MakeDonuts(-1, 4, {{0, 0}}).ok, "a negative inside diameter is refused");
@@ -105,6 +110,9 @@ D8_EXTRA_TEST(Sq23TracewidIsTheDefaultTraceWidth) {
   // A slanted trace (0,0)-(3,4), width 1: the unit normal to the left is (-0.8,0.6), half width 0.5: offset (-0.4,0.3): corners (-0.4,0.3) (2.6,4.3) (3.4,3.7) (0.4,-0.3).
   t = TraceFromSegment(s, {0, 0}, {3, 4}, 1);
   d8test::Check(t.ok && At(t.c[0], -0.4, 0.3) && At(t.c[1], 2.6, 4.3) && At(t.c[2], 3.4, 3.7) && At(t.c[3], 0.4, -0.3), "a slanted trace is offset along the normal by half the width");
+  // A trace shorter than 1: (0,0)-(0.5,0) at the start width 0.05: corners (0,0.025) (0.5,0.025) (0.5,-0.025) (0,-0.025).
+  t = TraceFromSegment(s, {0, 0}, {0.5, 0}, 0.05);
+  d8test::Check(t.ok && At(t.c[0], 0, 0.025) && At(t.c[1], 0.5, 0.025) && At(t.c[2], 0.5, -0.025) && At(t.c[3], 0, -0.025), "a short trace of 0.5 is a trace");
   // The metric start width gives 1: y = +-0.5.
   t = TraceFromSegment(m, {0, 0}, {10, 0});
   d8test::Check(t.ok && At(t.c[0], 0, 0.5) && At(t.c[3], 0, -0.5), "the metric default trace is 1 wide");
