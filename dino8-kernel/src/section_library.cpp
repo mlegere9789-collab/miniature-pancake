@@ -1,6 +1,9 @@
 #include "dino8/kernel/section_library.h"
 
+#include <cctype>
 #include <charconv>
+#include <locale>
+#include <sstream>
 #include <cmath>
 #include <cstdlib>
 #include <set>
@@ -31,8 +34,16 @@ bool ReadNumber(const std::string& s, double& v) {
     ++b;
     if (b != e && (*b == '-' || *b == '+')) return false;  // "+-1" is not a number (from_chars alone would read the "-1")
   }
-  const auto r = std::from_chars(b, e, v);
-  return r.ec == std::errc() && r.ptr == e && std::isfinite(v);
+  // floating-point std::from_chars is deleted in some standard libraries (libc++ before its 2023 release), so the text is read through a
+  // classic-locale stream: the whole text must be consumed, and inf/nan/hex forms are refused (as std::from_chars with the default format did).
+  if (b == e || std::isspace(static_cast<unsigned char>(*b))) return false;
+  std::istringstream is(std::string(b, e));
+  is.imbue(std::locale::classic());
+  double x = 0;
+  is >> x;
+  if (is.fail() || !is.eof() || !std::isfinite(x)) return false;
+  v = x;
+  return true;
 }
 
 }  // namespace
