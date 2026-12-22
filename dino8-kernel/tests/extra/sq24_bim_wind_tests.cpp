@@ -167,4 +167,24 @@ D8_EXTRA_TEST(Sq24WindGuardsAndDirectionWrap) {
   const WindStats e = AnalyseWind({{3, 44.9999, 1}, {3, 405.0, 1}, {3, -315.0, 1}, {3, 404.9999, 1}}, 4, 0.5, 2.0, 4, {});
   d8test::Check(e.ok && e.sectors[0].count == 2 && e.sectors[1].count == 2, "wind sectors: 45 degrees, also written 405 and -315, is the east sector; 44.9999 and 404.9999 north");
 }
+
+// Refusal messages and discarded results of the sector statistics; an unknown terrain category in the facade chain.
+D8_EXTRA_TEST(Sq24WindRefusalMessages) {
+  const std::vector<WindSample> ok = {{3, 0, 1}};
+  const WindStats a = AnalyseWind(ok, 0, 0.5, 2.0, 4, {});
+  const WindStats b = AnalyseWind({{-1, 0, 1}}, 4, 0.5, 2.0, 4, {});
+  const WindStats c = AnalyseWind(ok, 4, 0.5, 2.0, 4, {9});
+  const WindStats d = AnalyseWind(ok, 4, 0.5, 2.0, 4, {});
+  d8test::Check(!a.ok && a.error.find("positive") != std::string::npos && a.sectors.empty() && !b.ok && b.error.find("negative") != std::string::npos && b.sectors.empty() && !c.ok && c.error.find("month") != std::string::npos && c.sectors.empty() && d.ok && d.error.empty() && d.sectors.size() == 4, "wind sectors: each refusal has its message and leaves no sectors; a valid run has no message");
+  const FacadeOpeningWind f = FacadeOpeningWindLoad(26.0, 7, 10.0, 0.8, -0.3, 0.5);
+  d8test::Check(!f.ok && std::isnan(f.qp) && std::isnan(f.cr) && std::isnan(f.flow), "wind: an unknown terrain category gives a refused result whose pressure and flow are NaN");
+  // the histogram: a speed just below a bin edge stays in the lower bin, the edge itself goes to the upper one; the last bin takes the rest
+  const WindStats h = AnalyseWind({{1.9999, 0, 1}, {2.0, 0, 1}, {5.9999, 0, 1}, {6.0, 0, 1}, {100.0, 0, 1}}, 4, 0.5, 2.0, 4, {});
+  d8test::Check(h.ok && h.sectors[0].histogram == std::vector<int>({1, 1, 1, 2}), "wind sectors: 1.9999 | 2.0 | 5.9999 | 6.0 and 100 fall into bins 0 | 1 | 2 | 3 and 3");
+  double k = 0, c2 = 0;
+  const std::vector<double> big = {40.0, 55.0, 61.0, 47.0, 52.0, 58.0};
+  d8test::Check(FitWeibull(big, k, c2) && k > 5.0 && k < 30.0 && c2 > 40.0 && c2 < 62.0, "weibull: a tight set of large speeds (40..61) fits a large shape and a scale between the extremes");
+  double sa = 0, ma = 0, mb = 0, sb = 0;
+  d8test::Check(FitWeibull({0.5, 1.5, 3.0, 4.0, 8.0}, sa, ma) && FitWeibull({5.0, 15.0, 30.0, 40.0, 80.0}, sb, mb) && Rel(sa, sb, 1e-9) && Rel(mb, 10.0 * ma, 1e-9), "weibull: speeds scaled by 10 give the same shape and a 10 times larger scale");
+}
 }  // namespace

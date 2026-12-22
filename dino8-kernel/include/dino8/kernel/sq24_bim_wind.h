@@ -33,7 +33,7 @@ struct FacadeOpeningWind {
   double we = 0, wi = 0, dp = 0, flow = 0;   // external, internal pressure, dp = we - wi, airflow (positive inward)
 };
 // All of the above for a facade opening at height z in terrain category cat, with the external coefficient cpe at the opening and the internal
-// coefficient cpi, opening area A. Refused (ok false): a bad category or height.
+// coefficient cpi, opening area A. Refused (ok false, the numbers are NaN): a bad category or height.
 FacadeOpeningWind FacadeOpeningWindLoad(double vb0, int cat, double z, double cpe, double cpi, double area, double cdir = 1.0, double cseason = 1.0);
 // Speed measured at height z_ref in category cat_ref carried to height z_site in category cat_site: v cr_site(z_site) / cr_ref(z_ref).
 double AdjustSpeedToTerrain(double v, double z_ref, int cat_ref, double z_site, int cat_site);

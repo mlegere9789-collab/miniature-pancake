@@ -51,7 +51,7 @@ double OpeningAirflow(double dp, double area, double cd, double rho) {
 FacadeOpeningWind FacadeOpeningWindLoad(double vb0, int cat, double z, double cpe, double cpi, double area, double cdir, double cseason) {
   FacadeOpeningWind r;
   double z0 = Nan(), zmin = Nan();
-  if (!TerrainCategoryParams(cat, z0, zmin)) return r;
+  const bool known = TerrainCategoryParams(cat, z0, zmin);
   r.vb = BasicWindVelocity(vb0, cdir, cseason);
   r.cr = RoughnessFactorCr(z, z0, zmin);
   r.vm = r.cr * r.vb;
@@ -61,7 +61,7 @@ FacadeOpeningWind FacadeOpeningWindLoad(double vb0, int cat, double z, double cp
   r.wi = SurfacePressure(r.qp, cpi);
   r.dp = r.we - r.wi;
   r.flow = OpeningAirflow(r.dp, area);
-  r.ok = !std::isnan(r.flow);
+  r.ok = known && !std::isnan(r.flow);
   return r;
 }
 
@@ -110,9 +110,9 @@ bool FitWeibull(const std::vector<double>& v, double& k, double& c) {
   // score function of the shape: sum(x^k ln x) / sum(x^k) - 1/k - mean(ln x), increasing in k; bisection on the log scale
   auto score = [&](double kk) {
     double a = 0, b = 0;
-    const double scale = std::log(*std::max_element(v.begin(), v.end()));
+    const double top = *std::max_element(v.begin(), v.end());
     for (double x : v) {
-      const double w = std::exp(kk * (std::log(x) - scale));
+      const double w = std::pow(x / top, kk);
       a += w * std::log(x);
       b += w;
     }
@@ -161,9 +161,7 @@ WindStats AnalyseWind(const std::vector<WindSample>& samples, int n_sectors, dou
     int idx = static_cast<int>(std::floor((d + width / 2.0) / width)) % n_sectors;
     speeds[static_cast<size_t>(idx)].push_back(s.speed);
     WindSector& sec = st.sectors[static_cast<size_t>(idx)];
-    int bin = static_cast<int>(std::floor(s.speed / bin_width));
-    if (bin > n_bins - 1) bin = n_bins - 1;
-    ++sec.histogram[static_cast<size_t>(bin)];
+    ++sec.histogram[static_cast<size_t>(std::min(static_cast<int>(std::floor(s.speed / bin_width)), n_bins - 1))];
   }
   if (st.total == 0) {
     st.error = "no sample in the selected months";
