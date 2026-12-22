@@ -56,6 +56,13 @@ class LispError : public std::runtime_error {
   using std::runtime_error::runtime_error;
 };
 
+// Thrown by (vl-exit-with-value v) inside an *error* function: ends the handler and makes the top-level evaluation that raised the error return v.
+class LispExit : public LispError {
+ public:
+  explicit LispExit(Value v) : LispError("exit with value"), value(std::move(v)) {}
+  Value value;
+};
+
 // One DXF-style group of an entity: (code . value) or, for a point, (code x y z).
 struct DxfItem {
   enum class K { Str, Real, Int, Point };
@@ -110,6 +117,11 @@ struct LispHost {
   // The current user coordinate system for (trans): its origin and the directions of its X and Y axes in world coordinates (unit, perpendicular; the Z axis is
   // X cross Y). Unset: the user coordinate system is the world system.
   std::function<bool(std::array<double, 3>& origin, std::array<double, 3>& x_axis, std::array<double, 3>& y_axis)> ucs;
+  // (command) and (vl-cmdf) with no arguments: the Esc key, which cancels the active command. Unset: the call is refused as "not available here".
+  std::function<void()> cancel_command;
+  // (acet-sys-keystate vk): the 16-bit state of the virtual key with that code (1 to 254): bit 15 (0x8000) set while the key is down, bit 0 set while it is
+  // toggled on (Caps Lock). Unset: no key is down and none is toggled.
+  std::function<int(int virtual_key)> key_state;
 };
 
 struct OpenFile;   // one file opened by (open ...), defined in Lisp.cpp

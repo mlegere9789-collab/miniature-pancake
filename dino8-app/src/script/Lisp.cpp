@@ -1511,6 +1511,15 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
     in.Globals()[n] = a[1];
     return a[1];
   };
+  // (vl-doc-set sym value): assigns the value to the symbol in the current document's namespace and returns it. The runtime has one namespace (the document's),
+  // so this is (set sym value): same refusals, same result.
+  t["vl-doc-set"] = [](Interp& in, List& a) {
+    NeedArgs("vl-doc-set", a, 2, 2);
+    const std::string& n = NeedSymName("vl-doc-set", a[0]);
+    if (IsBuiltinName(n) && n != "pi") Fail("cannot redefine the built-in function " + Upper(n));
+    in.Globals()[n] = a[1];
+    return a[1];
+  };
   // (atoms-family format [symlist]): format 0 gives symbols, 1 strings; with a list of names nil stands for an undefined one.
   t["atoms-family"] = [](Interp& in, List& a) {
     NeedArgs("atoms-family", a, 1, 2);
@@ -1926,6 +1935,13 @@ struct Builtins {
     std::error_code ec;
     if (std::filesystem::exists(p, ec)) return Nil();
     return Bool(std::filesystem::create_directory(p, ec) && !ec);
+  }
+
+  // (command) and (vl-cmdf) with no argument: Esc, which cancels the active command.
+  static void CancelActiveCommand(Interp& in, const char* fn) {
+    if (!in.host.cancel_command) Fail(std::string(fn) + " is not available here");
+    in.FlushOutput();
+    in.host.cancel_command();
   }
 
   // The pieces of a command line from the arguments of command / vl-cmdf: strings as they are, numbers as text, a point as "x,y[,z]", nil as "" (Enter).
@@ -2456,14 +2472,14 @@ struct Builtins {
     };
     // the drawing
     t["command"] = [](Interp& in, List& a) {
-      if (a.empty()) Fail("too few arguments to command");
+      if (a.empty()) { CancelActiveCommand(in, "command"); return Nil(); }
       RunCommandPieces(in, "command", a);
       return Nil();
     };
     // (vl-cmdf arg ...): the arguments are all evaluated and checked before anything runs (a bad one means the command is not started at all); runs the
     // command like (command ...) and returns T.
     t["vl-cmdf"] = [](Interp& in, List& a) {
-      if (a.empty()) Fail("too few arguments to vl-cmdf");
+      if (a.empty()) { CancelActiveCommand(in, "vl-cmdf"); return True(); }
       RunCommandPieces(in, "vl-cmdf", a);
       return True();
     };
@@ -2886,6 +2902,159 @@ struct Builtins {
       return Real(CurveOp(in, "vlax-curve-getDistAtPoint", a[0], "distatparam", {o[0]})[0]);
     };
     t["vlax-curve-isclosed"] = [](Interp& in, List& a) { NeedArgs("vlax-curve-isClosed", a, 1, 1); return Bool(CurveOp(in, "vlax-curve-isClosed", a[0], "isclosed", {})[0] != 0); };
+    // (vlax-curve-getFirstDeriv curve param): the first derivative vector d(point)/d(param) of the curve at the parameter, as a list of three reals, or nil when the
+    // parameter is outside the curve's domain or the host cannot answer for the entity. Central difference of the host's points with the step 1e-6 of the domain
+    // length; within a step of an end of the domain the second-order one-sided difference.
+    t["vlax-curve-getfirstderiv"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-curve-getFirstDeriv", a, 2, 2);
+      const long long id = NeedEntId("vlax-curve-getFirstDeriv", a[0]);
+      const double p = NeedNum("vlax-curve-getFirstDeriv", a[1]);
+      if (!in.host.curve_op) Fail("curve access is not available here");
+      std::vector<double> lo, hi;
+      if (!in.host.curve_op(id, "startparam", {}, lo).empty() || !in.host.curve_op(id, "endparam", {}, hi).empty() || lo.empty() || hi.empty()) return Nil();
+      const double t0 = lo[0], t1 = hi[0], h = (t1 - t0) * 1e-6;
+      if (!(p >= t0 && p <= t1) || !(h > 0)) return Nil();
+      bool ok = true;
+      auto at = [&](double t) {
+        std::vector<double> o;
+        if (!in.host.curve_op(id, "pointat", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }
+        return P3{o[0], o[1], o[2]};
+      };
+      P3 d{0, 0, 0};
+      if (p - h >= t0 && p + h <= t1) {
+        const P3 f1 = at(p + h), f0 = at(p - h);
+        for (int k = 0; k < 3; ++k) d[k] = (f1[k] - f0[k]) / (2 * h);
+      } else if (p - h < t0) {
+        const P3 f0 = at(p), f1 = at(p + h), f2 = at(p + 2 * h);
+        for (int k = 0; k < 3; ++k) d[k] = (-3 * f0[k] + 4 * f1[k] - f2[k]) / (2 * h);
+      } else {
+        const P3 f0 = at(p), f1 = at(p - h), f2 = at(p - 2 * h);
+        for (int k = 0; k < 3; ++k) d[k] = (3 * f0[k] - 4 * f1[k] + f2[k]) / (2 * h);
+      }
+      return ok ? Pt3Value(d) : Nil();
+    };
+    // (vlax-curve-getSecondDeriv curve param): the second derivative vector d2(point)/d(param)2 of the curve at the parameter, a list of three reals, or nil when the
+    // parameter is outside the curve's domain or the host cannot answer. Five-point central difference of the host's points with the step 1e-3 of the domain length;
+    // within two steps of an end of the domain the one-sided six-point difference of the same order.
+    t["vlax-curve-getsecondderiv"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-curve-getSecondDeriv", a, 2, 2);
+      const long long id = NeedEntId("vlax-curve-getSecondDeriv", a[0]);
+      const double p = NeedNum("vlax-curve-getSecondDeriv", a[1]);
+      if (!in.host.curve_op) Fail("curve access is not available here");
+      std::vector<double> lo, hi;
+      if (!in.host.curve_op(id, "startparam", {}, lo).empty() || !in.host.curve_op(id, "endparam", {}, hi).empty() || lo.empty() || hi.empty()) return Nil();
+      const double t0 = lo[0], t1 = hi[0], h = (t1 - t0) * 1e-3;
+      if (!(p >= t0 && p <= t1) || !(h > 0)) return Nil();
+      bool ok = true;
+      auto at = [&](double t) {
+        std::vector<double> o;
+        if (!in.host.curve_op(id, "pointat", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }
+        return P3{o[0], o[1], o[2]};
+      };
+      // the weights of the sample points p + k h, k = 0, 1, 2 ... for a one-sided stencil (the direction is the sign of h), or the symmetric five points
+      static const double kSide[6] = {45, -154, 214, -156, 61, -10};
+      static const double kMid[5] = {-1, 16, -30, 16, -1};
+      P3 d{0, 0, 0};
+      if (p - 2 * h >= t0 && p + 2 * h <= t1) {
+        for (int k = 0; k < 5; ++k) {
+          const P3 f = at(p + (k - 2) * h);
+          for (int c = 0; c < 3; ++c) d[c] += kMid[k] * f[c];
+        }
+      } else {
+        const double dir = p - 2 * h < t0 ? 1.0 : -1.0;   // forward from the start, backward from the end
+        for (int k = 0; k < 6; ++k) {
+          const P3 f = at(p + dir * k * h);
+          for (int c = 0; c < 3; ++c) d[c] += kSide[k] * f[c];
+        }
+      }
+      for (int c = 0; c < 3; ++c) d[c] /= 12 * h * h;
+      return ok ? Pt3Value(d) : Nil();
+    };
+    // (vlax-curve-getArea curve): the area enclosed by a closed planar curve (the magnitude of the vector area, half the sum of the cross products of consecutive
+    // sample points of 20000 chords), nil for an open curve, a curve that is not planar, or an entity the host does not know.
+    // (vlax-curve-isPlanar curve): T when one plane contains the whole curve (all 721 sample points lie within 1e-9 of the domain extent of a plane; a straight line
+    // or a point lies in many planes), nil otherwise.
+    t["vlax-curve-getarea"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-curve-getArea", a, 1, 1);
+      const long long id = NeedEntId("vlax-curve-getArea", a[0]);
+      if (!in.host.curve_op) Fail("curve access is not available here");
+      std::vector<double> c, lo, hi;
+      if (!in.host.curve_op(id, "isclosed", {}, c).empty() || c.empty() || c[0] == 0) return Nil();
+      if (!in.host.curve_op(id, "startparam", {}, lo).empty() || !in.host.curve_op(id, "endparam", {}, hi).empty() || lo.empty() || hi.empty()) return Nil();
+      const int n = 20000;
+      P3 sum{0, 0, 0}, prev{0, 0, 0}, first{0, 0, 0};
+      std::vector<P3> keep;
+      for (int k = 0; k <= n; ++k) {
+        std::vector<double> o;
+        if (!in.host.curve_op(id, "pointat", {lo[0] + (hi[0] - lo[0]) * k / n}, o).empty() || o.size() != 3) return Nil();
+        const P3 q{o[0], o[1], o[2]};
+        if (k == 0) first = q;
+        else {
+          sum[0] += prev[1] * q[2] - prev[2] * q[1];
+          sum[1] += prev[2] * q[0] - prev[0] * q[2];
+          sum[2] += prev[0] * q[1] - prev[1] * q[0];
+        }
+        prev = q;
+        if (k % 100 == 0) keep.push_back(q);
+      }
+      // the chord from the last sample back to the first closes the polygon
+      sum[0] += prev[1] * first[2] - prev[2] * first[1];
+      sum[1] += prev[2] * first[0] - prev[0] * first[2];
+      sum[2] += prev[0] * first[1] - prev[1] * first[0];
+      const double area = 0.5 * std::sqrt(sum[0] * sum[0] + sum[1] * sum[1] + sum[2] * sum[2]);
+      // a closed curve that is not planar encloses no area: the samples must lie in the plane of the vector area
+      double extent = 0;
+      for (const P3& q : keep) for (int k = 0; k < 3; ++k) extent = std::max(extent, std::fabs(q[k] - first[k]));
+      const double nl = 2 * area;
+      if (nl > 0) {
+        for (const P3& q : keep) {
+          const double off = ((q[0] - first[0]) * sum[0] + (q[1] - first[1]) * sum[1] + (q[2] - first[2]) * sum[2]) / nl;
+          if (std::fabs(off) > 1e-6 * extent) return Nil();
+        }
+      }
+      return Real(area);
+    };
+    t["vlax-curve-isplanar"] = [](Interp& in, List& a) {
+      NeedArgs("vlax-curve-isPlanar", a, 1, 1);
+      const long long id = NeedEntId("vlax-curve-isPlanar", a[0]);
+      if (!in.host.curve_op) Fail("curve access is not available here");
+      std::vector<double> lo, hi;
+      if (!in.host.curve_op(id, "startparam", {}, lo).empty() || !in.host.curve_op(id, "endparam", {}, hi).empty() || lo.empty() || hi.empty()) return Nil();
+      const int n = 720;
+      std::vector<P3> pts;
+      for (int k = 0; k <= n; ++k) {
+        std::vector<double> o;
+        if (!in.host.curve_op(id, "pointat", {lo[0] + (hi[0] - lo[0]) * k / n}, o).empty() || o.size() != 3) return Nil();
+        pts.push_back(P3{o[0], o[1], o[2]});
+      }
+      auto sub = [](const P3& u, const P3& v) { return P3{u[0] - v[0], u[1] - v[1], u[2] - v[2]}; };
+      auto cross = [](const P3& u, const P3& v) { return P3{u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; };
+      auto len = [](const P3& u) { return std::sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]); };
+      double extent = 0;
+      size_t far = 0;
+      for (size_t k = 0; k < pts.size(); ++k) {
+        const double d = len(sub(pts[k], pts[0]));
+        if (d > extent) { extent = d; far = k; }
+      }
+      if (extent == 0) return True();   // one point
+      const double tol = 1e-9 * extent;
+      // the sample farthest from the line through the first sample and the farthest one fixes the plane
+      const P3 axis = sub(pts[far], pts[0]);
+      double best = 0;
+      P3 normal{0, 0, 0};
+      for (const P3& q : pts) {
+        const P3 c = cross(axis, sub(q, pts[0]));
+        const double off = len(c) / len(axis);
+        if (off > best) { best = off; normal = c; }
+      }
+      if (best <= tol) return True();   // a straight line
+      const double nl = len(normal);
+      for (const P3& q : pts) {
+        const P3 d = sub(q, pts[0]);
+        if (std::fabs(d[0] * normal[0] + d[1] * normal[1] + d[2] * normal[2]) / nl > tol) return Nil();
+      }
+      return True();
+    };
     // the vl-* subset
 
     // ---- files: open, close, write-line, read-char and the vl-file-* helpers ---------------------------------------------------
@@ -3522,46 +3691,46 @@ struct Builtins {
       for (size_t k : cur) out.push_back(Int(static_cast<long long>(k)));
       return MakeList(out);
     };
-    // (vl-string-elt string position): the character code at a zero-based position.
+    // (vl-string-elt string position): the character code (Unicode code point) at a zero-based position counted in characters; a position outside the string is an
+    // error.
     t["vl-string-elt"] = [](Interp&, List& a) {
       NeedArgs("vl-string-elt", a, 2, 2);
-      const std::string& s = NeedStr("vl-string-elt", a[0]);
+      const std::vector<uint32_t> cps = Utf8Decode(NeedStr("vl-string-elt", a[0]));
       const long long p = NeedInt("vl-string-elt", a[1]);
-      if (p < 0 || static_cast<size_t>(p) >= s.size()) Fail("vl-string-elt: position " + std::to_string(p) + " is outside the string");
-      return Int(static_cast<unsigned char>(s[static_cast<size_t>(p)]));
+      if (p < 0 || static_cast<size_t>(p) >= cps.size()) Fail("vl-string-elt: position " + std::to_string(p) + " is outside the string");
+      return Int(static_cast<long long>(cps[static_cast<size_t>(p)]));
     };
-    // (vl-string-mismatch str1 str2 [pos1 pos2 ignore-case-p]): how many characters match, counting from pos1 / pos2.
+    // (vl-string-mismatch str1 str2 [pos1 pos2 ignore-case-p]): how many characters (Unicode code points) match, counting from the start positions pos1 / pos2
+    // (nil: 0, in characters); with ignore-case-p non-nil the ASCII letters match without regard to case.
     t["vl-string-mismatch"] = [](Interp&, List& a) {
       NeedArgs("vl-string-mismatch", a, 2, 5);
-      const std::string& s1 = NeedStr("vl-string-mismatch", a[0]);
-      const std::string& s2 = NeedStr("vl-string-mismatch", a[1]);
+      const std::vector<uint32_t> s1 = Utf8Decode(NeedStr("vl-string-mismatch", a[0]));
+      const std::vector<uint32_t> s2 = Utf8Decode(NeedStr("vl-string-mismatch", a[1]));
       long long p1 = 0, p2 = 0;
       if (a.size() > 2 && !IsNil(a[2])) p1 = NeedInt("vl-string-mismatch", a[2]);
       if (a.size() > 3 && !IsNil(a[3])) p2 = NeedInt("vl-string-mismatch", a[3]);
       const bool nocase = a.size() > 4 && Truthy(a[4]);
       if (p1 < 0 || p2 < 0 || static_cast<size_t>(p1) > s1.size() || static_cast<size_t>(p2) > s2.size()) Fail("bad argument value: start position in vl-string-mismatch");
+      auto fold = [&](uint32_t c) { return nocase && c >= 'A' && c <= 'Z' ? c + ('a' - 'A') : c; };
       long long n = 0;
       while (static_cast<size_t>(p1 + n) < s1.size() && static_cast<size_t>(p2 + n) < s2.size()) {
-        unsigned char c1 = static_cast<unsigned char>(s1[static_cast<size_t>(p1 + n)]);
-        unsigned char c2 = static_cast<unsigned char>(s2[static_cast<size_t>(p2 + n)]);
-        if (nocase) { c1 = static_cast<unsigned char>(std::tolower(c1)); c2 = static_cast<unsigned char>(std::tolower(c2)); }
-        if (c1 != c2) break;
+        if (fold(s1[static_cast<size_t>(p1 + n)]) != fold(s2[static_cast<size_t>(p2 + n)])) break;
         ++n;
       }
       return Int(n);
     };
-    // (vl-string-translate source-set dest-set str): each character of str found in source-set becomes the character
-    // at the same position in dest-set; characters without a counterpart are left alone.
+    // (vl-string-translate source-set dest-set str): each character (Unicode code point) of str found in source-set becomes the character at the same position in
+    // dest-set; characters without a counterpart are left alone.
     t["vl-string-translate"] = [](Interp&, List& a) {
       NeedArgs("vl-string-translate", a, 3, 3);
-      const std::string& from = NeedStr("vl-string-translate", a[0]);
-      const std::string& to = NeedStr("vl-string-translate", a[1]);
-      std::string s = NeedStr("vl-string-translate", a[2]);
-      for (char& c : s) {
-        const size_t at = from.find(c);
-        if (at != std::string::npos && at < to.size()) c = to[at];
+      const std::vector<uint32_t> from = Utf8Decode(NeedStr("vl-string-translate", a[0]));
+      const std::vector<uint32_t> to = Utf8Decode(NeedStr("vl-string-translate", a[1]));
+      std::vector<uint32_t> s = Utf8Decode(NeedStr("vl-string-translate", a[2]));
+      for (uint32_t& c : s) {
+        const auto at = std::find(from.begin(), from.end(), c);
+        if (at != from.end() && static_cast<size_t>(at - from.begin()) < to.size()) c = to[static_cast<size_t>(at - from.begin())];
       }
-      return Str(s);
+      return Str(Utf8Encode(s, 0, s.size()));
     };
     // (vl-symbol-name sym): the symbol's name in upper case.
     t["vl-symbol-name"] = [](Interp&, List& a) {
@@ -3582,6 +3751,30 @@ struct Builtins {
       const std::string x = match_case ? a[0].s : Lower(a[0].s), y = match_case ? a[1].s : Lower(a[1].s);
       const int c = x.compare(y);   // std::string compares as unsigned char: the UTF-8 byte order
       return Int(c < 0 ? -1 : c > 0 ? 1 : 0);
+    };
+    // (acet-str-equal str1 str2 [matchCase]): T when the two strings are equal, nil when not; the ASCII letters are compared without regard to case unless matchCase
+    // is non-nil. A non-string argument reports the usage.
+    t["acet-str-equal"] = [](Interp&, List& a) {
+      static const char* kUsage = "usage: (acet-str-equal str1 str2 [matchCase])";
+      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a[2]);
+      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));
+    };
+    // (acet-sys-keystate vk): the state of the virtual key with the code vk (1 to 254, an integer): 0x8000 when the key is down plus 1 when it is toggled on (Caps
+    // Lock); 0 for the other keys, and for every key when the host has no key state.
+    t["acet-sys-keystate"] = [](Interp& in, List& a) {
+      NeedArgs("acet-sys-keystate", a, 1, 1);
+      if (a[0].t != Value::T::Int) Fail("bad argument type: integerp: " + Interp::Format(a[0], true) + " in acet-sys-keystate");
+      if (a[0].i < 1 || a[0].i > 254) Fail("bad argument value: a virtual key code is 1 to 254 in acet-sys-keystate");
+      if (!in.host.key_state) return Int(0);
+      const int s = in.host.key_state(static_cast<int>(a[0].i));
+      return Int((s & 0x8000 ? 0x8000 : 0) | (s & 1));
+    };
+    // (vl-exit-with-value v): inside an *error* function, ends it and makes the evaluation that raised the error return v.
+    t["vl-exit-with-value"] = [](Interp& in, List& a) -> Value {
+      NeedArgs("vl-exit-with-value", a, 1, 1);
+      if (!in.in_error_handler_) Fail("vl-exit-with-value can only be called from an *error* function");
+      throw LispExit(a[0]);
     };
     // (getenv name): the value of the environment variable of exactly that name, or nil.
     t["getenv"] = [](Interp&, List& a) {
@@ -3840,7 +4033,11 @@ Value Interp::HandleTopError(const LispError& e) {
   in_error_handler_ = true;
   steps_ = 0;
   const Value fn = it->second;
-  Apply(fn, {Str(e.what())});
+  try {
+    Apply(fn, {Str(e.what())});
+  } catch (const LispExit& x) {
+    return x.value;
+  }
   return Nil();
 }
 
