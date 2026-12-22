@@ -4,6 +4,7 @@
 // never read back from this file. Where a description leaves a corner open, the choice made is stated in the node's description.
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <cstdint>
 #include <limits>
 #include <memory>

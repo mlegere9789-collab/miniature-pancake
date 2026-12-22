@@ -53,8 +53,8 @@ D8_EXTRA_TEST(Sq24OutscapeGhostsLieOnTheLineThroughTheFrameCentre) {
   const std::vector<os::GhostPoint> two = os::LensGhostPositions(sx, sy, w, h, {-1.0, 0.25});
   Chk(two.size() == 2 && Near(two[0].x, 420.0, 1e-9) && Near(two[0].y, 780.0, 1e-9) && Near(two[1].x, 1095.0, 1e-9) && Near(two[1].y, 480.0, 1e-9), "two offsets give two ghosts: (420, 780) and (1095, 480)");
   Chk(os::LensGhostPositions(sx, sy, w, h, {}).empty(), "no offsets, no ghosts");
-  const std::vector<os::GhostPoint> far = os::LensGhostPositions(sx, sy, w, h, {2.0});
-  Chk(far.size() == 1 && Near(far[0].x, 2040.0, 1e-9) && Near(far[0].y, 60.0, 1e-9), "a ghost outside the frame is still reported: (2040, 60)");
+  const std::vector<os::GhostPoint> farGhost = os::LensGhostPositions(sx, sy, w, h, {2.0});
+  Chk(farGhost.size() == 1 && Near(farGhost[0].x, 2040.0, 1e-9) && Near(farGhost[0].y, 60.0, 1e-9), "a ghost outside the frame is still reported: (2040, 60)");
   const std::vector<os::GhostPoint> mid = os::LensGhostPositions(cx, cy, w, h, os::DefaultGhostOffsets());
   bool atCentre = mid.size() == 4;
   for (const os::GhostPoint& p : mid) atCentre = atCentre && Near(p.x, cx, 1e-12) && Near(p.y, cy, 1e-12);
@@ -428,8 +428,8 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
     for (size_t i = 0; i < a.size(); ++i) { num += std::fabs(a[i] - b[i]); den += std::fabs(a[i]); }
     return num / den;
   };
-  const std::vector<double> small = glow(30, 20, 0.1), big = boxAverage(glow(90, 60, 0.1), 90, 60), fixedPixels = boxAverage(glow(90, 60, 0.1 / 3.0), 90, 60);
-  const double same = relDiff(small, big), fixedDiff = relDiff(small, fixedPixels);
+  const std::vector<double> smallGlow = glow(30, 20, 0.1), big = boxAverage(glow(90, 60, 0.1), 90, 60), fixedPixels = boxAverage(glow(90, 60, 0.1 / 3.0), 90, 60);
+  const double same = relDiff(smallGlow, big), fixedDiff = relDiff(smallGlow, fixedPixels);
   Chk(same < 0.10, "the glow of the small image and of the averaged large one agree to " + S(same));
   Chk(fixedDiff > 0.20 && fixedDiff > 2.5 * same, "negative control: a bloom radius kept at the small image's pixel count disagrees by " + S(fixedDiff) + " (same-fraction disagreement " + S(same) + ")");
   // the stage also keeps the vignette and aberration in step: no bloom, vignette 0.5 and aberration 0.05

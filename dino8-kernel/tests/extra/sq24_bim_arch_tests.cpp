@@ -359,9 +359,9 @@ D8_EXTRA_TEST(Sq24ArchMessagesNamesAndSmallZones) {
   d8test::Check(a.error.find("multiplier") != std::string::npos && b.error.find("negative") != std::string::npos && c.error.find("below the tallest") != std::string::npos && !a.ok && !b.ok && !c.ok, "story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)");
   const RailLayout r = LayOutRailing({5.0, 3.0}, RailMode::FixedLength, 1.2, 0, false);
   d8test::Check(r.ok && r.segments.size() == 2 && Near(r.segments[0].length, 5.0) && Near(r.segments[1].length, 3.0), "railing: each segment reports its length");
-  std::vector<Wall> far = {W(10, 20, 15, 20, 0.2), W(15, 20, 15, 24, 0.2), W(15, 24, 10, 24, 0.2), W(10, 24, 10, 20, 0.2)};
+  std::vector<Wall> farWalls = {W(10, 20, 15, 20, 0.2), W(15, 20, 15, 24, 0.2), W(15, 24, 10, 24, 0.2), W(10, 24, 10, 20, 0.2)};
   Zone z;
-  d8test::Check(MakeAutomaticZone("far room", far, {0, 1, 2, 3}, z) && z.name == "far room" && Near(z.area, 18.24) && Near(z.boundary[0].x, 14.9) && Near(z.boundary[0].y, 20.1) && Near(z.boundary[2].x, 10.1) && Near(z.boundary[2].y, 23.9), "zone: a room 10 east and 20 north of the origin has the same area 18.24 and corners shifted by (10, 20); the name is kept");
+  d8test::Check(MakeAutomaticZone("far room", farWalls, {0, 1, 2, 3}, z) && z.name == "far room" && Near(z.area, 18.24) && Near(z.boundary[0].x, 14.9) && Near(z.boundary[0].y, 20.1) && Near(z.boundary[2].x, 10.1) && Near(z.boundary[2].y, 23.9), "zone: a room 10 east and 20 north of the origin has the same area 18.24 and corners shifted by (10, 20); the name is kept");
   std::vector<Wall> small_ccw = {W(0, 0, 0.5, 0, 0.02), W(0.5, 0, 0.5, 0.4, 0.02), W(0.5, 0.4, 0, 0.4, 0.02), W(0, 0.4, 0, 0, 0.02)};
   std::vector<Wall> small_cw = {W(0, 0, 0, 0.4, 0.02), W(0, 0.4, 0.5, 0.4, 0.02), W(0.5, 0.4, 0.5, 0, 0.02), W(0.5, 0, 0, 0, 0.02)};
   Zone zs, zc;

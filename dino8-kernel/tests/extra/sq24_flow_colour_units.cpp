@@ -242,12 +242,12 @@ D8_EXTRA_TEST(Sq24FlowColourLchAgainstTheSrgbStandard) {
     };
     const double c_in = find(0.0005), c_out = find(0.002);
     Chk(RefExcess(50, c_in, 40) > 0.0004 && RefExcess(50, c_out, 40) < 0.0021, "the bisected chromas sit 0.0005 and 0.002 outside the gamut");
-    auto in = run(50, c_in, 40, 1), out = run(50, c_out, 40, 1), far = run(50, 130, 40, 1), ok = run(60, 20, 100, 1);
-    for (Rig* r : {in.get(), out.get(), far.get(), ok.get()}) r->Solve();
+    auto in = run(50, c_in, 40, 1), out = run(50, c_out, 40, 1), farRig = run(50, 130, 40, 1), ok = run(60, 20, 100, 1);
+    for (Rig* r : {in.get(), out.get(), farRig.get(), ok.get()}) r->Solve();
     Chk(in->node->warning.empty() && in->node->error.empty(), "Colour LCH: a colour 0.0005 outside the gamut carries no warning");
     Chk(!out->node->warning.empty() && out->node->error.empty(), "Colour LCH: a colour 0.002 outside the gamut is clamped with a warning");
-    Chk(!far->node->warning.empty() && ok->node->warning.empty(), "Colour LCH: a far out colour warns, an in-gamut one does not");
-    const Rgba c = ColourOf(far->Item(0));
+    Chk(!farRig->node->warning.empty() && ok->node->warning.empty(), "Colour LCH: a far out colour warns, an in-gamut one does not");
+    const Rgba c = ColourOf(farRig->Item(0));
     Chk(c.r >= 0 && c.r <= 1 && c.g >= 0 && c.g <= 1 && c.b >= 0 && c.b <= 1, "Colour LCH: an out-of-gamut colour is clamped to 0..1 channels");
     const Rgba w = RefLch(50, 130, 40);
     Chk(RgbNear(c, w.r, w.g, w.b, 2e-5), "Colour LCH: the clamped colour is the reference with each linear channel clamped");

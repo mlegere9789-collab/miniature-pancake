@@ -593,8 +593,8 @@ D8_EXTRA_TEST(Sq24FlowRectangularGridOnASurface) {
       });
     }
     // closed forms on the known rectangle: the numbers 5, 4, 3, 1 and 100 for lengths 10 (and 6)
-    const double big = std::max(lu, lv), small = std::min(lu, lv);
-    Chk(Near(big, 10, 1e-9) && Near(small, 6, 1e-9), "the test rectangle measures 10 by 6");
+    const double big = std::max(lu, lv), lesser = std::min(lu, lv);
+    Chk(Near(big, 10, 1e-9) && Near(lesser, 6, 1e-9), "the test rectangle measures 10 by 6");
     auto u2 = run(rect, -1, -1, lu > lv ? 2 : 0, lu > lv ? 0 : 2);
     u2->Solve();
     Chk(static_cast<int>(u2->Num(lu > lv ? 1 : 2)) == 5, "Rectangular Grid: size 2 along the length-10 direction gives 5 cells");

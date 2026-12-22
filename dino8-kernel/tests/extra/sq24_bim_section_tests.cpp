@@ -230,8 +230,8 @@ D8_EXTRA_TEST(Sq24SectionAreasBelowOne) {
 // Tolerances at other scales. A section of size 0.01 (outline 0.01 x 0.01): the 'on the outline' tolerance scales with the outline (1e-14 here), so a hole vertex 1e-13 beyond the east edge is
 // refused, and one 1e-15 beyond is on it. A rectangle 1.0000000003 x 1 (relative difference of the moments 3e-10, between 1e-12 and 1e-9) is not isotropic: its major axis is y.
 D8_EXTRA_TEST(Sq24SectionToleranceScales) {
-  const std::vector<SecPt> small = Rect(0, 0, 0.01, 0.01);
-  auto accepts = [&](double dx) { return ComputePolygonSection(small, {{{0.01 + dx, 0.005}, {0.002, 0.002}, {0.003, 0.004}}}).valid; };
+  const std::vector<SecPt> tinyRect = Rect(0, 0, 0.01, 0.01);
+  auto accepts = [&](double dx) { return ComputePolygonSection(tinyRect, {{{0.01 + dx, 0.005}, {0.002, 0.002}, {0.003, 0.004}}}).valid; };
   d8test::Check(accepts(1e-15) && accepts(0.0) && !accepts(1e-13) && !accepts(1e-11), "section: on a 0.01 outline a vertex 1e-15 beyond the edge is on it, 1e-13 and 1e-11 beyond are outside");
   const PolygonSectionProps r = ComputePolygonSection(Rect(0, 0, 1.0000000003, 1.0), {});
   d8test::Check(r.valid && Near(r.angle_deg, 90.0, 1e-3) && r.i_major > r.i_minor, "section: a relative difference of 3e-10 between the moments is real anisotropy (major axis y)");
