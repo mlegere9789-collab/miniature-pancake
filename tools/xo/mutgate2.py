@@ -843,6 +843,19 @@ class Node(object):
         self.kind, self.L, self.R, self.muts, self.children = kind, L, R, muts, []
 
 
+def _bracket_balanced(x):
+    d = {"(": 0, "[": 0, "{": 0}
+    pair = {")": "(", "]": "[", "}": "{"}
+    for ch in x:
+        if ch in d:
+            d[ch] += 1
+        elif ch in pair:
+            d[pair[ch]] -= 1
+            if d[pair[ch]] < 0:
+                return False
+    return not any(d.values())
+
+
 def site_for(info, k, m):
     """Plan the guarded form of mutant m (line index k).  Returns a Node, or a string naming why the mutant cannot be a schema."""
     orig, mk, new = info.lines[k], info.masked[k], m["new_line"]
@@ -858,6 +871,14 @@ def site_for(info, k, m):
     q = 0
     while q < n - p and orig[-1 - q] == new[-1 - q]:
         q += 1
+    if op not in ("return-default", "delete-statement", "break-continue"):
+        # a textual diff can cut a bracket pair in two (e.g. `if (c)` -> `if (!(c))`): give characters back until both sides balance
+        nmk = mask_source(new)[1][0]
+        while (q > 0 or p > 0) and not (_bracket_balanced(mk[p:len(orig) - q]) and _bracket_balanced(nmk[p:len(new) - q])):
+            if q > 0:
+                q -= 1
+            else:
+                p -= 1
     S, E = p, len(orig) - q
     delta = len(new) - len(orig)
     if op == "return-default":
@@ -1600,6 +1621,42 @@ def sources_including(bdir, wt, header_rel):
     return sorted(set(srcs))
 
 
+def tu_compile_command(bdir, rel_src, wt):
+    """The compile command (argument list, cwd bdir) of the translation unit that compiles rel_src, taken from ninja; None if there is none."""
+    rc, out, err, sec, to = run(["ninja", "-C", bdir, "-t", "commands", "dino8_kernel_tests"], timeout=300)
+    if rc != 0:
+        return None
+    want = os.path.join(wt, rel_src)
+    for line in out.splitlines():
+        if " -c " not in line:
+            continue
+        try:
+            argv = shlex.split(line)
+        except ValueError:
+            continue
+        for i, x in enumerate(argv):
+            if x == "-c" and i + 1 < len(argv) and os.path.realpath(os.path.join(bdir, argv[i + 1])) == os.path.realpath(want):
+                res, k = [], 0
+                if argv and os.path.basename(argv[0]) == "ccache":
+                    argv = argv[1:]
+                    i -= 1
+                while k < len(argv):
+                    a_ = argv[k]
+                    if a_ in ("-MT", "-MF", "-o"):
+                        k += 2
+                        continue
+                    if a_ in ("-MD", "-MMD"):
+                        k += 1
+                        continue
+                    if a_ == "-c":
+                        k += 2
+                        continue
+                    res.append(a_)
+                    k += 1
+                return res
+    return None
+
+
 def parse_gcov_json(text):
     dec = json.JSONDecoder()
     i, n = 0, len(text)
@@ -1975,7 +2032,7 @@ def main():
     results = []
     valid = [0]
     t_run0 = time.time()
-    n_paths = {"schemata": 0, "fallback": 0}
+    n_paths = {"schemata": 0, "fallback": 0, "syntax": 0}
 
     def base_rec(m):
         rel = m["file"]
@@ -2030,6 +2087,42 @@ def main():
             w.restore(rel)
             rec["seconds"] = round(time.time() - t1, 2)
 
+    syn = {}
+
+    def syntax_check(m):
+        rel = m["file"]
+        if rel.endswith((".h", ".hpp", ".hh", ".inl", ".ipp")):
+            return None
+        if rel not in syn:
+            syn[rel] = tu_compile_command(ws.bdir, rel, ws.wt)
+        cmd = syn[rel]
+        if not cmd:
+            return None
+        src_abs = os.path.join(ws.wt, rel)
+        tmp = os.path.join(os.path.dirname(src_abs), "mgsyn_" + os.path.basename(src_abs))
+        lines = src_text[rel].split("\n")
+        lines[m["line"] - 1] = m["new_line"]
+        t1 = time.time()
+        try:
+            with open(tmp, "wb") as fh:
+                fh.write("\n".join(lines).encode("utf-8", "surrogateescape"))
+            argv = [x for x in cmd]
+            # the source is the last argument that was taken from '-c <src>' (dropped above): add the temp copy
+            rc, out, err, sec, to = run(argv + ["-fsyntax-only", tmp], cwd=ws.bdir, env=ws.env, timeout=600)
+        finally:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        if rc == 0 or to:
+            return None
+        errs = [l for l in (out + err).splitlines() if "error" in l.lower()]
+        rec = base_rec(m)
+        rec.update(path="syntax", status="compile_failed", fallback_reason=schem.rejected.get(m["id"], "not planned"),
+                   message=(errs[0] if errs else (out + err).strip()[-200:])[:300], build_seconds=round(time.time() - t1, 2),
+                   seconds=round(time.time() - t1, 2))
+        return rec
+
     pos = 0
     rounds = 0
     try:
@@ -2051,10 +2144,22 @@ def main():
                     verify_identity()
                 sm = [m for m in batch if m["id"] in schem.accepted]
                 fm = [m for m in batch if m["id"] not in schem.accepted]
-            log("round %d: %d mutants (%d as schemata, %d need a rebuild)" % (rounds, len(batch), len(sm), len(fm)))
+            log("round %d: %d mutants (%d as schemata, %d not)" % (rounds, len(batch), len(sm), len(fm)))
             got = {}
             fb_thread = None
             fb_err = []
+            if fm and not a.no_schemata:
+                # a mutant whose guarded line did not compile usually does not compile on its own either: a front-end-only compile of
+                # the plain mutated file settles that without a worker; only mutants that do compile there are rebuilt for real
+                still = []
+                for m in fm:
+                    rec = syntax_check(m)
+                    if rec is None:
+                        still.append(m)
+                    else:
+                        got[m["id"]] = rec
+                        log("mutant %-15s %s:%d %-16s %s [syntax check]" % (rec["status"], os.path.basename(rec["file"]), rec["line"], rec["operator"], rec["desc"]))
+                fm = still
             if fm:
                 def prep():
                     try:
@@ -2166,9 +2271,9 @@ def main():
         "schemata_build_total": round(sch_seconds[0], 1), "end_to_end": round(time.time() - t_start, 1)}
     reasons = {}
     for rec in results:
-        if rec["path"] == "fallback":
+        if rec["path"] in ("fallback", "syntax"):
             reasons[rec["fallback_reason"]] = reasons.get(rec["fallback_reason"], 0) + 1
-    report["paths"] = {"schemata": n_paths["schemata"], "fallback_rebuild": n_paths["fallback"],
+    report["paths"] = {"schemata": n_paths["schemata"], "fallback_rebuild": n_paths["fallback"], "syntax_check_compile_failed": n_paths["syntax"],
                        "fallback_compile_failed": sum(1 for r in results if r["path"] == "fallback" and r["status"] == "compile_failed"),
                        "fallback_reasons": reasons}
     report["schemata"] = {"enabled": not a.no_schemata, "generations": schem.gen, "builds": schem.builds,
@@ -2178,10 +2283,10 @@ def main():
     with open(a.out, "w") as f:
         json.dump(report, f, indent=1)
     print("mutgate2: tests=%s files=%d executed_lines=%d tried=%d killed=%d survived=%d compile_failed=%d timeout_killed=%d "
-          "kill_rate=%s sec/mutant=%s (wall %.0fs, end-to-end %.0fs, jobs %d) paths: schemata=%d rebuild=%d clean=%s -> %s" %
+          "kill_rate=%s sec/mutant=%s (wall %.0fs, end-to-end %.0fs, jobs %d) paths: schemata=%d rebuild=%d syntax=%d clean=%s -> %s" %
           (",".join(tests), len(files_rel), executed_line_count, report["mutants_tried"], report["killed"], report["survived"],
            report["compile_failed"], report["timeout_killed"], "%.1f%%" % (100 * report["kill_rate"]) if kv else "n/a",
-           report["seconds"]["per_mutant_wall"], wall, report["seconds"]["end_to_end"], a.jobs, n_paths["schemata"], n_paths["fallback"],
+           report["seconds"]["per_mutant_wall"], wall, report["seconds"]["end_to_end"], a.jobs, n_paths["schemata"], n_paths["fallback"], n_paths["syntax"],
            report["worktrees_clean"], a.out))
     return 0 if report["worktrees_clean"] else 3
 
