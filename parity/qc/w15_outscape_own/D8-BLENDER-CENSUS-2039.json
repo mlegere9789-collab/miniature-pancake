@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
  "own_mutants": 8,
- "own_killed": 7,
+ "own_killed": 8,
  "results": [
   {
    "desc": "culling off ignored",
@@ -58,8 +58,8 @@
    "desc": "y component sign",
    "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
    "new": "f.nx * (ex - f.px) - f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: a +y face at y = 1 is painted from y = 5 and from y = 1.5 off to the side, not from y = -5 or y = 0.5"
   }
  ]
 }

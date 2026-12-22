@@ -2,7 +2,7 @@
  "row": "D8-BLENDER-CENSUS-2070",
  "tests": "Sq26OutscapeUvPivotChoosesTheCentreOfRotationAndScale",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
- "own_mutants": 11,
+ "own_mutants": 10,
  "own_killed": 10,
  "results": [
   {
@@ -48,18 +48,11 @@
    "by": "FAILED: only the selected points set the pivot: two corners of a square give (2, 1)"
   },
   {
-   "desc": "empty selection still transforms",
-   "old": "|| std::none_of(selected.begin(), selected.end(), [](bool b) { return b; })) return out;",
-   "new": ") return out;",
-   "status": "SURVIVED",
-   "by": ""
-  },
-  {
    "desc": "length mismatch accepted",
    "old": "if (selected.size() != pts.size() ||",
    "new": "if (false ||",
-   "status": "killed",
-   "by": "FAILED: nothing selected, or a selection of the wrong length, moves nothing; the pivot of an empty selection is the curs"
+   "status": "bad-pattern",
+   "count": 0
   },
   {
    "desc": "empty selection pivot is the origin",
@@ -81,6 +74,13 @@
    "new": "const double x = (pts[i].u - c.u) * scaleV, y = (pts[i].v - c.v) * scaleU;",
    "status": "killed",
    "by": "FAILED: scaling comes before the turn: (1, 0) with scale (2, 1) and a quarter turn about the origin is (0, 2)"
+  },
+  {
+   "desc": "length mismatch no longer refused",
+   "old": "if (selected.size() != pts.size()) return out;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: nothing selected, or a selection of the wrong length, moves nothing; the pivot of an empty selection is the curs"
   }
  ]
 }

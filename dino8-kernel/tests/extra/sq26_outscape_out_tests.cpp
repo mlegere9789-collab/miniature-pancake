@@ -157,5 +157,6 @@ D8_EXTRA_TEST(Sq26OutscapeTiledTexturesShowNoSeamForSeamlessImages) {
   Chk(std::fabs(l - r) < 0.01 && Near(l, std::sin(2 * kPi * (1.0 - d)), 0.002) && Near(r, std::sin(2 * kPi * d), 0.002), "a seamless image shows no seam: the values left and right of it are close and follow the sine");
   const double rl = os::SampleTextureBilinear(ramp, 64, 1, 0.98, 0.5, W::Repeat), rr = os::SampleTextureBilinear(ramp, 64, 1, 0.02, 0.5, W::Repeat);
   Chk(rl - rr > 0.9, "negative control: a ramp image jumps by more than 0.9 between u = 0.98 and u = 0.02 across the seam");
+  Chk(os::SampleTextureBilinear({}, 0, 3, 0.5, 0.5, W::Repeat) == 0.0 && os::SampleTextureBilinear({}, 3, 0, 0.5, 0.5, W::Mirror) == 0.0 && os::SampleTextureBilinear({}, 0, 0, 0.5, 0.5, W::Clamp) == 0.0, "an empty texture of zero width or height reads 0 (the sizes match 0 but are not positive)");
   Chk(os::SampleTextureBilinear(row, 4, 2, 0.5, 0.5, W::Repeat) == 0.0 && os::SampleTextureBilinear(row, 0, 1, 0.5, 0.5, W::Repeat) == 0.0 && os::SampleTextureBilinear(row, 4, 0, 0.5, 0.5, W::Clamp) == 0.0, "a texture of the wrong size reads 0");
 }

@@ -116,18 +116,19 @@ inline Uv ProjectImagePoint(ProjectionMode mode, double x, double y, double z, d
 struct Hls { double h = 0.0, l = 0.0, s = 0.0; };
 inline Rgb3 HlsToRgb(const Hls& in) {
   const double l = std::min(std::max(in.l, 0.0), 1.0), s = std::min(std::max(in.s, 0.0), 1.0);
-  double h = std::fmod(in.h, 360.0);
-  if (h < 0.0) h += 360.0;
+  const double h = in.h - 360.0 * std::floor(in.h / 360.0);  // 0 up to 360 (360 itself only by rounding of a tiny negative hue)
   const double c = (1.0 - std::fabs(2.0 * l - 1.0)) * s;
   const double hp = h / 60.0;
   const double x = c * (1.0 - std::fabs(std::fmod(hp, 2.0) - 1.0));
   double r = 0.0, g = 0.0, b = 0.0;
-  if (hp < 1.0) { r = c; g = x; }
-  else if (hp < 2.0) { r = x; g = c; }
-  else if (hp < 3.0) { g = c; b = x; }
-  else if (hp < 4.0) { g = x; b = c; }
-  else if (hp < 5.0) { r = x; b = c; }
-  else { r = c; b = x; }
+  switch (static_cast<int>(std::floor(hp)) % 6) {
+    case 0: r = c; g = x; break;
+    case 1: r = x; g = c; break;
+    case 2: g = c; b = x; break;
+    case 3: g = x; b = c; break;
+    case 4: r = x; b = c; break;
+    default: r = c; b = x; break;
+  }
   const double m = l - c / 2.0;
   return {r + m, g + m, b + m};
 }
