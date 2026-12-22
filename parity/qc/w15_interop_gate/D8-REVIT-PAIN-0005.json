@@ -12,13 +12,13 @@
  "files": [
   "dino8-kernel/src/checkout_ledger.cpp"
  ],
- "commit": "faedbbab4b4b9d8b084150e97f49e7004389c4ee",
+ "commit": "4c5caefce7e781fa8283a81686cc1232ec8335ac",
  "seed": "1",
  "executed_line_count": 59,
  "candidate_mutants": 69,
  "baseline": {
   "extra::Sq23InteropCheckoutCloseReleasesUnmodified": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -36,7 +36,7 @@
    ]
   },
   "extra::Sq23InteropCheckoutSync": {
-   "seconds": 0.02,
+   "seconds": 0.0,
    "checks_ok": 9,
    "status": "survived",
    "first_fail": null,
@@ -45,8 +45,8 @@
    ]
   },
   "extra::Sq23InteropCheckoutRules": {
-   "seconds": 0.02,
-   "checks_ok": 10,
+   "seconds": 0.01,
+   "checks_ok": 12,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -54,7 +54,7 @@
    ]
   },
   "extra::Sq23InteropCheckoutAgainstReferenceModel": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 2,
    "status": "survived",
    "first_fail": null,
@@ -64,13 +64,14 @@
   }
  },
  "mutants_tried": 57,
- "killed": 54,
- "survived": 1,
+ "killed": 55,
+ "survived": 0,
  "compile_failed": 2,
- "timeout_killed": 7,
- "crash_killed": 0,
- "kill_rate": 0.9818,
- "survivors": [
+ "timeout_killed": 3,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 7,
@@ -78,10 +79,11 @@
    "original": "    if (error) *error = \"the element and the user must not be empty\";",
    "mutated": "    if (!(error)) *error = \"the element and the user must not be empty\";",
    "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))"
-  }
- ],
- "kills": [
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: checkout rules: an empty element is refused with a message",
+   "killed_by": "extra::Sq23InteropCheckoutRules"
+  },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 6,
@@ -103,7 +105,7 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout rules: an empty element or user is refused",
+   "first_failing_check": "FAILED: checkout rules: an empty element is refused with a message",
    "killed_by": "extra::Sq23InteropCheckoutRules"
   },
   {
@@ -115,7 +117,7 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout rules: an empty element or user is refused",
+   "first_failing_check": "FAILED: checkout rules: an empty element is refused with a message",
    "killed_by": "extra::Sq23InteropCheckoutRules"
   },
   {
@@ -252,18 +254,6 @@
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 26,
-   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "original": "  it->second.modified = true;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 24,
    "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
    "original": "    return false;",
@@ -273,6 +263,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: checkout rules: only the holder marks an element modified",
    "killed_by": "extra::Sq23InteropCheckoutRules"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 26,
+   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  it->second.modified = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -372,15 +374,15 @@
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 34,
+   "line": 40,
    "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      ++it;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified"
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9",
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -402,8 +404,20 @@
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutCloseReleasesUnmodified threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 34,
+   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
+   "first_failing_check": "timeout after 20s",
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified"
   },
   {
@@ -432,18 +446,6 @@
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 40,
-   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 49,
    "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
    "original": "    if (it->second.user != user) {",
@@ -459,11 +461,11 @@
    "line": 51,
    "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
    "original": "    } else if (!it->second.modified || !keep) {",
-   "mutated": "    } else if (!it->second.modified && !keep) {",
-   "operator": "logical",
-   "desc": "|| -> &&",
+   "mutated": "    } else if (it->second.modified || !keep) {",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
+   "first_failing_check": "FAILED: checkout sync: a sync that keeps modified elements releases the 3 unmodified ones",
    "killed_by": "extra::Sq23InteropCheckoutSync"
   },
   {
@@ -471,11 +473,11 @@
    "line": 51,
    "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
    "original": "    } else if (!it->second.modified || !keep) {",
-   "mutated": "    } else if (it->second.modified || !keep) {",
-   "operator": "negation",
-   "desc": "remove !",
+   "mutated": "    } else if (!it->second.modified && !keep) {",
+   "operator": "logical",
+   "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout sync: a sync that keeps modified elements releases the 3 unmodified ones",
+   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
    "killed_by": "extra::Sq23InteropCheckoutSync"
   },
   {
@@ -528,18 +530,6 @@
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 50,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::Sq23InteropCheckoutSync"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 59,
    "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
    "original": "  return out;",
@@ -561,18 +551,6 @@
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering release frees exactly the modified elements, sorted",
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 53,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "original": "      it = held_.erase(it);",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "killed_by": "extra::Sq23InteropCheckoutSync"
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -609,6 +587,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering release frees exactly the modified elements, sorted",
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 50,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq23InteropCheckoutSync"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 53,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "      it = held_.erase(it);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutSync threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq23InteropCheckoutSync"
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -684,30 +686,6 @@
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 67,
-   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "original": "      it = held_.erase(it);",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 69,
-   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
    "line": 88,
    "function": "dino8::kernel::CheckoutLedger::HeldBy(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
    "original": "    if (kv.second.user == user) v.push_back(kv.first);",
@@ -729,6 +707,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close leaves every other user's checkouts as they were (1,000 down to 0 in steps of 10)",
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 67,
+   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "      it = held_.erase(it);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutPromptForModified threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 69,
+   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified"
   }
  ],
  "compile_failures": [
@@ -751,8 +753,8 @@
  ],
  "by_operator": {
   "negation": {
-   "killed": 12,
-   "survived": 1,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "logical": {
@@ -788,8 +790,8 @@
  },
  "by_function": {
   "dino8-kernel/src/checkout_ledger.cpp :: dino8::kernel::CheckoutLedger::Borrow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
-   "killed": 11,
-   "survived": 1,
+   "killed": 12,
+   "survived": 0,
    "compile_failed": 1
   },
   "dino8-kernel/src/checkout_ledger.cpp :: dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
@@ -829,12 +831,12 @@
   }
  },
  "seconds": {
-  "wall_total": 121.3,
-  "per_mutant_wall": 2.1,
-  "per_mutant_worker_mean": 6.3,
-  "build_mean": 3.7,
-  "test_mean": 2.7,
-  "baseline_tests": 0.1,
+  "wall_total": 78.0,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 3.9,
+  "build_mean": 1.7,
+  "test_mean": 2.3,
+  "baseline_tests": 0.0,
   "jobs": 3
  },
  "jobs": 3,
@@ -849,12 +851,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (error) *error = \"the element and the user must not be empty\";",
    "mutated": "    if (!(error)) *error = \"the element and the user must not be empty\";",
-   "build_seconds": 3.28,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 3.36
+   "build_seconds": 1.52,
+   "killed_by": "extra::Sq23InteropCheckoutRules",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: checkout rules: an empty element is refused with a message",
+   "test_seconds": 0.07,
+   "seconds": 1.63
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -864,13 +867,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (element.empty() || user.empty()) {",
    "mutated": "  if (!(element.empty() || user.empty())) {",
-   "build_seconds": 3.35,
+   "build_seconds": 1.85,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: 100 users hold 1,000 elements",
-   "test_seconds": 0.02,
-   "seconds": 3.4
+   "test_seconds": 0.01,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -880,13 +883,13 @@
    "desc": "|| -> &&",
    "original": "  if (element.empty() || user.empty()) {",
    "mutated": "  if (element.empty() && user.empty()) {",
-   "build_seconds": 3.45,
+   "build_seconds": 1.95,
    "killed_by": "extra::Sq23InteropCheckoutRules",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout rules: an empty element or user is refused",
-   "test_seconds": 0.04,
-   "seconds": 3.52
+   "first_failing_check": "FAILED: checkout rules: an empty element is refused with a message",
+   "test_seconds": 0.06,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -896,13 +899,13 @@
    "desc": "false -> true",
    "original": "    return false;",
    "mutated": "    return true;",
-   "build_seconds": 3.46,
+   "build_seconds": 1.7,
    "killed_by": "extra::Sq23InteropCheckoutRules",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: checkout rules: an empty element or user is refused",
-   "test_seconds": 0.04,
-   "seconds": 3.52
+   "first_failing_check": "FAILED: checkout rules: an empty element is refused with a message",
+   "test_seconds": 0.06,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -912,13 +915,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (it == held_.end()) {",
    "mutated": "  if (!(it == held_.end())) {",
-   "build_seconds": 3.62,
+   "build_seconds": 1.46,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: 100 users hold 1,000 elements",
    "test_seconds": 0.01,
-   "seconds": 3.66
+   "seconds": 1.47
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -928,13 +931,13 @@
    "desc": "== -> !=",
    "original": "  if (it == held_.end()) {",
    "mutated": "  if (it != held_.end()) {",
-   "build_seconds": 4.11,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: 100 users hold 1,000 elements",
    "test_seconds": 0.01,
-   "seconds": 4.16
+   "seconds": 1.75
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -944,13 +947,13 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "build_seconds": 3.59,
+   "build_seconds": 1.24,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: 100 users hold 1,000 elements",
-   "test_seconds": 0.02,
-   "seconds": 3.65
+   "test_seconds": 0.01,
+   "seconds": 1.27
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -960,13 +963,13 @@
    "desc": "delete statement",
    "original": "    held_[element].user = user;",
    "mutated": "    ;",
-   "build_seconds": 4.11,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: 100 users hold 1,000 elements",
    "test_seconds": 0.01,
-   "seconds": 4.15
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -976,26 +979,13 @@
    "desc": "== -> !=",
    "original": "  if (it->second.user == user) return true;",
    "mutated": "  if (it->second.user != user) return true;",
-   "build_seconds": 3.87,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: a teammate is refused an element of an open session, the message names the holder",
-   "test_seconds": 0.01,
-   "seconds": 3.89
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 16,
-   "function": "dino8::kernel::CheckoutLedger::Borrow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "  if (error) *error = \"\\\"\" + element + \"\\\" is checked out by \" + it->second.user;",
-   "mutated": "  if (error) *error = \"\\\"\" + element + \"\\\" is checked out by \" - it->second.user;",
-   "build_seconds": 0.83,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/checkout_ledger.cpp:16:64: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 0.85
+   "test_seconds": 0.02,
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1005,13 +995,26 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (error) *error = \"\\\"\" + element + \"\\\" is checked out by \" + it->second.user;",
    "mutated": "  if (!(error)) *error = \"\\\"\" + element + \"\\\" is checked out by \" + it->second.user;",
-   "build_seconds": 3.17,
+   "build_seconds": 1.32,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: a teammate is refused an element of an open session, the message names the holder",
-   "test_seconds": 0.01,
-   "seconds": 3.21
+   "test_seconds": 0.02,
+   "seconds": 1.36
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 16,
+   "function": "dino8::kernel::CheckoutLedger::Borrow(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (error) *error = \"\\\"\" + element + \"\\\" is checked out by \" + it->second.user;",
+   "mutated": "  if (error) *error = \"\\\"\" + element + \"\\\" is checked out by \" - it->second.user;",
+   "build_seconds": 0.77,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/checkout_ledger.cpp:16:64: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 0.81
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1021,13 +1024,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (it->second.user == user) return true;",
    "mutated": "  if (!(it->second.user == user)) return true;",
-   "build_seconds": 3.43,
+   "build_seconds": 1.75,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: a teammate is refused an element of an open session, the message names the holder",
-   "test_seconds": 0.03,
-   "seconds": 3.48
+   "test_seconds": 0.01,
+   "seconds": 1.77
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1037,26 +1040,13 @@
    "desc": "false -> true",
    "original": "  return false;",
    "mutated": "  return true;",
-   "build_seconds": 3.45,
+   "build_seconds": 1.38,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: a teammate is refused an element of an open session, the message names the holder",
-   "test_seconds": 0.01,
-   "seconds": 3.48
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 23,
-   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    if (error) *error = \"\\\"\" + element + \"\\\" is not checked out by \" + user;",
-   "mutated": "    if (error) *error = \"\\\"\" + element - \"\\\" is not checked out by \" + user;",
-   "build_seconds": 0.76,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/src/checkout_ledger.cpp:23:40: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [25]\u2019)",
-   "seconds": 0.78
+   "test_seconds": 0.02,
+   "seconds": 1.41
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1066,13 +1056,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (it == held_.end() || it->second.user != user) {",
    "mutated": "  if (!(it == held_.end() || it->second.user != user)) {",
-   "build_seconds": 4.2,
+   "build_seconds": 1.35,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
    "test_seconds": 0.02,
-   "seconds": 4.25
+   "seconds": 1.38
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1082,13 +1072,26 @@
    "desc": "== -> !=",
    "original": "  if (it == held_.end() || it->second.user != user) {",
    "mutated": "  if (it != held_.end() || it->second.user != user) {",
-   "build_seconds": 4.18,
+   "build_seconds": 1.2,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
    "test_seconds": 0.02,
-   "seconds": 4.22
+   "seconds": 1.26
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 23,
+   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (error) *error = \"\\\"\" + element + \"\\\" is not checked out by \" + user;",
+   "mutated": "    if (error) *error = \"\\\"\" + element - \"\\\" is not checked out by \" + user;",
+   "build_seconds": 0.91,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/checkout_ledger.cpp:23:40: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [25]\u2019)",
+   "seconds": 0.93
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1098,29 +1101,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (error) *error = \"\\\"\" + element + \"\\\" is not checked out by \" + user;",
    "mutated": "    if (!(error)) *error = \"\\\"\" + element + \"\\\" is not checked out by \" + user;",
-   "build_seconds": 3.37,
+   "build_seconds": 1.39,
    "killed_by": "extra::Sq23InteropCheckoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout rules: only the holder marks an element modified",
-   "test_seconds": 0.04,
-   "seconds": 3.44
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 26,
-   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  it->second.modified = true;",
-   "mutated": "  ;",
-   "build_seconds": 3.29,
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
-   "test_seconds": 0.02,
-   "seconds": 3.33
+   "test_seconds": 0.06,
+   "seconds": 1.49
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1130,13 +1117,29 @@
    "desc": "false -> true",
    "original": "    return false;",
    "mutated": "    return true;",
-   "build_seconds": 3.89,
+   "build_seconds": 1.62,
    "killed_by": "extra::Sq23InteropCheckoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout rules: only the holder marks an element modified",
    "test_seconds": 0.04,
-   "seconds": 3.96
+   "seconds": 1.7
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 26,
+   "function": "dino8::kernel::CheckoutLedger::MarkModified(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  it->second.modified = true;",
+   "mutated": "  ;",
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
+   "test_seconds": 0.03,
+   "seconds": 1.43
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1146,13 +1149,13 @@
    "desc": "true -> false",
    "original": "  it->second.modified = true;",
    "mutated": "  it->second.modified = false;",
-   "build_seconds": 3.43,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
-   "test_seconds": 0.02,
-   "seconds": 3.48
+   "test_seconds": 0.03,
+   "seconds": 1.7
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1162,13 +1165,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 3.59,
+   "build_seconds": 1.7,
    "killed_by": "extra::Sq23InteropCheckoutRules",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout rules: marking twice is fine",
-   "test_seconds": 0.05,
-   "seconds": 3.66
+   "test_seconds": 0.08,
+   "seconds": 1.81
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1178,13 +1181,13 @@
    "desc": "!= -> ==",
    "original": "  for (auto it = held_.begin(); it != held_.end();) {",
    "mutated": "  for (auto it = held_.begin(); it == held_.end();) {",
-   "build_seconds": 3.56,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
    "test_seconds": 0.02,
-   "seconds": 3.6
+   "seconds": 2.04
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1194,13 +1197,13 @@
    "desc": "!= -> ==",
    "original": "    if (it->second.user != user) {",
    "mutated": "    if (it->second.user == user) {",
-   "build_seconds": 3.52,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
-   "test_seconds": 0.02,
-   "seconds": 3.56
+   "test_seconds": 0.01,
+   "seconds": 1.91
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1210,13 +1213,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it->second.user != user) {",
    "mutated": "    if (!(it->second.user != user)) {",
-   "build_seconds": 3.7,
+   "build_seconds": 1.84,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
    "test_seconds": 0.02,
-   "seconds": 3.74
+   "seconds": 1.89
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1226,13 +1229,13 @@
    "desc": "remove !",
    "original": "    } else if (!it->second.modified) {",
    "mutated": "    } else if (it->second.modified) {",
-   "build_seconds": 4.39,
+   "build_seconds": 2.04,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
-   "test_seconds": 0.02,
-   "seconds": 4.44
+   "test_seconds": 0.01,
+   "seconds": 2.07
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1242,13 +1245,13 @@
    "desc": "delete statement",
    "original": "      out.released.push_back(it->first);",
    "mutated": "      ;",
-   "build_seconds": 4.75,
+   "build_seconds": 2.03,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
-   "test_seconds": 0.02,
-   "seconds": 4.79
+   "test_seconds": 0.01,
+   "seconds": 2.06
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1258,93 +1261,13 @@
    "desc": "delete statement",
    "original": "      out.pending.push_back(it->first);",
    "mutated": "      ;",
-   "build_seconds": 4.63,
+   "build_seconds": 1.52,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: the 2 modified elements are returned for the prompt, sorted",
    "test_seconds": 0.02,
-   "seconds": 4.68
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 34,
-   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "build_seconds": 4.14,
-   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.1,
-   "seconds": 24.27
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 43,
-   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return out;",
-   "mutated": "  return {};",
-   "build_seconds": 5.55,
-   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
-   "test_seconds": 0.03,
-   "seconds": 5.61
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 37,
-   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      it = held_.erase(it);",
-   "mutated": "      ;",
-   "build_seconds": 4.49,
-   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 21.16,
-   "seconds": 25.68
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 48,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "original": "  for (auto it = held_.begin(); it != held_.end();) {",
-   "mutated": "  for (auto it = held_.begin(); it == held_.end();) {",
-   "build_seconds": 4.02,
-   "killed_by": "extra::Sq23InteropCheckoutSync",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
-   "test_seconds": 0.02,
-   "seconds": 4.06
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 49,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "original": "    if (it->second.user != user) {",
-   "mutated": "    if (it->second.user == user) {",
-   "build_seconds": 4.84,
-   "killed_by": "extra::Sq23InteropCheckoutSync",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
-   "test_seconds": 0.04,
-   "seconds": 4.91
+   "seconds": 1.55
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1354,13 +1277,93 @@
    "desc": "delete statement",
    "original": "      ++it;",
    "mutated": "      ;",
-   "build_seconds": 3.44,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9",
+   "test_seconds": 12.07,
+   "seconds": 13.6
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 43,
+   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 2.82,
+   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout close: each close releases exactly that user's 10 elements, sorted",
+   "test_seconds": 0.01,
+   "seconds": 2.85
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 37,
+   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      it = held_.erase(it);",
+   "mutated": "      ;",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutCloseReleasesUnmodified threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 17.15,
+   "seconds": 18.66
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 34,
+   "function": "dino8::kernel::CheckoutLedger::Close(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "build_seconds": 2.35,
+   "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
+   "status": "killed",
    "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 21.35,
-   "seconds": 24.83
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.11,
+   "seconds": 22.5
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 48,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  for (auto it = held_.begin(); it != held_.end();) {",
+   "mutated": "  for (auto it = held_.begin(); it == held_.end();) {",
+   "build_seconds": 1.52,
+   "killed_by": "extra::Sq23InteropCheckoutSync",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
+   "test_seconds": 0.05,
+   "seconds": 1.59
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 49,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (it->second.user != user) {",
+   "mutated": "    if (it->second.user == user) {",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq23InteropCheckoutSync",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
+   "test_seconds": 0.05,
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1370,29 +1373,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it->second.user != user) {",
    "mutated": "    if (!(it->second.user != user)) {",
-   "build_seconds": 3.79,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
    "test_seconds": 0.04,
-   "seconds": 3.86
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 51,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "    } else if (!it->second.modified || !keep) {",
-   "mutated": "    } else if (!it->second.modified && !keep) {",
-   "build_seconds": 4.22,
-   "killed_by": "extra::Sq23InteropCheckoutSync",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
-   "test_seconds": 0.03,
-   "seconds": 4.26
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1402,13 +1389,29 @@
    "desc": "remove !",
    "original": "    } else if (!it->second.modified || !keep) {",
    "mutated": "    } else if (it->second.modified || !keep) {",
-   "build_seconds": 4.81,
+   "build_seconds": 1.65,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: a sync that keeps modified elements releases the 3 unmodified ones",
-   "test_seconds": 0.03,
-   "seconds": 4.88
+   "test_seconds": 0.02,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 51,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    } else if (!it->second.modified || !keep) {",
+   "mutated": "    } else if (!it->second.modified && !keep) {",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq23InteropCheckoutSync",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
+   "test_seconds": 0.04,
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1418,13 +1421,13 @@
    "desc": "delete statement",
    "original": "      out.released.push_back(it->first);",
    "mutated": "      ;",
-   "build_seconds": 3.54,
+   "build_seconds": 1.47,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
    "test_seconds": 0.04,
-   "seconds": 3.6
+   "seconds": 1.54
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1434,13 +1437,13 @@
    "desc": "false -> true",
    "original": "      it->second.modified = false;",
    "mutated": "      it->second.modified = true;",
-   "build_seconds": 3.96,
+   "build_seconds": 1.73,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: the 2 kept elements are still held and no longer modified (their changes are in the central model)",
    "test_seconds": 0.05,
-   "seconds": 4.04
+   "seconds": 1.8
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1450,13 +1453,13 @@
    "desc": "delete statement",
    "original": "      it->second.modified = false;",
    "mutated": "      ;",
-   "build_seconds": 5.01,
+   "build_seconds": 1.49,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: the 2 kept elements are still held and no longer modified (their changes are in the central model)",
-   "test_seconds": 0.04,
-   "seconds": 5.08
+   "test_seconds": 0.03,
+   "seconds": 1.54
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1466,29 +1469,13 @@
    "desc": "delete statement",
    "original": "      ++it;",
    "mutated": "      ;",
-   "build_seconds": 4.36,
+   "build_seconds": 1.86,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: a sync that keeps modified elements releases the 3 unmodified ones",
    "test_seconds": 0.04,
-   "seconds": 4.42
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 50,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "build_seconds": 4.1,
-   "killed_by": "extra::Sq23InteropCheckoutSync",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.15,
-   "seconds": 24.28
+   "seconds": 1.94
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1498,13 +1485,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 4.36,
+   "build_seconds": 1.8,
    "killed_by": "extra::Sq23InteropCheckoutSync",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout sync: a sync that keeps nothing releases all 5, modified included; no prompt",
-   "test_seconds": 0.04,
-   "seconds": 4.42
+   "test_seconds": 0.05,
+   "seconds": 1.88
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1514,29 +1501,13 @@
    "desc": "!= -> ==",
    "original": "  for (auto it = held_.begin(); it != held_.end();) {",
    "mutated": "  for (auto it = held_.begin(); it == held_.end();) {",
-   "build_seconds": 4.49,
+   "build_seconds": 1.74,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering release frees exactly the modified elements, sorted",
-   "test_seconds": 0.03,
-   "seconds": 4.55
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 53,
-   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      it = held_.erase(it);",
-   "mutated": "      ;",
-   "build_seconds": 3.71,
-   "killed_by": "extra::Sq23InteropCheckoutSync",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.81,
-   "seconds": 24.54
+   "test_seconds": 0.02,
+   "seconds": 1.79
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1546,13 +1517,13 @@
    "desc": "&& -> ||",
    "original": "    if (it->second.user == user && it->second.modified && release) {",
    "mutated": "    if (it->second.user == user && it->second.modified || release) {",
-   "build_seconds": 4.08,
+   "build_seconds": 2.06,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering keep releases nothing and the elements stay modified",
-   "test_seconds": 0.03,
-   "seconds": 4.14
+   "test_seconds": 0.01,
+   "seconds": 2.09
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1562,13 +1533,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (it->second.user == user && it->second.modified && release) {",
    "mutated": "    if (!(it->second.user == user && it->second.modified && release)) {",
-   "build_seconds": 3.98,
+   "build_seconds": 1.99,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering keep releases nothing and the elements stay modified",
-   "test_seconds": 0.02,
-   "seconds": 4.05
+   "test_seconds": 0.05,
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1578,13 +1549,45 @@
    "desc": "delete statement",
    "original": "      released.push_back(it->first);",
    "mutated": "      ;",
-   "build_seconds": 3.95,
+   "build_seconds": 1.42,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering release frees exactly the modified elements, sorted",
    "test_seconds": 0.02,
-   "seconds": 3.99
+   "seconds": 1.46
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 50,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "build_seconds": 1.29,
+   "killed_by": "extra::Sq23InteropCheckoutSync",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.12,
+   "seconds": 21.43
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 53,
+   "function": "dino8::kernel::CheckoutLedger::Sync(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      it = held_.erase(it);",
+   "mutated": "      ;",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq23InteropCheckoutSync",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutSync threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 18.17,
+   "seconds": 19.63
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1594,13 +1597,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return released;",
    "mutated": "  return {};",
-   "build_seconds": 3.75,
+   "build_seconds": 2.44,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: answering release frees exactly the modified elements, sorted",
    "test_seconds": 0.02,
-   "seconds": 3.79
+   "seconds": 2.49
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1610,13 +1613,13 @@
    "desc": "== -> !=",
    "original": "  return it == held_.end() ? std::string() : it->second.user;",
    "mutated": "  return it != held_.end() ? std::string() : it->second.user;",
-   "build_seconds": 3.79,
+   "build_seconds": 2.02,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: the teammate can now borrow the element",
-   "test_seconds": 0.02,
-   "seconds": 3.84
+   "test_seconds": 0.01,
+   "seconds": 2.05
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1626,13 +1629,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return it == held_.end() ? std::string() : it->second.user;",
    "mutated": "  return {};",
-   "build_seconds": 3.83,
+   "build_seconds": 1.63,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: the teammate can now borrow the element",
-   "test_seconds": 0.02,
-   "seconds": 3.87
+   "test_seconds": 0.01,
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1642,13 +1645,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return it != held_.end() && it->second.modified;",
    "mutated": "  return {};",
-   "build_seconds": 3.18,
+   "build_seconds": 2.01,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
    "test_seconds": 0.02,
-   "seconds": 3.22
+   "seconds": 2.08
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1658,13 +1661,13 @@
    "desc": "&& -> ||",
    "original": "  return it != held_.end() && it->second.modified;",
    "mutated": "  return it != held_.end() || it->second.modified;",
-   "build_seconds": 3.34,
+   "build_seconds": 1.66,
    "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout prompt: modified marks are set where asked",
-   "test_seconds": 0.02,
-   "seconds": 3.38
+   "test_seconds": 0.04,
+   "seconds": 1.73
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1674,45 +1677,13 @@
    "desc": "== -> !=",
    "original": "    if (kv.second.user == user) v.push_back(kv.first);",
    "mutated": "    if (kv.second.user != user) v.push_back(kv.first);",
-   "build_seconds": 3.09,
+   "build_seconds": 1.46,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close leaves every other user's checkouts as they were (1,000 down to 0 in steps of 10)",
-   "test_seconds": 0.01,
-   "seconds": 3.12
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 67,
-   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      it = held_.erase(it);",
-   "mutated": "      ;",
-   "build_seconds": 3.73,
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.98,
-   "seconds": 24.74
-  },
-  {
-   "file": "dino8-kernel/src/checkout_ledger.cpp",
-   "line": 69,
-   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      ++it;",
-   "mutated": "      ;",
-   "build_seconds": 3.55,
-   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 23.69
+   "test_seconds": 0.02,
+   "seconds": 1.5
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1722,13 +1693,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (kv.second.user == user) v.push_back(kv.first);",
    "mutated": "    if (!(kv.second.user == user)) v.push_back(kv.first);",
-   "build_seconds": 2.78,
+   "build_seconds": 1.16,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close leaves every other user's checkouts as they were (1,000 down to 0 in steps of 10)",
-   "test_seconds": 0.02,
-   "seconds": 2.83
+   "test_seconds": 0.01,
+   "seconds": 1.22
   },
   {
    "file": "dino8-kernel/src/checkout_ledger.cpp",
@@ -1738,13 +1709,45 @@
    "desc": "return <expr> -> return {}",
    "original": "  return v;",
    "mutated": "  return {};",
-   "build_seconds": 2.73,
+   "build_seconds": 1.28,
    "killed_by": "extra::Sq23InteropCheckoutCloseReleasesUnmodified",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: checkout close: each close leaves every other user's checkouts as they were (1,000 down to 0 in steps of 10)",
-   "test_seconds": 0.01,
-   "seconds": 2.79
+   "test_seconds": 0.02,
+   "seconds": 1.32
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 67,
+   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      it = held_.erase(it);",
+   "mutated": "      ;",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropCheckoutPromptForModified threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 19.46,
+   "seconds": 21.27
+  },
+  {
+   "file": "dino8-kernel/src/checkout_ledger.cpp",
+   "line": 69,
+   "function": "dino8::kernel::CheckoutLedger::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      ++it;",
+   "mutated": "      ;",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq23InteropCheckoutPromptForModified",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.12,
+   "seconds": 21.73
   }
  ]
 }
