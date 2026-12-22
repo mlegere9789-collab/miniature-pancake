@@ -124,6 +124,12 @@ D8_EXTRA_TEST(Sq23OsnapKeywordInt) {
   Hit("a pick right on the crossing with aperture 0", "INT", sc, 5, 5, 0, 5, 5);
   // Parallel lines never cross.
   Miss("parallel lines", "INT", sc, 35, 0.5, 1);
+  // Two segments on one line that overlap ((0,0)-(10,0) and (5,0)-(15,0)) have no single crossing: nothing is found, also with the Quick modifier.
+  SnapScene ov;
+  ov.segs = {{{0, 0}, {10, 0}}, {{5, 0}, {15, 0}}};
+  Miss("overlapping segments on one line", "INT", ov, 7, 0, 1);
+  Miss("overlapping segments on one line, Quick", "QUI,INT", ov, 7, 0, 1);
+  Hit("two crossing segments with Quick give their crossing", "QUI,INT", sc, 5.2, 5.1, 0.5, 5, 5);
   // Lines that meet at their ends: the end is a crossing (ends included).
   Hit("two segments that meet at an end", "INT", sc, 60.1, 0.1, 0.5, 60, 0);
   // Lines that only cross when extended do not give a point.
