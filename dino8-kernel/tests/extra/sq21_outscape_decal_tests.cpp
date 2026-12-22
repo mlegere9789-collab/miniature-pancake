@@ -290,5 +290,12 @@ D8_EXTRA_TEST(Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder) {
   Chk(SameRgb(os::ApplyDecals(s, {half}), {0.6, 0.2, 0.3}, 1e-12), "a layer's opacity counts: red at opacity 0.5 over the surface gives (0.6, 0.2, 0.3)");
   half.opacity = 0.0;
   Chk(BitRgb(os::ApplyDecals(s, {half, blue}), os::ApplyDecals(s, {blue})), "a layer of opacity 0 changes nothing");
+  os::DecalLayer over = red;
+  over.alpha = 3.0;
+  over.opacity = 2.0;
+  Chk(BitRgb(os::ApplyDecals(s, {over}), red.colour), "alpha and opacity above 1 count as 1: the decal itself, not an extrapolation");
+  over.alpha = kNaN;
+  over.opacity = 1.0;
+  Chk(BitRgb(os::ApplyDecals(s, {over, blue}), os::ApplyDecals(s, {blue})), "an unknown alpha counts as 0: the layer changes nothing");
   Chk(BitRgb(os::ApplyDecals(s, {red, blue}), os::ApplyDecals(s, {red, blue})), "calling again gives the same bits");
 }
