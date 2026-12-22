@@ -71,6 +71,14 @@ D8_EXTRA_TEST(Sq21OutscapeDepthOfFieldSwitchesOnWithApertureAndFocusAndOffGivesZ
   Chk(Rel(prev, 2500.0 / (2.0 * 2950.0), 1e-5), "and tends to f^2 / (N (s_f - f)) = 0.4237288");
   Chk(Rel(os::DofBlurDiameter(Lens(true, 50.0, 4.0, 3000.0), 6000.0), far6000 / 2.0, 1e-12), "f/4 blurs half as much as f/2");
   Chk(Near(os::DofBlurDiameter(Lens(true, 50.0, 2.0, 6000.0), 6000.0), 0.0, 1e-15) && os::DofBlurDiameter(Lens(true, 50.0, 2.0, 6000.0), 3000.0) > 0.1, "moving the focus to 6000 mm makes that plane sharp");
+  {
+    // (8) focused at infinity the sensor sits at f and the blur is f^2 / (N s) whatever the focus distance field says; off still gives 0 there
+    os::DofSettings inf = Lens(true, 50.0, 2.0, 3000.0);
+    inf.focusInfinity = true;
+    Chk(Rel(os::DofBlurDiameter(inf, 6000.0), LensEquationBlur(50.0, 2.0, kInf, 6000.0), 1e-12) && Rel(os::DofBlurDiameter(inf, 6000.0), 2500.0 / (2.0 * 6000.0), 1e-12) && os::DofBlurDiameter(inf, 6000.0) > 0.2, "on, focused at infinity: the object at 6000 mm has the blur f^2 / (N s) = 0.2083333 mm");
+    inf.enabled = false;
+    Chk(os::DofBlurDiameter(inf, 6000.0) == 0.0, "off, focused at infinity: no blur");
+  }
   Chk(std::isnan(os::DofBlurDiameter(Lens(true, 50.0, 2.0, 3000.0), 50.0)) && std::isnan(os::DofBlurDiameter(Lens(true, 50.0, 2.0, 3000.0), 20.0)), "an object at or inside the focal length has no image distance: NaN");
 }
 
