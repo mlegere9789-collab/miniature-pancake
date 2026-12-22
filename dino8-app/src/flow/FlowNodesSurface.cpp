@@ -183,14 +183,14 @@ void AddSurface() {
   {
     NodeDef d; d.name = "Volume"; d.nick = "Vol"; d.category = "Surface"; d.subcategory = "Analysis";
     d.description = "The volume and the centroid (centre of mass at uniform density) of a closed solid, a brep or a closed mesh; a curved brep is measured on its tessellation (chord tolerance 0.02). "
-                    "Volume is positive whichever way the faces point and Centroid is the same point either way. Anything that is not a closed solid (an open mesh, a surface, a curve, nothing) has volume 0 and no centroid.";
+                    "Volume is signed: positive for a solid whose faces point outward and negative when they point inward (a flipped solid), and Centroid is the same point either way. Anything that is not a closed solid (an open mesh, a surface, a curve, nothing) has volume 0 and no centroid.";
     d.inputs = {In("Geometry", Kind::Any)};
     d.outputs = {Out("Volume", Kind::Number), Out("Centroid", Kind::Point)};
     d.eval = [](EvalContext& c) {
       kernel::Mesh m = MeshOfValue(c.In(0));
       if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }
       const double vol = m.Volume();
-      c.Out(0, Value::Number(std::fabs(vol)));
+      c.Out(0, Value::Number(vol));  // signed: negative when the faces point inward (the Flip Faces row reads it that way)
       try { c.Out(1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }
     };
     r.Add(d);

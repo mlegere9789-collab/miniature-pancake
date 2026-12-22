@@ -342,7 +342,7 @@ D8_EXTRA_TEST(Sq21FlowUnitVectorOnListsAndTrees) {
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-GH-SURFACE-0020 Volume (Surface > Analysis): the volume and the centroid of a closed solid.
 // Clauses: (1) ports: Geometry (any) in; Volume (number), Centroid (point) out; palette Surface > Analysis; (2) a box mesh from (1,2,3) to (3,4,5) (side 2) has volume 8 and centroid (2,3,4); a box brep BoxWelded(0,0,0,4,2,3) has volume 24 and centroid (2,1,1.5); a tetrahedron (0,0,0), (4,0,0), (0,2,0), (0,0,6) has
-// volume 8 and centroid (1, 0.5, 1.5) (the mean of its vertices); the concave L-shaped prism of three unit squares and height 2 (z 1..3) has volume 6 and centroid (5/6, 5/6, 2) - not the middle of its bounding box; (3) the volume is positive and the centroid the same whichever way the faces point (inward-wound box: volume 8, centroid
+// volume 8 and centroid (1, 0.5, 1.5) (the mean of its vertices); the concave L-shaped prism of three unit squares and height 2 (z 1..3) has volume 6 and centroid (5/6, 5/6, 2) - not the middle of its bounding box; (3) the volume is signed (negative for inward-pointing faces) and the centroid the same whichever way the faces point (inward-wound box: volume -8, centroid
 // (2,3,4)); (4) an open mesh (the box without its top), a surface and a missing input have volume 0 and give no centroid; (5) a list of two solids gives two volumes and two centroids in order; (6) the same after .dflow save and load; within 1e-12.
 D8_EXTRA_TEST(Sq21FlowVolumeGivesVolumeAndCentroidOfASolid) {
   Chk(InPalette("Volume", "Surface", "Analysis"), "Volume is in the palette under Surface > Analysis");
@@ -351,10 +351,10 @@ D8_EXTRA_TEST(Sq21FlowVolumeGivesVolumeAndCentroidOfASolid) {
   struct Row { const char* name; Value g; double vol; double c[3]; };
   std::vector<Row> rows;
   rows.push_back({"box mesh", Value::MeshV(BoxMesh(1, 2, 3, 3, 4, 5)), 8, {2, 3, 4}});
-  rows.push_back({"inward box mesh", Value::MeshV(BoxMesh(1, 2, 3, 3, 4, 5, false)), 8, {2, 3, 4}});
+  rows.push_back({"inward box mesh", Value::MeshV(BoxMesh(1, 2, 3, 3, 4, 5, false)), -8, {2, 3, 4}});
   rows.push_back({"box brep", Value::BrepV(dino8::kernel::Brep::BoxWelded(0, 0, 0, 4, 2, 3)), 24, {2, 1, 1.5}});
   rows.push_back({"tetrahedron", Value::MeshV(TetraMesh(tet)), 8, {1, 0.5, 1.5}});
-  rows.push_back({"inward tetrahedron", Value::MeshV(TetraMesh(tet, true)), 8, {1, 0.5, 1.5}});
+  rows.push_back({"inward tetrahedron", Value::MeshV(TetraMesh(tet, true)), -8, {1, 0.5, 1.5}});
   rows.push_back({"L prism", Value::MeshV(LPrism(2, 1)), 6, {5.0 / 6, 5.0 / 6, 2}});
   for (const Row& w : rows) {
     Rig r("Volume");
