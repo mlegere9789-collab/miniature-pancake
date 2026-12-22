@@ -137,6 +137,11 @@ D8_EXTRA_TEST(Sq26FlowStreamFilterPassesOneStream) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "Stream Filter: a gate of " + F(g) + " is flagged, nothing comes out");
     }
+    Rig t("Stream Filter");
+    t.FeedList(0, {T("abc")});
+    for (int i = 0; i < 4; ++i) t.Feed(1 + i, *trees[i]);
+    t.Solve();
+    Chk(!t.node->error.empty() && t.Out(0).ItemCount() == 0, "Stream Filter: text for the gate is flagged, nothing comes out");
   }
 }
 
@@ -356,6 +361,11 @@ D8_EXTRA_TEST(Sq26FlowPointByCylindricalCoordinates) {
       r->Solve();
       Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, "Point.ByCylindricalCoordinates refuses a NaN or infinite value");
     }
+    Plane nan_plane;
+    nan_plane.origin = Point3d(nan, 0, 0);
+    auto np = run(nan_plane, 1, 0, 0);
+    np->Solve();
+    Chk(!np->node->error.empty() && np->Out(0).ItemCount() == 0, "Point.ByCylindricalCoordinates refuses a plane whose origin is not finite");
     for (int port : {0, 1, 2, 3}) {
       Rig t("Point.ByCylindricalCoordinates");
       t.FeedList(port, {T("abc")});
