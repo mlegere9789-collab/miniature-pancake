@@ -341,4 +341,50 @@ D8_EXTRA_TEST(Sq24ArchFurtherClauses) {
   neg.faces.push_back({0, 1, -1});
   d8test::Check(!CheckSolid(edge).valid_input && !Solidify(edge) && !CheckSolid(neg).valid_input && CheckSolid(cube).valid_input, "morph: a vertex index equal to the vertex count (8) or -1 is invalid input");
 }
+
+// Messages and fields that the earlier checks left open; zones away from the origin, very small zones in either direction, a manual zone before an automatic one; a hexagonal cap's volume.
+// Rooms: refusal messages name the problem. Segment lengths are kept. Zone names are kept. A room 10 m east and 20 m north of the origin is shifted copy of the first: same area 18.24.
+// Small zone: centre lines of a 0.5 x 0.4 room with 0.02 walls: inner face 0.48 x 0.38 = 0.1824, counter-clockwise and clockwise.
+D8_EXTRA_TEST(Sq24ArchMessagesNamesAndSmallZones) {
+  d8test::Check(ComputeRoom(Room("x", {{0, 0}, {1, 0}}, 3.0)).error.find("three") != std::string::npos && ComputeRoom(Room("x", Rect(5, 4), 0.0)).error.find("height") != std::string::npos && ComputeRoom(Room("x", {{0, 0}, {1, 1}, {2, 2}}, 3.0)).error.find("no area") != std::string::npos && !ComputeRoom(Room("x", {{0, 0}, {1, 1}, {2, 2}}, 3.0)).ok && ComputeRoom(Room("x", {{0, 0}, {1, 1}, {2, 2}}, 3.0)).area == 0.0, "room: refusals name the problem (three vertices, height, no area)");
+  Story s;
+  s.rooms = {Room("a", Rect(5, 4), 3.0)};
+  s.multiplier = 0;
+  const StoryProps a = ComputeStory(s);
+  s.multiplier = 2;
+  s.floor_to_floor = -2.0;
+  const StoryProps b = ComputeStory(s);
+  s.floor_to_floor = 2.5;
+  const StoryProps c = ComputeStory(s);
+  d8test::Check(a.error.find("multiplier") != std::string::npos && b.error.find("negative") != std::string::npos && c.error.find("below the tallest") != std::string::npos && !a.ok && !b.ok && !c.ok, "story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)");
+  const RailLayout r = LayOutRailing({5.0, 3.0}, RailMode::FixedLength, 1.2, 0, false);
+  d8test::Check(r.ok && r.segments.size() == 2 && Near(r.segments[0].length, 5.0) && Near(r.segments[1].length, 3.0), "railing: each segment reports its length");
+  std::vector<Wall> far = {W(10, 20, 15, 20, 0.2), W(15, 20, 15, 24, 0.2), W(15, 24, 10, 24, 0.2), W(10, 24, 10, 20, 0.2)};
+  Zone z;
+  d8test::Check(MakeAutomaticZone("far room", far, {0, 1, 2, 3}, z) && z.name == "far room" && Near(z.area, 18.24) && Near(z.boundary[0].x, 14.9) && Near(z.boundary[0].y, 20.1) && Near(z.boundary[2].x, 10.1) && Near(z.boundary[2].y, 23.9), "zone: a room 10 east and 20 north of the origin has the same area 18.24 and corners shifted by (10, 20); the name is kept");
+  std::vector<Wall> small_ccw = {W(0, 0, 0.5, 0, 0.02), W(0.5, 0, 0.5, 0.4, 0.02), W(0.5, 0.4, 0, 0.4, 0.02), W(0, 0.4, 0, 0, 0.02)};
+  std::vector<Wall> small_cw = {W(0, 0, 0, 0.4, 0.02), W(0, 0.4, 0.5, 0.4, 0.02), W(0.5, 0.4, 0.5, 0, 0.02), W(0.5, 0, 0, 0, 0.02)};
+  Zone zs, zc;
+  d8test::Check(MakeAutomaticZone("s", small_ccw, {0, 1, 2, 3}, zs) && Near(zs.area, 0.1824) && MakeAutomaticZone("c", small_cw, {0, 1, 2, 3}, zc) && Near(zc.area, 0.1824), "zone: a 0.5 x 0.4 room with 0.02 walls encloses 0.1824 m2 in either direction");
+  const Zone manual = MakeManualZone("manual first", Rect(5, 4));
+  Zone autoz;
+  std::vector<Wall> walls = {W(0, 0, 5, 0, 0.2), W(5, 0, 5, 4, 0.2), W(5, 4, 0, 4, 0.2), W(0, 4, 0, 0, 0.2)};
+  MakeAutomaticZone("auto second", walls, {0, 1, 2, 3}, autoz);
+  walls[1] = W(7, 0, 7, 4, 0.2);
+  std::vector<Zone> zones = {manual, autoz, manual};
+  const ZoneUpdate u = UpdateZones(zones, walls);
+  d8test::Check(u.updated == 1 && u.manual == 2 && u.updated_index == std::vector<int>({1}) && u.manual_index == std::vector<int>({0, 2}) && Near(zones[1].area, 6.8 * 3.8) && zones[1].name == "auto second", "zone: a manual zone before the automatic one does not stop the update (6.8 x 3.8 = 25.84 m2); both manual zones are reported");
+  // the volume of a cube with a hexagonal cap: top and front removed then solidified: faces fan around their own centroids; the box volume 1 minus nothing: the hexagon (0 1 5 6 7 4) lies on a bent surface, so only check it is positive and finite
+  MorphMesh two = Cube(1, 1, 1);
+  two.faces.erase(two.faces.begin() + 2);
+  two.faces.erase(two.faces.begin() + 1);
+  Solidify(two);
+  const double v = MorphVolume(two);
+  d8test::Check(v > 0.5 && v < 1.0 && CheckSolid(two).solid, "morph: the cube closed with a bent hexagonal cap has a volume below 1 and above 0.5");
+  MorphMesh bad = Cube(1, 1, 1);
+  bad.faces.push_back({0, 1, 99});
+  d8test::Check(!CheckSolid(bad).solid && CheckSolid(bad).edge_count == 0 && CheckSolid(bad).offending_edges.empty() && MorphVolume(bad) == 0.0, "morph: invalid input reports no edges and volume 0");
+  MorphMesh none;
+  d8test::Check(!CheckSolid(none).valid_input && !CheckSolid(none).solid && CheckSolid(none).edge_count == 0, "morph: an empty mesh is invalid input without edges");
+}
 }  // namespace

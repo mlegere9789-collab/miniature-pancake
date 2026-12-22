@@ -308,10 +308,10 @@ bool ValidMesh(const MorphMesh& m) {
 
 SolidReport CheckSolid(const MorphMesh& m) {
   SolidReport r;
-  if (!ValidMesh(m) || m.faces.empty()) return r;
-  r.valid_input = true;
+  r.valid_input = ValidMesh(m) && !m.faces.empty();
   std::map<std::pair<int, int>, int> uses;
-  for (const std::vector<int>& f : m.faces) {
+  for (size_t fi = 0; r.valid_input && fi < m.faces.size(); ++fi) {
+    const std::vector<int>& f = m.faces[fi];
     for (size_t i = 0; i < f.size(); ++i) ++uses[Key(f[i], f[(i + 1) % f.size()])];
   }
   r.edge_count = static_cast<int>(uses.size());
@@ -321,19 +321,27 @@ SolidReport CheckSolid(const MorphMesh& m) {
       r.offending_face_counts.push_back(e.second);
     }
   }
-  r.solid = r.offending_edges.empty();
+  r.solid = r.valid_input && r.offending_edges.empty();
   return r;
 }
 
 double MorphVolume(const MorphMesh& m) {
-  if (!CheckSolid(m).solid) return 0.0;
+  // every polygon is fanned around its own centroid c: the cone volume of the polygon is c . S / 6 with S = sum of v_i x v_(i+1)
   double v = 0;
-  for (const std::vector<int>& f : m.faces) {
-    const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[0])];
-    for (size_t i = 1; i + 1 < f.size(); ++i) {
-      const std::array<double, 3>& b = m.vertices[static_cast<size_t>(f[i])];
-      const std::array<double, 3>& c = m.vertices[static_cast<size_t>(f[i + 1])];
-      v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0;
+  if (CheckSolid(m).solid) {
+    for (const std::vector<int>& f : m.faces) {
+      double cx = 0, cy = 0, cz = 0, sx = 0, sy = 0, sz = 0;
+      for (size_t i = 0; i < f.size(); ++i) {
+        const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[i])];
+        const std::array<double, 3>& b = m.vertices[static_cast<size_t>(f[(i + 1) % f.size()])];
+        cx += a[0] / static_cast<double>(f.size());
+        cy += a[1] / static_cast<double>(f.size());
+        cz += a[2] / static_cast<double>(f.size());
+        sx += a[1] * b[2] - a[2] * b[1];
+        sy += a[2] * b[0] - a[0] * b[2];
+        sz += a[0] * b[1] - a[1] * b[0];
+      }
+      v += (cx * sx + cy * sy + cz * sz) / 6.0;
     }
   }
   return std::fabs(v);
