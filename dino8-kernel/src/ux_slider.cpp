@@ -19,10 +19,10 @@ Lattice LatticeOf(SliderKind k) {
 }
 
 std::string Lower(std::string s) {
-  size_t b = 0, e = s.size();
-  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;
-  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;
-  s = s.substr(b, e - b);
+  const auto blank = [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; };
+  const auto first = std::find_if_not(s.begin(), s.end(), blank);
+  const auto last = std::find_if_not(s.rbegin(), std::make_reverse_iterator(first), blank).base();
+  s = std::string(first, last);
   for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   return s;
 }
@@ -50,8 +50,8 @@ bool ParseSliderKind(const std::string& text, SliderKind& out) {
 }
 
 std::optional<double> SnapSliderValue(double v, SliderKind kind, double min, double max) {
-  if (!std::isfinite(v) || std::fabs(v) > 1e15 || !RangeOk(min, max)) return std::nullopt;
-  if (kind == SliderKind::Float) return v < min ? min : (v > max ? max : v);
+  if (!std::isfinite(v) || std::fabs(v) > 1e15 || !RangeOk(min, max)) return {};
+  if (kind == SliderKind::Float) return std::clamp(v, min, max);
   const Lattice L = LatticeOf(kind);
   const double lo = L.offset + L.step * std::floor((v - L.offset) / L.step);
   const double hi = lo + L.step;
@@ -61,23 +61,23 @@ std::optional<double> SnapSliderValue(double v, SliderKind kind, double min, dou
   else r = v >= 0.0 ? hi : lo;
   const double top = L.offset + L.step * std::floor((max - L.offset) / L.step);
   const double bottom = L.offset + L.step * std::ceil((min - L.offset) / L.step);
-  if (top < bottom) return std::nullopt;
+  if (top < bottom) return {};
   return std::min(std::max(r, bottom), top);
 }
 
 std::optional<double> StepSliderValue(double current, SliderKind kind, int times, double float_step, double min, double max) {
   const auto base = SnapSliderValue(current, kind, min, max);
-  if (!base) return std::nullopt;
+  if (!base) return {};
   if (kind == SliderKind::Float) {
-    if (!(float_step > 0.0)) return std::nullopt;
+    if (!(float_step > 0.0)) return {};
     return SnapSliderValue(*base + times * float_step, kind, min, max);
   }
   return SnapSliderValue(*base + times * LatticeOf(kind).step, kind, min, max);
 }
 
 std::optional<SliderAnimation> SliderAnimation::Make(double min, double max, double duration_s, AnimationMode mode, SliderKind kind) {
-  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return std::nullopt;
-  if (!SnapSliderValue(min, kind, min, max)) return std::nullopt;   // the range holds no number this kind of slider may return
+  if (!RangeOk(min, max) || !(duration_s > 0.0) || !std::isfinite(duration_s)) return {};
+  if (!SnapSliderValue(min, kind, min, max)) return {};   // the range holds no number this kind of slider may return
   SliderAnimation a;
   a.min_ = min;
   a.max_ = max;
@@ -91,7 +91,7 @@ double SliderAnimation::Position(double t) const {
   if (!(t > 0.0)) return 0.0;
   const double u = t / duration_;
   switch (mode_) {
-    case AnimationMode::Once: return u > 1.0 ? 1.0 : u;
+    case AnimationMode::Once: return std::min(u, 1.0);
     case AnimationMode::Loop: return u - std::floor(u);
     case AnimationMode::PingPong: {
       const double f = u - 2.0 * std::floor(u / 2.0);   // 0 .. 2

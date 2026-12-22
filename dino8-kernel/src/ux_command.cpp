@@ -100,16 +100,15 @@ bool AliasTable::SaveFile(const std::string& path) const {
 }
 
 std::string CommandLine::Enter(const std::string& typed) {
-  if (running_) return std::string();
+  if (running_) return {};
   const std::string t = Trim(typed);
   std::string command;
   if (t.empty()) {
-    if (last_command_.empty()) return std::string();
+    if (last_command_.empty()) return {};
     command = last_command_;
   } else {
-    size_t e = 0;
-    while (e < t.size() && !std::isspace(static_cast<unsigned char>(t[e]))) ++e;
-    const std::string word = t.substr(0, e);
+    const auto word_end = std::find_if(t.begin(), t.end(), [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; });
+    const std::string word(t.begin(), word_end);
     command = aliases_ ? aliases_->Resolve(word) : word;
     last_command_ = command;
   }
