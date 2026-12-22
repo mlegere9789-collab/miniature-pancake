@@ -117,6 +117,14 @@ D8_EXTRA_TEST(Sq24MeshCatmullClarkMatchesTheClassicMasksAndCounts) {
     d8test::Check(FindVertex(gs, 1, 0.5, 0, t) >= 0 && gs.vertices.size() == 25 && gs.faces.size() == 16, "2 x 2 grid level 1: interior edge point (1,1/2), 9 + 12 + 4 = 25 vertices, 16 quads");
     const FaceMesh g2 = CatmullClark(g, 2);
     d8test::Check(g2.vertices.size() == 81 && g2.faces.size() == 64, "2 x 2 grid level 2: 25 + 40 + 16 = 81 vertices, 64 quads");
+    // Two quads that touch only at the vertex (1,1) (it has four naked edges and stays), and an unused vertex 7 at (9,9,9) (no edge, stays); 8 vertices + 8 edges + 2 faces = 18.
+    // Corner (1,0) lies on the two naked edges to (0,0) and (1,1): (6 (1,0) + (0,0) + (1,1)) / 8 = (7/8, 1/8).
+    FaceMesh bt;
+    bt.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0), Point3d(2, 1, 0), Point3d(2, 2, 0), Point3d(1, 2, 0), Point3d(9, 9, 9)};
+    bt.faces = {{0, 1, 2, 3}, {2, 4, 5, 6}};
+    const FaceMesh bs = CatmullClark(bt, 1);
+    d8test::Check(bs.vertices.size() == 18 && bs.faces.size() == 8 && NearPt(bs.vertices[2], 1, 1, 0, t) && NearPt(bs.vertices[7], 9, 9, 9, 0.0) && NearPt(bs.vertices[1], 0.875, 0.125, 0, t),
+                  "two quads touching at one vertex (four naked edges) and an unused vertex: the pinch vertex (1,1) and the unused (9,9,9) stay, (1,0) goes to (7/8,1/8), 18 vertices, 8 quads");
   }
   {
     // The Mesh bridge: a cube read from a Mesh, subdivided and turned back into a closed Mesh.
@@ -258,6 +266,14 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
     d8test::Check(flat && Shoelace(s6, s6.faces[0]) > 0, "hexagon fan level 1: a flat mesh stays flat and keeps counter-clockwise triangles");
   }
   {
+    // Two triangles (0,1,2) and (0,3,4) touching only at vertex 0 (four naked edges: it stays) and an unused vertex 5 (stays). Vertex 1 = (1,0) lies on the naked edges to (0,0) and
+    // (0,1): 3/4 (1,0) + 1/8 ((0,0) + (0,1)) = (3/4, 1/8). 6 vertices + 6 edges = 12, 8 triangles.
+    FaceMesh bt;
+    bt.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(-1, 0, 0), Point3d(0, -1, 0), Point3d(9, 9, 9)};
+    bt.faces = {{0, 1, 2}, {0, 3, 4}};
+    const FaceMesh bs = LoopSubdivide(bt, 1);
+    d8test::Check(bs.vertices.size() == 12 && bs.faces.size() == 8 && NearPt(bs.vertices[0], 0, 0, 0, t) && NearPt(bs.vertices[5], 9, 9, 9, 0.0) && NearPt(bs.vertices[1], 0.75, 0.125, 0, t),
+                  "two triangles touching at one vertex and an unused vertex: the pinch vertex and the unused vertex stay, (1,0) goes to (3/4,1/8), 12 vertices, 8 triangles");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Grid(1, 1), 1); }), "Loop subdivision refuses a quad");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), 9); }) && Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), -1); }), "levels outside 0..8 are refused");
     d8test::Check(LoopSubdivide(Octahedron(), 0).faces == Octahedron().faces, "level 0 returns the mesh unchanged");

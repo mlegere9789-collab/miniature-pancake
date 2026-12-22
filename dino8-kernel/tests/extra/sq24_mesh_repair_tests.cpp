@@ -183,6 +183,29 @@ D8_EXTRA_TEST(Sq24MeshWeldMergesVerticesWithinTheToleranceSoFacesShareThem) {
     d8test::Check(w == 2 && s.VertexCount() == 6 && s.FaceCount() == 2, "seam of 2^-13 with tolerance 2^-10: 2 vertices welded, 6 vertices, 2 faces");
     d8test::Check(Near(MeshFaceArea(s, 0), 1.0, 1e-6) && MeshFaceArea(s, 1) >= (1.0 - gap) - 1e-6 && Near(MeshFaceArea(s, 1), 1.0, 1e-6), "no face has lost area by welding (left 1, right 1 after growing from 1 - 2^-13)");
   }
+  {
+    // A triangle with two vertices 1/32 apart collapses when they weld at tolerance 1/16 and goes; the neighbouring triangle (1,3,2) becomes (0,3,2): its corners are
+    // (0,0), (5,0), (0,5) in that order (vertex 1 sat at (1/32,0) and the lower id 0 survives at (0,0)), whatever the new numbering.
+    Mesh d;
+    AddV(d, 0, 0, 0);
+    AddV(d, 0.03125, 0, 0);
+    AddV(d, 0, 5, 0);
+    AddV(d, 5, 0, 0);
+    AddTri(d, 0, 1, 2);
+    AddTri(d, 1, 3, 2);
+    const int wd = d.MergeDuplicateVertices(0.0625);
+    const std::vector<int> fd = d.FaceCount() == 1 ? FaceIds(d, 0) : std::vector<int>();
+    d8test::Check(wd == 1 && d.FaceCount() == 1 && d.VertexCount() == 3 && fd.size() == 3 && NearPt(Vtx(d, fd[0]), 0, 0, 0, 0.0) && NearPt(Vtx(d, fd[1]), 5, 0, 0, 0.0) && NearPt(Vtx(d, fd[2]), 0, 5, 0, 0.0),
+                  "a face whose two corners weld is dropped: 1 weld, 1 face, 3 vertices, the other triangle keeps its corner order (0,0), (5,0), (0,5)");
+    Mesh e;
+    AddV(e, 0, 0, 0);
+    AddV(e, 0.03125, 0, 0);
+    AddV(e, 0, 5, 0);
+    AddV(e, 5, 0, 0);
+    AddTri(e, 0, 1, 2);
+    AddTri(e, 1, 3, 2);
+    d8test::Check(e.MergeDuplicateVertices(0.0312) == 0 && e.FaceCount() == 2 && e.VertexCount() == 4, "with a tolerance just below 1/32 nothing welds and both faces stay");
+  }
   Mesh cube;
   const double lo[2] = {0, 2};
   // six quads, each with private vertices; face k lies on the plane described below (outward winding)

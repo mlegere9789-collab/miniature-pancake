@@ -31,6 +31,22 @@ FaceMesh Rect(const std::vector<double>& xs, const std::vector<double>& ys) {
   return m;
 }
 
+// Total area of planar faces in space: each face as a fan from its first corner, half the length of the cross product of two edge vectors.
+double FanArea(const FaceMesh& m) {
+  double total = 0;
+  for (const auto& f : m.faces) {
+    const Point3d& a = m.vertices[f[0]];
+    for (size_t i = 1; i + 1 < f.size(); ++i) {
+      const Point3d& b = m.vertices[f[i]];
+      const Point3d& c = m.vertices[f[i + 1]];
+      const double ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z, vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+      const double cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+      total += 0.5 * std::sqrt(cx * cx + cy * cy + cz * cz);
+    }
+  }
+  return total;
+}
+
 int CountSides(const FaceMesh& m, size_t sides) {
   int n = 0;
   for (const auto& f : m.faces) n += f.size() == sides ? 1 : 0;
@@ -60,11 +76,27 @@ D8_EXTRA_TEST(Sq24MeshCollapseFaceMergesTheCornersIntoTheirMean) {
   d8test::Check(CollapseFaces(g, {4, 4, 4}).faces == c.faces && CollapseFaces(g, {4, 4, 4}).vertices.size() == 13, "a face listed several times counts once");
   d8test::Check(CollapseFaces(g, {}).faces == g.faces && CollapseFaces(g, {}).vertices.size() == 16 && NearPt(CollapseFaces(g, {}).vertices[10], 2, 2, 0, 0.0), "an empty list leaves the mesh as it was");
   {
+    // Group containing the first and the last vertex: face 0 (0,1,5,4) merges into (1/2,1/2) in slot 0; face 8 (10,11,15,14) merges into (5/2,5/2) in slot 10.
+    const FaceMesh first = CollapseFaces(g, {0});
+    d8test::Check(first.vertices.size() == 13 && NearPt(first.vertices[0], 0.5, 0.5, 0, t) && first.faces.size() == 8, "collapsing face 0 (corner 0 included): its mean (1/2,1/2) sits in slot 0, 13 vertices, 8 faces");
+    const FaceMesh last = CollapseFaces(g, {8});
+    d8test::Check(last.vertices.size() == 13 && NearPt(last.vertices[10], 2.5, 2.5, 0, t) && NearPt(last.vertices[11], 0, 3, 0, t) && NearPt(last.vertices[12], 1, 3, 0, t) && last.faces.size() == 8,
+                  "collapsing face 8 (last vertex included): its mean (5/2,5/2) sits in slot 10, the vertices 12 (0,3) and 13 (1,3) close up to 11 and 12, 13 vertices, 8 faces");
+    // Cube [-1,1]^3 (vertex id x + 2 y + 4 z, faces 0 z=-1, 1 z=+1, 2 y=-1, 3 y=+1, 4 x=-1, 5 x=+1): collapsing the top face 1 (4,5,7,6) merges its corners into (0,0,1) at slot 4 and
+    // leaves the square pyramid of base 4 and height 2: five vertices (0,1,2,3,4), the base quad plus four triangles (0,1,4), (2,4,3), (0,4,2), (1,3,4), volume 4 x 2 / 3 = 8/3, and
+    // every side triangle has area sqrt 5 (base 2, slant height sqrt (1 + 4)).
+    const FaceMesh pyr = CollapseFaces(Cube(), {1});
+    d8test::Check(pyr.vertices.size() == 5 && pyr.faces.size() == 5 && NearPt(pyr.vertices[4], 0, 0, 1, t) && CountSides(pyr, 3) == 4 && CountSides(pyr, 4) == 1, "cube: the top face collapsed gives a pyramid: 5 vertices, apex (0,0,1), 1 quad and 4 triangles");
+    d8test::Check(Near(SignedVolume(pyr), 8.0 / 3, t) && Near(FanArea(pyr), 4 + 4 * std::sqrt(5.0), t), "cube: the pyramid has volume 8/3 and area 4 + 4 sqrt 5 (z coordinates are averaged too)");
+    d8test::Check(pyr.faces[1] == std::vector<int>({0, 1, 4}) && pyr.faces[4] == std::vector<int>({1, 3, 4}), "cube: side faces keep their order and corner ids, (0,1,4) and (1,3,4)");
+  }
+  {
     FaceMesh bow;
     bow.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0), Point3d(0.5, -1, 0)};
-    bow.faces = {{0, 1, 2, 3}, {0, 4, 2}};
+    bow.faces = {{0, 1, 2, 3}, {0, 4, 2}, {1, 2, 3}};
     const FaceMesh b = CollapseFaces(bow, {1});
-    d8test::Check(b.faces.empty() && b.vertices.empty(), "a quad whose opposite corners join one group would be a bow tie and is dropped (nothing else left)");
+    d8test::Check(b.faces.size() == 1 && b.vertices.size() == 3 && NearPt(b.vertices[0], 0.5, 0, 0, t) && b.faces[0] == std::vector<int>({1, 0, 2}),
+                  "a quad whose opposite corners join one group would be a bow tie and is dropped; the later face (1,2,3) survives as (1,0,3) on the closed-up ids (1,0,2) with the merged vertex (1/2,0) in slot 0");
     FaceMesh sink;
     sink.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
     sink.faces = {{0, 1, 2, 3}, {0, 1, 2}};

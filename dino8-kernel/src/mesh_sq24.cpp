@@ -569,13 +569,14 @@ namespace {
 
 // Drops vertices no face uses; ids closed up in the original order.
 FaceMesh DropUnusedVertices(const FaceMesh& mesh) {
-  std::vector<int> new_id(mesh.vertices.size(), -1);
+  std::vector<bool> used(mesh.vertices.size(), false);
   for (const std::vector<int>& f : mesh.faces) {
-    for (const int v : f) new_id[v] = 0;
+    for (const int v : f) used[v] = true;
   }
+  std::vector<int> new_id(mesh.vertices.size(), -1);
   FaceMesh out;
   for (size_t v = 0; v < mesh.vertices.size(); ++v) {
-    if (new_id[v] < 0) continue;
+    if (!used[v]) continue;
     new_id[v] = static_cast<int>(out.vertices.size());
     out.vertices.push_back(mesh.vertices[v]);
   }
@@ -597,10 +598,8 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
     while (parent[v] != v) v = parent[v] = parent[parent[v]];
     return v;
   };
-  std::vector<char> collapsed(fcount, 0);
   for (const int f : faces) {
     if (f < 0 || f >= fcount) throw std::out_of_range("no such face");
-    collapsed[f] = 1;
     const std::vector<int>& c = mesh.faces[f];
     for (size_t i = 1; i < c.size(); ++i) {
       const int a = find(c[0]);
@@ -610,15 +609,19 @@ FaceMesh CollapseFaces(const FaceMesh& mesh, const std::vector<int>& faces) {
       else parent[a] = b;
     }
   }
-  std::vector<std::vector<Point3d>> members(mesh.vertices.size());
-  for (size_t v = 0; v < mesh.vertices.size(); ++v) members[find(static_cast<int>(v))].push_back(mesh.vertices[v]);
+  std::vector<Point3d> sum(mesh.vertices.size(), Point3d(0, 0, 0));
+  std::vector<int> count(mesh.vertices.size(), 0);
+  for (size_t v = 0; v < mesh.vertices.size(); ++v) {
+    const int r = find(static_cast<int>(v));
+    sum[r] += mesh.vertices[v];
+    ++count[r];
+  }
   FaceMesh work;
   work.vertices = mesh.vertices;
   for (size_t v = 0; v < mesh.vertices.size(); ++v) {
-    if (find(static_cast<int>(v)) == static_cast<int>(v) && members[v].size() > 1) work.vertices[v] = Mean(members[v]);
+    if (find(static_cast<int>(v)) == static_cast<int>(v)) work.vertices[v] = Point3d(sum[v].x / count[v], sum[v].y / count[v], sum[v].z / count[v]);
   }
   for (int f = 0; f < fcount; ++f) {
-    if (collapsed[f]) continue;
     std::vector<int> g;
     for (const int v : mesh.faces[f]) {
       const int r = find(v);
