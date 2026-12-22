@@ -319,8 +319,7 @@ D8_EXTRA_TEST(Sq26FlowMoveCarriesCurvesSurfacesMeshes) {
         ok = ok && Near(q.x, cv[static_cast<size_t>(i)].x + m.x, 1e-12) && Near(q.y, cv[static_cast<size_t>(i)].y + m.y, 1e-12) && Near(q.z, cv[static_cast<size_t>(i)].z + m.z, 1e-12);
       }
       Chk(ok, what + ": every control vertex is moved by (3, -2, 5)");
-      double len = 0;
-      v.curve->raw().GetLength(&len);
+      const double len = v.curve->LengthToTolerance(1e-10);
       Chk(Near(len, 3 + 4 + 12, 1e-9), what + ": the length is still 3 + 4 + 12 = 19 (got " + F(len) + ")");
     });
   }
