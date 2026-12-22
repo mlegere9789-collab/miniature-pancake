@@ -1,0 +1,80 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-0088",
+ "group_run": "alias_group.json",
+ "tests": [
+  "extra::Sq23AliasLe",
+  "extra::Sq23AliasDan",
+  "extra::Sq23AliasUc",
+  "extra::Sq23AliasDba",
+  "extra::Sq23AliasSha",
+  "extra::Sq23AliasMt",
+  "extra::Sq23AliasPr",
+  "extra::Sq23AliasMld",
+  "extra::Sq23AliasXl",
+  "extra::Sq23AliasSl",
+  "extra::Sq23AliasSc",
+  "extra::Sq23AliasO",
+  "extra::Sq23AliasH",
+  "extra::Sq23AliasSe",
+  "extra::Sq23AliasDor",
+  "extra::Sq23AliasMl",
+  "extra::Sq23AliasPrclose",
+  "extra::Sq23AliasBr",
+  "extra::Sq23AliasDco",
+  "extra::Sq23Alias3p",
+  "extra::Sq23AliasRe",
+  "extra::Sq23AliasI",
+  "extra::Sq23AliasCp",
+  "extra::Sq23AliasPol",
+  "extra::Sq23AliasSpl"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h"
+ ],
+ "commit": "faa70eeb4c828f38d875d53c553089c8542a29c2",
+ "mutants_valid": 46,
+ "killed": 42,
+ "equivalent": 4,
+ "raw_killed": 42,
+ "raw_survived": 4,
+ "kill_rate_raw": 0.913,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a + 1 < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos + 1 <= text.size()) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos < text.size()) {",
+   "operator": "relational",
+   "desc": "<= -> <"
+  }
+ ],
+ "equivalent_notes": "AliasTrim line 29 (a + 1 < b): the second loop of the same function removes the one blank it leaves, so the trimmed text is the same; line 30 (b >= a): reads one place before an empty string, a place that is not a blank, so the result is the same; Load line 42 (pos < text.size() and pos + 1 <= text.size()): the pass these end skips would only see an empty last line, which Load skips anyway."
+}

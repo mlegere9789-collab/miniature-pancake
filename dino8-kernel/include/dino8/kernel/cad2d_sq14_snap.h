@@ -6,6 +6,7 @@
 //  * OverrideSnap: the point a typed override gives for a pick, from segments, arcs, ellipses and closed polygons, by closed forms:
 //    END the ends of segments and arcs, MID the middles of segments, CEN the centres of arcs, ellipses and closed polygons (the centre of
 //    area for a polygon), QUA the four quadrant points of arcs and ellipses, PER the foot of the perpendicular from a base point.
+//    INT (SQ23) the crossings of two objects under the pick (segments, arcs, circles and polyline sides). END of a polyline is every vertex.
 //    Objects whose outline passes within the aperture of the pick are searched; the nearest candidate wins, with Quick the first one found.
 // Written from the geometry of each point (no look-up of any other program).
 
@@ -159,6 +160,8 @@ inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P
   } else if (kind == 3 && bit == sv::kSnapCenter) {
     P2 c;
     if (PolygonCentre(sc.polys[index], c)) out.push_back(c);
+  } else if (kind == 3 && bit == sv::kSnapEndpoint) {
+    for (const P2& v : sc.polys[index].v) out.push_back(v);  // every vertex of a polyline ends a segment (SQ23)
   } else if (kind == 4 && bit == sv::kSnapNode) {
     out.push_back(sc.nodes[index]);
   }
@@ -199,6 +202,74 @@ inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) 
   return best;
 }
 
+// The crossings of the objects under the pick (SQ23). Objects are the segments, the arcs and circles, and every side of every polyline (a side counts as an object of its
+// own; two sides of the same polyline never give a crossing, so a vertex is not an intersection). An object is under the pick when its outline is within `aperture` of it.
+// Two objects give their common points: segments cross once (ends included) unless they are parallel; a segment and an arc or circle cross where the line meets the circle
+// inside the segment and inside the arc's sweep; two arcs where their circles meet (two points, one when the circles touch) inside both sweeps.
+inline void IntersectionPoints(const SnapScene& sc, P2 pick, double aperture, std::vector<P2>& out) {
+  using namespace detail;
+  struct Obj { bool arc; SnapSeg s; SnapArc a; int group; };
+  std::vector<Obj> objs;
+  int group = 0;
+  for (const SnapSeg& s : sc.segs) { Obj o{false, s, SnapArc(), group++}; objs.push_back(o); }
+  for (const SnapArc& a : sc.arcs) { Obj o{true, SnapSeg(), a, group++}; objs.push_back(o); }
+  for (const SnapPoly& p : sc.polys) {
+    const size_t n = p.v.size();
+    const size_t sides = p.closed ? n : (n ? n - 1 : 0);
+    for (size_t i = 0; i < sides; ++i) { Obj o{false, SnapSeg{p.v[i], p.v[(i + 1) % n]}, SnapArc(), group}; objs.push_back(o); }
+    ++group;
+  }
+  auto under = [&](const Obj& o) {
+    if (!o.arc) return SegDistance(pick, o.s.a, o.s.b) <= aperture;
+    const double ang = std::atan2(pick.y - o.a.c.y, pick.x - o.a.c.x) / kDeg;
+    if (OnArc(o.a, ang)) return std::fabs(std::hypot(pick.x - o.a.c.x, pick.y - o.a.c.y) - o.a.r) <= aperture;
+    const P2 e0 = OnCircle(o.a, o.a.a0_deg), e1 = OnCircle(o.a, o.a.a0_deg + o.a.sweep_deg);
+    return std::min(std::hypot(pick.x - e0.x, pick.y - e0.y), std::hypot(pick.x - e1.x, pick.y - e1.y)) <= aperture;
+  };
+  auto angle_of = [&](const SnapArc& a, P2 p) { return std::atan2(p.y - a.c.y, p.x - a.c.x) / kDeg; };
+  for (size_t i = 0; i < objs.size(); ++i)
+    for (size_t j = i + 1; j < objs.size(); ++j) {
+      const Obj &u = objs[i], &v = objs[j];
+      if (u.group == v.group || !under(u) || !under(v)) continue;
+      if (!u.arc && !v.arc) {
+        const double rx = u.s.b.x - u.s.a.x, ry = u.s.b.y - u.s.a.y, sx = v.s.b.x - v.s.a.x, sy = v.s.b.y - v.s.a.y;
+        const double den = rx * sy - ry * sx;
+        if (den == 0) continue;
+        const double t = ((v.s.a.x - u.s.a.x) * sy - (v.s.a.y - u.s.a.y) * sx) / den, w = ((v.s.a.x - u.s.a.x) * ry - (v.s.a.y - u.s.a.y) * rx) / den;
+        if (t < 0 || t > 1 || w < 0 || w > 1) continue;
+        out.push_back({u.s.a.x + t * rx, u.s.a.y + t * ry});
+      } else if (u.arc != v.arc) {
+        const Obj& sg = u.arc ? v : u;
+        const Obj& ar = u.arc ? u : v;
+        const double dx = sg.s.b.x - sg.s.a.x, dy = sg.s.b.y - sg.s.a.y, fx = sg.s.a.x - ar.a.c.x, fy = sg.s.a.y - ar.a.c.y;
+        const double A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - ar.a.r * ar.a.r;
+        if (A <= 0) continue;
+        const double disc = B * B - 4 * A * C;
+        if (disc < 0) continue;
+        const double sq = std::sqrt(disc);
+        const double ts[2] = {(-B - sq) / (2 * A), (-B + sq) / (2 * A)};
+        for (int q = 0; q < 2; ++q) {
+          if (q == 1 && disc == 0) break;
+          if (ts[q] < 0 || ts[q] > 1) continue;
+          const P2 p{sg.s.a.x + ts[q] * dx, sg.s.a.y + ts[q] * dy};
+          if (OnArc(ar.a, angle_of(ar.a, p))) out.push_back(p);
+        }
+      } else {
+        const double dx = v.a.c.x - u.a.c.x, dy = v.a.c.y - u.a.c.y, d = std::hypot(dx, dy);
+        if (d == 0 || d > u.a.r + v.a.r || d < std::fabs(u.a.r - v.a.r)) continue;
+        const double a = (u.a.r * u.a.r - v.a.r * v.a.r + d * d) / (2 * d);
+        const double h2 = u.a.r * u.a.r - a * a;
+        const double h = h2 > 0 ? std::sqrt(h2) : 0;
+        const P2 m{u.a.c.x + a * dx / d, u.a.c.y + a * dy / d};
+        const P2 pts[2] = {{m.x - h * dy / d, m.y + h * dx / d}, {m.x + h * dy / d, m.y - h * dx / d}};
+        for (int q = 0; q < 2; ++q) {
+          if (q == 1 && h == 0) break;
+          if (OnArc(u.a, angle_of(u.a, pts[q])) && OnArc(v.a, angle_of(v.a, pts[q]))) out.push_back(pts[q]);
+        }
+      }
+    }
+}
+
 // The point a typed override list gives for a pick. An object is under the pick when its outline is within `aperture` of the pick (the edge included).
 // The points of the modes of the list for every such object (objects in the order segments, arcs, ellipses, polygons; modes in the order of the
 // snap bits) are the candidates: the nearest to the pick wins (the first of equals), with Quick the first one found.
@@ -220,6 +291,16 @@ inline bool OverrideSnap(const std::string& keywords, const SnapScene& sc, P2 pi
         if (d < best) { have = true; best = d; out = c; }
       }
     }
+  if (k.mask & sv::kSnapIntersection) {
+    // The intersection (SQ23): two different objects, both under the pick, that cross (segments, arcs, circles and the sides of polylines); every crossing is a candidate.
+    std::vector<P2> cand;
+    IntersectionPoints(sc, pick, aperture, cand);
+    for (const P2& c : cand) {
+      if (k.quick) { out = c; return true; }
+      const double d = std::hypot(c.x - pick.x, c.y - pick.y);
+      if (d < best) { have = true; best = d; out = c; }
+    }
+  }
   if (k.mask & sv::kSnapApparentIntersection) {
     // The apparent intersection: two segments in space, both under the pick, whose views from above cross (ends included) in one point; the point is the crossing in the view.
     for (size_t i = 0; i < sc.segs3.size(); ++i)
