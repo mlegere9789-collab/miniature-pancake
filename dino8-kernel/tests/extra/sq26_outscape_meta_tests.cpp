@@ -171,7 +171,7 @@ Bytes WithoutChunks(const Bytes& f, const std::vector<std::string>& types) {
 // one byte 0 (perceptual; 1, 2, 3 when asked), gAMA the value 45455, cHRM the eight values 31270 32900 64000 33000 30000 60000 15000 6000 (IEC 61966-2-1); without the three chunks the file is the original,
 // byte for byte; an intent of -1 or 4, a JPEG, an empty file, a file without IHDR first and a truncated file are refused and left unchanged; a tagged JPEG with a JFIF header reads SOI, APP0, APP1, ...,
 // where the APP1 payload is "Exif" 0 0 and a big-endian TIFF block (MM, 42, first directory at 8) whose first directory points through tag 0x8769 to a directory holding ColorSpace (0xA001, SHORT, count 1)
-// with the value 1, and removing that segment gives the original bytes; a JPEG without APP0 gets the segment right after SOI; a PNG, an empty file and a lone SOI are refused for the JPEG tag.
+// with the value 1, and removing that segment gives the original bytes; a JPEG without APP0 gets the segment right after SOI; a PNG, an empty file and a lone SOI are refused for the JPEG tag; the TIFF block is 44 bytes with two one-entry directories ending in 0 offsets; a PNG of just signature and IHDR (33 bytes) is tagged and one of 32 bytes is refused.
 D8_EXTRA_TEST(Sq26OutscapeExportedImagesCarryTheSrgbTag) {
   const std::uint8_t digits[] = {'1', '2', '3', '4', '5', '6', '7', '8', '9'};
   Chk(RefCrc(digits, 9) == 0xCBF43926u && os::PngCrc32(digits, 9) == 0xCBF43926u, "the CRC-32 of '123456789' is the standard check value 0xCBF43926");
@@ -197,6 +197,9 @@ D8_EXTRA_TEST(Sq26OutscapeExportedImagesCarryTheSrgbTag) {
   }
   Bytes bad = BasePng();
   Chk(!os::PngTagSrgb(bad, -1) && !os::PngTagSrgb(bad, 4) && bad == original, "a rendering intent of -1 or 4 is refused and the file is unchanged");
+  Bytes minimal(original.begin(), original.begin() + 33), tooShort(original.begin(), original.begin() + 32);
+  const Bytes tooShortKeep = tooShort;
+  Chk(os::PngTagSrgb(minimal) && ReadChunks(minimal, &cs) && cs.size() == 4 && cs[0].type == "IHDR" && cs[1].type == "gAMA" && cs[2].type == "cHRM" && cs[3].type == "sRGB" && !os::PngTagSrgb(tooShort) && tooShort == tooShortKeep, "a file of just the signature and IHDR (33 bytes) is tagged, one byte less is refused unchanged");
   Bytes notPng = BaseJpeg(true), empty, trunc(original.begin(), original.begin() + 20), noIhdr = original;
   noIhdr[12] = 'X';
   const Bytes notPngKeep = notPng, truncKeep = trunc, noIhdrKeep = noIhdr;
@@ -212,6 +215,7 @@ D8_EXTRA_TEST(Sq26OutscapeExportedImagesCarryTheSrgbTag) {
   const Bytes tiff(ex.begin() + 6, ex.end());
   unsigned type = 0, count = 0;
   std::uint32_t ptr = 0, cs1 = 99;
+  Chk(tiff.size() == 44 && tiff[8] == 0 && tiff[9] == 1 && Be32(&tiff[8 + 2 + 12]) == 0 && tiff[26] == 0 && tiff[27] == 1 && Be32(&tiff[26 + 2 + 12]) == 0, "the TIFF block is 44 bytes: two directories of one entry each, both ending with a next-directory offset of 0");
   const bool p1 = TiffEntry(tiff, 8, 0x8769, &type, &count, &ptr);
   Chk(p1 && type == 4 && count == 1 && ptr < tiff.size(), "the first directory holds the Exif directory pointer (tag 0x8769, LONG, 1)");
   unsigned t2 = 0, c2 = 0;
