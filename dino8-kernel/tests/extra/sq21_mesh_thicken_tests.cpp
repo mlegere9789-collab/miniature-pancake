@@ -76,13 +76,13 @@ Brep FlatBrep() {
   return Brep::FromSurface(NurbsSurface::FromControlGrid(g, 2, 2, 1, 1));
 }
 
-Brep CylinderWall(double r, double h) {
+Brep CylinderWall(double r, double h, double dir = 1.0) {
   const ON_Circle circle(ON_Plane(ON_3dPoint(0, 0, 0), ON_3dVector(0, 0, 1)), r);
   ON_NurbsCurve nurbs;
   circle.GetNurbForm(nurbs);
   NurbsCurve c;
   c.raw() = nurbs;
-  return Brep::Extrude(c, Vector3d(0, 0, h), false);
+  return Brep::Extrude(c, Vector3d(0, 0, dir * h), false);
 }
 
 bool BrepThrows(const Brep& b, double t) {
@@ -164,6 +164,10 @@ D8_EXTRA_TEST(Sq21BrepThickenTurnsASurfaceIntoASolidOfTheGivenThickness) {
   const Brep in = Brep::Thicken(CylinderWall(2.0, 5.0), -0.5, false);
   d8test::Check(std::abs(in.Volume() - 8.75 * pi) < 1e-6 * 8.75 * pi, "brep thicken: cylinder wall inwards by 0.5, volume pi h (r^2 - (r - |t|)^2) = 8.75 pi");
   d8test::Check(std::abs(out.Volume() - in.Volume()) > 1.0, "brep thicken: outward and inward shells differ (negative control)");
+  // the same wall built the other way up (extruded downward, so its surface normal points at the axis): the sign of t follows the normal
+  const Brep wall_in = CylinderWall(2.0, 5.0, -1.0);
+  d8test::Check(std::abs(Brep::Thicken(wall_in, 0.5, false).Volume() - 8.75 * pi) < 1e-6 * 8.75 * pi && std::abs(Brep::Thicken(wall_in, -0.5, false).Volume() - 11.25 * pi) < 1e-6 * 11.25 * pi,
+                "brep thicken: on a wall whose normal points at the axis t = +0.5 gives the shell towards the axis (8.75 pi) and t = -0.5 the shell away from it (11.25 pi)");
   // refusals
   d8test::Check(BrepThrows(FlatBrep(), 0.0) && BrepThrows(FlatBrep(), std::nan("")) && BrepThrows(FlatBrep(), INFINITY), "brep thicken: zero, NaN and infinite thickness are refused");
   d8test::Check(BrepThrows(Brep::Box(0, 0, 0, 1, 1, 1), 0.2), "brep thicken: a multi-face solid is not a sheet and is refused");
