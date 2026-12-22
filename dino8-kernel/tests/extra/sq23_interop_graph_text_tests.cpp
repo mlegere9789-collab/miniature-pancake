@@ -367,11 +367,20 @@ D8_EXTRA_TEST(Sq23InteropGraphDiff) {
       }
       mirrored.push_back(o);
     }
+    // "+ node d T (n properties)" mirrors "- node d T": the count belongs to the added side only.
+    auto strip = [](std::string l) {
+      const size_t c = l.rfind(" (");
+      if (l.compare(0, 6, "+ node") == 0 || l.compare(0, 6, "- node") == 0) {
+        if (c != std::string::npos && l.size() > 12 && l.compare(l.size() - 12, 12, " properties)") == 0) l.erase(c);
+      }
+      return l;
+    };
+    for (std::string& l : mirrored) l = strip(l);
     std::sort(mirrored.begin(), mirrored.end());
     V sorted_ba = ba;
+    for (std::string& l : sorted_ba) l = strip(l);
     std::sort(sorted_ba.begin(), sorted_ba.end());
     if (mirrored != sorted_ba) mirror = false;
-    // a removed node a has no property lines, an added one has no per-property lines: "(n properties)" lines cannot mirror, so the generator never creates two such: fine.
   }
   Check(mirror, "graph diff: swapping the two documents mirrors every line (+ and -, old and new) over 200 random pairs");
   // 100 one-node edits of a 1,000-node graph: each diff is short and has the expected number of lines.
