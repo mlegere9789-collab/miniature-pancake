@@ -222,8 +222,8 @@ D8_EXTRA_TEST(Sq27ConwayKisAndTruncateHaveTheClosedFormShapes) {
     d8test::Check(equal_edges, "truncated cube at t = 1 - sqrt(2)/2: all 36 edges have length 2 (sqrt(2) - 1)");
     d8test::Check(Near(tr.vertices[0].x, -1.0, 1e-15) && Near(tr.vertices[0].z, -1.0, 1e-15) && Near(tr.vertices[0].y, -1.0 + 2.0 * t, 1e-15) && Near(tr.vertices[1].y, 1.0 - 2.0 * t, 1e-15),
                   "truncate: edge 0 is the bottom edge 0-2 from (-1,-1,-1) to (-1,1,-1); its vertex 0 is near the first end (y = -1 + 2t) and vertex 1 near the other (y = 1 - 2t)");
-    const FaceMesh small = ConwayTruncate(Cube(), 0.1);
-    d8test::Check(Near(sq27::SignedVolume(small), 8.0 - (32.0 / 3.0) * 0.001, 1e-12) && ClosedOutward(small), "truncate at t = 0.1: volume 8 - 0.010667");
+    const FaceMesh tenth = ConwayTruncate(Cube(), 0.1);
+    d8test::Check(Near(sq27::SignedVolume(tenth), 8.0 - (32.0 / 3.0) * 0.001, 1e-12) && ClosedOutward(tenth), "truncate at t = 0.1: volume 8 - 0.010667");
     const FaceMesh third = ConwayTruncate(Cube());
     d8test::Check(Near(sq27::SignedVolume(third), 8.0 - (32.0 / 3.0) / 27.0, 1e-12), "truncate with the default t = 1/3: volume 8 - 32/81");
   }
