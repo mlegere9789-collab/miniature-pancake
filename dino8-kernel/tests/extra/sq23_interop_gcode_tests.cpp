@@ -45,11 +45,11 @@ std::vector<RobotMotion> Run(const std::string& prog, bool* ok = nullptr, std::s
   return m;
 }
 
-bool Fails(const std::string& prog, const std::string& line_prefix, GcodeOptions o = {}) {
+bool Fails(const std::string& prog, const std::string& line_prefix, GcodeOptions o = {}, const char* keyword = nullptr) {
   std::vector<RobotMotion> m(2);  // sentinel: must stay as it is
   std::string err;
   const bool r = GcodeToMotions(prog, o, m, &err);
-  return !r && m.size() == 2 && err.compare(0, line_prefix.size(), line_prefix) == 0;
+  return !r && m.size() == 2 && err.compare(0, line_prefix.size(), line_prefix) == 0 && (!keyword || err.find(keyword) != std::string::npos);
 }
 
 // Independent rotations of a vector about the axes (right-handed, angles in degrees).
@@ -100,6 +100,11 @@ D8_EXTRA_TEST(Sq23InteropGcodeLinesFeedsUnits) {
   m = Run("G0 X1\nG1 X2 F300\nG1 X3 F600\n", &ok, &err, fast);
   Check(ok && m.size() == 3 && Near(m[0].speed_mm_s, 8) && m[0].clamped && Near(m[1].speed_mm_s, 5) && !m[1].clamped && Near(m[2].speed_mm_s, 8) && m[2].clamped,
         "gcode lines: a limit of 8 mm/s lowers the 400 mm/s rapid and the 10 mm/s feed, not the 5 mm/s one");
+  // A feed exactly at the limit is not clamped; one step above is.
+  GcodeOptions at10;
+  at10.max_speed_mm_s = 10;
+  m = Run("G1 X1 F600\nG1 X2 F601\n", &ok, &err, at10);
+  Check(ok && m.size() == 2 && Near(m[0].speed_mm_s, 10) && !m[0].clamped && Near(m[1].speed_mm_s, 10) && m[1].clamped, "gcode lines: a feed equal to the limit is not clamped, one above it is");
   GcodeOptions fast2;
   fast2.rapid_speed_mm_s = 400;
   m = Run("G0 X1\n", &ok, &err, fast2);
@@ -114,6 +119,8 @@ D8_EXTRA_TEST(Sq23InteropGcodeLinesFeedsUnits) {
   // Words: comments in the middle of a block, lower case, block delete, a number without leading digit, plus sign.
   m = Run("g1 x(skip this)5 y+.5 f60\n/G1 X7\n", &ok, &err);
   Check(ok && m.size() == 2 && NearV(m[0].end, 5, 0.5, 0) && NearV(m[1].end, 7, 0.5, 0), "gcode lines: lower case, a comment inside a block, +.5 and block delete are read");
+  m = Run("G1 X(a ; b)6 Y2 F60 ; trailing Z9\n", &ok, &err);
+  Check(ok && m.size() == 1 && NearV(m[0].end, 6, 2, 0), "gcode lines: a semicolon inside parentheses does not end the block, one outside does");
   Check(Run("", &ok).empty() && ok && Run("(only a comment)\n; another\n\n", &ok).empty() && ok, "gcode lines: no moving block gives no motion");
   Check(Run("G1 X1 F60\r\nX2\r\n", &ok).size() == 2 && ok, "gcode lines: CR LF line ends");
   // Control: a different feed gives a different speed (the 1 % mapping is exact, not approximate).
@@ -158,6 +165,9 @@ D8_EXTRA_TEST(Sq23InteropGcodeArcCentreOffsets) {
   // Offset not at the origin and a centre that is not on an axis: centre (3,4) radius 5; start (3,-1) end (8,4): G3 quarter ccw: sweep +pi/2; via at angle -45: (3+5cos(-45), 4+5 sin(-45)).
   m = Run("G0 X3 Y-1\nG3 X8 Y4 I0 J5 F60\n", &ok, &err);
   Check(ok && m.size() == 2 && NearV(m[1].center, 3, 4, 0) && Near(m[1].radius, 5) && Near(m[1].sweep, kPi / 2) && NearV(m[1].via, 3 + 5 * std::cos(-kPi / 4), 4 + 5 * std::sin(-kPi / 4), 0), "gcode arc: a centre away from the origin");
+  // End point on the same ray from the centre but slightly outside the circle (within the tolerance): a full turn, not an empty arc.
+  m = Run("G0 X10 Y0\nG3 X10.005 Y0 I-10 F60\nG0 X10 Y0\nG2 X10.005 Y0 I-10 F60\n", &ok, &err);
+  Check(ok && m.size() == 4 && Near(m[1].sweep, 2 * kPi) && Near(m[3].sweep, -2 * kPi) && NearV(m[1].via, -10, 0, 0, 1e-9), "gcode arc: an end 0.005 mm beyond the start on the same ray is a full turn (+-2 pi)");
   // A missing offset is 0.
   m = Run("G0 X5 Y0\nG3 X0 Y5 I-5 F60\n", &ok, &err);
   Check(ok && m.size() == 2 && NearV(m[1].center, 0, 0, 0) && Near(m[1].sweep, kPi / 2), "gcode arc: a missing J is 0");
@@ -226,8 +236,8 @@ D8_EXTRA_TEST(Sq23InteropGcodeArcRadiusForm) {
   Check(Fails("G3 X10.04 Y0 R-5 F60\n", "line 1:"), "gcode R: also for a negative R");
   // Refusals specific to the arc forms.
   Check(Fails("G0 X5 Y5\nG3 X5 Y5 R5 F60\n", "line 2:"), "gcode R: an arc by R whose end equals its start is refused");
-  Check(Fails("G3 X5 Y0 I-1 R5 F60\n", "line 1:"), "gcode R: offsets together with R are refused");
-  Check(Fails("G3 X5 Y0 F60\n", "line 1:"), "gcode R: an arc without offsets or R is refused");
+  Check(Fails("G3 X5 Y0 I-1 R5 F60\n", "line 1:", {}, "not both"), "gcode R: offsets together with R are refused, saying so");
+  Check(Fails("G3 X5 Y0 F60\n", "line 1:", {}, "needs centre offsets or R"), "gcode R: an arc without offsets or R is refused, saying so");
   Check(Fails("G17\nG3 X5 Y0 I-1 K1 F60\n", "line 2:"), "gcode R: a non-zero offset along the plane normal (K in G17) is refused");
   Check(Fails("G18\nG3 X5 Z0 I-1 J1 F60\n", "line 2:"), "gcode R: a non-zero J in G18 is refused");
   Check(Fails("G19\nG3 Y5 Z0 I1 J-1 F60\n", "line 2:"), "gcode R: a non-zero I in G19 is refused");
@@ -258,6 +268,10 @@ D8_EXTRA_TEST(Sq23InteropGcodeOrientationAndRefusals) {
   Check(ok && m.size() == 1 && mat(m[0].orientation, {0, 1, 0, 1, 0, 0, 0, 0, -1}), "gcode orientation: C90 turns the tool about its pointing axis");
   m = Run("G0 X1 A90 C90\n", &ok, &err);
   Check(ok && m.size() == 1 && mat(m[0].orientation, {0, 0, -1, 1, 0, 0, 0, -1, 0}), "gcode orientation: A90 then C90 about the fixed Z (Rz Ry Rx order) points the tool along -X");
+  // Motion mode is modal: a block with only axis words repeats the last mode, rapid, line or arc.
+  m = Run("G0 X1\nY2\nG1 X5 Y0 F60\nG3 X0 Y5 I-5 J0 F60\nX-5 Y0 I0 J-5\n", &ok, &err);
+  Check(ok && m.size() == 5 && m[1].rapid && NearV(m[1].end, 1, 2, 0) && !m[2].rapid && m[2].kind == RobotMotion::Kind::Linear, "gcode orientation: a bare Y2 after G0 is another rapid");
+  Check(ok && m.size() == 5 && m[3].kind == RobotMotion::Kind::Arc && m[4].kind == RobotMotion::Kind::Arc && Near(m[4].sweep, kPi / 2) && NearV(m[4].center, 0, 0, 0), "gcode orientation: a bare X-5 Y0 I0 J-5 after G3 is another counter-clockwise arc");
   // Modal: the rotary values stay for later blocks, also arcs; a rotary-only block moves nothing.
   m = Run("A90\nG0 X1\nG1 X2 F60\nG3 X2 Y1 I0 J0.5\nA0\nG0 X0\n", &ok, &err);
   Check(ok && m.size() == 4 && mat(m[0].orientation, {1, 0, 0, 0, 0, 1, 0, -1, 0}) && mat(m[1].orientation, {1, 0, 0, 0, 0, 1, 0, -1, 0}) && mat(m[2].orientation, {1, 0, 0, 0, 0, 1, 0, -1, 0}) &&
@@ -286,7 +300,7 @@ D8_EXTRA_TEST(Sq23InteropGcodeOrientationAndRefusals) {
   // g5: refusals with the line number; the motions argument is left alone.
   Check(Fails("G1 X1\n", "line 1:"), "gcode refuse: a cutting move before any feed is refused at line 1");
   Check(Fails("G21\nG0 X1\nG1 X2\n", "line 3:"), "gcode refuse: a G0 is fine without a feed, the G1 at line 3 is refused");
-  Check(Fails("G1 X1 F0\n", "line 1:") && Fails("G1 X1 F-5\n", "line 1:"), "gcode refuse: a zero or negative feed is refused");
+  Check(Fails("G1 X1 F0\n", "line 1:", {}, "must be positive") && Fails("G1 X1 F-5\n", "line 1:", {}, "must be positive") && Fails("F0\n", "line 1:", {}, "must be positive"), "gcode refuse: a zero or negative feed is refused as soon as it is read, even without a move");
   Check(Fails("G0 X1\nG41 X2\n", "line 2:"), "gcode refuse: G41 (cutter compensation) is not supported");
   Check(Fails("G0 X1\n\nG4 P1\n", "line 3:") && Fails("G1.5 X1 F1\n", "line 1:"), "gcode refuse: G4 and G1.5 are not supported");
   Check(Fails("G0 X1 Q5\n", "line 1:") && Fails("G0 X1 H5\n", "line 1:"), "gcode refuse: an unknown letter is refused");
