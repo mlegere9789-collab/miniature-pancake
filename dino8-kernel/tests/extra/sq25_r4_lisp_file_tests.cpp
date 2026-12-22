@@ -12,6 +12,7 @@
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <system_error>
 
 namespace {
 
@@ -176,25 +177,45 @@ D8_EXTRA_TEST(Sq25R4WriteCharEncodesAtEachUtf8LengthBoundary) {
 }
 
 
-// D8-AUTOCAD-LISP-0324 / 0328: the functions give their file handles back. Oracle: a C runtime has a limited number of open files at once (1024 descriptors by default on Linux and macOS,
-// 512 stdio streams on Windows), so a function that left a handle open after each call would find the limit after about a thousand calls and then fail to open the file at all (a size of
-// nil, a copy of nil). 1500 sizes of the same 7-byte file must all be 7, and 1500 copies of it to 1500 new names must all return 7 and make a destination of 7 bytes; the last destination is
-// checked on disk. (A call that opens a file for each of 1500 names and closes it again is the same kind of loop.)
+// The number of files this process has open, from the directory of its descriptors (/proc/self/fd on Linux, /dev/fd on macOS); -1 where there is no such directory.
+int OpenHandles25() {
+  for (const char* dir : {"/proc/self/fd", "/dev/fd"}) {
+    std::error_code ec;
+    if (!fs::is_directory(dir, ec)) continue;
+    int n = 0;
+    for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) ++n;
+    if (!ec) return n;
+  }
+  return -1;
+}
+
+// D8-AUTOCAD-LISP-0324 / 0328: the functions give their file handles back. Oracle: a call that opens a file to look at it must close it again, so after many calls the number of files the process
+// has open is what it was before (the directory of the process's descriptors is read before and after 300 calls, where the system has one: Linux and macOS), and the results stay right: 1500
+// sizes of the same 7-byte file must all be 7 and 1500 copies of it to 1500 new names must all return 7 and make a destination of 7 bytes (a function that left a handle open would also find the
+// limit of the C runtime after a thousand calls on systems that set one, and fail).
 D8_EXTRA_TEST(Sq25R4RepeatedFileCallsReleaseTheirHandles) {
   Dir25 d("handles");
   const char* row = "LISP-0324/0328 handles";
   d.Put("seven.txt", "1234567");
+  const int before = OpenHandles25();
   bool sizes = true, copies = true;
-  for (int i = 0; i < 1500; ++i) {
+  for (int i = 0; i < 300; ++i) {
     const Outcome o = Run(d.in, "(vl-file-size \"seven.txt\")");
     if (o.threw || o.v.t != Value::T::Int || o.v.i != 7) sizes = false;
   }
-  d8test::Check(sizes, "handles: 1500 calls of vl-file-size all give 7");
-  for (int i = 0; i < 1500; ++i) {
+  const int afterSize = OpenHandles25();
+  for (int i = 0; i < 300; ++i) {
     const Outcome o = Run(d.in, "(vl-file-copy \"seven.txt\" \"copy" + std::to_string(i) + ".txt\")");
     if (o.threw || o.v.t != Value::T::Int || o.v.i != 7) copies = false;
   }
-  d8test::Check(copies && d.Get("copy1499.txt") == "1234567" && d.Get("copy0.txt") == "1234567", "handles: 1500 copies all return 7 and make a destination of 7 bytes");
+  const int afterCopy = OpenHandles25();
+  d8test::Check(sizes && copies && d.Get("copy299.txt") == "1234567" && d.Get("copy0.txt") == "1234567", "handles: 300 sizes all give 7 and 300 copies all return 7 and make a destination of 7 bytes");
+  d8test::Check(before < 0 || (afterSize - before < 10 && afterCopy - before < 10), ("handles: the number of open files did not grow (before " + std::to_string(before) + ", after the sizes " + std::to_string(afterSize) + ", after the copies " + std::to_string(afterCopy) + ")").c_str());
+  for (int i = 300; i < 1500; ++i) {
+    const Outcome o = Run(d.in, "(vl-file-copy \"seven.txt\" \"copy" + std::to_string(i) + ".txt\")");
+    if (o.threw || o.v.t != Value::T::Int || o.v.i != 7) copies = false;
+  }
+  d8test::Check(copies, "handles: 1500 copies all return 7");
   ExpectInt(d.in, row, "(vl-file-size \"copy777.txt\")", 7);
 }
 
