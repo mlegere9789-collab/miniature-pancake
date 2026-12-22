@@ -251,6 +251,15 @@ D8_EXTRA_TEST(Sq24FlowColourLchAgainstTheSrgbStandard) {
     Chk(c.r >= 0 && c.r <= 1 && c.g >= 0 && c.g <= 1 && c.b >= 0 && c.b <= 1, "Colour LCH: an out-of-gamut colour is clamped to 0..1 channels");
     const Rgba w = RefLch(50, 130, 40);
     Chk(RgbNear(c, w.r, w.g, w.b, 2e-5), "Colour LCH: the clamped colour is the reference with each linear channel clamped");
+    // an overshoot on the bright side only: L = 100, C = 10, H = 30 has the linear channels (1.2026, 0.948, 0.9186) (none below 0), so the excess is 0.2 above 1
+    double lin_hi[3];
+    RefLinear(100, 10, 30, lin_hi);
+    auto hi = run(100, 10, 30, 1);
+    hi->Solve();
+    const Rgba ch = ColourOf(hi->Item(0));
+    const Rgba wh = RefLch(100, 10, 30);
+    Chk(lin_hi[0] > 1.2 && lin_hi[1] > 0 && lin_hi[2] > 0 && lin_hi[1] < 1 && lin_hi[2] < 1, "the reference linear channels at L=100, C=10, H=30 overshoot 1 in red only");
+    Chk(hi->node->error.empty() && !hi->node->warning.empty() && Near(ch.r, 1, 1e-6) && RgbNear(ch, wh.r, wh.g, wh.b, 2e-5), "Colour LCH: an overshoot above 1 alone warns and clamps red to 1");
   }
   {
     Rig neg("Colour LCH");

@@ -117,14 +117,17 @@ void LchToSrgb(double l, double chroma, double hue_deg, double& r, double& g, do
   const double eps = 216.0 / 24389.0, kappa = 24389.0 / 27.0;
   const double yr = l > kappa * eps ? fy * fy * fy : l / kappa;
   const double x = 0.3127 / 0.3290 * LabInverse(fx), y = yr, z = (1.0 - 0.3127 - 0.3290) / 0.3290 * LabInverse(fz);
-  double lin[3];
-  for (int i = 0; i < 3; ++i) lin[i] = kXyzToLinearSrgb[i][0] * x + kXyzToLinearSrgb[i][1] * y + kXyzToLinearSrgb[i][2] * z;
-  excess = 0;
+  const double lin[3] = {kXyzToLinearSrgb[0][0] * x + kXyzToLinearSrgb[0][1] * y + kXyzToLinearSrgb[0][2] * z,
+                         kXyzToLinearSrgb[1][0] * x + kXyzToLinearSrgb[1][1] * y + kXyzToLinearSrgb[1][2] * z,
+                         kXyzToLinearSrgb[2][0] * x + kXyzToLinearSrgb[2][1] * y + kXyzToLinearSrgb[2][2] * z};
+  double worst = 0.0;
   double out[3];
-  for (int i = 0; i < 3; ++i) {
-    excess = std::max(excess, std::max(-lin[i], lin[i] - 1.0));
-    out[i] = EncodeSrgb(std::clamp(lin[i], 0.0, 1.0));
+  int k = 0;
+  for (const double v : lin) {
+    worst = std::max(worst, std::max(-v, v - 1.0));
+    out[k++] = EncodeSrgb(std::clamp(v, 0.0, 1.0));
   }
+  excess = worst;
   r = out[0]; g = out[1]; b = out[2];
 }
 
@@ -215,24 +218,22 @@ bool PlaneFromOriginNormal(const Point3d& origin, Vector3d normal, Plane& out) {
 // ---- Curve.PointAtChordLength --------------------------------------------------------------------------------------------------------
 // Walks the curve from parameter t0 in 4096 equal parameter steps and finds the first step across which the straight-line distance from the point at t0
 // reaches `chord`, then bisects that step to 60 halvings. Returns false when the distance never reaches `chord`.
+constexpr int kCoarseSteps = 4096;  // equal parameter steps of the forward walk
+constexpr int kBisections = 60;     // halvings of the step on which the chord is first reached
 bool FirstChordCrossing(const ON_NurbsCurve& nc, double t0, double chord, double& t_out) {
-  const ON_Interval dom = nc.Domain();
+  const double span = nc.Domain().Max() - t0;
   const Point3d p0 = nc.PointAt(t0);
-  if (chord == 0.0) { t_out = t0; return true; }
-  const int steps = 4096;
-  double prev = t0;
-  for (int i = 1; i <= steps; ++i) {
-    const double t = t0 + (dom.Max() - t0) * static_cast<double>(i) / steps;
-    if (nc.PointAt(t).DistanceTo(p0) >= chord) {
-      double lo = prev, hi = t;
-      for (int k = 0; k < 60; ++k) {
+  for (int i = 1; i <= kCoarseSteps; ++i) {
+    const double hi_t = t0 + span * i / kCoarseSteps;
+    if (nc.PointAt(hi_t).DistanceTo(p0) >= chord) {
+      double lo = t0 + span * (i - 1) / kCoarseSteps, hi = hi_t;
+      for (int k = 0; k < kBisections; ++k) {
         const double mid = 0.5 * (lo + hi);
         if (nc.PointAt(mid).DistanceTo(p0) >= chord) hi = mid; else lo = mid;
       }
       t_out = 0.5 * (lo + hi);
       return true;
     }
-    prev = t;
   }
   return false;
 }
@@ -370,7 +371,7 @@ void RegisterSq24FlowNodes() {
                 In("H", Kind::Number, Access::Item, Value::Number(0)), In("Alpha", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Colour", Kind::Colour)};
     d.eval = [](EvalContext& c) {
-      const double l = c.Num(0, 0), ch = c.Num(1, 0), h = c.Num(2, 0), a = c.Num(3, 1);
+      const double l = c.Num(0), ch = c.Num(1), h = c.Num(2), a = c.Num(3);
       if (!std::isfinite(l) || !std::isfinite(ch) || !std::isfinite(h) || !std::isfinite(a)) { c.Fail("L, C, H and alpha must be finite numbers"); return; }
       if (ch < 0) { c.Fail("Chroma cannot be negative"); return; }
       double rr, gg, bb, excess;
@@ -469,7 +470,7 @@ void RegisterSq24FlowNodes() {
     d.inputs = {In("Exponent", Kind::Number, Access::Item, Value::Number(1))};
     d.outputs = {Out("Result", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      const double x = c.Num(0, 1);
+      const double x = c.Num(0);
       if (!std::isfinite(x)) { c.Fail("The exponent must be a finite number"); return; }
       if (x > 709.782712893384) { c.Fail("e to that power is too large for a number"); return; }
       c.Out(0, Value::Number(std::exp(x)));
@@ -521,12 +522,11 @@ void RegisterSq24FlowNodes() {
       if (!c.In(0).curve) { c.Fail("Curve.PointAtChordLength needs a curve"); return; }
       const ON_NurbsCurve& nc = c.In(0).curve->raw();
       const ON_Interval dom = nc.Domain();
-      const double chord = c.Num(1, 1);
-      const double t0 = c.Has(2) ? c.Num(2, dom.Min()) : dom.Min();
-      if (!std::isfinite(chord) || !std::isfinite(t0)) { c.Fail("Chord and Start must be finite numbers"); return; }
-      if (chord < 0) { c.Fail("Chord cannot be negative"); return; }
-      if (t0 < dom.Min() || t0 > dom.Max()) { c.Fail("Start lies outside the curve's domain"); return; }
-      double t = t0;
+      const double chord = c.Num(1);
+      const double t0 = c.Has(2) ? c.Num(2) : dom.Min();
+      if (!(chord >= 0)) { c.Fail("Chord must be a number that is not negative"); return; }
+      if (!(t0 >= dom.Min() && t0 <= dom.Max())) { c.Fail("Start must be a parameter inside the curve's domain"); return; }
+      double t;
       if (!FirstChordCrossing(nc, t0, chord, t)) { c.Fail("The curve never gets that far from the start point"); return; }
       c.Out(0, Value::Point(nc.PointAt(t)));
       c.Out(1, Value::Number(t));
