@@ -207,4 +207,39 @@ D8_EXTRA_TEST(Sq24UnitsTemperatureAndRefusals) {
   d8test::Check(ok, "units: the customary SI <-> imperial pairs map both ways");
   d8test::Check(ImperialUnitOf("km/h") == "mph" && ImperialUnitOf("furlong").empty() && ImperialUnitOf("ft").empty() && SiUnitOf("m").empty() && SiUnitOf("").empty(), "units: km/h also maps to mph; unknown units and wrong-side units have no counterpart");
 }
+
+// Messages of the period refusals and the first-wins rule of the pair table.
+D8_EXTRA_TEST(Sq24CalendarPeriodMessages) {
+  std::string err;
+  AnalysisPeriod a;
+  a.st_month = 2; a.st_day = 29;
+  d8test::Check(!ValidatePeriod(a, &err) && err.find("start date") != std::string::npos, "period: a start date that does not exist is named as such");
+  AnalysisPeriod b;
+  b.end_month = 4; b.end_day = 31;
+  err.clear();
+  d8test::Check(!ValidatePeriod(b, &err) && err.find("end date") != std::string::npos, "period: an end date that does not exist is named as such");
+  AnalysisPeriod c;
+  c.end_hour = 24;
+  err.clear();
+  d8test::Check(!ValidatePeriod(c, &err) && err.find("0..23") != std::string::npos, "period: an hour outside 0..23 is named as such");
+  AnalysisPeriod d;
+  d.st_hour = 5; d.end_hour = 4;
+  err.clear();
+  d8test::Check(!ValidatePeriod(d, &err) && err.find("after the end hour") != std::string::npos, "period: a start hour after the end hour is named as such");
+  AnalysisPeriod e;
+  e.timestep = 61;
+  err.clear();
+  d8test::Check(!ValidatePeriod(e, &err) && err.find("timestep") != std::string::npos && ValidatePeriod(e) == false, "period: a timestep outside 1..60 is named as such");
+  AnalysisPeriod ok;
+  err = "unchanged";
+  d8test::Check(ValidatePeriod(ok, &err) && err == "unchanged" && ValidatePeriod(ok), "period: a valid period leaves the message alone");
+  // days before each month in a common year: 0 31 59 90 120 151 181 212 243 273 304 334; leap years add one from March
+  const int before[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
+  bool days = true;
+  for (int m = 1; m <= 12; ++m) {
+    days = days && DayOfYear(m, 1, false) == before[m - 1] + 1 && DayOfYear(m, DaysInMonth(m, false), false) == before[m - 1] + DaysInMonth(m, false) && DayOfYear(m, 1, true) == before[m - 1] + 1 + (m > 2 ? 1 : 0);
+  }
+  d8test::Check(days, "calendar: the first and last day of every month have the day numbers of the cumulative month table (common and leap years)");
+  d8test::Check(SiUnitOf("mph") == "m/s" && ImperialUnitOf("m/s") == "mph" && ImperialUnitOf("km/h") == "mph" && SiUnitOf("psi") == "Pa" && SiUnitOf("Btu/h-ft2-F") == "W/m2-K", "units: the first pair that names an imperial unit decides its SI unit (mph -> m/s, not km/h)");
+}
 }  // namespace

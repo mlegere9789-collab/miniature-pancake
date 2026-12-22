@@ -15,10 +15,9 @@ int DaysInMonth(int month, bool leap) {
 }
 
 int DayOfYear(int month, int day, bool leap) {
+  static const int kBefore[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};  // days before the month in a common year
   if (day < 1 || day > DaysInMonth(month, leap)) return 0;  // DaysInMonth is 0 for a month outside 1..12
-  int n = day;
-  for (int m = 1; m < month; ++m) n += DaysInMonth(m, leap);
-  return n;
+  return kBefore[month - 1] + day + ((leap && month > 2) ? 1 : 0);
 }
 
 bool DateTimeToHour(const CalDateTime& dt, bool leap, double& hoy) {
@@ -73,17 +72,14 @@ int PeriodDays(const AnalysisPeriod& p) {
 }  // namespace
 
 int PeriodCount(const AnalysisPeriod& p) {
-  if (!ValidatePeriod(p)) return 0;
-  return PeriodDays(p) * (p.end_hour - p.st_hour + 1) * p.timestep;
+  return ValidatePeriod(p) ? PeriodDays(p) * (p.end_hour - p.st_hour + 1) * p.timestep : 0;
 }
 
 std::vector<double> PeriodHours(const AnalysisPeriod& p) {
   std::vector<double> out;
-  if (!ValidatePeriod(p)) return out;
   const int year_days = p.leap ? 366 : 365;
   const int ds = DayOfYear(p.st_month, p.st_day, p.leap);
-  const int n = PeriodDays(p);
-  out.reserve(static_cast<size_t>(PeriodCount(p)));
+  const int n = ValidatePeriod(p) ? PeriodDays(p) : 0;
   for (int i = 0; i < n; ++i) {
     const int day = (ds - 1 + i) % year_days + 1;
     for (int h = p.st_hour; h <= p.end_hour; ++h) {
@@ -95,10 +91,10 @@ std::vector<double> PeriodHours(const AnalysisPeriod& p) {
 
 std::vector<double> SliceToPeriod(const std::vector<double>& year_values, const AnalysisPeriod& p) {
   std::vector<double> out;
-  if (!ValidatePeriod(p)) return out;
-  const size_t expect = static_cast<size_t>(p.leap ? 366 : 365) * 24 * p.timestep;
-  if (year_values.size() != expect) return out;
-  for (double hoy : PeriodHours(p)) out.push_back(year_values[static_cast<size_t>(std::llround(hoy * p.timestep))]);
+  const size_t expect = static_cast<size_t>(p.leap ? 366 : 365) * 24 * static_cast<size_t>(p.timestep > 0 ? p.timestep : 0);
+  if (year_values.size() == expect) {
+    for (double hoy : PeriodHours(p)) out.push_back(year_values[static_cast<size_t>(std::llround(hoy * p.timestep))]);
+  }
   return out;
 }
 
@@ -135,10 +131,11 @@ const UnitDef kUnits[] = {
     {"W/m2-K", kUValue, 1.0}, {"Btu/h-ft2-F", kUValue, kBtu / 3600.0 / kFt2 / (5.0 / 9.0)},
 };
 const UnitDef* Find(const std::string& name) {
+  const UnitDef* found = nullptr;
   for (const UnitDef& u : kUnits) {
-    if (name == u.name) return &u;
+    if (name == u.name) found = &u;
   }
-  return nullptr;
+  return found;
 }
 struct Pair {
   const char* si;
@@ -167,27 +164,25 @@ bool ConvertUnit(double value, const std::string& from, const std::string& to, d
 }
 
 std::string ImperialUnitOf(const std::string& si_unit) {
+  std::string out;
   for (const Pair& p : kPairs) {
-    if (si_unit == p.si) return p.ip;
+    if (si_unit == p.si) out = p.ip;
   }
-  return std::string();
+  return out;
 }
 
 std::string SiUnitOf(const std::string& ip_unit) {
-  // the first pair that names the imperial unit wins (mph -> m/s)
+  std::string out;
   for (const Pair& p : kPairs) {
-    if (ip_unit == p.ip) return p.si;
+    if (out.empty() && ip_unit == p.ip) out = p.si;  // the first pair that names the imperial unit wins (mph -> m/s)
   }
-  return std::string();
+  return out;
 }
 
 bool ConvertCollection(const std::vector<double>& values, const std::string& from, const std::string& to, std::vector<double>& out, std::string* error) {
-  std::vector<double> r;
-  r.reserve(values.size());
-  for (double v : values) {
-    double o = 0;
-    if (!ConvertUnit(v, from, to, o, error)) return false;
-    r.push_back(o);
+  std::vector<double> r(values.size());
+  for (size_t i = 0; i < values.size(); ++i) {
+    if (!ConvertUnit(values[i], from, to, r[i], error)) return false;
   }
   out = r;
   return true;
