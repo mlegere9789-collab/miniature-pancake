@@ -103,11 +103,12 @@ inline std::vector<double> GridLines(double extent, const AxisDivision& d) {
 // ---------------------------------------------------------------------------------------------------------------------------
 // Temporary snap points on a hovered edge from a to b. Rule kinds:
 //   Halves       the midpoint
-//   Divisions    value (a whole number >= 2) equal parts: the value - 1 points between the ends
-//   Percentage   points at value percent of the edge length (0 < value < 100) from the reference
-//   Distance     points at the distance `value` (> 0) from the reference
-// The reference is the start, the end or the midpoint of the edge; from the midpoint a point lies on both sides. Only points strictly
-// between the two ends count (the ends have their own snaps). The result is ordered from a to b.
+//   Divisions    value (a whole number from 2 to 100) equal parts: the value - 1 points between the ends
+//   Percentage   points at value percent (0 < value < 100) of the edge length, again and again (value, 2 x value, ...) from the reference
+//   Distance     points at the distance `value` (> 0), again and again (value, 2 x value, ...) from the reference
+// The reference is the start, the end or the midpoint of the edge; from the midpoint the points run to both sides. Only points strictly
+// between the two ends count (the ends have their own snaps). A rule that would give more than 1000 points from one reference gives none.
+// The result is ordered from a to b.
 enum class EdgeSnapKind { Halves, Divisions, Percentage, Distance };
 enum class EdgeRef { Start, End, Mid };
 struct EdgeSnapRule {
@@ -136,23 +137,27 @@ inline std::vector<SnapPt> EdgeSnapPoints(const SnapPt& a, const SnapPt& b, cons
     case EdgeSnapKind::Halves: t.push_back(0.5); break;
     case EdgeSnapKind::Divisions: {
       const int n = static_cast<int>(rule.value);
-      if (n < 2 || static_cast<double>(n) != rule.value) return out;
+      if (n < 2 || n > 100 || static_cast<double>(n) != rule.value) return out;
       for (int k = 1; k < n; ++k) t.push_back(static_cast<double>(k) / n);
       break;
     }
     case EdgeSnapKind::Percentage:
-    case EdgeSnapKind::Distance:
-      if (rule.from == EdgeRef::Start) t.push_back(step);
-      else if (rule.from == EdgeRef::End) t.push_back(1.0 - step);
-      else {
-        t.push_back(0.5 - step);
-        t.push_back(0.5 + step);
+    case EdgeSnapKind::Distance: {
+      const double reach = rule.from == EdgeRef::Mid ? 0.5 : 1.0;  // how far from the reference the edge goes
+      if (reach / step > 1000.0) return out;
+      for (int k = 1; k * step < reach - 1e-9; ++k) {
+        if (rule.from == EdgeRef::Start) t.push_back(k * step);
+        else if (rule.from == EdgeRef::End) t.push_back(1.0 - k * step);
+        else {
+          t.push_back(0.5 - k * step);
+          t.push_back(0.5 + k * step);
+        }
       }
       break;
+    }
   }
   std::sort(t.begin(), t.end());
-  for (double u : t)
-    if (u > 0 && u < 1) out.push_back({a.x + dx * u, a.y + dy * u, a.z + dz * u});
+  for (double u : t) out.push_back({a.x + dx * u, a.y + dy * u, a.z + dz * u});
   return out;
 }
 

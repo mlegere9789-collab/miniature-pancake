@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -98,6 +99,49 @@ D8_EXTRA_TEST(Sq21FlipEdgeSwapsTheSharedDiagonal) {
     if (!h.ok || !((Key(h.first) == std::set<int>({0, 1, 2}) && Key(h.second) == std::set<int>({0, 2, 3})) || (Key(h.first) == std::set<int>({0, 2, 3}) && Key(h.second) == std::set<int>({0, 1, 2})))) ++bad;
   }
   d8test::Check(bad == 0, "400 convex quadrilaterals: the diagonal 1-3 results, areas are kept, a second flip returns to the diagonal 0-2");
+
+  // a 5 x 5 grid of terrain points (4 x 4 cells, two triangles each, diagonal from the lower left to the upper right): flip an interior edge;
+  // the result must still be a triangulation of the same square: same triangle count, plan area 16, every interior edge in exactly two
+  // triangles and the boundary edges (in one triangle) unchanged.
+  std::vector<TerrainPt> g;
+  for (int j = 0; j < 5; ++j)
+    for (int i = 0; i < 5; ++i) g.push_back({static_cast<double>(i), static_cast<double>(j), 0.3 * ((i * 7 + j * 3) % 5)});
+  std::vector<Tri3> tris;
+  for (int j = 0; j < 4; ++j)
+    for (int i = 0; i < 4; ++i) {
+      const int p00 = j * 5 + i, p10 = p00 + 1, p01 = p00 + 5, p11 = p01 + 1;
+      tris.push_back({p00, p10, p11});
+      tris.push_back({p00, p11, p01});
+    }
+  auto edge_use = [&](const std::vector<Tri3>& t) {
+    std::map<std::pair<int, int>, int> m;
+    for (const Tri3& q : t) {
+      const int v[3] = {q.a, q.b, q.c};
+      for (int k = 0; k < 3; ++k) { int x = v[k], y = v[(k + 1) % 3]; if (x > y) std::swap(x, y); ++m[{x, y}]; }
+    }
+    return m;
+  };
+  const auto before_use = edge_use(tris);
+  // triangles 10 and 11 are the cell (i=1, j=1) pair: (6,7,12) and (6,12,11); their shared edge is 6-12
+  const FlipResult tf = FlipEdge(g, tris[10], tris[11]);
+  d8test::Check(tf.ok, "interior edge 6-12 of the 5 x 5 terrain flips");
+  std::vector<Tri3> flipped = tris;
+  flipped[10] = tf.first; flipped[11] = tf.second;
+  double plan = 0;
+  for (const Tri3& q : flipped) plan += Area(g, q);
+  const auto after_use = edge_use(flipped);
+  bool boundary_same = true, interior_two = true;
+  for (const auto& kv : before_use)
+    if (kv.second == 1) boundary_same = boundary_same && after_use.count(kv.first) && after_use.at(kv.first) == 1;
+  for (const auto& kv : after_use) {
+    if (kv.second == 1) boundary_same = boundary_same && before_use.count(kv.first) && before_use.at(kv.first) == 1;
+    else interior_two = interior_two && kv.second == 2;
+  }
+  d8test::Check(flipped.size() == 32 && Near(plan, 16.0, 1e-12) && boundary_same && interior_two && after_use.count({6, 12}) == 0 && after_use.count({7, 11}) == 1, "5 x 5 terrain after the flip: 32 triangles, plan area 16, same boundary, every interior edge in two triangles, edge 6-12 replaced by 7-11");
+  bool all_ccw = true;
+  for (const Tri3& q : flipped) all_ccw = all_ccw && Area(g, q) > 0;
+  d8test::Check(all_ccw, "all triangles of the flipped terrain are still counter-clockwise (no overlap)");
+  d8test::Check(!FlipEdge(g, tris[0], tris[1]).ok == false && !FlipEdge(g, tris[0], tris[2]).ok, "triangles of the same cell flip; the neighbouring triangles 0 and 2 share no edge: refused");
 }
 
 // D8-REVIT-MASS-0010 (planar rectangular face): the grid lines along one side of the face by a fixed number of divisions or a fixed distance
@@ -170,13 +214,14 @@ D8_EXTRA_TEST(Sq21FaceDivisionByNumberOrDistance) {
   d8test::Check(badc == 0, "60 side, spacing and justification combinations agree with the multiples of the spacing from the chosen origin");
 }
 
-// D8-ARCHICAD-EDIT-0046: temporary snap points on hovered edges at halves, a set number of divisions, a percentage or a fixed distance
-// measured from an endpoint or the midpoint.
-// Edge (0,0,0)-(10,0,0): halves 5; 4 divisions 2.5 5 7.5; 2 divisions just 5. 30 percent from the start 3, from the end 7, from the middle
-// 5 -/+ 3 = 2 and 8. 49 percent from the middle 0.1 and 9.9; 50 percent from the middle reaches the ends, which are not returned (their own
-// snaps); 60 percent from the middle falls outside. Distance 2.5: from the start 2.5, from the end 7.5, from the middle 2.5 and 7.5;
-// distance 10 from the start is the end point, 12 is outside, 5 from the middle reaches both ends (none), 4.9 gives 0.1 and 9.9.
-// Edge (0,0,0)-(3,4,12), length 13: halves (1.5, 2, 6); 6.5 from the start the same point; 4 from the end at t = 9/13: (27/13, 36/13, 108/13).
+// D8-ARCHICAD-EDIT-0046: snap points on an edge at halves, a set number of divisions, a percentage or a fixed distance measured from an endpoint
+// or the midpoint (the intervals repeat along the edge; the ends themselves are not offered).
+// Edge (0,0,0)-(10,0,0): halves 5; 4 divisions 2.5 5 7.5; 2 divisions just 5; 100 divisions give 99 points; 101 or 1 give none. 30 percent from the
+// start 3 6 9, from the end 7 4 1, from the middle 5 -/+ 3 = 2 and 8 (5 -/+ 6 is outside); 25 percent from the start 2.5 5 7.5. 49 percent from the
+// middle 0.1 and 9.9; 50 percent from the middle reaches the ends: none; 60 outside. Distance 3: from the start 3 6 9, from the end 7 4 1, from the
+// middle 2 8; distance 2.5 from the start 2.5 5 7.5; 4.9 from the middle 0.1 9.9; 5 from the middle reaches the ends; 10 from the start is the end
+// point; 12 is outside. More than 1000 points from one reference (0.005 on 10 m) are refused, 0.02 (499 points) is fine.
+// Edge (0,0,0)-(3,4,12), length 13: halves (1.5, 2, 6); 6.5 from the start: the same point only; 4 from the end at t = 1/13, 5/13, 9/13.
 D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   const SnapPt a{0, 0, 0}, b{10, 0, 0};
   auto xs = [](const std::vector<SnapPt>& v) { std::vector<double> o; for (const SnapPt& p : v) o.push_back(p.x); return o; };
@@ -187,31 +232,37 @@ D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, r)), {2.5, 5, 7.5}), "4 divisions: 2.5 5 7.5");
   r.value = 2;
   d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, r)), {5}), "2 divisions: the midpoint");
+  r.value = 5;
+  d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, r)), {2, 4, 6, 8}), "5 divisions: 2 4 6 8");
+  r.value = 100; d8test::Check(EdgeSnapPoints(a, b, r).size() == 99 && Near(EdgeSnapPoints(a, b, r)[0].x, 0.1) && Near(EdgeSnapPoints(a, b, r)[98].x, 9.9), "100 divisions: 99 points from 0.1 to 9.9");
+  r.value = 101; d8test::Check(EdgeSnapPoints(a, b, r).empty(), "101 divisions: none");
   r.value = 1; d8test::Check(EdgeSnapPoints(a, b, r).empty(), "1 division: none");
   r.value = 0; d8test::Check(EdgeSnapPoints(a, b, r).empty(), "0 divisions: none");
   r.value = 3.5; d8test::Check(EdgeSnapPoints(a, b, r).empty(), "3.5 divisions: none");
   r.value = -3; d8test::Check(EdgeSnapPoints(a, b, r).empty(), "-3 divisions: none");
-  r.value = 5;
-  d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, r)), {2, 4, 6, 8}), "5 divisions: 2 4 6 8");
 
   EdgeSnapRule p;
   p.kind = EdgeSnapKind::Percentage; p.value = 30;
-  p.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {3}), "30 percent from the start: 3");
-  p.from = EdgeRef::End; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {7}), "30 percent from the end: 7");
+  p.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {3, 6, 9}), "30 percent from the start: 3 6 9");
+  p.from = EdgeRef::End; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {1, 4, 7}), "30 percent from the end: 7 4 1, ordered from the first point");
   p.from = EdgeRef::Mid; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {2, 8}), "30 percent from the middle: 2 and 8");
-  p.value = 49; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {0.1, 9.9}), "49 percent from the middle: 0.1 and 9.9");
+  p.value = 25; p.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {2.5, 5, 7.5}), "25 percent from the start: 2.5 5 7.5 (100 percent is the end)");
+  p.value = 49; p.from = EdgeRef::Mid; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {0.1, 9.9}), "49 percent from the middle: 0.1 and 9.9");
   p.value = 50; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "50 percent from the middle reaches the ends: none");
   p.value = 60; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "60 percent from the middle falls outside: none");
-  p.value = 0; p.from = EdgeRef::Start; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "0 percent: none");
+  p.value = 60; p.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, p)), {6}), "60 percent from the start: 6");
+  p.value = 0; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "0 percent: none");
   p.value = 100; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "100 percent: none");
   p.value = -5; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "-5 percent: none");
   p.value = 150; d8test::Check(EdgeSnapPoints(a, b, p).empty(), "150 percent: none");
 
   EdgeSnapRule d;
-  d.kind = EdgeSnapKind::Distance; d.value = 2.5;
-  d.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {2.5}), "2.5 from the start: 2.5");
-  d.from = EdgeRef::End; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {7.5}), "2.5 from the end: 7.5");
-  d.from = EdgeRef::Mid; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {2.5, 7.5}), "2.5 from the middle: 2.5 and 7.5");
+  d.kind = EdgeSnapKind::Distance; d.value = 3;
+  d.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {3, 6, 9}), "3 from the start: 3 6 9");
+  d.from = EdgeRef::End; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {1, 4, 7}), "3 from the end: 1 4 7");
+  d.from = EdgeRef::Mid; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {2, 8}), "3 from the middle: 2 and 8");
+  d.value = 2.5; d.from = EdgeRef::Start; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {2.5, 5, 7.5}), "2.5 from the start: 2.5 5 7.5, not the end point 10");
+  d.from = EdgeRef::Mid; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {2.5, 7.5}), "2.5 from the middle: 2.5 and 7.5, the next pair 0 and 10 are the ends");
   d.value = 4.9; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {0.1, 9.9}, 1e-9), "4.9 from the middle: 0.1 and 9.9");
   d.value = 5; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "5 from the middle reaches both ends: none");
   d.from = EdgeRef::Start; d.value = 10; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "10 from the start is the end point: none");
@@ -219,10 +270,13 @@ D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   d.value = 9.9; d8test::Check(NearVec(xs(EdgeSnapPoints(a, b, d)), {9.9}, 1e-9), "9.9 from the start: 9.9");
   d.value = 0; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "distance 0: none");
   d.value = -2; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "negative distance: none");
-  d.value = 2.5;
-  d8test::Check(NearVec(xs(EdgeSnapPoints(b, a, d)), {7.5}), "the edge listed from (10,0,0): the start is the first point, so 2.5 from the start is x = 7.5");
-  d.from = EdgeRef::Mid;
-  d8test::Check(NearVec(xs(EdgeSnapPoints(b, a, d)), {7.5, 2.5}), "from the middle on the reversed edge: ordered from the first point, 7.5 then 2.5");
+  d.value = 0.02; d.from = EdgeRef::Start; d8test::Check(EdgeSnapPoints(a, b, d).size() == 499, "0.02 on 10 m: 499 points");
+  d.from = EdgeRef::Mid; d8test::Check(EdgeSnapPoints(a, b, d).size() == 498, "0.02 on 10 m from the middle: 249 on each side");
+  d.value = 0.005; d.from = EdgeRef::Start; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "0.005 on 10 m would give 1999 points: refused");
+  d.from = EdgeRef::End; d8test::Check(EdgeSnapPoints(a, b, d).empty(), "likewise from the end");
+  d.value = 2.5; d.from = EdgeRef::Start;
+  std::vector<SnapPt> rv = EdgeSnapPoints(b, a, d);
+  d8test::Check(rv.size() == 3 && Near(rv[0].x, 7.5) && Near(rv[1].x, 5.0) && Near(rv[2].x, 2.5), "the order follows the edge direction: 7.5, 5, 2.5");
   d8test::Check(EdgeSnapPoints(a, a, r).empty() && EdgeSnapPoints(a, a, d).empty(), "an edge of no length: none");
 
   const SnapPt c{0, 0, 0}, e{3, 4, 12};
@@ -233,10 +287,10 @@ D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   EdgeSnapRule s;
   s.kind = EdgeSnapKind::Distance; s.value = 6.5; s.from = EdgeRef::Start;
   hp = EdgeSnapPoints(c, e, s);
-  d8test::Check(hp.size() == 1 && Near(hp[0].x, 1.5) && Near(hp[0].y, 2.0) && Near(hp[0].z, 6.0), "6.5 from the start of the 3D edge is the same point");
+  d8test::Check(hp.size() == 1 && Near(hp[0].x, 1.5) && Near(hp[0].y, 2.0) && Near(hp[0].z, 6.0), "6.5 from the start of the 3D edge is the same point only");
   s.value = 4; s.from = EdgeRef::End;
   hp = EdgeSnapPoints(c, e, s);
-  d8test::Check(hp.size() == 1 && Near(hp[0].x, 27.0 / 13.0) && Near(hp[0].y, 36.0 / 13.0) && Near(hp[0].z, 108.0 / 13.0), "4 from the end of the 3D edge: (27/13, 36/13, 108/13)");
+  d8test::Check(hp.size() == 3 && Near(hp[0].x, 3.0 / 13.0) && Near(hp[0].y, 4.0 / 13.0) && Near(hp[0].z, 12.0 / 13.0) && Near(hp[1].x, 15.0 / 13.0) && Near(hp[1].z, 60.0 / 13.0) && Near(hp[2].x, 27.0 / 13.0) && Near(hp[2].y, 36.0 / 13.0) && Near(hp[2].z, 108.0 / 13.0), "4 from the end of the 3D edge: t = 1/13, 5/13, 9/13");
   s.kind = EdgeSnapKind::Divisions; s.value = 13;
   hp = EdgeSnapPoints(c, e, s);
   bool ok13 = hp.size() == 12;
