@@ -7,6 +7,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <iomanip>
+#include <locale>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -165,7 +168,12 @@ struct RenderMetadata {
   int year = 2000, month = 1, day = 1;
 };
 inline std::vector<std::pair<std::string, std::string>> RenderMetadataEntries(const RenderMetadata& m) {
-  auto num = [](double v) { char b[40]; std::snprintf(b, sizeof b, "%.9g", v); return std::string(b); };
+  auto num = [](double v) {
+    std::ostringstream os;
+    os.imbue(std::locale::classic());
+    os << std::setprecision(9) << v;  // the %g style with 9 significant digits
+    return os.str();
+  };
   char date[40];
   std::snprintf(date, sizeof date, "%04d-%02d-%02d", m.year, m.month, m.day);
   return {{"Camera Position", num(m.position[0]) + " " + num(m.position[1]) + " " + num(m.position[2])},

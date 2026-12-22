@@ -268,7 +268,7 @@ D8_EXTRA_TEST(Sq26OutscapeExportedImagesCarryTheSrgbTag) {
 // -2.25 1.6', 'Camera Target' = '0 10 1.6', 'Camera Roll' = '12.5', 'Focal Length' = '35', 'Sensor Width' = '36', 'Time of Day' = '17.25' and 'Date' = '2026-12-21'; the date is zero padded ('0987-06-05'); a number
 // with more digits (0.1 + 0.2, 1/3, 12345.6789012) reads back within 1e-9 of its value; in a PNG the seven entries are tEXt chunks right after IHDR, in list order, each 'keyword 0 text' with a valid CRC, before IDAT;
 // removing the tEXt chunks gives the original file; a tEXt keyword of 79 characters is accepted, an empty one, 80 characters, one with a leading or trailing or doubled space and text with a zero byte are refused
-// (the file unchanged); text with Latin-1 characters is stored byte for byte.
+// (the file unchanged); keyword characters 32..126 and 161..255 are allowed, 127, 160, controls and zero refused; text with Latin-1 characters is stored byte for byte.
 D8_EXTRA_TEST(Sq26OutscapeExportedPngCarriesCameraAndTimeSettings) {
   os::RenderMetadata m;
   m.position[0] = 1.5; m.position[1] = -2.25; m.position[2] = 1.6;
@@ -309,6 +309,9 @@ D8_EXTRA_TEST(Sq26OutscapeExportedPngCarriesCameraAndTimeSettings) {
   Chk(os::PngAddText(p, k79, "x") && ReadChunks(p, &cs) && cs.size() == 4 && cs[1].data.size() == 79 + 1 + 1, "a keyword of 79 characters is accepted");
   Bytes q = BasePng();
   Chk(!os::PngAddText(q, "", "x") && !os::PngAddText(q, std::string(80, 'k'), "x") && !os::PngAddText(q, " lead", "x") && !os::PngAddText(q, "trail ", "x") && !os::PngAddText(q, "two  spaces", "x") && !os::PngAddText(q, "tab\tkey", "x") && !os::PngAddText(q, "key", std::string("a\0b", 3)) && q == original, "an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are refused");
+  Chk(os::RenderMetadataEntries(r)[0].second.substr(os::RenderMetadataEntries(r)[0].second.find(' ') + 1, 11) == "0.333333333", "the digits are 9 significant: 1/3 is written 0.333333333");
+  Bytes kb = BasePng();
+  Chk(os::PngAddText(kb, "tilde~key", "x") && os::PngAddText(kb, "k\xA1", "x") && os::PngAddText(kb, "k\xFF", "x") && !os::PngAddText(kb, "k\xA0", "x") && !os::PngAddText(kb, "k\x7F", "x") && !os::PngAddText(kb, "k\x1F", "x") && !os::PngAddText(kb, std::string("k\0j", 3), "x"), "a keyword may use the characters 32..126 and 161..255 ('~' and a Latin-1 inverted exclamation mark are fine); 127, 160, controls and a zero byte are refused");
   Bytes l = BasePng();
   Chk(os::PngAddText(l, "Note", "caf\xE9") && ReadChunks(l, &cs) && cs[1].data == Bytes({'N', 'o', 't', 'e', 0, 'c', 'a', 'f', 0xE9}), "Latin-1 text is stored byte for byte");
   Bytes bad = BaseJpeg(true);
