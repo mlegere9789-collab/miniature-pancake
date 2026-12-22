@@ -52,6 +52,14 @@ D8_EXTRA_TEST(Sq23TextoutputfileformatEncodesLogText) {
   d8test::Check(EncodeLogText(s, "") == "\xFF\xFE", "2: empty text is the mark alone");
   s.SetNumber("TEXTOUTPUTFILEFORMAT", 3);
   d8test::Check(EncodeLogText(s, text) == std::string("\xFE\xFF" "\x00\x41" "\x00\xE9" "\x20\xAC" "\xD8\x3D\xDE\x00", 2 + 2 + 2 + 2 + 4), "3: UTF-16 big endian: FE FF, 00 41, 00 E9, 20 AC, D8 3D DE 00");
+  // The edges of the UTF-8 ranges: U+0080 is C2 80 (two bytes, not one 80), U+07FF is DF BF, U+0800 is E0 A0 80, U+FFFF is EF BF BF, U+10000 is F0 90 80 80, U+7F is the single byte 7F.
+  // In UTF-16 (little endian): 80 00, FF 07, 00 08, FF FF, and the pair D800 DC00 = 00 D8 00 DC, 7F 00.
+  const std::string edges = "\x7F\xC2\x80\xDF\xBF\xE0\xA0\x80\xEF\xBF\xBF\xF0\x90\x80\x80";
+  s.SetNumber("TEXTOUTPUTFILEFORMAT", 1);
+  d8test::Check(EncodeLogText(s, edges) == std::string("\xEF\xBB\xBF") + edges, "1: the range edges U+7F, U+80, U+7FF, U+800, U+FFFF and U+10000 come out as they went in");
+  s.SetNumber("TEXTOUTPUTFILEFORMAT", 2);
+  d8test::Check(EncodeLogText(s, edges) == std::string("\xFF\xFE" "\x7F\x00" "\x80\x00" "\xFF\x07" "\x00\x08" "\xFF\xFF" "\x00\xD8\x00\xDC", 2 + 2 * 5 + 4), "2: the same edges in UTF-16 little endian");
+  s.SetNumber("TEXTOUTPUTFILEFORMAT", 3);
   // A line break is a character like another one: 0A (UTF-16: 000A).
   d8test::Check(EncodeLogText(s, "\n") == std::string("\xFE\xFF\x00\x0A", 4), "3: a line feed is 00 0A");
   s.SetNumber("TEXTOUTPUTFILEFORMAT", 2);
