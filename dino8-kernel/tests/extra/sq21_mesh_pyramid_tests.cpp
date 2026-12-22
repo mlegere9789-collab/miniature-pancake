@@ -19,12 +19,12 @@
 namespace {
 
 using namespace dino8::kernel;
-const double kPi = 3.14159265358979323846;
+const double kPi21 = 3.14159265358979323846;
 
-double CornerR(double r, bool circ, int n) { return circ ? r / std::cos(kPi / n) : r; }
-double Area(double R, int n) { return 0.5 * n * R * R * std::sin(2 * kPi / n); }
-double Side(double R, int n) { return 2 * R * std::sin(kPi / n); }
-double Apothem(double R, int n) { return R * std::cos(kPi / n); }
+double CornerR(double r, bool circ, int n) { return circ ? r / std::cos(kPi21 / n) : r; }
+double Area(double R, int n) { return 0.5 * n * R * R * std::sin(2 * kPi21 / n); }
+double Side(double R, int n) { return 2 * R * std::sin(kPi21 / n); }
+double Apothem(double R, int n) { return R * std::cos(kPi21 / n); }
 
 PyramidOptions Opt(int n, double r, bool circ, double top = 0.0) {
   PyramidOptions o;
@@ -118,7 +118,20 @@ D8_EXTRA_TEST(Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean) {
     }
   }
   d8test::Check(apex, "the apex is exactly the axis end point");
+  // first base corner: along (world z) x axis = (-4, 2, 0) / 6 normalised = (-2, 1, 0) / sqrt 5, then counter-clockwise seen from the axis end
+  const Vector3d u0 = Vector3d(-2, 1, 0) / std::sqrt(5.0);
+  const Vector3d v0 = ON_CrossProduct(ax, u0);
+  bool corners = true;
+  for (int k = 0; k < n; ++k) {
+    const double a = 2 * kPi21 * k / n;
+    const Point3d want = c + u0 * (R * std::cos(a)) + v0 * (R * std::sin(a));
+    corners = corners && (Vtx(m, k) - want).Length() < 1e-5;
+  }
+  d8test::Check(corners, "base corner k sits at angle 2 pi k / n from the direction (world z x axis), counter-clockwise about the axis");
   d8test::Check(ring == n && ring_ok, "the n base corners lie in the plane through the base centre perpendicular to the axis, at distance R");
+  // vertical axis: the first corner points along +x, the next along angle 2 pi / n
+  const Mesh vert = MakePyramidMesh(Point3d(0, 0, 0), Point3d(0, 0, 2), Opt(5, 3.0, false));
+  d8test::Check((Vtx(vert, 0) - Point3d(3, 0, 0)).Length() < 1e-5 && (Vtx(vert, 1) - Point3d(3 * std::cos(2 * kPi21 / 5), 3 * std::sin(2 * kPi21 / 5), 0)).Length() < 1e-5, "vertical axis: corner 0 on +x, corner 1 at 72 degrees");
   // a downward axis still gives an outward solid
   const Mesh down = MakePyramidMesh(Point3d(0, 0, 5), Point3d(0, 0, 2), Opt(3, 2.0, false));
   d8test::Check(ClosedAndConsistent(down) && Near(SignedVolume(down), Area(2.0, 3) * 3.0 / 3.0, 1e-4), "a pyramid pointing down (axis end below the base) has positive volume A h / 3");

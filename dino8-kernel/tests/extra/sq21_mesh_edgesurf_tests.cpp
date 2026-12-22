@@ -122,7 +122,12 @@ D8_EXTRA_TEST(Sq21MeshEdgeSurfaceRefusesOpenLoopsWrongCountsAndBadTabulations) {
   const NurbsCurve bottom = Line(P00, P10), right = Line(P10, P11), top = Line(P01, P11), left = Line(P00, P01);
   const std::vector<NurbsCurve> ok = {bottom, right, top, left};
   d8test::Check(!Refused(ok, 2, 2) && !Refused(ok, 2, 256), "tabulations 2 x 2 and 2 x 256 are accepted");
-  d8test::Check(Refused(ok, 1, 8) && Refused(ok, 8, 1) && Refused(ok, 0, 0) && Refused(ok, 257, 8), "a tabulation below 2 or above 256 is refused");
+  d8test::Check(Refused(ok, 1, 8) && Refused(ok, 8, 1) && Refused(ok, 0, 0) && Refused(ok, 257, 8) && Refused(ok, 8, 257) && Refused(ok, -3, 8), "a tabulation below 2 or above 256 is refused");
+  bool tol0 = false, tolneg = false, tolnan = false;
+  try { (void)EdgeSurfaceMesh(ok, 4, 4, 0.0); } catch (const std::invalid_argument&) { tol0 = true; }
+  try { (void)EdgeSurfaceMesh(ok, 4, 4, -1e-6); } catch (const std::invalid_argument&) { tolneg = true; }
+  try { (void)EdgeSurfaceMesh(ok, 4, 4, std::nan("")); } catch (const std::invalid_argument&) { tolnan = true; }
+  d8test::Check(tol0 && tolneg && tolnan, "a touching tolerance that is zero, negative or not a number is refused");
   d8test::Check(Refused({bottom, right, top}, 8, 8) && Refused({bottom, right, top, left, left}, 8, 8) && Refused({}, 8, 8), "three, five or no curves are refused");
   // the right edge ends 0.5 away from the corner of the top edge: an open loop
   d8test::Check(Refused({bottom, right, Line(Point3d(0, 4.5, 1), P11), left}, 8, 8), "a gap of 0.5 between two edges is refused");
