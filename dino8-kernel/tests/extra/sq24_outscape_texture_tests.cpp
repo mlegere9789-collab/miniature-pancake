@@ -151,7 +151,7 @@ D8_EXTRA_TEST(Sq24OutscapeColourRangeReadsAGradientWithASlider) {
 // CENSUS-1730 (hue). Clauses (hue in degrees, hexcone definition): red (1, 0, 0) 0, yellow (1, 1, 0) 60, green (0, 1, 0) 120, cyan (0, 1, 1) 180, blue (0, 0, 1) 240, magenta (1, 0, 1) 300; the half steps
 // (1, 0.5, 0) 30, (0.5, 1, 0) 90, (0, 1, 0.5) 150, (0, 0.5, 1) 210, (0.5, 0, 1) 270, (1, 0, 0.5) 330; a grey has the hue 0 (black, (0.4, 0.4, 0.4), white); the hue does not change with the brightness scale
 // ((0.5, 0.25, 0) is 30 like (1, 0.5, 0)) nor when the same amount is added to every channel ((0.7, 0.45, 0.2) is 30 as well); the hue is below 360 (the colour (1, 0, 0.001) has 359.94) and at least 0; a general colour
-// (0.2, 0.6, 0.4) has the hue 60 (2 + (0.4 - 0.2) / 0.4) = 150 (worked from the sector formula); two colours that differ in hue differ in the result (negative control).
+// (0.2, 0.6, 0.4) has the hue 60 (2 + (0.4 - 0.2) / 0.4) = 150 (worked from the sector formula) and eight colours with spreads other than 1 in every sector have the hues listed in the test; two colours that differ in hue differ in the result (negative control).
 D8_EXTRA_TEST(Sq24OutscapeHueOfAColourFollowsTheHexcone) {
   const struct { Rgb3 c; double h; } cases[] = {{{1, 0, 0}, 0}, {{1, 1, 0}, 60}, {{0, 1, 0}, 120}, {{0, 1, 1}, 180}, {{0, 0, 1}, 240}, {{1, 0, 1}, 300},
                                                {{1, 0.5, 0}, 30}, {{0.5, 1, 0}, 90}, {{0, 1, 0.5}, 150}, {{0, 0.5, 1}, 210}, {{0.5, 0, 1}, 270}, {{1, 0, 0.5}, 330}};
@@ -160,6 +160,12 @@ D8_EXTRA_TEST(Sq24OutscapeHueOfAColourFollowsTheHexcone) {
   Chk(all, "the six primaries and secondaries and the six half steps have the hues 0, 60, ..., 330 and 30, 90, ..., 330");
   Chk(os::ColourHueDegrees(Rgb3{0, 0, 0}) == 0.0 && os::ColourHueDegrees(Rgb3{0.4, 0.4, 0.4}) == 0.0 && os::ColourHueDegrees(Rgb3{1, 1, 1}) == 0.0, "greys have the hue 0");
   Chk(Near(os::ColourHueDegrees(Rgb3{0.5, 0.25, 0.0}), 30.0, 1e-9) && Near(os::ColourHueDegrees(Rgb3{0.7, 0.45, 0.2}), 30.0, 1e-9), "the hue does not change with brightness scale or when the same amount is added to every channel");
+  {  // general colours with a spread other than 1 in each sector: (max, mid, min) by hand
+    const struct { Rgb3 c; double h; } gen[] = {{{0.8, 0.4, 0.2}, 20.0}, {{0.8, 0.2, 0.4}, 340.0}, {{0.4, 0.8, 0.2}, 100.0}, {{0.2, 0.8, 0.5}, 150.0}, {{0.1, 0.3, 0.5}, 210.0}, {{0.5, 0.1, 0.3}, 330.0}, {{0.3, 0.1, 0.5}, 270.0}, {{0.4, 0.2, 0.8}, 260.0}};
+    bool g = true;
+    for (const auto& k : gen) g = g && Near(os::ColourHueDegrees(k.c), k.h, 1e-9);
+    Chk(g, "general colours: (0.8, 0.4, 0.2) 20, (0.8, 0.2, 0.4) 340, (0.4, 0.8, 0.2) 100, (0.2, 0.8, 0.5) 150, (0.1, 0.3, 0.5) 210, (0.5, 0.1, 0.3) 330, (0.3, 0.1, 0.5) 270, (0.4, 0.2, 0.8) 260");
+  }
   const double h = os::ColourHueDegrees(Rgb3{1.0, 0.0, 0.001});
   Chk(h >= 0.0 && h < 360.0 && Near(h, 360.0 - 0.06, 1e-3), "the hue of (1, 0, 0.001) is 359.94, below 360");
   Chk(Near(os::ColourHueDegrees(Rgb3{0.2, 0.6, 0.4}), 150.0, 1e-9), "(0.2, 0.6, 0.4) has the hue 60 (2 + 0.2 / 0.4) = 150");

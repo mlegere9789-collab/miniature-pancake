@@ -38,15 +38,13 @@ struct RangeStop { double position = 0.0; Rgb3 colour; };
 inline Rgb3 ColourRangeAt(const std::vector<RangeStop>& stops, double t) {
   if (stops.empty()) return {0.0, 0.0, 0.0};
   if (std::isnan(t) || t <= stops.front().position) return stops.front().colour;
-  for (size_t k = 0; k + 1 < stops.size(); ++k) {
-    const RangeStop& lo = stops[k];
-    const RangeStop& hi = stops[k + 1];
-    if (t > hi.position) continue;
-    const double span = hi.position - lo.position;
-    const double f = span > 0.0 ? (t - lo.position) / span : 1.0;
-    return {lo.colour.r + (hi.colour.r - lo.colour.r) * f, lo.colour.g + (hi.colour.g - lo.colour.g) * f, lo.colour.b + (hi.colour.b - lo.colour.b) * f};
-  }
-  return stops.back().colour;
+  if (t >= stops.back().position) return stops.back().colour;
+  size_t k = 0;
+  while (stops[k + 1].position < t) ++k;  // the segment k .. k + 1 with stops[k].position < t <= stops[k + 1].position (so its span is positive)
+  const RangeStop& lo = stops[k];
+  const RangeStop& hi = stops[k + 1];
+  const double f = (t - lo.position) / (hi.position - lo.position);
+  return {lo.colour.r + (hi.colour.r - lo.colour.r) * f, lo.colour.g + (hi.colour.g - lo.colour.g) * f, lo.colour.b + (hi.colour.b - lo.colour.b) * f};
 }
 
 // ---- Hue --------------------------------------------------------------------------------------------------------------------
@@ -57,7 +55,7 @@ inline double ColourHueDegrees(const Rgb3& c) {
   const double d = hi - lo;
   if (!(d > 0.0)) return 0.0;
   double h;
-  if (hi == c.r) h = std::fmod((c.g - c.b) / d, 6.0);
+  if (hi == c.r) h = (c.g - c.b) / d;
   else if (hi == c.g) h = (c.b - c.r) / d + 2.0;
   else h = (c.r - c.g) / d + 4.0;
   h *= 60.0;
