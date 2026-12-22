@@ -1,0 +1,440 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+  "extra::Sq24OutscapeAutoExposureEdgeCasesAndKeyValue"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h:48-58"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+ ],
+ "commit": "5eef380a1737a2d369419160692875ca0f9ba70f",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+   ]
+  },
+  "extra::Sq24OutscapeAutoExposureEdgeCasesAndKeyValue": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24OutscapeAutoExposureEdgeCasesAndKeyValue"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  if (luminance.empty()) return 0.0;",
+   "mutated": "  if (luminance.empty()) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 48,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "inline double LogAverageLuminance(const std::vector<double>& luminance, double delta = 1e-4) {",
+   "mutated": "inline double LogAverageLuminance(const std::vector<double>& luminance, double delta = 1e-1) {",
+   "operator": "literal-tolerance",
+   "desc": "1e-4 -> 1e-1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the night room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  if (luminance.empty()) return 0.0;",
+   "mutated": "  if (luminance.empty()) return 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a frame without pixels has the log average 0 and the scale 1",
+   "killed_by": "extra::Sq24OutscapeAutoExposureEdgeCasesAndKeyValue"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 50,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  double s = 0.0;",
+   "mutated": "  double s = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the darker the room the larger the scale, and the scaled average is 0.18",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  for (double l : luminance) s += std::log(delta + std::max(l, 0.0));",
+   "mutated": "  for (double l : luminance) s += std::log(delta - std::max(l, 0.0));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  for (double l : luminance) s += std::log(delta + std::max(l, 0.0));",
+   "mutated": "  for (double l : luminance) s += std::log(delta + std::max(l, 1.0));",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the night room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  return std::exp(s / static_cast<double>(luminance.size()));",
+   "mutated": "  return std::exp(s * static_cast<double>(luminance.size()));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "original": "  return std::exp(s / static_cast<double>(luminance.size()));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "original": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.18) {",
+   "mutated": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.36) {",
+   "operator": "literal-float",
+   "desc": "0.18 -> 0.36",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "original": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.18) {",
+   "mutated": "inline double AutoExposureScale(double logAverageLuminance, double key = -0.18) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.18",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "original": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 1.0;",
+   "mutated": "  return logAverageLuminance < 0.0 ? key / logAverageLuminance : 1.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "original": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 1.0;",
+   "mutated": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a log average that is not positive keeps the scale 1",
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::AutoExposureScale(double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 39.6,
+  "per_mutant_wall": 3.3,
+  "per_mutant_worker_mean": 3.3,
+  "build_mean": 3.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 48,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "literal-tolerance",
+   "desc": "1e-4 -> 1e-1",
+   "original": "inline double LogAverageLuminance(const std::vector<double>& luminance, double delta = 1e-4) {",
+   "mutated": "inline double LogAverageLuminance(const std::vector<double>& luminance, double delta = 1e-1) {",
+   "build_seconds": 3.53,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the night room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (luminance.empty()) return 0.0;",
+   "mutated": "  if (luminance.empty()) return {};",
+   "build_seconds": 4.1,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 4.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (luminance.empty()) return 0.0;",
+   "mutated": "  if (luminance.empty()) return 1.0;",
+   "build_seconds": 3.3,
+   "killed_by": "extra::Sq24OutscapeAutoExposureEdgeCasesAndKeyValue",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a frame without pixels has the log average 0 and the scale 1",
+   "test_seconds": 0.02,
+   "seconds": 3.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 50,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double s = 0.0;",
+   "mutated": "  double s = 1.0;",
+   "build_seconds": 3.16,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the darker the room the larger the scale, and the scaled average is 0.18",
+   "test_seconds": 0.01,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  for (double l : luminance) s += std::log(delta + std::max(l, 0.0));",
+   "mutated": "  for (double l : luminance) s += std::log(delta - std::max(l, 0.0));",
+   "build_seconds": 3.1,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 51,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  for (double l : luminance) s += std::log(delta + std::max(l, 0.0));",
+   "mutated": "  for (double l : luminance) s += std::log(delta + std::max(l, 1.0));",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the night room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 2.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return std::exp(s / static_cast<double>(luminance.size()));",
+   "mutated": "  return std::exp(s * static_cast<double>(luminance.size()));",
+   "build_seconds": 3.31,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::LogAverageLuminance(std::vector<double, std::allocator<double> > const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::exp(s / static_cast<double>(luminance.size()));",
+   "mutated": "  return {};",
+   "build_seconds": 3.26,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "operator": "literal-float",
+   "desc": "0.18 -> 0.36",
+   "original": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.18) {",
+   "mutated": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.36) {",
+   "build_seconds": 3.12,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.18",
+   "original": "inline double AutoExposureScale(double logAverageLuminance, double key = 0.18) {",
+   "mutated": "inline double AutoExposureScale(double logAverageLuminance, double key = -0.18) {",
+   "build_seconds": 3.68,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 1.0;",
+   "mutated": "  return logAverageLuminance < 0.0 ? key / logAverageLuminance : 1.0;",
+   "build_seconds": 3.15,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the daylit room's scale is 0.18 over its geometric mean",
+   "test_seconds": 0.01,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::AutoExposureScale(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 1.0;",
+   "mutated": "  return logAverageLuminance > 0.0 ? key / logAverageLuminance : 2.0;",
+   "build_seconds": 2.66,
+   "killed_by": "extra::Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a log average that is not positive keeps the scale 1",
+   "test_seconds": 0.01,
+   "seconds": 2.68
+  }
+ ]
+}
