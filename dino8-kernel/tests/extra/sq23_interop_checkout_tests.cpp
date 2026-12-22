@@ -141,7 +141,11 @@ D8_EXTRA_TEST(Sq23InteropCheckoutRules) {
   l.MarkModified("wall", "ann");
   Check(l.Borrow("wall", "ann") && l.IsModified("wall"), "checkout rules: borrowing again does not clear the modified mark");
   Check(!l.Borrow("wall", "bob", &err) && err == "\"wall\" is checked out by ann" && l.Owner("wall") == "ann", "checkout rules: another user is refused with the holder's name");
-  Check(!l.Borrow("", "ann", &err) && !err.empty() && !l.Borrow("x", "", &err) && !err.empty() && l.HeldCount() == 1, "checkout rules: an empty element or user is refused");
+  err.clear();
+  Check(!l.Borrow("", "ann", &err) && err == "the element and the user must not be empty" && l.HeldCount() == 1, "checkout rules: an empty element is refused with a message");
+  err.clear();
+  Check(!l.Borrow("x", "", &err) && err == "the element and the user must not be empty" && l.HeldCount() == 1 && l.Owner("x").empty(), "checkout rules: an empty user is refused with a message");
+  Check(!l.Borrow("", "") && !l.Borrow("", "ann") && !l.Borrow("x", "") && l.HeldCount() == 1, "checkout rules: refusing without an error pointer works too");
   Check(!l.MarkModified("wall", "bob", &err) && err == "\"wall\" is not checked out by bob", "checkout rules: only the holder marks an element modified");
   Check(!l.MarkModified("ghost", "ann", &err) && err == "\"ghost\" is not checked out by ann" && l.HeldCount() == 1, "checkout rules: a free element cannot be marked");
   Check(l.MarkModified("wall", "ann") && l.IsModified("wall"), "checkout rules: marking twice is fine");
