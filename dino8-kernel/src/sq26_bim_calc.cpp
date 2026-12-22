@@ -134,7 +134,7 @@ bool Finite(const FrV3& p) { return std::isfinite(p.x) && std::isfinite(p.y) && 
 
 CurveCut CutCurve(const std::function<FrV3(double)>& curve, double max_deviation, int max_segments) {
   CurveCut r;
-  if (!(max_deviation > 0.0) || !std::isfinite(max_deviation)) {
+  if (!(max_deviation > 0.0)) {
     r.error = "the deviation tolerance must be positive";
     return r;
   }

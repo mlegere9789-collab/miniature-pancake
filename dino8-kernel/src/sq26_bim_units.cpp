@@ -35,10 +35,17 @@ const UnitDef kUnits[] = {
     {"lm/(Btu/h)", kEfficacy, 3600.0 / kBtu},
 };
 const UnitDef* Find(const std::string& name) {
+  const UnitDef* found = nullptr;
   for (const UnitDef& u : kUnits) {
-    if (name == u.name) return &u;
+    if (name == u.name) found = &u;
   }
-  return nullptr;
+  return found;
+}
+constexpr double kProbe = 1.0;  // any finite value: conversions are only attempted to learn whether two units are compatible
+// Whether ConvertUnit of the earlier families knows the unit.
+bool KnownEarlier(const std::string& name) {
+  double ignored{};
+  return ConvertUnit(kProbe, name, name, ignored);
 }
 struct TypeDef {
   const char* name;
@@ -59,8 +66,7 @@ bool ConvertUnitExt(double value, const std::string& from, const std::string& to
   if (!a && !b) return ConvertUnit(value, from, to, out, error);
   if (!a || !b) {
     const std::string& other = a ? to : from;  // the unit that is not in the added table: known to ConvertUnit or not
-    double ignored = 0;
-    if (error) *error = ConvertUnit(1.0, other, other, ignored) ? "units of different kinds" : "unknown unit";
+    if (error) *error = KnownEarlier(other) ? "units of different kinds" : "unknown unit";
     return false;
   }
   if (a->fam != b->fam) {
@@ -89,8 +95,8 @@ bool ConvertCollectionToSystem(const std::vector<double>& values, const std::str
     return false;
   }
   const std::string& target = to_ip ? u.ip : u.si;
-  double family_probe = 0;  // the family of `from` must be the family of the data type: test it against the type's SI unit
-  if (!ConvertUnitExt(1.0, from, u.si, family_probe, error)) return false;
+  double family_probe{};  // the family of `from` must be the family of the data type: test it against the type's SI unit
+  if (!ConvertUnitExt(kProbe, from, u.si, family_probe, error)) return false;
   std::vector<double> r(values.size());
   for (size_t i = 0; i < values.size(); ++i) ConvertUnitExt(values[i], from, target, r[i], error);
   out = r;

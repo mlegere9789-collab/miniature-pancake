@@ -198,7 +198,7 @@ D8_EXTRA_TEST(Sq26SplineCutIntoBeams) {
   const CurveCut r5 = CutCurve(bad, 0.1);
   d8test::Check(!r0.ok && !r1.ok && !r2.ok && !r3.ok && !r4.ok && !r5.ok && r0.points.empty() && r3.points.empty(), "cut refused: tolerance 0, negative or NaN, more segments than the cap, a cap of 0, a non-finite curve point");
   d8test::Check(CutCurve(quarter, 0.01, 13).ok && !CutCurve(quarter, 0.01, 12).ok, "cut: a cap of 13 is enough for the quarter circle, a cap of 12 is not");
-  d8test::Check(r3.error != r4.error && r4.error != r5.error && r0.error != r3.error, "cut: the refusals have different messages");
+  d8test::Check(r3.error != r4.error && r4.error != r5.error && r0.error != r3.error && r5.error != r3.error && r5.error != r0.error && r4.error != r0.error, "cut: the refusals have different messages");
   // beams
   BeamCurve proto;
   proto.cross_section = 7;

@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cmath>
 #include <limits>
+#include <locale>
 #include <sstream>
 
 #include "dino8/kernel/sq24_bim_climate.h"
@@ -63,10 +64,14 @@ AdaptiveChartData BuildAdaptiveChart(const std::vector<double>& prevailing, cons
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // Daylight control schedule
+namespace {
+bool SettingsValid(const DaylightControlSettings& s) {
+  return s.setpoint_lux > 0.0 && s.min_power_fraction >= 0.0 && s.min_power_fraction <= 1.0 && s.min_light_fraction >= 0.0 && s.min_light_fraction < 1.0;
+}
+}  // namespace
+
 double DimmedPowerFraction(double lux, const DaylightControlSettings& s) {
-  if (!(s.setpoint_lux > 0.0)) return -1.0;
-  if (!(s.min_power_fraction >= 0.0 && s.min_power_fraction <= 1.0)) return -1.0;
-  if (!(s.min_light_fraction >= 0.0 && s.min_light_fraction < 1.0)) return -1.0;
+  if (!SettingsValid(s)) return -1.0;
   const double e = lux > 0.0 ? lux : 0.0;
   const double need = std::clamp((s.setpoint_lux - e) / s.setpoint_lux, 0.0, 1.0);
   if (need == 0.0 && s.switch_off) return 0.0;
@@ -91,7 +96,7 @@ LightingSchedule DaylightControlSchedule(const std::vector<std::vector<double>>&
       return r;
     }
   }
-  if (DimmedPowerFraction(0.0, s) < 0.0) {
+  if (!SettingsValid(s)) {
     r.error = "the settings are out of range";
     return r;
   }
@@ -211,7 +216,7 @@ WindSeries ReadEpwWind(const std::string& text) {
     const std::vector<std::string> f = SplitCommas(lines[i]);
     const size_t no = i + 1;
     if (f.size() < 22) return Fail("fewer than 22 fields", no);
-    double year = 0, month = 0, day = 0, hour = 0, dir = 0, spd = 0;
+    double year{}, month{}, day{}, hour{}, dir{}, spd{};
     if (!ParseNumber(f[0], year) || !ParseNumber(f[1], month) || !ParseNumber(f[2], day) || !ParseNumber(f[3], hour)) return Fail("the date or hour is not numeric", no);
     if (!DateOk(year, month, day)) return Fail("the date is out of range", no);
     if (hour < 1 || hour > 24 || hour != std::floor(hour)) return Fail("the hour must be 1 to 24", no);
@@ -260,7 +265,7 @@ WindSeries ReadWindCsv(const std::string& text) {
     const std::vector<std::string> f = SplitCommas(lines[i]);
     const size_t no = i + 1;
     if (f.size() < width) return Fail("too few fields", no);
-    double year = 0, month = 0, day = 0, hour = 0, a = 0, b = 0;
+    double year{}, month{}, day{}, hour{}, a{}, b{};
     if (!ParseNumber(f[cy], year) || !ParseNumber(f[cm], month) || !ParseNumber(f[cd], day) || !ParseNumber(f[ch], hour)) return Fail("the date or hour is not numeric", no);
     if (!DateOk(year, month, day)) return Fail("the date is out of range", no);
     if (hour < 0 || hour > 23 || hour != std::floor(hour)) return Fail("the hour must be 0 to 23", no);

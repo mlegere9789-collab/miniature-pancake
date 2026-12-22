@@ -160,6 +160,12 @@ add_library(dino8_kernel STATIC
   src/sq24_bim_wind.cpp
   src/sq24_bim_arch.cpp
   src/sq26_bim_units.cpp
+  src/sq26_bim_sunview.cpp
+  src/sq26_bim_sched.cpp
+  src/sq26_bim_illfile.cpp
+  src/sq26_bim_osm.cpp
+  src/sq26_bim_shade.cpp
+  src/sq26_bim_mep.cpp
   src/sq26_bim_calc.cpp
   src/sq26_bim_climate.cpp
   src/sq13_bim.cpp

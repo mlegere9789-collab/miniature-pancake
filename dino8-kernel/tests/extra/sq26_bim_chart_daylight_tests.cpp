@@ -77,6 +77,8 @@ D8_EXTRA_TEST(Sq26DaylightControlDimmingRule) {
   d8test::Check(Near(DimmedPowerFraction(240.0, s), 0.1) && Near(DimmedPowerFraction(270.0, s), 0.1) && Near(DimmedPowerFraction(300.0, s), 0.1) && Near(DimmedPowerFraction(500.0, s), 0.1), "dimming: at or beyond the light-fraction floor the minimum power 0.1 stays on");
   d8test::Check(Near(DimmedPowerFraction(239.0, s), 0.1 + 0.9 * (61.0 / 300.0 - 0.2) / 0.8) && DimmedPowerFraction(239.0, s) > 0.1, "dimming: just below 240 lux the power starts to rise (continuous at the floor)");
   d8test::Check(Near(DimmedPowerFraction(-50.0, s), 1.0), "dimming: a negative illuminance counts as 0");
+  // 0.5 lux: f = (300 - 0.5)/300 = 0.998333, power 0.1 + 0.9 x (0.998333 - 0.2)/0.8 = 0.998125 (not the full power 1 of 0 lux)
+  d8test::Check(Near(DimmedPowerFraction(0.5, s), 0.998125) && DimmedPowerFraction(0.5, s) < 1.0, "dimming: half a lux already dims by 0.001875");
   DaylightControlSettings off = s;
   off.switch_off = true;
   d8test::Check(DimmedPowerFraction(300.0, off) == 0.0 && DimmedPowerFraction(500.0, off) == 0.0 && Near(DimmedPowerFraction(299.9, off), 0.1) && Near(DimmedPowerFraction(150.0, off), 0.4375), "dimming: switch-off turns the lights off only when daylight reaches the setpoint");
@@ -98,7 +100,7 @@ D8_EXTRA_TEST(Sq26DaylightControlDimmingRule) {
   b3.min_power_fraction = -0.1;
   b4.min_light_fraction = 1.0;
   b5.min_light_fraction = -0.1;
-  d8test::Check(DimmedPowerFraction(100.0, b1) < 0 && DimmedPowerFraction(100.0, b2) < 0 && DimmedPowerFraction(100.0, b3) < 0 && DimmedPowerFraction(100.0, b4) < 0 && DimmedPowerFraction(100.0, b5) < 0, "dimming: setpoint 0, power fraction 1.1 or -0.1 and light fraction 1.0 or -0.1 are refused");
+  d8test::Check(DimmedPowerFraction(100.0, b1) == -1.0 && DimmedPowerFraction(100.0, b2) == -1.0 && DimmedPowerFraction(100.0, b3) == -1.0 && DimmedPowerFraction(100.0, b4) == -1.0 && DimmedPowerFraction(100.0, b5) == -1.0, "dimming: setpoint 0, power fraction 1.1 or -0.1 and light fraction 1.0 or -0.1 are refused");
   DaylightControlSettings edge = s;
   edge.min_power_fraction = 0.0;
   edge.min_light_fraction = 0.999;
