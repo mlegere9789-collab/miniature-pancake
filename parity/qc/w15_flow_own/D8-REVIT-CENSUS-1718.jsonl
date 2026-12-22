@@ -1,0 +1,10 @@
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a face meeting the edge twice is listed twice", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "every trim read from loop 0", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "edge number equal to the count accepted", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "edge -1 accepted", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "fractional edge accepted", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "default edge 1", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "indices counted from 1", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a non-brep accepted", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "the next edge is read", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1718", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "text for the edge is read as 0", "result": "killed", "killed_by": "extra::Sq26FlowEdgeAdjacentFacesOfBoxAndCylinder"}

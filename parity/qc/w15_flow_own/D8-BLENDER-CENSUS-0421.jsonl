@@ -1,0 +1,16 @@
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Project divides by the length", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Reflect does not normalise the normal", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Faceforward flips at 0", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Wrap accepts C below B", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Fraction by truncation", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Modulo by 0 gives NaN", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Snap rounds", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Divide by 0 keeps the dividend", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Cross product reversed", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "operation 26 accepted", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default Scale 2", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Project onto zero divides by zero", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Tangent is sine", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Reflect factor 1", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Distance adds", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
+{"row": "D8-BLENDER-CENSUS-0421", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "both outputs filled", "result": "killed", "killed_by": "extra::Sq26FlowVectorMathOperations"}
