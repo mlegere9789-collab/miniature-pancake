@@ -61,6 +61,16 @@ int DistinctCoordinates(const Mesh& m, int axis) {
   return static_cast<int>(s.size());
 }
 
+// number of vertices in the plane z = `z` (x, y measured from `cx`, `cy`) whose distance from the axis is `radius`
+int VerticesAtRadius(const Mesh& m, double cx, double cy, double z, double radius) {
+  int c = 0;
+  for (int i = 0; i < m.raw().m_V.Count(); ++i) {
+    const ON_3fPoint& p = m.raw().m_V[i];
+    if (std::fabs(p.z - z) < 1e-5 && std::fabs(std::hypot(double(p.x) - cx, double(p.y) - cy) - radius) < 1e-5) ++c;
+  }
+  return c;
+}
+
 MeshPrimitiveSpec Box(double l, double w, double h, int nx, int ny, int nz) {
   MeshPrimitiveSpec s;
   s.kind = MeshPrimitiveKind::Box;
@@ -133,6 +143,8 @@ D8_EXTRA_TEST(Sq26MeshPrimitivesFollowTheirTessellationCountsAndClosedForms) {
     Extent(m, lo, hi);
     d8test::Check(Near(lo[2], 3, 1e-5) && Near(hi[2], 8, 1e-5) && Near(hi[0], 3, 1e-5) && Near(lo[0], -1, 1e-5), "cylinder at (1,2,3): z from 3 to 8, x from -1 to 3 (radius 2)");
     d8test::Check(DistinctCoordinates(m, 2) == H + 1, "cylinder: H + 1 = 4 distinct heights");
+    d8test::Check(VerticesAtRadius(m, 1, 2, 3, 2.0) == 12 && VerticesAtRadius(m, 1, 2, 3, 1.0) == 12 && VerticesAtRadius(m, 1, 2, 3, 0.0) == 1 && VerticesAtRadius(m, 1, 2, 8, 2.0) == 12 && VerticesAtRadius(m, 1, 2, 8, 1.0) == 12 && VerticesAtRadius(m, 1, 2, 8, 0.0) == 1,
+                  "cylinder: each cap has the rim ring (radius 2), one inner ring at radius r / 2 = 1 and a centre vertex");
     // a single row and a single base ring
     MeshPrimitiveSpec t = s;
     t.height_divisions = 1;
@@ -172,6 +184,8 @@ D8_EXTRA_TEST(Sq26MeshPrimitivesFollowTheirTessellationCountsAndClosedForms) {
       }
     }
     d8test::Check(at_top == 1 && apex && DistinctCoordinates(m, 2) == H + 1, "cone: a single apex vertex at (0,0,4) and H + 1 = 4 distinct heights");
+    d8test::Check(VerticesAtRadius(m, 0, 0, 0, 3.0) == 10 && VerticesAtRadius(m, 0, 0, 0, 1.5) == 10 && VerticesAtRadius(m, 0, 0, 0, 0.0) == 1 && VerticesAtRadius(m, 0, 0, 4.0 / 3.0, 2.0) == 10 && VerticesAtRadius(m, 0, 0, 8.0 / 3.0, 1.0) == 10,
+                  "cone: the base has the rim ring (radius 3), one inner ring at 3/2 and a centre; the side rings at heights 4/3 and 8/3 have radius 2 and 1");
   }
   // ---- sphere ----
   {
