@@ -174,4 +174,17 @@ D8_EXTRA_TEST(Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX
   try { (void)MakeWedgeMesh(P(0, 0, 0), P(1, 0, 0), 1.0); } catch (const std::invalid_argument&) { r3 = true; }
   try { (void)MakeWedgeMesh(P(0, 0, 0), P(1, 1, 0), std::nan("")); } catch (const std::invalid_argument&) { r4 = true; }
   d8test::Check(r1 && r2 && r3 && r4, "a zero or NaN height, a zero length and a zero width are refused");
+  auto wedge_refused = [](const P& a, const P& b, double h) {
+    try { (void)MakeWedgeMesh(a, b, h); } catch (const std::invalid_argument&) { return true; }
+    return false;
+  };
+  d8test::Check(wedge_refused(P(0, 0, 0), P(INFINITY, 1, 0), 1.0) && wedge_refused(P(0, 0, 0), P(1, INFINITY, 0), 1.0) && wedge_refused(P(0, 0, 0), P(1, 1, INFINITY), 1.0) && wedge_refused(P(-INFINITY, 0, 0), P(1, 1, 0), 1.0) &&
+                    wedge_refused(P(0, INFINITY, 0), P(1, 1, 0), 1.0) && wedge_refused(P(0, 0, INFINITY), P(1, 1, 0), 1.0) && wedge_refused(P(0, 0, 0), P(1, 1, 0), INFINITY) && !wedge_refused(P(0, 0, 0), P(1, 1, 0), 1.0),
+                "an infinite corner coordinate in any of the six places or an infinite height is refused");
+  P ca, cb;
+  bool centre_inf = false;
+  try { WedgeCornersFromCenter(P(0, INFINITY, 0), 1.0, 1.0, &ca, &cb); } catch (const std::invalid_argument&) { centre_inf = true; }
+  bool len_inf = false;
+  try { WedgeCornersFromCenter(P(0, 0, 0), INFINITY, 1.0, &ca, &cb); } catch (const std::invalid_argument&) { len_inf = true; }
+  d8test::Check(centre_inf && len_inf, "from the centre: an infinite centre coordinate or length is refused");
 }
