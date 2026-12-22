@@ -1,0 +1,128 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0017",
+ "tests": "Sq26OutscapeExportedImagesCarryTheSrgbTag",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
+ "own_mutants": 17,
+ "own_killed": 17,
+ "results": [
+  {
+   "desc": "CRC polynomial wrong",
+   "old": "0xEDB88320u",
+   "new": "0xEDB88321u",
+   "status": "killed",
+   "by": "FAILED: the CRC-32 of '123456789' is the standard check value 0xCBF43926"
+  },
+  {
+   "desc": "CRC final complement missing",
+   "old": "  return ~crc;\n}",
+   "new": "  return crc;\n}",
+   "status": "killed",
+   "by": "FAILED: the CRC-32 of '123456789' is the standard check value 0xCBF43926"
+  },
+  {
+   "desc": "chunk inserted after IDAT position (wrong offset)",
+   "old": "png.begin() + 8 + 12 + 13, chunk.begin()",
+   "new": "png.begin() + 8 + 12 + 13 + 1, chunk.begin()",
+   "status": "killed",
+   "by": "FAILED: a PNG is tagged and still a well-formed chunk sequence"
+  },
+  {
+   "desc": "gAMA value 45454",
+   "old": "PutBe32(gama, 45455);",
+   "new": "PutBe32(gama, 45454);",
+   "status": "killed",
+   "by": "FAILED: gAMA holds 45455 (0x0000B18F)"
+  },
+  {
+   "desc": "cHRM green y",
+   "old": "64000u, 33000u, 30000u, 60000u",
+   "new": "64000u, 33000u, 30000u, 60001u",
+   "status": "killed",
+   "by": "FAILED: cHRM holds the sRGB white point and primaries"
+  },
+  {
+   "desc": "rendering intent ignored",
+   "old": "std::vector<std::uint8_t> srgb = {static_cast<std::uint8_t>(renderingIntent)}",
+   "new": "std::vector<std::uint8_t> srgb = {0}",
+   "status": "killed",
+   "by": "FAILED: the rendering intent 1 is written to the sRGB chunk"
+  },
+  {
+   "desc": "intent 4 accepted",
+   "old": "if (renderingIntent < 0 || renderingIntent > 3) return false;",
+   "new": "if (renderingIntent < 0 || renderingIntent > 4) return false;",
+   "status": "killed",
+   "by": "FAILED: a rendering intent of -1 or 4 is refused and the file is unchanged"
+  },
+  {
+   "desc": "negative intent accepted",
+   "old": "if (renderingIntent < 0 || renderingIntent > 3) return false;",
+   "new": "if (renderingIntent > 3) return false;",
+   "status": "killed",
+   "by": "FAILED: a rendering intent of -1 or 4 is refused and the file is unchanged"
+  },
+  {
+   "desc": "chunk order: sRGB written first",
+   "old": "return PngInsertChunk(png, \"sRGB\", srgb) && PngInsertChunk(png, \"cHRM\", chrm) && PngInsertChunk(png, \"gAMA\", gama);",
+   "new": "return PngInsertChunk(png, \"gAMA\", gama) && PngInsertChunk(png, \"cHRM\", chrm) && PngInsertChunk(png, \"sRGB\", srgb);",
+   "status": "killed",
+   "by": "FAILED: the chunks read IHDR, gAMA, cHRM, sRGB, IDAT, IEND"
+  },
+  {
+   "desc": "Exif colour space 2",
+   "old": "be16(0xA001); be16(3); PutBe32(p, 1); be16(1); be16(0);",
+   "new": "be16(0xA001); be16(3); PutBe32(p, 1); be16(2); be16(0);",
+   "status": "killed",
+   "by": "FAILED: the Exif directory holds ColorSpace (0xA001, SHORT, 1) = 1 (sRGB)"
+  },
+  {
+   "desc": "Exif pointer offset 25",
+   "old": "be16(0x8769); be16(4); PutBe32(p, 1); PutBe32(p, 26);",
+   "new": "be16(0x8769); be16(4); PutBe32(p, 1); PutBe32(p, 25);",
+   "status": "killed",
+   "by": "FAILED: the Exif directory holds ColorSpace (0xA001, SHORT, 1) = 1 (sRGB)"
+  },
+  {
+   "desc": "Exif little endian marker",
+   "old": "{'E', 'x', 'i', 'f', 0, 0, 'M', 'M', 0, 42, 0, 0, 0, 8}",
+   "new": "{'E', 'x', 'i', 'f', 0, 0, 'I', 'I', 0, 42, 0, 0, 0, 8}",
+   "status": "killed",
+   "by": "FAILED: the APP1 payload starts 'Exif' 0 0 and a big-endian TIFF header with the first directory at 8"
+  },
+  {
+   "desc": "APP1 length excludes itself",
+   "old": "static_cast<std::uint8_t>((payload.size() + 2) >> 8), static_cast<std::uint8_t>((payload.size() + 2) & 255)};",
+   "new": "static_cast<std::uint8_t>((payload.size() + 1) >> 8), static_cast<std::uint8_t>((payload.size() + 1) & 255)};",
+   "status": "killed",
+   "by": "FAILED: the segments read SOI, APP0, APP1, DQT, then the scan"
+  },
+  {
+   "desc": "APP1 placed before JFIF",
+   "old": "if (jpeg[3] == 0xE0) {",
+   "new": "if (false) {",
+   "status": "killed",
+   "by": "FAILED: the segments read SOI, APP0, APP1, DQT, then the scan"
+  },
+  {
+   "desc": "PNG signature not checked",
+   "old": "std::memcmp(png.data(), sig, 8) != 0 ||",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a long buffer with an IHDR-like head but no PNG signature, and one with an FF D8-like head but no SOI, are refus"
+  },
+  {
+   "desc": "IHDR not checked",
+   "old": "|| std::memcmp(png.data() + 12, \"IHDR\", 4) != 0",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a JPEG, an empty file, a truncated file and a file without a leading IHDR are refused and unchanged"
+  },
+  {
+   "desc": "JPEG SOI not checked",
+   "old": "jpeg[0] != 0xFF || jpeg[1] != 0xD8 ||",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a long buffer with an IHDR-like head but no PNG signature, and one with an FF D8-like head but no SOI, are refus"
+  }
+ ]
+}

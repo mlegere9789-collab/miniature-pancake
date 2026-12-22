@@ -1,0 +1,260 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_sq26_bl.h:118-121"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h"
+ ],
+ "commit": "7efa2146272498fcff31787b520741c06fe0b294",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces": {
+   "seconds": 0.02,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  if (!cullBackFaces) return true;",
+   "mutated": "  if (cullBackFaces) return true;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  if (!cullBackFaces) return true;",
+   "mutated": "  if (!cullBackFaces) return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: with culling off every face is painted",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) < 0.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz / (ez - f.pz) > 0.0;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a face seen edge-on is not painted",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face at z = 2 is painted from z = 3 and not from z = 1",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h :: dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 64.1,
+  "per_mutant_wall": 10.7,
+  "per_mutant_worker_mean": 10.7,
+  "build_mean": 10.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!cullBackFaces) return true;",
+   "mutated": "  if (cullBackFaces) return true;",
+   "build_seconds": 10.3,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "test_seconds": 0.03,
+   "seconds": 10.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 119,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  if (!cullBackFaces) return true;",
+   "mutated": "  if (!cullBackFaces) return false;",
+   "build_seconds": 10.71,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with culling off every face is painted",
+   "test_seconds": 0.02,
+   "seconds": 10.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) < 0.0;",
+   "build_seconds": 10.19,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "test_seconds": 0.02,
+   "seconds": 10.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz / (ez - f.pz) > 0.0;",
+   "build_seconds": 10.14,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a face seen edge-on is not painted",
+   "test_seconds": 0.04,
+   "seconds": 10.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 1.0;",
+   "build_seconds": 11.07,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face at z = 2 is painted from z = 3 and not from z = 1",
+   "test_seconds": 0.02,
+   "seconds": 11.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+   "line": 120,
+   "function": "dino8::kernel::outscape::PaintableFromViewpoint(dino8::kernel::outscape::PaintFace const&, double, double, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "mutated": "  return {};",
+   "build_seconds": 11.11,
+   "killed_by": "extra::Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a +z face is painted from above and not from below",
+   "test_seconds": 0.03,
+   "seconds": 11.18
+  }
+ ]
+}

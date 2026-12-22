@@ -1,0 +1,93 @@
+{
+ "row": "D8-GH-HONEYBEE-5346",
+ "tests": "Sq26OutscapeFalseColourMapsValuesToLegendSegments",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 12,
+ "own_killed": 12,
+ "results": [
+  {
+   "desc": "log scale uses ln of ratio base 2",
+   "old": "t = (std::log10(value) - std::log10(s.minValue)) / (std::log10(s.maxValue) - std::log10(s.minValue));",
+   "new": "t = (std::log2(value) - std::log10(s.minValue)) / (std::log10(s.maxValue) - std::log10(s.minValue));",
+   "status": "killed",
+   "by": "FAILED: on the log axis 5, 15, 150 are segments 0, 1, 2; values at or below the minimum, zero and negative are 0; 1e6 is"
+  },
+  {
+   "desc": "non-positive log value goes to the last segment",
+   "old": "if (!(value > 0.0)) return 0;",
+   "new": "if (!(value > 0.0)) return s.segments - 1;",
+   "status": "killed",
+   "by": "FAILED: on the log axis 5, 15, 150 are segments 0, 1, 2; values at or below the minimum, zero and negative are 0; 1e6 is"
+  },
+  {
+   "desc": "legend end uses linear on log axis",
+   "old": "s.logScale ? s.minValue * std::pow(s.maxValue / s.minValue, f) : s.minValue",
+   "new": "s.logScale ? s.minValue + (s.maxValue - s.minValue) * f : s.minValue",
+   "status": "killed",
+   "by": "FAILED: the legend is 0, 20, ..., 100 on the linear axis and 1, 10, 100, 1000 on the log axis"
+  },
+  {
+   "desc": "palette hue range 270",
+   "old": "return HlsToRgb({240.0 * (1.0 - f), 0.5, 1.0});",
+   "new": "return HlsToRgb({270.0 * (1.0 - f), 0.5, 1.0});",
+   "status": "killed",
+   "by": "FAILED: the spectrum palette of 5 segments is blue, cyan, green, yellow, red"
+  },
+  {
+   "desc": "palette reversed",
+   "old": "return HlsToRgb({240.0 * (1.0 - f), 0.5, 1.0});",
+   "new": "return HlsToRgb({240.0 * f, 0.5, 1.0});",
+   "status": "killed",
+   "by": "FAILED: the spectrum palette of 5 segments is blue, cyan, green, yellow, red"
+  },
+  {
+   "desc": "grey palette inverted",
+   "old": "if (s.palette == FalseColourSettings::Palette::Grey) return {f, f, f};",
+   "new": "if (s.palette == FalseColourSettings::Palette::Grey) return {1 - f, 1 - f, 1 - f};",
+   "status": "killed",
+   "by": "FAILED: the grey palette of 5 segments is 0, 1/4, 1/2, 3/4, 1"
+  },
+  {
+   "desc": "contour compares only to the right",
+   "old": "        if (y + 1 < height && seg[i + width] != seg[i]) edge = true;\n",
+   "new": "\n",
+   "status": "killed",
+   "by": "FAILED: a boundary between two rows whitens the upper row only (the pixel below is the neighbour, the lower row has none"
+  },
+  {
+   "desc": "contour compares only below",
+   "old": "        if (x + 1 < width && seg[i + 1] != seg[i]) edge = true;\n",
+   "new": "\n",
+   "status": "killed",
+   "by": "FAILED: with contours a pixel whose right neighbour is in another segment is white; the last column keeps its colour"
+  },
+  {
+   "desc": "NaN pixel white",
+   "old": "else if (seg[i] < 0) out[i] = {0.0, 0.0, 0.0};",
+   "new": "else if (seg[i] < 0) out[i] = {1.0, 1.0, 1.0};",
+   "status": "killed",
+   "by": "FAILED: a NaN pixel is black"
+  },
+  {
+   "desc": "log scale accepted with min 0",
+   "old": "return !s.logScale || s.minValue > 0.0;",
+   "new": "return true;",
+   "status": "killed",
+   "by": "FAILED: a log scale with a minimum of 0 is refused"
+  },
+  {
+   "desc": "segment index limit k <= segments",
+   "old": "return k < s.segments ? static_cast<int>(k) : s.segments - 1;",
+   "new": "return k <= s.segments ? static_cast<int>(k) : s.segments - 1;",
+   "status": "killed",
+   "by": "FAILED: below the range is the first segment, the maximum and above it the last"
+  },
+  {
+   "desc": "max equal to min accepted",
+   "old": "!(s.maxValue > s.minValue)",
+   "new": "!(s.maxValue >= s.minValue)",
+   "status": "killed",
+   "by": "FAILED: a maximum equal to the minimum is refused"
+  }
+ ]
+}

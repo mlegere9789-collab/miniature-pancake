@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-CENSUS-2073",
+ "tests": "Sq26OutscapeUvVertexSelectionPicksAndBoxSelects",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+ "own_mutants": 9,
+ "own_killed": 9,
+ "results": [
+  {
+   "desc": "radius exclusive",
+   "old": "if (d <= radius && d < bestD) {",
+   "new": "if (d < radius && d < bestD) {",
+   "status": "killed",
+   "by": "FAILED: the radius is inclusive"
+  },
+  {
+   "desc": "last of equal vertices",
+   "old": "if (d <= radius && d < bestD) {",
+   "new": "if (d <= radius && d <= bestD) {",
+   "status": "killed",
+   "by": "FAILED: the first of two equally near vertices is picked"
+  },
+  {
+   "desc": "farthest picked",
+   "old": "if (d <= radius && d < bestD) {",
+   "new": "if (d <= radius && d > bestD - 1e300 && (best < 0 || d > bestD)) {",
+   "status": "killed",
+   "by": "FAILED: the nearer vertex wins by the Euclidean distance (1.273 beats 1.3 although its coordinates add up to 1.8)"
+  },
+  {
+   "desc": "box corners must be ordered",
+   "old": "const double lu = std::min(u0, u1), hu = std::max(u0, u1), lv = std::min(v0, v1), hv = std::max(v0, v1);",
+   "new": "const double lu = u0, hu = u1, lv = v0, hv = v1;",
+   "status": "killed",
+   "by": "FAILED: the box (0, 0)-(1, 0) takes vertices 0 and 1, edges included, whichever order the corners come in"
+  },
+  {
+   "desc": "box excludes the edges",
+   "old": "if (pts[i].u >= lu && pts[i].u <= hu && pts[i].v >= lv && pts[i].v <= hv)",
+   "new": "if (pts[i].u > lu && pts[i].u < hu && pts[i].v > lv && pts[i].v < hv)",
+   "status": "killed",
+   "by": "FAILED: the box (0, 0)-(1, 0) takes vertices 0 and 1, edges included, whichever order the corners come in"
+  },
+  {
+   "desc": "box ignores v",
+   "old": "&& pts[i].v >= lv && pts[i].v <= hv)",
+   "new": ")",
+   "status": "killed",
+   "by": "FAILED: the box (0, 0)-(1, 0) takes vertices 0 and 1, edges included, whichever order the corners come in"
+  },
+  {
+   "desc": "box returns reversed",
+   "old": "hit.push_back(static_cast<int>(i));",
+   "new": "hit.insert(hit.begin(), static_cast<int>(i));",
+   "status": "killed",
+   "by": "FAILED: the box (0, 0)-(1, 0) takes vertices 0 and 1, edges included, whichever order the corners come in"
+  },
+  {
+   "desc": "pick distance manhattan",
+   "old": "const double d = std::hypot(pts[i].u - u, pts[i].v - v);",
+   "new": "const double d = std::fabs(pts[i].u - u) + std::fabs(pts[i].v - v);",
+   "status": "killed",
+   "by": "FAILED: the distance is Euclidean: (0.85, 0.15) is 0.212 from vertex 1, in range of 0.25 and out of range of 0.2"
+  },
+  {
+   "desc": "radius ignored",
+   "old": "if (d <= radius && d < bestD) {",
+   "new": "if (d < bestD) {",
+   "status": "killed",
+   "by": "FAILED: a pick at (0.9, 0.1) is vertex 1 with radius 0.2 and nothing with 0.1"
+  }
+ ]
+}

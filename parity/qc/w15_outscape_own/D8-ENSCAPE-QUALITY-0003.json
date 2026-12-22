@@ -1,0 +1,86 @@
+{
+ "row": "D8-ENSCAPE-QUALITY-0003",
+ "tests": "Sq26OutscapeImageSizeComesFromPresetsOrTypedPixels",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
+ "own_mutants": 11,
+ "own_killed": 11,
+ "results": [
+  {
+   "desc": "UHD 4K preset 4096 wide",
+   "old": "{\"UHD 4K\", 3840, 2160}",
+   "new": "{\"UHD 4K\", 4096, 2160}",
+   "status": "killed",
+   "by": "FAILED: every preset has the standard pixel size"
+  },
+  {
+   "desc": "HD preset 1366 x 768",
+   "old": "{\"HD\", 1280, 720}",
+   "new": "{\"HD\", 1366, 768}",
+   "status": "killed",
+   "by": "FAILED: every preset has the standard pixel size"
+  },
+  {
+   "desc": "preset lookup case-sensitive",
+   "old": "const std::string want = lower(name);",
+   "new": "const std::string want = name;",
+   "status": "killed",
+   "by": "FAILED: every preset has the standard pixel size"
+  },
+  {
+   "desc": "x separator only lower case",
+   "old": "(text.at(i) == 'x' || text.at(i) == 'X' || text.at(i) == '*')",
+   "new": "(text.at(i) == 'x' || text.at(i) == '*')",
+   "status": "killed",
+   "by": "FAILED: typed sizes with x, X, * or the multiplication sign and blanks are accepted"
+  },
+  {
+   "desc": "multiplication sign not accepted",
+   "old": "else if (i + 1 < text.size() && static_cast<unsigned char>(text.at(i)) == 0xC3 && static_cast<unsigned char>(text.at(i + 1)) == 0x97) i += 2;",
+   "new": "else if (false) i += 2;",
+   "status": "killed",
+   "by": "FAILED: typed sizes with x, X, * or the multiplication sign and blanks are accepted"
+  },
+  {
+   "desc": "limit 16385",
+   "old": "if (n > kMaxImageSide) return false;",
+   "new": "if (n > kMaxImageSide + 1) return false;",
+   "status": "killed",
+   "by": "FAILED: empty, incomplete, zero, oversized, signed, decimal, trailing-text and other malformed sizes are refused and the"
+  },
+  {
+   "desc": "zero accepted",
+   "old": "if (n < 1) return false;",
+   "new": "if (n < 0) return false;",
+   "status": "killed",
+   "by": "FAILED: empty, incomplete, zero, oversized, signed, decimal, trailing-text and other malformed sizes are refused and the"
+  },
+  {
+   "desc": "trailing text accepted",
+   "old": "if (i != text.size()) return false;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: empty, incomplete, zero, oversized, signed, decimal, trailing-text and other malformed sizes are refused and the"
+  },
+  {
+   "desc": "width and height swapped on output",
+   "old": "ImageSize r;\n  skipBlanks();\n  if (!number(&r.width)) return false;",
+   "new": "ImageSize r;\n  skipBlanks();\n  if (!number(&r.height)) return false;",
+   "status": "killed",
+   "by": "FAILED: typed sizes with x, X, * or the multiplication sign and blanks are accepted"
+  },
+  {
+   "desc": "output written for a failed preset lookup is untouched: always true",
+   "old": "  return false;\n}\n// A typed size",
+   "new": "  return true;\n}\n// A typed size",
+   "status": "killed",
+   "by": "FAILED: an unknown name is refused and the output is untouched"
+  },
+  {
+   "desc": "leading blanks not skipped",
+   "old": "ImageSize r;\n  skipBlanks();",
+   "new": "ImageSize r;",
+   "status": "killed",
+   "by": "FAILED: typed sizes with x, X, * or the multiplication sign and blanks are accepted"
+  }
+ ]
+}

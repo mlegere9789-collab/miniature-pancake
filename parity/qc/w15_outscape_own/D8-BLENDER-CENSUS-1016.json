@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-CENSUS-1016",
+ "tests": "Sq26OutscapeSensorWidthAndHeightGiveTheFieldsOfView",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "vertical uses the width",
+   "old": "out->vertical = 2.0 * std::atan(heightMm / (2.0 * focalMm));",
+   "new": "out->vertical = 2.0 * std::atan(widthMm / (2.0 * focalMm));",
+   "status": "killed",
+   "by": "FAILED: the vertical half-angle has the tangent 24 / 36 (67.38 degrees)"
+  },
+  {
+   "desc": "horizontal uses the height",
+   "old": "out->horizontal = 2.0 * std::atan(widthMm / (2.0 * focalMm));",
+   "new": "out->horizontal = 2.0 * std::atan(heightMm / (2.0 * focalMm));",
+   "status": "killed",
+   "by": "FAILED: the horizontal angle is 90 degrees"
+  },
+  {
+   "desc": "diagonal is the sum of sizes",
+   "old": "std::hypot(widthMm, heightMm) / (2.0 * focalMm)",
+   "new": "(widthMm + heightMm) / (2.0 * focalMm)",
+   "status": "killed",
+   "by": "FAILED: the diagonal half-angle has the tangent hypot(36, 24) / 36"
+  },
+  {
+   "desc": "angle without the factor 2 on the focal length",
+   "old": "out->horizontal = 2.0 * std::atan(widthMm / (2.0 * focalMm));",
+   "new": "out->horizontal = 2.0 * std::atan(widthMm / focalMm);",
+   "status": "killed",
+   "by": "FAILED: the horizontal angle is 90 degrees"
+  },
+  {
+   "desc": "zero height accepted",
+   "old": "!(heightMm > 0.0) ||",
+   "new": "false ||",
+   "status": "killed",
+   "by": "FAILED: a size or focal length that is 0, negative, infinite or not a number is refused and the output stays as it was"
+  },
+  {
+   "desc": "zero focal length accepted",
+   "old": "|| !(focalMm > 0.0) ||",
+   "new": "||",
+   "status": "killed",
+   "by": "FAILED: a size or focal length that is 0, negative, infinite or not a number is refused and the output stays as it was"
+  },
+  {
+   "desc": "infinite width accepted",
+   "old": "|| !std::isfinite(widthMm)",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a size or focal length that is 0, negative, infinite or not a number is refused and the output stays as it was"
+  },
+  {
+   "desc": "output written before the refusal check is not tested: width zero accepted",
+   "old": "if (!(widthMm > 0.0) ||",
+   "new": "if (false ||",
+   "status": "killed",
+   "by": "FAILED: a size or focal length that is 0, negative, infinite or not a number is refused and the output stays as it was"
+  }
+ ]
+}

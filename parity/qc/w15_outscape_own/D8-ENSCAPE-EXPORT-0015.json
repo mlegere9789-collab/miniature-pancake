@@ -1,0 +1,107 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0015",
+ "tests": "Sq26OutscapeExportedPngCarriesCameraAndTimeSettings",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
+ "own_mutants": 14,
+ "own_killed": 14,
+ "results": [
+  {
+   "desc": "position precision 3 digits",
+   "old": "os << std::setprecision(9) << v;",
+   "new": "os << std::setprecision(3) << v;",
+   "status": "killed",
+   "by": "FAILED: the seven entries read Camera Position, Camera Target, Camera Roll, Focal Length, Sensor Width, Time of Day, Dat"
+  },
+  {
+   "desc": "date not padded",
+   "old": "\"%04d-%02d-%02d\"",
+   "new": "\"%d-%d-%d\"",
+   "status": "killed",
+   "by": "FAILED: the date is zero padded: 0987-06-05"
+  },
+  {
+   "desc": "entries swapped position/target",
+   "old": "{{\"Camera Position\", num(m.position[0]) + \" \" + num(m.position[1]) + \" \" + num(m.position[2])},",
+   "new": "{{\"Camera Position\", num(m.target[0]) + \" \" + num(m.target[1]) + \" \" + num(m.target[2])},",
+   "status": "killed",
+   "by": "FAILED: the seven entries read Camera Position, Camera Target, Camera Roll, Focal Length, Sensor Width, Time of Day, Dat"
+  },
+  {
+   "desc": "roll in radians label drop",
+   "old": "{\"Camera Roll\", num(m.rollDegrees)},",
+   "new": "{\"Camera Roll\", num(m.rollDegrees * 0.017453292519943295)},",
+   "status": "killed",
+   "by": "FAILED: the seven entries read Camera Position, Camera Target, Camera Roll, Focal Length, Sensor Width, Time of Day, Dat"
+  },
+  {
+   "desc": "time of day minutes",
+   "old": "{\"Time of Day\", num(m.timeOfDayHours)},",
+   "new": "{\"Time of Day\", num(m.timeOfDayHours * 60)},",
+   "status": "killed",
+   "by": "FAILED: the seven entries read Camera Position, Camera Target, Camera Roll, Focal Length, Sensor Width, Time of Day, Dat"
+  },
+  {
+   "desc": "entries written in list order (reversed)",
+   "old": "for (size_t k = entries.size(); k-- > 0;)",
+   "new": "for (size_t k = 0; k < entries.size(); ++k)",
+   "status": "killed",
+   "by": "FAILED: each tEXt chunk holds 'keyword, zero byte, text' in list order with a valid CRC"
+  },
+  {
+   "desc": "keyword 80 characters accepted",
+   "old": "keyword.size() > 79",
+   "new": "keyword.size() > 80",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
+  },
+  {
+   "desc": "empty keyword accepted",
+   "old": "keyword.empty() || keyword.size() > 79",
+   "new": "keyword.size() > 79",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
+  },
+  {
+   "desc": "zero byte in text accepted",
+   "old": "|| text.find('\\0') != std::string::npos) return false;",
+   "new": ") return false;",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
+  },
+  {
+   "desc": "control characters in keyword accepted",
+   "old": "if (!((c >= 32 && c <= 126) || c >= 161)) return false;",
+   "new": "if (false) return false;",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
+  },
+  {
+   "desc": "doubled space accepted",
+   "old": "|| keyword.find(\"  \") != std::string::npos) return false;",
+   "new": ") return false;",
+   "status": "killed",
+   "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
+  },
+  {
+   "desc": "tEXt chunk type typo",
+   "old": "return PngInsertChunk(png, \"tEXt\", d);",
+   "new": "return PngInsertChunk(png, \"tEXT\", d);",
+   "status": "killed",
+   "by": "FAILED: each tEXt chunk holds 'keyword, zero byte, text' in list order with a valid CRC"
+  },
+  {
+   "desc": "keyword may not use 126",
+   "old": "c <= 126",
+   "new": "c <= 125",
+   "status": "killed",
+   "by": "FAILED: a keyword may use the characters 32..126 and 161..255 ('~' and a Latin-1 inverted exclamation mark are fine); 12"
+  },
+  {
+   "desc": "Latin-1 keyword characters refused",
+   "old": "|| c >= 161)",
+   "new": "|| c >= 255)",
+   "status": "killed",
+   "by": "FAILED: a keyword may use the characters 32..126 and 161..255 ('~' and a Latin-1 inverted exclamation mark are fine); 12"
+  }
+ ]
+}

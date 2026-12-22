@@ -1,0 +1,72 @@
+{
+ "row": "D8-SKETCHUP-CENSUS-0325",
+ "tests": "Sq26OutscapeHlsPickerConvertsBothWays",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 9,
+ "own_killed": 9,
+ "results": [
+  {
+   "desc": "saturation limit missing",
+   "old": "const double l = std::min(std::max(in.l, 0.0), 1.0), s = std::min(std::max(in.s, 0.0), 1.0);",
+   "new": "const double l = std::min(std::max(in.l, 0.0), 1.0), s = std::max(in.s, 0.0);",
+   "status": "killed",
+   "by": "FAILED: saturation and lightness are limited to 0..1"
+  },
+  {
+   "desc": "hue does not wrap negative",
+   "old": "const double h = in.h - 360.0 * std::floor(in.h / 360.0);",
+   "new": "const double h = std::fmod(in.h, 360.0);",
+   "status": "killed",
+   "by": "FAILED: hue wraps modulo 360"
+  },
+  {
+   "desc": "chroma from HSV value instead of HLS",
+   "old": "const double c = (1.0 - std::fabs(2.0 * l - 1.0)) * s;",
+   "new": "const double c = l * s;",
+   "status": "killed",
+   "by": "FAILED: hue 0, 60, 120 at l = 0.5, s = 1 are red, yellow, green"
+  },
+  {
+   "desc": "swap sector 2 colours",
+   "old": "case 1: r = x; g = c; break;",
+   "new": "case 1: r = c; g = x; break;",
+   "status": "killed",
+   "by": "FAILED: every colour of a grid of hues, lightnesses and saturations survives the round trip"
+  },
+  {
+   "desc": "sector 4 blue/red",
+   "old": "case 4: r = x; b = c; break;",
+   "new": "case 4: r = c; b = x; break;",
+   "status": "killed",
+   "by": "FAILED: hue 180, 240, 300 are cyan, blue, magenta"
+  },
+  {
+   "desc": "offset uses l - c",
+   "old": "const double m = l - c / 2.0;",
+   "new": "const double m = l - c;",
+   "status": "killed",
+   "by": "FAILED: hue 0, 60, 120 at l = 0.5, s = 1 are red, yellow, green"
+  },
+  {
+   "desc": "RgbToHls saturation divides by (max)",
+   "old": "return {h, l, d / (1.0 - std::fabs(2.0 * l - 1.0))};",
+   "new": "return {h, l, d / hi};",
+   "status": "killed",
+   "by": "FAILED: (0.25, 0.25, 0.75) is (240, 0.5, 0.5)"
+  },
+  {
+   "desc": "green sector offset 2 -> 1",
+   "old": "else if (hi == c.g) h = (c.b - c.r) / d + 2.0;",
+   "new": "else if (hi == c.g) h = (c.b - c.r) / d + 1.0;",
+   "status": "killed",
+   "by": "FAILED: (0, 0.5, 0) is (120, 0.25, 1)"
+  },
+  {
+   "desc": "negative hue not wrapped on the way back",
+   "old": "  h *= 60.0;\n  if (h < 0.0) h += 360.0;\n  return {h, l,",
+   "new": "  h *= 60.0;\n  return {h, l,",
+   "status": "killed",
+   "by": "FAILED: (1, 0, 0.5) is hue 330 (the red sector below the axis wraps up)"
+  }
+ ]
+}

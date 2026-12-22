@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-CENSUS-0839",
+ "tests": "Sq26OutscapeFrameStretchRemapsOutputFrames",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "ratio inverted in the count",
+   "old": "static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5",
+   "new": "static_cast<double>(end - start + 1) * static_cast<double>(oldRange) / static_cast<double>(newRange) + 0.5",
+   "status": "killed",
+   "by": "FAILED: new 2, old 1 doubles 10 frames to 20"
+  },
+  {
+   "desc": "count truncates",
+   "old": "static_cast<double>(oldRange) + 0.5));",
+   "new": "static_cast<double>(oldRange)));",
+   "status": "killed",
+   "by": "FAILED: the count rounds to the nearest, halves up: 6.67 -> 7, 13.33 -> 13, 2.5 -> 3, 1.5 -> 2"
+  },
+  {
+   "desc": "ratio not inverted in the source time",
+   "old": "static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange)",
+   "new": "static_cast<double>(outFrame - start) * static_cast<double>(newRange) / static_cast<double>(oldRange)",
+   "status": "killed",
+   "by": "FAILED: output frames 1, 2, 3, 20 show 1, 1.5, 2, 10.5"
+  },
+  {
+   "desc": "source time offset from 0",
+   "old": "return static_cast<double>(start) + static_cast<double>(outFrame - start)",
+   "new": "return static_cast<double>(outFrame - start)",
+   "status": "killed",
+   "by": "FAILED: ratio 1: every output frame shows its own time"
+  },
+  {
+   "desc": "count does not include the end frame",
+   "old": "static_cast<double>(end - start + 1)",
+   "new": "static_cast<double>(end - start)",
+   "status": "killed",
+   "by": "FAILED: ratio 1 keeps the frame count"
+  },
+  {
+   "desc": "zero old range accepted for the count",
+   "old": "if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "new": "if (newRange < 1 || end < start) return 0;",
+   "status": "killed",
+   "by": "FAILED: an old or new range of 0 or below gives 0 frames"
+  },
+  {
+   "desc": "end before start accepted",
+   "old": "if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "new": "if (oldRange < 1 || newRange < 1) return 0;",
+   "status": "killed",
+   "by": "FAILED: an end before the start gives 0 frames; a single frame stays one"
+  },
+  {
+   "desc": "refused source time is 0",
+   "old": "if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "new": "if (oldRange < 1 || newRange < 1) return 0.0;",
+   "status": "killed",
+   "by": "FAILED: the source time of a refused ratio is the start"
+  }
+ ]
+}
