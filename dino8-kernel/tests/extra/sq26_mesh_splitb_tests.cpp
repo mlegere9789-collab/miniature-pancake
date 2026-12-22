@@ -506,8 +506,9 @@ D8_EXTRA_TEST(Sq26MeshOpeningInputsAreCheckedBeforeAnyFaceIsOpened) {
                 "offset widths 0, -0.1, NaN, infinity, 0.5 and 0.6 are refused on the unit square, 0.49 is accepted");
   const FaceMesh two = Grid(2, 1);
   d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.1, 0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {}, true); }) && !Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.2}, true); }) &&
-                    !Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, nan}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.7}, true); }),
-                "two faces take one or two widths (0 or 3 are refused) and a bad second width is refused as well");
+                    !Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, nan}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.7}, true); }) &&
+                    Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.0}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, -0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, INFINITY}, true); }),
+                "two faces take one or two widths (0 or 3 are refused) and a bad second width (NaN, 0.7, 0, -0.1, infinity) is refused as well");
   FaceMesh flat;
   flat.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0)};
   flat.faces = {{0, 1, 2}};
@@ -630,7 +631,9 @@ D8_EXTRA_TEST(Sq26MeshHexagonalCellFramesStayInsideTheirCellAndNeverOverlap) {
     const double a0 = s3 / 2 - 0.8;
     const double a1 = s3 / 2 - 0.1;
     d8test::Check(Near(Shoelace(f, f.faces[6]), 2 * s3 * a0 * a0, 1e-11) && Near(Shoelace(f, f.faces[7 + 6]), 2 * s3 * a1 * a1, 1e-11), "per-cell offsets: the wide centre frame (apothem 0.066) and the thin neighbour frames keep their own sizes");
-    d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, s3 / 2}, true); }), "an offset equal to the apothem on one hexagon is refused");
+    d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, s3 / 2}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, -0.1}, true); }) &&
+                      Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0}, true); }) && !Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.8}, true); }),
+                  "an offset equal to the apothem, negative or zero on one hexagon is refused, 0.8 (just inside the apothem 0.866) is accepted");
   }
 }
 }  // namespace
