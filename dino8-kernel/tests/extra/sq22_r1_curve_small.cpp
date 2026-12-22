@@ -43,6 +43,12 @@ D8_EXTRA_TEST(Sq22R1ArcBlendExistsAtEveryScaleWithTheScaledClosedFormJointRadius
     const Vector3d t0 = blend.TangentAt(blend.Domain().min), t1 = blend.TangentAt(blend.Domain().max);
     d8test::Check((t0 - Vector3d(1, 0, 0)).Length() < 1e-9 && (t1 - Vector3d(1, 0, 0)).Length() < 1e-9, "the scaled blend keeps both end tangents");
     d8test::Check(std::fabs(blend.LengthToTolerance(1e-9 * (1.0 + s)) - 2.0 * arc_len * s) < 1e-7 * (1.0 + s), "the scaled blend is two arcs of radius 2.5 s and sweep atan2(0.8, 0.6)");
+    // Shape of the result: one degree 2 rational curve in 3-space on the parameter range 0..2 with the joint at 1; the weights of the two arcs are cos(sweep / 2) = sqrt((1 + 0.6) / 2) = sqrt(0.8)
+    // (the sweep of each arc has the cosine 0.6) and 1 at the three points on the curve.
+    const double w_arc = std::sqrt(0.8);
+    d8test::Check(blend.Degree() == 2 && blend.IsRational() && blend.raw().Dimension() == 3 && blend.Domain().min == 0.0 && blend.Domain().max == 2.0, "the blend is a degree 2 rational curve in 3-space over the parameters 0 to 2");
+    d8test::Check(std::fabs(blend.WeightAt(0) - 1.0) < 1e-15 && std::fabs(blend.WeightAt(1) - w_arc) < 1e-12 && std::fabs(blend.WeightAt(2) - 1.0) < 1e-15 && std::fabs(blend.WeightAt(3) - w_arc) < 1e-12 && std::fabs(blend.WeightAt(4) - 1.0) < 1e-15,
+                  "the weights are 1, sqrt(0.8), 1, sqrt(0.8), 1 (the cosine of half the sweep of each arc)");
   }
 }
 
@@ -71,17 +77,18 @@ D8_EXTRA_TEST(Sq22R1PlaceHoleAcceptsADirectionJustOffTheFacePlaneAndRefusesOneIn
 // two middle legs are each |q1 - q0| / 2 = d as well. The unit vectors are rounded to doubles before the blend is made, so the reference takes the rounded numbers as its input.
 D8_EXTRA_TEST(Sq22R1ArcBlendLegsAreEqualToTheClosedFormForNearlyParallelTangents) {
   using dino8::kernel::ArcBlend;
+  for (double scale : {0.05, 1.0, 30.0})
   for (double theta : {3e-2, 1e-3, 1e-4, 1e-5, 3e-6}) {
     const double cx = std::cos(theta), sx = std::sin(theta);
     const Vector3d t0(1, 0, 0), t1(cx, sx, 0);
-    const Point3d p0 = Pt(0, 0, 0), p1 = Pt(6, 1, 0);
+    const Point3d p0 = Pt(0, 0, 0), p1 = Pt(6 * scale, 1 * scale, 0);
     NurbsCurve blend;
     d8test::Check(ArcBlend(p0, t0, p1, t1, blend) == Result::Ok && blend.ControlPointCount() == 5, "the blend between nearly parallel tangents exists");
     if (blend.ControlPointCount() != 5) continue;
     const long double len1 = std::sqrt(static_cast<long double>(cx) * cx + static_cast<long double>(sx) * sx);
     const long double u1x = cx / len1, u1y = sx / len1;
     const long double a = (1.0L - u1x) * (1.0L - u1x) + u1y * u1y;                // |t0 - t1|^2
-    const long double vt = 6.0L * (1.0L + u1x) + 1.0L * u1y, vv = 37.0L;           // v = (6, 1, 0), t = t0 + t1
+    const long double vt = scale * (6.0L * (1.0L + u1x) + 1.0L * u1y), vv = 37.0L * scale * scale;  // v = scale (6, 1, 0), t = t0 + t1
     const long double d = vv / (vt + std::sqrt(vt * vt + a * vv));
     const auto leg = [&](int i, int j) { return static_cast<long double>(blend.ControlPointAt(i).DistanceTo(blend.ControlPointAt(j))); };
     const long double rel0 = std::fabs(leg(0, 1) - d) / d, rel3 = std::fabs(leg(3, 4) - d) / d, rel1 = std::fabs(leg(1, 2) - d) / d, rel2 = std::fabs(leg(2, 3) - d) / d;
