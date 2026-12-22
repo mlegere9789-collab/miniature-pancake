@@ -29,13 +29,14 @@ constexpr double kPi = 3.14159265358979323846;
 // 12 clockwise circle of radius 1 at a far place, P = (100 + cos t, 200 - sin t, 300); closed
 // 13 nearly planar P = (cos t, sin t, 1e-7 sin 2t), t in [0, 2 pi]; closed
 // 14 one point (1,2,3), t in [0, 1]; open
+// 15 a small nearly planar closed curve P = (1e-3 cos t, 1e-3 sin t, 1e-7 sin 2t), t in [0, 2 pi]: it leaves its plane by 1e-4 of its own size; closed
 struct Host {
   std::vector<std::string> ops;
   bool fail_pointat = false;
   std::string Op(long long id, const std::string& op, const std::vector<double>& in, std::vector<double>& out) {
     out.clear();
     ops.push_back(op);
-    if (id < 1 || id > 14 || id == 5) return "the entity is not a curve";
+    if (id < 1 || id > 15 || id == 5) return "the entity is not a curve";
     double t0 = 0, t1 = 2 * kPi;
     bool closed = true;
     switch (id) {
@@ -77,6 +78,7 @@ struct Host {
       case 12: out = {100 + std::cos(t), 200 - std::sin(t), 300}; break;
       case 13: out = {std::cos(t), std::sin(t), 1e-7 * std::sin(2 * t)}; break;
       case 14: out = {1, 2, 3}; break;
+      case 15: out = {1e-3 * std::cos(t), 1e-3 * std::sin(t), 1e-7 * std::sin(2 * t)}; break;
       default: break;
     }
     return "";
@@ -148,7 +150,7 @@ D8_EXTRA_TEST(Sq23ScriptLisp0415GetSecondDeriv) {
 // Clauses: the area of a closed planar curve as a real: circle of radius 2 gives 4 pi, the tilted ellipse 3 x 2 gives 6 pi (the area is measured in the plane of
 // the curve, not projected on the XY plane), the square of side 2 gives 4, the circle of radius 1.5 in a vertical plane gives 2.25 pi, a curve far from the origin
 // (clockwise) gives its positive area pi, the orientation does not matter; an open curve (a line, a helix, a half circle, a parabola) gives nil, a closed curve that is not
-// planar (the saddle) gives nil, an entity that is not a curve gives nil, a host that cannot give points gives nil; an argument that is not an entity and a wrong
+// planar (the saddle, and a tiny curve that leaves its plane by 1e-4 of its own size) gives nil, an entity that is not a curve gives nil, a host that cannot give points gives nil; an argument that is not an entity and a wrong
 // argument count are refused.
 // Oracle: the area formulas pi r^2, pi a b and a x b of plane geometry, evaluated in the test; relative tolerance 1e-6 for the sampled curved shapes, 1e-9 for the
 // square whose corners are sample points.
@@ -169,6 +171,7 @@ D8_EXTRA_TEST(Sq23ScriptLisp0403GetArea) {
   ExpectNil(in, row, "(vlax-curve-getArea 10)");
   ExpectNil(in, row, "(vlax-curve-getArea 14)");
   ExpectNil(in, row, "(vlax-curve-getArea 9)");
+  ExpectNil(in, row, "(vlax-curve-getArea 15)");   // a small closed curve that leaves its plane by 1e-4 of its size encloses no area, whatever its size
   ExpectNil(in, row, "(vlax-curve-getArea 5)");
   ExpectNil(in, row, "(vlax-curve-getArea 99)");
   ExpectT(in, row, "(= (type (vlax-curve-getArea 2)) 'REAL)");
