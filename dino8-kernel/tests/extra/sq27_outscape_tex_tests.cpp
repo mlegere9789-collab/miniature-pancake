@@ -117,6 +117,7 @@ D8_EXTRA_TEST(Sq27OutscapeTurbulencePatternSumsAbsoluteNoiseOctaves) {
   Chk(Near(os::TurbulenceValue(Fs(1, 2, 0.5, 0), 3.14, 42, 7), kPerlinRef, 1e-14) && Near(os::TurbulenceValue(Fs(1, 2, 0.0, 6), 3.14, 42, 7), kPerlinRef, 1e-14) && Near(os::TurbulenceValue(Fs(1, 2, -1.0, 6), 3.14, 42, 7), kPerlinRef, 1e-14), "octaves below 1 count as 1 and gain 0 or below leaves the first octave");
   Chk(Near(os::TurbulenceValue(Fs(1, 2, 1.0, 5), 3.14, 42, 7), 0.2716571503104007, 1e-12) && Near(os::TurbulenceValue(Fs(1, 2, 4.0, 5), 3.14, 42, 7), 0.2716571503104007, 1e-12), "gain above 1 counts as 1");
   Chk(Near(os::TurbulenceValue(Fs(1, 0.2, 0.5, 5), 3.14, 42, 7), kPerlinRef, 1e-14) && Near(os::TurbulenceValue(Fs(1, 0.0, 0.5, 5), 0.25, 0.75, 0.5), 0.16791534423828125, 1e-14), "lacunarity below 1 counts as 1");
+  Chk(Near(os::TurbulenceValue(Fs(1, std::nan(""), 0.5, 5), 3.14, 42, 7), os::TurbulenceValue(Fs(1, 2, 0.5, 5), 3.14, 42, 7), 1e-14) && Near(os::TurbulenceValue(Fs(1, 2, std::nan(""), 5), 3.14, 42, 7), os::TurbulenceValue(Fs(1, 2, 0.5, 5), 3.14, 42, 7), 1e-14), "a lacunarity or gain that is not a number counts as 2 or 0.5");
   Chk(Near(os::TurbulenceValue(Fs(std::nan(""), 2, 0.5, 5), 3.14, 42, 7), os::TurbulenceValue(Fs(1, 2, 0.5, 5), 3.14, 42, 7), 1e-14) && !Near(os::TurbulenceValue(Fs(1, 2, 0.5, 5), 3.14, 42, 7), os::TurbulenceValue(Fs(1, 2, 0.5, 4), 3.14, 42, 7), 1e-5), "a scale that is not a number counts as 1; negative control: another octave count changes T");
 }
 
@@ -191,6 +192,11 @@ D8_EXTRA_TEST(Sq27OutscapeWavesPatternGivesSineBandsAndRings) {
   os::WavesSettings nod = wr; nod.distortion = 0.0;
   os::WavesSettings nod1 = nod; nod1.octaves = 6;
   Chk(!Near(os::WavesValue(wr1, 0.25, 0.75, 0.5), os::WavesValue(wr, 0.25, 0.75, 0.5), 1e-4) && Near(os::WavesValue(nod, 0.25, 0.75, 0.5), os::WavesValue(nod1, 0.25, 0.75, 0.5), 1e-14), "the octave count changes the distorted value and not the undistorted one");
+  os::WavesSettings d05 = wr; d05.scale = 1.0; d05.distortion = 0.5;
+  os::WavesSettings d10 = d05; d10.distortion = 1.0;
+  Chk(Near(os::WavesValue(d05, 0.37, -4.21, 1.66), 0.8708342145368164, 1e-9) && Near(os::WavesValue(d05, 1.5, 0.75, -0.4), 0.049302349573493665, 1e-9) && Near(os::WavesValue(d10, 0.37, -4.21, 1.66), 0.7394153896204261, 1e-9) && Near(os::WavesValue(d10, 1.5, 0.75, -0.4), 0.019182640536068996, 1e-9), "distortion 0.5 and 1 (scale 1, frequency 0.9, phase 0.1, 3 octaves) equal the independent port");
+  os::WavesSettings nanScale = d05; nanScale.scale = std::nan("");
+  Chk(Near(os::WavesValue(nanScale, 0.37, -4.21, 1.66), 0.8708342145368164, 1e-9), "a scale that is not a number counts as 1");
   Chk(!Near(os::WavesValue(nod, 0.25, 0.75, 0.5), os::WavesValue(wr, 0.25, 0.75, 0.5), 1e-3), "negative control: distortion changes the value");
   os::WavesSettings wb0 = wb; wb0.shape = os::WaveShape::Rings;
   Chk(!Near(os::WavesValue(wb, 0.37, -4.21, 1.66), os::WavesValue(wb0, 0.37, -4.21, 1.66), 1e-3), "negative control: rings and bands of the same settings differ");

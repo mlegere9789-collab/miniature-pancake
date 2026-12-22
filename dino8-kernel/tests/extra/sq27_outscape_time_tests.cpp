@@ -96,6 +96,7 @@ D8_EXTRA_TEST(Sq27OutscapeEeveeShutterFractionSetsTheStreakLength) {
   for (int i = 0; i < 20; ++i)
     if ((i < 8 || i > 13) && got[static_cast<size_t>(i)] != 0.0) outside = false;
   Chk(outside, "the smear touches only the pixels from the first left edge to the last right edge");
+  Chk(LineIs(os::ShutterBlurLine(3, 2, 3, 0, 0.5, P::Center, 2), {0, 0, 1}) && LineIs(os::ShutterBlurLine(4, 1.5, 1, 0, 0.0, P::Center, 3), {0, 0.5, 0.5, 0}), "a bar reaching the end of the line, and one covering two pixels by halves, are drawn without leaving the line");
   Chk(LineIs(os::ShutterBlurLine(3, -1, 2, 0, 0.5, P::Center, 2), {1, 0, 0}) && os::ShutterBlurLine(0, 10, 2, 8, 0.5, P::Center, 4).empty() && os::ShutterBlurLine(-4, 10, 2, 8, 0.5, P::Center, 4).empty(), "a bar leaving the line loses its outside part; a width of 0 or below gives an empty line");
   const std::vector<double> wide = os::ShutterBlurLine(20, 10, 2, 8, 1.0, P::Center, 4);
   int nz = 0, nzNarrow = 0;
@@ -120,6 +121,8 @@ D8_EXTRA_TEST(Sq27OutscapeSceneRotationUnitShowsAndReadsAngles) {
   Chk(os::ParseAngle("90 deg", AngleUnit::Radians, &r) && Near(r, kPi / 2, 1e-12) && os::ParseAngle("45DEG", AngleUnit::Radians, &r) && Near(r, kPi / 4, 1e-12) && os::ParseAngle("  45 Degrees ", AngleUnit::Radians, &r) && Near(r, kPi / 4, 1e-12) && os::ParseAngle("45\xC2\xB0", AngleUnit::Radians, &r) && Near(r, kPi / 4, 1e-12) && os::ParseAngle("180 \xC2\xB0", AngleUnit::Radians, &r) && Near(r, kPi, 1e-12), "degree suffixes win over a radian scene (deg, DEG, Degrees, degree sign)");
   Chk(os::ParseAngle("1.5707963267948966 rad", AngleUnit::Degrees, &r) && Near(r, kPi / 2, 1e-15) && os::ParseAngle("1.5707963267948966rad", AngleUnit::Degrees, &r) && Near(r, kPi / 2, 1e-15) && os::ParseAngle("2 Radians", AngleUnit::Degrees, &r) && Near(r, 2.0, 1e-15) && os::ParseAngle("2 RAD", AngleUnit::Degrees, &r) && Near(r, 2.0, 1e-15), "radian suffixes win over a degree scene");
   Chk(os::ParseAngle("-30 degrees", AngleUnit::Radians, &r) && Near(r, -kPi / 6, 1e-12) && os::ParseAngle("+2.5 Radians", AngleUnit::Degrees, &r) && Near(r, 2.5, 1e-12) && os::ParseAngle(".5", AngleUnit::Radians, &r) && Near(r, 0.5, 1e-15) && os::ParseAngle("5.", AngleUnit::Radians, &r) && Near(r, 5.0, 1e-15) && os::ParseAngle("0", AngleUnit::Degrees, &r) && r == 0.0, "signs and a leading or trailing point are accepted");
+  Chk(os::ParseAngle("\t 45 \t deg \t", AngleUnit::Radians, &r) && Near(r, kPi / 4, 1e-12) && os::ParseAngle("90\t", AngleUnit::Degrees, &r) && Near(r, kPi / 2, 1e-12) && os::ParseAngle("\t90", AngleUnit::Degrees, &r) && Near(r, kPi / 2, 1e-12) && os::ParseAngle("1\trad", AngleUnit::Degrees, &r) && Near(r, 1.0, 1e-15) && os::ParseAngle("  1   rad  ", AngleUnit::Degrees, &r) && Near(r, 1.0, 1e-15), "tabs and blanks are skipped around the text, between the number and the suffix");
+  Chk(!os::ParseAngle("\t", AngleUnit::Degrees, &r) && !os::ParseAngle("45 \t x", AngleUnit::Degrees, &r) && !os::ParseAngle("4 5", AngleUnit::Degrees, &r), "a text of tabs only, and a number split by a blank, are refused");
   const char* bad[] = {"", "   ", "abc", "1e3", "1.2.3", "90 degs", "--5", "-", ".", "90 deg x", "nan", "inf", "-inf", "90 d", "deg", "9 0", "90 rad deg"};
   bool refused = true;
   std::string first;
@@ -171,8 +174,8 @@ D8_EXTRA_TEST(Sq27OutscapeMotionBlurSwitchAppliesToClipsOnly) {
   Chk(!none.blurCamera && !none.blurAssets, "the default request blurs nothing");
   Chk(Near(os::CameraPanSmearPixels(30, 1.0 / 30.0, 90, 1000), 8.72686779075879, 1e-9) && Near(os::CameraPanSmearPixels(-30, 1.0 / 30.0, 90, 1000), 8.72686779075879, 1e-9) && Near(os::CameraPanSmearPixels(90, 0.5, 60, 1000), 717.4389352143008, 1e-9), "the smear of a pan follows 2 f tan(angle / 2): 8.72687 px and 717.439 px");
   Chk(os::CameraPanSmearPixels(0, 0.5, 90, 1000) == 0.0 && Near(os::CameraPanSmearPixels(179, 1, 90, 1000), 114588.65012931012, 1e-4), "a rate of 0 gives 0 and a sweep of 179 degrees is allowed");
-  const double small = os::CameraPanSmearPixels(1, 0.01, 90, 1000);
-  Chk(Near(small, 500.0 * 0.01 * kPi / 180.0, 1e-6) && Near(os::CameraPanSmearPixels(2, 0.01, 90, 1000), 2.0 * small, 1e-6), "for small angles the smear is f times the angle in radians and doubles with the rate");
+  const double tiny = os::CameraPanSmearPixels(1, 0.01, 90, 1000);
+  Chk(Near(tiny, 500.0 * 0.01 * kPi / 180.0, 1e-6) && Near(os::CameraPanSmearPixels(2, 0.01, 90, 1000), 2.0 * tiny, 1e-6), "for small angles the smear is f times the angle in radians and doubles with the rate");
   Chk(os::CameraPanSmearPixels(180, 1, 90, 1000) == 0.0 && os::CameraPanSmearPixels(200, 1, 90, 1000) == 0.0 && os::CameraPanSmearPixels(30, 0, 90, 1000) == 0.0 && os::CameraPanSmearPixels(30, -1, 90, 1000) == 0.0 && os::CameraPanSmearPixels(30, 1.0 / 30, 90, 0) == 0.0 && os::CameraPanSmearPixels(30, 1.0 / 30, 0, 1000) == 0.0 && os::CameraPanSmearPixels(30, 1.0 / 30, 180, 1000) == 0.0 && os::CameraPanSmearPixels(30, 1.0 / 30, std::nan(""), 1000) == 0.0 && os::CameraPanSmearPixels(30, 1.0 / 30, 90, -5) == 0.0, "a sweep of 180 degrees or more, a shutter, width or field of view that is not positive, a field of view of 180 degrees give 0");
   Chk(os::CameraPanSmearPixels(30, 1.0 / 30, 60, 1000) > os::CameraPanSmearPixels(30, 1.0 / 30, 90, 1000), "negative control: a narrower field of view smears more pixels for the same turn");
 }

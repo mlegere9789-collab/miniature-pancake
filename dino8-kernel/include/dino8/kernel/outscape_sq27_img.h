@@ -20,20 +20,15 @@ enum class ExtensionMode { Repeat, Extend, Clip, Mirror };
 inline long long ExtendIndex(ExtensionMode mode, long long i, long long n) {
   if (n <= 0) return -1;
   if (i >= 0 && i < n) return i;
-  switch (mode) {
-    case ExtensionMode::Repeat: {
-      const long long r = i % n;
-      return r < 0 ? r + n : r;
-    }
-    case ExtensionMode::Extend: return i < 0 ? 0 : n - 1;
-    case ExtensionMode::Clip: return -1;
-    case ExtensionMode::Mirror: {
-      long long r = i % (2 * n);
-      if (r < 0) r += 2 * n;
-      return r < n ? r : 2 * n - 1 - r;
-    }
+  if (mode == ExtensionMode::Repeat) {
+    const long long r = i % n;
+    return r < 0 ? r + n : r;
   }
-  return -1;
+  if (mode == ExtensionMode::Extend) return std::min(std::max(i, 0LL), n - 1);
+  if (mode == ExtensionMode::Clip) return -1;
+  long long r = i % (2 * n);  // Mirror
+  if (r < 0) r += 2 * n;
+  return r < n ? r : 2 * n - 1 - r;
 }
 
 struct Rgba4 { double r = 0.0, g = 0.0, b = 0.0, a = 1.0; };
@@ -54,16 +49,18 @@ inline Rgba4 SampleExtended(const std::vector<Rgba4>& image, int w, int h, doubl
   const double fx0 = std::floor(x), fy0 = std::floor(y);
   const long long i = static_cast<long long>(fx0), j = static_cast<long long>(fy0);
   const double fx = x - fx0, fy = y - fy0;
-  const double wgt[4] = {(1.0 - fx) * (1.0 - fy), fx * (1.0 - fy), (1.0 - fx) * fy, fx * fy};
-  const Rgba4 t[4] = {texel(i, j), texel(i + 1, j), texel(i, j + 1), texel(i + 1, j + 1)};
   double a = 0.0, r = 0.0, g = 0.0, b = 0.0;
-  for (int k = 0; k < 4; ++k) {
-    const double wa = wgt[k] * t[k].a;
+  auto add = [&](double weight, const Rgba4& t) {
+    const double wa = weight * t.a;
     a += wa;
-    r += wa * t[k].r;
-    g += wa * t[k].g;
-    b += wa * t[k].b;
-  }
+    r += wa * t.r;
+    g += wa * t.g;
+    b += wa * t.b;
+  };
+  add((1.0 - fx) * (1.0 - fy), texel(i, j));
+  add(fx * (1.0 - fy), texel(i + 1, j));
+  add((1.0 - fx) * fy, texel(i, j + 1));
+  add(fx * fy, texel(i + 1, j + 1));
   if (a <= 0.0) return {0.0, 0.0, 0.0, 0.0};
   return {r / a, g / a, b / a, a};
 }

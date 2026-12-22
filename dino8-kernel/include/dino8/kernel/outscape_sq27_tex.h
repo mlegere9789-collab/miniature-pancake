@@ -27,12 +27,12 @@ inline double FractalSum(const FractalSettings& s, double x, double y, double z,
   const double gain = std::min(std::max(FractalFiniteOr(s.gain, 0.5), 0.0), 1.0);
   const double lac = std::max(FractalFiniteOr(s.lacunarity, 2.0), 1.0);
   const double sc = FractalFiniteOr(s.scale, 1.0);
-  double sum = 0.0, weight = 0.0, amp = 1.0, f = sc;
+  double sum = 0.0, weight = 0.0, f = sc;
   for (int k = 0; k < n; ++k) {
+    const double amp = std::pow(gain, k);
     const double v = ImprovedNoise(x * f, y * f, z * f);
     sum += amp * (absolute ? std::fabs(v) : v);
     weight += amp;
-    amp *= gain;
     f *= lac;
   }
   return sum / weight;

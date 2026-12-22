@@ -19,7 +19,7 @@ namespace dino8::kernel::outscape {
 // (in frames): Start [t, t + f], Center [t - f/2, t + f/2], End [t - f, t].
 enum class ShutterPosition { Start, Center, End };
 struct ShutterWindow { double open = 0.0, close = 0.0; };
-inline double ShutterFractionClean(double fraction) { return std::isnan(fraction) || fraction < 0.0 ? 0.0 : fraction; }
+inline double ShutterFractionClean(double fraction) { return std::isnan(fraction) ? 0.0 : std::max(fraction, 0.0); }
 inline ShutterWindow ComputeShutterWindow(double frame, double fraction, ShutterPosition pos) {
   const double f = ShutterFractionClean(fraction);
   switch (pos) {
@@ -49,8 +49,8 @@ inline std::vector<double> ShutterBlurLine(int width, double x0, double objectWi
   for (double t : times) {
     const double left = x0 + velocity * t, right = left + objectWidth;
     for (int i = 0; i < width; ++i) {
-      const double cover = std::min(right, i + 1.0) - std::max(left, static_cast<double>(i));
-      if (cover > 0.0) line[static_cast<size_t>(i)] += cover / static_cast<double>(times.size());
+      const double cover = std::max(std::min(right, i + 1.0) - std::max(left, static_cast<double>(i)), 0.0);
+      line.at(static_cast<size_t>(i)) += cover / static_cast<double>(times.size());
     }
   }
   return line;
@@ -100,22 +100,23 @@ inline std::string AngleText(double radians, AngleUnit unit, int decimals) {
 }
 inline bool ParseAngle(const std::string& text, AngleUnit sceneUnit, double* radians) {
   const double kPi = 3.14159265358979323846;
-  size_t b = 0, e = text.size();
-  while (b < e && (text[b] == ' ' || text[b] == '\t')) ++b;
-  while (e > b && (text[e - 1] == ' ' || text[e - 1] == '\t')) --e;
+  const size_t b = text.find_first_not_of(" \t");
+  if (b == std::string::npos) return false;
+  const size_t e = text.find_last_not_of(" \t") + 1;
   size_t i = b;
-  if (i < e && (text[i] == '+' || text[i] == '-')) ++i;
+  if (text[i] == '+' || text[i] == '-') ++i;
   size_t digits = 0, points = 0;
-  const size_t numStart = i;
   while (i < e && ((text[i] >= '0' && text[i] <= '9') || text[i] == '.')) {
     if (text[i] == '.') ++points; else ++digits;
     ++i;
   }
   if (digits == 0 || points > 1) return false;
-  const double value = std::strtod(text.substr(b, i - b).c_str(), nullptr);
-  (void)numStart;
-  while (i < e && (text[i] == ' ' || text[i] == '\t')) ++i;
-  std::string suffix = text.substr(i, e - i);
+  const std::string number = text.substr(b, i - b);
+  char* endp = nullptr;
+  const double value = std::strtod(number.c_str(), &endp);
+  if (*endp != '\0') return false;
+  const size_t s0 = text.find_first_not_of(" \t", i);
+  std::string suffix = s0 >= e ? std::string() : text.substr(s0, e - s0);
   for (char& c : suffix) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   AngleUnit unit = sceneUnit;
   if (suffix.empty()) {
