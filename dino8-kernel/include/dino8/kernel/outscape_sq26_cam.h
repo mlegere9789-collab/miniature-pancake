@@ -89,23 +89,24 @@ inline ClipPlanes ClipPlanesForBox(const double* p, const double* dir, const dou
 struct LargestImage { bool ok = false; int width = 0, height = 0; double megapixels = 0.0; };
 inline LargestImage LargestImageForMemory(double budgetBytes, double bytesPerPixel, double aspect, int maxSide = 16384) {
   LargestImage out;
-  if (!(budgetBytes > 0.0) || !(bytesPerPixel > 0.0) || !(aspect > 0.0) || !std::isfinite(budgetBytes) || !std::isfinite(bytesPerPixel) || !std::isfinite(aspect)) return out;
+  if (!(bytesPerPixel > 0.0) || !(aspect > 0.0) || !std::isfinite(budgetBytes) || !std::isfinite(bytesPerPixel) || !std::isfinite(aspect)) return out;
   auto heightFor = [&](long long w) { return std::max<long long>(1, static_cast<long long>(std::floor(static_cast<double>(w) / aspect + 0.5))); };
   auto fits = [&](long long w) {
     const long long h = heightFor(w);
     return h <= maxSide && static_cast<double>(w) * static_cast<double>(h) * bytesPerPixel <= budgetBytes;
   };
-  if (!fits(1)) return out;
-  long long lo = 1, hi = maxSide;
-  while (lo < hi) {
-    const long long mid = (lo + hi + 1) / 2;
-    if (fits(mid)) lo = mid;
-    else hi = mid - 1;
+  out.ok = fits(1);  // a budget that is 0, negative or too small for one pixel (and a side limit below 1) fits nothing
+  if (out.ok) {
+    long long lo = 1, hi = maxSide;
+    while (lo < hi) {
+      const long long mid = (lo + hi + 1) / 2;
+      if (fits(mid)) lo = mid;
+      else hi = mid - 1;
+    }
+    out.width = static_cast<int>(lo);
+    out.height = static_cast<int>(heightFor(lo));
+    out.megapixels = static_cast<double>(out.width) * out.height / 1e6;
   }
-  out.ok = true;
-  out.width = static_cast<int>(lo);
-  out.height = static_cast<int>(heightFor(lo));
-  out.megapixels = static_cast<double>(out.width) * out.height / 1e6;
   return out;
 }
 // The line shown before an export: "Largest image: W x H pixels (M.M megapixels)", or "Largest image: none fits" when ok is false; megapixels with one decimal.
