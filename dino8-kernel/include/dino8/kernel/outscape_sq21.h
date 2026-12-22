@@ -517,4 +517,37 @@ inline PoleShadow SunShadowOfPole(const Pt3& base, double height, double azimuth
   return r;
 }
 
+// ---- Photometric files: opening size in metres and rotation of the pattern ---------------------------------------------------
+struct OpeningMetres {
+  double width = 0.0, length = 0.0, height = 0.0;
+};
+// The luminous opening of a photometric file in metres. The file states its length unit (type 1 feet, type 2 metres) and gives the opening in that unit; a foot is
+// 0.3048 m exactly. A profile that did not parse, or a unit type other than 1 or 2, gives NaN. The candela values are not lengths and are not touched.
+inline OpeningMetres IesOpeningMetres(const IesProfile& p) {
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {nan, nan, nan};
+  const double f = p.unitsType == 1 ? 0.3048 : 1.0;
+  return {p.width * f, p.length * f, p.height * f};
+}
+// The candela of the luminaire turned by `rotationDeg` about its own vertical axis (counter-clockwise seen from below, the direction in which the horizontal angle of a type C
+// table grows): the pattern that was at horizontal angle h is at h + rotation, so the candela now seen at h is the table value at h - rotation.
+inline double IesCandelaRotated(const IesProfile& p, double vDeg, double hDeg, double rotationDeg) { return p.CandelaAt(vDeg, hDeg - rotationDeg); }
+
+// ---- Aerial perspective (distance haze, also in clear air) ---------------------------------------------------------------------
+// The radiance of a surface seen through `distance` metres of air of extinction `sigma` (1/m): the surface radiance weakened by the transmittance exp(-sigma d) plus the
+// colour of the air (the sky colour) in the part that is lost, surface t + air (1 - t). Distance 0 shows the surface, a great distance the air colour. Negative distance
+// counts as 0.
+inline Rgb3 FoggedRadiance(const Rgb3& surface, const Rgb3& air, double sigma, double distance) {
+  const double t = std::exp(-sigma * std::max(distance, 0.0));
+  return {surface.r * t + air.r * (1.0 - t), surface.g * t + air.g * (1.0 - t), surface.b * t + air.b * (1.0 - t)};
+}
+// Clear air has an extinction too, from its meteorological visibility V (the distance at which a black target keeps 2 percent contrast, Koschmieder): sigma = ln(50) / V.
+inline double ClearAirExtinction(double visibilityMetres) { return std::log(50.0) / visibilityMetres; }
+// The brightness of the halo of fog around the sun direction: looking at an angle theta from the sun through a lit path of `pathLength` metres the radiance is
+// sigma_s HG(g, cos theta) E (1 - exp(-sigma_t L)) / sigma_t (single scattering, the sun's own loss in the fog ignored); 0 for a fog that does not scatter.
+inline double FogHaloRadiance(const FogMedium& fog, double sunIlluminance, double pathLength, double angleFromSunDeg) {
+  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;
+  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;
+}
+
 }  // namespace dino8::kernel::outscape
