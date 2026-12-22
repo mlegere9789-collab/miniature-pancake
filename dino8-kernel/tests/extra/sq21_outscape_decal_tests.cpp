@@ -137,6 +137,22 @@ D8_EXTRA_TEST(Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox) {
   shallow.centre = {0.0, -0.95, 0.5};  // |y + 0.95| <= 0.05: y in [-1, -0.9], so cos phi >= 0.9
   Chk(os::DecalProject(shallow, {std::sin(25.0 * kPiT / 180.0), -std::cos(25.0 * kPiT / 180.0), 0.5}).inside && !os::DecalProject(shallow, {std::sin(26.0 * kPiT / 180.0), -std::cos(26.0 * kPiT / 180.0), 0.5}).inside,
       "a depth of 0.1 covers up to 25.84 degrees only");
+  // the closed box: a surface point exactly on a side face is covered (the point (0.5, -sqrt(3)/2, 0.5) is on the unit cylinder, x = width/2 for a 1 wide decal), a hair beyond it is not
+  os::DecalFrame narrow = f;
+  narrow.width = 1.0;
+  narrow.depth = 2.0;
+  narrow.centre = {0.0, -0.5, 0.5};
+  Chk(os::DecalProject(narrow, {0.5, -0.8660254037844386, 0.5}).inside && Near(os::DecalProject(narrow, {0.5, -0.8660254037844386, 0.5}).u, 1.0, 1e-12) && !os::DecalProject(narrow, {0.5 + 1e-9, -0.8660254037844386, 0.5}).inside && os::DecalProject(narrow, {-0.5, -0.8660254037844386, 0.5}).inside && !os::DecalProject(narrow, {-0.5 - 1e-9, -0.8660254037844386, 0.5}).inside,
+      "a 1 wide decal covers the cylinder points with |x| <= 0.5 including the face itself (u = 1 there)");
+  // a box of unusable size or a point that is not finite covers nothing of the surface
+  for (double bad : {0.0, -1.0, kNaN, kInf}) {
+    os::DecalFrame b1 = f, b2 = f, b3 = f;
+    b1.width = bad;
+    b2.height = bad;
+    b3.depth = bad;
+    Chk(!os::DecalProject(b1, {0.0, -1.0, 0.5}).inside && !os::DecalProject(b2, {0.0, -1.0, 0.5}).inside && !os::DecalProject(b3, {0.0, -1.0, 0.5}).inside, "a decal box with an unusable size (" + S(bad) + ") covers nothing");
+  }
+  Chk(!os::DecalProject(f, {kNaN, -1.0, 0.5}).inside && !os::DecalProject(f, {0.0, kNaN, 0.5}).inside && !os::DecalProject(f, {0.0, -1.0, kInf}).inside, "a surface point that is not finite is not covered");
 }
 
 // ---- D8-ENSCAPE-DECAL-0004 -------------------------------------------------------------------------------------------------
