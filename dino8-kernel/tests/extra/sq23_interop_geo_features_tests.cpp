@@ -282,6 +282,27 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonExport500) {
         "geojson: a clockwise square is written in reverse order, so counter-clockwise, and closed with its first position");
 }
 
+D8_EXTRA_TEST(Sq23InteropGeoJsonStringEscapes) {
+  using d8test::Check;
+  // RFC 8259 section 7: quotation mark, reverse solidus and the control characters U+0000 to U+001F must be escaped; the short forms \" \\ \n \r \t are the
+  // ones to use for those five, \u00XX for the others. Anything else (DEL, UTF-8) is written as it is.
+  DrawingGis geo;
+  geo.kind = GisKind::Geographic;
+  GeoFeature pt;
+  pt.kind = GeoFeature::Kind::Point;
+  pt.parts = {{{1, 2, 0}}};
+  pt.properties.push_back({"k\"", GeoValue::String(std::string("q\"b\\") + "\n\r\t" + std::string("\x01\x1f\x7f") + "\xC3\xA9")});
+  std::string out;
+  Check(FeaturesToGeoJson({pt}, geo, GeoJsonOptions(), out), "geojson escapes: the feature is written");
+  const std::string want = std::string("\"properties\":{\"k\\\"\":") + R"JSON("q\"b\\\n\r\t\u0001\u001f)JSON" + "\x7f\xC3\xA9\"}";
+  Check(out.find(want) != std::string::npos, "geojson escapes: the key and value use \\\" \\\\ \\n \\r \\t and \\u0001 \\u001f, DEL and UTF-8 are copied");
+  sq8i::Json j;
+  Check(sq8i::JsonParser(out).Parse(j) && j.Get("features")->At(0).Get("properties")->obj[0].first == "k\"", "geojson escapes: the text is valid JSON and the key reads back");
+  // The NUL byte is a control character too.
+  pt.properties = {{"k", GeoValue::String(std::string("a\0b", 3))}};
+  Check(FeaturesToGeoJson({pt}, geo, GeoJsonOptions(), out) && out.find("\"a\\u0000b\"") != std::string::npos, "geojson escapes: a NUL byte is written as \\u0000");
+}
+
 D8_EXTRA_TEST(Sq23InteropGeoJsonExportRefusals) {
   using d8test::Check;
   DrawingGis geo;
@@ -292,26 +313,26 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonExportRefusals) {
   GeoFeature ok_poly;
   ok_poly.kind = GeoFeature::Kind::Polygon;
   ok_poly.parts = {{{0, 0, 0}, {1, 0, 0}, {1, 1, 0}}};
-  struct Case { const char* what; GeoFeature f; };
+  struct Case { const char* what; GeoFeature f; const char* kw; };
   std::vector<Case> cases;
-  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::Number(std::nan(""))}}; cases.push_back({"a NaN attribute", f}); }
-  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::Number(INFINITY)}}; cases.push_back({"an infinite attribute", f}); }
-  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::String("x")}, {"a", GeoValue::Number(1)}}; cases.push_back({"a duplicate key", f}); }
-  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}}}; cases.push_back({"a ring with 2 vertices", f}); }
-  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}, {2, 0, 0}}}; cases.push_back({"a ring with no area", f}); }
-  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}, {0, 0, 0}}}; cases.push_back({"a ring that closes after 2 distinct vertices", f}); }
-  { GeoFeature f = ok_poly; f.parts.clear(); cases.push_back({"a polygon without rings", f}); }
-  { GeoFeature f; f.kind = GeoFeature::Kind::LineString; f.parts = {{{0, 0, 0}}}; cases.push_back({"a line with 1 position", f}); }
-  { GeoFeature f = ok_pt; f.parts = {{{0, 0, 0}, {1, 1, 0}}}; cases.push_back({"a point with 2 positions", f}); }
-  { GeoFeature f = ok_pt; f.parts.clear(); cases.push_back({"a point without geometry", f}); }
-  { GeoFeature f = ok_pt; f.parts = {{{std::nan(""), 0, 0}}}; cases.push_back({"a NaN model position", f}); }
-  { GeoFeature f = ok_pt; f.parts = {{{0, 95, 0}}}; cases.push_back({"a latitude of 95 degrees", f}); }
+  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::Number(std::nan(""))}}; cases.push_back({"a NaN attribute", f, "not finite"}); }
+  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::Number(INFINITY)}}; cases.push_back({"an infinite attribute", f, "not finite"}); }
+  { GeoFeature f = ok_pt; f.properties = {{"a", GeoValue::String("x")}, {"a", GeoValue::Number(1)}}; cases.push_back({"a duplicate key", f, "twice"}); }
+  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}}}; cases.push_back({"a ring with 2 vertices", f, "at least 3"}); }
+  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}, {2, 0, 0}}}; cases.push_back({"a ring with no area", f, "no area"}); }
+  { GeoFeature f = ok_poly; f.parts = {{{0, 0, 0}, {1, 0, 0}, {0, 0, 0}}}; cases.push_back({"a ring that closes after 2 distinct vertices", f, "at least 3"}); }
+  { GeoFeature f = ok_poly; f.parts.clear(); cases.push_back({"a polygon without rings", f, "no geometry"}); }
+  { GeoFeature f; f.kind = GeoFeature::Kind::LineString; f.parts = {{{0, 0, 0}}}; cases.push_back({"a line with 1 position", f, "at least 2"}); }
+  { GeoFeature f = ok_pt; f.parts = {{{0, 0, 0}, {1, 1, 0}}}; cases.push_back({"a point with 2 positions", f, "exactly one"}); }
+  { GeoFeature f = ok_pt; f.parts.clear(); cases.push_back({"a point without geometry", f, "no geometry"}); }
+  { GeoFeature f = ok_pt; f.parts = {{{std::nan(""), 0, 0}}}; cases.push_back({"a NaN model position", f, "not finite"}); }
+  { GeoFeature f = ok_pt; f.parts = {{{0, 95, 0}}}; cases.push_back({"a latitude of 95 degrees", f, "latitude"}); }
   for (const Case& c : cases) {
     std::string out = "keep", err;
     const bool failed = !FeaturesToGeoJson({ok_pt, ok_pt, c.f}, geo, GeoJsonOptions(), out, &err);
-    Check(failed && out == "keep" && err.find("feature 2") != std::string::npos, (std::string("geojson refusal: ") + c.what + " is refused, names feature 2 and leaves the output alone").c_str());
+    Check(failed && out == "keep" && err.find("feature 2") != std::string::npos && err.find(c.kw) != std::string::npos, (std::string("geojson refusal: ") + c.what + " is refused, names feature 2, says \"" + c.kw + "\" and leaves the output alone").c_str());
     std::string kml = "keep", err2;
-    Check(!FeaturesToKml({ok_pt, ok_pt, c.f}, geo, kml, &err2) && kml == "keep" && err2.find("feature 2") != std::string::npos, (std::string("kml refusal: ") + c.what + " is refused too").c_str());
+    Check(!FeaturesToKml({ok_pt, ok_pt, c.f}, geo, kml, &err2) && kml == "keep" && err2.find("feature 2") != std::string::npos && err2.find(c.kw) != std::string::npos, (std::string("kml refusal: ") + c.what + " is refused too").c_str());
   }
   std::string out;
   Check(FeaturesToGeoJson({ok_pt, ok_pt, ok_poly}, geo, GeoJsonOptions(), out), "geojson refusal: control: the good features are written");
@@ -501,6 +522,9 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
   Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[181,1]},\"properties\":{}}", geo, f) == false &&
             GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[180,1]},\"properties\":{}}", geo, f) && f.size() == 1,
         "import refusal: control: longitude 180 is read, 181 is not");
+  Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[10,90]},\"properties\":{}}", geo, f) && GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-180,-90]},\"properties\":{}}", geo, f) && f.size() == 1 &&
+            !GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[10,-90.0001]},\"properties\":{}}", geo, f) && !GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-180.0001,0]},\"properties\":{}}", geo, f),
+        "import refusal: control: latitude +-90 and longitude -180 are read, just beyond them is not");
   // Projected import against the reference series: a position (lon 10.5, lat 48.2) of a zone-32 drawing is the model point whose placement is the series' (E, N).
   const DrawingGis gis = Zone32Drawing();
   const std::string proj = "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[10.5,48.2,520.0]},\"properties\":{}}]}";

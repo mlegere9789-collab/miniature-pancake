@@ -86,9 +86,7 @@ bool Prepare(const GeoFeature& f, size_t index, const DrawingGis& gis, Prepared&
   const std::string where = "feature " + std::to_string(index) + ": ";
   out.kind = f.kind;
   out.parts.clear();
-  size_t expect_parts = 1;
-  if (f.kind == GeoFeature::Kind::Polygon) expect_parts = f.parts.size();
-  if (f.parts.empty() || f.parts.size() != expect_parts) { error = where + "no geometry"; return false; }
+  if (f.parts.empty()) { error = where + "no geometry"; return false; }
   if (f.kind != GeoFeature::Kind::Polygon && f.parts.size() != 1) { error = where + "a point or a line has exactly one part"; return false; }
   if (f.kind == GeoFeature::Kind::Point && f.parts[0].size() != 1) { error = where + "a point has exactly one position"; return false; }
   if (f.kind == GeoFeature::Kind::LineString && f.parts[0].size() < 2) { error = where + "a line needs at least 2 positions"; return false; }
