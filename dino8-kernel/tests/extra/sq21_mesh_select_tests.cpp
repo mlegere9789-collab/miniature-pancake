@@ -193,6 +193,23 @@ D8_EXTRA_TEST(Sq21MeshSetSharpnessByAngleMarksOnlyEdgesAboveTheAngle) {
   // a cube: all twelve edges sit at exactly 90 degrees
   const Mesh box = QuadBox(0, 0, 0, 1, 1, 1);
   d8test::Check(SharpMeshEdges(box, 89.0).size() == 12 && SharpMeshEdges(box, 91.0).empty(), "a cube: twelve sharp edges at angle 89, none at 91");
+  d8test::Check(SharpMeshEdges(box, 90.0).empty() && ShadeSmoothByAngle(box, 90.0, false, {}).sharp_edges.empty(), "a cube at exactly 90 degrees: an edge exactly at the angle is not sharp");
+  d8test::Check(SharpMeshEdges(box, 0.0).size() == 12, "angle 0 marks every edge that is not flat: the twelve cube edges");
+  d8test::Check(SharpMeshEdges(Fold(0.0, 0.0), 0.0).empty(), "a flat strip has no sharp edge even at angle 0");
+  // an edge shared by three faces (three quads fanned about the line y = 0, z = 0 at 0, 90 and 180 degrees) is never listed
+  Mesh fin;
+  fin.raw().m_V.Append(ON_3fPoint(0, 0, 0));
+  fin.raw().m_V.Append(ON_3fPoint(2, 0, 0));
+  fin.raw().m_V.Append(ON_3fPoint(2, 1, 0));
+  fin.raw().m_V.Append(ON_3fPoint(0, 1, 0));
+  fin.raw().m_V.Append(ON_3fPoint(2, 0, 1));
+  fin.raw().m_V.Append(ON_3fPoint(0, 0, 1));
+  fin.raw().m_V.Append(ON_3fPoint(2, -1, 0));
+  fin.raw().m_V.Append(ON_3fPoint(0, -1, 0));
+  AddQuad(fin, 0, 1, 2, 3);  // the plane z = 0 towards +y
+  AddQuad(fin, 1, 0, 5, 4);  // the plane y = 0 towards +z
+  AddQuad(fin, 0, 1, 6, 7);  // the plane z = 0 towards -y
+  d8test::Check(SharpMeshEdges(fin, 10.0).empty(), "an edge shared by three faces is never marked sharp");
   bool neg = false, nan = false;
   try { (void)SharpMeshEdges(box, -1.0); } catch (const std::invalid_argument&) { neg = true; }
   try { (void)SharpMeshEdges(box, std::nan("")); } catch (const std::invalid_argument&) { nan = true; }

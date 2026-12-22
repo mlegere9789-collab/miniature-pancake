@@ -2,6 +2,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
+#include <limits>
+#include <queue>
 #include <stdexcept>
 
 #include "dino8/kernel/subd.h"
@@ -255,6 +258,109 @@ SmoothLessReport LowerMeshSmoothness(std::vector<SmoothMeshObject>& objects, con
     }
   }
   return report;
+}
+
+double FalloffWeight(Falloff falloff, double distance, double radius) {
+  if (!std::isfinite(distance) || distance < 0.0) throw std::invalid_argument("the distance must be finite and not negative");
+  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument("the radius must be finite and positive");
+  if (distance > radius) return 0.0;
+  const double t = 1.0 - distance / radius;
+  switch (falloff) {
+    case Falloff::Constant: return 1.0;
+    case Falloff::Linear: return t;
+    case Falloff::Smooth: return 3.0 * t * t - 2.0 * t * t * t;
+    case Falloff::Sharp: return t * t;
+    case Falloff::Root: return std::sqrt(t);
+    case Falloff::Sphere: return std::sqrt(std::max(0.0, 2.0 * t - t * t));
+  }
+  return 0.0;
+}
+
+Mesh ProportionalMove(const Mesh& mesh, const std::vector<int>& selected, const Vector3d& offset, double radius, Falloff falloff, bool connected_only) {
+  const int n = mesh.raw().m_V.Count();
+  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument("the radius must be finite and positive");
+  if (!std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z)) throw std::invalid_argument("the offset must be finite");
+  for (int v : selected)
+    if (v < 0 || v >= n) throw std::invalid_argument("a selected vertex does not exist");
+  std::vector<Point3d> p(n);
+  for (int i = 0; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);
+  const double inf = std::numeric_limits<double>::infinity();
+  std::vector<double> dist(n, inf);
+  if (!connected_only) {
+    for (int i = 0; i < n; ++i)
+      for (int s : selected) dist[i] = std::min(dist[i], (p[i] - p[s]).Length());
+  } else {
+    std::vector<std::vector<int>> adj(n);
+    for (int f = 0; f < mesh.raw().m_F.Count(); ++f) {
+      const ON_MeshFace& face = mesh.raw().m_F[f];
+      const int k = face.IsQuad() ? 4 : 3;
+      for (int i = 0; i < k; ++i) {
+        const int a = face.vi[i], b = face.vi[(i + 1) % k];
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+      }
+    }
+    std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<>> queue;
+    for (int s : selected) {
+      dist[s] = 0.0;
+      queue.push({0.0, s});
+    }
+    while (!queue.empty()) {
+      const auto [d, v] = queue.top();
+      queue.pop();
+      if (d > dist[v]) continue;
+      for (int w : adj[v]) {
+        const double nd = d + (p[v] - p[w]).Length();
+        if (nd < dist[w]) {
+          dist[w] = nd;
+          queue.push({nd, w});
+        }
+      }
+    }
+  }
+  Mesh out = mesh;
+  for (int i = 0; i < n; ++i) {
+    if (!std::isfinite(dist[i])) continue;
+    const double w = FalloffWeight(falloff, dist[i], radius);
+    if (w == 0.0) continue;
+    const Point3d q = p[i] + offset * w;
+    out.raw().m_V[i] = ON_3fPoint(static_cast<float>(q.x), static_cast<float>(q.y), static_cast<float>(q.z));
+  }
+  out.raw().m_N.Destroy();
+  out.raw().m_FN.Destroy();
+  return out;
+}
+
+std::vector<ON_Xform> RectangularArray3D(int rows, int columns, int levels, double row_distance, double column_distance, double level_distance) {
+  if (rows < 1 || columns < 1 || levels < 1) throw std::invalid_argument("the array needs at least one row, column and level");
+  if (!std::isfinite(row_distance) || !std::isfinite(column_distance) || !std::isfinite(level_distance)) throw std::invalid_argument("the distances must be finite");
+  std::vector<ON_Xform> out;
+  for (int l = 0; l < levels; ++l)
+    for (int r = 0; r < rows; ++r)
+      for (int c = 0; c < columns; ++c) out.push_back(ON_Xform::TranslationTransformation(ON_3dVector(c * column_distance, r * row_distance, l * level_distance)));
+  return out;
+}
+
+std::vector<ON_Xform> PolarArray3D(int count, double fill_angle, const Point3d& center, const Point3d& axis_point, bool rotate_items, const Point3d& base_point) {
+  if (count < 2) throw std::invalid_argument("a polar array needs at least two copies");
+  if (!std::isfinite(fill_angle) || fill_angle == 0.0 || std::fabs(fill_angle) > 2.0 * kPi + 1e-12) throw std::invalid_argument("the fill angle must be non-zero and at most a full circle");
+  if (!Finite(center) || !Finite(axis_point) || !Finite(base_point)) throw std::invalid_argument("the points must be finite");
+  Vector3d axis = axis_point - center;
+  if (!axis.Unitize()) throw std::invalid_argument("the axis needs two different points");
+  const bool full = std::fabs(fill_angle) >= 2.0 * kPi - 1e-12;
+  const double step = full ? fill_angle / count : fill_angle / (count - 1);
+  std::vector<ON_Xform> out;
+  for (int k = 0; k < count; ++k) {
+    ON_Xform rot;
+    rot.Rotation(k * step, axis, center);
+    if (rotate_items) {
+      out.push_back(rot);
+    } else {
+      const Point3d moved = rot * base_point;
+      out.push_back(ON_Xform::TranslationTransformation(moved - base_point));
+    }
+  }
+  return out;
 }
 
 }  // namespace dino8::kernel

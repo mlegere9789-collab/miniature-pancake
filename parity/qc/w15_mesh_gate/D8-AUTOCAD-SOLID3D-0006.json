@@ -12,13 +12,13 @@
  "files": [
   "dino8-kernel/src/mesh_sq21.cpp"
  ],
- "commit": "d59f1b516ea7e131de8d524f75e14cda1c27a684",
+ "commit": "3e7dd21ca9a2b3fa4a90cd04426eaf4f570f3512",
  "seed": "1",
  "executed_line_count": 56,
  "candidate_mutants": 166,
  "baseline": {
   "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
@@ -27,7 +27,7 @@
    ]
   },
   "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 25,
    "status": "survived",
    "first_fail": null,
@@ -36,8 +36,8 @@
    ]
   },
   "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean": {
-   "seconds": 0.01,
-   "checks_ok": 7,
+   "seconds": 0.02,
+   "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -55,7 +55,7 @@
   },
   "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis": {
    "seconds": 0.01,
-   "checks_ok": 5,
+   "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -64,13 +64,14 @@
   }
  },
  "mutants_tried": 60,
- "killed": 55,
- "survived": 5,
+ "killed": 60,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 14,
- "kill_rate": 0.9167,
- "survivors": [
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 16,
@@ -78,7 +79,10 @@
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
    "operator": "logical",
-   "desc": "&& -> ||"
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -87,37 +91,11 @@
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
    "operator": "logical",
-   "desc": "&& -> ||"
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis"
   },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 52,
-   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
-   "original": "  if (!Finite(base_center) || !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
-   "mutated": "  if (!Finite(base_center) && !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
-   "operator": "logical",
-   "desc": "|| -> &&"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 59,
-   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
-   "original": "  u = u - axis * (u * axis);",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 63,
-   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
-   "original": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (2.0 * std::sin(kPi / n))",
-   "mutated": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (-2.0 * std::sin(kPi / n))",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 2.0"
-  }
- ],
- "kills": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 19,
@@ -211,7 +189,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
+   "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -288230376151711744.00000)",
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas"
   },
   {
@@ -456,6 +434,18 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 52,
+   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
+   "original": "  if (!Finite(base_center) || !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
+   "mutated": "  if (!Finite(base_center) && !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 53,
    "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
    "original": "  Vector3d axis = axis_end - base_center;",
@@ -516,6 +506,18 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 59,
+   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
+   "original": "  u = u - axis * (u * axis);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: a nearly vertical axis: corners lie in the plane perpendicular to the axis, the first one along the world x direction projected into that plane",
+   "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 60,
    "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
    "original": "  u = u / u.Length();",
@@ -525,6 +527,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: leaning pyramid: volume A h / 3 with h = |axis end - base centre| = 6",
    "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 63,
+   "function": "dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)",
+   "original": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (2.0 * std::sin(kPi / n))",
+   "mutated": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (-2.0 * std::sin(kPi / n))",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a hexagon of edge 2 has corner radius 2, its first corner on +x",
+   "killed_by": "extra::Sq21MeshPyramidBaseCanBeSizedByEdgeLength"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -782,8 +796,8 @@
  "compile_failures": [],
  "by_operator": {
   "logical": {
-   "killed": 0,
-   "survived": 3,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "arith": {
@@ -797,8 +811,8 @@
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 12,
-   "survived": 1,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-int": {
@@ -822,8 +836,8 @@
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -834,8 +848,8 @@
  },
  "by_function": {
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::CornerRadius(double, dino8::kernel::PolygonFit, int)": {
@@ -859,23 +873,23 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::MakePyramidMesh(ON_3dPoint const&, ON_3dPoint const&, dino8::kernel::PyramidOptions const&)": {
-   "killed": 32,
-   "survived": 3,
+   "killed": 35,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 432.3,
-  "per_mutant_wall": 7.2,
-  "per_mutant_worker_mean": 7.2,
-  "build_mean": 7.1,
+  "wall_total": 193.1,
+  "per_mutant_wall": 3.2,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.1,
   "test_mean": 0.0,
   "baseline_tests": 0.1,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -885,12 +899,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
-   "build_seconds": 8.54,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 8.72
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "test_seconds": 0.09,
+   "seconds": 3.32
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -900,12 +915,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
-   "build_seconds": 7.38,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 7.48
+   "build_seconds": 3.17,
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "test_seconds": 0.07,
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -915,13 +931,13 @@
    "desc": "/ -> *",
    "original": "  return fit == PolygonFit::Circumscribed ? radius / std::cos(kPi / sides) : radius;",
    "mutated": "  return fit == PolygonFit::Circumscribed ? radius / std::cos(kPi * sides) : radius;",
-   "build_seconds": 7.63,
+   "build_seconds": 3.42,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 54.00000)",
-   "test_seconds": 0.02,
-   "seconds": 7.71
+   "test_seconds": 0.01,
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -931,13 +947,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return fit == PolygonFit::Circumscribed ? radius / std::cos(kPi / sides) : radius;",
    "mutated": "  return {};",
-   "build_seconds": 8.36,
+   "build_seconds": 3.69,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
-   "test_seconds": 0.01,
-   "seconds": 8.41
+   "test_seconds": 0.02,
+   "seconds": 3.78
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -947,13 +963,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_V.Append(ON_3fPoint(static_cast<float>(p.x), static_cast<float>(p.y), static_cast<float>(p.z)));",
    "mutated": "  ;",
-   "build_seconds": 6.24,
+   "build_seconds": 3.18,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 6.27
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -963,13 +979,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return {};",
-   "build_seconds": 5.86,
+   "build_seconds": 3.04,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
    "test_seconds": 0.01,
-   "seconds": 5.9
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -979,13 +995,13 @@
    "desc": "1 -> 2",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return m.raw().m_V.Count() - 2;",
-   "build_seconds": 6.81,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
-   "test_seconds": 0.01,
-   "seconds": 6.89
+   "test_seconds": 0.02,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -995,13 +1011,13 @@
    "desc": "delete statement",
    "original": "  f.vi[0] = a;",
    "mutated": "  ;",
-   "build_seconds": 6.37,
+   "build_seconds": 3.59,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
    "test_seconds": 0.02,
-   "seconds": 6.46
+   "seconds": 3.64
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1011,13 +1027,13 @@
    "desc": "0 -> 1",
    "original": "  f.vi[0] = a;",
    "mutated": "  f.vi[1] = a;",
-   "build_seconds": 6.26,
+   "build_seconds": 3.19,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
-   "test_seconds": 0.03,
-   "seconds": 6.32
+   "test_seconds": 0.02,
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1027,13 +1043,13 @@
    "desc": "delete statement",
    "original": "  f.vi[1] = b;",
    "mutated": "  ;",
-   "build_seconds": 5.47,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
-   "test_seconds": 0.02,
-   "seconds": 5.52
+   "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -288230376151711744.00000)",
+   "test_seconds": 0.01,
+   "seconds": 3.2
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1043,13 +1059,13 @@
    "desc": "1 -> 2",
    "original": "  f.vi[1] = b;",
    "mutated": "  f.vi[2] = b;",
-   "build_seconds": 6.89,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -0.00000)",
    "test_seconds": 0.01,
-   "seconds": 6.98
+   "seconds": 3.09
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1059,13 +1075,13 @@
    "desc": "delete statement",
    "original": "  f.vi[2] = c;",
    "mutated": "  ;",
-   "build_seconds": 7.83,
+   "build_seconds": 3.48,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.02,
-   "seconds": 7.94
+   "seconds": 3.58
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1075,13 +1091,13 @@
    "desc": "2 -> 3",
    "original": "  f.vi[2] = c;",
    "mutated": "  f.vi[3] = c;",
-   "build_seconds": 7.07,
+   "build_seconds": 3.35,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.01,
-   "seconds": 7.12
+   "seconds": 3.46
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1091,13 +1107,13 @@
    "desc": "delete statement",
    "original": "  f.vi[3] = c;",
    "mutated": "  ;",
-   "build_seconds": 6.5,
+   "build_seconds": 3.67,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.02,
-   "seconds": 6.55
+   "seconds": 3.76
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1107,13 +1123,13 @@
    "desc": "3 -> 4",
    "original": "  f.vi[3] = c;",
    "mutated": "  f.vi[4] = c;",
-   "build_seconds": 7.1,
+   "build_seconds": 3.47,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.01,
-   "seconds": 7.18
+   "test_seconds": 0.02,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1123,13 +1139,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_F.Append(f);",
    "mutated": "  ;",
-   "build_seconds": 6.8,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
    "test_seconds": 0.01,
-   "seconds": 6.86
+   "seconds": 3.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1139,13 +1155,13 @@
    "desc": "0 -> 1",
    "original": "  f.vi[0] = a;",
    "mutated": "  f.vi[1] = a;",
-   "build_seconds": 7.57,
+   "build_seconds": 3.63,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.64
+   "test_seconds": 0.04,
+   "seconds": 3.71
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1155,13 +1171,13 @@
    "desc": "delete statement",
    "original": "  f.vi[0] = a;",
    "mutated": "  ;",
-   "build_seconds": 5.69,
+   "build_seconds": 3.02,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.02,
-   "seconds": 5.74
+   "seconds": 3.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1171,13 +1187,13 @@
    "desc": "delete statement",
    "original": "  f.vi[1] = b;",
    "mutated": "  ;",
-   "build_seconds": 6.84,
+   "build_seconds": 3.15,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.04,
-   "seconds": 6.92
+   "test_seconds": 0.03,
+   "seconds": 3.21
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1187,13 +1203,13 @@
    "desc": "1 -> 2",
    "original": "  f.vi[1] = b;",
    "mutated": "  f.vi[2] = b;",
-   "build_seconds": 7.6,
+   "build_seconds": 2.93,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.03,
-   "seconds": 7.65
+   "seconds": 3.04
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1203,13 +1219,13 @@
    "desc": "2 -> 1",
    "original": "  f.vi[2] = c;",
    "mutated": "  f.vi[1] = c;",
-   "build_seconds": 7.88,
+   "build_seconds": 2.52,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.04,
-   "seconds": 8.02
+   "test_seconds": 0.03,
+   "seconds": 2.6
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1219,13 +1235,13 @@
    "desc": "delete statement",
    "original": "  f.vi[2] = c;",
    "mutated": "  ;",
-   "build_seconds": 7.43,
+   "build_seconds": 2.58,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.02,
-   "seconds": 7.47
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1235,13 +1251,13 @@
    "desc": "3 -> 4",
    "original": "  f.vi[3] = d;",
    "mutated": "  f.vi[4] = d;",
-   "build_seconds": 7.66,
+   "build_seconds": 3.16,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.03,
-   "seconds": 7.77
+   "seconds": 3.26
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1251,13 +1267,13 @@
    "desc": "delete statement",
    "original": "  f.vi[3] = d;",
    "mutated": "  ;",
-   "build_seconds": 7.82,
+   "build_seconds": 2.66,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.04,
-   "seconds": 7.9
+   "test_seconds": 0.02,
+   "seconds": 2.7
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1267,13 +1283,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_F.Append(f);",
    "mutated": "  ;",
-   "build_seconds": 7.87,
+   "build_seconds": 3.1,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.95
+   "test_seconds": 0.02,
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1283,13 +1299,13 @@
    "desc": "32 -> 31",
    "original": "  if (n < 3 || n > 32) throw std::invalid_argument(\"a pyramid needs 3 to 32 sides\");",
    "mutated": "  if (n < 3 || n > 31) throw std::invalid_argument(\"a pyramid needs 3 to 32 sides\");",
-   "build_seconds": 6.72,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas threw an uncaught exception instead of completing (a pyramid needs 3 to 32 sides)",
-   "test_seconds": 0.01,
-   "seconds": 6.77
+   "test_seconds": 0.02,
+   "seconds": 3.33
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1299,13 +1315,13 @@
    "desc": "< -> <=",
    "original": "  if (n < 3 || n > 32) throw std::invalid_argument(\"a pyramid needs 3 to 32 sides\");",
    "mutated": "  if (n <= 3 || n > 32) throw std::invalid_argument(\"a pyramid needs 3 to 32 sides\");",
-   "build_seconds": 6.5,
+   "build_seconds": 3.48,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas threw an uncaught exception instead of completing (a pyramid needs 3 to 32 sides)",
    "test_seconds": 0.02,
-   "seconds": 6.58
+   "seconds": 3.57
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1315,13 +1331,13 @@
    "desc": "<= -> >=",
    "original": "  if (!std::isfinite(options.base_size) || options.base_size <= 0.0) throw std::invalid_argument(\"the base size must be finite and positive\");",
    "mutated": "  if (!std::isfinite(options.base_size) || options.base_size >= 0.0) throw std::invalid_argument(\"the base size must be finite and positive\");",
-   "build_seconds": 6.99,
+   "build_seconds": 2.59,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas threw an uncaught exception instead of completing (the base size must be finite and positive)",
-   "test_seconds": 0.02,
-   "seconds": 7.05
+   "test_seconds": 0.01,
+   "seconds": 2.62
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1331,13 +1347,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!std::isfinite(options.top_radius) || options.top_radius < 0.0) throw std::invalid_argument(\"the top radius must be finite and not negative\");",
    "mutated": "  if (!(!std::isfinite(options.top_radius) || options.top_radius < 0.0)) throw std::invalid_argument(\"the top radius must be finite and not negative\");",
-   "build_seconds": 6.46,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas threw an uncaught exception instead of completing (the top radius must be finite and not negative)",
-   "test_seconds": 0.01,
-   "seconds": 6.49
+   "test_seconds": 0.02,
+   "seconds": 3.83
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1347,13 +1363,13 @@
    "desc": "< -> >",
    "original": "  if (!std::isfinite(options.top_radius) || options.top_radius < 0.0) throw std::invalid_argument(\"the top radius must be finite and not negative\");",
    "mutated": "  if (!std::isfinite(options.top_radius) || options.top_radius > 0.0) throw std::invalid_argument(\"the top radius must be finite and not negative\");",
-   "build_seconds": 7.18,
+   "build_seconds": 3.77,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula threw an uncaught exception instead of completing (the top radius must be finite and not negative)",
-   "test_seconds": 0.03,
-   "seconds": 7.28
+   "test_seconds": 0.04,
+   "seconds": 3.87
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1363,12 +1379,13 @@
    "desc": "|| -> &&",
    "original": "  if (!Finite(base_center) || !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
    "mutated": "  if (!Finite(base_center) && !Finite(axis_end)) throw std::invalid_argument(\"the points must be finite\");",
-   "build_seconds": 6.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 6.37
+   "build_seconds": 3.3,
+   "killed_by": "extra::Sq21MeshPyramidRefusesBadSidesSizesAndAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused",
+   "test_seconds": 0.07,
+   "seconds": 3.41
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1378,13 +1395,13 @@
    "desc": "- -> +",
    "original": "  Vector3d axis = axis_end - base_center;",
    "mutated": "  Vector3d axis = axis_end + base_center;",
-   "build_seconds": 8.02,
+   "build_seconds": 3.32,
    "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: leaning pyramid: volume A h / 3 with h = |axis end - base centre| = 6",
    "test_seconds": 0.05,
-   "seconds": 8.1
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1394,13 +1411,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (!(height > 0.0)) throw std::invalid_argument(\"the axis end must differ from the base centre\");",
    "mutated": "  if (!(height > 1.0)) throw std::invalid_argument(\"the axis end must differ from the base centre\");",
-   "build_seconds": 7.21,
+   "build_seconds": 3.66,
    "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean threw an uncaught exception instead of completing (the axis end must differ from the base centre)",
-   "test_seconds": 0.05,
-   "seconds": 7.29
+   "test_seconds": 0.06,
+   "seconds": 3.81
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1410,13 +1427,13 @@
    "desc": "/ -> *",
    "original": "  axis = axis / height;",
    "mutated": "  axis = axis * height;",
-   "build_seconds": 6.66,
+   "build_seconds": 3.58,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 8747.99972)",
-   "test_seconds": 0.01,
-   "seconds": 6.7
+   "test_seconds": 0.02,
+   "seconds": 3.66
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1426,13 +1443,13 @@
    "desc": "delete statement",
    "original": "  axis = axis / height;",
    "mutated": "  ;",
-   "build_seconds": 7.14,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 971.99994)",
    "test_seconds": 0.02,
-   "seconds": 7.2
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1442,13 +1459,13 @@
    "desc": "insert unary minus before 0.99",
    "original": "  Vector3d u = std::fabs(axis.z) > 0.99 ? Vector3d(1, 0, 0) : ON_CrossProduct(Vector3d(0, 0, 1), axis);",
    "mutated": "  Vector3d u = std::fabs(axis.z) > -0.99 ? Vector3d(1, 0, 0) : ON_CrossProduct(Vector3d(0, 0, 1), axis);",
-   "build_seconds": 7.82,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: base corner k sits at angle 2 pi k / n from the direction (world z x axis), counter-clockwise about the axis",
    "test_seconds": 0.05,
-   "seconds": 7.9
+   "seconds": 3.39
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1458,12 +1475,13 @@
    "desc": "delete statement",
    "original": "  u = u - axis * (u * axis);",
    "mutated": "  ;",
-   "build_seconds": 7.9,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 8.05
+   "build_seconds": 3.73,
+   "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a nearly vertical axis: corners lie in the plane perpendicular to the axis, the first one along the world x direction projected into that plane",
+   "test_seconds": 0.05,
+   "seconds": 3.81
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1473,13 +1491,13 @@
    "desc": "/ -> *",
    "original": "  u = u / u.Length();",
    "mutated": "  u = u * u.Length();",
-   "build_seconds": 7.47,
+   "build_seconds": 3.07,
    "killed_by": "extra::Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: leaning pyramid: volume A h / 3 with h = |axis end - base centre| = 6",
    "test_seconds": 0.05,
-   "seconds": 7.63
+   "seconds": 3.16
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1489,12 +1507,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (2.0 * std::sin(kPi / n))",
    "mutated": "  const double base_corner = options.base_by == PyramidBaseBy::EdgeLength ? options.base_size / (-2.0 * std::sin(kPi / n))",
-   "build_seconds": 8.13,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 3.82,
+   "killed_by": "extra::Sq21MeshPyramidBaseCanBeSizedByEdgeLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a hexagon of edge 2 has corner radius 2, its first corner on +x",
    "test_seconds": 0.09,
-   "seconds": 8.27
+   "seconds": 3.93
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1504,13 +1523,13 @@
    "desc": "0 -> 1",
    "original": "  for (int k = 0; k < n; ++k) {",
    "mutated": "  for (int k = 1; k < n; ++k) {",
-   "build_seconds": 7.98,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 54.00000)",
    "test_seconds": 0.01,
-   "seconds": 8.06
+   "seconds": 2.96
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1520,13 +1539,13 @@
    "desc": "< -> <=",
    "original": "  for (int k = 0; k < n; ++k) {",
    "mutated": "  for (int k = 0; k <= n; ++k) {",
-   "build_seconds": 7.57,
+   "build_seconds": 2.89,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.02,
-   "seconds": 7.62
+   "test_seconds": 0.01,
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1536,13 +1555,13 @@
    "desc": "* -> /",
    "original": "    const double a = 2.0 * kPi * k / n;",
    "mutated": "    const double a = 2.0 * kPi / k / n;",
-   "build_seconds": 7.23,
+   "build_seconds": 2.78,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -nan)",
    "test_seconds": 0.02,
-   "seconds": 7.29
+   "seconds": 2.84
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1552,13 +1571,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "    const double a = 2.0 * kPi * k / n;",
    "mutated": "    const double a = -2.0 * kPi * k / n;",
-   "build_seconds": 6.39,
+   "build_seconds": 2.86,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -107.99999)",
    "test_seconds": 0.01,
-   "seconds": 6.42
+   "seconds": 2.9
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1568,13 +1587,13 @@
    "desc": "* -> /",
    "original": "    base[k] = AddVertex(m, base_center + u * (base_corner * std::cos(a)) + v * (base_corner * std::sin(a)));",
    "mutated": "    base[k] = AddVertex(m, base_center + u / (base_corner * std::cos(a)) + v * (base_corner * std::sin(a)));",
-   "build_seconds": 6.62,
+   "build_seconds": 3.17,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 10.00000)",
    "test_seconds": 0.01,
-   "seconds": 6.69
+   "seconds": 3.27
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1584,13 +1603,13 @@
    "desc": "+ -> -",
    "original": "  for (int k = 0; k < n; ++k) AddTriangle(m, base_mid, base[(k + 1) % n], base[k]);",
    "mutated": "  for (int k = 0; k < n; ++k) AddTriangle(m, base_mid, base[(k - 1) % n], base[k]);",
-   "build_seconds": 6.74,
+   "build_seconds": 3.27,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sides 3 inscribed: surface area A + lateral",
    "test_seconds": 0.01,
-   "seconds": 6.78
+   "seconds": 3.31
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1600,13 +1619,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int k = 0; k < n; ++k) AddTriangle(m, base_mid, base[(k + 1) % n], base[k]);",
    "mutated": "  for (int k = 0; k + 1 < n; ++k) AddTriangle(m, base_mid, base[(k + 1) % n], base[k]);",
-   "build_seconds": 7.13,
+   "build_seconds": 3.2,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: sides 3 inscribed: surface area A + lateral",
    "test_seconds": 0.02,
-   "seconds": 7.18
+   "seconds": 3.23
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1616,13 +1635,13 @@
    "desc": "0.0 -> 1.0",
    "original": "  if (options.top_radius > 0.0) {",
    "mutated": "  if (options.top_radius > 1.0) {",
-   "build_seconds": 7.19,
+   "build_seconds": 2.41,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a positive top radius replaces the apex by a flat top: more volume than the pointed pyramid, 14 versus 8 vertices",
-   "test_seconds": 0.04,
-   "seconds": 7.26
+   "test_seconds": 0.02,
+   "seconds": 2.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1632,13 +1651,13 @@
    "desc": "< -> >",
    "original": "    for (int k = 0; k < n; ++k) {",
    "mutated": "    for (int k = 0; k > n; ++k) {",
-   "build_seconds": 6.73,
+   "build_seconds": 2.87,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.03,
-   "seconds": 6.85
+   "seconds": 2.91
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1648,13 +1667,13 @@
    "desc": "0 -> 1",
    "original": "    for (int k = 0; k < n; ++k) {",
    "mutated": "    for (int k = 1; k < n; ++k) {",
-   "build_seconds": 7.56,
+   "build_seconds": 2.31,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.67
+   "test_seconds": 0.04,
+   "seconds": 2.38
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1664,13 +1683,13 @@
    "desc": "* -> /",
    "original": "      const double a = 2.0 * kPi * k / n;",
    "mutated": "      const double a = 2.0 * kPi / k / n;",
-   "build_seconds": 6.54,
+   "build_seconds": 3.06,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 6.62
+   "test_seconds": 0.05,
+   "seconds": 3.12
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1680,13 +1699,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "      const double a = 2.0 * kPi * k / n;",
    "mutated": "      const double a = -2.0 * kPi * k / n;",
-   "build_seconds": 5.22,
+   "build_seconds": 2.9,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 5.29
+   "test_seconds": 0.04,
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1696,13 +1715,13 @@
    "desc": "* -> /",
    "original": "      top[k] = AddVertex(m, axis_end + u * (top_corner * std::cos(a)) + v * (top_corner * std::sin(a)));",
    "mutated": "      top[k] = AddVertex(m, axis_end + u * (top_corner * std::cos(a)) + v / (top_corner * std::sin(a)));",
-   "build_seconds": 6.57,
+   "build_seconds": 2.77,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
    "test_seconds": 0.03,
-   "seconds": 6.64
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1712,13 +1731,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    for (int k = 0; k < n; ++k) {",
    "mutated": "    for (int k = 0; k + 1 < n; ++k) {",
-   "build_seconds": 7.55,
+   "build_seconds": 2.97,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.64
+   "test_seconds": 0.02,
+   "seconds": 3.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1728,13 +1747,13 @@
    "desc": "+ -> -",
    "original": "      AddTriangle(m, top_mid, top[k], top[(k + 1) % n]);",
    "mutated": "      AddTriangle(m, top_mid, top[k], top[(k - 1) % n]);",
-   "build_seconds": 6.74,
+   "build_seconds": 3.63,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.02,
-   "seconds": 6.83
+   "test_seconds": 0.06,
+   "seconds": 3.74
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1744,13 +1763,13 @@
    "desc": "1 -> 2",
    "original": "      AddTriangle(m, top_mid, top[k], top[(k + 1) % n]);",
    "mutated": "      AddTriangle(m, top_mid, top[k], top[(k + 2) % n]);",
-   "build_seconds": 7.27,
+   "build_seconds": 2.36,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.37
+   "test_seconds": 0.04,
+   "seconds": 2.44
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1760,13 +1779,13 @@
    "desc": "+ -> -",
    "original": "      AddQuad(m, base[k], base[(k + 1) % n], top[(k + 1) % n], top[k]);",
    "mutated": "      AddQuad(m, base[k], base[(k + 1) % n], top[(k - 1) % n], top[k]);",
-   "build_seconds": 7.39,
+   "build_seconds": 3.37,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.47
+   "test_seconds": 0.04,
+   "seconds": 3.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1776,13 +1795,13 @@
    "desc": "1 -> 0",
    "original": "      AddQuad(m, base[k], base[(k + 1) % n], top[(k + 1) % n], top[k]);",
    "mutated": "      AddQuad(m, base[k], base[(k + 0) % n], top[(k + 1) % n], top[k]);",
-   "build_seconds": 7.19,
+   "build_seconds": 3.44,
    "killed_by": "extra::Sq21MeshPyramidFrustumFollowsTheTruncatedVolumeFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: frustum sides 3 inscribed: volume h/3 (A1 + A2 + sqrt(A1 A2))",
-   "test_seconds": 0.03,
-   "seconds": 7.27
+   "test_seconds": 0.04,
+   "seconds": 3.52
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1792,13 +1811,13 @@
    "desc": "1 -> 0",
    "original": "    for (int k = 0; k < n; ++k) AddTriangle(m, base[k], base[(k + 1) % n], apex);",
    "mutated": "    for (int k = 0; k < n; ++k) AddTriangle(m, base[k], base[(k + 0) % n], apex);",
-   "build_seconds": 7.2,
+   "build_seconds": 3.3,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
-   "test_seconds": 0.01,
-   "seconds": 7.27
+   "test_seconds": 0.02,
+   "seconds": 3.35
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1808,13 +1827,13 @@
    "desc": "+ -> -",
    "original": "    for (int k = 0; k < n; ++k) AddTriangle(m, base[k], base[(k + 1) % n], apex);",
    "mutated": "    for (int k = 0; k < n; ++k) AddTriangle(m, base[k], base[(k - 1) % n], apex);",
-   "build_seconds": 7.62,
+   "build_seconds": 2.7,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got -80.99999)",
    "test_seconds": 0.02,
-   "seconds": 7.68
+   "seconds": 2.76
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1824,13 +1843,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m;",
    "mutated": "  return {};",
-   "build_seconds": 9.27,
+   "build_seconds": 2.6,
    "killed_by": "extra::Sq21MeshPyramidVolumeAndAreaFollowTheRegularPolygonFormulas",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: circumscribed square of radius 3 under height 9: volume 108 (got 0.00000)",
    "test_seconds": 0.01,
-   "seconds": 9.31
+   "seconds": 2.64
   }
  ]
 }

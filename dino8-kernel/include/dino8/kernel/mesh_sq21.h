@@ -93,4 +93,35 @@ struct SmoothLessReport {
 // std::invalid_argument for an index outside the list.
 SmoothLessReport LowerMeshSmoothness(std::vector<SmoothMeshObject>& objects, const std::vector<int>& selection);
 
+// ---- Proportional editing ----
+
+// How strongly a vertex at distance d from the selection follows it, inside the influence radius r (t = 1 - d / r, in [0, 1]):
+// Constant 1; Linear t; Smooth 3 t^2 - 2 t^3; Sharp t^2; Root sqrt(t); Sphere sqrt(2 t - t^2). Beyond the radius the weight is 0 for every falloff.
+enum class Falloff { Constant, Linear, Smooth, Sharp, Root, Sphere };
+
+// The weight above for a distance `distance` >= 0 and a radius > 0. Throws std::invalid_argument for a negative or non-finite distance or a radius
+// that is not finite and positive.
+double FalloffWeight(Falloff falloff, double distance, double radius);
+
+// Moves the `selected` vertices by `offset` and every other vertex by offset times FalloffWeight of its distance to the nearest selected vertex. The
+// distance is the straight distance, or with `connected_only` the length of the shortest path along mesh edges (a vertex that no chain of edges
+// connects to the selection does not move). Faces and vertex order are kept; positions are stored as floats. Throws std::invalid_argument for a
+// vertex index out of range, a radius that is not finite and positive, or a non-finite offset.
+Mesh ProportionalMove(const Mesh& mesh, const std::vector<int>& selected, const Vector3d& offset, double radius, Falloff falloff, bool connected_only = false);
+
+// ---- Legacy 3D arrays ----
+
+// Rectangular 3D array of rows x columns x levels copies. Copy index = (level * rows + row) * columns + column; its translation is
+// (column * column_distance, row * row_distance, level * level_distance) (a negative distance runs the other way); copy 0 is the identity. Throws
+// std::invalid_argument for a count below 1 or a non-finite distance.
+std::vector<ON_Xform> RectangularArray3D(int rows, int columns, int levels, double row_distance, double column_distance, double level_distance);
+
+// Polar 3D array of `count` (at least 2) copies about the axis through `center` and `axis_point`. The copies are `fill_angle` radians (positive turns
+// counter-clockwise looking against the axis direction, i.e. by the right-hand rule about the direction centre -> axis_point; |fill_angle| at most 2 pi
+// and not 0) apart in total: a full circle (|fill_angle| = 2 pi) spaces them fill_angle / count, a partial one fill_angle / (count - 1), so the last copy
+// is at the end of the angle. Copy k is turned by k times the step. With `rotate_items` the copy is that rotation of the object about the axis;
+// without it the copy is only moved, by the displacement the rotation gives to `base_point` (the object keeps its orientation). Throws
+// std::invalid_argument for a count below 2, a fill angle that is zero, non-finite or beyond a full circle, a zero axis or a non-finite point.
+std::vector<ON_Xform> PolarArray3D(int count, double fill_angle, const Point3d& center, const Point3d& axis_point, bool rotate_items, const Point3d& base_point);
+
 }  // namespace dino8::kernel
