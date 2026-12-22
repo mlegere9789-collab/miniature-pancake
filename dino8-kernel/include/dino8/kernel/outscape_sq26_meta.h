@@ -62,12 +62,17 @@ inline bool PngTagSrgb(std::vector<std::uint8_t>& png, int renderingIntent = 0) 
   // The first insertion decides: a file that is refused there is refused whole and unchanged, and the next two cannot fail after it.
   return PngInsertChunk(png, "sRGB", srgb) && PngInsertChunk(png, "cHRM", chrm) && PngInsertChunk(png, "gAMA", gama);
 }
-// Adds a tEXt chunk (Latin-1 keyword, a zero byte, the text). The keyword must be 1 to 79 characters of code 32..126 or 161..255 without leading, trailing or doubled spaces, and the text
-// must not contain a zero byte; anything else is refused. Several entries end up in reverse order of calls (each is inserted right after IHDR), so call them last to first.
-inline bool PngAddText(std::vector<std::uint8_t>& png, const std::string& keyword, const std::string& text) {
-  if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find("  ") != std::string::npos || text.find('\0') != std::string::npos) return false;
+// A valid keyword of a tEXt or iTXt chunk: 1 to 79 characters of code 32..126 or 161..255, without a leading, trailing or doubled space.
+inline bool PngKeywordOk(const std::string& keyword) {
+  if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find("  ") != std::string::npos) return false;
   for (unsigned char c : keyword)
     if (!((c >= 32 && c <= 126) || c >= 161)) return false;
+  return true;
+}
+// Adds a tEXt chunk (Latin-1 keyword, a zero byte, the text). The keyword must be valid (see PngKeywordOk) and the text must not contain a zero byte; anything else is refused. Several entries end up
+// in reverse order of calls (each is inserted right after IHDR), so call them last to first.
+inline bool PngAddText(std::vector<std::uint8_t>& png, const std::string& keyword, const std::string& text) {
+  if (!PngKeywordOk(keyword) || text.find('\0') != std::string::npos) return false;
   std::vector<std::uint8_t> d(keyword.begin(), keyword.end());
   d.push_back(0);
   d.insert(d.end(), text.begin(), text.end());
@@ -75,9 +80,7 @@ inline bool PngAddText(std::vector<std::uint8_t>& png, const std::string& keywor
 }
 // Adds an uncompressed iTXt chunk (UTF-8): keyword, 0, compression flag 0, compression method 0, empty language tag, 0, empty translated keyword, 0, the text. The same keyword rules as tEXt.
 inline bool PngAddInternationalText(std::vector<std::uint8_t>& png, const std::string& keyword, const std::string& utf8Text) {
-  if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find("  ") != std::string::npos) return false;
-  for (unsigned char c : keyword)
-    if (!((c >= 32 && c <= 126) || c >= 161)) return false;
+  if (!PngKeywordOk(keyword)) return false;
   std::vector<std::uint8_t> d(keyword.begin(), keyword.end());
   d.insert(d.end(), {0, 0, 0, 0, 0});  // keyword end, compression flag, compression method, language tag end, translated keyword end
   d.insert(d.end(), utf8Text.begin(), utf8Text.end());
@@ -126,27 +129,30 @@ inline bool JpegAddXmp(std::vector<std::uint8_t>& jpeg, const std::string& packe
 // ProjectionType equirectangular, UsePanoramaViewer True, FullPanoWidthPixels and FullPanoHeightPixels the picture size, CroppedAreaImageWidthPixels and CroppedAreaImageHeightPixels the same,
 // CroppedAreaLeftPixels and CroppedAreaTopPixels 0. A full panorama is twice as wide as high, so any other size (and a size that is not positive) is refused with an empty string.
 inline std::string PanoramaXmpPacket(int widthPx, int heightPx) {
-  if (heightPx < 1 || widthPx != 2 * heightPx) return "";
-  char buf[1400];
-  std::snprintf(buf, sizeof buf,
-                "<?xpacket begin=\"\xEF\xBB\xBF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"
-                "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"
-                " <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n"
-                "  <rdf:Description rdf:about=\"\" xmlns:GPano=\"http://ns.google.com/photos/1.0/panorama/\">\n"
-                "   <GPano:UsePanoramaViewer>True</GPano:UsePanoramaViewer>\n"
-                "   <GPano:ProjectionType>equirectangular</GPano:ProjectionType>\n"
-                "   <GPano:FullPanoWidthPixels>%d</GPano:FullPanoWidthPixels>\n"
-                "   <GPano:FullPanoHeightPixels>%d</GPano:FullPanoHeightPixels>\n"
-                "   <GPano:CroppedAreaImageWidthPixels>%d</GPano:CroppedAreaImageWidthPixels>\n"
-                "   <GPano:CroppedAreaImageHeightPixels>%d</GPano:CroppedAreaImageHeightPixels>\n"
-                "   <GPano:CroppedAreaLeftPixels>0</GPano:CroppedAreaLeftPixels>\n"
-                "   <GPano:CroppedAreaTopPixels>0</GPano:CroppedAreaTopPixels>\n"
-                "  </rdf:Description>\n"
-                " </rdf:RDF>\n"
-                "</x:xmpmeta>\n"
-                "<?xpacket end=\"w\"?>",
-                widthPx, heightPx, widthPx, heightPx);
-  return buf;
+  std::string packet;
+  if (heightPx >= 1 && widthPx == 2 * heightPx) {
+    char buf[1400];
+    std::snprintf(buf, sizeof buf,
+                  "<?xpacket begin=\"\xEF\xBB\xBF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"
+                  "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"
+                  " <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n"
+                  "  <rdf:Description rdf:about=\"\" xmlns:GPano=\"http://ns.google.com/photos/1.0/panorama/\">\n"
+                  "   <GPano:UsePanoramaViewer>True</GPano:UsePanoramaViewer>\n"
+                  "   <GPano:ProjectionType>equirectangular</GPano:ProjectionType>\n"
+                  "   <GPano:FullPanoWidthPixels>%d</GPano:FullPanoWidthPixels>\n"
+                  "   <GPano:FullPanoHeightPixels>%d</GPano:FullPanoHeightPixels>\n"
+                  "   <GPano:CroppedAreaImageWidthPixels>%d</GPano:CroppedAreaImageWidthPixels>\n"
+                  "   <GPano:CroppedAreaImageHeightPixels>%d</GPano:CroppedAreaImageHeightPixels>\n"
+                  "   <GPano:CroppedAreaLeftPixels>0</GPano:CroppedAreaLeftPixels>\n"
+                  "   <GPano:CroppedAreaTopPixels>0</GPano:CroppedAreaTopPixels>\n"
+                  "  </rdf:Description>\n"
+                  " </rdf:RDF>\n"
+                  "</x:xmpmeta>\n"
+                  "<?xpacket end=\"w\"?>",
+                  widthPx, heightPx, widthPx, heightPx);
+    packet = buf;
+  }
+  return packet;
 }
 // Marks a PNG as a panorama: an iTXt chunk with the keyword "XML:com.adobe.xmp" holding the packet. Refused for a size the packet refuses.
 inline bool PngTagPanorama(std::vector<std::uint8_t>& png, int widthPx, int heightPx) {

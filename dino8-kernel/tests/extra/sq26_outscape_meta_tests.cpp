@@ -367,6 +367,10 @@ D8_EXTRA_TEST(Sq26OutscapePanoramaFilesCarryTheStandardTags) {
   Chk(os::JpegAddXmp(edgeJ, edgeOk) && edgeJ.size() == edgeKeep.size() + 4 + 29 + 65504 && edgeJ[20] == 0xFF && edgeJ[21] == 0xE1 && edgeJ[22] == 0xFF && edgeJ[23] == 0xFF, "the largest XMP payload (length field 65535) is accepted");
   Bytes edgeJ2 = BaseJpeg(true);
   Chk(!os::JpegAddXmp(edgeJ2, edgeBad) && edgeJ2 == edgeKeep, "one byte more is refused and the file unchanged");
+  Bytes itx = BasePng();
+  Chk(os::PngAddInternationalText(itx, "Titel", "gr\xC3\xBC\xC3\x9F" "e") && ReadChunks(itx, &cs) && cs.size() == 4 && cs[1].type == "iTXt" && cs[1].crcOk && cs[1].data == Bytes({'T', 'i', 't', 'e', 'l', 0, 0, 0, 0, 0, 'g', 'r', 0xC3, 0xBC, 0xC3, 0x9F, 'e'}), "an iTXt chunk holds keyword, 0, flag 0, method 0, empty language and translated keyword, then the UTF-8 text byte for byte");
+  Bytes it2 = BasePng();
+  Chk(!os::PngAddInternationalText(it2, "", "x") && !os::PngAddInternationalText(it2, std::string(80, 'k'), "x") && !os::PngAddInternationalText(it2, " k", "x") && !os::PngAddInternationalText(it2, "k  k", "x") && !os::PngAddInternationalText(it2, "k\x7F", "x") && it2 == pngOriginal && os::PngAddInternationalText(it2, std::string(79, 'k'), "x") && os::PngAddInternationalText(it2, "tilde~", "x"), "the iTXt keyword rules are those of tEXt: empty, 80 characters, edge or doubled spaces and code 127 are refused unchanged, 79 characters and '~' are accepted");
   Bytes notJpeg = BasePng();
   Chk(!os::JpegTagPanorama(notJpeg, 8192, 4096) && notJpeg == pngOriginal && !os::PngTagPanorama(badJ, 8192, 4096), "a file of the other kind is refused");
 }
