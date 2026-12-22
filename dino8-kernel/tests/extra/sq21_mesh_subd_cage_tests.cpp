@@ -76,6 +76,11 @@ D8_EXTRA_TEST(Sq21MeshSubDCageConeAndTruncatedConeWithOneVerticalFace) {
       d8test::Check(sf.IsValid() && sf.FaceCount() == f.f, ("truncated cone " + tag + ": a valid SubD with the cage's faces").c_str());
     }
   }
+  // the top radius argument is ignored by a cylinder and a cone (only a truncated cone reads it)
+  const Mesh cone_ignored = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cone, 6, 2, 3.0, 1.0, 6.0);
+  const Mesh cyl_ignored = MakeSubDPrimitiveCage(SubDPrimitiveKind::Cylinder, 6, 2, 3.0, 1.0, 6.0);
+  d8test::Check(Near(SignedVolume(cone_ignored), NGon(3.0, 6) * 6.0 / 3.0, 1e-4) && CountsOf(cone_ignored).v == 6 * 2 + 2, "a cone ignores a top radius argument: it still ends in a point");
+  d8test::Check(Near(SignedVolume(cyl_ignored), NGon(3.0, 6) * 6.0, 1e-4), "a cylinder ignores a top radius argument: it stays a prism");
   // the ring radii follow the straight profile: the middle ring of a 2-row truncated cone has radius (3 + 1.5) / 2
   const Mesh two = MakeSubDPrimitiveCage(SubDPrimitiveKind::TruncatedCone, 6, 2, 3.0, 1.5, 6.0);
   bool mid = true;

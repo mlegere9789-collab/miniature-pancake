@@ -112,6 +112,7 @@ D8_EXTRA_TEST(Sq21MeshPolysolidRefusesBadPathsAndSizes) {
   d8test::Check(Refused({P(0, 0, 0), P(5, 0, 0), P(0, 0, 0)}, 1, 1), "a path that turns back on itself by 180 degrees is refused");
   d8test::Check(Refused({P(0, 0, 0), P(5, 0, 1)}, 1, 1), "a path that is not horizontal is refused");
   d8test::Check(!Refused({P(0, 0, 0), P(5, 0, 0), P(5, 5, 0)}, 1, 1) && Refused({P(0, 0, 0), P(std::nan(""), 0, 0)}, 1, 1), "a corner is accepted, a NaN point is refused");
+  d8test::Check(Refused({P(0, 0, 0), P(INFINITY, 0, 0)}, 1, 1) && Refused({P(0, 0, 0), P(5, INFINITY, 0)}, 1, 1) && Refused({P(0, -INFINITY, 0), P(5, 0, 0)}, 1, 1) && Refused({P(0, 0, 0), P(5, 0, INFINITY)}, 1, 1) && Refused({P(0, 0, 0), P(5, 0, 0), P(5, 5, 0)}, INFINITY, 1), "an infinite coordinate in any place, or an infinite height, is refused");
 }
 
 D8_EXTRA_TEST(Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX) {
