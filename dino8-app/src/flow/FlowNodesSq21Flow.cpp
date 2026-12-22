@@ -197,11 +197,13 @@ void RegisterSq21FlowNodes() {
       long long op = 0, a = 0, b = 0, k = 0;
       if (!WholeIn(c.In(0), op) || op < 0 || op > 13) { c.Fail("Operation must be a whole number from 0 to 13"); return; }
       if (!WholeIn(c.In(1), a) || !WholeIn(c.In(2), b) || !WholeIn(c.In(3), k)) { c.Fail("The operands must be whole numbers no larger than 2^53"); return; }
-      __int128 res = 0;
+      // |a|, |b|, |k| <= 2^53, so sums fit in 64 bits; a product is checked against 2^53 before it is formed (no 128-bit type: MSVC has none).
+      auto mul_fits = [](long long x, long long y) { const long long ax = x < 0 ? -x : x, ay = y < 0 ? -y : y; return ax == 0 || ay <= static_cast<long long>(kExact) / ax; };
+      long long res = 0;
       switch (op) {
-        case 0: res = static_cast<__int128>(a) + b; break;
-        case 1: res = static_cast<__int128>(a) - b; break;
-        case 2: res = static_cast<__int128>(a) * b; break;
+        case 0: res = a + b; break;
+        case 1: res = a - b; break;
+        case 2: if (!mul_fits(a, b)) { c.Fail("The result is beyond 2^53"); return; } res = a * b; break;
         case 3: case 4: case 5:
           if (b == 0) { c.Fail("Division by zero"); return; }
           if (op == 3) res = FloorDiv(a, b);
@@ -216,16 +218,16 @@ void RegisterSq21FlowNodes() {
           else {
             res = 1;
             for (long long i = 0; i < b; ++i) {
+              if (!mul_fits(res, a)) { c.Fail("The result is beyond 2^53"); return; }
               res *= a;
-              if (res > static_cast<__int128>(kExact) || res < -static_cast<__int128>(kExact)) { c.Fail("The result is beyond 2^53"); return; }
             }
           }
           break;
         }
         case 7: res = std::min(a, b); break;
         case 8: res = std::max(a, b); break;
-        case 9: res = a < 0 ? -static_cast<__int128>(a) : a; break;
-        case 10: res = -static_cast<__int128>(a); break;
+        case 9: res = a < 0 ? -a : a; break;
+        case 10: res = -a; break;
         case 11: res = a > 0 ? 1 : (a < 0 ? -1 : 0); break;
         case 12: {
           long long x = a < 0 ? -a : a, y = b < 0 ? -b : b;
@@ -233,10 +235,10 @@ void RegisterSq21FlowNodes() {
           res = x;
           break;
         }
-        default: res = static_cast<__int128>(a) * b + k; break;
+        default: if (!mul_fits(a, b)) { c.Fail("The result is beyond 2^53"); return; } res = a * b + k; break;
       }
-      if (res > static_cast<__int128>(kExact) || res < -static_cast<__int128>(kExact)) { c.Fail("The result is beyond 2^53"); return; }
-      c.Out(0, Value::Integer(static_cast<long long>(res)));
+      if (res > static_cast<long long>(kExact) || res < -static_cast<long long>(kExact)) { c.Fail("The result is beyond 2^53"); return; }
+      c.Out(0, Value::Integer(res));
     };
     r.Add(d);
   }
