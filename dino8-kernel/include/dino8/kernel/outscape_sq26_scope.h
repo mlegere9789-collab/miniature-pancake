@@ -241,19 +241,15 @@ inline double FilmFilterWeight(FilmFilter type, double x, double radius) {
 // constant everywhere. An image of the wrong size gives an empty result.
 inline std::vector<double> FilmFilterImage(const std::vector<double>& image, int width, int height, FilmFilter type, double radius) {
   if (width < 1 || height < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return {};
-  const int reach = radius > 0.0 ? static_cast<int>(std::floor(radius)) : 0;
+  const int reach = static_cast<int>(std::floor(std::fmin(std::fmax(radius, 0.0), 1e6)));
   std::vector<double> out(image.size());
   for (int y = 0; y < height; ++y)
     for (int x = 0; x < width; ++x) {
       double sum = 0.0, wsum = 0.0;
-      for (int dy = -reach; dy <= reach; ++dy) {
-        const int yy = y + dy;
-        if (yy < 0 || yy >= height) continue;
-        const double wy = FilmFilterWeight(type, dy, radius);
-        for (int dx = -reach; dx <= reach; ++dx) {
-          const int xx = x + dx;
-          if (xx < 0 || xx >= width) continue;
-          const double w = wy * FilmFilterWeight(type, dx, radius);
+      for (int yy = std::max(y - reach, 0); yy <= std::min(y + reach, height - 1); ++yy) {
+        const double wy = FilmFilterWeight(type, yy - y, radius);
+        for (int xx = std::max(x - reach, 0); xx <= std::min(x + reach, width - 1); ++xx) {
+          const double w = wy * FilmFilterWeight(type, xx - x, radius);
           sum += w * image[static_cast<size_t>(yy) * width + xx];
           wsum += w;
         }

@@ -2,13 +2,13 @@
  "row": "D8-ENSCAPE-EXPORT-0015",
  "tests": "Sq26OutscapeExportedPngCarriesCameraAndTimeSettings",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
- "own_mutants": 12,
- "own_killed": 12,
+ "own_mutants": 14,
+ "own_killed": 14,
  "results": [
   {
    "desc": "position precision 3 digits",
-   "old": "std::snprintf(b, sizeof b, \"%.9g\", v)",
-   "new": "std::snprintf(b, sizeof b, \"%.3g\", v)",
+   "old": "os << std::setprecision(9) << v;",
+   "new": "os << std::setprecision(3) << v;",
    "status": "killed",
    "by": "FAILED: the seven entries read Camera Position, Camera Target, Camera Roll, Focal Length, Sensor Width, Time of Day, Dat"
   },
@@ -49,36 +49,36 @@
   },
   {
    "desc": "keyword 80 characters accepted",
-   "old": "if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
-   "new": "if (keyword.empty() || keyword.size() > 80 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
+   "old": "keyword.size() > 79",
+   "new": "keyword.size() > 80",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
   {
    "desc": "empty keyword accepted",
-   "old": "if (keyword.empty() || keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
-   "new": "if (keyword.size() > 79 || keyword.front() == ' ' || keyword.back() == ' ' || keyword.find(\"  \") != std::string::npos || text.find('\\0') != std::string::npos) return false;",
+   "old": "keyword.empty() || keyword.size() > 79",
+   "new": "keyword.size() > 79",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
   {
    "desc": "zero byte in text accepted",
-   "old": " || text.find('\\0') != std::string::npos) return false;\n  for (unsigned char c : keyword)\n    if (!((c >= 32 && c <= 126) || c >= 161)) return false;\n  std::vector<std::uint8_t> d(keyword.begin(), keyword.end());\n  d.push_back(0);",
-   "new": ") return false;\n  for (unsigned char c : keyword)\n    if (!((c >= 32 && c <= 126) || c >= 161)) return false;\n  std::vector<std::uint8_t> d(keyword.begin(), keyword.end());\n  d.push_back(0);",
+   "old": "|| text.find('\\0') != std::string::npos) return false;",
+   "new": ") return false;",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
   {
    "desc": "control characters in keyword accepted",
-   "old": "    if (!((c >= 32 && c <= 126) || c >= 161)) return false;\n  std::vector<std::uint8_t> d(keyword.begin(), keyword.end());\n  d.push_back(0);\n  d.insert(d.end(), text.begin(), text.end());",
-   "new": "    if (false) return false;\n  std::vector<std::uint8_t> d(keyword.begin(), keyword.end());\n  d.push_back(0);\n  d.insert(d.end(), text.begin(), text.end());",
+   "old": "if (!((c >= 32 && c <= 126) || c >= 161)) return false;",
+   "new": "if (false) return false;",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
   {
    "desc": "doubled space accepted",
-   "old": "|| keyword.find(\"  \") != std::string::npos || text.find",
-   "new": "|| text.find",
+   "old": "|| keyword.find(\"  \") != std::string::npos) return false;",
+   "new": ") return false;",
    "status": "killed",
    "by": "FAILED: an empty or 80-character keyword, edge or doubled spaces, a control character and a zero byte in the text are re"
   },
@@ -88,6 +88,20 @@
    "new": "return PngInsertChunk(png, \"tEXT\", d);",
    "status": "killed",
    "by": "FAILED: each tEXt chunk holds 'keyword, zero byte, text' in list order with a valid CRC"
+  },
+  {
+   "desc": "keyword may not use 126",
+   "old": "c <= 126",
+   "new": "c <= 125",
+   "status": "killed",
+   "by": "FAILED: a keyword may use the characters 32..126 and 161..255 ('~' and a Latin-1 inverted exclamation mark are fine); 12"
+  },
+  {
+   "desc": "Latin-1 keyword characters refused",
+   "old": "|| c >= 161)",
+   "new": "|| c >= 255)",
+   "status": "killed",
+   "by": "FAILED: a keyword may use the characters 32..126 and 161..255 ('~' and a Latin-1 inverted exclamation mark are fine); 12"
   }
  ]
 }

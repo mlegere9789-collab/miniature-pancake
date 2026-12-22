@@ -2,8 +2,8 @@
  "row": "D8-ENSCAPE-EXPORT-0004",
  "tests": "Sq26OutscapeBatchExportPlansOneFilePerView",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
- "own_mutants": 14,
- "own_killed": 14,
+ "own_mutants": 11,
+ "own_killed": 11,
  "results": [
   {
    "desc": "colon allowed",
@@ -23,22 +23,22 @@
    "desc": "blanks not trimmed",
    "old": "while (a < b && s[a] == ' ') ++a;",
    "new": "",
-   "status": "killed",
-   "by": "FAILED: blanks at both ends and dots at the end are dropped (a leading dot stays)"
+   "status": "bad-pattern",
+   "count": 0
   },
   {
    "desc": "trailing dot kept",
    "old": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '.')) --b;",
    "new": "while (b > a && s[b - 1] == ' ') --b;",
-   "status": "killed",
-   "by": "FAILED: blanks at both ends and dots at the end are dropped (a leading dot stays)"
+   "status": "bad-pattern",
+   "count": 0
   },
   {
    "desc": "empty name stays empty",
    "old": "if (s.empty()) return \"view\";",
    "new": "if (s.empty()) return \"\";",
-   "status": "killed",
-   "by": "FAILED: an empty name or one of blanks and dots only becomes 'view'"
+   "status": "bad-pattern",
+   "count": 0
   },
   {
    "desc": "reserved names ignored",

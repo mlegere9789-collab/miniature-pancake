@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeLayerBlendModesFollowTheCompositingSpecification",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
  "own_mutants": 14,
- "own_killed": 12,
+ "own_killed": 14,
  "results": [
   {
    "desc": "overlay not swapped",
@@ -16,8 +16,8 @@
    "desc": "hard light threshold 0.4",
    "old": "return s <= 0.5 ? b * (2.0 * s)",
    "new": "return s <= 0.4 ? b * (2.0 * s)",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: HardLight at source 0.45, 0.5 and 0.55 over 0.6: 0.54 (multiply branch), 0.6, 0.64 (screen branch)"
   },
   {
    "desc": "screen sign",
@@ -30,8 +30,8 @@
    "desc": "soft light threshold",
    "old": "if (cs <= 0.5) return cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb);",
    "new": "if (cs <= 0.4) return cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb);",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: SoftLight at source 0.45, 0.5 and 0.55 over 0.6: 0.576, 0.6 and 0.6 + 0.1 (sqrt(0.6) - 0.6)"
   },
   {
    "desc": "soft light D uses sqrt always",
