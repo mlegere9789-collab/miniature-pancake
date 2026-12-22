@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-CENSUS-0872",
+ "tests": "Sq26OutscapeRenderTimeStampWritesClockText",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "hundredths truncate",
+   "old": "std::floor(std::min(seconds, 1e12) * 100.0 + 0.5)",
+   "new": "std::floor(std::min(seconds, 1e12) * 100.0)",
+   "status": "killed",
+   "by": "FAILED: the rounded hundredths carry into seconds, minutes and hours"
+  },
+  {
+   "desc": "hours wrap at 24",
+   "old": "h = cs / 360000, m",
+   "new": "h = (cs / 360000) % 24, m",
+   "status": "killed",
+   "by": "FAILED: hours have at least two digits and more when needed"
+  },
+  {
+   "desc": "negative accepted",
+   "old": "if (seconds > 0.0 && std::isfinite(seconds))",
+   "new": "if (std::isfinite(seconds))",
+   "status": "killed",
+   "by": "FAILED: a negative, NaN or infinite time is 00:00:00.00"
+  },
+  {
+   "desc": "infinity accepted",
+   "old": "if (seconds > 0.0 && std::isfinite(seconds))",
+   "new": "if (seconds > 0.0)",
+   "status": "killed",
+   "by": "FAILED: a negative, NaN or infinite time is 00:00:00.00"
+  },
+  {
+   "desc": "no clamp at 1e12",
+   "old": "std::min(seconds, 1e12)",
+   "new": "seconds",
+   "status": "killed",
+   "by": "FAILED: a time above 1e12 s counts as 1e12 s"
+  },
+  {
+   "desc": "minutes from the wrong divisor",
+   "old": "m = (cs / 6000) % 60",
+   "new": "m = (cs / 600) % 60",
+   "status": "killed",
+   "by": "FAILED: 3725.5 s is 01:02:05.50"
+  },
+  {
+   "desc": "hundredths separator colon",
+   "old": "\"%02lld:%02lld:%02lld.%02lld\"",
+   "new": "\"%02lld:%02lld:%02lld:%02lld\"",
+   "status": "killed",
+   "by": "FAILED: 0 s is 00:00:00.00"
+  },
+  {
+   "desc": "hours one digit",
+   "old": "\"%02lld:%02lld:%02lld.%02lld\"",
+   "new": "\"%lld:%02lld:%02lld.%02lld\"",
+   "status": "killed",
+   "by": "FAILED: 0 s is 00:00:00.00"
+  }
+ ]
+}

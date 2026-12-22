@@ -1,0 +1,79 @@
+{
+ "row": "D8-BLENDER-CENSUS-0861",
+ "tests": "Sq26OutscapeDateStampWritesIsoCivilDates",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 10,
+ "own_killed": 9,
+ "results": [
+  {
+   "desc": "no floor for negative times",
+   "old": "if (unixSeconds % 86400 < 0) --days;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [-1 gave"
+  },
+  {
+   "desc": "epoch shift 719467",
+   "old": "days += 719468;",
+   "new": "days += 719467;",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [0 gave "
+  },
+  {
+   "desc": "era without the negative branch",
+   "old": "(days >= 0 ? days : days - 146096) / 146097",
+   "new": "days / 146097",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "leap-century correction dropped",
+   "old": "(doe - doe / 1460 + doe / 36524 - doe / 146096) / 365",
+   "new": "(doe - doe / 1460 + doe / 36524) / 365",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [9517824"
+  },
+  {
+   "desc": "month shift 9 -> 8",
+   "old": "const long long m = mp < 10 ? mp + 3 : mp - 9;",
+   "new": "const long long m = mp < 10 ? mp + 3 : mp - 8;",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [0 gave "
+  },
+  {
+   "desc": "year not advanced for January",
+   "old": "(m <= 2 ? 1 : 0)",
+   "new": "(m <= 1 ? 1 : 0)",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [9517824"
+  },
+  {
+   "desc": "day without +1",
+   "old": "- (153 * mp + 2) / 5 + 1;",
+   "new": "- (153 * mp + 2) / 5;",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [0 gave "
+  },
+  {
+   "desc": "no zero padding",
+   "old": "\"%04lld-%02lld-%02lld\"",
+   "new": "\"%lld-%lld-%lld\"",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [0 gave "
+  },
+  {
+   "desc": "separator slash",
+   "old": "\"%04lld-%02lld-%02lld\"",
+   "new": "\"%04lld/%02lld/%02lld\"",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [0 gave "
+  },
+  {
+   "desc": "seconds per day 86401",
+   "old": "long long days = unixSeconds / 86400;",
+   "new": "long long days = unixSeconds / 86401;",
+   "status": "killed",
+   "by": "FAILED: the date stamps of 25 instants (leap days, century years, negative times) equal Python's datetime dates [86400 g"
+  }
+ ]
+}

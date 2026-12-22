@@ -1,0 +1,114 @@
+{
+ "row": "D8-ENSCAPE-PANO-0008",
+ "tests": "Sq26OutscapePanoramaFilesCarryTheStandardTags",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_meta.h",
+ "own_mutants": 15,
+ "own_killed": 13,
+ "results": [
+  {
+   "desc": "projection type cylindrical",
+   "old": "<GPano:ProjectionType>equirectangular</GPano:ProjectionType>",
+   "new": "<GPano:ProjectionType>cylindrical</GPano:ProjectionType>",
+   "status": "killed",
+   "by": "FAILED: UsePanoramaViewer is True and ProjectionType is equirectangular"
+  },
+  {
+   "desc": "viewer flag False",
+   "old": "<GPano:UsePanoramaViewer>True</GPano:UsePanoramaViewer>",
+   "new": "<GPano:UsePanoramaViewer>False</GPano:UsePanoramaViewer>",
+   "status": "killed",
+   "by": "FAILED: UsePanoramaViewer is True and ProjectionType is equirectangular"
+  },
+  {
+   "desc": "cropped height prints width",
+   "old": "widthPx, heightPx, widthPx, heightPx);",
+   "new": "widthPx, heightPx, widthPx, widthPx);",
+   "status": "killed",
+   "by": "FAILED: the full and cropped sizes are 8192 x 4096"
+  },
+  {
+   "desc": "non 2:1 accepted",
+   "old": "widthPx != 2 * heightPx) return \"\";",
+   "new": "false) return \"\";",
+   "status": "killed",
+   "by": "FAILED: a width other than twice the height, and non-positive sizes, give an empty packet"
+  },
+  {
+   "desc": "width below 2 accepted",
+   "old": "if (widthPx < 2 || heightPx < 1 ||",
+   "new": "if (heightPx < 1 ||",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "namespace typo",
+   "old": "http://ns.google.com/photos/1.0/panorama/\\\"",
+   "new": "http://ns.google.com/photos/1.0/panoramas/\\\"",
+   "status": "killed",
+   "by": "FAILED: the packet declares the panorama namespace http://ns.google.com/photos/1.0/panorama/"
+  },
+  {
+   "desc": "XMP identifier typo",
+   "old": "static const char id[] = \"http://ns.adobe.com/xap/1.0/\";",
+   "new": "static const char id[] = \"http://ns.adobe.com/xap/1.1/\";",
+   "status": "killed",
+   "by": "FAILED: the payload is the XMP identifier, a zero byte and the packet"
+  },
+  {
+   "desc": "XMP identifier terminating zero dropped",
+   "old": "std::vector<std::uint8_t> p(id, id + sizeof id);",
+   "new": "std::vector<std::uint8_t> p(id, id + sizeof id - 1);",
+   "status": "killed",
+   "by": "FAILED: the payload is the XMP identifier, a zero byte and the packet"
+  },
+  {
+   "desc": "segment limit off by one",
+   "old": "payload.size() + 2 > 65535",
+   "new": "payload.size() + 2 > 65536",
+   "status": "SURVIVED",
+   "by": ""
+  },
+  {
+   "desc": "PNG keyword typo",
+   "old": "PngAddInternationalText(png, \"XML:com.adobe.xmp\", packet)",
+   "new": "PngAddInternationalText(png, \"XML:com.adobe.xmx\", packet)",
+   "status": "killed",
+   "by": "FAILED: the iTXt chunk holds keyword 'XML:com.adobe.xmp', zero, flag 0, method 0, empty language, empty translated keywo"
+  },
+  {
+   "desc": "iTXt flags missing",
+   "old": "d.insert(d.end(), {0, 0, 0, 0, 0});",
+   "new": "d.insert(d.end(), {0, 0, 0, 0});",
+   "status": "killed",
+   "by": "FAILED: the iTXt chunk holds keyword 'XML:com.adobe.xmp', zero, flag 0, method 0, empty language, empty translated keywo"
+  },
+  {
+   "desc": "iTXt compression flag set",
+   "old": "d.insert(d.end(), {0, 0, 0, 0, 0});",
+   "new": "d.insert(d.end(), {0, 1, 0, 0, 0});",
+   "status": "killed",
+   "by": "FAILED: the iTXt chunk holds keyword 'XML:com.adobe.xmp', zero, flag 0, method 0, empty language, empty translated keywo"
+  },
+  {
+   "desc": "cropped top 1",
+   "old": "<GPano:CroppedAreaTopPixels>0</GPano:CroppedAreaTopPixels>",
+   "new": "<GPano:CroppedAreaTopPixels>1</GPano:CroppedAreaTopPixels>",
+   "status": "killed",
+   "by": "FAILED: the cropped area starts at 0, 0"
+  },
+  {
+   "desc": "full width prints height",
+   "old": "widthPx, heightPx, widthPx, heightPx);",
+   "new": "heightPx, heightPx, widthPx, heightPx);",
+   "status": "killed",
+   "by": "FAILED: the full and cropped sizes are 8192 x 4096"
+  },
+  {
+   "desc": "xml unbalanced",
+   "old": "</rdf:Description>",
+   "new": "</rdf:Descriptio>",
+   "status": "killed",
+   "by": "FAILED: the packet for 8192 x 4096 is well-formed XML"
+  }
+ ]
+}

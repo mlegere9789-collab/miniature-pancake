@@ -40,8 +40,8 @@ int OnlyBin(const std::vector<std::uint32_t>& bins, std::uint32_t* count) {
 // -0.7152 / 1.5748), blue (0.5, -0.0722 / 1.5748); the complement of a colour has the negated chroma (so yellow is (-0.5, +0.0722 / 1.5748), cyan (0.2126 / 1.8556, -0.5), magenta
 // (0.7152 / 1.8556, 0.7152 / 1.5748)); greys and black and white are at the centre; the bins of an n x n grid: column floor((Cb + 1/2) n) and row floor((1/2 - Cr) n) limited to n - 1,
 // row 0 on top (n = 10: red col 3 row 0, green col 1 row 9, blue col 9 (limit) row 5, yellow col 0 row 4, cyan col 6 row 9 (limit), magenta col 8 row 0); the grey of n = 4 is col 2 row 2;
-// every counted pixel adds one to one bin (the total equals the number of pixels), equal colours share a bin, a channel above 1 or below 0 is limited, a pixel with a NaN channel
-// is not counted, and n below 1 gives an empty grid.
+// every counted pixel adds one to one bin (the total equals the number of pixels), equal colours share a bin, a channel above 1 or below 0 is limited, a pixel with a NaN channel (in any one of the three)
+// is not counted, and n below 1 gives an empty grid (n = 1 gives one bin).
 D8_EXTRA_TEST(Sq26OutscapeVectorscopePlotsBt709Chroma) {
   using os::ChromaBt709;
   const double ycr = 1.5748, ycb = 1.8556;
@@ -85,6 +85,8 @@ D8_EXTRA_TEST(Sq26OutscapeVectorscopePlotsBt709Chroma) {
   Chk(bins.size() == 256 && total == 5, "the total of the bins is the number of counted pixels: the three NaN pixels are left out");
   Chk(OnlyBin(os::VectorscopeBins({{5.0, -2.0, 0.0}}, 10), nullptr) == 3, "a pixel with channels beyond 0..1 is plotted where the limited colour is plotted (red: column 3, row 0)");
   Chk(os::VectorscopeBins({{1, 0, 0}}, 0).empty() && os::VectorscopeBins({{1, 0, 0}}, -3).empty(), "a grid size below 1 gives an empty grid");
+  const auto one = os::VectorscopeBins({{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {kNaN, 0.2, 0.2}, {0.2, kNaN, 0.2}, {0.2, 0.2, kNaN}}, 1);
+  Chk(one.size() == 1 && one[0] == 3, "a 1 x 1 grid holds the 3 counted pixels (a NaN in any single channel leaves the pixel out)");
   Chk(OnlyBin(os::VectorscopeBins({{1, 0, 0}}, 10), nullptr) != OnlyBin(os::VectorscopeBins({{0, 1, 1}}, 10), nullptr), "negative control: red and cyan are in different bins");
 }
 
@@ -119,6 +121,13 @@ D8_EXTRA_TEST(Sq26OutscapeParadeCountsChannelLevelsPerColumn) {
   std::uint32_t total = 0;
   for (int c = 0; c < 3; ++c) for (auto v : q.channel[c]) total += v;
   Chk(total == 15, "a pixel with a NaN channel is counted in no channel (5 pixels x 3 channels = 15 counts)");
+  std::vector<Rgb3> nan3 = img;
+  nan3[1].g = kNaN;
+  nan3[2].b = kNaN;
+  const auto q3 = os::RgbParade(nan3, 3, 2, 4);
+  std::uint32_t total3 = 0;
+  for (int c = 0; c < 3; ++c) for (auto v : q3.channel[c]) total3 += v;
+  Chk(total3 == 12, "a NaN in only the green or only the blue channel also leaves the whole pixel out (4 pixels x 3 channels = 12 counts)");
   Chk(os::RgbParade(img, 3, 3, 4).channel[0].empty() && os::RgbParade(img, 0, 2, 4).channel[0].empty() && os::RgbParade(img, 3, 2, 0).channel[0].empty(), "a wrong image size or a non-positive size gives empty grids");
   const auto one = os::RgbParade({{0.99, 0.99, 0.99}}, 1, 1, 1);
   Chk(one.channel[0].size() == 1 && one.channel[0][0] == 1, "one level holds every pixel");
@@ -161,6 +170,16 @@ D8_EXTRA_TEST(Sq26OutscapeSampleLineReadsBilinearValuesAlongTheLine) {
   Chk(s.values.size() == 1 && Near(s.values[0].r, 1.75, 1e-12), "the centre of a 2 x 2 image 0, 1 / 2, 4 reads the bilinear mean 1.75");
   s = os::SampleImageLine(quad, 2, 2, 0.5, 1.0, 1.5, 1.0, 3);
   Chk(s.values.size() == 3 && Near(s.values[0].r, 1.0, 1e-12) && Near(s.values[1].r, 1.75, 1e-12) && Near(s.values[2].r, 2.5, 1e-12), "a line across the middle of that image reads 1, 1.75, 2.5 (mixing in x and in y)");
+  const std::vector<Rgb3> nine = {{1, 0, 0}, {2, 0, 0}, {4, 0, 0}, {8, 0, 0}, {16, 0, 0}, {32, 0, 0}, {64, 0, 0}, {128, 0, 0}, {256, 0, 0}};
+  s = os::SampleImageLine(nine, 3, 3, 1.2, 1.9, 1.2, 1.9, 1);
+  Chk(s.values.size() == 1 && Near(s.values[0].r, 51.68, 1e-12), "inside a 3 x 3 image of powers of two the point (1.2, 1.9) mixes (8, 16, 64, 128) with the weights 0.7 and 0.4 to 51.68");
+  s = os::SampleImageLine(nine, 3, 3, 2.6, 2.1, 2.6, 2.1, 1);
+  Chk(s.values.size() == 1 && Near(s.values[0].r, 166.4, 1e-9), "the point (2.6, 2.1) at the lower right corner repeats the edge texels: 32 x 0.4 + 256 x 0.6 = 166.4");
+  const std::vector<Rgb3> col = {{1, 0, 0}, {2, 0, 0}, {3, 0, 0}};
+  s = os::SampleImageLine(col, 1, 3, 0.5, 1.5, 0.5, 2.0, 2);
+  Chk(s.values.size() == 2 && Near(s.values[0].r, 2.0, 1e-12) && Near(s.values[1].r, 2.5, 1e-12), "an image one pixel wide is read down its single column (2 at the centre of the middle pixel, 2.5 half a pixel further)");
+  s = os::SampleImageLine(col, 1, 3, 9.0, 0.5, 9.0, 0.5, 1);
+  Chk(s.values.size() == 1 && Near(s.values[0].r, 1.0, 1e-12), "a point far right of a one-pixel-wide image repeats its column");
   Chk(os::SampleImageLine(img, 4, 2, 0, 0, 1, 1, 0).values.empty() && os::SampleImageLine(img, 4, 3, 0, 0, 1, 1, 4).values.empty() && os::SampleImageLine(img, 0, 2, 0, 0, 1, 1, 4).values.empty(),
       "a count below 1, a wrong image size or a non-positive size gives no samples");
 }
@@ -183,6 +202,8 @@ D8_EXTRA_TEST(Sq26OutscapeProjectionModesMapPointsToImageCoordinates) {
   Chk(same(P(ProjectionMode::Box, x, y, z, 0, 0, -1), x, -y), "Box -z face reads (x, -y)");
   Chk(same(P(ProjectionMode::Box, x, y, z, 0.5, -0.8, 0.3), x, z), "the face follows the largest component: (0.5, -0.8, 0.3) is the -y face");
   Chk(same(P(ProjectionMode::Box, x, y, z, -0.2, 0.1, 0.9), x, y), "(-0.2, 0.1, 0.9) is the +z face");
+  Chk(same(P(ProjectionMode::Box, x, y, z, 0, 0, 0), y, z) && same(P(ProjectionMode::Box, x, y, z, -0.0, 0, 0), -y, z), "the zero normal reads the +x face and a normal component of -0 counts as negative");
+  Chk(same(P(ProjectionMode::Box, x, y, z, 0.1, 0.9, 0.3), -x, z) && same(P(ProjectionMode::Box, x, y, z, 0.1, -0.9, 0.3), x, z) && same(P(ProjectionMode::Box, x, y, z, -0.4, 0.2, 0.9), x, y) && same(P(ProjectionMode::Box, x, y, z, -0.4, 0.2, -0.9), x, -y) && same(P(ProjectionMode::Box, x, y, z, 0.9, 0.2, -0.3), y, z) && same(P(ProjectionMode::Box, x, y, z, -0.9, 0.2, 0.3), -y, z), "off-axis normals pick their dominant face on both signs");
   Chk(same(P(ProjectionMode::Box, x, y, z, 0.6, 0.6, 0.1), y, z) && same(P(ProjectionMode::Box, x, y, z, 0.1, 0.6, 0.6), -x, z) && same(P(ProjectionMode::Box, x, y, z, 0.6, 0.1, 0.6), y, z) && same(P(ProjectionMode::Box, x, y, z, 0.5, 0.5, 0.5), y, z), "on a tie the first of x, y, z wins");
   const double s2 = std::sqrt(0.5);
   Chk(same(P(ProjectionMode::Sphere, 1, 0, 0, 0, 0, 1), 0.5, 0.5) && same(P(ProjectionMode::Sphere, 0, 1, 0, 0, 0, 1), 0.75, 0.5) && same(P(ProjectionMode::Sphere, 0, -1, 0, 0, 0, 1), 0.25, 0.5), "Sphere: +x is (0.5, 0.5), +y (0.75, 0.5), -y (0.25, 0.5)");

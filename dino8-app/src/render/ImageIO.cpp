@@ -372,20 +372,21 @@ bool DecodeRleScanline(const unsigned char* d, size_t n, size_t& pos, int w, std
 
 }  // namespace
 
-bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out,
-                std::string& error) {
-  if (width <= 0 || height <= 0 || rgb.size() < static_cast<size_t>(width) * height * 3) {
+// The shared PNG writer behind EncodePng (3 channels, colour type 2) and EncodePngRgba (4 channels, colour type 6): 8 bits per channel, filter type None.
+static bool EncodePngChannels(int width, int height, const std::vector<unsigned char>& pixels, int channels, std::vector<unsigned char>& out,
+                              std::string& error) {
+  if (width <= 0 || height <= 0 || pixels.size() < static_cast<size_t>(width) * height * channels) {
     error = "Nothing to encode";
     return false;
   }
   // Raw scanlines: each row is a filter-type byte (0 = None) followed by
-  // width*3 RGB bytes, top row first (PNG scans top-to-bottom).
-  const size_t row_bytes = static_cast<size_t>(width) * 3;
+  // width*channels bytes, top row first (PNG scans top-to-bottom).
+  const size_t row_bytes = static_cast<size_t>(width) * channels;
   std::vector<unsigned char> raw(static_cast<size_t>(height) * (row_bytes + 1));
   for (int y = 0; y < height; ++y) {
     unsigned char* dst = &raw[static_cast<size_t>(y) * (row_bytes + 1)];
     dst[0] = 0;  // filter type None
-    std::memcpy(dst + 1, &rgb[static_cast<size_t>(y) * row_bytes], row_bytes);
+    std::memcpy(dst + 1, &pixels[static_cast<size_t>(y) * row_bytes], row_bytes);
   }
   std::vector<unsigned char> zlib_stream;
   ZlibDeflateStored(raw, zlib_stream);
@@ -407,7 +408,7 @@ bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std
   PutBe32(ihdr, static_cast<uint32_t>(width));
   PutBe32(ihdr, static_cast<uint32_t>(height));
   ihdr.push_back(8);  // bit depth
-  ihdr.push_back(2);  // colour type 2 = truecolor RGB
+  ihdr.push_back(channels == 4 ? 6 : 2);  // colour type 6 = truecolor with alpha, 2 = truecolor RGB
   ihdr.push_back(0);  // compression method (only value defined by the spec)
   ihdr.push_back(0);  // filter method (only value defined by the spec)
   ihdr.push_back(0);  // interlace method: none
@@ -415,6 +416,16 @@ bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std
   emit_chunk("IDAT", zlib_stream);
   emit_chunk("IEND", {});
   return true;
+}
+
+bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out,
+                std::string& error) {
+  return EncodePngChannels(width, height, rgb, 3, out, error);
+}
+
+bool EncodePngRgba(int width, int height, const std::vector<unsigned char>& rgba, std::vector<unsigned char>& out,
+                   std::string& error) {
+  return EncodePngChannels(width, height, rgba, 4, out, error);
 }
 
 bool ZlibInflate(const unsigned char* data, size_t size, std::vector<unsigned char>& out, std::string& error,
@@ -1102,6 +1113,24 @@ bool SaveImageAs(const std::string& path, ImageFileFormat format, int w, int h, 
   } else {
     if (!EncodeTga(w, h, rgb8, bytes, error)) return false;
   }
+  return WriteFileAtomic(path, bytes.data(), bytes.size(), error);
+}
+
+static uint8_t AlphaCode(float coverage) {
+  if (!(coverage > 0.0f)) return 0;  // negative and NaN
+  if (coverage >= 1.0f) return 255;
+  return static_cast<uint8_t>(std::lround(static_cast<double>(coverage) * 255.0));
+}
+
+bool SaveImagePngWithAlpha(const std::string& path, int w, int h, const std::vector<float>& linearRgb, const std::vector<float>& coverage, std::string& error) {
+  if (w <= 0 || h <= 0 || linearRgb.size() < static_cast<size_t>(w) * h * 3 || coverage.size() < static_cast<size_t>(w) * h) { error = "Nothing to save"; return false; }
+  std::vector<unsigned char> rgba(static_cast<size_t>(w) * h * 4);
+  for (size_t i = 0; i < static_cast<size_t>(w) * h; ++i) {
+    for (size_t c = 0; c < 3; ++c) rgba[i * 4 + c] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i * 3 + c]));  // straight colour: not multiplied by the alpha
+    rgba[i * 4 + 3] = AlphaCode(coverage[i]);
+  }
+  std::vector<unsigned char> bytes;
+  if (!EncodePngRgba(w, h, rgba, bytes, error)) return false;
   return WriteFileAtomic(path, bytes.data(), bytes.size(), error);
 }
 

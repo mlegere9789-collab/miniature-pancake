@@ -103,6 +103,11 @@ bool ZlibInflate(const unsigned char* data, size_t size, std::vector<unsigned ch
 bool EncodePng(int width, int height, const std::vector<unsigned char>& rgb, std::vector<unsigned char>& out,
                 std::string& error);
 
+// Encodes an RGBA buffer (top-down rows, 4 bytes per pixel: straight, not premultiplied, colour and alpha) as an in-memory 8-bit PNG with alpha (colour type 6),
+// the same stored-deflate encoding and chunk layout as EncodePng.
+bool EncodePngRgba(int width, int height, const std::vector<unsigned char>& rgba, std::vector<unsigned char>& out,
+                   std::string& error);
+
 // Encodes an RGB buffer (top-down rows, 3 bytes per pixel) as an in-memory
 // 24-bit BMP (the same bytes SaveImageRGB would write to a .bmp file).
 // Used alongside EncodePng to offer the OS clipboard an image/bmp target
@@ -151,5 +156,10 @@ enum class ImageFileFormat { Png, Jpeg, Tga, Exr };
 bool SaveImageAs(const std::string& path, ImageFileFormat format, int width, int height, const std::vector<float>& linearRgb, int jpegQuality, std::string& error);
 // The 8-bit sRGB code of a scene-linear channel value (the conversion SaveImageAs applies).
 int LinearToSrgbCode(float linear);
+// Saves a render with an alpha channel as an 8-bit PNG with alpha (colour type 6). `linearRgb` is width * height * 3 floats of display-referred scene-linear colour and `coverage`
+// width * height floats, 0 where the background shows and 1 where geometry covers the pixel. The colour is straight, never multiplied by the alpha: the sRGB code of each channel
+// exactly as SaveImageAs writes it, also where the alpha is below 1 or 0. The alpha is round(coverage x 255), a coverage below 0 or not a number giving 0 and one above 1 giving 255.
+// Written like SaveImageAs: a failure leaves an existing file intact.
+bool SaveImagePngWithAlpha(const std::string& path, int width, int height, const std::vector<float>& linearRgb, const std::vector<float>& coverage, std::string& error);
 
 }  // namespace dino8::app

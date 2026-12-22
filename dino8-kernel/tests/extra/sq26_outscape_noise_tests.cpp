@@ -29,6 +29,7 @@ D8_EXTRA_TEST(Sq26OutscapeImprovedNoiseMatchesTheReferenceImplementation) {
   for (int i = 0; i < 256; ++i) seen.insert(os::kPerlinPermutation[i]);
   Chk(seen.size() == 256 && *seen.begin() == 0 && *seen.rbegin() == 255, "the permutation table holds each of 0..255 once");
   Chk(Near(os::ImprovedNoise(3.14, 42, 7), 0.13691995878400012, 1e-14), "the noise at (3.14, 42, 7) is the published reference value 0.13691995878400012");
+  Chk(!Near(os::ImprovedNoise(3.15, 42, 7), 0.13691995878400012, 1e-6) && !Near(os::ImprovedNoise(3.14, 42.5, 7), 0.13691995878400012, 1e-6), "negative control: a neighbouring point has another value");
   Chk(Near(os::ImprovedNoise(0.25, 0.75, 0.5), -0.16791534423828125, 1e-14) && Near(os::ImprovedNoise(6.28, 84, 14), 0.3405650411520003, 1e-13), "the values at (0.25, 0.75, 0.5) and (6.28, 84, 14) equal the independent re-implementation");
   Chk(Near(os::ImprovedNoise(-1.3, 2.7, 0.9), 0.0682853161116671, 1e-13) && Near(os::ImprovedNoise(12.5, 3.25, 100.125), -0.29597923904657364, 1e-13), "negative and large coordinates equal the re-implementation too");
   bool lattice = true;

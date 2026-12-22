@@ -90,7 +90,7 @@ inline LineSamples SampleImageLine(const std::vector<Rgb3>& image, int width, in
 // ---- Image projection --------------------------------------------------------------------------------------------------------
 // How a point of an object (x, y, z) with a surface normal (nx, ny, nz) gets image coordinates (u, v): Flat uses (x, y). Box picks the face of the unit cube the normal points
 // at (the axis of the largest absolute component, the first of x, y, z on a tie) and reads the two other coordinates so that the image is not mirrored when the face is seen
-// from outside with z (or y for the top and bottom faces) up: +x (y, z), -x (-y, z), +y (-x, z), -y (x, z), +z (x, y), -z (x, -y). Sphere uses the longitude and latitude of
+// from outside with z (or y for the top and bottom faces) up: +x (y, z), -x (-y, z), +y (-x, z), -y (x, z), +z (x, y), -z (x, -y) (a normal component of -0 counts as negative; the zero normal reads the +x face). Sphere uses the longitude and latitude of
 // the direction from the origin: u = atan2(y, x) / 2 pi + 1/2, v = atan2(z, hypot(x, y)) / pi + 1/2. Tube wraps the image around the z axis: u as for the sphere, v = z + 1/2.
 // The point at the origin (and any point on the z axis for Tube) gets u = 1/2, since atan2(0, 0) is 0.
 enum class ProjectionMode { Flat, Box, Sphere, Tube };
@@ -100,9 +100,9 @@ inline Uv ProjectImagePoint(ProjectionMode mode, double x, double y, double z, d
     case ProjectionMode::Flat: return {x, y};
     case ProjectionMode::Box: {
       const double ax = std::fabs(nx), ay = std::fabs(ny), az = std::fabs(nz);
-      if (ax >= ay && ax >= az) return nx >= 0.0 ? Uv{y, z} : Uv{-y, z};
-      if (ay >= az) return ny >= 0.0 ? Uv{-x, z} : Uv{x, z};
-      return nz >= 0.0 ? Uv{x, y} : Uv{x, -y};
+      if (ax >= ay && ax >= az) return std::signbit(nx) ? Uv{-y, z} : Uv{y, z};
+      if (ay >= az) return std::signbit(ny) ? Uv{x, z} : Uv{-x, z};
+      return std::signbit(nz) ? Uv{x, -y} : Uv{x, y};
     }
     case ProjectionMode::Sphere: return {std::atan2(y, x) / (2.0 * kScopePi) + 0.5, std::atan2(z, std::hypot(x, y)) / kScopePi + 0.5};
     case ProjectionMode::Tube: return {std::atan2(y, x) / (2.0 * kScopePi) + 0.5, z + 0.5};

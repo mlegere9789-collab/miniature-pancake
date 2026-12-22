@@ -1,0 +1,72 @@
+{
+ "row": "D8-RHINO-CENSUS-0518",
+ "tests": "Sq26OutscapeTileRepeatsTheTextureOverCells",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_noise.h",
+ "own_mutants": 9,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "mirror every tile",
+   "old": "if (mirror && ((*idx) & 1LL) != 0) *local = 1.0 - *local;",
+   "new": "if (mirror) *local = 1.0 - *local;",
+   "status": "killed",
+   "by": "FAILED: with mirror the odd tile 1 in u is flipped (0.8) and the even tile 0 in v is not (0.6)"
+  },
+  {
+   "desc": "mirror even tiles",
+   "old": "if (mirror && ((*idx) & 1LL) != 0) *local = 1.0 - *local;",
+   "new": "if (mirror && ((*idx) & 1LL) == 0) *local = 1.0 - *local;",
+   "status": "killed",
+   "by": "FAILED: with mirror the odd tile 1 in u is flipped (0.8) and the even tile 0 in v is not (0.6)"
+  },
+  {
+   "desc": "truncate towards zero",
+   "old": "const double f = std::floor(s);",
+   "new": "const double f = std::trunc(s);",
+   "status": "killed",
+   "by": "FAILED: u = -0.1 is tile -1 at local 0.6"
+  },
+  {
+   "desc": "repeat counts below 1 not raised",
+   "old": "c * std::max(n, 1)",
+   "new": "c * n",
+   "status": "killed",
+   "by": "FAILED: counts of 0 count as 1"
+  },
+  {
+   "desc": "NaN not handled",
+   "old": "if (std::isnan(c)) return;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: a NaN u gives tile 0, local 0 and leaves v alone"
+  },
+  {
+   "desc": "v uses the u count",
+   "old": "one(v, repeatV, &t.j, &t.v);",
+   "new": "one(v, repeatU, &t.j, &t.v);",
+   "status": "killed",
+   "by": "FAILED: (0.3, 0.3) is tile (1, 0) at local (0.2, 0.6)"
+  },
+  {
+   "desc": "index of v stored in i",
+   "old": "one(v, repeatV, &t.j, &t.v);",
+   "new": "one(v, repeatV, &t.i, &t.v);",
+   "status": "killed",
+   "by": "FAILED: (0.3, 0.3) is tile (1, 0) at local (0.2, 0.6)"
+  },
+  {
+   "desc": "local without subtracting the index",
+   "old": "*local = s - f;",
+   "new": "*local = s;",
+   "status": "killed",
+   "by": "FAILED: (0.3, 0.3) is tile (1, 0) at local (0.2, 0.6)"
+  },
+  {
+   "desc": "mirror applied to u only",
+   "old": "one(v, repeatV, &t.j, &t.v);",
+   "new": "{ one(v, repeatV, &t.j, &t.v); }",
+   "status": "SURVIVED",
+   "by": ""
+  }
+ ]
+}
