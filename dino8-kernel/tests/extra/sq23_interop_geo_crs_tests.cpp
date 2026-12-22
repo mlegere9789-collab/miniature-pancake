@@ -205,7 +205,8 @@ D8_EXTRA_TEST(Sq23InteropGisDatumShift) {
   const auto src = g::RefEcef(cl, 40.0, -100.0, 25.0);
   const auto dst = g::RefEcef(w, out.lat, out.lon, out.height);
   Check(std::fabs(dst[0] - (src[0] - 8)) < 1e-6 && std::fabs(dst[1] - (src[1] + 160)) < 1e-6 && std::fabs(dst[2] - (src[2] + 176)) < 1e-6, "datum: the geocentric position moved by exactly (-8, 160, 176) m");
-  Check(std::fabs(out.lat - 40.0) > 1e-5 && std::fabs(out.lat - 40.0) < 1e-2 && std::fabs(out.lon + 100.0) > 1e-5, "datum: the shift is of the size of tens of metres, not zero and not degrees");
+  // The ellipsoid change and the translation nearly cancel in latitude here (about 1 m), in longitude they add to about 35 m: a clearly non-zero, small shift.
+  Check(std::fabs(out.lon + 100.0) > 1e-4 && std::fabs(out.lon + 100.0) < 1e-3 && std::fabs(out.lat - 40.0) < 1e-3, "datum: the shift is of the size of tens of metres in longitude, not zero and not degrees");
   // The ellipsoid matters: with no translation, Clarke 1866 coordinates are still different on WGS84 (different axes).
   DrawingGis only_ell = gis;
   only_ell.datum.to_wgs84 = Helmert();
