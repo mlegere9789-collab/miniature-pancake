@@ -1,0 +1,15 @@
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default Clamp Factor off", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default Clamp Result on", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Screen formula wrong", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Overlay tests B instead of A", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Divide by 0 gives 0 instead of A", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Difference without absolute value", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Exclusion formula wrong", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "alpha not mixed", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "mode 11 accepted", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "a blend mode accepted for numbers", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "vector z mixed with y", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "kind mismatch accepted", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Darken is Lighten", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Subtract reversed", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}
+{"row": "D8-BLENDER-CENSUS-0398", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default factor 0.25", "result": "killed", "killed_by": "extra::Sq26FlowMixBlendsNumbersVectorsColours"}

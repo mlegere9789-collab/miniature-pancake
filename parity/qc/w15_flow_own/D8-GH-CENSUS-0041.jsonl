@@ -1,0 +1,13 @@
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "tie-break of the opposite axis strict", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "axis reversed", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "angle from the negated cosine", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "To is not normalised", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "centre ignored", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "centre not checked for finiteness", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "half turn is a quarter turn", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "smallest component taken signed", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "near-opposite threshold wide", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "near-equal threshold wide", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "opposite directions treated as equal", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "equal directions give a tiny angle", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}
+{"row": "D8-GH-CENSUS-0041", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "equal directions still turned by 1e-9", "result": "killed", "killed_by": "extra::Sq26FlowRotateDirectionAlignsVectors"}

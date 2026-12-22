@@ -1,0 +1,1229 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowVectorMathOperations"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow.cpp:22-29,68-71,182-247"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp"
+ ],
+ "commit": "9a4279e2557515dcd724e39de1fbaf1995145755",
+ "seed": "1",
+ "executed_line_count": 50,
+ "candidate_mutants": 166,
+ "baseline": {
+  "extra::Sq26FlowVectorMathOperations": {
+   "seconds": 0.02,
+   "checks_ok": 184,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowVectorMathOperations"
+   ]
+  }
+ },
+ "mutants_tried": 41,
+ "killed": 24,
+ "survived": 2,
+ "compile_failed": 15,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9231,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 198,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double opd = 0, sc = 1;",
+   "mutated": "      double opd = 0, sc = 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double num = 0;",
+   "mutated": "      double num = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 23,
+   "function": "dino8::flow::(anonymous namespace)::FiniteVec(ON_3dVector const&)",
+   "original": "bool FiniteVec(const Vector3d& v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); }",
+   "mutated": "bool FiniteVec(const Vector3d& v) { return std::isfinite(v.x) || std::isfinite(v.y) && std::isfinite(v.z); }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math refuses NaN in A",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::CrossOf(ON_3dVector const&, ON_3dVector const&)",
+   "original": "Vector3d CrossOf(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }",
+   "mutated": "Vector3d CrossOf(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z / b.x - a.x * b.z, a.x * b.y - a.y * b.x); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Cross [solved]: (27, 6, -13) (got 27, -5.25, -13), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::DotOf(ON_3dVector const&, ON_3dVector const&)",
+   "original": "double DotOf(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "double DotOf(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y / b.y + a.z * b.z; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Reflect in z [solved]: (1, 2, -3) (got -nan, -nan, -inf), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::(anonymous namespace)::Fraction(double)",
+   "original": "double Fraction(double x) { return x - std::floor(x); }",
+   "mutated": "double Fraction(double x) { return x + std::floor(x); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Fraction [solved]: (0.5, 0.25, 0.75) (got -3.5, 4.25, -1.25), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 211,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 1: v = Vector3d(a.x - b.x, a.y - b.y, a.z - b.z); break;",
+   "mutated": "        case 1: v = Vector3d(a.x - b.x, a.y + b.y, a.z - b.z); break;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Subtract [solved]: (-3, 7, -3) (got -3, -3, -3), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 213,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#1}::operator()(double, double, double) const",
+   "original": "        case 3: v = per([](double x, double y, double) { return y != 0.0 ? x / y : 0.0; }); break;",
+   "mutated": "        case 3: v = per([](double x, double y, double) { return y != 0.0 ? x * y : 0.0; }); break;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Divide [solved]: (0.25, 0, -1.5) (got 4, 0, -6), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 221,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 7: num = DotOf(a, b); scalar = true; break;",
+   "mutated": "        case 7: num = DotOf(a, b); scalar = false; break;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Dot [solved]: Value 12 (got nan), no vector output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 223,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 9: num = std::sqrt(DotOf(a, a)); scalar = true; break;",
+   "mutated": "        case 9: num = std::sqrt(DotOf(a, a)); scalar = false; break;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Length [solved]: Value 7 (got nan), no vector output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          if (cc.x < b.x || cc.y < b.y || cc.z < b.z) { c.Fail(\"Wrap needs C to be at least B in every component\"); return; }",
+   "mutated": "          if (cc.x <= b.x || cc.y < b.y || cc.z < b.z) { c.Fail(\"Wrap needs C to be at least B in every component\"); return; }",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Wrap with equal bounds [solved]: no error (Wrap needs C to be at least B in every component)",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 235,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#9}::operator()(double, double, double) const",
+   "original": "          v = per([](double x, double lo, double hi) { const double range = hi - lo; return range == 0.0 ? lo : lo + ((x - lo) - range * std::floor((x - lo) / range)); });",
+   "mutated": "          v = per([](double x, double lo, double hi) { const double range = hi - lo; return range == 0.0 ? lo : lo + ((x - lo) - range * std::floor((x + lo) / range)); });",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Wrap [solved]: (2, 2, 1.5) (got 2, 2, -0.5), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 237,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#10}::operator()(double, double, double) const",
+   "original": "        case 20: v = per([](double x, double y, double) { return y != 0.0 ? std::floor(x / y) * y : 0.0; }); break;",
+   "mutated": "        case 20: v = per([](double x, double y, double) { return y == 0.0 ? std::floor(x / y) * y : 0.0; }); break;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Snap [solved]: (6, -1.5, 0) (got 0, 0, -nan), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 241,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#14}::operator()(double, double, double) const",
+   "original": "        case 24: v = per([](double x, double y, double z) { return x * y + z; }); break;",
+   "mutated": "        case 24: v = per([](double x, double y, double z) { return x / y + z; }); break;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Multiply Add [solved]: (11, 18, 27) (got 7.25, 8.4, 9.5), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 242,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        default: v = DotOf(cc, b) < 0.0 ? a : Vector3d(-a.x, -a.y, -a.z); break;",
+   "mutated": "        default: v = DotOf(cc, b) < 0.0 ? a : Vector3d(-a.x, -a.y, a.z); break;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Faceforward flips A [solved]: (-1, -2, -3) (got -1, -2, 3), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 199,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, opd)) { c.Fail(\"Operation must be a number\"); return; }",
+   "mutated": "      if (NumIn(c, 0, opd)) { c.Fail(\"Operation must be a number\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: no error (Operation must be a number)",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 200,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(opd >= 0 && opd < kVectorMathOps && opd == std::floor(opd))) { c.Fail(\"Operation must be a whole number from 0 to 25\"); return; }",
+   "mutated": "      if (!(opd <= 0 && opd < kVectorMathOps && opd == std::floor(opd))) { c.Fail(\"Operation must be a whole number from 0 to 25\"); return; }",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Subtract [solved]: no error (Operation must be a whole number from 0 to 25)",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 204,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!FiniteVec(a) || !FiniteVec(b) || !FiniteVec(cc) || !std::isfinite(sc)) { c.Fail(\"Every input must be finite\"); return; }",
+   "mutated": "      if (!FiniteVec(a) || !FiniteVec(b) || FiniteVec(cc) || !std::isfinite(sc)) { c.Fail(\"Every input must be finite\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: no error (Every input must be finite)",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      bool scalar = false;",
+   "mutated": "      bool scalar = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: (5, -3, 9) (got 0, 0, 0), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 210,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 0: v = Vector3d(a.x + b.x, a.y + b.y, a.z + b.z); break;",
+   "mutated": "        case 0: v = Vector3d(a.x + b.x, a.y + b.y, a.z - b.z); break;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: (5, -3, 9) (got 5, -3, -3), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 212,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 2: v = Vector3d(a.x * b.x, a.y * b.y, a.z * b.z); break;",
+   "mutated": "        case 2: v = Vector3d(a.x / b.x, a.y * b.y, a.z * b.z); break;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Multiply [solved]: (4, -10, 18) (got 0.25, -10, 18), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 215,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 5: { const double bb = DotOf(b, b); if (bb > 0.0) { const double k = DotOf(a, b) / bb; v = Vector3d(b.x * k, b.y * k, b.z * k); } break; }",
+   "mutated": "        case 5: { const double bb = DotOf(b, b); if (bb >= 0.0) { const double k = DotOf(a, b) / bb; v = Vector3d(b.x * k, b.y * k, b.z * k); } break; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Project onto zero [solved]: (0, 0, 0) (got -nan, -nan, -nan), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 218,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          if (n.Unitize()) { const double k = 2.0 * DotOf(a, n); v = Vector3d(a.x - k * n.x, a.y - k * n.y, a.z - k * n.z); } else { v = a; }",
+   "mutated": "          if (n.Unitize()) { const double k = 2.0 * DotOf(a, n); v = Vector3d(a.x - k * n.x, a.y + k * n.y, a.z - k * n.z); } else { v = a; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Reflect in a diagonal [solved]: (0, -2, 0) (got 4.440892099e-16, 2, 0), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 203,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(1).AsVector(a) || !c.In(2).AsVector(b) || !c.In(3).AsVector(cc) || !NumIn(c, 4, sc)) { c.Fail(\"A, B and C must be vectors and Scale a number\"); return; }",
+   "mutated": "      if (!c.In(1).AsVector(a) || !c.In(2).AsVector(b) || !c.In(3).AsVector(cc) && !NumIn(c, 4, sc)) { c.Fail(\"A, B and C must be vectors and Scale a number\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Scale [solved]: (2.5, -5, 7.5) (got 1, -2, 3), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d v(0, 0, 0);",
+   "mutated": "      Vector3d v(0, 1, 0);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Project onto zero [solved]: (0, 0, 0) (got 0, 1, 0), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 224,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 10: v = Vector3d(a.x * sc, a.y * sc, a.z * sc); break;",
+   "mutated": "        case 10: v = Vector3d(a.x / sc, a.y * sc, a.z * sc); break;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Scale [solved]: (2.5, -5, 7.5) (got 0.4, -5, 7.5), no value output",
+   "killed_by": "extra::Sq26FlowVectorMathOperations"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 214,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 4: v = CrossOf(a, b); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:214:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 219,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "          continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:219:11: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 226,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 12: v = per([](double x, double, double) { return std::fabs(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:226:82: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 227,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 13: v = per([](double x, double y, double) { return std::min(x, y); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:227:86: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 228,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 14: v = per([](double x, double y, double) { return std::max(x, y); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:228:86: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 229,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 15: v = per([](double x, double, double) { return std::floor(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:229:83: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 230,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 16: v = per([](double x, double, double) { return std::ceil(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:230:82: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 231,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 17: v = per([](double x, double, double) { return Fraction(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:231:81: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 232,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 18: v = per([](double x, double y, double) { return y != 0.0 ? std::fmod(x, y) : 0.0; }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:232:104: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 238,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 21: v = per([](double x, double, double) { return std::sin(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:238:81: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 239,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 22: v = per([](double x, double, double) { return std::cos(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:239:81: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 240,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 23: v = per([](double x, double, double) { return std::tan(x); }); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:240:81: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 222,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 8: num = std::sqrt(DotOf(Vector3d(a.x - b.x, a.y - b.y, a.z - b.z), Vector3d(a.x - b.x, a.y - b.y, a.z - b.z))); scalar = true; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:222:142: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 225,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 11: { v = a; if (!v.Unitize()) v = Vector3d(0, 0, 0); continue; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:225:68: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 236,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "          continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:236:11: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 15
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::(anonymous namespace)::FiniteVec(ON_3dVector const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::(anonymous namespace)::CrossOf(ON_3dVector const&, ON_3dVector const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::(anonymous namespace)::DotOf(ON_3dVector const&, ON_3dVector const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::(anonymous namespace)::Fraction(double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 16,
+   "survived": 2,
+   "compile_failed": 5
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#1}::operator()(double, double, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#2}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#3}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#4}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#5}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#6}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#7}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#8}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#9}::operator()(double, double, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#10}::operator()(double, double, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#11}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#12}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#13}::operator()(double, double, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#14}::operator()(double, double, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 238.9,
+  "per_mutant_wall": 5.8,
+  "per_mutant_worker_mean": 5.8,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 26,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 23,
+   "function": "dino8::flow::(anonymous namespace)::FiniteVec(ON_3dVector const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "bool FiniteVec(const Vector3d& v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); }",
+   "mutated": "bool FiniteVec(const Vector3d& v) { return std::isfinite(v.x) || std::isfinite(v.y) && std::isfinite(v.z); }",
+   "build_seconds": 9.14,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math refuses NaN in A",
+   "test_seconds": 0.04,
+   "seconds": 9.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::CrossOf(ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "Vector3d CrossOf(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }",
+   "mutated": "Vector3d CrossOf(const Vector3d& a, const Vector3d& b) { return Vector3d(a.y * b.z - a.z * b.y, a.z / b.x - a.x * b.z, a.x * b.y - a.y * b.x); }",
+   "build_seconds": 8.38,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Cross [solved]: (27, 6, -13) (got 27, -5.25, -13), no value output",
+   "test_seconds": 0.02,
+   "seconds": 8.42
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::DotOf(ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "double DotOf(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "double DotOf(const Vector3d& a, const Vector3d& b) { return a.x * b.x + a.y / b.y + a.z * b.z; }",
+   "build_seconds": 6.75,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Reflect in z [solved]: (1, 2, -3) (got -nan, -nan, -inf), no value output",
+   "test_seconds": 0.04,
+   "seconds": 6.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 70,
+   "function": "dino8::flow::(anonymous namespace)::Fraction(double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "double Fraction(double x) { return x - std::floor(x); }",
+   "mutated": "double Fraction(double x) { return x + std::floor(x); }",
+   "build_seconds": 7.9,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Fraction [solved]: (0.5, 0.25, 0.75) (got -3.5, 4.25, -1.25), no value output",
+   "test_seconds": 0.03,
+   "seconds": 7.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 198,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      double opd = 0, sc = 1;",
+   "mutated": "      double opd = 0, sc = 2;",
+   "build_seconds": 8.59,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 8.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 211,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        case 1: v = Vector3d(a.x - b.x, a.y - b.y, a.z - b.z); break;",
+   "mutated": "        case 1: v = Vector3d(a.x - b.x, a.y + b.y, a.z - b.z); break;",
+   "build_seconds": 8.3,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Subtract [solved]: (-3, 7, -3) (got -3, -3, -3), no value output",
+   "test_seconds": 0.03,
+   "seconds": 8.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 213,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#1}::operator()(double, double, double) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "        case 3: v = per([](double x, double y, double) { return y != 0.0 ? x / y : 0.0; }); break;",
+   "mutated": "        case 3: v = per([](double x, double y, double) { return y != 0.0 ? x * y : 0.0; }); break;",
+   "build_seconds": 8.0,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Divide [solved]: (0.25, 0, -1.5) (got 4, 0, -6), no value output",
+   "test_seconds": 0.02,
+   "seconds": 8.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 214,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 4: v = CrossOf(a, b); break;",
+   "mutated": "        case 4: v = CrossOf(a, b); continue;",
+   "build_seconds": 2.98,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:214:36: error: continue statement not within a loop",
+   "seconds": 3.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 219,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "          break;",
+   "mutated": "          continue;",
+   "build_seconds": 2.92,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:219:11: error: continue statement not within a loop",
+   "seconds": 2.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 221,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        case 7: num = DotOf(a, b); scalar = true; break;",
+   "mutated": "        case 7: num = DotOf(a, b); scalar = false; break;",
+   "build_seconds": 6.11,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Dot [solved]: Value 12 (got nan), no vector output",
+   "test_seconds": 0.02,
+   "seconds": 6.15
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 223,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        case 9: num = std::sqrt(DotOf(a, a)); scalar = true; break;",
+   "mutated": "        case 9: num = std::sqrt(DotOf(a, a)); scalar = false; break;",
+   "build_seconds": 7.96,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Length [solved]: Value 7 (got nan), no vector output",
+   "test_seconds": 0.02,
+   "seconds": 8.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 226,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#2}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 12: v = per([](double x, double, double) { return std::fabs(x); }); break;",
+   "mutated": "        case 12: v = per([](double x, double, double) { return std::fabs(x); }); continue;",
+   "build_seconds": 2.7,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:226:82: error: continue statement not within a loop",
+   "seconds": 2.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 227,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#3}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 13: v = per([](double x, double y, double) { return std::min(x, y); }); break;",
+   "mutated": "        case 13: v = per([](double x, double y, double) { return std::min(x, y); }); continue;",
+   "build_seconds": 2.49,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:227:86: error: continue statement not within a loop",
+   "seconds": 2.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 228,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#4}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 14: v = per([](double x, double y, double) { return std::max(x, y); }); break;",
+   "mutated": "        case 14: v = per([](double x, double y, double) { return std::max(x, y); }); continue;",
+   "build_seconds": 2.48,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:228:86: error: continue statement not within a loop",
+   "seconds": 2.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 229,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#5}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 15: v = per([](double x, double, double) { return std::floor(x); }); break;",
+   "mutated": "        case 15: v = per([](double x, double, double) { return std::floor(x); }); continue;",
+   "build_seconds": 2.58,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:229:83: error: continue statement not within a loop",
+   "seconds": 2.61
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 230,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#6}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 16: v = per([](double x, double, double) { return std::ceil(x); }); break;",
+   "mutated": "        case 16: v = per([](double x, double, double) { return std::ceil(x); }); continue;",
+   "build_seconds": 2.89,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:230:82: error: continue statement not within a loop",
+   "seconds": 2.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 231,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#7}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 17: v = per([](double x, double, double) { return Fraction(x); }); break;",
+   "mutated": "        case 17: v = per([](double x, double, double) { return Fraction(x); }); continue;",
+   "build_seconds": 2.75,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:231:81: error: continue statement not within a loop",
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 232,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#8}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 18: v = per([](double x, double y, double) { return y != 0.0 ? std::fmod(x, y) : 0.0; }); break;",
+   "mutated": "        case 18: v = per([](double x, double y, double) { return y != 0.0 ? std::fmod(x, y) : 0.0; }); continue;",
+   "build_seconds": 2.52,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:232:104: error: continue statement not within a loop",
+   "seconds": 2.53
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "          if (cc.x < b.x || cc.y < b.y || cc.z < b.z) { c.Fail(\"Wrap needs C to be at least B in every component\"); return; }",
+   "mutated": "          if (cc.x <= b.x || cc.y < b.y || cc.z < b.z) { c.Fail(\"Wrap needs C to be at least B in every component\"); return; }",
+   "build_seconds": 7.99,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Wrap with equal bounds [solved]: no error (Wrap needs C to be at least B in every component)",
+   "test_seconds": 0.02,
+   "seconds": 8.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 235,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#9}::operator()(double, double, double) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "          v = per([](double x, double lo, double hi) { const double range = hi - lo; return range == 0.0 ? lo : lo + ((x - lo) - range * std::floor((x - lo) / range)); });",
+   "mutated": "          v = per([](double x, double lo, double hi) { const double range = hi - lo; return range == 0.0 ? lo : lo + ((x - lo) - range * std::floor((x + lo) / range)); });",
+   "build_seconds": 7.42,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Wrap [solved]: (2, 2, 1.5) (got 2, 2, -0.5), no value output",
+   "test_seconds": 0.02,
+   "seconds": 7.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 237,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#10}::operator()(double, double, double) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "        case 20: v = per([](double x, double y, double) { return y != 0.0 ? std::floor(x / y) * y : 0.0; }); break;",
+   "mutated": "        case 20: v = per([](double x, double y, double) { return y == 0.0 ? std::floor(x / y) * y : 0.0; }); break;",
+   "build_seconds": 8.42,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Snap [solved]: (6, -1.5, 0) (got 0, 0, -nan), no value output",
+   "test_seconds": 0.02,
+   "seconds": 8.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 238,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#11}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 21: v = per([](double x, double, double) { return std::sin(x); }); break;",
+   "mutated": "        case 21: v = per([](double x, double, double) { return std::sin(x); }); continue;",
+   "build_seconds": 2.56,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:238:81: error: continue statement not within a loop",
+   "seconds": 2.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 239,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#12}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 22: v = per([](double x, double, double) { return std::cos(x); }); break;",
+   "mutated": "        case 22: v = per([](double x, double, double) { return std::cos(x); }); continue;",
+   "build_seconds": 2.86,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:239:81: error: continue statement not within a loop",
+   "seconds": 2.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 240,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#13}::operator()(double, double, double) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 23: v = per([](double x, double, double) { return std::tan(x); }); break;",
+   "mutated": "        case 23: v = per([](double x, double, double) { return std::tan(x); }); continue;",
+   "build_seconds": 2.13,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:240:81: error: continue statement not within a loop",
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 241,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(double, double, double)#14}::operator()(double, double, double) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 24: v = per([](double x, double y, double z) { return x * y + z; }); break;",
+   "mutated": "        case 24: v = per([](double x, double y, double z) { return x / y + z; }); break;",
+   "build_seconds": 8.37,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Multiply Add [solved]: (11, 18, 27) (got 7.25, 8.4, 9.5), no value output",
+   "test_seconds": 0.02,
+   "seconds": 8.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 242,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "        default: v = DotOf(cc, b) < 0.0 ? a : Vector3d(-a.x, -a.y, -a.z); break;",
+   "mutated": "        default: v = DotOf(cc, b) < 0.0 ? a : Vector3d(-a.x, -a.y, a.z); break;",
+   "build_seconds": 7.03,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Faceforward flips A [solved]: (-1, -2, -3) (got -1, -2, 3), no value output",
+   "test_seconds": 0.02,
+   "seconds": 7.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 199,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!NumIn(c, 0, opd)) { c.Fail(\"Operation must be a number\"); return; }",
+   "mutated": "      if (NumIn(c, 0, opd)) { c.Fail(\"Operation must be a number\"); return; }",
+   "build_seconds": 8.09,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: no error (Operation must be a number)",
+   "test_seconds": 0.02,
+   "seconds": 8.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 200,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "      if (!(opd >= 0 && opd < kVectorMathOps && opd == std::floor(opd))) { c.Fail(\"Operation must be a whole number from 0 to 25\"); return; }",
+   "mutated": "      if (!(opd <= 0 && opd < kVectorMathOps && opd == std::floor(opd))) { c.Fail(\"Operation must be a whole number from 0 to 25\"); return; }",
+   "build_seconds": 8.34,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Subtract [solved]: no error (Operation must be a whole number from 0 to 25)",
+   "test_seconds": 0.02,
+   "seconds": 8.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 204,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!FiniteVec(a) || !FiniteVec(b) || !FiniteVec(cc) || !std::isfinite(sc)) { c.Fail(\"Every input must be finite\"); return; }",
+   "mutated": "      if (!FiniteVec(a) || !FiniteVec(b) || FiniteVec(cc) || !std::isfinite(sc)) { c.Fail(\"Every input must be finite\"); return; }",
+   "build_seconds": 6.82,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: no error (Every input must be finite)",
+   "test_seconds": 0.02,
+   "seconds": 6.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 207,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double num = 0;",
+   "mutated": "      double num = 1;",
+   "build_seconds": 8.09,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 8.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 208,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      bool scalar = false;",
+   "mutated": "      bool scalar = true;",
+   "build_seconds": 8.93,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: (5, -3, 9) (got 0, 0, 0), no value output",
+   "test_seconds": 0.02,
+   "seconds": 8.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 210,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        case 0: v = Vector3d(a.x + b.x, a.y + b.y, a.z + b.z); break;",
+   "mutated": "        case 0: v = Vector3d(a.x + b.x, a.y + b.y, a.z - b.z); break;",
+   "build_seconds": 7.02,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Add [solved]: (5, -3, 9) (got 5, -3, -3), no value output",
+   "test_seconds": 0.02,
+   "seconds": 7.05
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 212,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 2: v = Vector3d(a.x * b.x, a.y * b.y, a.z * b.z); break;",
+   "mutated": "        case 2: v = Vector3d(a.x / b.x, a.y * b.y, a.z * b.z); break;",
+   "build_seconds": 7.16,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Multiply [solved]: (4, -10, 18) (got 0.25, -10, 18), no value output",
+   "test_seconds": 0.02,
+   "seconds": 7.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 215,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "        case 5: { const double bb = DotOf(b, b); if (bb > 0.0) { const double k = DotOf(a, b) / bb; v = Vector3d(b.x * k, b.y * k, b.z * k); } break; }",
+   "mutated": "        case 5: { const double bb = DotOf(b, b); if (bb >= 0.0) { const double k = DotOf(a, b) / bb; v = Vector3d(b.x * k, b.y * k, b.z * k); } break; }",
+   "build_seconds": 6.17,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Project onto zero [solved]: (0, 0, 0) (got -nan, -nan, -nan), no value output",
+   "test_seconds": 0.01,
+   "seconds": 6.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 218,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "          if (n.Unitize()) { const double k = 2.0 * DotOf(a, n); v = Vector3d(a.x - k * n.x, a.y - k * n.y, a.z - k * n.z); } else { v = a; }",
+   "mutated": "          if (n.Unitize()) { const double k = 2.0 * DotOf(a, n); v = Vector3d(a.x - k * n.x, a.y + k * n.y, a.z - k * n.z); } else { v = a; }",
+   "build_seconds": 5.76,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Reflect in a diagonal [solved]: (0, -2, 0) (got 4.440892099e-16, 2, 0), no value output",
+   "test_seconds": 0.02,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 222,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 8: num = std::sqrt(DotOf(Vector3d(a.x - b.x, a.y - b.y, a.z - b.z), Vector3d(a.x - b.x, a.y - b.y, a.z - b.z))); scalar = true; break;",
+   "mutated": "        case 8: num = std::sqrt(DotOf(Vector3d(a.x - b.x, a.y - b.y, a.z - b.z), Vector3d(a.x - b.x, a.y - b.y, a.z - b.z))); scalar = true; continue;",
+   "build_seconds": 2.11,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:222:142: error: continue statement not within a loop",
+   "seconds": 2.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 225,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 11: { v = a; if (!v.Unitize()) v = Vector3d(0, 0, 0); break; }",
+   "mutated": "        case 11: { v = a; if (!v.Unitize()) v = Vector3d(0, 0, 0); continue; }",
+   "build_seconds": 2.01,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:225:68: error: continue statement not within a loop",
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 236,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "          break;",
+   "mutated": "          continue;",
+   "build_seconds": 2.53,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow.cpp:236:11: error: continue statement not within a loop",
+   "seconds": 2.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 203,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!c.In(1).AsVector(a) || !c.In(2).AsVector(b) || !c.In(3).AsVector(cc) || !NumIn(c, 4, sc)) { c.Fail(\"A, B and C must be vectors and Scale a number\"); return; }",
+   "mutated": "      if (!c.In(1).AsVector(a) || !c.In(2).AsVector(b) || !c.In(3).AsVector(cc) && !NumIn(c, 4, sc)) { c.Fail(\"A, B and C must be vectors and Scale a number\"); return; }",
+   "build_seconds": 7.93,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Scale [solved]: (2.5, -5, 7.5) (got 1, -2, 3), no value output",
+   "test_seconds": 0.02,
+   "seconds": 7.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 206,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      Vector3d v(0, 0, 0);",
+   "mutated": "      Vector3d v(0, 1, 0);",
+   "build_seconds": 6.51,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Project onto zero [solved]: (0, 0, 0) (got 0, 1, 0), no value output",
+   "test_seconds": 0.03,
+   "seconds": 6.56
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 224,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 10: v = Vector3d(a.x * sc, a.y * sc, a.z * sc); break;",
+   "mutated": "        case 10: v = Vector3d(a.x / sc, a.y * sc, a.z * sc); break;",
+   "build_seconds": 7.87,
+   "killed_by": "extra::Sq26FlowVectorMathOperations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Math Scale [solved]: (2.5, -5, 7.5) (got 0.4, -5, 7.5), no value output",
+   "test_seconds": 0.01,
+   "seconds": 7.9
+  }
+ ]
+}
