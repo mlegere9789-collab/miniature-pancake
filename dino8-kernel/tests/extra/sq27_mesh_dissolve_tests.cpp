@@ -148,7 +148,7 @@ D8_EXTRA_TEST(Sq27DissolveEdgesMergesTheTwoFacesOnTheEdge) {
 // looking up) and vertex 4 is gone from the mesh (8 vertices); (2) in the 3 x 3 sheet of unit quads (4 x 4 vertices, interior vertices 5, 6, 9, 10) vertex 5 merges its four quads into one
 // 8-corner polygon (6 triangles) while the other five quads stay: total area 9 and 15 vertices; (3) vertices 5 and 6, which share two quads, merge the six quads around them into one polygon
 // with the 10 outline corners (8 triangles, area 6) next to the three untouched quads, 14 vertices; (4) all four interior vertices give the whole square (0,0)-(3,3) as one polygon of 12
-// outline corners (10 triangles, area 9), 12 vertices; (5) a corner vertex (0), an edge vertex (1), a vertex out of range (9 or -1) and a vertex that no face uses are refused with
+// outline corners (10 triangles, area 9), 12 vertices; (5) a corner vertex (0), an edge vertex (1), a vertex on an edge of three faces, a vertex out of range (9 or -1) and a vertex that no face uses are refused with
 // std::invalid_argument; (6) an empty list changes nothing.
 D8_EXTRA_TEST(Sq27DissolveVerticesMergesTheFacesAroundThem) {
   const Mesh sheet = sq10::FlatSheet(2, 1.0);
@@ -185,6 +185,10 @@ D8_EXTRA_TEST(Sq27DissolveVerticesMergesTheFacesAroundThem) {
   {
     d8test::Check(Throws([&] { DissolveVertices(sheet, {0}); }) && Throws([&] { DissolveVertices(sheet, {1}); }), "a corner vertex (0) and an edge vertex (1) are boundary vertices and are refused");
     d8test::Check(Throws([&] { DissolveVertices(sheet, {9}); }) && Throws([&] { DissolveVertices(sheet, {-1}); }), "a vertex index out of range is refused");
+    Mesh fin = sq10::QuadBox(-1, -1, -1, 1, 1, 1);
+    fin.raw().m_V.Append(ON_3fPoint(0, -2, 0));
+    sq10::AddTri(fin, 0, 1, 8);  // a third face on the box edge 0-1
+    d8test::Check(Throws([&] { DissolveVertices(fin, {0}); }) && Throws([&] { DissolveVertices(fin, {1}); }), "a vertex on an edge with three faces (non-manifold) is refused");
     Mesh loose = sheet;
     loose.raw().m_V.Append(ON_3fPoint(7, 7, 7));
     d8test::Check(Throws([&] { DissolveVertices(loose, {9}); }), "a vertex that no face uses is refused");

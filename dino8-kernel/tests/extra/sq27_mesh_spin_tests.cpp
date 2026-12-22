@@ -76,7 +76,7 @@ double OutwardFlux(const FaceMesh& m) {
 // (1, 0, 0) is at z = k/4 (9 copies, the ring is not closed because the offset is not 0); (6) a closed square profile (1,0),(2,0),(2,1),(1,1) walked counter-clockwise in the (radius, axis)
 // plane, closed with `close_profile`, turned 360 degrees in 12 steps gives 48 vertices, 48 quads, V - E + F = 0 (a ring torus) and the outward solid of volume area x s sin(2 pi/s) x
 // centroid radius = 1 x 12 sin(30 degrees) x 1.5 = 9 (a sign flip would give -9), while the profile walked the other way gives -9; (7) two iterations of 90 degrees in 3 steps continue
-// from where the first stopped: 7 copies, the last at 180 degrees; a negative angle turns the other way (the vertex of copy 1 at -45 degrees for 4 steps of -180); (8) fewer than two
+// from where the first stopped: 7 copies, the last at 180 degrees; a negative angle turns the other way (the vertex of copy 1 at -45 degrees for 4 steps of -180); (8) the screw offset runs along the axis whatever it is (about the x axis, about (0,0,-1)) and a full turn of -360 degrees also closes; (9) fewer than two
 // profile points, steps or iterations below 1, a zero axis, and a NaN angle or offset are refused.
 D8_EXTRA_TEST(Sq27SpinSweepsAProfileWithTheExactTrapezoidAreas) {
   const Point3d o(0, 0, 0);
@@ -141,6 +141,16 @@ D8_EXTRA_TEST(Sq27SpinSweepsAProfileWithTheExactTrapezoidAreas) {
     d8test::Check(CountAt(other, std::cos(-pi / 4), std::sin(-pi / 4), 0, 1e-5) == 1 && CountAt(other, 0, -1, 0, 1e-5) == 1, "the axis (0,0,-1) turns the other way: copy 1 is at -45 degrees, copy 2 at (0,-1)");
     const FaceMesh shifted = FaceMeshFromMesh(ScrewPolyline({P(3, 1, 0), P(3, 1, 1)}, P(2, 1, 0), zaxis, pi, 2));
     d8test::Check(CountAt(shifted, 2, 2, 0, 1e-5) == 1 && CountAt(shifted, 1, 1, 1, 1e-5) == 1, "an axis through (2,1,0): the point (3,1,0) is at (2,2,0) after 90 degrees and (1,1,1) after 180 degrees");
+  }
+  {
+    // the screw offset runs along the axis, whatever the axis: about the x axis the profile point (0,1,0) turned by k 90 degrees and lifted by k along +x; about the axis (0,0,-1) a
+    // positive offset moves the copies down
+    const FaceMesh x = FaceMeshFromMesh(ScrewPolyline({P(0, 1, 0), P(0, 2, 0)}, o, Vector3d(1, 0, 0), pi, 2, 2.0));
+    d8test::Check(x.vertices.size() == 6 && CountAt(x, 0, 1, 0, 1e-5) == 1 && CountAt(x, 1, 0, 1, 1e-5) == 1 && CountAt(x, 2, -1, 0, 1e-5) == 1 && CountAt(x, 1, 0, 2, 1e-5) == 1, "about the x axis: copy 1 is the profile turned 90 degrees and lifted by 1 along +x, copy 2 turned 180 degrees and lifted by 2");
+    const FaceMesh down = FaceMeshFromMesh(ScrewPolyline({P(1, 0, 0), P(2, 0, 0)}, o, Vector3d(0, 0, -1), pi / 2, 2, 2.0));
+    d8test::Check(CountAt(down, 0, -1, -2, 1e-5) == 1 && CountAt(down, std::cos(-pi / 4), std::sin(-pi / 4), -1, 1e-5) == 1, "about the axis (0,0,-1) a positive offset lifts along the axis: the last copy is at z = -2");
+    const FaceMesh back = FaceMeshFromMesh(ScrewPolyline({P(2, 0, 0), P(2, 0, 3)}, o, zaxis, -2 * pi, 12));
+    d8test::Check(back.vertices.size() == 24 && back.faces.size() == 12 && Euler(back) == 0, "a full turn the other way (-360 degrees) closes onto itself too: 24 vertices");
   }
   {
     const std::vector<Point3d> one = {P(1, 0, 0)};

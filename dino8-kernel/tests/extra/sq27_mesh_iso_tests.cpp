@@ -522,7 +522,7 @@ D8_EXTRA_TEST(Sq27MetaballMeshFollowsTheChargeFieldAndTheClosedFormRadius) {
 // at (0.9, 0, 0) (iso 1, cell 0.07) gives a closed outward surface, the point (1.05, 0, 0) (field 1.1403 - 1.868 < 1) is outside, the point (-1, 0, 0) (field 1.2656) is inside, and of random
 // points whose field differs from the iso value by the interpolation margin every one is inside the mesh exactly when the field is above the iso value; (2) the volume is less than that of
 // the positive charge alone by more than 5 percent and agrees within 4 percent with a separate integration of the indicator (field above iso) on a 0.05 lattice; (3) a negative charge
-// whose sphere of influence is far from the surface (centre (6, 0, 0)) changes nothing: the same vertices; (4) the mesh with the carving charge has a different lattice only through the
+// whose sphere of influence is far from the surface (centre (-6, -6.03, -6.01)) changes nothing: the same vertices; (4) the mesh with the carving charge has a different lattice only through the
 // positive charges: the lattice does not grow with a negative charge placed outside the positive charge's sphere of influence; (5) with the negative charge's strength raised to -6 the cavity
 // is deeper: the volume falls further.
 D8_EXTRA_TEST(Sq27MetaballNegativeChargeCarvesAVoid) {
@@ -562,13 +562,13 @@ D8_EXTRA_TEST(Sq27MetaballNegativeChargeCarvesAVoid) {
     d8test::Check(vc < 0.95 * vp, "the carved blob has less than 95 percent of the volume of the positive charge alone");
   }
   {
-    const std::vector<MetaCharge> far_neg = {MetaCharge{P(0, 0, 0), 2.0, 3.0}, MetaCharge{P(6, 0, 0), 1.0, -2.0}};
+    const std::vector<MetaCharge> far_neg = {MetaCharge{P(0, 0, 0), 2.0, 3.0}, MetaCharge{P(-6, -6.03, -6.01), 1.0, -2.0}};
     const FaceMesh mf = MetaballMesh(far_neg, iso, cell);
     bool same = mf.vertices.size() == mp.vertices.size() && mf.faces == mp.faces;
     for (size_t i = 0; same && i < mf.vertices.size(); ++i) {
       if (sq27::Dist(mf.vertices[i], mp.vertices[i]) > 1e-12) same = false;
     }
-    d8test::Check(same, "a negative charge far outside the blob changes nothing and does not enlarge the lattice");
+    d8test::Check(same, "a negative charge far outside the blob (at (-6, -6.03, -6.01)) changes nothing and does not move or enlarge the lattice");
     const std::vector<MetaCharge> deeper = {MetaCharge{P(0, 0, 0), 2.0, 3.0}, MetaCharge{P(0.9, 0, 0), 1.0, -6.0}};
     const FaceMesh md = MetaballMesh(deeper, iso, cell);
     d8test::Check(sq27::SignedVolume(md) < sq27::SignedVolume(mc) && sq27::SignedVolume(md) > 0.0, "a stronger negative charge carves a deeper cavity: the volume falls further");
@@ -580,7 +580,7 @@ D8_EXTRA_TEST(Sq27MetaballNegativeChargeCarvesAVoid) {
 // R^2 / |f'(r*)| and the same bound inside as outside; (2) raising the strength and the iso value together by the same factor changes nothing: (s, iso) = (2, 0.5) and (1, 0.25) give the same
 // vertices to 1e-9; (3) doubling the radius, the cell and the offset scales the mesh by 2: vertices of (R = 2, cell 0.1, centre (2,4,6)) equal twice those of (R = 1, cell 0.05, centre (1,2,3))
 // to 1e-9; (4) more strength gives a bigger body, a higher iso value a smaller one, a larger radius a bigger one (volumes of the settings in the order of their closed-form r*);
-// (5) an iso value at or above the strength gives an empty mesh (the charge never exceeds s).
+// (6) an iso value at or above the strength gives an empty mesh (the charge never exceeds s).
 D8_EXTRA_TEST(Sq27MetaballTuningMatchesTheClosedFormRadii) {
   struct Setting {
     double s, R, iso;
@@ -606,6 +606,36 @@ D8_EXTRA_TEST(Sq27MetaballTuningMatchesTheClosedFormRadii) {
     if (k == 1) d8test::Check(Near(rstar, 0.60833, 1e-4), "closed-form radius for (2, 1, 0.5) is 0.6083");
     if (k == 2) d8test::Check(Near(rstar, 0.90840, 2e-4), "closed-form radius for (1, 2, 0.5) is 0.9084");
     if (k == 3) d8test::Check(Near(rstar, 0.60833, 1e-4), "closed-form radius for (1, 1, 0.25) is 0.6083, the same as (2, 1, 0.5)");
+  }
+  {
+    // two separate charges with their own radius and strength: (s, R) = (1, 1) at the origin and (3, 2) at (5, 0, 0), iso 0.5: two pieces, each at its own closed-form radius
+    // R sqrt(1 - (iso/s)^(1/3)): 0.4542 about the first centre and 2 sqrt(1 - (1/6)^(1/3)) = 1.3412 about the second
+    const double cell = 0.05;
+    const std::vector<MetaCharge> two = {MetaCharge{P(0, 0, 0), 1.0, 1.0}, MetaCharge{P(5, 0, 0), 2.0, 3.0}};
+    const FaceMesh m = MetaballMesh(two, 0.5, cell);
+    FaceMesh left, right;
+    std::vector<int> map(m.vertices.size(), -1);
+    for (const auto& f : m.faces) {
+      FaceMesh& dst = m.vertices[static_cast<size_t>(f[0])].x < 2.5 ? left : right;
+      std::vector<int> g;
+      for (const int v : f) {
+        dst.vertices.push_back(m.vertices[static_cast<size_t>(v)]);
+        g.push_back(static_cast<int>(dst.vertices.size()) - 1);
+      }
+      dst.faces.push_back(g);
+    }
+    const double ra = 1.0 * std::sqrt(1.0 - std::cbrt(0.5 / 1.0)), rb = 2.0 * std::sqrt(1.0 - std::cbrt(0.5 / 3.0));
+    double below_a = 0, above_a = 0, below_b = 0, above_b = 0;
+    MaxRadiusError(left, P(0, 0, 0), ra, &below_a, &above_a);
+    MaxRadiusError(right, P(5, 0, 0), rb, &below_b, &above_b);
+    const double hp = kSqrt3 * cell;
+    const double fa = 6.0 * 1.0 * ra / 1.0 * std::pow(1.0 - ra * ra, 2.0);
+    const double fb = 6.0 * 3.0 * rb / 4.0 * std::pow(1.0 - rb * rb / 4.0, 2.0);
+    const double bound_a = 1.5 * (hp * hp / 8.0) * 12.0 / fa, bound_b = 1.5 * (hp * hp / 8.0) * (12.0 * 3.0 / 4.0) / fb;
+    d8test::Check(Components(m) == 2 && Euler(m) == 4 && sq27::ClosedAndConsistent(m) && !left.faces.empty() && !right.faces.empty(), "two separate charges give two closed pieces (V - E + F = 4)");
+    d8test::Check(Near(ra, 0.45420, 1e-4) && Near(rb, 1.34116, 1e-4) && std::max(below_a, above_a) <= bound_a && std::max(below_b, above_b) <= bound_b,
+                  "each piece sits at its own charge's closed-form radius (0.4542 and 1.3412) within the interpolation bound");
+    d8test::Check(Near(sq27::SignedVolume(right) / sq27::SignedVolume(left), (rb * rb * rb) / (ra * ra * ra), 0.06 * (rb * rb * rb) / (ra * ra * ra)), "the volumes are in the ratio of the cubes of the radii within 6 percent");
   }
   {
     const FaceMesh a = MetaballMesh({MetaCharge{P(1, 2, 3), 1.0, 2.0}}, 0.5, 0.06);
