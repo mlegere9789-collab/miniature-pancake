@@ -11,3 +11,4 @@
 {"row": "D8-FORMA-CENSUS-0006", "tests": ["extra::Sq23UxZoomToSelectionWithAMargin"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 0.9318, "gate_mutants": 44, "survivors_justified": 3, "own_mutants": 9, "own_killed": 9}
 {"row": "D8-BLENDER-VIEW3D-0055", "tests": ["extra::Sq23UxViewLockToTheActiveObject"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 1.0, "gate_mutants": 12, "survivors_justified": 0, "own_mutants": 7, "own_killed": 7}
 {"row": "D8-BLENDER-VIEW3D-0054", "tests": ["extra::Sq23UxViewLockClear"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 1.0, "gate_mutants": 14, "survivors_justified": 0, "own_mutants": 7, "own_killed": 7}
+{"row": "D8-AUTOCAD-CENSUS-0888", "tests": ["extra::Sq23UxIncrementalSavePercentage"], "files": ["dino8-kernel/src/ux_sq23.cpp"], "gate_kill_rate": 0.8667, "gate_mutants": 30, "survivors_justified": 4, "own_mutants": 7, "own_killed": 7}
