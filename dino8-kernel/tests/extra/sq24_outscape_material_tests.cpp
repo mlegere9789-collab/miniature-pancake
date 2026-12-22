@@ -209,7 +209,7 @@ D8_EXTRA_TEST(Sq24OutscapeBumpMapSlopeTiltsTheNormalByTheArctangent) {
 // viewer behind (V.z < 0) the normal is reversed and the factor is max(0, -L.z), so a light behind the plane lights the back exactly as the mirror image of the same light lights the front
 // (each of 8 light directions and 3 view directions on both sides, equal to the mirrored configuration within 1e-15); a light on the other side from the viewer gives 0 (front viewer, light
 // behind and back viewer, light in front); a viewer exactly at grazing incidence (V.z = 0) keeps the stored normal; the normal returned for the back is exactly the reverse of the stored one and
-// for the front exactly the stored one; the same for a tilted normal (0.6, 0, 0.8) with a viewer behind it.
+// for the front exactly the stored one; the same for a tilted normal (0.6, 0, 0.8) with a viewer behind it, where the side is decided by the dot product with the normal (a viewer with z < 0 but a positive dot sees the front, one with z > 0 and a negative dot the back).
 D8_EXTRA_TEST(Sq24OutscapeBackOfASingleSidedSurfaceIsLitLikeTheFront) {
   const Pt3 n{0, 0, 1};
   const std::vector<Pt3> lights = {{0, 0, 1}, {0.6, 0, 0.8}, {0, -0.6, 0.8}, {0.36, 0.48, 0.8}, {0.8, 0.6, 0}, {1, 0, 0}, {0.28, 0, 0.96}, {0.8, 0, 0.6}};
@@ -245,6 +245,10 @@ D8_EXTRA_TEST(Sq24OutscapeBackOfASingleSidedSurfaceIsLitLikeTheFront) {
   const Pt3 tilted{0.6, 0, 0.8};
   const Pt3 tb = os::TwoSidedNormal(tilted, Pt3{-0.1, 0, -0.99498743710662});
   Chk(tb.x == -0.6 && tb.y == 0.0 && tb.z == -0.8, "a tilted normal is reversed for a viewer behind it (dot product -0.06 - 0.796 < 0)");
+  // the side is decided by the dot product with the stored normal, not by the sign of the view height: a viewer low on the sloped side (dot > 0 although its z < 0) sees the front, and one with z > 0
+  // but dot < 0 sees the back: viewers (0.99, 0, -0.14106736) (dot 0.594 - 0.1129 = 0.481) and (-0.99, 0, 0.14106736) (dot -0.594 + 0.1129 = -0.481)
+  const Pt3 lowFront = os::TwoSidedNormal(tilted, Pt3{0.99, 0, -0.14106735979665885}), highBack = os::TwoSidedNormal(tilted, Pt3{-0.99, 0, 0.14106735979665885});
+  Chk(lowFront.x == 0.6 && lowFront.z == 0.8 && highBack.x == -0.6 && highBack.z == -0.8, "the side follows the dot product with the normal, not the sign of the view height");
   Chk(Near(os::TwoSidedDiffuseFactor(tilted, Pt3{-0.6, 0, -0.8}, Pt3{-0.1, 0, -0.99498743710662}), 1.0, 1e-15), "a viewer behind a tilted plane with the light straight behind it: factor 1");
   Chk(Near(os::TwoSidedDiffuseFactor(tilted, Pt3{0.6, 0, 0.8}, Pt3{-0.1, 0, -0.99498743710662}), 0.0, 1e-15), "and no light from the front side for that viewer");
 }
