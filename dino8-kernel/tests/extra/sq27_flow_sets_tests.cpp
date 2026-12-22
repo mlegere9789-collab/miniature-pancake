@@ -255,19 +255,19 @@ D8_EXTRA_TEST(Sq27FlowStreamGateRoutesTheWholeStream) {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Split Tree. Clauses: (1) ports Tree and Mask (text, default {**}) in; outputs Positive and Negative, in Sets > Tree; (2) a mask is {e0;e1;...} with one element per path index: a whole number matches that index, * matches any one index and ** any run of indices (none included); the whole path must fit; blanks around elements are ignored;
-// (3) Positive gets the branches that fit with paths and items unchanged and Negative all the others; for the tree with the branches {0}[a], {1}[b], {0;0}[c], {0;1}[d], {1;0}[e], {1;1;1}[f], {2;0;5}[g] (hand-checked against each mask): {0} -> a; {*} -> a, b; {0;*} -> c, d; {*;0} -> c, e; {1;1;1} -> f; {**} -> everything;
-// {**;1} -> b, d, f; {1;**} -> b, e, f; {*;**;5} -> g; {0;**;1} -> d; {**;0;**} -> a, c, d, e, g; {**;**} everything; {*;*;*} -> f, g; {*;*} -> c, d, e; with blanks "{ 0 ; * }" -> c, d; (4) the default mask {**} puts everything into Positive; (5) a mask without braces, {} , {0;}, {;0}, {0;;1}, {-1}, {a}, {1.5}, {0 1}, {***}, {*x} or a number is flagged with no output;
+// (3) Positive gets the branches that fit with paths and items unchanged and Negative all the others; for the tree with the branches {0}[a], {1}[b], {0;0}[c], {0;1}[d], {1;0}[e], {1;1;1}[f], {2;0;5}[g], {9;19}[h] (hand-checked against each mask): {0} -> a; {*} -> a, b; {0;*} -> c, d; {*;0} -> c, e; {1;1;1} -> f; {**} -> everything (a to h);
+// {**;1} -> b, d, f; {1;**} -> b, e, f; {*;**;5} -> g; {0;**;1} -> d; {**;0;**} -> a, c, d, e, g; {**;**} everything; {*;*;*} -> f, g; {*;*} -> c, d, e, h; {9;19} -> h; {9;*} -> h; {*;19} -> h; {19;9} -> nothing (index 19 is not 9); with blanks "{ 0 ; * }" -> c, d; (4) the default mask {**} puts everything into Positive; (5) a mask without braces, {} , {0;}, {;0}, {0;;1}, {-1}, {a}, {1.5}, {0 1}, {***}, {*x} or a number is flagged with no output;
 // (6) an empty tree gives two empty outputs without error; (7) after .dflow save and load.
 D8_EXTRA_TEST(Sq27FlowSplitTreeByPathMask) {
   Chk(InPalette("Split Tree", "Sets", "Tree"), "Split Tree is in the palette under Sets > Tree");
   Chk(Palette("Split Tree") && PortSignature(Palette("Split Tree")->inputs) == "Tree:Any:tree, Mask:Text:item" && PortSignature(Palette("Split Tree")->outputs) == "Positive:Any:item, Negative:Any:item", "Split Tree: ports in order");
   struct Br { std::vector<int> path; const char* item; };
-  const Br branches[] = {{{0}, "a"}, {{1}, "b"}, {{0, 0}, "c"}, {{0, 1}, "d"}, {{1, 0}, "e"}, {{1, 1, 1}, "f"}, {{2, 0, 5}, "g"}};
+  const Br branches[] = {{{0}, "a"}, {{1}, "b"}, {{0, 0}, "c"}, {{0, 1}, "d"}, {{1, 0}, "e"}, {{1, 1, 1}, "f"}, {{2, 0, 5}, "g"}, {{9, 19}, "h"}};
   Tree t;
   for (const Br& b : branches) t.Add(T(b.item), b.path);
   struct Case { const char* mask; std::string hit; };  // the items that fit, in tree order
-  const Case cases[] = {{"{0}", "a"},        {"{*}", "ab"},       {"{0;*}", "cd"},   {"{*;0}", "ce"},   {"{1;1;1}", "f"},   {"{**}", "abcdefg"},    {"{**;1}", "bdf"},  {"{1;**}", "bef"},  {"{*;**;5}", "g"},
-                        {"{0;**;1}", "d"}, {"{**;**}", "abcdefg"}, {"{*;*;*}", "fg"}, {"{*;*}", "cde"},   {"{ 0 ; * }", "cd"}, {"{5}", ""},          {"{3;**}", ""},    {"{**;7}", ""},    {"{0;0;0;0}", ""}, {"  {1;*}  ", "e"}, {"{**;0;**}", "acdeg"}};
+  const Case cases[] = {{"{0}", "a"},        {"{*}", "ab"},       {"{0;*}", "cd"},   {"{*;0}", "ce"},   {"{1;1;1}", "f"},   {"{**}", "abcdefgh"},    {"{**;1}", "bdf"},  {"{1;**}", "bef"},  {"{*;**;5}", "g"},
+                        {"{0;**;1}", "d"}, {"{**;**}", "abcdefgh"}, {"{*;*;*}", "fg"}, {"{*;*}", "cdeh"},   {"{ 0 ; * }", "cd"}, {"{5}", ""},          {"{3;**}", ""},    {"{**;7}", ""},    {"{0;0;0;0}", ""}, {"  {1;*}  ", "e"}, {"{**;0;**}", "acdeg"}, {"{9;19}", "h"}, {"{9;*}", "h"}, {"{*;19}", "h"}, {"{19;9}", ""}};
   auto expect = [&](const std::string& items, bool positive) {
     std::string s;
     for (const Br& b : branches) {
@@ -289,7 +289,7 @@ D8_EXTRA_TEST(Sq27FlowSplitTreeByPathMask) {
     Rig d("Split Tree");
     d.Feed(0, t);
     d.Solve();
-    Chk(d.node->error.empty() && Dump(d.Out(0)) == expect("abcdefg", true) && d.Out(1).ItemCount() == 0, "Split Tree: the default mask {**} puts every branch into Positive");
+    Chk(d.node->error.empty() && Dump(d.Out(0)) == expect("abcdefgh", true) && d.Out(1).ItemCount() == 0, "Split Tree: the default mask {**} puts every branch into Positive");
     Rig e("Split Tree");
     e.FeedList(1, {T("{0}")});
     e.Solve();
