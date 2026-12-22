@@ -18,7 +18,7 @@ import sys
 import tempfile
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
 import lint_cpp  # noqa: E402
 from xo_common import (EXTRA_RE, find_body, gate_decision, git, git_out, load_register, register_checks, run,  # noqa: E402
