@@ -76,6 +76,7 @@ D8_EXTRA_TEST(Sq26SunViewAxesProjectionAndSilhouette) {
   d8test::Check(Near(SilhouetteArea(MakeSunView(90.0, 0.0), edge_on), 4.0) && Near(SilhouetteArea(MakeSunView(45.0, 0.0), edge_on), 4.0 * std::sqrt(0.5)), "silhouette: a floor square is 4 from the zenith and 4 sin(45) = 2.828 at 45 degrees");
   // refusals
   const SunView r1 = MakeSunView(0.0, 0.0), r2 = MakeSunView(-5.0, 0.0), r3 = MakeSunView(90.5, 0.0), r4 = MakeSunView(30.0, std::nan("")), r5 = MakeSunView(30.0, INFINITY);
+  d8test::Check(r1.error == "the sun altitude must be above 0 and at most 90 degrees" && r4.error == "the sun azimuth must be finite" && r5.error == r4.error && r2.error == r1.error && r3.error == r1.error, "view refused: the exact messages");
   d8test::Check(!r1.ok && !r2.ok && !r3.ok && !r4.ok && !r5.ok && !r1.error.empty() && r1.error != r4.error, "view refused: altitude 0, -5 and 90.5 (no sun above the horizon or beyond the zenith), a non-finite azimuth");
   d8test::Check(MakeSunView(0.001, 0.0).ok && MakeSunView(90.0, 0.0).ok, "view: an altitude just above 0 and exactly 90 are accepted");
 }

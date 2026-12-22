@@ -43,6 +43,7 @@ D8_EXTRA_TEST(Sq26OvalDuctSections) {
   const DuctSection b5 = ComputeDuctSection(DuctShape::FlatOval, 0.4, -0.1);
   const DuctSection b6 = ComputeDuctSection(DuctShape::Rectangular, -0.4, 0.2);
   d8test::Check(!b1.ok && !b2.ok && !b3.ok && !b4.ok && !b5.ok && !b6.ok && b1.area == 0.0 && !b1.error.empty() && !b4.error.empty() && !b2.error.empty(), "sections refused: major smaller than minor, zero or negative dimensions");
+  d8test::Check(b1.error == "the major dimension of a flat oval must not be smaller than its minor dimension" && b2.error == "the first dimension must be positive" && b3.error == b2.error && b4.error == "the second dimension must be positive" && b5.error == b4.error && b6.error == b2.error, "sections refused: the exact messages");
   d8test::Check(b1.error != b2.error && b2.error != b4.error && b1.error != b4.error, "sections: three different refusal messages");
   d8test::Check(DuctVelocity(1.0, b1) == -1.0 && DuctVelocity(-0.1, o) == -1.0 && Near(DuctVelocity(0.5, q), 6.25), "velocity: -1 for a bad section or a negative flow, 0.5 m3/s in 0.08 m2 is 6.25 m/s");
   d8test::Check(ComputeDuctSection(DuctShape::FlatOval, 0.3, 0.3).ok && !ComputeDuctSection(DuctShape::FlatOval, 0.2999999, 0.3).ok, "oval: equal sides are accepted, a major dimension just below the minor one is not");
@@ -68,5 +69,6 @@ D8_EXTRA_TEST(Sq26ConnectorFlowShares) {
   const FlowSplit r2 = SplitFlowByFactors(1.0, {});
   const FlowSplit r3 = SplitFlowByFactors(1.0, {1.0, -0.5});
   const FlowSplit r4 = SplitFlowByFactors(1.0, {0.0, 0.0});
+  d8test::Check(r1.error == "the total flow must not be negative" && r2.error == "no connector" && r3.error == "a flow factor is negative" && r4.error == "the flow factors sum to zero", "split refused: the exact messages");
   d8test::Check(!r1.ok && !r2.ok && !r3.ok && !r4.ok && r1.flows.empty() && r3.flows.empty() && r1.error != r2.error && r2.error != r3.error && r3.error != r4.error && r2.error != r4.error && r1.error != r3.error && r1.error != r4.error && r2.error != r3.error, "split refused: negative total, no connector, a negative factor, factors summing to 0 (each with its own message)");
 }

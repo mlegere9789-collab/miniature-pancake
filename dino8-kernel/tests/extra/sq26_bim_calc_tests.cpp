@@ -123,6 +123,18 @@ D8_EXTRA_TEST(Sq26RotateElementsCentreAngleAndCopy) {
   const RotateResult f = RotateElements(sel, 1.0, 1.0, 360.0, false);
   const RotateResult z = RotateElements(sel, 1.0, 1.0, 0.0, false);
   d8test::Check(f.ok && V(f.elements[0].points[0], 3, 1, 5, 1e-12) && Near(f.elements[0].heading_deg, 10.0) && z.ok && V(z.elements[1].points[1], 1, 1, 2, 1e-15) && Near(z.elements[1].heading_deg, 350.0), "rotate: 360 and 0 degrees leave positions and headings unchanged");
+  // 45 degrees about (1, 1): the outline point (1, 3) is (0, 2) from the centre -> (-1.41421356, 1.41421356) -> (-0.41421356, 2.41421356); (1, 1, 2) is the centre and stays
+  const RotateResult q2 = RotateElements(sel, 1.0, 1.0, 45.0, false);
+  d8test::Check(q2.ok && V(q2.elements[1].points[0], 1 - std::sqrt(2.0), 1 + std::sqrt(2.0), 0) && V(q2.elements[1].points[1], 1, 1, 2) && Near(q2.elements[1].heading_deg, 35.0), "rotate 45: the outline point (1, 3) goes to (1 - sqrt 2, 1 + sqrt 2), the centre stays, heading 350 + 45 = 395 wraps to 35");
+  // 30 degrees: (3, 1) is (2, 0) -> (1 + 2 cos 30, 1 + 2 sin 30) = (2.7320508, 2); (1, 3) is (0, 2) -> (1 - 2 sin 30, 1 + 2 cos 30) = (0, 2.7320508)
+  const RotateResult t30 = RotateElements(sel, 1.0, 1.0, 30.0, false);
+  d8test::Check(t30.ok && V(t30.elements[0].points[0], 1 + std::sqrt(3.0), 2.0, 5) && V(t30.elements[1].points[0], 0.0, 1 + std::sqrt(3.0), 0), "rotate 30: (3, 1) -> (2.7320508, 2) and (1, 3) -> (0, 2.7320508)");
+  const RotateResult t180 = RotateElements(sel, 1.0, 1.0, 180.0, false);
+  d8test::Check(t180.ok && V(t180.elements[1].points[0], 1.0, -1.0, 0) && V(t180.elements[1].points[1], 1.0, 1.0, 2) && Near(t180.elements[1].heading_deg, 170.0), "rotate 180: (1, 3) -> (1, -1), heading 530 wraps to 170");
+  const RotateResult t10 = RotateElements(sel, 1.0, 1.0, 10.0, false);
+  d8test::Check(t10.ok && Near(t10.elements[1].heading_deg, 0.0) && t10.elements[1].heading_deg >= 0.0 && t10.elements[1].heading_deg < 1e-9, "rotate 10: heading 350 + 10 = 360 is 0, not 360");
+  const RotateResult big = RotateElements(sel, 1.0, 1.0, -400.0, false);
+  d8test::Check(big.ok && Near(big.elements[0].heading_deg, 330.0) && Near(big.elements[1].heading_deg, 310.0), "rotate -400: headings 10 - 400 = -390 -> 330 and 350 - 400 = -50 -> 310");
   const RotateResult off = RotateElements(sel, 0.0, 0.0, 90.0, false);
   d8test::Check(off.ok && V(off.elements[0].points[0], -1, 3, 5), "rotate about the origin: (3, 1) -> (-1, 3) (the centre matters)");
   const RotateResult cp = RotateElements(sel, 1.0, 1.0, 90.0, true, 500);

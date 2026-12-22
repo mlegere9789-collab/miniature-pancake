@@ -77,11 +77,11 @@ RotateResult RotateElements(const std::vector<RotElement>& selection, double cx,
   }
   if (copy) {
     for (size_t i = 0; i < selection.size(); ++i) {
-      for (size_t j = 0; j < selection.size(); ++j) {
-        if (selection[j].id == first_copy_id + static_cast<int>(i)) {
-          r.error = "a copy id equals the id of a selected element";
-          return r;
-        }
+      const int copy_id = first_copy_id + static_cast<int>(i);
+      const bool taken = std::any_of(selection.begin(), selection.end(), [copy_id](const RotElement& e) { return e.id == copy_id; });
+      if (taken) {
+        r.error = "a copy id equals the id of a selected element";
+        return r;
       }
     }
   }
@@ -95,7 +95,8 @@ RotateResult RotateElements(const std::vector<RotElement>& selection, double cx,
       p.x = cx + c * dx - s * dy;
       p.y = cy + s * dx + c * dy;
     }
-    n.heading_deg = std::fmod(std::fmod(e.heading_deg + angle_deg, 360.0) + 360.0, 360.0);
+    n.heading_deg = std::fmod(e.heading_deg + angle_deg, 360.0);
+    if (n.heading_deg < 0.0) n.heading_deg += 360.0;
     rotated.push_back(n);
   }
   if (copy) {

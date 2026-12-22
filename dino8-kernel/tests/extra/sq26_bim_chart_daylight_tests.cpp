@@ -142,6 +142,7 @@ D8_EXTRA_TEST(Sq26DaylightControlScheduleOfAGrid) {
   bad.setpoint_lux = -1.0;
   const LightingSchedule r8 = DaylightControlSchedule(lux, {}, {}, bad);
   d8test::Check(!r1.ok && !r2.ok && !r3.ok && !r4.ok && !r5.ok && !r6.ok && !r7.ok && !r8.ok && r1.fraction.empty() && r8.fraction.empty(), "schedule: no sensors, empty series, unequal series, wrong weight count, negative or zero-sum weights, wrong occupied size and bad settings are refused");
+  d8test::Check(r1.error == "no sensors" && r2.error == "empty illuminance series" && r3.error == "the sensor series differ in length" && r4.error == "one weight per sensor is needed" && r5.error == "a weight is negative" && r6.error == "the weights sum to zero" && r7.error == "the occupied list must have one flag per hour" && r8.error == "the settings are out of range", "schedule: the exact refusal messages");
   const std::string* msgs[8] = {&r1.error, &r2.error, &r3.error, &r4.error, &r5.error, &r6.error, &r7.error, &r8.error};
   bool distinct = true;
   for (int i = 0; i < 8; ++i) {

@@ -117,7 +117,8 @@ TakeoffResult TakeOffByLevelMaterial(const std::vector<TakeoffItem>& items);
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // Surface live loads of zones: each zone classification maps to a load category with a unit value (load per area); the zone load
-// is the zone area times that value. Zones whose classification is unmapped get no load and are counted as unmapped.
+// is the zone area times that value (a negative area counts as 0). A classification is matched exactly (case sensitive); when the mapping lists it twice the first
+// entry applies. Zones whose classification is unmapped get no load and are counted as unmapped.
 struct LoadCategory {
   std::string classification;
   std::string category;

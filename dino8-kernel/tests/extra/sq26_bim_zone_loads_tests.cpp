@@ -47,6 +47,8 @@ D8_EXTRA_TEST(Sq26StructZoneLiveLoadsRowClauses) {
   std::vector<LoadCategory> zero = {{"Roof", "Cat H", 0.0}};
   const ZoneLoadsResult z = GenerateZoneLiveLoads({{"Roof", 50.0}}, zero);
   d8test::Check(z.zones[0].mapped && z.zones[0].load == 0.0 && z.unmapped == 0 && z.zones[0].category == "Cat H", "zone load: a category with unit value 0 still counts as mapped");
+  const ZoneLoadsResult dup = GenerateZoneLiveLoads({{"Office", 10.0}}, {{"Office", "First", 3.0}, {"Office", "Second", 9.0}});
+  d8test::Check(dup.zones[0].category == "First" && Near(dup.zones[0].load, 30.0) && Near(dup.zones[0].unit_value, 3.0), "zone load: a classification listed twice in the mapping takes the first entry (30, not 90)");
   const ZoneLoadsResult neg = GenerateZoneLiveLoads({{"Office", -4.0}, {"Office", 2.0}}, map);
   d8test::Check(neg.zones[0].load == 0.0 && neg.zones[0].mapped && Near(neg.zones[1].load, 6.0) && Near(neg.total_load, 6.0), "zone load: a negative area never gives a load, the next zone is unaffected");
 }

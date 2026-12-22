@@ -56,9 +56,11 @@ D8_EXTRA_TEST(Sq26IlluminanceFilesAndSensorMapping) {
   const std::string inf = Write("i.ill", "1 inf\n");
   const IlluminanceFile j = ReadIlluminanceFile(junk, IllLayout::SensorPerRow);
   d8test::Check(!j.ok && j.error.find("line 2") != std::string::npos && j.error.find("'x'") != std::string::npos && !ReadIlluminanceFile(trail, IllLayout::SensorPerRow).ok && !ReadIlluminanceFile(nan, IllLayout::SensorPerRow).ok && !ReadIlluminanceFile(inf, IllLayout::SensorPerRow).ok, "ill refused: a word, trailing text, nan and inf are not numbers (the message names line 2 and the token)");
+  d8test::Check(e1.error == "the file has 3 sensors, 4 expected" && e2.error == "the file has 4 time steps, 3 expected" && rg.error == "line 2 has 2 values, the first line has 3" && j.error == "line 2: 'x' is not a finite number", "ill refused: the exact messages of the count, ragged and number errors");
   const std::string empty = Write("e.ill", "\n\n");
   const IlluminanceFile em = ReadIlluminanceFile(empty, IllLayout::SensorPerRow);
   const IlluminanceFile missing = ReadIlluminanceFile(std::filesystem::temp_directory_path().string() + "/d8_sq26_no_such_file.ill", IllLayout::SensorPerRow);
+  d8test::Check(em.error == "the file holds no values" && missing.error.rfind("cannot open ", 0) == 0, "ill refused: the messages of an empty and a missing file");
   d8test::Check(!em.ok && !em.error.empty() && !missing.ok && !missing.error.empty() && em.error != missing.error && e1.error != em.error, "ill refused: a file with no values and a file that does not exist, with different messages");
 
   // sensor points and the mapping of the matrix to them
@@ -73,6 +75,7 @@ D8_EXTRA_TEST(Sq26IlluminanceFilesAndSensorMapping) {
   const std::string ptsx = Write("e.pts", "1 2 3 0 0 1\n1 2 3 0 y 1\n");
   const std::string ptse = Write("f.pts", "\n");
   d8test::Check(!ReadSensorPoints(pts5).ok && !ReadSensorPoints(pts7).ok && !ReadSensorPoints(ptsx).ok && !ReadSensorPoints(ptse).ok && !ReadSensorPoints(pts + ".missing").ok, "points refused: 5 or 7 numbers on a line, a non-number, no sensors, a missing file");
+  d8test::Check(ReadSensorPoints(pts5).error == "a sensor line needs 6 numbers (x y z nx ny nz), the file has 5 per line" && ReadSensorPoints(ptse).error == "the file holds no sensors", "points refused: the exact messages");
   const AnnualResult m = ReadAnnualResult(a, pts, IllLayout::SensorPerRow);
   d8test::Check(m.ok && m.points.size() == 3 && m.lux.size() == 3 && m.steps == 4 && Near(m.points[2].x, 3.0) && Near(m.lux[2][1], 2500) && Near(m.lux[1][3], 10), "annual: the 3 sensor points of the points file take the 3 rows of the matrix in order (sensor 2 at x = 3 has 1.5, 2500, -3, 7)");
   const std::string pts4 = Write("g.pts", "0 0 0 0 0 1\n1 0 0 0 0 1\n2 0 0 0 0 1\n3 0 0 0 0 1\n");
@@ -82,7 +85,7 @@ D8_EXTRA_TEST(Sq26IlluminanceFilesAndSensorMapping) {
   const AnnualResult bad_count = ReadAnnualResult(a, pts4, IllLayout::SensorPerRow);
   d8test::Check(!bad_layout.ok && !bad_count.ok && bad_layout.points.empty() && bad_layout.lux.empty() && bad_layout.error.find("illuminance file") != std::string::npos, "annual refused: 3 points against 4 columns, 4 points against 3 rows (nothing is returned, the message names the illuminance file)");
   const AnnualResult bad_pts = ReadAnnualResult(a, pts5, IllLayout::SensorPerRow);
-  d8test::Check(!bad_pts.ok && bad_pts.error.find("points file") != std::string::npos && bad_pts.error != bad_layout.error, "annual refused: a bad points file is named as such");
+  d8test::Check(!bad_pts.ok && bad_pts.error == "points file: a sensor line needs 6 numbers (x y z nx ny nz), the file has 5 per line" && bad_layout.error == "illuminance file: the file has 4 sensors, 3 expected", "annual refused: a bad points file and a count mismatch are named as such");
   d8test::Check(ReadAnnualResult(a, pts, IllLayout::SensorPerRow, 4).ok && !ReadAnnualResult(a, pts, IllLayout::SensorPerRow, 8760).ok, "annual: the expected number of steps (4) is accepted, 8760 is refused");
   for (const std::string* f : {&a, &blank, &crlf, &ragged, &longer, &junk, &trail, &nan, &inf, &empty, &pts, &pts2, &pts5, &pts7, &ptsx, &ptse, &pts4}) Remove(*f);
 }

@@ -92,5 +92,10 @@ D8_EXTRA_TEST(Sq26OpenShadingChoosesTheOpenStates) {
   const OpenShadingResult e7 = AnnualSunlightExposureOpenShading({a, b}, stat5, occ, {1, 2, 3}, 1000.0, 2);
   d8test::Check(!e0.ok && !e1.ok && !e2.ok && !e3.ok && !e4.ok && !e5.ok && !e6.ok && !e7.ok && e0.open_state.empty() && e7.open_state.empty() && e7.direct_lux.empty(), "open shading refused: no states, bad transmittance, sensor outside the grid or negative, a sensor in two groups, a wrong row count, a wrong hour count, mismatched areas");
   d8test::Check(!e0.error.empty() && e0.error == e1.error && e2.error == e3.error && e0.error != e2.error && e2.error != e4.error && e4.error != e5.error && e5.error != e6.error && e6.error != e7.error && e0.error != e7.error, "open shading: the refusals carry messages: no states and bad transmittance share one, the two sensor-index refusals share one, the rest differ");
+  // static rows of different lengths: the hours of the first row are taken as the grid's hours
+  const std::vector<std::vector<double>> ragged = {{0, 0, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}, {1500, 1500, 1500, 0, 0}};
+  const OpenShadingResult e8 = AnnualSunlightExposureOpenShading({b}, ragged, occ, area, 1000.0, 2);
+  d8test::Check(!e8.ok && e8.error == "group 0: the illuminance rows must have as many hours as the static rows", "open shading refused: a group state of 5 hours against a first static row of 4 hours");
+  d8test::Check(e0.error == "group 0 has no states or a transmittance outside 0 to 1" && e2.error == "group 0: a sensor index is outside the grid" && e4.error == "a sensor belongs to two groups" && e5.error == "group 0: the open state needs one illuminance row per sensor" && e6.error == "group 0: the illuminance rows must have as many hours as the static rows" && e7.error == "the exposure input is inconsistent", "open shading: the exact messages");
   d8test::Check(e4.error.find("two groups") != std::string::npos && e2.error.find("outside the grid") != std::string::npos, "open shading: the messages name the problem");
 }

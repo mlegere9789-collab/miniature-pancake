@@ -18,7 +18,7 @@ OpenShadingResult AnnualSunlightExposureOpenShading(const std::vector<ShadeGroup
   OpenShadingResult r;
   const size_t n_sensors = static_direct_lux.size();
   const size_t n_hours = n_sensors ? static_direct_lux[0].size() : 0;
-  std::vector<int> owner(n_sensors, -1);
+  std::vector<bool> grouped(n_sensors);
   std::vector<std::vector<double>> assembled = static_direct_lux;
   for (size_t g = 0; g < groups.size(); ++g) {
     const ShadeGroup& grp = groups[g];
@@ -38,7 +38,7 @@ OpenShadingResult AnnualSunlightExposureOpenShading(const std::vector<ShadeGroup
         r.error = "group " + std::to_string(g) + ": a sensor index is outside the grid";
         return r;
       }
-      if (owner[static_cast<size_t>(s)] >= 0) {
+      if (grouped[static_cast<size_t>(s)]) {
         r.error = "a sensor belongs to two groups";
         return r;
       }
@@ -46,7 +46,7 @@ OpenShadingResult AnnualSunlightExposureOpenShading(const std::vector<ShadeGroup
         r.error = "group " + std::to_string(g) + ": the illuminance rows must have as many hours as the static rows";
         return r;
       }
-      owner[static_cast<size_t>(s)] = static_cast<int>(g);
+      grouped[static_cast<size_t>(s)] = true;
       assembled[static_cast<size_t>(s)] = st.direct_lux[k];
     }
     r.open_state.push_back(open);
