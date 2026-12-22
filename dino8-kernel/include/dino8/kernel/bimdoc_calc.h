@@ -67,10 +67,10 @@ inline std::string FormatNumber(double v, int decimals) {
 class Formula {
  public:
   static bool Eval(const std::string& text, const Record& rec, Value& out) {
+    // Every production leaves the position after the blanks that follow it (a primary through the Eat of "^", a sum or product at the test for its
+    // next operator), so no blanks need skipping before or after the whole text.
     Formula f(text, rec);
-    f.SkipWs();
     bool ok = f.Cmp(out);
-    f.SkipWs();
     return ok && f.p_ == f.t_.size();
   }
 
@@ -111,7 +111,6 @@ class Formula {
   bool Add(Value& out) {
     if (!Mul(out)) return false;
     for (;;) {
-      SkipWs();
       if (p_ >= t_.size() || (t_[p_] != '+' && t_[p_] != '-')) return true;
       char op = t_[p_++];
       Value r;
@@ -122,7 +121,6 @@ class Formula {
   bool Mul(Value& out) {
     if (!Unary(out)) return false;
     for (;;) {
-      SkipWs();
       if (p_ >= t_.size() || (t_[p_] != '*' && t_[p_] != '/')) return true;
       char op = t_[p_++];
       Value r;
@@ -454,8 +452,8 @@ inline std::string TotalText(double d, const Field& f, bool grand) {
 }  // namespace detail
 
 inline const Field* FindField(const ScheduleDef& d, const std::string& n) {
-  for (auto& f : d.fields) if (f.name == n) return &f;
-  return nullptr;
+  const auto it = std::find_if(d.fields.begin(), d.fields.end(), [&](const Field& f) { return f.name == n; });
+  return it == d.fields.end() ? nullptr : &*it;
 }
 
 // Evaluates calculated, percentage and combined fields into the records (a copy is used).
@@ -663,8 +661,7 @@ inline ScheduleResult BuildSchedule(const ScheduleDef& def, const std::vector<Re
       res.rows.push_back(r);
     }
     if (def.sort[lvl].blankAfter) { Row b; b.kind = Row::Blank; b.level = (int)lvl; res.rows.push_back(b); }
-    openRecs[lvl].clear();
-    openKey[lvl].clear();
+    openRecs[lvl].clear();   // the key of the level is set again by the next row that opens it
   };
   bool started = false;
   for (auto& idx : rowRecs) {

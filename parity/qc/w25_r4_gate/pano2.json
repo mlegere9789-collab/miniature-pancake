@@ -1,0 +1,136 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall",
+  "extra::Sq25R4PanoramaSizeIsTwiceTheHeightForEveryHeightThatFits"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "1f8196e256a570e3e269a7725b9ca8ff57b85d6e",
+ "seed": "2",
+ "executed_line_count": 2,
+ "candidate_mutants": 15,
+ "baseline": {
+  "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall"
+   ]
+  },
+  "extra::Sq25R4PanoramaSizeIsTwiceTheHeightForEveryHeightThatFits": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4PanoramaSizeIsTwiceTheHeightForEveryHeightThatFits"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 139,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "original": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "mutated": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{-2 * heightPx, heightPx} : PanoSize{};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: height 1024 gives 2048 x 1024",
+   "killed_by": "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 139,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "original": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "mutated": "  return heightPx > 0 && heightPx < std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: large heights keep the ratio of 2",
+   "killed_by": "extra::Sq25R4PanoramaSizeIsTwiceTheHeightForEveryHeightThatFits"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::PanoramaSizeForHeight(int)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 6.8,
+  "per_mutant_wall": 3.4,
+  "per_mutant_worker_mean": 3.4,
+  "build_mean": 3.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 139,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "mutated": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{-2 * heightPx, heightPx} : PanoSize{};",
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: height 1024 gives 2048 x 1024",
+   "test_seconds": 0.02,
+   "seconds": 3.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 139,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "  return heightPx > 0 && heightPx <= std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "mutated": "  return heightPx > 0 && heightPx < std::numeric_limits<int>::max() / 2 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+   "build_seconds": 3.49,
+   "killed_by": "extra::Sq25R4PanoramaSizeIsTwiceTheHeightForEveryHeightThatFits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: large heights keep the ratio of 2",
+   "test_seconds": 0.02,
+   "seconds": 3.56
+  }
+ ]
+}
