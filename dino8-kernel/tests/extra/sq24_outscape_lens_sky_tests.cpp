@@ -449,7 +449,7 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
 // above its threshold; aberration 0.1; vignette 0.4; grain 0.3, each by more than 1e-3 somewhere), so the identity is not a property of the stage ignoring its settings; the vignette alone
 // multiplies the scene before the curve (the middle pixel of an odd frame is unchanged, a corner pixel of a 5 x 5 frame at 0.5 is x 0.68 before the curve); a negative aberration strength is an
 // effect that is on; the stage does not call an effect stage that is off (spy stages count calls: all off none, each effect on alone exactly its own stage once, negative strengths of bloom,
-// vignette and grain call nothing).
+// vignette and grain call nothing); a one pixel high frame is processed and a buffer that does not fit the frame size is returned as it is.
 D8_EXTRA_TEST(Sq24OutscapeEffectsOffGiveThePlainToneMappedImage) {
   const int w = 8, h = 6;
   std::vector<Rgb3> scene(static_cast<size_t>(w) * h);
@@ -523,6 +523,20 @@ D8_EXTRA_TEST(Sq24OutscapeEffectsOffGiveThePlainToneMappedImage) {
     f = os::LensEffects{}; f.vignette = -0.3; f.grain = -0.2; f.bloomIntensity = -1.0;
     nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
     Chk(nb == 0 && na == 0 && nv == 0 && ng == 0, "negative vignette, grain and bloom strengths are off");
+  }
+  // frames of one row or of no pixels: a one pixel high frame is processed (bloom with radius 0 raises 3 to 3 + 0.5 (3 - 1) = 4), a buffer that does not match its size is returned as it is
+  {
+    os::LensEffects bl;
+    bl.bloomIntensity = 0.5; bl.bloomThreshold = 1.0; bl.bloomRadiusFractionOfHeight = 0.0;
+    const std::vector<Rgb3> row(8, Rgb3{3.0, 3.0, 3.0});
+    const std::vector<Rgb3> r1 = os::ApplyLensStage(row, 8, 1, bl, os::LensStageOps{});
+    bool raised = r1.size() == 8;
+    for (size_t i = 0; i < r1.size(); ++i) raised = raised && Near(r1[i].g, 4.0, 1e-12);
+    Chk(raised, "a one pixel high frame is processed: bloom with radius 0 gives 4");
+    const std::vector<Rgb3> r2 = os::ApplyLensStage(row, 8, 2, bl, os::LensStageOps{}), r3 = os::ApplyLensStage(row, 0, 1, bl, os::LensStageOps{}), r4 = os::ApplyLensStage(row, 8, 0, bl, os::LensStageOps{});
+    bool kept = r2.size() == 8 && r3.size() == 8 && r4.size() == 8;
+    for (size_t i = 0; i < 8 && kept; ++i) kept = r2[i].g == 3.0 && r3[i].g == 3.0 && r4[i].g == 3.0;
+    Chk(kept, "a buffer that does not match the frame size, or a frame without size, is returned as it is");
   }
   // the vignette multiplies before the curve
   std::vector<Rgb3> flat(25, Rgb3{2.0, 1.0, 0.5});
