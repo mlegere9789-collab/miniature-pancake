@@ -130,6 +130,13 @@ add_library(dino8_kernel STATIC
   src/zip_pkg.cpp
   src/bcf.cpp
   src/analysis_export.cpp
+  src/csv_table.cpp
+  src/checkout_ledger.cpp
+  src/graph_text.cpp
+  src/section_library.cpp
+  src/geo_crs.cpp
+  src/geo_features.cpp
+  src/gcode_toolpath.cpp
   src/ifc_merge.cpp
   src/ifc_package.cpp
   src/edit_lock.cpp

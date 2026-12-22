@@ -47,4 +47,27 @@ Result ParsePointTable(const std::string& text, const PointTableOptions& options
 // outside 0..255 or not an integer, a non-number, nan or infinity, or a file without any scan.
 Result ParseLeicaPts(const std::string& text, PointTable& out, std::string* error = nullptr);
 
+
+// Writing. The text that ParsePointTable / ParseLeicaPts read back to the same points.
+//
+// Plain table (WritePointTable). One point per line, lines end with "\n", fields separated by exactly one `delimiter` (' ', ',', ';' or tab). `columns` names, left
+// to right, what each column holds: X, Y, Z (position, all three required), I (intensity: needs one value per point in `table.intensity`) and R, G, B (colour:
+// all three or none, needs a cloud with colours, order R before G before B is not required). A letter may appear once only; any other letter is refused.
+// With `header` the first line holds the column letters separated by the delimiter. A number is written as the shortest decimal text that reads back as the same
+// double ("." as the decimal point, no exponent for values between 1e-5 and 1e15, never "inf" or "nan"; a non-finite value is refused) or, with `decimals` >= 0,
+// with exactly that many digits after the point. R, G and B are the 8-bit values scaled to 0..color_scale: byte * color_scale / 255, written like the others
+// (with the default scale 255 the integer itself). An empty table is refused.
+struct PointTableWriteOptions {
+  char delimiter = ' ';
+  std::string columns = "XYZ";
+  bool header = false;
+  int decimals = -1;          // -1 = shortest text that reads back exactly; else 0..15
+  double color_scale = 255.0;
+};
+Result WritePointTable(const PointTable& table, const PointTableWriteOptions& options, std::string& out, std::string* error = nullptr);
+
+// Leica-style .pts text for one scan: the point count, then one line per point "x y z", "x y z i", "x y z r g b" or "x y z i r g b" (blank separated, numbers as
+// above, colours as integers 0..255). `with_intensity` needs one intensity per point; `with_color` needs a cloud with colours. An empty table is refused.
+Result WriteLeicaPts(const PointTable& table, bool with_intensity, bool with_color, std::string& out, std::string* error = nullptr);
+
 }  // namespace dino8::kernel
