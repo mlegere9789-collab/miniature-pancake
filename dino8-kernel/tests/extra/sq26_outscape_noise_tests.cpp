@@ -2,6 +2,7 @@
 // Oracles: the value of Perlin's reference implementation at (3.14, 42, 7), 0.13691995878400012 (published with the 2002 reference code), further noise values from an independent
 // re-implementation of the published algorithm in Python (copied into the test as constants), the lattice and period properties of the noise, the closed form of a sine band pattern,
 // and the floor arithmetic of tiles worked by hand.
+#include <algorithm>
 #include <cmath>
 #include <set>
 #include <string>

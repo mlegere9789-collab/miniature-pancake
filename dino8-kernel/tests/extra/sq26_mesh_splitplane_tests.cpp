@@ -1,5 +1,6 @@
 // SQ26 mesh squad: dividing a closed mesh with a plane cutter (SplitByPlane of dino8/kernel/boolean.h). Expected volumes and areas are closed forms of the boxes,
 // the tetrahedron and the cube section worked out in the comments.
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <vector>

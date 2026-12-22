@@ -1,6 +1,7 @@
 // SQ26 mesh squad: mesh primitives with a tessellation count per dimension and an initial smoothness level (MakeMeshPrimitive of dino8/kernel/mesh_sq26.h). Counts follow
 // from the lattice or ring construction (worked out per primitive below); volumes and areas are the exact values of the inscribed polyhedron (separate formulas in
 // sq26_mesh_support.h), with the analytic solids as a closeness check for the sphere.
+#include <cstdlib>
 #include <algorithm>
 #include <cmath>
 #include <set>

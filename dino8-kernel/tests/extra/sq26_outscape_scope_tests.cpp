@@ -3,6 +3,7 @@
 // D8-GH-HONEYBEE-5346 (false colour), D8-BLENDER-CENSUS-2185 (film filter). Oracles: the ITU-R BT.709 constants and the complement symmetry of the chroma plane, counts worked
 // by hand on small images, bilinear interpolation worked by hand, the hexcone definition of the HLS model worked per colour by hand, the closed forms of the log and linear
 // legends, the Gaussian and the four-term Blackman-Harris window (Harris 1978) and the box mean worked by hand.
+#include <cstdlib>
 #include <cmath>
 #include <cstdint>
 #include <limits>

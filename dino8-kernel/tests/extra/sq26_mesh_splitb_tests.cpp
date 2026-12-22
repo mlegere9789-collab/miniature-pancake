@@ -1,6 +1,9 @@
 // SQ26 mesh squad: the parts of the Weaverbird-style mesh rows that the SQ24 tests left open (D8-GH-SPLITB-1701, 1703, 1705 and the hexagonal / no-overlap part of
 // 1702). The operations are LaplacianSmooth, LoopSubdivide, PictureFrame and WindowFaces of dino8/kernel/mesh_sq24.h. Expected values come from separate reference
 // code in the test (a Jacobi smoother, a Loop step with its own edge table) and from closed forms (similar polygons, apothems, Euler counts).
+#include <cstdlib>
+#include <cstdint>
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <map>

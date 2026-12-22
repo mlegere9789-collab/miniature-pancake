@@ -1,5 +1,6 @@
 #include "dino8/kernel/mesh_sq26.h"
 
+#include <vector>
 #include <cmath>
 #include <stdexcept>
 #include <string>

@@ -2,6 +2,7 @@
 
 // Wave 26 mesh squad: clean-up operators on a Mesh that keep every other piece of data intact. Headless logic only; nothing here changes its input.
 
+#include <stdexcept>
 #include <vector>
 
 #include "dino8/kernel/mesh.h"

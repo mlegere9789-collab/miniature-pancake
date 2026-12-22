@@ -2,6 +2,7 @@
 // size from presets or typed pixels), D8-ENSCAPE-EXPORT-0004 (all saved views in one run), D8-ENSCAPE-EXPORT-0020 (report after an export), D8-ENSCAPE-MATERIAL-0016 (no seam in tiled textures).
 // Oracles: the pixel sizes of the broadcast and cinema standards (SMPTE 296M, ITU-R BT.709 and BT.2020, DCI) with the exact 16:9 ratio of the first five; hand-written names and byte counts;
 // the naming rules of common file systems (reserved device names, forbidden characters); the analytic sine and ramp for the seam test; hand-worked bilinear mixes.
+#include <algorithm>
 #include <cmath>
 #include <set>
 #include <string>

@@ -2,6 +2,9 @@
 // height), D8-ENSCAPE-CAMERA-0017 (clip planes), D8-ENSCAPE-EXPORT-0016 (largest image for a memory budget), D8-BLENDER-CENSUS-0839 (frame stretching), -0845 (file name extensions),
 // -0861 (date stamp), -0872 (render time stamp). Oracles: the area and the apothem of a regular polygon, a half-plane test of a polygon built in the test, the tangent identities of a
 // pinhole sensor, hand-worked box depths, a linear scan over the widths, the dates of Python's datetime (a third-party library; values copied into the test) and hand arithmetic.
+#include <cstdlib>
+#include <cstdio>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <limits>

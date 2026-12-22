@@ -3,6 +3,7 @@
 // layout, CRC-32 checked here with a table-driven implementation, the sRGB, gAMA, cHRM, tEXt and iTXt chunk layouts), the sRGB values of IEC 61966-2-1 (gamma 45455, white point and primaries), the
 // JPEG marker structure (ITU-T T.81) and the TIFF 6.0 / Exif 2.3 directory layout read by a parser written in the test, and the XMP / GPano property names; the decoders of the application where
 // they are linked in (a tagged file still decodes to the same pixels).
+#include <cstdio>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
