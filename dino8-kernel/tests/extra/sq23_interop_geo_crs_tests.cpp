@@ -253,6 +253,19 @@ D8_EXTRA_TEST(Sq23InteropGisDatumShift) {
   // Reverse: the point comes back within 1e-6 m (the linear map is inverted exactly).
   double x, y, z;
   Check(Wgs84ToModel(gis, out, x, y, z) && std::fabs(x + 100.0) < 1e-9 && std::fabs(y - 40.0) < 1e-9 && std::fabs(z - 25.0) < 1e-6, "datum: the reverse of the seven-parameter shift restores the point (1e-9 degree, 1e-6 m)");
+  // A shift whose linear part is singular (scale of -1,000,000 ppm makes 1 + s = 0) cannot be undone: refused with a message, outputs untouched.
+  {
+    DrawingGis sing = gis;
+    sing.datum.to_wgs84 = Helmert{1, 2, 3, 0, 0, 0, -1e6};
+    double bx = 7, by = 8, bz = 9;
+    std::string serr;
+    Geodetic any;
+    any.lat = 10;
+    any.lon = 20;
+    Check(!Wgs84ToModel(sing, any, bx, by, bz, &serr) && serr.find("cannot be undone") != std::string::npos && bx == 7 && by == 8 && bz == 9, "datum: a singular shift cannot be undone: refused with a message, the outputs are untouched");
+    sing.datum.to_wgs84.scale_ppm = -999999.0;
+    Check(Wgs84ToModel(sing, any, bx, by, bz), "datum: control: a shift with 1 + s = 0.000001 is invertible");
+  }
   // Identity on WGS84: nothing changes.
   DrawingGis plain;
   plain.kind = GisKind::Geographic;
