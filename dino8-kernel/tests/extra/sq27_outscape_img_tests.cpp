@@ -255,6 +255,8 @@ D8_EXTRA_TEST(Sq27OutscapeOutputColorDepthWrites8Or16BitSamples) {
   // the raw scanline starts after the zlib header (2) and stored block header (5) inside IDAT: signature 8 + IHDR 25 + IDAT length/type 8
   const size_t rawAt = 8 + 25 + 8 + 2 + 5;
   Chk(bytes.size() > rawAt + 7 && bytes[rawAt] == 0 && bytes[rawAt + 1] == 0xFF && bytes[rawAt + 2] == 0xFF && bytes[rawAt + 3] == 0x80 && bytes[rawAt + 4] == 0x00 && bytes[rawAt + 5] == 0x01 && bytes[rawAt + 6] == 0x00, "the bytes of a 16-bit sample are high then low: FF FF, 80 00, 01 00 after the filter byte");
+  std::string errDepth;
+  Chk(os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 12, 0, 0, &errDepth).empty() && !errDepth.empty() && os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 0, 0, 0, nullptr).empty() && os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 32, 0, 0, nullptr).empty() && os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 9, 0, 0, nullptr).empty() && os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 7, 0, 0, nullptr).empty() && !os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 16, 0, 0, nullptr).empty(), "a depth other than 8 and 16 (7, 9, 12, 32, 0) is refused with a message, 16 is accepted");
   const Decoded e8 = DecodePng(os::EncodePngColorMode(3, 2, kPixels6, os::ColorMode::Rgba, 8, 0, 0, &err));
   bool close = e8.ok && rgba.ok && e8.samples.size() == rgba.samples.size();
   for (size_t i = 0; close && i < e8.samples.size(); ++i) close = std::fabs(static_cast<double>(rgba.samples[i]) / 257.0 - static_cast<double>(e8.samples[i])) <= 1.0;

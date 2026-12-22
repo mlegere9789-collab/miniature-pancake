@@ -32,7 +32,7 @@ std::vector<BounceLayer> Sheets(BounceKind kind, int n, double factor) { return 
 // D8-BLENDER-CENSUS-0689 (bounces before Russian roulette). Clauses: for albedo 0.5, emission 1, 1 free bounce and at most 3 bounces the expected radiance is 1.875 (1 + 0.5 + 0.25 + 0.125) and the expected number of path vertices
 // 2.375 (1 + 1 + 0.25 + 0.125); over albedo 0.2, 0.5, 0.8, 0.95 and 1, free bounces 0 .. 6 and at most 0, 1, 5 and 12 bounces the expected radiance is e (a^0 + ... + a^K) whatever the number of free bounces (unbiased) and the expected
 // vertices are min(m, K) + 1 + (a^(m+1) + ... + a^K); with albedo 1 nothing is ever terminated (K + 1 vertices); with albedo 0 the path has one vertex and radiance e; the number of vertices never decreases as the free
-// bounces grow, and for albedo below 1 it increases strictly while m < K; more free bounces than K give the full K + 1 vertices (no roulette); an albedo outside 0 .. 1 or not a number counts as 0; a negative number of
+// bounces grow, and for albedo below 1 it increases strictly while m < K; more free bounces than K give the full K + 1 vertices (no roulette); an albedo below 0 or not a number counts as 0 and one above 1 as 1; a negative number of
 // free bounces counts as 0 and a negative maximum as 0; negative control: roulette shortens paths (m = 0 gives fewer vertices than m = K) but not the radiance.
 D8_EXTRA_TEST(Sq27OutscapeRouletteKeepsTheRadianceAndShortensThePaths) {
   const os::RouletteExpectation hand = os::RouletteExpected(0.5, 1.0, 1, 3);
@@ -64,8 +64,8 @@ D8_EXTRA_TEST(Sq27OutscapeRouletteKeepsTheRadianceAndShortensThePaths) {
   Chk(mono && strict, "more free bounces never shorten the expected path, and lengthen it strictly while m < K (albedo below 1)");
   Chk(Near(os::RouletteExpected(0.6, 1.0, 8, 8).vertices, 9.0, 1e-12) && Near(os::RouletteExpected(0.6, 1.0, 20, 8).vertices, 9.0, 1e-12), "free bounces of K or more leave the full K + 1 vertices");
   bool bad = true;
-  for (double a : {-0.5, 1.5, std::nan("")}) bad = bad && Near(os::RouletteExpected(a, 2.0, 1, 5).radiance, 2.0, 1e-12) && Near(os::RouletteExpected(a, 2.0, 1, 5).vertices, 1.0, 1e-12);
-  Chk(bad, "an albedo outside 0 .. 1 or not a number counts as 0");
+  for (double a : {-0.5, -1e-9, std::nan("")}) bad = bad && Near(os::RouletteExpected(a, 2.0, 1, 5).radiance, 2.0, 1e-12) && Near(os::RouletteExpected(a, 2.0, 1, 5).vertices, 1.0, 1e-12);
+  Chk(bad && Near(os::RouletteExpected(1.5, 2.0, 1, 5).radiance, 12.0, 1e-12) && Near(os::RouletteExpected(1.5, 2.0, 1, 5).vertices, 6.0, 1e-12) && Near(os::RouletteExpected(7.0, 2.0, 0, 5).vertices, 6.0, 1e-12), "an albedo below 0 or not a number counts as 0, one above 1 counts as 1 (every bounce survives: 6 vertices, radiance 12)");
   Chk(Near(os::RouletteExpected(0.5, 1.0, -4, 3).vertices, os::RouletteExpected(0.5, 1.0, 0, 3).vertices, 1e-12) && Near(os::RouletteExpected(0.5, 1.0, 2, -3).radiance, 1.0, 1e-12) && Near(os::RouletteExpected(0.5, 1.0, 2, -3).vertices, 1.0, 1e-12), "a negative number of free bounces counts as 0, a negative maximum as 0");
   Chk(os::RouletteExpected(0.5, 1.0, 0, 8).vertices < os::RouletteExpected(0.5, 1.0, 8, 8).vertices - 3.0 && Near(os::RouletteExpected(0.5, 1.0, 0, 8).radiance, os::RouletteExpected(0.5, 1.0, 8, 8).radiance, 1e-12), "negative control: roulette shortens the paths (m = 0 against m = K) but keeps the radiance");
 }
@@ -73,8 +73,8 @@ D8_EXTRA_TEST(Sq27OutscapeRouletteKeepsTheRadianceAndShortensThePaths) {
 // D8-BLENDER-CENSUS-0693 (maximum transmission bounces). Clauses: three glass sheets of transmittance 0.9 in front of an emitter of radiance 10 give 10 x 0.729 = 7.29 when 3 transmission bounces are allowed and nothing with 2;
 // one sheet with a limit of 0 gives nothing (a limit of 0 forbids the kind), a limit below 0 counts as 0; the default limit is 12: twelve sheets of 0.9 give 10 x 0.9^12 and thirteen give nothing; diffuse, glossy and
 // transparent surfaces do not use up the transmission limit (two sheets and three other surfaces with a transmission limit of 2 still pass: 10 x 0.9^2 x the other factors) while the total limit counts every kind (the same path
-// with total 4 gives nothing, with 5 it passes); an empty list gives the emitter radiance whatever the limits; the limit of another kind does not matter (diffuse 0 with only glass in the path); a factor above 1, below 0 or
-// not a number counts as 0 (no light); the order of the surfaces does not change the result; negative control: the same path with limit 3 and with limit 2 differs.
+// with total 4 gives nothing, with 5 it passes); an empty list gives the emitter radiance whatever the limits; the limit of another kind does not matter (diffuse 0 with only glass in the path); a factor above 1 counts as 1, a factor below 0 or
+// not a number as 0 (no light); the order of the surfaces does not change the result; negative control: the same path with limit 3 and with limit 2 differs.
 D8_EXTRA_TEST(Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths) {
   BounceLimits lim;
   lim.transmission = 3;
@@ -98,7 +98,7 @@ D8_EXTRA_TEST(Sq27OutscapeMaxTransmissionBouncesEndLongGlassPaths) {
   BounceLimits noDiffuse = def;
   noDiffuse.diffuse = 0; noDiffuse.glossy = 0; noDiffuse.transparent = 0;
   Chk(Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 4, 0.9), noDiffuse, 10.0), 10.0 * std::pow(0.9, 4), 1e-9), "the limits of the other kinds do not matter for a path of glass only");
-  Chk(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 1.5), def, 10.0) == 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, -0.1), def, 10.0) == 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, std::nan("")), def, 10.0) == 0.0 && Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 1.0), def, 10.0), 10.0, 1e-12) && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 0.0), def, 10.0) == 0.0, "a factor outside 0 .. 1 or not a number counts as 0, 1 passes everything");
+  Chk(Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 1.5), def, 10.0), 10.0, 1e-12) && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, -0.1), def, 10.0) == 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, std::nan("")), def, 10.0) == 0.0 && Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 1.0), def, 10.0), 10.0, 1e-12) && os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 0.0), def, 10.0) == 0.0 && Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transmission, 2, 0.5), def, 10.0), 2.5, 1e-12), "a factor above 1 counts as 1, below 0 or not a number as 0; 1 passes everything, 0 nothing, 0.5 twice gives a quarter");
   std::vector<BounceLayer> rev(mixed.rbegin(), mixed.rend());
   Chk(Near(os::PathRadianceThroughLayers(rev, two, 10.0), os::PathRadianceThroughLayers(mixed, two, 10.0), 1e-9), "the order of the surfaces does not change the result");
   BounceLimits l3 = def, l2 = def;
@@ -133,7 +133,7 @@ D8_EXTRA_TEST(Sq27OutscapeMaxTransparentBouncesEndLongCutoutPaths) {
   Chk(os::PathRadianceThroughLayers(both, def, 8.0) == 0.0 && Near(os::PathRadianceThroughLayers(both, wide, 8.0), 8.0 * std::pow(0.9, 5) * std::pow(0.75, 8), 1e-12), "13 bounces exceed the default total of 12 but pass with a total of 100");
   wide.transparent = 8;
   Chk(os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 9, 0.75), wide, 8.0) == 0.0, "nine cut-outs do not pass even with huge transmission and total limits");
-  Chk(os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 3, 0.0), def, 8.0) == 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 2, 1.0 + 1e-9), def, 8.0) == 0.0, "an opaque layer (factor 0) blocks the light within the limit");
+  Chk(os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 3, 0.0), def, 8.0) == 0.0 && Near(os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 2, 1.0 + 1e-9), def, 8.0), 8.0, 1e-12) && os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 2, std::nan("")), def, 8.0) == 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 2, -0.5), def, 8.0) == 0.0, "an opaque layer (factor 0) blocks the light within the limit; a factor slightly above 1 counts as 1, below 0 or not a number as 0");
   BounceLimits five = def, four2 = def;
   five.transparent = 5; four2.transparent = 4;
   Chk(os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 5, 0.75), five, 8.0) > 0.0 && os::PathRadianceThroughLayers(Sheets(BounceKind::Transparent, 5, 0.75), four2, 8.0) == 0.0, "negative control: limit 5 and limit 4 differ for five layers");

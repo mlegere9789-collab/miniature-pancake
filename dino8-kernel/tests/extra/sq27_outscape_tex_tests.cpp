@@ -195,6 +195,13 @@ D8_EXTRA_TEST(Sq27OutscapeWavesPatternGivesSineBandsAndRings) {
   os::WavesSettings d05 = wr; d05.scale = 1.0; d05.distortion = 0.5;
   os::WavesSettings d10 = d05; d10.distortion = 1.0;
   Chk(Near(os::WavesValue(d05, 0.37, -4.21, 1.66), 0.8708342145368164, 1e-9) && Near(os::WavesValue(d05, 1.5, 0.75, -0.4), 0.049302349573493665, 1e-9) && Near(os::WavesValue(d10, 0.37, -4.21, 1.66), 0.7394153896204261, 1e-9) && Near(os::WavesValue(d10, 1.5, 0.75, -0.4), 0.019182640536068996, 1e-9), "distortion 0.5 and 1 (scale 1, frequency 0.9, phase 0.1, 3 octaves) equal the independent port");
+  os::WavesSettings o1 = d05; o1.scale = 1.0; o1.distortion = 0.6; o1.octaves = 1;
+  os::WavesSettings o3 = o1, o16 = o1;
+  o3.octaves = 3; o16.octaves = 16;
+  Chk(Near(os::WavesValue(o1, 0.37, -4.21, 1.66), 0.5995351449934215, 1e-9) && Near(os::WavesValue(o3, 0.37, -4.21, 1.66), 0.8474597391368259, 1e-9) && Near(os::WavesValue(o16, 0.37, -4.21, 1.66), 0.8811991103739373, 1e-9), "the distortion with 1, 3 and 16 octaves equals the independent port");
+  os::WavesSettings o0 = o1, o40 = o1, om = o1;
+  o0.octaves = 0; o40.octaves = 40; om.octaves = -5;
+  Chk(Near(os::WavesValue(o0, 0.37, -4.21, 1.66), 0.5995351449934215, 1e-9) && Near(os::WavesValue(om, 0.37, -4.21, 1.66), 0.5995351449934215, 1e-9) && Near(os::WavesValue(o40, 0.37, -4.21, 1.66), 0.8811991103739373, 1e-9), "octaves below 1 count as 1 and above 16 as 16");
   os::WavesSettings nanScale = d05; nanScale.scale = std::nan("");
   Chk(Near(os::WavesValue(nanScale, 0.37, -4.21, 1.66), 0.8708342145368164, 1e-9), "a scale that is not a number counts as 1");
   Chk(!Near(os::WavesValue(nod, 0.25, 0.75, 0.5), os::WavesValue(wr, 0.25, 0.75, 0.5), 1e-3), "negative control: distortion changes the value");

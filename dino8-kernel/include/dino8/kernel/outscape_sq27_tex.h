@@ -70,12 +70,15 @@ inline double WavesValue(const WavesSettings& s, double x, double y, double z) {
   const double sc = FractalFiniteOr(s.scale, 1.0);
   const double qx = x * sc, qy = y * sc, qz = z * sc;
   const double d = s.shape == WaveShape::Bands ? qx : std::sqrt(qx * qx + qy * qy + qz * qz);
-  double warp = 0.0;
-  if (s.distortion != 0.0) {
-    FractalSettings f;
-    f.octaves = s.octaves;
-    warp = s.distortion * FractalValue(f, qx, qy, qz);
+  const int n = std::min(std::max(s.octaves, 1), kFractalMaxOctaves);
+  double sum = 0.0, weight = 0.0, amp = 1.0, f = 1.0;
+  for (int k = 0; k < n; ++k) {
+    sum += amp * ImprovedNoise(qx * f, qy * f, qz * f);
+    weight += amp;
+    amp *= 0.5;
+    f *= 2.0;
   }
+  const double warp = s.distortion * (sum / weight);
   return 0.5 + 0.5 * std::sin(2.0 * 3.14159265358979323846 * (s.frequency * d + s.phase + warp));
 }
 

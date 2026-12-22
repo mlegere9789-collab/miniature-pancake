@@ -103,20 +103,29 @@ inline bool ParseAngle(const std::string& text, AngleUnit sceneUnit, double* rad
   const size_t b = text.find_first_not_of(" \t");
   if (b == std::string::npos) return false;
   const size_t e = text.find_last_not_of(" \t") + 1;
-  size_t i = b;
-  if (text[i] == '+' || text[i] == '-') ++i;
+  const bool negative = text[b] == '-';
+  const size_t first = b + ((text[b] == '+' || text[b] == '-') ? 1 : 0);
+  const size_t end = std::min(text.find_first_not_of("0123456789.", first), e);
+  double value = 0.0, place = 1.0;
   size_t digits = 0, points = 0;
-  while (i < e && ((text[i] >= '0' && text[i] <= '9') || text[i] == '.')) {
-    if (text[i] == '.') ++points; else ++digits;
-    ++i;
+  for (size_t k = first; k < end; ++k) {
+    if (text[k] == '.') {
+      ++points;
+      continue;
+    }
+    ++digits;
+    const double digit = static_cast<double>(text[k] - '0');
+    if (points == 0) {
+      value = value * 10.0 + digit;
+    } else {
+      place /= 10.0;
+      value += digit * place;
+    }
   }
   if (digits == 0 || points > 1) return false;
-  const std::string number = text.substr(b, i - b);
-  char* endp = nullptr;
-  const double value = std::strtod(number.c_str(), &endp);
-  if (*endp != '\0') return false;
-  const size_t s0 = text.find_first_not_of(" \t", i);
-  std::string suffix = s0 >= e ? std::string() : text.substr(s0, e - s0);
+  if (negative) value = -value;
+  const size_t s0 = text.find_first_not_of(" \t", end);
+  std::string suffix = s0 == std::string::npos ? std::string() : text.substr(s0, e - s0);
   for (char& c : suffix) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   AngleUnit unit = sceneUnit;
   if (suffix.empty()) {
@@ -134,14 +143,15 @@ inline bool ParseAngle(const std::string& text, AngleUnit sceneUnit, double* rad
 }
 
 // ---- Frame stamp ----------------------------------------------------------------------------------------------------------------------------------
-// The text stamped on an output image for the frame number: "Frame " and the number written with at least `padding` digits (limited to 1 .. 9, zero padded; a negative frame has its minus sign in front of the
+// The text stamped on an output image for the frame number: "Frame " and the number written with at least `padding` digits (padding below 1 adds no zeros, above 9 counts as 9; zero padded; a negative frame has its minus sign in front of the
 // padded digits: "Frame -0007").
 inline std::string FrameStampText(long long frame, int padding) {
-  const int p = std::min(std::max(padding, 1), 9);
-  char buf[48];
-  const unsigned long long mag = frame < 0 ? 0ULL - static_cast<unsigned long long>(frame) : static_cast<unsigned long long>(frame);
-  std::snprintf(buf, sizeof buf, "%s%0*llu", frame < 0 ? "-" : "", p, mag);
-  return std::string("Frame ") + buf;
+  const int p = std::min(padding, 9);
+  const bool negative = frame < 0;
+  const unsigned long long mag = negative ? 0ULL - static_cast<unsigned long long>(frame) : static_cast<unsigned long long>(frame);
+  const std::string digits = std::to_string(mag);
+  const int zeros = std::max(p - static_cast<int>(digits.size()), 0);
+  return std::string("Frame ") + (negative ? "-" : "") + std::string(static_cast<size_t>(zeros), '0') + digits;
 }
 
 }  // namespace dino8::kernel::outscape
