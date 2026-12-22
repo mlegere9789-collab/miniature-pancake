@@ -190,9 +190,13 @@ D8_EXTRA_TEST(Sq23UxViewLockClear) {
   ViewLock lock;
   // Clearing with no lock: false, nothing happens.
   d8test::Check(!lock.Clear() && !lock.Locked(), "clearing when there is no lock reports false");
+  d8test::Check(!lock.LockToActive(std::nullopt) && !lock.Locked(), "a lock request with no active object makes no lock");
   lock.LockToActive(7);
   const ViewCamera moved = lock.Follow(a, 7, Point3d(0, 0, 0), Point3d(2, 0, 0));
   d8test::Check(Near(moved.eye, 12, 10, 5), "while locked the view follows (setup: eye 12, 10, 5)");
+  // The move is the difference of the two points: object 7 from (1, 1, 1) to (3, 1, 1) is (2, 0, 0), and a move with a point that is not finite is ignored.
+  const ViewCamera diff = lock.Follow(a, 7, Point3d(1, 1, 1), Point3d(3, 1, 1));
+  d8test::Check(Near(diff.eye, 12, 10, 5) && Near(diff.target, 6, 2, 1) && SameCamera(lock.Follow(a, 7, Point3d(std::nan(""), 1, 1), Point3d(3, 1, 1)), a) && SameCamera(lock.Follow(a, 7, Point3d(1, 1, 1), Point3d(INFINITY, 1, 1)), a), "a move from (1, 1, 1) to (3, 1, 1) is (2, 0, 0); a start or end point that is not finite moves nothing");
   // Clear: true, no lock; the view that was moved stays where it is (the lock has no hold on the camera we kept), and the object moving again changes nothing.
   d8test::Check(lock.Clear() && !lock.Locked(), "clearing a lock reports true and leaves no lock");
   const ViewCamera after = lock.Follow(moved, 7, Point3d(2, 0, 0), Point3d(9, 9, 9));
